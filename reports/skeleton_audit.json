@@ -1997,18 +1997,51 @@
         "severityThreshold": 1
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "litigation_fee_measures",
+      "title_zh": "诉讼费用交纳办法",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 56,
+      "paragraphs": 82,
+      "items": 53,
+      "open_texture_articles": 13,
+      "open_texture_breakdown": {
+        "discretionaryMay": 9,
+        "reasonableScope": 1,
+        "indeterminateStandard": 3,
+        "publicOrderGoodMorals": 1
+      },
+      "parenthesis_issues": 0
+    },
+    {
+      "id": "sme_payment_regulation",
+      "title_zh": "保障中小企业款项支付条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "",
+      "articles": 37,
+      "paragraphs": 62,
+      "items": 9,
+      "open_texture_articles": 14,
+      "open_texture_breakdown": {
+        "reasonableScope": 11,
+        "discretionaryMay": 3,
+        "severityThreshold": 2
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 130,
-    "articles": 4880,
+    "corpora_count": 132,
+    "articles": 4973,
     "unnumbered_sections": 10,
-    "paragraphs": 7379,
-    "items": 2594,
-    "open_texture_articles": 1671,
+    "paragraphs": 7523,
+    "items": 2656,
+    "open_texture_articles": 1698,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1204,
-    "in_scope_resolved_refs": 1204,
+    "resolved_refs": 1217,
+    "in_scope_resolved_refs": 1217,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

@@ -55,7 +55,7 @@
       "short_title": "民法总则"
     }
   ],
-  "scanned_corpus_count": 130,
+  "scanned_corpus_count": 132,
   "scanned_corpora": [
     "administrative_penalty_law",
     "annual_leave_measures",
@@ -126,6 +126,7 @@
     "labor_law",
     "legal_aid_law",
     "legislation_law",
+    "litigation_fee_measures",
     "medical_leave_regulation",
     "medical_security_fund_regulation",
     "migrant_worker_wage_payment_regulation",
@@ -158,6 +159,7 @@
     "shanghai_resident_pension_measures",
     "shanghai_resident_pension_subsidy",
     "shenzhen_wage_payment",
+    "sme_payment_regulation",
     "social_insurance_administration_article_18",
     "social_insurance_administration_article_24",
     "social_insurance_administration_article_31",

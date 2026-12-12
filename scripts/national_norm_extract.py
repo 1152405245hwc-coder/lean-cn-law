@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import collections
 import concurrent.futures
+import hashlib
 import json
 import os
 import pathlib
@@ -148,7 +149,10 @@ def clean_str_list(val: str | list[str] | None) -> list[str]:
 def normalize_article_key(raw_art: Any) -> str | None:
     """Strictly normalize an article identifier to canonical Layer-1 art_key (e.g. '47', '120_6', '0')."""
     if type(raw_art) is int:
-        return str(raw_art) if raw_art >= 0 else None
+        try:
+            return str(raw_art) if raw_art >= 0 else None
+        except ValueError:
+            return None
     if not isinstance(raw_art, str):
         return None
     s = raw_art.strip()
@@ -158,8 +162,11 @@ def normalize_article_key(raw_art: Any) -> str | None:
         return "0"
     m_num = re.fullmatch(r"(\d+)(?:[_.\-](\d+))?", s)
     if m_num:
-        base = int(m_num.group(1))
-        suf = int(m_num.group(2)) if m_num.group(2) is not None else 0
+        try:
+            base = int(m_num.group(1))
+            suf = int(m_num.group(2)) if m_num.group(2) is not None else 0
+        except ValueError:
+            return None
         return f"{base}_{suf}" if suf else str(base)
     probe = s if s.startswith("第") else f"第{s}"
     if not re.search(r"条(?:之[一二三四五六七八九十0-9]+)?$", probe):
@@ -205,7 +212,10 @@ def validate_norm(
     if type(raw_para) is int:
         para_no = raw_para
     elif isinstance(raw_para, str) and raw_para.strip().isascii() and raw_para.strip().isdigit():
-        para_no = int(raw_para.strip())
+        try:
+            para_no = int(raw_para.strip())
+        except ValueError:
+            return None, "invalid_para"
     else:
         return None, "invalid_para"
     if para_no < 1:
@@ -213,7 +223,10 @@ def validate_norm(
 
     ptext = para_full_text(art, para_no)
     if ptext is None:
-        return None, f"unknown_para:{akey}#{para_no}"
+        try:
+            return None, f"unknown_para:{akey}#{para_no}"
+        except ValueError:
+            return None, "invalid_para"
 
     raw_kind = raw_norm.get("kind")
     if not isinstance(raw_kind, str):
@@ -474,29 +487,84 @@ def load_keys(keys_file: pathlib.Path | None) -> dict[str, dict[str, str]]:
     return out
 
 
-def load_done_repair_items(repair_path: pathlib.Path) -> tuple[set[str], set[tuple[str, str, int]]]:
-    """Load already-attempted Pass 2 repair item IDs and covered paragraphs from repair.jsonl."""
-    done_items: set[str] = set()
-    covered: set[tuple[str, str, int]] = set()
-    if not repair_path.is_file():
-        return done_items, covered
-    for line in repair_path.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        try:
-            rec = json.loads(line)
-        except Exception:
-            continue
-        if rec.get("status") != "ok":
-            continue
-        if isinstance(rec.get("repair_id"), str):
-            done_items.add(rec["repair_id"])
-        for iid in rec.get("item_ids", []) or []:
-            if isinstance(iid, str):
-                done_items.add(iid)
-        for n in rec.get("accepted", []):
-            covered.add((n["law_id"], n["article"], n["para"]))
-    return done_items, covered
+def append_checkpoint(path: pathlib.Path, record: dict[str, Any]) -> None:
+    """Called under _WRITE_LOCK. Never join a new row to an unterminated previous one."""
+    line = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+    with path.open("a+b") as fh:
+        if fh.tell():
+            fh.seek(-1, os.SEEK_END)
+            if fh.read(1) != b"\n":
+                line = b"\n" + line
+        fh.write(line)
+
+
+def current_checkpoints(
+    path: pathlib.Path,
+    jobs: list[dict[str, Any]],
+    id_key: str,
+    sources: dict[str, tuple[Any, ...]],
+) -> dict[str, dict[str, Any]]:
+    """Bind each job to its source and exact input. Keep unrelated history append-only."""
+    expected = {}
+    for job in jobs:
+        lid = job["law_id"]
+        requested = job.get("missing_map")
+        articles = {art_key(a.article_no): a for a in job["articles"]}
+        paragraphs = {
+            (ak, p.para_no): (p.text, p.items)
+            for ak, art in articles.items() for p in art.paragraphs
+            if requested is None or p.para_no in requested[ak]
+        }
+        payload = [
+            SCHEMA, PROMPT_VERSION, SYSTEM_PROMPT, id_key, sources[lid], lid, job["title_zh"],
+            [(ak, num, text, items) for (ak, num), (text, items) in paragraphs.items()],
+        ]
+        job["request_sha256"] = hashlib.sha256(json.dumps(payload, ensure_ascii=False).encode()).hexdigest()
+        expected[job[id_key]] = (job, articles, paragraphs)
+
+    done = {}
+    if not path.is_file():
+        return done
+    skipped = 0
+    with path.open("rb") as fh:
+        for line in fh:
+            try:
+                rec = json.loads(line)
+            except ValueError:
+                skipped += 1
+                continue
+            if not isinstance(rec, dict) or rec.get("status") != "ok":
+                continue
+            key = rec.get(id_key)
+            if not isinstance(key, str) or key not in expected:
+                continue
+            job, articles, paragraphs = expected[key]
+            lid = job["law_id"]
+            if (
+                rec.get("request_sha256") != job["request_sha256"]
+                or rec.get("law_id") != lid
+                or rec.get("item_ids") != job.get("item_ids")
+                or not isinstance(rec.get("accepted"), list)
+            ):
+                skipped += 1
+                continue
+            for norm in rec["accepted"]:
+                if not isinstance(norm, dict) or norm.get("law_id") != lid:
+                    break
+                try:
+                    clean, _ = validate_norm(norm, lid, articles)
+                except ValueError:
+                    break
+                if (clean is None or (clean["article"], clean["para"]) not in paragraphs
+                        or any(norm.get(k) != v for k, v in clean.items())):
+                    break
+            else:
+                done[key] = rec
+                continue
+            skipped += 1
+    if skipped:
+        log(f"{path.name}: ignored {skipped} stale or unverifiable checkpoints.")
+    return done
 
 
 def run_extraction(args: argparse.Namespace) -> int:
@@ -518,6 +586,36 @@ def run_extraction(args: argparse.Namespace) -> int:
         rec = live_by_path[m["mirror_path"]]
         art_maps[m["law_id"]] = {art_key(a.article_no): a for a in rec.articles.values()}
 
+    def validate_response(job: dict[str, Any], parsed: dict[str, Any], model: str) -> dict[str, Any]:
+        lid = job["law_id"]
+        # First-pass articles can be slices. Repair jobs send only their missing paragraphs.
+        repair = "missing_map" in job
+        requested = job["missing_map"] if repair else {
+            art_key(a.article_no): {p.para_no for p in a.paragraphs} for a in job["articles"]
+        }
+        accepted = []
+        rejected: collections.Counter[str] = collections.Counter()
+        outside = []
+        for raw in parsed.get("norms", []):
+            clean, reason = validate_norm(raw, lid, art_maps[lid])
+            if clean is None:
+                rejected[(reason or "unknown").split(":")[0]] += 1
+                continue
+            ak, para = clean["article"], clean["para"]
+            if para not in requested.get(ak, ()):
+                rejected["outside_request"] += 1
+                outside.append(f"{ak}#{para}")
+                continue
+            clean["model"] = model
+            clean["prompt"] = PROMPT_VERSION + ("-repair" if repair else "")
+            accepted.append(clean)
+        return {
+            "accepted": accepted,
+            "rejected_count": sum(rejected.values()),
+            "rejected_reasons": dict(rejected),
+            "outside_request": outside,
+        }
+
     dept_filter = set(args.depts) if args.depts else None
     batches = build_batches(
         index_data,
@@ -533,18 +631,12 @@ def run_extraction(args: argparse.Namespace) -> int:
     ckpt_path = out_dir / "batches.jsonl"
     repair_path = out_dir / "repair.jsonl"
 
-    done_batches: dict[str, dict[str, Any]] = {}
-    if ckpt_path.is_file():
-        for line in ckpt_path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-                if rec.get("status") == "ok":
-                    done_batches[rec["batch_id"]] = rec
-            except Exception:
-                pass
-
+    sources = {
+        lid: (index_data.get("pinned_mirror_commit"), meta["mirror_path"], meta.get("sha256"),
+              getattr(live_by_path[meta["mirror_path"]], "sha256", None), meta.get("effective_date"))
+        for lid, meta in meta_by_law.items()
+    }
+    done_batches = current_checkpoints(ckpt_path, batches, "batch_id", sources)
     pending = [b for b in batches if b["batch_id"] not in done_batches]
     total_arts = sum(len(b["articles"]) for b in batches)
     log(
@@ -597,8 +689,7 @@ def run_extraction(args: argparse.Namespace) -> int:
                                 "article_keys": [art_key(a.article_no) for a in batch["articles"]],
                             }
                             with _WRITE_LOCK:
-                                with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
-                                    fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+                                append_checkpoint(ckpt_path, rec_out)
                                 stats["err"] += 1
                             continue
                     else:
@@ -611,22 +702,9 @@ def run_extraction(args: argparse.Namespace) -> int:
                             "article_keys": [art_key(a.article_no) for a in batch["articles"]],
                         }
                         with _WRITE_LOCK:
-                            with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
-                                fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+                            append_checkpoint(ckpt_path, rec_out)
                             stats["err"] += 1
                         continue
-
-                accepted: list[dict[str, Any]] = []
-                rejected: list[dict[str, str]] = []
-                amap = art_maps[law_id]
-                for rn in parsed.get("norms", []):
-                    clean, reason = validate_norm(rn, law_id, amap)
-                    if clean is not None:
-                        clean["model"] = used_model
-                        clean["prompt"] = PROMPT_VERSION
-                        accepted.append(clean)
-                    else:
-                        rejected.append({"reason": reason or "unknown", "raw_article": str(rn.get("article", "")) if isinstance(rn, dict) else ""})
 
                 rec_out = {
                     "batch_id": bid,
@@ -634,18 +712,16 @@ def run_extraction(args: argparse.Namespace) -> int:
                     "status": "ok",
                     "provider": used_provider,
                     "model": used_model,
+                    "request_sha256": batch["request_sha256"],
                     "article_keys": [art_key(a.article_no) for a in batch["articles"]],
-                    "accepted": accepted,
-                    "rejected_count": len(rejected),
-                    "rejected_reasons": dict(collections.Counter(r["reason"].split(":")[0] for r in rejected)),
+                    **validate_response(batch, parsed, used_model),
                 }
                 with _WRITE_LOCK:
-                    with ckpt_path.open("a", encoding="utf-8", newline="\n") as fh:
-                        fh.write(json.dumps(rec_out, ensure_ascii=False) + "\n")
+                    append_checkpoint(ckpt_path, rec_out)
                     done_batches[bid] = rec_out
                     stats["ok"] += 1
-                    stats["accepted"] += len(accepted)
-                    stats["rejected"] += len(rejected)
+                    stats["accepted"] += len(rec_out["accepted"])
+                    stats["rejected"] += rec_out["rejected_count"]
                     done_n = stats["ok"] + stats["err"]
                     if done_n % 50 == 0 or done_n == len(pending):
                         elapsed = max(0.1, time.time() - t0)
@@ -678,9 +754,6 @@ def run_extraction(args: argparse.Namespace) -> int:
         for n in rec.get("accepted", []):
             covered_paras.add((n["law_id"], n["article"], n["para"]))
 
-    done_repair_items, repair_covered = load_done_repair_items(repair_path)
-    covered_paras.update(repair_covered)
-
     missing_articles: list[dict[str, Any]] = []
     seen_missing_ids: set[str] = set()
     for b in batches:
@@ -688,7 +761,7 @@ def run_extraction(args: argparse.Namespace) -> int:
         for art in b["articles"]:
             ak = art_key(art.article_no)
             rid = f"{lid}__{ak}"
-            if rid in seen_missing_ids or rid in done_repair_items:
+            if rid in seen_missing_ids:
                 continue
             full_art = art_maps[lid][ak]
             miss_ps = [p for p in full_art.paragraphs if p.text.strip() and (lid, ak, p.para_no) not in covered_paras]
@@ -703,27 +776,26 @@ def run_extraction(args: argparse.Namespace) -> int:
                 })
 
     log(f"Pass 2 check: {len(missing_articles)} articles have uncovered paragraphs needing targeted repair.")
-    if missing_articles and not args.skip_repair:
+    by_law: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for item in missing_articles:
+        by_law[item["law_id"]].append(item)
+    repair_jobs: list[dict[str, Any]] = []
+    for lid, items in by_law.items():
+        for i in range(0, len(items), 4):
+            grp = items[i : i + 4]
+            repair_jobs.append({
+                "repair_id": f"{lid}_r{i // 4:03d}",
+                "law_id": lid,
+                "title_zh": grp[0]["title_zh"],
+                "articles": [g["article"] for g in grp],
+                "missing_map": {art_key(g["article"].article_no): g["missing_paras"] for g in grp},
+                "item_ids": [g["repair_id"] for g in grp],
+            })
+    done_repairs = current_checkpoints(repair_path, repair_jobs, "repair_id", sources)
+    repair_jobs = [job for job in repair_jobs if job["repair_id"] not in done_repairs]
+    if repair_jobs and not args.skip_repair:
         repair_provider = "deepseek" if "deepseek" in keys else "step"
         repair_cfg = keys[repair_provider]
-        # Group up to 5 missing articles per statute into small repair calls for speed + precision!
-        by_law: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
-        for item in missing_articles:
-            by_law[item["law_id"]].append(item)
-
-        repair_jobs: list[dict[str, Any]] = []
-        for lid, items in by_law.items():
-            for i in range(0, len(items), 4):
-                grp = items[i : i + 4]
-                repair_jobs.append({
-                    "repair_id": f"{lid}_r{i // 4:03d}",
-                    "law_id": lid,
-                    "title_zh": grp[0]["title_zh"],
-                    "articles": [g["article"] for g in grp],
-                    "missing_map": {art_key(g["article"].article_no): g["missing_paras"] for g in grp},
-                    "item_ids": [g["repair_id"] for g in grp],
-                })
-
         rq: queue.Queue[dict[str, Any]] = queue.Queue()
         for rj in repair_jobs:
             rq.put(rj)
@@ -754,25 +826,19 @@ def run_extraction(args: argparse.Namespace) -> int:
                     lines.append("")
                 try:
                     parsed, used_model = call_llm(repair_provider, repair_cfg, "\n".join(lines), timeout=90)
-                    accepted = []
-                    for rn in parsed.get("norms", []):
-                        clean, _ = validate_norm(rn, lid, art_maps[lid])
-                        if clean is not None:
-                            clean["model"] = used_model
-                            clean["prompt"] = PROMPT_VERSION + "-repair"
-                            accepted.append(clean)
                     out = {
                         "repair_id": job["repair_id"],
                         "law_id": lid,
                         "item_ids": job["item_ids"],
+                        "request_sha256": job["request_sha256"],
                         "status": "ok",
-                        "accepted": accepted,
+                        **validate_response(job, parsed, used_model),
                     }
                     with _WRITE_LOCK:
-                        with repair_path.open("a", encoding="utf-8", newline="\n") as fh:
-                            fh.write(json.dumps(out, ensure_ascii=False) + "\n")
+                        append_checkpoint(repair_path, out)
+                        done_repairs[job["repair_id"]] = out
                         rstats["done"] += 1
-                        rstats["accepted"] += len(accepted)
+                        rstats["accepted"] += len(out["accepted"])
                 except Exception as e:
                     with _WRITE_LOCK:
                         rstats["done"] += 1
@@ -795,18 +861,8 @@ def run_extraction(args: argparse.Namespace) -> int:
     # Consolidate deduplicated verified norms
     all_norms: list[dict[str, Any]] = []
     seen_keys: set[tuple] = set()
-    for p in (ckpt_path, repair_path):
-        if not p.is_file():
-            continue
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            try:
-                rec = json.loads(line)
-            except Exception:
-                continue
-            if rec.get("status") != "ok":
-                continue
+    for current in (done_batches, done_repairs):
+        for rec in current.values():
             for n in rec.get("accepted", []):
                 dk = norm_identity(n)
                 if dk not in seen_keys:

@@ -66,6 +66,10 @@ lean-cn-law/
 
 `CorpusPosition.pinPath` 在现行或历史文本中校验完整路径。例如《个人所得税法实施条例》第六条第一款第五项第四目的路径为 `[1, 5, 4]`，同项第五目返回空。生成器读取原文所印的项、目编号；“前条”按本版正文顺序解析。普通条和增设条使用同一 `ArticleId` 身份，旧的 Python 整数键和 Lean `Loc` 入口仍可使用。
 
+点号条文试点使用 [CCAR-91-R4](https://xxgk.mot.gov.cn/2020/gz/202201/t20220129_3639033.html)（交通运输部令 2022 年第 3 号，2022-07-01 施行）A 章前三个条号。原样显示用 `header_raw`，反查键 `91.3` 与 `91_3` 不同。`ArticleMap` 只容纳一个语料版本的一个区段。`Coverage` 单独登记已核验的原文序列、确知未使用的号码和不适用位置。缺证、跨段或漏解析时，“前条”保留待核原因。明示保留的位置仍是结构前驱，只有 `predecessors(..., live_only=True)` 跳过保留、无正文及标明不适用的位置。既有完整民法典各编及公司法按清单校验文件与条号范围。
+
+`scripts/verify.py` 将试点与隔离夹具送入 Lean `ArticleSpan.previous?` 交叉核对。`ArticleKey.numbered` 复用 `Sec.articleId`，点号键保留点后数字串。试点不把节选写入正式语料、沿革表或全库索引，不推定点号区间。[2018 年修改决定](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/MHGZ/201812/t20181219_193583.html)（第 40 号令，附件第 1–3 页，第二至四项）仅用于核对 2019-01-01 新增 91.400 和仍按 91.703、91.707 修改的历史边界。
+
 并列条款引用支持“、”“和”“或者”“以及”“及”；省略条号的后续款位沿用最近的条号，遇到新法律名称则重新确定目标文本。例如建设工程施工合同解释（一）第 1 条第 2 款的引用链同时指向民法典第 153 条第 1 款和第 791 条第 2、3 款。[最高人民法院原文](https://www.court.gov.cn/zixun/xiangqing/282111.html)
 
 相对款引用“前两款”“前三款”等按同条内紧邻在前的款展开；前序款数不足时保留未解析诊断，不截短范围或伪造有效引用。项中的引用沿用该项所属款的位置。解析器同时识别全角 `（一）` 与半角 `(一)` 项号，项仍归入前面的款。例如合同编通则解释第 16 条应为 3 款，第 1 款含 5 项，第 3 款“前两款”指向第 1、2 款。[最高人民法院原文](https://www.court.gov.cn/zixun/xiangqing/419382.html)
@@ -73,6 +77,8 @@ lean-cn-law/
 司法解释中与项号同形的小节标题由来源清单的 `section_headings` 明确记录原文和后继条号，解析时排除于条文款项之外。例如担保制度解释第 37、46、53 条前的三个小节标题，不能生成第 36 条 `[4, 1]`、第 45 条 `[3, 2]` 或第 52 条 `[2, 3]` 的项目路径。单文件语料要求登记标题完整且唯一，下一条必须匹配；逐条目录允许标题省略，但出现时仍核对位置与唯一性。未登记的正常项不受此规则影响，官方语料字节和摘要保持不变。[最高人民法院原文](https://www.court.gov.cn/zixun/xiangqing/282721.html)
 
 `CorpusPosition.pinAt` 先查当日有效的文本版本，再定位该版的条款。《劳动合同法》2007 年文本第 57 条自 2008 年 1 月 1 日生效；即使在 2012 年 12 月 28 日修法决定公布后，直到 2013 年 6 月 30 日仍定位旧版。7 月 1 日起定位修正文本，第 57 条新增的四项可逐项查询。特定合同的过渡安排还需适用修改决定。旧版随清单的 `historical_editions` 获取、校验，现行覆盖统计只计 `corpora`。修法事件关联实际改动的四个条号，旧、新位置分别固定正文摘要。[修法决定](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html) · [事件记录](../corpus/edition_events.json)
+
+运行 `python scripts/replay_dispatch_capital.py`，对第 57 条注册资本单项条件做双版本回归。脚本校验修法事件、整条映射和两版语料摘要，按 2013 年 6 月 30 日与 7 月 1 日选择版本。以整数分为单位，对旧版 50 万元、新版 200 万元各取少一分、等值、多一分。每行 `meets_minimum` 按同一 `inputs_fen` 顺序给出结果。证据不足时返回 `insufficient` 并以非零状态退出。比较不判断经营场所、设施、管理制度等其他条件、许可或登记结果，也不处理既有合同和已经营单位的过渡安排。
 
 全部现行文本都按清单中的版本生效日登记，即使尚未收录修法事件，也可以按日期定位；例如 2023 年修订《公司法》的版本起点为 2024 年 7 月 1 日，而非初次制定日或修订公布日。显式沿革事件继续决定旧版结束日期；未关联事件的历史档案不推定持续有效。版本定位只选择已收录的文本快照，不补造未知历史，也不替代条款级效力或个案时际适用判断。
 
@@ -227,6 +233,21 @@ python scripts/verify.py
 
 `OpenTextureTag` 记录解析器在原文中命中的显性裁量用语，可供法学复核。即使条文没有命中，具体案件仍可能需要判断某项补贴是否计入工资。建模时把这类认定作为输入，再证明给定认定后适用的规则与法律后果。模型使用的解释、事实前提及其范围应写入法条映射。
 
+#### 全国语义扫雷的试跑与复核（M3.3）
+
+`scripts/national_semantic_sweep.py` 的在线扫描会调用模型。使用固定镜像和仓库外的私有配置。完整扫描、试跑和离线渲染都须显式传入 `--out-dir`。输出和断点目录均须位于已发布报告目录之外。带 `--limit-units` 的局部试跑要用独立的空输出目录。每次试跑可指定新的输出位置，继续使用原断点目录。
+
+```sh
+python scripts/national_semantic_sweep.py --mirror "$MIRROR" --keys-file "$KEYS" --checkpoint-dir "$CACHE" --limit-units 2 --out-dir "$TRIAL"
+python scripts/national_semantic_sweep.py --render-only --out-dir "$TRIAL"
+```
+
+初筛按请求内容、法源和模型配置复用断点。盲审还核对候选、算例和邻近条文。缺少请求依据的旧记录需要重算。合法的空发现计入完成，解析失败和无效裁断可在下次运行重试。报告的 `scope` 分列选中、双路完成和未完成的单元。只有一部法律的全部单元均经两路成功扫描时，才计为整部完成。
+
+`quote_article` 标记引文所在条，`articles` 另含有关联的条号。插条保留后缀，无条号决定按正文核验。多处同文而无法唯一定位的引文单列排除。同条同类不足以认定两模型共识，可在 `evidence` 中逐路核对引文与算例。留存结果均待法学复核。离线渲染仅重建 Markdown，沿用原摘要证据，缺失的范围信息标为未记录。
+
+离线重建已发布分册时，先把原来的 `summary.json` 与 `all_screened.jsonl` 复制到独立目录并将它指定为 `--out-dir`。脚本拒绝直接在已发布目录中离线重写分册。
+
 #### 明文定义抽取（M3.2）
 
 在仓库根目录运行 `python scripts/extract_definitions.py`，离线生成 UTF-8 JSON。脚本扫描语料清单 `corpora` 中的编号条文，识别款首“本法／本办法／本编等所称……是指／包括”的直接表述。每条记录保留款文、同款下解析到的项文、条款定位、源文件行号及语料版本。清单已登记的款级废止信息随记录输出，无编号批复列入 `skipped_unnumbered`。
@@ -250,6 +271,20 @@ python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
 `status` 保留解析状态（`resolved`、`external`、`unresolved`）。`source_historical` 和 `target_historical` 分别标明端点是否是登记的历史版本或登记废止的确切款。布尔值反映登记情况，目标无法确认时用 `null`。例如首款中的非法“前款”按解析器的诊断地址保留在第 1 款，但其 `target_historical` 为 `null`。整条查询不会继承某一款的废止标记。索引收录现行语料的已抽取引用，历史版本可按自己的语料 ID 查询已入库位置。新旧条号的承继、引用是否过时，仍须另行核对。
 
 运行 `python scripts/build_skeleton.py` 生成 `reports/citation_index.json`，加上 `--check` 可对照磁盘内容。索引按目标地址分桶，沿用解析器去重口径，同一端点的不同诊断分别保留。
+
+#### 批量核对司法解释的上位法登记与正文引用（M3.2）
+
+```sh
+python scripts/authority_evidence.py
+```
+
+命令离线校验语料 SHA-256，复用引用索引的抽取器，向标准输出写入 UTF-8 JSON。按语料 ID 排序的 `interpretations` 为清单 `corpora` 中每部司法解释保留一行。先看原始登记 `parent_law_id`、登记状态 `registration` 和对应快照 `parent`，再看 `citations` 中指向全国性法律的普通引用。
+
+- `relation` 区分登记版本（`registered_edition`）、同法其他语料（`same_law_other_corpus`）、其他法律（`other_law`）与没有可比登记（`no_comparable_parent`）。例如 `civil_code_succession_interp1` 登记的是继承编，引用总则编时只共享法律 ID。`public_institution_service_reply` 有引用，登记仍为空。
+- `source`、`target` 保留版本、摘要、条号、增设号、路径、文件和一基起始行。条号 0 代表无编号正文，空路径代表整条。`words` 为原文片段，`citation_line` 为该款中首次符合条件的引文行。同一对端点的不同引文分别保留。
+- 只收录能从解释施行日的登记记录唯一对应到所收目标版本的条款。历史版本和其他位阶不参与比对。已登记废止的条款、解析失败、只能定位到较宽范围的项或目、紧邻引文的旧版标记及版本不明等情况列入 `excluded`。例如 `traffic_accident_interp1` 施行早于所收道路交通安全法版本，相关条号留待查证。
+
+`review_reasons` 列出登记和引用的复核原因。空引用仅表示本次范围内未定位到符合条件的条款。即使登记与引用相符，`review` 仍为 `pending`。`unverified` 列出尚未核验的授权依据、机关与事项、程序与文号、发布与备案等材料。命令不执行 `CnLaw.Kernel.InterpretiveAuthority` 的授权判断，不能据此认定授权成立或越权。
 
 ---
 
@@ -306,6 +341,10 @@ lake build
 
 两个跨条文算例沿用相同的复现命令，分别核验期满续延的例外和旧继承模型中的互斥推定。[规则、事实和核验结果](rule-pairs.md)
 
+批量试点运行 `python scripts/search_boundaries.py --batch scripts/tests/fixtures/boundaries.json`。输入为非空 JSON 数组。沿用上文两项模型，按样例原样填写来源（表决用语料 SHA-256，奖金用公告网址）、单位和适用条件。`vote` 的 `domain` 是全体人数闭区间，按全体、出席、赞成的顺序取字典序最小见证。`bonus` 要求相邻两笔金额均在整数分闭区间内，返回最小的较低金额。重复键、非整数数字或无效文件会使命令失败。
+
+标准输出按原顺序保留从零开始的索引和输入。结果为 `counterexample`（候选）、`no_counterexample`（仅该域与前提下无解）、`unknown`（求解未完成）或 `insufficient`（材料、条件或取值域不符）。批量模式不写 Lean 文件，候选仍需回放与法学复核。
+
 ## 离线核验候选规范
 
 每行一个 JSON 对象组成一批待核规则。运行下列命令可以检查同一份输入，并把合格记录生成 Lean 文件。示例中的第1、2行通过，第3行将相邻款的“劳务关系”误作本款引文，第4行在2025年9月1日引用当日已废止的第32条第1款。程序保留两条合格记录，每条错误均报告原始行号、字段和原因。只要有拒绝项，两种输出模式的退出码都是 1。空批与全数通过返回 0。
@@ -327,6 +366,27 @@ lake env lean NormSample.lean
 程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 `unknown_validity`。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。
 
 Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 `Coverage.ok` 证明。现有 `Norm.refs` 只存条或款，完整的项、目路径另存于同条记录的 `targets`。通过项在 JSON 中标为 `semantic_review: pending`。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。[混合样本](../scripts/tests/fixtures/norm_candidates.jsonl)
+
+### 按条核对并发抽取结果
+
+第一条命令离线回放试点的 39 条规则，涉及 27 个不同法条。仅凭 JSONL 无法判断哪些请求缺少响应。第二条命令会调用模型，可能产生费用。运行前设置环境变量 `NORM_LLM_API_KEY`，可用 `NORM_LLM_BASE_URL` 和 `NORM_LLM_MODEL` 指定服务和模型。
+
+```sh
+python3 scripts/run_norm_llm_batch.py --validate-only results/norm_pilot/gemini_flash_pilot.jsonl
+python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.jsonl --out-report report.json --emit-lean Batch.lean
+```
+
+每条规则须提供 `refs`，无引用时填 `[]`。入口仅为缺失的 `schema`、`model`、`prompt` 和 `as_of` 补入本次请求的元数据。在线报告的 `jobs` 按请求顺序列出条文，`lines` 指向输出 JSONL 中从 1 开始的行号。按行号查 `accepted` 或 `rejected`。编译器逐行核对请求的语料、SHA-256、条号、增设号（省略为 0）和日期。串条记录不进入 Lean。单条响应中合格的规则仍保留。
+
+`job_counts` 将任务分为三类。非空且全部规则通过计为 `covered`，一条多规则只计一次。明确返回 `{"rules":[]}` 计为 `empty`。请求异常、响应格式错误或任一规则被拒计为 `failed`。没有规则行的失败可查任务的 `error`。`counts` 单独统计规则行。任一任务失败或整批无合格规则时退出码为 1。机械核验无法确认规则抽取是否完整或语义是否正确。
+
+### 逐款核对已读标记
+
+在 [Norm 内核](../CnLaw/Kernel/Norm.lean) 中，调用方用 `Coverage.worded` 列出目标顺序。`none` 代表整条，`some 0` 代表第一款。`Coverage.ok` 检查每条记录的条文 ID、位置和规则引用。`Coverage.complete` 只检查目标索引是否依次出现。两款位置齐全但第二款标为未读时，两项都能通过。
+
+单独调用 `Coverage.readComplete` 即可核对已读覆盖。它要求 `ok` 通过，所有记录（包括未读占位）的 `Sec` 与账本完全一致（包括来源和行号），再按顺序匹配 `read = true` 的记录。可以跳过多余记录。重复目标每次都要匹配一条新的已读记录。空目标只检查记录合法性和快照一致性，空账本也能通过。
+
+`Item.read` 默认为 `true`，未读占位须显式填 `false`。已读记录允许 `rules = []`。判定只核对给定清单和标记，无法确认实际阅读、目标清单或规则抽取是否完整，也无法判断法学正确性。可运行 `lake build CnLaw.Kernel.Norm` 核验 `Coverage.readComplete_examples` 中的两款算例。
 
 ---
 

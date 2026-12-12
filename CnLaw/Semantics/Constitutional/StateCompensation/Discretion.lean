@@ -124,7 +124,7 @@ theorem insufficiency_ground_requires_both_findings (c : AwardCase) :
     | some b => cases b <;> simp [insufficiencyGround, hn, hp]
   | some b =>
     cases b <;> cases hp : c.ordinaryBandInsufficientProved <;> simp [insufficiencyGround, hn, hp]
-    all_goals rename_i d; cases d <;> simp [insufficiencyGround, hn, hp]
+    all_goals rename_i d; cases d <;> simp
 
 theorem above_half_with_missing_evidence_stays_open (c : AwardCase)
     (h : c.libertyCompensationFen + c.lifeAndHealthCompensationFen < c.assessedAwardFen * 2)
