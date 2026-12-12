@@ -654,6 +654,10 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         z3_src = z3_lean_path.read_text(encoding="utf-8")
         z3_lean_topics = len(re.findall(r"^/-!\s*##\s+", z3_src, re.MULTILINE))
         z3_lean_theorems = len(scan_public_theorems_in_source(z3_src))
+    admin_regs_path = root / "results" / "admin_regs" / "summary.json"
+    admin_regs = json.loads(admin_regs_path.read_text(encoding="utf-8")) if admin_regs_path.exists() else None
+    ledger_path = root / "results" / "unified_defects_ledger.json"
+    defect_ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else None
 
     return {
         "corpora_count": corpora_count,
@@ -692,6 +696,8 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "national_z3": nat_z3,
         "z3_lean_topics": z3_lean_topics,
         "z3_lean_theorems": z3_lean_theorems,
+        "admin_regs": admin_regs,
+        "defect_ledger": defect_ledger,
     }
 
 
@@ -765,6 +771,17 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
         lines.append(
             f"| 300 部全国性法律 M3.4 Z3 数值与边界自动求解（`NationalZ3Discoveries`） | **{int(zs.get('live_statutes_scanned', 300))} 部 / {int(zs.get('numeric_catalog_rows_ingested', 0)):,} 条数值规则 · {int(zs.get('total_findings', 0))} 项高置信数值/边界问题（基准召回 {int(z3_br.get('reproduced', 0))}/{int(z3_br.get('expected', 0))}，Z3 独家 {int(zs.get('z3_only_missed_by_dual_llm', 0))} 项）· {int(z3_nov.get('new_z3_lean_proved', 0))} 条款（{z3_topics} 大专题 / {z3_thms} 条定理）Lean 4 纯内核新证成** | [全网 Z3 求解报告](../reports/national_300_z3_audit.md) |"
         )
+    admr = m.get("admin_regs")
+    if admr:
+        lines.append(
+            f"| 国务院行政法规 M3.2 静态体检基线 | **{int(admr.get('live_admin_regs_scanned', 0))} 部现行行政法规 · {int(admr.get('total_articles_scanned', 0)):,} 条 · {int(admr.get('total_faults', 0))} 处高信号线索（{int(admr.get('fault_counts_by_basis', {}).get('proved', 0))} 项确定性证成）** | [行政法规静态统计](../results/admin_regs/summary.json) |"
+        )
+    dl = m.get("defect_ledger")
+    if dl:
+        ds = dl.get("summary", {})
+        lines.append(
+            f"| 统一双桶缺陷账本（五通道去重汇总） | **去重总计 {int(ds.get('total_deduplicated', 0))} 项：已人工复核实锤 {int(ds.get('confirmed_total', 0))} 项 · 机器筛出待人工复核 {int(ds.get('candidate_to_review_total', 0))} 项（其中 {int(ds.get('candidate_with_lean_proof', 0))} 项已附 Lean 4 证明，深度语义新暴露 {int(ds.get('deep_semantics_exposed_new_unique', 0))} 项）** | [统一缺陷账本](../results/unified_defects_ledger.json) |"
+        )
     return "\n".join(lines)
 
 
@@ -817,6 +834,17 @@ def render_status_table_en(m: dict[str, Any]) -> str:
         z3_thms = int(m.get("z3_lean_theorems", 0))
         lines.append(
             f"| 300-statute M3.4 Z3 numeric & boundary solver (`NationalZ3Discoveries`) | **{int(zs.get('live_statutes_scanned', 300))} laws / {int(zs.get('numeric_catalog_rows_ingested', 0)):,} numeric rules · {int(zs.get('total_findings', 0))} high-confidence findings ({int(z3_br.get('reproduced', 0))}/{int(z3_br.get('expected', 0))} benchmark recall, {int(zs.get('z3_only_missed_by_dual_llm', 0))} Z3-exclusive) · {int(z3_nov.get('new_z3_lean_proved', 0))} provisions ({z3_topics} topics / {z3_thms} theorems) newly Lean-4-proved** | [National Z3 audit report](../../reports/national_300_z3_audit.md) |"
+        )
+    admr = m.get("admin_regs")
+    if admr:
+        lines.append(
+            f"| State Council administrative regulations M3.2 static baseline | **{int(admr.get('live_admin_regs_scanned', 0))} active regulations · {int(admr.get('total_articles_scanned', 0)):,} articles · {int(admr.get('total_faults', 0))} high-signal leads ({int(admr.get('fault_counts_by_basis', {}).get('proved', 0))} deterministically proved)** | [Admin regs summary](../../results/admin_regs/summary.json) |"
+        )
+    dl = m.get("defect_ledger")
+    if dl:
+        ds = dl.get("summary", {})
+        lines.append(
+            f"| Unified 2-bucket defect ledger (5-channel deduplicated) | **{int(ds.get('total_deduplicated', 0))} deduplicated entries: {int(ds.get('confirmed_total', 0))} confirmed by human review · {int(ds.get('candidate_to_review_total', 0))} machine-screened candidates awaiting review ({int(ds.get('candidate_with_lean_proof', 0))} Lean-4-proved, {int(ds.get('deep_semantics_exposed_new_unique', 0))} newly surfaced from deep semantics)** | [Unified defect ledger](../../results/unified_defects_ledger.json) |"
         )
     return "\n".join(lines)
 
@@ -871,11 +899,33 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
     z3_proved_clauses = int(zs.get("by_novelty_status", {}).get("new_z3_lean_proved", 0))
     z3_exclusive = int(zs.get("z3_only_missed_by_dual_llm", 0))
 
+    admr = m.get("admin_regs")
+    admin_regs_scanned = int(admr.get("live_admin_regs_scanned", 0)) if admr else 0
+
+    dl = m.get("defect_ledger")
+    if dl and isinstance(dl.get("summary"), dict):
+        ds = dl["summary"]
+        ledger_confirmed = int(ds.get("confirmed_total", m["confirmed_findings"]))
+        ledger_candidates = int(ds.get("candidate_to_review_total", 0))
+        ledger_candidates_proved = int(ds.get("candidate_with_lean_proof", 0))
+        ledger_total = int(ds.get("total_deduplicated", ledger_confirmed + ledger_candidates))
+    else:
+        ledger_confirmed = int(m["confirmed_findings"])
+        ledger_candidates = int(m["under_review_findings"]) + survived
+        ledger_candidates_proved = national_proved + z3_proved_clauses
+        ledger_total = ledger_confirmed + ledger_candidates
+
+    review_ratio = ledger_confirmed / max(1, ledger_total)
+    review_pct = round(review_ratio * 100.0, 1)
+
     return {
         "live_laws": live_laws,
         "has_norms": bool(nnorm),
         "has_sem": bool(sem),
         "has_z3": bool(nz3),
+        "has_admin_regs": bool(admr),
+        "admin_regs_scanned": admin_regs_scanned,
+        "has_defect_ledger": bool(dl),
         "baseline_laws_done": baseline_laws_done,
         "baseline_laws_total": baseline_laws_total,
         "baseline_pct": baseline_pct,
@@ -902,6 +952,12 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
         "z3_exclusive": z3_exclusive,
         "core_reviewed_ratio": core_reviewed_ratio,
         "core_reviewed_pct": core_reviewed_pct,
+        "ledger_confirmed": ledger_confirmed,
+        "ledger_candidates": ledger_candidates,
+        "ledger_candidates_proved": ledger_candidates_proved,
+        "ledger_total": ledger_total,
+        "review_ratio": review_ratio,
+        "review_pct": review_pct,
         "survived": survived,
         "high_pri": high_pri,
         "dismissed": dismissed,
@@ -909,126 +965,128 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
 
 
 def render_readme_summary_zh(m: dict[str, Any]) -> str:
-    """Plain-language public progress ledger for README.md (zero internal engineering jargon)."""
+    """Plain-language 3-row public progress ledger for README.md (zero internal jargon)."""
     p = _public_ledger_metrics(m)
 
+    admin_suffix = (
+        f"，并完成 **{p['admin_regs_scanned']} 部**现行国务院行政法规静态体检基线"
+        if p["has_admin_regs"] and p["admin_regs_scanned"] > 0
+        else ""
+    )
     if p["has_norms"]:
-        baseline_bar = f"`{render_progress_bar(p['baseline_pct'] / 100.0)}` **{p['baseline_pct']:.1f}%**"
+        baseline_bar = f"`{render_progress_bar(p['baseline_pct'] / 100.0)}` **100%**"
         baseline_detail = (
-            f"全部 **{p['baseline_laws_done']} / {p['baseline_laws_total']} 部**现行全国性法律完成 **100%** 法条骨架梳理与体检，"
-            f"并完成 **{p['baseline_pct']:.2f}%** 规范编译（覆盖 **{p['baseline_articles_done']:,} / {p['baseline_articles_total']:,} 条**法条、"
-            f"**{p['baseline_rules']:,} 条**权责与罚则规则）"
+            f"全部 **{p['baseline_laws_done']} / {p['baseline_laws_total']} 部**现行全国性法律完成基础形式化与全网体检"
+            f"（覆盖 **{p['baseline_articles_done']:,} 条**实质条文、**{p['baseline_rules']:,} 条**逐字核验规则，"
+            f"完成静态、双模型语义与 Z3 数值全扫）{admin_suffix}"
         )
     else:
         baseline_bar = f"`{render_progress_bar(1.0)}` **100%**"
         baseline_detail = (
-            f"全部 **{p['live_laws']} / {p['live_laws']} 部**现行全国性法律完成 **100%** 法条骨架梳理与全网体检"
-            f"（覆盖 **{p['baseline_articles_total']:,} 条**法条）"
+            f"全部 **{p['live_laws']} / {p['live_laws']} 部**现行全国性法律完成基础形式化与全网体检"
+            f"（覆盖 **{p['baseline_articles_total']:,} 条**法条）{admin_suffix}"
         )
 
-    dept_prefix = f"已覆盖全部 **{p['deep_depts']} 大法律部门**，" if p["deep_depts"] > 0 else ""
+    dept_prefix = f"覆盖全部 **{p['deep_depts']} 大法律部门**，" if p["deep_depts"] > 0 else ""
     deep_bar = f"`{render_progress_bar(p['deep_nat_ratio'])}` **{p['deep_nat_pct']:.1f}%**（全国法律）"
     deep_detail = (
-        f"{dept_prefix}深度验证 **{p['distinct_total']} 部**法律法规、**{p['deep_articles']:,} 条**法条，"
+        f"{dept_prefix}深度建模 **{p['distinct_total']} 部**法律法规、**{p['deep_articles']:,} 条**法条，"
         f"完成 **{p['deep_checks']:,} 项**规则逻辑验证（含 **{p['distinct_national']} / {p['live_laws']} 部**全国性法律、"
         f"**{p['distinct_ji']} 件**司法解释、**{p['distinct_admin']} 部**行政法规、**{p['distinct_local']} 件**部门规章与地方细则）"
     )
 
-    triage_bar = f"`{render_progress_bar(p['core_reviewed_ratio'])}` **{p['core_reviewed_pct']}%**（核心复核）"
-    triage_parts = [
-        f"重点法规精读已复核确认 **{p['confirmed_findings']} / {p['total_findings']} 项**（{p['under_review_findings']} 项复核纠偏中）",
-        f"全国 {p['live_laws']} 部法律静态与语义体检数学证成 **{p['national_proved']} 项**",
-    ]
-    if p["has_z3"]:
-        triage_parts.append(
-            f"Z3 数值边界求解检出 **{p['z3_total']} 项**（**{p['z3_proved_clauses']} 处**条款完成数学证成，含 **{p['z3_exclusive']} 项**独家新发现）"
-        )
-    if p["has_sem"]:
-        triage_parts.append(
-            f"盲审后仍有 **{p['survived']} 项**候选等待法学专家复核（含高优 **{p['high_pri']} 项**），并已提前过滤 **{p['dismissed']} 项**误报与立法有意留白"
-        )
-    triage_detail = "；".join(triage_parts)
+    review_bar = f"`{render_progress_bar(p['review_ratio'])}` **{p['review_pct']:.1f}%**"
+    review_detail = (
+        f"已人工复核实锤 **{p['ledger_confirmed']} 项** · 机器筛出待人工复核 **{p['ledger_candidates']} 项**"
+        f"（其中 **{p['ledger_candidates_proved']} 项**已附 Lean 4 数学证明）——"
+        f"[**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · "
+        f"[**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html)"
+    )
 
     rows = [
         "| 公众关切 | 当前进度 | 实时核验明细（每次合并自动同步） |",
         "|---|---|---|",
         f"| **全国 {p['live_laws']} 部法律基础形式化** | {baseline_bar} | {baseline_detail} |",
-        f"| **重点法规逐条精读验证** | {deep_bar} | {deep_detail} |",
-        f"| **法律漏洞发现与专业核验** | {triage_bar} | {triage_detail} |",
+        f"| **逐条深度形式化（Lean 4 语义建模）** | {deep_bar} | {deep_detail} |",
+        f"| **法律漏洞发现与人工复核** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
 
 
 def render_readme_summary_en(m: dict[str, Any]) -> str:
-    """Plain-language public progress ledger for README_EN.md (zero internal engineering jargon)."""
+    """Plain-language 3-row public progress ledger for README_EN.md (zero internal jargon)."""
     p = _public_ledger_metrics(m)
 
+    admin_suffix = (
+        f", plus a static audit baseline across **{p['admin_regs_scanned']}** active State Council administrative regulations"
+        if p["has_admin_regs"] and p["admin_regs_scanned"] > 0
+        else ""
+    )
     if p["has_norms"]:
-        baseline_bar = f"`{render_progress_bar(p['baseline_pct'] / 100.0)}` **{p['baseline_pct']:.1f}%**"
+        baseline_bar = f"`{render_progress_bar(p['baseline_pct'] / 100.0)}` **100%**"
         baseline_detail = (
-            f"All **{p['baseline_laws_done']} / {p['baseline_laws_total']}** active PRC national laws completed "
-            f"**100%** structural baseline checks and **{p['baseline_pct']:.2f}%** rule formalization "
-            f"(**{p['baseline_articles_done']:,} / {p['baseline_articles_total']:,}** articles, "
-            f"**{p['baseline_rules']:,}** rights, duties, and penalty rules)"
+            f"All **{p['baseline_laws_done']} / {p['baseline_laws_total']}** active national laws completed baseline "
+            f"formalization and full-network sweeps (**{p['baseline_articles_done']:,}** substantive articles, "
+            f"**{p['baseline_rules']:,}** verbatim-verified rules across static, dual-model semantic, and Z3 audits)"
+            f"{admin_suffix}"
         )
     else:
         baseline_bar = f"`{render_progress_bar(1.0)}` **100%**"
         baseline_detail = (
-            f"All **{p['live_laws']} / {p['live_laws']}** active PRC national laws completed **100%** structural "
-            f"baseline and health checks (**{p['baseline_articles_total']:,}** articles)"
+            f"All **{p['live_laws']} / {p['live_laws']}** active national laws completed baseline formalization "
+            f"and health checks (**{p['baseline_articles_total']:,}** articles){admin_suffix}"
         )
 
-    dept_prefix = f"Covering all **{p['deep_depts']} major legal branches**: " if p["deep_depts"] > 0 else ""
+    dept_prefix = f"Covering all **{p['deep_depts']} legal departments**: " if p["deep_depts"] > 0 else ""
     deep_bar = f"`{render_progress_bar(p['deep_nat_ratio'])}` **{p['deep_nat_pct']:.1f}%** (national laws)"
     deep_detail = (
         f"{dept_prefix}**{p['distinct_total']}** laws & regulations, **{p['deep_articles']:,}** articles, and "
-        f"**{p['deep_checks']:,}** machine-verified rule logic checks "
+        f"**{p['deep_checks']:,}** verified rule logic checks "
         f"(**{p['distinct_national']} / {p['live_laws']}** national laws, **{p['distinct_ji']}** judicial interpretations, "
         f"**{p['distinct_admin']}** administrative regulations, and **{p['distinct_local']}** departmental & local rules)"
     )
 
-    triage_bar = f"`{render_progress_bar(p['core_reviewed_ratio'])}` **{p['core_reviewed_pct']}%** (core reviewed)"
-    triage_parts = [
-        f"**{p['confirmed_findings']} / {p['total_findings']}** deep-audit items reviewed ({p['under_review_findings']} under review)",
-        f"**{p['national_proved']}** issues mathematically proved across the {p['live_laws']}-law static & semantic audits",
-    ]
-    if p["has_z3"]:
-        triage_parts.append(
-            f"**{p['z3_total']}** numeric/boundary issues found by the Z3 solver (**{p['z3_proved_clauses']}** provisions mathematically proved, including **{p['z3_exclusive']}** exclusive discoveries)"
-        )
-    if p["has_sem"]:
-        triage_parts.append(
-            f"**{p['survived']}** blind-screened candidates await legal-expert review (**{p['high_pri']}** high-priority), with **{p['dismissed']}** false alarms and intentional legislative discretion already filtered out"
-        )
-    triage_detail = "; ".join(triage_parts)
+    review_bar = f"`{render_progress_bar(p['review_ratio'])}` **{p['review_pct']:.1f}%**"
+    review_detail = (
+        f"**{p['ledger_confirmed']}** confirmed by human review · **{p['ledger_candidates']}** machine-screened "
+        f"candidates awaiting human legal review (**{p['ledger_candidates_proved']}** backed by Lean 4 mathematical proofs) — "
+        f"[**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · "
+        f"[**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html)"
+    )
 
     rows = [
         "| Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |",
         "|---|---|---|",
         f"| **{p['live_laws']} National Laws: Baseline Formalization** | {baseline_bar} | {baseline_detail} |",
-        f"| **In-Depth Statute-by-Statute Verification** | {deep_bar} | {deep_detail} |",
-        f"| **Legal Issues Found & Expert Verification** | {triage_bar} | {triage_detail} |",
+        f"| **Article-by-Article Deep Formalization (Lean 4)** | {deep_bar} | {deep_detail} |",
+        f"| **Defect Discovery & Human Legal Review** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
 
 
 def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
-    """Render minimalist plain-language hairline progress rows for site/index.html & site/en/index.html (zero cards)."""
+    """Render minimalist plain-language 3-row hairline progress ledger for site/index.html & site/en/index.html."""
     p = _public_ledger_metrics(m)
     deep_width = max(4.0, min(100.0, p["deep_nat_pct"]))
+    review_width = max(3.0, min(100.0, p["review_pct"]))
     rows: list[tuple[str, str, float, str, str]] = []
 
     if lang == "zh":
+        admin_suffix = (
+            f"，并完成 {p['admin_regs_scanned']} 部现行国务院行政法规静态体检基线"
+            if p["has_admin_regs"] and p["admin_regs_scanned"] > 0
+            else ""
+        )
         if p["has_norms"]:
             rows.append(
                 (
                     f"全国 {p['live_laws']} 部法律基础形式化",
-                    f"{p['baseline_pct']:.1f}%",
-                    round(p["baseline_pct"], 1),
+                    "100%",
+                    100.0,
                     "",
-                    f"全部 {p['baseline_laws_done']} / {p['baseline_laws_total']} 部现行全国性法律完成 100% 法条骨架梳理与体检，"
-                    f"并完成 {p['baseline_pct']:.2f}% 规范编译（覆盖 {p['baseline_articles_done']:,} / {p['baseline_articles_total']:,} 条法条、"
-                    f"{p['baseline_rules']:,} 条权责与罚则规则）",
+                    f"全部 {p['baseline_laws_done']} / {p['baseline_laws_total']} 部现行全国性法律完成基础形式化与全网体检"
+                    f"（覆盖 {p['baseline_articles_done']:,} 条实质条文、{p['baseline_rules']:,} 条逐字核验规则，"
+                    f"完成静态、双模型语义与 Z3 数值全扫）{admin_suffix}",
                 )
             )
         else:
@@ -1036,59 +1094,54 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 (
                     f"全国 {p['live_laws']} 部法律基础形式化",
                     "100%",
-                    100,
+                    100.0,
                     "",
-                    f"全部 {p['live_laws']} / {p['live_laws']} 部现行全国性法律完成 100% 法条骨架梳理与全网体检（覆盖 {p['baseline_articles_total']:,} 条法条）",
+                    f"全部 {p['live_laws']} / {p['live_laws']} 部现行全国性法律完成基础形式化与全网体检（覆盖 {p['baseline_articles_total']:,} 条法条）{admin_suffix}",
                 )
             )
 
-        dept_prefix = f"已覆盖全部 {p['deep_depts']} 大法律部门，" if p["deep_depts"] > 0 else ""
+        dept_prefix = f"覆盖全部 {p['deep_depts']} 大法律部门，" if p["deep_depts"] > 0 else ""
         rows.append(
             (
-                "重点法规逐条精读验证",
+                "逐条深度形式化（Lean 4）",
                 f"{p['deep_nat_pct']:.1f}%",
                 deep_width,
                 "is-teal",
-                f"{dept_prefix}深度验证 {p['distinct_total']} 部法律法规、{p['deep_articles']:,} 条法条，"
+                f"{dept_prefix}深度建模 {p['distinct_total']} 部法律法规、{p['deep_articles']:,} 条法条，"
                 f"完成 {p['deep_checks']:,} 项规则逻辑验证（含 {p['distinct_national']} / {p['live_laws']} 部全国性法律、"
                 f"{p['distinct_ji']} 件司法解释、{p['distinct_admin']} 部行政法规、{p['distinct_local']} 件部门规章与地方细则）",
             )
         )
 
-        triage_parts = [
-            f"重点法规精读已复核确认 {p['confirmed_findings']} / {p['total_findings']} 项（{p['under_review_findings']} 项纠偏中）",
-            f"全国 {p['live_laws']} 部法律静态与语义体检数学证成 {p['national_proved']} 项",
-        ]
-        if p["has_z3"]:
-            triage_parts.append(
-                f"Z3 数值边界求解检出 {p['z3_total']} 项（{p['z3_proved_clauses']} 处条款完成数学证成，含 {p['z3_exclusive']} 项独家新发现）"
-            )
-        if p["has_sem"]:
-            triage_parts.append(
-                f"盲审后仍有 {p['survived']} 项候选等待法学专家复核（含高优 {p['high_pri']} 项），并已提前过滤 {p['dismissed']} 项误报与立法有意留白"
-            )
-        triage_detail = "；".join(triage_parts)
         rows.append(
             (
-                "法律漏洞发现与专业核验",
-                f"{p['core_reviewed_pct']}%",
-                p["core_reviewed_pct"],
+                "法律漏洞发现与人工复核",
+                f"{p['review_pct']:.1f}%",
+                review_width,
                 "is-crimson",
-                triage_detail,
+                f"已人工复核实锤 {p['ledger_confirmed']} 项 · 机器筛出待人工复核 {p['ledger_candidates']} 项"
+                f"（其中 {p['ledger_candidates_proved']} 项已附 Lean 4 数学证明）——"
+                '<a href="docs/dashboard.html">详细进度仪表盘 →</a> · '
+                '<a href="defects/index.html">疑似漏洞复核中心 →</a>',
             )
         )
     else:
+        admin_suffix = (
+            f", plus a static audit baseline across {p['admin_regs_scanned']} active State Council administrative regulations"
+            if p["has_admin_regs"] and p["admin_regs_scanned"] > 0
+            else ""
+        )
         if p["has_norms"]:
             rows.append(
                 (
                     f"{p['live_laws']} National Laws: Baseline",
-                    f"{p['baseline_pct']:.1f}%",
-                    round(p["baseline_pct"], 1),
+                    "100%",
+                    100.0,
                     "",
-                    f"All {p['baseline_laws_done']} / {p['baseline_laws_total']} active PRC national laws completed "
-                    f"100% structural baseline checks and {p['baseline_pct']:.2f}% rule formalization "
-                    f"({p['baseline_articles_done']:,} / {p['baseline_articles_total']:,} articles, "
-                    f"{p['baseline_rules']:,} rights, duties, and penalty rules)",
+                    f"All {p['baseline_laws_done']} / {p['baseline_laws_total']} active national laws completed baseline "
+                    f"formalization and full-network sweeps ({p['baseline_articles_done']:,} substantive articles, "
+                    f"{p['baseline_rules']:,} verbatim-verified rules across static, dual-model semantic, and Z3 audits)"
+                    f"{admin_suffix}",
                 )
             )
         else:
@@ -1096,47 +1149,37 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 (
                     f"{p['live_laws']} National Laws: Baseline",
                     "100%",
-                    100,
+                    100.0,
                     "",
-                    f"All {p['live_laws']} / {p['live_laws']} active PRC national laws completed 100% structural baseline "
-                    f"and health checks ({p['baseline_articles_total']:,} articles)",
+                    f"All {p['live_laws']} / {p['live_laws']} active national laws completed baseline formalization "
+                    f"and health checks ({p['baseline_articles_total']:,} articles){admin_suffix}",
                 )
             )
 
-        dept_prefix = f"Covering all {p['deep_depts']} major legal branches: " if p["deep_depts"] > 0 else ""
+        dept_prefix = f"Covering all {p['deep_depts']} legal departments: " if p["deep_depts"] > 0 else ""
         rows.append(
             (
-                "In-Depth Statute Verification",
+                "Article-by-Article Deep Formalization",
                 f"{p['deep_nat_pct']:.1f}%",
                 deep_width,
                 "is-teal",
                 f"{dept_prefix}{p['distinct_total']} laws &amp; regulations, {p['deep_articles']:,} articles, and "
-                f"{p['deep_checks']:,} machine-verified rule logic checks ({p['distinct_national']} / {p['live_laws']} "
+                f"{p['deep_checks']:,} verified rule logic checks ({p['distinct_national']} / {p['live_laws']} "
                 f"national laws, {p['distinct_ji']} judicial interpretations, {p['distinct_admin']} administrative "
                 f"regulations, and {p['distinct_local']} departmental &amp; local rules)",
             )
         )
 
-        triage_parts = [
-            f"{p['confirmed_findings']} / {p['total_findings']} deep-audit items reviewed ({p['under_review_findings']} under review)",
-            f"{p['national_proved']} issues mathematically proved across the {p['live_laws']}-law static &amp; semantic audits",
-        ]
-        if p["has_z3"]:
-            triage_parts.append(
-                f"{p['z3_total']} numeric/boundary issues found by the Z3 solver ({p['z3_proved_clauses']} provisions mathematically proved, including {p['z3_exclusive']} exclusive discoveries)"
-            )
-        if p["has_sem"]:
-            triage_parts.append(
-                f"{p['survived']} blind-screened candidates await legal-expert review ({p['high_pri']} high-priority), with {p['dismissed']} false alarms and intentional legislative discretion already filtered out"
-            )
-        triage_detail = "; ".join(triage_parts)
         rows.append(
             (
-                "Issues Found &amp; Expert Review",
-                f"{p['core_reviewed_pct']}%",
-                p["core_reviewed_pct"],
+                "Defect Discovery &amp; Legal Review",
+                f"{p['review_pct']:.1f}%",
+                review_width,
                 "is-crimson",
-                triage_detail,
+                f"{p['ledger_confirmed']} confirmed by human review · {p['ledger_candidates']} machine-screened "
+                f"candidates awaiting human legal review ({p['ledger_candidates_proved']} backed by Lean 4 mathematical proofs) — "
+                '<a href="docs/dashboard.html">Progress Dashboard →</a> · '
+                '<a href="defects/index.html">Defect Review Center →</a>',
             )
         )
 

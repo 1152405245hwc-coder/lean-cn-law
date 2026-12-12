@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Unit tests for scripts/build_defect_ledger.py (Unified 2-Bucket Defect Ledger)."""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_defect_ledger as bdl  # noqa: E402
+
+
+class UnifiedDefectLedgerTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.ledger = bdl.build_ledger(ROOT)
+        cls.summary = cls.ledger["summary"]
+        cls.items = cls.ledger["items"]
+
+    def test_determinism_and_committed_file_sync(self) -> None:
+        rendered_1 = bdl.render_ledger_json(ROOT)
+        rendered_2 = bdl.render_ledger_json(ROOT)
+        self.assertEqual(rendered_1, rendered_2)
+
+        committed = ROOT / bdl.LEDGER_OUTPUT_REL
+        self.assertTrue(committed.is_file(), f"Missing {bdl.LEDGER_OUTPUT_REL}")
+        raw = committed.read_bytes()
+        self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), "UTF-8 BOM forbidden")
+        self.assertNotIn(b"\r\n", raw, "CRLF forbidden")
+        self.assertEqual(raw.decode("utf-8"), rendered_1)
+        self.assertEqual(bdl.main(["--check"]), 0)
+
+    def test_two_bucket_partition_and_confirmed_taxonomy(self) -> None:
+        s = self.summary
+        self.assertEqual(set(self.ledger["buckets"].keys()), {"confirmed", "candidate_to_review"})
+        for item in self.items:
+            self.assertIn(item["review_bucket"], {"confirmed", "candidate_to_review"})
+
+        confirmed = [e for e in self.items if e["review_bucket"] == "confirmed"]
+        candidates = [e for e in self.items if e["review_bucket"] == "candidate_to_review"]
+        self.assertEqual(len(confirmed), s["confirmed_total"])
+        self.assertEqual(len(candidates), s["candidate_to_review_total"])
+        self.assertEqual(len(confirmed) + len(candidates), s["total_deduplicated"])
+        self.assertEqual(len(self.items), s["total_deduplicated"])
+
+        # Confirmed bucket must match results/summary.json exactly
+        core_summary = json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(s["confirmed_total"], int(core_summary["total_faults"]))
+        self.assertEqual(s["confirmed_by_taxonomy"], core_summary["by_taxonomy"])
+        self.assertEqual(sum(s["confirmed_by_taxonomy"].values()), s["confirmed_total"])
+
+        # Proof counts partition cleanly
+        cand_lean = sum(1 for e in candidates if e["has_lean_proof"])
+        self.assertEqual(cand_lean, s["candidate_with_lean_proof"])
+        self.assertEqual(
+            s["candidate_with_lean_proof"] + s["candidate_doctrinal_only"],
+            s["candidate_to_review_total"],
+        )
+        self.assertEqual(
+            sum(1 for e in self.items if e["has_lean_proof"]),
+            s["total_with_lean_proof"],
+        )
+
+    def test_zero_double_counting_and_complete_source_accounting(self) -> None:
+        ids = [e["id"] for e in self.items]
+        self.assertEqual(len(ids), len(set(ids)), "Duplicate ledger entry IDs found")
+
+        seen_channel_ids: set[tuple[str, str]] = set()
+        counts_by_ch: dict[str, int] = {ch: 0 for ch in bdl.CHANNEL_ORDER}
+        for e in self.items:
+            self.assertTrue(e["source_channels"])
+            self.assertTrue(e["source_ids"])
+            for sid in e["source_ids"]:
+                pair = (sid["channel"], sid["id"])
+                self.assertNotIn(pair, seen_channel_ids, f"Double-counted source record: {pair}")
+                seen_channel_ids.add(pair)
+                counts_by_ch[sid["channel"]] += 1
+
+        # Every raw record across all 5 channels is accounted for exactly once
+        self.assertEqual(counts_by_ch, self.summary["raw_channel_counts"])
+        self.assertEqual(sum(counts_by_ch.values()), self.summary["raw_total_before_dedup"])
+        self.assertEqual(
+            self.summary["raw_total_before_dedup"] - self.summary["deduplicated_merged_count"],
+            self.summary["total_deduplicated"],
+        )
+
+    def test_part_a_b_and_z3_exact_proof_linkage(self) -> None:
+        s = self.summary
+        self.assertEqual(s["raw_channel_counts"]["national_semantic_300"], 393)
+        self.assertEqual(s["semantic_300_proved_raw"], 305)
+        self.assertEqual(s["semantic_300_doctrinal_only_raw"], 88)
+        self.assertEqual(s["raw_channel_counts"]["national_z3_300"], 36)
+        self.assertEqual(s["z3_300_proved_raw"], 36)
+        self.assertEqual(s["raw_channel_counts"]["national_static_300"], 137)
+        self.assertEqual(s["raw_channel_counts"]["core_deep_audit"], 22)
+
+        # Every Z3 finding in the ledger must carry a verified Lean proof
+        for e in self.items:
+            if "national_z3_300" in e["source_channels"]:
+                self.assertTrue(e["has_lean_proof"], f"Z3 item missing Lean proof: {e['id']}")
+                self.assertTrue(e["lean_file"], f"Z3 item missing lean_file: {e['id']}")
+                self.assertTrue(e["lean_theorems"], f"Z3 item missing lean_theorems: {e['id']}")
+
+    def test_schema_integrity_departments_and_links(self) -> None:
+        valid_depts = set(bdl.DEPARTMENT_ORDER)
+        for e in self.items:
+            self.assertIn(e["department"], valid_depts)
+            self.assertTrue(e["citation_zh"])
+            self.assertTrue(e["title_zh"])
+            self.assertTrue(e["summary_zh"])
+            self.assertTrue(e["review_url"].startswith("https://github.com/lean-cn-law/lean-cn-law/issues"))
+            self.assertTrue(e["department_issue_url"].startswith("https://github.com/lean-cn-law/lean-cn-law/issues/44"))
+            self.assertIn("template=legal_review.yml", e["review_form_url"])
+
+            if e["has_lean_proof"]:
+                self.assertTrue(e["lean_file"])
+                self.assertTrue(e["lean_theorems"])
+                self.assertTrue(e["lean_file_url"].startswith(bdl.GITHUB_BLOB + "/"))
+                for lf in e["lean_files"]:
+                    self.assertTrue((ROOT / lf).is_file(), f"Nonexistent lean_file {lf} on {e['id']}")
+            else:
+                self.assertEqual(e["lean_file"], "")
+                self.assertEqual(e["lean_theorems"], [])
+                self.assertEqual(e["lean_file_url"], "")
+
+        # Department rollup matches global totals
+        self.assertEqual(sum(d["total"] for d in self.ledger["by_department"]), self.summary["total_deduplicated"])
+        self.assertEqual(sum(d["confirmed"] for d in self.ledger["by_department"]), self.summary["confirmed_total"])
+        self.assertEqual(
+            sum(d["candidate_to_review"] for d in self.ledger["by_department"]),
+            self.summary["candidate_to_review_total"],
+        )
+
+    def test_deep_semantics_exposed_scanner_surfaces_real_conflicts_and_filters_positive_rules(self) -> None:
+        # Live repo must surface real exposed deep-semantics conflicts
+        self.assertGreaterEqual(self.summary["deep_semantics_exposed_new_unique"], 8)
+        deep_files = {
+            e["lean_file"]
+            for e in self.items
+            if "deep_semantics_exposed" in e["source_channels"]
+        }
+        for expected in (
+            "CnLaw/Semantics/CivilCommercial/Property/MovableSecurityPriority.lean",
+            "CnLaw/Semantics/CivilCommercial/Company/LegalLiabilityPenalties.lean",
+            "CnLaw/Semantics/Criminal/Sentencing/SentenceMerge.lean",
+            "CnLaw/Semantics/CivilCommercial/Company/BoardRecusal.lean",
+        ):
+            self.assertIn(expected, deep_files, f"Expected deep semantics conflict file missing: {expected}")
+
+        # Positive ordinary rule modules must NOT be flagged as false positives
+        for clean_file in (
+            "CnLaw/Semantics/Economic/Taxation/VatInputTransfer.lean",
+            "CnLaw/Semantics/Procedural/CivilProcedure/AuctionDefault.lean",
+            "CnLaw/Semantics/Social/WorkInjury/IllegalEmploymentCompensation.lean",
+            "CnLaw/Semantics/CivilCommercial/Property/OwnersVoting.lean",
+        ):
+            self.assertNotIn(clean_file, deep_files, f"False positive flagged in {clean_file}")
+
+        # Synthetic scanner isolation test
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            mod = sandbox / "CnLaw" / "Semantics" / "Economic" / "DemoLaw.lean"
+            mod.parent.mkdir(parents=True)
+            mod.write_text(
+                """/-!
+# 《示范经济法》第12条数值边界与冲突证明
+-/
+namespace CnLaw.Semantics.DemoLaw
+
+/-- 守恒定理：修法补丁消除罚则倒挂。 -/
+theorem art12_patched_monotone : True := True.intro
+
+/-- 排期观察（不作为 legislativeDefect 入库）。 -/
+theorem art12_scheduling_note : True := True.intro
+
+/-- 核心缺陷定理：第 12 条 10 万元临界点处罚款上限倒挂。 -/
+theorem art12_penalty_inversion_witness : True := True.intro
+
+/-- 正面单调性：无冲突。 -/
+theorem art12_no_conflict : True := True.intro
+
+end CnLaw.Semantics.DemoLaw
+""",
+                encoding="utf-8",
+                newline="\n",
+            )
+            found = bdl.scan_deep_semantics_conflicts(sandbox)
+            self.assertEqual(len(found), 1)
+            self.assertEqual(found[0]["law"], "示范经济法")
+            self.assertEqual(found[0]["articles"], [12])
+            self.assertEqual(found[0]["department"], "经济法")
+            self.assertEqual(
+                found[0]["lean_theorems"],
+                ["CnLaw.Semantics.DemoLaw.art12_penalty_inversion_witness"],
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
