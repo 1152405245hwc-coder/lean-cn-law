@@ -2172,12 +2172,13 @@ html[lang="en"] .doc-item-title {
 }
 
 .dashboard-fact-value {
-  font-family: Arial, "Segoe UI", sans-serif;
+  font-family: var(--font-serif);
   font-size: 28px;
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
   font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   margin-bottom: 10px;
 }
 
@@ -2235,8 +2236,9 @@ html[lang="en"] .doc-item-title {
 }
 
 .dashboard-table .num .cell-value {
-  font-family: Arial, "Segoe UI", sans-serif;
+  font-family: var(--font-serif);
   font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
 }
 
 .dashboard-table :is(th, td):first-child {

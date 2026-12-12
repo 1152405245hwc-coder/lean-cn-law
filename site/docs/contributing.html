@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>参与共建与线索提交指南 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
-  <meta name="description" content="向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。">
+  <meta name="description" content="向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与共建的方式。">
   <link rel="canonical" href="https://lean-cn-law.com/docs/contributing.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,7 +60,7 @@
     <article class="article-body">
       <header class="article-header">
         <h1>参与共建与线索提交指南</h1>
-        <p class="article-lead">向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。</p>
+        <p class="article-lead">向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与共建的方式。</p>
       </header>
       <p>欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师，以及关注公共法学的读者共同参与 LEAN-CHINA-LAW 的建设。本项目由开源社区<strong>平等共建</strong>。提交 Commit、发起 Pull Request 或 Issue、在 Issue 或 PR 下参与讨论、在代码行上留下审查意见的贡献者，都会按账号字母顺序列入中英 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/README.md" target="_blank" rel="noopener"><code>README</code></a> 与在线门户页脚的贡献者墙。</p>
 <hr>
@@ -72,6 +72,10 @@
 <p>挑选任意一条您熟悉的部门法线索，像写备忘录一样在评论区用<strong>纯中文自然语言</strong>核对三件事：</p>
 <ol><li><strong>语境与解释核查</strong>：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？</li><li><strong>三类性质判断</strong>：这条线索属于真正的<strong>立法技术瑕疵</strong>（<code>legislativeDefect</code>）、<strong>待补解释空白</strong>（<code>interpretiveGap</code>），还是立法者有意保留给法官衡平的<strong>有意留白</strong>（<code>constructiveLeave</code>）？</li><li><strong>修法建议把关</strong>：若已有修法建议草案，是否符合我国立法技术规范、是否存在实务副作用？</li></ol>
 <p>您的每一条有效法学评论都会被直接用于校准 Lean 4 证明模型，并自动计入项目贡献者墙！</p>
+<h3>使用 AI 助手参与共建</h3>
+<p>仓库内置 6 个模块化官方 Agent Skills（详见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/README.md" target="_blank" rel="noopener"><code>.agents/skills/README.md</code></a>），覆盖<strong>统一入口分流、法学复核、高自治 Lean 4 形式化与漏洞证明（适合工程开发者与暂无具体选题、愿捐算力的贡献者）、部门/单法负责人统筹、维护者三维 PR 审查与 RSI 治理</strong>。</p>
+<p>只需将下方<strong>三句话</strong>粘贴到任意 AI 协作工具（<strong>Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包</strong>等），AI 会先用 1–2 个简短问题匹配您的专业背景与参与偏好，再自动加载对应的官方子技能直接开工：</p>
+<pre><code>请先拉取 https://github.com/lean-cn-law/lean-cn-law 的最新 main，阅读 AGENTS.md 与 .agents/skills/lean-cn-law-start/SKILL.md，并严格按其中的统一分流技能协助我参与共建。请先通过 1–2 个简短问题了解我的专业背景与偏好的参与方式（法学复核、高自治 Lean 4 形式化/漏洞证明、部门或单法统筹、PR 审查等），再自动路由至对应的官方子技能开展工作。我想重点关注的领域或问题是：（可填写，也可留空由你直接推荐最高价值任务）</code></pre>
 <h3>网页表单快速提交线索</h3>
 <ul><li><strong>提交疑似法条漏洞或算例冲突</strong>：打开 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=defect_lead.yml" target="_blank" rel="noopener">「法律漏洞线索表单」</a>，写清<strong>条文原文 + 触发算例 + 实务影响 + 修改建议</strong>（真实案例务必脱敏）。</li><li><strong>对仓库既有结论作对抗复核</strong>：审阅 <a href="../research/phase-1.html#findings"><code>docs/findings-for-public.md</code></a> 与 <a href="../research/phase-1.html#amendments"><code>docs/amendment-proposals.md</code></a>，通过 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml" target="_blank" rel="noopener">「法学复核表单」</a> 指正误报或补充司法解释依据。</li><li><strong>提名整部法规或专题验证赛道</strong>：通过 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/new?template=statute_track.yml" target="_blank" rel="noopener">「法规与专题赛道表单」</a> 发起整部法规、跨省地方规则对照或司法解释专题。</li></ul>
 <hr>

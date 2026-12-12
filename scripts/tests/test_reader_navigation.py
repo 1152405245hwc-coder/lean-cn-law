@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 
 
 SITE = Path(__file__).resolve().parents[2] / "site"
+GENERATED_ON_DEPLOY = {SITE / "review.html", SITE / "en/review.html"}
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
          "docs/roadmap.html", "docs/dashboard.html", "defects/index.html", "docs/contributing.html"]
 
@@ -81,6 +82,9 @@ class ReaderNavigationTests(unittest.TestCase):
                     if name in ORDER[:4] + ["docs/contributing.html"]:
                         for link in links.local:
                             dest = (page.parent / link.path).resolve()
+                            if dest in GENERATED_ON_DEPLOY and not dest.is_file():
+                                self.assertTrue((SITE.parent / "scripts/build_review.py").is_file())
+                                continue
                             self.assertTrue(dest.is_file(), dest)
                             if link.fragment:
                                 self.assertIn(f'id="{link.fragment}"', dest.read_text(encoding="utf-8"))
@@ -101,5 +105,6 @@ class ReaderNavigationTests(unittest.TestCase):
             guide = (root / "docs/contributing.html").read_text(encoding="utf-8")
             for template in ("defect_lead", "legal_review", "statute_track"):
                 self.assertIn(f"issues/new?template={template}.yml", guide)
-            self.assertNotIn("SKILL.md", guide)
-            self.assertNotIn(".agents/", guide)
+            self.assertIn(".agents/skills/lean-cn-law-start/SKILL.md", guide)
+            self.assertIn("AGENTS.md", guide)
+            self.assertNotIn("repo-only:", guide)

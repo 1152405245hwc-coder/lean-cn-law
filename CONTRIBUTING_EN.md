@@ -22,7 +22,6 @@ Pick any flagged provision in your practice area and post a plain-language legal
 
 Every substantive review comment directly calibrates our Lean 4 models and automatically earns equal recognition on the Contributor Wall.
 
-<!-- repo-only:start -->
 ### Contributing with an AI assistant
 
 This repository ships 6 modular official Agent Skills (see [`.agents/skills/README.md`](.agents/skills/README.md)) covering **unified entry triage, doctrinal legal review, high-autonomy Lean 4 formalization & defect proofs (for both engineers and zero-idea compute contributors), department/statute lead coordination, maintainer 3-track PR review, and owner RSI governance**.
@@ -32,7 +31,6 @@ Paste the **3-sentence prompt** below into any AI assistant (**Claude Code, Code
 ```text
 Please pull the latest `main` branch of https://github.com/lean-cn-law/lean-cn-law, read `AGENTS.md` and `.agents/skills/lean-cn-law-start/SKILL.md`, and guide me through the official triage skill. Ask 1–2 concise questions to match my background and preferred involvement (doctrinal legal review, high-autonomy Lean 4 formalization & defect proofs, department/statute lead coordination, or PR audit), then route directly into the matching specialized skill under `.agents/skills/`. The area or question I want to focus on is: (optional — leave blank to receive the highest-leverage recommendation)
 ```
-<!-- repo-only:end -->
 
 ### Quick Web Forms for Leads & Proposals
 

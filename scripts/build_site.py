@@ -75,7 +75,7 @@ ZH_DOC_SPECS = [
         "lang": "zh",
         "lang_switch_href": "../en/docs/contributing.html",
         "page_title": "参与共建与线索提交指南",
-        "description": "向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。",
+        "description": "向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与共建的方式。",
     },
     {
         "src": ROOT / "docs" / "audit-log.md",
@@ -1137,8 +1137,6 @@ def render_doc_page(spec: dict) -> str:
     src: Path = spec["src"]
     lang: str = spec["lang"]
     md = src.read_text(encoding="utf-8")
-    # Keep tool-specific prompts in the repository edition of the guide.
-    md = re.sub(r"<!-- repo-only:start -->.*?<!-- repo-only:end -->", "", md, flags=re.S)
     h1_raw, body_html, toc = markdown_to_html(md, src, lang=lang)
     h1_display = spec["page_title"] or h1_raw
     rel_out = spec["out"].relative_to(SITE_DIR).as_posix()

@@ -22,7 +22,6 @@
 
 您的每一条有效法学评论都会被直接用于校准 Lean 4 证明模型，并自动计入项目贡献者墙！
 
-<!-- repo-only:start -->
 ### 使用 AI 助手参与共建
 
 仓库内置 6 个模块化官方 Agent Skills（详见 [`.agents/skills/README.md`](.agents/skills/README.md)），覆盖**统一入口分流、法学复核、高自治 Lean 4 形式化与漏洞证明（适合工程开发者与暂无具体选题、愿捐算力的贡献者）、部门/单法负责人统筹、维护者三维 PR 审查与 RSI 治理**。
@@ -32,7 +31,6 @@
 ```text
 请先拉取 https://github.com/lean-cn-law/lean-cn-law 的最新 main，阅读 AGENTS.md 与 .agents/skills/lean-cn-law-start/SKILL.md，并严格按其中的统一分流技能协助我参与共建。请先通过 1–2 个简短问题了解我的专业背景与偏好的参与方式（法学复核、高自治 Lean 4 形式化/漏洞证明、部门或单法统筹、PR 审查等），再自动路由至对应的官方子技能开展工作。我想重点关注的领域或问题是：（可填写，也可留空由你直接推荐最高价值任务）
 ```
-<!-- repo-only:end -->
 
 ### 网页表单快速提交线索
 
