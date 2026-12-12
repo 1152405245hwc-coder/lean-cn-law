@@ -14,10 +14,20 @@ LEAN = ["lake", "env", "lean"]
 NS = "CnLaw.Semantics.ComparisonConditions"
 
 
+def parse_diagnostic_span(text: str, start: int, end: int) -> Token | None:
+    """Do not propose a bound from a span that clips an adjacent negation."""
+    if not 0 <= start < end <= len(text):
+        return None
+    # This is a conservative selection check, not a scope parser.
+    if text[:start].rstrip().endswith(("不", "未", "不得", "不能", "无须", "无需")):
+        return None
+    return parse_at(text, start, end)
+
+
 def anchor(text: str, quote: str) -> Token:
     assert text.count(quote) == 1, quote
     start = text.index(quote)
-    t = parse_at(text, start, start + len(quote))
+    t = parse_diagnostic_span(text, start, start + len(quote))
     assert t is not None and t.text == quote
     return t
 
@@ -37,10 +47,10 @@ def main() -> None:
     synthetic = anchor("合成算例：办理期限不满十日。", "不满十日")
     residual = re.search(r"(?m)^（五）(?P<tail>其他[^。\n]+)。$", art)
     assert residual is not None and residual["tail"] == "其他导致权利人不能行使请求权的障碍"
-    assert parse_at("平等", 0, 2) is None
-    assert parse_at("不超过十日", 0, len("不超过十日")).op == "le"
-    assert parse_at("十个工作日以内", 0, len("十个工作日以内")).unit == "workingDay"
-    assert parse_at("不满十日", 0, 4).op == "lt"
+    assert parse_diagnostic_span("平等", 0, 2) is None
+    assert parse_diagnostic_span("不超过十日", 0, len("不超过十日")).op == "le"
+    assert parse_diagnostic_span("十个工作日以内", 0, len("十个工作日以内")).unit == "workingDay"
+    assert parse_diagnostic_span("不满十日", 0, 4).op == "lt"
     with tempfile.TemporaryDirectory(prefix="norm-verify-") as w:
         tmp = pathlib.Path(w)
         contents = f"""import {SHARED.replace('/', '.')}

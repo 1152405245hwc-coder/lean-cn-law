@@ -22,6 +22,9 @@ identification. Lookup returns candidates, not an assertion of equivalence.
 - **Python:** the M3.4 scanner and this pilot share exact numeral conversion and
   boundary vocabulary. The Python bridge only proposes evidence on explicit
   source spans; Lean checks the typed comparison, not the parsing semantics.
+  The shared `parse_at` parses the selected slice as supplied. The NormVerify
+  entry point rejects a selection that drops an adjacent negation; this does
+  not change M3.4 scanning or attempt to interpret wider sentence context.
 
 The fixtures cover Civil Code 192 (two prohibitions at one position), Civil Code
 194 (calendar months versus an explicit 180-day approximation; a separately
