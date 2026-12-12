@@ -96,6 +96,7 @@ theorem cannot_block_iff (c : Creator) (t : Talks) (a : Act) :
     | none => cases a <;> simp [whole, excluded, hc]
     | some b => cases b <;> cases a <;> simp [whole, excluded, hc]
 
+/-- 防误报：deadlock 指合作者协商不成这一输入。本定理仅验证三种排除事项不能援引本款的「不得阻止」规则。 -/
 theorem excluded_deadlock (c : Creator) (a : Act) (why : Option Bool)
     (hc : coauthor c = true) (ha : excluded a = true) :
     whole c (.deadlock why) a = .noOverride := by simp [whole, hc, ha]

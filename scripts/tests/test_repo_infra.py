@@ -89,10 +89,22 @@ class RepoInfraTests(unittest.TestCase):
             "docs/en/maintainer-playbook.md",
             "site/docs/maintainer-playbook.html",
             "site/en/docs/maintainer-playbook.html",
+            "site/docs/dashboard.html",
+            "site/en/docs/dashboard.html",
+            "site/defects/index.html",
+            "site/en/defects/index.html",
+            "site/assets/defects.js",
+            "site/assets/defects_ledger.json",
         ):
             p = ROOT / rel
             self.assertTrue(p.exists(), f"Missing {rel}")
-            self.assertNotIn(b"\r\n", p.read_bytes(), f"Unexpected CRLF in {rel}")
+            raw = p.read_bytes()
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"Unexpected BOM in {rel}")
+            self.assertNotIn(b"\r\n", raw, f"Unexpected CRLF in {rel}")
+        self.assertEqual(
+            (ROOT / "site/assets/defects_ledger.json").read_bytes(),
+            (ROOT / "results/unified_defects_ledger.json").read_bytes(),
+        )
 
     def test_agents_md_remains_timeless_constitution(self) -> None:
         agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")

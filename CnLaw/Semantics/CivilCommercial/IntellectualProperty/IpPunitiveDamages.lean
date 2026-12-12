@@ -690,7 +690,7 @@ theorem art8_art12_expenses_anti_amplification
   have hlt1 : baseFen * m.num + exp * m.den < baseFen * m.num + exp * m.num := by omega
   exact Nat.mul_lt_mul_of_pos_right hlt1 hden
 
-/-- 第 12 条消解“1 倍补偿 + 5 倍惩罚 = 6 倍”口径分歧全称定理：任何附加惩罚倍数 `p > 4`（如 4.5 倍或 5 倍）换算为总额 `1 + p` 后均触发第 12 条 5 倍封顶截断。 -/
+/-- 防误报：本定理核验既有上限的执行，不主张规则自身冲突。第 12 条消解“1 倍补偿 + 5 倍惩罚 = 6 倍”口径分歧全称定理：任何附加惩罚倍数 `p > 4`（如 4.5 倍或 5 倍）换算为总额 `1 + p` 后均触发第 12 条 5 倍封顶截断。 -/
 theorem art12_additive_gt_four_capped_to_five (p : RatMultiplier) (hden : p.den > 0)
     (hgt4 : p.num > 4 * p.den) :
     ∃ tm, totalMultiplierFromAdditive p = some tm ∧

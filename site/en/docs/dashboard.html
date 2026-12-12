@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress Dashboard — LEAN-CHINA-LAW</title>
+  <meta name="author" content="Yin-Kai Yu (余荫铠)">
+  <meta name="description" content="Live verification progress dashboard for LEAN-CHINA-LAW: official 8-department matrix, Baseline vs. Deep Formalization breakdown, 5-channel deduplicated defect funnel, and pure-kernel Lean 4 audit summary.">
+  <link rel="canonical" href="https://lean-cn-law.com/en/docs/dashboard.html">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css?v=20261213a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="Back to LEAN-CHINA-LAW Portal">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">Portal</a>
+        <a href="../docs/dashboard.html" aria-current="page">Dashboard</a>
+        <a href="../defects/index.html">Defects</a>
+        <a href="../docs/about-lean.html">About Lean</a>
+        <a href="../public/index.html">Public Reports</a>
+        <a href="../research/index.html">Research Reports</a>
+        <a href="../docs/roadmap.html">Roadmap</a>
+        <a href="../docs/contributing.html">Contribute</a>
+        <a class="lang-switch" href="../../docs/dashboard.html" aria-label="切换中文">中文</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">Pneuma</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="Contents">
+      <a class="toc-back" href="../index.html">← Back to Portal</a>
+      <div class="toc-heading">Contents</div>
+      <ul class="toc-list">
+          <li><a href="#overview">1. Live Overview Across Three Dimensions</a></li>
+          <li><a href="#two-layers">2. Baseline vs. Article-by-Article Deep Formalization</a></li>
+          <li><a href="#departments">3. Official 8-Department Coverage Matrix</a></li>
+          <li><a href="#funnel">4. Unified 2-Bucket Ledger &amp; 5-Channel Funnel</a></li>
+          <li><a href="#kernel-audit">5. Pure-Kernel Lean 4 Zero-Sorry Audit Summary</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>Progress Dashboard</h1>
+        <p class="article-lead">A transparent, auto-synced ledger of our progress across all 300 active PRC national statutes, 584 State Council administrative regulations, 8 official legal departments, and our five-channel deduplicated defect review funnel.</p><p class="article-lead"><a href="../defects/index.html">Open the interactive Defect Review Center →</a></p>
+        <div class="article-meta-line"><span>National Baseline: 300 / 300 (100%)</span><span>Deep Formalization: 104 laws / 4,880 articles</span><span>Unified Pool: 16 confirmed · 534 to review</span></div>
+      </header>
+      
+      <section id="overview">
+        <h2>1. Live Overview Across Three Dimensions</h2>
+        <p>
+          Every figure on this dashboard is generated deterministically from single-source repository verification outputs across nationwide baseline formalization, article-by-article deep semantic modeling, and the unified two-bucket defect review queue. To browse individual provisions, verbatim texts, and counterexamples directly, open the <a href="../defects/index.html"><strong>Defect Review Center →</strong></a>.
+        </p>
+        <div class="dashboard-facts">
+          <div>
+            <div class="dashboard-fact-value is-accent">300 / 300</div>
+            <div class="dashboard-fact-label">Active National Laws: Baseline (100%)<br>Plus 584 State Council Admin Regs</div>
+          </div>
+          <div>
+            <div class="dashboard-fact-value is-teal">104 Laws · 4,880 Arts</div>
+            <div class="dashboard-fact-label">Article-by-Article Deep Formalization<br>Covering all 8 legal departments</div>
+          </div>
+          <div>
+            <div class="dashboard-fact-value is-crimson">16 / 550</div>
+            <div class="dashboard-fact-label">Human-Confirmed / Deduplicated Pool<br>534 awaiting review (333 Lean-proved)</div>
+          </div>
+          <div>
+            <div class="dashboard-fact-value">12,351</div>
+            <div class="dashboard-fact-label">Axiom-Audited Pure Lean Theorems<br>0 sorry · 0 custom axioms · 0 Mathlib</div>
+          </div>
+        </div>
+        <div class="progress-ledger">
+          <div class="progress-ledger-row">
+            <div class="progress-ledger-label">300 National Laws: Baseline</div>
+            <div class="progress-ledger-body">
+              <div class="progress-ledger-meter">
+                <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
+                <span class="progress-ledger-pct">100%</span>
+              </div>
+              <p class="progress-ledger-detail">All 300 / 300 active national laws completed baseline formalization (23,256 substantive articles, 48,546 verbatim-verified rules) across static, dual-model semantic, and Z3 numeric sweeps, plus the M3.2 static baseline across 584 active State Council administrative regulations.</p>
+            </div>
+          </div>
+          <div class="progress-ledger-row">
+            <div class="progress-ledger-label">Article-by-Article Deep Formalization</div>
+            <div class="progress-ledger-body">
+              <div class="progress-ledger-meter">
+                <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
+                <span class="progress-ledger-pct">5.3% (national laws)</span>
+              </div>
+              <p class="progress-ledger-detail">Covering all 8 legal departments: 104 laws &amp; regulations (16 / 300 national laws, 36 judicial interpretations, 14 administrative regulations, and 38 departmental &amp; local rules), 4,880 articles, and 10,194 pure-kernel logic checks.</p>
+            </div>
+          </div>
+          <div class="progress-ledger-row">
+            <div class="progress-ledger-label">Defect Discovery &amp; Legal Review</div>
+            <div class="progress-ledger-body">
+              <div class="progress-ledger-meter">
+                <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
+                <span class="progress-ledger-pct">2.9%</span>
+              </div>
+              <p class="progress-ledger-detail">550 deduplicated entries across 5 channels: 16 confirmed by human review (4 legislative defects, 7 interpretive gaps, 5 constructive leaves) and 534 machine-screened candidates awaiting human legal review (333 backed by Lean 4 mathematical proofs).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="two-layers">
+        <h2>2. Baseline Formalization vs. Article-by-Article Deep Formalization</h2>
+        <p>
+          Scaling formal verification across an entire national legal system requires two complementary layers: <strong>Baseline Formalization</strong> achieves 100% breadth with deterministic structural proofs, cross-reference checks, compiled verbatim rules, and automated screening across every active national law; <strong>Article-by-Article Deep Formalization</strong> channels human legal judgment and interactive theorem proving into exact executable models, multi-interpretation analyses, and universal legislative patch proofs.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Purpose</th>
+                <th>Live Verified Scale</th>
+                <th>Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Baseline Formalization &amp; Sweeps</strong></td>
+                <td>100% nationwide breadth, stale citation detection, dual-LLM blind screening, and Z3 boundary solving</td>
+                <td><strong>300 / 300</strong> national laws (23,256 substantive articles, 48,546 verbatim-verified rules, 6,937 numeric rules) + <strong>584</strong> State Council admin regulations (22,155 articles, 534 static leads)</td>
+                <td>Skeleton proof library, verbatim rule IR, static &amp; Z3 defect queues</td>
+              </tr>
+              <tr>
+                <td><strong>Article-by-Article Deep Formalization</strong></td>
+                <td>Exact integer/rational executable models, competing doctrinal readings, No-Hiding conflict proofs, and amendment patches</td>
+                <td><strong>104</strong> laws &amp; regulations (130 active entries + 2 historical editions), <strong>4,880</strong> articles, <strong>1,204</strong> closed internal citations, <strong>10,194</strong> pure-kernel proofs</td>
+                <td>Executable Lean 4 semantic modules, counterexample &amp; patch proofs, bilingual mappings &amp; reports</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="departments">
+        <h2>3. Official 8-Department Coverage Matrix (306-Statute Taxonomy + M3.2 Admin Regs)</h2>
+        <p>
+          Department coverage is aligned with the NPC official <strong>306 active national statutes classification</strong> (1 Constitution + 305 statutes across 8 legal departments), anchored to the locked March 2026 baseline of <strong>300 active national laws</strong> (after removing 10 statutes repealed on 2026-08-15 by Article 1242 of the <em>Ecological and Environmental Code</em>), alongside the M3.2 static audit baseline of <strong>584 active State Council administrative regulations</strong>.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Legal Department</th>
+                <th class="num">Baseline (Laws)</th>
+                <th class="num">Articles / Rules</th>
+                <th class="num">Deep Corpora</th>
+                <th class="num">Confirmed</th>
+                <th class="num">To Review (Proved)</th>
+                <th>Direct Review</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Constitution</strong></td><td class="num">1 / 1</td><td class="num">143 / 417</td><td class="num">0 (0 nat.)</td><td class="num">0</td><td class="num">1 (1)</td><td><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95">Filter 1</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></td></tr><tr><td><strong>Constitutional-Related Law</strong></td><td class="num">56 / 56</td><td class="num">2,639 / 5,434</td><td class="num">1 (1 nat.)</td><td class="num">0</td><td class="num">45 (40)</td><td><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95%E7%9B%B8%E5%85%B3%E6%B3%95">Filter 45</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></td></tr><tr><td><strong>Civil &amp; Commercial Law</strong></td><td class="num">24 / 24</td><td class="num">3,848 / 7,906</td><td class="num">39 (5 nat.)</td><td class="num">11</td><td class="num">137 (71)</td><td><a href="../defects/index.html?dept=%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95">Filter 148</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/443" target="_blank" rel="noopener">#443</a></td></tr><tr><td><strong>Administrative Law</strong></td><td class="num">81 / 81</td><td class="num">5,564 / 12,029</td><td class="num">7 (2 nat.)</td><td class="num">0</td><td class="num">108 (63)</td><td><a href="../defects/index.html?dept=%E8%A1%8C%E6%94%BF%E6%B3%95">Filter 108</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/444" target="_blank" rel="noopener">#444</a></td></tr><tr><td><strong>Economic Law</strong></td><td class="num">68 / 68</td><td class="num">4,081 / 8,276</td><td class="num">5 (1 nat.)</td><td class="num">2</td><td class="num">114 (69)</td><td><a href="../defects/index.html?dept=%E7%BB%8F%E6%B5%8E%E6%B3%95">Filter 116</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/445" target="_blank" rel="noopener">#445</a></td></tr><tr><td><strong>Social Law</strong></td><td class="num">30 / 30</td><td class="num">2,098 / 4,195</td><td class="num">71 (5 nat.)</td><td class="num">3</td><td class="num">32 (24)</td><td><a href="../defects/index.html?dept=%E7%A4%BE%E4%BC%9A%E6%B3%95">Filter 35</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/446" target="_blank" rel="noopener">#446</a></td></tr><tr><td><strong>Ecological &amp; Environmental Law</strong></td><td class="num">26 / 26</td><td class="num">2,974 / 6,197</td><td class="num">2 (0 nat.)</td><td class="num">0</td><td class="num">61 (36)</td><td><a href="../defects/index.html?dept=%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E6%B3%95">Filter 61</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/447" target="_blank" rel="noopener">#447</a></td></tr><tr><td><strong>Criminal Law</strong></td><td class="num">4 / 4</td><td class="num">702 / 1,393</td><td class="num">1 (1 nat.)</td><td class="num">0</td><td class="num">13 (12)</td><td><a href="../defects/index.html?dept=%E5%88%91%E6%B3%95">Filter 13</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/448" target="_blank" rel="noopener">#448</a></td></tr><tr><td><strong>Procedural Law</strong></td><td class="num">10 / 10</td><td class="num">1,207 / 2,699</td><td class="num">4 (1 nat.)</td><td class="num">0</td><td class="num">23 (17)</td><td><a href="../defects/index.html?dept=%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95">Filter 23</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/449" target="_blank" rel="noopener">#449</a></td></tr>
+              <tr>
+                <td><strong>National Laws Total</strong></td>
+                <td class="num"><strong>300 / 300</strong></td>
+                <td class="num"><strong>23,256 / 48,546</strong></td>
+                <td class="num"><strong>130 (16 nat.)</strong></td>
+                <td class="num"><strong>16</strong></td>
+                <td class="num"><strong>534 (333)</strong></td>
+                <td><a href="../defects/index.html">Open Review Center →</a></td>
+              </tr>
+              <tr>
+                <td><strong>State Council Admin Regs (M3.2)</strong></td>
+                <td class="num">584 / 584</td>
+                <td class="num">22,155 arts</td>
+                <td class="num">14 in deep core</td>
+                <td class="num">—</td>
+                <td class="num">534 static leads (58 proved)</td>
+                <td><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="funnel">
+        <h2>4. Unified 2-Bucket Defect Ledger &amp; 5-Channel Deduplication Funnel</h2>
+        <p>
+          To keep public reporting transparent and strictly distinguish machine-proved counterexamples from human-adjudicated legal conclusions, all findings across five discovery channels flow into <strong>exactly two public buckets</strong>: <strong>Confirmed &amp; Doctrinally Adjudicated (16)</strong> and <strong>Machine-Screened Candidates Awaiting Review (534)</strong>. Community review is completely equal with zero artificial rank labels.
+        </p>
+        <p>
+          Enforcing the repository's <strong>No-Hiding Rule</strong>, the ledger engine also deterministically scans every module under <code>CnLaw/Semantics/**/*.lean</code> so statutory conflicts, penalty inversions, board deadlocks, and priority-cycle pathologies uncovered during positive semantic formalization are surfaced automatically into the ledger and review progress bar.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Discovery Channel</th>
+                <th class="num">Raw Findings</th>
+                <th class="num">Deduplicated Links</th>
+                <th>Coverage &amp; Proof Linkage</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Core Deep Audit</strong></td>
+                <td class="num">22</td>
+                <td class="num">22</td>
+                <td>16 confirmed (4 legislativeDefect, 7 interpretiveGap, 5 constructiveLeave) + 6 under recalibration; all Lean-proved</td>
+              </tr>
+              <tr>
+                <td><strong>2. 300-Law Dual-LLM Semantic Audit</strong></td>
+                <td class="num">393</td>
+                <td class="num">393</td>
+                <td>Joined with Part A (211) &amp; Part B (182) proof indices: <strong>305 Lean-4-proved</strong> (148/148 high-priority covered), 88 doctrinal-review-only</td>
+              </tr>
+              <tr>
+                <td><strong>3. 300-Law M3.4 Z3 Solver</strong></td>
+                <td class="num">36</td>
+                <td class="num">32</td>
+                <td><strong>36 / 36 Lean-4-proved</strong> when joined with Part A/B and deep semantics (including 6 Z3-exclusive findings missed by dual-LLM sweeps)</td>
+              </tr>
+              <tr>
+                <td><strong>4. 300-Law Deterministic Static Audit</strong></td>
+                <td class="num">137</td>
+                <td class="num">134</td>
+                <td>Outdated agency names, citations to repealed statutes, punctuation mismatches, and cross-statute definition divergences (24 proved + 113 mechanical)</td>
+              </tr>
+              <tr>
+                <td><strong>5. Deep-Semantics Exposed Scanner</strong></td>
+                <td class="num">36</td>
+                <td class="num">30</td>
+                <td>Scans all positive semantic modules while filtering conservation/patch proofs, surfacing <strong>9 newly exposed unique statutory conflicts</strong> (Civil Code movable-security pathologies I–V, Company Law Arts. 250/253 inversions &amp; board deadlock, Criminal Law Arts. 70/71 merge inversion)</td>
+              </tr>
+              <tr>
+                <td><strong>Unified 5-Channel Deduplicated Total</strong></td>
+                <td class="num"><strong>624</strong></td>
+                <td class="num"><strong>550</strong></td>
+                <td>74 cross-channel duplicates merged cleanly → <strong>16 confirmed + 534 awaiting review = 550</strong> (<strong>349</strong> backed by Lean 4 proofs)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="editorial-note">
+          <p><strong>Join Doctrinal Review:</strong> No coding or Lean background required — open the <a href="../defects/index.html"><strong>Defect Review Center</strong></a>, filter by your practice area, inspect the verbatim statutory text, and leave a plain-language doctrinal comment in three minutes.</p>
+        </div>
+      </section>
+
+      <section id="kernel-audit">
+        <h2>5. Pure-Kernel Lean 4 Zero-Sorry Audit Summary</h2>
+        <p>
+          All formalizations compile under pinned pure <strong>Lean 4.36.0</strong> with zero external math libraries (no Mathlib), zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and zero custom axioms. Every merge verifies native theorem inventory parity and runs complete axiom auditing.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Library</th>
+                <th class="num">Lean Source Files</th>
+                <th class="num">Axiom-Audited Theorems</th>
+                <th>Axiom Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Deep Library (<code>CnLaw</code>)</strong></td>
+                <td class="num">901</td>
+                <td class="num">10,194</td>
+                <td>Strictly bounded to standard logical axioms <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></td>
+              </tr>
+              <tr>
+                <td><strong>300-Statute National Library (<code>CnLawNational</code>)</strong></td>
+                <td class="num">919</td>
+                <td class="num">2,157</td>
+                <td>1,235 skeleton + 922 verbatim-norm theorems; zero <code>sorry</code></td>
+              </tr>
+              <tr>
+                <td><strong>Repository Total</strong></td>
+                <td class="num"><strong>1,820</strong></td>
+                <td class="num"><strong>12,351</strong></td>
+                <td><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">Core Axiom Audit ↗</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">National Axiom Audit ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>Contributors</strong>: Co-built equally by the open-source community, with sincere thanks to every contributor.</p>
+        <div class="footer-contributors" data-contributors-root="../../" aria-label="Contributors">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">All contributors →</a>
+        </div>
+        <p>Published for legislative research and public discussion; not formal legal advice.</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../../" type="button" title="Cycle epigraph and tribute">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">As water flows, so justice holds its balance.</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Portal</a><a href="../docs/dashboard.html">Dashboard</a><a href="../defects/index.html">Defect Review</a><a href="../public/index.html">Public Reports</a><a href="../research/index.html">Research Reports</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/app.js?v=20261210a"></script>
+</body>
+</html>

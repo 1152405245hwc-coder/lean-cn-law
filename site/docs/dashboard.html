@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>详细进度仪表盘 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="LEAN-CHINA-LAW 实时覆盖与核验进度仪表盘：八大法律部门矩阵、基础形式化与逐条深度形式化拆解、双桶统一缺陷账本五通道去重漏斗及纯内核公理审计。">
+  <link rel="canonical" href="https://lean-cn-law.com/docs/dashboard.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/dashboard.html" aria-current="page">进度仪表盘</a>
+        <a href="../defects/index.html">复核中心</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/index.html">公众报告</a>
+        <a href="../research/index.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/docs/dashboard.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <aside class="article-toc" aria-label="目录">
+      <a class="toc-back" href="../index.html">← 返回门户首页</a>
+      <div class="toc-heading">目录</div>
+      <ul class="toc-list">
+          <li><a href="#overview">一、三项核心实时进度</a></li>
+          <li><a href="#two-layers">二、基础形式化与逐条深度形式化</a></li>
+          <li><a href="#departments">三、官方八大法律部门覆盖矩阵</a></li>
+          <li><a href="#funnel">四、双桶缺陷账本与五通道去重漏斗</a></li>
+          <li><a href="#kernel-audit">五、纯内核 Lean 4 零妥协公理审计</a></li>
+      </ul>
+    </aside>
+
+    <article class="article-body">
+      <header class="article-header">
+        <h1>详细进度仪表盘</h1>
+        <p class="article-lead">面向法学界、立法工作者与公众的透明进度账本：完整呈现全国 300 部现行法律与 584 部行政法规的基础体检、八大法律部门逐条深度形式化覆盖，以及五通道去重后的双桶漏洞复核全景。</p><p class="article-lead"><a href="../defects/index.html">前往《疑似漏洞复核中心》按部门筛选并参与复核 →</a></p>
+        <div class="article-meta-line"><span>全国法律基础形式化：300 / 300（100%）</span><span>深度建模：104 部 / 4,880 条</span><span>统一缺陷池：16 已实锤 · 534 待复核</span></div>
+      </header>
+      
+      <section id="overview">
+        <h2>一、三项核心实时进度</h2>
+        <p>
+          本仪表盘所有数字均由仓库单源核验数据自动同步生成，覆盖全国现行法律基础形式化、逐条深度语义建模以及统一双桶缺陷复核三条主线。需要逐条浏览法条原文与反例，请直接前往<a href="../defects/index.html"><strong>《疑似漏洞复核中心》→</strong></a>。
+        </p>
+        <div class="dashboard-facts">
+          <div>
+            <div class="dashboard-fact-value is-accent">300 / 300</div>
+            <div class="dashboard-fact-label">现行全国性法律基础形式化（100%）<br>另含 584 部国务院行政法规静态基线</div>
+          </div>
+          <div>
+            <div class="dashboard-fact-value is-teal">104 部 · 4,880 条</div>
+            <div class="dashboard-fact-label">逐条深度形式化法规与条文<br>覆盖全部 8 大法律部门</div>
+          </div>
+          <div>
+            <div class="dashboard-fact-value is-crimson">16 / 550</div>
+            <div class="dashboard-fact-label">已人工复核实锤 / 统一去重总池<br>待复核 534 项（333 项已附证明）</div>
+          </div>
+          <div>
+            <div class="dashboard-fact-value">12,351</div>
+            <div class="dashboard-fact-label">纯内核公理审计公开定理总数<br>0 sorry · 0 自定义公理 · 0 Mathlib</div>
+          </div>
+        </div>
+        <div class="progress-ledger">
+          <div class="progress-ledger-row">
+            <div class="progress-ledger-label">全国 300 部法律基础形式化</div>
+            <div class="progress-ledger-body">
+              <div class="progress-ledger-meter">
+                <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
+                <span class="progress-ledger-pct">100%</span>
+              </div>
+              <p class="progress-ledger-detail">全部 300 / 300 部现行全国性法律完成基础形式化（23,256 条实质条文、48,546 条逐字核验规则）以及静态、双模型语义与 Z3 数值全扫，并完成 M3.2 阶段 584 部现行国务院行政法规静态体检基线。</p>
+            </div>
+          </div>
+          <div class="progress-ledger-row">
+            <div class="progress-ledger-label">逐条深度形式化（Lean 4）</div>
+            <div class="progress-ledger-body">
+              <div class="progress-ledger-meter">
+                <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
+                <span class="progress-ledger-pct">5.3%（全国法律）</span>
+              </div>
+              <p class="progress-ledger-detail">覆盖全部 8 大法律部门，深度建模 104 部法律法规（16 / 300 部全国性法律、36 件司法解释、14 部行政法规、38 件部门规章与地方细则）、4,880 条法条与 10,194 项纯内核逻辑验证。</p>
+            </div>
+          </div>
+          <div class="progress-ledger-row">
+            <div class="progress-ledger-label">法律漏洞发现与人工复核</div>
+            <div class="progress-ledger-body">
+              <div class="progress-ledger-meter">
+                <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
+                <span class="progress-ledger-pct">2.9%</span>
+              </div>
+              <p class="progress-ledger-detail">五通道去重后总计 550 项：已人工复核实锤 16 项（立法技术瑕疵 4、待补解释空白 7、有意留白 5）；机器筛出待人工复核 534 项，其中 333 项已附 Lean 4 数学证明。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="two-layers">
+        <h2>二、基础形式化与逐条深度形式化的区别</h2>
+        <p>
+          面对庞大的中国现行成文法体系，我们把形式化工作拆分为清晰互补的两个层次：先通过<strong>基础形式化</strong>以确定性流水线覆盖全国每一部法律的条文结构、跨法引用与核心权责规则，把全网高风险线索迅速筛出；再把社区的法学判断与定理证明精力集中在<strong>逐条深度形式化</strong>，对重点法典、司法解释与高危边界编写精确可执行模型与修法补丁证明。
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>层次</th>
+                <th>核心目标</th>
+                <th>实时核验覆盖规模</th>
+                <th>输出形态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>基础形式化与全网体检</strong></td>
+                <td>全国现行法律 100% 广度体检、跨法失效引用扫描、双模型盲审与 Z3 数值求解</td>
+                <td><strong>300 / 300 部</strong>全国法律（23,256 条实质条文、48,546 条原文核验规则、6,937 条数值/罚则目录）+ <strong>584 部</strong>国务院行政法规（22,155 条、534 处静态线索）</td>
+                <td>独立骨架库、原文核验规范集、静态与 Z3 缺陷清单</td>
+              </tr>
+              <tr>
+                <td><strong>逐条深度形式化（Lean 4 语义建模）</strong></td>
+                <td>针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理</td>
+                <td><strong>104 部</strong>法律法规（130 份现行语料 + 2 个历史版本）、<strong>4,880 条</strong>条文、<strong>1,204 处</strong>库内互引闭合、<strong>10,194 条</strong>纯内核证明</td>
+                <td>可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="departments">
+        <h2>三、官方八大法律部门覆盖矩阵（对齐 306 部现行分类与 M3.2 行政法规基线）</h2>
+        <p>
+          全仓部门划分严格对齐全国人大官方<strong>306 部现行有效法律分类</strong>（《宪法》1 部 + 八大法律部门 305 部），以 2026 年 3 月全国人大目录快照扣除 2026 年 8 月随《生态环境法典》施行废止的 10 部单行法后的 <strong>300 部</strong>作为当前 100% 确定性编译基线（新施行法律持续增量同步），并同步扩展至 M3.2 阶段的 <strong>584 部现行国务院行政法规</strong>静态体检基线。
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>法律部门</th>
+                <th class="num">基础形式化（部）</th>
+                <th class="num">已编译条文 / 规则</th>
+                <th class="num">深度精证语料</th>
+                <th class="num">已实锤</th>
+                <th class="num">待复核（附证明）</th>
+                <th>直达复核入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>宪法</strong></td><td class="num">1 / 1</td><td class="num">143 / 417</td><td class="num">0 份（0 部国法）</td><td class="num">0</td><td class="num">1 (1)</td><td><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95">筛选 1 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></td></tr><tr><td><strong>宪法相关法</strong></td><td class="num">56 / 56</td><td class="num">2,639 / 5,434</td><td class="num">1 份（1 部国法）</td><td class="num">0</td><td class="num">45 (40)</td><td><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95%E7%9B%B8%E5%85%B3%E6%B3%95">筛选 45 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></td></tr><tr><td><strong>民法商法</strong></td><td class="num">24 / 24</td><td class="num">3,848 / 7,906</td><td class="num">39 份（5 部国法）</td><td class="num">11</td><td class="num">137 (71)</td><td><a href="../defects/index.html?dept=%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95">筛选 148 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/443" target="_blank" rel="noopener">#443</a></td></tr><tr><td><strong>行政法</strong></td><td class="num">81 / 81</td><td class="num">5,564 / 12,029</td><td class="num">7 份（2 部国法）</td><td class="num">0</td><td class="num">108 (63)</td><td><a href="../defects/index.html?dept=%E8%A1%8C%E6%94%BF%E6%B3%95">筛选 108 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/444" target="_blank" rel="noopener">#444</a></td></tr><tr><td><strong>经济法</strong></td><td class="num">68 / 68</td><td class="num">4,081 / 8,276</td><td class="num">5 份（1 部国法）</td><td class="num">2</td><td class="num">114 (69)</td><td><a href="../defects/index.html?dept=%E7%BB%8F%E6%B5%8E%E6%B3%95">筛选 116 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/445" target="_blank" rel="noopener">#445</a></td></tr><tr><td><strong>社会法</strong></td><td class="num">30 / 30</td><td class="num">2,098 / 4,195</td><td class="num">71 份（5 部国法）</td><td class="num">3</td><td class="num">32 (24)</td><td><a href="../defects/index.html?dept=%E7%A4%BE%E4%BC%9A%E6%B3%95">筛选 35 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/446" target="_blank" rel="noopener">#446</a></td></tr><tr><td><strong>生态环境法</strong></td><td class="num">26 / 26</td><td class="num">2,974 / 6,197</td><td class="num">2 份（0 部国法）</td><td class="num">0</td><td class="num">61 (36)</td><td><a href="../defects/index.html?dept=%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E6%B3%95">筛选 61 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/447" target="_blank" rel="noopener">#447</a></td></tr><tr><td><strong>刑法</strong></td><td class="num">4 / 4</td><td class="num">702 / 1,393</td><td class="num">1 份（1 部国法）</td><td class="num">0</td><td class="num">13 (12)</td><td><a href="../defects/index.html?dept=%E5%88%91%E6%B3%95">筛选 13 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/448" target="_blank" rel="noopener">#448</a></td></tr><tr><td><strong>诉讼与非诉讼程序法</strong></td><td class="num">10 / 10</td><td class="num">1,207 / 2,699</td><td class="num">4 份（1 部国法）</td><td class="num">0</td><td class="num">23 (17)</td><td><a href="../defects/index.html?dept=%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95">筛选 23 条</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/issues/449" target="_blank" rel="noopener">#449</a></td></tr>
+              <tr>
+                <td><strong>全国性法律合计</strong></td>
+                <td class="num"><strong>300 / 300</strong></td>
+                <td class="num"><strong>23,256 / 48,546</strong></td>
+                <td class="num"><strong>130 份（16 部国法）</strong></td>
+                <td class="num"><strong>16</strong></td>
+                <td class="num"><strong>534 (333)</strong></td>
+                <td><a href="../defects/index.html">打开复核中心 →</a></td>
+              </tr>
+              <tr>
+                <td><strong>国务院行政法规（M3.2 静态基线）</strong></td>
+                <td class="num">584 / 584</td>
+                <td class="num">22,155 条</td>
+                <td class="num">14 部深度入库</td>
+                <td class="num">—</td>
+                <td class="num">534 处静态线索（58 项确定性证成）</td>
+                <td><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="funnel">
+        <h2>四、统一双桶缺陷账本与五通道去重漏斗</h2>
+        <p>
+          为消除“核心精证、静态扫描、双模型语义、Z3 求解”多套数字彼此重叠造成的困惑，同时严格区分“机器已给出数学反例”与“人类法学复核实锤结论”，全仓所有缺陷线索统一归入<strong>两个公开桶</strong>——<strong>已人工复核实锤（16 项）</strong>与<strong>机器筛出待人工复核（534 项）</strong>。复核全程平等开放，不设任何头衔等级。
+        </p>
+        <p>
+          同时，为了把仓库宪法中的<strong>反隐藏冲突铁律（No-Hiding Rule）</strong>落到实处，账本引擎每次生成都会确定性扫描全部 <code>CnLaw/Semantics/**/*.lean</code> 正面深度建模模块，将正面形式化过程中暴露出的罚则倒挂、表决死锁与动产担保顺位循环病理自动汇总入桶，杜绝“只在代码里证明却未进入复核进度条”的沉默漏洞。
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>检出通道</th>
+                <th class="num">原始检出</th>
+                <th class="num">去重后关联条目</th>
+                <th>说明与证明链接</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 重点法规深度精证</strong></td>
+                <td class="num">22</td>
+                <td class="num">22</td>
+                <td>16 项已人工复核实锤（立法技术瑕疵 4、解释空白 7、有意留白 5）+ 6 项复核纠偏中，全部附纯内核证明</td>
+              </tr>
+              <tr>
+                <td><strong>2. 300 部法律双模型语义扫雷</strong></td>
+                <td class="num">393</td>
+                <td class="num">393</td>
+                <td>关联 Part A（211 项）与 Part B（182 项）证明索引：<strong>305 项已附 Lean 4 证明</strong>（高优 148/148 全覆盖）、88 项纯法理待核</td>
+              </tr>
+              <tr>
+                <td><strong>3. 300 部法律 Z3 数值边界求解</strong></td>
+                <td class="num">36</td>
+                <td class="num">32</td>
+                <td>关联 Part A/B 与深度语义模块后实现 <strong>36 / 36 全部附 Lean 4 证明</strong>（含 6 项双模型未发现的 Z3 独家新发现）</td>
+              </tr>
+              <tr>
+                <td><strong>4. 300 部法律确定性静态体检</strong></td>
+                <td class="num">137</td>
+                <td class="num">134</td>
+                <td>覆盖过时机构名称、已废止旧法引用、标点失衡与跨法定义分歧（24 项确定性 Lean 证成 + 113 项机械检出）</td>
+              </tr>
+              <tr>
+                <td><strong>5. 深度语义建模暴露冲突扫描</strong></td>
+                <td class="num">36</td>
+                <td class="num">30</td>
+                <td>扫描全部正面语义建模模块，过滤守恒律与补丁定理后<strong>新浮出 9 项独立法定冲突</strong>（含《民法典》动产担保五类顺位病理、《公司法》第 250/253 条罚则倒挂、偶数董事会僵局与《刑法》第 70/71 条并罚上限倒挂），其余自动与既有条目去重合并</td>
+              </tr>
+              <tr>
+                <td><strong>五通道跨源去重汇总</strong></td>
+                <td class="num"><strong>624</strong></td>
+                <td class="num"><strong>550</strong></td>
+                <td>精确去重合并 74 项重复线索 → <strong>已实锤 16 + 待人工复核 534 = 550 项</strong>（总计 <strong>349 项</strong>附 Lean 4 数学证明）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="editorial-note">
+          <p><strong>立即参与复核：</strong>您无需懂代码或 Lean 4——打开<a href="../defects/index.html"><strong>《疑似漏洞复核中心》</strong></a>，按法律部门挑选一条您熟悉的条文，核对官方原文与实务司法解释并点击「去复核这条漏洞」，三分钟即可为科学立法贡献一条高质量法学判断。</p>
+        </div>
+      </section>
+
+      <section id="kernel-audit">
+        <h2>五、纯内核 Lean 4 零妥协公理审计摘要</h2>
+        <p>
+          仓库全部形式化证明严格运行于锁定的纯 <strong>Lean 4.36.0</strong> 环境，不引入 Mathlib 等庞大外部数学库，杜绝 <code>sorry</code>、<code>admit</code>、<code>native_decide</code>、自定义 <code>axiom</code> 及模块顶层放宽递归上限。每次合并均经原生定理清单对账与全量公理依赖审计。
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>验证库</th>
+                <th class="num">Lean 源文件</th>
+                <th class="num">公理审计公开定理</th>
+                <th>公理依赖红线</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>精证核心库（<code>CnLaw</code>）</strong></td>
+                <td class="num">901</td>
+                <td class="num">10,194</td>
+                <td>严格限定于标准逻辑公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></td>
+              </tr>
+              <tr>
+                <td><strong>300 部全国法律库（<code>CnLawNational</code>）</strong></td>
+                <td class="num">919</td>
+                <td class="num">2,157</td>
+                <td>骨架 1,235 条 + 原文规范 922 条，全部零 <code>sorry</code> 零自定义公理</td>
+              </tr>
+              <tr>
+                <td><strong>全仓合计</strong></td>
+                <td class="num"><strong>1,820</strong></td>
+                <td class="num"><strong>12,351</strong></td>
+                <td><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">查看核心公理审计清单 ↗</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">查看全国库审计清单 ↗</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+        
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../docs/dashboard.html">进度仪表盘</a><a href="../defects/index.html">复核中心</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+</body>
+</html>
