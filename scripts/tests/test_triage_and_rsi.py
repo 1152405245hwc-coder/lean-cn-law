@@ -113,7 +113,8 @@ class TriageWorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("github.event.pull_request.body", self.text)
         self.assertIn("contents: read", self.text)
         self.assertIn("issues: write", self.text)
-        self.assertIn("pull-requests: read", self.text)
+        self.assertIn("pull-requests: write", self.text)
+        self.assertNotIn("contents: write", self.text)
 
 
 class IssueAndPrTriageLogicTests(unittest.TestCase):
