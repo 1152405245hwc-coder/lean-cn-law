@@ -32,7 +32,8 @@ on:
 permissions:
   contents: read
   issues: write
-  pull-requests: read
+  # GitHub checks the PR permission when writing labels to a pull request.
+  pull-requests: write
 
 concurrency:
   group: triage-and-label-${{ github.event.issue.number || github.event.workflow_run.id || github.event.inputs.item_number || github.run_id }}
