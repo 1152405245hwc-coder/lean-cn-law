@@ -57,6 +57,7 @@
           <li><a href="#sec-4">四、本地核验、版本发布与状态页维护</a></li>
           <li><a href="#sec-5">五、贡献者墙自动化治理与规模化基建</a></li>
           <li><a href="#sec-6">六、角色分工、高信噪比分流、RSI 治理闭环与公众报告审美红线</a></li>
+          <li><a href="#sec-7">法学复核追踪</a></li>
       </ul>
     </aside>
 
@@ -95,6 +96,9 @@
 <ol><li><strong>高信噪比分流纪律（自动打标与稀缺注意力保护）</strong><ul><li>依托 <code>.github/workflows/triage-and-label.yml</code>（仅用内置 <code>GITHUB_TOKEN</code>、遵循 Fork 只读安全边界），自动为新 Issue（解析 YAML 表单部门下拉项）与 PR（按修改路径）贴上 <code>dept:*</code> 与专业轨道标签（<code>track:lean-engineering</code>、<code>track:legal-review</code>、<code>track:cross-disciplinary</code>）；</li><li>严守三类高信噪比人工标签边界：<ul><li><strong><code>needs-owner-decision</code></strong>：<strong>仅</strong>用于需人类 Owner 拍板的战略方向、公开定性调整、架构/接口兼容性或发布取舍，防止日常琐事淹没 Owner 决策队列；</li><li><strong><code>needs-legal-review</code></strong>：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；</li><li><strong><code>good-first-review</code></strong>：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。</li></ul></li></ul></li></ol>
 <ol><li><strong>递归自我改进（RSI）周期治理闭环</strong><ul><li>仓库 Owner 与核心维护者按周期（建议每周一次或里程碑节点）运行 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-governance-rsi/SKILL.md" target="_blank" rel="noopener"><code>.agents/skills/lean-cn-law-governance-rsi/SKILL.md</code></a> 与确定性体检脚本 <code>python3 scripts/repo_rsi_digest.py --repo lean-cn-law/lean-cn-law --hours 168</code>；</li><li><strong>五维诊断 → 结构性根治</strong>：评估高价值产出与低效内耗（单条微 PR、热点冲突、重复认领）的占比，定位队列积压与里程碑真瓶颈；凡重复出现两次以上的协作痛点，优先通过<strong>脚本/CI、工作流/标签、官方 Agent Skills、模板/看板或决策规范</strong>作结构性根治，而非反复人工救火；</li><li><strong>3 分钟高杠杆决策呈报</strong>：每轮 RSI 体检仅向人类 Owner 呈报 2–3 项最高杠杆战略决策，拍板后立即沉淀至 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/decisions.md" target="_blank" rel="noopener"><code>docs/decisions.md</code></a> 并在下一周期复测成效。</li></ul></li></ol>
 <ol><li><strong>公众报告与在线配图审美标准（严格对齐原站点书卷风格）</strong>：<ul><li><strong>视觉克制</strong>：沿用 <code>Noto Serif SC</code> + <code>Cormorant Garamond</code> 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 <code>&lt;figcaption&gt;</code>），严禁在图片或正文中塞入大段小字说明书（参考 <a href="../figures/labor-severance-cliff.svg"><code>site/figures/labor-severance-cliff.svg</code></a>）。</li><li><strong>读者友好与自信表达</strong>：公众报告面向从未读过仓库代码的外部读者，完整讲清前因后果、不用内部代码黑话、少打牵强比喻；只展示经 Lean 4 证明且法理稳固的硬核成果，自信克制地呈现价值，不堆砌多余的防御性免责套话。</li></ul></li></ol>
+<h2 id="sec-7">法学复核追踪</h2>
+<p>从<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md" target="_blank" rel="noopener">追踪表</a>查候选、模型和意见。有 GitHub 访问权限时运行 <code>python scripts/review_ledger.py --pending</code>，列出 #442–449 尚未关联的评论。核对部门、条目和候选编号后，在 <code>results/national_300_semantic_audit/review_events.jsonl</code> 追加链接信息与意见摘要，保留既往记录。类型可用 <code>claim</code>（认领）、<code>opinion</code>（意见）、<code>objection</code>（异议）、<code>revision</code>（模型修订）、<code>decision</code>（复核处置）。后两者须关联经审查的 PR，并写明改变的前提和处理结果。认领或证明链接本身不决定法学定性。运行 <code>python scripts/review_ledger.py</code> 生成表格，再加 <code>--check</code> 校验。</p>
+<p><code>python scripts/repo_rsi_digest.py --hours 168</code> 的审查队列区分旧版本批准、合并冲突与状态未知。合入前核实最新提交、审查对话及 CI。自动分流在 CI 请求后以主干代码处理，并定期补查缺少赛道标签的 PR。用 <code>--triage-item 编号 --dry-run</code> 预览。</p>
     </article>
   </main>
 
