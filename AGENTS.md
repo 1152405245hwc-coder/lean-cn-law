@@ -20,6 +20,7 @@
    - `legislativeDefect`：立法技术瑕疵、非单调断崖或逻辑死锁；
    - `interpretiveGap`：有待司法解释、行政解释或实施细则填补的规范空白或口径分裂；
    - `constructiveLeave`：立法有意留白、政策性阶梯或不对称制度设计。
+3. **反隐藏冲突铁律（No-Hiding Rule）**：在对法条进行正面形式化建模时，凡遇边界真空、算术/罚则倒挂、程序死锁、跨法冲突或多重合法解释分歧，严禁通过擅自添设法定原文之外的前置条件、收窄输入域或弱化定理结论来绕过冲突以换取“看似干净的通过证明”；必须忠实建模、显性证明对应的反例或分歧定理（多解释情形以多解释内核并列呈现），并登记入缺陷复核队列交由法学复核。
 
 ---
 
@@ -28,6 +29,7 @@
 1. **零妥协纯净内核**：形式化源码中绝对禁止任何 `sorry`、`admit`、`native_decide`、自定义 `axiom` 声明，亦不得以全局放宽递归上限（`set_option maxRecDepth`）掩盖不可扩展的证明结构。
 2. **全量公理审计**：全部公开定理必须接受全量公理依赖审计，且仅允许依赖 Lean 标准逻辑公理集合 `{propext, Classical.choice, Quot.sound}`。
 3. **精确建模与完备边界**：涉及金额、份额与期限的计算须采用精确整数或有理数表达，杜绝浮点误差；规则模型的防御性前置条件、空值/异常分支与临界边界须以非空真的全称定理刻画，而非仅靠单点算例充数。
+4. **法律术语相对性（Legal Term Relativity）**：同一中文法律术语（如“善意”“占有”“亲属”“重大损失”等）在不同部门法、不同法律乃至同一法典不同编章中往往具有不同外延与构成要件；除非制定法明文转致，须按具体法律与条款限定作用域建模，严禁将同名异义术语强行合并为单一全局共享类型。
 
 ---
 
@@ -57,6 +59,7 @@
 
 本文件仅规定最高准则；具体工程架构、工具链命令、新增法律流程与日常维护实操，请按需查阅普通文档系统：
 
+- **官方 AI 协作技能套件（Agent Skills）**：[`.agents/skills/README.md`](.agents/skills/README.md)（统一入口 [`.agents/skills/lean-cn-law-start/SKILL.md`](.agents/skills/lean-cn-law-start/SKILL.md)，覆盖法学复核、高自治形式化与漏洞证明、部门/单法负责人统筹、维护者三维审查与 RSI 治理）
 - **架构、目录与开发指南**：[`docs/developer-guide.md`](docs/developer-guide.md)（English: [`docs/en/developer-guide.md`](docs/en/developer-guide.md)）
 - **维护者实操手册与审查清单**：[`docs/maintainer-playbook.md`](docs/maintainer-playbook.md)（English: [`docs/en/maintainer-playbook.md`](docs/en/maintainer-playbook.md)）
 - **阶段状态与项目决策**：[`docs/STATUS.md`](docs/STATUS.md)（[English](docs/en/STATUS.md)） / [`docs/decisions.md`](docs/decisions.md)
