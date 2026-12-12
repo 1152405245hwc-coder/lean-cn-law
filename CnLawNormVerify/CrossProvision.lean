@@ -30,12 +30,14 @@ def demandScope : List ReviewedScope :=
    ⟨⟨civilCode.law, civilCode.edition, ⟨195, 0⟩, "1"⟩,
       [.timelyHolderDemand], [.otherInterruptionGrounds]⟩]
 
-set_option maxRecDepth 8192
-set_option maxHeartbeats 3000000
-
 -- These three real anchors each contribute one extracted procedural rule.
+-- Filter each generated chunk before concatenating the matches. This still
+-- checks every chunk for duplicates without reducing the full list at once.
 example : demandScope.map (fun s => kinds (lookup s.anchor civilCode)) =
-    [some [.procedure], some [.procedure], some [.procedure]] := by decide
+    [some [.procedure], some [.procedure], some [.procedure]] := by
+  simp only [demandScope, List.map_cons, List.map_nil, lookup, civilCode,
+    CnLawNational.N.CivilCommercial.S001.items, List.filter_append]
+  decide
 
 def outsideProof (scope : List ReviewedScope) : List Facet :=
   scope.flatMap ReviewedScope.outsideProof
