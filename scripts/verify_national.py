@@ -11,6 +11,7 @@ Runs:
    every explicit public theorem across all enumerated modules and require
    exactly one audit command per theorem in `CnLawNational/AxiomAudit.lean`.
 4. Strict `#print axioms` allowlist check (`{propext, Classical.choice, Quot.sound}`).
+5. Recompute the element benchmark and its disagreement ledger from the compiled library.
 """
 
 from __future__ import annotations
@@ -182,6 +183,7 @@ def main() -> int:
         print(audit_out)
         raise RuntimeError("CnLawNational axiom audit reported sorryAx or errors!")
     verify_axiom_output_allowlist(audit_out, audited)
+    run_cmd([sys.executable, "scripts/evaluate_elements.py", "--check"])
     print(f"CnLawNational full kernel build & axiom audit PASSED ({len(public_theorems)} theorems, standard axioms only).")
     return 0
 
