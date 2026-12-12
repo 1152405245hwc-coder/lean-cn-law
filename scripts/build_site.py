@@ -584,6 +584,28 @@ def parse_list(
     return f"<{tag}>" + "".join(items) + f"</{tag}>", i
 
 
+# The navigation test also checks the hand-authored landing pages.
+# Mobile navigation clones the header, preserving keyboard and reading order.
+NAVIGATION = (
+    ("home", "index.html", "门户", "Portal"),
+    ("lean", "docs/about-lean.html", "认识 Lean", "About Lean"),
+    ("public", "public/index.html", "公众报告", "Public Reports"),
+    ("research", "research/index.html", "研究报告", "Research Reports"),
+    ("roadmap", "docs/roadmap.html", "演进路线", "Roadmap"),
+    ("dashboard", "docs/dashboard.html", "进度仪表盘", "Dashboard"),
+    ("defects", "defects/index.html", "复核中心", "Defects"),
+    ("contributing", "docs/contributing.html", "参与共建", "Contribute"),
+)
+
+
+def navigation(lang: str, active: str) -> str:
+    links = []
+    for key, path, zh, en in NAVIGATION:
+        current = ' aria-current="page"' if active == key else ""
+        links.append(f'<a href="../{path}"{current}>{en if lang == "en" else zh}</a>')
+    return "\n        ".join(links)
+
+
 def render_shell(
     *,
     lang: str,
@@ -604,9 +626,6 @@ def render_shell(
     html_lang = "en" if is_en else "zh-CN"
     author_meta = author_meta or ("Yin-Kai Yu (余荫铠)" if is_en else "余荫铠 (Yin-Kai Yu)")
 
-    def nav_attr(key: str) -> str:
-        return ' aria-current="page"' if nav_active == key else ""
-
     toc_items = "\n".join(
         f'          <li><a href="#{sec_id}">{html.escape(label)}</a></li>'
         for sec_id, label in toc
@@ -620,7 +639,6 @@ def render_shell(
     )
 
     if is_en:
-        nav_labels = ("Portal", "Dashboard", "Defects", "About Lean", "Public Reports", "Research Reports", "Roadmap", "Contribute")
         lang_btn = f'<a class="lang-switch" href="{html.escape(lang_switch_href, quote=True)}" aria-label="切换中文">中文</a>'
         theme_label = "Pneuma"
         theme_aria = "Toggle reading theme"
@@ -637,16 +655,15 @@ def render_shell(
         epigraph_title = "Cycle epigraph and tribute"
         footer_links = (
             '<a href="../index.html">Portal</a>'
-            '<a href="../docs/dashboard.html">Dashboard</a>'
-            '<a href="../defects/index.html">Defect Review</a>'
             '<a href="../public/index.html">Public Reports</a>'
             '<a href="../research/index.html">Research Reports</a>'
+            '<a href="../docs/dashboard.html">Dashboard</a>'
+            '<a href="../defects/index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
-        nav_labels = ("门户", "进度仪表盘", "复核中心", "认识 Lean", "公众报告", "研究报告", "演进路线", "参与共建")
         lang_btn = f'<a class="lang-switch" href="{html.escape(lang_switch_href, quote=True)}" aria-label="Switch to English">EN</a>'
         theme_label = "芒"
         theme_aria = "切换阅读主题"
@@ -663,10 +680,10 @@ def render_shell(
         epigraph_title = "点击切换题记与彩蛋"
         footer_links = (
             '<a href="../index.html">门户首页</a>'
-            '<a href="../docs/dashboard.html">进度仪表盘</a>'
-            '<a href="../defects/index.html">复核中心</a>'
             '<a href="../public/index.html">公众报告</a>'
             '<a href="../research/index.html">研究报告</a>'
+            '<a href="../docs/dashboard.html">进度仪表盘</a>'
+            '<a href="../defects/index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
@@ -685,7 +702,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -696,14 +713,7 @@ def render_shell(
         {BRAND_SVG}
       </a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="../index.html">{nav_labels[0]}</a>
-        <a href="../docs/dashboard.html"{nav_attr('dashboard')}>{nav_labels[1]}</a>
-        <a href="../defects/index.html"{nav_attr('defects')}>{nav_labels[2]}</a>
-        <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[3]}</a>
-        <a href="../public/index.html"{nav_attr('public')}>{nav_labels[4]}</a>
-        <a href="../research/index.html"{nav_attr('research')}>{nav_labels[5]}</a>
-        <a href="../docs/roadmap.html"{nav_attr('roadmap')}>{nav_labels[6]}</a>
-        <a href="../docs/contributing.html"{nav_attr('contributing')}>{nav_labels[7]}</a>
+        {navigation(lang, nav_active)}
         {lang_btn}
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="{theme_aria}">
           <span class="arkhe-dot"></span>
@@ -1127,6 +1137,8 @@ def render_doc_page(spec: dict) -> str:
     src: Path = spec["src"]
     lang: str = spec["lang"]
     md = src.read_text(encoding="utf-8")
+    # Keep tool-specific prompts in the repository edition of the guide.
+    md = re.sub(r"<!-- repo-only:start -->.*?<!-- repo-only:end -->", "", md, flags=re.S)
     h1_raw, body_html, toc = markdown_to_html(md, src, lang=lang)
     h1_display = spec["page_title"] or h1_raw
     rel_out = spec["out"].relative_to(SITE_DIR).as_posix()
@@ -1805,7 +1817,6 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
     if zh:
         title = "疑似漏洞复核中心"
         description = "LEAN-CHINA-LAW 统一双桶疑似漏洞复核中心：按已人工复核实锤与机器筛出待人工复核、八大法律部门、Lean 4 数学证明状态与关键词实时筛选，零代码直达法学复核。"
-        nav_labels = ("门户", "进度仪表盘", "复核中心", "认识 Lean", "公众报告", "研究报告", "演进路线", "参与共建")
         lang_btn = f'<a class="lang-switch" href="{lang_switch_href}" aria-label="Switch to English">EN</a>'
         theme_label, theme_aria = "芒", "切换阅读主题"
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
@@ -1844,17 +1855,16 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         epigraph_default, epigraph_title = "水之流转，法之衡平。", "点击切换题记与彩蛋"
         footer_links = (
             '<a href="../index.html">门户首页</a>'
-            '<a href="../docs/dashboard.html">进度仪表盘</a>'
-            '<a href="index.html">复核中心</a>'
             '<a href="../public/index.html">公众报告</a>'
             '<a href="../research/index.html">研究报告</a>'
+            '<a href="../docs/dashboard.html">进度仪表盘</a>'
+            '<a href="index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
     else:
         title = "Defect Review Center"
         description = "Interactive unified 2-bucket Defect Review Center for LEAN-CHINA-LAW: filter confirmed findings and machine-screened candidates across 8 PRC legal departments, Lean 4 proof coverage, source channels, and live search."
-        nav_labels = ("Portal", "Dashboard", "Defects", "About Lean", "Public Reports", "Research Reports", "Roadmap", "Contribute")
         lang_btn = f'<a class="lang-switch" href="{lang_switch_href}" aria-label="切换中文">中文</a>'
         theme_label, theme_aria = "Pneuma", "Toggle reading theme"
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
@@ -1894,10 +1904,10 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         epigraph_default, epigraph_title = "As water flows, so justice holds its balance.", "Cycle epigraph and tribute"
         footer_links = (
             '<a href="../index.html">Portal</a>'
-            '<a href="../docs/dashboard.html">Dashboard</a>'
-            '<a href="index.html">Defect Review</a>'
             '<a href="../public/index.html">Public Reports</a>'
             '<a href="../research/index.html">Research Reports</a>'
+            '<a href="../docs/dashboard.html">Dashboard</a>'
+            '<a href="index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
@@ -1915,7 +1925,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -1926,14 +1936,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         {BRAND_SVG}
       </a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="../index.html">{nav_labels[0]}</a>
-        <a href="../docs/dashboard.html">{nav_labels[1]}</a>
-        <a href="../defects/index.html" aria-current="page">{nav_labels[2]}</a>
-        <a href="../docs/about-lean.html">{nav_labels[3]}</a>
-        <a href="../public/index.html">{nav_labels[4]}</a>
-        <a href="../research/index.html">{nav_labels[5]}</a>
-        <a href="../docs/roadmap.html">{nav_labels[6]}</a>
-        <a href="../docs/contributing.html">{nav_labels[7]}</a>
+        {navigation(lang, "defects")}
         {lang_btn}
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="{theme_aria}">
           <span class="arkhe-dot"></span>

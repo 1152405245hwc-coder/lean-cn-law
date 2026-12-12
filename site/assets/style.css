@@ -1786,6 +1786,7 @@ main, .site-footer {
 
 .mobile-nav-drawer {
   display: none;
+  visibility: hidden;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
@@ -1795,7 +1796,9 @@ main, .site-footer {
 }
 
 .site-header.is-menu-open .mobile-nav-drawer {
-  max-height: 360px;
+  visibility: visible;
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
   opacity: 1;
   border-top-color: var(--border);
 }
@@ -1911,18 +1914,15 @@ main, .site-footer {
   }
 }
 
-@media (max-width: 768px) {
-  body {
-    font-size: 16px;
-    line-height: 1.84;
-  }
+html[lang="en"] .header-inner {
+  max-width: 1240px;
+}
 
-  .header-inner {
-    padding: 0 max(18px, env(safe-area-inset-left));
-    height: 58px;
-    gap: 10px;
-  }
+html[lang="en"] .header-nav {
+  gap: 12px;
+}
 
+@media (max-width: 1199px) {
   .header-nav {
     display: none;
   }
@@ -1933,6 +1933,19 @@ main, .site-footer {
 
   .mobile-nav-drawer {
     display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    line-height: 1.84;
+  }
+
+  .header-inner {
+    padding: 0 max(18px, env(safe-area-inset-left));
+    height: 58px;
+    gap: 10px;
   }
 
   .brand-emblem {
@@ -2099,6 +2112,23 @@ main, .site-footer {
 }
 
 @media (max-width: 420px) {
+  .header-mobile-controls .arkhe-label {
+    display: none;
+  }
+
+  .header-mobile-controls {
+    gap: 3px;
+  }
+
+  .header-inner {
+    padding-inline: 12px;
+    gap: 4px;
+  }
+
+  .brand-link {
+    gap: 6px;
+  }
+
   .brand-morph {
     font-size: 15.5px;
     letter-spacing: 0.07em;
