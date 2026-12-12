@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>疑似漏洞复核中心 — LEAN-CHINA-LAW</title>
+  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="description" content="LEAN-CHINA-LAW 统一双桶疑似漏洞复核中心：按已人工复核实锤与机器筛出待人工复核、八大法律部门、Lean 4 数学证明状态与关键词实时筛选，零代码直达法学复核。">
+  <link rel="canonical" href="https://lean-cn-law.com/defects/index.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213a">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="../index.html" aria-label="返回 LEAN-CHINA-LAW 门户首页">
+        <svg class="brand-emblem" viewBox="0 0 32 32" aria-hidden="true">
+  <rect class="em-ink em-pillar-l" x="5.5" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-ink em-pillar-r" x="24.1" y="7" width="2.4" height="18" rx="0.5"/>
+  <rect class="em-cobalt em-beam" x="6.5" y="14.8" width="19" height="2.4" rx="0.5"/>
+  <rect class="em-cyan em-axis" x="15" y="4" width="2" height="24" rx="0.5"/>
+  <polygon class="em-gold em-fulcrum" points="16,12.2 19.8,16 16,19.8 12.2,16"/>
+</svg>
+<span class="brand-morph" aria-hidden="true"><span class="bm-solid">LEAN<span class="bm-dash">-</span></span><span class="bm-accent">C</span><span class="bm-fold bm-accent">HI</span><span class="bm-accent">N</span><span class="bm-fold bm-accent">A</span><span class="bm-solid"><span class="bm-dash">-</span>LAW</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html">门户</a>
+        <a href="../docs/dashboard.html">进度仪表盘</a>
+        <a href="../defects/index.html" aria-current="page">复核中心</a>
+        <a href="../docs/about-lean.html">认识 Lean</a>
+        <a href="../public/index.html">公众报告</a>
+        <a href="../research/index.html">研究报告</a>
+        <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/contributing.html">参与共建</a>
+        <a class="lang-switch" href="../en/defects/index.html" aria-label="Switch to English">EN</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
+          <span class="arkhe-dot"></span>
+          <span class="arkhe-label">芒</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="defects-shell" id="defectsApp" data-ledger-url="../assets/defects_ledger.json">
+    <header class="defects-header">
+      <h1>疑似漏洞复核中心</h1>
+      <p class="defects-lead">这里汇聚全仓五个检出通道精确去重后的全部法律漏洞与疑似线索，严格划分为<strong>已人工复核实锤</strong>与<strong>机器筛出待人工复核</strong>两个公开桶。您无需懂代码——任选一条您熟悉的部门法条文，核对官方原文与实务司法解释后点击「去复核这条漏洞」，即可在 GitHub 用自然语言留下专业法学评议。</p>
+      <div class="defects-summary-strip">
+        <div class="progress-ledger-row" style="border-bottom:none;padding:6px 0 0">
+          <div class="progress-ledger-label">人工法学复核进度</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
+              <span class="progress-ledger-pct">2.9% (16 / 550)</span>
+            </div>
+            <p class="progress-ledger-detail">已人工复核实锤 <strong>16 项</strong>（立法技术瑕疵 4 · 待补解释空白 7 · 有意留白 5） · 机器筛出待人工复核 <strong>534 项</strong>（其中 <strong>333 项</strong>已附 Lean 4 数学证明，<strong>201 项</strong>纯法理/机械待核）——<a href="../docs/dashboard.html">查看完整进度仪表盘 →</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md">语义候选复核记录 ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="defectsFiltersAnchor" aria-label="Filter defects">
+      <div class="defects-tabs" role="tablist">
+        <button class="defects-tab is-active" type="button" role="tab" aria-selected="true" data-bucket="all">
+          <span>全部条目</span>
+          <span class="defects-tab-count" id="tabCountAll">550</span>
+        </button>
+        <button class="defects-tab" type="button" role="tab" aria-selected="false" data-bucket="confirmed">
+          <span>已人工复核实锤</span>
+          <span class="defects-tab-count" id="tabCountConfirmed">16</span>
+        </button>
+        <button class="defects-tab" type="button" role="tab" aria-selected="false" data-bucket="candidate_to_review">
+          <span>机器筛出待人工复核</span>
+          <span class="defects-tab-count" id="tabCountCandidate">534</span>
+        </button>
+      </div>
+
+      <div class="defects-filters">
+        <div class="defects-field">
+          <label for="filterDept">法律部门</label>
+          <select id="filterDept" class="defects-select">
+            <option value="all">全部法律部门</option>
+          </select>
+        </div>
+        <div class="defects-field">
+          <label for="filterProof">Lean 4 证明状态</label>
+          <select id="filterProof" class="defects-select">
+            <option value="all">全部状态</option>
+            <option value="proved">已附 Lean 4 数学证明</option>
+            <option value="doctrinal">纯法理/机械待核</option>
+          </select>
+        </div>
+        <div class="defects-field">
+          <label for="filterChannel">检出通道</label>
+          <select id="filterChannel" class="defects-select">
+            <option value="all">全部检出通道</option>
+          </select>
+        </div>
+        <div class="defects-field">
+          <label for="filterSearch">关键词检索</label>
+          <input id="filterSearch" class="defects-search" type="search" placeholder="搜法律名称、条号、关键词或定理…" autocomplete="off">
+        </div>
+        <button id="filterReset" class="defects-reset" type="button">重置筛选</button>
+      </div>
+
+      <div class="defects-status-bar">
+        <span id="defectsStatusText">正在加载统一缺陷账本…</span>
+        <span><a class="defect-secondary-link" href="../assets/defects_ledger.json" target="_blank" rel="noopener">JSON</a></span>
+      </div>
+    </section>
+
+    <section class="defects-list" id="defectsList" aria-live="polite">
+      <p class="defects-empty">正在加载统一缺陷账本…</p>
+    </section>
+
+    <nav class="defects-pagination" id="defectsPagination" aria-label="Pagination"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p><strong>共建贡献者</strong>：本项目由开源社区平等共建，衷心感谢每一位参与者的支持与贡献。</p>
+        <div class="footer-contributors" data-contributors-root="../" aria-label="共建贡献者">
+          <a class="contributor-all" href="https://github.com/lean-cn-law/lean-cn-law/graphs/contributors" target="_blank" rel="noopener">全部贡献者 →</a>
+        </div>
+        <p>内容用于立法技术研究与公共讨论，不构成个案法律意见。</p>
+        <button class="epigraph-trigger" id="epigraphTrigger" data-root="../" type="button" title="点击切换题记与彩蛋">
+          <svg class="epigraph-crest" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 2 L14.8 9.2 L22 12 L14.8 14.8 L12 22 L9.2 14.8 L2 12 L9.2 9.2 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+</svg>
+          <span class="epigraph-text">水之流转，法之衡平。</span>
+        </button>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">门户首页</a><a href="../docs/dashboard.html">进度仪表盘</a><a href="index.html">复核中心</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js?v=20261210a"></script>
+  <script src="../assets/defects.js?v=20261213a"></script>
+</body>
+</html>

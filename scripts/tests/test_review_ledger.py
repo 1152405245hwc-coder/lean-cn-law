@@ -34,3 +34,18 @@ class ReviewLedgerTests(unittest.TestCase):
             ledger.group_events([event, event], self.index)
         with self.assertRaises(ValueError):
             ledger.group_events([dict(event, kind="decision", pr=None)], self.index)
+
+    def test_dashboard_rejects_partial_edits(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import build_site
+        with TemporaryDirectory() as directory, patch.object(
+            build_site.subprocess, "check_output", return_value=b"previous"
+        ):
+            root = Path(directory)
+            page = root / "dashboard.html"
+            targets = [(page, "dashboard.html", "current")]
+            for body in ("previous", "current", "partial"):
+                page.write_text(body, encoding="utf-8")
+                errors = build_site.check_isolated_pages(root, targets, "a" * 40)
+                self.assertEqual(bool(errors), body == "partial")

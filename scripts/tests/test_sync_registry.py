@@ -296,13 +296,17 @@ end Outer
 
         # Public README and portal ledgers use plain language for general readers (zero internal jargon).
         self.assertIn("全国 300 部法律基础形式化", zh_block)
-        self.assertIn("重点法规逐条精读验证", zh_block)
-        self.assertIn("法律漏洞发现与专业核验", zh_block)
+        self.assertIn("逐条深度形式化（Lean 4 语义建模）", zh_block)
+        self.assertIn("法律漏洞发现与人工复核", zh_block)
         self.assertIn("8 大法律部门", zh_block)
+        self.assertIn("详细进度仪表盘", zh_block)
+        self.assertIn("疑似漏洞复核中心", zh_block)
         self.assertIn("300 National Laws: Baseline Formalization", en_block)
-        self.assertIn("In-Depth Statute-by-Statute Verification", en_block)
-        self.assertIn("Legal Issues Found & Expert Verification", en_block)
-        self.assertIn("8 major legal branches", en_block)
+        self.assertIn("Article-by-Article Deep Formalization (Lean 4)", en_block)
+        self.assertIn("Defect Discovery & Human Legal Review", en_block)
+        self.assertIn("8 legal departments", en_block)
+        self.assertIn("Progress Dashboard", en_block)
+        self.assertIn("Defect Review Center", en_block)
 
         for zh_pub in (zh_block, zh_portal):
             for jargon in ("语料", "模块", "核心定理", "公开定理", "结构定理", "路径定理", "定理", "sorry", "Hohfeldian", "Layer-1", "Layer-2"):
@@ -315,10 +319,14 @@ end Outer
         self.assertIsNotNone(metrics["national_z3"])
         self.assertEqual(metrics["z3_lean_topics"], 10)
         self.assertEqual(metrics["z3_lean_theorems"], 38)
-        self.assertIn("36 项", zh_block)
-        self.assertIn("22 处", zh_portal)
-        self.assertIn("36** numeric/boundary issues", en_block)
-        self.assertIn("22 provisions mathematically proved", en_portal)
+        self.assertIsNotNone(metrics["admin_regs"])
+        self.assertIsNotNone(metrics["defect_ledger"])
+        dl_summary = metrics["defect_ledger"]["summary"]
+        self.assertIn(f"已人工复核实锤 **{dl_summary['confirmed_total']} 项**", zh_block)
+        self.assertIn(f"机器筛出待人工复核 **{dl_summary['candidate_to_review_total']} 项**", zh_block)
+        self.assertIn(f"已人工复核实锤 {dl_summary['confirmed_total']} 项", zh_portal)
+        self.assertIn(f"**{dl_summary['confirmed_total']}** confirmed by human review", en_block)
+        self.assertIn(f"{dl_summary['candidate_to_review_total']} machine-screened", en_portal)
 
         norms_str = f"{metrics['national_norms']['totals']['norms_compiled']:,}"
         checks_str = f"{metrics['audited_theorems']:,}"
@@ -335,24 +343,25 @@ end Outer
         status_no_skel = sync_registry.render_status_table_zh(no_skel)
         self.assertIn(f"{norm_thms_str} 条定理", status_no_skel)
 
-        no_sem = dict(base, semantic_300=None)
-        zh_no_sem = sync_registry.render_readme_summary_zh(no_sem)
-        en_no_sem = sync_registry.render_readme_summary_en(no_sem)
-        self.assertNotIn("盲审后仍有", zh_no_sem)
-        self.assertNotIn("blind-screened candidates", en_no_sem)
-
         no_z3 = dict(base, national_z3=None)
         self.assertNotIn("NationalZ3Discoveries", sync_registry.render_status_table_zh(no_z3))
         self.assertNotIn("NationalZ3Discoveries", sync_registry.render_status_table_en(no_z3))
-        self.assertNotIn("Z3 数值边界求解", sync_registry.render_readme_summary_zh(no_z3))
-        self.assertNotIn("Z3 solver", sync_registry.render_readme_summary_en(no_z3))
+
+        no_admin = dict(base, admin_regs=None)
+        self.assertNotIn("国务院行政法规", sync_registry.render_readme_summary_zh(no_admin))
+        self.assertNotIn("State Council administrative regulations", sync_registry.render_readme_summary_en(no_admin))
+
+        no_ledger = dict(base, defect_ledger=None)
+        self.assertNotIn("统一双桶缺陷账本", sync_registry.render_status_table_zh(no_ledger))
+        self.assertIn("已人工复核实锤", sync_registry.render_readme_summary_zh(no_ledger))
+        self.assertIn("confirmed by human review", sync_registry.render_readme_summary_en(no_ledger))
 
         no_norms = dict(base, national_norms=None)
         zh_no_norms = sync_registry.render_readme_summary_zh(no_norms)
         en_no_norms = sync_registry.render_readme_summary_en(no_norms)
         self.assertIn("**100%**", zh_no_norms)
-        self.assertIn("structural baseline and health checks", en_no_norms)
-        self.assertNotIn("规范编译", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
+        self.assertIn("baseline formalization and health checks", en_no_norms)
+        self.assertNotIn("逐字核验规则", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
 
 
 if __name__ == "__main__":
