@@ -1,0 +1,78 @@
+name: Triage & Auto-Label Issues and PRs
+
+# Absorbs community proposals #1463 (@Acfufu) and #1616 (@Penryn-wu) using ONLY
+# the built-in GITHUB_TOKEN (zero extra secrets) with strict fork-safety guards:
+# - Always checks out trusted `main` with `persist-credentials: false`.
+# - Never checks out or executes untrusted fork PR code.
+# - Reads untrusted event payloads exclusively from $GITHUB_EVENT_PATH in Python
+#   (never interpolated into shell commands).
+# - Non-destructive: only adds missing labels and never overwrites manual human edits.
+
+on:
+  issues:
+    types: [opened, edited]
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      item_number:
+        description: "Optional Issue or PR number to classify"
+        required: false
+        type: string
+      dry_run:
+        description: "Print planned labels without applying them"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: triage-and-label-${{ github.event.issue.number || github.event.pull_request.number || github.event.inputs.item_number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  triage:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted main (never fork PR code)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Classify and apply missing triage labels
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          INPUT_ITEM_NUMBER: ${{ github.event.inputs.item_number }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            args=("--triage-item" "$INPUT_ITEM_NUMBER" "--repo" "$GITHUB_REPOSITORY")
+            if [ "$INPUT_DRY_RUN" != "false" ]; then
+              args+=("--dry-run")
+            fi
+            if [ -z "$INPUT_ITEM_NUMBER" ]; then
+              echo "No item_number provided for workflow_dispatch; exiting cleanly."
+              exit 0
+            fi
+            python3 scripts/repo_rsi_digest.py "${args[@]}"
+          else
+            python3 scripts/repo_rsi_digest.py \
+              --triage-event "$GITHUB_EVENT_PATH" \
+              --event-name "$GITHUB_EVENT_NAME" \
+              --repo "$GITHUB_REPOSITORY"
+          fi

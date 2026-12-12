@@ -6,7 +6,7 @@
   <title>仓库架构与开发者指南 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
   <meta name="description" content="面向开发与形式化贡献者的目录结构、Lean 4.36.0 环境配置、一键校验流水线与新增中国法律 5 步指南。">
-  <link rel="canonical" href="https://lean-cn-law.github.io/docs/developer-guide.html">
+  <link rel="canonical" href="https://lean-cn-law.com/docs/developer-guide.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +55,9 @@
           <li><a href="#sec-4">四、常见工程排障与约定</a></li>
           <li><a href="#sec-5">五、自动搜索边界反例</a></li>
           <li><a href="#sec-6">离线核验候选规范</a></li>
+          <li><a href="#sec-7">六、反隐藏冲突、术语相对性与官方 Agent Skills 集成</a></li>
+          <li><a href="#sec-8">七、公有领域司法解释与指导性案例合规核验入库流程（M3.5）</a></li>
+          <li><a href="#sec-9">八、GitHub Projects CLI 认领与 PR 状态同步</a></li>
       </ul>
     </aside>
 
@@ -67,6 +70,7 @@
 <hr>
 <h2 id="sec-1">一、目录结构与变更边界</h2>
 <pre><code>lean-cn-law/
+├── .agents/skills/         # 官方 6 模块 Agent Skills 套件与索引（面向所有兼容 AI 助手）
 ├── corpus/                 # 官方规范性文本逐字原文 + manifest.json（仅通过 fetch_corpus.py 更新）
 ├── CnLaw/
 │   ├── Kernel/             # 手写核心原语（Basic, Fault, Norm, Index, Interpretation, InterpretiveAuthority, Organization）
@@ -130,6 +134,10 @@
 <ul><li><strong>三值认识状态（<code>FactStatus</code>）</strong>：以 <code>established</code> / <code>negated</code> / <code>undetermined</code> 及强 Kleene 逻辑表达事实与裁决前提，确保未查明事实或需有权机关裁决的情形永不静默塌缩为布尔值；</li><li><strong>时态地域、边界、关系与代码模型</strong>：将地域逻辑身份（<code>TerritoryId</code>）、地理边界版本（<code>BoundaryId</code>）、外部编码（<code>TerritoryCode</code>，仅作元数据而非设立地域或授权利源）、隶属关系、带时间窗的地域关系（<code>TerritoryRelation</code>）与有效区间分离；以四值 <code>TerritoryAnchor</code>（<code>anchored</code> / <code>unanchored</code> / <code>undetermined</code> / <code>conflict</code>）锚定固定历史边界、动态行政区划、功能区域及须具备显式 <code>referenceExecutionFor</code> 关系的参照执行区域，并永久留存已废止历史代码及校验施行后废码永不复用；</li><li><strong>时态组织与关系模型</strong>：将组织身份（<code>OrgId</code>）与可变名称、法定类型标签（<code>OrgType</code>）、上级/成员/监督/承继关系（<code>OrgRelation</code>）及职能变迁分离，按日期解析并拦截非法或重叠时间窗；</li><li><strong>权限评估、转授权链条与地域性暂时调整／暂停适用</strong>：区分固有职权、实体法职权、特定授权决定、行政委托与被禁止的转授权，允许转授权时仍强制核验显式 <code>DelegationLink</code> 链条；<code>evaluateAdjustmentWithTerritories</code> 要求每个参照执行区通过 <code>ReferenceAreaCase</code> 成对绑定自身的地域锚定与适用前提（不借用同决定其他已锚定参照区的关系依据），并先匹配目标条文、事项和日期再查相关地域档案，严格分离全国文本效力与个案适用，功能区归属未知或期满无后续决定时保持未决；<code>resolveProvisionWithOrgCerts</code>、<code>resolveValidityWithOrgCerts</code> 与 <code>evaluateProvisionWithOrgCertsAndAdjustments</code> 将查询日期 <code>d</code> 与 <code>BoundaryExceptionCert</code> 核验日期绑定到单一入口，经 <code>resolveGrantById</code> 从核验过的 <code>grants</code> 注册表唯一查回授权，并在 <code>AuthorizedExceptionScope</code> 内原子绑定 <code>(matter, kind, ancestorScope, targetScope)</code>，防止跨事项拼装或查询日与核验日错配。</li></ul>
 <p>版本化中国法源与回归样例位于 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/Organization/Authority.lean" target="_blank" rel="noopener"><code>CnLaw/Semantics/Constitutional/Organization/Authority.lean</code></a>，严格区分<strong>官方实证档案</strong>与<strong>受控假设复算夹具</strong>：平滑衔接 <code>Legislation.Body</code>、<code>Legislation.Authority</code>、<code>Legislation.Grant</code>（完整沿用原授权事项、排除事项、<code>governedByLaw</code> 及公历次日 <code>nextYmdDay</code> 精确截止边界）与 <code>Legislation.Rules.Department</code>；覆盖上海 2015 年国务院区划批复（<code>2015-10-13</code>）与 2016 年新静安区机关正式履职（<code>2016-03-30</code>）、2023 年证监会机构改革六阶段连续沿革（一般证券监管与企业债发行注册分权，严格区分 <code>2023-04-21</code> 过渡期、<code>2023-10-20</code> 过渡截止、<code>2023-10-23</code> 常规移交交易所与 <code>2023-10-29</code> “三定”施行，杜绝 <code>2023-04-21</code> 前借一般授权验真企业债）与 2024 年《国务院组织法》第 14 条、锚定中国（上海）自贸试验区（<code>国发〔2013〕38号</code>）及参照执行的浦东新区、奉贤区其他区域（沪府规〔2021〕7号）的 2021-04-29 自贸区决定（2015 年《立法法》第 13 条，2023 年修正后为第 16 条）衔接基于 <code>ProvisionAddr</code> 与 <code>ExternalEdition</code>（不构造虚假快照 SHA-256）的《会计法》2017 第 36 条→2024 第 34 条沿革及 <code>财办会〔2021〕20号</code>／<code>财办会〔2025〕6号</code> 五阶段全时间轴衔接规则（单列 <code>2021-07-01</code> 试点前状态），以及显式标注的匿名复算夹具与全要素单日源边界例外桥接回归证明。</p>
 <p>需要同时获取全国效力和地域适用时，向 <code>evaluateProvisionValidityAndApplicabilityWithOrgCerts</code> 传入版本内地址 <code>ProvisionAddr</code> 和查询日。它在同一天核验证书并解析效力，在 <code>ProvisionEvaluation.textValidity</code> 中保留 <code>ValidityAnswer</code>（含直接或继承的效力窗口），用同一效力答案计算 <code>caseApplicability</code>。全国效力未知、冲突或条文未处于施行状态时，地域结果保留相应状态。地域事实未决或案件日期冲突时，全国效力仍可独立读取。调用者已有独立的例外验证器时，可用 <code>evaluateProvisionValidityAndApplicability</code>；既有的两个地域查询入口继续返回 <code>caseApplicability</code>。地址只用于查询登记的效力档案。需要验证正文结构和语料摘要时，使用 <code>resolveValidityWithOrgCerts</code> 的 <code>TextPosition</code> 入口。</p>
+<h3>通用法律公历、法定期间与时效／除斥期间内核（Issue #1295）</h3>
+<p>通用内核 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/TimePeriod.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/TimePeriod.lean</code></a>（仅导入 <code>CnLaw.Kernel.DatedReference</code>，零外部依赖）提供三组可复用原语：</p>
+<ul><li><strong>精确公历原语与双射定理（<code>Ymd</code>）</strong>：提供闰年与月末天数校验、<code>Ymd ↔ DatedReference.Day (YYYYMMDD)</code> 及 <code>Ymd ↔ 格里高利序数日 (0001-01-01 ↦ 1)</code> 的 O(1) 双向逆与严格保序证明、星期计算及按日／按月／按年加减（区分始日不计入对应日规则与当日计入不二次截断的 <code>addMonthsInclusive?</code>）；</li><li><strong>Fail-Closed 法定休假日顺延与工作日引擎</strong>：<code>DayClass</code> 严格区分 <code>workday</code>、<code>statutoryHoliday</code>、<code>unknown</code> 与 <code>conflict</code>；<code>adjustForHoliday</code> 与工作日计数在遇到未录入日期（<code>.missingHolidayData</code>）、冲突日程（<code>.scheduleConflict</code>）或步数耗尽（<code>.fuelExhausted</code>）时分别 fail-closed，并证明顺延结果满足首日工作日极小性；配套 <code>addHours</code> 与 <code>checkDeadline</code> 覆盖按小时期间及末日截止时刻（24:00 或业务停止时间）校验；</li><li><strong>时效与除斥期间状态机</strong>：通过 <code>PeriodRegime</code> 区分普通诉讼时效（适用中止与中断，不适用延长）、最长保护期（不适用中止与中断，可由法院延长）与除斥期间（不适用中止、中断与延长）；<code>suspensionTailStart?</code> 基于未顺延届满日精确计算最后六个月起算日，防止节假日顺延压缩中止窗口或将中止误用于二十年封顶；<code>replayEventsWithObstacles</code> 支持跨中断延续的持续障碍与重叠程序推进，并在末日中断时强制核验 <code>lastDayClock</code>。</li></ul>
+<p>配套语义桥接层位于 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryTimePeriod.lean" target="_blank" rel="noopener"><code>CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryTimePeriod.lean</code></a>，将 <code>CivilTimeLimits.Calendar</code> 实例化为经证明的真实公历与《民法典》第 200–204 条期间引擎（逐项复算 <code>CivilTimeLimits.marchCalendar</code> 并证明 <code>checkDeadline</code> 与 <code>CivilTimeLimits.afterCutoff</code> / <code>afterClosing</code> 一致），提供 <code>Epistemic ↔ Organization.FactStatus</code> 无损双射，并锚定《民法典》第 188、194、195、197、199、200–204 条与《民法典总则编解释》第 35、38 条以及国办发明电〔2023〕7号 2024 年 5 月节假日局部窗口回归证明。</p>
 <h3>历史引用的废止依据</h3>
 <p>在 <code>scripts/fetch_corpus.py</code> 中登记 <code>ParagraphRepeal</code> 时，可用 <code>authority_evidence</code> 记录依据条内的款号（<code>paragraph</code>）、人工核对的完整直接废止声明（<code>sentence</code>），以及这次核对所用的整份单文件 Markdown 依据语料的 SHA-256（<code>source_sha256</code>）。该指纹固定了人工认定该句属于直接废止声明时核对的来源版本和上下文。复核时须读完整上下文，包括其他款。通过 <code>scripts/fetch_corpus.py --only &lt;目标语料 ID&gt;</code> 更新清单，再运行 <code>scripts/build_skeleton.py</code>。</p>
 <p>生成器核验登记能否在原语料中重定位。它用实际解析的同一份字节核对证据指纹，并检查引用两端的登记地址、同款指向目标的唯一性，以及原文声明在该款起始行的完整文本。当前支持以单一款级援引为主语的「同时废止。」完整句。符合条件时，<code>reports/skeleton_audit.json</code> 的 <code>historical_ref_details</code> 附加 <code>repeal_authority</code>，记录语料路径、从 1 起算的行号、原文句和清单登记的生效日。依据文件任一处变化后，记录保留原有字段，重新核对语境后方可更新证据指纹。</p>
@@ -163,7 +171,7 @@ python scripts/verify.py</code></pre>
 <h2 id="sec-3">三、新增法规与第三阶段批量流水线开发</h2>
 <p>本仓库现已同时支持<strong>单部法规专题精雕（5 步 Recipe）</strong>与<strong>第三阶段自动化批量流水线及四轨纵深（M3.1–M3.6）</strong>两条并行研发路径：</p>
 <h3>路径 A：单部法规或深度专题精雕（5 步 Recipe）</h3>
-<ol><li><strong>收录权威原文</strong>：在 <code>scripts/fetch_corpus.py</code>（或专项配置如 <code>scripts/civil_source_specs.json</code>）中注册新法律的权威来源、效力位阶（<code>norm_level</code>）、路径与生效日期，运行 <code>python scripts/fetch_corpus.py</code> 拉取文本并锁定 SHA-256。</li><li><strong>生成规范骨架</strong>：在 <code>scripts/build_skeleton.py</code> 的 <code>MODULE_NAMES</code> 中添加映射并运行 <code>python scripts/build_skeleton.py</code>，自动生成条号连续性、括号配对、开放纹理统计及<strong>分块 <code>allRefsOk_append</code> 交叉引用内核证明</strong>（无需全局 <code>maxRecDepth</code>）。</li><li><strong>语义精装与边界定理（如适用）</strong>：在 <code>CnLaw/Semantics/&lt;Dept&gt;/&lt;Topic&gt;/&lt;Module&gt;.lean</code> 中编写可执行模型、性质定理、发现的漏洞定理以及<strong>经证明消除漏洞的修法草案补丁定理</strong>：<ul><li>金额统一用整数“分”（<code>Nat</code>），继承/比例份额用正分母有理数，杜绝浮点误差；</li><li>对返回 <code>Option</code> 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 <code>none</code> 分支与边界值的全称量化定理。</li></ul></li><li><strong>分片映射与结构化报表（零全局热点冲突）</strong>：将双语法条与定理映射写入 <code>docs/mapping/&lt;dept&gt;/</code> 与 <code>docs/en/mapping/&lt;dept&gt;/</code>（或对应部门分片文件），独立专题笔记放入 <code>docs/topics/&lt;dept&gt;/</code>（与 <code>docs/en/topics/&lt;dept&gt;/</code>），并在 <code>Main.lean</code> 按需追加算例输出；无需在专题 PR 中手改 <code>CnLaw.lean</code>、<code>CnLaw/AxiomAudit.lean</code> 或 <code>docs/{,en/}legal-mapping.md</code>。若存在经严格证明的漏洞或规则盲区，将其登记入 <code>scripts/build_skeleton.py</code> 的 <code>SEMANTIC_FAULTS</code> 并重跑 <code>python scripts/build_skeleton.py</code>。</li><li><strong>双语文档同步与全量核验</strong>：<ul><li>新增研究发现与修法建议分别置于 <code>docs/findings-for-public.md</code>、<code>docs/amendment-proposals.md</code> 及英文版的 <code>&lt;!-- phase:v0.3 --&gt;</code> 分区；一、二期归档报告以 <code>v0.2.0</code> 标签为基准不可修改。</li><li>不要在开发 PR 中混入 <code>site/public/</code> 图文公众报告；</li><li>如修改了站点渲染的文档页面（<code>ROADMAP.md</code>、<code>CONTRIBUTING.md</code>、<code>developer-guide.md</code>、<code>maintainer-playbook.md</code>、<code>audit-log.md</code> 等），运行 <code>python scripts/build_site.py --exclude-phase3</code> 刷新对应 HTML；</li><li>依次跑通 <code>build_skeleton.py --check</code>、<code>sync_registry.py --check-topic</code>、<code>build_site.py --check-topic</code>、<code>sync_contributors.py --check</code> 与 <code>verify.py</code>。</li></ul></li></ol>
+<ol><li><strong>收录权威原文</strong>：在 <code>scripts/fetch_corpus.py</code>（或专项配置如 <code>scripts/civil_source_specs.json</code>）中注册新法律的权威来源、效力位阶（<code>norm_level</code>）、路径与生效日期，运行 <code>python scripts/fetch_corpus.py</code> 拉取文本并锁定 SHA-256。</li><li><strong>生成规范骨架</strong>：在 <code>scripts/build_skeleton.py</code> 的 <code>MODULE_NAMES</code> 中添加映射并运行 <code>python scripts/build_skeleton.py</code>，自动生成条号连续性、括号配对、开放纹理统计及<strong>分块 <code>allRefsOk_append</code> 交叉引用内核证明</strong>（无需全局 <code>maxRecDepth</code>）。</li><li><strong>语义精装与边界定理（如适用）</strong>：在 <code>CnLaw/Semantics/&lt;Dept&gt;/&lt;Topic&gt;/&lt;Module&gt;.lean</code> 中编写可执行模型、性质定理、发现的漏洞定理以及<strong>经证明消除漏洞的修法草案补丁定理</strong>：<ul><li><strong>精确算术表达</strong>：金额统一用整数“分”（<code>Nat</code>），继承/比例份额用正分母有理数，杜绝浮点误差；</li><li><strong>防御性校验与边界定理</strong>：对返回 <code>Option</code> 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 <code>none</code> 分支与边界值的全称量化定理；</li><li><strong>反隐藏冲突铁律（No-Hiding Rule）与法律术语相对性（Legal Term Relativity）</strong>：建模中遇法条冲突、边界真空、罚则倒挂或多重合法解释时，严禁通过添设原文之外的人工前提静默绕过，须如实建模（多解释情形使用 <code>CnLaw/Kernel/Interpretation.lean</code>）、证明反例或分歧定理并登记入缺陷队列；同一中文法律术语（如善意、占有、亲属、重大损失等）按具体法律与条款限定作用域，避免将异义概念混为单一全局类型（详见下文「反隐藏冲突、术语相对性与官方 Agent Skills 集成」）。</li></ul></li><li><strong>分片映射与结构化报表（零全局热点冲突）</strong>：将双语法条与定理映射写入 <code>docs/mapping/&lt;dept&gt;/</code> 与 <code>docs/en/mapping/&lt;dept&gt;/</code>（或对应部门分片文件），独立专题笔记放入 <code>docs/topics/&lt;dept&gt;/</code>（与 <code>docs/en/topics/&lt;dept&gt;/</code>），并在 <code>Main.lean</code> 按需追加算例输出；无需在专题 PR 中手改 <code>CnLaw.lean</code>、<code>CnLaw/AxiomAudit.lean</code> 或 <code>docs/{,en/}legal-mapping.md</code>。若存在经严格证明的漏洞或规则盲区，将其登记入 <code>scripts/build_skeleton.py</code> 的 <code>SEMANTIC_FAULTS</code> 并重跑 <code>python scripts/build_skeleton.py</code>。</li><li><strong>双语文档同步与全量核验</strong>：<ul><li>新增研究发现与修法建议分别置于 <code>docs/findings-for-public.md</code>、<code>docs/amendment-proposals.md</code> 及英文版的 <code>&lt;!-- phase:v0.3 --&gt;</code> 分区；一、二期归档报告以 <code>v0.2.0</code> 标签为基准不可修改。</li><li>不要在开发 PR 中混入 <code>site/public/</code> 图文公众报告；</li><li>如修改了站点渲染的文档页面（<code>ROADMAP.md</code>、<code>CONTRIBUTING.md</code>、<code>developer-guide.md</code>、<code>maintainer-playbook.md</code>、<code>audit-log.md</code> 等），运行 <code>python scripts/build_site.py --exclude-phase3</code> 刷新对应 HTML；</li><li>依次跑通 <code>build_skeleton.py --check</code>、<code>sync_registry.py --check-topic</code>、<code>build_site.py --check-topic</code>、<code>sync_contributors.py --check</code> 与 <code>verify.py</code>。</li></ul></li></ol>
 <h3>路径 B：第三阶段批量流水线开发约束（M3.1–M3.6）</h3>
 <ul><li><strong>专题 PR（零全局热点冲突）</strong>：新增 <code>CnLaw/Semantics/&lt;Dept&gt;/...</code> 模块及分片映射（推荐写入 <code>docs/mapping/&lt;dept&gt;/&lt;topic&gt;.md</code> 与 <code>docs/en/mapping/&lt;dept&gt;/&lt;topic&gt;.md</code>，或对应的 <code>docs/mapping/&lt;dept&gt;.md</code>）即可，<strong>无需</strong>手工编辑 <code>CnLaw.lean</code>、<code>CnLaw/AxiomAudit.lean</code>、<code>docs/{,en/}legal-mapping.md</code>、<code>site/{,en/}research/phase-3.html</code>，也无需改写双语 README、STATUS 与门户首页的统计块。本地运行 <code>python scripts/sync_registry.py --check-topic</code>、<code>python scripts/build_site.py --check-topic</code> 与 <code>python scripts/verify.py</code> 即可在隔离状态下验证全量注册、公理依赖与页面渲染；合入 <code>main</code> 后，自动化流水线统一刷新全部自动生成文件。</li></ul>
 <p>面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 <a href="roadmap.html"><code>docs/ROADMAP.md</code></a>），须遵守四条架构红线：</p>
@@ -218,6 +226,94 @@ lake env lean NormSample.lean</code></pre>
 <div class="table-scroll"><table><thead><tr><th>输入</th><th>约定</th></tr></thead><tbody><tr><td><code>schema</code>、<code>model</code>、<code>prompt</code></td><td>格式版本为 <code>cnlaw.norm.v1</code>，另两个字段记录模型与提示词版本。人工标注也应注明来源。</td></tr><tr><td><code>as_of</code></td><td>ISO 公历日期。按该日核验文本效力。</td></tr><tr><td><code>source</code>、<code>refs</code></td><td>来源和每个引用均包含语料版本 <code>corpus</code>、锁定的 <code>sha256</code>、整数条号 <code>article</code>、可选增设号 <code>suffix</code> 与一基路径数组 <code>path</code>。空数组代表整条。</td></tr><tr><td><code>kind</code>、<code>who</code>、<code>what</code>、<code>quote</code></td><td>规范类型、主体、行为和指定节点内的连续逐字引文。空白、标点和款项位置均参与比对。</td></tr><tr><td>可选字段</td><td>字符串 <code>when</code>、<code>amt</code>、<code>scope</code>，字符串列表 <code>cond</code>、<code>exc</code>、<code>external_facts</code>。最后一项保留须由外部查明的事实。</td></tr></tbody></table></div>
 <p>程序先核对语料文件摘要，再依官方文本的实际条、款、项、目匹配引文。日期证据与 Lean 共用条款效力窗口。找不到更具体的条款规则时继承该版本的窗口，已登记的局部废止只影响自身和下级结构。完全缺少效力依据时报告 <code>unknown_validity</code>。 若宽范围引文只出现在已废止或尚未施行的下级条款，程序拒绝该引文。草案、未收录的法域和个案时际适用须另行判断。</p>
 <p>Lean 输出保留逐项位置、引用、版本与外部事实，并生成对应的结构、时间窗口和 <code>Coverage.ok</code> 证明。现有 <code>Norm.refs</code> 只存条或款，完整的项、目路径另存于同条记录的 <code>targets</code>。通过项在 JSON 中标为 <code>semantic_review: pending</code>。规范类型、主体、行为与例外仍须法学复核。引用核验覆盖输入列出的目标，引用是否完整也由复核确认。完整核验会实际编译示例产物。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/scripts/tests/fixtures/norm_candidates.jsonl" target="_blank" rel="noopener">混合样本</a></p>
+<hr>
+<h2 id="sec-7">六、反隐藏冲突、术语相对性与官方 Agent Skills 集成</h2>
+<h3>1. 官方 Agent Skills 套件（<code>.agents/skills/</code>）</h3>
+<p>仓库根目录 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/README.md" target="_blank" rel="noopener"><code>.agents/skills/</code></a> 提供 6 个标准 <code>SKILL.md</code> 模块（<code>lean-cn-law-start</code>、<code>lean-cn-law-legal-review</code>、<code>lean-cn-law-formalize</code>、<code>lean-cn-law-domain-lead</code>、<code>lean-cn-law-pr-review</code>、<code>lean-cn-law-governance-rsi</code>），将本地校验命令、Project #1 查重与认领规范、零冲突专题 PR 边界与三维审查清单直接编入 AI 可执行的标准流程：</p>
+<ul><li>贡献者向 Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问等工具粘贴 <a href="contributing.html"><code>CONTRIBUTING.md</code></a> 中的三句话提示词即可启动分流；</li><li>改动仓库目录结构、校验脚本或协作约定时，须同步更新受影响的 <code>.agents/skills/*/SKILL.md</code>，防止文档与 AI 实际执行漂移。</li></ul>
+<h3>2. 反隐藏冲突铁律（The No-Hiding Rule）</h3>
+<p>在正面形式化一部法律或某一章节时，开发者经常会遇到原法条本身存在的边界缺口、数值断崖、罚则上限倒挂、表决死锁、失效旧法引用或多重合法解释分歧。<strong>严禁为了凑出“全部通过的漂亮正面定理”而静默修补条文缺陷</strong>（例如擅自添加原文未规定的前置条件、过滤掉触发倒挂的区间或弱化定理结论）：</p>
+<ol><li><strong>如实编码原文</strong>：按现行有效逐字原文忠实构建可执行函数；若存在文义、体系、目的等多重可接受解释，使用 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/Interpretation.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/Interpretation.lean</code></a> 将各候选分支连同法源依据并列建模。</li><li><strong>显性证出冲突</strong>：编写非平凡的反例定理或分歧定理（严禁 <code>True</code>、<code>1 = 1</code> 或在假设中循环预设矛盾的假定理），明确给出触发冲突的具体输入 WITNESS。</li><li><strong>接入双桶复核</strong>：将该项同步登记入 <code>SEMANTIC_FAULTS</code>（或分片映射与对应部门 <code>legal-review</code> 队列），并可另附消除瑕疵的候选修法补丁定理，交由法学复核者按 <code>legislativeDefect</code> / <code>interpretiveGap</code> / <code>constructiveLeave</code> 诚实定性。</li></ol>
+<h3>3. 法律术语相对性（Legal Term Relativity，致谢余昊迪）</h3>
+<p>正如社区讨论与 M3.2 法定定义抽取（<code>python scripts/extract_definitions.py</code>）反复印证的，同一中文法律术语在不同部门法、不同单行法甚至同一法典不同编章中往往具有不同外延与构成要件（例如「善意」「占有」「亲属」「近亲属」「重大损失」「经营者」「行政行为」「内水」「船舶」等）：</p>
+<ul><li><strong>按法、按条限定作用域</strong>：除非制定法明文规定转致适用另一部法律的定义，每个法律概念的类型或谓词均须定义在对应法律/专题命名空间下（并在映射表注明定义条号与施行版本），严禁跨法混用同一全局类型；</li><li><strong>通用原语边界</strong>：仅将与具体实体法语义无关的基础结构（精确金额、有理数份额、公历日期与效力窗口、规范位阶、多解释框架）抽象至 <code>CnLaw/Kernel/</code> 或 <code>CnLaw/Semantics/Shared/</code>。</li></ul>
+<hr>
+<h2 id="sec-8">七、公有领域司法解释与指导性案例合规核验入库流程（M3.5）</h2>
+<p>M3.5 推进两高司法解释深度可执行建模与指导性案例回放校准时，若开发者本地配置了已被 <code>.gitignore</code> 隔离的 <code>local_refs/</code> 参考库，须严格执行<strong>公有领域分流核验 + 商业出版物防火墙</strong>流程：</p>
+<ol><li><strong>只从公有领域目录取源（<code>local_refs/public_domain/</code>）</strong>：<ul><li>司法解释：<code>local_refs/public_domain/judicial_interpretations/latest_or_standalone/</code>（并对照 <code>superseded_historical_editions/</code> 核验修订、局部废止与时间效力衔接）；</li><li>指导性案例与官方典型案例：<code>local_refs/public_domain/guiding_cases/</code> 下的 <code>spc/</code>（最高法指导性案例）、<code>spp/</code>（最高检指导性案例）与 <code>moj_administrative_reconsideration/</code>（司法部行政复议典型案例）。</li></ul></li><li><strong>独立官方交叉核验与版本边界锁定</strong>：<ul><li>将拟入库文本与最高人民法院公报/官网、最高人民检察院官网或国家法律法规数据库交叉核对文号（如 <code>法释〔2020〕15号</code>）、公布日、施行日及后续修改/局部废止决定（如某款已被后续解释废止的，须在 <code>fetch_corpus.py</code> 登记 <code>ParagraphRepeal</code>）；</li><li>在 <code>scripts/fetch_corpus.py</code> 或 <code>scripts/civil_source_specs.json</code> 登记来源元数据与官方正文指纹（<code>expected_text_sha256</code>），运行 <code>fetch_corpus.py</code> 与 <code>build_skeleton.py</code> 锁定 <code>corpus/manifest.json</code> 的 SHA-256。</li></ul></li><li><strong>可执行建模与判例回放校验</strong>：<ul><li>将核心规则写入 <code>CnLaw/Semantics/&lt;Dept&gt;/&lt;Topic&gt;/</code> 并与主法条文联动验证（直接检出“主法留白但解释已填补”或“跨解释口径冲突”）；</li><li>将指导性案例的核心事实与裁判要旨转化为 <code>scripts/judgments/&lt;name&gt;.lean</code> 可执行回放（含 <code>main : IO UInt32</code>），用于反向校准法条模型与佐证实务分歧，绝不将其改造成个案裁判打分器。</li></ul></li><li><strong>严禁商业出版物污染公开仓库（绝对红线）</strong>：<ul><li><code>local_refs/commercial_books_local_only/</code> 中的商业出版社专著（如出版《理解与适用》丛书、年度案例汇编、学者评析）仅可作为研究者<strong>线下排除模型假阳性</strong>的辅助参考；</li><li><strong>严禁</strong>将任何受著作权保护的商业专著文件、OCR 文本或摘录片段提交至 <code>corpus/</code>、Lean 注释、Markdown 文档、Issue 评论或 PR 正文（详见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/NOTICE" target="_blank" rel="noopener"><code>NOTICE</code></a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/GOVERNANCE.md" target="_blank" rel="noopener"><code>GOVERNANCE.md</code></a>）。</li></ul></li></ol>
+<hr>
+<h2 id="sec-9">八、GitHub Projects CLI 认领与 PR 状态同步</h2>
+<blockquote><p>本节吸收社区实践（见 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/1685" target="_blank" rel="noopener">#1685</a>），提供完整的命令行查重、认领与 PR 状态回填流程。</p></blockquote>
+<p>在同一 Bash 会话中分段运行。需要 <code>gh</code>、<code>awk</code> 和指向项目主仓的 <code>upstream</code>。先运行 <code>git fetch upstream main</code>。任一步报错或结果不完整时先停止并核实，特别是写入超时后应先查原卡。</p>
+<h3>1. 只读检查与查重</h3>
+<pre><code>repo=lean-cn-law/lean-cn-law
+owner=lean-cn-law
+gh auth status
+identity=$(gh api graphql -f query=&#x27;{viewer{id login} organization(login:&quot;lean-cn-law&quot;){
+  projectV2(number:1){id viewerCanUpdate items{totalCount}}}}&#x27; \
+  --jq &#x27;.data | .organization.projectV2 as $p |
+        [.viewer.id,.viewer.login,$p.id,$p.viewerCanUpdate,$p.items.totalCount] | @tsv&#x27;)
+read -r user login project writable count &lt;&lt;&lt; &quot;$identity&quot;
+echo &quot;$login $project writable=$writable items=$count&quot;
+gh project field-list 1 --owner &quot;$owner&quot; --format json
+gh project item-list 1 --owner &quot;$owner&quot; --limit 1000 --format json \
+  --jq &#x27;{totalCount, fetched:(.items|length), items:.items}&#x27;
+read -rp &#x27;Topic keyword: &#x27; keyword
+gh search issues &quot;$keyword&quot; --repo &quot;$repo&quot; --include-prs
+git grep -n -F -e &quot;$keyword&quot; upstream/main --</code></pre>
+<p>核对账号和项目。缺少 OAuth 范围时可执行 <code>gh auth refresh -h github.com -s project</code> 后重查。若 <code>writable</code> 仍非 <code>true</code>，请联系维护者授予看板权限。确认 <code>fetched</code> 与 <code>totalCount</code> 及项目总数一致，超出时提高 <code>--limit</code> 让 CLI 继续分页。对照置顶公告、相关 Discussions、历史 Issue 和 PR，按范围、模块、法条及同义词查重，查看维护者最新回复。结果截断或条目不可见时，不能据此判定无人认领。</p>
+<h3>2. 认领并回读</h3>
+<p>优先复用可认领的原卡。核对当前负责人、状态和范围后，正式 Issue 可用 <code>gh issue edit &quot;$number&quot; -R &quot;$repo&quot; --add-assignee @me</code>，未指派的草稿可用 <code>updateProjectV2DraftIssue</code> 设置 <code>draftIssueId</code> 与 <code>assigneeIds: [$user]</code>。不要覆盖他人指派或接管在审任务。复用时跳过下面的新建操作。</p>
+<p><strong>仅在没有对应卡片时执行一次。</strong> 将认领人、范围、排除项、验收用例、交付物及分支写入本地 <code>claim.md</code>，确认内容可公开。此命令在看板创建草稿并指派给自己，不会开仓库 Issue。</p>
+<pre><code>read -rp &#x27;Title: &#x27; title
+[[ &quot;$writable&quot; == true &amp;&amp; -n &quot;$title&quot; &amp;&amp; -s claim.md ]] &amp;&amp;
+gh api graphql -f project=&quot;$project&quot; -f user=&quot;$user&quot; -f title=&quot;$title&quot; \
+  -F body=@claim.md -f query=&#x27;
+  mutation($project:ID!, $user:ID!, $title:String!, $body:String!){
+    addProjectV2DraftIssue(input:{projectId:$project, assigneeIds:[$user],
+      title:$title, body:$body}){
+      projectItem{id fullDatabaseId content{... on DraftIssue{id title}}}
+    }
+  }&#x27;</code></pre>
+<p>记下条目 <code>id</code>（字段编辑）、<code>content.id</code>（草稿标题和正文）及 <code>fullDatabaseId</code>（看板链接）。下面以工程任务为例。其他任务按实际情况改用 <code>Legal Review</code>、<code>Defect Proof</code> 或 <code>Statute Batch</code>，并按需设置 <code>Skill Track</code>（如 <code>Lean Engineering</code>、<code>Legal Review</code>、<code>Cross-Disciplinary</code>、<code>Domain Lead</code>）及 <code>Department</code>（如 <code>set_choice Department &#x27;民法商法&#x27;</code>）。选项按看板原名匹配。部分成功时只补缺失字段，不重建卡片。</p>
+<pre><code>read -rp &#x27;Project item ID: &#x27; item
+set_choice() {
+  local field option
+  read -r field option &lt; &lt;(gh project field-list 1 --owner &quot;$owner&quot; --format json \
+    --jq &#x27;.fields[] | select(.options) | . as $f | .options[] |
+          [$f.name,.name,$f.id,.id] | @tsv&#x27; |
+    awk -F &#x27;\t&#x27; -v f=&quot;$1&quot; -v v=&quot;$2&quot; &#x27;$1==f &amp;&amp; $2==v {print $3,$4}&#x27;) || return 1
+  gh project item-edit --project-id &quot;$project&quot; --id &quot;$item&quot; \
+    --field-id &quot;$field&quot; --single-select-option-id &quot;$option&quot;
+}
+set_choice Track &#x27;Kernel &amp; Infra&#x27; &amp;&amp; set_choice Status &#x27;In Progress / 进行中&#x27;</code></pre>
+<pre><code>check_card() {
+  gh api graphql -f item=&quot;$item&quot; -f query=&#x27;
+    query($item:ID!){node(id:$item){... on ProjectV2Item{
+      id fullDatabaseId project{id} isArchived
+      content{
+        __typename
+        ... on DraftIssue{id title body assignees(first:20){nodes{login}}}
+        ... on Issue{id title url assignees(first:20){nodes{login}}}
+      }
+      fieldValues(first:50){nodes{... on ProjectV2ItemFieldSingleSelectValue{
+        field{... on ProjectV2SingleSelectField{name}} name
+      }}}
+    }}}&#x27; --jq &#x27;.data.node&#x27;
+}
+check_card</code></pre>
+<p>开工前核对项目、未归档状态、标题、范围、负责人、赛道、部门及状态。将 <code>https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&amp;itemId=&lt;fullDatabaseId&gt;</code> 中的占位符替换为数字，保存链接并写入 PR 正文。</p>
+<h3>3. 提交 PR 后同步</h3>
+<pre><code>read -rp &#x27;PR number: &#x27; pr
+gh pr view &quot;$pr&quot; -R &quot;$repo&quot; --json number,url,state,isDraft,headRefName,headRefOid,mergeable,statusCheckRollup,body
+check_card</code></pre>
+<ul><li>正式 Issue 可用 <code>gh issue view &quot;$number&quot; -R &quot;$repo&quot; --json closedByPullRequestsReferences</code> 核对关闭关系。仅当 PR 应当关闭该 Issue 时使用 <code>Closes #编号</code>。</li><li>草稿卡的正文链接不会填入原生 <strong>Linked pull requests</strong> 列，把 PR 从 Draft 改为 Ready 也不会改变草稿卡类型。保留草稿，建议在标题前放一个 PR 编号。复制最新完整正文到 <code>updated.md</code>，保留原始范围，更新同一进度段的 PR 链接、分支、完整 HEAD、核验、审查和 CI 结果。确认卡片未被他人修改后，仅对草稿执行下段命令。</li></ul>
+<pre><code>read -rp &#x27;DraftIssue content ID: &#x27; draft
+read -rp &#x27;Original title without PR prefix: &#x27; original
+[[ -n &quot;$original&quot; &amp;&amp; &quot;$pr&quot; =~ ^[1-9][0-9]*$ &amp;&amp; -s updated.md ]] &amp;&amp;
+gh project item-edit --id &quot;$draft&quot; --title &quot;[PR #$pr] $original&quot; --body &quot;$(cat updated.md)&quot;
+check_card</code></pre>
+<p>跟进时重查 PR 和卡片，核对编号、双向链接与最新提交。进入法学复核阶段可执行 <code>set_choice Status &#x27;Legal Review / 待法学复核&#x27;</code>，其余审阅期间保持 <code>In Progress / 进行中</code>。合入后执行 <code>set_choice Status &#x27;Done / 已完成&#x27;</code> 并调用 <code>check_card</code> 回读；关闭未合入时先核实原因。</p>
     </article>
   </main>
 
@@ -238,7 +334,7 @@ lake env lean NormSample.lean</code></pre>
         </button>
       </div>
       <div class="footer-links">
-        <a href="../index.html">门户首页</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="../index.html">门户首页</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
       </div>
     </div>
   </footer>

@@ -24,9 +24,10 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 
 ## 2. Single-Reviewer Three-Dimension Adversarial Review
 
-To keep fast-moving community PRs flowing without compromising rigor, each substantive PR marked `Ready for review` is audited by **one independent read-only reviewer (or a single independent subagent)** who did not author the changes. Inspect the full diff against the base branch across all three dimensions in one consolidated pass, citing exact files or statutory provisions (briefly note unaffected areas). After revisions, verify the fixes and any new diff; once no substantive issues remain, record the reviewed commit hash and `VERDICT: CONVERGED` on the PR.
+To keep fast-moving community PRs flowing without compromising rigor, each substantive PR marked `Ready for review` is audited by **one independent read-only reviewer (or a single independent subagent following [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../../.agents/skills/lean-cn-law-pr-review/SKILL.md))** who did not author the changes. Inspect the full diff against the base branch across all three dimensions in one consolidated pass, citing exact files or statutory provisions (briefly note unaffected areas). Whenever Lean files change, auto-translate modified definitions and theorems into a plain-language **Provision–Premise–Conclusion checklist** so legally trained maintainers can verify legal premises rapidly. After revisions, verify the fixes and any new diff; once no substantive issues remain, record the reviewed commit hash and `VERDICT: CONVERGED` on the PR.
 
-1. **Statutory Fidelity**
+1. **Statutory Fidelity, No-Hiding & Term Relativity**
+   - **Mandatory No-Hiding & Term-Relativity check**: Verify the author did not silently hide a statutory gap, cliff, penalty inversion, or cross-law clash behind unstated artificial preconditions or tautological theorems (`True`, `1 = 1`), and verify that identical Chinese terms across distinct statutes (e.g., 善意, 占有, 亲属, 重大损失) are scoped to their statute/article rather than conflated into one global type.
    - When a reviewer says a counterexample could not arise in practice, trace it back to the Lean definition. Identify the condition the statute supplies and any assumption the translation added or omitted. Check relevant judicial interpretations and cases within their scope. After correcting the translation, rerun the original counterexample and one case where the rule should still apply. Record which premise changed the result in the correction.
    - Verify verbatim quotations, effective dates, and partial repeals (`Status.repealed`) directly against `corpus/*.md`.
    - For new findings, review the cited judicial interpretations, administrative regulations, **departmental rules, administrative normative documents, and registration specifications** (such as SAMR filing rules) against their effective versions, scope, and exceptions. Record a resolved scenario as rule verification, and narrow a partially resolved finding to its outstanding scenario. Whenever competing legal interpretations (literal, systematic, purposive, etc.) exist, model each candidate branch with its authority provenance in `CnLaw/Kernel/Interpretation.lean`—never report a single-branch literal counterexample as an unconditional statutory defect. Refer changes to the public classification of an existing finding to the human maintainer under Section 3.
@@ -114,11 +115,25 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
 
 ---
 
-## 6. Domain-Matched Review Routing & Public-Report Editorial Standards
+## 6. Domain Lead vs. Maintainer Roles, High-Signal Triage, RSI Governance & Editorial Standards
 
-1. **Route Substantive Legal Triage Only to Legal-Domain Reviewers (via `.github/CODEOWNERS`)**:
-   - PRs and Issues involving contested doctrinal readings, hard case-law calibration, or public defect reclassifications (such as items labeled `legal-review` or `defect-lead`) must be routed **exclusively to legally trained maintainers and domain scholars listed in [`.github/CODEOWNERS`](../../.github/CODEOWNERS)**, never to physics or pure-engineering maintainers.
-   - Pure engineering infrastructure PRs, as well as unambiguous statutory models backed by official judicial interpretations that pass consolidated 3-track audit, may be finalized and merged directly by engineering maintainers.
-2. **Public Report & Editorial Visual Restraint**:
+1. **Distinguish Domain Leads from Maintainers**
+   - **Domain / Statute Lead**: Owns departmental planning, coherent chapter/topic breakdown, active dispatching on [Project #1](https://github.com/orgs/lean-cn-law/projects/1) (`Assignees`, `Department`, `Track`, `Skill Track`), progress follow-up, monthly rotation handoff, and synthesizing top community-screened findings into a **zero-code 1–2 page written briefing for senior legal advisors** via [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](../../.agents/skills/lean-cn-law-domain-lead/SKILL.md). Requires neither Lean 4 coding skill nor merge permissions.
+   - **Maintainer**: Executes independent read-only 3-track PR audits ([`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../../.agents/skills/lean-cn-law-pr-review/SKILL.md)), reviews and approves external fork CI runs, and oversees merges and releases.
+   - **Domain-matched routing & anti-flood `CODEOWNERS`**: [`.github/CODEOWNERS`](../../.github/CODEOWNERS) must never carry a `*` wildcard or attach Owners to routine semantic/doc paths (preventing review-notification floods). Owners remain solely on core constitutional and governance files (`AGENTS.md`, `GOVERNANCE.md`, `LICENSE`, `docs/decisions.md`, `docs/{,en/}ROADMAP.md`, `.github/`), while the 8 legal-department subtrees route only to opted-in departmental maintainers. Substantive doctrinal disputes route exclusively to legally trained maintainers and domain scholars; clean engineering and officially corroborated PRs passing 3-track audit may be merged directly by engineering maintainers.
+
+2. **High-Signal Triage Discipline**
+   - `.github/workflows/triage-and-label.yml` (using built-in `GITHUB_TOKEN` only, never checking out untrusted fork code) automatically applies `dept:*` and specialty track labels (`track:lean-engineering`, `track:legal-review`, `track:cross-disciplinary`) from Issue Form department selections and PR file paths.
+   - Protect scarce human attention with strict label discipline:
+     - **`needs-owner-decision`**: Reserved strictly for strategic direction, public defect reclassifications, stable interface/compatibility commitments, or release decisions requiring Owner sign-off.
+     - **`needs-legal-review`**: Marks contested doctrinal issues and candidate defects requiring legal-domain judgment.
+     - **`good-first-review`**: Highlights self-contained review items suited for newcomers.
+
+3. **Recursive Self-Improvement (RSI) Governance Cycle**
+   - Owners and lead maintainers periodically (recommended weekly or at milestone transitions) run [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](../../.agents/skills/lean-cn-law-governance-rsi/SKILL.md) together with `python3 scripts/repo_rsi_digest.py --repo lean-cn-law/lean-cn-law --hours 168`.
+   - **Diagnose → Root-Cause Fix**: Measure high-value throughput vs. low-value busywork (single-article PR spam, duplicate claims, hotspot merge churn), flag PR/Issue pileups and real milestone bottlenecks, and convert any pain point occurring twice into a permanent structural upgrade (script/CI, workflow/label, official Agent Skill, template/Project schema, or `docs/decisions.md`) rather than repetitive manual heroics.
+   - **3-Minute Owner Digest**: Surface only the **2–3 highest-leverage strategic decisions** for human Owners, log confirmed choices in [`docs/decisions.md`](../decisions.md), and re-verify metrics in the next cycle.
+
+4. **Public Report & Editorial Visual Restraint**:
    - **Book-editorial restraint**: Follow the portal's `Noto Serif SC` + `Cormorant Garamond` aesthetic; avoid AIGC-style promo stat cards, never bake titles inside SVG graphics (place titles in `<figcaption>`), and avoid dense fine-print explanatory manuals inside figures or prose (match [`site/figures/labor-severance-cliff.svg`](../../site/figures/labor-severance-cliff.svg)).
    - **Accessible, confident narrative**: Public reports serve general readers with no codebase context—explain background clearly, avoid internal code jargon and strained analogies, showcase only Lean-4-proved solid conclusions, and omit repetitive defensive boilerplate.

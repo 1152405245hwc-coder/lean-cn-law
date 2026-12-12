@@ -24,9 +24,10 @@
 
 ## 二、单审三维独立对抗审查
 
-为兼顾高并发社区 PR 的迭代速度与零妥协的质量底线，实质性 PR 转为 `Ready for review` 后，统一由**一名未参与撰写的独立只读审查者（可由单个独立子智能体担任）**对照目标分支审阅完整差异，在一次审查中同步覆盖以下三个维度并给出带文件/条款定位的反馈（未受影响的维度简述原因即可）。作者按反馈整改后，审查者复核整改与新增差异；实质问题全部解决后在 PR 留下审查提交哈希与 `VERDICT: CONVERGED`。
+为兼顾高并发社区 PR 的迭代速度与零妥协的质量底线，实质性 PR 转为 `Ready for review` 后，统一由**一名未参与撰写的独立只读审查者（可由单个独立子智能体执行 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 担任）**对照目标分支审阅完整差异，在一次审查中同步覆盖以下三个维度并给出带文件/条款定位的反馈（未受影响的维度简述原因即可）。涉及 Lean 变更时，审查者须先将变更的定理与前提自动转译为平实中文的《法条—前提—结论对照表》，便于法学背景维护者快速复核。作者按反馈整改后，审查者复核整改与新增差异；实质问题全部解决后在 PR 留下审查提交哈希与 `VERDICT: CONVERGED`。
 
-1. **法定原文忠实度审查（Statutory Fidelity）**
+1. **法定原文忠实度、反隐藏冲突与术语相对性审查（Statutory Fidelity + No-Hiding）**
+   - **反隐藏冲突与术语相对性必查**：核查作者是否通过擅自添加法定原文之外的前置条件或弱化定理结论来隐藏真实的边界真空、罚则倒挂或跨法冲突，以及是否存在 `True`、`1 = 1` 等假证明；核查同名中文法律术语（如善意、占有、亲属、重大损失等）是否按具体法律与条款限定作用域，未跨法混淆为同一全局类型。
    - 读者指出反例在实务中显然不成立时，从反例回查对应的 Lean 定义：哪一个条件来自原文，哪一个是建模时补入或省略的？结合相关司法解释、案例及其适用范围核对。修正翻译后，用原反例重跑，并选一个本来就应适用该条的场景，验证修订后的模型仍能得出应有结果。在勘误里写清哪个前提改变了结论。
    - 对照 `corpus/*.md` 逐字原文与生效日期，核查法条引用、时间边界、局部废止条款（如 `Status.repealed`）、表决组类别隔离（例如 `v.secured` 担保债权人与普通债权组隔离）与条文适用前提（如请求前提、例外条件顺序）。
    - 审查新发现时，复查作者列出的配套解释、行政法规、**部门规章、行政规范性文件与登记提交材料规范**（如市场监管总局登记规范等）及实施细则，对照生效版本、适用对象及例外逐项验证结论。已填补的情形改记为规则核验；部分回应的仅保留其余场景；存在多种可接受法学解释（文义、体系、目的等）时，使用 `CnLaw/Kernel/Interpretation.lean` 将各候选分支与法源依据分开建模，严禁仅凭单一字面分支反例宣称无条件法定漏洞。涉及既有发现的公开定性调整，按第三节提交人类维护者决定。
@@ -114,11 +115,25 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 ---
 
-## 六、角色分工与公众报告极简审美红线
+## 六、角色分工、高信噪比分流、RSI 治理闭环与公众报告审美红线
 
-1. **按专业背景移交审查（以 `.github/CODEOWNERS` 为准）**：
-   - 涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue（如带 `legal-review` / `defect-lead` 标签），**仅依据 [`.github/CODEOWNERS`](../.github/CODEOWNERS) 移交给具备法学专业背景的维护者与各部门法领域专家**，不得向物理或纯软件工程背景维护者派发实质法学裁断任务。
-   - 纯工程基础设施 PR，以及条文明确、有官方司法解释佐证且通过独立三维审查的建模 PR，由工程维护者直接解冲突、验证并合入。
-2. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
+1. **明确区分部门 / 单法负责人（Domain Lead）与维护者（Maintainer）**
+   - **部门 / 单法负责人（Domain Lead）**：负责某一法律部门或重点单行法的专题规划、按章/按专题任务拆解、在 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 主动派单（配置 `Assignees` / `Department` / `Track` / `Skill Track`）与周期跟进、月度轮换交接，以及使用 [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](../.agents/skills/lean-cn-law-domain-lead/SKILL.md) 将本部门最具价值的社区初筛成果提炼为 **1–2 页零代码《致资深法学顾问书面评审简报》**。该角色**不要求会写 Lean 4 或拥有仓库合入权限**。
+   - **维护者（Maintainer）**：负责对 Ready PR 执行三维独立只读审查（[`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)）、审阅并核准外部 Fork CI、维护 CI 门禁与合入发版。
+   - **按专业背景移交审查与 `CODEOWNERS` 反邮件轰炸原则**：[`.github/CODEOWNERS`](../.github/CODEOWNERS) 严禁设置 `*` 通配符或将仓库 Owner 挂到日常语义/文档路径以免造成邮件轰炸；Owner 仅保留在核心宪法与治理路径（`AGENTS.md`、`GOVERNANCE.md`、`LICENSE`、`docs/decisions.md`、`docs/{,en/}ROADMAP.md`、`.github/`），八大法律部门子树仅路由给主动认领的对应部门维护者。涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，仅移交给具备法学专业背景的维护者与领域专家；纯工程基建与条文清晰且通过三维审查的 PR 由工程维护者直接验证并合入。
+
+2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
+   - 依托 `.github/workflows/triage-and-label.yml`（仅用内置 `GITHUB_TOKEN`、遵循 Fork 只读安全边界），自动为新 Issue（解析 YAML 表单部门下拉项）与 PR（按修改路径）贴上 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）；
+   - 严守三类高信噪比人工标签边界：
+     - **`needs-owner-decision`**：**仅**用于需人类 Owner 拍板的战略方向、公开定性调整、架构/接口兼容性或发布取舍，防止日常琐事淹没 Owner 决策队列；
+     - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
+     - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
+
+3. **递归自我改进（RSI）周期治理闭环**
+   - 仓库 Owner 与核心维护者按周期（建议每周一次或里程碑节点）运行 [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md) 与确定性体检脚本 `python3 scripts/repo_rsi_digest.py --repo lean-cn-law/lean-cn-law --hours 168`；
+   - **五维诊断 → 结构性根治**：评估高价值产出与低效内耗（单条微 PR、热点冲突、重复认领）的占比，定位队列积压与里程碑真瓶颈；凡重复出现两次以上的协作痛点，优先通过**脚本/CI、工作流/标签、官方 Agent Skills、模板/看板或决策规范**作结构性根治，而非反复人工救火；
+   - **3 分钟高杠杆决策呈报**：每轮 RSI 体检仅向人类 Owner 呈报 2–3 项最高杠杆战略决策，拍板后立即沉淀至 [`docs/decisions.md`](decisions.md) 并在下一周期复测成效。
+
+4. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
    - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。
    - **读者友好与自信表达**：公众报告面向从未读过仓库代码的外部读者，完整讲清前因后果、不用内部代码黑话、少打牵强比喻；只展示经 Lean 4 证明且法理稳固的硬核成果，自信克制地呈现价值，不堆砌多余的防御性免责套话。

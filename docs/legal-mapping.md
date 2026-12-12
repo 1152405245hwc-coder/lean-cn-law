@@ -7221,3 +7221,63 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 212、213、215、216 条：综合具体算例 | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
 
 **建模边界：**不建模第二百一十一条各项再审事由实体成立与否、第二百一十四条送达与答辩程序及管辖法院层级选择。
+
+---
+
+## 《中华人民共和国仲裁法（2025 修订）》撤销仲裁裁决（`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`）
+
+外部官本依据：《中华人民共和国仲裁法（2025 修订）》（中华人民共和国主席令第 54 号，2026-03-01 施行），经聚法现行有效版本核对，暂未收录于仓库 `corpus/`（来源 `batch5_fulltexts/arbitration_law.txt`）。重大新法变动：条号调整为第 71–74、77 条，申请撤销期限由六个月缩短为三个月（第 72 条）。本专题为现行规则正面核验（17 条公开定理）。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 71 条：六项法定撤销事由计数守恒、合议庭核实与违背公共利益撤销 | `SetAsideGround`, `VerifiedGroundProfile`, `evalSetAsideMerits` | `art71_six_grounds_conserved`, `art71_ground_number_injective`, `art71_ground_partition_conserved`, `art71_has_ground_iff_count_pos`, `art71_each_ground_triggers_set_aside`, `art71_public_interest_triggers_set_aside`, `art71_no_ground_rejects` |
+| 第 72 条：三个月申请撤销期限（90 日近似）、新旧法对比与缺失日期 `none` 保留 | `SetAsideWindowInput`, `evalSetAsideWindow` | `art72_missing_dates_returns_none`, `art72_start_day_excluded`, `art72_next_day_timely`, `art72_deadline_and_after`, `art72_shortened_from_legacy_six_months` |
+| 第 73、74、77 条：两个月审理期限、重新仲裁三态与执行程序三态联动 | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
+| 第 71–74、77 条：综合具体算例 | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
+
+**建模边界：**不建模第七十一条撤销事由事实认定、第七十六条不予执行与第八十三条涉外仲裁裁决撤销。
+
+---
+
+## 《民事诉讼法（2023 修正）》送达方式、送达日期与公告送达期间（`CnLaw/Semantics/Procedural/CivilProcedure/ServiceOfProcessPeriods.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 88–91、95 条，逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 88–91、95 条：五类国内送达方式编号守恒、互斥性与直接送达五类签收主体 | `ServiceMethod`, `serviceMethodNumber`, `allServiceMethods`, `DirectRecipientKind`, `allDirectRecipientKinds` | `art88_95_five_service_methods_conserved`, `art88_95_service_method_number_injective`, `art88_five_direct_recipients_conserved` |
+| 第 88、91 条：直接送达回证签收日、邮寄送达回执收件日及 `Option Nat` 缺失保留 | `ServiceInput`, `ServiceStatus`, `evalService` | `art88_direct_service_uses_receipt_sign_day`, `art88_direct_missing_date_returns_none`, `art91_postal_service_uses_receipt_day` |
+| 第 89–90 条：留置送达拒收前提与两种方式、电子送达同意/可确认收悉要件及纸质文书义务 | `LeftAtResidenceMode`, `evalService`, `mustProvidePaperCopy` | `art89_left_without_refusal_invalid`, `art89_left_missing_mode_or_date_returns_none`, `art89_left_valid_served_on_record_day`, `art90_electronic_without_consent_invalid`, `art90_electronic_unconfirmable_invalid`, `art90_electronic_valid_served_on_system_arrival_day`, `art90_paper_copy_duty_iff` |
+| 第 95 条与具体算例：公告送达前提、30 日期间未满/届满判定与五类方式具体算例 | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
+
+**建模边界：**不建模送达地址确认书及涉外公告送达 60 日期间（第 283 条）；不建模「受送达人下落不明」「用本节规定的其他方式无法送达」「能够确认其收悉」的个案事实认定及法定休假日末日顺延（个案适用的末日调整须另行核定）。
+
+---
+
+## 《民事诉讼法（2023 修正）》举证期限、延期申请与逾期提供证据程序分支（`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 68 条，逐字引用）。本专题为现行规则正面实现核验（17 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 68 条：逾期说明理由三类状态编号守恒与互斥 | `OverdueExplanationStatus`, `explanationStatusNumber`, `allExplanationStatuses` | `art68_three_explanation_statuses_conserved`, `art68_explanation_status_number_injective` |
+| 第 68 条：初始举证期限、期限内延期单调性、逾期申请无效与 `Option Nat` 缺失保留 | `ExtensionRequest`, `effectiveDeadline`, `EvidenceSubmissionInput`, `evalEvidenceSubmission` | `art68_missing_initial_deadline_returns_none`, `art68_missing_submission_day_returns_none`, `art68_missing_extension_request_day_returns_none`, `art68_extension_monotonic`, `art68_late_extension_request_no_effect`, `art68_timely_submission_accepted`, `art68_timely_never_sanctioned` |
+| 第 68 条：逾期责令说明理由前置、理由成立免罚、不予采纳与采纳并训诫/罚款互斥分流 | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
+| 第 68 条：举证期限延长与逾期处置全分支具体算例 | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
+
+**建模边界：**仅建模第 68 条法定程序分支，不建模证据能力与证明力实体审查；不建模「确有困难」「适当延长」「理由成立」「不同情形」及具体训诫/罚款幅度的个案裁量，亦不建模司法解释中举证期限具体天数或失权细则。
+
+---
+
+## 《民事诉讼法（2023 修正）》调解协议司法确认申请期间、管辖路由与裁定救济（`CnLaw/Semantics/Procedural/CivilProcedure/MediationConfirmationProcedure.lean`）
+
+外部官本依据：《中华人民共和国民事诉讼法（2023 修正）》（中华人民共和国主席令第 11 号，2024-01-01 施行；经聚法现行有效版本核对，暂未收录于仓库 `corpus/`，核对底本 `batch5_fulltexts/civil_procedure_law.txt` 第 205–206 条，逐字引用）。本专题为现行规则正面实现核验（18 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 205 条：三类调解来源与管辖法院路由守恒及单射互斥 | `MediationOrigin`, `CompetentCourt`, `allMediationOrigins`, `routeCompetentCourt` | `art205_three_origins_conserved`, `art205_route_competent_court_injective` |
+| 第 205 条、第 85 条：三十日申请期间次日起算、首尾四时点与 `Option Nat` 缺失保留 | `confirmationWindowDays`, `confirmationDeadlineDay`, `withinConfirmationWindow`, `evalApplicationAdmissibility` | `art205_window_length_is_30`, `art205_start_day_excluded`, `art205_next_day_included`, `art205_day_30_included`, `art205_day_31_excluded`, `art205_missing_effective_day_returns_none`, `art205_missing_application_day_returns_none` |
+| 第 205 条：双方共同申请、管辖校验与四要件齐备受理 | `ConfirmationApplicationInput`, `ApplicationAdmissibility`, `evalApplicationAdmissibility` | `art205_unilateral_application_rejected`, `art205_wrong_court_rejected`, `art205_all_requirements_admissible` |
+| 第 206 条与具体算例：裁定有效强制执行、裁定驳回变更/另诉救济及具体算例 | `ReviewRuling`, `PerformanceStatus`, `PostRulingRemedy`, `evalCourtReview`, `evalPostRulingRemedy` | `art206_valid_refused_or_partial_allows_enforcement`, `art206_valid_fully_performed_no_enforcement`, `art206_valid_missing_performance_returns_none`, `art206_dismissed_grants_remediation_or_lawsuit`, `art205_window_and_jurisdiction_concrete`, `art206_ruling_and_remedies_concrete` |
+
+**建模边界：**不建模调解协议实质合法性与自愿性事实审查；不建模「依法设立的调解组织」资质认定、管辖权异议程序、调解协议生效当日即时递交的实务宽限以及法定休假日末日顺延（个案适用的末日调整须另行核定）。

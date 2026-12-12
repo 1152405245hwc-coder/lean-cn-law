@@ -1,0 +1,2849 @@
+{
+  "scope": "national_300_semantic_audit_part_b_departments_5_to_8",
+  "departments": [
+    "经济法",
+    "社会法",
+    "生态环境法",
+    "刑法",
+    "诉讼与非诉讼程序法"
+  ],
+  "summary": {
+    "total_candidates": 182,
+    "high_priority_total": 81,
+    "high_priority_proved": 81,
+    "lean_proved_new": 130,
+    "lean_proved_existing": 13,
+    "doctrinal_review_only": 39,
+    "new_lean_theorems_total": 142,
+    "new_lean_theorems_by_file": {
+      "CnLaw/Findings/NationalAudit/Economic.lean": 61,
+      "CnLaw/Findings/NationalAudit/Social.lean": 22,
+      "CnLaw/Findings/NationalAudit/Ecological.lean": 31,
+      "CnLaw/Findings/NationalAudit/CriminalProcedural.lean": 28
+    },
+    "z3_unproved_part_b_total": 8,
+    "z3_unproved_part_b_covered": 8,
+    "by_department": {
+      "经济法": {
+        "total": 72,
+        "high": 42,
+        "standard": 30,
+        "lean_proved_new": 57,
+        "lean_proved_existing": 5,
+        "doctrinal_review_only": 10,
+        "high_proved": 42
+      },
+      "社会法": {
+        "total": 29,
+        "high": 12,
+        "standard": 17,
+        "lean_proved_new": 19,
+        "lean_proved_existing": 4,
+        "doctrinal_review_only": 6,
+        "high_proved": 12
+      },
+      "生态环境法": {
+        "total": 46,
+        "high": 17,
+        "standard": 29,
+        "lean_proved_new": 27,
+        "lean_proved_existing": 3,
+        "doctrinal_review_only": 16,
+        "high_proved": 17
+      },
+      "刑法": {
+        "total": 12,
+        "high": 6,
+        "standard": 6,
+        "lean_proved_new": 10,
+        "lean_proved_existing": 1,
+        "doctrinal_review_only": 1,
+        "high_proved": 6
+      },
+      "诉讼与非诉讼程序法": {
+        "total": 23,
+        "high": 4,
+        "standard": 19,
+        "lean_proved_new": 17,
+        "lean_proved_existing": 0,
+        "doctrinal_review_only": 6,
+        "high_proved": 4
+      }
+    }
+  },
+  "candidates": [
+    {
+      "candidate_id": "c0aab60a596f",
+      "report_index": "05-01",
+      "department": "经济法",
+      "law": "税收征收管理法",
+      "article": "第50条",
+      "title": "第50条代位权撤销权仍援引已废止《合同法》第73、74条，应转致《民法典》相关条款",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_civil_code_repealed_refs",
+        "CnLaw.Findings.NationalAudit.Economic.economic_patched_civil_refs_all_active"
+      ],
+      "summary_zh": "证明第50条仍援引2021年随《民法典》第1260条废止的原《合同法》第73、74条，更新转致《民法典》第535、538、539条后全部引用恢复现行有效。"
+    },
+    {
+      "candidate_id": "ada77db08808",
+      "report_index": "05-02",
+      "department": "经济法",
+      "law": "邮政法",
+      "article": "第22条",
+      "title": "《邮政法》第22条仍转致已废止《合同法》，格式条款规则链接悬空",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_civil_code_repealed_refs",
+        "CnLaw.Findings.NationalAudit.Economic.economic_patched_civil_refs_all_active"
+      ],
+      "summary_zh": "证明《邮政法》第22条格式条款转致仍指向已废止《合同法》，同步改引《民法典》第496–498条后链接恢复有效。"
+    },
+    {
+      "candidate_id": "4a761ad1a6e2",
+      "report_index": "05-03",
+      "department": "经济法",
+      "law": "耕地占用税法",
+      "article": "第7条、第8条",
+      "title": "第8条补缴范围漏列第7条第3、4款，农村居民住宅等减免后改变用途无法追缴",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.farmlandTax_art8_omits_para3_and_para4",
+        "CnLaw.Semantics.NationalSweepDiscoveries.farmlandTax_art8_patched_covers_all_four_tiers"
+      ],
+      "summary_zh": "既有 Lean 证明已证成第8条改作他用补税仅列第7条第1、2款而遗漏第3、4款减免情形。"
+    },
+    {
+      "candidate_id": "c87d7f2efd25",
+      "report_index": "05-04",
+      "department": "经济法",
+      "law": "公路法",
+      "article": "第74条",
+      "title": "公路法第74条按有无违法所得分设罚款上限，低违法所得时罚款上限反低于无违法所得，形成罚则倒挂。",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.highway_art74_one_yuan_inversion_witness",
+        "CnLaw.Findings.NationalAudit.Economic.highway_art74_inversion_band",
+        "CnLaw.Findings.NationalAudit.Economic.highway_art74_patched_monotone"
+      ],
+      "summary_zh": "证明无违法所得上限2万元、1元违法所得上限骤降至3元，且在(0元, 20000/3元)全区间严格倒挂（兼证Z3发现ec46f3daec35）；取max(2万元, 3g)补丁全称单调。",
+      "z3_finding_ids": [
+        "ec46f3daec35"
+      ]
+    },
+    {
+      "candidate_id": "e0120b2694c9",
+      "report_index": "05-05",
+      "department": "经济法",
+      "law": "出口管制法",
+      "article": "第33条、第34条、第35条、第36条",
+      "title": "第33条违法经营额50万元临界点致法定最低罚款由50万元跳升至250万元",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Semantics/Economic/MarketRegulation/ExportControlFineJump.lean",
+      "theorems": [
+        "CnLaw.Semantics.ExportControlFineJump.art33_cliff_concrete",
+        "CnLaw.Semantics.ExportControlFineJump.art33_minFine_jump_at_threshold",
+        "CnLaw.Semantics.ExportControlFineJump.art33_patchedMinFine_step_bound"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《出口管制法》第33条在50万元临界点最低罚款由50万元跃升至250万元的200万元断崖及平滑补丁（同型第34、36条见本批次新证）。"
+    },
+    {
+      "candidate_id": "1197377b680f",
+      "report_index": "05-06",
+      "department": "经济法",
+      "law": "税收征收管理法",
+      "article": "第28条",
+      "title": "第28条第2款农业税核定规定因税种废止而空转，应清理",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_abolished_tax_and_labor_refs"
+      ],
+      "summary_zh": "证明《税收征收管理法》第28条第2款绑定的农业税已于2006年废止，构成失效税种残留。"
+    },
+    {
+      "candidate_id": "67aa3ef83c7d",
+      "report_index": "05-07",
+      "department": "经济法",
+      "law": "公路法",
+      "article": "第38条",
+      "title": "公路法第38条仍以已取消的农村义务工为限，致公路建养劳务组织条款空转",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_abolished_tax_and_labor_refs"
+      ],
+      "summary_zh": "证明《公路法》第38条以已取消的农村义务工为适用边界，劳务组织前提为空集。"
+    },
+    {
+      "candidate_id": "865cdca3599f",
+      "report_index": "05-08",
+      "department": "经济法",
+      "law": "电子商务法",
+      "article": "第47条",
+      "title": "第47条未随民法典施行同步更新，仍列举已废止的《民法总则》《合同法》",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_civil_code_repealed_refs",
+        "CnLaw.Findings.NationalAudit.Economic.economic_patched_civil_refs_all_active"
+      ],
+      "summary_zh": "证明《电子商务法》第47条仍并列援引已废止的《民法总则》《合同法》，更新转致《民法典》后全部引用恢复有效。"
+    },
+    {
+      "candidate_id": "7c1ad14fd364",
+      "report_index": "05-09",
+      "department": "经济法",
+      "law": "税收征收管理法",
+      "article": "第82条、第90条",
+      "title": "第82条第4款及第90条仍绑定已废止农业税、牧业税，形成失效条款，应清理。",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_abolished_tax_and_labor_refs"
+      ],
+      "summary_zh": "证明《税收征收管理法》第82条第4款与第90条绑定的农业税、牧业税均已于2006年废止。"
+    },
+    {
+      "candidate_id": "8de5fb0184d4",
+      "report_index": "05-10",
+      "department": "经济法",
+      "law": "预算法",
+      "article": "第77条、第79条、第81条、第82条",
+      "title": "预算法第82条撤销乡镇决算后错配乡镇人大常委会致重编审批程序落空",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.budget_art82_township_reapproval_empty",
+        "CnLaw.Findings.NationalAudit.Economic.budget_art82_patched_matches_art77"
+      ],
+      "summary_zh": "证明乡镇不设人大常委会，第82条撤销乡镇决算后字面指向“下级人大常委会”为空集，补丁改回与第77条一致的本级审批主体后五级全覆盖。"
+    },
+    {
+      "candidate_id": "1d1e97e613a9",
+      "report_index": "05-11",
+      "department": "经济法",
+      "law": "价格法",
+      "article": "第43条",
+      "title": "第43条零所得时罚款基数坍缩致处罚真空",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.price_art43_zero_income_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "证明《价格法》第43条在相关营业所得或财物价值为零时1–3倍罚款区间坍缩为零，无法科处任何正额罚款；增设定额保底补丁后恒可科处正罚款。"
+    },
+    {
+      "candidate_id": "d7c918ee5f92",
+      "report_index": "05-12",
+      "department": "经济法",
+      "law": "反垄断法",
+      "article": "第56条",
+      "title": "第56条比例罚与无销售额定额罚临界断崖，且已实施与未实施罚款上限倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_art56_zero_and_unimplemented_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_patched_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《反垄断法》第56条第1款无销售额兜底倒挂与未实施/已实施倒挂（兼覆Z3发现6c1ce235a805、ac131939a8d9）。",
+      "z3_finding_ids": [
+        "6c1ce235a805",
+        "ac131939a8d9"
+      ]
+    },
+    {
+      "candidate_id": "9a17b4d47b0e",
+      "report_index": "05-13",
+      "department": "经济法",
+      "law": "反垄断法",
+      "article": "第56条、第62条",
+      "title": "第62条阻碍调查罚则以销售额1%封顶、无销售额定额500万元，临界点形成500倍罚款断崖",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_art62_obstruction_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_art62_inversion_band",
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_patched_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《反垄断法》第62条阻碍调查在(0元, 5亿元)全区间倒挂（兼覆Z3发现6296d8cf4bff）。",
+      "z3_finding_ids": [
+        "6296d8cf4bff"
+      ]
+    },
+    {
+      "candidate_id": "7245bf6bdbe8",
+      "report_index": "05-14",
+      "department": "经济法",
+      "law": "资源税法",
+      "article": "第3条、第4条",
+      "title": "资源税法第4条跨从价、从量税目未分别核算时“从高适用税率”缺乏可比口径",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.resourceTax_art4_advalorem_vs_specific_incomparable"
+      ],
+      "summary_zh": "严格证明对任意正从价税率与正从量税率，必存在低单价与高单价使两者税负大小反转，故跨计征方式“从高适用税率”在数学上不存在独立于单价的全序。"
+    },
+    {
+      "candidate_id": "3441d32ee8b9",
+      "report_index": "05-15",
+      "department": "经济法",
+      "law": "防洪法",
+      "article": "第52条、第62条",
+      "title": "第62条非罪截留挪用仅设行政处分，对非国家工作人员及单位形成责任主体错配的处罚空白",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.flood_art52_art62_private_actor_sanction_gap"
+      ],
+      "summary_zh": "证明《防洪法》第52条约束任何单位和个人，但第62条非罪责任仅设行政处分，私营主体与企业落空。"
+    },
+    {
+      "candidate_id": "cc7d54b4d86e",
+      "report_index": "05-16",
+      "department": "经济法",
+      "law": "反洗钱法",
+      "article": "第55条",
+      "title": "第55条以1000万元切换罚款口径，致临界点最低罚款跳升150万元并出现处罚区间倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.aml_art55_cliff_and_overlap_witness",
+        "CnLaw.Findings.NationalAudit.Economic.aml_art55_overlap_band",
+        "CnLaw.Findings.NationalAudit.Economic.aml_art55_patched_smooth_and_monotone"
+      ],
+      "summary_zh": "证明《反洗钱法》第55条在1000万元临界点最低罚款由50万跃升至200万（+150万），且[1000万, 5000万)全区间高档下限低于低档上限；250万分界补丁单调平滑。"
+    },
+    {
+      "candidate_id": "123443418d23",
+      "report_index": "05-17",
+      "department": "经济法",
+      "law": "石油天然气管道保护法",
+      "article": "第40条",
+      "title": "第40条第3款引用已废止的《侵权责任法》，应更新为《民法典》侵权责任编",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_civil_code_repealed_refs",
+        "CnLaw.Findings.NationalAudit.Economic.economic_patched_civil_refs_all_active"
+      ],
+      "summary_zh": "证明《石油天然气管道保护法》第40条第3款仍援引已废止《侵权责任法》，改引《民法典》侵权责任编后恢复有效。"
+    },
+    {
+      "candidate_id": "1df958558227",
+      "report_index": "05-18",
+      "department": "经济法",
+      "law": "广告法",
+      "article": "第61条",
+      "title": "第61条以违法所得为唯一罚款基数，零所得免费代言可逃避金钱处罚",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.advertising_art61_zero_gain_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "证明《广告法》第61条以违法所得为唯一罚款基数，零所得免费代言时1–2倍罚款区间严格排斥任何正罚款。"
+    },
+    {
+      "candidate_id": "32d43b807ea8",
+      "report_index": "05-19",
+      "department": "经济法",
+      "law": "政府采购法",
+      "article": "第43条",
+      "title": "政府采购法第43条援引已废止《合同法》，应更新为《民法典》合同编",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.economic_stale_external_refs_all_inactive",
+        "CnLaw.Findings.NationalAudit.Economic.economic_civil_code_repealed_refs",
+        "CnLaw.Findings.NationalAudit.Economic.economic_patched_civil_refs_all_active"
+      ],
+      "summary_zh": "证明《政府采购法》第43条仍援引已废止《合同法》，改引《民法典》合同编后恢复有效。"
+    },
+    {
+      "candidate_id": "120d84ea6217",
+      "report_index": "05-20",
+      "department": "经济法",
+      "law": "产品质量法",
+      "article": "第50条、第60条",
+      "title": "第60条工具没收范围未覆盖第50条掺杂掺假、以次充好及以不合格冒充合格产品",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.productQuality_art50_art60_omits_three_fraud_kinds"
+      ],
+      "summary_zh": "证明《产品质量法》第60条专用工具没收仅明列第50条四类造假中的“以假充真”，遗漏掺杂掺假、以次充好及以不合格冒充合格三类。"
+    },
+    {
+      "candidate_id": "41117a17e884",
+      "report_index": "05-21",
+      "department": "经济法",
+      "law": "出口管制法",
+      "article": "第34条",
+      "title": "第34条50万元临界点致最低罚款由50万元跃升至250万元，形成200万元断崖",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.exportControl_art34_cliff_witness",
+        "CnLaw.Findings.NationalAudit.Economic.exportControl_art34_patched_step_bound"
+      ],
+      "summary_zh": "证明《出口管制法》第34条在50万元临界点最低罚款由50万元跃升至250万元（+200万元断崖），对齐补丁单步增幅≤5分且全局单调。"
+    },
+    {
+      "candidate_id": "22f8659aa2d6",
+      "report_index": "05-22",
+      "department": "经济法",
+      "law": "出口管制法",
+      "article": "第36条",
+      "title": "第36条以10万元为界，法定最低罚款由10万元跃升至30万元，形成20万元断崖",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.exportControl_art36_cliff_witness",
+        "CnLaw.Findings.NationalAudit.Economic.exportControl_art36_patched_step_bound"
+      ],
+      "summary_zh": "证明《出口管制法》第36条在10万元临界点最低罚款由10万元跃升至30万元（+20万元断崖），对齐补丁单步增幅≤3分且全局单调。"
+    },
+    {
+      "candidate_id": "73ea4303e49f",
+      "report_index": "05-23",
+      "department": "经济法",
+      "law": "广告法",
+      "article": "第53条",
+      "title": "广告法第53条举报处理期限起算点漏写“举报”",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.advertising_art53_tipoff_missing_clock_start"
+      ],
+      "summary_zh": "证明《广告法》第53条并列“投诉、举报”，但7个工作日起算点仅写“收到投诉之日”，纯举报无起算点。"
+    },
+    {
+      "candidate_id": "7b7519b9fd0e",
+      "report_index": "05-24",
+      "department": "经济法",
+      "law": "旅游法",
+      "article": "第99条",
+      "title": "第99条错引第55条报告义务，处罚触发条款失配（应核查第81条）",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.tourism_art99_cites_non_report_article"
+      ],
+      "summary_zh": "证明《旅游法》第99条错引第55条（安全警示义务），而报告义务实位于第81条。"
+    },
+    {
+      "candidate_id": "eb896b5298ab",
+      "report_index": "05-25",
+      "department": "经济法",
+      "law": "船舶吨税法",
+      "article": "第4条、第9条",
+      "title": "30日执照叠加50元免税门槛可致小额船舶无限续照永久免吨税",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.tonnageTax_art4_art9_23ton_infinite_exemption",
+        "CnLaw.Findings.NationalAudit.Economic.tonnageTax_art4_art9_exemption_arbitrage_band"
+      ],
+      "summary_zh": "证明对全部4–23净吨船舶（见证23净吨），1年期须缴税而30日期均≤50元免税，连续续领任意k期累计实缴恒为0元。"
+    },
+    {
+      "candidate_id": "778ff2744eae",
+      "report_index": "05-26",
+      "department": "经济法",
+      "law": "资源税法",
+      "article": "第6条、第16条",
+      "title": "资源税法第16条稠油粘度单位误写，致第6条40%减征文义衔接失准",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.resourceTax_art16_viscosity_dimension_mismatch"
+      ],
+      "summary_zh": "以SI量纲三元组证明“每秒五十毫帕”(1,-1,-3)与动力粘度“毫帕·秒”(1,-1,-1)量纲不等，影响第6条40%减征适用。"
+    },
+    {
+      "candidate_id": "b4926de37cc4",
+      "report_index": "05-27",
+      "department": "经济法",
+      "law": "铁路法",
+      "article": "第60条",
+      "title": "《铁路法》第60条单位危险物品肇事罚金条款因刑法第136条无单位主体而悬空",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.railway_art60_unit_fine_unbacked_by_criminal_art136"
+      ],
+      "summary_zh": "证明《铁路法》第60条对单位科处“本款罪”罚金，但《刑法》第136条危险物品肇事罪仅设自然人主体而无单位犯罪。"
+    },
+    {
+      "candidate_id": "d08145e9f20a",
+      "report_index": "05-28",
+      "department": "经济法",
+      "law": "防洪法",
+      "article": "第33条、第58条",
+      "title": "第58条未为第33条第二款报告内容义务和第三款房屋平顶义务设置对应罚则",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.flood_art33_art58_omits_plan_content_and_flat_roof"
+      ],
+      "summary_zh": "证明《防洪法》第58条罚则遗漏第33条第2款报告方案内容义务与第3款蓄滞洪区房屋平顶义务。"
+    },
+    {
+      "candidate_id": "1c1ad68bea5a",
+      "report_index": "05-29",
+      "department": "经济法",
+      "law": "广告法",
+      "article": "第34条、第60条",
+      "title": "第60条遗漏对违反第34条第二款查验证明及禁止发布义务的处罚",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.advertising_art34_art60_omits_cert_check_and_ban"
+      ],
+      "summary_zh": "证明《广告法》第60条仅罚未建制度与未核对内容，遗漏第34条第2款查验证明文件及禁止发布义务。"
+    },
+    {
+      "candidate_id": "eb6e04731a45",
+      "report_index": "05-30",
+      "department": "经济法",
+      "law": "产品质量法",
+      "article": "第61条",
+      "title": "第61条无偿帮助违法收入为零致罚款幅度塌缩",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.productQuality_art61_zero_income_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "证明《产品质量法》第61条对无偿帮助者（违法收入=0）按50%–300%计罚严格排斥任何正额罚款。"
+    },
+    {
+      "candidate_id": "8cda65e506bd",
+      "report_index": "05-31",
+      "department": "经济法",
+      "law": "公路法",
+      "article": "第78条、第85条",
+      "title": "《公路法》第85条第二款现场处置义务缺乏对应罚则，报告后驶离可规避第78条",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.highway_art85_art78_report_and_flee_escapes_penalty"
+      ],
+      "summary_zh": "证明撞损公路后已报告但未停车保护现场/未接受处理即驶离，违反第85条第2款却不触发第78条“未报告”罚则。"
+    },
+    {
+      "candidate_id": "f8b67c24690c",
+      "report_index": "05-32",
+      "department": "经济法",
+      "law": "反垄断法",
+      "article": "第57条",
+      "title": "第57条缺零销售额兜底致滥用支配地位比例罚款可为零",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.antimonopoly_art57_zero_sales_even_with_art63_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "证明《反垄断法》第57条无零销售额兜底，销售额为零时即便叠加第63条任意2–5倍加重仍无法科处正罚款。"
+    },
+    {
+      "candidate_id": "fdfab4223b8e",
+      "report_index": "05-33",
+      "department": "经济法",
+      "law": "契税法",
+      "article": "第2条、第4条、第5条",
+      "title": "作价投资等有价非买卖转移的契税计税依据在法律文本中缺位",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.deedTax_art2_art4_valued_non_sale_missing_base"
+      ],
+      "summary_zh": "证明《契税法》第2条对作价投资、偿还债务征税，但第4条三项计税依据均未覆盖有对价的非买卖互换转移。"
+    },
+    {
+      "candidate_id": "8d0b8baea9d7",
+      "report_index": "05-34",
+      "department": "经济法",
+      "law": "广告法",
+      "article": "第36条",
+      "title": "广告法第36条资料真实性义务缺少对应行政罚则",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.advertising_art36_omitted_from_art60"
+      ],
+      "summary_zh": "证明《广告法》第60条仅覆盖第34、35条义务，遗漏紧随其后的第36条发布者资料真实性义务。"
+    },
+    {
+      "candidate_id": "4f55cd5c2a78",
+      "report_index": "05-35",
+      "department": "经济法",
+      "law": "数据安全法",
+      "article": "第45条、第48条",
+      "title": "第45、48条个人罚款加重档下限5万元低于一般档上限10万元，形成罚则倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.dataSecurity_art45_art48_person_tier_inversion"
+      ],
+      "summary_zh": "证明《数据安全法》第45、48条单位罚款档位首尾精确衔接，但个人加重档下限5万元均严格低于一般档上限10万元。"
+    },
+    {
+      "candidate_id": "51530623304d",
+      "report_index": "05-36",
+      "department": "经济法",
+      "law": "种子法",
+      "article": "第21条、第22条、第23条",
+      "title": "第22条对登记品种严重缺陷仅停止推广、未停止销售，与第21条相比存在禁售衔接漏洞",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.seedLaw_art21_art22_registered_defect_no_sale_ban"
+      ],
+      "summary_zh": "证明《种子法》第21条对审定品种严重缺陷规定“停止推广、销售”，第22条对登记品种仅写“停止推广”而缺一般禁售。"
+    },
+    {
+      "candidate_id": "0ae44973649c",
+      "report_index": "05-37",
+      "department": "经济法",
+      "law": "资源税法",
+      "article": "第16条",
+      "title": "第16条稠油粘度阈值单位误写，量纲不符影响减征适用",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.resourceTax_art16_viscosity_dimension_mismatch"
+      ],
+      "summary_zh": "与#26同源：以SI量纲指数向量严格证明第16条“每秒五十毫帕”与动力粘度单位量纲不符。"
+    },
+    {
+      "candidate_id": "5740e0e646ff",
+      "report_index": "05-38",
+      "department": "经济法",
+      "law": "进出口商品检验法",
+      "article": "第34条",
+      "title": "第34条对无货物关联的伪造商检印章等行为缺乏可执行的罚款基数",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.commodityInspection_art34_zero_goods_value_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "证明《进出口商品检验法》第34条对无关联货物的伪造印章行为以货值金额等值以下计罚，货值为零时无法科处正罚款。"
+    },
+    {
+      "candidate_id": "532aaf0e8b05",
+      "report_index": "05-39",
+      "department": "经济法",
+      "law": "个人所得税法",
+      "article": "第2条、第3条",
+      "title": "第2条将非居民前四项所得排除在综合所得之外，第3条却未为其设置对应税率，形成税率适用真空。",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.pit_art2_art3_nonresident_four_categories_rate_vacuum"
+      ],
+      "summary_zh": "证明按第2条“综合所得”仅限居民个人之定义，第3条税率清单对非居民个人前四项所得全部返回空位（居民9项全覆盖）。"
+    },
+    {
+      "candidate_id": "00f6a25c448c",
+      "report_index": "05-40",
+      "department": "经济法",
+      "law": "种子法",
+      "article": "第82条",
+      "title": "第82条独立损坏母树未采种时比例罚款罚基缺失",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.seedLaw_art82_zero_seed_value_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "证明《种子法》第82条独立损坏母树未采种时所采种子货值为零，2–5倍比例罚款严格排斥任何正罚款。"
+    },
+    {
+      "candidate_id": "06c70ef3a5cc",
+      "report_index": "05-41",
+      "department": "经济法",
+      "law": "进出口商品检验法",
+      "article": "第34条",
+      "title": "第34条对无关联货物的伪造印章行为以货值金额为罚款基数，致罚款无法计算",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.commodityInspection_art34_zero_goods_value_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "与#38同源：证明《进出口商品检验法》第34条在无关联货物时货值基数为零，罚款上限坍缩为零。"
+    },
+    {
+      "candidate_id": "f64e0492f5a9",
+      "report_index": "05-42",
+      "department": "经济法",
+      "law": "广告法",
+      "article": "第43条、第62条",
+      "title": "广告发送义务主体宽于第62条罚款对象，非广告主实际发送者免于罚款",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.advertising_art43_art62_non_advertiser_sender_unpenalized"
+      ],
+      "summary_zh": "证明《广告法》第43条禁止任何单位或个人擅发广告，但第62条罚款对象仅限广告主，非广告主实际发送者逃脱罚款。"
+    },
+    {
+      "candidate_id": "8b4ef95d901f",
+      "report_index": "05-43",
+      "department": "经济法",
+      "law": "数据安全法",
+      "article": "第43条、第49条",
+      "title": "第43条扩用政务数据义务但第七章处分罚款未衔接授权组织的责任落空",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.dataSecurity_art43_art49_authorized_org_gap"
+      ],
+      "summary_zh": "证明第43条将第四章政务数据义务扩及授权公共事务组织，但第49条责任主体仅列“国家机关”。"
+    },
+    {
+      "candidate_id": "de8d508b92f1",
+      "report_index": "05-44",
+      "department": "经济法",
+      "law": "石油天然气管道保护法",
+      "article": "第42条、第50条",
+      "title": "第42条停运、封存、报废管道备案义务与第50条罚则衔接缺口",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.pipeline_art42_art50_omits_filing_breach"
+      ],
+      "summary_zh": "证明第42条停运封存报废义务含防护措施与备案两项，第50条第7项仅罚前者；补丁改采析取后与合规取反全称一致。"
+    },
+    {
+      "candidate_id": "eeaa46514371",
+      "report_index": "05-45",
+      "department": "经济法",
+      "law": "种子法",
+      "article": "第30条、第32条",
+      "title": "植物新品种强制许可与种子生产经营许可同意要件的衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.seedLaw_art30_art32_compulsory_license_blocked"
+      ],
+      "summary_zh": "证明依第30条取得植物新品种强制许可但无权利人书面同意时，满足第30条授权却被第32条字面阻断。"
+    },
+    {
+      "candidate_id": "134d2534e76e",
+      "report_index": "05-46",
+      "department": "经济法",
+      "law": "畜牧法",
+      "article": "第16条、第24条、第31条、第32条",
+      "title": "第24条与第31条第（六）项对经批准引进境外种畜禽销售适用存在衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.livestock_art24_art31_approved_import_licensed_yet_banned"
+      ],
+      "summary_zh": "证明经批准引进但未国内审定/鉴定的境外种畜禽同时满足第24条许可条件与第31条第(六)项禁售条件。"
+    },
+    {
+      "candidate_id": "d5beb5c8f8df",
+      "report_index": "05-47",
+      "department": "经济法",
+      "law": "反垄断法",
+      "article": "第58条",
+      "title": "第58条效果型违法集中罚款以销售额10%封顶，低销售额时上限低于无效果型500万元，无销售额基数衔接待解释。",
+      "priority": "standard",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_art58_harmful_below_harmless_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_art58_inversion_band_and_art63",
+        "CnLaw.Semantics.NationalZ3Discoveries.antimonopoly_patched_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《反垄断法》第58条效果型集中相对无效果型在[0, 5000万元)全区间倒挂（兼覆Z3发现6a6e562e1100）。",
+      "z3_finding_ids": [
+        "6a6e562e1100"
+      ]
+    },
+    {
+      "candidate_id": "f35fd5ededa0",
+      "report_index": "05-48",
+      "department": "经济法",
+      "law": "广告法",
+      "article": "第44条、第62条",
+      "title": "广告法第44条网络正常使用义务与第62条罚则范围衔接不明",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.advertising_art44_art62_network_disruption_with_close_btn_unpenalized"
+      ],
+      "summary_zh": "证明弹出广告具备一键关闭却严重影响正常使用网络时，违反第44条第2款前句却不触发第62条第2款罚则。"
+    },
+    {
+      "candidate_id": "48d1e3341f2f",
+      "report_index": "05-49",
+      "department": "经济法",
+      "law": "注册会计师法",
+      "article": "第21条",
+      "title": "第21条第三款“前款所列行为”指代含混，应知条款需体系解释",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "属法条指代语病（“前款所列行为”之体系与目的解释），不存在独立算术或逻辑死锁，留待法学专家复核。"
+    },
+    {
+      "candidate_id": "f80dc056ef68",
+      "report_index": "05-50",
+      "department": "经济法",
+      "law": "建筑法",
+      "article": "第69条、第72条",
+      "title": "建筑法第69、72条对建设单位与监理串通降低工程质量未设行政责任，仅第80条提供一般赔偿兜底",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.construction_art69_art72_owner_supervisor_collusion_gap"
+      ],
+      "summary_zh": "证明《建筑法》第72条仅罚建设单位要求设计/施工单位降质，遗漏建设单位与监理单位串通分支。"
+    },
+    {
+      "candidate_id": "b8ba41077980",
+      "report_index": "05-51",
+      "department": "经济法",
+      "law": "反不正当竞争法",
+      "article": "第24条",
+      "title": "第24条对自然人经营者行贿的行政责任存在解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.antiUnfairComp_art24_omits_natural_person_operator_briber"
+      ],
+      "summary_zh": "证明《反不正当竞争法》第24条罚则列举“有关单位”、单位责任人员及受贿个人，字面遗漏自然人经营者本人行贿。"
+    },
+    {
+      "candidate_id": "4bb2d92ecda2",
+      "report_index": "05-52",
+      "department": "经济法",
+      "law": "反垄断法",
+      "article": "第57条",
+      "title": "第57条未设无销售额兜底，新设经营者滥用支配地位时比例罚款可能退化为零",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.zero_base_proportional_fine_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.antimonopoly_art57_zero_sales_even_with_art63_collapses",
+        "CnLaw.Findings.NationalAudit.Economic.patched_proportional_with_floor_allows_positive_at_zero"
+      ],
+      "summary_zh": "与#32同源：证明《反垄断法》第57条在新设零销售额经营者滥用支配地位时比例罚款区间坍缩为零。"
+    },
+    {
+      "candidate_id": "22653b4b0a82",
+      "report_index": "05-53",
+      "department": "经济法",
+      "law": "关税法",
+      "article": "第14条",
+      "title": "第14条配额内暂定税率优先适用可能造成配额内外税率倒挂",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.tariff_art14_quota_inversion_witness",
+        "CnLaw.Findings.NationalAudit.Economic.tariff_art14_universal_inversion_and_patch"
+      ],
+      "summary_zh": "证明《关税法》第14条配额内优先适用暂定税率未设“从低”规则，在q<t<i时配额内税率恒高于配额外；增补从低规则后全称保序。"
+    },
+    {
+      "candidate_id": "52ff87e7a885",
+      "report_index": "05-54",
+      "department": "经济法",
+      "law": "关税法",
+      "article": "第47条、第48条",
+      "title": "第47条“前条”未涵盖第48条，走私监管货物追征期限存在衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.tariff_art47_art48_dual_reading_divergence"
+      ],
+      "summary_zh": "证明走私海关监管货物逾3年后，“前条仅指第46条”字面读法与排除全部追征期之体系读法对所有y>3严格分歧。"
+    },
+    {
+      "candidate_id": "932d8f44bba4",
+      "report_index": "05-55",
+      "department": "经济法",
+      "law": "农业技术推广法",
+      "article": "第28条、第38条",
+      "title": "第28条禁止任何主体截留挪用农技推广资金，第38条对非公职人员责任方式存在解释空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "非公职人员截留农技推广资金能否适用财政追缴及内部处分属跨法与教义解释问题，无纯形式矛盾。"
+    },
+    {
+      "candidate_id": "8fc7c36fbc9a",
+      "report_index": "05-56",
+      "department": "经济法",
+      "law": "数据安全法",
+      "article": "第45条",
+      "title": "第45条第2款个人罚款缺位及与第1款的竞合衔接空档",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.dataSecurity_art45_para2_omits_individual_fine"
+      ],
+      "summary_zh": "证明《数据安全法》第45条第1款一般档与加重档均设个人罚款，唯独最重第2款（非罪情形）缺失个人罚款配置。"
+    },
+    {
+      "candidate_id": "b83c405950a1",
+      "report_index": "05-57",
+      "department": "经济法",
+      "law": "电子商务法",
+      "article": "第42条、第43条",
+      "title": "第43条反通知转送不能与起诉未通知平台时的措施终止规则存在衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "反通知转送不能与起诉通知送达依托平台治理规则（第41、45条）及诉中行为保全，属实务程序解释空白。"
+    },
+    {
+      "candidate_id": "6d571a55bf74",
+      "report_index": "05-58",
+      "department": "经济法",
+      "law": "计量法",
+      "article": "第2条、第18条、第24条",
+      "title": "《计量法》第18条将进口纳入监督检查，但第24条等罚则未覆盖进口不合格且未销售器具，形成本法内处罚衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.metrology_art18_art24_imported_unsold_unpenalized"
+      ],
+      "summary_zh": "证明《计量法》第18条将进口纳入监督检查，但第24条不合格器具罚则仅列制造、修理、销售，遗漏进口未销售阶段。"
+    },
+    {
+      "candidate_id": "ebd9be5dfbbc",
+      "report_index": "05-59",
+      "department": "经济法",
+      "law": "车辆购置税法",
+      "article": "第6条",
+      "title": "自产无同类售价、受赠无凭证时车辆购置税计税价格缺乏直接兜底规则",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "无同类售价或无凭证车辆的计税核定须结合《税收征收管理法》第35条及配套细则判断，属跨法解释空白。"
+    },
+    {
+      "candidate_id": "ad494fb3174a",
+      "report_index": "05-60",
+      "department": "经济法",
+      "law": "个人所得税法",
+      "article": "第12条、第13条",
+      "title": "境外经营所得汇算期限与境外所得申报期限的衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.pit_art12_art13_foreign_business_91day_clash"
+      ],
+      "summary_zh": "证明居民个人境外经营所得在次年4月1日至6月30日（第91–181日，共91日窗口）申报时同时满足第13条而违反第12条。"
+    },
+    {
+      "candidate_id": "925b97031013",
+      "report_index": "05-61",
+      "department": "经济法",
+      "law": "耕地占用税法",
+      "article": "第2条、第10条",
+      "title": "第10条凭证类型未覆盖第2条不缴纳情形的程序衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.farmlandTax_art2_art10_nontaxable_missing_certificate"
+      ],
+      "summary_zh": "证明第2条第2款“不缴纳”既非完税亦非第7条“免征”，第10条第2款两类发证凭证清单未能覆盖。"
+    },
+    {
+      "candidate_id": "277468e167e2",
+      "report_index": "05-62",
+      "department": "经济法",
+      "law": "政府采购法",
+      "article": "第77条",
+      "title": "第77条第(六)项拒绝监督检查罚款的“采购金额”基数缺乏对应与选取规则",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "一般性监督检查与多项目并存时“采购金额”的选取口径属执法裁量与行政解释问题，无唯一算术矛盾。"
+    },
+    {
+      "candidate_id": "d3d44b7017e4",
+      "report_index": "05-63",
+      "department": "经济法",
+      "law": "标准化法",
+      "article": "第42条",
+      "title": "第42条对从未编号情形仅设撤销编号，存在撤销无标的的解释空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "从未编号团体/企业标准除撤销编号外仍有平台公示与第27、38条义务，是否扩张为公告废止属实务解释问题。"
+    },
+    {
+      "candidate_id": "eac220ca2e4b",
+      "report_index": "05-64",
+      "department": "经济法",
+      "law": "民用航空法",
+      "article": "第50条、第51条",
+      "title": "单驾驶员航空器机长失能时第50条代理规则无适用对象，飞行中指挥职责衔接存疑",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.civilAviation_art50_art51_single_pilot_no_deputy"
+      ],
+      "summary_zh": "证明单驾驶员航空器机组列表长度为1时，第50条“仅次于机长职务的驾驶员”代理对象恒为空。"
+    },
+    {
+      "candidate_id": "20c12fe1d2d9",
+      "report_index": "05-65",
+      "department": "经济法",
+      "law": "注册会计师法",
+      "article": "第26条",
+      "title": "第26条备案纠错程序重审期限与逾期后果缺位，存在衔接解释空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "备案发现批准不当后的重审期限受一般行政合理期限及配套规章约束，非内部逻辑死锁。"
+    },
+    {
+      "candidate_id": "38897ec85b40",
+      "report_index": "05-66",
+      "department": "经济法",
+      "law": "电子商务法",
+      "article": "第31条",
+      "title": "第31条未成交商品信息删除后的最低保存期限缺失",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "未成交商品信息删除后的最低留存期限属监管规章细化与开放性解释空白。"
+    },
+    {
+      "candidate_id": "1d7388259e45",
+      "report_index": "05-67",
+      "department": "经济法",
+      "law": "畜牧法",
+      "article": "第21条、第24条、第25条",
+      "title": "第21条新资源销售与第24条许可条件存在衔接遗漏疑点",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.livestock_art21_art24_new_genetic_resource_gap"
+      ],
+      "summary_zh": "证明第21条允许经鉴定公告的新发现遗传资源销售推广，但第24条第(一)项许可类别仅列品种、配套系及引进境外品种。"
+    },
+    {
+      "candidate_id": "c0eae12ab5d6",
+      "report_index": "05-68",
+      "department": "经济法",
+      "law": "价格法",
+      "article": "第40条",
+      "title": "第40条第二款跨省非全国性价格行为认定主体未明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "“全国性”与跨省区域性价格违法的管辖界定涉及第5、33条行政管辖分工，属开放概念解释。"
+    },
+    {
+      "candidate_id": "10b73ace02eb",
+      "report_index": "05-69",
+      "department": "经济法",
+      "law": "反垄断法",
+      "article": "第61条",
+      "title": "国务院作为行政垄断主体时第61条“上级机关”纠正主体存解释空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "第61条“上级机关”是否涵盖全国人大及其常委会对国务院的宪制监督属宪法解释问题。"
+    },
+    {
+      "candidate_id": "da6c59573743",
+      "report_index": "05-70",
+      "department": "经济法",
+      "law": "注册会计师法",
+      "article": "第10条、第13条",
+      "title": "第10条与第13条对注册后限制民事行为能力的处理存在衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.cpa_art10_art13_limited_capacity_asymmetry"
+      ],
+      "summary_zh": "证明限制民事行为能力人不满足第10条准入条件，却不触发第13条第(一)项“完全丧失”撤销条件。"
+    },
+    {
+      "candidate_id": "4c4f1477b89f",
+      "report_index": "05-71",
+      "department": "经济法",
+      "law": "种子法",
+      "article": "第37条、第40条",
+      "title": "免证农民售种与标签许可证编号标注的衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.seedLaw_art37_art40_exempt_farmer_label_impossibility"
+      ],
+      "summary_zh": "证明依第37条免办许可证的农民售种无许可证编号，无法满足第40条强制标注许可证编号义务；豁免补丁全称可行。"
+    },
+    {
+      "candidate_id": "caec46edd599",
+      "report_index": "05-72",
+      "department": "经济法",
+      "law": "防洪法",
+      "article": "第53条、第57条",
+      "title": "第53、57条“严重影响防洪”与“尚可补救”的适用竞合缺乏优先规则",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Economic.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Economic.flood_art53_art57_severe_yet_remediable_overlap"
+      ],
+      "summary_zh": "证明“严重影响防洪”与“尚可采取补救措施”同真时同时命中拆除与补救罚款两支；补丁限定仅不可补救时拆除后全称互斥。"
+    },
+    {
+      "candidate_id": "6fc6e93306fe",
+      "report_index": "06-01",
+      "department": "社会法",
+      "law": "劳动合同法",
+      "article": "第47条",
+      "title": "第47条三倍临界点叠加十二年封顶致高收入者补偿断崖式倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Semantics/Social/LaborContract/Basic.lean",
+      "theorems": [
+        "CnLaw.Semantics.LaborContract.severance_non_monotone_cliff",
+        "CnLaw.Semantics.LaborContract.severance_cliff_concrete_20y",
+        "CnLaw.Semantics.LaborContract.severance_patched_monotone_wage"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《劳动合同法》第47条三倍临界点叠加十二年封顶导致的20年工龄补偿断崖倒挂及单调修法补丁。"
+    },
+    {
+      "candidate_id": "391b833bb005",
+      "report_index": "06-02",
+      "department": "社会法",
+      "law": "安全生产法",
+      "article": "第92条",
+      "title": "安全生产法第92条虚假报告罚款在违法所得10万元临界点下限跳升10万元",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.workSafety_art92_min_fine_cliff_witness",
+        "CnLaw.Findings.NationalAudit.Social.workSafety_art92_patched_smooth_monotone"
+      ],
+      "summary_zh": "证明《安全生产法》第92条在违法所得10万元临界点最低罚款由10万元跳升至20万元（+10万元断崖），对齐补丁单步增幅≤2分且全局单调。"
+    },
+    {
+      "candidate_id": "fb08a5bb7034",
+      "report_index": "06-03",
+      "department": "社会法",
+      "law": "母婴保健法",
+      "article": "第10条",
+      "title": "第10条但书仍援引已废止《婚姻法》，疾病禁婚例外落空，应作技术性修订",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.maternalHealth_art10_stale_marriage_law_ref"
+      ],
+      "summary_zh": "证明《母婴保健法》第10条但书仍援引2021年废止的《婚姻法》，且《民法典》已删除疾病禁婚规定。"
+    },
+    {
+      "candidate_id": "80178bf0154d",
+      "report_index": "06-04",
+      "department": "社会法",
+      "law": "特种设备安全法",
+      "article": "第72条、第73条",
+      "title": "第73条重大事故调查备案义务对国务院部门无上级可报，存在程序空集",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.specialEquip_art72_art73_major_and_extraordinary_no_superior"
+      ],
+      "summary_zh": "证明重大与特别重大事故由国务院或国务院部门组织调查，第73条“报上一级人民政府部门备案”在国务院层级恒为空集。"
+    },
+    {
+      "candidate_id": "bf5eeb5cc595",
+      "report_index": "06-05",
+      "department": "社会法",
+      "law": "特种设备安全法",
+      "article": "第72条、第90条、第91条",
+      "title": "特种设备安全法第90、91条罚则遗漏特别重大事故等级",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.specialEquip_art90_art91_omit_extraordinary",
+        "CnLaw.Semantics.NationalSweepDiscoveries.specialEquip_patched_all_four_levels_strictly_increasing"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《特种设备安全法》第90、91条遗漏第72条确立的“特别重大事故”罚款档位。"
+    },
+    {
+      "candidate_id": "61f9b0af7ddf",
+      "report_index": "06-06",
+      "department": "社会法",
+      "law": "矿山安全法",
+      "article": "第45条",
+      "title": "第45条15日复议期限短于《行政复议法》60日最低期限，旧法未清理致逾期认定冲突",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.reconsideration_15day_clashes_with_art20",
+        "CnLaw.Semantics.NationalZ3Discoveries.reconsideration_patched_consistent"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《矿山安全法》第45条15日复议期在第16–60日与《行政复议法》第20条60日底线直接冲突（兼覆Z3发现ca07df522643）。",
+      "z3_finding_ids": [
+        "ca07df522643"
+      ]
+    },
+    {
+      "candidate_id": "d2f9ed37c669",
+      "report_index": "06-07",
+      "department": "社会法",
+      "law": "特种设备安全法",
+      "article": "第69条、第83条",
+      "title": "第69条定期演练义务在第83条无对应罚则",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.specialEquip_art69_art83_no_drill_penalty_gap"
+      ],
+      "summary_zh": "证明第69条第3款并列制定应急预案与定期演练义务，但第83条第(六)项仅罚未制定预案；补丁改采析取后与合规取反全称一致。"
+    },
+    {
+      "candidate_id": "69c40fd583d9",
+      "report_index": "06-08",
+      "department": "社会法",
+      "law": "劳动合同法",
+      "article": "第92条",
+      "title": "第92条无违法所得可罚5万元、违法所得1元仅罚1至5元，罚款上限断崖倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Semantics/Social/LaborContract/LaborDispatchFine.lean",
+      "theorems": [
+        "CnLaw.Semantics.LaborDispatchFine.ceiling_lower_iff",
+        "CnLaw.Semantics.LaborDispatchFine.acceptance"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《劳动合同法》第92条第1款在0<g<1万元全区间罚款上限严格低于无违法所得5万元上限（兼覆Z3发现d506e155edea）。",
+      "z3_finding_ids": [
+        "d506e155edea"
+      ]
+    },
+    {
+      "candidate_id": "6add42b40190",
+      "report_index": "06-09",
+      "department": "社会法",
+      "law": "矿山安全法",
+      "article": "第37条",
+      "title": "《矿山安全法》第37条与《生产安全事故报告和调查处理条例》第19条对一般事故调查主体的冲突",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.mineSafety_art37_clashes_with_reg_art19_when_casualties"
+      ],
+      "summary_zh": "证明对任意有人员伤亡的一般矿山事故（c>0），《矿山安全法》第37条指定企业自查而《条例》第19条指定县级政府调查，两主体严格互斥。"
+    },
+    {
+      "candidate_id": "569fad88239f",
+      "report_index": "06-10",
+      "department": "社会法",
+      "law": "境外非政府组织境内活动管理法",
+      "article": "第31条",
+      "title": "第31条未设业务主管单位出具意见期限，导致3月31日报送义务可能因第三方迟延而客观不能履行",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.ngo_art31_late_opinion_unsat",
+        "CnLaw.Findings.NationalAudit.Social.ngo_art31_patched_always_solvable"
+      ],
+      "summary_zh": "证明只要业务主管单位在3月31日（第90日）之后出具意见，自然数域内无任何报送日可同时满足先获意见与3月31日前报送；顺延补丁恒有解。"
+    },
+    {
+      "candidate_id": "50a1196575c1",
+      "report_index": "06-11",
+      "department": "社会法",
+      "law": "特种设备安全法",
+      "article": "第95条",
+      "title": "第95条对无生产许可证、无使用登记证书的经营单位缺少情节严重时的可执行资格罚",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.specialEquip_art95_pure_seller_no_qualification_penalty"
+      ],
+      "summary_zh": "证明第95条第2款情节严重资格罚仅列吊销生产许可证与注销使用登记证，纯销售经营单位两者皆无，可执行资格罚为空。"
+    },
+    {
+      "candidate_id": "896a74238945",
+      "report_index": "06-12",
+      "department": "社会法",
+      "law": "劳动合同法",
+      "article": "第97条",
+      "title": "第97条第2款补签义务缺乏制裁衔接，老员工超期未签无法触发二倍工资或视为无固定期限",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.laborContract_art97_legacy_employee_sanction_vacuum",
+        "CnLaw.Findings.NationalAudit.Social.laborContract_art97_patched_restores_post_effective_window"
+      ],
+      "summary_zh": "以精确月序证明2007年1月及以前入职老员工的第82条二倍工资窗口及第14条满一年节点全落于2008年施行前；重置起算点补丁恢复完整11个月窗口。"
+    },
+    {
+      "candidate_id": "824098bb3ad3",
+      "report_index": "06-13",
+      "department": "社会法",
+      "law": "反家庭暴力法",
+      "article": "第30条、第31条、第32条",
+      "title": "第30条保护令作出即生效，第32条送达无期限，导致被申请人5天复议期在收到裁定前就已届满",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.domesticViolence_art30_art31_art32_expired_before_service",
+        "CnLaw.Findings.NationalAudit.Social.domesticViolence_art31_patched_preserves_5day_window"
+      ],
+      "summary_zh": "证明保护令作出即生效且送达无期限时，只要送达晚于作出后第5日，知悉后的任意申请日均已逾第31条复议期；改自送达日起算补丁恒保5日窗口。"
+    },
+    {
+      "candidate_id": "cf4b47b5b2ac",
+      "report_index": "06-14",
+      "department": "社会法",
+      "law": "工会法",
+      "article": "第16条、第17条、第18条",
+      "title": "地方和产业工会主席罢免的临时会员代表大会召集程序存在规范空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.tradeUnion_art17_art18_non_grassroots_interim_recall_gap"
+      ],
+      "summary_zh": "证明第18条要求召开会员（代表）大会罢免主席，而第17条临时召集权仅赋予基层工会，地方与产业工会任期内缺临时召集程序。"
+    },
+    {
+      "candidate_id": "8ad6198150ae",
+      "report_index": "06-15",
+      "department": "社会法",
+      "law": "特种设备安全法",
+      "article": "第5条、第23条",
+      "title": "第23条安装告知机关未涵盖自治州等非设区地级行政区，存在告知对象衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.specialEquip_art5_art23_autonomous_prefecture_notice_gap"
+      ],
+      "summary_zh": "证明第5条监管覆盖县级以上地方各级，但第23条安装告知机关仅列直辖市和设区的市，遗漏自治州、盟及省直辖县级行政区。"
+    },
+    {
+      "candidate_id": "e80891bfa68a",
+      "report_index": "06-16",
+      "department": "社会法",
+      "law": "科学技术普及法",
+      "article": "第55条",
+      "title": "第55条对骗取非款物型科普优惠未明确撤销资格、追回既有利益，与第57条形成救济不对称",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "“退还相关款物”是否可扩张解释涵盖非款物科普优惠及跨税法、土地法追缴属教义解释与跨法衔接问题。"
+    },
+    {
+      "candidate_id": "623195326e6d",
+      "report_index": "06-17",
+      "department": "社会法",
+      "law": "工会法",
+      "article": "第3条、第23条",
+      "title": "第23条交涉权主体未明示涵盖机关，机关劳动合同制职工维权存在规范衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.tradeUnion_art3_art23_state_organ_omitted"
+      ],
+      "summary_zh": "证明《工会法》第3条明确将“机关”列为用人单位，但第23条工会维权交涉对象仅列企业、事业单位、社会组织。"
+    },
+    {
+      "candidate_id": "0eb60b433639",
+      "report_index": "06-18",
+      "department": "社会法",
+      "law": "法律援助法",
+      "article": "第65条",
+      "title": "第65条零违法所得情形下“并处一倍至三倍罚款”的适用存在解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.legalAid_art65_zero_gain_no_positive_fine"
+      ],
+      "summary_zh": "证明《法律援助法》第65条在违法所得为零时1–3倍比例罚款严格排斥任何正数罚款。"
+    },
+    {
+      "candidate_id": "f6789060b5f0",
+      "report_index": "06-19",
+      "department": "社会法",
+      "law": "危险化学品安全法",
+      "article": "第71条",
+      "title": "第71条通行证申请材料未覆盖自产自用剧毒化学品道路运输",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.hazchem_art71_self_produced_transport_missing_doc"
+      ],
+      "summary_zh": "证明《危险化学品安全法》第71条第(四)项申请材料仅列购买许可证件与海关进出口证明，未覆盖自产自用道路运输。"
+    },
+    {
+      "candidate_id": "14ab1fc4f0e8",
+      "report_index": "06-20",
+      "department": "社会法",
+      "law": "境外非政府组织境内活动管理法",
+      "article": "第31条",
+      "title": "年度报告前置意见未设期限，3月31日报送截止存在履行不能风险",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.ngo_art31_late_opinion_unsat",
+        "CnLaw.Findings.NationalAudit.Social.ngo_art31_patched_always_solvable"
+      ],
+      "summary_zh": "与#10同源：证明第31条在业务主管单位逾期至3月31日后出具意见时，法定报送条件在自然数域严格无解。"
+    },
+    {
+      "candidate_id": "e7129b60f5b0",
+      "report_index": "06-21",
+      "department": "社会法",
+      "law": "慈善法",
+      "article": "第18条",
+      "title": "第18条剩余财产无合格受让组织时的处置空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "“宗旨相同或者相近”具有高度弹性，且需结合《民法典》第95条近似原则与民政裁量判断，属开放教义解释。"
+    },
+    {
+      "candidate_id": "2cf832569d27",
+      "report_index": "06-22",
+      "department": "社会法",
+      "law": "慈善法",
+      "article": "第41条",
+      "title": "互联网公开承诺捐赠的免除报告地连接点不明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "互联网公开承诺捐赠的“公开承诺捐赠地”地域连接点确定属管辖解释与配套规则空白，无形式逻辑矛盾。"
+    },
+    {
+      "candidate_id": "ae8231661021",
+      "report_index": "06-23",
+      "department": "社会法",
+      "law": "社会保险法",
+      "article": "第56条",
+      "title": "新设单位无上年度工资时生育津贴计发基数缺失",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "新设单位生育津贴基数经第56条第1款“按照国家规定”及地方生育保险办法补位，属授权下位法细化事项。"
+    },
+    {
+      "candidate_id": "5ae682b033f3",
+      "report_index": "06-24",
+      "department": "社会法",
+      "law": "预防未成年人犯罪法",
+      "article": "第45条、第46条、第59条",
+      "title": "专门矫治教育退出程序与第46条专门教育评估条款衔接不明",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.juvenilePrevention_art45_art46_correctional_exit_gap"
+      ],
+      "summary_zh": "证明第59条并列区分专门教育与专门矫治教育，但第46条定期评估转回退出程序字面仅覆盖专门教育。"
+    },
+    {
+      "candidate_id": "c05f17aae3df",
+      "report_index": "06-25",
+      "department": "社会法",
+      "law": "危险化学品安全法",
+      "article": "第124条",
+      "title": "第124条第二款未定特性化学品禁止规范缺本法罚则，存在责任衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "未定特性化学品禁止规范的外部罚则衔接须全面核查《安全生产法》与新化学物质环境管理登记办法等跨法体系。"
+    },
+    {
+      "candidate_id": "ef5a6e5e51ca",
+      "report_index": "06-26",
+      "department": "社会法",
+      "law": "慈善法",
+      "article": "第58条",
+      "title": "第58条剩余财产兜底条件“或者”的适用顺序存在解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.charity_art58_or_de_morgan_conflict_and_patch"
+      ],
+      "summary_zh": "证明第58条首句析取与次句字面“未规定或者未约定”在单方有约定时直接冲突；改用合取“均未”后全称互斥完备。"
+    },
+    {
+      "candidate_id": "e861aa7bfbed",
+      "report_index": "06-27",
+      "department": "社会法",
+      "law": "军人保险法",
+      "article": "第39条、第43条、第45条",
+      "title": "第43条及第45条第（五）项保密与泄密责任未明示覆盖随军未就业配偶保险信息",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.militaryInsurance_art39_art43_spouse_confidentiality_gap"
+      ],
+      "summary_zh": "证明第39条建档主体涵盖随军未就业配偶，但第43条与第45条第(五)项保密范围仅列军队单位和军人。"
+    },
+    {
+      "candidate_id": "720893a206ab",
+      "report_index": "06-28",
+      "department": "社会法",
+      "law": "境外非政府组织境内活动管理法",
+      "article": "第17条",
+      "title": "第17条紧急临时活动仅免提前备案而未明确补备案期限",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "紧急临时活动免提前15日备案后的补备案时点受合理期限及1年活动上限约束，属行政解释留白。"
+    },
+    {
+      "candidate_id": "0eeff64a2626",
+      "report_index": "06-29",
+      "department": "社会法",
+      "law": "慈善法",
+      "article": "第16条",
+      "title": "第16条第二项未覆盖缓刑考验期等刑罚执行完毕前的负责人任职禁止空档",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Social.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Social.charity_art16_probation_period_disqualification_gap"
+      ],
+      "summary_zh": "证明第16条第(二)项“自刑罚执行完毕之日起未逾五年”字面区间遗漏判决生效后尚在服刑或缓刑考验期的阶段。"
+    },
+    {
+      "candidate_id": "62a8ac03d6cb",
+      "report_index": "07-01",
+      "department": "生态环境法",
+      "law": "矿产资源法",
+      "article": "第67条",
+      "title": "第67条无证采矿罚款在十万元临界点出现上限倒挂，固定档与比例档衔接失当",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.mineral_art67_ceiling_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.mineral_art67_inversion_band",
+        "CnLaw.Semantics.NationalZ3Discoveries.mineral_art67_patched_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《矿产资源法》（2024）第67条在[10万元, 50/3万元)全区间上限倒挂（兼覆Z3发现aa22995f2695）。",
+      "z3_finding_ids": [
+        "aa22995f2695"
+      ]
+    },
+    {
+      "candidate_id": "66ed81d6359b",
+      "report_index": "07-02",
+      "department": "生态环境法",
+      "law": "野生动物保护法",
+      "article": "第55条",
+      "title": "第55条违法所得4999元罚款上限10万元、5000元反降至5万元的临界倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.wildlife_art55_ceiling_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.wildlife_art55_inversion_band",
+        "CnLaw.Semantics.NationalZ3Discoveries.wildlife_art55_patched_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《野生动物保护法》（2022）第55条在[5000元, 10000元)全区间上限倒挂（兼覆Z3发现ae39c817090a）。",
+      "z3_finding_ids": [
+        "ae39c817090a"
+      ]
+    },
+    {
+      "candidate_id": "4926cb9b6afd",
+      "report_index": "07-03",
+      "department": "生态环境法",
+      "law": "矿产资源法",
+      "article": "第64条",
+      "title": "第64条罚款上限在十万元临界点倒挂：99,999元最高100万元，100,000元仅50万元",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.mineral_art64_ceiling_inversion_witness",
+        "CnLaw.Semantics.NationalSweepDiscoveries.mineral_art64_inversion_band",
+        "CnLaw.Semantics.NationalSweepDiscoveries.mineral_art64_patched_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《矿产资源法》（2024）第64条在[10万元, 20万元)全区间上限倒挂（兼覆Z3发现49052694e51a）。",
+      "z3_finding_ids": [
+        "49052694e51a"
+      ]
+    },
+    {
+      "candidate_id": "d80f5c5b3bc3",
+      "report_index": "07-04",
+      "department": "生态环境法",
+      "law": "草原法",
+      "article": "第66条、第67条、第68条、第69条",
+      "title": "《草原法》第66、67条按违法所得倍数罚款缺少低额兜底，导致少量违法所得时罚款上限低于无违法所得",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.zeroFallback_inversion_band",
+        "CnLaw.Findings.NationalAudit.Ecological.zeroFallback_patched_monotone",
+        "CnLaw.Findings.NationalAudit.Ecological.grassland_art66_art67_inversion_witness_and_band",
+        "CnLaw.Findings.NationalAudit.Ecological.grassland_art68_inversion_witness_and_band"
+      ],
+      "summary_zh": "证明《草原法》第66、67条（5万 vs 5倍）与第68条（2万 vs 2倍）均在(0元, 1万元)全区间严格倒挂（全覆Z3三项c1a663a83fa4/42d2947c0492/4b325d8ddf50）；保底补丁全称单调。",
+      "z3_finding_ids": [
+        "c1a663a83fa4",
+        "42d2947c0492",
+        "4b325d8ddf50"
+      ]
+    },
+    {
+      "candidate_id": "4bc368b8691c",
+      "report_index": "07-05",
+      "department": "生态环境法",
+      "law": "海岛保护法",
+      "article": "第35条、第47条、第50条",
+      "title": "旅游岛周边海域生产性养殖的禁止义务缺失对应本法罚则",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.islandProtection_art35_art47_art50_sea_aquaculture_gap"
+      ],
+      "summary_zh": "证明第35条禁止旅游岛及周边海域生产性养殖，但第47条限陆域、第50条仅罚定居场所，遗漏周边海域养殖分支。"
+    },
+    {
+      "candidate_id": "6294ddaf5ac8",
+      "report_index": "07-06",
+      "department": "生态环境法",
+      "law": "能源法",
+      "article": "第71条",
+      "title": "第71条以损失二倍为罚款上限且无零损失兜底，零损失时拒不改正无法罚款",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.energyLaw_art71_zero_loss_no_positive_fine"
+      ],
+      "summary_zh": "证明《能源法》第71条以经济损失额2倍为罚款上限，零损失时拒不改正亦无法科处正罚款；保底补丁可恢复正罚款。"
+    },
+    {
+      "candidate_id": "32ce65cc0f13",
+      "report_index": "07-07",
+      "department": "生态环境法",
+      "law": "森林法",
+      "article": "第77条",
+      "title": "森林法第77条：1元违法所得罚款上限骤降至3元，零违法所得反可罚2万元",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.zeroFallback_inversion_band",
+        "CnLaw.Findings.NationalAudit.Ecological.zeroFallback_patched_monotone",
+        "CnLaw.Findings.NationalAudit.Ecological.forest_art77_inversion_witness_and_band"
+      ],
+      "summary_zh": "证明《森林法》第77条无违法所得上限2万元、1元所得上限骤降至3元，(0元, 20000/3元)全区间严格倒挂（兼覆Z3发现39900e7dd2bd）。",
+      "z3_finding_ids": [
+        "39900e7dd2bd"
+      ]
+    },
+    {
+      "candidate_id": "90c2842c963d",
+      "report_index": "07-08",
+      "department": "生态环境法",
+      "law": "野生动物保护法",
+      "article": "第34条、第52条",
+      "title": "第52条第三款快递企业未查验无违法所得时罚款基数为零的处罚真空",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.wildlife_art52_para3_zero_gain_no_positive_fine"
+      ],
+      "summary_zh": "证明《野生动物保护法》第52条第3款对无违法所得的未查验快递行为按1–5倍计罚坍缩为零；保底补丁可恢复正罚款。"
+    },
+    {
+      "candidate_id": "9e013d1c6750",
+      "report_index": "07-09",
+      "department": "生态环境法",
+      "law": "循环经济促进法",
+      "article": "第54条",
+      "title": "第54条对无违法所得却逾期继续使用粘土砖缺乏后续处罚",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.circularEconomy_art54_overdue_use_no_followup_sanction"
+      ],
+      "summary_zh": "证明《循环经济促进法》第54条禁止生产、销售、使用粘土砖，但逾期吊销执照仅覆盖生产、销售，漏列使用。"
+    },
+    {
+      "candidate_id": "5a60679c43e9",
+      "report_index": "07-10",
+      "department": "生态环境法",
+      "law": "青藏高原生态保护法",
+      "article": "第56条",
+      "title": "第56条违法所得10万元临界点罚款下限由10万元跳至100万元，形成90万元硬性断崖",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.qinghaiTibet_art56_min_fine_cliff_witness",
+        "CnLaw.Findings.NationalAudit.Ecological.qinghaiTibet_art56_patched_step_bound"
+      ],
+      "summary_zh": "证明《青藏高原生态保护法》第56条在10万元临界点最低罚款由10万元跳升至100万元（+90万元断崖），对齐补丁单步增幅≤10分。"
+    },
+    {
+      "candidate_id": "c0ede94433be",
+      "report_index": "07-11",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第92条、第93条",
+      "title": "第92、93条遗漏设区的市级政府部门审批专项规划的审查小组与决策依据程序",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art92_art93_prefecture_dept_review_gap"
+      ],
+      "summary_zh": "证明《生态环境法典》第92、93条在3×2审批主体矩阵中覆盖各级政府与省级以上部门，唯独遗漏设区的市级人民政府有关部门。"
+    },
+    {
+      "candidate_id": "a9c42e810ddf",
+      "report_index": "07-12",
+      "department": "生态环境法",
+      "law": "草原法",
+      "article": "第69条",
+      "title": "第69条以违法所得为零切换罚款基数，形成有1元违法所得罚上限2元、无违法所得可罚120万元的断崖",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.grassland_art69_witness_and_universal_band",
+        "CnLaw.Findings.NationalAudit.Ecological.grassland_art69_patched_monotone"
+      ],
+      "summary_zh": "证明《草原法》第69条在0<g<6*产值全区间发生倒挂（产值10万时零所得上限120万、1元所得仅2元），max补丁全称单调。"
+    },
+    {
+      "candidate_id": "4e6899a7cd17",
+      "report_index": "07-13",
+      "department": "生态环境法",
+      "law": "野生动物保护法",
+      "article": "第40条、第59条",
+      "title": "第59条未覆盖第40条第二款未采取防逃措施致外来物种逃逸的处罚漏洞",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.wildlife_art40_art59_negligent_escape_gap"
+      ],
+      "summary_zh": "证明《野生动物保护法》第40条第2款并列防逃措施与禁放生丢弃，第59条仅罚放生丢弃；补丁改采析取后与合规取反全称一致。"
+    },
+    {
+      "candidate_id": "bc8e2b96f43b",
+      "report_index": "07-14",
+      "department": "生态环境法",
+      "law": "海岛保护法",
+      "article": "第45条",
+      "title": "第45条将单纯改变自然保护区内海岛海岸线转致《海域使用管理法》，但该法无对应罚则，致该类行为处罚依据悬空。",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.islandProtection_art45_pure_coastline_redirect_empty"
+      ],
+      "summary_zh": "证明《海岛保护法》第45条将未占海、未围填海的单纯改变海岸线转致《海域使用管理法》，而该法仅覆盖用海与围填海，转致落空。"
+    },
+    {
+      "candidate_id": "4780b396ee8a",
+      "report_index": "07-15",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第1174条",
+      "title": "第1174条第2款遗漏个人实施第1款第1项的罚款幅度",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art1174_individual_item1_missing_bracket"
+      ],
+      "summary_zh": "证明《生态环境法典》第1174条第2款在2×2主体—行为矩阵中覆盖单位全两项与个人第2项，唯独遗漏个人第1项罚款幅度。"
+    },
+    {
+      "candidate_id": "bd2d98840b45",
+      "report_index": "07-16",
+      "department": "生态环境法",
+      "law": "野生动物保护法",
+      "article": "第40条、第59条",
+      "title": "第40条第二款防范逃逸义务缺乏对应罚则，第59条仅覆盖放生、丢弃",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.wildlife_art40_art59_negligent_escape_gap"
+      ],
+      "summary_zh": "与#13同源：证明《野生动物保护法》第59条遗漏第40条第2款未采安全防逃措施致外来物种逃逸分支。"
+    },
+    {
+      "candidate_id": "aa1515c88321",
+      "report_index": "07-17",
+      "department": "生态环境法",
+      "law": "野生动物保护法",
+      "article": "第38条、第57条",
+      "title": "第57条罚则仅覆盖向境外提供特有遗传资源，遗漏第38条国际科研合作的其他法定义务",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.wildlife_art38_art57_omits_three_cooperation_breaches"
+      ],
+      "summary_zh": "证明《野生动物保护法》第57条仅罚向境外提供特有遗传资源，遗漏第38条未批合作、无实质参与、未提惠益方案三项独立义务。"
+    },
+    {
+      "candidate_id": "6852e3e70f5c",
+      "report_index": "07-18",
+      "department": "生态环境法",
+      "law": "煤炭法",
+      "article": "第52条、第62条",
+      "title": "第62条对违反第52条“未经煤矿企业同意”情形缺少行政责任衔接",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.coalLaw_art52_art62_omits_missing_mine_consent"
+      ],
+      "summary_zh": "证明《煤炭法》第52条三项合取要件中，第62条仅罚未经批准或未采安全措施，遗漏未经煤矿企业同意分支。"
+    },
+    {
+      "candidate_id": "c718041bc818",
+      "report_index": "07-19",
+      "department": "生态环境法",
+      "law": "防沙治沙法",
+      "article": "第37条、第44条",
+      "title": "第37条义务覆盖任何单位与第44条仅设行政处分、刑责之间的私营主体非罪责任衔接存疑",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "私营单位截留防沙治沙资金的非罪追责须结合第37条第2款审计监督及财政法规判断，属跨法解释问题。"
+    },
+    {
+      "candidate_id": "085abb9182ab",
+      "report_index": "07-20",
+      "department": "生态环境法",
+      "law": "水土保持法",
+      "article": "第51条",
+      "title": "第51条违法所得倍率罚与无违法所得定额罚的上限衔接失当",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.zeroFallback_inversion_band",
+        "CnLaw.Findings.NationalAudit.Ecological.zeroFallback_patched_monotone",
+        "CnLaw.Findings.NationalAudit.Ecological.soilWater_art51_inversion_witness_and_band"
+      ],
+      "summary_zh": "证明《水土保持法》第51条无违法所得上限5万元、1元所得上限骤降至5元，(0元, 1万元)全区间严格倒挂（兼覆Z3发现506df5d98e5d）。",
+      "z3_finding_ids": [
+        "506df5d98e5d"
+      ]
+    },
+    {
+      "candidate_id": "f46edd54fc6f",
+      "report_index": "07-21",
+      "department": "生态环境法",
+      "law": "生物安全法",
+      "article": "第61条",
+      "title": "第61条第三款未明确涵盖协助储存、持有、使用生物武器的规范空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.biosecurity_art61_para3_omits_assist_store_possess_use"
+      ],
+      "summary_zh": "证明《生物安全法》第61条第2款禁止6类生物武器行为，第3款协助禁令仅覆盖前3类，遗漏协助储存、持有、使用。"
+    },
+    {
+      "candidate_id": "6ffb54ecead4",
+      "report_index": "07-22",
+      "department": "生态环境法",
+      "law": "渔业法",
+      "article": "第30条",
+      "title": "第30条捕捞限额确定主体对其他内水的覆盖缺口待明确",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "非国家重要江河湖泊水库是否纳入全国捕捞限额制度须结合《渔业法》立法原意与地方规章裁断。"
+    },
+    {
+      "candidate_id": "2a20b63691db",
+      "report_index": "07-23",
+      "department": "生态环境法",
+      "law": "防沙治沙法",
+      "article": "第43条",
+      "title": "第43条第（五）项对未经批准建设仅设行政处分，私营单位责任方式错配且缺乏对单位直接处罚",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "封禁保护区私营单位违法建设可由《土地管理法》等跨法衔接处罚，属跨法体系评估问题。"
+    },
+    {
+      "candidate_id": "7f2b18d2f13b",
+      "report_index": "07-24",
+      "department": "生态环境法",
+      "law": "可再生能源法",
+      "article": "第29条、第30条、第31条",
+      "title": "第29—31条以经济损失为责令改正与罚款前提，可能导致无损失时义务违反缺乏本法内行政规制",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.renewableEnergy_art29_to_31_zero_loss_collapse"
+      ],
+      "summary_zh": "证明《可再生能源法》第29–31条以经济损失为触发与计罚基数，零损失时责令改正不触发且1倍以下罚款恒为零。"
+    },
+    {
+      "candidate_id": "876bdf352b7c",
+      "report_index": "07-25",
+      "department": "生态环境法",
+      "law": "土地管理法",
+      "article": "第74条、第77条",
+      "title": "第77条对既有建设用地不符合规划时建筑物处置未设分支，形成与城乡规划法的衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.landAdmin_art74_art77_existing_construction_land_nonconforming_gap"
+      ],
+      "summary_zh": "证明《土地管理法》第74、77条建筑物处置2×2矩阵仅覆盖农转建违规划（拆除）与符合规划（没收），遗漏既有建设用地违规划。"
+    },
+    {
+      "candidate_id": "1ba9bc295722",
+      "report_index": "07-26",
+      "department": "生态环境法",
+      "law": "海岛保护法",
+      "article": "第42条、第54条",
+      "title": "第42条禁止阻碍检查而第54条未明列阻碍，是否构成罚则缺口需结合条文解释与治安处罚衔接判断",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "第54条“拒绝监督检查”能否涵摄“阻碍”及与《治安管理处罚法》第50条衔接属语义与跨法解释问题。"
+    },
+    {
+      "candidate_id": "ee06ca5b30ae",
+      "report_index": "07-27",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第49条",
+      "title": "第49条对淘汰技术、工艺的转让/许可义务存在解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art49_omits_tech_process_transfer_ban"
+      ],
+      "summary_zh": "证明《生态环境法典》第49条淘汰目录列5类对象，但第4款转让禁令仅列设备、材料、产品，遗漏技术与工艺。"
+    },
+    {
+      "candidate_id": "e940f565376a",
+      "report_index": "07-28",
+      "department": "生态环境法",
+      "law": "黄河保护法",
+      "article": "第51条、第54条",
+      "title": "第54条国家重大战略新增取水许可与第51条超载区禁批的例外衔接不明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "《黄河保护法》第54条国家重大战略新增取水是否构成第51条超载区禁批之特别法例外属体系解释争议。"
+    },
+    {
+      "candidate_id": "26f2908a8d28",
+      "report_index": "07-29",
+      "department": "生态环境法",
+      "law": "黑土地保护法",
+      "article": "第21条、第33条",
+      "title": "第21条方案备案义务与第33条罚则的衔接缺口",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.blackSoil_art21_art33_unfiled_plan_unpenalized"
+      ],
+      "summary_zh": "证明《黑土地保护法》第21条要求剥离、达标并报备再利用方案，但第33条仅罚未剥离或未达标，遗漏未备案。"
+    },
+    {
+      "candidate_id": "8386dbb0f24d",
+      "report_index": "07-30",
+      "department": "生态环境法",
+      "law": "水土保持法",
+      "article": "第20条、第23条",
+      "title": "第23条“禁止开垦坡度以下”是否含本数，致25度临界坡度与第20条禁止开垦区间衔接存疑",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.soilWater_art20_art23_overlap_at_25_and_patch"
+      ],
+      "summary_zh": "证明25度临界坡度同时命中第20条禁止开垦（≥25）与第23条字面“以下”采取措施（5≤d≤25）；改为严格小于后互斥完备。"
+    },
+    {
+      "candidate_id": "6caaf589ef4b",
+      "report_index": "07-31",
+      "department": "生态环境法",
+      "law": "海岛保护法",
+      "article": "第12条、第13条",
+      "title": "第12条无居民海岛保护和利用规划的审批及修改程序与第13条衔接不明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "第12条无居民海岛保护利用规划是否属第13条所称“海岛保护规划”及审批实务属教义解释问题。"
+    },
+    {
+      "candidate_id": "fb68589a9788",
+      "report_index": "07-32",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第106条、第107条",
+      "title": "第106条重新审核逾期未通知与第107条开工条件的衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "环评重新审核逾10日未通知可循行政不作为复议诉讼救济，属行政默示效力解释空白而非绝对死锁。"
+    },
+    {
+      "candidate_id": "c4c207010dc1",
+      "report_index": "07-33",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第840条、第842条",
+      "title": "第840条未明示一级保护野生植物制品的国内交易规制，与第842条及刑法第344条存在衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art840_art842_domestic_plant_product_gap"
+      ],
+      "summary_zh": "证明第842条出口规制含野生植物及其制品，而第840条国内交易禁令仅列本体，在2×2矩阵中遗漏国内制品交易。"
+    },
+    {
+      "candidate_id": "d409fb916430",
+      "report_index": "07-34",
+      "department": "生态环境法",
+      "law": "土地管理法",
+      "article": "第18条、第23条、第32条",
+      "title": "国土空间规划替代土规后，第23、32条仍以土规为年度计划与执行锚点，缺明文承接",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "国土空间规划替代土地利用总体规划后的年度计划衔接依托国家过渡政策与体系承接解释。"
+    },
+    {
+      "candidate_id": "131b2ed7fa42",
+      "report_index": "07-35",
+      "department": "生态环境法",
+      "law": "森林法",
+      "article": "第65条",
+      "title": "第65条木材经营加工台账义务与法律责任衔接存在规范空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "木材经营加工台账义务能否借第80条拒绝监督检查或下位法追责属执法解释与立法留白评估。"
+    },
+    {
+      "candidate_id": "7857013425d7",
+      "report_index": "07-36",
+      "department": "生态环境法",
+      "law": "水土保持法",
+      "article": "第41条",
+      "title": "第41条监测上报义务无直接罚则，施工期违规存在责任衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "水土保持监测上报义务能否经第43条监督检查、验收把关及配套规章约束属执法衔接评估。"
+    },
+    {
+      "candidate_id": "bbc3eb2d43ea",
+      "report_index": "07-37",
+      "department": "生态环境法",
+      "law": "深海海底区域资源勘探开发法",
+      "article": "第11条、第26条",
+      "title": "第11条预防义务与第26条结果罚则之间的无损害追责空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized"
+      ],
+      "summary_zh": "证明第11条在事故“可能发生”时即创设应急预警义务，而第26条罚则以“造成损害”为条件，无损害违规不触发本法罚款。"
+    },
+    {
+      "candidate_id": "32fa566d7b56",
+      "report_index": "07-38",
+      "department": "生态环境法",
+      "law": "渔业法",
+      "article": "第30条",
+      "title": "第30条跨省重要江河捕捞限额协商不成的裁决机关缺位",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "跨省重要江河捕捞限额协商不成时的协调机制须结合第7条上级管理权与行政协调实务判断。"
+    },
+    {
+      "candidate_id": "8dba2edf2ba6",
+      "report_index": "07-39",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第1183条",
+      "title": "第1183条合同价款罚款基数未覆盖无合同自建工程",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art1183_zero_contract_price_collapse"
+      ],
+      "summary_zh": "证明《生态环境法典》第1183条以合同价款2%–4%计罚，无合同自建工程合同价款为零时罚款坍缩为零；以实际造价补底后恢复正罚款。"
+    },
+    {
+      "candidate_id": "b7e5c23d0c15",
+      "report_index": "07-40",
+      "department": "生态环境法",
+      "law": "生态环境法典",
+      "article": "第1226条",
+      "title": "第1226条逾期清缴罚款是否乘以未清缴配额数量及与前置罚款并罚或替代不明",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art1226_unit_vs_total_divergence"
+      ],
+      "summary_zh": "证明第1226条未乘未清缴配额数量之字面单价读法对1吨与100万吨同罚（均价100元时上限仅1000元，远低于前款100万），且对任意p>0,q>1与总额读法严格分歧。"
+    },
+    {
+      "candidate_id": "a90a8ec1bc88",
+      "report_index": "07-41",
+      "department": "生态环境法",
+      "law": "深海海底区域资源勘探开发法",
+      "article": "第8条、第10条、第25条",
+      "title": "第25条未明示涵盖合同终止后无有效合同继续勘探，存在处罚条件解释空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "第25条“未签订合同”能否解释涵盖合同终止后继续作业属行政处罚法定原则下的文义解释问题。"
+    },
+    {
+      "candidate_id": "3751b1ffdd6d",
+      "report_index": "07-42",
+      "department": "生态环境法",
+      "law": "森林法",
+      "article": "第22条",
+      "title": "第22条第二款个人间林木使用权争议行政处理机关存解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Ecological.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Ecological.forest_art22_individual_tree_use_right_gap"
+      ],
+      "summary_zh": "证明《森林法》第22条第1款单位间覆盖全部4类林权争议，第2款涉及个人争议却遗漏“林木使用权”。"
+    },
+    {
+      "candidate_id": "82b79eabe08c",
+      "report_index": "07-43",
+      "department": "生态环境法",
+      "law": "草原法",
+      "article": "第67条",
+      "title": "草原法第67条脆弱区破坏植被罚则遗漏限期恢复植被的衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "草原法第67条未写限期恢复植被能否依《行政处罚法》第28条与《行政强制法》第50条补足属跨法解释问题。"
+    },
+    {
+      "candidate_id": "dafe3885f6fd",
+      "report_index": "07-44",
+      "department": "生态环境法",
+      "law": "黄河保护法",
+      "article": "第112条",
+      "title": "第112条“捕回”对已释放植物种质资源履行不能，初始救济存衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "黄河保护法第112条对已投放植物种质资源责令“捕回”能否作目的性扩张解释为清除回收属语义解释问题。"
+    },
+    {
+      "candidate_id": "f97d916ac935",
+      "report_index": "07-45",
+      "department": "生态环境法",
+      "law": "海岛保护法",
+      "article": "第38条",
+      "title": "第38条有居民海岛国防区域地形破坏的本法罚则缺位及跨法衔接问题",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "有居民海岛国防用途区域地形破坏与《军事设施保护法》特别法之间的竞合适用属跨法衔接问题。"
+    },
+    {
+      "candidate_id": "10ebf933f47e",
+      "report_index": "07-46",
+      "department": "生态环境法",
+      "law": "渔业法",
+      "article": "第45条",
+      "title": "第45条幼鱼比例限制作出'规定的比例'之授权指向不明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "《渔业法》第45条幼鱼“规定的比例”须核查实施细则及农业农村部配套目录是否已补足授权依据。"
+    },
+    {
+      "candidate_id": "2804e7d853c8",
+      "report_index": "08-01",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第333条",
+      "title": "第333条第2款强迫卖血致轻伤转致故意伤害，法定刑低于未致伤基本犯，形成罚则倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.criminal_art333_minor_injury_ceiling_below_no_injury_floor",
+        "CnLaw.Semantics.NationalSweepDiscoveries.criminal_art333_patched_floor_monotone"
+      ],
+      "summary_zh": "既有 Lean 证明已证成《刑法》第333条第2款强迫卖血致轻伤转致第234条法定最高刑3年严格低于未致伤最低刑5年。"
+    },
+    {
+      "candidate_id": "7787f7ed5987",
+      "report_index": "08-02",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第37条",
+      "title": "职业禁止未规定缓刑考验期满起算，致缓刑犯从业禁止期限无法确定",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art37_1_probation_start_date_empty"
+      ],
+      "summary_zh": "证明《刑法》第37条之一仅列刑罚执行完毕与假释两个起算点，依第76条缓刑考验期满不再执行时起算点为空集；补丁增补后全覆盖。"
+    },
+    {
+      "candidate_id": "eeb82cd763e3",
+      "report_index": "08-03",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第69条",
+      "title": "第69条有期徒刑吸收拘役在刑期交叉时导致增加犯罪反减刑",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art69_absorption_inversion_witness",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art69_universal_inversion_and_patch"
+      ],
+      "summary_zh": "证明《刑法》第69条有期徒刑吸收拘役在6≤im<det≤12全区间导致加罪反减刑（12月拘役+6月徒刑反降为6月）；max补丁全称单调。"
+    },
+    {
+      "candidate_id": "0f7be7afd802",
+      "report_index": "08-04",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第147条、第148条",
+      "title": "第147、148条单纯生产无销售时，比例罚金基数归零并与必并罚金冲突",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_zero_sales_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_patched_positive_fine"
+      ],
+      "summary_zh": "证明《刑法》第147、148条单纯生产未销售时（sales=0）50%–200%比例罚金严格排斥任何正罚金；货值替补补丁恢复正罚金。"
+    },
+    {
+      "candidate_id": "91e1c5028ad1",
+      "report_index": "08-05",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第205条、第206条、第208条",
+      "title": "第208条购买伪造增值税专用发票罪与第205、206条基础档法定刑倒挂",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art208_double_sentencing_inversion"
+      ],
+      "summary_zh": "证明《刑法》第208条第1款下游购买伪造发票基础档最高5年重于第206条伪造出售（3年），且第2款增虚开/出售反降至3年（倒挂24个月）。"
+    },
+    {
+      "candidate_id": "ce53c2e3f8c1",
+      "report_index": "08-06",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第147条、第148条",
+      "title": "第147、148条对未销售生产行为以零销售金额为罚金基数，导致罚金刑无法非零适用",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_zero_sales_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_patched_positive_fine"
+      ],
+      "summary_zh": "与#04同源：证明第147、148条未销售生产行为销售金额归零致法定比例罚金无法非零适用。"
+    },
+    {
+      "candidate_id": "50e12266ef65",
+      "report_index": "08-07",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第145条、第146条",
+      "title": "第145条生产未销售时罚金基数与并处罚金的衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_zero_sales_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_patched_positive_fine"
+      ],
+      "summary_zh": "证明《刑法》第145条生产未销售医械（sales=0）时50%–200%比例罚金严格排斥任何正罚金。"
+    },
+    {
+      "candidate_id": "4f682774e82d",
+      "report_index": "08-08",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第146条",
+      "title": "第146条生产未销售情形下罚金基数存在解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_zero_sales_no_positive_fine",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art145_to_148_patched_positive_fine"
+      ],
+      "summary_zh": "证明《刑法》第146条生产未销售不合格电器（sales=0）时50%–200%比例罚金严格排斥任何正罚金。"
+    },
+    {
+      "candidate_id": "9ccf6616b9fc",
+      "report_index": "08-09",
+      "department": "刑法",
+      "law": "刑法",
+      "article": "第165条",
+      "title": "第165条第2款以损失入罪却参照非法获利数额量刑，存在刑罚档位衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.criminal_art165_para2_guilty_without_para1_tier"
+      ],
+      "summary_zh": "证明第165条第2款以公司重大损失入罪而第1款两档均以个人非法获利数额巨大为门槛，无个人获利时满足入罪却无对应刑档。"
+    },
+    {
+      "candidate_id": "4dd33cb53ecf",
+      "report_index": "08-10",
+      "department": "刑法",
+      "law": "反有组织犯罪法",
+      "article": "第36条、第37条",
+      "title": "第36条与第37条主体范围不一致的减刑假释保障衔接待明确",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.antiOrganizedCrime_art36_art37_evil_force_ringleader_omitted"
+      ],
+      "summary_zh": "证明《反有组织犯罪法》第36条将恶势力首要分子纳入严格减刑假释复核，但第37条强制开庭通知仅覆盖黑社会性质组织犯罪罪犯。"
+    },
+    {
+      "candidate_id": "9ad71f0b593d",
+      "report_index": "08-11",
+      "department": "刑法",
+      "law": "反电信网络诈骗法",
+      "article": "第25条",
+      "title": "第25条第二款第四项支付结算监测义务主体与业务提供者衔接存疑",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "“互联网服务提供者”外延未定义且第15、18条已对支付机构设监测处置义务，属法学语义与体系解释问题。"
+    },
+    {
+      "candidate_id": "2d48274d2758",
+      "report_index": "08-12",
+      "department": "刑法",
+      "law": "反间谍法",
+      "article": "第62条",
+      "title": "第62条有违法事实但免于没收销毁财物的解除返还衔接不明",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.counterEspionage_art62_non_confiscable_related_property_gap"
+      ],
+      "summary_zh": "以16状态全真值表证明《反间谍法》第62条第(一)至(三)项精确且唯一遗漏“非罪+有违法事实+与案有关+不应没收销毁”财物处置状态。"
+    },
+    {
+      "candidate_id": "9d9183316d87",
+      "report_index": "09-01",
+      "department": "诉讼与非诉讼程序法",
+      "law": "海事诉讼特别程序法",
+      "article": "第86条",
+      "title": "第86条首句与次句对检验主体资格采“或/或”错配，导致仅具专业资格或仅经授权的主体被排除",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.maritimeProcedure_art86_de_morgan_contradiction_and_patch"
+      ],
+      "summary_zh": "以德摩根律严格证明《海事诉讼特别程序法》第86条首句(A∨B)与次句(¬A∨¬B)导致仅具授权与仅具专业资格两类主体同时被允许又被排除；改用合取后全称互补。"
+    },
+    {
+      "candidate_id": "553477f0ff3f",
+      "report_index": "09-02",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第96条",
+      "title": "第96条遗漏法院决定逮捕后公安释放或变更逮捕措施的通知对象",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art96_court_decided_arrest_notice_empty"
+      ],
+      "summary_zh": "证明《刑事诉讼法》第96条释放/变更逮捕通知仅列“原批准的人民检察院”，法院决定逮捕分支通知对象为空集；补丁覆盖全部三类逮捕决定机关。"
+    },
+    {
+      "candidate_id": "c1e21a2cc0e3",
+      "report_index": "09-03",
+      "department": "诉讼与非诉讼程序法",
+      "law": "仲裁法",
+      "article": "第67条、第82条",
+      "title": "第67条强制仲裁机构盖章使第82条临时仲裁裁决书形式要件无法满足",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.arbitration_art67_art82_adhoc_seal_impossible"
+      ],
+      "summary_zh": "证明第82条临时仲裁不设第89条仲裁机构，与第67条强制“加盖仲裁机构印章”直接冲突；补丁豁免临时仲裁盖章后全模式可行。"
+    },
+    {
+      "candidate_id": "155f9f8588aa",
+      "report_index": "09-04",
+      "department": "诉讼与非诉讼程序法",
+      "law": "引渡法",
+      "article": "第25条",
+      "title": "第25条七日报请复核与十日意见期倒挂，即时核准可致复核意见权落空",
+      "priority": "high",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.extradition_art25_premature_approval_witness_and_window",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.extradition_art25_patched_waits_for_objection_period"
+      ],
+      "summary_zh": "证明《引渡法》第25条7日报请与10日意见期倒挂，在第8–10日全窗口及第2日即时核准算例中意见权落空（兼覆Z3发现241d186f57b0）；等待10日期满补丁全称保障意见权。",
+      "z3_finding_ids": [
+        "241d186f57b0"
+      ]
+    },
+    {
+      "candidate_id": "5349659a43da",
+      "report_index": "09-05",
+      "department": "诉讼与非诉讼程序法",
+      "law": "仲裁法",
+      "article": "第47条、第51条",
+      "title": "书面仲裁无开庭时第47条回避申请期限缺少起算节点",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.arbitration_art47_art51_written_proceedings_no_recusal_anchor"
+      ],
+      "summary_zh": "证明《仲裁法》第51条允许不开庭书面审理时，第47条首次/最后一次开庭两处回避期限锚点同时为空。"
+    },
+    {
+      "candidate_id": "65103d053b8a",
+      "report_index": "09-06",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第172条、第175条",
+      "title": "第175条自行补充侦查后审查起诉期限重新计算节点不明",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art172_art175_self_supp_invest_clock_clash"
+      ],
+      "summary_zh": "证明检察院自行补充侦查无“移送检察院”动作，不触发第175条第3款字面重算条件，致与第172条1个月审查起诉期冲突。"
+    },
+    {
+      "candidate_id": "42227cad1e53",
+      "report_index": "09-07",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第156条、第160条",
+      "title": "身份不明且事实未清时侦查羁押期限起算的解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art156_art160_unidentified_detention_cap_never_fires"
+      ],
+      "summary_zh": "证明身份不明且事实未清时依第160条计入羁押天数恒为0，对任意实际羁押天数均永不触发第156条2个月上限。"
+    },
+    {
+      "candidate_id": "12bed7eb0cfe",
+      "report_index": "09-08",
+      "department": "诉讼与非诉讼程序法",
+      "law": "引渡法",
+      "article": "第14条、第18条、第28条、第29条、第30条、第31条",
+      "title": "第18条终止引渡案件后强制措施解除程序缺位，存在衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.extradition_art18_termination_no_statutory_release_trigger"
+      ],
+      "summary_zh": "证明正式请求到达后外交部依第18条终止案件时，第28、29、31条全部法定强制措施解除触发条件均为假；补丁并入终止触发后全称可解除。"
+    },
+    {
+      "candidate_id": "d9ca212f5fb6",
+      "report_index": "09-09",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第193条",
+      "title": "第193条近亲属免强制到庭与拒不出庭处罚的衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art193_close_relative_exempt_yet_detainable"
+      ],
+      "summary_zh": "证明《刑事诉讼法》第193条对拒不出庭近亲属前句豁免强制到庭，后句却无除外但书仍可处训诫及10日以下拘留。"
+    },
+    {
+      "candidate_id": "433a7671df60",
+      "report_index": "09-10",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第268条",
+      "title": "第268条对批准机关批准的暂予监外执行未明确收监决定主体，存在跨条衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art268_non_court_approver_missing_revocation_organ"
+      ],
+      "summary_zh": "证明《刑事诉讼法》第268条第2款仅明确法院决定暂予监外执行的收监主体，遗漏省级监狱管理机关与市级公安机关批准情形。"
+    },
+    {
+      "candidate_id": "d40462c4ba6f",
+      "report_index": "09-11",
+      "department": "诉讼与非诉讼程序法",
+      "law": "农村土地承包经营纠纷调解仲裁法",
+      "article": "第24条、第25条、第31条",
+      "title": "第31条开庭通知期与第25条十日答辩期缺乏先后衔接规则",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.ruralLandArb_art25_art31_hearing_cuts_defense_period",
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.ruralLandArb_patched_preserves_defense_period"
+      ],
+      "summary_zh": "以精确工作日历算术证明周一送达并通知下周二（第8日）开庭已满5个完整工作日却压缩2日法定10日答辩期；补丁限定开庭不早于送达后10日。"
+    },
+    {
+      "candidate_id": "f837eb852b3b",
+      "report_index": "09-12",
+      "department": "诉讼与非诉讼程序法",
+      "law": "国际刑事司法协助法",
+      "article": "第63条、第64条",
+      "title": "移管被判刑人刑罚转换程序中先行关押的期限衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "移管被判刑人先行关押期限是否经《国际刑事司法协助法》第2条准用刑诉法一般羁押期限属跨法体系解释。"
+    },
+    {
+      "candidate_id": "18e8d539d02d",
+      "report_index": "09-13",
+      "department": "诉讼与非诉讼程序法",
+      "law": "民事诉讼法",
+      "article": "第201条",
+      "title": "第201条未明定民事行为能力程度变更及原判决衔接程序",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "行为能力程度变更与第198、200条重新认定及原判决效力的衔接属民事特别程序解释空白，非逻辑死锁。"
+    },
+    {
+      "candidate_id": "7f8ca615efe8",
+      "report_index": "09-14",
+      "department": "诉讼与非诉讼程序法",
+      "law": "农村土地承包经营纠纷调解仲裁法",
+      "article": "第34条、第35条",
+      "title": "第35条未明定反请求被申请人缺席裁决规则，与第34条衔接存解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.ruralLandArb_art34_art35_claimant_default_with_counterclaim_deadlock"
+      ],
+      "summary_zh": "证明有反请求且申请人缺席时，第34条禁终止且第35条第2款字面仅对原被申请人缺席裁决，形成程序死锁；补丁扩及反请求被申请人后全称可解。"
+    },
+    {
+      "candidate_id": "bfccd5746243",
+      "report_index": "09-15",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第236条、第237条",
+      "title": "第236条第二款再发回禁止未涵盖自诉人单独上诉的解释空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art236_para3_omits_private_prosecutor_appeal"
+      ],
+      "summary_zh": "证明《刑事诉讼法》第227、237条均承认自诉人上诉，但第236条第3款禁止再次发回重审条件漏列自诉人单独上诉。"
+    },
+    {
+      "candidate_id": "5923cc3cbf2a",
+      "report_index": "09-16",
+      "department": "诉讼与非诉讼程序法",
+      "law": "引渡法",
+      "article": "第36条、第38条、第42条、第43条、第52条",
+      "title": "第52条授权部门决定引渡与国务院决定触发程序衔接不明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "第52条国务院授权部门决定的法律归属是否视同国务院决定属行政授权法理与体系解释问题。"
+    },
+    {
+      "candidate_id": "84a30619789e",
+      "report_index": "09-17",
+      "department": "诉讼与非诉讼程序法",
+      "law": "民事诉讼法",
+      "article": "第200条",
+      "title": "第200条未规定唯一近亲属申请或无近亲属时的程序代理人指定规则",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.civilProc_art200_empty_representative_pool"
+      ],
+      "summary_zh": "以泛化列表过滤定理证明无近亲属或唯一近亲属即申请人时，第200条法定近亲属代理人候选池严格为空。"
+    },
+    {
+      "candidate_id": "ea7527f40293",
+      "report_index": "09-18",
+      "department": "诉讼与非诉讼程序法",
+      "law": "引渡法",
+      "article": "第38条、第40条",
+      "title": "第38、40条未设移交约定期限致释放时钟无法起算的衔接空白",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "外交引渡移交日期的协商期限与第37条撤销放弃衔接属国际司法协作实务与解释空白。"
+    },
+    {
+      "candidate_id": "a4c3f776e61d",
+      "report_index": "09-19",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第40条、第51条",
+      "title": "自诉案件辩护律师阅卷权起算点在第40条中未明示，依赖司法解释衔接",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.cpl_art40_art51_private_prosecution_lawyer_access_inversion"
+      ],
+      "summary_zh": "证明在自诉案件无检察院审查起诉环节下，第40条字面使非律师辩护人可经许可阅卷而辩护律师落空两支，形成权利倒挂。"
+    },
+    {
+      "candidate_id": "5630da78d752",
+      "report_index": "09-20",
+      "department": "诉讼与非诉讼程序法",
+      "law": "刑事诉讼法",
+      "article": "第117条",
+      "title": "第117条公安案件经同级检察院审查后对检察审查决定的上级复审衔接不明",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "对同级检察院审查决定不服能否向上一级检察院复查须结合高检刑事诉讼规则判断，属配套程序解释。"
+    },
+    {
+      "candidate_id": "221b22b5e65b",
+      "report_index": "09-21",
+      "department": "诉讼与非诉讼程序法",
+      "law": "民事诉讼法",
+      "article": "第37条、第38条、第39条",
+      "title": "最高审级适用移送、指定与下调管辖条款的主体衔接空白",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.civilProc_art37_to_39_supreme_court_has_no_superior"
+      ],
+      "summary_zh": "证明四级法院体系下最高人民法院无上级人民法院，第37–39条报请上级指定或批准在最高审级恒为空集。"
+    },
+    {
+      "candidate_id": "d73bfd5204f3",
+      "report_index": "09-22",
+      "department": "诉讼与非诉讼程序法",
+      "law": "民事诉讼法",
+      "article": "第178条、第180条",
+      "title": "裁定上诉中撤回上诉的期限节点缺乏明文衔接",
+      "priority": "standard",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "裁定上诉撤诉能否借第181条参照及民诉法司法解释扩张“判决宣告前”属司法解释衔接问题。"
+    },
+    {
+      "candidate_id": "0699c3364e88",
+      "report_index": "09-23",
+      "department": "诉讼与非诉讼程序法",
+      "law": "海事诉讼特别程序法",
+      "article": "第108条",
+      "title": "第108条“基金设立期间”利息口径不明致担保数额重复计息或确定时点存疑",
+      "priority": "standard",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CriminalProcedural.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CriminalProcedural.maritimeProcedure_art108_guarantee_double_interest_or_indeterminate"
+      ],
+      "summary_zh": "以精确代数证明第108条“基金设立期间”若指设立前则对任意正利息必然双重计息（105万基金→110万担保），若指设立后则在接受担保时无终点不可唯一确定。"
+    }
+  ]
+}

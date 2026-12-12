@@ -8,6 +8,7 @@
 
 ```text
 lean-cn-law/
+├── .agents/skills/         # Official 6-module Agent Skills suite & index (for all compatible AI tools)
 ├── corpus/                 # Verbatim official statutory texts + manifest.json (updated via fetch_corpus.py)
 ├── CnLaw/
 │   ├── Kernel/             # Hand-written core primitives (Basic, Fault, Norm, Index, Interpretation, InterpretiveAuthority, Organization)
@@ -107,6 +108,15 @@ Versioned PRC statutory rules and regression suites live in [`CnLaw/Semantics/Co
 
 Use `evaluateProvisionValidityAndApplicabilityWithOrgCerts` with an edition-local `ProvisionAddr` and query day to retrieve nationwide validity and territorial applicability together. It verifies certificates and resolves validity on the same day. `ProvisionEvaluation.textValidity` carries the full `ValidityAnswer`, including the direct or inherited window, and the same answer feeds `caseApplicability`. Unknown, conflicting, or out-of-force text validity determines the corresponding case result. The national answer remains available when territorial facts are unresolved or a case date conflicts with the query day. Callers with an independent exception verifier can use `evaluateProvisionValidityAndApplicability`. The two existing adjustment queries continue to return `caseApplicability`. The address queries the registered validity data. Use the `TextPosition` entry point `resolveValidityWithOrgCerts` to verify the text structure and corpus digest.
 
+### Generic Legal Calendar, Statutory Period & Limitation Kernel (Issue #1295)
+
+The law-agnostic kernel [`CnLaw/Kernel/TimePeriod.lean`](../../CnLaw/Kernel/TimePeriod.lean) (importing only `CnLaw.Kernel.DatedReference`, with zero external dependencies) provides three reusable primitive layers:
+- **Exact proleptic Gregorian calendar & bijections (`Ymd`)**: leap-year and month-length validation, proved O(1) two-sided bijections and strict order preservation to both `DatedReference.Day` (`YYYYMMDD`) and Gregorian ordinal days (`0001-01-01 ↦ 1`), weekday calculation, and exact day/month/year arithmetic (distinguishing corresponding-day clamping under `excludeStartDay` from non-double-clamped `addMonthsInclusive?` under `includeStartDay`);
+- **Fail-closed holiday rollover & working-day engine**: `DayClass` separates `workday`, `statutoryHoliday`, `unknown`, and `conflict`; `adjustForHoliday` and working-day counting fail closed with distinct reasons (`.missingHolidayData`, `.scheduleConflict`, `.fuelExhausted`), with first-workday minimality proved for rollover; `addHours` and `checkDeadline` handle hour-based periods and last-day cutoff clocks (24:00 vs. business closing time);
+- **Limitation & exclusion period state machine**: `PeriodRegime` distinguishes ordinary limitation (admits suspension and interruption, not extension), long-stop limitation (immune to suspension and interruption, extendable by court grant), and exclusion periods (immune to suspension, interruption, and court extension); `suspensionTailStart?` anchors the final-N-month window to the unadjusted ordinary expiry so holiday rollover never shrinks the window and long-stop ceilings never trigger suspension; `replayEventsWithObstacles` carries ongoing obstacles across mid-obstacle interruptions, handles overlapping litigation/arbitration proceedings monotonically, and enforces last-day clock checks on interruptions.
+
+The semantic bridge [`CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryTimePeriod.lean`](../../CnLaw/Semantics/CivilCommercial/GeneralProvisions/StatutoryTimePeriod.lean) instantiates `CivilTimeLimits.Calendar` with the verified Gregorian Arts. 200–204 engine (reproducing `CivilTimeLimits.marchCalendar` by computation and proving agreement with `CivilTimeLimits.afterCutoff` and `afterClosing`), bridges `Epistemic ↔ Organization.FactStatus` losslessly, and verifies PRC Civil Code Arts. 188, 194, 195, 197, 199, 200–204, SPC General Provisions Interpretation Arts. 35 & 38, and a May 2024 holiday-rollover replay transcribed from State Council Notice 国办发明电〔2023〕7号.
+
 ### Repeal authority in historical references
 
 The optional `authority_evidence` on a `ParagraphRepeal` in `scripts/fetch_corpus.py` records the paragraph number within the authority article (`paragraph`), the complete direct repeal statement verified by a reviewer (`sentence`), and the SHA-256 of the entire single Markdown source file reviewed (`source_sha256`). The digest pins the source version and context in which a reviewer confirmed that the sentence directly repeals the target. Review the statement in context, including the surrounding paragraphs. Refresh the manifest with `scripts/fetch_corpus.py --only <target corpus ID>`, then run `scripts/build_skeleton.py`.
@@ -192,8 +202,9 @@ This repository supports two parallel engineering tracks: the **5-step single-st
 1. **Ingest Verbatim Official Text**: Register the statute's official source, `norm_level`, path, and effective date in `scripts/fetch_corpus.py` (or a dedicated spec like `scripts/civil_source_specs.json`), then run `python scripts/fetch_corpus.py` to pin SHA-256 digests.
 2. **Generate Skeleton & Chunked Citation Proofs**: Add the module mapping to `MODULE_NAMES` in `scripts/build_skeleton.py` and run `python scripts/build_skeleton.py`. Cross-reference proofs are automatically chunked via `allRefsOk_append` without requiring global `maxRecDepth` overrides.
 3. **Author Formal Semantics & Universal Theorems (if applicable)**: Add `CnLaw/Semantics/<Dept>/<Topic>/<Module>.lean` with executable models, invariants, proved defect witnesses, and verified legislative patch theorems:
-   - Use integer fen (`Nat`) for currency and explicit positive-denominator rationals for shares/ratios;
-   - For `Option`-returning rules, enforce fail-closed defensive guards (e.g., class separation, positive-claim checks) and prove universal theorems for both `none` branches and boundary values.
+   - **Exact arithmetic**: Use integer fen (`Nat`) for currency and explicit positive-denominator rationals for shares/ratios;
+   - **Defensive guards & universal proofs**: For `Option`-returning rules, enforce fail-closed defensive guards (e.g., class separation, positive-claim checks) and prove universal theorems for both `none` branches and boundary values;
+   - **The No-Hiding Rule & Legal Term Relativity**: Never hide a discovered statutory gap, cliff, penalty inversion, deadlock, or multi-interpretation divergence behind artificial unstated preconditions—model it faithfully (using `CnLaw/Kernel/Interpretation.lean` for competing readings), prove the witness/divergence theorem, and register it into the defect queue. Scope Chinese legal terms (e.g., 善意, 占有, 亲属, 重大损失) to their specific statute/article namespace rather than merging distinct statutory definitions into one global type (see Section 6 below).
 4. **Sharded Mappings & Structured Findings (Zero-Conflict Isolation)**: Write bilingual provision-to-theorem mappings under `docs/mapping/<dept>/` and `docs/en/mapping/<dept>/` (or the corresponding departmental shard), place standalone domain notes under `docs/topics/<dept>/` (and `docs/en/topics/<dept>/`), and optionally wire sample output into `Main.lean`. Do **not** hand-edit `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, or `docs/{,en/}legal-mapping.md` in topic PRs. Add any formally proved defects to `SEMANTIC_FAULTS` in `scripts/build_skeleton.py` and regenerate.
 5. **Sync Bilingual Documentation & Verify**:
    - Place new findings and amendment proposals below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and their English counterparts. The `v0.2.0` tag pins both published research archives.
@@ -314,3 +325,154 @@ lake env lean NormSample.lean
 The date check shares the provision windows used by Lean. A local repeal applies to its own path and its descendants. Other positions inherit their edition window when available. Missing effectiveness evidence yields `unknown_validity`. A broad source location cannot support a quotation found only in an inactive descendant. Drafts, unrecorded jurisdictions and case-specific temporal application require separate review.
 
 The generated Lean retains full positions, references, provenance and external facts and checks structure, time windows and `Coverage.ok`. Existing `Norm.refs` can represent an article or paragraph. The accompanying `targets` retain exact item/subitem paths. The JSON report marks accepted candidates as `semantic_review: pending`. The proposed norm type, actors, conduct and exceptions still require legal review. Reference checks cover the supplied targets. Review also checks whether the list is complete. Full verification compiles the example output. [Mixed fixture](../../scripts/tests/fixtures/norm_candidates.jsonl)
+
+---
+
+## 6. No-Hiding Rule, Legal Term Relativity & Official Agent Skills
+
+### 1. Official Agent Skills Suite (`.agents/skills/`)
+
+The repository hosts six modular `SKILL.md` specifications under [`.agents/skills/`](../../.agents/skills/README.md) (`lean-cn-law-start`, `lean-cn-law-legal-review`, `lean-cn-law-formalize`, `lean-cn-law-domain-lead`, `lean-cn-law-pr-review`, and `lean-cn-law-governance-rsi`). They encode our verification pipeline, Project #1 claiming rules, zero-conflict topic-PR layout, and 3-track audit checklist directly into agent-executable workflows:
+
+- Any contributor can paste the 3-sentence prompt from [`CONTRIBUTING_EN.md`](../../CONTRIBUTING_EN.md) into Claude Code, Codex, Cursor, Antigravity, OpenCode, WorkBuddy, or Qianwen to enter the triage flow immediately.
+- Whenever directory conventions, verification scripts, or review policies evolve, update the affected `.agents/skills/*/SKILL.md` files in the same change or follow-up PR so AI workflows never drift from repository reality.
+
+### 2. The No-Hiding Rule
+
+When positively formalizing a statute or chapter in Lean 4, engineers routinely encounter genuine boundary vacuums, arithmetic cliffs, penalty inversions, voting deadlocks, stale cross-references, or multi-interpretation ambiguities. **Never silently patch around a statutory conflict to make a tidy positive proof pass** (e.g., by adding unstated preconditions, restricting the input domain away from the cliff, or weakening the conclusion):
+
+1. **Model the text faithfully**: Encode the active verbatim provision as written; where multiple legally defensible readings exist (literal, systematic, purposive), encode each candidate branch with its authority provenance in [`CnLaw/Kernel/Interpretation.lean`](../../CnLaw/Kernel/Interpretation.lean).
+2. **Prove the conflict explicitly**: Write a substantive, non-vacuous counterexample or divergence theorem (never tautologies such as `True` or `1 = 1`) witnessing the exact clash.
+3. **Register into the review ledger**: Record the finding in `SEMANTIC_FAULTS` (or sharded mappings / the relevant `legal-review` queue), optionally paired with a universally verified candidate amendment patch theorem, so legal reviewers can classify it honestly (`legislativeDefect` / `interpretiveGap` / `constructiveLeave`).
+
+### 3. Legal Term Relativity (Crediting Community Insight from Yu Haodi / 余昊迪)
+
+As confirmed both doctrinally and empirically by our M3.2 statutory definition extractor (`python scripts/extract_definitions.py`), identical Chinese legal terms—such as 「善意」(good faith), 「占有」(possession), 「亲属」/「近亲属」(relatives), 「重大损失」(major loss), 「经营者」(business operator), 「行政行为」(administrative act), 「内水」(inland waters), and 「船舶」(vessel)—often carry different statutory scopes and elements across departments, statutes, or even chapters of the same code:
+
+- **Scope definitions to their statute and article**: Unless a statute expressly incorporates another statute's definition, define legal predicates and types inside the relevant statute/topic namespace (recording the defining article and edition in the mapping shard). Never conflate distinct statutory concepts into a single shared global type.
+- **Boundary of shared primitives**: Restrict `CnLaw/Kernel/` and `CnLaw/Semantics/Shared/` strictly to law-agnostic mathematical, temporal, hierarchical, and multi-interpretation primitives.
+
+---
+
+## 7. Lawful Onboarding & Verification of Public-Domain Judicial Interpretations & Guiding Cases (M3.5)
+
+When formalizing SPC/SPP judicial interpretations or adding Guiding-Case replays under M3.5, contributors who keep an offline gitignored `local_refs/` library must enforce strict **public-domain intake verification + commercial copyright isolation**:
+
+1. **Source strictly from `local_refs/public_domain/`**:
+   - Judicial interpretations: `local_refs/public_domain/judicial_interpretations/latest_or_standalone/` (cross-checking `superseded_historical_editions/` for amendments, partial repeals, and temporal transitions);
+   - Guiding & official model cases: `local_refs/public_domain/guiding_cases/` (`spc/` Supreme People's Court Guiding Cases, `spp/` Supreme People's Procuratorate Guiding Cases, and `moj_administrative_reconsideration/` MOJ model cases).
+2. **Independent official verification & SHA-256 pinning**:
+   - Cross-verify document numbers (e.g., `法释〔2020〕15号`), promulgation dates, effective dates, and partial repeals against official SPC/SPP gazettes or China's National Laws and Regulations Database (registering any partially repealed paragraphs via `ParagraphRepeal` in `scripts/fetch_corpus.py`);
+   - Register source metadata and independent body pins (`expected_text_sha256`) in `scripts/fetch_corpus.py` or `scripts/civil_source_specs.json`, then run `fetch_corpus.py` and `build_skeleton.py` to pin SHA-256 digests in `corpus/manifest.json`.
+3. **Executable semantics & judgment replays**:
+   - Encode substantive interpretation rules under `CnLaw/Semantics/<Dept>/<Topic>/` linked directly to parent statutes (exposing both filled statutory gaps and inter-interpretation conflicts);
+   - Convert Guiding Case facts and holdings into automated `scripts/judgments/<name>.lean` replays (exporting `main : IO UInt32`) strictly to calibrate statutory models and document judicial splits—never to auto-grade individual court decisions.
+4. **Inviolable commercial-book firewall**:
+   - Publisher-copyrighted treatises, *Understanding and Application* (《理解与适用》) series, annual casebooks, and commentary volumes in `local_refs/commercial_books_local_only/` may be consulted **strictly offline** to catch false positives;
+   - **Never** commit, copy, or quote copyrighted commercial text into `corpus/`, Lean comments, Markdown docs, GitHub Issues, or PR descriptions (see [`NOTICE`](../../NOTICE) and [`GOVERNANCE.md`](../../GOVERNANCE.md)).
+
+---
+
+## 8. GitHub Projects CLI
+
+> Absorbing field-tested community practice (see [#1685](https://github.com/lean-cn-law/lean-cn-law/issues/1685)) for command-line deduplication, claiming, and PR status synchronization.
+
+Run each step separately in the same Bash session with `gh`, `awk` and an `upstream` remote pointing to this repository. Run `git fetch upstream main` first. Stop on errors or incomplete results. After a write times out, check the board before retrying.
+
+### 1. Check access and look for existing work
+
+```bash
+repo=lean-cn-law/lean-cn-law
+owner=lean-cn-law
+gh auth status
+identity=$(gh api graphql -f query='{viewer{id login} organization(login:"lean-cn-law"){
+  projectV2(number:1){id viewerCanUpdate items{totalCount}}}}' \
+  --jq '.data | .organization.projectV2 as $p |
+        [.viewer.id,.viewer.login,$p.id,$p.viewerCanUpdate,$p.items.totalCount] | @tsv')
+read -r user login project writable count <<< "$identity"
+echo "$login $project writable=$writable items=$count"
+gh project field-list 1 --owner "$owner" --format json
+gh project item-list 1 --owner "$owner" --limit 1000 --format json \
+  --jq '{totalCount, fetched:(.items|length), items:.items}'
+read -rp 'Topic keyword: ' keyword
+gh search issues "$keyword" --repo "$repo" --include-prs
+git grep -n -F -e "$keyword" upstream/main --
+```
+
+Verify the account and project. For a missing OAuth scope, run `gh auth refresh -h github.com -s project` and check again. If `writable` still differs from `true`, ask a maintainer for board access. Check that `fetched`, `totalCount` and the project item count agree. Increase `--limit` to fetch more pages if needed. Search pinned announcements, Discussions, past issues and PRs by scope, module, provision and synonyms. Check recent maintainer replies. Truncated results or inaccessible items can hide existing claims.
+
+### 2. Claim and verify the item
+
+Reuse an available card first. Check the owner, status and scope. For an issue, use `gh issue edit "$number" -R "$repo" --add-assignee @me`. For an unassigned draft, use `updateProjectV2DraftIssue` with `draftIssueId` and `assigneeIds: [$user]`. Preserve others’ assignments and work under review. Skip creation when reusing an item.
+
+**Run once only if no matching item exists.** Prepare a local `claim.md` with your handle, scope, exclusions, acceptance cases, deliverables and branch. Check that it is safe to publish. This creates a draft on the board and assigns you without opening a repository issue.
+
+```bash
+read -rp 'Title: ' title
+[[ "$writable" == true && -n "$title" && -s claim.md ]] &&
+gh api graphql -f project="$project" -f user="$user" -f title="$title" \
+  -F body=@claim.md -f query='
+  mutation($project:ID!, $user:ID!, $title:String!, $body:String!){
+    addProjectV2DraftIssue(input:{projectId:$project, assigneeIds:[$user],
+      title:$title, body:$body}){
+      projectItem{id fullDatabaseId content{... on DraftIssue{id title}}}
+    }
+  }'
+```
+
+Save the item `id` for field edits, `content.id` for draft title and body edits, and `fullDatabaseId` for the board link. The example uses the engineering track. Substitute `Legal Review`, `Defect Proof` or `Statute Batch` as appropriate, and set `Skill Track` (`Lean Engineering`, `Legal Review`, `Cross-Disciplinary`, or `Domain Lead`) and `Department` (e.g., `set_choice Department '民法商法'`) where applicable. Match field and option names exactly. After a partial write, retry only the missing fields.
+
+```bash
+read -rp 'Project item ID: ' item
+set_choice() {
+  local field option
+  read -r field option < <(gh project field-list 1 --owner "$owner" --format json \
+    --jq '.fields[] | select(.options) | . as $f | .options[] |
+          [$f.name,.name,$f.id,.id] | @tsv' |
+    awk -F '\t' -v f="$1" -v v="$2" '$1==f && $2==v {print $3,$4}') || return 1
+  gh project item-edit --project-id "$project" --id "$item" \
+    --field-id "$field" --single-select-option-id "$option"
+}
+set_choice Track 'Kernel & Infra' && set_choice Status 'In Progress / 进行中'
+```
+
+```bash
+check_card() {
+  gh api graphql -f item="$item" -f query='
+    query($item:ID!){node(id:$item){... on ProjectV2Item{
+      id fullDatabaseId project{id} isArchived
+      content{
+        __typename
+        ... on DraftIssue{id title body assignees(first:20){nodes{login}}}
+        ... on Issue{id title url assignees(first:20){nodes{login}}}
+      }
+      fieldValues(first:50){nodes{... on ProjectV2ItemFieldSingleSelectValue{
+        field{... on ProjectV2SingleSelectField{name}} name
+      }}}
+    }}}' --jq '.data.node'
+}
+check_card
+```
+
+Before starting, verify the project, active (unarchived) item, title, scope, assignees, track, department and status. Substitute the numeric ID in `https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=<fullDatabaseId>`, save the link and include it in the PR body.
+
+### 3. Sync after opening a PR
+
+```bash
+read -rp 'PR number: ' pr
+gh pr view "$pr" -R "$repo" --json number,url,state,isDraft,headRefName,headRefOid,mergeable,statusCheckRollup,body
+check_card
+```
+
+- For an issue, check closing links with `gh issue view "$number" -R "$repo" --json closedByPullRequestsReferences`. Use `Closes #number` only when the PR should close that issue.
+- A draft’s body link does not populate the native **Linked pull requests** column, and marking a PR `Ready for review` does not change a draft card’s item type. Keep the draft and consider prefixing its title with a single PR number. Copy the full current body into `updated.md`, preserve the scope and update the same progress section with the PR URL, branch, full HEAD SHA, verification, review and CI results. Confirm nobody edited the card in the meantime. Run the next block only for a draft.
+
+```bash
+read -rp 'DraftIssue content ID: ' draft
+read -rp 'Original title without PR prefix: ' original
+[[ -n "$original" && "$pr" =~ ^[1-9][0-9]*$ && -s updated.md ]] &&
+gh project item-edit --id "$draft" --title "[PR #$pr] $original" --body "$(cat updated.md)"
+check_card
+```
+
+Recheck the PR and card on follow-up. Verify the number, links in both directions and latest commit. Run `set_choice Status 'Legal Review / 待法学复核'` once awaiting doctrinal review, or keep `In Progress / 进行中` during engineering review. After merge, run `set_choice Status 'Done / 已完成'` and verify with `check_card`. Investigate a closed, unmerged PR before changing status.

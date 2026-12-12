@@ -7193,3 +7193,63 @@ External official source: Civil Procedure Law of the PRC (2023 Amendment) (Presi
 | Arts. 212, 213, 215, 216: concrete `decide` examples | `evalRetrialApplication`, `evalRetrialReviewPeriod` | `art216_art213_art212_window_concrete`, `art215_review_period_concrete` |
 
 **Scope boundaries:** Does not model substantive proof of Art. 211 grounds, Art. 214 copy service/response deadlines, or court-level jurisdiction selection.
+
+---
+
+## Arbitration Law (2025 Revision) Award Set-Aside (`CnLaw/Semantics/Procedural/Arbitration/AwardSetAside.lean`)
+
+External official source: Arbitration Law of the PRC (2025 Revision) (Presidential Order No. 54, effective 2026-03-01), verified against Jufa currently-effective text, not yet in repository `corpus/`. Major statutory revision: Arts. 71-74, 77 with 3-month application window (Art. 72). Positive verification (17 public theorems).
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 71: six statutory set-aside grounds conservation, collegiate panel review, and public interest | `SetAsideGround`, `VerifiedGroundProfile`, `evalSetAsideMerits` | `art71_six_grounds_conserved`, `art71_ground_number_injective`, `art71_ground_partition_conserved`, `art71_has_ground_iff_count_pos`, `art71_each_ground_triggers_set_aside`, `art71_public_interest_triggers_set_aside`, `art71_no_ground_rejects` |
+| Art. 72: 3-month application window (90-day approximation), legacy 6-month contrast, and `Option Nat` preservation | `SetAsideWindowInput`, `evalSetAsideWindow` | `art72_missing_dates_returns_none`, `art72_start_day_excluded`, `art72_next_day_timely`, `art72_deadline_and_after`, `art72_shortened_from_legacy_six_months` |
+| Arts. 73, 74, 77: 2-month adjudication deadline, re-arbitration transitions, and enforcement linkage | `evalAdjudicationPeriod`, `evalReArbitrationAction`, `evalEnforcementLinkage` | `art73_adjudication_deadline_rules`, `art74_rearbitration_state_transitions`, `art77_enforcement_state_transitions` |
+| Arts. 71-74, 77: concrete `decide` examples | `evalSetAsideWindow`, `evalSetAsideMerits`, `evalAdjudicationPeriod` | `art71_art72_concrete`, `art73_art74_art77_concrete` |
+
+**Scope boundaries:** Does not model factual proof of Art. 71 grounds, Art. 76 non-enforcement, or Art. 83 foreign-related award set-aside.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Service of Process and Deemed-Service Periods (`CnLaw/Semantics/Procedural/CivilProcedure/ServiceOfProcessPeriods.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 88-91 and 95 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Arts. 88-91, 95: five domestic service methods conservation/injectivity and five direct-service recipient kinds | `ServiceMethod`, `serviceMethodNumber`, `allServiceMethods`, `DirectRecipientKind`, `allDirectRecipientKinds` | `art88_95_five_service_methods_conserved`, `art88_95_service_method_number_injective`, `art88_five_direct_recipients_conserved` |
+| Arts. 88, 91: direct receipt sign-off date, postal receipt date, and `Option Nat` missing-date preservation | `ServiceInput`, `ServiceStatus`, `evalService` | `art88_direct_service_uses_receipt_sign_day`, `art88_direct_missing_date_returns_none`, `art91_postal_service_uses_receipt_day` |
+| Arts. 89-90: left-at-residence refusal precondition/modes, electronic consent/confirmability, and paper-copy duty | `LeftAtResidenceMode`, `evalService`, `mustProvidePaperCopy` | `art89_left_without_refusal_invalid`, `art89_left_missing_mode_or_date_returns_none`, `art89_left_valid_served_on_record_day`, `art90_electronic_without_consent_invalid`, `art90_electronic_unconfirmable_invalid`, `art90_electronic_valid_served_on_system_arrival_day`, `art90_paper_copy_duty_iff` |
+| Art. 95 & concrete example: public-notice precondition, 30-day pending vs. deemed-served boundary, and concrete `decide` example | `publicNoticePeriodDays`, `publicNoticeDeemedDay`, `evalService` | `art95_public_notice_without_precondition_invalid`, `art95_public_notice_before_30_days_pending`, `art95_public_notice_on_or_after_30_days_served`, `art95_public_notice_exact_30_day_gap`, `art88_91_95_service_periods_concrete` |
+
+**Scope boundaries:** Not modeled: service-address confirmation forms, the 60-day foreign-related public-notice period (Art. 283), factual determinations of unknown whereabouts or confirmability, or statutory holiday end-day adjustments.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Evidence Submission Deadline and Overdue Sanction Branches (`CnLaw/Semantics/Procedural/CivilProcedure/EvidenceExchangeDeadline.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Art. 68 quoted verbatim). Positive rule verification (17 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 68: three overdue explanation statuses conservation and injectivity | `OverdueExplanationStatus`, `explanationStatusNumber`, `allExplanationStatuses` | `art68_three_explanation_statuses_conserved`, `art68_explanation_status_number_injective` |
+| Art. 68: initial deadline, extension monotonicity, late extension ineffectiveness, and `Option Nat` missing-date preservation | `ExtensionRequest`, `effectiveDeadline`, `EvidenceSubmissionInput`, `evalEvidenceSubmission` | `art68_missing_initial_deadline_returns_none`, `art68_missing_submission_day_returns_none`, `art68_missing_extension_request_day_returns_none`, `art68_extension_monotonic`, `art68_late_extension_request_no_effect`, `art68_timely_submission_accepted`, `art68_timely_never_sanctioned` |
+| Art. 68: mandatory explanation order, justified overdue admission, and mutual exclusion between exclusion and admission with sanction | `SanctionChoice`, `EvidenceSubmissionOutcome`, `triggersSanctionBranch`, `outcomeImposesSanction`, `evalEvidenceSubmission` | `art68_overdue_requires_explanation_order`, `art68_overdue_missing_explanation_pending`, `art68_justified_overdue_no_sanction`, `art68_refused_or_unjustified_exclude`, `art68_refused_or_unjustified_accept_with_sanction`, `art68_excluded_never_imposes_sanction` |
+| Art. 68: concrete `decide` examples for deadline extensions and overdue sanction branches | `effectiveDeadline`, `evalEvidenceSubmission` | `art68_deadline_and_extension_concrete`, `art68_overdue_sanction_branches_concrete` |
+
+**Scope boundaries:** Models only the statutory procedural branches of Art. 68; does not model substantive admissibility/probative-value review, discretionary standards for genuine difficulty, appropriate extension, justified reasons, fine amounts, or judicial-interpretation day counts.
+
+---
+
+## Civil Procedure Law (2023 Amendment) Judicial Confirmation of Mediation Agreements (`CnLaw/Semantics/Procedural/CivilProcedure/MediationConfirmationProcedure.lean`)
+
+External official statute source: Civil Procedure Law of the PRC (2023 Amendment, Presidential Order No. 11, effective 2024-01-01; verified against the Jufa currently-in-force edition `batch5_fulltexts/civil_procedure_law.txt`, not yet ingested into repository `corpus/`, Arts. 205-206 quoted verbatim). Positive rule verification (18 public theorems); adds no `SEMANTIC_FAULTS` or amendment proposals.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 205: three mediation origins conservation and injective court routing | `MediationOrigin`, `CompetentCourt`, `allMediationOrigins`, `routeCompetentCourt` | `art205_three_origins_conserved`, `art205_route_competent_court_injective` |
+| Arts. 205, 85: 30-day window start-day exclusion, boundary endpoints, and `Option Nat` missing-date preservation | `confirmationWindowDays`, `confirmationDeadlineDay`, `withinConfirmationWindow`, `evalApplicationAdmissibility` | `art205_window_length_is_30`, `art205_start_day_excluded`, `art205_next_day_included`, `art205_day_30_included`, `art205_day_31_excluded`, `art205_missing_effective_day_returns_none`, `art205_missing_application_day_returns_none` |
+| Art. 205: joint application, jurisdiction check, and full admissibility | `ConfirmationApplicationInput`, `ApplicationAdmissibility`, `evalApplicationAdmissibility` | `art205_unilateral_application_rejected`, `art205_wrong_court_rejected`, `art205_all_requirements_admissible` |
+| Art. 206 & concrete examples: enforcement upon valid ruling, remedies upon dismissal, and concrete `decide` examples | `ReviewRuling`, `PerformanceStatus`, `PostRulingRemedy`, `evalCourtReview`, `evalPostRulingRemedy` | `art206_valid_refused_or_partial_allows_enforcement`, `art206_valid_fully_performed_no_enforcement`, `art206_valid_missing_performance_returns_none`, `art206_dismissed_grants_remediation_or_lawsuit`, `art205_window_and_jurisdiction_concrete`, `art206_ruling_and_remedies_concrete` |
+
+**Scope boundaries:** Not modeled: substantive legality or voluntariness review of the mediation agreement, qualification of lawfully established mediation organizations, jurisdictional objection procedures, same-day filing exceptions, or statutory holiday end-day adjustments.
