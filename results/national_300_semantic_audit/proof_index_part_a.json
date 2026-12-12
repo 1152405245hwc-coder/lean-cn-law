@@ -1,0 +1,3435 @@
+{
+  "schema_version": "1.0",
+  "part": "part_a",
+  "departments": [
+    "宪法",
+    "宪法相关法",
+    "民法商法",
+    "行政法"
+  ],
+  "as_of": "2026-12-13",
+  "z3_unproved_resolved": [
+    {
+      "z3_finding_id": "5ae7d687730c",
+      "semantic_candidate_id": "454e82e54474",
+      "law": "《证券法》",
+      "article": "第210条第1款",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art210_one_yuan_inversion_witness",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art210_inversion_band",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art210_patched_monotone"
+      ]
+    }
+  ],
+  "summary": {
+    "total_candidates": 211,
+    "high_priority_total": 67,
+    "high_priority_proved": 67,
+    "lean_proved_new": 147,
+    "lean_proved_existing": 15,
+    "doctrinal_review_only": 49,
+    "new_lean_theorems_total": 189,
+    "new_lean_theorems_by_file": {
+      "CnLaw/Findings/NationalAudit/Constitutional.lean": 54,
+      "CnLaw/Findings/NationalAudit/CivilCommercial.lean": 64,
+      "CnLaw/Findings/NationalAudit/Administrative.lean": 71
+    },
+    "by_department": {
+      "宪法": {
+        "total": 1,
+        "high_priority": 0,
+        "high_proved": 0,
+        "lean_proved_new": 1,
+        "lean_proved_existing": 0,
+        "doctrinal_review_only": 0
+      },
+      "宪法相关法": {
+        "total": 44,
+        "high_priority": 15,
+        "high_proved": 15,
+        "lean_proved_new": 35,
+        "lean_proved_existing": 4,
+        "doctrinal_review_only": 5
+      },
+      "民法商法": {
+        "total": 75,
+        "high_priority": 24,
+        "high_proved": 24,
+        "lean_proved_new": 51,
+        "lean_proved_existing": 9,
+        "doctrinal_review_only": 15
+      },
+      "行政法": {
+        "total": 91,
+        "high_priority": 28,
+        "high_proved": 28,
+        "lean_proved_new": 60,
+        "lean_proved_existing": 2,
+        "doctrinal_review_only": 29
+      }
+    }
+  },
+  "items": [
+    {
+      "candidate_id": "352165f06786",
+      "department": "宪法",
+      "law": "《宪法》",
+      "article": "第80条、第89条",
+      "primary_article": 80,
+      "title": "国务院决定部分地区进入紧急状态后，宪法未明确宣布主体及与主席宣布权的衔接",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.constitution_art80_art89_partial_emergency_unproclaimed",
+        "CnLaw.Findings.NationalAudit.Constitutional.constitution_art80_art89_patched_all_scopes_designated"
+      ],
+      "summary_zh": "证明第89条第(十六)项国务院部分地区紧急状态决定不在第80条国家主席宣布依据范围内，补齐宣布主体后全情形闭合。"
+    },
+    {
+      "candidate_id": "cc9dac4fe981",
+      "department": "宪法相关法",
+      "law": "《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》",
+      "article": "第16条、第19条、第20条",
+      "primary_article": 19,
+      "title": "军人代表大会应选1名时第19条差额比例无整数解，首次选举陷于等额或超限两难",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.plaElection_art19_one_seat_unsat",
+        "CnLaw.Semantics.NationalZ3Discoveries.plaElection_art19_two_seats_unique",
+        "CnLaw.Semantics.NationalZ3Discoveries.plaElection_art19_patched_always_solvable"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：军人代表大会应选1名代表时差额比例[1/5, 1/2]无自然数解，单名额补丁恒有解。"
+    },
+    {
+      "candidate_id": "3445ae7e141a",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会和地方各级人民代表大会选举法》",
+      "article": "第31条",
+      "primary_article": 31,
+      "title": "选举法第31条间接选举应选1名时差额比例无整数解，导致无法合法差额选举",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.election_art31_indirect_one_seat_no_solution",
+        "CnLaw.Semantics.NationalSweepDiscoveries.election_art31_indirect_two_seats_unique_three",
+        "CnLaw.Semantics.NationalSweepDiscoveries.election_art31_direct_always_solvable",
+        "CnLaw.Semantics.NationalSweepDiscoveries.election_art31_indirect_patched_always_solvable"
+      ],
+      "summary_zh": "已由 NationalSweepDiscoveries 证明：选举法第31条间接选举应选1名代表时差额比例[1/5, 1/2]无自然数解。"
+    },
+    {
+      "candidate_id": "255d19a53712",
+      "department": "宪法相关法",
+      "law": "《国家赔偿法》",
+      "article": "第19条",
+      "primary_article": 19,
+      "title": "国家赔偿法第19条第3项未随2018年刑诉法条号调整，引用失准需修法",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_all_four_refs_shifted",
+        "CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_ref15_hits_plea_leniency",
+        "CnLaw.Semantics.NationalSweepDiscoveries.stateComp_art19_patched_all_four_valid"
+      ],
+      "summary_zh": "已由 NationalSweepDiscoveries 证明：国家赔偿法第19条第(三)项援引的4个刑诉法条号在2018年刑诉法中全部错位。"
+    },
+    {
+      "candidate_id": "f9f590b43edd",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第56条",
+      "primary_article": 56,
+      "title": "第56条复审逾期未决缺乏复核入口，救济可无限期停滞",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art56_overdue_locks_rereview",
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art56_patched_unblocks_on_timeout"
+      ],
+      "summary_zh": "证明复审逾期未决（无收到决定之日）时第56条复核入口对任意时刻均锁死，增补逾期径行复核补丁后解锁。"
+    },
+    {
+      "candidate_id": "3d0aa6fc8d9e",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第69条",
+      "primary_article": 69,
+      "title": "第69条复查仅指向上级，国家监委层级无上一级致复查权落空",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art69_national_no_superior_review",
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_apex_patched_total"
+      ],
+      "summary_zh": "证明国家监委无上一级监察机关致第69条申诉复查顶层空集，增补本级专门审查补丁后四级均闭合。"
+    },
+    {
+      "candidate_id": "10a7d6074c37",
+      "department": "宪法相关法",
+      "law": "《立法法》",
+      "article": "第13条",
+      "primary_article": 13,
+      "title": "第13条授权期限无下限致六个月以下授权的报告义务落空",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.legislation_art13_short_auth_report_unsat",
+        "CnLaw.Semantics.NationalZ3Discoveries.legislation_art13_patched_always_solvable"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：立法法第13条授权期限为1–5个月时届满前6个月报告无自然数解。"
+    },
+    {
+      "candidate_id": "26817f14d20f",
+      "department": "宪法相关法",
+      "law": "《缔结条约程序法》",
+      "article": "第2条、第8条、第9条",
+      "primary_article": 9,
+      "title": "第9条登记备案对象遗漏无须批准核准的其他条约性质文件",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.treaty_art9_omits_other_treaty_nature_instrument",
+        "CnLaw.Findings.NationalAudit.Constitutional.treaty_art9_patched_covers_other_treaty_nature"
+      ],
+      "summary_zh": "证明无须批准核准的“其他具有条约性质的文件”落入第2条范围却同时被第8、9条遗漏，补丁后覆盖。"
+    },
+    {
+      "candidate_id": "5d2652dc1c46",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会常务委员会议事规则》",
+      "article": "第50条",
+      "primary_article": 50,
+      "title": "第50条误将副总理、国务委员列入常委会决定任免的公布范围，与宪法权限分配不符",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.npcscRules_art50_conflicts_with_constitution_art62_art67",
+        "CnLaw.Findings.NationalAudit.Constitutional.npcscRules_art50_patched_matches_constitution"
+      ],
+      "summary_zh": "证明议事规则第50条误将副总理、国务委员列入常委会决定任免公布范围，与宪法第62、67条权限分配冲突。"
+    },
+    {
+      "candidate_id": "940fa33b7e37",
+      "department": "宪法相关法",
+      "law": "《城市居民委员会组织法》",
+      "article": "第23条、第24条、第26条、第28条",
+      "primary_article": 26,
+      "title": "全体居委会成员职务终止后补选会议无召集主体形成程序死锁",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.urbanComm_art26_zero_incumbents_deadlock",
+        "CnLaw.Findings.NationalAudit.Constitutional.urbanComm_art26_patched_recovers_from_zero"
+      ],
+      "summary_zh": "以归纳可达性严格证明全体居委会成员职务终止（0名在任）后第26条补选会议召集陷入永久死锁，街道办代行召集补丁恢复可达性。"
+    },
+    {
+      "candidate_id": "b91653c2590a",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第34条、第35条",
+      "primary_article": 34,
+      "title": "国家监察委员会从宽处罚建议因无上一级监察机关批准而程序死锁",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art34_art35_national_leniency_deadlock",
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_apex_patched_total"
+      ],
+      "summary_zh": "证明国家监委直接办案时第34、35条“报上一级监察机关批准”从宽建议无适格批准主体，增补顶层自行审批补丁后闭合。"
+    },
+    {
+      "candidate_id": "e56f3c2d7c7b",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第54条",
+      "primary_article": 54,
+      "title": "最高检办理监察移送案件的不起诉批准与复议程序缺上级机关",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art54_spp_both_channels_empty",
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art54_patched_total"
+      ],
+      "summary_zh": "证明最高检办理监察移送案件时第54条不起诉报批与国家监委提请复议均无上一级检察院，补丁后四级均闭合。"
+    },
+    {
+      "candidate_id": "abe203794f8d",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第56条",
+      "primary_article": 56,
+      "title": "第56条未为国家监委处理决定设置复核出口，最高层复审后复核权无法行使",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art56_national_rereview_organ_empty",
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_apex_patched_total"
+      ],
+      "summary_zh": "证明国家监委处理决定经复审后，第56条向上一级监察机关申请复核在顶层无受理机关，补丁后四级闭合。"
+    },
+    {
+      "candidate_id": "dc529f08f406",
+      "department": "宪法相关法",
+      "law": "《立法法》",
+      "article": "第108条、第112条",
+      "primary_article": 112,
+      "title": "第112条未分流全国人大撤销权，致常委会批准自治条例的撤销程序死锁",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art112_autonomous_reg_authority_conflict",
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art112_patched_matches_art108"
+      ],
+      "summary_zh": "证明全国人大常委会批准的自治条例撤销权依第108条专属全国人大，与第112条统一交常委会审议撤销直接冲突。"
+    },
+    {
+      "candidate_id": "474533b7890f",
+      "department": "宪法相关法",
+      "law": "《村民委员会组织法》",
+      "article": "第50条",
+      "primary_article": 50,
+      "title": "第50条“自公布之日起施行”与2026年1月1日施行日冲突",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.villagerOrg_art50_date_conflict_window",
+        "CnLaw.Findings.NationalAudit.Constitutional.villagerOrg_art50_conflict_witness_day30"
+      ],
+      "summary_zh": "证明第50条“自公布之日起施行”（2025-10-28）与修订施行日（2026-01-01）在65日过渡窗口内逐日冲突。"
+    },
+    {
+      "candidate_id": "ff5c394ed65d",
+      "department": "宪法相关法",
+      "law": "《立法法》",
+      "article": "第81条",
+      "primary_article": 81,
+      "title": "第81条未规定省人大常委会对抵触设区市法规作不批准决定的期限，形成报批程序悬置漏洞",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art81_inconsistent_no_deadline",
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art81_patched_bounds_both_branches"
+      ],
+      "summary_zh": "证明第81条4个月期限仅约束“认为不抵触”分支，“认为抵触”作不批准决定对任意月数均无逾期约束，补丁后双分支均有期。"
+    },
+    {
+      "candidate_id": "9a37cbf1e3f2",
+      "department": "宪法相关法",
+      "law": "《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》",
+      "article": "第18条、第19条、第20条",
+      "primary_article": 20,
+      "title": "军人代表大会选举候选人低于最低差额时补提名程序衔接不清",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.plaElection_art20_under_minimum_unhandled",
+        "CnLaw.Findings.NationalAudit.Constitutional.plaElection_art20_witness_2seats_2cands",
+        "CnLaw.Findings.NationalAudit.Constitutional.election_diffRatio_patched_exhaustive"
+      ],
+      "summary_zh": "证明军人代表大会选举候选人低于1/5最低差额（如2席2人）时既不落入直接投票也不落入预选分支，增补补提名分支后完备三分。"
+    },
+    {
+      "candidate_id": "274cc6000831",
+      "department": "宪法相关法",
+      "law": "《公职人员政务处分法》",
+      "article": "第57条、第58条、第59条",
+      "primary_article": 59,
+      "title": "第59条维持要件未列“处分适当”，与第58条第（三）项变更事由存在竞合解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.disciplinary_art58_art59_simultaneous_modify_and_uphold",
+        "CnLaw.Findings.NationalAudit.Constitutional.disciplinary_art58_art59_patched_disjoint"
+      ],
+      "summary_zh": "证明事实清楚、适用法律正确但处分不当时第58条第(三)项应当变更与第59条应当维持同时触发，第59条增补“处分适当”后严格互斥。"
+    },
+    {
+      "candidate_id": "46e71bf5dfa6",
+      "department": "宪法相关法",
+      "law": "《缔结条约程序法》",
+      "article": "第3条、第7条、第11条、第12条、第19条",
+      "primary_article": 12,
+      "title": "第12条接受程序未区分重要多边条约，存在规避批准程序的衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.treaty_art12_bypasses_npcsc_for_important_multilateral",
+        "CnLaw.Findings.NationalAudit.Constitutional.treaty_art12_patched_matches_art11"
+      ],
+      "summary_zh": "证明重要多边条约依第11条“加入”归全国人大常委会决定，依第12条“接受”却一律归国务院决定，两者主体冲突。"
+    },
+    {
+      "candidate_id": "e8c0ab198138",
+      "department": "宪法相关法",
+      "law": "《集会游行示威法》",
+      "article": "第8条、第9条、第12条、第27条、第28条",
+      "primary_article": 9,
+      "title": "第9条逾期拟制许可与第12条法定不许可情形缺乏衔接例外",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.assembly_art9_art12_art27_prohibited_overdue_clash",
+        "CnLaw.Findings.NationalAudit.Constitutional.assembly_art9_patched_respects_art12"
+      ],
+      "summary_zh": "证明触及第12条法定不许可且主管机关逾期不通知时，第9条视为许可与第12条禁止及第27条制止要件冲突，增设第12条例外后消除。"
+    },
+    {
+      "candidate_id": "5f62715154e4",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会组织法》",
+      "article": "第36条",
+      "primary_article": 36,
+      "title": "专门委员会顾问“任命”与常委会“任免”表述冲突，宜明确提名与任免程序",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.npcOrg_art36_dual_appoint_and_removal_asymmetry"
+      ],
+      "summary_zh": "证明第36条第2、3款同时赋予专门委员会与全国人大常委会顾问任命权，且专门委员会无免职权。"
+    },
+    {
+      "candidate_id": "3c0aba714772",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会和地方各级人民代表大会选举法》",
+      "article": "第45条",
+      "primary_article": 45,
+      "title": "第45条另行选举中票数相等或无人达三分之一时的后续程序缺省",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.election_art45_tie_above_one_third_no_winner",
+        "CnLaw.Findings.NationalAudit.Constitutional.election_art45_all_below_one_third_no_winner"
+      ],
+      "summary_zh": "证明直接选举另行选举在均达1/3但票数相等（90票中30对30）及全体不足1/3时均无当选人。"
+    },
+    {
+      "candidate_id": "4269737f1665",
+      "department": "宪法相关法",
+      "law": "《国家赔偿法》",
+      "article": "第28条、第30条",
+      "primary_article": 28,
+      "title": "赔偿委员会逾期不决定缺乏法定程序救济出口",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.stateComp_art28_art30_overdue_blocks_appeal"
+      ],
+      "summary_zh": "证明赔偿委员会逾期不作决定（无决定日期）时第30条申诉入口对任意时刻均无法开启。"
+    },
+    {
+      "candidate_id": "84f1e7aeb942",
+      "department": "宪法相关法",
+      "law": "《地方各级人民代表大会和地方各级人民政府组织法》",
+      "article": "第27条",
+      "primary_article": 27,
+      "title": "第27条对提名人数不足差额数时的补提名及仍不足处理未作明定",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.localOrg_art27_under_required_diff_unhandled"
+      ],
+      "summary_zh": "证明地方组织法第27条仅覆盖提名人数等于或超过差额数，严格遗漏少于法定差额数分支。"
+    },
+    {
+      "candidate_id": "b1a9a652cb13",
+      "department": "宪法相关法",
+      "law": "《地方各级人民代表大会和地方各级人民政府组织法》",
+      "article": "第51条、第55条",
+      "primary_article": 51,
+      "title": "主任缺位时常委会会议召集权与代理主任推选程序的衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.localOrg_art51_art55_chair_vacancy_deadlock"
+      ],
+      "summary_zh": "以归纳可达性证明常委会主任缺位时，第51条主任专属召集权导致第55条推选代理主任会议无法召集。"
+    },
+    {
+      "candidate_id": "c4beb5e6e154",
+      "department": "宪法相关法",
+      "law": "《地方各级人民代表大会和地方各级人民政府组织法》",
+      "article": "第71条",
+      "primary_article": 71,
+      "title": "第71条未明示仅适用于县级以上，乡级适用边界存在解释空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.localOrg_art71_township_unsatisfiable",
+        "CnLaw.Findings.NationalAudit.Constitutional.localOrg_art71_patched_always_satisfiable"
+      ],
+      "summary_zh": "证明乡级既无本级人大常委会亦无第70条厅局委科组成职位，第71条未限县级以上致乡级不可履行，限定非乡级后恒可履行。"
+    },
+    {
+      "candidate_id": "9d6b91b2a714",
+      "department": "宪法相关法",
+      "law": "《城市居民委员会组织法》",
+      "article": "第19条",
+      "primary_article": 19,
+      "title": "第19条差额选举中过半数候选人超过应选名额时排序当选规则未明示",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.urbanComm_art19_over_majority_exceeds_seats"
+      ],
+      "summary_zh": "以100选民5席6候选人票数[84,83,83,83,83,84]（总票500≤5×100）证明过半数候选人数可严格超席位，第19条缺排序规则。"
+    },
+    {
+      "candidate_id": "2bea14772f1d",
+      "department": "宪法相关法",
+      "law": "《城市居民委员会组织法》",
+      "article": "第35条、第36条、第38条、第40条、第42条、第43条、第45条、第47条",
+      "primary_article": 47,
+      "title": "第47条扩至县乡镇后，审计投诉责令改正主体未同步适配",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.urbanComm_art47_nonurban_organ_gap"
+      ],
+      "summary_zh": "证明第47条扩及乡镇与林区垦区，但第35、38、40、43条审计/投诉/经费主体仅限市辖区与街道办事处。"
+    },
+    {
+      "candidate_id": "0f594a205803",
+      "department": "宪法相关法",
+      "law": "《戒严法》",
+      "article": "第21条、第27条、第31条",
+      "primary_article": 31,
+      "title": "第31条非戒严现场管制中立即拘留的程序与期限衔接不明",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.martialLaw_art31_non_martial_detention_lacks_art27_safeguard"
+      ],
+      "summary_zh": "证明第31条非戒严状态下立即拘留不满足第21、27条戒严执勤人员与戒严期间前提，程序保障脱节。"
+    },
+    {
+      "candidate_id": "4932c2739911",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第25条",
+      "primary_article": 25,
+      "title": "第25条管护措施缺期限与解除转换程序，送留置场所后身份衔接不明",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "第25条24小时属送留置场所期限而非管护最长期限，管护转换与解除规则需结合监察法实施条例及配套审批制度由法学专家评判，非纯算术或命题矛盾。"
+    },
+    {
+      "candidate_id": "bc6d115eef34",
+      "department": "宪法相关法",
+      "law": "《立法法》",
+      "article": "第107条、第108条、第110条、第111条、第112条、第118条",
+      "primary_article": 118,
+      "title": "监察法规备案期限缺失及审查撤销程序衔接不明",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art118_supervision_reg_review_and_deadline_gap"
+      ],
+      "summary_zh": "证明监察法规依第118条须备案，却同时被第109条30日期限及第108、110–112条审撤条款遗漏。"
+    },
+    {
+      "candidate_id": "788f6ed86d42",
+      "department": "宪法相关法",
+      "law": "《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》",
+      "article": "第30条、第31条",
+      "primary_article": 30,
+      "title": "第30条另行选举均未达三分之一门槛时后续处理程序缺位",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.plaElection_art30_witness_10ballots_3votes_no_winner"
+      ],
+      "summary_zh": "以10票中各得3票（3×3<10）证明军人直接另行选举全体不足1/3门槛时无当选人且缺后续规则。"
+    },
+    {
+      "candidate_id": "d5407a972567",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会和地方各级人民代表大会代表法》",
+      "article": "第39条",
+      "primary_article": 39,
+      "title": "第39条第四款未明确乡镇代表闭会期间被限制人身自由的报告对象",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.deputy_art39_township_recess_immediate_report_gap"
+      ],
+      "summary_zh": "证明乡镇人大闭会期间既非会期又无常委会，第39条第4款“立即报告乡镇人大”无常设接收机关。"
+    },
+    {
+      "candidate_id": "585d3bbcd547",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会和地方各级人民代表大会代表法》",
+      "article": "第46条",
+      "primary_article": 46,
+      "title": "第46条第二款乡镇政府邀请代表时‘本级人大常委会’统筹条件落空且缺主席团替代",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.deputy_art46_township_lacks_standing_committee_coordinator"
+      ],
+      "summary_zh": "证明第46条第2款覆盖“各级人民政府”但统筹主体仅列“本级人大常委会”，乡镇层级无常委会且漏列主席团替代。"
+    },
+    {
+      "candidate_id": "cb8d64e5a08e",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会和地方各级人民代表大会选举法》",
+      "article": "第31条、第32条",
+      "primary_article": 32,
+      "title": "第32条未明定间接选举低于最低差额比例时的补提与名单确定程序",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.plaElection_art20_under_minimum_unhandled",
+        "CnLaw.Findings.NationalAudit.Constitutional.election_art32_witness_10seats_11cands",
+        "CnLaw.Findings.NationalAudit.Constitutional.election_diffRatio_patched_exhaustive"
+      ],
+      "summary_zh": "证明选举法第32条间接选举10席仅提11人（5×11<6×10）时既不符合差额又不超上限，属三分遗漏。"
+    },
+    {
+      "candidate_id": "f8e658801235",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会和地方各级人民代表大会选举法》",
+      "article": "第35条",
+      "primary_article": 35,
+      "title": "第35条禁止主体与候选人资格后果错配，非候选人接受境外资助的处罚衔接待明确",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.election_art35_voter_funding_sanction_gap"
+      ],
+      "summary_zh": "证明选举法第35条第1款禁止全部参加选举公民接受境外资助，第2款后果仅针对候选人，普通选民落空。"
+    },
+    {
+      "candidate_id": "e10cb565ea86",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会组织法》",
+      "article": "第34条、第36条",
+      "primary_article": 34,
+      "title": "闭会期间专门委员会主任委员空缺时的会议主持与补位规则存在解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "全国人大组织法第36条未明示主任委员闭会期间空缺由副主任委员代行主持，属“协助”文义外延与议事规则衔接解释问题。"
+    },
+    {
+      "candidate_id": "c14b1a0a5dbf",
+      "department": "宪法相关法",
+      "law": "《全国人民代表大会议事规则》",
+      "article": "第32条",
+      "primary_article": 32,
+      "title": "第32条再办理答复期限缺位：第二次交办是否沿用首次期限存在解释空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "全国人大议事规则第32条对代表不满意后第二次交办未重申答复期限，是否沿用首次3至6个月期限属体系解释与办理细则问题。"
+    },
+    {
+      "candidate_id": "0e4e353c2f99",
+      "department": "宪法相关法",
+      "law": "《公职人员政务处分法》",
+      "article": "第49条、第60条",
+      "primary_article": 60,
+      "title": "第49条改判纠错撤销处分后，第60条“恢复薪酬待遇”是否涵盖补发期间工资存在解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "公职人员政务处分法第60条第1款“恢复薪酬待遇”是否涵盖第49条改判撤销后的期间补发工资，属文义范围与实务解释问题。"
+    },
+    {
+      "candidate_id": "dad00ec86c9b",
+      "department": "宪法相关法",
+      "law": "《地方各级人民代表大会和地方各级人民政府组织法》",
+      "article": "第33条、第34条、第38条",
+      "primary_article": 34,
+      "title": "下届人大不设原专门委员会时上届委员会履职终止规则不明",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "地方组织法第34条前句已限定专门委员会任期同本级人大、第38条限定代表任期，下届不设对应委员会时的终止衔接属体系解释问题。"
+    },
+    {
+      "candidate_id": "4da2c258116a",
+      "department": "宪法相关法",
+      "law": "《监察法》",
+      "article": "第33条、第56条",
+      "primary_article": 33,
+      "title": "限制出境“相关人员”与复审复核“监察对象”的主体口径存在救济衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.supervision_art33_art56_related_person_remedy_gap"
+      ],
+      "summary_zh": "证明监察法第33条限制出境覆盖非监察对象“相关人员”，但第56条复审复核仅限“监察对象”，存在主体救济缺口。"
+    },
+    {
+      "candidate_id": "0da2e1624f3a",
+      "department": "宪法相关法",
+      "law": "《立法法》",
+      "article": "第91条、第95条",
+      "primary_article": 95,
+      "title": "第95条会议决定形式未明示第91条非部委规章制定主体的相应程序",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art95_omits_non_ministry_meetings"
+      ],
+      "summary_zh": "证明立法法第91条授权央行、审计署与直属机构制定规章，第95条决定程序却仅列部务会议/委员会会议。"
+    },
+    {
+      "candidate_id": "8fff04a70ce3",
+      "department": "宪法相关法",
+      "law": "《立法法》",
+      "article": "第110条、第113条",
+      "primary_article": 113,
+      "title": "第113条反馈对象未覆盖第110条第1款审查要求提出机关，存在程序衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art113_omits_art110_para1_request"
+      ],
+      "summary_zh": "证明立法法第113条反馈义务仅覆盖第110条第2款“审查建议”，漏列第110条第1款国家机关“审查要求”。"
+    },
+    {
+      "candidate_id": "bd55854f9038",
+      "department": "宪法相关法",
+      "law": "《缔结条约程序法》",
+      "article": "第2条、第5条、第6条、第8条",
+      "primary_article": 5,
+      "title": "其他具有条约性质文件签署前决定与代表委派程序存在规范空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.treaty_art5_art6_omits_other_treaty_nature_requiring_art8"
+      ],
+      "summary_zh": "证明第8条要求核准的“其他具有条约性质的文件”被第5、6条签署前决定与代表委派程序遗漏。"
+    },
+    {
+      "candidate_id": "6a27ed37a8e2",
+      "department": "宪法相关法",
+      "law": "《领海及毗连区法》",
+      "article": "第14条",
+      "primary_article": 14,
+      "title": "第14条毗连区紧追限制未明示仅小艇在区时是否及于母船",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Constitutional.territorialSea_art14_boat_only_bypasses_art13_restriction",
+        "CnLaw.Findings.NationalAudit.Constitutional.territorialSea_art14_patched_closes_boat_gap"
+      ],
+      "summary_zh": "证明仅小艇进入毗连区而母船在区外时，第14条首句允许启动紧追但次句不触发第13条事由限制，补丁后闭合。"
+    },
+    {
+      "candidate_id": "84c069e2e307",
+      "department": "民法商法",
+      "law": "《保险法》",
+      "article": "第159条",
+      "primary_article": 159,
+      "title": "第159条“违法所得不足五万元”固定罚则与倍数罚则临界罚款上限倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_ceiling_inversion_witness",
+        "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_inversion_band",
+        "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_patchA_monotone",
+        "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_patchB_monotone"
+      ],
+      "summary_zh": "已由 NationalSweepDiscoveries 证明：保险法第159条违法所得5万元临界点罚款上限由30万元骤降至25万元。"
+    },
+    {
+      "candidate_id": "5656a4ef844e",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第252条",
+      "primary_article": 252,
+      "title": "第252条情节严重按未出资金额比例罚款且无下限，造成小金额时罚款低于一般情形起点并出现上限倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.company_art252_complete_interval_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.company_art252_inversion_bands",
+        "CnLaw.Semantics.NationalZ3Discoveries.company_art252_patched_order_preserving"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：公司法第252条情节严重比例罚相对一般情形定额罚出现上下限与全区间倒挂。"
+    },
+    {
+      "candidate_id": "b6eddccdca4c",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第265条",
+      "primary_article": 265,
+      "title": "第265条控股股东定义遗漏持股恰为50%的临界情形",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.company_art265_exact_fifty_percent_gap",
+        "CnLaw.Semantics.NationalZ3Discoveries.company_art265_patched_partition"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：公司法第265条第(二)项以严格“超过/低于50%”划界致恰为50%控股股东定义真空。"
+    },
+    {
+      "candidate_id": "8674cd574d94",
+      "department": "民法商法",
+      "law": "《商业银行法》",
+      "article": "第73条、第79条",
+      "primary_article": 73,
+      "title": "第73条违法所得5万元临界点罚款上限由50万元降至25万元，罚则区间倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_ceiling_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_inversion_band",
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_patchA_monotone",
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_patchB_monotone"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：商业银行法第73条第2款违法所得5万元临界点罚款上限由50万元腰斩至25万元。"
+    },
+    {
+      "candidate_id": "b8a6905e8415",
+      "department": "民法商法",
+      "law": "《拍卖法》",
+      "article": "第64条",
+      "primary_article": 64,
+      "title": "拍卖法第64条对委托人参与竞买未成交情形缺少罚款基数",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.auction_art64_unsold_fine_collapses_zero"
+      ],
+      "summary_zh": "证明拍卖法第64条委托人参与竞买罚款仅按成交价30%计算，未成交（成交价为0）时罚款上限归零。"
+    },
+    {
+      "candidate_id": "e9b92f1eaad2",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第57条、第58条",
+      "primary_article": 58,
+      "title": "第58条复合损害整体转用第57条限额，低重量高运费时总限额反低于单纯迟延",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art58_compound_inversion_witness",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art58_inversion_iff",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art58_patched_never_below_delay"
+      ],
+      "summary_zh": "证明海商法第58条复合损害整体转用第57条件重限额，1件0.5kg运费1000 SDR时总限额反由1000 SDR降至666.67 SDR，并给出精确充要条件与单调补丁。"
+    },
+    {
+      "candidate_id": "b328e8d1e59d",
+      "department": "民法商法",
+      "law": "《消费者权益保护法》",
+      "article": "第56条",
+      "primary_article": 56,
+      "title": "消保法第56条违法所得1元罚款上限10元低于零违法所得50万元，存在罚则断崖倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.consumer_art56_one_yuan_inversion_witness",
+        "CnLaw.Semantics.NationalSweepDiscoveries.consumer_art56_inversion_band",
+        "CnLaw.Semantics.NationalSweepDiscoveries.consumer_art56_patched_monotone"
+      ],
+      "summary_zh": "已由 NationalSweepDiscoveries 证明：消保法第56条零违法所得最高罚50万元而1元违法所得上限骤降至10元。"
+    },
+    {
+      "candidate_id": "1be9cf187352",
+      "department": "民法商法",
+      "law": "《证券投资基金法》",
+      "article": "第52条、第58条、第60条",
+      "primary_article": 58,
+      "title": "第58条开放式基金“超过最低募集份额总额”与“最低”含本数口径冲突，恰达门槛反致募集失败",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.fundLaw_art58_exact_minimum_excluded_by_strict_gt",
+        "CnLaw.Semantics.NationalSweepDiscoveries.fundLaw_art58_patched_includes_minimum"
+      ],
+      "summary_zh": "已由 NationalSweepDiscoveries 证明：证券投资基金法第58条开放式基金用严格“超过”致恰达最低募集额反致募集失败。"
+    },
+    {
+      "candidate_id": "98354501bb3f",
+      "department": "民法商法",
+      "law": "《证券法》",
+      "article": "第103条、第124条",
+      "primary_article": 103,
+      "title": "证券法第103、124条援引公司法第146条已因公司法修订而指向错误，应更新为现行第178条",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalSweepDiscoveries.securities_art103_art124_company_ref_shifted",
+        "CnLaw.Semantics.NationalSweepDiscoveries.securities_art103_art124_patched_valid"
+      ],
+      "summary_zh": "已由 NationalSweepDiscoveries 证明：证券法第103、124条仍静态援引2023年修订前旧公司法第146条（现行应为第178条）。"
+    },
+    {
+      "candidate_id": "46d599163928",
+      "department": "民法商法",
+      "law": "《证券法》",
+      "article": "第181条",
+      "primary_article": 181,
+      "title": "第181条已发行欺诈发行按募资比例罚款未设最低兜底，小额募资时低于未发行定额罚款，形成罚则倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.securities_art181_complete_interval_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.securities_art181_inversion_bands",
+        "CnLaw.Semantics.NationalZ3Discoveries.securities_art181_patched_monotone"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：证券法第181条第1款已发行欺诈发行比例罚在小额募资区间相对未发行定额罚全面倒挂。"
+    },
+    {
+      "candidate_id": "454e82e54474",
+      "department": "民法商法",
+      "law": "《证券法》",
+      "article": "第210条",
+      "primary_article": 210,
+      "title": "第210条缺失小额违法所得定额兜底致罚款上限倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art210_one_yuan_inversion_witness",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art210_inversion_band",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art210_patched_monotone"
+      ],
+      "summary_zh": "【同时证成 Z3 发现 5ae7d687730c】证明证券法第210条第1款零违法所得最高罚50万元、1元违法所得最高仅罚10元，(0元, 5万元)全区间倒挂，补丁后全区间单调。",
+      "z3_finding_id": "5ae7d687730c"
+    },
+    {
+      "candidate_id": "8916b4aad393",
+      "department": "民法商法",
+      "law": "《票据法》",
+      "article": "第107条",
+      "primary_article": 107,
+      "title": "第107条期限计算仍援引已废止《民法通则》，应修订指向《民法典》",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.negotiable_art107_and_ruralLand_art32_repealed_refs"
+      ],
+      "summary_zh": "证明票据法第107条期限计算仍指向2021年1月1日已废止的《民法通则》，构成跨法失效引用。"
+    },
+    {
+      "candidate_id": "db18654231f3",
+      "department": "民法商法",
+      "law": "《企业破产法》",
+      "article": "第93条",
+      "primary_article": 93,
+      "title": "第93条第三款将追平条件适用于全体债权人，形成同顺位受偿比例不同时的双向死锁",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.bankruptcy_art93_bidirectional_deadlock",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.bankruptcy_art93_witness_20pct_vs_0pct",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.bankruptcy_art93_patched_always_progresses"
+      ],
+      "summary_zh": "用精确交叉乘法证明企业破产法第93条第3款适用于全体同顺位债权人时，任意清偿比例不等即陷入双向死锁；改为低比例先受偿后恒可推进。"
+    },
+    {
+      "candidate_id": "9f722164421b",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第256条",
+      "primary_article": 256,
+      "title": "第256条单纯虚假记载罚款基数缺失致处罚落空",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art256_pure_false_record_zero_fine"
+      ],
+      "summary_zh": "证明公司法第256条将虚假记载列为独立应罚行为，但5%–10%罚款基数仅绑定隐匿或提前分配金额，单纯虚假记载罚款上下限均归零。"
+    },
+    {
+      "candidate_id": "b70f215efcf9",
+      "department": "民法商法",
+      "law": "《商业银行法》",
+      "article": "第79条",
+      "primary_article": 79,
+      "title": "第79条以5万元为界致违法所得罚款上限由50万元骤降至25万元",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_ceiling_inversion_witness",
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_inversion_band",
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_patchA_monotone",
+        "CnLaw.Semantics.NationalZ3Discoveries.commercialBank_art73_art79_patchB_monotone"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：商业银行法第79条第1款违法所得5万元临界点罚款上限由50万元腰斩至25万元。"
+    },
+    {
+      "candidate_id": "427da2cbf41c",
+      "department": "民法商法",
+      "law": "《拍卖法》",
+      "article": "第63条",
+      "primary_article": 63,
+      "title": "第63条自卖自拍未成交时没收对象缺失致处罚空转",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.auction_art63_below_reserve_zero_confiscation"
+      ],
+      "summary_zh": "证明拍卖法第63条拍卖人自卖自拍唯一罚则是没收拍卖所得，未达保留价依第50条流拍时没收额归零。"
+    },
+    {
+      "candidate_id": "7530a1da3564",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第220条",
+      "primary_article": 220,
+      "title": "第220条异议登记15日维护条件遗漏仲裁，与有效仲裁协议形成保全死结",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art220_arbitration_clause_deadlock",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art220_patched_preserves_on_arbitration"
+      ],
+      "summary_zh": "证明民法典第220条15日异议登记维持仅认起诉，存在有效仲裁协议排除法院管辖时必然失权；增补申请仲裁分支后保全维持。"
+    },
+    {
+      "candidate_id": "c1a1cdebe6a9",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第226条",
+      "primary_article": 226,
+      "title": "第226条将免责条件限定于“不能避免对生态环境造成损害”，致纯财产油污损害无法适用战争等免责事由",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art226_pure_property_damage_never_exempt",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art226_patched_exempts_unavoidable_property_loss"
+      ],
+      "summary_zh": "证明海商法第226条将“仍不能避免对生态环境造成损害”设为统一免责要件，致纯财产油污损害永不能适用战争等免责事由。"
+    },
+    {
+      "candidate_id": "4ec24114cbd0",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第226条",
+      "primary_article": 226,
+      "title": "第226条以生态损害不可避免为统一免责要件，避免生态损害反失财产损害免责，形成责任倒挂",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art226_preventing_eco_damage_inverts_liability",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art226_patched_exempts_unavoidable_property_loss"
+      ],
+      "summary_zh": "证明在法定免责事由与正额财产损失下，成功避免生态损害须全额赔偿而未避免生态损害反全额免责，形成严格责任倒挂。"
+    },
+    {
+      "candidate_id": "40e3970903e9",
+      "department": "民法商法",
+      "law": "《证券投资基金法》",
+      "article": "第119条",
+      "primary_article": 119,
+      "title": "第119条50万/100万阈值交叉致股东变更罚款反超擅自设立基金管理公司",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.fundLaw_art119_600k_double_inversion_witness",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.fundLaw_art119_inversion_band",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.fundLaw_art119_patched_order_preserving"
+      ],
+      "summary_zh": "证明证券投资基金法第119条第2款（50万分界）在[50万, 100万)全区间上下限均严格反超更重的第1款（100万分界），补丁后全称保序。"
+    },
+    {
+      "candidate_id": "ea2f4e9bf090",
+      "department": "民法商法",
+      "law": "《农村土地承包法》",
+      "article": "第32条",
+      "primary_article": 32,
+      "title": "第32条承包收益继承条款仍援引已废止的《继承法》，应同步指向《民法典》继承编",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.negotiable_art107_and_ruralLand_art32_repealed_refs"
+      ],
+      "summary_zh": "证明农村土地承包法第32条仍援引2021年1月1日已废止的《继承法》，构成失效引用。"
+    },
+    {
+      "candidate_id": "fb163c0d6415",
+      "department": "民法商法",
+      "law": "《农村集体经济组织法》",
+      "article": "第40条、第42条",
+      "primary_article": 42,
+      "title": "第40条自愿量化与第42条强制按份额分配衔接断裂，未量化组织收益分配缺乏计算依据",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art40_art42_unquantified_no_denominator"
+      ],
+      "summary_zh": "证明农村集体经济组织法第40条允许不量化份额（总份额为0）与第42条强制按量化份额分配断裂。"
+    },
+    {
+      "candidate_id": "ca75a9afa105",
+      "department": "民法商法",
+      "law": "《农村集体经济组织法》",
+      "article": "第60条",
+      "primary_article": 60,
+      "title": "第60条未设不足十名完全民事行为能力成员时的替代请求机制，导致小规模农村集体经济组织成员派生诉讼不能启动",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art60_small_org_unsat",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art60_patched_always_satisfiable"
+      ],
+      "summary_zh": "证明完全民事行为能力成员总数不足10人时第60条“十名以上”前置请求在自然数域严格无解，按 min 10 total 修补后恒可满足。"
+    },
+    {
+      "candidate_id": "a4e3eeba51a7",
+      "department": "民法商法",
+      "law": "《证券法》",
+      "article": "第42条",
+      "primary_article": 42,
+      "title": "第42条未设文件未公开时的替代禁售终点，交易终止可致证券服务机构永久禁售",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art42_undisclosed_permanent_lockup",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art42_patched_ends_after_termination"
+      ],
+      "summary_zh": "证明交易终止致文件永不公开（disclosedAt = none）时，证券法第42条第2款对任意后续时刻均禁止买卖，增设终止后5日终点后解除。"
+    },
+    {
+      "candidate_id": "56cef480b7a9",
+      "department": "民法商法",
+      "law": "《信托法》",
+      "article": "第31条",
+      "primary_article": 31,
+      "title": "第31条共同受托人僵局下决定主体冲突缺少顺位规则",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "信托法第31条系信托文件优先的任意性兜底规则，委托人、受益人及利害关系人意见分歧顺位属司法解释与裁判裁量问题。"
+    },
+    {
+      "candidate_id": "2a6a3596f15f",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第15条、第23条",
+      "primary_article": 15,
+      "title": "一人公司为唯一股东担保时股东决定能否替代第15条回避表决程序存在解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art15_one_person_llc_guarantee_unsat"
+      ],
+      "summary_zh": "证明一人公司唯一股东依第15条回避后其他股东表决权总数为0，严格过半数（2*yes > 0 且 yes ≤ 0）无自然数解。"
+    },
+    {
+      "candidate_id": "01c74559f48c",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第178条",
+      "primary_article": 178,
+      "title": "第178条缓刑犯禁任期间起算点未明，考验期内是否禁任存在解释空白",
+      "priority": "standard",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art178_probation_period_gap"
+      ],
+      "summary_zh": "证明公司法第178条缓刑禁任期字面锚定“缓刑考验期满之日起未逾二年”，考验期内本身评估为不禁任。"
+    },
+    {
+      "candidate_id": "23513c342968",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第1121条",
+      "primary_article": 1121,
+      "title": "第1121条应明确数人均无其他继承人时同辈同死者的死亡顺序推定",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art1121_both_no_other_heirs_not_asymmetric"
+      ],
+      "summary_zh": "证明数人均无其他继承人时民法典第1121条首句“推定没有其他继承人的人先死亡”破坏严格先序的非对称性。"
+    },
+    {
+      "candidate_id": "c6d904603bf8",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第115条、第116条、第118条、第123条",
+      "primary_article": 123,
+      "title": "第123条总限额未排除第116条故意情形，存在架空限制责任例外之解释隐患",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art123_caps_intentional_loss_below_art116"
+      ],
+      "summary_zh": "证明海商法第123条多人被诉总限额未排除第116条故意情形，50万SDR故意致损被字面压回17.5万SDR。"
+    },
+    {
+      "candidate_id": "533a95fbef24",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第296条",
+      "primary_article": 296,
+      "title": "光船租赁致船旗变更后船舶所有权准据法缺明文，宜明确适用原登记国法",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "海商法第296条光船租赁船旗变更除外后是否类推第297条适用原登记国法，属冲突法连结点解释问题。"
+    },
+    {
+      "candidate_id": "f9e641bd76d4",
+      "department": "民法商法",
+      "law": "《证券法》",
+      "article": "第24条",
+      "primary_article": 24,
+      "title": "第24条已上市非欺诈注册瑕疵的撤销与投资者救济衔接不明",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.securities_art24_omits_listed_non_fraudulent_defect"
+      ],
+      "summary_zh": "证明证券法第24条对(已发行, 已上市, 非欺诈)注册瑕疵组合在两款分支中均无覆盖。"
+    },
+    {
+      "candidate_id": "479bbfebae89",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第262条、第264条、第265条",
+      "primary_article": 265,
+      "title": "第265条撤销权未列村民小组，村内集体成员撤销入口存在衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art265_omits_villagers_group"
+      ],
+      "summary_zh": "证明民法典第262、264条承认村民小组代表权与公开义务，但第265条决议撤销权清单遗漏村民小组。"
+    },
+    {
+      "candidate_id": "49423889989a",
+      "department": "民法商法",
+      "law": "《个人独资企业法》",
+      "article": "第27条",
+      "primary_article": 27,
+      "title": "第27条未明确法院指定清算人时的通知公告义务与债权申报对象",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "个人独资企业法第27条法院指定清算人时的通知公告与债权申报对象可否类推适用投资人条款，属类推解释与司法实务问题。"
+    },
+    {
+      "candidate_id": "0e2d72cafb75",
+      "department": "民法商法",
+      "law": "《企业破产法》",
+      "article": "第65条、第66条",
+      "primary_article": 66,
+      "title": "第65、66条会议宣布裁定的复议期起算未区分缺席债权人，存在告知与期限衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "企业破产法第65、66条会议宣布裁定是否对经通知而缺席的债权人发生送达效力，属程序法送达拟制与风险分配解释问题。"
+    },
+    {
+      "candidate_id": "5c3c72a129e1",
+      "department": "民法商法",
+      "law": "《企业破产法》",
+      "article": "第75条、第95条、第96条",
+      "primary_article": 95,
+      "title": "重整转和解时第75条担保权暂停与第96条恢复行使的衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "企业破产法重整期间申请和解时和解裁定是否当然终止重整程序，属程序转换体系解释问题。"
+    },
+    {
+      "candidate_id": "edf019f848e9",
+      "department": "民法商法",
+      "law": "《企业破产法》",
+      "article": "第117条",
+      "primary_article": 117,
+      "title": "第117条未明确同时附生效与解除条件债权的分配规则，存在解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.bankruptcy_art117_dual_condition_conflict_iff"
+      ],
+      "summary_zh": "证明对同时附生效与解除条件债权，破产法第117条第2款两互斥分配指令当且仅当两条件同真或同假时同时触发。"
+    },
+    {
+      "candidate_id": "89b85b0bb3f4",
+      "department": "民法商法",
+      "law": "《保险法》",
+      "article": "第37条",
+      "primary_article": 37,
+      "title": "第37条复效协议达成后未补交保费时保险人解除权的解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.insurance_art37_agreed_unpaid_stuck_state"
+      ],
+      "summary_zh": "证明保险法第37条在(已达复效协议, 未补交保费)状态下既不复效又不满足“未达成协议”解除条件。"
+    },
+    {
+      "candidate_id": "0626dec49189",
+      "department": "民法商法",
+      "law": "《保险法》",
+      "article": "第37条",
+      "primary_article": 37,
+      "title": "第37条复效协议达成后未补费时保险人解除权归属不明",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.insurance_art37_agreed_unpaid_stuck_state"
+      ],
+      "summary_zh": "证明保险法第37条将复效拆为达成协议与补费两要件，而满二年解除权仅系于未达成协议，致已协议未补费状态悬空。"
+    },
+    {
+      "candidate_id": "09e7fbb90618",
+      "department": "民法商法",
+      "law": "《保险法》",
+      "article": "第82条",
+      "primary_article": 82,
+      "title": "保险法第82条援引旧《公司法》第146条未随2023年修订更新，特别任职禁入转致存在解释衔接争议",
+      "priority": "standard",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.insurance_art82_stale_company_art146_ref"
+      ],
+      "summary_zh": "证明保险法第82条仍静态援引旧公司法第146条，而2023年公司法第146条已变为类别股表决、原任职禁令移至第178条。"
+    },
+    {
+      "candidate_id": "b4a5cd1b9be5",
+      "department": "民法商法",
+      "law": "《信托法》",
+      "article": "第13条",
+      "primary_article": 13,
+      "title": "第13条多受益人选任遗嘱受托人僵局缺乏明确解决规则",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "信托法第13条多受益人选任遗嘱受托人僵局可否由法院指定或民法典遗产管理规则衔接，属司法续造与解释问题。"
+    },
+    {
+      "candidate_id": "ce2e28a1bd49",
+      "department": "民法商法",
+      "law": "《信托法》",
+      "article": "第38条、第40条、第49条、第52条",
+      "primary_article": 38,
+      "title": "委托人死亡后受托人辞任同意主体缺位，第38条与第40、49条衔接存疑",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "信托法第38条委托人死亡后受托人辞任能否由继承人或法院代为同意，属意思表示代行与目的限缩解释问题。"
+    },
+    {
+      "candidate_id": "172b0dcf4a85",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第52条",
+      "primary_article": 52,
+      "title": "第52条失权“发出生效”与异议期“接到起算”的送达衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art52_dispatch_receipt_gap",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art52_unreceived_never_opens_objection"
+      ],
+      "summary_zh": "证明公司法第52条失权“发出生效”与异议“接到起算”在送达空窗期及未送达时致股权已失而异议期未开启。"
+    },
+    {
+      "candidate_id": "ef6b4677ad17",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第139条、第153条",
+      "primary_article": 153,
+      "title": "第139条关联董事回避与第153条发行新股三分之二表决在关联董事超三分之一时存在适用衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art139_art153_recusal_blocks_two_thirds",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art139_art153_witness_9directors_4recused"
+      ],
+      "summary_zh": "以精确离散人数定理证明：关联董事数r满足3*r>n（如9名董事4名回避、余5≥3人）时，即便全体无关联董事赞成亦无法满足第153条全体2/3票数。"
+    },
+    {
+      "candidate_id": "ce9a3f595323",
+      "department": "民法商法",
+      "law": "《农村集体经济组织法》",
+      "article": "第22条、第27条、第29条",
+      "primary_article": 22,
+      "title": "新设组织首次成员大会召集主体缺乏明文规定，存在登记程序衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art22_bootstrap_deadlock"
+      ],
+      "summary_zh": "以归纳可达性证明新设农村集体经济组织在无理事会初始状态下，第22、27、29条形成召集与选举的循环依赖死锁。"
+    },
+    {
+      "candidate_id": "0e3b1a57da44",
+      "department": "民法商法",
+      "law": "《农村集体经济组织法》",
+      "article": "第26条、第27条",
+      "primary_article": 27,
+      "title": "成员大会罢免程序的召集保障与替代机制存在解释空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "农村集体经济组织法第27条理事会拒不召集罢免会议时第28、30、33条及章程自治的替代路径，属组织治理与实务解释问题。"
+    },
+    {
+      "candidate_id": "8c6028280338",
+      "department": "民法商法",
+      "law": "《农民专业合作社法》",
+      "article": "第41条、第44条",
+      "primary_article": 44,
+      "title": "第44条未明定全体成员交易量为零时可分配盈余的返还路径，60%下限面临分母为零的解释空白",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.coop_art44_zero_member_volume_violates_60pct_floor"
+      ],
+      "summary_zh": "证明全体成员交易量为0且存在正额非成员交易可分配盈余时，按成员交易量返还额恒为0，严格违反第44条不低于60%下限。"
+    },
+    {
+      "candidate_id": "2668da0ee101",
+      "department": "民法商法",
+      "law": "《合伙企业法》",
+      "article": "第29条、第30条",
+      "primary_article": 29,
+      "title": "两人普通合伙未约定表决办法时，第29条异议暂停与第30条过半数规则存在衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.partnership_art29_art30_two_partner_dispute_deadlock"
+      ],
+      "summary_zh": "证明二人普通合伙发生争议（yes+no=2 且双方各≥1）时，第30条过半数规则（2*v>2）致赞成与反对双方均无法通过。"
+    },
+    {
+      "candidate_id": "915d9dd095ef",
+      "department": "民法商法",
+      "law": "《合伙企业法》",
+      "article": "第86条、第90条",
+      "primary_article": 90,
+      "title": "第90条全体签署要件与第86条多数决清算的衔接存在拒签僵局解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "合伙企业法第90条个别合伙人拒签清算报告时可否诉请协助办理注销，属登记实务与民事救济衔接解释问题。"
+    },
+    {
+      "candidate_id": "74dbe717045e",
+      "department": "民法商法",
+      "law": "《招标投标法》",
+      "article": "第48条、第58条",
+      "primary_article": 48,
+      "title": "第48条分包同意与资格要件同第58条无效处罚列举的衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.bidding_art48_art58_subcontract_sanction_gap"
+      ],
+      "summary_zh": "证明招投标法第48条禁止四类违规分包，第58条无效处罚清单仅列主体关键工作与再分包两类，漏列未经同意与无资质两支。"
+    },
+    {
+      "candidate_id": "2d50eac17d94",
+      "department": "民法商法",
+      "law": "《期货和衍生品法》",
+      "article": "第73条",
+      "primary_article": 73,
+      "title": "第73条对调查澄清后监管措施解除的触发条件与期限规定不清",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "期货和衍生品法第73条第2款并非排他性解除条款，调查澄清后监管措施应依职权解除的时限属行政执法裁量与配套规则问题。"
+    },
+    {
+      "candidate_id": "9761e68739d0",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第49条、第51条",
+      "primary_article": 51,
+      "title": "第51条未明示被宣告死亡人本人再婚时原婚姻不恢复的解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art49_art51_bigamy_clash"
+      ],
+      "summary_zh": "证明被宣告死亡人本人再婚而原配偶未再婚且未拒绝时，民法典第49条维持新婚与第51条自动恢复原婚字面并存。"
+    },
+    {
+      "candidate_id": "8aec866968cd",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第768条",
+      "primary_article": 768,
+      "title": "第768条未明示兼有融资款与服务报酬时的比例计算口径",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art768_three_denominators_pairwise_distinct"
+      ],
+      "summary_zh": "以精确交叉乘法证明兼有保理融资款与服务报酬时（甲100/20、乙100/0），三种自然比例口径（100/200、20/20、120/220）两两严格不等。"
+    },
+    {
+      "candidate_id": "b250192e1269",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第1079条、第1081条",
+      "primary_article": 1081,
+      "title": "现役军人被宣告失踪时，第1079条第四款与第1081条军婚同意规则的适用顺位存在解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art1079_art1081_missing_military_clash"
+      ],
+      "summary_zh": "证明现役军人被宣告失踪且无重大过错、无法表意同意时，民法典第1079条第4款应当准予离婚与第1081条须经同意直接冲突。"
+    },
+    {
+      "candidate_id": "39330c961b8b",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第109条、第117条",
+      "primary_article": 117,
+      "title": "自带行李离船后保管期间明显损坏的通知时点未衔接",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art117_notice_deadline_before_damage"
+      ],
+      "summary_zh": "证明自带行李于离船后交还前受损（tDisembark < tDamage ≤ tNotice）时，第117条“离船前或离船时通知”严格早于损害发生。"
+    },
+    {
+      "candidate_id": "c26304359f8d",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第189条、第190条、第192条",
+      "primary_article": 190,
+      "title": "第190条获救价值未设非负下限，第192条负值分摊比例待解释",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art190_art192_negative_salved_value_distortion",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art190_patched_share_bounded"
+      ],
+      "summary_zh": "以精确整数算术证明海商法第190条未设获救价值非负下限时，货值-30致船东分摊45>总报酬30、货方分摊-15<0；截断为非负后分摊恒不超总报酬。"
+    },
+    {
+      "candidate_id": "e9fd2d7df140",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第250条",
+      "primary_article": 250,
+      "title": "第250条双方均知已全损时保费归属规则重叠需限缩解释",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art250_mutual_knowledge_total_loss_clash"
+      ],
+      "summary_zh": "证明双方均知标的订约前已全损时，海商法第250条保险人有权收保费与被保险人有权退保费两句同时满足。"
+    },
+    {
+      "candidate_id": "254894fcce42",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第276条、第282条",
+      "primary_article": 276,
+      "title": "不足额保险接受委付时第276条全量移转与第282条比例取得的衔接争议",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art276_art282_underinsurance_divergence_witness",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art276_art282_strict_divergence_universal"
+      ],
+      "summary_zh": "证明不足额保险接受委付时（0<保额<保价），第276条100%权利移转严格大于第282条按比例取得（例：100 vs 60、400 vs 200）。"
+    },
+    {
+      "candidate_id": "c0892530751c",
+      "department": "民法商法",
+      "law": "《票据法》",
+      "article": "第40条、第61条、第63条",
+      "primary_article": 40,
+      "title": "见票后定期付款汇票因付款人逃匿不能提示承兑时，第40条失权与第61条追索的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.negotiable_art40_art61_absconded_drawee_clash"
+      ],
+      "summary_zh": "证明见票后定期付款汇票因付款人逃匿致不能提示承兑时，第61条赋予追索权与第40条未按期提示失权直接冲突。"
+    },
+    {
+      "candidate_id": "684da268f1b4",
+      "department": "民法商法",
+      "law": "《证券投资基金法》",
+      "article": "第81条、第88条",
+      "primary_article": 81,
+      "title": "非公开基金无托管人时清算组组成的衔接解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.fundLaw_art81_art88_no_custodian_blocks_liquidation_group"
+      ],
+      "summary_zh": "证明非公开基金依第88条约定不设托管人时，不满足第81条强制三方清算组组成要件。"
+    },
+    {
+      "candidate_id": "2097f847b6ca",
+      "department": "民法商法",
+      "law": "《保险法》",
+      "article": "第51条",
+      "primary_article": 51,
+      "title": "第51条保险人解除后的保费结算规则存在衔接解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "保险法第51条保险人解除后的保费结算可依合同约定与民法典第566条一般规则类推，属体系解释空白。"
+    },
+    {
+      "candidate_id": "eb224ccede3e",
+      "department": "民法商法",
+      "law": "《信托法》",
+      "article": "第43条、第46条、第50条、第53条",
+      "primary_article": 43,
+      "title": "部分放弃致受托人成唯一受益人时第43条禁止与第46条归属衔接不明",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.trust_art43_art46_renunciation_violates_invariant"
+      ],
+      "summary_zh": "证明初始合规信托[0,1]经另一受益人1放弃后依第46条转归受托人0，直接破坏第43条“受托人不得为唯一受益人”不变式。"
+    },
+    {
+      "candidate_id": "7762c6e95365",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第42条、第52条",
+      "primary_article": 52,
+      "title": "一人公司唯一股东失权后第52条其他股东兜底主体空缺，需明确股权处置与责任衔接",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art52_one_person_llc_no_other_shareholders"
+      ],
+      "summary_zh": "证明一人公司唯一股东失权后剩余股东数为0，第52条“其他股东”兜底主体为空且减资注销后不满足第42条至少1名股东要件。"
+    },
+    {
+      "candidate_id": "5da430fce295",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第144条、第146条",
+      "primary_article": 144,
+      "title": "零表决权类别股与第146条类别股会议三分之二表决比例存在衔接空白",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.company_art144_art146_zero_vote_class_shares_unsat"
+      ],
+      "summary_zh": "证明第144条第(二)项未排除每股0票类别股时，总表决权恒为0，任何正赞成票（yes>0 且 yes≤0）均无解。"
+    },
+    {
+      "candidate_id": "d859e68d4739",
+      "department": "民法商法",
+      "law": "《公司法》",
+      "article": "第161条",
+      "primary_article": 161,
+      "title": "第161条无分红回购以反对决议为前提，公司不召开股东会时程序条件落空",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "公司法第161条第(一)项公司连续五年不召开股东会不决议时能否通过股东自行召集权或司法解释扩张保护退股权，属裁判解释问题。"
+    },
+    {
+      "candidate_id": "33e333df86a5",
+      "department": "民法商法",
+      "law": "《农村集体经济组织法》",
+      "article": "第22条、第26条、第28条",
+      "primary_article": 28,
+      "title": "成员代表大会选举权与第22条登记要件的衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art22_art28_assembly_mismatch"
+      ],
+      "summary_zh": "证明第28条未排除成员代表大会选举理事会，但第22条登记前置要件仅列成员大会选举。"
+    },
+    {
+      "candidate_id": "790864937e9e",
+      "department": "民法商法",
+      "law": "《期货和衍生品法》",
+      "article": "第60条",
+      "primary_article": 60,
+      "title": "第60条第4项“本法规定的条件”与第7项兜底的衔接存解释空白",
+      "priority": "standard",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "期货和衍生品法第60条第4项“本法规定的条件”可结合第7项规章兜底体系解释，属规范援引体例问题。"
+    },
+    {
+      "candidate_id": "a0d3c83bf761",
+      "department": "民法商法",
+      "law": "《期货和衍生品法》",
+      "article": "第134条",
+      "primary_article": 134,
+      "title": "第134条第三款转致适用时，资格罚对无许可证股东等主体的适用范围存在解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "期货和衍生品法第134条第3款对股东等转致适用第一款处罚时“依照”是否仅限可适用罚种，属行政执法比例与解释口径问题。"
+    },
+    {
+      "candidate_id": "317e381f59d2",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第85条、第89条、第91条、第94条",
+      "primary_article": 85,
+      "title": "社会团体与事业单位法人决议撤销权存在规范空白，但是否构成救济缺口需结合特别法与实务确认",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art85_art94_omit_association_and_institution"
+      ],
+      "summary_zh": "证明民法典第85、94条分别覆盖营利法人与捐助法人决议撤销权，漏列社会团体法人与事业单位法人。"
+    },
+    {
+      "candidate_id": "a75d8abe7b76",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第315条、第318条",
+      "primary_article": 315,
+      "title": "已知权利人经通知不领取时，招领公告与一年归国期间的衔接存在解释空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "民法典第315条未禁止已知权利人拒领后转发布招领公告，如何衔接第318条一年归国期间属公安实务与立法释义问题。"
+    },
+    {
+      "candidate_id": "1300da42a1e1",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第560条",
+      "primary_article": 560,
+      "title": "第560条对均未到期债务未指定抵充时的法定顺序存在解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art560_all_unmatured_unhandled"
+      ],
+      "summary_zh": "证明民法典第560条法定抵充规则仅在至少一项债务到期时触发，两项债务均未到期分支无覆盖。"
+    },
+    {
+      "candidate_id": "55a1044253f2",
+      "department": "民法商法",
+      "law": "《民法典》",
+      "article": "第768条",
+      "primary_article": 768,
+      "title": "第768条对登记时间相同或通知同时到达的顺位未作明文规定，宜由解释填补",
+      "priority": "standard",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.civilCode_art768_simultaneous_registration_undetermined"
+      ],
+      "summary_zh": "证明两份保理登记时间戳完全相同时，民法典第768条严格先后判断与无登记比例分支均不触发，顺位落入未定态。"
+    },
+    {
+      "candidate_id": "6ea6be239030",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第261条",
+      "primary_article": 261,
+      "title": "第261条保证违约后仅加费不解除时除外期间缺终点",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art261_surcharge_without_termination_unbounded_exclusion"
+      ],
+      "summary_zh": "证明保证违约后保险人仅加费不解除（terminationNoticeAt = none）时，海商法第261条第3款除外期间对任意后续事故均无终点。"
+    },
+    {
+      "candidate_id": "f7cb471dd706",
+      "department": "民法商法",
+      "law": "《海商法》",
+      "article": "第276条、第282条",
+      "primary_article": 276,
+      "title": "不足额保险委付与全损后比例取偿的交叉适用待明确",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art276_art282_underinsurance_divergence_witness",
+        "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art276_art282_strict_divergence_universal"
+      ],
+      "summary_zh": "证明不足额保险（保价1000万、保额500万、残骸400万）接受委付时第276条400万与第282条200万严格分歧，且对全部不足额情形普遍成立。"
+    },
+    {
+      "candidate_id": "ab21828de6de",
+      "department": "民法商法",
+      "law": "《电子签名法》",
+      "article": "第12条",
+      "primary_article": 12,
+      "title": "第12条对无主营业地法人误用“经常居住地”，发送或接收地点标准存在解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.eSignature_art12_legal_person_no_habitual_residence"
+      ],
+      "summary_zh": "证明电子签名法第12条对无主营业地主体统一指向“经常居住地”，但该属性仅自然人具备、法人缺失。"
+    },
+    {
+      "candidate_id": "218aea2c57c7",
+      "department": "民法商法",
+      "law": "《票据法》",
+      "article": "第8条",
+      "primary_article": 8,
+      "title": "票据金额仅写大写或数码时第8条未明定效力后果",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.CivilCommercial.negotiable_art8_single_format_unhandled"
+      ],
+      "summary_zh": "证明票据金额仅写大写或仅写数码时既不满足第8条双重记载合规要件，又不触发“二者不一致无效”分支。"
+    },
+    {
+      "candidate_id": "a3a0a0d1bd55",
+      "department": "行政法",
+      "law": "《公共文化服务保障法》",
+      "article": "第62条",
+      "primary_article": 62,
+      "title": "第62条‘五千元以上’与‘五千元以下’临界重叠，5000元违法所得对应罚款幅度竞合",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.publicCulture_art62_boundary_overlap_at_5000",
+        "CnLaw.Semantics.NationalZ3Discoveries.publicCulture_art62_patched_disjoint_and_monotone"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：公共文化服务保障法第62条在5,000元处同时命中“五千元以上”与“五千元以下”两档并冲突。"
+    },
+    {
+      "candidate_id": "4aa2037341bc",
+      "department": "行政法",
+      "law": "《公务员法》",
+      "article": "第107条",
+      "primary_article": 107,
+      "title": "第107条接收单位罚款以个人违法所得为基数，个人无所得时罚款归零，罚则基数缺失",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.civilServant_art107_zero_personal_gain_collapses_employer_fine",
+        "CnLaw.Findings.NationalAudit.Administrative.civilServant_art107_patched_positive_floor"
+      ],
+      "summary_zh": "证明公务员法第107条对接收单位罚款仅按离职个人违法所得1–5倍计算，个人无所得时罚款归零，增设定额下限补丁后恒为正。"
+    },
+    {
+      "candidate_id": "8e4fe227e627",
+      "department": "行政法",
+      "law": "《出境入境管理法》",
+      "article": "第60条、第61条、第63条",
+      "primary_article": 60,
+      "title": "身份不明者拘留审查期限起算后移架空60日上限",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.exitEntry_art60_unidentified_defeats_60day_cap",
+        "CnLaw.Findings.NationalAudit.Administrative.exitEntry_art60_delayed_ascertainment_exceeds_60days",
+        "CnLaw.Findings.NationalAudit.Administrative.exitEntry_art60_patched_enforces_absolute_cap"
+      ],
+      "summary_zh": "证明出境入境管理法第60条以“查清国籍身份之日”起算使60日上限在未查清或延迟查清时被严格突破，改为自拘留起算补丁后受60日硬上限约束。"
+    },
+    {
+      "candidate_id": "244d3d66716a",
+      "department": "行政法",
+      "law": "《治安管理处罚法》",
+      "article": "第27条",
+      "primary_article": 27,
+      "title": "第27条“情节较重”仅处拘留未并处罚款，致高额获利者罚款归零",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.security_art27_aggravated_fine_inverts_for_all_gains",
+        "CnLaw.Findings.NationalAudit.Administrative.security_art27_one_million_witness",
+        "CnLaw.Findings.NationalAudit.Administrative.security_art27_patched_preserves_monetary_order"
+      ],
+      "summary_zh": "证明2025年治安管理处罚法第27条“情节较重”仅处拘留未并处罚款（罚款上限0元），对全部违法所得严格低于一般档下限（100万元案由100万–500万降至0）。"
+    },
+    {
+      "candidate_id": "dd4a0191ca6a",
+      "department": "行政法",
+      "law": "《行政复议法》",
+      "article": "第39条、第41条",
+      "primary_article": 41,
+      "title": "第41条终止情形漏列第39条下落不明中止，造成长期中止无出口",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.recon_art41_omits_item3_missing_for_all_days",
+        "CnLaw.Findings.NationalAudit.Administrative.recon_art41_patched_terminates_all_grounds"
+      ],
+      "summary_zh": "证明行政复议法第41条第(五)项满60日终止仅列第39条第1、2、4项，漏列第3项“下落不明”致对任意天数均无法终止。"
+    },
+    {
+      "candidate_id": "b1f6c33e8fca",
+      "department": "行政法",
+      "law": "《人民警察法》",
+      "article": "第2条、第18条",
+      "primary_article": 2,
+      "title": "人民警察法第2、18条仍列劳动教养管理机关警察，劳教废止后形成失效引用，应及时修改",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.policeLaw_art2_art18_lists_abolished_rtl_branch"
+      ],
+      "summary_zh": "证明人民警察法第2、18条仍列2013年已废止的劳动教养管理机关人民警察，属失效制度引用。"
+    },
+    {
+      "candidate_id": "863abda24d76",
+      "department": "行政法",
+      "law": "《核安全法》",
+      "article": "第27条、第28条",
+      "primary_article": 28,
+      "title": "短于五年的设计寿期使运行许可延期申请期限早于许可证生效",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.nuclear_art28_short_design_life_deadline_before_start",
+        "CnLaw.Findings.NationalAudit.Administrative.nuclear_art28_3year_witness"
+      ],
+      "summary_zh": "证明核安全法第27、28条在设计寿期<5年（如3年）时，届满前5年延期申请截止日严格早于许可证生效日。"
+    },
+    {
+      "candidate_id": "5b2a714e0a57",
+      "department": "行政法",
+      "law": "《公共文化服务保障法》",
+      "article": "第62条",
+      "primary_article": 62,
+      "title": "第62条以5000元为界致罚款由可0元跳至至少10002元，并存在临界值重叠",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.publicCulture_art62_floor_cliff_4999_to_5001"
+      ],
+      "summary_zh": "证明公共文化服务保障法第62条在4,999元至5,001元间，强制罚款下限由0元跃升至10,002元并直接超过低档10,000元上限。"
+    },
+    {
+      "candidate_id": "e04ac3256fb6",
+      "department": "行政法",
+      "law": "《公证法》",
+      "article": "第18条、第24条",
+      "primary_article": 18,
+      "title": "公证员任职年龄上限与免职年龄起点在65周岁当日重叠，导致任命后即触发免职事由",
+      "priority": "high",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_existing",
+      "lean_file": "CnLaw/Findings/NationalZ3Discoveries.lean",
+      "theorems": [
+        "CnLaw.Semantics.NationalZ3Discoveries.notary_art18_art24_age_65_overlap",
+        "CnLaw.Semantics.NationalZ3Discoveries.notary_art18_art24_patched_disjoint_and_exhaustive"
+      ],
+      "summary_zh": "已由 NationalZ3Discoveries 证明：公证法第18条与第24条在65周岁当日任职资格与免职条件重叠。"
+    },
+    {
+      "candidate_id": "d60755110c4a",
+      "department": "行政法",
+      "law": "《户口登记条例》",
+      "article": "第4条",
+      "primary_article": 4,
+      "title": "《户口登记条例》第4条以已废止的农村合作社为户口簿发放单位并排除合作社外户口，致农村户口簿发放规则悬空",
+      "priority": "high",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.hukou_art4_post_cooperative_rural_household_denied_booklet",
+        "CnLaw.Findings.NationalAudit.Administrative.hukou_art4_patched_covers_all_households"
+      ],
+      "summary_zh": "证明户口登记条例第4条在农村合作社废止后致非合作社农村户字面一律不发户口簿，补丁后全覆盖。"
+    },
+    {
+      "candidate_id": "61ef340a68b7",
+      "department": "行政法",
+      "law": "《教育法》",
+      "article": "第77条",
+      "primary_article": 77,
+      "title": "第77条组织顶替入学者未配置禁考，致其轻于串通出借身份者",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.education_art77_organizer_lighter_than_lender",
+        "CnLaw.Findings.NationalAudit.Administrative.education_art77_patched_organizer_at_least_lender"
+      ],
+      "summary_zh": "证明教育法第77条第4款组织顶替者禁考0年严格轻于第3款串通出借身份者（1–3年）与第2款直接顶替者（2–5年），补丁后恢复轻重顺序。"
+    },
+    {
+      "candidate_id": "eca9ced0b90d",
+      "department": "行政法",
+      "law": "《核安全法》",
+      "article": "第79条、第90条、第93条",
+      "primary_article": 93,
+      "title": "第93条营运单位定义过窄，致第79条对从未申请的无证建造运行者无罚则可用",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.nuclear_art93_never_applied_unlicensed_escapes_art79"
+      ],
+      "summary_zh": "证明核安全法第93条将营运单位限定为“申请或持有许可证”，致从未申请的无证建造运行者逃逸第79条罚则。"
+    },
+    {
+      "candidate_id": "0ba52fae25ed",
+      "department": "行政法",
+      "law": "《测绘法》",
+      "article": "第65条",
+      "primary_article": 65,
+      "title": "第65条将无资质保管利用单位纳入泄露国家秘密处罚，却强制并处无法执行的资质罚，形成执行空集。",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.surveying_art65_unlicensed_leak_unexecutable_and_inverted"
+      ],
+      "summary_zh": "证明测绘法第65条对无测绘资质保管利用单位泄露国家秘密强制并处资质罚不可执行，且罚款0元反低于未登记20万元上限。"
+    },
+    {
+      "candidate_id": "69c52abac8a7",
+      "department": "行政法",
+      "law": "《海警法》",
+      "article": "第43条",
+      "primary_article": 43,
+      "title": "第43条未为中国海警局直接办案设置指定居所监视居住的替代批准程序",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.coastGuard_art43_national_apex_approval_empty"
+      ],
+      "summary_zh": "证明中国海警局作为最高海警机构无上一级，直接办案时第43条指定居所监视居住报批主体为空。"
+    },
+    {
+      "candidate_id": "d5bd7d3c5737",
+      "department": "行政法",
+      "law": "《现役军官法》",
+      "article": "第45条、第47条",
+      "primary_article": 45,
+      "title": "第45条最低年限禁退与第47条编制员额限制应退存在未衔接的规范冲突",
+      "priority": "high",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.activeDutyOfficer_art45_art47_direct_deontic_conflict"
+      ],
+      "summary_zh": "证明排级军官服役5年（低于第43条8年）且遇编制员额限制（第47条第3项、不在第45条例外内）时同时触发禁退与应退。"
+    },
+    {
+      "candidate_id": "77743d706c5e",
+      "department": "行政法",
+      "law": "《现役军官法》",
+      "article": "第54条",
+      "primary_article": 54,
+      "title": "第54条将2000年公布的新法施行日误植为1989年原条例施行日，造成溯及力与期间计算冲突",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.activeDutyOfficer_art54_1989_vs_2000_conflict"
+      ],
+      "summary_zh": "证明2000年公布的现役军官法第54条仍写1989年1月1日施行，在1989–1999年形成12年溯及力冲突窗口。"
+    },
+    {
+      "candidate_id": "691d587c7330",
+      "department": "行政法",
+      "law": "《药品管理法》",
+      "article": "第117条",
+      "primary_article": 117,
+      "title": "第117条中药饮片特殊罚则在零售小货值场景下罚款上限反高于一般劣药罚则",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.drug_art117_retail_9000_inversion_witness",
+        "CnLaw.Findings.NationalAudit.Administrative.drug_art117_retail_inversion_band",
+        "CnLaw.Findings.NationalAudit.Administrative.drug_art117_patched_no_retail_inversion"
+      ],
+      "summary_zh": "证明药品管理法第117条第2款中药饮片（尚不影响安全性/有效性）50万上限在零售货值<2.5万元全区间严格高于第1款一般劣药（9000元上限20万），补丁后消除。"
+    },
+    {
+      "candidate_id": "25d30ddcc197",
+      "department": "行政法",
+      "law": "《行政处罚法》",
+      "article": "第72条",
+      "primary_article": 72,
+      "title": "分期缴款期限早于救济期限届满时，第72条起算规则与行政强制法申请条件冲突致执行期限落空",
+      "priority": "high",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.adminPenalty_art72_enforcement_window_empty",
+        "CnLaw.Findings.NationalAudit.Administrative.adminPenalty_art72_patched_window_always_nonempty"
+      ],
+      "summary_zh": "证明分期缴款结束月m<3时，行政处罚法第72条第2款3个月申请期与行政强制法第53条6个月起诉期届满条件交集为空，改为max 6 m起算后恒非空。"
+    },
+    {
+      "candidate_id": "3a24049225a6",
+      "department": "行政法",
+      "law": "《军事设施保护法》",
+      "article": "第34条、第57条",
+      "primary_article": 57,
+      "title": "第57条罚则未覆盖第34条禁止的“在边防、海防管控设施上搭建、设置民用设施”行为，形成责任落空。",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.militaryFacilities_art34_art57_build_facility_gap"
+      ],
+      "summary_zh": "证明军事设施保护法第34条禁止在边防海防管控设施上搭建民用设施，但第57条罚则仅列拆除、移动。"
+    },
+    {
+      "candidate_id": "6fd77daaf6cb",
+      "department": "行政法",
+      "law": "《律师法》",
+      "article": "第59条",
+      "primary_article": 59,
+      "title": "《律师法》第59条无证执业罚款以违法所得为唯一基数，零收益时罚款归零且无固定幅度兜底",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.lawyer_art59_zero_gain_zero_fine"
+      ],
+      "summary_zh": "证明律师法第59条无证执业按违法所得1–5倍罚款无定额兜底，零违法所得时上限为0元、1元所得上限仅5元。"
+    },
+    {
+      "candidate_id": "175a9fddfda9",
+      "department": "行政法",
+      "law": "《文物保护法》",
+      "article": "第70条、第71条、第90条",
+      "primary_article": 70,
+      "title": "第70、71条禁止设立关联文物经营企业，第90条却未处罚“设立”行为，形成罚则空白",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.culturalRelics_art70_art90_establish_sanction_gap"
+      ],
+      "summary_zh": "证明文物保护法第70、71条并列禁止跨业经营与设立关联企业，第90条罚则漏列“设立”行为。"
+    },
+    {
+      "candidate_id": "c699079bf8c2",
+      "department": "行政法",
+      "law": "《文物保护法》",
+      "article": "第74条、第93条",
+      "primary_article": 74,
+      "title": "第74条购买文物记录义务缺乏第93条对应罚则",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.culturalRelics_art74_art93_purchase_record_gap"
+      ],
+      "summary_zh": "证明文物保护法第74条要求购买、销售、拍卖均作记录，第93条第(九)项漏列“购买”未记录。"
+    },
+    {
+      "candidate_id": "9fa704318b40",
+      "department": "行政法",
+      "law": "《档案法》",
+      "article": "第48条",
+      "primary_article": 48,
+      "title": "第48—49条责任配置衔接缺环：非公职人员及无单位个人实施第六至十项违法行为时可能无有效法律后果",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.archives_art48_art49_items6to10_non_official_sanction_gap"
+      ],
+      "summary_zh": "证明非公职人员实施档案法第48条第6–10项违法行为时，既不适用第48条处分又不在第49条第1–5项罚款范围内。"
+    },
+    {
+      "candidate_id": "29edd307e42e",
+      "department": "行政法",
+      "law": "《精神卫生法》",
+      "article": "第44条",
+      "primary_article": 44,
+      "title": "第44条第5款对第三十条第二款第二项住院患者评估后出院后果规定缺失",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.mentalHealth_art44_para5_item2_discharge_gap"
+      ],
+      "summary_zh": "证明依第30条第2款第(二)项住院患者经第44条第5款评估无需继续住院时，既无第44条第2款要求出院权亦无强制出院后果。"
+    },
+    {
+      "candidate_id": "0a685fb5f000",
+      "department": "行政法",
+      "law": "《道路交通安全法》",
+      "article": "第94条",
+      "primary_article": 94,
+      "title": "第94条虚假检验罚款以实收费用为基数，零收费可致罚款落空",
+      "priority": "high",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.traffic_art94_free_inspection_zero_fine"
+      ],
+      "summary_zh": "证明道路交通安全法第94条第2款虚假检验按所收检验费用5–10倍罚款，免费检验（费用为0）时罚款上下限均归零。"
+    },
+    {
+      "candidate_id": "07df4dd3fec5",
+      "department": "行政法",
+      "law": "《预备役人员法》",
+      "article": "第37条、第61条",
+      "primary_article": 37,
+      "title": "第37条个人优先运送义务与第61条处罚主体错位，个体运输者拒运缺乏本法行政责任",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.reserve_art37_art61_individual_transport_sanction_gap"
+      ],
+      "summary_zh": "证明预备役人员法第37条第2款对单位和个人均设优先运送义务，第61条罚则主体仅限机关团体企事业单位。"
+    },
+    {
+      "candidate_id": "aecd00f51c54",
+      "department": "行政法",
+      "law": "《食品安全法》",
+      "article": "第97条",
+      "primary_article": 97,
+      "title": "第97条食品添加剂中文标签义务缺少对应的“不得进口”后果",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.foodSafety_art97_food_additive_import_ban_gap"
+      ],
+      "summary_zh": "证明食品安全法第97条中文标签义务并列预包装食品与食品添加剂，末句“不得进口”仅列预包装食品。"
+    },
+    {
+      "candidate_id": "f3fe33b5bcfd",
+      "department": "行政法",
+      "law": "《食品安全法》",
+      "article": "第103条、第104条、第128条",
+      "primary_article": 103,
+      "title": "第128条处罚对象仅限事故单位，接收病人医疗机构的报告义务缺乏本法罚则",
+      "priority": "high",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.foodSafety_art103_art128_hospital_report_sanction_gap"
+      ],
+      "summary_zh": "证明食品安全法第103条报告义务并列事故单位与接收治疗单位，第128条罚则仅限事故单位。"
+    },
+    {
+      "candidate_id": "3633d3080395",
+      "department": "行政法",
+      "law": "《体育法》",
+      "article": "第97条、第98条、第99条",
+      "primary_article": 97,
+      "title": "体育法第97条未设撤裁除外条款，撤裁后起诉或再仲裁衔接存疑",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.sports_art97_art98_vacated_award_still_barred_literally"
+      ],
+      "summary_zh": "证明体育法第97条未设“裁决被撤销除外”但书，裁决依第98条撤销后字面仍排斥再仲裁与起诉，补丁后恢复救济入口。"
+    },
+    {
+      "candidate_id": "2ab6e49cd826",
+      "department": "行政法",
+      "law": "《出境入境管理法》",
+      "article": "第60条、第62条、第63条",
+      "primary_article": 63,
+      "title": "遣送前羁押期限与复查机制缺失，存在长期羁押风险",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "出境入境管理法第63条遣送前羁押未明定期限，其合法边界需结合行政强制法比例原则与配套规章裁断，非纯形式逻辑矛盾。"
+    },
+    {
+      "candidate_id": "e685af22ae03",
+      "department": "行政法",
+      "law": "《反食品浪费法》",
+      "article": "第22条、第30条",
+      "primary_article": 22,
+      "title": "第22条第3款平台停止传输义务与第30条“传播”罚则的适用关系待明确",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "反食品浪费法第30条“传播”能否解释为涵摄第22条第3款平台发现后不停止传输，属行政处罚构成要件文义解释问题。"
+    },
+    {
+      "candidate_id": "35f4754b3fec",
+      "department": "行政法",
+      "law": "《枪支管理法》",
+      "article": "第34条",
+      "primary_article": 34,
+      "title": "第34条入境枪支“不得携出驻华机构”与携枪出境手续衔接存疑",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "枪支管理法第34条“不得携出驻华机构”是否排除离任携枪出境的必要途中移动，需结合外交部外交特权细则解释。"
+    },
+    {
+      "candidate_id": "a7ae4c60bb87",
+      "department": "行政法",
+      "law": "《行政许可法》",
+      "article": "第32条",
+      "primary_article": 32,
+      "title": "行政许可法第32条未明定补正逾期或补正后仍不齐的受理处理",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "行政许可法第32条逾期未补正或补正仍不齐时可否作不予受理或按撤回处理，属行政程序衔接解释空白。"
+    },
+    {
+      "candidate_id": "fae10209690b",
+      "department": "行政法",
+      "law": "《预备役人员法》",
+      "article": "第52条、第53条、第54条",
+      "primary_article": 54,
+      "title": "第53条与第54条在“满最低年限未达最高年龄”区间缺乏优先适用规则",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.reserve_art53_art54_premise_overlap_iff"
+      ],
+      "summary_zh": "证明预备役人员法第53条(¬minMet∨¬maxAgeMet)与第54条(minMet∨maxAgeMet)前提当且仅当minMet≠maxAgeMet时重叠（如满最低年限未达最高年龄）。"
+    },
+    {
+      "candidate_id": "f35c16872c8b",
+      "department": "行政法",
+      "law": "《公务员法》",
+      "article": "第84条、第95条",
+      "primary_article": 95,
+      "title": "公务员法第84条禁止拖欠工资与第95条申诉范围衔接不清",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.civilServant_art84_art95_salary_delay_appeal_gap"
+      ],
+      "summary_zh": "证明公务员法第84条禁止扣减与拖欠工资，第95条第(七)项申诉列举仅含确定与扣减、漏列拖欠。"
+    },
+    {
+      "candidate_id": "ee011ca65bd9",
+      "department": "行政法",
+      "law": "《城乡规划法》",
+      "article": "第36条、第61条",
+      "primary_article": 61,
+      "title": "第36条核准项目选址意见书义务与第61条处分范围衔接疑义",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "城乡规划法第61条“建设项目批准文件”是否体系涵摄第36条所列“核准文件”，属行政法术语解释分歧。"
+    },
+    {
+      "candidate_id": "eca0a7ae4cb5",
+      "department": "行政法",
+      "law": "《核安全法》",
+      "article": "第66条、第75条、第77条",
+      "primary_article": 66,
+      "title": "核安全法第66条反馈义务与第75、77条罚则衔接遗漏",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.nuclear_art66_art77_no_feedback_unsanctioned"
+      ],
+      "summary_zh": "证明核安全法第66条要求征求意见并以适当形式反馈，第77条第(五)项仅罚未征求，已征求未反馈无罚则。"
+    },
+    {
+      "candidate_id": "0b92a912c319",
+      "department": "行政法",
+      "law": "《中医药法》",
+      "article": "第28条",
+      "primary_article": 28,
+      "title": "第28条中药饮片备案机关未明示自治州、盟、地区及直辖市的对应层级",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.tcm_art28_and_firearms_art30_prefecture_city_gap"
+      ],
+      "summary_zh": "证明直辖市与省直辖县级行政区不存在“设区的市级人民政府”，致中医药法第28条备案机关字面缺位。"
+    },
+    {
+      "candidate_id": "97f03b48ff68",
+      "department": "行政法",
+      "law": "《保守国家秘密法》",
+      "article": "第20条、第24条",
+      "primary_article": 20,
+      "title": "第20条解密时间/条件与第24条自行解密及延长程序的衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.secrets_art20_art24_date_and_condition_gap"
+      ],
+      "summary_zh": "证明保守国家秘密法第20条并列保密期限、解密时间与解密条件，第24条自行解密仅覆盖保密期限已满。"
+    },
+    {
+      "candidate_id": "46b636f05c16",
+      "department": "行政法",
+      "law": "《公务员法》",
+      "article": "第95条、第96条",
+      "primary_article": 95,
+      "title": "复核逾期未决时公务员申诉起算与直接申诉期限的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.civilServant_art95_art96_overdue_review_locks_both_appeals"
+      ],
+      "summary_zh": "证明公务员选择复核且原机关超30日未作决定时，第30日后直接申诉期已过且复核后申诉入口因无决定未开启，双通道均锁死。"
+    },
+    {
+      "candidate_id": "745727cf2367",
+      "department": "行政法",
+      "law": "《医师法》",
+      "article": "第13条、第16条、第17条",
+      "primary_article": 16,
+      "title": "第16条第二项未明示刑罚执行期间，首次注册与注销规则衔接存疑",
+      "priority": "standard",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.physician_art16_during_sentence_gap"
+      ],
+      "summary_zh": "证明医师法第16条第(二)项禁注期字面锚定“刑罚执行完毕不满二年”，正在服刑期间反而不在字面区间内。"
+    },
+    {
+      "candidate_id": "5468195e0c91",
+      "department": "行政法",
+      "law": "《反恐怖主义法》",
+      "article": "第30条",
+      "primary_article": 30,
+      "title": "安置教育未设最长期限与人身自由保障的衔接风险",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "反恐怖主义法第30条安置教育以年度评估与检察监督作为动态退出机制，未设累计最长期限是否违反比例原则属宪法/政策法学审查。"
+    },
+    {
+      "candidate_id": "6bad5002064c",
+      "department": "行政法",
+      "law": "《反恐怖主义法》",
+      "article": "第58条",
+      "primary_article": 58,
+      "title": "第58条同职级并列时现场指挥员确定规则存在解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "反恐怖主义法第58条同职级并列时现场指挥员确定顺序可由公安内部指挥规则与第56、57条机制补正，属实务衔接解释空白。"
+    },
+    {
+      "candidate_id": "3f516dff69e7",
+      "department": "行政法",
+      "law": "《反食品浪费法》",
+      "article": "第10条、第28条",
+      "primary_article": 10,
+      "title": "第10条外卖平台及分量信息义务与第28条罚则的主体和行为衔接存在解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "反食品浪费法第10条外卖平台提示及分量信息义务是否受第28条涵摄或属政策留白，需结合立法目的与配套规范判断。"
+    },
+    {
+      "candidate_id": "060e39a3b444",
+      "department": "行政法",
+      "law": "《城市房地产管理法》",
+      "article": "第48条、第49条、第62条",
+      "primary_article": 49,
+      "title": "第49条未区分纯土地使用权抵押，权属证书要件存在解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "城市房地产管理法第49条对纯土地使用权抵押可体系解释为按抵押财产提交相应权属证书，属实务登记口径解释问题。"
+    },
+    {
+      "candidate_id": "e0970e02d781",
+      "department": "行政法",
+      "law": "《律师法》",
+      "article": "第11条、第12条",
+      "primary_article": 12,
+      "title": "第11条部级特殊准入与第12条省级撤销、注销规定的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.lawyer_art11_art12_provincial_cannot_revoke_ministry_grant"
+      ],
+      "summary_zh": "证明律师法第11条部级特殊准入（层级2）与第12条一律由省级撤销（层级1<2）存在行政层级倒置。"
+    },
+    {
+      "candidate_id": "4ad788346184",
+      "department": "行政法",
+      "law": "《律师法》",
+      "article": "第42条、第51条",
+      "primary_article": 51,
+      "title": "第42条与第51条第（三）项“或者/及其”表述差异或致利益冲突行政处罚范围收窄",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.lawyer_art42_art51_or_vs_and_gap"
+      ],
+      "summary_zh": "证明律师法第42条“本人或者其近亲属”（析取）与第51条第(三)项“本人及其近亲属”（合取）在单方冲突情形下出现漏罚。"
+    },
+    {
+      "candidate_id": "e422be1afdcd",
+      "department": "行政法",
+      "law": "《户口登记条例》",
+      "article": "第13条",
+      "primary_article": 13,
+      "title": "第13条未明确迁移证遗失后的补办或替代申报路径",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "户口登记条例第13条未列迁移证遗失补办路径，属公安户政补发实务规则衔接空白。"
+    },
+    {
+      "candidate_id": "3f285a6c8e9d",
+      "department": "行政法",
+      "law": "《枪支管理法》",
+      "article": "第9条、第10条、第30条",
+      "primary_article": 30,
+      "title": "枪支配购、运输许可在直辖市和省直辖县级行政区缺少“设区的市级”受理机关的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.tcm_art28_and_firearms_art30_prefecture_city_gap"
+      ],
+      "summary_zh": "证明直辖市与省直辖县级行政区无“设区的市级”建制，致枪支管理法第9、10、30条受理机关字面缺位。"
+    },
+    {
+      "candidate_id": "21fb88910902",
+      "department": "行政法",
+      "law": "《气象法》",
+      "article": "第34条、第38条",
+      "primary_article": 34,
+      "title": "环评资质取消后气象法第34条义务主体与第38条处罚主体衔接存疑",
+      "priority": "standard",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "环评资质取消后气象法第38条第3项可否独立直接规制从事环评的单位，属行政处罚法定与修法衔接解释问题。"
+    },
+    {
+      "candidate_id": "b12b2180ca99",
+      "department": "行政法",
+      "law": "《治安管理处罚法》",
+      "article": "第104条、第105条、第118条",
+      "primary_article": 105,
+      "title": "第105条无主扣押物六个月处分与第118条不计期限的证据保全衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.security_art105_art118_auction_before_case_close",
+        "CnLaw.Findings.NationalAudit.Administrative.security_art105_art118_witness_270_vs_180"
+      ],
+      "summary_zh": "证明治安管理处罚法第118条排除鉴定/听证期间使办案期可达270日，严格超过第105条180日无主扣押物拍卖节点。"
+    },
+    {
+      "candidate_id": "86b81548f8d1",
+      "department": "行政法",
+      "law": "《测绘法》",
+      "article": "第65条",
+      "primary_article": 65,
+      "title": "第65条无违法所得时罚款上限归零及其与第一款20万元罚款的衔接疑义",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.surveying_art65_para2_zero_and_inversion_band"
+      ],
+      "summary_zh": "证明测绘法第65条第2款违法所得2倍罚款在0元归零，且违法所得<10万元全区间上限严格低于第1款未登记20万元上限。"
+    },
+    {
+      "candidate_id": "76b12e23fcb6",
+      "department": "行政法",
+      "law": "《疫苗管理法》",
+      "article": "第73条",
+      "primary_article": 73,
+      "title": "第73条即时停配与报告义务未覆盖疫苗配送单位，义务主体与召回配合主体不对称",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "疫苗管理法第73条未列配送单位即时停配报告义务，但第72条、GSP及药品管理法可否兜底需结合医药监管配套规范审查。"
+    },
+    {
+      "candidate_id": "20fdd3ed6e50",
+      "department": "行政法",
+      "law": "《突发事件应对法》",
+      "article": "第85条、第94条",
+      "primary_article": 85,
+      "title": "突发事件个人信息销毁义务与档案归档移交义务的衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "突发事件应对法第85条个人信息销毁与第94条材料归档可通过去标识化后归档协调，属合规操作解释空白。"
+    },
+    {
+      "candidate_id": "b2fe34c70af2",
+      "department": "行政法",
+      "law": "《精神卫生法》",
+      "article": "第25条、第28条、第29条",
+      "primary_article": 29,
+      "title": "无精神科资质机构接诊危险疑似患者的留院诊断义务与转诊规则衔接不明",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "精神卫生法第25条诊断准入与第29条接诊留院义务间无精神科医院应否通过会诊或转诊衔接，属医疗实务解释空白。"
+    },
+    {
+      "candidate_id": "705bc1f4291e",
+      "department": "行政法",
+      "law": "《行政处罚法》",
+      "article": "第33条、第57条",
+      "primary_article": 57,
+      "title": "第57条第2项将“可以不予”规定为不罚决定，压缩第33条裁量权的衔接隐患",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.adminPenalty_art33_art57_discretion_vs_mandate_clash"
+      ],
+      "summary_zh": "证明行政处罚法第33条允许裁量处罚或不罚，而第57条第(二)项字面将“依法可以不予处罚”转为不得处罚的强制决定。"
+    },
+    {
+      "candidate_id": "08ecbc089e16",
+      "department": "行政法",
+      "law": "《行政处罚法》",
+      "article": "第61条",
+      "primary_article": 61,
+      "title": "第61条七日送达期限与公告送达三十日视为送达的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.adminPenalty_art61_7day_vs_30day_public_notice_unsat"
+      ],
+      "summary_zh": "证明民事诉讼法公告送达自发出公告起30日视为送达（start+30），对任意起始日均严格无法满足行政处罚法第61条7日送达完成期限。"
+    },
+    {
+      "candidate_id": "ccd3a1757471",
+      "department": "行政法",
+      "law": "《行政处罚法》",
+      "article": "第66条、第72条",
+      "primary_article": 72,
+      "title": "分期缴纳罚款部分逾期时，第72条加处罚款基数未明确，存在按总额加处的比例失衡风险",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.adminPenalty_art72_installment_base_tenfold_divergence"
+      ],
+      "summary_zh": "证明分10期缴10,000元罚款首期1,000元逾期时，按总额3%（300元/日）与按未缴额3%（30元/日）存在精确10倍加处分歧。"
+    },
+    {
+      "candidate_id": "393593acde2f",
+      "department": "行政法",
+      "law": "《行政复议法》",
+      "article": "第19条、第30条",
+      "primary_article": 19,
+      "title": "第19条未明确原机关撤销且无职权承继时的复议被申请人",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.recon_art19_art30_abolished_no_successor_unadmissible"
+      ],
+      "summary_zh": "证明原行政机关被撤销且无职权承继机关（successor = none）时，第19条被申请人为空、无法满足第30条受理条件。"
+    },
+    {
+      "candidate_id": "12a372087964",
+      "department": "行政法",
+      "law": "《行政复议法》",
+      "article": "第65条、第67条、第72条",
+      "primary_article": 72,
+      "title": "第72条第二款未列确认无效，无赔偿请求时确认无效后的返还责令存在衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.recon_art72_omits_confirm_void_restitution"
+      ],
+      "summary_zh": "证明行政复议法第72条第2款无赔偿请求时的主动返还责令仅列撤销、部分撤销、变更，漏列确认无效。"
+    },
+    {
+      "candidate_id": "924d7395c5c3",
+      "department": "行政法",
+      "law": "《行政强制法》",
+      "article": "第18条、第24条",
+      "primary_article": 24,
+      "title": "第24条当场交付要求与第18条当事人不到场程序的衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "行政强制法第18条当事人不到场见证程序与第24条当场交付清单可通过留置或见证交付解释，属送达方式解释空白。"
+    },
+    {
+      "candidate_id": "7f8dabcd0186",
+      "department": "行政法",
+      "law": "《行政强制法》",
+      "article": "第18条、第24条",
+      "primary_article": 24,
+      "title": "查封扣押当事人不到场时决定书及清单的当场交付方式缺乏明示衔接",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "查封扣押当事人不到场时决定书及清单可否交见证人转交或留置送达，属行政强制法第18、24条实务送达解释空白。"
+    },
+    {
+      "candidate_id": "2735073bec5c",
+      "department": "行政法",
+      "law": "《行政强制法》",
+      "article": "第65条",
+      "primary_article": 65,
+      "title": "第65条第（二）项“致使转移”是否兼及“不划拨”的解释空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "行政强制法第65条第(二)项“致使转移”系结果要件还是仅限定不冻结，需结合第47条与金融监管规范作法学解释。"
+    },
+    {
+      "candidate_id": "d6a92d77ef48",
+      "department": "行政法",
+      "law": "《行政许可法》",
+      "article": "第42条、第43条",
+      "primary_article": 42,
+      "title": "第43条未明定上级机关决定期限，致第42条20日期限在上下级审查程序中起算存疑",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.licensing_art42_art43_zero_remaining_days_for_superior"
+      ],
+      "summary_zh": "证明下级依第43条合法用满20日初审期限时，若第42条20日决定期仍自下级受理日起算，上级剩余审查时间为0日、任何额外天数均逾期。"
+    },
+    {
+      "candidate_id": "3a5474962fa5",
+      "department": "行政法",
+      "law": "《防震减灾法》",
+      "article": "第29条",
+      "primary_article": 29,
+      "title": "第29条对跨省短期、临震预报的发布主体存在解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.earthquake_art29_cross_province_short_term_no_publisher"
+      ],
+      "summary_zh": "证明防震减灾法第29条发布权限矩阵覆盖全国长中期与单省全时段，唯独遗漏跨省短期/临震预报。"
+    },
+    {
+      "candidate_id": "797cb5428794",
+      "department": "行政法",
+      "law": "《预备役人员法》",
+      "article": "第51条、第54条",
+      "primary_article": 51,
+      "title": "第54条后款申请主体未限定，与第51条禁止未满最低年限者申请退出存在衔接歧义",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.reserve_art51_art54_max_age_under_min_years_clash"
+      ],
+      "summary_zh": "证明未满本衔级最低年限但已达最高年龄（minMet=false, maxAgeMet=true）时，第51条禁止申请退出与第54条后款允许申请退出直接冲突。"
+    },
+    {
+      "candidate_id": "2ccd01cc0ed7",
+      "department": "行政法",
+      "law": "《预备役人员法》",
+      "article": "第53条、第54条",
+      "primary_article": 53,
+      "title": "第53、54条退出条件文义重叠，需明确强制退出与禁止退出的适用顺位",
+      "priority": "standard",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.reserve_art53_art54_premise_overlap_iff"
+      ],
+      "summary_zh": "证明第53条强制退出前提与第54条禁止退出前提在已满最低年限未达最高年龄（minMet≠maxAgeMet）区间严格重叠。"
+    },
+    {
+      "candidate_id": "18416ab3b6d0",
+      "department": "行政法",
+      "law": "《食品安全法》",
+      "article": "第81条、第82条",
+      "primary_article": 82,
+      "title": "第81条婴幼儿配方食品备案与第82条按备案配方生产范围衔接不清",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.foodSafety_art81_art82_other_infant_formula_gap"
+      ],
+      "summary_zh": "证明食品安全法第81条覆盖全部婴幼儿配方食品备案，第82条按备案配方生产仅列乳粉与液态乳，漏列其他形态。"
+    },
+    {
+      "candidate_id": "f9707215fa27",
+      "department": "行政法",
+      "law": "《人民警察警衔条例》",
+      "article": "第19条、第22条",
+      "primary_article": 19,
+      "title": "被辞退警察警衔保留与否存在条文解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.policeRank_art19_art22_omits_dismissal"
+      ],
+      "summary_zh": "证明人民警察警衔条例第19、22条列明离退休、调离、辞职退职与开除，遗漏“辞退”情形的警衔去向。"
+    },
+    {
+      "candidate_id": "29b0ea92be2d",
+      "department": "行政法",
+      "law": "《保守国家秘密法》",
+      "article": "第58条",
+      "primary_article": 58,
+      "title": "第58条第二款对不适用处分人员的处理兜底存在衔接解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "保守国家秘密法第58条第2款未重申不适用处分人员兜底，可否由第57条第1款第(十三)项及第2款兜底需结合立法释义判断。"
+    },
+    {
+      "candidate_id": "6b004423f5a0",
+      "department": "行政法",
+      "law": "《公证法》",
+      "article": "第30条、第31条",
+      "primary_article": 30,
+      "title": "公证补充核实排除期间无上限与不予办理决定期限缺位的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "公证法第30条“所需时间”的合理性限制及第31条不予办理决定时限，属办证程序细则与合理期限解释问题。"
+    },
+    {
+      "candidate_id": "aec6dcd7991b",
+      "department": "行政法",
+      "law": "《军事设施保护法》",
+      "article": "第11条、第19条",
+      "primary_article": 19,
+      "title": "第19条“同时划定”与第11条特别重要军事禁区划定主体的衔接解释空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "军事设施保护法第19条“同时划定”可作时间同步解释并结合第9条国务院、中央军委程序授权衔接，属解释空白。"
+    },
+    {
+      "candidate_id": "cbbb4de9c2bf",
+      "department": "行政法",
+      "law": "《反恐怖主义法》",
+      "article": "第30条",
+      "primary_article": 30,
+      "title": "第30条安置教育复议的程序期限与执行效力规则缺位，需司法解释明确",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "反恐怖主义法第30条安置教育向高一级法院申请复议的具体申请与审理时限，属诉讼程序细则与司法解释补位问题。"
+    },
+    {
+      "candidate_id": "1799f24893d6",
+      "department": "行政法",
+      "law": "《反恐怖主义法》",
+      "article": "第7条、第31条",
+      "primary_article": 31,
+      "title": "县级未设反恐领导机构时，第31条重点目标备案缺少明确承接主体",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.counterTerror_art7_art31_county_office_absent_gap"
+      ],
+      "summary_zh": "证明反恐怖主义法第7条允许县级不设反恐领导机构，此时第31条报“本级”领导机构备案主体为空。"
+    },
+    {
+      "candidate_id": "cec0a334256f",
+      "department": "行政法",
+      "law": "《国防交通法》",
+      "article": "第52条、第55条",
+      "primary_article": 52,
+      "title": "国防交通储备物资更新义务与第55条罚则衔接不足",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "国防交通法第55条第(七)项“维护”“损坏”能否行业解释为包含第52条“更新”与效能失效，属术语解释问题。"
+    },
+    {
+      "candidate_id": "1d59a067e0c5",
+      "department": "行政法",
+      "law": "《基本医疗卫生与健康促进法》",
+      "article": "第99条",
+      "primary_article": 99,
+      "title": "第99条第2款对伪造、变造许可证者提升处罚档次的处罚无处适用",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.healthLaw_art99_forger_without_license_cannot_revoke"
+      ],
+      "summary_zh": "证明基本医疗卫生与健康促进法第99条第2款对无证伪造许可证者情节严重仍要求吊销医疗机构执业许可证，但无合法许可证可供吊销。"
+    },
+    {
+      "candidate_id": "0d4c8122b67f",
+      "department": "行政法",
+      "law": "《基本医疗卫生与健康促进法》",
+      "article": "第100条",
+      "primary_article": 100,
+      "title": "第100条第三项“违法所得”口径不明，机械适用或致分配收益与出租科室罚款倒挂",
+      "priority": "standard",
+      "category": "arithmetic_cliff_or_inversion",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "基本医疗卫生与健康促进法第100条第(三)项向举办者分配收益额能否在执法口径中认定为机构“违法所得”，属法律概念解释问题。"
+    },
+    {
+      "candidate_id": "bac8945dd692",
+      "department": "行政法",
+      "law": "《律师法》",
+      "article": "第44条、第51条",
+      "primary_article": 51,
+      "title": "第51条第四项与第44条主体范围不一致的处罚边界待明确",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.lawyer_art44_art51_sanction_broader_than_prohibition"
+      ],
+      "summary_zh": "证明律师法第44条第1款二年禁业仅限曾任法官/检察官，但第51条第(四)项字面处罚一切从法院/检察院离任者（如书记员）。"
+    },
+    {
+      "candidate_id": "03fcbc366eb0",
+      "department": "行政法",
+      "law": "《文物保护法》",
+      "article": "第43条、第45条",
+      "primary_article": 45,
+      "title": "土地出让前考古调查勘探费用的承担主体与列支渠道衔接不明",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "文物保护法第43、45条土地出让前考古勘探费用的财政列支与后续建设单位分摊机制，属行政财政与配套制度问题。"
+    },
+    {
+      "candidate_id": "fac2affc1bde",
+      "department": "行政法",
+      "law": "《档案法》",
+      "article": "第30条",
+      "primary_article": 30,
+      "title": "第30条馆藏开放审核主体未覆盖自然人捐献档案，存在衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "档案法第30条馆藏自然人捐献档案开放审核可依第27条开放具体办法与目的解释由档案馆单独或协商审核，属配套办法衔接空白。"
+    },
+    {
+      "candidate_id": "fd490fb57bcc",
+      "department": "行政法",
+      "law": "《治安管理处罚法》",
+      "article": "第97条",
+      "primary_article": 97,
+      "title": "第97条身份不明案件的家属通知义务缺少“无法通知”处理规则",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "治安管理处罚法第97条身份不明案件家属通知义务缺少“确实无法通知”明文例外，属客观不能免责原则与执法记录实务问题。"
+    },
+    {
+      "candidate_id": "e66aad885630",
+      "department": "行政法",
+      "law": "《海上交通安全法》",
+      "article": "第77条",
+      "primary_article": 77,
+      "title": "第77条第二款未明确遇险人员拒绝救助时的强制救助授权，存在人身强制规范空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "海上交通安全法第77条遇险人员拒绝救助时强制救助的外部法律授权边界，属人身自由法律保留与海事搜救实务审查。"
+    },
+    {
+      "candidate_id": "3d791888713d",
+      "department": "行政法",
+      "law": "《海警法》",
+      "article": "第76条",
+      "primary_article": 76,
+      "title": "中国海警局本级行政行为复议管辖存在条文衔接解释空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.coastGuard_art76_national_reconsideration_empty"
+      ],
+      "summary_zh": "证明中国海警局作为最高海警机构无上一级海警机构，第76条字面向上一级海警机构申请复议在顶层为空。"
+    },
+    {
+      "candidate_id": "8c2a4f921ed1",
+      "department": "行政法",
+      "law": "《消防法》",
+      "article": "第46条、第49条",
+      "primary_article": 49,
+      "title": "第49条非火灾应急救援损耗补偿与第46条衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.fireLaw_art46_art49_non_fire_rescue_compensation_gap"
+      ],
+      "summary_zh": "证明消防法第49条前句对火灾与非火灾应急救援均禁止收费，后句政府损耗补偿却仅限扑救外单位火灾。"
+    },
+    {
+      "candidate_id": "ccfc919e5a09",
+      "department": "行政法",
+      "law": "《监狱法》",
+      "article": "第31条",
+      "primary_article": 31,
+      "title": "第31条未羁押罪犯追捕与送监期限的衔接空白",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.prison_art31_fugitive_capture_after_30days_unsat"
+      ],
+      "summary_zh": "证明在逃罪犯于收到交付材料30日后才追捕归案时，任何抓获后的送监时间均严格无法满足监狱法第31条收件起1个月送监期限。"
+    },
+    {
+      "candidate_id": "cdd64b104ab8",
+      "department": "行政法",
+      "law": "《精神卫生法》",
+      "article": "第25条、第28条、第29条",
+      "primary_article": 28,
+      "title": "无精神科综合医院接到第28条第二款紧急送诊时的诊断、留院与转诊义务衔接空白",
+      "priority": "standard",
+      "category": "logical_contradiction_or_deadlock",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "精神卫生法第28条第3款无精神科综合医院接诊后的会诊、留院与转诊义务衔接，属医疗诊疗规范解释空白。"
+    },
+    {
+      "candidate_id": "99b360c24e69",
+      "department": "行政法",
+      "law": "《精神卫生法》",
+      "article": "第83条",
+      "primary_article": 83,
+      "title": "第83条监护人定义保留已废止《民法通则》引用，需明确与《民法典》监护制度的衔接",
+      "priority": "standard",
+      "category": "substantive_stale_or_broken_link",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.mentalHealth_art83_stale_gpcl_guardian_ref"
+      ],
+      "summary_zh": "证明精神卫生法第83条监护人定义仍静态援引2021年1月1日已废止的《民法通则》，构成失效旧法引用。"
+    },
+    {
+      "candidate_id": "e1e5408d945b",
+      "department": "行政法",
+      "law": "《职业教育法》",
+      "article": "第55条",
+      "primary_article": 55,
+      "title": "第55条省级标准二选一与民办参照生均标准之间存在来源衔接空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.vocEd_art55_public_only_standard_leaves_private_reference_empty"
+      ],
+      "summary_zh": "证明职业教育法第55条允许省级仅制定公用经费标准，致民办学校“参照生均经费标准”在本省规范来源落空。"
+    },
+    {
+      "candidate_id": "7441d5620d67",
+      "department": "行政法",
+      "law": "《药品管理法》",
+      "article": "第98条、第121条",
+      "primary_article": 121,
+      "title": "第121条检验结论载明义务对无需检验即可认定的假劣药案件存在适用解释空白",
+      "priority": "standard",
+      "category": "obligation_or_remedy_gap",
+      "proof_status": "doctrinal_review_only",
+      "lean_file": "",
+      "theorems": [],
+      "summary_zh": "药品管理法第121条“依法载明质量检验结论”可否对第98条外观可认定的过期/无批号劣药作限缩解释，属执法文书口径问题。"
+    },
+    {
+      "candidate_id": "e9757eca06f3",
+      "department": "行政法",
+      "law": "《行政许可法》",
+      "article": "第50条",
+      "primary_article": 50,
+      "title": "第50条未为有效期不足30日的可延续许可设置申请期限替代规则",
+      "priority": "standard",
+      "category": "threshold_gap_or_overlap",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.licensing_art50_short_permit_deadline_before_grant"
+      ],
+      "summary_zh": "证明行政许可法第50条有效期不足30日（如10日）的可延续许可，其届满前30日延续申请截止日严格早于许可取得日。"
+    },
+    {
+      "candidate_id": "19898b0ba66b",
+      "department": "行政法",
+      "law": "《食品安全法》",
+      "article": "第16条",
+      "primary_article": 16,
+      "title": "第16条未排除国务院卫生行政部门，致其“上级卫生行政部门”报告义务无对应主体",
+      "priority": "standard",
+      "category": "procedure_or_limitation_clash",
+      "proof_status": "lean_proved_new",
+      "lean_file": "CnLaw/Findings/NationalAudit/Administrative.lean",
+      "theorems": [
+        "CnLaw.Findings.NationalAudit.Administrative.foodSafety_art16_state_council_no_superior_health_dept"
+      ],
+      "summary_zh": "证明国务院卫生行政部门作为最高层级无上级卫生行政部门，食品安全法第16条向上级卫生部门报告义务在顶层为空。"
+    }
+  ]
+}
