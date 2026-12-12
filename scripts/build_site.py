@@ -1961,6 +1961,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
       </div>
     </header>
 
+    <p><a class="action-primary" href="../review.html">{'按问题参与复核' if zh else 'Review by question'} →</a></p>
     <section id="defectsFiltersAnchor" aria-label="Filter defects">
       <div class="defects-tabs" role="tablist">
         <button class="defects-tab is-active" type="button" role="tab" aria-selected="true" data-bucket="all">
@@ -2151,6 +2152,10 @@ def main(argv: list[str] | None = None) -> int:
         EN_SITE_DIR / "research",
     ]:
         d.mkdir(parents=True, exist_ok=True)
+
+    # The review pages bundle live indexes and are built on deployment, not committed.
+    import build_review
+    build_review.build(ROOT, check=args.check or args.check_topic)
 
     outputs: list[tuple[Path, str]] = []
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:

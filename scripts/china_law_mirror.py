@@ -20,7 +20,7 @@ PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
 ARTICLE_FILE_RE = re.compile(r"^第[0-9]+条(?:之[一二三四五六七八九十百零〇0-9]+)?\.md$")
 ATTACHMENT_FILE_RE = re.compile(r"^附件[0-9]*\.md$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-ISO_DATE_SEARCH_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+ISO_DATE_SEARCH_RE = re.compile(r"\d{4}-\d{2}-\d{2}(?!\d)")
 CN_DATE_RE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日")
 
 _COMMIT_START_MARKER = "@@@CNLAW_COMMIT_START@@@"
@@ -92,7 +92,7 @@ def _try_iso_date(raw: str) -> str:
             return date.fromisoformat(s).isoformat()
         except ValueError:
             return ""
-    m = ISO_DATE_SEARCH_RE.search(s)
+    m = ISO_DATE_SEARCH_RE.match(s)
     if m:
         try:
             return date.fromisoformat(m.group(0)).isoformat()
@@ -145,6 +145,19 @@ def verify_pinned_mirror(
         raise ValueError(f"Mirror checkout has uncommitted modifications under {scopes}: {status[:200]}")
 
 
+def _require_full_history(mirror: Path, operation: str) -> None:
+    """Reject shallow mirrors before walking Git history."""
+    shallow = subprocess.check_output(
+        ["git", "-C", str(mirror), "rev-parse", "--is-shallow-repository"],
+        text=True,
+    ).strip()
+    if shallow != "false":
+        raise ValueError(
+            f"{operation} requires a full mirror. For a shallow clone, "
+            "run `git fetch --unshallow` in the mirror or use a full clone."
+        )
+
+
 def batch_git_last_dates(
     mirror: Path,
     rel_paths: list[str],
@@ -154,6 +167,9 @@ def batch_git_last_dates(
 ) -> dict[str, str]:
     """Resolve last commit author date for mirror paths efficiently via single git log walk."""
     needed = set(rel_paths)
+    if not needed:
+        return {}
+    _require_full_history(mirror, "Last-date lookup")
     dates: dict[str, str] = {}
     cmd = [
         "git", "-C", str(mirror), "-c", "core.quotepath=false", "log",
@@ -255,15 +271,7 @@ def batch_git_directory_history(
 
     Keys are relative directory paths like ``行政法规/<dir_name>``.
     """
-    shallow = subprocess.check_output(
-        ["git", "-C", str(mirror), "rev-parse", "--is-shallow-repository"],
-        text=True,
-    ).strip()
-    if shallow != "false":
-        raise ValueError(
-            "Directory history requires a full mirror. For a shallow clone, "
-            "run `git fetch --unshallow` in the mirror or use a full clone."
-        )
+    _require_full_history(mirror, "Directory history")
 
     fmt = f"{_COMMIT_START_MARKER}%n%H%x1f%ad%x1f%an%n%B%n{_COMMIT_BODY_END_MARKER}"
     proc = subprocess.run(

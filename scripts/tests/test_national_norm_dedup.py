@@ -50,27 +50,31 @@ class NationalNormDedup(unittest.TestCase):
         self.art_map = {extractor.art_key(a.article_no): a for a in articles}
 
     def extract(self, rows, repair=()):
-        def accepted(items, model):
-            result = []
-            for row in items:
-                clean, error = extractor.validate_norm(row, "demo", self.art_map)
-                self.assertIsNone(error)
-                result.append(dict(clean, model=model, prompt="offline"))
-            return result
-
-        write_rows(self.root / "batches.jsonl", [
-            dict(status="ok", batch_id="demo_b000", law_id="demo", accepted=accepted(rows, "first"))])
-        write_rows(self.root / "repair.jsonl", [
-            dict(status="ok", repair_id="demo__1", law_id="demo", accepted=accepted(repair, "repair"))])
-        argv = ["extract", "--mirror", str(self.root), "--out-dir", str(self.root), "--skip-repair"]
-        with patch.object(extractor, "ROOT", self.root), \
-                patch.object(extractor, "load_live_300_complete", return_value=self.live), \
-                patch.object(extractor, "load_keys", return_value={"deepseek": {}}), \
-                patch.object(extractor, "call_llm", side_effect=AssertionError) as call, \
-                patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()):
-            self.assertEqual(extractor.main(), 0)
-            call.assert_not_called()
-        return read_rows(self.root / "verified_norms.jsonl")
+        # Write checkpoints through the production path so their source, requested
+        # paragraphs and prompt digest match. Each subcase has its own history.
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            argv = ["extract", "--mirror", str(self.root), "--out-dir", tmp,
+                    "--deepseek-workers", "1"]
+            replies = [({"norms": rows}, "first")]
+            if repair:
+                replies.append(({"norms": repair}, "repair"))
+            else:
+                argv.append("--skip-repair")
+            with patch.object(extractor, "ROOT", self.root), \
+                    patch.object(extractor, "load_live_300_complete", return_value=self.live), \
+                    patch.object(extractor, "load_keys", return_value={"deepseek": {}}), \
+                    patch.object(extractor, "call_llm", side_effect=replies) as call, \
+                    patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()):
+                self.assertEqual(extractor.main(), 0)
+                self.assertEqual(call.call_count, len(replies))
+                path = Path(tmp) / "verified_norms.jsonl"
+                first = read_rows(path)
+                call.reset_mock()
+                call.side_effect = AssertionError("unexpected request on replay")
+                self.assertEqual(extractor.main(), 0)
+                call.assert_not_called()
+                self.assertEqual(read_rows(path), first)
+                return first
 
     def compile_rows(self, rows, rejected=None):
         source = self.root / "direct.jsonl"
@@ -128,8 +132,13 @@ class NationalNormDedup(unittest.TestCase):
         self.check_cases(self.compile_rows)
 
     def test_repair_deduplicates_across_models(self):
-        rows = self.extract([A], [A, B])
-        self.assert_rules(rows, [A, B])
+        # Repair can only add the missing second paragraph. A duplicate of
+        # paragraph one cannot supply it, even when both contain the same quote.
+        self.assertEqual(extractor.norm_identity(dict(A, model="first")),
+                         extractor.norm_identity(dict(A, model="repair")))
+        second = dict(B, para=2)
+        rows = self.extract([A], [A, second, second])
+        self.assert_rules(rows, [A, second])
         self.assertEqual([r["model"] for r in rows], ["first", "repair"])
 
     def test_invalid_extraction_is_rejected_before_consolidation(self):

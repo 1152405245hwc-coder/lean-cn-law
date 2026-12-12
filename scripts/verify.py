@@ -65,6 +65,35 @@ def lean_cmd(inner: str) -> list[str]:
     return ["bash", "-lc", f'export PATH="$HOME/.elan/bin:$PATH"; {inner}']
 
 
+def build_project_modules(modules: list[str]) -> None:
+    """Build all explicit targets within the Windows CreateProcess limit."""
+    if os.name != "nt":
+        run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
+        return
+
+    limit = 32767  # UTF-16 code units, including the terminating NUL.
+    prefix = subprocess.list2cmdline(lean_cmd("lake build"))
+    base = len(prefix.encode("utf-16-le", errors="surrogatepass")) // 2 + 1
+    used = base
+    batch: list[str] = []
+    # The final bash argument is already quoted by list2cmdline. Each target
+    # is safe ASCII (see project_lean_modules), adding exactly one space + len.
+    for target in ["cnlaw-audit", *modules]:
+        cost = 1 + len(target)
+        if base + cost > limit:
+            raise RuntimeError(
+                f"Lean build target {target[:80]!r} exceeds Windows command-line limit "
+                f"({base + cost} UTF-16 units, limit {limit})."
+            )
+        if used + cost > limit:
+            run_cmd(lean_cmd("lake build " + " ".join(batch)))
+            batch = []
+            used = base
+        batch.append(target)
+        used += cost
+    run_cmd(lean_cmd("lake build " + " ".join(batch)))
+
+
 def lean_file_path(path: pathlib.PurePath, *, platform: str | None = None) -> str:
     """Translate host paths for the existing Windows-to-WSL Lean runner."""
     if (os.name if platform is None else platform) != "nt":
@@ -126,6 +155,9 @@ def strip_lean_comments_and_strings(text: str) -> str:
             i += 2
             continue
         if ch == "/" and nxt == "-":
+            # Lean treats a block comment as whitespace, even without spaces
+            # around it. Preserve the boundary between the surrounding tokens.
+            out.append(" ")
             block_depth = 1
             i += 2
             continue
@@ -418,6 +450,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    from test_article_order import lean_article_order_checks
     from tax_schedules import comprehensive_schedule_check
     from norm_batch import CorpusIndex, compile_lines, render_lean
     from retirement_appendices import CORPUS_ID, lean_appendix_checks
@@ -434,7 +467,7 @@ def main(argv: list[str] | None = None) -> int:
     replays = judgment_replays()
     check_no_sorry_or_custom_axiom(replays)
     modules = project_lean_modules()
-    run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
+    build_project_modules(modules)
     public_theorems, file_to_theorems, audited_decls = collect_native_theorems(modules, replays)
     verify_scanner_matches_native_inventory(public_theorems, ROOT)
     verify_axiom_audit_and_fault_decls(
@@ -443,6 +476,7 @@ def main(argv: list[str] | None = None) -> int:
         audited_decls,
         require_manifest_coverage=args.strict_audit_manifest,
     )
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=lean_article_order_checks())
     index = CorpusIndex()
     for fixture, expected in (("norm_candidates.jsonl", [1, 2]), ("norm_excerpt.jsonl", [1])):
         with (ROOT / "scripts/tests/fixtures" / fixture).open("rb") as candidates:

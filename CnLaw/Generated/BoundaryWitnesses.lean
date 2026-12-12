@@ -2,6 +2,9 @@
 import CnLaw.Semantics.Constitutional.Legislation.Procedure
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
 import CnLaw.Examples.ExceptionCases
+import CnLaw.Findings.NationalZ3Discoveries
+import CnLaw.Semantics.Social.LaborContract.DispatchRatio
+import CnLaw.Semantics.Social.LaborContract.Basic
 
 namespace CnLaw.Search
 open CnLaw.Semantics.Legislation CnLaw.Semantics.IncomeTax
@@ -36,5 +39,45 @@ theorem archived_and_corrected_witness :
     let f : DisasterFacts := ⟨⟨"A", false, 1⟩, ⟨"B", false, 1⟩, true, true, true⟩
     orderCheck CnLaw.Semantics.Succession.diesBeforeLiteral f = .conflict ∧
     orderCheck pairedEarlier f = .noEffect := by decide
+
+
+open CnLaw.Semantics.NationalZ3Discoveries
+
+/-- Company Law Art. 252 (effective 2024-07-01). Compare ranges if both tiers are
+considered separately. The amount alone does not establish an aggravated case. -/
+theorem review_company_boundary :
+    (companyArt252SevereRange100 33333333).2 < companyArt252GeneralRange100.1 ∧
+    companyArt252GeneralRange100.1 ≤ (companyArt252SevereRange100 33333334).2 := by decide
+
+theorem review_company_boundary_iff (fen : Nat) :
+    (companyArt252SevereRange100 fen).2 < companyArt252GeneralRange100.1 ↔ fen < 33333334 := by
+  unfold companyArt252SevereRange100 companyArt252GeneralRange100
+  omega
+
+open CnLaw.Semantics.LaborDispatchRatio
+
+/-- Labor Contract Law Art. 66(3), Interim Provisions on Labor Dispatch Arts. 4, 25, 27.
+Ordinary post-transition scope. The classification is supplied, not inferred from the ratio. -/
+theorem review_dispatch_classification :
+    assess .ordinary (some ⟨9, 1, 0, 1⟩) = .withinCap ⟨1, 10, by decide⟩ ∧
+    assess .ordinary (some ⟨9, 1, 1, 0⟩) = .aboveCap ⟨2, 11, by decide⟩ ∧
+    assess .requiresReview (some ⟨9, 1, 1, 0⟩) = .requiresReview ∧
+    assess (.exempt .foreignEnterpriseResidentRepresentativeOffice) (some ⟨9, 1, 1, 0⟩) =
+      .exempt .foreignEnterpriseResidentRepresentativeOffice := by decide
+
+open CnLaw.Semantics.LaborContract
+
+/-- Art. 14(2)(3) and Art. 10(1) of the 2025 second labour dispute interpretation.
+One counted contract, one negotiated extension. This tests the count condition only. -/
+theorem review_extension_count :
+    twoFixedTermsEstablished 1 true [⟨.negotiatedExtension 11, true⟩] = false ∧
+    twoFixedTermsEstablished 1 true [⟨.negotiatedExtension 12, true⟩] = true ∧
+    twoFixedTermsEstablished 1 true [⟨.negotiatedExtension 12, false⟩] = false ∧
+    twoFixedTermsEstablished 1 false [⟨.negotiatedExtension 12, true⟩] = false := by decide
+
+theorem review_extension_count_iff (count months : Nat) (applies expired : Bool) :
+    twoFixedTermsEstablished count applies [⟨.negotiatedExtension months, expired⟩] = true ↔
+      2 ≤ count ∨ (applies = true ∧ expired = true ∧ 12 ≤ months) := by
+  simp [twoFixedTermsEstablished, Art10Event.qualifies]
 
 end CnLaw.Search

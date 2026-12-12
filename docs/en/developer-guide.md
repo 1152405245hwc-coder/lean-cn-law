@@ -66,6 +66,10 @@ To check actual file bytes, check out mirror commit `8cfb75cfc5f3fb8a27e225d57c8
 
 `CorpusPosition.pinPath` validates the full path in a current or archived text. Income Tax Implementation Regulations Article 6(1)(5)(4) has path `[1, 5, 4]`. There is no fifth subitem. The generator reads printed item and subitem labels. Relative references to the preceding article follow the order of that edition. Ordinary and inserted articles share an `ArticleId` representation. Existing Python integer keys and Lean `Loc` calls remain supported.
 
+The dotted-label pilot uses the first three article labels in chapter A of [CCAR-91-R4](https://xxgk.mot.gov.cn/2020/gz/202201/t20220129_3639033.html) (Ministry of Transport Order No. 3 of 2022, effective 2022-07-01). Display `header_raw` and look up `91.3` separately from `91_3`. Each `ArticleMap` holds one span of one corpus edition. `Coverage` separately records the checked sequence, known unused numbers and inactive positions. Missing evidence, a scope mismatch or a parse gap leaves a reason for review. Explicit reservations retain their structural position. Only `predecessors(..., live_only=True)` skips reservations, empty bodies and marked inactive positions. The complete Civil Code books and Company Law use checksum-pinned files and checked article ranges.
+
+`scripts/verify.py` compares the pilot and synthetic examples with Lean `ArticleSpan.previous?`. `ArticleKey.numbered` reuses `Sec.articleId` and dotted keys retain the digits after the dot. The excerpt stays outside the production corpus, edition history and published index. Dotted ranges are unsupported. The [2018 amendment](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/MHGZ/201812/t20181219_193583.html) (Order No. 40, PDF pp. 1–3, items II–IV) documents only the historical boundary tested here. It added 91.400 on 2019-01-01 and amended 91.703 and 91.707 under their existing numbers.
+
 Citation chains accept “、”, “和”, “或者”, “以及” and “及”. A following paragraph label without an article number inherits the most recent article; a new statute name starts a separate target scope. For example, Construction Contract Interpretation I Article 1(2) refers to Civil Code Article 153(1) and Article 791(2)–(3). [SPC text](https://www.court.gov.cn/zixun/xiangqing/282111.html)
 
 Relative references such as “前两款” and “前三款” expand to the immediately preceding paragraphs in the same article. If too few paragraphs precede the citation, an unresolved diagnostic is retained; the range is neither shortened nor converted into a valid reference. A citation inside an item uses its containing paragraph. Both full-width `（一）` and ASCII `(一)` item labels belong to the preceding paragraph. For example, Article 16 of the General Contract Rules Interpretation has three paragraphs and five items under paragraph 1; the reference to the preceding two paragraphs in paragraph 3 targets paragraphs 1 and 2. [SPC text](https://www.court.gov.cn/zixun/xiangqing/419382.html)
@@ -73,6 +77,8 @@ Relative references such as “前两款” and “前三款” expand to the im
 Subsection headings that resemble item labels are recorded explicitly in the source inventory under `section_headings`, with their exact wording and following article. They are excluded from article paragraphs and items. In the Security Interpretation, the headings before Articles 37, 46 and 53 must not create item paths `[4, 1]` under Article 36, `[3, 2]` under Article 45 or `[2, 3]` under Article 52. A single-file corpus must contain each registered heading exactly once at its recorded boundary. Per-article directories may omit headings, but any that appear are checked for position and uniqueness. Ordinary unregistered items remain intact, and corpus bytes and digests are unchanged. [SPC text](https://www.court.gov.cn/zixun/xiangqing/282721.html)
 
 `CorpusPosition.pinAt` selects the text in force on a date before locating its provision. Article 57 of the 2007 Labor Contract Law took effect on 1 January 2008. The 2012 amendment was adopted on 28 December and the old text stayed in force through 30 June 2013. The revised article and its four new items take effect on 1 July. Transitional rules for individual contracts are stated in the amending decision. Archived texts are fetched and verified under `historical_editions` in the manifest. Current coverage counts use `corpora`. The event records changes to four articles, with separate digests for old and new positions. [Amending decision](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html) · [Event data](../../corpus/edition_events.json)
+
+Run `python scripts/replay_dispatch_capital.py` to compare only the Art. 57 registered-capital test. It checks the amendment event, whole-article link and both corpus digests, then selects the editions for June 30 and July 1, 2013. Each row gives `meets_minimum` in the same `inputs_fen` order, one fen below, at and one fen above each minimum (500,000 and 2,000,000 yuan). Insufficient evidence yields `insufficient` and a nonzero exit. The comparison does not assess premises, facilities, management systems or other conditions, licensing, registration or transition rules for existing contracts and operators.
 
 Every current text is registered from its recorded edition effective date, even when no amendment event has been collected. For example, the 2023 Company Law edition starts on 1 July 2024, rather than its original enactment or amendment publication date. Explicit events still determine the end of an old edition; an archived text without an event is not presumed to remain in force. Edition selection locates a recorded snapshot, without inventing missing history or deciding provision-level validity or temporal application to a case.
 
@@ -227,6 +233,21 @@ For automated batch compilation across national laws, administrative regulations
 
 `OpenTextureTag` records explicit evaluative language matched by the parser for legal review. An unflagged article may still raise a question such as whether a particular allowance counts as wages. Accept that classification as an input, then prove the rule and consequences that follow. Document the interpretation, factual premises and scope in the legal mapping.
 
+#### Trial runs and review of national semantic sweeps (M3.3)
+
+Online runs of `scripts/national_semantic_sweep.py` call model providers. Use the pinned mirror and a private configuration outside the repository. Full scans, trials and offline rendering all require an explicit `--out-dir`. Keep both output and checkpoints outside the published audit directory. With `--limit-units`, choose a separate empty output directory for each trial. The checkpoint directory can be reused.
+
+```sh
+python scripts/national_semantic_sweep.py --mirror "$MIRROR" --keys-file "$KEYS" --checkpoint-dir "$CACHE" --limit-units 2 --out-dir "$TRIAL"
+python scripts/national_semantic_sweep.py --render-only --out-dir "$TRIAL"
+```
+
+Discovery reuses checkpoints for the same request, source text and model settings. Blind review also checks the candidate, examples and neighboring provisions. Records without request evidence require a fresh run. An explicit empty list counts as a successful scan. Invalid responses and failed reviews can be retried. The report's `scope` distinguishes selected units, units completed by both tracks and incomplete units. A statute counts as complete only when both tracks succeed on every unit.
+
+`quote_article` identifies the location of the quotation. The `articles` list also includes related provisions. Inserted articles retain their suffixes. Unnumbered decisions are checked against the body text. Ambiguous matches are excluded and counted separately. Agreement requires more than the same article and category. Inspect each track's quotation and example in `evidence`. All surviving leads require legal review. Offline rendering rebuilds only Markdown and marks missing scope information as unrecorded.
+
+To render a published dossier offline, copy its `summary.json` and `all_screened.jsonl` to a separate directory and pass that directory as `--out-dir`. The renderer rejects the published directory itself.
+
 #### Extracting explicit definitions (M3.2)
 
 Run `python scripts/extract_definitions.py` from the repository root to produce UTF-8 JSON offline. The script scans numbered articles under `corpora` in the corpus manifest and recognizes paragraph openings that say a term “as used in this law, instrument or book” means or includes something. Each record retains the paragraph text, its parsed items, the provision locator, the source line and the corpus version. The output carries any paragraph repeal recorded in the manifest and lists unnumbered replies under `skipped_unnumbered`.
@@ -250,6 +271,20 @@ A known target with no incoming citations returns `known: true` and an empty `re
 The `status` field records the parser outcome (`resolved`, `external`, or `unresolved`). The `source_historical` and `target_historical` fields mark each endpoint independently using registered archived editions and exact paragraph-level repeals. The flags reflect recorded metadata, with `null` when the target cannot be established. For example, an invalid “preceding paragraph” reference in paragraph 1 stays under the parser's diagnostic address of paragraph 1, with `target_historical` set to `null`. A whole-article target does not inherit the flag from one of its paragraphs. The index covers citations extracted from current corpus entries. Locations in archived editions can be queried by their own corpus IDs. Renumbering and potentially obsolete citations require separate review.
 
 Run `python scripts/build_skeleton.py` to generate `reports/citation_index.json`. Add `--check` to compare the generated output with the file on disk. The index groups records by target address and follows the parser's deduplication rules, retaining distinct diagnoses at the same endpoint.
+
+#### Compare judicial interpretations with registered parent laws and citations (M3.2)
+
+```sh
+python scripts/authority_evidence.py
+```
+
+The command verifies corpus SHA-256 digests offline, uses the citation index extractor and writes UTF-8 JSON to standard output. The `interpretations` array contains one entry per judicial interpretation in the manifest’s `corpora`, sorted by corpus ID. Compare the recorded `parent_law_id`, its `registration` status and the `parent` snapshot with ordinary references to national laws in `citations`.
+
+- Each `relation` identifies the registered edition (`registered_edition`), another corpus of the same law (`same_law_other_corpus`), another law (`other_law`) or the absence of a comparable registration (`no_comparable_parent`). For example, `civil_code_succession_interp1` lists the Succession Book as its parent. Its citation to the General Provisions Book shares only the law ID. The citations in `public_institution_service_reply` leave its registration empty.
+- `source` and `target` retain the edition, digest, article, suffix, path, file and one-based starting line. Article 0 denotes an unnumbered text. An empty path denotes a whole article. `words` gives the literal excerpt and `citation_line` the first qualifying line in the paragraph. Distinct excerpts at the same endpoints appear separately.
+- A citation qualifies only if the records uniquely identify the indexed target edition when the interpretation took effect. Archived editions and other norm levels fall outside the comparison. The `excluded` array records repealed provisions, unresolved targets, item or subitem references that resolve only to a broader provision, adjacent markers of earlier versions and uncertain editions. For example, `traffic_accident_interp1` predates the indexed Road Traffic Safety Law edition, so those references require further checks.
+
+`review_reasons` lists registration and citation issues. Empty citations mean only that none qualified within this scope. Even an exact match leaves `review` at `pending`. The `unverified` list covers the legal basis, issuer and subject matter, procedure and document number, publication, filing and other evidence. The command does not run the authorization rules in `CnLaw.Kernel.InterpretiveAuthority` or determine whether the issuer acted within or beyond its powers.
 
 ---
 
@@ -306,6 +341,10 @@ For Articles 27, 44 and 52 of the Legislation Law, the query asks for a majority
 
 Two rule-pair examples use the same commands to check a contract extension and opposing presumptions in an archived succession model. [Rules, facts and results](rule-pairs.md)
 
+Run the pilot with `python scripts/search_boundaries.py --batch scripts/tests/fixtures/boundaries.json`. Supply a nonempty JSON array. Copy the source (corpus SHA-256 for voting, notice URL for bonuses), unit and condition from the fixture for each model above. For `vote`, `domain` bounds total membership inclusively. Search minimizes members, attendees and yes votes in that order. For `bonus`, both adjacent amounts must lie in the closed interval in integer fen. Search returns the smallest lower amount. Duplicate keys, noninteger numbers or invalid files fail the command.
+
+Standard output preserves order, zero-based indices and inputs. Results are `counterexample` (candidate), `no_counterexample` (unsatisfiable only within the stated domain and assumptions), `unknown` (incomplete search) or `insufficient` (invalid evidence, conditions or domain). Batch mode writes no Lean files. Candidates still require replay and legal review.
+
 ## Offline norm candidate checks
 
 Each JSON line is one proposed rule. Run the commands below to inspect the same input and emit its accepted records as Lean. In the fixture, rows 1 and 2 pass, row 3 quotes the adjacent paragraph, and row 4 cites Interpretation I Article 32(1) on its repeal date, 1 September 2025. Each rejection includes its physical line, field and reason. Both modes emit the good records and exit with status 1 when any record is rejected. An empty or wholly accepted batch returns 0.
@@ -327,6 +366,27 @@ lake env lean NormSample.lean
 The date check shares the provision windows used by Lean. A local repeal applies to its own path and its descendants. Other positions inherit their edition window when available. Missing effectiveness evidence yields `unknown_validity`. A broad source location cannot support a quotation found only in an inactive descendant. Drafts, unrecorded jurisdictions and case-specific temporal application require separate review.
 
 The generated Lean retains full positions, references, provenance and external facts and checks structure, time windows and `Coverage.ok`. Existing `Norm.refs` can represent an article or paragraph. The accompanying `targets` retain exact item/subitem paths. The JSON report marks accepted candidates as `semantic_review: pending`. The proposed norm type, actors, conduct and exceptions still require legal review. Reference checks cover the supplied targets. Review also checks whether the list is complete. Full verification compiles the example output. [Mixed fixture](../../scripts/tests/fixtures/norm_candidates.jsonl)
+
+### Reconcile concurrent extraction by article
+
+The first command replays 39 pilot rules from 27 distinct articles offline. JSONL alone cannot identify missing responses. The second command calls a model and may incur charges. Set `NORM_LLM_API_KEY` first. Use `NORM_LLM_BASE_URL` and `NORM_LLM_MODEL` to select a provider and model.
+
+```sh
+python3 scripts/run_norm_llm_batch.py --validate-only results/norm_pilot/gemini_flash_pilot.jsonl
+python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.jsonl --out-report report.json --emit-lean Batch.lean
+```
+
+Each rule must include `refs`. Use `[]` for no references. The runner supplies request metadata only for missing `schema`, `model`, `prompt` and `as_of` fields. The live report lists `jobs` in request order. Each job’s `lines` links one-based output JSONL line numbers to `accepted` or `rejected` entries. The compiler checks each rule against the requested corpus, SHA-256, article, suffix (zero if omitted) and date. Mismatched rules stay out of Lean. Valid rules in the same response are retained.
+
+In `job_counts`, a nonempty response with all rules accepted counts once as `covered`, even with multiple rules. An explicit `{"rules":[]}` counts as `empty`. A request error, malformed response or any rejected rule makes the job `failed`. Check the job’s `error` for failures without rows. The separate `counts` field counts rule lines. Any failed job or zero accepted rules across the entire batch gives exit status 1. Mechanical checks cannot establish completeness or semantic accuracy.
+
+### Checking paragraph read flags
+
+In the [Norm kernel](../../CnLaw/Kernel/Norm.lean), callers supply the ordered targets in `Coverage.worded`. Use `none` for the whole article and `some 0` for its first paragraph. `Coverage.ok` checks each record's article ID, location and rule references. `Coverage.complete` checks only that the target indices occur in order. Both checks can pass when the second of two paragraphs is marked unread.
+
+Call `Coverage.readComplete` on its own to check read coverage. It requires `ok` and an exact match between each record's `Sec` and the ledger's snapshot, including source file and line number, even for unread placeholders. It then matches targets in order against records with `read = true`. Extra records may be skipped. Each repeated target consumes a separate read record. With no targets, only record validity and snapshot equality matter. An empty ledger with no targets passes.
+
+`Item.read` defaults to `true`, so set it to `false` explicitly for unread placeholders. A read record may have `rules = []`. The check relies on the supplied list and flags. It cannot establish actual reading, completeness of the target list or rule extraction, or legal correctness. Run `lake build CnLaw.Kernel.Norm` to check the two-paragraph examples in `Coverage.readComplete_examples`.
 
 ---
 

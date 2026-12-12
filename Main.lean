@@ -42,6 +42,25 @@ import CnLaw.Semantics.CivilCommercial.Contracts.WarehousePickup
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionDeposit
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionNotice
 import CnLaw.Semantics.Procedural.CivilProcedure.OnlineAuctionPrice
+import CnLaw.Semantics.Procedural.Extradition.ExtraditionReview
+import CnLaw.Semantics.Economic.GovernmentProcurement.ProcurementPanel
+import CnLaw.Semantics.Economic.MarketRegulation.AuctionCommission
+import CnLaw.Semantics.Procedural.CivilProcedure.CourtFees
+import CnLaw.Semantics.Procedural.CivilProcedure.CourtFeesPersonal
+import CnLaw.Semantics.Economic.SmePayments.SmeComplaint
+import CnLaw.Semantics.Economic.SmePayments.SmeFinancing
+import CnLaw.Semantics.Economic.SmePayments.SmeInterest
+import CnLaw.Semantics.Economic.SmePayments.SmePaymentBalance
+import CnLaw.Semantics.Economic.SmePayments.SmePaymentTerms
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementAdditions
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementChallenge
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementComplaint
+import CnLaw.Semantics.Economic.MarketRegulation.ProcurementSameBrand
+import CnLaw.Semantics.Economic.MarketRegulation.TenderAmounts
+import CnLaw.Semantics.Economic.MarketRegulation.TenderComplaint
+import CnLaw.Semantics.Economic.MarketRegulation.TenderConsortia
+import CnLaw.Semantics.Economic.MarketRegulation.TenderOpening
+import CnLaw.Semantics.Economic.MarketRegulation.TenderSecurityReturn
 import CnLaw
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
 
@@ -398,6 +417,19 @@ private def showCivilDemos : IO Unit := do
   CnLaw.Semantics.UnauthorizedAgencyTriple.demoOutput
   CnLaw.Semantics.SelfDealingAgency.demoOutput
   CnLaw.Semantics.DamageMitigationSplit.demoOutput
+
+open CnLaw.Semantics.ProcurementPanel in
+private def showProcurementPanel : IO Unit := do
+  let scope : Scope := .confirmed .inquiryForGoods
+  let display := fun (threshold : Threshold) (counts : Counts) =>
+    match assess scope (some threshold) (some counts) with
+    | .checked checks =>
+      s!"人数达标 {checks.meetsMinimum}，总数为单数 {checks.odd}，比例达标 {checks.meetsExpertRatio}"
+    | result => reprStr result
+  IO.println "《政府采购法》第38、40条及财政部令第74号第7条：普通货物询价小组席位"
+  IO.println s!"    - 3 人含 2 名专家，一般档：{display .below ⟨3, 2, 1⟩}，提高档：{display .reached ⟨3, 2, 1⟩}"
+  IO.println s!"    - 提高档 5 人含 3 名专家：{display .reached ⟨5, 3, 2⟩}，含 4 名：{display .reached ⟨5, 4, 1⟩}"
+  IO.println s!"    - 提高档 6 人含 4 名专家：{display .reached ⟨6, 4, 2⟩}"
 
 private def showMaternityLeave : IO Unit := do
   let some total := CnLaw.Semantics.MaternityLeave.totalDays 2 true
@@ -1450,6 +1482,20 @@ private def showOnlineAuctionChecks : IO Unit := do
   let transfer := disposition .soldBuyer .frozenByProvider clock
   IO.println s!"次日10时05分 · 其他竞买人解冻 {repr (checkDepositDisposition release (some 122700))}，买受人划转 {repr (checkDepositDisposition transfer (some 122700))}"
 
+private def showSmePayments : IO Unit := do
+  let scope := SmePayment.classifyScope .ordinary .agencyOrInstitution .sme
+  let term := SmePayment.checkPaymentTerms scope .absent .noAgreement (.delivery (some 100))
+  let balance := SmeBalance.assessBalance
+    [⟨80000000, .undisputed (some true) (some 30000000)⟩, ⟨20000000, .disputed (some true)⟩]
+  let request : SmeFinancing.FinancingCase := ⟨⟨1, 1, 1⟩, some 100, 131, true⟩
+  let confirmation := SmeFinancing.assess request some [⟨request.key, some 130⟩]
+  let interest := SmeInterest.assess .ordinary (some 10000000) (some 10) .absent none
+  let transfer := SmeComplaint.assessTransfer ⟨some, some⟩ (.accepted (.occurred 10))
+  IO.println "《保障中小企业款项支付条例》单项核验（例中无顺延，转交期内每日均为工作日）"
+  IO.println s!"  机关无另约的起算日与期限 {repr term}，无争议到期余额（分）{repr balance}"
+  IO.println s!"  第30日确权 {repr confirmation}，第10个工作日转交 {repr transfer}"
+  IO.println s!"  10万元迟延10日，未约定利率（单位为万分之一分）{repr interest}"
+
 def main : IO Unit := do
   CnLaw.Semantics.CustodyTransfer.demoOutput
   CnLaw.Semantics.MandateDirectBinding.demoOutput
@@ -1462,8 +1508,10 @@ def main : IO Unit := do
   CnLaw.Semantics.SalePaymentTime.demoOutput
   CnLaw.Semantics.LoanUseSupervision.demoOutput
   showCoreReport
+  showProcurementPanel
   showMaternityLeave
   showOnlineAuctionChecks
+  showSmePayments
   showPersonalPensionRecontribution
   showSocialRegistration
   showWageSuccession
@@ -1541,9 +1589,12 @@ def main : IO Unit := do
   CnLaw.Semantics.InsuranceSubrogation.demoOutput
   CnLaw.Semantics.MarketDominance.demoOutput
   CnLaw.Semantics.CivilAdvanceExecution.demoOutput
+  CnLaw.Semantics.CourtFees.demoOutput
   CnLaw.Semantics.CriminalProbation.demoOutput
+  CnLaw.Semantics.ExtraditionReview.demoOutput
   CnLaw.Semantics.ReconsiderationHearing.demoOutput
   CnLaw.Semantics.PenaltyHearing.demoOutput
+  CnLaw.Semantics.AuctionCommission.demoOutput
   CnLaw.Semantics.ECommercePlatform.demoOutput
   CnLaw.Semantics.EmploymentWork.demoOutput
   CnLaw.Semantics.AutomatedDecision.demoOutput
@@ -1613,6 +1664,15 @@ def main : IO Unit := do
   CnLaw.Semantics.BrokerRemuneration.demoOutput
   CnLaw.Semantics.PartnershipRecourse.demoOutput
   CnLaw.Semantics.BrokerJumpClause.demoOutput
+  CnLaw.Semantics.TenderAmounts.demoOutput
+  CnLaw.Semantics.TenderSecurityReturn.demoOutput
+  CnLaw.Semantics.TenderConsortia.demoOutput
+  CnLaw.Semantics.TenderOpening.demoOutput
+  CnLaw.Semantics.TenderComplaint.demoOutput
+  CnLaw.Semantics.ProcurementAdditions.demoOutput
+  CnLaw.Semantics.ProcurementSameBrand.demoOutput
+  CnLaw.Semantics.ProcurementChallenge.demoOutput
+  CnLaw.Semantics.ProcurementComplaint.demoOutput
   CnLaw.Semantics.ConcealedIllnessMarriage.demoOutput
   CnLaw.Semantics.CustodyAgePrinciples.demoOutput
   CnLaw.Semantics.ParentalHomePurchase.demoOutput
