@@ -100,23 +100,49 @@ def pair_records(root, skeleton):
     return pairs
 
 
+def is_open(row):
+    return row.get("status") not in {"confirmed", "independent", "adopted", "decision"}
+
+
 def sample(pairs):
     buckets = defaultdict(list)
     for row in pairs:
-        buckets[row["dep"], row["band"]].append(row)
+        if is_open(row):
+            buckets[row["dep"], row["band"]].append(row)
     def key(row):
         return row["sampleKey"]
 
-    if len(buckets) != 16 or any(len(b) < 5 for b in buckets.values()):
-        raise ValueError("Sampling frame changed. Review the eight departments and both strata.")
     return sorted((x for b in buckets.values() for x in sorted(b, key=key)[:5]), key=key)
 
 
-def evidence(root, records):
+def attach_events(by_id, events):
+    """Use the shared public history, including decisions on merged source IDs."""
+    for rid, history in events.items():
+        row = by_id[rid]
+        for event in history:
+            kind = event["kind"]
+            link = dict(kind=kind, note=event["note"],
+                        source=f"issues/{event['issue']}#issuecomment-{event['comment']}")
+            if event.get("pr"):
+                link["pr"] = event["pr"]
+            links = row.setdefault("links", [])
+            if link not in links:
+                links.append(link)
+            if kind == "decision":
+                row["status"] = "decision"
+            elif kind == "claim":
+                row["claimed"] = True
+
+
+def evidence(root, records, events=None):
     """Only explicit, individually attributable evidence can advance legal review."""
-    by_id = {r["id"]: r for r in records}
-    if len(records) != len(by_id):
-        raise ValueError("Duplicate record identifier")
+    by_id = {}
+    for row in records:
+        for rid in [row["id"], *row.get("aliases", [])]:
+            if rid in by_id:
+                raise ValueError(f"Duplicate record identifier {rid}")
+            by_id[rid] = row
+    attach_events(by_id, events or {})
     for path in sorted((root / "docs/review/links").glob("*.jsonl")):
         for link in rows(path):
             kind = link["kind"]
@@ -126,14 +152,14 @@ def evidence(root, records):
                 raise ValueError(f"Unknown evidence type in {path}")
             if not re.fullmatch(r"(?:issues|pull|discussions)/[1-9]\d*(?:#[\w-]+)?", link["source"]):
                 raise ValueError(f"Invalid evidence URL in {path}")
-            for rid in link["ids"]:
-                row = by_id[rid]
+            matched = {by_id[rid]["id"]: by_id[rid] for rid in link["ids"]}
+            for rid, row in matched.items():
                 if kind in {"independent", "adopted", "reopened"}:
                     if not all(link.get(k, "").strip() for k in ("reviewer", "reason", "edition")):
                         raise ValueError(f"Missing legal review evidence: {rid}")
                     if link["edition"] != row["edition"]:
                         raise ValueError(f"Check edition before reusing {rid}")
-                    if kind == "adopted" and row.get("status") != "independent":
+                    if kind == "adopted" and row.get("status") not in {"independent", "confirmed", "decision"}:
                         raise ValueError(f"Independent review missing for {rid}")
                     row["status"] = kind
                 row.setdefault("links", []).append(link)
@@ -144,58 +170,67 @@ def semantic_records(root, edition):
     candidates = rows(folder / "survived_candidates.jsonl")
     if json.loads(read(folder / "summary.json"))["pinned_mirror_commit"] != edition:
         raise ValueError("Review the semantic scan edition")
-    proof = {}
+    import review_ledger
+    proof = review_ledger.candidates()
+    events = review_ledger.group_events(rows(root / "results/national_300_semantic_audit/review_events.jsonl"), proof)
     zlinks = defaultdict(list)
-    for part in sorted((root / "results/national_300_semantic_audit").glob("proof_index_part_*.json")):
-        data = json.loads(read(part))
-        for item in data.get("items", data.get("candidates", [])):
-            rid = item["candidate_id"]
-            if rid in proof:
-                raise ValueError(f"Duplicate proof index entry {rid}")
-            proof[rid] = item
-            for zid in item.get("z3_finding_ids", []) + ([item["z3_finding_id"]] if item.get("z3_finding_id") else []):
-                zlinks[zid].append(rid)
-    files = {}
-    for item in proof.values():
-        name = item["lean_file"]
-        if not name:
-            if item["theorems"] or item["proof_status"] != "doctrinal_review_only":
-                raise ValueError(f"Incomplete proof link: {item['candidate_id']}")
-            continue
-        if name not in files:
-            files[name] = {line.split()[1]: i for i, line in enumerate(read(root / name).splitlines(), 1)
-                           if line.startswith("theorem ")}
-        lines = [files[name][th.split(".")[-1]] for th in item["theorems"]]
-        item["line"] = lines[0]
-    if set(proof) != {x["id"] for x in candidates}:
-        raise ValueError("Check candidate IDs against proof indexes")
-    anchors = {}
-    for path in sorted(folder.glob("0*.md")):
-        for number, line in enumerate(read(path).splitlines(), 1):
-            if match := re.match(r"^### (\d+)\. (.*)", line):
-                anchors[match[2]] = (match[1], path.relative_to(root).as_posix(), number)
     result = []
     for x in candidates:
         p = proof[x["id"]]
         title = x["refined_title"] or x["headline"]
-        matches = [v for k, v in anchors.items() if k.startswith("《"+x["short_title"]+"》") and k.endswith("："+title)]
-        if len(matches) != 1:
-            raise ValueError(f"Unresolved report entry {title}")
-        num, path, line = matches[0]
+        for zid in p.get("z3_finding_ids", []) + ([p["z3_finding_id"]] if p.get("z3_finding_id") else []):
+            zlinks[zid].append(x["id"])
+        name, line, num = p["location"]
+        path = (folder / name).relative_to(root).as_posix()
         result.append(dict(id=x["id"], dep=x["department"], date=x["effective"], title="《"+x["short_title"]+"》"+p["article"],
                            headline=title, number=int(num), url=REPO+f"blob/main/{path}#L{line}",
                            quote=x["quote"], example=x["counterexample"], objection=x["skeptic_reason"],
-                           high=x["verdict"] == "CONFIRMED_HIGH", proof=p["lean_file"], line=p.get("line"), summary=p["summary_zh"],
+                           high=x["verdict"] == "CONFIRMED_HIGH", proof=p["lean_file"], line=p.get("proof_line"), summary=p["summary_zh"],
                            theorems=p["theorems"]))
-    return sorted(result, key=lambda r: (ISSUE[r["dep"]], r["dep"], r["number"])), zlinks
+    return sorted(result, key=lambda r: (ISSUE[r["dep"]], r["dep"], r["number"])), zlinks, events
+
+
+def questions(root, semantic, pairs, numeric, texts):
+    """Use the portal's live deduplication and preserve every source as evidence."""
+    from build_defect_ledger import build_ledger
+
+    groups = [[], pairs, [], []]
+    sources = {r["id"]: r for r in semantic + numeric + texts}
+    if len(sources) != len(semantic + numeric + texts):
+        raise ValueError("Duplicate scan ID")
+    for item in build_ledger(root)["items"]:
+        ids = [s["id"] for s in item["source_ids"]]
+        primary = item["primary_id"]
+        if primary not in ids or item["review_bucket"] not in {"confirmed", "candidate_to_review"}:
+            raise ValueError(f"Unknown ledger entry {primary}")
+        parts = [sources.pop(rid) for rid in ids if rid in sources]
+        # Put each question in one place even if it appears in several scans.
+        channels = item["source_channels"]
+        group = 2 if "national_z3_300" in channels else (
+            3 if item["id"].startswith("national_static_300:") else 0)
+        row = next((r.copy() for r in parts if r["id"] == primary), None)
+        if not row:
+            row = dict(title=item["citation_zh"], headline=item["title_zh"],
+                       quote=item["quote"], example=item["counterexample_zh"],
+                       summary=item["summary_zh"], url=item["official_url"], proof=item["lean_file"])
+        row.update(id=primary, aliases=[rid for rid in ids if rid != primary],
+                   dep=item["department"], high=item["priority"] == "high",
+                   other=[r for r in parts if r["id"] != primary])
+        if item["review_bucket"] == "confirmed":
+            row["status"] = "confirmed"
+        groups[group].append(row)
+    for row in sources.values():
+        if row["dep"] != "行政法规":
+            raise ValueError(f"Missing from ledger: {row['id']}")
+        groups[3].append(row)
+    return groups
 
 
 def collect(root=ROOT):
     skeleton = json.loads(read(root / "reports/national_300_skeleton_index.json"))
     edition = skeleton["pinned_mirror_commit"]
     pairs = pair_records(root, skeleton)
-    pilot = sample(pairs)
-    semantic, zlinks = semantic_records(root, edition)
+    semantic, zlinks, events = semantic_records(root, edition)
     numeric = json.loads(read(root / "results/national_300_z3/z3_findings.json"))
     if numeric["summary"]["pinned_mirror_commit"] != edition:
         raise ValueError("Review the numeric scan edition")
@@ -208,15 +243,21 @@ def collect(root=ROOT):
     static = [dict(id=x["id"], dep=x["department"], title=x["citation"], quote=x["words"],
                    headline=x["target_citation"], example=x["explanation"], kind=x["kind"], url=x["official_url"])
               for folder in ("national_310", "admin_regs") for x in rows(root / f"results/{folder}/faults.jsonl")]
-    groups = [semantic, pairs, z3, static]
+    groups = questions(root, semantic, pairs, z3, static)
     records = [r for group in groups for r in group]
     for r in records:
         r["edition"] = edition
         r["issue"] = ISSUE.get(r["dep"], 1599)
         if r.get("proof") and not (root / r["proof"]).is_file():
             raise ValueError(f"Missing proof file {r['proof']}")
-    evidence(root, records)
-    return dict(groups=groups, pilot=pilot, date=skeleton["as_of_date"], repo=REPO, edition=edition)
+    evidence(root, records, events)
+    for row in records:
+        # A new source version or a request for another review invalidates local completion.
+        changes = [x for x in row.get("links", []) if x["kind"] in {"reopened", "revision"}]
+        material = [row.get(k) for k in ("id", "edition", "title", "headline", "actor", "sides",
+                                          "quote", "example", "summary", "objection", "other")]
+        row["key"] = digest(canonical([material, changes]))[:24]
+    return dict(groups=groups, pilot=sample(pairs), date=skeleton["as_of_date"], repo=REPO, edition=edition)
 
 
 def render(root, data, lang, pilot, portable=False):
@@ -231,6 +272,7 @@ def render(root, data, lang, pilot, portable=False):
     switch = ("../" if en else "en/") + name
     header = re.sub(r'(class="lang-switch" href=")[^"]+', r"\g<1>" + switch, header)
     footer = home[home.index('<footer class="site-footer"'):home.index("</footer>")+9]
+    footer = '<footer class="site-footer"><div class="footer-inner">' + footer[footer.index('<div class="footer-links">'):]
     prefix = "../" if en else ""
     if portable:
         # Keep local review/pilot and language links. The rest of the portal lives online.
@@ -240,13 +282,10 @@ def render(root, data, lang, pilot, portable=False):
                 return m[0]
             return 'href="https://lean-cn-law.com/' + ("en/" if en else "") + url + '"'
         header = re.sub(r'href="([^"]+)"', online, header)
-        footer = re.sub(r'href="([^"]+)"', online, footer).replace("data-contributors-root", "data-offline")
-        footer = re.sub(r'<button class="epigraph-trigger".*?</button>', "", footer, flags=re.S)
+        footer = re.sub(r'href="([^"]+)"', online, footer)
     payload = dict(data)
-    if pilot:
-        del payload["groups"]
-    else:
-        payload["pilot"] = [x["id"] for x in data["pilot"]]
+    payload["practice"] = pilot
+    payload["pilot"] = [x["id"] for x in data["pilot"]]
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     styles, scripts = "", ""
     for sheet, script in (("style", "app"), ("review", "review")):
@@ -284,6 +323,9 @@ def render(root, data, lang, pilot, portable=False):
 
 def build(root=ROOT, destination=None, check=False):
     data = collect(root)
+    data["revision"] = digest(canonical(data))
+    if not check and not destination:
+        (root / "site/review-version.json").write_bytes((canonical(data["revision"]) + "\n").encode())
     for lang in ("zh", "en"):
         directory = (destination or root / "site") / ("en" if lang == "en" else "")
         for pilot in (False, True):

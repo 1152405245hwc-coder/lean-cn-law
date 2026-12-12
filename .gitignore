@@ -15,6 +15,7 @@ local_refs/
 .cache/
 
 # Rebuilt from audit inputs on every site build
+/site/review-version.json
 /site/review.html
 /site/pilot.html
 /site/en/review.html

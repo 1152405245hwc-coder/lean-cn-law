@@ -21,13 +21,58 @@
     punctuation:t("标点","Punctuation"), work:t("专题工作","Related work"),
     opinion:t("社区意见","Comment"), self:t("作者自查","Self-review"),
     independent:t("独立法学复核","Independent review"), adopted:t("维护者已采纳","Adopted"),
-    reopened:t("重新复核","Reopened")
+    claim:t("有人认领","Claimed"), objection:t("异议","Objection"), revision:t("模型已修订","Revised"),
+    decision:t("已有处理结果","Decision"), confirmed:t("已复核","Reviewed"), reopened:t("重新复核","Reopened")
   };
-  const heading = (title, intro, action, url) =>
-    '<div class="rv-head"><div><small>LEAN-CN-LAW　 /　 '+t("法学复核","LEGAL REVIEW")+
-    '</small><h1>'+title+'</h1><p>'+intro+'</p></div><a class="action-primary" href="'+url+'">'+action+' →</a></div>';
+  const questions = [
+    t("原文支持结论吗？","Does the law support this reading?"),
+    t("两条规定冲突吗？","Do the rules conflict?"),
+    t("计算结果合理吗？","Does the result make sense?"),
+    t("名称和引用对吗？","Are names and references correct?")
+  ];
+  const records = data.groups.flat();
+  const ids = new Map();
+  for(const r of records) for(const id of [r.id,...(r.aliases || [])]) ids.set(id,r);
+  const groupOf = r => data.groups.findIndex(g => g.includes(r));
+  const closed = r => ["confirmed","independent","adopted","decision"].includes(r.status);
+  const pending = r => !closed(r);
+  const pilotIds = new Set(data.pilot);
+  const parts = r => [r,...(r.other || [])];
+  const proof = r => parts(r).some(x=>x.proof);
+  const opinion = r => r.links?.some(x=>["opinion","self","objection"].includes(x.kind));
+  const byHash = () => ids.get(location.hash.slice(1));
+  const heading = (title, action, url) => '<div class="rv-head"><h1>'+title+
+    '</h1><a class="action-primary" href="'+url+'">'+action+' →</a></div>';
+  // Only opaque keys are kept between visits. Notes stay in memory until exported.
+  const storageKey = "cnlaw.review.done";
+  function completed(){
+    try {return new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));}
+    catch {return new Set();}
+  }
+  let done = completed();
+  function remember(row, value){
+    for(const key of completed()) done.add(key);
+    if(value) done.add(row.key); else done.delete(row.key);
+    try {localStorage.setItem(storageKey,JSON.stringify(records.filter(r=>done.has(r.key)).map(r=>r.key)));}
+    catch { /* Storage can be disabled. */ }
+  }
+  const claimed = r => pending(r) && r.claimed && r.status!=="reopened";
+  const todo = r => pending(r) && !claimed(r) && !done.has(r.key);
+  const seenKey = "cnlaw.review.seen";
+  let seen = new Set();
+  try {
+    seen = new Set(JSON.parse(localStorage.getItem(seenKey) || "[]"));
+    if(!data.practice) localStorage.setItem(seenKey,JSON.stringify(records.filter(pending).map(r=>r.key)));
+  } catch { /* The queue also works offline without storage. */ }
+  const fresh = r => seen.size>0 && !seen.has(r.key) && pending(r);
+  const priority = r => (r.status==="reopened"?16:0)+(fresh(r)?8:0)+(r.high?4:0)+
+    (pilotIds.has(r.id)?2:0)+(opinion(r)?0:1);
+  const rank = (a,b) => priority(b)-priority(a);
+  const title = r => r.sides ? r.sides.map(s=>s.label).join("　/　")+"　"+r.actor : r.headline;
+  const feedback = r => link(data.repo+(r.sides ? "discussions/1023#discussioncomment-20350745" : "issues/"+r.issue),
+    t("到社区留言","Comment on GitHub"));
   const filters = records => '<select id="dep" aria-label="'+t("部门","Field")+'">'+options(
-    [["",t("全部部门","All fields")],...list(records.map(r=>r.dep)).map(d=>[d,d])])+'</select>';
+    [["",t("全部领域","All fields")],...list(records.map(r=>r.dep)).map(d=>[d,d])])+'</select>';
   const quote = s => '<blockquote lang="zh-CN">'+esc(s)+'</blockquote>';
   const para = (label, s) => s ? '<h3>'+label+'</h3><p lang="zh-CN">'+esc(s)+'</p>' : "";
   function sides(row) {
@@ -36,178 +81,235 @@
       let body = side.matches.length === 1 ? side.matches[0].map((v,i) => {
         const value = Array.isArray(v) ? v.join(" / ") : v;
         return value ? '<p><b>'+fields[i]+'</b>　'+esc(value)+'</p>' : "";
-      }).join("") : '<p>'+t("对应规则缺失或有多个匹配，请核原文。","Missing or ambiguous rule. Please check the source.")+'</p>';
+      }).join("") : '<p>'+t("请查阅原文确认条件和例外。","Missing or ambiguous rule. Please check the source.")+'</p>';
       return '<article><h3>'+esc(side.label)+'　'+kinds[side.kind]+'</h3>'+quote(side.quote)+body+
-        link(side.url,t("查看完整条文","Full provision"))+'</article>';
+        link(side.url,t("查阅完整条文","Full provision"))+'</article>';
     }).join("")+'</div>';
   }
-  function feedback(r) {
-    const target=r.sides ? "discussions/1023#discussioncomment-20350745" : "issues/"+r.issue;
-    return '<div class="rv-feedback">'+link(data.repo+target,t("到社区写下意见","Comment on GitHub"))+
-      '<span>'+t("请注明法名、条号、依据和记录编号","Include the law, provision, reasoning and ID")+
-      '　<code>'+esc(r.id.slice(0,12))+'</code></span></div>';
-  }
-  function detail(r) {
-    const work = (r.links || []).map(l=>link(data.repo+l.source,kinds[l.kind]+" #"+l.source.split("/")[1].split("#")[0])+
-      (l.reason ? '<p>'+esc(l.reviewer)+" · "+esc(l.reason)+'</p>' : "")).join("　");
-    if (r.sides) return sides(r)+work+feedback(r);
+  function source(r){
     return (r.quote ? quote(r.quote) : "")+
-      para(t("筛查提出的问题","Screening result"),r.example)+
-      para(t("反方模型的意见","Model counterargument"),r.objection)+
-      para(r.proof ? t("证明索引的说明","Proof index note") : t("仍需核对","Open question"),r.summary)+
-      '<div class="rv-links">'+link(r.url,r.number ? t("查看分册","Report") : t("条文镜像","Source mirror"))+
+      para(t("具体情形","Example"),r.example)+para(t("另一种理解","Another reading"),r.objection)+
+      para(t("待核对的推理","Reasoning to check"),r.summary!==r.example ? r.summary : "")+
+      '<div class="rv-links">'+link(r.url,r.number?t("查看研究报告","Report"):t("查阅原文","Source"))+
       (r.proof ? link(data.repo+"blob/main/"+r.proof+(r.line?"#L"+r.line:""),t("查看证明","Proof")) : "")+
-      (r.related||[]).map(id=>'<a href="#'+esc(id)+'">'+t("关联线索","Related")+' '+esc(id)+'</a>').join("")+
-      work+'</div>'+feedback(r);
+      (r.related || []).filter(id=>ids.has(id)&&ids.get(id)!==ids.get(r.id)).map(id=>
+        '<a href="review.html#'+esc(id)+'">'+t("相关问题","Related question")+'</a>').join("")+'</div>';
   }
-  const notes = [
-    t("每条线索都附有具体疑问。先核对原文，再看算例用了哪些前提。","Read the source first, then check the assumptions. Source excerpts and research notes remain in Chinese."),
-    t("两段话用词相似，也可能是在规定义务和相应责任。请核对主体、适用条件和例外。","Shared wording can signal complementary duties and sanctions. Compare parties, conditions and exceptions."),
-    t("算例展示特定条件下的计算结果。是否符合实际适用条件，仍需核对。","These calculations depend on assumptions. Check when the provisions apply."),
-    t("含全国性法律和国务院行政法规。旧称、引用或定义差异都需要结合版本核对。","Laws and administrative regulations. Check names, references and definitions against the relevant edition.")
-  ];
-  const proof = r=>!!r.proof;
-  const opinion = r=>r.links?.some(x=>["opinion","self"].includes(x.kind));
-  const reviewed = r=>["independent","adopted"].includes(r.status);
-  const progress = [
-    [t("全部记录","All records"),()=>true],
-    [t("高优先级","High priority"),r=>r.high],
-    [t("有证明链接","Proof linked"),proof],
-    [t("有专题工作","Related work"),r=>r.links?.some(x=>x.kind==="work")],
-    [t("有意见或自查","Comment or self-review"),opinion],
-    [t("已登记独立复核","Independent review recorded"),reviewed],
-    [t("维护者已采纳","Adopted"),r=>r.status==="adopted"],
-    [t("尚无证明链接","No proof link"),r=>!proof(r)],
-    [t("数值筛查额外发现","Additional solver records"),r=>r.overlap===false]
-  ];
-  function index() {
-    const names=[t("语义线索","Questions"),t("条款配对","Pairs"),t("数值反例","Calculations"),t("文本检查","Text checks")];
-    const records=data.groups.flat();
+  function detail(r){
+    const work=(r.links || []).map(l=>link(data.repo+l.source,kinds[l.kind]+" #"+l.source.split("/")[1].split("#")[0])+
+      (l.pr ? "　"+link(data.repo+"pull/"+l.pr,"PR #"+l.pr) : "")+
+      (l.note ? '<p>'+esc(l.note)+'</p>' : "")+(l.reason ? '<p>'+esc(l.reviewer)+" · "+esc(l.reason)+'</p>' : "")).join("　");
+    return (r.sides ? sides(r) : source(r))+(r.other || []).map(x=>
+      '<details class="rv-more"><summary>'+esc(x.headline || x.title)+'</summary>'+source(x)+'</details>').join("")+
+      (work ? '<div class="rv-links">'+work+'</div>' : "");
+  }
+
+  function index(){
     const searchable = new Map(records.map(r=>[r.id,JSON.stringify(r).toLowerCase()]));
-    const ids=new Set(data.pilot);
-    root.innerHTML=heading(t("法条复核索引","Review index"),
-      t("从你熟悉的法律开始。选一条线索，看看原文是否支持程序得出的结论。","Choose a law you know. Does its wording support the result?"),
-      t("试着复核一组","Try a pair"),"pilot.html")+
-      '<nav class="rv-tabs">'+names.map((name,i)=>'<button>'+name+' <span>'+fmt(data.groups[i].length)+'</span></button>').join("")+
-      '</nav><div class="rv-bar"><input id="q" type="search" aria-label="'+t("搜索","Search")+
-      '" placeholder="'+t("搜索法名、条号、关键词或编号","Law, article, keywords or ID")+'">'+filters(records)+
-      '<select id="state" aria-label="'+t("证据","Evidence")+'"></select><button id="clear">'+t("重置","Reset")+
-      '</button></div><p id="note"></p><div id="summary" aria-live="polite"></div><div id="list"></div>'+
-      '<div class="rv-pages"><button id="prev">'+t("上一页","Previous")+'</button><span id="page"></span>'+
-      '<button id="next">'+t("下一页","Next")+'</button></div><p class="rv-foot">'+
-      link(data.repo+"blob/main/docs/"+(en?"en/":"")+"review/examples.md",t("三个例子读懂证明","Three worked examples"))+"　"+
-      t("各清单可能指向同一问题，数量不能相加。复核进度只计已登记的公开记录。条款引文和问题说明来自项目的自动筛查，空白处仍需查证。语料基准日 ", "Lists may overlap. Only linked reviews count here. Excerpts and research notes come from automated screening. Corpus date ")+
-      esc(data.date)+' · '+link(data.repo+"discussions/1023#discussioncomment-20350745",t("参与讨论","Discussion"))+'</p>';
+    const states = [[t("待复核","To review"),todo],[t("我已记录","Done on this device"),r=>pending(r)&&done.has(r.key)],
+      [t("社区已复核","Reviewed by community"),closed],[t("有人认领","Claimed"),claimed],[t("全部","All"),()=>true]];
+    const fields = [[t("全部材料","All evidence"),()=>true],[t("附有证明","With proofs"),proof],
+      [t("有社区意见","With comments"),opinion],[t("未附证明","No linked proof"),r=>!proof(r)]];
+    root.innerHTML=heading(t("一起复核法条","Review the law"),t("抽三题试试","Try three pairs"),"pilot.html")+
+      '<nav class="rv-tabs">'+questions.map(q=>'<button>'+q+'<span></span></button>').join("")+'</nav>'+
+      '<div class="rv-bar rv-search"><input id="q" type="search" aria-label="'+t("搜索","Search")+
+      '" placeholder="'+t("搜法名、条号或关键词","Search law, article or keyword")+'">'+filters(records)+
+      '<select id="material" aria-label="'+t("材料","Evidence")+'">'+options(fields.map(([s],i)=>[i,s]))+'</select>'+
+      '<select id="state" aria-label="'+t("进度","Status")+'">'+options(states.map(([s],i)=>[i,s]))+'</select>'+
+      '<button id="clear">'+t("重置","Reset")+'</button></div><div id="list"></div>'+
+      '<div class="rv-pages"><button id="prev">'+t("上一页","Previous")+'</button><span id="page" aria-live="polite"></span>'+
+      '<button id="next">'+t("下一页","Next")+'</button></div>'+
+      '<div class="rv-links">'+link(data.repo+"blob/main/docs/"+(en?"en/":"")+"review/examples.md",t("看三个复核示例","Three examples"))+
+      link(data.repo+"discussions/1023#discussioncomment-20350745",t("参与讨论","Discussion"))+'</div>';
     const tabs = root.querySelectorAll(".rv-tabs button");
     let group=0, page=0;
-    function draw(n=0) {
+    function draw(n=0, target=null){
       const terms=$("q").value.toLowerCase().trim().split(/\s+/);
-      const predicate=progress[Number($("state").value)][1];
-      const found=data.groups[group].filter(r=>
-        (!$("dep").value || r.dep===$("dep").value) && predicate(r) &&
-        (!terms[0] || terms.every(word=>searchable.get(r.id).includes(word))));
-      page=n;
-      $("summary").textContent=t("找到 ","Showing ")+fmt(found.length)+t(" 条"," records")+
-        (group===0 ? "　·　"+found.filter(proof).length+t(" 条有证明链接"," with proof links")+"　·　"+
-        found.filter(reviewed).length+t(" 条已登记独立复核"," independent reviews recorded") : "");
-      $("page").textContent=(page+1)+" / "+Math.max(1,Math.ceil(found.length/15));
-      $("prev").disabled=page===0;
-      $("next").disabled=(page+1)*15>=found.length;
-      $("list").innerHTML=found.slice(page*15,page*15+15).map(r=>{
-        const tags=[r.status && kinds[r.status],r.high && t("高优先级","Priority"), proof(r) && t("有证明","Proof"),
-          opinion(r) && t("有意见","Feedback"), r.kind && kinds[r.kind],
-          ids.has(r.id) && t("试点","Sample")].filter(Boolean).join(" · ");
-        const title=r.sides ? r.sides.map(s=>s.label).join(" / ")+" · "+r.actor : r.headline;
-        return '<details class="rv-entry" id="r-'+esc(r.id)+'"><summary><small>'+esc(r.dep)+
-          (r.number ? '<br> № '+r.number : "")+'</small><span><strong>'+esc(r.title)+'</strong> <small>'+
-          esc(r.date)+'</small><span class="rv-desc">'+esc(title)+'</span></span><small>'+tags+
-          '</small></summary><div class="rv-content">'+detail(r)+'</div></details>';
-      }).join("") || '<p>'+t("没有匹配项。试试其他关键词，或重置筛选。","No matches. Change the search or reset filters.")+'</p>';
+      const matches = r => (!target || r===target) && states[$("state").value][1](r) &&
+        fields[$("material").value][1](r) && (!$("dep").value || r.dep===$("dep").value) &&
+        terms.every(word=>searchable.get(r.id).includes(word));
+      const groups=data.groups.map(g=>g.filter(matches));
+      tabs.forEach((tab,i)=>{
+        tab.setAttribute("aria-pressed",group===i);
+        tab.querySelector("span").textContent=fmt(groups[i].length);
+      });
+      const found=groups[group].sort(rank);
+      page=Math.min(n,Math.max(0,Math.ceil(found.length/12)-1));
+      $("page").textContent=(page+1)+" / "+Math.max(1,Math.ceil(found.length/12));
+      $("prev").disabled=!page;
+      $("next").disabled=(page+1)*12>=found.length;
+      $("page").parentNode.hidden=found.length<=12;
+      $("list").innerHTML=found.slice(page*12,page*12+12).map(r=>{
+        const label=kinds[r.status] || (claimed(r)?kinds.claim:"") || (done.has(r.key)?t("我已记录","Done by me"):fresh(r)?t("新发现","New"):"");
+        return '<details class="rv-entry" id="r-'+esc(r.id)+'"><summary><span><strong>'+esc(r.title)+'</strong>'+
+          '<span class="rv-desc">'+esc(title(r))+'</span></span><span class="rv-label">'+esc(label)+'</span></summary>'+
+          '<div class="rv-content">'+(r.date?'<p>'+t("施行日期　","Effective ")+esc(r.date)+'</p>':"")+detail(r)+
+          '<div class="rv-links">'+(pending(r)?'<a class="action-primary" href="pilot.html#'+esc(r.id)+'">'+
+          t("写下判断","Write a review")+' →</a>':"")+feedback(r)+'</div></div></details>';
+      }).join("") || '<p>'+t("这里没有符合条件的问题。","No matching questions.")+'</p>';
+      if(target){
+        const entry=$("r-"+target.id);
+        entry.open=true;
+        entry.scrollIntoView();
+      }
     }
-    function select(i) {
-      group=i;
-      tabs.forEach((tab,k)=>tab.setAttribute("aria-pressed",k===i));
+    function reset(){
       $("q").value=$("dep").value="";
-      $("state").innerHTML=options([[0,1,2,3,4,5,6,7],[0,5,6],[0,2,5,6,8],[0,5,6]][i].map(k=>[k,progress[k][0]]));
-      $("note").textContent=notes[i];
-      draw();
+      $("material").value=$("state").value="0";
     }
     function route(){
-      const id=location.hash.slice(1);
-      const i=data.groups.findIndex(g=>g.some(r=>r.id===id));
-      select(Math.max(i,0));
-      if(i>=0){$("q").value=id;draw();const el=$("r-"+id);el.open=true;el.scrollIntoView();}
+      const row=byHash();
+      reset();
+      if(row){
+        group=groupOf(row);
+        $("state").value=closed(row)?"2":claimed(row)?"3":todo(row)?"0":"1";
+        $("q").value=row.id;
+      }
+      draw(0,row);
     }
-    tabs.forEach((b,i)=>b.onclick=()=>{if(location.hash) history.replaceState(null,"",location.href.split("#")[0]);select(i);});
-    for(const id of ["q","dep","state"]) $(id).oninput=()=>draw();
-    $("clear").onclick=()=>select(group);
-    for(const [id,k] of [["next",1],["prev",-1]]) $(id).onclick=()=>{draw(page+k);$("summary").scrollIntoView();};
+    function unlink(){
+      if(location.hash){history.replaceState(null,"",location.href.split("#")[0]);$("q").value="";}
+    }
+    tabs.forEach((tab,i)=>tab.onclick=()=>{unlink();group=i;draw();});
+    for(const id of ["q","dep","material","state"]) $(id).oninput=()=>{
+      if(location.hash)history.replaceState(null,"",location.href.split("#")[0]);
+      draw();
+    };
+    $("clear").onclick=()=>{unlink();reset();draw();};
+    for(const [id,k] of [["next",1],["prev",-1]]) $(id).onclick=()=>{draw(page+k);$("q").scrollIntoView();};
     window.addEventListener("hashchange",route);
+    window.addEventListener("pageshow",e=>{if(e.persisted){done=completed();draw(page);}});
     route();
   }
-  function pilot() {
-    const choices=[
-      ["",t("请选择","Choose one")],["duty",t("义务与相应责任","Duty and consequence")],
+  function pilot(){
+    const pairChoices=[["duty",t("义务与相应责任","Duty and consequence")],
       ["exception",t("一般规定与例外","General rule and exception")],
-      ["separate",t("适用条件不相交","Different conditions")],["compatible",t("可以同时遵守","Compatible")],
+      ["separate",t("适用情形不同","Different conditions")],["compatible",t("可以同时遵守","Compatible")],
       ["priority",t("有明确的优先规定","Resolved by priority")],["conflict",t("同一情形下疑似冲突","Potential conflict")],
-      ["model",t("抽取或理解有误","Reading or extraction error")],["unknown",t("材料不足，需要进一步核对","More evidence needed")]
+      ["model",t("摘录或理解有误","Reading or extraction error")],["unknown",t("材料不足，需要进一步核对","More evidence needed")]
     ];
-    const all=data.pilot;
-    let batch=all, i=0, dirty=false;
+
+    function choices(r){
+      return r.sides ? pairChoices : [
+        ["yes",t("是","Yes")],["no",t("否","No")],
+        ["depends",t("要看具体条件","It depends")],["unknown",t("还缺材料","More evidence needed")]
+      ];
+    }
+    const first=byHash();
+    const pool=first ? data.groups[groupOf(first)].filter(pending) : data.pilot.map(id=>ids.get(id)).filter(pending);
     const drafts=new Map();
-    const version="review-1/"+data.edition+"/"+all.map(r=>r.sampleKey.slice(0,12)).join(".");
-    root.innerHTML=heading(t("这两条规定能同时遵守吗？","Can both rules be followed?"),
-      t("请先核对两段话是否针对同一主体、同一行为和同一时间，再看有没有例外。","Check the parties, conduct and timing first. Then look for exceptions."),
-      t("返回索引","Review index"),"review.html")+
-      '<div class="rv-bar rv-travel">'+filters(all)+'<button id="prev">'+t("上一组","Previous")+'</button><span id="pos"></span>'+
-      '<button id="next">'+t("下一组","Next")+'</button><span id="done" aria-live="polite"></span></div>'+
-      '<div id="case"></div><div class="rv-form"><h2>'+t("你的判断","Your assessment")+'</h2>'+
-      '<p>'+t("有一条明确的依据就值得记录。缺少材料时，可以写下还需要查什么。","Cite the provision that changes the result, or explain what is missing.")+'</p>'+
-      '<div class="rv-bar"><select id="decision" aria-label="'+t("判断","Assessment")+'">'+options(choices)+'</select>'+
-      '<input id="who" maxlength="90" placeholder="'+t("署名或代号（可选）","Name or alias (optional)")+'" aria-label="'+t("署名","Name")+'"></div>'+
-      '<textarea id="why" rows="4" maxlength="10000" aria-label="'+t("依据","Reasons")+'" placeholder="'+
-      t("请注明法源和版本。如果认为有冲突，举一个具体例子，说明为什么两条规定无法同时遵守。","Give sources and dates. If you see a conflict, describe a situation in which both rules cannot be followed.")+'"></textarea>'+
-      '<div class="rv-bar"><button class="action-primary" id="save">'+t("导出复核记录","Export notes")+'</button>'+
-      '<button id="load">'+t("继续上次的记录","Import notes")+'</button><input id="file" type="file" accept=".json" hidden>'+
-      '<span id="message" role="status"></span></div><p class="rv-foot">'+
-      t("填写内容只在当前页面保留。关闭前请导出文件，下次可导入继续。公开留言前，请删去个人信息。","Notes stay on this page. Export before closing and import next time. Remove private information before posting.")+
-      '</p></div><details class="rv-foot"><summary>'+t("这 80 组是怎么选的？","How were the 80 pairs selected?")+'</summary><p>'+
-      t("每个部门选 10 组。按原表的文字重合分，恰好 4 分和至少 5 分的各取 5 组。抽样顺序固定。此样本用于试行复核流程，不能直接推算全国缺陷比例。","Five pairs per field with overlap score 4 and five with score ≥5, in a repeatable order. This pilot cannot estimate national defect rates.")+'</p></details>';
+    const version="review-2/"+data.edition;
+    let batch=[], i=0, dirty=false;
+    root.innerHTML=heading(t("法条复核","Legal review"),t("返回问题列表","All questions"),"review.html")+
+      '<div class="rv-bar rv-travel">'+filters(pool)+'<button id="prev">'+t("上一题","Previous")+'</button>'+
+      '<button id="next">'+t("换一题","Skip")+'</button><div id="done" role="status"></div></div>'+
+      '<section id="task"><div id="case"></div><div class="rv-form">'+
+      '<fieldset id="decision"></fieldset><textarea id="why" rows="3" maxlength="10000" aria-label="'+
+      t("判断依据","Reasons")+'" placeholder="'+t("哪一句规定支持你的判断？写下条号、版本和理由。","Which words support your view? Cite the article, edition and reasons.")+'"></textarea>'+
+      '<div class="rv-bar"><button class="action-primary" id="finish">'+t("记下这一题","Save this answer")+'</button>'+
+      '<button id="copy">'+t("复制意见","Copy my comment")+'</button><span id="post"></span></div></div></section>'+
+      '<div id="end" hidden></div><div class="rv-bar rv-files">'+
+      '<button id="save">'+t("导出我的记录","Export notes")+'</button><button id="load">'+t("导入记录","Import notes")+
+      '</button><input id="file" type="file" accept=".json" hidden><select id="history" aria-label="'+t("查看记录","My notes")+
+      '"></select><span id="message" role="status"></span></div>';
+    const valid=x=>!!(x?.choice && x.reason.trim());
     function progress(){
-      const n=[...drafts.values()].filter(x=>x.choice && x.reason.trim()).length;
-      $("done").textContent=t("已填判断及依据 ","With assessment and reasons ")+n+" / "+all.length;
+      const count=[...drafts.values()].filter(x=>x.finished).length;
+      const lit=count===0 ? 0 : (count-1)%3+1;
+      $("done").innerHTML='<span>'+t("已记录 ","Recorded ")+count+t(" 题","")+'</span>'+
+        [1,2,3].map(k=>'<i aria-hidden="true" class="'+(lit>=k?"filled":"")+'"></i>').join("")+
+        (lit===3 ? '<b>'+t("一轮完成！","Round complete!")+'</b>' : "");
+      $("history").innerHTML=options([["",t("回看我的答案","Revisit answers")],...[...drafts.keys()].map((id,k)=>[id,(k+1)+" · "+ids.get(id).title])]);
+      $("history").hidden=$("save").disabled=!drafts.size;
+    }
+    function controls(){
+      const draft=drafts.get(batch[i].id);
+      $("finish").disabled=$("copy").disabled=!valid(draft);
+      $("finish").textContent=draft?.finished ? t("继续下一题 →","Continue →") : t("记下这一题","Save this answer");
     }
     function show(){
-      const r=batch[i], draft=drafts.get(r.id);
-      $("pos").textContent=(i+1)+" / "+batch.length;
-      $("prev").disabled=!i; $("next").disabled=i+1===batch.length;
-      $("case").innerHTML='<h2>'+esc(r.title)+'</h2><small>'+esc(r.dep)+'　·　'+esc(r.actor)+'　·　'+
-        t("施行日期 ","Effective ")+esc(r.date)+'</small>'+sides(r)+
-        '<p class="rv-foot">'+t("以上是抽取的片段。未列出例外时，仍需查阅完整条文。","Excerpts only. Check the full text for further exceptions.")+'</p>'+feedback(r);
-      $("decision").value=draft?.choice || "";
-      $("why").value=draft?.reason || "";
+      const r=batch[i];
+      $("task").hidden=!r;
+      $("end").hidden=!!r;
+      $("prev").disabled=i===0;
+      $("next").textContent=drafts.get(r?.id)?.finished?t("下一题 →","Next →"):t("换一题","Skip");
+      $("next").disabled=!r || (batch.length<2 && !drafts.get(r.id)?.finished);
       progress();
+      if(!r){
+        $("end").textContent=t("这一批已经看完了。","You’ve reached the end of this set.");
+        return;
+      }
+      const draft=drafts.get(r.id);
+      $("case").innerHTML='<h2 tabindex="-1">'+(r.sides?t("两条规定能同时遵守吗？","Can both rules be followed?"):questions[groupOf(r)])+'</h2><h3>'+esc(r.title)+'</h3>'+
+        '<p>'+esc(r.sides ? r.actor : r.headline)+(r.date?'　·　'+t("施行日期 ","Effective ")+esc(r.date):"")+'</p>'+detail(r);
+      $("post").innerHTML=feedback(r);
+      $("decision").innerHTML='<legend>'+t("你的判断","Your assessment")+'</legend>'+choices(r).map(([v,s])=>
+        '<label><input type="radio" name="decision" value="'+v+'"'+(draft?.choice===v?" checked":"")+'><span>'+s+'</span></label>').join("");
+      $("why").value=draft?.reason || "";
+      controls();
+    }
+    function start(target){
+      batch=pool.filter(r=>!$("dep").value || r.dep===$("dep").value).filter(r=>todo(r)&&!drafts.get(r.id)?.finished);
+      for(let k=batch.length-1;k>0;k--){
+        const j=Math.floor(Math.random()*(k+1));
+        [batch[k],batch[j]]=[batch[j],batch[k]];
+      }
+      batch.sort(rank);
+      if(target && pending(target)) batch=[target,...batch.filter(x=>x!==target)];
+      i=0;show();
     }
     function edit(){
-      const id=batch[i].id, choice=$("decision").value, reason=$("why").value;
-      if(choice || reason) drafts.set(id,{id,choice,reason});
+      const row=batch[i], id=row.id, choice=$("decision").querySelector(":checked")?.value || "", reason=$("why").value;
+      if(drafts.get(id)?.finished || done.has(row.key)) remember(row,false);
+      if(choice || reason) drafts.set(id,{id,key:row.key,choice,reason,finished:false});
       else drafts.delete(id);
-      dirty=true; $("message").textContent=t("尚未导出","Unsaved"); progress();
+      dirty=true; $("message").textContent=t("尚未导出","Not exported"); progress(); controls();
     }
-    $("decision").oninput=$("why").oninput=$("who").oninput=edit;
-    $("dep").onchange=()=>{batch=all.filter(r=>!$("dep").value||r.dep===$("dep").value);i=0;show();};
-    $("next").onclick=()=>{i++;show();}; $("prev").onclick=()=>{i--;show();};
+    function advance(){
+      const next=batch.findIndex((x,k)=>k>i && !drafts.get(x.id)?.finished && todo(x));
+      const wrap=batch.findIndex(x=>!drafts.get(x.id)?.finished && todo(x));
+      i=next>=0?next:wrap>=0?wrap:batch.length;
+      show();window.scrollTo(0,0);
+    }
+    $("decision").onchange=$("why").oninput=edit;
+    $("dep").onchange=()=>start();
+    $("next").onclick=advance;
+    $("prev").onclick=()=>{i--;show();};
+    $("history").onchange=()=>{
+      const r=ids.get($("history").value);
+      if(r){$("dep").value="";start(r);}
+    };
+    $("finish").onclick=()=>{
+      const row=batch[i],draft=drafts.get(row.id);
+      if(draft.finished){advance();return;}
+      draft.finished=true;dirty=true;
+      remember(row,true);progress();controls();
+      $("done").classList.remove("celebrate");
+      void $("done").offsetWidth;
+      $("done").classList.add("celebrate");
+      window.scrollTo(0,0);
+      $("message").textContent=t("尚未导出","Not exported");
+      $("next").disabled=false;
+      $("next").textContent=t("下一题 →","Next →");
+    };
+    $("copy").onclick=async()=>{
+      const r=batch[i], x=drafts.get(r.id);
+      const comment=[r.title,title(r),r.id,choices(r).find(c=>c[0]===x.choice)[1],x.reason].join("\n");
+      try {
+        await navigator.clipboard.writeText(comment);
+        $("message").textContent=t("已复制，可到社区粘贴","Copied for posting");
+      } catch {window.prompt(t("请复制意见","Copy your note"),comment);}
+    };
     $("save").onclick=()=>{
-      const payload={version,author:$("who").value,records:[...drafts.values()].map(x=>{
-        const row=all.find(r=>r.id===x.id);
-        return {...x,law:row.title,articles:row.sides.map(s=>s.label),sources:row.sides.map(s=>s.url)};
+      const payload={version,records:[...drafts.values()].map(x=>{
+        const row=ids.get(x.id);
+        return {...x,law:row.title,question:title(row),sources:row.sides?row.sides.map(s=>s.url):[row.url || row.proof]};
       })};
       const a=document.createElement("a");
       a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
       a.download="legal-review-"+data.date+".json";a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-      dirty=false; $("message").textContent=t("请检查下载文件","Check your download");
+      dirty=false; $("message").textContent=t("已导出","Exported");
     };
     $("load").onclick=()=>$("file").click();
     $("file").onchange=async()=>{
@@ -215,23 +317,50 @@
       try {
         if(file.size>5000000)throw Error();
         const p=JSON.parse(await file.text());
-        if(p.version!==version || !Array.isArray(p.records) || typeof p.author!=="string" || p.author.length>90)throw Error();
+        if(p.version!==version || !Array.isArray(p.records))throw Error();
         const next=new Map();
+        let skipped=0;
         for(const x of p.records){
-          if(!all.some(r=>r.id===x.id) || next.has(x.id) || !choices.some(c=>c[0]===x.choice) ||
-            typeof x.reason!=="string" || x.reason.length>10000)throw Error();
-          next.set(x.id,{id:x.id,choice:x.choice,reason:x.reason});
+          const r=ids.get(x.id);
+          if(!r || r.id!==x.id || r.key!==x.key || closed(r)){skipped++;continue;}
+          if(next.has(x.id) || (x.choice!=="" && !choices(r).some(c=>c[0]===x.choice)) ||
+            typeof x.reason!=="string" || x.reason.length>10000 || typeof x.finished!=="boolean" ||
+            (x.finished && !valid(x))) throw Error();
+          next.set(x.id,{id:x.id,key:x.key,choice:x.choice,reason:x.reason,finished:x.finished});
         }
-        if(dirty && !confirm(t("用导入的记录替换尚未导出的内容？","Replace unsaved notes?")))return;
-        drafts.clear(); next.forEach((x,k)=>drafts.set(k,x));
-        $("who").value=p.author; dirty=false; show();
-        $("message").textContent=t("已导入 ","Imported ")+drafts.size;
+        if(next.size){
+          if(dirty && !confirm(t("用导入的记录替换尚未导出的内容？","Replace unexported notes?")))return;
+          drafts.clear(); next.forEach((x,k)=>drafts.set(k,x));
+          dirty=false; $("dep").value=""; start(ids.get(next.keys().next().value));
+        }
+        $("message").textContent=t("已导入 ","Imported ")+next.size+(skipped?t("，已复核或有变化，跳过 "," · Closed or changed, skipped ")+skipped:"");
       } catch {
-        $("message").textContent=t("文件格式或样本版本不符，保留当前记录。","File or sample mismatch. Current notes kept.");
+        $("message").textContent=t("文件格式或版本不符，保留当前记录。","File or version mismatch. Current notes kept.");
       } finally {$("file").value="";}
     };
     window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
-    show();
+    if(first && closed(first)){
+      location.replace("review.html#"+first.id);
+      return;
+    }
+    start(first);
   }
-  if(data.groups) index(); else pilot();
+  if(data.practice) pilot(); else index();
+
+  if(location.protocol.startsWith("http")){
+    async function refresh(){
+      if(document.hidden || $("refresh")) return;
+      try {
+        const response=await fetch((en?"../":"")+"review-version.json",{cache:"no-store"});
+        if(!response.ok || await response.json()===data.revision) return;
+        const b=document.createElement("button");
+        b.id="refresh";
+        b.textContent=t("清单有变化，查看最新任务","Queue updated · Reload");
+        b.onclick=()=>location.reload();
+        root.prepend(b);
+      } catch { /* Keep the current page usable offline. */ }
+    }
+    document.addEventListener("visibilitychange",refresh);
+    setInterval(refresh,120000);
+  }
 })();

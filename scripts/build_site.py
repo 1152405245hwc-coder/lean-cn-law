@@ -1959,6 +1959,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
       </div>
     </header>
 
+    <p><a class="action-primary" href="../review.html">{'按问题参与复核' if zh else 'Review by question'} →</a></p>
     <section id="defectsFiltersAnchor" aria-label="Filter defects">
       <div class="defects-tabs" role="tablist">
         <button class="defects-tab is-active" type="button" role="tab" aria-selected="true" data-bucket="all">
