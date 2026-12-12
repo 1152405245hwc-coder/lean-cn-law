@@ -1,0 +1,5 @@
+## Company Law Art. 54 Timing of Establishing Inability to Pay Due Debts
+
+Two readings modeled separately. A ruling terminating enforcement takes effect on 1 March 2026 and the creditor claims on 10 March 2026: both readings allow the claim. No effective ruling at claim time: the strict reading denies the claim until a ruling takes effect; the substantive reading allows it if the company's objective lack of capacity has already been established on other evidence. A company with sufficient assets that merely refuses to pay may not be claimed against under either reading. A ruling terminating enforcement effective no later than the claim day is treated as establishing insolvency, so whatever the strict reading allows the substantive reading also allows. Neither reading is stated in the text; the open question to maintainers is in claim Issue #1297. [Provisions, proofs and scope](../../legal-mapping.md#company-law-art-54-timing-of-establishing-inability-to-pay-due-debts)
+
+Both readings are hypotheses. Insufficient evidence does not establish solvency.

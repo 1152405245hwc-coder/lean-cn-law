@@ -1,0 +1,3 @@
+## Joint VAT liability date and monthly or quarterly filing baseline
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) art. 28 para. 1 item 1 and arts. 30 and 38; [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html) arts. 39 and 43. The existing full-price ordinary domestic goods liability ordinal (civil days since 1 January 2026) maps to a Gregorian date and is passed to the independently confirmed full calendar month or quarter rule. The result retains the triggering basis and gives only the unadjusted fifteenth-day baseline, not an actual deadline or a special-case determination. [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatTaxPointFiling.lean) · `accepted_iff`, `unknown_period_refused`

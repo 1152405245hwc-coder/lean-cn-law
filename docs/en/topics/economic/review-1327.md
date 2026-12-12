@@ -1,0 +1,3 @@
+### Joint VAT liability date and monthly or quarterly filing baseline
+
+For a verified full-price ordinary domestic goods sale with payment due on 1 January 2027 and no earlier qualifying receipt, a qualifying invoice issued on 31 December 2026 puts the liability in December 2026 or Q4, with an unadjusted baseline of 15 January 2027. If absence of an invoice has been verified, it falls in January or Q1 2027, with respective baselines of 15 February or 15 April. This does not determine the applicable period or actual deadline. [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatTaxPointFiling.lean)

@@ -1,0 +1,3 @@
+### Article 15: withholding route and amount for overseas suppliers’ domestic taxable transactions
+
+For verified ordinary domestic taxable transactions by overseas entities or individuals, use the domestic-agent route only for a mandate qualifying under State Council rules, and the purchaser route only when the exception is confirmed not to apply. An unknown mandate does not imply withholding. Compute only positive exact fen on verified VAT-exclusive RMB sales and a verified 6%, 9% or 13% rate. No result is not zero tax. Regulation Article 35(2) addresses domestic real estate rented to a natural person; it is not a general agency-eligibility test. [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatCrossBorderWithholding.lean)
