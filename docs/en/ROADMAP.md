@@ -88,12 +88,12 @@ Drawing directly on [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us
 - **Layer Group A — Baseline Formalization & Full-Network Diagnostics (`基础形式化与全网体检`, Layers 0–2)**: Batch corpus mirroring, zero-LLM static auditing and full Lean 4 skeletons (`CnLawNational.S`), full-scale Hohfeldian `Norm` IR compilation (`CnLawNational.N`), dual-model semantic sweeps, and batch Z3 numeric solving across all 300+ national laws.
 - **Layer Group B — Article-by-Article Deep Formalization (`逐条深度形式化`, Layer 3)**: Executable Lean 4 semantic models under `CnLaw/Semantics/<Dept>/`, deep judicial-interpretation linkage, Guiding-Case replays, No-Hiding conflict proofs, Legal Term Relativity scoping, and universal pre-enactment amendment patch theorems.
 
-### Unified 2-Bucket Defect Progression (Confirmed vs. Machine-Screened Candidates)
+### Unified 2-Bucket Defect Progression (Confirmed vs. Machine-Screened Candidates Awaiting Review)
 
-To keep defect tracking clear across all four discovery pipelines (deep core models, M3.2 static audit, M3.3 dual-model sweep, and M3.4 Z3 solver), all findings progress through a **unified two-bucket ledger**:
+To keep defect tracking clear across all five discovery channels (core deep models, M3.2 static audit, M3.3 dual-model sweep, M3.4 Z3 solver, and deep-semantics exposed conflicts), every deduplicated entry flows through the interactive [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) (live matrix on the [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html)) in **two public buckets**:
 
-1. **Bucket 1 — Confirmed & Lean-Proved Defects**: Issues backed by substantive pure-Lean 4.36.0 proofs and vetted through community legal review (distinguishing confirmed `legislativeDefect` and `interpretiveGap` items).
-2. **Bucket 2 — Machine-Screened Candidates Under Review**: Leads surfaced by deterministic static scans, blind-screened dual-model sweeps, and Z3 solvers awaiting doctrinal verification—either promoted into Bucket 1 with Lean proofs, or transparently archived as false positives / intentional `constructiveLeave`.
+1. **Bucket 1 — Confirmed & Doctrinally Adjudicated**: Pure-Lean 4.36.0 proved items formally vetted through human doctrinal review (recording `legislativeDefect`, `interpretiveGap`, and `constructiveLeave`).
+2. **Bucket 2 — Machine-Screened Candidates Awaiting Review**: Deduplicated leads from static audits, dual-model blind screening, Z3 solvers, and deep-semantics No-Hiding scans (each tagged with Lean 4 proof status)—promoted into Bucket 1 upon doctrinal adjudication or transparently archived if resolved by judicial/regulatory context.
 
 | Pipeline Layer | Automation Strategy | Outputs & Quality Guardrails | Upstream Inspiration & Edge |
 |---|---|---|---|

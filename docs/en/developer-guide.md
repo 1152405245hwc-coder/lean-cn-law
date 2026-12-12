@@ -25,7 +25,9 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # Fetches verbatim texts and maintains corpus/manifest.json
 │   ├── parsers.py          # Multi-format statutory parser (single-file, per-article dirs, unnumbered replies)
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
-│   ├── build_site.py       # Builds bilingual research reports (live repo metrics) and docs pages (--check)
+│   ├── build_defect_ledger.py # Builds 5-channel deduplicated 2-bucket results/unified_defects_ledger.json (--check / --check-topic)
+│   ├── build_site.py       # Builds bilingual research reports, progress dashboard, defect review center & docs pages (--check / --check-topic)
+│   ├── repo_rsi_digest.py  # Owner RSI governance telemetry digest & high-signal Issue/PR label triage engine
 │   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
@@ -44,7 +46,7 @@ lean-cn-law/
 └── .github/                # CI (ci.yml), Pages (pages.yml), contributor sync (contributors.yml), Issue/PR templates
 ```
 
-**Never hand-edit**: `CnLaw/Generated/*.lean`, `CnLaw/Generated/**/*.lean`, `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `reports/skeleton_audit.json`, `results/*`, generated pages under `site/research/` and `site/docs/` (except hand-authored `about-lean.html`), or auto-synced marker blocks in `README*.md`, `docs/{,en/}STATUS.md`, `docs/{,en/}legal-mapping.md`, and `site/{,en/}index.html`.
+**Never hand-edit**: `CnLaw/Generated/*.lean`, `CnLaw/Generated/**/*.lean`, `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `reports/skeleton_audit.json`, `results/*`, `site/assets/defects_ledger.json`, generated pages under `site/{,en/}defects/`, `site/{,en/}research/`, and `site/{,en/}docs/` (except hand-authored `about-lean.html`), or auto-synced marker blocks in `README*.md`, `docs/{,en/}STATUS.md`, `docs/{,en/}legal-mapping.md`, and `site/{,en/}index.html`.
 
 ---
 

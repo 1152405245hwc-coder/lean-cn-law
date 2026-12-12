@@ -25,7 +25,9 @@ lean-cn-law/
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
 │   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
-│   ├── build_site.py       # 合成双语研究报告（实时计算定理与语料指标）与在线项目文档（含 --check）
+│   ├── build_defect_ledger.py # 汇总五通道并构建去重双桶统一缺陷账本 results/unified_defects_ledger.json（含 --check / --check-topic）
+│   ├── build_site.py       # 合成双语研究报告、进度仪表盘、疑似漏洞复核中心与在线项目文档（含 --check / --check-topic）
+│   ├── repo_rsi_digest.py  # Owner RSI 治理健康度摘要与高信噪比 Issue/PR 标签分流引擎
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
 │   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试
@@ -44,7 +46,7 @@ lean-cn-law/
 └── .github/                # CI 验证（ci.yml）、Pages 部署（pages.yml）、贡献者同步（contributors.yml）与 Issue/PR 模板
 ```
 
-**严禁手改文件**：`CnLaw/Generated/*.lean`、`CnLaw/Generated/**/*.lean`、`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`reports/skeleton_audit.json`、`results/*`、`site/research/*.html`、`site/docs/*.html`（除手写 `about-lean.html` 外），以及 `README*.md`、`docs/{,en/}STATUS.md`、`docs/{,en/}legal-mapping.md` 和 `site/{,en/}index.html` 中由自动化脚本维护的标记区块。
+**严禁手改文件**：`CnLaw/Generated/*.lean`、`CnLaw/Generated/**/*.lean`、`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`reports/skeleton_audit.json`、`results/*`、`site/assets/defects_ledger.json`、`site/defects/*.html`、`site/en/defects/*.html`、`site/research/*.html`、`site/docs/*.html`（除手写 `about-lean.html` 外），以及 `README*.md`、`docs/{,en/}STATUS.md`、`docs/{,en/}legal-mapping.md` 和 `site/{,en/}index.html` 中由自动化脚本维护的标记区块。
 
 ---
 

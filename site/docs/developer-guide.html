@@ -89,7 +89,9 @@
 │   ├── fetch_corpus.py     # 拉取官方条文并生成 SHA-256 清单
 │   ├── parsers.py          # 多格式解析器（单文件、逐条目录及无条号批复）
 │   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
-│   ├── build_site.py       # 合成双语研究报告（实时计算定理与语料指标）与在线项目文档（含 --check）
+│   ├── build_defect_ledger.py # 汇总五通道并构建去重双桶统一缺陷账本 results/unified_defects_ledger.json（含 --check / --check-topic）
+│   ├── build_site.py       # 合成双语研究报告、进度仪表盘、疑似漏洞复核中心与在线项目文档（含 --check / --check-topic）
+│   ├── repo_rsi_digest.py  # Owner RSI 治理健康度摘要与高信噪比 Issue/PR 标签分流引擎
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
 │   ├── tests/              # 官网正文抽取、民事语料防篡改、贡献者同步与仓库基建单元测试
@@ -106,7 +108,7 @@
 ├── lakefile.toml           # Lake 构建清单（纯 Lean 4，无外部包依赖）
 ├── lake-manifest.json      # 锁定零外部包依赖清单
 └── .github/                # CI 验证（ci.yml）、Pages 部署（pages.yml）、贡献者同步（contributors.yml）与 Issue/PR 模板</code></pre>
-<p><strong>严禁手改文件</strong>：<code>CnLaw/Generated/*.lean</code>、<code>CnLaw/Generated/**/*.lean</code>、<code>CnLaw.lean</code>、<code>CnLaw/AxiomAudit.lean</code>、<code>reports/skeleton_audit.json</code>、<code>results/*</code>、<code>site/research/*.html</code>、<code>site/docs/*.html</code>（除手写 <code>about-lean.html</code> 外），以及 <code>README*.md</code>、<code>docs/{,en/}STATUS.md</code>、<code>docs/{,en/}legal-mapping.md</code> 和 <code>site/{,en/}index.html</code> 中由自动化脚本维护的标记区块。</p>
+<p><strong>严禁手改文件</strong>：<code>CnLaw/Generated/*.lean</code>、<code>CnLaw/Generated/**/*.lean</code>、<code>CnLaw.lean</code>、<code>CnLaw/AxiomAudit.lean</code>、<code>reports/skeleton_audit.json</code>、<code>results/*</code>、<code>site/assets/defects_ledger.json</code>、<code>site/defects/*.html</code>、<code>site/en/defects/*.html</code>、<code>site/research/*.html</code>、<code>site/docs/*.html</code>（除手写 <code>about-lean.html</code> 外），以及 <code>README*.md</code>、<code>docs/{,en/}STATUS.md</code>、<code>docs/{,en/}legal-mapping.md</code> 和 <code>site/{,en/}index.html</code> 中由自动化脚本维护的标记区块。</p>
 <hr>
 <h3>重现 2026 年 3 月 12 日全国法律目录对账</h3>
 <p>全国人大目录收录宪法一件及八个部门的法律，按原顺序分别为 56、24、81、68、30、36、4、10 件，合计 310 件。附件和历次宪法修正案随所属正文登记。补充表列出各文本施行日期，部分日期晚于目录当日。目录第 27 至 36 项生态环境法律的废止脚注按法名登记，2026 年 8 月 15 日与《生态环境法典》第 1242 条一致。目录成员资格、施行日期和十二月镜像所见文本是三个独立事实。<a href="https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf" target="_blank" rel="noopener">全国人大目录</a> · <a href="https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html" target="_blank" rel="noopener">政府转载的日期表</a></p>

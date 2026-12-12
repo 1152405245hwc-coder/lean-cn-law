@@ -89,7 +89,9 @@
 │   ├── fetch_corpus.py     # Fetches verbatim texts and maintains corpus/manifest.json
 │   ├── parsers.py          # Multi-format statutory parser (single-file, per-article dirs, unnumbered replies)
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
-│   ├── build_site.py       # Builds bilingual research reports (live repo metrics) and docs pages (--check)
+│   ├── build_defect_ledger.py # Builds 5-channel deduplicated 2-bucket results/unified_defects_ledger.json (--check / --check-topic)
+│   ├── build_site.py       # Builds bilingual research reports, progress dashboard, defect review center &amp; docs pages (--check / --check-topic)
+│   ├── repo_rsi_digest.py  # Owner RSI governance telemetry digest &amp; high-signal Issue/PR label triage engine
 │   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction &amp; partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
@@ -106,7 +108,7 @@
 ├── lakefile.toml           # Lake manifest (pure Lean 4, zero external dependencies)
 ├── lake-manifest.json      # Locked zero-dependency manifest
 └── .github/                # CI (ci.yml), Pages (pages.yml), contributor sync (contributors.yml), Issue/PR templates</code></pre>
-<p><strong>Never hand-edit</strong>: <code>CnLaw/Generated/*.lean</code>, <code>CnLaw/Generated/**/*.lean</code>, <code>CnLaw.lean</code>, <code>CnLaw/AxiomAudit.lean</code>, <code>reports/skeleton_audit.json</code>, <code>results/*</code>, generated pages under <code>site/research/</code> and <code>site/docs/</code> (except hand-authored <code>about-lean.html</code>), or auto-synced marker blocks in <code>README*.md</code>, <code>docs/{,en/}STATUS.md</code>, <code>docs/{,en/}legal-mapping.md</code>, and <code>site/{,en/}index.html</code>.</p>
+<p><strong>Never hand-edit</strong>: <code>CnLaw/Generated/*.lean</code>, <code>CnLaw/Generated/**/*.lean</code>, <code>CnLaw.lean</code>, <code>CnLaw/AxiomAudit.lean</code>, <code>reports/skeleton_audit.json</code>, <code>results/*</code>, <code>site/assets/defects_ledger.json</code>, generated pages under <code>site/{,en/}defects/</code>, <code>site/{,en/}research/</code>, and <code>site/{,en/}docs/</code> (except hand-authored <code>about-lean.html</code>), or auto-synced marker blocks in <code>README*.md</code>, <code>docs/{,en/}STATUS.md</code>, <code>docs/{,en/}legal-mapping.md</code>, and <code>site/{,en/}index.html</code>.</p>
 <hr>
 <h3>Reproducing the 12 March 2026 national statute catalogue</h3>
 <p>The NPC catalogue records the Constitution and eight departments with 56, 24, 81, 68, 30, 36, 4 and 10 entries respectively, for 310 instruments. Appendices and constitutional amendments stay with their parent. The supplementary table supplies effective dates, including dates after the catalogue cutoff. The repeal footnote for environmental entries 27–36 is recorded by title, with 15 August 2026 confirmed by Article 1242 of the Ecological and Environmental Code. Membership, commencement and the text available in the December mirror are independent facts. <a href="https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf" target="_blank" rel="noopener">NPC catalogue</a> · <a href="https://www.yjx.gov.cn/yjxzfxxgk/yjxwhlygdhtyjzfwj/20260424/1659706.html" target="_blank" rel="noopener">Government republication with dates</a></p>

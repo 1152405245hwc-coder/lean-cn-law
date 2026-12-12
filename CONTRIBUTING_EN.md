@@ -10,10 +10,10 @@ We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law stu
 
 ### Path A: Zero Code — Leave a Doctrinal Review Comment in 3 Minutes
 
-Community legal review is **completely equal, with zero artificial rank tiers or titles**—every comment is evaluated strictly on statutory authority and doctrinal reasoning. All review items flow through a **unified 2-bucket defect queue**:
+Community legal review is **completely equal, with zero artificial rank tiers or titles**—every comment is evaluated strictly on statutory authority and doctrinal reasoning. All deduplicated findings and leads flow through the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) (live breakdown on the [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html)), organized into exactly two public buckets:
 
-- **Bucket 1 (Adversarial Review of Confirmed / Lean-Proved Findings)**: Inspect [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) for overlooked judicial interpretations, departmental rules, or Guiding Cases.
-- **Bucket 2 (Machine-Screened Candidates Under Review)**: Open the durable [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and [**`needs-legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review) (or browse the 8-department [300-Statute Semantic Audit Dossiers](reports/national_300_semantic_audit/README.md) and [National Z3 Audit Report](reports/national_300_z3_audit.md)).
+- **Bucket 1 (Confirmed & Doctrinally Adjudicated)**: Inspect [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) for overlooked judicial interpretations, departmental rules, or Guiding Cases.
+- **Bucket 2 (Machine-Screened Candidates Awaiting Review)**: Filter directly in the interactive [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) by legal department and Lean 4 proof status, or open the durable [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and [**`needs-legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review) (backed by the 8-department [300-Statute Semantic Audit Dossiers](reports/national_300_semantic_audit/README.md) and [National Z3 Audit Report](reports/national_300_z3_audit.md)).
 
 Pick any flagged provision in your practice area and post a plain-language legal comment checking three things:
 1. **Statutory & regulatory context**: Has an active judicial interpretation, administrative regulation, ministerial rule, registration specification, or Guiding Case already resolved or clarified this edge case?
@@ -54,7 +54,7 @@ To scale concurrent contributions cleanly without merge-conflict churn or licens
    - Avoid opening fragmented single-article PRs except when proving an independent statutory defect or fixing a targeted bug.
 3. **Zero-Conflict Topic PR Isolation (Never Hand-Edit Global Generated Files)**
    - Topic PRs add their own `CnLaw/Semantics/<Dept>/...` modules, sharded bilingual mappings (`docs/mapping/<dept>/` and `docs/en/mapping/<dept>/`), and optional standalone topic notes (`docs/topics/<dept>/` and `docs/en/topics/<dept>/`).
-   - **Never hand-edit global auto-generated hotspots** in topic PRs: `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `docs/{,en/}legal-mapping.md`, `docs/{,en/}STATUS.md`, `README*.md` auto-synced blocks, `site/{,en/}index.html`, or `site/{,en/}research/phase-3.html`. Post-merge automation refreshes them centrally.
+   - **Never hand-edit global auto-generated hotspots** in topic PRs: `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `results/unified_defects_ledger.json`, `site/assets/defects_ledger.json`, `docs/{,en/}legal-mapping.md`, `docs/{,en/}STATUS.md`, `README*.md` auto-synced blocks, `site/{,en/}index.html`, `site/{,en/}docs/dashboard.html`, `site/{,en/}defects/index.html`, or `site/{,en/}research/phase-3.html`. Post-merge automation refreshes them centrally.
 4. **Strict Copyright & DMCA Firewall**
    - `corpus/` MUST strictly contain public-domain official PRC statutes, administrative regulations, judicial interpretations, and official decisions qualifying under Article 5(1) of the PRC Copyright Law (see [`NOTICE`](NOTICE)).
    - **Never commit copyrighted monographs, textbooks, commercial commentary series (such as publisher-copyrighted *Understanding and Application* / 《理解与适用》 editions), or scraped proprietary databases.** Keep lawful offline references strictly in gitignored `local_refs/`, committing only original Lean 4 models, original doctrinal analysis, and public-domain official citations.
@@ -81,6 +81,7 @@ To scale concurrent contributions cleanly without merge-conflict churn or licens
      ```sh
      python scripts/build_skeleton.py --check
      python scripts/sync_registry.py --check-topic
+     python scripts/build_defect_ledger.py --check-topic
      python scripts/build_site.py --check-topic
      python scripts/sync_contributors.py --check
      python scripts/verify.py

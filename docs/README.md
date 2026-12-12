@@ -2,7 +2,7 @@
 
 本页为 `lean-cn-law` 文档体系的唯一入口索引，按“长期宪法 → 协作手册 → 动态路线图与状态 → 核心验证报告 → 部门法分片与专题笔记”五层组织，严格隔离长期准则与动态阶段数据。[English Index](en/README.md)
 
-> **零代码 3 分钟参与法学复核**：律师、法官与法学院师生无需编程，直接查看 [**3 分钟自然语言 + AI 参与指南**](../CONTRIBUTING.md) · [**`legal-review` 待复核队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions 讨论区**](https://github.com/lean-cn-law/lean-cn-law/discussions)。
+> **零代码 3 分钟参与法学复核**：律师、法官与法学院师生无需编程，直接前往 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) · [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**3 分钟自然语言 + AI 参与指南**](../CONTRIBUTING.md) · [**官方 6 大 Agent Skills**](../.agents/skills/README.md) · [**`legal-review` 待复核队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions 讨论区**](https://github.com/lean-cn-law/lean-cn-law/discussions)。
 
 ---
 
@@ -19,26 +19,32 @@
 | 文档 | 定位 |
 |---|---|
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **3 分钟零代码律师/法学生参与指南（Human-in-the-Loop）**、社区协作规范与 Lean 4 / Python PR 核验流程 |
+| [`.agents/skills/README.md`](../.agents/skills/README.md) | **官方 6 模块 Agent Skills 套件与三句话入口**：覆盖统一分流、法学复核、高自治 Lean 4 建模、部门/单法负责人统筹、三维 PR 审查与 RSI 治理 |
 | [`docs/architecture.md`](architecture.md) | 形式化内核、按部门分层目录（`CnLaw/Semantics/<Dept>/`）与多解释/权限/时空效力架构总览 |
 | [`docs/developer-guide.md`](developer-guide.md) | 环境配置、全量校验流水线、分片构建、离线引用反查与新增法规操作指南 |
-| [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者实操手册：PR 分流、三向独立审查、Fork CI 核准、CODEOWNERS 分工与发版规范 |
+| [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者实操手册：PR 分流、三向独立审查、Fork CI 核准、CODEOWNERS 分工、RSI 治理（[`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py)）与发版规范 |
 | [`docs/external-identifiers.md`](external-identifiers.md) | 跨法域法条标识（`/cn/...`）与 `lexifina/awesome-formal-law` 互操作字段说明 |
 
-## 三、演进路线图与实时状态（动态更新）
+## 三、演进路线图、实时进度与交互式复核中心（动态更新）
 
-| 文档 | 定位 |
+| 文档 / 门户页 | 定位 |
 |---|---|
 | [`docs/ROADMAP.md`](ROADMAP.md) | 三层使命评估框架、四阶段战略演进蓝图、M3.1–M3.6 四轨纵深里程碑与长期认领入口 |
 | [`docs/STATUS.md`](STATUS.md) | **自动同步的实时仪表盘**（由 `scripts/sync_registry.py --sync-status` 生成，勿手改数字） |
+| [在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（[`site/docs/dashboard.html`](../site/docs/dashboard.html)） | **官方八大法律部门覆盖矩阵**、基础形式化 vs 逐条深度形式化拆解、五通道缺陷去重漏斗与纯内核公理审计 |
+| [在线《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)（[`site/defects/index.html`](../site/defects/index.html)） | **零代码双桶缺陷复核工作台**（数据源 [`results/unified_defects_ledger.json`](../results/unified_defects_ledger.json)，由 [`scripts/build_defect_ledger.py`](../scripts/build_defect_ledger.py) 确定性构建） |
 
 ## 四、核心研究报告、内部技术报告与跨法复核记录
 
 | 文档 | 定位 |
 |---|---|
 | [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | **内部技术报告**：全国 300 部现行法律零大模型确定性静态体检（附[九大部门法定义评审包](../reports/expert_review_packets/)） |
-| [`reports/national_300_semantic_audit/README.md`](../reports/national_300_semantic_audit/README.md) | **内部技术报告与认领队列**：全国 300 部现行法律双推理模型全量语义扫雷与对抗盲审分部门核查清单 |
+| [`reports/national_300_semantic_audit/README.md`](../reports/national_300_semantic_audit/README.md) | **内部技术报告与认领队列**：全国 300 部现行法律双推理模型全量语义扫雷与对抗盲审分部门核查清单（附[393 项法学复核追踪表](../reports/national_300_semantic_audit/review-ledger.md)） |
 | [`reports/national_300_norm_coverage.md`](../reports/national_300_norm_coverage.md) | **内部技术报告**：全国 300 部现行法律 Layer-2 `Norm` IR 全量编译覆盖报告 |
 | [`reports/national_300_z3_audit.md`](../reports/national_300_z3_audit.md) | **内部技术报告**：全国 300 部现行法律全网 Z3 数值与边界求解扫描报告（附 [`NationalZ3Discoveries.lean`](../CnLaw/Findings/NationalZ3Discoveries.lean)） |
+| [`reports/peer_ecosystem_integration.md`](../reports/peer_ecosystem_integration.md) | **内部技术报告**：国内中文形式化法学开源生态（MIT / Apache-2.0）兼容深融与纯内核重构记录 |
+| [`results/admin_regs/summary.json`](../results/admin_regs/summary.json) | **M3.2 静态体检基线**：584 部现行国务院行政法规确定性静态体检与线索统计 |
+| [`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py) | **RSI 递归自进化治理引擎**：PR 流动性、合并热点、高信噪比队列与结构性根治指标采集脚本 |
 | [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | **内部技术报告**：基于 `lexifina/china-law` 立法史的修法预测力实证回测 |
 | [`reports/china_law_upstream_errata.md`](../reports/china_law_upstream_errata.md) | 上游 `lexifina/china-law` 对账与勘误清单 |
 | [`docs/findings-for-public.md`](findings-for-public.md) | 现行登记发现与法学三类定性总表（同步渲染至在线站点） |

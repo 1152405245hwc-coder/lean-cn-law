@@ -88,12 +88,12 @@
 - **第一层次：基础形式化与全网体检（第 0–2 层）**：覆盖全国性法律全集的自动化语料镜像、零大模型静态体检与 Lean 4 骨架（`CnLawNational.S`）、全量霍菲尔德 `Norm` IR 编译（`CnLawNational.N`）、双模型语义扫雷与 Z3 批量数值求解，先实现 100% 广度体检与结构化索引；
 - **第二层次：逐条深度形式化（第 3 层）**：聚焦高信号候选与重点部门法、两高司法解释、指导性案例及地方配套规范，在 `CnLaw/Semantics/<Dept>/` 中编写可执行 Lean 4 语义模型、遵守**反隐藏冲突铁律**与**法律术语相对性**、证成漏洞反例与全称修法补丁定理。
 
-### 统一双桶缺陷演进漏斗（Confirmed vs. Machine-Screened Candidates）
+### 统一双桶缺陷演进漏斗（已人工复核实锤 vs. 机器筛出待人工复核）
 
-为避免“精证核心库、静态体检、多模型语义扫雷、Z3 批量求解”四套口径相互割裂，全仓所有缺陷产出统一归口为**双桶演进漏斗**：
+为避免“重点法规精证、静态体检、双模型语义扫雷、Z3 批量求解、深度语义建模暴露冲突”五套通道相互割裂，全仓所有去重缺陷与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），严格划分为**两个公开桶**：
 
-1. **桶一：已确认与 Lean 证成缺陷（Confirmed & Lean-Proved Defects）**：已在纯 Lean 4.36.0 内核中给出非平凡反例/冲突证明，并持续接受法学社区对抗复核的实锤结论（含确认的 `legislativeDefect` 与 `interpretiveGap`）；
-2. **桶二：机器初筛待复核线索（Machine-Screened Candidates Under Review）**：由确定性静态扫描、双模型盲审与 Z3 自动求解筛出的待复核候选清单——经法学核查与 Lean 证明后晋升入桶一，或经司法解释/体系解释证伪后透明归档为误报/有意留白（`constructiveLeave`）。
+1. **桶一：已人工复核实锤（Confirmed & Doctrinally Adjudicated）**：已完成纯内核 Lean 4.36.0 证明并经人工法学复核定性的实锤结论（清晰区分 `legislativeDefect`、`interpretiveGap` 与 `constructiveLeave`）；
+2. **桶二：机器筛出待人工复核（Machine-Screened Candidates Awaiting Review）**：由静态扫描、双模型语义盲审、Z3 自动求解与深度语义反隐藏扫描去重汇总的待核清单（每条清晰标注是否已附 Lean 4 数学证明）——经法学复核定性后晋升入桶一，或经配套司法解释与体系解释证伪后透明归档。
 
 | 流水线层级 | 自动化方式 | 核心产出与质量门禁 | 对标与演进优势 |
 |---|---|---|---|

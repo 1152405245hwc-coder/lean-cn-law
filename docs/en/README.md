@@ -2,7 +2,7 @@
 
 Central navigation map for the `lean-cn-law` documentation system, strictly separating timeless governance rules from auto-synced live state. [简体中文索引](../README.md)
 
-> **Zero-Coding 3-Minute Participation**: Practicing lawyers, judges, and law students can participate with zero code—start with the [**3-Minute Human-in-the-Loop Guide**](../../CONTRIBUTING_EN.md) · [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects Board**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions**](https://github.com/lean-cn-law/lean-cn-law/discussions).
+> **Zero-Coding 3-Minute Participation**: Practicing lawyers, judges, and law students can participate with zero code—open the [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) · [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · [**3-Minute Human-in-the-Loop Guide**](../../CONTRIBUTING_EN.md) · [**Official 6 Agent Skills**](../../.agents/skills/README.md) · [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects Board**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions**](https://github.com/lean-cn-law/lean-cn-law/discussions).
 
 ---
 
@@ -13,17 +13,20 @@ Central navigation map for the `lean-cn-law` documentation system, strictly sepa
 
 ## 2. Engineering & Contributor Manuals (Timeless)
 - [`CONTRIBUTING_EN.md`](../../CONTRIBUTING_EN.md) — **3-Minute No-Code Lawyer/Student Guide (Human-in-the-Loop)**, collaboration rules, and Lean 4 / Python PR verification.
+- [`.agents/skills/README.md`](../../.agents/skills/README.md) — **Official 6-Module Agent Skills Suite & 3-Sentence Prompt**: unified triage, legal review, high-autonomy Lean 4 formalization, domain/statute lead coordination, 3-track PR audit, and RSI governance.
 - [`docs/architecture.md`](../architecture.md) — Formal kernel, departmental layout (`CnLaw/Semantics/<Dept>/`), multi-interpretation, interpretive authority, and spatiotemporal validity overview.
 - [`developer-guide.md`](developer-guide.md) — Toolchain setup, verification pipeline, sharded builds, offline citation index, and statute onboarding.
-- [`maintainer-playbook.md`](maintainer-playbook.md) — PR triage, consolidated 3-track audit, fork CI approval, CODEOWNERS routing, and release management.
+- [`maintainer-playbook.md`](maintainer-playbook.md) — PR triage, consolidated 3-track audit, fork CI approval, CODEOWNERS routing, Owner RSI governance ([`scripts/repo_rsi_digest.py`](../../scripts/repo_rsi_digest.py)), and release management.
 - [`docs/external-identifiers.md`](../external-identifiers.md) — Cross-jurisdiction identifiers (`/cn/...`) and `awesome-formal-law` schema alignment.
 
-## 3. Roadmap & Auto-Synced Status (Dynamic)
+## 3. Roadmap, Live Dashboard & Interactive Review Center (Dynamic)
 - [`ROADMAP.md`](ROADMAP.md) — Three-tier mission framework, four-stage strategic roadmap, M3.1–M3.6 four-pillar milestones, and durable claimable queues.
 - [`STATUS.md`](STATUS.md) — Auto-synced live verification dashboard (regenerated via `python scripts/sync_registry.py --sync-status`).
+- [Online Progress Dashboard](https://lean-cn-law.com/en/docs/dashboard.html) ([`site/en/docs/dashboard.html`](../../site/en/docs/dashboard.html)) — Official 8-department coverage matrix, Baseline vs. Article-by-Article Deep Formalization breakdown, 5-channel defect deduplication funnel, and pure-kernel axiom audit summary.
+- [Online Defect Review Center](https://lean-cn-law.com/en/defects/index.html) ([`site/en/defects/index.html`](../../site/en/defects/index.html)) — Zero-code interactive 2-bucket review workbench backed by [`results/unified_defects_ledger.json`](../../results/unified_defects_ledger.json) ([`scripts/build_defect_ledger.py`](../../scripts/build_defect_ledger.py)).
 
 ## 4. Core Verification Reports & Internal Technical Audits
-- **Internal Technical Reports & Review Queues**: [`reports/national_310_static_audit.md`](../../reports/national_310_static_audit.md) · [`reports/national_300_semantic_audit/README.md`](../../reports/national_300_semantic_audit/README.md) · [`reports/national_300_norm_coverage.md`](../../reports/national_300_norm_coverage.md) · [`reports/national_300_z3_audit.md`](../../reports/national_300_z3_audit.md) · [`reports/legislative_predictive_power.md`](../../reports/legislative_predictive_power.md) · [`reports/china_law_upstream_errata.md`](../../reports/china_law_upstream_errata.md) · [`reports/expert_review_packets/`](../../reports/expert_review_packets/)
+- **Internal Technical Reports & Review Queues**: [`reports/national_310_static_audit.md`](../../reports/national_310_static_audit.md) · [`reports/national_300_semantic_audit/README.md`](../../reports/national_300_semantic_audit/README.md) ([393-item review ledger](../../reports/national_300_semantic_audit/review-ledger.md)) · [`reports/national_300_norm_coverage.md`](../../reports/national_300_norm_coverage.md) · [`reports/national_300_z3_audit.md`](../../reports/national_300_z3_audit.md) · [`reports/peer_ecosystem_integration.md`](../../reports/peer_ecosystem_integration.md) · [`results/admin_regs/summary.json`](../../results/admin_regs/summary.json) · [`scripts/repo_rsi_digest.py`](../../scripts/repo_rsi_digest.py) · [`reports/legislative_predictive_power.md`](../../reports/legislative_predictive_power.md) · [`reports/china_law_upstream_errata.md`](../../reports/china_law_upstream_errata.md) · [`reports/expert_review_packets/`](../../reports/expert_review_packets/)
 - **Core Verification Reports**: [`findings-for-public.md`](findings-for-public.md) · [`legal-mapping.md`](legal-mapping.md) (place topic increments in [`docs/en/mapping/`](mapping/README.md)) · [`amendment-proposals.md`](amendment-proposals.md) · [`interpretation-crosscheck.md`](interpretation-crosscheck.md) · [`rule-pairs.md`](rule-pairs.md) · [`audit-log.md`](audit-log.md)
 
 ## 5. Sharded Mappings & Domain Case-Study Notes

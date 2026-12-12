@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import build_defect_ledger  # noqa: E402
 import build_site  # noqa: E402
 
 
@@ -128,6 +130,117 @@ class RepoInfraTests(unittest.TestCase):
         notice_text = (ROOT / "NOTICE").read_text(encoding="utf-8")
         self.assertIn("Apache License", notice_text)
         self.assertIn("《中华人民共和国著作权法》第五条第（一）项", notice_text)
+
+    def test_official_agent_skills_frontmatter_and_index(self) -> None:
+        expected_skills = (
+            "lean-cn-law-start",
+            "lean-cn-law-legal-review",
+            "lean-cn-law-formalize",
+            "lean-cn-law-domain-lead",
+            "lean-cn-law-pr-review",
+            "lean-cn-law-governance-rsi",
+        )
+        readme = (ROOT / ".agents" / "skills" / "README.md").read_text(encoding="utf-8")
+        for skill in expected_skills:
+            skill_path = ROOT / ".agents" / "skills" / skill / "SKILL.md"
+            self.assertTrue(skill_path.is_file(), f"Missing skill file: {skill_path}")
+            raw = skill_path.read_bytes()
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"Unexpected BOM in {skill_path}")
+            self.assertNotIn(b"\r\n", raw, f"Unexpected CRLF in {skill_path}")
+            text = raw.decode("utf-8")
+            fm_match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+            self.assertIsNotNone(fm_match, f"Missing YAML frontmatter in {skill_path}")
+            fm = fm_match.group(1)
+            self.assertRegex(fm, rf"(?m)^name:\s*{re.escape(skill)}\s*$")
+            self.assertRegex(fm, r"(?m)^description:\s*.+$")
+            self.assertIn(f"{skill}/SKILL.md", readme)
+
+    def test_codeowners_anti_flood_policy(self) -> None:
+        co_path = ROOT / ".github" / "CODEOWNERS"
+        self.assertTrue(co_path.is_file())
+        lines = [
+            line.strip()
+            for line in co_path.read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
+        for line in lines:
+            pattern = line.split()[0]
+            self.assertNotEqual(pattern, "*", "Global '*' wildcard in CODEOWNERS causes review-email floods")
+        patterns = {line.split()[0]: line.split()[1:] for line in lines}
+        for dept_dir in (
+            "/CnLaw/Semantics/Constitutional/",
+            "/CnLaw/Semantics/CivilCommercial/",
+            "/CnLaw/Semantics/Administrative/",
+            "/CnLaw/Semantics/Economic/",
+            "/CnLaw/Semantics/Social/",
+            "/CnLaw/Semantics/Ecology/",
+            "/CnLaw/Semantics/Criminal/",
+            "/CnLaw/Semantics/Procedural/",
+        ):
+            self.assertIn(dept_dir, patterns, f"Missing department CODEOWNERS route: {dept_dir}")
+            self.assertNotIn("@YinkaiYu", patterns[dept_dir], f"Owner should not be auto-pinged on {dept_dir}")
+        owner_paths = {pat for pat, owners in patterns.items() if "@YinkaiYu" in owners}
+        allowed_owner_paths = {
+            "/AGENTS.md",
+            "/GOVERNANCE.md",
+            "/LICENSE",
+            "/docs/decisions.md",
+            "/docs/ROADMAP.md",
+            "/docs/en/ROADMAP.md",
+            "/.github/",
+        }
+        self.assertTrue(
+            owner_paths.issubset(allowed_owner_paths),
+            f"@YinkaiYu unexpectedly routed on non-constitutional paths: {owner_paths - allowed_owner_paths}",
+        )
+
+    def test_sync_status_workflow_covers_unified_ledger_and_portal(self) -> None:
+        wf = (ROOT / ".github" / "workflows" / "sync-status.yml").read_text(encoding="utf-8")
+        idx_ledger = wf.find("python3 scripts/build_defect_ledger.py")
+        idx_sync = wf.find("python3 scripts/sync_registry.py --all")
+        idx_site = wf.find("python3 scripts/build_site.py")
+        self.assertGreater(idx_ledger, 0)
+        self.assertGreater(idx_sync, idx_ledger, "build_defect_ledger.py must run before sync_registry.py")
+        self.assertGreater(idx_site, idx_sync, "sync_registry.py must run before build_site.py")
+        for rel in (
+            "results/unified_defects_ledger.json",
+            "site/assets/defects_ledger.json",
+            "site/docs/dashboard.html",
+            "site/en/docs/dashboard.html",
+            "site/defects/index.html",
+            "site/en/defects/index.html",
+        ):
+            self.assertGreaterEqual(
+                wf.count(rel), 2, f"Expected {rel} in both allowlist and git add in sync-status.yml"
+            )
+
+    def test_topic_isolation_for_defect_ledger_and_volatile_portal_pages(self) -> None:
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        self.assertEqual(build_defect_ledger.check_topic_ledger(ROOT), 0)
+        with TemporaryDirectory() as tmp:
+            sandbox = Path(tmp)
+            rel = "site/docs/dashboard.html"
+            target = sandbox / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            base_bytes = b"<html>base</html>\n"
+            rendered = "<html>fresh</html>\n"
+            target.write_bytes(base_bytes)
+            with patch.object(build_site.subprocess, "check_output", return_value=base_bytes):
+                self.assertEqual(
+                    build_site.check_isolated_pages(sandbox, [(target, rel, rendered)], "a" * 40),
+                    [],
+                )
+                target.write_text(rendered, encoding="utf-8", newline="\n")
+                self.assertEqual(
+                    build_site.check_isolated_pages(sandbox, [(target, rel, rendered)], "a" * 40),
+                    [],
+                )
+                target.write_text("<html>hand-edited</html>\n", encoding="utf-8", newline="\n")
+                errors = build_site.check_isolated_pages(sandbox, [(target, rel, rendered)], "a" * 40)
+                self.assertEqual(len(errors), 1)
+                self.assertIn(rel, errors[0])
 
 
 if __name__ == "__main__":

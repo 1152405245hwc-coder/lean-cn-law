@@ -9,7 +9,8 @@ Site architecture (two serialized publication tracks + cross-phase project pages
     - site/research/phase-1.html     Phase-1 Research Report (auto-composed from docs/*.md)
     - site/research/phase-2.html     Phase-2 Research Report (published archive)
     - site/research/phase-3.html     Phase-3 Research Report (v0.3 increments from docs/*.md)
-    - site/docs/{roadmap,contributing,audit-log,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered from Markdown)
+    - site/docs/{dashboard,roadmap,contributing,audit-log,developer-guide,maintainer-playbook,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered)
+    - site/defects/index.html        Interactive 2-bucket Defect Review Center (auto-rendered + assets/defects_ledger.json)
   English (site/en/):
     - site/en/index.html             English Portal homepage (hand-authored)
     - site/en/public/phase-1.html    English Phase-1 Public Report (hand-authored)
@@ -17,7 +18,8 @@ Site architecture (two serialized publication tracks + cross-phase project pages
     - site/en/research/phase-1.html  English Phase-1 Research Report (auto-composed from docs/en/*.md)
     - site/en/research/phase-2.html  English Phase-2 Research Report (published archive)
     - site/en/research/phase-3.html  English Phase-3 Research Report (v0.3 increments from docs/en/*.md)
-    - site/en/docs/{roadmap,contributing,audit-log,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered from English Markdown)
+    - site/en/docs/{dashboard,roadmap,contributing,audit-log,developer-guide,maintainer-playbook,labor-judicial-interpretations,civil-judicial-interpretations}.html (auto-rendered)
+    - site/en/defects/index.html     English Interactive 2-bucket Defect Review Center (auto-rendered)
   Plus legacy compatibility redirects for earlier URLs.
 """
 
@@ -2151,46 +2153,41 @@ def main(argv: list[str] | None = None) -> int:
         d.mkdir(parents=True, exist_ok=True)
 
     outputs: list[tuple[Path, str]] = []
-    if not args.exclude_phase3 and not args.check_topic:
-        outputs.extend(
-            [
-                (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
-                (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
-            ]
-        )
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))
-    dashboard_data = _load_dashboard_data(ROOT)
-    dashboards = [
-        (folder / "docs" / "dashboard.html", render_dashboard_page(lang, ROOT, data=dashboard_data))
-        for folder, lang in ((SITE_DIR, "zh"), (EN_SITE_DIR, "en"))
-    ]
-    if not args.exclude_phase3 and not args.check_topic:
-        outputs.extend(dashboards)
-    outputs.extend(
-        [
-            (SITE_DIR / "defects" / "index.html", render_defects_center_page("zh", ROOT, data=dashboard_data)),
-            (EN_SITE_DIR / "defects" / "index.html", render_defects_center_page("en", ROOT, data=dashboard_data)),
-        ]
-    )
-    ledger_src = ROOT / "results" / "unified_defects_ledger.json"
-    if ledger_src.is_file():
-        outputs.append(
-            (
-                SITE_DIR / "assets" / "defects_ledger.json",
-                ledger_src.read_text(encoding="utf-8").replace("\r\n", "\n"),
-            )
-        )
     for out_path, target, label in REDIRECT_SPECS:
         outputs.append((out_path, render_redirect(target, label)))
 
+    volatile_outputs: list[tuple[Path, str]] = []
+    if not args.exclude_phase3:
+        dashboard_data = _load_dashboard_data(ROOT)
+        volatile_outputs.extend(
+            [
+                (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
+                (EN_SITE_DIR / "research" / "phase-3.html", render_phase3_research("en")),
+                (SITE_DIR / "docs" / "dashboard.html", render_dashboard_page("zh", ROOT, data=dashboard_data)),
+                (EN_SITE_DIR / "docs" / "dashboard.html", render_dashboard_page("en", ROOT, data=dashboard_data)),
+                (SITE_DIR / "defects" / "index.html", render_defects_center_page("zh", ROOT, data=dashboard_data)),
+                (EN_SITE_DIR / "defects" / "index.html", render_defects_center_page("en", ROOT, data=dashboard_data)),
+            ]
+        )
+        ledger_src = ROOT / "results" / "unified_defects_ledger.json"
+        if ledger_src.is_file():
+            volatile_outputs.append(
+                (
+                    SITE_DIR / "assets" / "defects_ledger.json",
+                    ledger_src.read_text(encoding="utf-8").replace("\r\n", "\n"),
+                )
+            )
+
     if args.check_topic:
-        phase3_errors = check_phase3_isolated(ROOT, base=args.base)
-        phase3_errors.extend(check_isolated_pages(
-            ROOT, [(p, p.relative_to(ROOT).as_posix(), body) for p, body in dashboards], args.base
-        ))
-        if phase3_errors:
-            for err in phase3_errors:
+        isolated_targets = [
+            (out_path, out_path.relative_to(ROOT).as_posix(), rendered)
+            for out_path, rendered in volatile_outputs
+        ]
+        isolated_errors = check_isolated_pages(ROOT, isolated_targets, args.base)
+        if isolated_errors:
+            for err in isolated_errors:
                 print(err, file=sys.stderr)
             return 1
         mismatches = [
@@ -2203,12 +2200,13 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(
             f"Topic bilingual site check passed ({len(outputs)} doc/redirect pages synced; "
-            "Phase-3 research pages verified in isolation)."
+            f"{len(isolated_targets)} volatile global pages verified in isolation)."
         )
         return 0
 
+    all_outputs = volatile_outputs + outputs
     mismatches: list[str] = []
-    for out_path, rendered in outputs:
+    for out_path, rendered in all_outputs:
         if args.check:
             if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered:
                 mismatches.append(str(out_path.relative_to(ROOT)))
@@ -2220,7 +2218,7 @@ def main(argv: list[str] | None = None) -> int:
         if mismatches:
             print("Out-of-date generated site pages:", ", ".join(mismatches), file=sys.stderr)
             return 1
-        print(f"Bilingual site sync check passed ({len(outputs)} generated pages up to date).")
+        print(f"Bilingual site sync check passed ({len(all_outputs)} generated pages up to date).")
     return 0
 
 

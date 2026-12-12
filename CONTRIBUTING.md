@@ -10,10 +10,10 @@
 
 ### 路径 A：零代码，3 分钟直接留下专业法学评议
 
-社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有待核条目统一归口为**双桶缺陷复核队列**：
+社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），严格划分为两个公开桶：
 
-- **桶一（已确认与 Lean 证成结论对抗复核）**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，检查是否遗漏生效司法解释、部门规章或指导性案例；
-- **桶二（机器初筛待复核线索）**：打开长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（或按八大法律部门浏览 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
+- **桶一（已人工复核实锤）**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
+- **桶二（机器筛出待人工复核）**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
 
 挑选任意一条您熟悉的部门法线索，像写备忘录一样在评论区用**纯中文自然语言**核对三件事：
 1. **语境与解释核查**：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？
@@ -54,7 +54,7 @@
    - 除证成独立法定漏洞或修复定向缺陷外，避免连续提交大量“单条法条”微 PR，降低审查负担与合并排队延迟。
 3. **专题 PR 零冲突隔离（严禁手改全局自动生成文件）**
    - 专题 PR 只需提交自身的 `CnLaw/Semantics/<Dept>/...` 模块、双语分片映射（`docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`）以及按需放置的专题笔记（`docs/topics/<dept>/` 与 `docs/en/topics/<dept>/`）；
-   - **严禁在专题 PR 中手改全局自动生成热点文件**：`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 的自动同步区块、`site/{,en/}index.html` 与 `site/{,en/}research/phase-3.html`——这些文件由合入 `main` 后的自动化流水线统一刷新。
+   - **严禁在专题 PR 中手改全局自动生成热点文件**：`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 的自动同步区块、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html` 与 `site/{,en/}research/phase-3.html`——这些文件由合入 `main` 后的自动化流水线统一刷新。
 4. **严格遵守著作权与 DMCA 防火墙**
    - `corpus/` 目录仅允许收录依据《中华人民共和国著作权法》第五条第（一）项属于公有领域的中国官方成文法、行政法规、司法解释及官方公开文本（详见 [`NOTICE`](NOTICE)）；
    - **严禁上传商业出版法学专著、教科书、商业《理解与适用》丛书扫描件/OCR 或第三方商业数据库抓取文本**；线下背景研读资料统一存放于已被 `.gitignore` 隔离的本地 `local_refs/` 目录，提交到 GitHub 的内容仅限原创 Lean 4 模型、原创法学分析与官方公有领域引文。
@@ -81,6 +81,7 @@
      ```sh
      python scripts/build_skeleton.py --check
      python scripts/sync_registry.py --check-topic
+     python scripts/build_defect_ledger.py --check-topic
      python scripts/build_site.py --check-topic
      python scripts/sync_contributors.py --check
      python scripts/verify.py

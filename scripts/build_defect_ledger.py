@@ -31,6 +31,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -1339,6 +1340,50 @@ def render_ledger_json(root: Path = ROOT) -> str:
     return json.dumps(build_ledger(root), ensure_ascii=False, indent=2) + "\n"
 
 
+def check_topic_ledger(root: Path = ROOT, *, base: str | None = None) -> int:
+    """Validate unified 2-bucket ledger generation deterministically in isolation.
+
+    Topic PRs do not need to edit ``results/unified_defects_ledger.json`` (post-merge
+    ``sync-status.yml`` refreshes it centrally). Always verifies deterministic build and
+    the exact 2-bucket partition invariant; when ``base`` is given, rejects stale partial
+    edits to ``results/unified_defects_ledger.json``.
+    """
+    out_path = root / LEDGER_OUTPUT_REL
+    if not out_path.is_file():
+        print(f"MISSING: {LEDGER_OUTPUT_REL}", file=sys.stderr)
+        return 1
+    rendered = render_ledger_json(root)
+    if render_ledger_json(root) != rendered:
+        print("Non-deterministic unified defect ledger generation", file=sys.stderr)
+        return 1
+    ledger = json.loads(rendered)
+    s = ledger["summary"]
+    if s["confirmed_total"] + s["candidate_to_review_total"] != s["total_deduplicated"]:
+        print("Unified defect ledger 2-bucket partition invariant violated", file=sys.stderr)
+        return 1
+    if base:
+        rel = LEDGER_OUTPUT_REL.as_posix()
+        try:
+            prev = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
+        except subprocess.CalledProcessError:
+            prev = None
+        if prev is not None:
+            cur = out_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+            prev_norm = prev.replace("\r\n", "\n")
+            if cur != prev_norm and cur != rendered:
+                print(
+                    f"Restore base {rel} or regenerate the complete ledger with scripts/build_defect_ledger.py",
+                    file=sys.stderr,
+                )
+                return 1
+    print(
+        f"Topic unified defect ledger check passed in isolation "
+        f"(total={s['total_deduplicated']}, confirmed={s['confirmed_total']}, "
+        f"candidate_to_review={s['candidate_to_review_total']})."
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1346,7 +1391,24 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Verify results/unified_defects_ledger.json is up to date without writing",
     )
+    parser.add_argument(
+        "--check-topic",
+        action="store_true",
+        help="Validate unified defect ledger deterministically in isolation for topic PRs",
+    )
+    parser.add_argument(
+        "--base",
+        help="Base commit SHA for detecting partial edits to results/unified_defects_ledger.json in PRs",
+    )
     args = parser.parse_args(argv)
+
+    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+        parser.error("--base requires --check-topic and a full commit SHA")
+    if args.check_topic and args.check:
+        parser.error("--check-topic cannot be combined with --check")
+
+    if args.check_topic:
+        return check_topic_ledger(ROOT, base=args.base)
 
     out_path = ROOT / LEDGER_OUTPUT_REL
     rendered = render_ledger_json(ROOT)
