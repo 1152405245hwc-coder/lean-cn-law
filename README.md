@@ -2,7 +2,7 @@
 
 # 中国法律体系形式化建模与立法验证
 
-[**在线阅读门户**](https://lean-cn-law.com/) | [**认识 Lean（原理导读）**](https://lean-cn-law.com/docs/about-lean.html) | [**第二期公众报告**](https://lean-cn-law.com/public/phase-2.html) | [**第一期公众报告**](https://lean-cn-law.com/public/phase-1.html) | [**研究报告系列**](https://lean-cn-law.com/research/index.html) | [**演进路线图**](https://lean-cn-law.com/docs/roadmap.html) | [**English**](README_EN.md)
+[**在线阅读门户**](https://lean-cn-law.com/) | [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) | [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) | [**认识 Lean**](https://lean-cn-law.com/docs/about-lean.html) | [**公众报告**](https://lean-cn-law.com/public/index.html) | [**研究报告**](https://lean-cn-law.com/research/index.html) | [**演进路线图**](https://lean-cn-law.com/docs/roadmap.html) | [**English**](README_EN.md)
 
 [![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
 [![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.com/)
@@ -18,12 +18,12 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 <!-- status-summary:start -->
 | 公众关切 | 当前进度 | 实时核验明细（每次合并自动同步） |
 |---|---|---|
-| **全国 300 部法律基础形式化** | `██████████` **100.0%** | 全部 **300 / 300 部**现行全国性法律完成 **100%** 法条骨架梳理与体检，并完成 **100.00%** 规范编译（覆盖 **23,256 / 23,257 条**法条、**48,546 条**权责与罚则规则） |
-| **重点法规逐条精读验证** | `█░░░░░░░░░` **5.3%**（全国法律） | 已覆盖全部 **8 大法律部门**，深度验证 **104 部**法律法规、**4,880 条**法条，完成 **7,623 项**规则逻辑验证（含 **16 / 300 部**全国性法律、**36 件**司法解释、**14 部**行政法规、**38 件**部门规章与地方细则） |
-| **法律漏洞发现与专业核验** | `███████░░░` **73%**（核心复核） | 重点法规精读已复核确认 **16 / 22 项**（6 项复核纠偏中）；全国 300 部法律静态与语义体检数学证成 **34 项**；Z3 数值边界求解检出 **36 项**（**22 处**条款完成数学证成，含 **6 项**独家新发现）；盲审后仍有 **393 项**候选等待法学专家复核（含高优 **148 项**），并已提前过滤 **799 项**误报与立法有意留白 |
+| **全国 300 部法律基础形式化** | `██████████` **100%** | 全部 **300 / 300 部**现行全国性法律完成基础形式化与全网体检（覆盖 **23,256 条**实质条文、**48,546 条**逐字核验规则，完成静态、双模型语义与 Z3 数值全扫），并完成 **584 部**现行国务院行政法规静态体检基线 |
+| **逐条深度形式化（Lean 4 语义建模）** | `█░░░░░░░░░` **5.3%**（全国法律） | 覆盖全部 **8 大法律部门**，深度建模 **104 部**法律法规、**4,880 条**法条，完成 **9,515 项**规则逻辑验证（含 **16 / 300 部**全国性法律、**36 件**司法解释、**14 部**行政法规、**38 件**部门规章与地方细则） |
+| **法律漏洞发现与人工复核** | `█░░░░░░░░░` **2.9%** | 已人工复核实锤 **16 项** · 机器筛出待人工复核 **534 项**（其中 **333 项**已附 Lean 4 数学证明）——[**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) |
 <!-- status-summary:end -->
 
-更多阶段规划与可认领方向见[演进路线图](docs/ROADMAP.md)与[在线阅读门户](https://lean-cn-law.com/)。
+完整八大法律部门覆盖明细见[详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)，逐条浏览并零代码参与复核请前往[疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)；更多阶段规划与可认领方向见[演进路线图](docs/ROADMAP.md)与[在线阅读门户](https://lean-cn-law.com/)。
 
 ---
 
@@ -31,7 +31,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 - **什么是 Lean 4**：Lean 4 是数学与计算机科学前沿的**交互式定理证明器**（2026 年底，数学家 Levent Alpöge 与 Claude 基于 Lean 4 给出了约 1,700 万行、数日内即获社区机器验真的**黎曼猜想与广义黎曼猜想**完整形式化证明，并进一步推进 **abc 猜想**等数论难题的形式化）。普通软件测试只能检查抽样样例，大语言模型则存在概率幻觉；而 Lean 内核能从底层公理出发，一次性证明一条规则对**无穷多种输入永远成立**，或将藏在极窄临界缝隙（如“月薪多 1 元”）中的反例精准逼出。
 - **什么是法律形式化与边界克制**：将官方成文法中的刚性算式、门槛、顺位与引用关系转译为精确的类型与函数，同时恪守法学“开放纹理（Open Texture）”边界——凡“情节严重”“合理期限”等需要法官衡平裁量的条文，显式标记为保留区，绝不让机器越界替代人工裁量。
-- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库等官方原文 + SHA-256 指纹锁定）→ ② **规范骨架层**（内核证明全库编号连续与体内交叉引用全部有效，并已完成全国 300 部现行法律的确定性全网体检）→ ③ **精确算术语义与多解释层**（禁用浮点数，纯整数“分”/“月”与精确分数建模，并在 `CnLaw/Kernel/Interpretation.lean` 与 `CnLaw/Kernel/InterpretiveAuthority.lean` 显式区分竞争法学解释与规范授权层级，同时证明逻辑分歧、正面守恒律与修法草案补丁）→ ④ **零依赖公理审计层**（纯 Lean 4.36.0、零 Mathlib、零 `sorry`/自定义公理，全库全部公开定理逐条通过 `#print axioms` 审计）。
+- **LEAN-CHINA-LAW 的四层零信任架构**：① **权威语料防篡改层**（逐字收录国家法律法规数据库等官方原文 + SHA-256 指纹锁定）→ ② **基础形式化与骨架层**（内核证明全库编号连续与体内交叉引用全部有效，并已完成全国 300 部现行法律的确定性全网体检与规则编译）→ ③ **逐条深度形式化与多解释层**（禁用浮点数，采用整数“分”/“月”与精确分数建模，并在[多解释内核](CnLaw/Kernel/Interpretation.lean)与[规范效力层级内核](CnLaw/Kernel/InterpretiveAuthority.lean)中显式区分竞争法学解释与授权位阶，同时证明逻辑分歧、正面守恒律与修法草案补丁）→ ④ **纯内核公理审计层**（纯 Lean 4.36.0、零外部数学库依赖、零未证占位符与零自定义公理，全库全部公开证明逐条通过标准逻辑公理自动审计）。
 - **为什么是今天（大模型 × Lean 4 的历史窗口）**：大语言模型打破了过去三百年手工形式化法典的人力瓶颈，Lean 4 内核则以 100% 确定性消灭大模型幻觉。两者结合，首次让“为中国成文法体系建立立法事前风洞与可信法律 AI 确定性底座”成为可落地的开源基础设施。完整原理与三组交互演示详见 [**《认识 Lean：原理、架构与前景》**](https://lean-cn-law.com/docs/about-lean.html)。
 
 ---
@@ -61,9 +61,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 借助 Lean 4，我们不仅证明了现行法上的逻辑分歧，还对 **2026 年 8 月全国人大常委会公布的《企业破产法（修订草案二次审议稿）》第 81 条**做了“事前压力测试”（[查看现行法证明](CnLaw/Semantics/CivilCommercial/Bankruptcy/Basic.lean#L390) · [查看二审稿验证](CnLaw/Semantics/CivilCommercial/Bankruptcy/Draft20260828.lean#L36)）：
 
-- **严格定位逻辑分歧**：证明上述两种解读在同一场投票上推出截然相反的结论（`art64_secured_voter_amount_divergence`）。
-- **验证二审稿补丁有效且零回归**：二审稿第 81 条将分母改回“对该事项有表决权的债权总额”；Lean 4 证明同口径后比例恒不超过 100%（`art64_patched_ratio_le_one`），且在没有担保债权人参与表决的普通情形下与现行法完全一致（`art64_patched_agrees_when_no_secured`）。
-- **提前测出草案新边界**：Lean 4 同时标出二审稿的实务边界——若另有一名持有 1,000 万元债权的**缺席**债权人，其是否对该议案享有表决权会直接改变分母（2,500 万 vs 3,500 万）并翻转决议通过与否（`art81_absent_eligible_amount_boundary`）。
+- **严格定位逻辑分歧**：证明上述两种解读在同一场投票上必然推出截然相反的决议结论。
+- **验证二审稿补丁有效且零回归**：二审稿第 81 条将分母改回“对该事项有表决权的债权总额”；Lean 4 证明同口径后赞成比例恒不超过 100%，且在没有担保债权人参与表决的普通情形下与现行法完全一致。
+- **提前测出草案新边界**：Lean 4 同时标出二审稿的实务边界——若另有一名持有 1,000 万元债权的**缺席**债权人，其是否对该议案享有表决权会直接改变分母（2,500 万 vs 3,500 万）并翻转决议通过与否。
 
 更多经机器验证的案例与修法建议，见[第二期研究报告](https://lean-cn-law.com/research/phase-2.html)。
 
@@ -80,6 +80,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   - [第三期研究报告（持续更新）：《全国 300 部法律全网扫描与部门法深度扩展》](https://lean-cn-law.com/research/phase-3.html)
   - [第二期研究报告（v0.2）：《民法典全编、商事与刑法总则专题及司法解释核验》](https://lean-cn-law.com/research/phase-2.html)（涵盖《民法典》七编及附则、公司资本、破产重整、刑法总则、劳动与民事司法解释，以及可复现的边界搜索）
   - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.com/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
+- **实时进度与互动复核**：
+  - [详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（八大法律部门覆盖矩阵、基础形式化 vs 逐条深度形式化拆解、五通道去重漏斗）
+  - [疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)（按双桶复核状态、八大部门、是否附带 Lean 4 证明与关键词即时筛选，一键直达复核）
 - **路线图与参与共建**：
   - [演进路线图与优先认领队列](https://lean-cn-law.com/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）
   - [多轮独立复核与收敛记录](https://lean-cn-law.com/docs/audit-log.html)（[Markdown 原稿](docs/audit-log.md)）
@@ -92,15 +95,15 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 欢迎法学研究者、立法工作者、实务律师、财税与人力从业者，以及关注法律细节的读者通过以下方式参与：
 
 ### 方式一：不会写代码？3 分钟用自然语言参与法学复核（零代码门槛）
-- **法学复核与把关（推荐律师与法学院师生）**：直接前往 [`legal-review` 待复核队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review)或使用[「法学复核表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml)，结合实务与司法解释在评论区用自然语言指出误报、已填补情形或有意留白即可。
+- **法学复核与把关（推荐律师、法学研究者与法学院师生）**：打开在线 [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) 按部门法筛选任意一条候选线索，或前往 [`legal-review` 待复核队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与[「法学复核表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml)，结合实务与司法解释在评论区用自然语言指出误报、已填补情形或有意留白即可。社区法学复核完全平等，不设任何头衔或等级区分。
 - **提交法条漏洞或算例冲突线索**：使用[「法律漏洞线索表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=defect_lead.yml)，写下涉及的法条、具体数字例子与修改建议即可（如涉及真实案件，请先匿名脱敏）。
 - **提名整部法规或专题赛道**：使用[「法规与专题赛道表单」](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=statute_track.yml)提名整部法规或跨省对比专题；认领任务请使用 [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1)，架构与方案讨论请前往 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)（完整 3 分钟零代码参与指南见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）。
 
-### 方式二：借助 AI 助手按法/按章合批参与共建
-直接复制下方提示词发给您的 AI 助手（如千问办公、Workbuddy、豆包、DeepSeek Harness、Claude Code、Codex 或 Cursor）即可；如果您已有想补充的具体法规或法学判断，直接附在后面就行：
+### 方式二：三句话提示词，一键接入官方 6 大 Agent Skills
+直接复制下方**三句话**粘贴给您的 AI 助手（**Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包**等），AI 会先用 1–2 个简短问题匹配您的专业背景与参与偏好，再自动路由至 [`.agents/skills/`](.agents/skills/README.md) 下的官方子技能开展工作：
 
 ```text
-请帮我参与开源项目 https://github.com/lean-cn-law/lean-cn-law 的共建。请先拉取仓库并阅读 AGENTS.md、CONTRIBUTING.md 与 docs/ROADMAP.md，结合 GitHub Projects 看板避开重复认领，为我挑一个高价值、可落地的法学复核或同一法律/章节合批建模方向；先向我确认法条理解与配套司法解释，再将模块写入 CnLaw/Semantics/<部门>/、映射写入 docs/mapping/<部门>/（不要手改全仓自动生成文件），跑通全部 --check-topic 与 verify.py 核验后帮我提交聚焦的专题 PR。
+请先拉取 https://github.com/lean-cn-law/lean-cn-law 的最新 main，阅读 AGENTS.md 与 .agents/skills/lean-cn-law-start/SKILL.md，并严格按其中的统一分流技能协助我参与共建。请先通过 1–2 个简短问题了解我的专业背景与偏好的参与方式（法学复核、高自治 Lean 4 形式化/漏洞证明、部门或单法统筹、PR 审查等），再自动路由至对应的官方子技能开展工作。我想重点关注的领域或问题是：（可填写，也可留空由你直接推荐最高价值任务）
 ```
 
 ### 方式三：加入微信交流群（诚邀法学专业人士与维护者）
@@ -116,10 +119,25 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 ## 五、与其他开源项目的关系
 
-- **[`lexifina/china-law`](https://github.com/lexifina/china-law)**：高质量保存了中国法律法规的历史修订版本，但其漏洞检测目录至今标注“尚未运行”。
-- **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)**：聚焦美国联邦法律体系的 Lean 4 形式化与漏洞分析。
-- **[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling)**：侧重基于 Mathlib 的抽象法理数学理论与律师办案 AI 工具栈。
-- **本项目（LEAN-CHINA-LAW）**：聚焦**轻量纯 Lean 4（零 Mathlib）的现行中国成文法逐字原文核验、具体漏洞证明、修法草案事前验证与面向公众和立法界的双轨报告**，并在底层数据格式上兼容 `china-law` 生态，便于向《民法典》全编、《公司法》《破产法》《刑法》持续扩展。
+### 与美国同类项目 `lexifina/lean-us-law` 的直接对比
+
+- **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)** 以大规模自动化浅层结构翻译为主线，将美国联邦法典快速映射为结构化 Lean 骨架，但整体不深入逐条可执行语义建模，也缺少成体系的人工法学复核闭环。
+- **本项目（LEAN-CHINA-LAW）** 在此基础上走出一条**广度与深度并重、机器证明与法学复核闭环**的路线：既已完成全国 300 部现行法律 100% 基础形式化、静态体检与 584 部国务院行政法规静态基线，又同步打通了全网 Z3 数值边界求解、数千项纯内核逐条深度形式化语义证明、修法草案事前压力测试（如《企业破产法》2026 年修订草案二审稿），以及面向法学界的零代码在线复核中心与双轨公众/研究报告。
+
+### 中文及大中华区形式化法学开源生态
+
+我们长期关注并尊重中文及大中华区法律形式化与开放法学社区的同行探索（完整生态许可核查与合作记录见 [`reports/peer_ecosystem_integration.md`](reports/peer_ecosystem_integration.md)）：
+
+- **[`lexifina/china-law`](https://github.com/lexifina/china-law)**：高质量归档中国法律法规历史修订版本，本仓库底层批量语料接口与其保持数据兼容。
+- **[`vespertinewater/PRCLaw`](https://github.com/vespertinewater/PRCLaw)**（MIT）：纯 Lean 4.36.0 建模《民法典》动产担保顺位病理与三阶分离字典序代数；我们已在严守 MIT 协议与完整归属（见 [`NOTICE`](NOTICE)）的前提下，将其深度重构集成至[动产与功能担保顺位模块](CnLaw/Semantics/CivilCommercial/Property/MovableSecurityPriority.lean)。
+- **[`hrf666666/china-tax-lean`](https://github.com/hrf666666/china-tax-lean)**（MIT）：覆盖中国 18 税种与征管流程模型；我们已在剥离外部数学库依赖、按现行税法层级校正并保留完整 MIT 归属（见 [`NOTICE`](NOTICE)）后，深度重构集成至[税种注册与征管双轨模块](CnLaw/Semantics/Economic/Taxation/PeerTaxAdministration.lean)。
+- **[`laubeing-droid/legal-math-modeling`](https://github.com/laubeing-droid/legal-math-modeling)**：侧重统一法律数学框架与多法域法理建模。
+- **[`ctf714/lean-china-law`](https://github.com/ctf714/lean-china-law)**：纯 Lean 4 分片验证中央级法规互引与过时表述。
+- **[`ai-yang/china-law-lean-atlas`](https://github.com/ai-yang/china-law-lean-atlas)**：面向《民法典》与三部税法的交互式规则图谱与跨条文检查。
+- **[`OdeenChang/cn-law-lean`](https://github.com/OdeenChang/cn-law-lean)**：面向海量法规语料的跨法失效援引与循环引用静态核查。
+- **[`futuremeng/OpenLaw`](https://github.com/futuremeng/OpenLaw)**：Go + SQLite 离线开放法律知识库与规则快照探索。
+- **[`yanadsl/tw-law-lean`](https://github.com/yanadsl/tw-law-lean)**：面向中国台湾地区法规体系的静态引用核验工具链。
+- **[`Witmanyin/lean-macau-law`](https://github.com/Witmanyin/lean-macau-law)**：面向中国澳门特别行政区法律文本的 Lean 形式化探索。
 
 ---
 
@@ -135,9 +153,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 这是整个项目最难解决的问题。拿黎曼猜想来说，可以把它的命题和形式化陈述放在一起，请人核对两者说的是不是同一件事。面对成千上万条成文法，逐条请人审查 Lean 代码的工作量就很大了。法条还常有隐含前提，需要结合司法解释和立法原意来读。
 
-所以我们采取**漏斗式把关**。先让 AI 交叉检查翻译，再把模型中找到的反例、算术断崖或冲突引用列出来，附上法条、建模前提和可复现的证明。这样，法学专家和开源社区可以把精力放在具体问题上：这个场景在实务中成立吗？是法条确有需要改进的地方，还是我们翻译时漏掉了前提？
+所以我们采取**漏斗式把关**。先让 AI 交叉检查翻译，再把模型中找到的反例、算术断崖或冲突引用列出来，附上法条、建模前提和可复现的证明。这样，法学研究者、实务律师和开源社区可以把精力放在具体问题上：这个场景在实务中成立吗？是法条确有需要改进的地方，还是我们翻译时漏掉了前提？
 
-比如《民法典》第 1121 条的同时死亡推定，初版模型只看一方有没有其他继承人。读者指出，这句话要把双方放在一起读。这个意见可以直接拿来查代码：补上对另一方的判断，再看原来的“双方都被推定先死”还能不能推出。复核过程见 [#19](https://github.com/lean-cn-law/lean-cn-law/issues/19)，修订稿见 [#25](https://github.com/lean-cn-law/lean-cn-law/pull/25)。再如《公司法》第 52 条、第 66 条失权减资表决分母问题，法学社区指出须结合体系解释，并查明市场监管总局国市监注发〔2026〕5号登记规范（2026 年 5 月 1 日起施行）已明确扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。我们随即将其移出已确认空白统计，并沉淀为通用多解释内核 `CnLaw/Kernel/Interpretation.lean`，从结构上防止单一字面读法被误报为无条件漏洞（见 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 与[决策记录](docs/decisions.md)）。
+比如《民法典》第 1121 条的同时死亡推定，初版模型只看一方有没有其他继承人。读者指出，这句话要把双方放在一起读。这个意见可以直接拿来查代码：补上对另一方的判断，再看原来的“双方都被推定先死”还能不能推出。复核过程见 [#19](https://github.com/lean-cn-law/lean-cn-law/issues/19)，修订稿见 [#25](https://github.com/lean-cn-law/lean-cn-law/pull/25)。再如《公司法》第 52 条、第 66 条失权减资表决分母问题，法学社区指出须结合体系解释，并查明市场监管总局国市监注发〔2026〕5号登记规范（2026 年 5 月 1 日起施行）已明确扣除失权股权、以剩余表决权计三分之二（章程另有规定的从其规定）。我们随即将其移出已确认空白统计，并沉淀为[通用多解释内核](CnLaw/Kernel/Interpretation.lean)，从结构上防止单一字面读法被误报为无条件漏洞（见 [#160](https://github.com/lean-cn-law/lean-cn-law/issues/160)、[#169](https://github.com/lean-cn-law/lean-cn-law/issues/169) 与[决策记录](docs/decisions.md)）。
 
 **Q3：这个项目能用来“自动判案”，或者检查过去的判决书对不对吗？**
 
@@ -174,6 +192,10 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 **Q9：法律实务很大程度上靠人的执行、证据采信与法官裁量，把成文法形式化到底有什么现实价值？**
 
 成文法形式化从不替代法官的自由裁量、律师的庭审博弈或现实执行，它补上的是现代法治与法律科技长期缺失的另一块基石——一个**零幻觉的确定性规则内核**。在日常办案、合规审查和法律 AI 问答中，纯概率生成的大模型经常出现同一问题两次回答自相矛盾、算错补偿或税费、漏掉关键但书要件甚至凭空编造法条的问题。把刚性法律条文沉淀为经数学证明器逐条核验的规则内核后，律师、立法者和法律 AI 在核查请求权基础、诉讼时效、清偿顺位与金额公式时，就能获得“算必无误、引必有据”的可靠支撑。从更长远的研究视野看，围绕证明责任分配、证据规则与事实不确定性的形式化认识论（formal epistemology），也是计算法学值得持续探索的前沿方向。
+
+**Q10：把法律漏洞公开出来，会不会被人拿去钻空子？**
+
+恰恰相反。真正有动机且有资源钻法条空子的逐利者，早就凭借专业信息差在暗处套利；把潜伏在法条临界点里的算术断崖、程序盲区和罚则倒挂透明地公开出来，反而能够打破信息不对称，让普通劳动者、纳税人和中小当事人提前避开不公平的暗坑，同时为立法机关与司法机关提供清晰、可复现的修法证据，推动漏洞在阳光下得到及时修补。这也正是软件安全领域“负责任公开披露（Responsible Disclosure）”与科学立法公开征求意见的通行逻辑。
 
 ---
 
