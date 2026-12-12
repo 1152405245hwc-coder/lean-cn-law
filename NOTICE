@@ -15,3 +15,58 @@ the Copyright Law of the People's Republic of China
 resolutions, decisions, and orders of state organs, as well as other
 documents of a legislative, administrative, or judicial nature, are in the
 public domain and not subject to copyright.
+
+-------------------------------------------------------------------------------
+Third-Party Open-Source Attributions / 第三方开源组件许可与署名说明
+-------------------------------------------------------------------------------
+
+This repository incorporates architectural adaptations and deeply re-engineered
+pure Lean 4.36.0 formalizations derived from the following MIT-licensed
+open-source projects. Each upstream copyright notice and permission notice is
+preserved in full below.
+
+1. PRCLaw — Machine-Checked Jurisprudence for Codified Priority Statutes in Lean 4
+   - Upstream repository: https://github.com/vespertinewater/PRCLaw
+   - Author: Chenhao Ke (柯晨皓), Sun Yat-sen University (ORCID: 0009-0007-6829-549X)
+   - License: MIT License
+   - Copyright: Copyright (c) 2026 Chenhao Ke (柯晨皓)
+   - Integrated module:
+     `CnLaw/Semantics/CivilCommercial/Property/MovableSecurityPriority.lean`
+     (adapted and re-engineered from `PRCLaw/CivilCodeSecurity.lean`,
+     `PRCLaw/ConflictsAndParadoxes.lean`, `PRCLaw/VerifiedRepair.lean`, and
+     `PRCLaw/ComparativeRegimes.lean`, extended with `TextPosition` SHA-256
+     corpus anchoring and all five exclusions of SPC Security Interpretation Art. 56)
+
+2. china-tax-lean — China Tax Lean
+   - Upstream repository: https://github.com/hrf666666/china-tax-lean
+   - Author: hrf666666
+   - License: MIT License
+   - Copyright: Copyright (c) 2026 hrf666666
+   - Integrated module:
+     `CnLaw/Semantics/Economic/Taxation/PeerTaxAdministration.lean`
+     (adapted and re-engineered from `ChinaTax/TaxCore.lean`,
+     `ChinaTax/TaxAdministration.lean`, `ChinaTax/Invoice.lean`,
+     `ChinaTax/OtherTaxes.lean`, and `ChinaTax/IndividualIncomeTax.lean`,
+     removing all Mathlib/`ℚ` dependencies in favor of pure Lean 4.36.0 exact
+     integer arithmetic and adding verbatim Tax Collection and Administration
+     Law Arts. 31(2), 32, and dual-track Art. 88(1)–(2) rules)
+
+MIT License Notice (applicable to both upstream projects listed above):
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
