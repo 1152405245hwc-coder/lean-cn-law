@@ -1,0 +1,3 @@
+### Why wages, taking compensation and deposit interest do not enter the VAT calculation
+
+For a single item with facts verified under the law in force, an employee's service to their employer for wages, collection of an administrative or institutional fee or a government fund, compensation for a statutory expropriation or requisition, and receipt of deposit interest are outside taxable transactions. Calling a contractor payment “wages” does not make it employee pay; if the relationship or nature of payment is unresolved, the checker gives no exclusion. A non-match under this article is not a taxable determination. [VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) · [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatOutsideTaxable.lean)

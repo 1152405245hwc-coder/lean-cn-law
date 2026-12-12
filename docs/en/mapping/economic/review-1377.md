@@ -1,0 +1,3 @@
+### Article 9: small-scale status and registration
+
+[VAT Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html), [Implementing Regulation](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html). For ordinary domestic enterprises, compare verified annual sales with RMB 5 million, inclusive. Distinguish eligibility from effective registration. Do not infer exemption. See [STA Announcement No. 2 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5246538/content.html) for the annual-sales window and registration procedure. [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatTaxpayerScale.lean)

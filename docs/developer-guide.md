@@ -476,3 +476,12 @@ check_card
 ```
 
 跟进时重查 PR 和卡片，核对编号、双向链接与最新提交。进入法学复核阶段可执行 `set_choice Status 'Legal Review / 待法学复核'`，其余审阅期间保持 `In Progress / 进行中`。合入后执行 `set_choice Status 'Done / 已完成'` 并调用 `check_card` 回读；关闭未合入时先核实原因。
+
+### 精确有理数、按比例分配与多顺位清偿瀑布内核（Issue #1313）
+
+通用内核 [`CnLaw/Kernel/Allocation.lean`](../CnLaw/Kernel/Allocation.lean)（零外部导入、零特定法域硬编码）为涉及金额拆分、比例清偿与顺位分配的语义模块提供三组统一原语（94 条公开定理）：
+- **精确非负有理数 `ExactRat` 与整数向上取整 `ceilDiv`**：正分母不变量、交叉相乘等价与全预序、`add` / `mul` / `subClamped` / `divNat` 与零除数 fail-closed `div?`、基于 `Nat.gcd` 的规范化约分（互素、幂等与规范等价定理）、等价不变的 `floor` / `ceil` 以及 `ceilDiv_le_iff`；
+- **按比例分配原语**：`splitProRataExact`（无上限按权重精确拆分，零总权重 fail-closed 为 `none`）、`payProRataExact`（债权上限截断 + 总额守恒 + 严格比例公平 + 单调性）以及 `payProRataFloor`（最小货币单位向下取整，与 `ExactRat.floor` 逐项一致、显式区分 `roundingDust` 与 `surplus`，并证明非空债权列表下 `roundingDust < claims.length` 紧上界）；
+- **多顺位清偿瀑布**：`waterfallTiers`（顺位总额瀑布）与 `waterfallDetailed`（顺位 × 顺位内按比例精确分配两级瀑布），证明全局守恒、层和与 `waterfallTiers` 精确一致、正/逆否跨顺位严格隔离、顺位内比例公平、财产单调性与后缀顺位无关性。
+
+跨法域语义桥接 [`CnLaw/Semantics/Shared/StatutoryAllocation.lean`](../CnLaw/Semantics/Shared/StatutoryAllocation.lean)（命名空间 `CnLaw.Semantics.StatutoryAllocation`，24 条公开定理）在不改动既有模块签名的前提下，证明通用内核与《民法典》继承编 `Succession.Frac`（无损同构）、《企业破产法》第 41–43 条与第 113 条 `Bankruptcy.Basic`（静态顺位瀑布、逐人 5 顺位精确分配及按比例取整衔接）、《民法典》第 560 条 `ContractDebtAllocation.allocate` 与《公司法》第 210 条第 1 款、第 214 条第 2 款（结合财资〔2025〕101 号一（一））及第 225 条第 1 款 `CompanyLaw.ReservesWaterfall` 的精确一致。

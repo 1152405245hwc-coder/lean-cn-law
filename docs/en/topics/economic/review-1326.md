@@ -1,0 +1,3 @@
+### Joint reconciliation of special-invoice credit and inventory input-tax transfers
+
+Assume a confirmed January 2027 general-items return under the national new form, no additional credit or opening carryforward, output VAT of RMB 26, special-invoice credit of RMB 22 and inventory transfers out of RMB 1.30. Line 0B07 is RMB 5.30; confirmed relief of RMB 0.30 and prepayment of RMB 1 leave RMB 4 payable on line 0C02. Different taxpayer or period tags, or a one-fen mismatch in 0B02 or 0B04, are refused. This does not determine eligibility. [Lean](../../../../CnLaw/Semantics/Economic/Taxation/VatCreditReconciliation.lean)

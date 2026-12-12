@@ -1,0 +1,5 @@
+## Bankruptcy setoff
+
+Article 40(2) and (3) take separate evidence of knowledge, statutory cause and cause date when the debt was incurred or the claim acquired. Either established bar blocks this ordinary route. With acceptance on day 10, receipt on day 9 cannot establish an effective date. Day 10 requires evidence of order within the day. Lawful administrator receipt on day 11 and a completed review without objection give effect on day 11. An evidenced objection with no suit, missing objection or filing records, and review without objection are distinct. Articles 43 and 46 assess established grounds. A final judgment is a separate input. Filing exactly at the applicable closing time on the adjusted last day is timely. Missing time evidence or an unverified excuse for delay leaves the issue open. [Interpretation II Articles 41–46](../../../../corpus/bankruptcy_interp2.md) · [Civil Code Article 203](../../../../corpus/civil_code_general.md)
+
+Check the Article 45 priority exception separately. A final ruling can be supplied even if objection records are missing.
