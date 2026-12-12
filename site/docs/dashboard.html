@@ -74,19 +74,29 @@
         <div class="dashboard-facts">
           <div>
             <div class="dashboard-fact-value is-accent">300 / 300</div>
-            <div class="dashboard-fact-label">现行全国性法律基础形式化（100%）<br>另含 584 部国务院行政法规静态基线</div>
+            <div class="dashboard-fact-label">全国性法律基础形式化<br>另检查 584 部行政法规</div>
           </div>
           <div>
+<<<<<<< HEAD
             <div class="dashboard-fact-value is-teal">106 部 · 4,973 条</div>
             <div class="dashboard-fact-label">逐条深度形式化法规与条文<br>覆盖全部 8 大法律部门</div>
+=======
+            <div class="dashboard-fact-value is-teal">4,880</div>
+            <div class="dashboard-fact-label">深度建模条文（条）<br>104 部法律法规，覆盖 8 个法律部门</div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
           </div>
           <div>
             <div class="dashboard-fact-value is-crimson">16 / 550</div>
-            <div class="dashboard-fact-label">已人工复核实锤 / 统一去重总池<br>待复核 534 项（333 项已附证明）</div>
+            <div class="dashboard-fact-label">已复核 / 去重后总数<br>待复核 534 项，其中 333 项附证明</div>
           </div>
           <div>
+<<<<<<< HEAD
             <div class="dashboard-fact-value">13,175</div>
             <div class="dashboard-fact-label">纯内核公理审计公开定理总数<br>0 sorry · 0 自定义公理 · 0 Mathlib</div>
+=======
+            <div class="dashboard-fact-value">12,351</div>
+            <div class="dashboard-fact-label">通过公理审计的定理<br>0 sorry · 0 自定义公理 · 0 Mathlib</div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
           </div>
         </div>
         <div class="progress-ledger">
@@ -128,6 +138,7 @@
         <p>
           面对庞大的中国现行成文法体系，我们把形式化工作拆分为清晰互补的两个层次：先通过<strong>基础形式化</strong>以确定性流水线覆盖全国每一部法律的条文结构、跨法引用与核心权责规则，把全网高风险线索迅速筛出；再把社区的法学判断与定理证明精力集中在<strong>逐条深度形式化</strong>，对重点法典、司法解释与高危边界编写精确可执行模型与修法补丁证明。
         </p>
+<<<<<<< HEAD
         <div class="table-scroll">
           <table>
             <thead>
@@ -154,6 +165,12 @@
             </tbody>
           </table>
         </div>
+=======
+        <div class="dashboard-table layers"><table><thead><tr><th scope="col">层次</th><th scope="col">核心目标</th><th scope="col">实时核验覆盖规模</th><th scope="col">输出形态</th></tr></thead>
+<tbody><tr><th scope="row">基础形式化与全网体检</th><td><span class="cell-label" aria-hidden="true">核心目标</span><span class="cell-value">全国现行法律 100% 广度体检、跨法失效引用扫描、双模型盲审与 Z3 数值求解</span></td><td><span class="cell-label" aria-hidden="true">实时核验覆盖规模</span><span class="cell-value"><strong>300 / 300 部</strong>全国法律（23,256 条实质条文、48,546 条原文核验规则、6,937 条数值/罚则目录）+ <strong>584 部</strong>国务院行政法规（22,155 条、534 处静态线索）</span></td><td><span class="cell-label" aria-hidden="true">输出形态</span><span class="cell-value">独立骨架库、原文核验规范集、静态与 Z3 缺陷清单</span></td></tr>
+<tr><th scope="row">逐条深度形式化（Lean 4 语义建模）</th><td><span class="cell-label" aria-hidden="true">核心目标</span><span class="cell-value">针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理</span></td><td><span class="cell-label" aria-hidden="true">实时核验覆盖规模</span><span class="cell-value"><strong>104 部</strong>法律法规（130 份现行语料 + 2 个历史版本）、<strong>4,880 条</strong>条文、<strong>1,204 处</strong>库内互引闭合、<strong>10,194 条</strong>纯内核证明</span></td><td><span class="cell-label" aria-hidden="true">输出形态</span><span class="cell-value">可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告</span></td></tr>
+</tbody></table></div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
       </section>
 
       <section id="departments">
@@ -161,6 +178,7 @@
         <p>
           全仓部门划分严格对齐全国人大官方<strong>306 部现行有效法律分类</strong>（《宪法》1 部 + 八大法律部门 305 部），以 2026 年 3 月全国人大目录快照扣除 2026 年 8 月随《生态环境法典》施行废止的 10 部单行法后的 <strong>300 部</strong>作为当前 100% 确定性编译基线（新施行法律持续增量同步），并同步扩展至 M3.2 阶段的 <strong>584 部现行国务院行政法规</strong>静态体检基线。
         </p>
+<<<<<<< HEAD
         <div class="table-scroll">
           <table>
             <thead>
@@ -197,6 +215,33 @@
             </tbody>
           </table>
         </div>
+=======
+        <div class="dashboard-table coverage"><table><caption>各部门法律覆盖与深度建模</caption><thead><tr><th scope="col">法律部门</th><th scope="col" class="num">已覆盖 / 总数</th><th scope="col" class="num">条文</th><th scope="col" class="num">规则</th><th scope="col" class="num">深度建模语料</th><th scope="col" class="num">其中全国性法律</th></tr></thead>
+<tbody><tr><th scope="row">宪法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">1 / 1</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">143</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">417</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">0</span></td></tr>
+<tr><th scope="row">宪法相关法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">56 / 56</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">2,639</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">5,434</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">1</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">民法商法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">24 / 24</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">3,848</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">7,906</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">39</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">5</span></td></tr>
+<tr><th scope="row">行政法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">81 / 81</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">5,564</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">12,029</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">7</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">2</span></td></tr>
+<tr><th scope="row">经济法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">68 / 68</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">4,081</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">8,276</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">5</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">社会法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">30 / 30</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">2,098</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">4,195</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">71</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">5</span></td></tr>
+<tr><th scope="row">生态环境法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">26 / 26</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">2,974</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">6,197</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">2</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">0</span></td></tr>
+<tr><th scope="row">刑法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">4 / 4</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">702</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">1,393</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">1</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">诉讼与非诉讼程序法</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">10 / 10</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">1,207</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">2,699</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">4</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">全国性法律合计</th><td class="num"><span class="cell-label" aria-hidden="true">已覆盖 / 总数</span><span class="cell-value">300 / 300</span></td><td class="num"><span class="cell-label" aria-hidden="true">条文</span><span class="cell-value">23,256</span></td><td class="num"><span class="cell-label" aria-hidden="true">规则</span><span class="cell-value">48,546</span></td><td class="num"><span class="cell-label" aria-hidden="true">深度建模语料</span><span class="cell-value">130</span></td><td class="num"><span class="cell-label" aria-hidden="true">其中全国性法律</span><span class="cell-value">16</span></td></tr>
+</tbody></table></div>
+        <div class="dashboard-table reviews"><table><caption>各部门法学复核进度</caption><thead><tr><th scope="col">法律部门</th><th scope="col" class="num">已复核</th><th scope="col" class="num">待复核</th><th scope="col" class="num">待核且附证明</th><th scope="col">复核与讨论</th></tr></thead>
+<tbody><tr><th scope="row">宪法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">1</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">1</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95">筛选 1 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></span></td></tr>
+<tr><th scope="row">宪法相关法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">45</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">40</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95%E7%9B%B8%E5%85%B3%E6%B3%95">筛选 45 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></span></td></tr>
+<tr><th scope="row">民法商法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">11</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">137</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">71</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95">筛选 148 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/443" target="_blank" rel="noopener">#443</a></span></td></tr>
+<tr><th scope="row">行政法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">108</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">63</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E8%A1%8C%E6%94%BF%E6%B3%95">筛选 108 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/444" target="_blank" rel="noopener">#444</a></span></td></tr>
+<tr><th scope="row">经济法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">2</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">114</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">69</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E7%BB%8F%E6%B5%8E%E6%B3%95">筛选 116 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/445" target="_blank" rel="noopener">#445</a></span></td></tr>
+<tr><th scope="row">社会法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">3</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">32</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">24</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E7%A4%BE%E4%BC%9A%E6%B3%95">筛选 35 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/446" target="_blank" rel="noopener">#446</a></span></td></tr>
+<tr><th scope="row">生态环境法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">61</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">36</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E6%B3%95">筛选 61 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/447" target="_blank" rel="noopener">#447</a></span></td></tr>
+<tr><th scope="row">刑法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">13</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">12</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E5%88%91%E6%B3%95">筛选 13 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/448" target="_blank" rel="noopener">#448</a></span></td></tr>
+<tr><th scope="row">诉讼与非诉讼程序法</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">23</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">17</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html?dept=%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95">筛选 23 条</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/449" target="_blank" rel="noopener">#449</a></span></td></tr>
+<tr><th scope="row">全国性法律合计</th><td class="num"><span class="cell-label" aria-hidden="true">已复核</span><span class="cell-value">16</span></td><td class="num"><span class="cell-label" aria-hidden="true">待复核</span><span class="cell-value">534</span></td><td class="num"><span class="cell-label" aria-hidden="true">待核且附证明</span><span class="cell-value">333</span></td><td><span class="cell-label" aria-hidden="true">复核与讨论</span><span class="cell-value"><a href="../defects/index.html">复核中心 →</a></span></td></tr>
+</tbody></table></div>
+        <p><strong>国务院行政法规</strong>　已检查 584 / 584 部，共 22,155 条，其中 14 部已深度建模。静态检查发现 534 处线索，其中 58 项已附证明。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></p>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
       </section>
 
       <section id="funnel">
@@ -207,56 +252,14 @@
         <p>
           同时，为了把仓库宪法中的<strong>反隐藏冲突铁律（No-Hiding Rule）</strong>落到实处，账本引擎每次生成都会确定性扫描全部 <code>CnLaw/Semantics/**/*.lean</code> 正面深度建模模块，将正面形式化过程中暴露出的罚则倒挂、表决死锁与动产担保顺位循环病理自动汇总入桶，杜绝“只在代码里证明却未进入复核进度条”的沉默漏洞。
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>检出通道</th>
-                <th class="num">原始检出</th>
-                <th class="num">去重后关联条目</th>
-                <th>说明与证明链接</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. 重点法规深度精证</strong></td>
-                <td class="num">22</td>
-                <td class="num">22</td>
-                <td>16 项已人工复核实锤（立法技术瑕疵 4、解释空白 7、有意留白 5）+ 6 项复核纠偏中，全部附纯内核证明</td>
-              </tr>
-              <tr>
-                <td><strong>2. 300 部法律双模型语义扫雷</strong></td>
-                <td class="num">393</td>
-                <td class="num">393</td>
-                <td>关联 Part A（211 项）与 Part B（182 项）证明索引：<strong>305 项已附 Lean 4 证明</strong>（高优 148/148 全覆盖）、88 项纯法理待核</td>
-              </tr>
-              <tr>
-                <td><strong>3. 300 部法律 Z3 数值边界求解</strong></td>
-                <td class="num">36</td>
-                <td class="num">32</td>
-                <td>关联 Part A/B 与深度语义模块后实现 <strong>36 / 36 全部附 Lean 4 证明</strong>（含 6 项双模型未发现的 Z3 独家新发现）</td>
-              </tr>
-              <tr>
-                <td><strong>4. 300 部法律确定性静态体检</strong></td>
-                <td class="num">137</td>
-                <td class="num">134</td>
-                <td>覆盖过时机构名称、已废止旧法引用、标点失衡与跨法定义分歧（24 项确定性 Lean 证成 + 113 项机械检出）</td>
-              </tr>
-              <tr>
-                <td><strong>5. 深度语义建模暴露冲突扫描</strong></td>
-                <td class="num">36</td>
-                <td class="num">30</td>
-                <td>扫描全部正面语义建模模块，过滤守恒律与补丁定理后<strong>新浮出 9 项独立法定冲突</strong>（含《民法典》动产担保五类顺位病理、《公司法》第 250/253 条罚则倒挂、偶数董事会僵局与《刑法》第 70/71 条并罚上限倒挂），其余自动与既有条目去重合并</td>
-              </tr>
-              <tr>
-                <td><strong>五通道跨源去重汇总</strong></td>
-                <td class="num"><strong>624</strong></td>
-                <td class="num"><strong>550</strong></td>
-                <td>精确去重合并 74 项重复线索 → <strong>已实锤 16 + 待人工复核 534 = 550 项</strong>（总计 <strong>349 项</strong>附 Lean 4 数学证明）</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="dashboard-table channels"><table><thead><tr><th scope="col">检出通道</th><th scope="col" class="num">原始检出</th><th scope="col" class="num">去重后关联数</th><th scope="col">说明与证明链接</th></tr></thead>
+<tbody><tr><th scope="row">1. 重点法规深度精证</th><td class="num"><span class="cell-label" aria-hidden="true">原始检出</span><span class="cell-value">22</span></td><td class="num"><span class="cell-label" aria-hidden="true">去重后关联数</span><span class="cell-value">22</span></td><td><span class="cell-label" aria-hidden="true">说明与证明链接</span><span class="cell-value">16 项已人工复核实锤（立法技术瑕疵 4、解释空白 7、有意留白 5）+ 6 项复核纠偏中，全部附纯内核证明</span></td></tr>
+<tr><th scope="row">2. 300 部法律双模型语义扫雷</th><td class="num"><span class="cell-label" aria-hidden="true">原始检出</span><span class="cell-value">393</span></td><td class="num"><span class="cell-label" aria-hidden="true">去重后关联数</span><span class="cell-value">393</span></td><td><span class="cell-label" aria-hidden="true">说明与证明链接</span><span class="cell-value">关联 Part A（211 项）与 Part B（182 项）证明索引：<strong>305 项已附 Lean 4 证明</strong>（高优 148/148 全覆盖）、88 项纯法理待核</span></td></tr>
+<tr><th scope="row">3. 300 部法律 Z3 数值边界求解</th><td class="num"><span class="cell-label" aria-hidden="true">原始检出</span><span class="cell-value">36</span></td><td class="num"><span class="cell-label" aria-hidden="true">去重后关联数</span><span class="cell-value">32</span></td><td><span class="cell-label" aria-hidden="true">说明与证明链接</span><span class="cell-value">关联 Part A/B 与深度语义模块后实现 <strong>36 / 36 全部附 Lean 4 证明</strong>（含 6 项双模型未发现的 Z3 独家新发现）</span></td></tr>
+<tr><th scope="row">4. 300 部法律确定性静态体检</th><td class="num"><span class="cell-label" aria-hidden="true">原始检出</span><span class="cell-value">137</span></td><td class="num"><span class="cell-label" aria-hidden="true">去重后关联数</span><span class="cell-value">134</span></td><td><span class="cell-label" aria-hidden="true">说明与证明链接</span><span class="cell-value">覆盖过时机构名称、已废止旧法引用、标点失衡与跨法定义分歧（24 项确定性 Lean 证成 + 113 项机械检出）</span></td></tr>
+<tr><th scope="row">5. 深度语义建模暴露冲突扫描</th><td class="num"><span class="cell-label" aria-hidden="true">原始检出</span><span class="cell-value">36</span></td><td class="num"><span class="cell-label" aria-hidden="true">去重后关联数</span><span class="cell-value">30</span></td><td><span class="cell-label" aria-hidden="true">说明与证明链接</span><span class="cell-value">扫描全部正面语义建模模块，过滤守恒律与补丁定理后<strong>新浮出 9 项独立法定冲突</strong>（含《民法典》动产担保五类顺位病理、《公司法》第 250/253 条罚则倒挂、偶数董事会僵局与《刑法》第 70/71 条并罚上限倒挂），其余自动与既有条目去重合并</span></td></tr>
+<tr><th scope="row">五通道跨源去重汇总</th><td class="num"><span class="cell-label" aria-hidden="true">原始检出</span><span class="cell-value"><strong>624</strong></span></td><td class="num"><span class="cell-label" aria-hidden="true">去重后关联数</span><span class="cell-value"><strong>550</strong></span></td><td><span class="cell-label" aria-hidden="true">说明与证明链接</span><span class="cell-value">精确去重合并 74 项重复线索 → <strong>已实锤 16 + 待人工复核 534 = 550 项</strong>（总计 <strong>349 项</strong>附 Lean 4 数学证明）</span></td></tr>
+</tbody></table></div>
         <div class="editorial-note">
           <p><strong>立即参与复核：</strong>您无需懂代码或 Lean 4——打开<a href="../defects/index.html"><strong>《疑似漏洞复核中心》</strong></a>，按法律部门挑选一条您熟悉的条文，核对官方原文与实务司法解释并点击「去复核这条漏洞」，三分钟即可为科学立法贡献一条高质量法学判断。</p>
         </div>
@@ -267,6 +270,7 @@
         <p>
           仓库全部形式化证明严格运行于锁定的纯 <strong>Lean 4.36.0</strong> 环境，不引入 Mathlib 等庞大外部数学库，杜绝 <code>sorry</code>、<code>admit</code>、<code>native_decide</code>、自定义 <code>axiom</code> 及模块顶层放宽递归上限。每次合并均经原生定理清单对账与全量公理依赖审计。
         </p>
+<<<<<<< HEAD
         <div class="table-scroll">
           <table>
             <thead>
@@ -299,6 +303,13 @@
             </tbody>
           </table>
         </div>
+=======
+        <div class="dashboard-table audit"><table><thead><tr><th scope="col">验证库</th><th scope="col" class="num">Lean 源文件</th><th scope="col" class="num">公理审计公开定理</th><th scope="col">公理依赖红线</th></tr></thead>
+<tbody><tr><th scope="row">精证核心库（<code>CnLaw</code>）</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value">901</span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value">10,194</span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value">严格限定于标准逻辑公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></span></td></tr>
+<tr><th scope="row">300 部全国法律库（<code>CnLawNational</code>）</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value">919</span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value">2,157</span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value">骨架 1,235 条 + 原文规范 922 条，全部零 <code>sorry</code> 零自定义公理</span></td></tr>
+<tr><th scope="row">全仓合计</th><td class="num"><span class="cell-label" aria-hidden="true">Lean 源文件</span><span class="cell-value"><strong>1,820</strong></span></td><td class="num"><span class="cell-label" aria-hidden="true">公理审计公开定理</span><span class="cell-value"><strong>12,351</strong></span></td><td><span class="cell-label" aria-hidden="true">公理依赖红线</span><span class="cell-value"><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">查看核心公理审计清单 ↗</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">查看全国库审计清单 ↗</a></span></td></tr>
+</tbody></table></div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
       </section>
         
     </article>

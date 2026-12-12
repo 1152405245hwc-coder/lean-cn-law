@@ -77,12 +77,17 @@
             <div class="dashboard-fact-label">Active National Laws: Baseline (100%)<br>Plus 584 State Council Admin Regs</div>
           </div>
           <div>
+<<<<<<< HEAD
             <div class="dashboard-fact-value is-teal">106 Laws · 4,973 Arts</div>
             <div class="dashboard-fact-label">Article-by-Article Deep Formalization<br>Covering all 8 legal departments</div>
+=======
+            <div class="dashboard-fact-value is-teal">4,880</div>
+            <div class="dashboard-fact-label">Articles modeled in depth<br>104 laws and regulations across 8 fields</div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
           </div>
           <div>
             <div class="dashboard-fact-value is-crimson">16 / 550</div>
-            <div class="dashboard-fact-label">Human-Confirmed / Deduplicated Pool<br>534 awaiting review (333 Lean-proved)</div>
+            <div class="dashboard-fact-label">Reviewed / total<br>534 awaiting review (333 Lean-proved)</div>
           </div>
           <div>
             <div class="dashboard-fact-value">13,175</div>
@@ -128,6 +133,7 @@
         <p>
           Scaling formal verification across an entire national legal system requires two complementary layers: <strong>Baseline Formalization</strong> achieves 100% breadth with deterministic structural proofs, cross-reference checks, compiled verbatim rules, and automated screening across every active national law; <strong>Article-by-Article Deep Formalization</strong> channels human legal judgment and interactive theorem proving into exact executable models, multi-interpretation analyses, and universal legislative patch proofs.
         </p>
+<<<<<<< HEAD
         <div class="table-scroll">
           <table>
             <thead>
@@ -154,6 +160,12 @@
             </tbody>
           </table>
         </div>
+=======
+        <div class="dashboard-table layers"><table><thead><tr><th scope="col">Layer</th><th scope="col">Purpose</th><th scope="col">Live Verified Scale</th><th scope="col">Deliverables</th></tr></thead>
+<tbody><tr><th scope="row">Baseline Formalization &amp; Sweeps</th><td><span class="cell-label" aria-hidden="true">Purpose</span><span class="cell-value">100% nationwide breadth, stale citation detection, dual-LLM blind screening, and Z3 boundary solving</span></td><td><span class="cell-label" aria-hidden="true">Live Verified Scale</span><span class="cell-value"><strong>300 / 300</strong> national laws (23,256 substantive articles, 48,546 verbatim-verified rules, 6,937 numeric rules) + <strong>584</strong> State Council admin regulations (22,155 articles, 534 static leads)</span></td><td><span class="cell-label" aria-hidden="true">Deliverables</span><span class="cell-value">Skeleton proof library, verbatim rule IR, static &amp; Z3 defect queues</span></td></tr>
+<tr><th scope="row">Article-by-Article Deep Formalization</th><td><span class="cell-label" aria-hidden="true">Purpose</span><span class="cell-value">Exact integer/rational executable models, competing doctrinal readings, No-Hiding conflict proofs, and amendment patches</span></td><td><span class="cell-label" aria-hidden="true">Live Verified Scale</span><span class="cell-value"><strong>104</strong> laws &amp; regulations (130 active entries + 2 historical editions), <strong>4,880</strong> articles, <strong>1,204</strong> closed internal citations, <strong>10,194</strong> pure-kernel proofs</span></td><td><span class="cell-label" aria-hidden="true">Deliverables</span><span class="cell-value">Executable Lean 4 semantic modules, counterexample &amp; patch proofs, bilingual mappings &amp; reports</span></td></tr>
+</tbody></table></div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
       </section>
 
       <section id="departments">
@@ -161,6 +173,7 @@
         <p>
           Department coverage is aligned with the NPC official <strong>306 active national statutes classification</strong> (1 Constitution + 305 statutes across 8 legal departments), anchored to the locked March 2026 baseline of <strong>300 active national laws</strong> (after removing 10 statutes repealed on 2026-08-15 by Article 1242 of the <em>Ecological and Environmental Code</em>), alongside the M3.2 static audit baseline of <strong>584 active State Council administrative regulations</strong>.
         </p>
+<<<<<<< HEAD
         <div class="table-scroll">
           <table>
             <thead>
@@ -197,6 +210,33 @@
             </tbody>
           </table>
         </div>
+=======
+        <div class="dashboard-table coverage"><table><caption>Coverage and modeling by field</caption><thead><tr><th scope="col">Field of law</th><th scope="col" class="num">Laws covered / total</th><th scope="col" class="num">Articles</th><th scope="col" class="num">Rules</th><th scope="col" class="num">Modeled texts</th><th scope="col" class="num">National laws modeled</th></tr></thead>
+<tbody><tr><th scope="row">Constitution</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">1 / 1</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">143</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">417</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">0</span></td></tr>
+<tr><th scope="row">Constitutional-Related Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">56 / 56</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">2,639</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">5,434</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">1</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">Civil &amp; Commercial Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">24 / 24</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">3,848</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">7,906</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">39</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">5</span></td></tr>
+<tr><th scope="row">Administrative Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">81 / 81</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">5,564</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">12,029</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">7</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">2</span></td></tr>
+<tr><th scope="row">Economic Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">68 / 68</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">4,081</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">8,276</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">5</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">Social Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">30 / 30</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">2,098</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">4,195</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">71</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">5</span></td></tr>
+<tr><th scope="row">Ecological &amp; Environmental Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">26 / 26</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">2,974</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">6,197</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">2</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">0</span></td></tr>
+<tr><th scope="row">Criminal Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">4 / 4</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">702</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">1,393</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">1</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">Procedural Law</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">10 / 10</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">1,207</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">2,699</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">4</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">1</span></td></tr>
+<tr><th scope="row">National total</th><td class="num"><span class="cell-label" aria-hidden="true">Laws covered / total</span><span class="cell-value">300 / 300</span></td><td class="num"><span class="cell-label" aria-hidden="true">Articles</span><span class="cell-value">23,256</span></td><td class="num"><span class="cell-label" aria-hidden="true">Rules</span><span class="cell-value">48,546</span></td><td class="num"><span class="cell-label" aria-hidden="true">Modeled texts</span><span class="cell-value">130</span></td><td class="num"><span class="cell-label" aria-hidden="true">National laws modeled</span><span class="cell-value">16</span></td></tr>
+</tbody></table></div>
+        <div class="dashboard-table reviews"><table><caption>Legal review by field</caption><thead><tr><th scope="col">Field of law</th><th scope="col" class="num">Reviewed</th><th scope="col" class="num">Pending</th><th scope="col" class="num">Pending with proof</th><th scope="col">Review and discussion</th></tr></thead>
+<tbody><tr><th scope="row">Constitution</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">1</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">1</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95">Filter 1</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></span></td></tr>
+<tr><th scope="row">Constitutional-Related Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">45</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">40</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E5%AE%AA%E6%B3%95%E7%9B%B8%E5%85%B3%E6%B3%95">Filter 45</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/442" target="_blank" rel="noopener">#442</a></span></td></tr>
+<tr><th scope="row">Civil &amp; Commercial Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">11</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">137</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">71</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95">Filter 148</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/443" target="_blank" rel="noopener">#443</a></span></td></tr>
+<tr><th scope="row">Administrative Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">108</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">63</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E8%A1%8C%E6%94%BF%E6%B3%95">Filter 108</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/444" target="_blank" rel="noopener">#444</a></span></td></tr>
+<tr><th scope="row">Economic Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">2</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">114</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">69</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E7%BB%8F%E6%B5%8E%E6%B3%95">Filter 116</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/445" target="_blank" rel="noopener">#445</a></span></td></tr>
+<tr><th scope="row">Social Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">3</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">32</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">24</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E7%A4%BE%E4%BC%9A%E6%B3%95">Filter 35</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/446" target="_blank" rel="noopener">#446</a></span></td></tr>
+<tr><th scope="row">Ecological &amp; Environmental Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">61</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">36</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E7%94%9F%E6%80%81%E7%8E%AF%E5%A2%83%E6%B3%95">Filter 61</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/447" target="_blank" rel="noopener">#447</a></span></td></tr>
+<tr><th scope="row">Criminal Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">13</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">12</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E5%88%91%E6%B3%95">Filter 13</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/448" target="_blank" rel="noopener">#448</a></span></td></tr>
+<tr><th scope="row">Procedural Law</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">0</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">23</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">17</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html?dept=%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95">Filter 23</a> <a href="https://github.com/lean-cn-law/lean-cn-law/issues/449" target="_blank" rel="noopener">#449</a></span></td></tr>
+<tr><th scope="row">National total</th><td class="num"><span class="cell-label" aria-hidden="true">Reviewed</span><span class="cell-value">16</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending</span><span class="cell-value">534</span></td><td class="num"><span class="cell-label" aria-hidden="true">Pending with proof</span><span class="cell-value">333</span></td><td><span class="cell-label" aria-hidden="true">Review and discussion</span><span class="cell-value"><a href="../defects/index.html">Review center →</a></span></td></tr>
+</tbody></table></div>
+        <p><strong>State Council regulations</strong> · 584 / 584 regulations screened (22,155 articles), 14 modeled in depth. Static checks flagged 534 leads, including 58 with proofs. <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></p>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
       </section>
 
       <section id="funnel">
@@ -207,56 +247,14 @@
         <p>
           Enforcing the repository's <strong>No-Hiding Rule</strong>, the ledger engine also deterministically scans every module under <code>CnLaw/Semantics/**/*.lean</code> so statutory conflicts, penalty inversions, board deadlocks, and priority-cycle pathologies uncovered during positive semantic formalization are surfaced automatically into the ledger and review progress bar.
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Discovery Channel</th>
-                <th class="num">Raw Findings</th>
-                <th class="num">Deduplicated Links</th>
-                <th>Coverage &amp; Proof Linkage</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Core Deep Audit</strong></td>
-                <td class="num">22</td>
-                <td class="num">22</td>
-                <td>16 confirmed (4 legislativeDefect, 7 interpretiveGap, 5 constructiveLeave) + 6 under recalibration; all Lean-proved</td>
-              </tr>
-              <tr>
-                <td><strong>2. 300-Law Dual-LLM Semantic Audit</strong></td>
-                <td class="num">393</td>
-                <td class="num">393</td>
-                <td>Joined with Part A (211) &amp; Part B (182) proof indices: <strong>305 Lean-4-proved</strong> (148/148 high-priority covered), 88 doctrinal-review-only</td>
-              </tr>
-              <tr>
-                <td><strong>3. 300-Law M3.4 Z3 Solver</strong></td>
-                <td class="num">36</td>
-                <td class="num">32</td>
-                <td><strong>36 / 36 Lean-4-proved</strong> when joined with Part A/B and deep semantics (including 6 Z3-exclusive findings missed by dual-LLM sweeps)</td>
-              </tr>
-              <tr>
-                <td><strong>4. 300-Law Deterministic Static Audit</strong></td>
-                <td class="num">137</td>
-                <td class="num">134</td>
-                <td>Outdated agency names, citations to repealed statutes, punctuation mismatches, and cross-statute definition divergences (24 proved + 113 mechanical)</td>
-              </tr>
-              <tr>
-                <td><strong>5. Deep-Semantics Exposed Scanner</strong></td>
-                <td class="num">36</td>
-                <td class="num">30</td>
-                <td>Scans all positive semantic modules while filtering conservation/patch proofs, surfacing <strong>9 newly exposed unique statutory conflicts</strong> (Civil Code movable-security pathologies I–V, Company Law Arts. 250/253 inversions &amp; board deadlock, Criminal Law Arts. 70/71 merge inversion)</td>
-              </tr>
-              <tr>
-                <td><strong>Unified 5-Channel Deduplicated Total</strong></td>
-                <td class="num"><strong>624</strong></td>
-                <td class="num"><strong>550</strong></td>
-                <td>74 cross-channel duplicates merged cleanly → <strong>16 confirmed + 534 awaiting review = 550</strong> (<strong>349</strong> backed by Lean 4 proofs)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div class="dashboard-table channels"><table><thead><tr><th scope="col">Discovery Channel</th><th scope="col" class="num">Raw Findings</th><th scope="col" class="num">Deduplicated Links</th><th scope="col">Coverage &amp; Proof Linkage</th></tr></thead>
+<tbody><tr><th scope="row">1. Core Deep Audit</th><td class="num"><span class="cell-label" aria-hidden="true">Raw Findings</span><span class="cell-value">22</span></td><td class="num"><span class="cell-label" aria-hidden="true">Deduplicated Links</span><span class="cell-value">22</span></td><td><span class="cell-label" aria-hidden="true">Coverage &amp; Proof Linkage</span><span class="cell-value">16 confirmed (4 legislativeDefect, 7 interpretiveGap, 5 constructiveLeave) + 6 under recalibration; all Lean-proved</span></td></tr>
+<tr><th scope="row">2. 300-Law Dual-LLM Semantic Audit</th><td class="num"><span class="cell-label" aria-hidden="true">Raw Findings</span><span class="cell-value">393</span></td><td class="num"><span class="cell-label" aria-hidden="true">Deduplicated Links</span><span class="cell-value">393</span></td><td><span class="cell-label" aria-hidden="true">Coverage &amp; Proof Linkage</span><span class="cell-value">Joined with Part A (211) &amp; Part B (182) proof indices: <strong>305 Lean-4-proved</strong> (148/148 high-priority covered), 88 doctrinal-review-only</span></td></tr>
+<tr><th scope="row">3. 300-Law M3.4 Z3 Solver</th><td class="num"><span class="cell-label" aria-hidden="true">Raw Findings</span><span class="cell-value">36</span></td><td class="num"><span class="cell-label" aria-hidden="true">Deduplicated Links</span><span class="cell-value">32</span></td><td><span class="cell-label" aria-hidden="true">Coverage &amp; Proof Linkage</span><span class="cell-value"><strong>36 / 36 Lean-4-proved</strong> when joined with Part A/B and deep semantics (including 6 Z3-exclusive findings missed by dual-LLM sweeps)</span></td></tr>
+<tr><th scope="row">4. 300-Law Deterministic Static Audit</th><td class="num"><span class="cell-label" aria-hidden="true">Raw Findings</span><span class="cell-value">137</span></td><td class="num"><span class="cell-label" aria-hidden="true">Deduplicated Links</span><span class="cell-value">134</span></td><td><span class="cell-label" aria-hidden="true">Coverage &amp; Proof Linkage</span><span class="cell-value">Outdated agency names, citations to repealed statutes, punctuation mismatches, and cross-statute definition divergences (24 proved + 113 mechanical)</span></td></tr>
+<tr><th scope="row">5. Deep-Semantics Exposed Scanner</th><td class="num"><span class="cell-label" aria-hidden="true">Raw Findings</span><span class="cell-value">36</span></td><td class="num"><span class="cell-label" aria-hidden="true">Deduplicated Links</span><span class="cell-value">30</span></td><td><span class="cell-label" aria-hidden="true">Coverage &amp; Proof Linkage</span><span class="cell-value">Scans all positive semantic modules while filtering conservation/patch proofs, surfacing <strong>9 newly exposed unique statutory conflicts</strong> (Civil Code movable-security pathologies I–V, Company Law Arts. 250/253 inversions &amp; board deadlock, Criminal Law Arts. 70/71 merge inversion)</span></td></tr>
+<tr><th scope="row">Unified 5-Channel Deduplicated Total</th><td class="num"><span class="cell-label" aria-hidden="true">Raw Findings</span><span class="cell-value"><strong>624</strong></span></td><td class="num"><span class="cell-label" aria-hidden="true">Deduplicated Links</span><span class="cell-value"><strong>550</strong></span></td><td><span class="cell-label" aria-hidden="true">Coverage &amp; Proof Linkage</span><span class="cell-value">74 cross-channel duplicates merged cleanly → <strong>16 confirmed + 534 awaiting review = 550</strong> (<strong>349</strong> backed by Lean 4 proofs)</span></td></tr>
+</tbody></table></div>
         <div class="editorial-note">
           <p><strong>Join Doctrinal Review:</strong> No coding or Lean background required — open the <a href="../defects/index.html"><strong>Defect Review Center</strong></a>, filter by your practice area, inspect the verbatim statutory text, and leave a plain-language doctrinal comment in three minutes.</p>
         </div>
@@ -267,6 +265,7 @@
         <p>
           All formalizations compile under pinned pure <strong>Lean 4.36.0</strong> with zero external math libraries (no Mathlib), zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and zero custom axioms. Every merge verifies native theorem inventory parity and runs complete axiom auditing.
         </p>
+<<<<<<< HEAD
         <div class="table-scroll">
           <table>
             <thead>
@@ -299,6 +298,13 @@
             </tbody>
           </table>
         </div>
+=======
+        <div class="dashboard-table audit"><table><thead><tr><th scope="col">Library</th><th scope="col" class="num">Lean Source Files</th><th scope="col" class="num">Axiom-Audited Theorems</th><th scope="col">Axiom Boundary</th></tr></thead>
+<tbody><tr><th scope="row">Core Deep Library (<code>CnLaw</code>)</th><td class="num"><span class="cell-label" aria-hidden="true">Lean Source Files</span><span class="cell-value">901</span></td><td class="num"><span class="cell-label" aria-hidden="true">Axiom-Audited Theorems</span><span class="cell-value">10,194</span></td><td><span class="cell-label" aria-hidden="true">Axiom Boundary</span><span class="cell-value">Strictly bounded to standard logical axioms <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></span></td></tr>
+<tr><th scope="row">300-Statute National Library (<code>CnLawNational</code>)</th><td class="num"><span class="cell-label" aria-hidden="true">Lean Source Files</span><span class="cell-value">919</span></td><td class="num"><span class="cell-label" aria-hidden="true">Axiom-Audited Theorems</span><span class="cell-value">2,157</span></td><td><span class="cell-label" aria-hidden="true">Axiom Boundary</span><span class="cell-value">1,235 skeleton + 922 verbatim-norm theorems; zero <code>sorry</code></span></td></tr>
+<tr><th scope="row">Repository Total</th><td class="num"><span class="cell-label" aria-hidden="true">Lean Source Files</span><span class="cell-value"><strong>1,820</strong></span></td><td class="num"><span class="cell-label" aria-hidden="true">Axiom-Audited Theorems</span><span class="cell-value"><strong>12,351</strong></span></td><td><span class="cell-label" aria-hidden="true">Axiom Boundary</span><span class="cell-value"><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">Core Axiom Audit ↗</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">National Axiom Audit ↗</a></span></td></tr>
+</tbody></table></div>
+>>>>>>> 1216e5df (Use legible dashboard numerals and reflow coverage and review tables on narrow screens)
       </section>
     
     </article>

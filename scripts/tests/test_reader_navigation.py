@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import unittest
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 
 SITE = Path(__file__).resolve().parents[2] / "site"
@@ -43,6 +44,28 @@ class Links(HTMLParser):
 
 
 class ReaderNavigationTests(unittest.TestCase):
+    def test_dashboard_comparisons_and_mobile_labels(self):
+        for root in (SITE, SITE / "en"):
+            page = (root / "docs/dashboard.html").read_text(encoding="utf-8")
+            tables = {}
+            for block in page.split('<div class="dashboard-table ')[1:]:
+                name, markup = block.split('">', 1)
+                table = ElementTree.fromstring(markup.split("</div>", 1)[0])
+                headings = [h.text for h in table.findall("thead/tr/th")]
+                rows = table.findall("tbody/tr")
+                for row in rows:
+                    self.assertIsNotNone(row.find('th[@scope="row"]'))
+                    labels = [s.text for s in row.findall('td/span[@class="cell-label"]')]
+                    self.assertEqual(labels, headings[1:])
+                tables[name] = rows
+            self.assertEqual(set(tables), {"layers", "coverage", "reviews", "channels", "audit"})
+            self.assertEqual([r.findtext("th") for r in tables["coverage"]],
+                             [r.findtext("th") for r in tables["reviews"]])
+            for row in tables["reviews"][:-1]:
+                review, discussion = row.findall(".//a")
+                self.assertIn("defects/index.html?dept=", review.get("href"))
+                self.assertIn("/issues/", discussion.get("href"))
+
     def test_shared_navigation_and_language_switch(self):
         for root, other in [(SITE, SITE / "en"), (SITE / "en", SITE)]:
             for name in ORDER + ["docs/developer-guide.html", "docs/maintainer-playbook.html",
