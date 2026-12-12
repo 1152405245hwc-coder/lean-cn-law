@@ -588,6 +588,7 @@ def compute_rsi_metrics(
 ) -> RSIMetrics:
     """Compute deterministic RSI governance metrics from a repo snapshot dict."""
     ref_now = now or _parse_iso_dt(snapshot.get("generated_at")) or datetime.now(timezone.utc)
+    ref_now = ref_now.replace(microsecond=0)
     cutoff = ref_now - timedelta(hours=window_hours)
 
     open_prs: list[dict[str, Any]] = list(snapshot.get("open_prs", []))
@@ -597,7 +598,7 @@ def compute_rsi_metrics(
     merged_recent = []
     for pr in merged_prs_all:
         merged_dt = _parse_iso_dt(pr.get("merged_at"))
-        if merged_dt is None or merged_dt >= cutoff:
+        if merged_dt is None or cutoff <= merged_dt <= ref_now:
             merged_recent.append(pr)
 
     issue_label_counter: Counter[str] = Counter()
@@ -1099,7 +1100,7 @@ def fetch_live_snapshot(
     max_pr_file_fetches: int = 40,
 ) -> dict[str, Any]:
     """Fetch live open PRs, open Issues, and recently merged PRs from GitHub REST API."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(timezone.utc).replace(microsecond=0)
     cutoff = now - timedelta(hours=window_hours)
 
     raw_open_prs = _gh_paginate(
@@ -1121,7 +1122,7 @@ def fetch_live_snapshot(
     merged_recent: list[dict[str, Any]] = []
     for pr in {p["number"]: p for p in raw_closed_prs}.values():
         merged_dt = _parse_iso_dt(pr.get("merged_at"))
-        if merged_dt and merged_dt >= cutoff:
+        if merged_dt and cutoff <= merged_dt <= now:
             merged_recent.append(pr)
 
     metadata = _fetch_open_pr_mergeability(repo, token) if raw_open_prs else {}

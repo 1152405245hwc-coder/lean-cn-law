@@ -382,6 +382,59 @@ class RSIDigestTests(unittest.TestCase):
                 rsi.run_triage_event(path, "workflow_run", "o/r", "token", dry_run=True)
                 item.assert_called_once_with("o/r", 1, "token", dry_run=True)
 
+    def test_live_merged_window_before_file_budget(self):
+        now = datetime(2026, 12, 12, 22, 35, 27, 900000, tzinfo=timezone.utc)
+        cutoff = "2026-12-11T22:35:27Z"
+        upper = "2026-12-12T22:35:27Z"
+        rows = [
+            {"number": n, "merged_at": stamp, "user": {"login": author}}
+            for n, stamp, author in [
+                (1725, "2026-12-12T22:35:28Z", "future"),
+                (1723, "2026-12-12T22:35:29Z", "future"),
+                (1720, "2026-12-12T22:35:30Z", "future"),
+                (100, "2026-12-11T22:35:26Z", "old"),
+                (101, None, "closed"),
+                (1, upper, "upper"),
+                *((n, cutoff, "lower") for n in range(2, 21)),
+            ]
+        ]
+        with patch.object(rsi, "datetime", wraps=datetime) as clock, patch.object(
+            rsi, "_gh_paginate", side_effect=[[], [], rows]
+        ) as paginate, patch.object(rsi, "fetch_pr_files", return_value=["CnLaw.lean"]) as files:
+            clock.now.return_value = now
+            snapshot = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "token", max_pr_file_fetches=0)
+        self.assertEqual(paginate.call_args.kwargs["updated_since"],
+                         datetime(2026, 12, 11, 22, 35, 27, tzinfo=timezone.utc))
+        self.assertEqual(snapshot["generated_at"], upper)
+        self.assertEqual([pr["number"] for pr in snapshot["merged_prs"]], list(range(1, 21)))
+        self.assertEqual([call.args[1] for call in files.call_args_list], list(range(1, 21)))
+        metrics = rsi.compute_rsi_metrics(snapshot)
+        self.assertEqual(metrics.merged_prs_window, 20)
+        self.assertEqual(metrics.merged_pr_authors, ["lower", "upper"])
+        self.assertEqual(metrics.known_hotspot_hits, 20)
+
+    def test_offline_merged_window_and_legacy_missing_time(self):
+        now = datetime(2026, 12, 12, 22, 35, 27, 900000, tzinfo=timezone.utc)
+        upper = "2026-12-12T22:35:27Z"
+        snapshot = {"generated_at": upper, "merged_prs": [
+            {"author": "before", "merged_at": "2026-12-11T22:35:26.999999Z", "files": ["CnLaw.lean"]},
+            {"author": "lower", "merged_at": "2026-12-11T22:35:27Z", "files": ["README.md"]},
+            {"author": "upper", "merged_at": upper, "files": ["README.md"]},
+            {"author": "after", "merged_at": "2026-12-12T22:35:27.000001Z", "files": ["CnLaw.lean"]},
+            {"author": "missing"},
+            {"author": "null", "merged_at": None},
+        ]}
+        with patch.object(rsi, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = now
+            for metrics in (rsi.compute_rsi_metrics(snapshot),
+                            rsi.compute_rsi_metrics(snapshot, now=now),
+                            rsi.compute_rsi_metrics({"merged_prs": snapshot["merged_prs"]})):
+                self.assertEqual(metrics.generated_at, upper)
+                self.assertEqual(metrics.merged_prs_window, 4)
+                self.assertEqual(metrics.merged_pr_authors, ["lower", "missing", "null", "upper"])
+                self.assertEqual(metrics.top_hotspots, [("README.md", 2, True)])
+                self.assertEqual(metrics.known_hotspot_hits, 2)
+
     def test_compute_metrics_and_render_markdown(self) -> None:
         now = datetime(2026, 12, 13, 6, 0, 0, tzinfo=timezone.utc)
         snapshot = {
