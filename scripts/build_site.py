@@ -1819,6 +1819,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             f" · 机器筛出待人工复核 <strong>{ls['candidate_to_review_total']} 项</strong>"
             f"（其中 <strong>{ls['candidate_with_lean_proof']} 项</strong>已附 Lean 4 数学证明，<strong>{ls['candidate_doctrinal_only']} 项</strong>纯法理/机械待核）——"
             '<a href="../docs/dashboard.html">查看完整进度仪表盘 →</a>'
+            f' · <a href="{GITHUB_BLOB}/reports/national_300_semantic_audit/review-ledger.md">语义候选复核记录 ↗</a>'
         )
         tab_all, tab_conf, tab_cand = "全部条目", "已人工复核实锤", "机器筛出待人工复核"
         lbl_dept, opt_dept_all = "法律部门", "全部法律部门"
@@ -1868,6 +1869,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             f" · <strong>{ls['candidate_to_review_total']}</strong> machine-screened candidates awaiting review "
             f"(<strong>{ls['candidate_with_lean_proof']}</strong> backed by Lean 4 mathematical proofs, <strong>{ls['candidate_doctrinal_only']}</strong> doctrinal/mechanical) — "
             '<a href="../docs/dashboard.html">View Progress Dashboard →</a>'
+            f' · <a href="{GITHUB_BLOB}/reports/national_300_semantic_audit/review-ledger.md">Semantic review history ↗</a>'
         )
         tab_all, tab_conf, tab_cand = "All Entries", "Confirmed", "Candidates Awaiting Review"
         lbl_dept, opt_dept_all = "Legal Department", "All Departments"
@@ -2078,8 +2080,13 @@ def check_phase3_isolated(root: Path = ROOT, *, base: str | None = None) -> list
         (root / "site" / "research" / "phase-3.html", "site/research/phase-3.html", render_phase3_research("zh")),
         (root / "site" / "en" / "research" / "phase-3.html", "site/en/research/phase-3.html", render_phase3_research("en")),
     ]
+    return check_isolated_pages(root, phase3_targets, base)
+
+
+def check_isolated_pages(root: Path, targets: list[tuple[Path, str, str]], base: str | None) -> list[str]:
+    """Allow an untouched base page or the exact regenerated output."""
     errors: list[str] = []
-    for path, rel, rendered in phase3_targets:
+    for path, rel, rendered in targets:
         if not path.is_file():
             errors.append(f"Missing {rel}")
             continue
@@ -2093,7 +2100,7 @@ def check_phase3_isolated(root: Path = ROOT, *, base: str | None = None) -> list
                 prev_norm = prev.replace("\r\n", "\n")
                 if cur != prev_norm and cur != rendered:
                     errors.append(
-                        f"Restore base {rel} or regenerate the complete Phase-3 page with scripts/build_site.py"
+                        f"Restore base {rel} or regenerate the complete page with scripts/build_site.py"
                     )
     return errors
 
@@ -2104,7 +2111,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--exclude-phase3",
         action="store_true",
-        help="Skip writing/checking site/{,en/}research/phase-3.html (for isolated topic PR checks)",
+        help="Skip shared Phase-3 and dashboard pages during topic regeneration",
     )
     parser.add_argument(
         "--check-topic",
@@ -2158,10 +2165,14 @@ def main(argv: list[str] | None = None) -> int:
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))
     dashboard_data = _load_dashboard_data(ROOT)
+    dashboards = [
+        (folder / "docs" / "dashboard.html", render_dashboard_page(lang, ROOT, data=dashboard_data))
+        for folder, lang in ((SITE_DIR, "zh"), (EN_SITE_DIR, "en"))
+    ]
+    if not args.exclude_phase3 and not args.check_topic:
+        outputs.extend(dashboards)
     outputs.extend(
         [
-            (SITE_DIR / "docs" / "dashboard.html", render_dashboard_page("zh", ROOT, data=dashboard_data)),
-            (EN_SITE_DIR / "docs" / "dashboard.html", render_dashboard_page("en", ROOT, data=dashboard_data)),
             (SITE_DIR / "defects" / "index.html", render_defects_center_page("zh", ROOT, data=dashboard_data)),
             (EN_SITE_DIR / "defects" / "index.html", render_defects_center_page("en", ROOT, data=dashboard_data)),
         ]
@@ -2179,6 +2190,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check_topic:
         phase3_errors = check_phase3_isolated(ROOT, base=args.base)
+        phase3_errors.extend(check_isolated_pages(
+            ROOT, [(p, p.relative_to(ROOT).as_posix(), body) for p, body in dashboards], args.base
+        ))
         if phase3_errors:
             for err in phase3_errors:
                 print(err, file=sys.stderr)
