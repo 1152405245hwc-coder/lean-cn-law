@@ -5,6 +5,8 @@ from pathlib import Path
 
 import z3
 
+from review_examples import examples
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "CnLaw/Generated/BoundaryWitnesses.lean"
 POLICY_URL = "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5211524/content.html"
@@ -116,6 +118,9 @@ def certificates():
 import CnLaw.Semantics.Constitutional.Legislation.Procedure
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
 import CnLaw.Examples.ExceptionCases
+import CnLaw.Findings.NationalZ3Discoveries
+import CnLaw.Semantics.Social.LaborContract.DispatchRatio
+import CnLaw.Semantics.Social.LaborContract.Basic
 
 namespace CnLaw.Search
 open CnLaw.Semantics.Legislation CnLaw.Semantics.IncomeTax
@@ -131,6 +136,7 @@ theorem adjacent_bonus_inversions :
     {conjunction} := by decide
 
 {rule_pair_certificates()}
+{examples(ROOT)}
 end CnLaw.Search
 """
 

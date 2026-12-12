@@ -1241,6 +1241,10 @@ def main(argv: list[str] | None = None) -> int:
     ]:
         d.mkdir(parents=True, exist_ok=True)
 
+    # The review pages bundle live indexes and are built on deployment, not committed.
+    import build_review
+    build_review.build(ROOT, check=args.check or args.check_topic)
+
     outputs: list[tuple[Path, str]] = []
     if not args.exclude_phase3 and not args.check_topic:
         outputs.extend(

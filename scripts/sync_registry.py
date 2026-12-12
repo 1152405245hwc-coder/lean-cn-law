@@ -1156,6 +1156,8 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
         out.append("          </div>")
         out.append("        </div>")
     out.append("      </div>")
+    review_label = "查看线索，参与法学复核" if lang == "zh" else "Review a legal question"
+    out.append(f'      <p><a class="action-secondary" href="review.html">{review_label} →</a></p>')
     return "\n".join(out)
 
 
