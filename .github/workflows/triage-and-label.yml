@@ -11,8 +11,12 @@ name: Triage & Auto-Label Issues and PRs
 on:
   issues:
     types: [opened, edited]
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows: ["Verify Lean 4 Formalization & Corpus Sync"]
+    types: [requested]
+  schedule:
+    # Reconcile missing labels even for conflicting PRs that cannot start CI.
+    - cron: "17,47 * * * *"
   workflow_dispatch:
     inputs:
       item_number:
@@ -28,15 +32,15 @@ on:
 permissions:
   contents: read
   issues: write
-  pull-requests: write
+  pull-requests: read
 
 concurrency:
-  group: triage-and-label-${{ github.event.issue.number || github.event.pull_request.number || github.event.inputs.item_number || github.run_id }}
+  group: triage-and-label-${{ github.event.issue.number || github.event.workflow_run.id || github.event.inputs.item_number || github.run_id }}
   cancel-in-progress: false
 
 jobs:
   triage:
-    if: github.actor != 'github-actions[bot]'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted main (never fork PR code)
@@ -54,9 +58,6 @@ jobs:
       - name: Classify and apply missing triage labels
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_EVENT_NAME: ${{ github.event_name }}
-          GITHUB_EVENT_PATH: ${{ github.event_path }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
           INPUT_ITEM_NUMBER: ${{ github.event.inputs.item_number }}
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |

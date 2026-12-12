@@ -550,7 +550,34 @@ class RSIMetrics:
     single_article_pr_ratio: float = 0.0
     owner_decision_items: list[dict[str, Any]] = field(default_factory=list)
     legal_review_items: list[dict[str, Any]] = field(default_factory=list)
+    review_queue: dict[str, list[int]] = field(default_factory=dict)
+    open_prs_mergeability_unknown: int = 0
     recommendations: list[str] = field(default_factory=list)
+
+
+def review_stage(pr: dict[str, Any]) -> str:
+    """Suggest the next check only. Never authorize a merge."""
+    if pr.get("draft"):
+        return "Draft"
+    state = str(pr.get("mergeable")).upper()
+    if state in {"CONFLICTING", "FALSE"}:
+        return "Conflict after approval" if pr.get("approval_seen") else "Conflict"
+    if state not in {"MERGEABLE", "TRUE"}:
+        return "Merge state unknown"
+    if pr.get("changes_requested"):
+        return "Changes requested"
+    if pr.get("checks") != "SUCCESS":
+        return "Check CI"
+    labels = _extract_label_names(pr)
+    if LABEL_OWNER_DECISION in labels:
+        return "Owner decision"
+    if LABEL_LEGAL_REVIEW in labels or "legal-review" in labels:
+        return "Legal review"
+    if pr.get("approved_head"):
+        return "Recheck before merge"
+    if pr.get("approval_seen"):
+        return "Re-review updated head"
+    return "Independent review"
 
 
 def compute_rsi_metrics(
@@ -596,6 +623,8 @@ def compute_rsi_metrics(
     draft_count = 0
     unlabeled_prs = 0
     conflicting_prs = 0
+    queue: dict[str, list[int]] = {}
+    unknown = 0
     single_pr_count = 0
 
     for pr in open_prs:
@@ -612,13 +641,17 @@ def compute_rsi_metrics(
         mergeable = str(pr.get("mergeable", "")).upper()
         if mergeable in {"CONFLICTING", "FALSE"}:
             conflicting_prs += 1
+        if mergeable not in {"CONFLICTING", "FALSE", "MERGEABLE", "TRUE"}:
+            unknown += 1
+        if "number" in pr:
+            queue.setdefault(review_stage(pr), []).append(int(pr["number"]))
         if is_single_article_pr(pr):
             single_pr_count += 1
         for fpath in pr.get("files", []):
             hotspot_counter[fpath] += 1
         if LABEL_OWNER_DECISION in labels:
             owner_items.append({"kind": "PR", **pr})
-        if LABEL_LEGAL_REVIEW in labels:
+        if LABEL_LEGAL_REVIEW in labels or "legal-review" in labels:
             legal_items.append({"kind": "PR", **pr})
 
     for pr in merged_recent:
@@ -666,6 +699,8 @@ def compute_rsi_metrics(
         recs.append(
             f"{conflicting_prs} open PRs report merge conflicts: notify authors to rebase onto latest `main`."
         )
+    if unknown:
+        recs.append(f"Mergeability unknown for {unknown} open PRs: the reported conflict count is incomplete.")
     if not recs:
         recs.append("Repository flow looks healthy: zero hotspot storms, low spam ratio, and no blocking owner decisions.")
 
@@ -681,6 +716,8 @@ def compute_rsi_metrics(
         open_prs_draft=draft_count,
         open_prs_unlabeled=unlabeled_prs,
         open_prs_conflicting=conflicting_prs,
+        review_queue=queue,
+        open_prs_mergeability_unknown=unknown,
         open_issues_total=len(open_issues),
         merged_prs_window=len(merged_recent),
         merged_pr_authors=merged_authors,
@@ -709,11 +746,11 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
         "",
         "| Metric | Count | Signal |",
         "| --- | ---: | --- |",
-        f"| Open PRs (Ready / Draft) | {metrics.open_prs_total} ({metrics.open_prs_ready} / {metrics.open_prs_draft}) | Conflicting: {metrics.open_prs_conflicting}, Unlabeled: {metrics.open_prs_unlabeled} |",
+        f"| Open PRs (Ready / Draft) | {metrics.open_prs_total} ({metrics.open_prs_ready} / {metrics.open_prs_draft}) | Conflicting: {metrics.open_prs_conflicting}, Mergeability unknown: {metrics.open_prs_mergeability_unknown}, Unlabeled: {metrics.open_prs_unlabeled} |",
         f"| Open Issues | {metrics.open_issues_total} | Single-article claim ratio: {metrics.single_article_issue_ratio:.1%} ({metrics.single_article_issue_count}/{metrics.open_issues_total}) |",
         f"| Merged PRs ({metrics.window_hours}h) | {metrics.merged_prs_window} | Unique authors: {len(metrics.merged_pr_authors)} |",
         f"| Single-Article PR Ratio | {metrics.single_article_pr_count}/{metrics.open_prs_total} | {metrics.single_article_pr_ratio:.1%} |",
-        f"| Known Hotspot Touches | {metrics.known_hotspot_hits} | Across open + {metrics.window_hours}h merged PRs |",
+        f"| Known Hotspot Touches | {metrics.known_hotspot_hits} | Sampled files across open + {metrics.window_hours}h merged PRs |",
         "",
         f"## 2. Priority Owner Decisions (`{LABEL_OWNER_DECISION}`: {len(metrics.owner_decision_items)})",
         "",
@@ -764,6 +801,11 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
     for rec in metrics.recommendations:
         lines.append(f"- {rec}")
 
+    lines.append("")
+    lines.extend(["## Review queue", "", "Refresh CI, threads and head SHA before merging.", ""])
+    for stage, numbers in sorted(metrics.review_queue.items()):
+        links = [f"[#{n}](https://github.com/{metrics.repo}/pull/{n})" for n in sorted(numbers)]
+        lines.append(f"- **{stage} ({len(numbers)})** " + ", ".join(links))
     lines.append("")
     return "\n".join(lines)
 
@@ -824,17 +866,20 @@ def _gh_request(
         raise RuntimeError(f"GitHub API network error on {url}: {exc}") from exc
 
 
-def _gh_paginate(url: str, token: str, *, max_pages: int = 20) -> list[Any]:
+def _gh_paginate(url: str, token: str, *, updated_since: datetime | None = None) -> list[Any]:
     items: list[Any] = []
     next_url: str | None = url
-    pages = 0
-    while next_url and pages < max_pages:
+    while next_url:
         data, headers = _gh_request("GET", next_url, token)
         if isinstance(data, list):
             items.extend(data)
         else:
-            break
-        pages += 1
+            raise ValueError("Expected a list from GitHub pagination")
+        # Closed PRs are sorted by updated_at descending. A merge updates the PR.
+        if updated_since and data:
+            oldest = _parse_iso_dt(data[-1].get("updated_at"))
+            if oldest and oldest < updated_since:
+                break
         link_header = headers.get("link", "")
         match = _LINK_NEXT_RE.search(link_header)
         next_url = match.group(1) if match else None
@@ -898,7 +943,26 @@ def run_triage_event(
         planned = classify_issue(title, body, existing)
         return apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
 
-    if event_name in {"pull_request", "pull_request_target"}:
+    if event_name in {"workflow_run", "schedule"}:
+        # Read only trusted GitHub metadata. No PR checkout, caches or artifacts.
+        run = payload.get("workflow_run", {})
+        scheduled = event_name == "schedule"
+        if not scheduled and (run.get("event") != "pull_request" or not run.get("head_sha")):
+            return []
+        prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
+        added: list[str] = []
+        for pr in prs:
+            if pr["draft"]:
+                continue
+            if scheduled:
+                if set(_extract_label_names(pr)) & set(TRACK_LABELS):
+                    continue
+            elif pr["head"]["sha"] != run["head_sha"]:
+                continue
+            added.extend(run_triage_item(repo, int(pr["number"]), token, dry_run=dry_run))
+        return added
+
+    if event_name == "pull_request":
         pr = payload.get("pull_request") or {}
         number = int(pr["number"])
         existing = _extract_label_names(pr)
@@ -920,15 +984,111 @@ def run_triage_item(
 ) -> list[str]:
     """Classify and optionally label a single existing Issue or PR by number."""
     item, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/issues/{item_number}", token)
+    if item.get("state") == "closed" or item.get("draft"):
+        return []
     existing = _extract_label_names(item)
     if "pull_request" in item:
         pr_meta, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{item_number}", token)
+        if pr_meta.get("draft") or pr_meta.get("state") == "closed":
+            return []
         head_ref = str((pr_meta.get("head") or {}).get("ref", ""))
         changed_files = fetch_pr_files(repo, item_number, token)
         planned = classify_pr(changed_files, existing, head_ref=head_ref)
     else:
         planned = classify_issue(str(item.get("title", "")), str(item.get("body") or ""), existing)
     return apply_labels_to_item(repo, item_number, planned, token, dry_run=dry_run)
+
+
+_OPEN_QUERY = """
+query($owner:String!, $name:String!, $cursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequests(states:OPEN, first:40, after:$cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number headRefOid mergeable reviewDecision author { login }
+        latestOpinionatedReviews(first:50) {
+          pageInfo { hasNextPage }
+          nodes { state author { login __typename } commit { oid } }
+        }
+        commits(last:1) { nodes { commit { statusCheckRollup {
+          state contexts(first:50) {
+            pageInfo { hasNextPage }
+            nodes { ... on CheckRun { name conclusion status } }
+          }
+        } } } }
+      }
+    }
+  }
+}
+"""
+
+
+def _review_metadata(node: dict[str, Any]) -> dict[str, Any]:
+    if not node.get("latestOpinionatedReviews") or not node.get("commits"):
+        return {"mergeable": node["mergeable"]}
+    reviews = node["latestOpinionatedReviews"]
+    author = (node.get("author") or {}).get("login")
+    opinions = [r for r in reviews["nodes"] if r.get("author")
+                and r["author"]["__typename"] == "User" and r["author"]["login"] != author]
+    approvals = [r for r in opinions if r["state"] == "APPROVED"]
+    commits = node["commits"]["nodes"]
+    rollup = (commits[-1]["commit"]["statusCheckRollup"] if commits else None) or {}
+    contexts = rollup.get("contexts", {})
+    checks = {c["name"] for c in contexts.get("nodes", [])
+              if c.get("status") == "COMPLETED" and c.get("conclusion") == "SUCCESS"}
+    complete = not contexts.get("pageInfo", {}).get("hasNextPage")
+    passed = complete and {"verify", "verify-national"} <= checks and rollup.get("state") == "SUCCESS"
+    return {
+        "mergeable": node["mergeable"],
+        "approval_seen": bool(approvals),
+        "approved_head": not reviews["pageInfo"]["hasNextPage"] and any(
+            (r.get("commit") or {}).get("oid") == node["headRefOid"] for r in approvals
+        ),
+        "changes_requested": node["reviewDecision"] == "CHANGES_REQUESTED" or any(
+            r["state"] == "CHANGES_REQUESTED" for r in opinions
+        ),
+        "checks": "SUCCESS" if passed else "RECHECK",
+    }
+
+
+def _fetch_open_pr_mergeability(repo: str, token: str) -> dict[tuple[int, str], dict[str, Any]]:
+    """Read known mergeability in batches, keyed by PR number and head SHA."""
+    if not token:
+        return {}
+    owner, name = repo.split("/", 1)
+    query = _OPEN_QUERY
+    result: dict[tuple[int, str], dict[str, Any]] = {}
+    cursor: str | None = None
+    seen_cursors: set[str] = set()
+    while True:
+        try:
+            data, _ = _gh_request(
+                "POST", f"{API_BASE}/graphql", token,
+                {"query": query, "variables": {"owner": owner, "name": name, "cursor": cursor}},
+            )
+            if not isinstance(data, dict) or data.get("errors"):
+                break
+            connection = data["data"]["repository"]["pullRequests"]
+            nodes = connection["nodes"]
+            page_info = connection["pageInfo"]
+        except (RuntimeError, OSError, ValueError, KeyError, TypeError):
+            # Preserve successful earlier pages; absent entries remain unknown.
+            break
+        if not isinstance(nodes, list) or not isinstance(page_info, dict):
+            break
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            number, head, status = node.get("number"), node.get("headRefOid"), node.get("mergeable")
+            if type(number) is int and isinstance(head, str) and head and status in ("MERGEABLE", "CONFLICTING", "UNKNOWN"):
+                result[(number, head)] = _review_metadata(node)
+        if page_info.get("hasNextPage") is not True:
+            break
+        cursor = page_info.get("endCursor")
+        if not isinstance(cursor, str) or not cursor or cursor in seen_cursors:
+            break
+        seen_cursors.add(cursor)
+    return result
 
 
 def fetch_live_snapshot(
@@ -955,18 +1115,19 @@ def fetch_live_snapshot(
     raw_closed_prs = _gh_paginate(
         f"{API_BASE}/repos/{repo}/pulls?{urlencode({'state': 'closed', 'sort': 'updated', 'direction': 'desc', 'per_page': 100})}",
         token,
-        max_pages=3,
+        updated_since=cutoff,
     )
 
     merged_recent: list[dict[str, Any]] = []
-    for pr in raw_closed_prs:
+    for pr in {p["number"]: p for p in raw_closed_prs}.values():
         merged_dt = _parse_iso_dt(pr.get("merged_at"))
         if merged_dt and merged_dt >= cutoff:
             merged_recent.append(pr)
 
+    metadata = _fetch_open_pr_mergeability(repo, token) if raw_open_prs else {}
     file_fetches = 0
     open_prs_out: list[dict[str, Any]] = []
-    for pr in raw_open_prs:
+    for pr in {p["number"]: p for p in raw_open_prs}.values():
         files: list[str] = []
         if file_fetches < max_pr_file_fetches:
             files = fetch_pr_files(repo, int(pr["number"]), token)
@@ -976,6 +1137,7 @@ def fetch_live_snapshot(
                 "number": pr["number"],
                 "title": pr.get("title", ""),
                 "draft": bool(pr.get("draft", False)),
+                **metadata.get((pr["number"], (pr.get("head") or {}).get("sha")), {"mergeable": "UNKNOWN"}),
                 "author": (pr.get("user") or {}).get("login", "unknown"),
                 "url": pr.get("html_url", ""),
                 "labels": _extract_label_names(pr),
@@ -1032,7 +1194,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json-out", type=Path, help="Optionally write structured metrics JSON")
     parser.add_argument("--max-pr-file-fetches", type=int, default=40, help="Cap live PR file-list API fetches")
     parser.add_argument("--triage-event", type=Path, help="Run GitHub Actions event triage from GITHUB_EVENT_PATH")
-    parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / pull_request_target)")
+    parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / workflow_run / schedule)")
     parser.add_argument("--triage-item", type=int, help="Run triage on a single Issue or PR number")
     parser.add_argument("--dry-run", action="store_true", help="Do not mutate GitHub labels")
     return parser

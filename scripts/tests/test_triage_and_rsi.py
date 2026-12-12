@@ -10,6 +10,7 @@ import re
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -102,7 +103,9 @@ class TriageWorkflowSecurityTests(unittest.TestCase):
     def test_fork_safety_guards_present(self) -> None:
         self.assertIn("ref: main", self.text)
         self.assertIn("persist-credentials: false", self.text)
-        self.assertIn("pull_request_target:", self.text)
+        self.assertNotIn("pull_request_target:", self.text)
+        self.assertIn("workflow_run:", self.text)
+        self.assertIn("schedule:", self.text)
         self.assertNotIn("pull_request.head", self.text)
         self.assertNotIn("github.event.issue.title", self.text)
         self.assertNotIn("github.event.issue.body", self.text)
@@ -110,7 +113,7 @@ class TriageWorkflowSecurityTests(unittest.TestCase):
         self.assertNotIn("github.event.pull_request.body", self.text)
         self.assertIn("contents: read", self.text)
         self.assertIn("issues: write", self.text)
-        self.assertIn("pull-requests: write", self.text)
+        self.assertIn("pull-requests: read", self.text)
 
 
 class IssueAndPrTriageLogicTests(unittest.TestCase):
@@ -247,6 +250,137 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
 
 
 class RSIDigestTests(unittest.TestCase):
+    @staticmethod
+    def _graphql_page(nodes, cursor=None):
+        return {
+            "data": {"repository": {"pullRequests": {
+                "nodes": nodes,
+                "pageInfo": {"hasNextPage": cursor is not None, "endCursor": cursor},
+            }}},
+        }, {}
+
+    def test_live_mergeability_paginated(self) -> None:
+        prs = [{"number": n, "head": {"sha": f"sha-{n}"}, "labels": ["track:lean"]}
+               for n in range(1, 12)]
+        prs[-1].pop("head")
+        nodes = [{"number": n, "headRefOid": f"sha-{n}", "mergeable": "CONFLICTING"}
+                 for n in range(1, 6)]
+        nodes += [
+            {"number": 6, "headRefOid": "sha-6", "mergeable": "MERGEABLE"},
+            {"number": 7, "headRefOid": "sha-7", "mergeable": "UNKNOWN"},
+            {"number": 9, "headRefOid": "changed", "mergeable": "CONFLICTING"},
+            {"number": 10, "headRefOid": "sha-10"},
+            {"number": 11, "headRefOid": "sha-11", "mergeable": "CONFLICTING"},
+            {"number": 99, "headRefOid": "sha-99", "mergeable": "CONFLICTING"},
+        ]
+        with patch.object(rsi, "_gh_request", side_effect=[
+            (prs, {}), ([], {}), ([], {}),
+            self._graphql_page(nodes[:3], "page-2"),
+            self._graphql_page(nodes[3:]),
+        ]) as request:
+            snapshot = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "test-token", max_pr_file_fetches=0)
+        self.assertEqual(request.call_count, 5)
+        for call, cursor in zip(request.call_args_list[3:], (None, "page-2")):
+            method, url, token, payload = call.args
+            self.assertEqual((method, url, token), ("POST", f"{rsi.API_BASE}/graphql", "test-token"))
+            self.assertEqual(payload["variables"], {
+                "owner": "lean-cn-law", "name": "lean-cn-law", "cursor": cursor,
+            })
+            self.assertIn("first:40", payload["query"])
+            self.assertIn("number headRefOid mergeable", payload["query"])
+        self.assertEqual([pr["mergeable"] for pr in snapshot["open_prs"]],
+                         ["CONFLICTING"] * 5 + ["MERGEABLE"] + ["UNKNOWN"] * 5)
+        metrics = rsi.compute_rsi_metrics(snapshot)
+        self.assertEqual(metrics.open_prs_total, 11)
+        self.assertEqual(metrics.open_prs_conflicting, 5)
+        self.assertEqual(metrics.open_prs_mergeability_unknown, 5)
+        markdown = rsi.render_rsi_markdown(metrics)
+        self.assertIn("Conflicting: 5, Mergeability unknown: 5", markdown)
+        self.assertIn("5 open PRs report merge conflicts", markdown)
+
+    def test_live_mergeability_partial_failure(self) -> None:
+        prs = [{"number": n, "head": {"sha": f"sha-{n}"}} for n in (1, 2)]
+        first = self._graphql_page(
+            [{"number": 1, "headRefOid": "sha-1", "mergeable": "CONFLICTING"}], "next",
+        )
+        for failure in (
+            RuntimeError("API unavailable"), ValueError("invalid JSON"), OSError("timeout"),
+            ({"errors": [{"message": "denied"}], "data": None}, {}),
+            ({"data": {"repository": None}}, {}),
+            (None, {}),
+        ):
+            with self.subTest(failure=failure), patch.object(rsi, "_gh_request", side_effect=[
+                (prs, {}), ([], {}), ([], {}), first, failure,
+            ]) as request:
+                snapshot = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "test-token", max_pr_file_fetches=0)
+                self.assertEqual(request.call_count, 5)
+                metrics = rsi.compute_rsi_metrics(snapshot)
+                self.assertEqual(metrics.open_prs_conflicting, 1)
+                self.assertEqual(metrics.open_prs_mergeability_unknown, 1)
+
+    def test_mergeability_unavailable_or_bad_cursor(self) -> None:
+        with patch.object(rsi, "_gh_request") as request:
+            self.assertEqual(rsi._fetch_open_pr_mergeability(rsi.DEFAULT_REPO, ""), {})
+            request.assert_not_called()
+        for response in (
+            RuntimeError("denied"),
+            ({"data": {"repository": {"pullRequests": {"nodes": []}}}}, {}),
+            self._graphql_page([], ""),
+        ):
+            with self.subTest(response=response), patch.object(rsi, "_gh_request", side_effect=[response]) as request:
+                self.assertEqual(rsi._fetch_open_pr_mergeability(rsi.DEFAULT_REPO, "test-token"), {})
+                self.assertEqual(request.call_count, 1)
+        repeated = self._graphql_page([], "same")
+        with patch.object(rsi, "_gh_request", side_effect=[repeated, repeated]) as request:
+            self.assertEqual(rsi._fetch_open_pr_mergeability(rsi.DEFAULT_REPO, "test-token"), {})
+            self.assertEqual(request.call_count, 2)
+
+    def test_offline_mergeability_and_conflict_threshold(self) -> None:
+        values = [False, "false", "CONFLICTING", "conflicting",
+                  True, "true", "MERGEABLE", "mergeable", None, "UNKNOWN", "invalid"]
+        prs = [{"mergeable": value, "labels": ["track:lean"]} for value in values]
+        prs.append({"labels": ["track:lean"]})
+        for count in (4, 5):
+            with self.subTest(count=count):
+                metrics = rsi.compute_rsi_metrics({"open_prs": prs})
+                self.assertEqual(metrics.open_prs_conflicting, count)
+                self.assertEqual(metrics.open_prs_mergeability_unknown, 4)
+                self.assertEqual(any("report merge conflicts" in rec for rec in metrics.recommendations), count >= 5)
+                self.assertTrue(any("conflict count is incomplete" in rec for rec in metrics.recommendations))
+                self.assertNotIn("Repository flow looks healthy", rsi.render_rsi_markdown(metrics))
+            prs.append({"mergeable": False, "labels": ["track:lean"]})
+
+
+    def test_queue_precedence_and_stale_head(self):
+        pr = {"mergeable": "MERGEABLE", "checks": "SUCCESS", "approval_seen": True}
+        self.assertEqual(rsi.review_stage(pr), "Re-review updated head")
+        pr["approved_head"] = True
+        self.assertEqual(rsi.review_stage(pr), "Recheck before merge")
+        for label, stage in [("legal-review", "Legal review"), ("needs-owner-decision", "Owner decision")]:
+            self.assertEqual(rsi.review_stage(dict(pr, labels=[label])), stage)
+        self.assertEqual(rsi.review_stage(dict(pr, mergeable=False)), "Conflict after approval")
+        self.assertEqual(rsi.review_stage(dict(pr, draft=True)), "Draft")
+        self.assertEqual(rsi.review_stage(dict(pr, changes_requested=True)), "Changes requested")
+
+    def test_fourth_closed_page_and_cutoff(self):
+        pages = [([{"updated_at": f"2026-01-0{day}T00:00:00Z"}],
+                  {"link": f'<https://api.github.com/{day}>; rel="next"'}) for day in (5,4,3,2)]
+        with patch.object(rsi, "_gh_request", side_effect=pages):
+            rows = rsi._gh_paginate("start", "token", updated_since=datetime(2026,1,3,tzinfo=timezone.utc))
+        self.assertEqual(len(rows), 4)
+
+    def test_workflow_run_matches_head_without_checkout(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "event.json"
+            path.write_text(json.dumps({"workflow_run": {"event": "pull_request", "head_sha": "a"}}))
+            rows = [{"number": n, "draft": n == 3, "head": {"sha": sha}}
+                    for n, sha in enumerate(["b", "a", "c", "a"])]
+            with patch.object(rsi, "_gh_paginate", return_value=rows), patch.object(
+                rsi, "run_triage_item", return_value=["demo"]
+            ) as item:
+                rsi.run_triage_event(path, "workflow_run", "o/r", "token", dry_run=True)
+                item.assert_called_once_with("o/r", 1, "token", dry_run=True)
+
     def test_compute_metrics_and_render_markdown(self) -> None:
         now = datetime(2026, 12, 13, 6, 0, 0, tzinfo=timezone.utc)
         snapshot = {
@@ -372,6 +506,7 @@ class RSIDigestTests(unittest.TestCase):
             self.assertIn("PR #102", out_md.read_text(encoding="utf-8"))
             parsed = json.loads(out_json.read_text(encoding="utf-8"))
             self.assertEqual(parsed["merged_prs_window"], 1)
+            self.assertEqual(parsed["open_prs_mergeability_unknown"], 0)
 
 
 if __name__ == "__main__":
