@@ -537,6 +537,7 @@ class RSIMetrics:
     open_prs_draft: int = 0
     open_prs_unlabeled: int = 0
     open_prs_conflicting: int = 0
+    open_prs_mergeability_unknown: int = 0
     open_issues_total: int = 0
     merged_prs_window: int = 0
     merged_pr_authors: list[str] = field(default_factory=list)
@@ -596,6 +597,7 @@ def compute_rsi_metrics(
     draft_count = 0
     unlabeled_prs = 0
     conflicting_prs = 0
+    unknown_mergeability_prs = 0
     single_pr_count = 0
 
     for pr in open_prs:
@@ -612,6 +614,8 @@ def compute_rsi_metrics(
         mergeable = str(pr.get("mergeable", "")).upper()
         if mergeable in {"CONFLICTING", "FALSE"}:
             conflicting_prs += 1
+        elif mergeable not in {"MERGEABLE", "TRUE"}:
+            unknown_mergeability_prs += 1
         if is_single_article_pr(pr):
             single_pr_count += 1
         for fpath in pr.get("files", []):
@@ -666,6 +670,10 @@ def compute_rsi_metrics(
         recs.append(
             f"{conflicting_prs} open PRs report merge conflicts: notify authors to rebase onto latest `main`."
         )
+    if unknown_mergeability_prs:
+        recs.append(
+            f"Mergeability unknown for {unknown_mergeability_prs} open PRs: the reported conflict count is incomplete."
+        )
     if not recs:
         recs.append("Repository flow looks healthy: zero hotspot storms, low spam ratio, and no blocking owner decisions.")
 
@@ -681,6 +689,7 @@ def compute_rsi_metrics(
         open_prs_draft=draft_count,
         open_prs_unlabeled=unlabeled_prs,
         open_prs_conflicting=conflicting_prs,
+        open_prs_mergeability_unknown=unknown_mergeability_prs,
         open_issues_total=len(open_issues),
         merged_prs_window=len(merged_recent),
         merged_pr_authors=merged_authors,
@@ -709,7 +718,7 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
         "",
         "| Metric | Count | Signal |",
         "| --- | ---: | --- |",
-        f"| Open PRs (Ready / Draft) | {metrics.open_prs_total} ({metrics.open_prs_ready} / {metrics.open_prs_draft}) | Conflicting: {metrics.open_prs_conflicting}, Unlabeled: {metrics.open_prs_unlabeled} |",
+        f"| Open PRs (Ready / Draft) | {metrics.open_prs_total} ({metrics.open_prs_ready} / {metrics.open_prs_draft}) | Conflicting: {metrics.open_prs_conflicting}, Mergeability unknown: {metrics.open_prs_mergeability_unknown}, Unlabeled: {metrics.open_prs_unlabeled} |",
         f"| Open Issues | {metrics.open_issues_total} | Single-article claim ratio: {metrics.single_article_issue_ratio:.1%} ({metrics.single_article_issue_count}/{metrics.open_issues_total}) |",
         f"| Merged PRs ({metrics.window_hours}h) | {metrics.merged_prs_window} | Unique authors: {len(metrics.merged_pr_authors)} |",
         f"| Single-Article PR Ratio | {metrics.single_article_pr_count}/{metrics.open_prs_total} | {metrics.single_article_pr_ratio:.1%} |",
@@ -931,6 +940,57 @@ def run_triage_item(
     return apply_labels_to_item(repo, item_number, planned, token, dry_run=dry_run)
 
 
+def _fetch_open_pr_mergeability(repo: str, token: str) -> dict[tuple[int, str], str]:
+    """Read known mergeability in batches, keyed by PR number and head SHA."""
+    if not token:
+        return {}
+    owner, name = repo.split("/", 1)
+    query = """
+    query($owner: String!, $name: String!, $cursor: String) {
+      repository(owner: $owner, name: $name) {
+        pullRequests(states: [OPEN], first: 100, after: $cursor,
+                     orderBy: {field: CREATED_AT, direction: DESC}) {
+          nodes { number headRefOid mergeable }
+          pageInfo { hasNextPage endCursor }
+        }
+      }
+    }
+    """
+    result: dict[tuple[int, str], str] = {}
+    cursor: str | None = None
+    seen_cursors: set[str] = set()
+    # Match the existing REST open-PR pagination limit.
+    for _ in range(20):
+        try:
+            data, _ = _gh_request(
+                "POST", f"{API_BASE}/graphql", token,
+                {"query": query, "variables": {"owner": owner, "name": name, "cursor": cursor}},
+            )
+            if not isinstance(data, dict) or data.get("errors"):
+                break
+            connection = data["data"]["repository"]["pullRequests"]
+            nodes = connection["nodes"]
+            page_info = connection["pageInfo"]
+        except (RuntimeError, OSError, ValueError, KeyError, TypeError):
+            # Preserve successful earlier pages; absent entries remain unknown.
+            break
+        if not isinstance(nodes, list) or not isinstance(page_info, dict):
+            break
+        for node in nodes:
+            if not isinstance(node, dict):
+                continue
+            number, head, status = node.get("number"), node.get("headRefOid"), node.get("mergeable")
+            if type(number) is int and isinstance(head, str) and head and status in ("MERGEABLE", "CONFLICTING"):
+                result[(number, head)] = status
+        if page_info.get("hasNextPage") is not True:
+            break
+        cursor = page_info.get("endCursor")
+        if not isinstance(cursor, str) or not cursor or cursor in seen_cursors:
+            break
+        seen_cursors.add(cursor)
+    return result
+
+
 def fetch_live_snapshot(
     repo: str,
     token: str,
@@ -938,7 +998,7 @@ def fetch_live_snapshot(
     window_hours: int = 24,
     max_pr_file_fetches: int = 40,
 ) -> dict[str, Any]:
-    """Fetch live open PRs, open Issues, and recently merged PRs from GitHub REST API."""
+    """Fetch live PRs and Issues via REST, and PR mergeability via GraphQL."""
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(hours=window_hours)
 
@@ -964,6 +1024,7 @@ def fetch_live_snapshot(
         if merged_dt and merged_dt >= cutoff:
             merged_recent.append(pr)
 
+    mergeability = _fetch_open_pr_mergeability(repo, token) if raw_open_prs else {}
     file_fetches = 0
     open_prs_out: list[dict[str, Any]] = []
     for pr in raw_open_prs:
@@ -976,6 +1037,7 @@ def fetch_live_snapshot(
                 "number": pr["number"],
                 "title": pr.get("title", ""),
                 "draft": bool(pr.get("draft", False)),
+                "mergeable": mergeability.get((pr["number"], (pr.get("head") or {}).get("sha")), "UNKNOWN"),
                 "author": (pr.get("user") or {}).get("login", "unknown"),
                 "url": pr.get("html_url", ""),
                 "labels": _extract_label_names(pr),
