@@ -78,16 +78,24 @@ def _checked_history_rows(editions, archived, articles, events):
         kind = event["kind"]
         decided, effective = day_key(event["decided"]), day_key(event["effective"])
         old, new = event["old_editions"], event["new_editions"]
-        if (ident in seen_events or kind not in {"enactment", "amendment", "repeal", "expiry"}
+        sources = event.get("source_editions", [])
+        if not isinstance(sources, list) or not all(isinstance(key, str) for key in sources):
+            raise ValueError(f"Invalid source edition sets for {ident}")
+        if (ident in seen_events or kind not in {"enactment", "amendment", "codification", "repeal", "expiry"}
                 or decided > effective or not (old or new) or set(old) & set(new)):
             raise ValueError(f"Invalid legislative event {ident}")
         seen_events.add(ident)
         if ((kind == "amendment" and not (old and new)) or (kind == "enactment" and old)
+                or (kind == "codification" and not ((old or sources) and new))
+                or (kind != "codification" and sources)
+                or set(sources) & (set(old) | set(new)) or len(set(sources)) != len(sources)
                 or (kind in {"expiry", "repeal"} and new)
                 or len(set(old)) != len(old) or len(set(new)) != len(new)):
             raise ValueError(f"Invalid old and new edition sets for {ident}")
-        if any(key not in meta for key in old + new):
+        if any(key not in meta for key in old + new + sources):
             raise ValueError(f"Missing edition metadata for {ident}")
+        if any(starts[key] > effective for key in sources):
+            raise ValueError(f"Source edition not yet in force at {ident}")
         if any(starts[key] != effective for key in new):
             raise ValueError(f"New edition effective date disagrees with {ident}")
         if any(key in old_ends or starts[key] >= effective for key in old):
@@ -96,7 +104,7 @@ def _checked_history_rows(editions, archived, articles, events):
             raise ValueError(f"An edition is introduced by multiple events: {ident}")
         introduced.update(new)
         histories.update(old + new)
-        end_reason = {"amendment": "superseded", "repeal": "repealed", "expiry": "expired"}
+        end_reason = {"amendment": "superseded", "codification": "repealed", "repeal": "repealed", "expiry": "expired"}
         for key in old:
             if kind not in end_reason:
                 raise ValueError("Enactment cannot terminate a previous edition")
@@ -108,7 +116,7 @@ def _checked_history_rows(editions, archived, articles, events):
         for change_index, change in enumerate(event["changes"]):
             if not isinstance(change, dict):
                 raise ValueError(f"Invalid change in {ident} at changes[{change_index}]")
-            before_keys, before = render_change_side(change.get("from"), old, ident, change_index, "from")
+            before_keys, before = render_change_side(change.get("from"), old + sources, ident, change_index, "from")
             after_keys, after = render_change_side(change.get("to"), new, ident, change_index, "to")
             if not (before_keys or after_keys):
                 raise ValueError(f"Empty provision change in {ident} at changes[{change_index}]")
@@ -135,11 +143,13 @@ def _checked_history_rows(editions, archived, articles, events):
             authority = "some " + render_position(
                 event["authority_position"], meta, f"{ident} at authority_position"
             )
+        source_field = f"    sourceEditions := {lean_list(map(lean_string, sources))},\n" if sources else ""
         event_rows.append(
             f"  {{ id := {lean_string(ident)}, kind := .{kind}, decided := {decided}, "
             f"effective := {effective},\n    source := {lean_string(event['source_url'])}, "
             f"authority := {authority},\n    oldEditions := {lean_list(map(lean_string, old))}, "
-            f"newEditions := {lean_list(map(lean_string, new))},\n    changes := {lean_list(changes)} }}"
+            f"newEditions := {lean_list(map(lean_string, new))},\n"
+            f"{source_field}    changes := {lean_list(changes)} }}"
         )
 
     version_rows = []

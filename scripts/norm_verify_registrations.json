@@ -87,7 +87,8 @@
         "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Personnel",
         "CnLaw.Kernel.Interpretation",
         "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.StandingCommitteeTerm",
-        "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions"
+        "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions",
+        "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel"
       ],
       "checks": [
         {
@@ -313,6 +314,83 @@
             },
             {
               "text": "corpus/constitution-history/edition-2018.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.quotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p1"
+            },
+            {
+              "declaration": "NormSemanticsPilot.constitution"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.quotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p2"
+            },
+            {
+              "declaration": "NormSemanticsPilot.constitution"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentText2018"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2018.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialText2018"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2018.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentText2004"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2004.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.historicalQuotationRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialText2004"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2004.txt"
+            }
+          ]
+        },
+        {
+          "function": "CnLawNormVerify.unavailableExtractionRegressions",
+          "arguments": [
+            {
+              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2004Art101p2"
+            },
+            {
+              "declaration": "NormSemanticsPilot.constitution"
             }
           ]
         }

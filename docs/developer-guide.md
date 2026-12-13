@@ -79,6 +79,9 @@ lean-cn-law/
 
 `CorpusPosition.pinAt` 先查当日有效的文本版本，再定位该版的条款。《劳动合同法》2007 年文本第 57 条自 2008 年 1 月 1 日生效；即使在 2012 年 12 月 28 日修法决定公布后，直到 2013 年 6 月 30 日仍定位旧版。7 月 1 日起定位修正文本，第 57 条新增的四项可逐项查询。特定合同的过渡安排还需适用修改决定。旧版随清单的 `historical_editions` 获取、校验，现行覆盖统计只计 `corpora`。修法事件关联实际改动的四个条号，旧、新位置分别固定正文摘要。[修法决定](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html) · [事件记录](../corpus/edition_events.json)
 
+法典化或跨规范整合使用 `Edition.Event` 的 `codification` 类型。事件的 `old_editions` 只列有明确废止依据的旧文本；`source_editions` 列未由本事件认定终止、但提供条文沿革来源的其他规范，`new_editions` 列新版本。`changes` 以各自版本和正文摘要记录多对多来去关系。吸收某一条文并不自动废止整个法律、行政法规，也不证明新规则与旧规则在法律效果上等价；须分别验证。
+
+
 运行 `python scripts/replay_dispatch_capital.py`，对第 57 条注册资本单项条件做双版本回归。脚本校验修法事件、整条映射和两版语料摘要，按 2013 年 6 月 30 日与 7 月 1 日选择版本。以整数分为单位，对旧版 50 万元、新版 200 万元各取少一分、等值、多一分。每行 `meets_minimum` 按同一 `inputs_fen` 顺序给出结果。证据不足时返回 `insufficient` 并以非零状态退出。比较不判断经营场所、设施、管理制度等其他条件、许可或登记结果，也不处理既有合同和已经营单位的过渡安排。
 
 全部现行文本都按清单中的版本生效日登记，即使尚未收录修法事件，也可以按日期定位；例如 2023 年修订《公司法》的版本起点为 2024 年 7 月 1 日，而非初次制定日或修订公布日。显式沿革事件继续决定旧版结束日期；未关联事件的历史档案不推定持续有效。版本定位只选择已收录的文本快照，不补造未知历史，也不替代条款级效力或个案时际适用判断。
@@ -154,7 +157,7 @@ python scripts/verify_all.py --base "<base-ref>"
 4. `scripts/test_*.py` 语料抓取回归测试；
 5. 平衡词法注释与字符串剥离后的全量 Lean 源码扫描（断言零 `sorry` / `admit` / `native_decide` / 自定义 `axiom`）；
 6. 枚举 `CnLaw/` 下所有源码模块及根目录 `CnLaw.lean`、`Main.lean`，以显式 Lake 目标编译，避免未被根模块导入的文件漏检；
-7. 通过 `scripts/lean_inventory.lean` 的原生解析器与编译后声明元数据，检查模块级 `set_option maxRecDepth`，并核对显式公开 `theorem`、有效的 `#print axioms` 清单及 `SEMANTIC_FAULTS`；再运行 `lake exe cnlaw-audit` 输出实务算例；
+7. 通过 `CnLawNormVerify.Inventory` 的原生解析器与编译后声明元数据，检查模块级 `set_option maxRecDepth`，并核对显式公开 `theorem`、有效的 `#print axioms` 清单及 `SEMANTIC_FAULTS`；再运行 `lake exe cnlaw-audit` 输出实务算例；
 8. `lake env lean CnLaw/AxiomAudit.lean`（逐项核对所有已登记声明的实际审计输出，包括不依赖公理的声明；空输出、缺项或畸形记录均失败，并断言依赖仅限 `{propext, Classical.choice, Quot.sound}`，零 `sorryAx` 与 `Lean.ofReduceBool`）。
 
 定理清单以 Lean 给出的完整名称为准，支持跨行声明、Unicode 标识符、`«转义名称»`、命名空间和 `_root_`；`private theorem`、结构的证明字段投影及编译器生成的辅助定理不计入显式公开定理。源码中的每个显式公开声明都必须与编译后元数据的声明位置对应，缺少对应项会失败。当前支持标准声明及命名空间、section、mutual、`in` 等已列明的命令形式；自定义命令宏、`run_cmd` 和其他未支持的命令会明确报错，不会静默跳过。本检查不声称支持任意 Lean 元编程。
@@ -577,6 +580,10 @@ check_card
 
 新建或迁移的实质法律模型应使用 `CnLaw.Kernel.LegalModel.Attributes` 提供的直接 `@[legal_model]` 声明与 `LegalModel α`，将实际模型值、版本化法源（`LawSource.SourceText`）及解释依据（`Interpretation.Reading`）关联。复用已核对的合法法源；若尚无国家库编号，使用显式待登记来源并保留正式法名、版本、条款定位和逐字引文，不伪造编号或把候选匹配视为确认。实际判断内部函数和法条所定义的表示类型也应在绑定审计范围内；纯计算工具、跨法抽象和仅供参考的原文不强行绑定具体法律。
 
-文件头列法条范围、版本及导航；按款组织类型、模型、首次使用处的法源及解释关联、回归证明。只使用一次的原文或解释可内联，复用时直接引用既有声明，不集中抄录所有法源或让作者维护平行的核验清单。不同版本同一法律模式优先共用计算，分别保留版本证据与实际适用范围。使用充分且可读的中文注释，讲清法律含义、前提、计量单位、已证性质与适用边界。
+文件头列法条范围、版本及导航；按款组织类型、模型、首次使用处的法源及解释关联、回归证明。只使用一次的原文或解释可内联，复用时直接引用既有声明，不集中抄录所有法源或让作者维护平行的核验清单。不同版本同一法律模式优先共用计算，分别保留版本证据与实际适用范围。 复用 `Kernel.Edition.Version`、`Selection`、`lookup` 和 `Event`：法律统一管理版别；专题限定已核对范围。按日唯一记录仅表明文本在记录中生效，个案过渡适用另查；缺失或冲突不默认现行版。沿革用正文摘要及结构路径关联真实前后条文；法典化中的终止版别和仍有效但提供来源的规范分开登记，未记录与明确新增/删除区分。使用充分且可读的中文注释，讲清法律含义、前提、计量单位、已证性质与适用边界。
 
-区分法条明文、配套规范、有权解释、建模假设及外部事实；解释依据不是被采纳的法律结论。缺证或有竞争解释时不得静默固定结果，使用既有 Interpretation/Candidate 与 InterpretiveAuthority 机制。不得从同名术语推定跨法适用，也不得为通过证明改变真实法律前提。普通 Semantics 不导入全国抽取 Norm 或 NormVerify；独立核验侧通过已审核法源快照和实际模型做定位、条件及结果比较。执行 `python3 scripts/build_norm_verify.py --check`、`lake build CnLaw.Generated.NormVerify CnLawNormVerify` 及全仓核验。真实样本、合成反例与历史无结构化数据分别记录，定位成功并非法律一致；缺少 Norm 或独立比较作为待核验状态而非自动阻断新模型。分部门逐步迁移既有模型，保留原证明与回归，不新增默认强制 CI 门槛。
+区分法条明文、配套规范、有权解释、建模假设及外部事实；解释依据不是被采纳的法律结论。缺证或有竞争解释时不得静默固定结果，使用既有 Interpretation/Candidate 与 InterpretiveAuthority 机制。不得从同名术语推定跨法适用，也不得为通过证明改变真实法律前提。普通 Semantics 不导入全国抽取 Norm 或 NormVerify；独立核验侧通过已审核法源快照和实际模型做定位、条件及结果比较。执行 `python3 scripts/build_norm_verify.py --check`、`lake build CnLaw.Generated.NormVerify CnLawNormVerify` 及全仓核验。真实样本、合成反例与历史无结构化数据分别记录，定位成功并非法律一致；缺少 Norm 或独立比较作为待核验状态而非自动阻断新模型。新增或修改的整个 Semantics 文件（包括 Shared）必须通过架构门禁：实质定义与表示类型关联完整解释和法源，纯辅助定义以 `@[legal_auxiliary "具体理由"]` 分类，普通模型不得依赖抽取或核验模块。未改动的历史文件分部门迁移。运行 `python3 scripts/check_semantics_conformance.py --base <base-commit>`。NormVerify 与结构门禁分离，失败暂不阻塞 CI，但独立审阅者必须明确处理差异和缺证。
+
+新增或修改 Semantics 中以 `LegalModel (List α)` 表示的明列范围，必须关联同一专题、同一实际模型的 `LegalModel.EnumerationMapping`：Lean 证明词组非空且不重复、映射值恰好覆盖明列对象，工具验证词组出现在版本原文中（同法同版的明确配套子款亦可提供词项）。非递归、无类型参数及索引的法律 `inductive` 构造子类别（含带载荷的和类型，不含纯记录）也受门禁：每一构造子须被至少一份实际版别映射覆盖，非明列的范围外或技术状态须说明理由，不能同时标作明列值。各版明列范围可小于类型全集；带载荷构造子的法定参数范围须在明确的类型化名单中核验，不以构造子头覆盖推定所有参数。组合值（如职务与人数）映射完整配对，门禁识别实际组合值中的嵌套构造子，不以两个边缘名单代替关联关系。需注入真实抽取的 `EnumerationProjection` 在本专题用 `@[norm_projection]` 专用核验描述（不当作法律模型或法律辅助），生成器从实际绑定自动发现，通用核验才读取抽取数据；不为每部法律新增核验手写文件。定理的命题须依赖已绑定法律模型；纯辅助证明声明理由，不重复绑定法源。纯模型反例采用匿名 example 和局部 let，不标法律属性；legal_auxiliary 仅用于非法律判断的计算辅助定义，通用回归复用并以有限必要为准，不将证明等同于法律解释正确。工程 Lean 驱动已归入 `CnLawNormVerify` 中独立的工具模块，普通 Semantics 不得依赖核验库，且其根入口不导入工程工具模块；核心 Python 实现按 `scripts/generation`、`scripts/verification`、`scripts/reporting` 归类，原命令只保留薄入口。历史 scripts 手写 Lean 仅允许删除式迁移，不增添新的法律专用代码。
+
+有限法律枚举须标记 `legal_action` 或 `legal_non_action`；动作类型必须复用 `CnLaw.Semantics.Shared.ActionVocabulary.Action` 或提供同专题唯一、法源与解释完整的有类型共享动作适配器，且已映射法定值不为空，每个明列范围的精确法源须在适配器主法源或明确支持依据中出现。共享动作概念可扩充，但不定义具体权限、全仓词义或默认证成；具体调用方必须结合对应版别原文与解释说明主体、对象、适用条件和效果。例如“决定批准”保留决定与批准两个动作成分，同一个机关决定批准不等同于自己执行批准。门禁检查新增/修改文件的角色和适配完整性，未修改旧文件仅诊断，不以名称或中文关键词猜动作；具体分类与解释仍待法学审阅。

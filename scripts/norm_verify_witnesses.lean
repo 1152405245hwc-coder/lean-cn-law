@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeLists
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteePersonnel
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeDecisions
@@ -1124,37 +1125,6 @@ private def record (label : String) (rules : List Norm) : Option Norm := do
   guard (clean r && r.amt.isEmpty && r.kind == .power && r.who == "全国人民代表大会")
   return r
 
-private def subjects : String → Option (List Subject)
-  | "国民经济和社会发展计划和计划执行情况的报告" => some [.developmentPlan, .planExecutionReport]
-  | "国家的预算和预算执行情况的报告" => some [.stateBudget, .budgetExecutionReport]
-  | "全国人民代表大会常务委员会不适当的决定" => some [.standingCommitteeDecision]
-  | "省、自治区和直辖市的建置" => some [.provinceEstablishment, .autonomousRegionEstablishment, .municipalityEstablishment]
-  | "特别行政区的设立及其制度" => some [.sarEstablishment, .sarSystem]
-  | "战争和和平的问题" => some [.warAndPeace]
-  | _ => none
-
-private def decodeListed (label : String) (rs : List Norm) : Option (List Action × List Subject) := do
-  let r ← record label rs
-  let verbs : List (String × List Action) :=
-    [("审查和批准", [.examine, .approve]), ("改变或者撤销", [.change, .revoke]),
-     ("批准", [.approve]), ("决定", [.decide])]
-  let [(actions, rest)] := verbs.filterMap (fun (verb, actions) =>
-    (r.what.dropPrefix? verb).map fun rest => (actions, rest.toString)) | none
-  return (actions, ← subjects rest)
-
-private def rows : List (String × List Action × List Subject) :=
-  [("（十）", [.examine,.approve], [.developmentPlan,.planExecutionReport]),
-   ("（十一）", [.examine,.approve], [.stateBudget,.budgetExecutionReport]),
-   ("（十二）", [.change,.revoke], [.standingCommitteeDecision]),
-   ("（十三）", [.approve], [.provinceEstablishment,.autonomousRegionEstablishment,.municipalityEstablishment]),
-   ("（十四）", [.decide], [.sarEstablishment,.sarSystem]),
-   ("（十五）", [.decide], [.warAndPeace])]
-
-#guard rows.all fun (label, actions, objects) =>
-  (src 62).agreesWith (decodeListed label) (actions, objects) == some true &&
-  actions.all (fun a => objects.all (fun o => listed npcOrgId a o .established == .established))
-#guard (src 62).agreesWith (decodeListed "（十）")
-    ([.examine,.approve], [.stateBudget,.budgetExecutionReport]) = some false
 #guard listed npcOrgId .approve .sarEstablishment .established = .negated
 #guard listed npcOrgId .change .standingCommitteeDecision .undetermined = .undetermined
 #guard listed npcscOrgId .revoke .standingCommitteeDecision .established = .negated
@@ -1738,14 +1708,14 @@ end NormSemanticsPilot.CommitteeTermFixtures
 end
 
 section
-/-! 2018年宪法修正案第52条的局部条号沿革。旧版以外部版本地址标注；
+/-! 2018年宪法修正案第52条的局部条号沿革。旧版以已固定历史正文的版本和摘要标注；
 2018年版另从全国抽取数据回读。法源、手工核对范围及未决问题见专题说明。 -/
 namespace NormSemanticsPilot.SupervisionCommissionHistory
 
 open CnLaw CnLaw.Semantics.Constitution.SupervisionCommissions
 
 -- An empty predecessor lookup also succeeds when the addition record is missing.
-example : ⟨[], [firstParagraph after2018 124]⟩ ∈ amendment.changes := by decide
+example : ⟨[], [CnLaw.Semantics.Constitution.edition2018.position ⟨124,0⟩ [1]]⟩ ∈ amendment.changes := by decide
 
 private def sourceText (article : Nat) (path : String) : Option String :=
   match lookup ⟨.registered "cn_01_001", "2018-03-11", ⟨article, 0⟩, path⟩ constitution with
@@ -3072,19 +3042,6 @@ def centralMilitaryCommissionNormRegressions (constitution : CnLawNormVerify.Sna
       let header := if i == 0 then "第九十三条" ++ sep else if i == 7 then "第九十四条" ++ sep else ""
       expected := expected ++ [header ++ r.quote]
     return ((text.splitOn "\n").dropWhile (!·.startsWith "第九十三条")).take 8 == expected
-  let seat : String → Option (Seat × NumberSpecified)
-    | "主席" => some (.chair,.one)
-    | "副主席若干人" => some (.viceChair,.several)
-    | "委员若干人" => some (.member,.several)
-    | "副主席一人" => some (.viceChair,.one)
-    | _ => none
-  let members (edit : Norm → Norm) : Option Bool := do
-    let base ← row 93 "2"
-    let r := edit base
-    guard (r == {base with what := r.what} && r.quote == compositionBinding.quotation && r.kind == .definition && r.who == "中央军事委员会" &&
-      r.what.startsWith "由" && r.what.endsWith "组成")
-    let tokens := ((r.what.drop 1 |>.dropEnd 2).toString).splitOn "、"
-    CnLawNormVerify.compareEnumeration tokens seat compositionBinding.expected
   let institutions (editChair : Norm → Norm) : Option Bool := do
     let leader ← row 93 "1"
     let base ← row 93 "6"
@@ -3115,11 +3072,6 @@ def centralMilitaryCommissionNormRegressions (constitution : CnLawNormVerify.Sna
    anchored edition_2004 " ",
    anchored edition_2018 "　",
    lookup ⟨.registered constitution.law,"2004-03-14",⟨94,0⟩,"1"⟩ constitution == .unavailableEdition,
-   members id == some true,
-   members (fun r => {r with what := "由委员若干人、副主席若干人、主席组成"}) == some true,
-   members (fun r => {r with what := r.what.replace "副主席若干人" "副主席一人"}) == some false,
-   members (fun r => {r with what := r.what.replace "副主席若干人" "委员若干人"}) == some false,
-   members (fun r => {r with what := ""}) == none,
    institutions id == some true,
    institutions (fun r => {r with what := "实行总理负责制"}) == some false,
    accountable id == some true,

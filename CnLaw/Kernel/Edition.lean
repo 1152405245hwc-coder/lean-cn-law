@@ -6,6 +6,9 @@ abbrev Day := DatedReference.Day
 
 abbrev EndReason := DatedReference.EndReason
 
+/-- 限定规则已经核验的版本集合；不会创建新的法律版本身份。 -/
+abbrev Selection {α : Type} (editions : List α) := { e : α // e ∈ editions }
+
 structure Version where
   instrument : String
   corpusId : String
@@ -13,6 +16,10 @@ structure Version where
   firstDay : Day
   ending : Option (Day × EndReason)
   deriving Repr, DecidableEq
+
+/-- 组合已固定版本的摘要与条款地址；地址存在性仍须核验相应正文。 -/
+def Version.position (v : Version) (article : ArticleId) (path : StructuralPath) : TextPosition :=
+  ⟨v.corpusId, v.sha256, article, path⟩
 
 inductive State where
   | notYetInForce | inForce | ended (reason : EndReason)
@@ -37,7 +44,7 @@ def lookup (versions : List Version) (instrument : String) (day : Day) : Lookup 
   | _ => .conflictingVersions
 
 inductive EventKind where
-  | enactment | amendment | repeal | expiry
+  | enactment | amendment | codification | repeal | expiry
   deriving Repr, DecidableEq
 
 /-- Separate lists support insertions, removals, splits and mergers without inventing counterparts. -/
@@ -53,7 +60,10 @@ structure Event where
   effective : Day
   source : String
   authority : Option TextPosition := none
+  /-- Editions explicitly ended by this event. -/
   oldEditions : List String
+  /-- Other instruments supplying source provisions without asserting their termination. -/
+  sourceEditions : List String := []
   newEditions : List String
   changes : List Change
   deriving Repr, DecidableEq
@@ -146,5 +156,29 @@ theorem end_date_excluded (v : Version) (day : Day) (reason : EndReason)
     (h : v.ending = some (day, reason)) (hstart : v.firstDay ≤ day) :
     v.stateAt day = .ended reason := by
   simp [Version.stateAt, h, Nat.not_lt.mpr hstart]
+
+/-- 合成法典化回归：一个原法律明示废止、另一行政法规继续有效；
+两者的条文都可以成为新法典明示登记的多个条文前身。不表示任何真实法律沿革。 -/
+example :
+    let lawA : Version := ⟨"synthetic-law", "synthetic-law-v1", "digest-a", 1, some (3,.repealed)⟩
+    let regulationB : Version := ⟨"synthetic-regulation", "synthetic-reg-v1", "digest-b", 2, none⟩
+    let code : Version := ⟨"synthetic-code", "synthetic-code-v1", "digest-c", 3, none⟩
+    let a := lawA.position ⟨1,0⟩ [1]
+    let b := regulationB.position ⟨1,0⟩ [1]
+    let combined := code.position ⟨10,0⟩ [1]
+    let next := code.position ⟨11,0⟩ [1]
+    let event : Event :=
+      { id := "synthetic-codification", kind := .codification, decided := 2, effective := 3
+        source := "synthetic fixture, not legal evidence"
+        oldEditions := [lawA.corpusId]
+        sourceEditions := [regulationB.corpusId]
+        newEditions := [code.corpusId]
+        changes := [⟨[a,b], [combined,next]⟩] }
+    lookup [lawA, regulationB, code] "synthetic-law" 2 = .unique lawA ∧
+    lookup [lawA, regulationB, code] "synthetic-regulation" 3 = .unique regulationB ∧
+    lookup [lawA, regulationB, code] "synthetic-code" 3 = .unique code ∧
+    event.origins? combined = some [a,b] ∧
+    event.successors? b = some [combined,next] ∧
+    event.origins? (code.position ⟨1,0⟩ [1]) = none := by decide
 
 end CnLaw.Edition

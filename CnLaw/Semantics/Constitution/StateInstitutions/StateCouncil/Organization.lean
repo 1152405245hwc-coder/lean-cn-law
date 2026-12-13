@@ -65,6 +65,15 @@ example : centralPeoplesGovernment = stateCouncilOrgId := rfl
        ⟨⟨⟨.registered "cn_01_001","2018-03-11",⟨86,0⟩,"8"⟩,"秘书长。"⟩,.relatedProvision,"秘书长。"⟩]
      externalFacts := ["具体人选是否任职及人数。"] }, councilOffices⟩
 
+@[legal_model] def councilCompositionMapping : CnLaw.LegalModel.EnumerationMapping councilCompositionBinding :=
+  { entries := [("总理，",[.premier]), ("副总理若干人",[.vicePremier]), ("国务委员若干人",[.stateCouncillor]),
+      ("各部部长",[.minister]), ("各委员会主任",[.commissionDirector]), ("审计长",[.auditorGeneral]), ("秘书长",[.secretaryGeneral])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 -- 审计长为国务院第86条明列组成人员之一。
 example : councilOffices.contains .auditorGeneral = true := by decide
 -- 国家主席不在第86条国务院组成名单中。
@@ -73,7 +82,7 @@ example : councilOffices.contains .president = false := by decide
 /-! ## 第86条第九款：各类机关负责制 -/
 
 
-@[legal_model] inductive Body where | council | ministry | commission deriving DecidableEq, Repr
+@[legal_model, legal_non_action] inductive Body where | council | ministry | commission deriving DecidableEq, Repr
 
 /-- 第86条列举组成后，分别规定国务院、各部、各委员会的负责制。
 国务院实行总理负责制，各部、各委员会各自实行部长、主任负责制。不同负责制度不可互相替代。 -/
@@ -91,6 +100,17 @@ example : councilOffices.contains .president = false := by decide
      conclusion := "国务院、各部、各委员会分别实行总理、部长、主任负责制。"
      scopeNote := "区分机关类别及对应职务；负责制不是一项任意授权。" }, responsibleOffice⟩
 
+@[legal_model] def responsibleBodies : CnLaw.LegalModel (List Body) :=
+  CnLaw.LegalModel.mk councilResponsibilityModelBinding.reading [.council,.ministry,.commission]
+
+@[legal_model] def responsibleBodiesMapping : CnLaw.LegalModel.EnumerationMapping responsibleBodies :=
+  { entries := [("国务院",[.council]), ("各部",[.ministry]), ("各委员会",[.commission])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 -- 各部实行部长负责制，与国务院总理负责制不同。
 example : responsibleOffice .ministry = .minister := rfl
 -- 各委员会实行主任负责制。
@@ -99,7 +119,8 @@ example : responsibleOffice .commission = .commissionDirector := rfl
 /-! ## 第87条第一款：国务院届期 -/
 
 
-abbrev sameTerm := StandingCommitteeTerm.sameTerm
+/-- 复用届期相等的一般判断，由本条的解释关联确定适用机关。 -/
+@[legal_model] abbrev sameTerm := StandingCommitteeTerm.sameTerm
 
 @[legal_source] def source2018Art87p1 : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_01_001","2018-03-11",⟨87,0⟩,"1"⟩
@@ -111,7 +132,7 @@ abbrev sameTerm := StandingCommitteeTerm.sameTerm
      scopeNote := "届期关系；全国人大通常届期和非常情况延任据第60条另核。"
      supporting := [⟨Congress.source2018Art60p1,.relatedProvision,"全国人大通常届期。"⟩,
        ⟨Congress.source2018Art60p2,.relatedProvision,"非常情况延任条件。"⟩]
-     externalFacts := ["对应两机关实际届期。"] }, StandingCommitteeTerm.sameTerm⟩
+     externalFacts := ["对应两机关实际届期。"] }, sameTerm⟩
 
 -- 同一计数口径下国务院与人大的届期长度相等。
 example : sameTerm 6 6 = true := rfl
@@ -143,6 +164,14 @@ def consecutiveLimitReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sourc
 
 @[legal_model] def consecutiveLimitBinding : LegalModel (List Office) :=
   ⟨consecutiveLimitReading, termLimitedOffices⟩
+
+@[legal_model] def consecutiveLimitMapping : CnLaw.LegalModel.EnumerationMapping consecutiveLimitBinding :=
+  { entries := [("总理",[.premier]), ("副总理",[.vicePremier]), ("国务委员",[.stateCouncillor])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
 
 @[legal_model] def councilTermCeilingModelBinding : LegalModel (Office → Nat → Option Bool) :=
   ⟨consecutiveLimitReading, consecutiveTermsAllowed⟩
@@ -179,6 +208,14 @@ def premierAssistanceReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sour
 @[legal_model] def assistanceBinding : LegalModel (List Office) :=
   ⟨premierAssistanceReading, assistingOffices⟩
 
+@[legal_model] def assistanceMapping : CnLaw.LegalModel.EnumerationMapping assistanceBinding :=
+  { entries := [("副总理",[.vicePremier]), ("国务委员",[.stateCouncillor])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 @[legal_model] def premierAssistanceModelBinding : LegalModel (Office → Bool) :=
   ⟨premierAssistanceReading, assistsPremier⟩
 
@@ -203,13 +240,21 @@ example : assistsPremier .minister = false := by decide
      conclusion := "常务会议由总理、副总理、国务委员和秘书长组成。"
      scopeNote := "常务会议的四类职务，不等同国务院全体成员；不推出会议已经举行。" }, executiveMeetingOffices⟩
 
+@[legal_model] def executiveCompositionMapping : CnLaw.LegalModel.EnumerationMapping executiveCompositionBinding :=
+  { entries := [("总理",[.premier]), ("副总理",[.vicePremier]), ("国务委员",[.stateCouncillor]), ("秘书长",[.secretaryGeneral])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
+
 -- 审计长虽为国务院成员，仍不在第88条常务会议成员清单中。
 example : executiveMeetingOffices.contains .auditorGeneral = false := by decide
 
 /-! ## 第88条第三款：召集和主持会议 -/
 
 
-@[legal_model] inductive Meeting where | executive | plenary deriving DecidableEq, Repr
+@[legal_model, legal_non_action] inductive Meeting where | executive | plenary deriving DecidableEq, Repr
 
 /-- 第88条第三款规定，总理召集和主持国务院常务会议和全体会议。
 总理召集并主持全体会议与常务会议，本函数不核定本次会议是否实际召集或主持。 -/
@@ -223,6 +268,17 @@ example : executiveMeetingOffices.contains .auditorGeneral = false := by decide
   ⟨{ source := source2018Art88p3, methods := [.literal]
      conclusion := "总理召集和主持国务院常务会议及全体会议。"
      scopeNote := "Meeting 表示本款两类会议；实际召集主持情况另核。" }, convenesAndPresides⟩
+
+@[legal_model] def presidedMeetings : CnLaw.LegalModel (List Meeting) :=
+  CnLaw.LegalModel.mk premierPresidingModelBinding.reading [.executive,.plenary]
+
+@[legal_model] def presidedMeetingsMapping : CnLaw.LegalModel.EnumerationMapping presidedMeetings :=
+  { entries := [("国务院常务会议",[.executive]), ("国务院全体会议",[.plenary])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
 
 -- 国务院常务会议召集主持者为总理。
 example : convenesAndPresides .executive = .premier := rfl

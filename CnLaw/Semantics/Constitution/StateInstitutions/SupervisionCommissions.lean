@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Constitutional.Organization.Authority
 
 /-!
@@ -32,28 +33,14 @@ open CnLaw CnLaw.DatedReference CnLaw.Semantics.OrganizationAuthority
 
 /-! ## 第124条第1款：监察机关设立与旧法院条款移位 -/
 
-/-- 以2004年修正文本为此前版本见证，失效边界为2018年修正案施行日期；不声称这是此前全部历史版本。 -/
-def before2018 : ExternalEdition :=
-  ⟨"constitution", "constitution_2004", 20040314, some (20180311, .superseded),
-    "https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2004/03/1601761496924922.htm"⟩
-
-/-- 2018年3月11日修正文本是所核验的新版本。此来源和具体普通法律的生效日期分别处理。 -/
-def after2018 : ExternalEdition :=
-  ⟨"constitution", "constitution_2018", 20180311, none,
-    "https://www.cac.gov.cn/2018-03/22/c_1122572643.htm"⟩
-
-/-- 条款地址由具体版本、条号及第一款路径组成；2004第124条与2018第124条由不同版本区分。 -/
-def firstParagraph (edition : ExternalEdition) (article : Nat) : ProvisionAddr :=
-  ⟨edition.editionId, ⟨article, 0⟩, [1]⟩
-
 /-- 第52条的两项可追踪变动：原法院条文移位（保留其后继），以及监察机关设立条文新增。
 事件仅记录旧法院条款移至129和新监察条款首款增设这两个已核实变化，非整个修正案的完整动作列表。 -/
-@[legal_model] def amendment : ExternalAmendmentEvent :=
-  { id := "constitution-2018-amendment-52", decided := 20180311, effective := 20180311
+@[legal_model] def amendment : CnLaw.Edition.Event :=
+  { id := "constitution-2018-amendment-52", kind := .amendment, decided := 20180311, effective := 20180311
     source := "https://www.cac.gov.cn/2018-03/11/c_1122521245.htm"
-    oldEdition := before2018.editionId, newEdition := after2018.editionId
-    changes := [⟨[firstParagraph before2018 124], [firstParagraph after2018 129]⟩,
-                ⟨[], [firstParagraph after2018 124]⟩] }
+    oldEditions := [edition2004.corpusId], newEditions := [edition2018.corpusId]
+    changes := [⟨[edition2004.position ⟨124,0⟩ [1]], [edition2018.position ⟨129,0⟩ [1]]⟩,
+                ⟨[], [edition2018.position ⟨124,0⟩ [1]]⟩] }
 
 
 @[legal_source] def source2018Art124p1 : CnLaw.LawSource.SourceText where
@@ -80,19 +67,40 @@ def firstParagraph (edition : ExternalEdition) (article : Nat) : ProvisionAddr :
       supporting := [⟨source2004Art124p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art129p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Amendment52,.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((amendment))
 
+/-- 本专题只选择经核对的2004、2018版，不扩展到未纳入本模型的其他历史正文。 -/
+@[legal_model] def supervisionVersionAt (day : Day) : CnLaw.Edition.Lookup :=
+  CnLaw.Edition.lookup [edition2004, edition2018] "cn_01_001" day
+
+@[legal_model] def supervisionVersionBinding :=
+  CnLaw.LegalModel.mk
+    { source := source2018Amendment52, methods := [.historical,.literal]
+      conclusion := "据已核对的修正案通过施行日，在2004版与2018版之间选择适用版别。"
+      scopeNote := "依既有版别元数据，只对本专题选入的两个版本及修正时间边界作判断。"
+      supporting := [⟨source2004Art124p1,.relatedProvision,"修正前法院条文。"⟩,
+        ⟨source2018Art124p1,.relatedProvision,"修正后新增监察条文。"⟩] }
+    supervisionVersionAt
+
 /-- 修正案通过施行的日期边界：前一日选旧版，当日选新版。 -/
-theorem amendmentDateBoundary : ExternalEdition.lookup [before2018, after2018] "constitution" 20180310 = some before2018 ∧
-    ExternalEdition.lookup [before2018, after2018] "constitution" 20180311 = some after2018 := by decide
+theorem amendmentDateBoundary : supervisionVersionAt 20180310 = .unique edition2004 ∧
+    supervisionVersionAt 20180311 = .unique edition2018 := by decide
 
 /-- 新增监察条款并非旧法院条款的后继；两版相同条号不能自动认定为同一条款。 -/
-theorem courtRenumbering : amendment.successors (firstParagraph before2018 124) = [firstParagraph after2018 129] ∧
-    amendment.predecessors (firstParagraph after2018 124) = [] := by decide
+theorem courtRenumbering : amendment.successors (edition2004.position ⟨124,0⟩ [1]) = [edition2018.position ⟨129,0⟩ [1]] ∧
+    amendment.predecessors (edition2018.position ⟨124,0⟩ [1]) = [] := by decide
+
+/-- 明确新增与未记录并非同一状态：新增有记录的空前驱，其他未知条文没有沿革记录。 -/
+example : amendment.origins? (edition2018.position ⟨124,0⟩ [1]) = some [] ∧
+    amendment.origins? (edition2018.position ⟨125,0⟩ [1]) = none := by decide
+
+/-- 错版或错摘要的同号条款不是这条法院后继记录的有效输入。 -/
+example : amendment.successors? (edition2018.position ⟨124,0⟩ [1]) = none ∧
+    amendment.successors? { (edition2004.position ⟨124,0⟩ [1]) with sha256 := "wrong" } = none := by decide
 
 /-! ## 第124条第6款：主任届期及连任限制 -/
 
 /-- 第124条：国家和地方各级主任的每届任期与本级人大届期相同；仅国家监察委员会
 主任在本条有连续两届的上限。参数为已经核定的连续届数，不判断个案选举或任命效力。 -/
-@[legal_model] inductive Level where
+@[legal_model, legal_non_action] inductive Level where
   | national | local
   deriving DecidableEq, Repr
 
@@ -111,6 +119,18 @@ level 确定国家或地方层级，directorTerm、congressTerm 采用同一届�
       conclusion := "监察委员会主任每届任期同本级人大，国家监察委员会主任连续任职不得超过两届。"
       scopeNote := "两届限制仅国家监察委员会主任；个案职位及届数另查。" }
     ((directorTermWithinArt124))
+
+/-- 设立条文明列国家和地方监察委员会；层级映射不自行推出主任任职事实。 -/
+@[legal_model] def supervisionLevels : CnLaw.LegalModel (List Level) :=
+  ⟨{ source := source2018Art124p1, methods := [.literal]
+     conclusion := "宪法明列国家及地方各级监察委员会两类层级。"
+     scopeNote := "地方层级内具体机关及主任身份仍需核定。" }, [.national,.local]⟩
+@[legal_model] def supervisionLevelMapping : CnLaw.LegalModel.EnumerationMapping supervisionLevels :=
+  { entries := [("国家监察委员会",[.national]), ("地方各级监察委员会",[.local])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
 
 /-- 国家监察委员会主任：每届任期相等与连续届数上限为合取条件。 -/
 theorem nationalTerm_iff (d c n : Nat) :

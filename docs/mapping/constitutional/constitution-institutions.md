@@ -14,6 +14,7 @@
 | 第67条第1、4项 | `holdsArt67Function_iff` 核对行使机关；`statutoryInterpretation_iff` 区分解释法律与解释宪法、监督宪法实施。 | 具体文件的程序、施行日期与法律效力。 |
 | 第89条第18项 | `assessArt89Grant` 按决定编号、授予者、受领者和请求机关核验并保留内核理由；`art89AdjustmentEvidence` 接受内核针对特定事项、地域和日期核定的调整或暂停结果，核对授予机关与国务院身份。`art89OtherPower_established_iff` 刻画正面证据条件。 | 输入的授权决定和适用事实须有依据；缺证时保留待定。可用其他经核定的授权路径提供证据。 |
 | 第124条 | `amendmentDateBoundary`、`courtRenumbering` 核对两版首款地址；`nationalTerm_iff`、`localTerm_iff` 将主任每届任期与本级人大届期相联。国家主任另受连续两届上限约束。 | 任职记录、连续届数、人大任期及具体监察措施的法源。通过本条任期条件只说明符合这一项条件。 |
+| 第101条 | `governmentAuthority_iff` 核对本级政府明列正副职的机关及本级条件；`judicialOffices` 比较2004与2018两版监察委员会主任的新增；`procuratorApproval_iff` 区分检察长选举、罢免后上级提请与该级人大常委会批准。 | 真实身份、层级、选举罢免及批准事实；历史结构化Norm待核验，不由未列出推论其他法律禁止。 |
 
 公开模块为 `CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers` 和 `CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions`。抽取对照单独运行 `lake build CnLaw.Generated.NormVerify`。
 

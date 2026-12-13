@@ -37,6 +37,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from sync_registry import scan_public_theorems_in_source, strip_lean_comments_and_strings  # noqa: E402
 from china_law_mirror import (  # noqa: E402
     PINNED_COMMIT,
     batch_git_last_dates,
@@ -59,6 +60,71 @@ from parsers import (  # noqa: E402
 
 AS_OF_DATE = "2026-12-12"
 AS_OF_INT = 20261212
+STATIC_DECLS = {
+    "refToInactive": "CnLaw.Generated.NationalAudit310.all_repealed_citations_verified",
+    "danglingRef": "CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified",
+    "designationGap": "CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified",
+    "punctuation": "CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified",
+}
+
+STATIC_CERTIFICATE = "CnLaw/Generated/NationalAudit310.lean"
+STATIC_WITNESS_LISTS = {
+    "refToInactive": ("repealedCitationWitnesses", "RepealedCitationWitness"),
+    "danglingRef": ("danglingOutOfRangeWitnesses", "DanglingArticleWitness"),
+    "designationGap": ("numberingGapWitnesses", "NumberingGapWitness"),
+    "punctuation": ("punctuationWitnesses", "PunctuationWitness"),
+}
+
+
+def static_witness_ids(source: str) -> dict[str, set[str]]:
+    """Read fault IDs from each typed witness list in the generated certificate."""
+    cleaned = strip_lean_comments_and_strings(source)
+    namespace = "CnLaw.Generated.NationalAudit310"
+    # The generator emits one flat namespace. A nested namespace can define a
+    # list with the same short name without contributing to the audited theorem.
+    scope_commands = list(re.finditer(
+        r"^[ \t]*((?:namespace|(?:noncomputable[ \t]+)?section|end)\b[^\n]*)$",
+        cleaned, re.MULTILINE,
+    ))
+    if [command[1] for command in scope_commands] != [f"namespace {namespace}", f"end {namespace}"]:
+        return {}
+    body_start = scope_commands[0].end() + 1
+    body = cleaned[body_start:scope_commands[1].start()]
+    source_lines = source.split("\n")
+    ids = {}
+    for kind, (name, witness_type) in STATIC_WITNESS_LISTS.items():
+        matches = list(re.finditer(
+            rf'^def {name} : List {witness_type} := \[\n((?:  ⟨"",[^\n]*⟩,?\n)*)\]$',
+            body, re.MULTILINE,
+        ))
+        if len(matches) == 1:
+            witness_list = matches[0]
+            # Use masked Lean to locate actual tuples, then read the unmasked IDs.
+            start = cleaned.count("\n", 0, body_start + witness_list.start(1))
+            end = start + witness_list[1].count("\n")
+            ids[kind] = set(re.findall(
+                r'^  ⟨"([a-f0-9]{12})",', "\n".join(source_lines[start:end]), re.MULTILINE,
+            ))
+    return ids
+
+
+def require_static_witness(witness_ids: dict[str, set[str]], kind: str, fault_id: object) -> None:
+    if not isinstance(fault_id, str) or fault_id not in witness_ids.get(kind, ()):
+        raise ValueError(f"national_static_300 {fault_id!r}: no matching certificate witness for {kind}")
+
+
+def validate_static_proofs(proved: list[dict[str, Any]], source: str) -> None:
+    if not proved:
+        return
+    witness_ids = static_witness_ids(source)
+    public_theorems = set(scan_public_theorems_in_source(source))
+    for fault in proved:
+        kind, fault_id = fault["kind"], fault["id"]
+        require_static_witness(witness_ids, kind, fault_id)
+        if STATIC_DECLS[kind] not in public_theorems:
+            raise ValueError(f"national_static_300 {fault_id}: missing theorem {STATIC_DECLS[kind]}")
+
+
 CATALOG_CSV = ROOT / "corpus/catalog/npc_20260312.csv"
 MIRROR_LOCK = ROOT / "corpus/catalog/mirror_8cfb75c.json"
 SOURCES_LOCK = ROOT / "corpus/catalog/sources.json"
@@ -1134,10 +1200,11 @@ def generate_lean_certificate(
     stats: dict[str, Any],
 ) -> str:
     """Generate lightweight, zero-sorry Lean 4 kernel certificate for the 310-statute national audit."""
-    proved_repealed = [f for f in faults if f["kind"] == "refToInactive" and f["basis"] == "proved"]
-    proved_dangling = [f for f in faults if f["kind"] == "danglingRef" and f["basis"] == "proved"]
-    proved_gaps = [f for f in faults if f["kind"] == "designationGap" and f["basis"] == "proved"]
-    proved_punct = [f for f in faults if f["kind"] == "punctuation" and f["basis"] == "proved"]
+    proved = [f for f in faults if f["basis"] == "proved"]
+    proved_repealed = [f for f in proved if f["kind"] == "refToInactive"]
+    proved_dangling = [f for f in proved if f["kind"] == "danglingRef"]
+    proved_gaps = [f for f in proved if f["kind"] == "designationGap"]
+    proved_punct = [f for f in proved if f["kind"] == "punctuation"]
 
     lines = [
         "/-!",
@@ -1280,7 +1347,9 @@ def generate_lean_certificate(
         "end CnLaw.Generated.NationalAudit310",
         "",
     ])
-    return "\n".join(lines)
+    source = "\n".join(lines)
+    validate_static_proofs(proved, source)
+    return source
 
 
 def write_exports(
@@ -1292,19 +1361,19 @@ def write_exports(
 ) -> None:
     """Write STANDARDS.md exports, panorama report, departmental review packets, and upstream errata."""
     out_dir = ROOT / "results" / "national_310"
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. STANDARDS.md compatible results/national_310/faults.csv + faults.jsonl + summary.json
     csv_cols = [
         "id", "family", "kind", "basis", "department", "citation",
         "official_url", "words", "target_citation", "explanation", "lean_decl", "as_of",
     ]
-    lean_decl_map = {
-        "refToInactive": "CnLaw.Generated.NationalAudit310.all_repealed_citations_verified",
-        "danglingRef": "CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified",
-        "designationGap": "CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified",
-        "punctuation": "CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified",
-    }
+    proved = [f for f in faults if f["basis"] == "proved"]
+    if proved:
+        certificate = ROOT / STATIC_CERTIFICATE
+        if not certificate.is_file():
+            raise ValueError(f"national_static_300 {proved[0]['id']}: missing {STATIC_CERTIFICATE}")
+        validate_static_proofs(proved, certificate.read_text(encoding="utf-8"))
+
     clean_rows = []
     for f in faults:
         row = {
@@ -1318,11 +1387,12 @@ def write_exports(
             "words": f["words"],
             "target_citation": f["target_citation"],
             "explanation": f["explanation"],
-            "lean_decl": lean_decl_map.get(f["kind"], "") if f["basis"] == "proved" else "",
+            "lean_decl": STATIC_DECLS[f["kind"]] if f["basis"] == "proved" else "",
             "as_of": f["as_of"],
         }
         clean_rows.append(row)
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     with (out_dir / "faults.csv").open("w", encoding="utf-8", newline="") as cf:
         w = csv.DictWriter(cf, fieldnames=csv_cols, lineterminator="\n")
         w.writeheader()
@@ -1538,13 +1608,13 @@ def main() -> int:
 
     statutes, errata = load_national_310(args.mirror)
     faults, stats = audit_statutes(statutes)
+    lean_src = generate_lean_certificate(statutes, faults, stats)
     mutation = run_seeded_mutation_benchmark(statutes)
 
     print(json.dumps({**stats, "upstream_errata_count": len(errata), "mutation_recall": mutation}, ensure_ascii=False, indent=2))
 
     if args.emit_lean:
-        lean_src = generate_lean_certificate(statutes, faults, stats)
-        out_lean = ROOT / "CnLaw" / "Generated" / "NationalAudit310.lean"
+        out_lean = ROOT / STATIC_CERTIFICATE
         out_lean.write_text(lean_src, encoding="utf-8", newline="\n")
         print(f"Wrote {out_lean.relative_to(ROOT).as_posix()} ({len(lean_src.splitlines())} lines)")
 
