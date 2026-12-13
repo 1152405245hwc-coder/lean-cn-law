@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "941",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation",
+    "theorem": "CnLaw.Semantics.PropertyDelegation.art941_rules"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "942",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation",
+    "theorem": "CnLaw.Semantics.PropertyDelegation.art942_rules"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "943",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation",
+    "theorem": "CnLaw.Semantics.PropertyDelegation.art943_rules"
+  }
+]
