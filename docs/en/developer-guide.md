@@ -558,6 +558,23 @@ check_card
 
 Recheck the PR and card on follow-up. Verify the number, links in both directions and latest commit. Run `set_choice Status 'Legal Review / 待法学复核'` once awaiting doctrinal review, or keep `In Progress / 进行中` during engineering review. Keep unresolved legal questions in Legal Review even after merge. Once the change is merged and all acceptance and review items are settled, run `set_choice Status 'Done / 已完成'` and verify with `check_card`. Investigate a closed, unmerged PR before changing status.
 
+### Example review guide for statute PRs
+
+Keep the independent review notice in the PR summary. Ask a neutral question before linking to evidence. Other PRs may omit the entire guide.
+
+**How does the agreed ownership at expiry affect a surplus refund or compensation?**
+
+New finance lease model under the Civil Code effective 1 January 2021. [Project item](https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=339656536) · [Evidence shard](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/data/semantic_coverage/finance-lease-residual.json) · [Chinese mapping](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/mapping/civil-commercial/finance-lease-residual.md) · [English mapping](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/en/mapping/civil-commercial/finance-lease-residual.md)
+
+| Official source | Boundary | Lean proof |
+| --- | --- | --- |
+| [Article 758(1)](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | With all other conditions met, compare a recovered value equal to unpaid rent plus other costs with one fen more. | [Equality](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L137) · [One fen above](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L144) |
+| [Article 758(2)](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | If the lessor is to own the asset at expiry, what made return impossible? | [Causes](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L199) |
+
+The first comparison assumes ownership was to pass to the lessee at expiry, the lessee paid most of the rent but could not pay the balance, and the lessor terminated and recovered the asset for that reason. The model fixes neither a percentage for “most” nor a reasonable compensation amount.
+
+For a batch, consider 2–4 representative rules. Distinguish the statutory text, modeling choices and scope of proof. For competing readings, link counterexamples or divergence theorems and the review record. Collapse only long logs. Keep unresolved issues and unverified claims visible. After each push, update proof links to the full new commit SHA and check line numbers, the project backlink, rendered tables and checkboxes.
+
 ### Exact Rationals, Pro-Rata Distribution, and Priority Waterfalls (Issue #1313)
 
 The law-agnostic kernel [`CnLaw/Kernel/Allocation.lean`](../../CnLaw/Kernel/Allocation.lean) (zero external imports, zero jurisdiction-specific hardcoding) provides three reusable quantitative distribution primitives (94 public theorems):
