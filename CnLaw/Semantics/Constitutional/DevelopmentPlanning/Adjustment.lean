@@ -1,4 +1,4 @@
-import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.Organization
 
 /-!
@@ -22,7 +22,7 @@ open CnLaw CnLaw.Organization
   quotation := "国家发展规划在实施过程中经评估需要进行调整的，由国务院提出调整方案，报党中央同意后，提请全国人民代表大会常务委员会审查和批准。"
 
 /-- 同一国家发展规划、同一调整方案的已核实事件。 -/
-@[legal_model] inductive Step where
+@[legal_model, legal_action] inductive Step where
   | need       -- 实施中经评估需要调整
   | proposal   -- 国务院提出方案
   | consent    -- 报党中央同意
@@ -32,19 +32,42 @@ open CnLaw CnLaw.Organization
 
 open Step
 
-/-- 完整性指相关事件是否已穷尽核实。缺证时仍可凭已核实的完整顺序作肯定判断。 -/
-@[legal_model] def procedure (events : List Step) (complete : Bool) : FactStatus :=
-  if [need, proposal, consent, submission, approval].Sublist events then .established
-  else if complete then .negated else .undetermined
-
-@[legal_model] def route : LegalModel (List Step → Bool → FactStatus) :=
+@[legal_model] def steps : LegalModel (List Step) :=
   ⟨{ source := art21p1
      methods := [.literal, .systematic]
      conclusion := "评估确定调整需要后，由国务院提出方案，取得党中央同意后提请全国人大常委会审查和批准。提请本身不等于获批。"
      scopeNote := "只查同一有效方案有无一条完整顺序，不判断其他手续或先前行为的效力。"
      supporting := [⟨art2p2, .relatedProvision, "同版国家发展规划的范围，含按需提出的远景目标。"⟩]
      assumptions := ["事件按实际先后排列，允许夹有其他步骤或重复办理，不跨方案拼接。"]
-     externalFacts := ["事件主体、同一性、先后与记录完整性，评估结论和各项行为是否有效。"] }, procedure⟩
+     externalFacts := ["事件主体、同一性、先后与记录完整性，评估结论和各项行为是否有效。"] },
+   [need, proposal, consent, submission, approval]⟩
+
+@[legal_model] def stepMapping : LegalModel.EnumerationMapping steps where
+  entries := [("经评估需要进行调整", [need]), ("国务院提出调整方案", [proposal]),
+              ("报党中央同意", [consent]), ("提请", [submission]),
+              ("全国人民代表大会常务委员会审查和批准", [approval])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+/-- 仅提取动作成分。评估须得出需要调整的结论，报请须已取得同意；
+党中央同意与常委会审查批准仍由不同事件表示。 -/
+@[legal_model] def stepActions : LegalModel (Step → List Shared.ActionVocabulary.Action) :=
+  LegalModel.mk steps.reading (fun
+    | .need => [.assess]
+    | .proposal => [.submit]
+    | .consent => [.report, .approve]
+    | .submission => [.request]
+    | .approval => [.examine, .approve])
+
+/-- 完整性指相关事件是否已穷尽核实。缺证时仍可凭已核实的完整顺序作肯定判断。 -/
+@[legal_model] def procedure (events : List Step) (complete : Bool) : FactStatus :=
+  if steps.expected.Sublist events then .established
+  else if complete then .negated else .undetermined
+
+@[legal_model] def route : LegalModel (List Step → Bool → FactStatus) :=
+  LegalModel.mk steps.reading procedure
 
 theorem shortest_route (xs : List Step) (c : Bool) (h : xs.length ≤ 5) :
     route.expected xs c = .established ↔
@@ -71,7 +94,7 @@ theorem route_preserved {xs ys : List Step} (c d : Bool) (h : xs.Sublist ys)
   next hs => exact ite_eq_left (hs.trans h)
   next => cases c <;> contradiction
 
-theorem consent_boundary :
+example :
     route.expected [need, proposal, consent, submission, approval] true = .established ∧
     route.expected [need, proposal, submission, consent, approval] true = .negated ∧
     route.expected [need, proposal, submission, approval] false = .undetermined := by decide
@@ -98,7 +121,7 @@ theorem missing_iff (a : FactStatus) (xs : List Step) (c : Bool) :
       a = .established ∧ c = true ∧
       ¬ [need, proposal, consent, submission, approval].Sublist xs := by
   change missingProcedure a xs c = _ ↔ _
-  unfold missingProcedure procedure
+  unfold missingProcedure procedure steps
   split <;> rename_i h <;> cases a <;> cases c <;> simp [h, FactStatus.and, FactStatus.not]
 
 theorem without_approval (xs : List Step) (h : approval ∉ xs) :
@@ -107,7 +130,7 @@ theorem without_approval (xs : List Step) (h : approval ∉ xs) :
     prohibition.expected .negated xs true = .negated := by
   have absent : ¬ [need, proposal, consent, submission, approval].Sublist xs :=
     fun s => h (s.subset (by simp))
-  simp [prohibition, missingProcedure, procedure, absent, FactStatus.and, FactStatus.not]
+  simp [prohibition, missingProcedure, procedure, steps, absent, FactStatus.and, FactStatus.not]
 
 @[legal_source] def art21p2 : LawSource.SourceText where
   provision := ⟨.registered "cn_02_056", "2026-03-12", ⟨21, 0⟩, "2"⟩
@@ -141,7 +164,7 @@ theorem failure_iff (t : FactStatus) (rs : List Nat) (c : Bool) :
   unfold followUp
   split <;> rename_i h <;> cases t <;> cases c <;> simp [h, FactStatus.and]
 
-theorem session_boundary :
+example :
     duties.expected .established [0, 2] true = .negated ∧
     duties.expected .established [1] true = .established ∧
     duties.expected .undetermined [1] true = .undetermined ∧

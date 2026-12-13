@@ -13,12 +13,6 @@
   },
   {
     "law_id": "cn_02_056",
-    "article": "21",
-    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
-    "theorem": "CnLaw.Semantics.DevelopmentPlanning.consent_boundary"
-  },
-  {
-    "law_id": "cn_02_056",
     "article": "20",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
     "theorem": "CnLaw.Semantics.DevelopmentPlanning.missing_iff"
@@ -40,11 +34,5 @@
     "article": "21",
     "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
     "theorem": "CnLaw.Semantics.DevelopmentPlanning.failure_iff"
-  },
-  {
-    "law_id": "cn_02_056",
-    "article": "21",
-    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
-    "theorem": "CnLaw.Semantics.DevelopmentPlanning.session_boundary"
   }
 ]
