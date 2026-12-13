@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="294" height="80" viewBox="0 0 294 80" role="img" aria-label="GROWTH &amp; CITATIONS — 100 Stars in Under 61h">
+<svg xmlns="http://www.w3.org/2000/svg" width="294" height="80" viewBox="0 0 294 80" role="img" aria-label="GLOBAL LEAN LAW COMMUNITY — #1 in Contributors">
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#11172D"/>
@@ -25,7 +25,7 @@
 
   <line x1="69" y1="18" x2="69" y2="62" stroke="#DFBD7E" stroke-opacity="0.26" stroke-width="0.85"/>
 
-  <text x="82" y="24.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.8" font-weight="600" letter-spacing="0.08em" fill="#E5C687">GROWTH &amp; CITATIONS</text>
-  <text x="82" y="46.5" font-family="Georgia, 'Noto Serif SC', 'STZhongsong', 'PingFang SC', 'Microsoft YaHei', serif" font-size="15" font-weight="700" fill="#F8FAFF">100 Stars in Under 61h</text>
-  <text x="82" y="64.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" font-weight="500" fill="#B6C9E6">9 Straight Top-4s · Cited in Papers</text>
+  <text x="82" y="24.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="8.8" font-weight="600" letter-spacing="0.08em" fill="#E5C687">GLOBAL LEAN LAW COMMUNITY</text>
+  <text x="82" y="46.5" font-family="Georgia, 'Noto Serif SC', 'STZhongsong', 'PingFang SC', 'Microsoft YaHei', serif" font-size="15" font-weight="700" fill="#F8FAFF">#1 in Contributors</text>
+  <text x="82" y="64.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.6" font-weight="500" fill="#B6C9E6">1,000+ Merged PRs · Cited in Papers</text>
 </svg>

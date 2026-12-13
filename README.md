@@ -13,12 +13,12 @@
 <p>
   <a href="https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/gigalean-zh-dark.svg"><img alt="MIT 全球 Lean 趋势榜：全球第 3 · 增长第 2，仅次于 Google 与 DeepMind" src="site/assets/badges/gigalean-zh-light.svg" height="70"></picture></a>
   <a href="https://github.com/lexifina/awesome-formal-law/blob/f88b18defd6b95698b382dc8893073a682d01215/README.md#L225-L236"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/awesome-formal-law-zh-dark.svg"><img alt="国际法律形式化目录：中国第 1 · 全球第 4，亚太第 2" src="site/assets/badges/awesome-formal-law-zh-light.svg" height="70"></picture></a>
-  <a href="#国际榜单学术引用与权威收录"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-zh-dark.svg"><img alt="不到 61 小时破百星 · 连续 9 期全球前四 · 获研究论文引用" src="site/assets/badges/momentum-zh-light.svg" height="70"></picture></a>
+  <a href="https://lszoszk.github.io/lean-law-map/#china-lean-cn-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-zh-dark.svg"><img alt="全球 Lean 法律社区：贡献者数全球第 1 · 超千份合并 PR · 获学术论文引用" src="site/assets/badges/momentum-zh-light.svg" height="70"></picture></a>
 </p>
 
-LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
+LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目**，也是目前**全球贡献者最多、协作最活跃的 Lean 法律形式化开源社区**，旨在逐步为现行法律、行政法规与司法解释建立可机检的逻辑与数学模型，在法律适用与修订前发现隐蔽的计算断崖、条文盲区与逻辑冲突，并检验修法草案的完备性。
 
-> 开源**不到 61 小时突破百星**，登上麻省理工学院（MIT）全球 Lean 趋势榜 **[24 小时增长第 2](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L827-L893)、[综合趋势第 3](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107)**——仅次于 **Google** 与 **Google DeepMind**，领先于 **Lean 4 官方仓库**，并持续稳居全球前四。[查看国际榜单与学术引用 →](#国际榜单学术引用与权威收录)
+> 开源**不到 61 小时突破百星**，登上麻省理工学院（MIT）全球 Lean 趋势榜 **[24 小时增长第 2](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L827-L893)、[综合趋势第 3](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107)**——仅次于 **Google** 与 **Google DeepMind**，领先于 **Lean 4 官方仓库**；在 [Lean Law Map](https://lszoszk.github.io/lean-law-map/#china-lean-cn-law) 追踪的全球 Lean 法律项目中，**贡献者人数与合并 PR 数均断层位列全球第 1**。[查看国际榜单与学术引用 →](#国际榜单学术引用与权威收录)
 
 目前已完成第一期试点（v0.1）与第二阶段（v0.2，《民法典》全 1,260 条及商刑支柱主干），正在推进第三阶段全国 300 部现行法律的全量体检与专题深度验证：
 
@@ -137,8 +137,9 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 ### 国际榜单、学术引用与权威收录
 
 - **MIT 全球 Lean 趋势榜前三**：登上麻省理工学院 [GigaLean 全球趋势榜](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107) **[24 小时增长第 2](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L827-L893)、综合第 3**（仅次于 **Google** 与 **Google DeepMind**，领先于 **Lean 4 官方仓库**），并持续稳居全球前四——与 **OpenAI、Google DeepMind、Google** 并列榜单前列。
-- **全球法律形式化中国第 1、全球第 4**：在国际权威清单 [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law/blob/f88b18defd6b95698b382dc8893073a682d01215/README.md#L225-L236) 中位列**中国第 1、亚太第 2、全球第 4**，并入选全球地图 [Lean Law Map](https://lszoszk.github.io/lean-law-map/#china-lean-cn-law) 与国际资源库 [Legalese](https://github.com/legalese/legal-formalization-resources/blob/c149c7c3c97c1d41d878adbc611ddb72700d9fe5/README.md#L252)。
-- **学术论文正式引用**：研究论文 [StatuteCert-CN](https://github.com/ctf714/lean-china-law/blob/8ce02708b19bd0d7880c9816132bcf13def2f9bf/paper/main.tex#L92) 在相关工作中正式[引用本项目](https://github.com/ctf714/lean-china-law/blob/8ce02708b19bd0d7880c9816132bcf13def2f9bf/paper/references.bib#L152-L157)，评价我们**开创（*pioneered*）**了中国法 Lean 4 形式化探索；[LawDiff](https://github.com/hhr2449/LawDiff/blob/3cbf5af80f3e3ff55642ab511a5b22e5061baba8/docs/RELATED_WORK.md#L11) 与 [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison/issues/5) 亦直接引用了本项目的案例与方法。
+- **全球贡献者最多的 Lean 法律形式化社区**：在 [Lean Law Map](https://lszoszk.github.io/lean-law-map/#china-lean-cn-law) 收录的全球 Lean 法律项目中，**贡献者人数与已合并 PR 数（1,000+）均断层位列全球第 1**，单一法域项目 Fork 数并列全球第 1。
+- **全球法律形式化中国第 1、全球第 4**：在国际权威清单 [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law/blob/f88b18defd6b95698b382dc8893073a682d01215/README.md#L225-L236) 中位列**中国第 1、亚太第 2、全球第 4**，并获国际资源库 [Legalese](https://github.com/legalese/legal-formalization-resources/blob/c149c7c3c97c1d41d878adbc611ddb72700d9fe5/README.md#L252) 收录。
+- **学术论文正式引用**：研究论文 [StatuteCert-CN](https://github.com/ctf714/lean-china-law/blob/8ce02708b19bd0d7880c9816132bcf13def2f9bf/paper/main.tex#L92) 在相关工作中正式[引用本项目](https://github.com/ctf714/lean-china-law/blob/8ce02708b19bd0d7880c9816132bcf13def2f9bf/paper/references.bib#L152-L157)，评价我们**开创**（*pioneered*）了中国法 Lean 4 形式化探索；[LawDiff](https://github.com/hhr2449/LawDiff/blob/3cbf5af80f3e3ff55642ab511a5b22e5061baba8/docs/RELATED_WORK.md#L11) 与 [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison/issues/5) 亦直接引用了本项目的案例与方法。
 - **纳入国际测试集与 MIT 语料库**：入选 [vjeux/slean](https://github.com/vjeux/slean/blob/e6cd606c6cc641dc4dd9d3c0602bbb2c3cdc92ef/corpus/v4.36-law.json#L120-L126) Lean 4.36 法律测试集，并获麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus/blob/5c0af5f5b0053352d030cfb19441e225066561ce/README.md#L186-L187) 归档收录 1,939 份形式化文件。
 
 ### 与美国同类项目 `lexifina/lean-us-law` 的直接对比
