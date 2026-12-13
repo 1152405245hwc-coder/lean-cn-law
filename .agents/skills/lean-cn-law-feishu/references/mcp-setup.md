@@ -9,7 +9,7 @@
    node -v && npx -v
    ```
 2. **获取本组织 MCP 应用凭证（零密钥入仓原则）**：
-   - 已加入 `Lean CN Law` 飞书组织的维护者，打开内部知识库 **`Lean CN Law · 社区协作与法源知识库`** 中的 **`00_维护者飞书与MCP内部接入指南`** 查看应用 `App ID` 与开放平台入口；
+   - 具备权限的维护者可通过私有门户仓库 `lean-cn-law/maintainer-portal`（`gh api repos/lean-cn-law/maintainer-portal/contents/README.md -H "Accept: application/vnd.github.raw+json"`）或飞书内部知识库 **`Lean CN Law · 社区协作与法源知识库`** 中的 **`00_维护者飞书与MCP内部接入指南`** 查看应用 `App ID` 与开放平台入口；
    - `App Secret` 由应用协作者/管理员在飞书开放平台（`open.feishu.cn`）对应应用的「凭证与基础信息」页复制，或向组织 Owner 内部索取。
    - **安全铁律**：绝不将 `App Secret` 或用户 OAuth 令牌写入任何 Git 仓库文件、Issue、PR 或公开文档。
 
