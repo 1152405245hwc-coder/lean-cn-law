@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "929",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss",
+    "theorem": "CnLaw.Semantics.MandateLoss.article929_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "930",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.MandateLoss",
+    "theorem": "CnLaw.Semantics.MandateLoss.article930_iff"
+  }
+]

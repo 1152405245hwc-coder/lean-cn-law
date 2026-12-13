@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.risk_applies_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.outside_risk_scope"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.agreement_priority"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.supplement_priority"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.terms_or_usage_priority"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.reasonable_sharing_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.partial_total_failure_in_scope"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.duties_required_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.duties_before_actual_failure"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.duties_independent_of_outcome"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.no_duty_no_liability"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.no_causal_increase_no_liability"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.full_compliance_no_liability"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.liability_pay_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.single_omission_review_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.liability_limited_to_causal_increase"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.liability_independent_of_other_losses"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "858",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.DevelopmentRisk",
+    "theorem": "CnLaw.Semantics.DevelopmentRisk.liability_independent_of_outcome"
+  }
+]
