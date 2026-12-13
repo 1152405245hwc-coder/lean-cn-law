@@ -134,7 +134,7 @@
 - [x] **`Norm` IR 试点验证**：完成《个人所得税法》与《劳动合同法》39 条中文 `Norm` IR 试点（39/39 通过三道 Fail-Closed 门禁并产出 117 项 `by decide` 证明，对抗幻觉拦截率 100%）。[试点报告](../results/norm_pilot/compiler_report.json)
 - [x] **全国 300 部现行法律 Layer-1 骨架与 Layer-2 霍菲尔德 `Norm` IR 100% 实质收口**：通过独立 Lake 库 `CnLawNational` 与并行 CI 作业 `verify-national`，完成全部 300 部现行全国性法律的 Layer-1 确定性 Lean 4 骨架（`CnLawNational/S/`，376 文件、23,258 条/正文单元、37,894 款、1,235 条纯内核定理）与 Layer-2 霍菲尔德 `Norm` IR 全量实质收口（`CnLawNational/N/`，543 文件、300/300 部法律、**23,256/23,257 条 = 99.996%，实质非空条文 100.00%**，唯一余项为《刑法》第 199 条第 1 款`（删去）`；**48,546 条**原文逐字校验规范、922 条路径与计数定理，合计 `2,157` 条零 `sorry` 公理审计定理），并同步导出 **6,937 条**数值/罚则规则目录与 `2,079` 组同主体张力候选（收口 PR [#1503](https://github.com/lean-cn-law/lean-cn-law/pull/1503)）。[Layer-1 骨架索引](../CnLawNational/S/Index.lean) · [Layer-2 覆盖报告](../reports/national_300_norm_coverage.md) · [国家库公理审计](../CnLawNational/AxiomAudit.lean)
 - [x] **六字段规范要件盲评基线**：从 Lean 4 编译库直接回读全部 48,546 条规范，对照精证语料 1,800 条核心主样本（每条一款）与九部门 130 款定向补充样本，输出六字段逐字精确率、片段召回率、存在性指标与差异明细。[评测结果](../reports/element_evaluation.md) · [参考集设计](element-reference.md)
-- [ ] **1,800 条法学专家双盲金标准评测**：围绕同一 1,800 款主样本开展独立双标与分歧裁定后重算（当前基线标签来自规则与 AI，脚本已内置 `--blind` 导出与 `--reviewed` 防篡改计分接口）。[评测方法与盲标接入](element-evaluation.md)
+- [ ] **1,800 条法学专家独立双标与金标准评测**：围绕同一 1,800 款主样本开展独立双标与分歧裁定后重算（当前基线标签来自规则与 AI，脚本已内置 `--blind` 导出与 `--reviewed` 完整性与原文一致性校验计分接口）。[评测方法与盲标接入](element-evaluation.md)
 
 #### M3.4（v0.6，进行中）：全网 Z3 批量数值求解与立法史实证回测
 - [x] **自动逻辑筛查器与修法预测力实证回测**：已落地 `scripts/screen_logic.py`，并基于 `lexifina/china-law` 立法史完成 2019/2021 双历史锚点修法预测力回测（2019 锚点 1 年期相对风险 3.95×、Fisher *p* = 0.0081；被修法律对机器标红过时词句的精确修复率达 61.1%–80.0%）。[修法预测力回测报告](../reports/legislative_predictive_power.md)

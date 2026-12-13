@@ -10,8 +10,8 @@ First, Lean exports the compiled `items` of all 300 statutes paragraph by paragr
 
 Next, the [independent reference set](element-reference.md) is scored separately on its 1,800-article core split and 130-paragraph nine-department supplement. Within each paragraph and field, predicted values across all compiled norms are stripped of whitespace and deduplicated into a set, and matches, extra items, and missing items are pooled across paragraphs:
 
-- **Exact precision / recall / F1**: Strict set equality over normalized values; omitted reference fields abstain, while labeled reference fields with no predictions are scored against the empty set.
-- **Fragment recall**: Credits a reference span that appears verbatim inside a longer predicted span for the same field, while blocking false partial matches inside contiguous numbers (e.g., `5万元` does not match `15万元`). This separates span-boundary drift from true omissions.
+- **Exact precision / recall / F1**: Values are matched within each paragraph and field after normalization. True positives, false positives and false negatives are pooled across paragraphs for each field. Omitted reference fields abstain. Missing predictions for labeled fields count as empty sets. Exact set equality is tracked separately.
+- **Fragment recall**: Credits a reference span that appears verbatim inside a longer predicted span for the same field, while blocking false partial matches inside contiguous numbers (e.g., `5万元` does not match `15万元`). This measures text containment. Reviewers still need the source to assess meaning or omissions.
 - **Presence precision / recall**: Checks only whether a field is non-empty in a paragraph, regardless of exact wording boundaries.
 
 Per-department breakdowns and SHA-256 digests of both inputs are saved in [summary.json](../../results/element_evaluation/summary.json).
@@ -32,7 +32,7 @@ python scripts/evaluate_elements.py --mirror /path/to/china-law --check
 
 `verify_national.py` automatically runs the offline `--check` right after the Lean axiom audit. Pass `--write` instead of `--check` to regenerate committed outputs, and always freeze any updated reference before examining predictions.
 
-### Plugging in double-blind legal-expert gold standards
+### Scoring independently annotated and adjudicated legal references
 
 Two dedicated commands support external human adjudication without touching repository baselines:
 
@@ -41,6 +41,6 @@ python scripts/evaluate_elements.py --blind > blank.jsonl
 python scripts/evaluate_elements.py --reviewed adjudicated.jsonl > reviewed.json
 ```
 
-1. **Export a clean blind sheet (`--blind`)**: Emits only the 1,800 core source texts, locators, effective dates, and six `null` fields—keeping reviewers completely blind to both rule baselines and Lean predictions.
+1. **Export a clean blind sheet (`--blind`)**: Emits only the 1,800 core source texts, locators, effective dates, and six `null` fields. The export omits both the baseline labels and Lean predictions.
 2. **Independent double annotation & adjudication**: Two legal reviewers label independently and reconcile disagreements. Keep all source texts and locators untouched, assign a traceable `review_id`, and replace all six `null` values with string arrays matching the [field definitions](element-reference.md) (`[]` for confirmed absence; keep unresolved entries `null` until adjudicated).
-3. **Tamper-resistant scoring (`--reviewed`)**: Demands exactly one complete adjudicated row per core paragraph and refuses to score if any row is missing, duplicated, altered in text or date, incomplete, or uses an invalid modality. Scores print strictly to stdout, while maintainers verify reviewer independence and adjudication provenance.
+3. **Scoring with completeness and source checks (`--reviewed`)**: Demands exactly one complete adjudicated row per core paragraph and refuses to score if any row is missing, duplicated, altered in text or date, incomplete, or uses an invalid modality. Scores print strictly to stdout, while maintainers verify reviewer independence and adjudication provenance.
