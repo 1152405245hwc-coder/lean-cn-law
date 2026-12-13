@@ -48,6 +48,101 @@ Those subsequent legal consequences are outside this module.
 Deleted provisions of the original 2009 interpretation must not
 be applied directly as current rules.
 
+#### Source–reading–actual model associations (#1864)
+
+`sourceArt947p1`, `sourceArt947p2`, `sourceArt948p1`, and `sourceArt948p2`
+record the four verbatim paragraphs under `cn_03_001`, edition `2020-05-28`
+(effective 2021-01-01), with article and paragraph identifiers, retaining the
+previously cited quotations. The current attachments do not contain the fixed-main
+source corpus; exact source and actual Norm association have not been reverified.
+Each `LegalModel.reading` is a source-bound
+`Interpretation.Reading`, not a finding of adoption or authority.
+
+| Provision | Typed binding and actual judgment |
+|---|---|
+| 947(1) | `renewalBinding`: `renewalDuty`, `renewalCompleted` |
+| 947(2) | `refusalDaysBinding`, `refusalBinding`: period, refusal duty, notice core and strict reading |
+| 947(2) | `strictNoticeCandidateBinding`, `endpointNoticeCandidateBinding`: original common domain, candidates and endpoint judgment |
+| 948(1) | `continuationBinding`: `indefiniteContinuation` |
+| 948(2) | `terminationBinding`: `terminationRight`, `terminationNotice` |
+
+`expiryPhaseBinding` / `expiryPhaseMapping` map the express before-expiry and
+post-expiry conditions. Exact expiry and unknown chronology remain boundary
+and evidence states rather than fabricated statutory list items.
+`refusalPeriodBinding` / `refusalPeriodMapping` map the ninety-day default and
+contractual exception to the two categories of `NoticePeriodBasis`; the words
+for an alternative agreement do not decode to zero, thirty, or any other
+specific number of days. The original inductive `NoticePeriod`, its constructors
+`statutory`, `agreed (days : Nat)`, and `unknown`, and its deriving clauses remain
+unchanged, retaining pattern matching, `cases`, and the `NoticePeriod.rec`
+interface. `NoticePeriod.basis` projects the default and any applicable agreement
+onto `some .statutory` and `some .agreed`, respectively; unknown evidence projects
+to `none` rather than a third statutory item. The actual `refusalDays` selects the
+period through this projection and retrieves agreed days from the original
+constructor. Universal anonymous equalities express agreement with the original
+pattern match and recursor, subject to Lean compilation.
+
+**Representative input projections for the original constructors (#1864):**
+`NoticePeriod` remains a substantive non-action model. The additional
+`refusalPeriodInputBinding` / `refusalPeriodInputMapping` use pairs of a
+representative original input and its `Option NoticePeriodBasis` projection:
+the ninety-day term maps to `(.statutory, some .statutory)` and the contractual
+exception maps to `(.agreed 30, some .agreed)`. Thirty days comes from the
+original `thirtyDayNotice` / `.agreed 30` regression witness, not a statutory,
+presumed, or default value. The generic decoder of this table returns
+representative witness pairs only, not a case-specific notice period.
+`refusalPeriodMapping` remains the statutory category decoder; neither
+`refusalDays` nor the actual notice judgment consumes the representative
+sample or its decoded result. `unknown` remains missing evidence and is not
+included in either enumeration mapping.
+
+The universal theorem `art947_period_input_projection` proves that every
+agreed day count projects to the same category as the representative, that
+the representative slice projects onto exactly the original statutory
+categories, and that the bound calculation retains the actual input days.
+`art947_agreed_notice_actual_days` proves that the actual notice core uses
+those days for every case and every agreed day count. A kernel equality locks
+the two representative pairs and canonical source terms. An added regression
+checks the same category but distinct calculation results for 0/30/31 days,
+notice results `yes/yes/no` at a 30-day lead, and preservation of `unknown`
+for missing evidence. The original universal theorems, interface, and
+interpretation divergence remain unchanged.
+
+The supplied `CnLawNormVerify/Conformance.lean` recursively visits constructor
+fields, including products, in `valueConstructorNames`. The representative
+slice therefore contains the original `NoticePeriod.statutory` and
+`NoticePeriod.agreed` constructor heads, addressing the previous two
+missing-mapping diagnostics structurally. This static analysis is not an
+actual gate run; neither the checker nor the classification of those two
+substantive constructors is changed.
+
+`refusalRecipientBinding` / `refusalRecipientMapping` map owners and the owners'
+committee as recipient classes, not actions. The original combined evidence
+field `ownersOrCommittee` remains available; `refusalRecipientEvidence` and
+`refusalNoticeForRecipients` additionally evaluate the same notice judgment
+from separate recipient evidence using three-valued disjunction.
+
+`selectionActionBinding` / `selectionActionMapping` map renewal and appointment
+of a different provider as `legal_action` values. `selectionSharedActionBinding`
+relates both to the shared `appoint` concept without merging the local decision
+categories. `selectionEvidence` reads their independent original fields.
+`indefiniteContinuation` consumes this very enumeration, with an anonymous
+universal equality retaining the original conjunctive judgment.
+
+The two original `unverified` candidates, their common domain and theorem
+statements remain unchanged. An additional anonymous regression compares an
+applicable zero-day agreement before expiry (one day in advance), exactly at
+expiry (zero), and after expiry (minus one), with other conditions established:
+the strict reading yields `yes/no/no` and the endpoint reading `yes/yes/no`.
+The original inconsistent-record counterexamples remain; validity of a
+zero-day clause is still externally determined.
+
+This is a structural adaptation with limited additional regression examples,
+not an expansion into Articles 946, 949 or 950 or a change to candidate status,
+generated files or the ledger. The local attachments include only this topic
+and part of the architecture checker source; compilation, actual Norm edition
+association and repository-wide conformance are not thereby established.
+
 ### 2. Common evidence model
 
 `Evidence` distinguishes three states:

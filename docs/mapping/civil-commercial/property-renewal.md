@@ -41,6 +41,75 @@ https://www.court.gov.cn/zixun/xiangqing/67.html
 
 不得将2009年原解释中已删除的条款直接作为现行规则使用。
 
+#### 法源—解释—实际模型关联（#1864）
+
+按 `cn_03_001`、版别 `2020-05-28`（2021-01-01施行）、条号及款号，
+`sourceArt947p1`、`sourceArt947p2`、`sourceArt948p1`、`sourceArt948p2`
+分别保存上轮已引用的四款原文。本次附件未含固定 main 的法源语料，
+未重新核验真实 Norm 关联或逐字来源。`LegalModel.reading` 为带法源的
+`Interpretation.Reading`；解释说明不是采纳或权威认定。
+
+| 条款 | 类型化绑定及实际判断 |
+|---|---|
+| 947(1) | `renewalBinding`：`renewalDuty`、`renewalCompleted` |
+| 947(2) | `refusalDaysBinding`、`refusalBinding`：期间、拒续义务、书面通知核心条件和严格读法 |
+| 947(2) | `strictNoticeCandidateBinding`、`endpointNoticeCandidateBinding`：原共同适用域、原候选及端点判断 |
+| 948(1) | `continuationBinding`：`indefiniteContinuation` |
+| 948(2) | `terminationBinding`：`terminationRight`、`terminationNotice` |
+
+明列映射：`expiryPhaseBinding` / `expiryPhaseMapping` 对应“届满前”“届满后”；
+恰逢届满和未知是保留的边界及证据状态，不伪作原文明列项。
+`refusalPeriodBinding` / `refusalPeriodMapping` 对应“九十日”及
+“合同对通知期限另有约定”。映射只解码 `NoticePeriodBasis` 两类，
+不会将另约词组解码成零日、30日或任何具体日数。
+`NoticePeriod` 原归纳声明、三个原构造器 `statutory`、`agreed (days : Nat)`、
+`unknown` 及派生实例保留，原模式匹配、`cases` 和 `NoticePeriod.rec` 接口不改。
+`NoticePeriod.basis` 将默认与任意适用另约分别投影为 `some .statutory`、
+`some .agreed`，将未知投影为 `none`，不把缺证解释为第三个法定明列词。
+实际 `refusalDays` 通过该投影选择期间，另约日数从原构造器取出；全称匿名等式
+分别以原模式匹配及原 `rec` 刻画新旧计算相同（待 Lean 编译验证）。
+
+**原构造器代表输入投影（#1864）：** 保留实质非动作类型 `NoticePeriod`，
+新增 `refusalPeriodInputBinding` / `refusalPeriodInputMapping`，其值为
+“原构造器代表输入 × `Option NoticePeriodBasis` 类别投影”：
+“九十日”对应 `(.statutory, some .statutory)`，
+“合同对通知期限另有约定”对应 `(.agreed 30, some .agreed)`。
+30日来自原 `thirtyDayNotice` 与 `.agreed 30` 回归，不是法定、推定或默认值。
+该表的通用解码仅返回带类别的代表见证对，不是案件期间解码器；
+法定词项的类别解码仍由 `refusalPeriodMapping` 提供，实际 `refusalDays` 和通知判断
+均不读取代表样本或其解码结果。`unknown` 仍仅表示缺证，不进入任何明列映射。
+
+全称定理 `art947_period_input_projection` 证明任意另约日数与原代表输入
+投影至同一类别、代表表投影恰覆盖原法定类别，且绑定的实际计算保留输入日数。
+`art947_agreed_notice_actual_days` 进一步对任意案件及任意另约日数证明实际
+通知核心判断使用该日数。新增内核等式锁定两个代表对和原文词项；新增回归
+同时检查0/30/31日同类别但计算值不同、提前30日时通知结果分别为
+`yes/yes/no`，以及缺证保持 `unknown`。原全称定理、原接口及解释分歧均不改变。
+
+附件检查器 `CnLawNormVerify/Conformance.lean` 的 `valueConstructorNames`
+递归检查乘积等构造器字段，故代表表直接包含原 `NoticePeriod.statutory`、
+`NoticePeriod.agreed` 构造器头，针对上一版两条缺映射诊断提供结构性修复。
+该静态分析不替代正式门禁执行；不修改检查器、不将两个实质构造器标为辅助。
+
+`refusalRecipientBinding` / `refusalRecipientMapping` 对应“业主”“业主委员会”，
+为通知对象而非动作。原 `ownersOrCommittee` 仍为合并事实输入，
+`refusalRecipientEvidence`、`refusalNoticeForRecipients` 提供按两个对象分别输入的
+三值析取及实际通知判断，不要求同时通知。
+
+`selectionActionBinding` / `selectionActionMapping` 对应“续聘”“另聘物业服务人”，
+明确为 `legal_action`，由 `selectionSharedActionBinding` 将两个本地行为映射到
+共享 `appoint` 概念。共享概念不合并两种决定；`selectionEvidence` 各读原字段，
+`indefiniteContinuation` 对同一明列范围计算，并以全称匿名等式保留原合取判断。
+
+既有两个 `unverified` 候选、其共同适用域及命题不变。另有匿名回归在适用零日约定
+且其他条件成立时，对比届满前（提前1日）、恰逢届满（0日）、届满后（-1日）：
+严格读法分别为 `yes/no/no`，端点读法为 `yes/yes/no`。
+原冲突记录反例不删减，零日约定的效力仍需外部认定。
+
+此为结构适配及新增有限回归；不涉及第946、949、950条的新增模型，
+不更改候选状态、生成区或账本。本地附件仅包含本专题及部分架构核验源码，
+不能据此宣称编译、真实 Norm 版别关联或全仓架构核验已通过。
+
 ### 二、共同证据模型
 
 `Evidence` 区分：
