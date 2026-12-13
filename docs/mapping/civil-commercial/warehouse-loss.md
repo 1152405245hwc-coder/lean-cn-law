@@ -136,6 +136,45 @@
 上述定理验证的是公开语义模型，而非对真实案件
 中保管不善、因果关系或损失金额的司法认定。
 
+#### 法源绑定与架构迁移
+
+本条为一个自然款，两句同属第1款。`source2020Art917` 使用
+`cn_03_001`、版别日 `2020-05-28`、条号 `⟨917, 0⟩`、款 `"1"`，
+版别键与固定基线 NormVerify 登记一致，逐字引文与官方正文及合同编语料一致；
+施行日另为 `2021-01-01`。
+
+| 实际规则或表示 | 类型化绑定及边界 |
+|---|---|
+| `periodAt` | `periodModelBinding`：外部已认定的包含端点，不解释法定或约定期限 |
+| `expiredAt` | `expiryTimeModelBinding`：严格超期，与合同储存期分离 |
+| `PeriodStatus.inside` | `storagePeriodTermBinding` / `storagePeriodTermMapping`：储存期内 |
+| `liabilityKind` | `liabilityDamageBinding` / `liabilityDamageMapping`：毁损对应变质与其他物理损坏（既有广义读法），灭失单列 |
+| `exemptionKind` | `exemptionDamageBinding` / `exemptionDamageMapping`：变质、损坏，不自动扩展至灭失 |
+| `liabilityGround` | `liabilityModelBinding`：第一句独立责任构成 |
+| `packagingGround` | `packagingModelBinding`：包装不符合约定且致损 |
+| `expiryGround` | `expiryModelBinding`：有效储存期超期且致损 |
+| `exemptionGround` | `exemptionModelBinding`：第二句三类原因与损害类型，不排除混合原因 |
+| `classifyGrounds` | `groundClassificationBinding`：两句构成的四种组合 |
+| `assess` | `assessmentModelBinding`：原有初筛及异常、未决分支 |
+| `Assessment` | `assessmentEffectBinding` / `assessmentEffectMapping`：非行动的实质结果表示，仅映射两句明示的赔偿效果在单独构成情形中的代表值 |
+
+上述绑定的 `expected` 使用实际原规则；两份损害枚举从原损害判断过滤得出，
+不另建一套脱离规则的词项集合。原有23条定理的命题直接引用已绑定的规则，
+不修改定理名称、命题或证明，也不将法律定理标作辅助。
+新增匿名回归直接调用绑定的 `expected`，验证保管不善、自然性质、包装、超期及混合原因，
+并保留原期间及超期临界两侧测试。
+
+`Facts` 是实际规则的外部事实表示。`Assessment` 是非行动的实质法律判断结果类型，
+由 `groundClassificationBinding` 和 `assessmentModelBinding` 绑定。
+其效果映射取实际分类规则在单独构成时的输出：原文“保管人应当承担赔偿责任”对应
+`liabilityOnly`，“保管人不承担赔偿责任”对应 `exemptionOnly`。
+`Only` 是另一句构成未成立的模型分类条件，并非法条另设的排他前提或最终裁判。
+`mixedReview`、`neither`、`unresolvedPeriod`、`invalidInput` 仅在构造子层面注明为
+非明列的复核、对照或异常状态；混合原因等实质判断仍由上述两份完整规则绑定覆盖。
+不将这些状态虚构为法定列举，也不将整个 `Assessment` 标作辅助。
+其他辅助分类（非明列输入对照状态及五个合成事实夹具）保持不变。
+绑定不增加法定前提、赔偿比例或解释采纳结论。
+
 ### 五、混合原因与其他解释
 
 `mixedCase` 从正常责任见证出发，

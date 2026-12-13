@@ -163,6 +163,53 @@ These theorems concern the disclosed semantic model.
 They do not constitute judicial findings of improper care,
 causation or actual recoverable losses.
 
+#### Source bindings and architecture migration
+
+Article 917 contains two sentences in one paragraph. `source2020Art917`
+uses `cn_03_001`, edition `2020-05-28`, article `⟨917, 0⟩`, and paragraph `"1"`,
+using the edition key from the fixed baseline NormVerify registration and
+the verbatim quotation verified against the official text and the contract-book
+corpus; the separate effective date is `2021-01-01`.
+
+| Actual rule or representation | Typed binding and boundary |
+|---|---|
+| `periodAt` | `periodModelBinding`: externally resolved included endpoints, not legal or contractual deadline interpretation |
+| `expiredAt` | `expiryTimeModelBinding`: strict expiry, separate from the contractual storage period |
+| `PeriodStatus.inside` | `storagePeriodTermBinding` / `storagePeriodTermMapping`: within the storage period |
+| `liabilityKind` | `liabilityDamageBinding` / `liabilityDamageMapping`: physical damage includes deterioration and other physical damage under the existing broad reading; total loss is separate |
+| `exemptionKind` | `exemptionDamageBinding` / `exemptionDamageMapping`: deterioration and damage, without automatic extension to total loss |
+| `liabilityGround` | `liabilityModelBinding`: independent first-sentence ground |
+| `packagingGround` | `packagingModelBinding`: nonconforming packaging and causation |
+| `expiryGround` | `expiryModelBinding`: expiry and causation |
+| `exemptionGround` | `exemptionModelBinding`: the three second-sentence causes and the harm condition, without excluding concurrent causes |
+| `classifyGrounds` | `groundClassificationBinding`: all four combinations of the two grounds |
+| `assess` | `assessmentModelBinding`: existing screening, invalid and unresolved branches |
+| `Assessment` | `assessmentEffectBinding` / `assessmentEffectMapping`: substantive non-action result representation; maps only the two express compensation effects as represented in single-ground cases |
+
+The `expected` values bind the actual original rules. Both harm enumerations
+are filtered by the original harm predicates, not disconnected lists of terms.
+The 23 existing theorem statements directly refer to the bound rules; their
+names, propositions and proofs are unchanged, and no legal theorem is marked
+auxiliary. New anonymous regressions call the bound `expected` values directly
+for improper care, inherent properties, packaging, expiry and concurrent causes,
+retaining the period and expiry boundary checks.
+
+`Facts` is the actual rules' external-fact representation. `Assessment` is a
+substantive non-action legal assessment result type, bound by
+`groundClassificationBinding` and `assessmentModelBinding`.
+The effect mapping takes actual classifier outputs in single-ground cases:
+the express compensation-liability phrase maps to `liabilityOnly` and the
+express no-compensation-liability phrase maps to `exemptionOnly`.
+`Only` means that the other ground is unestablished in the model; it is not an
+additional statutory exclusivity requirement or final judgment.
+`mixedReview`, `neither`, `unresolvedPeriod` and `invalidInput` are individually
+classified at constructor level as unlisted review, contrast or invalid-input
+states; substantive judgments including concurrent causes remain covered by
+both complete rule bindings. These states are not invented statutory enumeration
+items, and `Assessment` as a whole is not auxiliary. Other auxiliary
+classifications (unlisted input contrasts and five synthetic fixtures) are unchanged.
+The bindings add no statutory prerequisites, compensation ratio or adoption verdict.
+
 ### 5. Concurrent causes and alternative interpretations
 
 `mixedCase` changes only the natural-causation fact
