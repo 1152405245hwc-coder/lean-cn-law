@@ -226,6 +226,22 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
         added = rsi.classify_issue("社区微信群二维码失效，请更新", "二维码已失效", [])
         self.assertEqual(added, [])
 
+    def test_pr_constitution_semantics_path(self) -> None:
+        for path in (
+            "CnLaw/Semantics/Constitution/StateInstitutions/InstitutionalPowers.lean",
+            "CnLaw/Semantics/Constitutional/Organization/Authority.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(rsi.classify_pr([path], []), ["dept:constitutional", rsi.TRACK_CROSS])
+
+    def test_pr_constitution_generated_path(self) -> None:
+        for path in (
+            "CnLaw/Generated/Constitution/NormVerify.lean",
+            "CnLaw/Generated/Constitutional/NormVerify.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(rsi.classify_pr([path], []), ["dept:constitutional", rsi.TRACK_LEAN])
+
     def test_pr_classification_departments_tracks_and_escalations(self) -> None:
         # Pure economic semantics PR
         added_econ = rsi.classify_pr(
