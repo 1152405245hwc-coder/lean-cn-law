@@ -552,18 +552,37 @@ check_card
 
 在 PR 摘要中保留独立审查提醒，先提出中性问题，再用表格定位证据。非法律专题可删除整个导航区块。
 
-**期满归属约定不同，如何区分余值返还和合理补偿？**
+#### 单场景可用三列
 
-新增融资租赁模型，适用 2021 年 1 月 1 日起施行的《民法典》。[看板卡](https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=339656536) · [登记分片](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/data/semantic_coverage/finance-lease-residual.json) · [中文映射](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/mapping/civil-commercial/finance-lease-residual.md) · [英文映射](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/en/mapping/civil-commercial/finance-lease-residual.md)
+收回价值比欠款总额多一分钱时，返还请求有何变化？
+
+新增融资租赁模型，适用 2021 年 1 月 1 日起施行的《民法典》。[PR #1795 摘要中的原卡 339656536](https://github.com/lean-cn-law/lean-cn-law/pull/1795) · [登记分片](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/data/semantic_coverage/finance-lease-residual.json) · [中文映射](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/mapping/civil-commercial/finance-lease-residual.md) · [英文映射](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/en/mapping/civil-commercial/finance-lease-residual.md)
 
 | 官方法源 | 关键边界 | Lean 证明 |
 | --- | --- | --- |
 | [第758条第1款](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | 其他要件成立时，收回价值恰好抵清欠租及其他费用与多出一分钱，差额如何变化？ | [等值](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L137) · [超一分](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L144) |
-| [第758条第2款](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | 约定期满归出租人时，哪些原因导致不能返还？ | [各项原因](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L199) |
 
 第一款的比较以约定期满归承租人、已付大部分租金、无力支付余租且出租人因此解除并收回为前提。模型未设定“大部分”的比例或合理补偿金额。
 
-批量专题可选 2–4 项代表规则。区分法条原文、建模选择与证明范围。若存在解释分歧，列出反例或分歧定理并关联复核记录。仅折叠长日志，未验事项与争议保持可见。推送后用最新完整提交 SHA 更新证明链接，核对行号、看板反链和渲染后的表格与复选框。
+#### 一项任务覆盖多个场景
+
+[PR #1800](https://github.com/lean-cn-law/lean-cn-law/pull/1800) 用一张原卡（见摘要中的 339664205）覆盖委托合同的四个场景。认领时可按下例写明范围和验收标准，审查时沿用场景编号。
+
+- 范围 · 2021 年 1 月 1 日起施行的《民法典》第 929、930 条，核验委托双方的损失请求及越权责任。
+- 验收 · A1 至 A4 逐项提供可执行模型、全称证明及边界算例，关联[登记分片](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/data/semantic_coverage/mandate-loss.json)、[中文映射](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/docs/mapping/civil-commercial/mandate-loss.md)和[英文映射](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/docs/en/mapping/civil-commercial/mandate-loss.md)。
+
+| 官方法源 | 验证场景 | 关键边界 | Lean 模型与证明 |
+| --- | --- | --- | --- |
+| [第929条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A1 · 有偿委托 | 固定损失与因果关系，普通过失是否足够？ | [切换有偿性](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L370) |
+| [第929条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A2 · 无偿委托 | 普通过失与重大过失、故意有何区别？ | [过错门槛](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L129) |
+| [第929条第2款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A3 · 超越权限 | 越权行为未造成委托人损失时如何处理？ | [反例](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L401) |
+| [第930条](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A4 · 受托人损失 | 处理委托事务时，损失事由能否归责于受托人？ | [请求条件](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L271) |
+
+#### 多项任务合并提交
+
+各任务保留原卡、范围和验收标准，按共同法律问题合入一个 PR。例如任务 A 覆盖 A1、A2，任务 B 覆盖 B1，在批量任务索引中每张原卡各占一行，用相同编号对应四列表格。逐场景注明验收结果及未验项，逐卡链接登记分片与双语映射，并在每张卡上回填同一 PR。独立缺陷或复杂跨法争议可单独提交或采用 Stacked PR，说明拆分理由与依赖关系。
+
+区分法条原文、建模选择与证明范围。若存在解释分歧，关联反例或分歧定理和复核记录。仅折叠长日志，风险保持可见。每次推送后用最新完整提交 SHA 更新证明链接，核对行号、看板反链、表格与复选框。
 
 ### 精确有理数、按比例分配与多顺位清偿瀑布内核（Issue #1313）
 

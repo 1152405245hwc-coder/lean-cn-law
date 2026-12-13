@@ -562,18 +562,37 @@ Recheck the PR and card on follow-up. Verify the number, links in both direction
 
 Keep the independent review notice in the PR summary. Ask a neutral question before linking to evidence. Other PRs may omit the entire guide.
 
-**How does the agreed ownership at expiry affect a surplus refund or compensation?**
+#### One scenario with three columns
 
-New finance lease model under the Civil Code effective 1 January 2021. [Project item](https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=339656536) · [Evidence shard](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/data/semantic_coverage/finance-lease-residual.json) · [Chinese mapping](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/mapping/civil-commercial/finance-lease-residual.md) · [English mapping](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/en/mapping/civil-commercial/finance-lease-residual.md)
+What changes when the recovered value exceeds the outstanding balance by one fen?
+
+New finance lease model under the Civil Code effective 1 January 2021. [Card 339656536 in PR #1795](https://github.com/lean-cn-law/lean-cn-law/pull/1795) · [Evidence shard](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/data/semantic_coverage/finance-lease-residual.json) · [Chinese mapping](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/mapping/civil-commercial/finance-lease-residual.md) · [English mapping](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/en/mapping/civil-commercial/finance-lease-residual.md)
 
 | Official source | Boundary | Lean proof |
 | --- | --- | --- |
 | [Article 758(1)](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | With all other conditions met, compare a recovered value equal to unpaid rent plus other costs with one fen more. | [Equality](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L137) · [One fen above](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L144) |
-| [Article 758(2)](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | If the lessor is to own the asset at expiry, what made return impossible? | [Causes](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L199) |
 
 The first comparison assumes ownership was to pass to the lessee at expiry, the lessee paid most of the rent but could not pay the balance, and the lessor terminated and recovered the asset for that reason. The model fixes neither a percentage for “most” nor a reasonable compensation amount.
 
-For a batch, consider 2–4 representative rules. Distinguish the statutory text, modeling choices and scope of proof. For competing readings, link counterexamples or divergence theorems and the review record. Collapse only long logs. Keep unresolved issues and unverified claims visible. After each push, update proof links to the full new commit SHA and check line numbers, the project backlink, rendered tables and checkboxes.
+#### One task with several scenarios
+
+[PR #1800](https://github.com/lean-cn-law/lean-cn-law/pull/1800) used one card (339664205 in the summary) for four mandate scenarios. The following example shows how to describe the task before implementation and reuse the same IDs in review.
+
+- Scope · Civil Code, effective 1 January 2021, Articles 929–930. Examine losses on both sides of a mandate and acts beyond authority.
+- Acceptance · For A1–A4, provide an executable model, universal proofs and boundary cases. Link the [evidence shard](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/data/semantic_coverage/mandate-loss.json) and mappings in [Chinese](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/docs/mapping/civil-commercial/mandate-loss.md) and [English](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/docs/en/mapping/civil-commercial/mandate-loss.md).
+
+| Official source | Scenario | Boundary | Lean model and proof |
+| --- | --- | --- | --- |
+| [Art. 929(1)](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A1 · Paid mandate | With loss and causation fixed, does ordinary negligence suffice? | [Change payment status](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L370) |
+| [Art. 929(1)](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A2 · Gratuitous mandate | Compare ordinary negligence with gross negligence or intent. | [Fault threshold](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L129) |
+| [Art. 929(2)](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A3 · Excess of authority | What if the excess did not cause the principal’s loss? | [Counterexample](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L401) |
+| [Art. 930](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A4 · Agent’s loss | While handling the mandate, was the cause attributable to the agent? | [Conditions](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L271) |
+
+#### Several tasks in one PR
+
+Keep each task on its original card with its own scope and acceptance criteria. Group related tasks around a common legal question. For example, if task A covers A1 and A2 and task B covers B1, link each card in a separate index row and use the same IDs in the four-column table. Record the result for each scenario, including pending checks, and link each task’s shard and both mappings. Link the PR back from each card. An independent defect or a complex cross-law dispute may warrant a separate or stacked PR. Explain the split and dependencies.
+
+Separate statutory text, modeling choices and proof scope. Link competing interpretations to counterexamples or divergence theorems and the review record. Keep risks visible and collapse only long logs. After each push, update proof links to the full HEAD SHA and verify line numbers, card links, tables and checkboxes.
 
 ### Exact Rationals, Pro-Rata Distribution, and Priority Waterfalls (Issue #1313)
 

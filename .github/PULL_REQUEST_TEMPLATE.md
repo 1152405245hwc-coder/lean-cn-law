@@ -13,11 +13,26 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 <!-- 用中性问题说明场景，注明新增、补登记或修正。Ask a neutral question and identify new models, backfills or corrections. -->
 - 核验问题 / Review question:
 - 范围、版本与生效日期 / Scope, edition and effective date:
+<!-- 单任务填写下行。多任务合批时改用下方索引，每张原卡一行。For one task use this line. For a batch use the index instead, one row per original card. -->
 - 看板、登记分片与双语映射 / Project item, evidence shard and bilingual mappings:
 
+**批量任务索引 / Batch task index**
+
+| 任务与原卡 / Task and card | 场景编号 / Scenario IDs | 验收结果及证据 / Results and evidence |
+| --- | --- | --- |
+| A · 原卡链接 / Card link | A1, A2 | 逐项结果、分片和双语映射 / Results by scenario, shard and both mappings |
+| B · 原卡链接 / Card link | B1 | 逐项结果、分片和双语映射 / Results by scenario, shard and both mappings |
+
+<!-- 删除不适用的索引和表格。单场景可用三列，多场景每个场景一行，编号对应原卡。Remove unused sections. Use three columns for a single scenario or one row per scenario in the four-column table. Match IDs to the original cards. -->
 | 官方法源 / Official source | 关键边界 / Boundary | Lean 证明 / Proof |
 | --- | --- | --- |
 | 法规、条款及官方链接 / Article and official link | 哪个事实改变了结果？ / Which fact changes the outcome? | 定理及行链接 / Theorem and line link |
+
+| 官方法源 / Official source | 验证场景 / Scenario | 关键边界 / Boundary | Lean 模型与证明 / Lean model and proof |
+| --- | --- | --- | --- |
+| 法规、条款及官方链接 / Article and official link | A1 · 场景 / Scenario | 改变哪个事实？ / Which fact changes? | 定理及行链接 / Theorem and line link |
+| 法规、条款及官方链接 / Article and official link | A2 · 场景 / Scenario | 改变哪个事实？ / Which fact changes? | 定理及行链接 / Theorem and line link |
+| 法规、条款及官方链接 / Article and official link | B1 · 场景 / Scenario | 改变哪个事实？ / Which fact changes? | 定理及行链接 / Theorem and line link |
 
 <!-- 证明链接固定到本次 HEAD 和行号。Pin proofs to the current HEAD and line. -->
 **建模前提、反例与未决分歧 / Assumptions, counterexamples and open questions**
