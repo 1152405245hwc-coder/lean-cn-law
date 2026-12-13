@@ -9,9 +9,11 @@ Articles 20–22 match both `lexifina/china-law@8cfb75cf` and the [Shanghai DRC 
 | Provision | Test for the same export consignment | Public theorems |
 | --- | --- | --- |
 | Art. 20 paras. 1–2 | The owner or agent must apply to the port quarantine authority before exit. Animals requiring isolation must undergo quarantine at a designated site. | `filing_iff`, `agent_timing`, `site_iff` |
-| Art. 21 | Passing quarantine or passing after treatment supports exit. Customs also checks for a quarantine certificate or a stamp on the declaration. The express prohibition requires failed quarantine and no effective treatment method. | `permission_iff`, `release_iff`, `prohibition_iff`, `treatment_pending`, `conflicting_records` |
+| Art. 21 | Passing quarantine or passing after treatment supports exit. Customs also checks for a quarantine certificate or a stamp on the declaration. The express prohibition requires failed quarantine and no effective treatment method. | `permission_iff`, `release_iff`, `prohibition_iff` |
 | Art. 22(i)–(ii) | After qualification, a new destination triggers a fresh application by the owner or agent only if requirements differ. Repacking and newly consolidating previously unconsolidated goods each suffice independently. | `refile_iff`, `destination_difference`, `consolidation_boundary`, `repacking_suffices` |
-| Art. 22(iii) | Pass `expired` to `refile`. Elapsed time must strictly exceed the verified period on the same clock and scale. Supply undetermined if the period is unknown. | `expired_iff`, `expiry_boundary`, `expiry_examples` |
+| Art. 22(iii) | Pass `expired` to `refile`. Elapsed time must strictly exceed the verified period on the same clock and scale. Supply undetermined if the period is unknown. | `expired_iff`, `expiry_boundary` |
+
+The term mappings cover export objects and filers (Art. 20), qualifying outcomes and release evidence (Art. 21), and the three grounds for refiling (Art. 22). “其他检疫物” is an express category. Unknown classification remains open. The synthetic checks below use anonymous examples or instances of the general theorems.
 
 **Synthetic checks.** For a period of 10 units, 9 and 10 are within time, 11 is late. Zero does not exceed zero. A destination change alone with unchanged requirements does not trigger refiling. Unknown differences leave the result open absent another trigger. After failed quarantine with an effective method available, a certificate alone cannot establish release grounds while treatment results are pending. Contradictory inputs including successful treatment and no effective method can establish both grounds. This calls for fact checking and does not establish a statutory conflict.
 

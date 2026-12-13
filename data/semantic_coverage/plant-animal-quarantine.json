@@ -37,18 +37,6 @@
   },
   {
     "law_id": "cn_05_011",
-    "article": "21",
-    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
-    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.treatment_pending"
-  },
-  {
-    "law_id": "cn_05_011",
-    "article": "21",
-    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
-    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.conflicting_records"
-  },
-  {
-    "law_id": "cn_05_011",
     "article": "22",
     "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
     "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.expired_iff"
@@ -82,11 +70,5 @@
     "article": "22",
     "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
     "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.destination_difference"
-  },
-  {
-    "law_id": "cn_05_011",
-    "article": "22",
-    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
-    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.expiry_examples"
   }
 ]
