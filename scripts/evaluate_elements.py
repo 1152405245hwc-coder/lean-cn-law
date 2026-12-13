@@ -247,11 +247,15 @@ def reviewed(rows: list[dict], labels: list[dict]) -> list:
     for item in labels:
         key = location(item)
         row = core.pop(key, None)
-        if (not row or row["text"] != item["text"] or row["effective_date"] != item["effective_date"]
+        if (not row or item.get("title") != row["title"]
+                or row["text"] != item.get("text") or row["effective_date"] != item.get("effective_date")
                 or not isinstance(item.get("review_id"), str) or not item["review_id"].strip()
-                or set(item["fields"]) != set(FIELDS)):
+                or not isinstance(item.get("fields"), dict) or set(item["fields"]) != set(FIELDS)):
             raise ValueError(f"unmatched or incomplete adjudication: {key}")
         canonical(item["fields"])
+        for field, values in item["fields"].items():
+            if field != "kind" and any(value not in row["text"] for value in values):
+                raise ValueError(f"{field} is not a source span at {key}")
         result.append({**row, "fields": item["fields"]})
     if core:
         raise ValueError(f"missing {len(core)} adjudications")

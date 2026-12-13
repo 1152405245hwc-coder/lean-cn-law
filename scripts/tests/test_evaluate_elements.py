@@ -12,7 +12,7 @@ class ElementTests(unittest.TestCase):
     slot = (law, "3-1", 2)
     laws = {law: {"department": "测试"}}
     rule = ["CnLaw.NKind.duty", "甲", ["条件"], [], "十日内", "", "甲应当"]
-    row = {"law_id": law, "article": "3-1", "para": 2, "split": "core", "text": "甲应当履行。",
+    row = {"law_id": law, "title": "测试法", "article": "3-1", "para": 2, "split": "core", "text": "甲应当履行。",
            "effective_date": "2000-01-01", "fields": {"who": ["甲"], "when": [], "cond": ["前提"]}}
 
     def test_counts_and_abstentions(self):
@@ -57,6 +57,23 @@ class ElementTests(unittest.TestCase):
                       [{**label, "effective_date": "2001-02-03"}]):
             with self.assertRaises(ValueError):
                 e.reviewed([self.row], batch)
+
+    def test_external_reviews_preserve_title_and_spans(self):
+        fields = {f: [] for f in e.FIELDS}
+        fields.update(kind=["duty"], who=["甲"])
+        label = {**self.row, "fields": fields, "review_id": "test"}
+        self.assertEqual(e.reviewed([self.row], [label])[0]["fields"], fields)
+        for key in ("title", "fields", "text", "effective_date"):
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                e.reviewed([self.row], [{k: v for k, v in label.items() if k != key}])
+        with self.assertRaises(ValueError):
+            e.reviewed([self.row], [{**label, "title": "另一部法"}])
+        for field in ("who", "cond", "exc", "when", "amt"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                e.reviewed([self.row], [{**label, "fields": {**fields, field: ["甲", "乙"]}}])
+        for fragment in ("甲 应当", "甲行"):
+            with self.subTest(fragment=fragment), self.assertRaisesRegex(ValueError, "cond"):
+                e.reviewed([self.row], [{**label, "fields": {**fields, "cond": [fragment]}}])
 
     def test_compiled_ledger_reconciliation(self):
         coverage = {"by_kind": {"duty": 1}, "totals": {"paragraphs_covered": 1, "norms_compiled": 1}}
