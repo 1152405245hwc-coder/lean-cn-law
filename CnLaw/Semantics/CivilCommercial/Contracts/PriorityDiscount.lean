@@ -724,7 +724,9 @@ example :
       (some true, some false) ∧
     assess { f with agreementEstablished := none } =
       (some true, none) := by
-  decide
+  dsimp only
+  repeat' apply And.intro
+  all_goals first | rfl | decide
 
 /-- S2：催告前后、期限截止点、价值时点及适用日期。 -/
 example :
@@ -799,7 +801,9 @@ example :
       qualityQualified := some false
       valuationAsOf := none
     } = (some true, some false) := by
-  decide
+  dsimp only
+  repeat' apply And.intro
+  all_goals first | rfl | decide
 
 /-! ## 13. 明列映射及动作适配的内核锚 -/
 
