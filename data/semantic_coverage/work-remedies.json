@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "781",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies",
+    "theorem": "CnLaw.Semantics.WorkRemedies.art781_remedy_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "787",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.WorkRemedies",
+    "theorem": "CnLaw.Semantics.WorkRemedies.art787_compensation_iff"
+  }
+]
