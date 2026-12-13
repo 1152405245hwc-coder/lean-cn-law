@@ -7,12 +7,6 @@
   },
   {
     "law_id": "cn_04_025",
-    "article": "90",
-    "module": "CnLaw.Semantics.Administrative.Sports.Events",
-    "theorem": "CnLaw.Semantics.Sports.Events.consultation_insufficient"
-  },
-  {
-    "law_id": "cn_04_025",
     "article": "106",
     "module": "CnLaw.Semantics.Administrative.Sports.Events",
     "theorem": "CnLaw.Semantics.Sports.Events.requirements_iff"
@@ -22,12 +16,6 @@
     "article": "106",
     "module": "CnLaw.Semantics.Administrative.Sports.Events",
     "theorem": "CnLaw.Semantics.Sports.Events.timely_iff"
-  },
-  {
-    "law_id": "cn_04_025",
-    "article": "106",
-    "module": "CnLaw.Semantics.Administrative.Sports.Events",
-    "theorem": "CnLaw.Semantics.Sports.Events.review_edges"
   },
   {
     "law_id": "cn_04_025",
@@ -51,18 +39,6 @@
     "law_id": "cn_04_025",
     "article": "113",
     "module": "CnLaw.Semantics.Administrative.Sports.Events",
-    "theorem": "CnLaw.Semantics.Sports.Events.late_stop"
-  },
-  {
-    "law_id": "cn_04_025",
-    "article": "113",
-    "module": "CnLaw.Semantics.Administrative.Sports.Events",
-    "theorem": "CnLaw.Semantics.Sports.Events.permit_edges"
-  },
-  {
-    "law_id": "cn_04_025",
-    "article": "113",
-    "module": "CnLaw.Semantics.Administrative.Sports.Events",
     "theorem": "CnLaw.Semantics.Sports.Events.fine_iff"
   },
   {
@@ -70,12 +46,6 @@
     "article": "113",
     "module": "CnLaw.Semantics.Administrative.Sports.Events",
     "theorem": "CnLaw.Semantics.Sports.Events.additional_iff"
-  },
-  {
-    "law_id": "cn_04_025",
-    "article": "113",
-    "module": "CnLaw.Semantics.Administrative.Sports.Events",
-    "theorem": "CnLaw.Semantics.Sports.Events.sanction_edges"
   },
   {
     "law_id": "cn_04_025",
