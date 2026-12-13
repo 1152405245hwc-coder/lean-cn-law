@@ -288,3 +288,67 @@
 均属于本模块之外的法律判断。
 
 不修改全局导入、全局映射、生成审计文件或复核账本。
+
+
+### 五、#1864 法源—解释—实际模型关联
+
+本次返修仅基于 PR #1830 原头 `2dd960b3096f739f3bc180291f53ff777b5148c8` 的本模块和双语分片，
+按 main `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92` 的结构核验接口增加关联。
+原有定理的名称、命题、证明、原模型函数及 S1/S2 边界不变；以下是作者的解释溯源，不是法律采纳结论。
+
+#### 版别与法源
+
+民法典统一使用 `registered "cn_03_001"`、版别 `2020-05-28`，生效日为 `2021-01-01`，
+不混用版别日和施行日。`source939` 和 `source940` 分别定位第939、940条第1款，逐字记录上述官方原文。
+`source937p2`、`source465p2`、`source490p2`、`source502p1` 分别对应主体范围、合同相对性的法定例外、
+未采用书面形式但主要义务已履行并获接受的合同成立路径、成立与生效的区分，均为相关条款而非新增覆盖条款。
+
+`historicalPropertyArticle1` 定位法释〔2009〕8号原第1条，2009-04-20通过、2009-10-01施行；
+其身份用待登记键 `property_service_disputes_2009` 及官方完整法名表示，不虚构已登记法律编号。
+原第1条依据法释〔2020〕17号第十四部分第3项自2021-01-01删除，
+仅以 `historicalText` 角色作为第939条的历史对照，不将现行解释第1条或旧文本作为本模型的现行裁判依据。
+官方来源同第一节；历史来源的国家库版本匹配及个案过渡适用仍待核验。
+
+#### 实际模型与明列主体
+
+以下声明均位于 `CnLaw.Semantics.PropertyBinding`。
+`LegalModel.expected` 保存原来的可执行判断及类型化主体名单，不另造与原规则平行的期望函数。
+
+| 场景 | 法源绑定 | 实际判断/表示 |
+| --- | --- | --- |
+| S1 | `signer939Model`、`signer939Mapping` | 建设单位 `Signer.developer`；业主委员会 `Signer.committee` |
+| S1 | `route939ModelBinding` | `preliminaryRoute`、`selectedRoute`、`route939`、`roleEvidence` |
+| S1 | `binding939ModelBinding` | `binding939`、`BindingFacts`；命题 `art939_binding_iff` 等 |
+| S2 | `replacementSigner940Model`、`replacementSigner940Mapping` | 业主委员会 `Signer.committee`；业主 `Signer.owners` |
+| S2 | `timing940ModelBinding` | `replacementSigner`、`timing940`、`Event`；命题 `art940_known_timing_iff`、`art940_expiry_normalization_difference` 等 |
+| S2 | `earlyTermination940ModelBinding` | `earlyTermination940`、`TransitionFacts`；命题 `art940_earlyTermination_iff` 等 |
+
+两份 `EnumerationMapping` 各自指向本条实际 `LegalModel (List Signer)`，按原文逐项建立对应；
+具备非空、不重复、完整覆盖的证明字段。新增匿名全称对照分别检验两个名单与原 `route939`（其他条件满足）
+及 `replacementSigner` 的一致性。第940条建设单位是原前期合同的主体，不进入新合同主体名单；
+第939条的两种路径也不互换前期合同与依法选聘的条件。
+
+`Signer` 是主体类别而非动作；`Evidence` 是证据状态，`Event` 是事件发生及其时点的证据表示，均标记 `legal_non_action`，
+不需要动作适配器。`Evidence` 的三种状态、`Event` 的三种记录形式、`Signer.other`、`Signer.unknown` 并非法定明列项，
+仅就这些构造子记录非明列理由；不把明列的建设单位、业主委员会、业主标为辅助。物业服务人资格在原模型中仍是外部证据，
+不另造第937条的资格判定或把证据值冒充主体枚举。纯三值运算及其代数引理、三个固定测试输入为辅助；其余实质判断和记录类型均保留法源绑定。
+
+#### 回归与分歧保留
+
+新增 `example` 直接执行绑定的实际函数（不是替代原定理）：
+
+| 对照输入（其余条件满足） | 原规则预期 |
+| --- | --- |
+| 第939条前期合同有效 / 未生效 / 效力缺证 | yes / no / unknown |
+| 第940条原前期合同有效 / 未生效 / 效力缺证 | yes / no / unknown |
+| 新合同成立时点即生效时点19，原合同届满20 | yes |
+| 仅成立、尚未生效 | no |
+| 生效恰逢真实届满时点20 | no |
+| 生效证据缺失 | unknown |
+
+另以 `timing940ModelBinding.expected.2` 重用原 `art940_expiry_normalization_difference`：
+同一真实生效时点 d，实际届满 d 与 d+1 分别给出 no 与 yes，保留原分歧的两端，不选定合同日期标签解释。
+原 `art940_reversed_timing` 的追溯效力或证据冲突待核分支也不改变。
+同一日历日不必然代表同一精确时点；本模型不新增日历换算或选聘表决程序。
+这些对照和全部原证明须在实际候选版本用 Lean 内核和结构核验器验收；
+结构通过不等于法学复核、版别对齐或抽取 Norm 一致。旧解释的待登记身份不得自动转为已确认法源。

@@ -324,3 +324,80 @@ under Article 950 remain outside this module.
 
 No global imports, generated mappings, generated axiom audits
 or review ledgers are modified.
+
+
+### 5. #1864 source, reading and actual model associations
+
+This architecture revision is limited to this module and its bilingual mapping fragments from PR #1830 head
+`2dd960b3096f739f3bc180291f53ff777b5148c8`, using the conformance interface at main
+`b87ece69ba37b53ddc4fd0ae3b78a38a76542f92`. The original theorem names, propositions, proofs,
+model functions and S1/S2 boundaries are unchanged. The associations below explain the author's reading;
+they do not establish legal adoption.
+
+#### Editions and legal sources
+
+Civil Code anchors use `registered "cn_03_001"`, edition `2020-05-28`, effective `2021-01-01`;
+the edition date is distinct from the effective date. `source939` and `source940` identify paragraph 1 of Articles
+939 and 940 respectively and record the official text verbatim. `source937p2`, `source465p2`, `source490p2`
+and `source502p1` identify the related provisions on provider scope, the statutory exception to privity,
+formation through accepted performance of principal obligations notwithstanding the lack of written form,
+and the distinction between formation and effectiveness. They are supporting provisions, not additional coverage entries.
+
+`historicalPropertyArticle1` identifies former Article 1 of Fa Shi [2009] No. 8, adopted on 2009-04-20
+and effective from 2009-10-01. It uses the pending key `property_service_disputes_2009` and the full official title,
+not an invented registered law identifier. Section XIV, item 3 of Fa Shi [2020] No. 17 deleted the former Article 1
+with effect from 2021-01-01. It is included only with the `historicalText` role for Article 939;
+neither former Article 1 nor renumbered Article 1 is used as a current adjudicative basis for this model.
+See the official links in section 1. Historical national-corpus registration, edition matching and case-specific
+transitional applicability remain to be verified.
+
+#### Actual judgments and expressly enumerated parties
+
+All declarations below are in `CnLaw.Semantics.PropertyBinding`.
+`LegalModel.expected` contains the original executable judgments and typed lists of parties,
+not parallel functions that independently assert the expected outcome.
+
+| Scenario | Source binding | Actual judgment or representation |
+| --- | --- | --- |
+| S1 | `signer939Model`, `signer939Mapping` | Developer `Signer.developer`; owners' committee `Signer.committee` |
+| S1 | `route939ModelBinding` | `preliminaryRoute`, `selectedRoute`, `route939`, `roleEvidence` |
+| S1 | `binding939ModelBinding` | `binding939`, `BindingFacts`; `art939_binding_iff` and related propositions |
+| S2 | `replacementSigner940Model`, `replacementSigner940Mapping` | Owners' committee `Signer.committee`; owners `Signer.owners` |
+| S2 | `timing940ModelBinding` | `replacementSigner`, `timing940`, `Event`; `art940_known_timing_iff`, `art940_expiry_normalization_difference` and related propositions |
+| S2 | `earlyTermination940ModelBinding` | `earlyTermination940`, `TransitionFacts`; `art940_earlyTermination_iff` and related propositions |
+
+Each `EnumerationMapping` targets its own actual article-specific `LegalModel (List Signer)` and maps the
+express statutory terms individually. Its proof fields check nonemptiness, distinctness and complete coverage.
+New anonymous universal comparisons relate the two lists to the original `route939` (with the other conditions
+established) and `replacementSigner`, respectively. The Article 940 developer is a party to the original preliminary
+contract, not part of the list of new-contract parties. The two Article 939 routes retain their different conditions.
+
+`Signer` represents parties, not actions; `Evidence` represents evidence states; and `Event` represents evidence
+of event occurrence and timing. All three are classified `legal_non_action`, so no action adapter is required.
+Only the non-statutory constructors (the three evidence states, three event record forms, `Signer.other`, and
+`Signer.unknown`) receive reasons for being outside the statutory enumeration; none of the three expressly named
+parties is auxiliary. Provider qualification remains external evidence in the original model: no separate Article 937
+qualification test or fictitious party mapping is introduced. Pure three-valued operations and their algebraic lemmas,
+and the three fixed test inputs, are auxiliary; substantive judgments and record types retain source associations.
+
+#### Regression cases and preserved interpretive difference
+
+New `example`s execute the actual bound functions directly without replacing the original theorems:
+
+| Input comparison (other conditions established) | Original rule expectation |
+| --- | --- |
+| Article 939 preliminary contract effective / not effective / effectiveness unresolved | yes / no / unknown |
+| Article 940 prior preliminary contract effective / not effective / effectiveness unresolved | yes / no / unknown |
+| New contract formed and effective at 19; prior contract expires at 20 | yes |
+| Formed but not yet effective | no |
+| Effective exactly at actual expiry 20 | no |
+| Effectiveness evidence missing | unknown |
+
+The original `art940_expiry_normalization_difference` is also reused through `timing940ModelBinding.expected.2`:
+for the same actual effective time d, actual expiry at d versus d+1 yields no versus yes. Both sides of the original
+interpretive comparison are preserved; the model does not resolve the contract's calendar label. The unresolved
+retrospective-effect or conflicting-evidence branch of `art940_reversed_timing` is unchanged. The same calendar
+day is not necessarily the same exact instant; no calendar conversion or voting procedure is introduced.
+These comparisons and all original proofs require kernel and conformance verification in the actual candidate revision.
+Structural acceptance is not legal review, edition alignment or agreement with extracted Norms. A pending historical
+source identity must not be automatically treated as an established registration.
