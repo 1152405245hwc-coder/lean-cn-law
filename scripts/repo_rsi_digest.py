@@ -647,6 +647,8 @@ def review_stage(pr: dict[str, Any]) -> str:
         return "Legal review"
     if pr.get("approved_head"):
         return "Recheck before merge"
+    if pr.get("independent_converged_head") is True:
+        return "Independent audit converged"
     if pr.get("approval_seen"):
         return "Re-review updated head"
     return "Independent review"
@@ -1107,6 +1109,10 @@ query($owner:String!, $name:String!, $cursor:String) {
           pageInfo { hasNextPage }
           nodes { state author { login __typename } commit { oid } }
         }
+        reviews(last:50) {
+          pageInfo { hasPreviousPage }
+          nodes { state body author { login __typename } commit { oid } }
+        }
         commits(last:1) { nodes { commit { statusCheckRollup {
           state contexts(first:50) {
             pageInfo { hasNextPage }
@@ -1118,6 +1124,119 @@ query($owner:String!, $name:String!, $cursor:String) {
   }
 }
 """
+
+
+_AUDIT_TRACK = re.compile(
+    r"^- \*\*Track ([123]) [^*]+\*\*:?[ \t]+PASS"
+    r"((?:[ \t\u3000。\x00]+(?![ \t\u3000。\x00/／|｜]).*)?)$"
+)
+_AUDIT_SIGNATURE = re.compile(r"<sub>[^<>]*</sub>")
+_AUDIT_VERDICT = re.compile(r"^(?:\*\*|__)?VERDICT:")
+_AUDIT_CONVERGED = {
+    "VERDICT: CONVERGED", "**VERDICT: CONVERGED**", "__VERDICT: CONVERGED__",
+    "VERDICT: **CONVERGED**", "VERDICT: __CONVERGED__",
+}
+# Markdown emphasis uses underscores, which are outside the status word.
+_AUDIT_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED)(?![A-Z0-9a-z])")
+_AUDIT_HIDDEN = re.compile(
+    r"^ {0,3}(?P<fence>(?P<mark>[`~])(?P=mark){2,})[^\n]*(?:\n|\Z)"
+    r"[\s\S]*?(?P<fence_end>^ {0,3}(?P=fence)(?P=mark)*[ \t]*$|\Z)"
+    r"|^ {0,3}(?i:<(?P<code>pre|code)(?=[\s>])[^>]*>[\s\S]*?"
+    r"(?P<code_end></(?P=code)[ \t]*>|\Z))[^\n]*"
+    r"|(?P<comment><!--[\s\S]*?)(?P<comment_end>-->|\Z)"
+    r"|^ {0,3}>[^\n]*(?:\n(?![ \t]*$| {0,3}#{1,6}(?:[ \t]|$))[^\n]+)*",
+    re.MULTILINE,
+)
+
+
+def _audit_verdict(body: str, head: str) -> str | None:
+    """Recognize a full-SHA heading, three ordered PASS lines and one final verdict.
+
+    Tables, HTML comments and an optional final signature are allowed.
+    Quoted or code examples cannot supply or complete a positive audit.
+    """
+    body = body.replace("\r\n", "\n").strip("\n")
+    incomplete = has_example = False
+
+    def hide(match: re.Match[str]) -> str:
+        nonlocal incomplete, has_example
+        if match["comment"]:
+            incomplete |= not match["comment_end"]
+            # Keep a boundary so visible fragments cannot form a marker across a comment.
+            return "\x00" + "\n" * match[0].count("\n") + "\x00"
+        has_example = True
+        if match["fence"]:
+            incomplete |= not match["fence_end"]
+        elif match["code"]:
+            incomplete |= not match["code_end"]
+        return ""
+
+    visible = _AUDIT_HIDDEN.sub(hide, body)
+    heading = visible.partition("\n")[0].rstrip(" \t\x00")
+    expected = f"### Independent 3-Track Audit (`{head}`)"
+    if heading.startswith("### Independent 3-Track Audit") and heading != expected:
+        return ""
+    if incomplete:
+        return None
+
+    lines = [line.lstrip("\x00").rstrip(" \t\x00") for line in visible.split("\n")]
+    lines = [line for line in lines if line]
+    if lines and _AUDIT_SIGNATURE.fullmatch(lines[-1]):
+        lines.pop()
+    verdicts = [line for line in lines if _AUDIT_VERDICT.match(line)]
+    if any(_AUDIT_CONFLICT.search(line) for line in verdicts):
+        return "CHANGES_REQUIRED"
+    if (
+        has_example or heading != expected or len(verdicts) != 1
+        or verdicts[0] not in _AUDIT_CONVERGED
+        or lines[-1] != verdicts[0]
+        or any(line.lstrip(" \t").startswith("<") for line in lines)
+    ):
+        return ""
+    tracks = [line for line in lines[1:-1] if line.startswith("- **Track ")]
+    if len(tracks) == 3 and all(
+        (match := _AUDIT_TRACK.fullmatch(line)) and match[1] == str(track)
+        and not _AUDIT_CONFLICT.search(match[2])
+        for track, line in enumerate(tracks, 1)
+    ):
+        return "CONVERGED"
+    return ""
+
+
+def _independent_converged_head(node: dict[str, Any], author: str | None) -> bool:
+    reviews = node.get("reviews") or {}
+    head = node["headRefOid"]
+    if (
+        not author or not re.fullmatch(r"[0-9a-f]{40}", head)
+        or reviews.get("pageInfo", {}).get("hasPreviousPage") is not False
+    ):
+        return False
+
+    # Ordinary follow-ups supersede old positive evidence but leave explicit objections active.
+    latest: dict[str, tuple[str, str | None]] = {}
+    unresolved: set[str] = set()
+    for review in reviews.get("nodes", []):
+        reviewer = review.get("author") or {}
+        login = reviewer.get("login")
+        state = review["state"]
+        if (
+            reviewer.get("__typename") != "User" or not login or login.casefold() == author.casefold()
+            or state == "PENDING" or (review.get("commit") or {}).get("oid") != head
+        ):
+            continue
+        key = login.casefold()
+        verdict = _audit_verdict(review.get("body") or "", head) if state == "COMMENTED" else ""
+        latest[key] = (state, verdict)
+        if verdict is None or verdict == "CHANGES_REQUIRED":
+            unresolved.add(key)
+        elif verdict == "CONVERGED":
+            unresolved.discard(key)
+
+    return (
+        not unresolved
+        and any(verdict == "CONVERGED" for _, verdict in latest.values())
+        and all(state != "CHANGES_REQUESTED" for state, _ in latest.values())
+    )
 
 
 def _review_metadata(node: dict[str, Any]) -> dict[str, Any]:
@@ -1135,14 +1254,19 @@ def _review_metadata(node: dict[str, Any]) -> dict[str, Any]:
               if c.get("status") == "COMPLETED" and c.get("conclusion") == "SUCCESS"}
     complete = not contexts.get("pageInfo", {}).get("hasNextPage")
     passed = complete and {"verify", "verify-national"} <= checks and rollup.get("state") == "SUCCESS"
+    changes_requested = node["reviewDecision"] == "CHANGES_REQUESTED" or any(
+        r["state"] == "CHANGES_REQUESTED" for r in opinions
+    )
     return {
         "mergeable": node["mergeable"],
         "approval_seen": bool(approvals),
         "approved_head": not reviews["pageInfo"]["hasNextPage"] and any(
             (r.get("commit") or {}).get("oid") == node["headRefOid"] for r in approvals
         ),
-        "changes_requested": node["reviewDecision"] == "CHANGES_REQUESTED" or any(
-            r["state"] == "CHANGES_REQUESTED" for r in opinions
+        "changes_requested": changes_requested,
+        "independent_converged_head": (
+            not changes_requested and not reviews["pageInfo"]["hasNextPage"]
+            and _independent_converged_head(node, author)
         ),
         "checks": "SUCCESS" if passed else "RECHECK",
     }
