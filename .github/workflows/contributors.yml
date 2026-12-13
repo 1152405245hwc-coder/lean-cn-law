@@ -3,10 +3,10 @@ name: Sync Contributors Wall
 on:
   push:
     branches: [main]
-  # Read only the API and main, never the PR head or its scripts.
-  pull_request_target:
-    types: [opened]
-    branches: [main]
+  # Observe PR verification requests from main. Never consume PR code or artifacts.
+  workflow_run:
+    workflows: ["Verify Lean 4 Formalization & Corpus Sync"]
+    types: [requested]
   issues:
     types: [opened]
   issue_comment:
@@ -31,16 +31,16 @@ permissions:
   pull-requests: write
   discussions: read
 
-concurrency:
-  group: main-writeback
-  cancel-in-progress: false
-
 jobs:
   sync:
-    # Fork review events have a read-only token; main pushes and the daily
-    # scheduled scan still collect their contributions via the repository API.
+    # Keep one pending wall scan even when the separate status job is busy.
+    concurrency:
+      group: contributor-wall
+      cancel-in-progress: false
+    # The scheduled API scan also covers PRs that have no CI run yet.
     if: >-
       github.actor != 'github-actions[bot]' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request') &&
       (github.event_name != 'push' || (
         !contains(github.event.head_commit.message, '[skip ci]') &&
         !startsWith(github.event.head_commit.message, 'chore(sync):') &&
