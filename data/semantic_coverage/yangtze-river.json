@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_07_019",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YangtzeNavigation.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YangtzeNavigation.edges1"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YangtzeNavigation.edges2"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "84",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YangtzeNavigation.common_positive_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.distance_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.missing_distance"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.ban_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.remodel_exception"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "26",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.pending_purpose"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "88",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.fines_iff"
+  },
+  {
+    "law_id": "cn_07_019",
+    "article": "88",
+    "module": "CnLaw.Semantics.Ecology.YangtzeRiver.Tailings",
+    "theorem": "CnLaw.Semantics.YangtzeRiver.Tailings.closure_iff"
+  }
+]
