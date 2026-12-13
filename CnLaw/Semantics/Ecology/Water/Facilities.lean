@@ -18,15 +18,32 @@ open CnLaw CnLaw.Organization
   quotation := "新建、扩建、改建建设项目，应当制订节水措施方案，配套建设节水设施。节水设施应当与主体工程同时设计、同时施工、同时投产。"
 
 /-- 仅区分本款明列的建设类型、已查明的其他类型及未核定类型。 -/
-@[legal_model] inductive Project where
+@[legal_model, legal_non_action] inductive Project where
   | newBuild | expansion | alteration | other | unknown
   deriving DecidableEq
 
-/-- 负担本款义务的项目范围。 -/
+attribute [legal_auxiliary "已查明不属于第53条第1款三类项目的范围外状态"] Project.other
+attribute [legal_auxiliary "项目类型尚未核定的证据状态，原文未列作项目类别"] Project.unknown
+
+@[legal_model] def listedProjects : LegalModel (List Project) :=
+  ⟨{ source := art53p1
+     methods := [.literal]
+     conclusion := "本款以新建、扩建、改建限定负担节水设施建设义务的项目范围。"
+     scopeNote := "仅列第53条第1款项目类型，不限定第71条的适用范围。"
+     externalFacts := ["具体建设项目的类型另行核定。"] },
+    [.newBuild, .expansion, .alteration]⟩
+
+@[legal_model] def projectMapping : LegalModel.EnumerationMapping listedProjects where
+  entries := [("新建", [.newBuild]), ("扩建", [.expansion]), ("改建", [.alteration])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+/-- 只对已核定的项目类型判断是否属于本款明列范围。 -/
 @[legal_model] def covered : Project → FactStatus
-  | .newBuild | .expansion | .alteration => .established
-  | .other => .negated
   | .unknown => .undetermined
+  | p => if p ∈ listedProjects.expected then .established else .negated
 
 /-- 每项输入表示该项义务已违反。后三项分别相对于主体工程判断。 -/
 @[legal_model] def breach (project : Project)
@@ -47,6 +64,7 @@ theorem covered_iff (p : Project) :
     covered p = .established ↔ p = .newBuild ∨ p = .expansion ∨ p = .alteration := by
   cases p <;> decide
 
+@[legal_auxiliary "三值逻辑析取成立的等价式，与具体法条及事实内容无关"]
 private theorem eitherEstablished (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
@@ -134,15 +152,16 @@ theorem no_use (b s : FactStatus) (n : Nat) :
   simp only [sanctions, assess]
   split <;> cases b <;> cases s <;> decide
 
-/-- 合成对照：仅设计不同步，后来已建成且达标，不能单凭前者启动第71条。 -/
-theorem design_alone (n : Nat) :
+/- 合成对照：仅设计不同步，后来已建成且达标，不能单凭前者启动第71条。 -/
+example (n : Nat) :
     duties.expected .expansion .negated .negated .established .negated .negated = .established ∧
     sanctions.expected .established .established .established n =
       ⟨.negated, .negated, .negated⟩ := by
   simp only [sanctions, assess]
   split <;> decide
 
-theorem fine_edges :
+-- 第71条罚款两端、相邻一分及零和一分的回归。
+example :
     (sanctions.expected .negated .undetermined .established 0).fineAdmissible = .negated ∧
     (sanctions.expected .negated .undetermined .established 1).fineAdmissible = .negated ∧
     (sanctions.expected .negated .undetermined .established 4999999).fineAdmissible = .negated ∧

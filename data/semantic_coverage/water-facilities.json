@@ -94,17 +94,5 @@
     "article": "71",
     "module": "CnLaw.Semantics.Ecology.Water.Facilities",
     "theorem": "CnLaw.Semantics.Water.Facilities.no_use"
-  },
-  {
-    "law_id": "cn_07_007",
-    "article": "71",
-    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
-    "theorem": "CnLaw.Semantics.Water.Facilities.design_alone"
-  },
-  {
-    "law_id": "cn_07_007",
-    "article": "71",
-    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
-    "theorem": "CnLaw.Semantics.Water.Facilities.fine_edges"
   }
 ]
