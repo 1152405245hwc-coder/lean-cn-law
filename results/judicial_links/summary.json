@@ -1,0 +1,45 @@
+{
+  "mirror": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "as_of": "2026-12-12",
+  "skeleton_sha256": "eb3ede288417b8a6f155e7e7f6fff856a1deb989ec75cc4446cd5afba8992eb4",
+  "candidate_sha256": "a1313389aa4c131f9b82f039f663c7ae4ec5a5fbbaf3945c7c49a358ea6cab54",
+  "directories": 727,
+  "status": {
+    "historical": 180,
+    "mirror_active": 583,
+    "mirror_amended": 6,
+    "mirror_repealed": 124,
+    "repeal_notice": 7,
+    "undetermined": 7
+  },
+  "snapshot_files": 11188,
+  "past_files": 4757,
+  "by_kind": {
+    "explicit": 5134,
+    "named_only": 1188,
+    "offence_table": 127,
+    "range": 79,
+    "retired_title": 570,
+    "version_marked": 66
+  },
+  "snapshot_article_links": 3996,
+  "past_article_links": 1410,
+  "missing_targets": 0,
+  "retired_title_in_active": 97,
+  "candidate_queue": {
+    "direct": 24,
+    "no_article_link": 355,
+    "other": 14
+  },
+  "edition_mismatch": [
+    "352165f06786",
+    "d60755110c4a",
+    "e422be1afdcd"
+  ],
+  "sha256": {
+    "sources.jsonl": "566d61f7013f3cb45025ad3f0281659fdec68dd87f7105e9831169c22eafd237",
+    "citations.jsonl": "3d99869923cb86a6db02af7d6ace77ef1c8ef7735f2fb0b580db3cbba30b7683",
+    "candidates.jsonl": "97c34083f45ad828ec3ff7e5784a27b6576ecec7a854a4b09caadf94731d8710",
+    "judicial_links.md": "65cfb7389ceaa74dba88e8cb359aaa6f76049a68e54fe4cff9821c584bf1ce4a"
+  }
+}

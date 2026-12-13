@@ -3,7 +3,7 @@ import CnLawNational.S.CivilCommercial.S009
 /-!
 # 纸质汇票追索中的拒绝证明、相对人与清偿
 
-《票据法》（2004 年修正）第二章第七节，结合最高法票据纠纷规定（2020 年修正）。
+《票据法》（2004 年修正）第 40 条、第二章第七节，结合最高法票据纠纷规定（2020 年修正）。
 限无期后背书、身份和签章先后已查明的列举组合。另对回头背书核验第 69 条。
 各函数分别检验一个环节，未排除某一事由不等于判给票款。
 -/
@@ -12,7 +12,8 @@ namespace CnLaw.Semantics.BillSettlement
 open CnLawNational.S.CivilCommercial.S009
 
 theorem source_locations :
-    [Loc.mk s_61 "1" (some 0), ⟨s_61, "2", some 1⟩, ⟨s_62, "1", some 0⟩,
+    [Loc.mk s_40 "1" (some 0), ⟨s_40, "2", some 1⟩, ⟨s_40, "3", some 2⟩,
+     ⟨s_61, "1", some 0⟩, ⟨s_61, "2", some 1⟩, ⟨s_62, "1", some 0⟩,
      ⟨s_63, "1", some 0⟩, ⟨s_64, "1", some 0⟩, ⟨s_64, "2", some 1⟩,
      ⟨s_65, "1", some 0⟩, ⟨s_68, "1", some 0⟩, ⟨s_68, "2", some 1⟩,
      ⟨s_68, "3", some 2⟩, ⟨s_69, "1", some 0⟩,
@@ -119,6 +120,62 @@ theorem drawer_exception (e : Event) (h : e ≠ .noGround) (k : e ≠ .unknown) 
     screen e .priorEndorser .failureEstablished = .lost ∧
     screen e .drawer .failureEstablished = .notBarred := by
   cases e <;> simp_all [screen, evidence]
+
+/-- 第 40 条的提示承兑环节。见票即付无需提示承兑。见票后定期付款的一个月
+    期限按法定日历另核。付款人逃匿致无法提示时，是否已构成第 2 款的失权事由
+    须单独判断，不能从第 63 条替代证明或逃匿事实自动推出。 -/
+inductive Presentment where
+  | payableAtSight
+  | timely
+  | defaultEstablished
+  | unresolved
+  deriving DecidableEq, Repr
+
+/-- 联合第 40 条第 2 款、第 65 条与司法解释第 18 条。
+    失权只检查已查明的相对人。原有事由和第 69 条身份筛查优先。 -/
+def combinedScreen (e : Event) (t : Target) (p : Record) (a : Presentment) : Gate :=
+  let base := screen e t p
+  if t = .priorEndorser ∧ e ≠ .noGround ∧ e ≠ .unknown then
+    match a with
+    | .defaultEstablished => .lost
+    | .unresolved => if base = .lost then .lost else .review
+    | _ => base
+  else base
+
+theorem combined_loss_iff (e : Event) (t : Target) (p : Record) (a : Presentment) :
+    combinedScreen e t p a = .lost ↔
+      e ≠ .noGround ∧ e ≠ .unknown ∧ t = .priorEndorser ∧
+        (a = .defaultEstablished ∨ p = .failureEstablished) := by
+  have h := loss_iff e t p
+  unfold combinedScreen
+  cases a <;> grind
+
+theorem no_presentment_bar (e : Event) (t : Target) (p : Record) :
+    combinedScreen e t p .payableAtSight = screen e t p ∧
+    combinedScreen e t p .timely = screen e t p := by
+  simp [combinedScreen]
+
+/-- 出票人例外保留原事由筛查，包含无事由和事由待核两种输入。 -/
+theorem drawer_unchanged (e : Event) (p : Record) (a : Presentment) :
+    combinedScreen e .drawer p a = screen e .drawer p ∧
+    combinedScreen e .drawer p a ≠ .lost := by
+  simp [combinedScreen, loss_iff]
+
+theorem pending_presentment (e : Event) (p : Record) (h : e ≠ .noGround) (k : e ≠ .unknown) :
+    combinedScreen e .priorEndorser p .unresolved =
+      if p = .failureEstablished then .lost else .review := by
+  simp [combinedScreen, h, k, loss_iff]
+
+/-- 候选 c0892530751c。即使到期前逃匿且及时提供合法替代证明，
+    第 40 条的判断仍可能改变对前手背书人的筛查，持票人不因此丧失对出票人的追索权。 -/
+theorem flight_with_substitute (a : Presentment) :
+    combinedScreen .deathOrFlightBefore .drawer .timelyLawfulAlternative a = .notBarred ∧
+    combinedScreen .deathOrFlightBefore .priorEndorser .timelyLawfulAlternative a =
+      (match a with
+       | .defaultEstablished => .lost
+       | .unresolved => .review
+       | _ => .notBarred) := by
+  cases a <;> decide
 
 /-- 第 68 条第 2、3 款。仅对仍未获清偿且已核明身份的相对人逐一筛选。
     输入为任意顺序的候选人，可含已被追索但未清偿者。输出不叠加连带债务。 -/
