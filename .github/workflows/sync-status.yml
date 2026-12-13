@@ -8,17 +8,22 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
-  group: main-writeback
+  group: main-writeback-sync-status
   cancel-in-progress: false
 
 jobs:
   sync:
+    # Coalesce events per workflow before serializing the two writers.
+    concurrency:
+      group: main-writeback
+      cancel-in-progress: false
+    environment: generated-sync
     if: >-
-      github.actor != 'github-actions[bot]' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]') &&
       (github.event_name != 'push' || (
         !contains(github.event.head_commit.message, '[skip ci]') &&
         !startsWith(github.event.head_commit.message, 'chore(sync):') &&
@@ -31,8 +36,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 20
-          token: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -116,62 +120,25 @@ jobs:
             echo "Status ledger and generated registries are already up to date."
           fi
 
-      - name: Write back to main (with protected-branch rolling PR fallback)
+      - name: Mint a repository-scoped token for the sync PR
         if: steps.changes.outputs.changed == 'true'
-        id: writeback
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Publish generated changes through required PR checks
+        if: steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.SYNC_WRITE_TOKEN || secrets.GITHUB_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(sync): refresh public progress ledger and generated registries [skip ci]"
-
-          git pull --rebase origin main
-          if git push origin HEAD:main; then
-            echo "pushed_main=true" >> "$GITHUB_OUTPUT"
-            printf '\nCommitted and pushed refreshed dashboards/registries directly to `main`.\n' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-
-          echo "pushed_main=false" >> "$GITHUB_OUTPUT"
-          echo "Direct push to protected main was rejected; falling back to rolling sync PR."
-          git commit --amend -m "chore(sync): refresh public progress ledger and generated registries"
-          git push --force origin HEAD:refs/heads/bot/sync-status
-
-          existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head bot/sync-status --state open --json number --jq '.[0].number // empty')"
-          if [ -n "$existing_pr" ]; then
-            gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" \
-              --title "chore(sync): refresh public progress ledger and generated registries" \
-              --body "Automated post-merge refresh of auto-generated registries, AxiomAudit, sharded legal mappings, Phase-3 report pages, and bilingual progress ledgers (never touches Lean proof code)."
-            pr_num="$existing_pr"
-          else
-            pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head bot/sync-status \
-              --title "chore(sync): refresh public progress ledger and generated registries" \
-              --body "Automated post-merge refresh of auto-generated registries, AxiomAudit, sharded legal mappings, Phase-3 report pages, and bilingual progress ledgers (never touches Lean proof code).")"
-            pr_num="${pr_url##*/}"
-          fi
-          gh pr merge "$pr_num" --repo "$GITHUB_REPOSITORY" --auto --squash || true
-          printf '\nProtected `main` required status checks; updated rolling sync PR #%s (`bot/sync-status`).\n' "$pr_num" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Dispatch org website publish (Publish community website)
-        if: steps.writeback.outputs.pushed_main == 'true'
-        env:
-          ORG_DISPATCH_TOKEN: ${{ secrets.ORG_PAGES_DISPATCH_TOKEN || secrets.SYNC_WRITE_TOKEN }}
-        run: |
-          if [ -z "$ORG_DISPATCH_TOKEN" ]; then
-            printf '\nOrg Pages dispatch token (`ORG_PAGES_DISPATCH_TOKEN`) is not configured; `lean-cn-law/lean-cn-law.github.io` (`Publish community website`) will pick up the updated `site/` tree on its scheduled 30-minute run.\n' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          if GH_TOKEN="$ORG_DISPATCH_TOKEN" gh api --method POST \
-            /repos/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml/dispatches \
-            -f ref=main; then
-            printf '\nDispatched `Publish community website` on `lean-cn-law/lean-cn-law.github.io`.\n' >> "$GITHUB_STEP_SUMMARY"
-          else
-            printf '\n::warning::Could not dispatch `Publish community website` (insufficient cross-repo token scope); org Pages scheduled sync will publish automatically.\n'
-          fi
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_SLUG: ${{ steps.app.outputs.app-slug }}
+        run: bash scripts/publish_sync_pr.sh bot/sync-status
 
       - name: Upload status sync patch artifact (fallback)
-        if: (success() || failure()) && steps.changes.outputs.changed == 'true' && steps.writeback.outputs.pushed_main != 'true'
+        if: (success() || failure()) && steps.changes.outputs.changed == 'true'
         id: upload
         uses: actions/upload-artifact@v6
         with:
