@@ -464,6 +464,15 @@ def main(argv: list[str] | None = None) -> int:
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
+    from draft_replay import render as render_draft, replay as replay_draft
+
+    for directory in ("draft_labor", "draft_schedule"):
+        evidence = ROOT / "results" / directory
+        source, names = render_draft(json.loads((evidence / "result.json").read_bytes()))
+        if not names or source.encode() != (evidence / "Replay.lean").read_bytes():
+            raise RuntimeError(f"Missing or stale draft replay in {directory}")
+        replay_draft(source, names)
+        print(f"Verified {len(names)} draft arithmetic claims in {directory}.")
     replays = judgment_replays()
     check_no_sorry_or_custom_axiom(replays)
     modules = project_lean_modules()

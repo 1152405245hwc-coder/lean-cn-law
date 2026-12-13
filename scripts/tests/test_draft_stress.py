@@ -1,0 +1,145 @@
+"""Draft preflight regressions, including complete offline reconstruction of both demos."""
+
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import draft_stress as d
+from draft_schedule import analyze_schedule
+
+
+def tier(a=0, b=None, slope=1, offset=0, divisor=1):
+    return dict(first=a, stop=b, slope=slope, offset=offset, divisor=divisor)
+
+
+class TextTests(unittest.TestCase):
+    def test_markdown_insertion_and_moves(self):
+        old = d.articles("## 第一条\n原文\n\n第三条 新条")
+        new = d.articles("第一条 （删去）\n第一条之一 原文\n第二条 新条")
+        diff = d.change_set(old, new)
+        self.assertEqual(diff["1"]["identical_text_at"], "1-1")
+        self.assertEqual(diff["1"]["kind"], "deletion_marker")
+        self.assertEqual(diff["3"]["kind"], "missing")
+        self.assertEqual(diff["3"]["identical_text_at"], "2")
+        self.assertEqual(d.number("第一〇二条之三"), "102-3")
+
+    def test_ambiguous_or_missing_numbers(self):
+        for text in ("", "未编号", "第一条", "第一条 A\n第1条 B", "第零条 A", "第一条之零 A", "第一条无空格"):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                d.articles(text)
+
+    def test_explicit_references_and_tombstones(self):
+        refs = [{"target_article": "1-1", "source_type": "judicial"},
+                {"target_article": None, "source_type": "law"},
+                {"target_article": "2", "source_type": "regulation"}]
+        actual = d.analyze("测试", "第一条之一 原文\n第二条 见本法第一条之一。",
+                           "第一条之一 （删去）\n第二条 见本法第一条之一。", refs)
+        self.assertEqual([r["effect"] for r in actual["impacted"]], ["deletion_marker", "title_only", "deletion_marker"])
+        self.assertEqual(actual["impacted"][-1]["source_type"], "internal")
+
+    def test_real_historical_reference_keeps_printed_number(self):
+        refs = d.external("《中华人民共和国民事诉讼法》")
+        linked = [r for r in refs if r.get("printed_article") == "209" and r.get("aligned_article") == "220"]
+        self.assertEqual({(r["basis"], r["target_article"]) for r in linked},
+                         {("historical_number_only", "209"), ("historical_text_match", "220")})
+        actual = d.analyze("测试", "第二百二十条 原文", "第二百二十条 新稿", linked)
+        self.assertTrue(actual["impacted"])
+        self.assertTrue(all(r["basis"] == "historical_text_match" for r in actual["impacted"]))
+
+    def test_reject_truncated_compounds_and_expiry(self):
+        for text in ("1年6个月以上", "不超过1年6个月", "不低于1元5分", "届满三日后", "期满两年",
+                     "不超过一年半", "一年又三个月以内", "1年 6个月以下", "不得少于三元零五角"):
+            self.assertEqual(d.extract(text), [], text)
+        for text in ("1年6个月以上", "不低于1元5分"):
+            self.assertFalse(d.fragments(text))
+        self.assertEqual([b["value"] for b in d.extract("每人五百元以上二千元以下")], [50000, 200000])
+
+    def test_grouped_numbers_and_fractional_fen(self):
+        for text in ("1,000元以上", "1，000元以上", "1.001元以上", "不超过10元以上"):
+            self.assertFalse(d.fragments(text))
+        self.assertEqual(d.extract("注册资本不得少于人民币1.25元")[0]["value"], 125)
+        self.assertEqual(d.extract("不得低于十人")[0]["op"], "ge")
+
+    def test_age_branches_and_exact_basis_points(self):
+        pairs = [("年满16周岁", "ge", 16, "岁"), ("满十八岁", "ge", 18, "岁"),
+                 ("未满16周岁", "lt", 16, "岁"), ("不满十八岁", "lt", 18, "岁"),
+                 ("已满十六周岁以上", "ge", 16, "岁"), ("百分之五十以上", "ge", 5000, "基点"),
+                 ("不超过百分之三点五", "le", 350, "基点"), ("超过1.25%", "gt", 125, "基点"),
+                 ("千分之三以下", "le", 30, "基点"), ("万分之五以上", "ge", 5, "基点")]
+        for text, op, value, unit in pairs:
+            self.assertEqual([(a["op"], a["value"], a["unit"]) for a in d.extract(text)],
+                             [(op, value, unit)], text)
+        self.assertEqual(d.extract("0.001%以上"), [])
+
+    def test_bad_schedule_shapes(self):
+        with self.assertRaises(ValueError):
+            d.main(["--schedule", str(ROOT / "corpus/manifest.json"), "--out", "tmp"])
+        with self.assertRaises(ValueError):
+            json.loads('{"unit":1,"unit":2}', object_pairs_hook=d.unique_keys)
+
+
+@unittest.skipUnless(importlib.util.find_spec("z3"), "install scripts/search-requirements.txt")
+class SolverTests(unittest.TestCase):
+    def test_parsed_full_demos(self):
+        out, corpus = ROOT / "results/draft_labor", ROOT / "corpus"
+        d.main(["--before", str(corpus / "labor_contract_law_2007.md"), "--after", str(corpus / "labor_contract_law.md"),
+                "--title", "中华人民共和国劳动合同法", "--out", str(out), "--check"])
+        obj = json.loads((out / "result.json").read_bytes())
+        self.assertEqual(set(obj["changes"]), {"57", "63", "66", "92"})
+        named = [r for r in obj["impacted"] if r["source_type"] == "judicial" and r["basis"] == "named_only"]
+        self.assertEqual(len(named), 7)
+        self.assertTrue(all(r["target_article"] is None and r["effect"] == "title_only" for r in named))
+        self.assertEqual([(c["first"], c["stop"]) for c in obj["comparisons"]],
+                         [(50000000, 200000000), (100000, 500000), (500001, 1000001)])
+        d.main(["--schedule", str(ROOT / "scripts/tests/fixtures/draft_schedule.json"),
+                "--out", str(ROOT / "results/draft_schedule"), "--check"])
+
+    def test_unknown_is_not_silently_skipped(self):
+        z3 = d.require_z3()
+        with patch.object(z3.Optimize, "check", return_value=z3.unknown):
+            with self.assertRaisesRegex(RuntimeError, "unknown"):
+                analyze_schedule({"unit": "分", "before": [tier()], "after": [tier(slope=2)]})
+
+    def test_strict_rewrite_and_empty_interval(self):
+        data = d.analyze("测试", "第一条 金额不低于2元。", "第一条 金额超过2元。另处5元以上4元以下罚款。", [])
+        self.assertEqual(data["comparisons"][0]["first"], 200)
+        self.assertEqual(data["comparisons"][0]["stop"], 201)
+        self.assertEqual(len(data["empty_intervals"]), 1)
+        self.assertEqual(len(d.render(data)[1]), 2)
+
+    def test_ambiguous_and_opposite_conditions(self):
+        for old, new in [("金额超过1元。金额超过2元。", "金额超过3元。"),
+                         ("金额超过1元。", "金额低于2元。"),
+                         ("10日内答复。", "10个工作日内答复。")]:
+            data = d.analyze("测试", "第一条 " + old, "第一条 " + new, [])
+            self.assertFalse(data["comparisons"])
+            self.assertTrue(data["unpaired"])
+
+    def test_gap_overlap_and_unbounded_tail(self):
+        result = analyze_schedule({"unit": "分", "before": [tier()], "after": [tier(1, 8), tier(7, 10)]})
+        errors = result["after"]["partition_errors"]
+        self.assertEqual([(e["kind"], e["first"], e["stop"]) for e in errors],
+                         [("gap", 0, 1), ("overlap", 7, 8), ("gap", 10, None)])
+        self.assertEqual(result["comparison"], "invalid_partition")
+        self.assertIsNone(result["after"]["drops"])
+
+    def test_piecewise_minimal_witness_and_rounding(self):
+        result = analyze_schedule({"unit": "分", "before": [tier()],
+                                   "after": [tier(100, None, 9, 0, 10), tier(0, 100)]})
+        self.assertEqual(result["first_difference"]["x"], 100)
+        self.assertEqual(result["after"]["drops"][0]["x"], 99)
+        result = analyze_schedule({"unit": "分", "before": [tier(slope=-1, offset=7, divisor=5)], "after": [tier()]})
+        self.assertEqual(result["before"]["drops"][0]["x"], 2)
+        result = analyze_schedule({"unit": "分", "before": [tier()], "after": [tier(slope=5, divisor=5)]})
+        self.assertEqual(result["comparison"], "equal")
+
+    def test_reject_empty_tiers_and_inexact_input(self):
+        for rows in ([], [tier(True)], [tier(offset=1.0)], [tier(divisor=0)], [tier(1, 1)]):
+            with self.assertRaises(ValueError):
+                analyze_schedule({"unit": "分", "before": [tier()], "after": rows})

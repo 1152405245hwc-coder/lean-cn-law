@@ -1,6 +1,6 @@
 # 司法解释中的跨版本历史条号核对
 
-[定位变化表](../reports/edition_links.md) · [历史条文索引](../results/edition_links/alignments.jsonl) · [条号初筛](judicial-links.md) · [English](en/edition-links.md)
+[定位变化表](../reports/edition_links.md) · [历史条文索引](../results/edition_links/alignments.jsonl) · [条号初筛](judicial-links.md) · [草案压力测试](draft-stress.md) · [English](en/edition-links.md)
 
 当全国性法律经历修正、条文序号整体顺延时，早先发布的司法解释正文里往往仍然印着旧版条号。如果只按条号数字机械对齐，很容易把一条司法解释错挂到完全不相干的新法条上。本工具通过回查司法解释发布时对应的主法历史正文，并用逐字指纹在现行版本中寻找唯一相同的条文，帮复核者把“印刷旧条号”与“现行同文新条号”清清楚楚地分开对照。
 

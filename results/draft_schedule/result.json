@@ -1,0 +1,69 @@
+{
+  "comparisons": [],
+  "empty_intervals": [],
+  "schedule": {
+    "unit": "分（合成示例）",
+    "before": {
+      "tiers": [
+        {
+          "first": 0,
+          "stop": 10000,
+          "slope": 97,
+          "offset": 0,
+          "divisor": 100
+        },
+        {
+          "first": 10000,
+          "stop": null,
+          "slope": 90,
+          "offset": 70000,
+          "divisor": 100
+        }
+      ],
+      "partition_errors": [],
+      "drops": []
+    },
+    "after": {
+      "tiers": [
+        {
+          "first": 0,
+          "stop": 10000,
+          "slope": 97,
+          "offset": 0,
+          "divisor": 100
+        },
+        {
+          "first": 10000,
+          "stop": null,
+          "slope": 90,
+          "offset": 0,
+          "divisor": 100
+        }
+      ],
+      "partition_errors": [],
+      "drops": [
+        {
+          "x": 9999,
+          "at_x": 9699,
+          "at_next": 9000,
+          "left_tier": 0,
+          "right_tier": 1,
+          "kind": "at_boundary"
+        }
+      ]
+    },
+    "comparison": "different",
+    "first_difference": {
+      "x": 10000,
+      "before": 9700,
+      "after": 9000,
+      "before_tier": 1,
+      "after_tier": 1
+    }
+  },
+  "sha256": {
+    "schedule": "d6745902aeff9cbcb7d0449d7061d8e0edf7de4d2dd27f3c251aadaf5e8c5bdb"
+  },
+  "z3_version": "4.15.4",
+  "claims": 8
+}

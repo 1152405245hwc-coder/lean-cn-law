@@ -1,0 +1,11 @@
+{
+  "unit": "分（合成示例）",
+  "before": [
+    {"first": 0, "stop": 10000, "slope": 97, "offset": 0, "divisor": 100},
+    {"first": 10000, "stop": null, "slope": 90, "offset": 70000, "divisor": 100}
+  ],
+  "after": [
+    {"first": 0, "stop": 10000, "slope": 97, "offset": 0, "divisor": 100},
+    {"first": 10000, "stop": null, "slope": 90, "offset": 0, "divisor": 100}
+  ]
+}

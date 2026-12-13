@@ -1,6 +1,6 @@
 # Cross-Edition Article Alignment for Judicial Interpretations
 
-[Alignment report](../../reports/edition_links.md) · [Machine alignments](../../results/edition_links/alignments.jsonl) · [Citation index](judicial-links.md) · [中文](../edition-links.md)
+[Alignment report](../../reports/edition_links.md) · [Machine alignments](../../results/edition_links/alignments.jsonl) · [Citation index](judicial-links.md) · [Draft pre-flight](draft-stress.md) · [中文](../edition-links.md)
 
 When a national statute is amended and its articles are renumbered, earlier judicial interpretations often continue printing the pre-amendment article numbers. Matching solely on printed numbers can attach an interpretation to an unrelated article in the current law. This tool looks up the historical statute text in force on the interpretation's edition date and searches for a unique verbatim match in the current pinned statute, keeping printed numbers and suggested modern locations clearly separated for reviewers.
 

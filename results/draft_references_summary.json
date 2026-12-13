@@ -1,0 +1,23 @@
+{
+  "snapshot": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "source_catalog": {
+    "law": 300,
+    "regulation": 584
+  },
+  "heading_only": [
+    "法律/海上交通安全法/第113条.md"
+  ],
+  "sources_with_hits": 621,
+  "outside_catalog": 1006,
+  "total": 3137,
+  "by_basis": {
+    "title": 2248,
+    "article": 885,
+    "range": 4
+  },
+  "by_source": {
+    "law": 662,
+    "regulation": 2475
+  },
+  "sha256": "3dc05271a0229f93c793b273f9f161daa8866077531e3d8324f6d333edd688b5"
+}

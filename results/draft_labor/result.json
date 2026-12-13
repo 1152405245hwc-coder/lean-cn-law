@@ -1,0 +1,367 @@
+{
+  "title": "中华人民共和国劳动合同法",
+  "before_count": 98,
+  "after_count": 98,
+  "changes": {
+    "57": {
+      "kind": "edited",
+      "before": {
+        "line": 311,
+        "text": "劳务派遣单位应当依照公司法的有关规定设立，注册资本不得少于五十万元。"
+      },
+      "after": {
+        "line": 313,
+        "text": "经营劳务派遣业务应当具备下列条件：\n（一）注册资本不得少于人民币二百万元；\n（二）有与开展业务相适应的固定的经营场所和设施；\n（三）有符合法律、行政法规规定的劳务派遣管理制度；\n（四）法律、行政法规规定的其他条件。\n经营劳务派遣业务，应当向劳动行政部门依法申请行政许可；经许可的，依法办理相应的公司登记。未经许可，任何单位和个人不得经营劳务派遣业务。"
+      }
+    },
+    "63": {
+      "kind": "edited",
+      "before": {
+        "line": 343,
+        "text": "被派遣劳动者享有与用工单位的劳动者同工同酬的权利。用工单位无同类岗位劳动者的，参照用工单位所在地相同或者相近岗位劳动者的劳动报酬确定。"
+      },
+      "after": {
+        "line": 355,
+        "text": "被派遣劳动者享有与用工单位的劳动者同工同酬的权利。用工单位应当按照同工同酬原则，对被派遣劳动者与本单位同类岗位的劳动者实行相同的劳动报酬分配办法。用工单位无同类岗位劳动者的，参照用工单位所在地相同或者相近岗位劳动者的劳动报酬确定。\n劳务派遣单位与被派遣劳动者订立的劳动合同和与用工单位订立的劳务派遣协议，载明或者约定的向被派遣劳动者支付的劳动报酬应当符合前款规定。"
+      }
+    },
+    "66": {
+      "kind": "edited",
+      "before": {
+        "line": 351,
+        "text": "劳务派遣一般在临时性、辅助性或者替代性的工作岗位上实施。"
+      },
+      "after": {
+        "line": 365,
+        "text": "劳动合同用工是我国的企业基本用工形式。劳务派遣用工是补充形式，只能在临时性、辅助性或者替代性的工作岗位上实施。\n前款规定的临时性工作岗位是指存续时间不超过六个月的岗位；辅助性工作岗位是指为主营业务岗位提供服务的非主营业务岗位；替代性工作岗位是指用工单位的劳动者因脱产学习、休假等原因无法工作的一定期间内，可以由其他劳动者替代工作的岗位。\n用工单位应当严格控制劳务派遣用工数量，不得超过其用工总量的一定比例，具体比例由国务院劳动行政部门规定。"
+      }
+    },
+    "92": {
+      "kind": "edited",
+      "before": {
+        "line": 455,
+        "text": "劳务派遣单位违反本法规定的，由劳动行政部门和其他有关主管部门责令改正；情节严重的，以每人一千元以上五千元以下的标准处以罚款，并由工商行政管理部门吊销营业执照；给被派遣劳动者造成损害的，劳务派遣单位与用工单位承担连带赔偿责任。"
+      },
+      "after": {
+        "line": 473,
+        "text": "违反本法规定，未经许可，擅自经营劳务派遣业务的，由劳动行政部门责令停止违法行为，没收违法所得，并处违法所得一倍以上五倍以下的罚款；没有违法所得的，可以处五万元以下的罚款。\n劳务派遣单位、用工单位违反本法有关劳务派遣规定的，由劳动行政部门责令限期改正；逾期不改正的，以每人五千元以上一万元以下的标准处以罚款，对劳务派遣单位，吊销其劳务派遣业务经营许可证。用工单位给被派遣劳动者造成损害的，劳务派遣单位与用工单位承担连带赔偿责任。"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "article": "57",
+      "before": {
+        "op": "ge",
+        "unit": "分",
+        "value": 50000000,
+        "start": 25,
+        "end": 33,
+        "quote": "不得少于五十万元"
+      },
+      "after": {
+        "op": "ge",
+        "unit": "分",
+        "value": 200000000,
+        "start": 25,
+        "end": 36,
+        "quote": "不得少于人民币二百万元"
+      },
+      "first": 50000000,
+      "stop": 200000000,
+      "old_result": true,
+      "new_result": false
+    },
+    {
+      "article": "92",
+      "before": {
+        "op": "ge",
+        "unit": "分",
+        "value": 100000,
+        "start": 44,
+        "end": 49,
+        "quote": "一千元以上"
+      },
+      "after": {
+        "op": "ge",
+        "unit": "分",
+        "value": 500000,
+        "start": 135,
+        "end": 140,
+        "quote": "五千元以上"
+      },
+      "first": 100000,
+      "stop": 500000,
+      "old_result": true,
+      "new_result": false
+    },
+    {
+      "article": "92",
+      "before": {
+        "op": "le",
+        "unit": "分",
+        "value": 500000,
+        "start": 49,
+        "end": 54,
+        "quote": "五千元以下"
+      },
+      "after": {
+        "op": "le",
+        "unit": "分",
+        "value": 1000000,
+        "start": 140,
+        "end": 145,
+        "quote": "一万元以下"
+      },
+      "first": 500001,
+      "stop": 1000001,
+      "old_result": false,
+      "new_result": true
+    }
+  ],
+  "empty_intervals": [],
+  "unpaired": [
+    {
+      "article": "66",
+      "reason": "unpaired",
+      "before": [],
+      "after": [
+        [
+          {
+            "op": "le",
+            "unit": "个月",
+            "value": 6,
+            "start": 74,
+            "end": 80,
+            "quote": "不超过六个月"
+          }
+        ]
+      ]
+    },
+    {
+      "article": "92",
+      "reason": "unpaired",
+      "before": [],
+      "after": [
+        [
+          {
+            "op": "le",
+            "unit": "分",
+            "value": 5000000,
+            "start": 76,
+            "end": 81,
+            "quote": "五万元以下"
+          }
+        ]
+      ]
+    }
+  ],
+  "snapshot": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "incoming_counts": {
+    "law": 1,
+    "regulation": 25,
+    "judicial": 39
+  },
+  "impacted": [
+    {
+      "target_title": "劳动合同法",
+      "target_article": null,
+      "basis": "title",
+      "target_in_catalog": true,
+      "source_title": "中华人民共和国社会保险法",
+      "source_type": "law",
+      "source_article": "85",
+      "source_path": "法律/社会保险法/第085条.md",
+      "line": 3,
+      "offset": 38,
+      "excerpt": "动关系证明的，依照《中华人民共和国劳动合同法》的规定处理。",
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E4%BC%9A%E4%BF%9D%E9%99%A9%E6%B3%95/%E7%AC%AC085%E6%9D%A1.md#L3",
+      "effect": "title_only"
+    },
+    {
+      "target_title": "劳动合同法",
+      "target_article": null,
+      "basis": "title",
+      "target_in_catalog": true,
+      "source_title": "中华人民共和国劳动合同法实施条例",
+      "source_type": "regulation",
+      "source_article": "1",
+      "source_path": "行政法规/劳动合同法实施条例/第001条.md",
+      "line": 3,
+      "offset": 20,
+      "excerpt": "为了贯彻实施《中华人民共和国劳动合同法》(以下简称劳动合同法)，制定本条例。",
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95%E5%AE%9E%E6%96%BD%E6%9D%A1%E4%BE%8B/%E7%AC%AC001%E6%9D%A1.md#L3",
+      "effect": "title_only"
+    },
+    {
+      "target_title": "劳动合同法",
+      "target_article": null,
+      "basis": "title",
+      "target_in_catalog": true,
+      "source_title": "对外劳务合作管理条例",
+      "source_type": "regulation",
+      "source_article": "44",
+      "source_path": "行政法规/对外劳务合作管理条例/第044条.md",
+      "line": 5,
+      "offset": 44,
+      "excerpt": "员收取费用的，依照《中华人民共和国劳动合同法》的规定处罚。",
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E5%AF%B9%E5%A4%96%E5%8A%B3%E5%8A%A1%E5%90%88%E4%BD%9C%E7%AE%A1%E7%90%86%E6%9D%A1%E4%BE%8B/%E7%AC%AC044%E6%9D%A1.md#L5",
+      "effect": "title_only"
+    },
+    {
+      "target_title": "劳动合同法",
+      "target_article": null,
+      "basis": "title",
+      "target_in_catalog": true,
+      "source_title": "旅行社条例",
+      "source_type": "regulation",
+      "source_article": "58",
+      "source_path": "行政法规/旅行社条例/第058条.md",
+      "line": 3,
+      "offset": 68,
+      "excerpt": "低工资标准的，按照《中华人民共和国劳动合同法》的有关规定处理。",
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E6%97%85%E8%A1%8C%E7%A4%BE%E6%9D%A1%E4%BE%8B/%E7%AC%AC058%E6%9D%A1.md#L3",
+      "effect": "title_only"
+    },
+    {
+      "target_title": "劳动合同法",
+      "target_article": null,
+      "basis": "title",
+      "target_in_catalog": true,
+      "source_title": "中华人民共和国船员条例",
+      "source_type": "regulation",
+      "source_article": "35",
+      "source_path": "行政法规/船员条例/第035条.md",
+      "line": 3,
+      "offset": 36,
+      "excerpt": "务的机构，应当按照《中华人民共和国劳动合同法》的规定取得劳务派遣许可。",
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E8%A1%8C%E6%94%BF%E6%B3%95%E8%A7%84/%E8%88%B9%E5%91%98%E6%9D%A1%E4%BE%8B/%E7%AC%AC035%E6%9D%A1.md#L3",
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理劳动争议案件适用法律若干问题的解释（三）",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律若干问题的解释（三）/序言.md",
+      "source_line": 1,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%EF%BC%88%E4%B8%89%EF%BC%89/%E5%BA%8F%E8%A8%80.md#L1",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2010-09-14",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理劳动争议案件适用法律若干问题的解释（四）",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律若干问题的解释（四）/序言.md",
+      "source_line": 1,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%EF%BC%88%E5%9B%9B%EF%BC%89/%E5%BA%8F%E8%A8%80.md#L1",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2013-02-01",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（一）",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（一）/序言.md",
+      "source_line": 1,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%EF%BC%88%E4%B8%80%EF%BC%89/%E5%BA%8F%E8%A8%80.md#L1",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2021-01-01",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理劳动争议案件适用法律问题的解释（二）",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理劳动争议案件适用法律问题的解释（二）/序言.md",
+      "source_line": 1,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A%EF%BC%88%E4%BA%8C%EF%BC%89/%E5%BA%8F%E8%A8%80.md#L1",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2025-09-01",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理拒不支付劳动报酬刑事案件适用法律若干问题的解释",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理拒不支付劳动报酬刑事案件适用法律若干问题的解释/第001条.md",
+      "source_line": 3,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E6%8B%92%E4%B8%8D%E6%94%AF%E4%BB%98%E5%8A%B3%E5%8A%A8%E6%8A%A5%E9%85%AC%E5%88%91%E4%BA%8B%E6%A1%88%E4%BB%B6%E9%80%82%E7%94%A8%E6%B3%95%E5%BE%8B%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E9%87%8A/%E7%AC%AC001%E6%9D%A1.md#L3",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2013-01-23",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理涉船员纠纷案件若干问题的规定",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理涉船员纠纷案件若干问题的规定/序言.md",
+      "source_line": 9,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E6%B6%89%E8%88%B9%E5%91%98%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%84%E5%AE%9A/%E5%BA%8F%E8%A8%80.md#L9",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2020-09-29",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    },
+    {
+      "target_article": null,
+      "source_type": "judicial",
+      "source_title": "最高人民法院关于审理涉船员纠纷案件若干问题的规定",
+      "source_article": "司法解释/最高人民法院/最高人民法院关于审理涉船员纠纷案件若干问题的规定/第008条.md",
+      "source_line": 13,
+      "source_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E5%8F%B8%E6%B3%95%E8%A7%A3%E9%87%8A/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2/%E6%9C%80%E9%AB%98%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E5%85%B3%E4%BA%8E%E5%AE%A1%E7%90%86%E6%B6%89%E8%88%B9%E5%91%98%E7%BA%A0%E7%BA%B7%E6%A1%88%E4%BB%B6%E8%8B%A5%E5%B9%B2%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%84%E5%AE%9A/%E7%AC%AC008%E6%9D%A1.md#L13",
+      "status": "mirror_active",
+      "quote": "《中华人民共和国劳动合同法》",
+      "basis": "named_only",
+      "target_exists": null,
+      "event_date": "2020-09-29",
+      "edition_status": "not_compared",
+      "printed_article": null,
+      "aligned_article": null,
+      "effect": "title_only"
+    }
+  ],
+  "sha256": {
+    "before": "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0",
+    "after": "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428"
+  },
+  "z3_version": "4.15.4",
+  "claims": 3
+}
