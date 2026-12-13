@@ -81,7 +81,7 @@ class UnifiedDefectLedgerTests(unittest.TestCase):
                 seen_channel_ids.add(pair)
                 counts_by_ch[sid["channel"]] += 1
 
-        # Every raw record across all 5 channels is accounted for exactly once
+        # Every raw record across all 7 channels is accounted for exactly once
         self.assertEqual(counts_by_ch, self.summary["raw_channel_counts"])
         self.assertEqual(sum(counts_by_ch.values()), self.summary["raw_total_before_dedup"])
         self.assertEqual(
@@ -98,13 +98,100 @@ class UnifiedDefectLedgerTests(unittest.TestCase):
         self.assertEqual(s["z3_300_proved_raw"], 36)
         self.assertEqual(s["raw_channel_counts"]["national_static_300"], 137)
         self.assertEqual(s["raw_channel_counts"]["core_deep_audit"], 22)
+        self.assertEqual(s["raw_channel_counts"]["admin_regs_z3"], 95)
+        self.assertEqual(s["admin_regs_z3_proved_raw"], 95)
+        self.assertEqual(s["raw_channel_counts"]["ji_static_audit"], 80)
+        self.assertEqual(s["ji_static_proved_raw"], 71)
+        self.assertEqual(s["ji_static_mechanical_raw"], 9)
 
-        # Every Z3 finding in the ledger must carry a verified Lean proof
+        # Every Z3 finding (national 300 & 584 admin regs) in the ledger must carry a verified Lean proof
         for e in self.items:
-            if "national_z3_300" in e["source_channels"]:
+            if "national_z3_300" in e["source_channels"] or "admin_regs_z3" in e["source_channels"]:
                 self.assertTrue(e["has_lean_proof"], f"Z3 item missing Lean proof: {e['id']}")
                 self.assertTrue(e["lean_file"], f"Z3 item missing lean_file: {e['id']}")
                 self.assertTrue(e["lean_theorems"], f"Z3 item missing lean_theorems: {e['id']}")
+            if "admin_regs_z3" in e["source_channels"]:
+                self.assertEqual(e["review_bucket"], "candidate_to_review")
+                self.assertIn("CnLaw/Findings/AdminRegsZ3Discoveries.lean", e["lean_files"])
+            if "ji_static_audit" in e["source_channels"]:
+                self.assertEqual(e["review_bucket"], "candidate_to_review")
+                if e["has_lean_proof"]:
+                    self.assertIn("CnLaw/Generated/JudicialInterpAudit.lean", e["lean_files"])
+
+        ji_items = [e for e in self.items if "ji_static_audit" in e["source_channels"]]
+        self.assertEqual(sum(1 for e in ji_items if e["has_lean_proof"]), 71)
+        self.assertEqual(sum(1 for e in ji_items if not e["has_lean_proof"]), 9)
+
+    def test_channels_6_and_7_fail_closed_on_unverified_theorem(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            lean_dir = sandbox / "CnLaw" / "Findings"
+            lean_dir.mkdir(parents=True)
+            (lean_dir / "AdminRegsZ3Discoveries.lean").write_text(
+                "namespace CnLaw.Findings.AdminRegsZ3Discoveries\n"
+                "theorem real_thm : True := True.intro\n"
+                "end CnLaw.Findings.AdminRegsZ3Discoveries\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            az_dir = sandbox / "results" / "admin_regs_z3"
+            az_dir.mkdir(parents=True)
+            (az_dir / "z3_findings.json").write_text(
+                json.dumps(
+                    {
+                        "findings": [
+                            {
+                                "id": "bad000000001",
+                                "basis": "proved",
+                                "kind": "penalty-inversion",
+                                "domain": "市场秩序与价格监管",
+                                "reg_short_title": "示范条例",
+                                "citation_zh": "《示范条例》第1条",
+                                "explanation_zh": "测试未验证定理拒收。",
+                                "lean_file": "CnLaw/Findings/AdminRegsZ3Discoveries.lean",
+                                "lean_decl": "CnLaw.Findings.AdminRegsZ3Discoveries.nonexistent_thm",
+                            }
+                        ]
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+                newline="\n",
+            )
+            with self.assertRaises(ValueError):
+                bdl.build_ledger(sandbox)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sandbox = pathlib.Path(tmp)
+            lean_dir = sandbox / "CnLaw" / "Generated"
+            lean_dir.mkdir(parents=True)
+            (lean_dir / "JudicialInterpAudit.lean").write_text(
+                "namespace CnLaw.Generated.JudicialInterpAudit\n"
+                "theorem real_cert : True := True.intro\n"
+                "end CnLaw.Generated.JudicialInterpAudit\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            ji_dir = sandbox / "results" / "ji_static_audit"
+            ji_dir.mkdir(parents=True)
+            (ji_dir / "faults.jsonl").write_text(
+                json.dumps(
+                    {
+                        "id": "badji0000001",
+                        "basis": "proved",
+                        "kind": "danglingRef",
+                        "citation": "《示范司法解释》第1条",
+                        "explanation": "测试司法解释未验证定理拒收。",
+                        "lean_decl": "CnLaw.Generated.JudicialInterpAudit.nonexistent_cert",
+                    },
+                    ensure_ascii=False,
+                )
+                + "\n",
+                encoding="utf-8",
+                newline="\n",
+            )
+            with self.assertRaises(ValueError):
+                bdl.build_ledger(sandbox)
 
     def test_schema_integrity_departments_and_links(self) -> None:
         valid_depts = set(bdl.DEPARTMENT_ORDER)

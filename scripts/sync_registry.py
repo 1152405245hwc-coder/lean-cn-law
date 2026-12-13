@@ -669,6 +669,16 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         z3_lean_theorems = len(scan_public_theorems_in_source(z3_src))
     admin_regs_path = root / "results" / "admin_regs" / "summary.json"
     admin_regs = json.loads(admin_regs_path.read_text(encoding="utf-8")) if admin_regs_path.exists() else None
+    admin_regs_z3_path = root / "results" / "admin_regs_z3" / "z3_findings.json"
+    admin_regs_z3 = json.loads(admin_regs_z3_path.read_text(encoding="utf-8")) if admin_regs_z3_path.exists() else None
+    admin_z3_lean_path = root / "CnLaw" / "Findings" / "AdminRegsZ3Discoveries.lean"
+    admin_z3_lean_theorems = (
+        len(scan_public_theorems_in_source(admin_z3_lean_path.read_text(encoding="utf-8")))
+        if admin_z3_lean_path.exists()
+        else 0
+    )
+    ji_static_path = root / "results" / "ji_static_audit" / "summary.json"
+    ji_static = json.loads(ji_static_path.read_text(encoding="utf-8")) if ji_static_path.exists() else None
     ledger_path = root / "results" / "unified_defects_ledger.json"
     defect_ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.exists() else None
 
@@ -711,6 +721,9 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "z3_lean_topics": z3_lean_topics,
         "z3_lean_theorems": z3_lean_theorems,
         "admin_regs": admin_regs,
+        "admin_regs_z3": admin_regs_z3,
+        "admin_z3_lean_theorems": admin_z3_lean_theorems,
+        "ji_static": ji_static,
         "defect_ledger": defect_ledger,
     }
 
@@ -790,11 +803,23 @@ def render_status_table_zh(m: dict[str, Any]) -> str:
         lines.append(
             f"| 国务院行政法规 M3.2 静态体检基线 | **{int(admr.get('live_admin_regs_scanned', 0))} 部现行行政法规 · {int(admr.get('total_articles_scanned', 0)):,} 条 · {int(admr.get('total_faults', 0))} 处高信号线索（{int(admr.get('fault_counts_by_basis', {}).get('proved', 0))} 项确定性证成）** | [行政法规静态统计](../results/admin_regs/summary.json) |"
         )
+    az3 = m.get("admin_regs_z3")
+    if az3:
+        azs = az3.get("summary", {})
+        az_thms = int(m.get("admin_z3_lean_theorems", 0))
+        lines.append(
+            f"| 国务院行政法规 M3.4 Z3 数值求解（`AdminRegsZ3Discoveries`） | **{int(azs.get('live_admin_regs_scanned', 0))} 部现行行政法规 · {int(azs.get('articles_scanned', 0)):,} 条 · {int(azs.get('total_findings', 0))} 项高置信数值/边界问题（横跨 {int(azs.get('distinct_regulations_with_findings', 0))} 部法规 · {az_thms} 条 Lean 4 定理全证成）** | [行政法规 Z3 求解报告](../reports/admin_regs_z3_audit.md) |"
+        )
+    ji = m.get("ji_static")
+    if ji:
+        lines.append(
+            f"| 两高司法解释 M3.2 全网静态体检（`JudicialInterpAudit`） | **{int(ji.get('mirror_directories_total', 0))} 件目录 / {int(ji.get('live_jis_scanned', 0))} 件现行有效（{int(ji.get('total_articles_scanned', 0)):,} 条 · {int(ji.get('total_references_checked', 0)):,} 处引用）· {int(ji.get('total_faults', 0))} 处高信号线索（{int(ji.get('fault_counts_by_basis', {}).get('proved', 0))} 项 Lean 证成 + {int(ji.get('fault_counts_by_basis', {}).get('mechanical', 0))} 项旧称检出）** | [司法解释静态体检报告](../reports/ji_static_audit.md) |"
+        )
     dl = m.get("defect_ledger")
     if dl:
         ds = dl.get("summary", {})
         lines.append(
-            f"| 统一双桶缺陷账本（五通道去重汇总） | **去重总计 {int(ds.get('total_deduplicated', 0))} 项：已人工复核实锤 {int(ds.get('confirmed_total', 0))} 项 · 机器筛出待人工复核 {int(ds.get('candidate_to_review_total', 0))} 项（其中 {int(ds.get('candidate_with_lean_proof', 0))} 项已附 Lean 4 证明，深度语义新暴露 {int(ds.get('deep_semantics_exposed_new_unique', 0))} 项）** | [统一缺陷账本](../results/unified_defects_ledger.json) |"
+            f"| 统一双桶缺陷账本（七通道去重汇总） | **去重总计 {int(ds.get('total_deduplicated', 0))} 项：已人工复核实锤 {int(ds.get('confirmed_total', 0))} 项 · 机器筛出待人工复核 {int(ds.get('candidate_to_review_total', 0))} 项（其中 {int(ds.get('candidate_with_lean_proof', 0))} 项已附 Lean 4 证明，深度语义新暴露 {int(ds.get('deep_semantics_exposed_new_unique', 0))} 项）** | [统一缺陷账本](../results/unified_defects_ledger.json) |"
         )
     return "\n".join(lines)
 
@@ -854,11 +879,23 @@ def render_status_table_en(m: dict[str, Any]) -> str:
         lines.append(
             f"| State Council administrative regulations M3.2 static baseline | **{int(admr.get('live_admin_regs_scanned', 0))} active regulations · {int(admr.get('total_articles_scanned', 0)):,} articles · {int(admr.get('total_faults', 0))} high-signal leads ({int(admr.get('fault_counts_by_basis', {}).get('proved', 0))} deterministically proved)** | [Admin regs summary](../../results/admin_regs/summary.json) |"
         )
+    az3 = m.get("admin_regs_z3")
+    if az3:
+        azs = az3.get("summary", {})
+        az_thms = int(m.get("admin_z3_lean_theorems", 0))
+        lines.append(
+            f"| State Council administrative regulations M3.4 Z3 solver (`AdminRegsZ3Discoveries`) | **{int(azs.get('live_admin_regs_scanned', 0))} active regulations · {int(azs.get('articles_scanned', 0)):,} articles · {int(azs.get('total_findings', 0))} findings across {int(azs.get('distinct_regulations_with_findings', 0))} regulations ({az_thms} Lean 4 theorems)** | [Admin regs Z3 audit](../../reports/admin_regs_z3_audit.md) |"
+        )
+    ji = m.get("ji_static")
+    if ji:
+        lines.append(
+            f"| SPC/SPP judicial interpretations M3.2 static audit (`JudicialInterpAudit`) | **{int(ji.get('mirror_directories_total', 0))} directories / {int(ji.get('live_jis_scanned', 0))} active ({int(ji.get('total_articles_scanned', 0)):,} articles · {int(ji.get('total_references_checked', 0)):,} references) · {int(ji.get('total_faults', 0))} findings ({int(ji.get('fault_counts_by_basis', {}).get('proved', 0))} Lean-proved + {int(ji.get('fault_counts_by_basis', {}).get('mechanical', 0))} mechanical)** | [JI static audit](../../reports/ji_static_audit.md) |"
+        )
     dl = m.get("defect_ledger")
     if dl:
         ds = dl.get("summary", {})
         lines.append(
-            f"| Unified 2-bucket defect ledger (5-channel deduplicated) | **{int(ds.get('total_deduplicated', 0))} deduplicated entries: {int(ds.get('confirmed_total', 0))} confirmed by human review · {int(ds.get('candidate_to_review_total', 0))} machine-screened candidates awaiting review ({int(ds.get('candidate_with_lean_proof', 0))} Lean-4-proved, {int(ds.get('deep_semantics_exposed_new_unique', 0))} newly surfaced from deep semantics)** | [Unified defect ledger](../../results/unified_defects_ledger.json) |"
+            f"| Unified 2-bucket defect ledger (7-channel deduplicated) | **{int(ds.get('total_deduplicated', 0))} deduplicated entries: {int(ds.get('confirmed_total', 0))} confirmed by human review · {int(ds.get('candidate_to_review_total', 0))} machine-screened candidates awaiting review ({int(ds.get('candidate_with_lean_proof', 0))} Lean-4-proved, {int(ds.get('deep_semantics_exposed_new_unique', 0))} newly surfaced from deep semantics)** | [Unified defect ledger](../../results/unified_defects_ledger.json) |"
         )
     return "\n".join(lines)
 

@@ -1256,6 +1256,8 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     ledger = data["ledger"]
     ls = ledger["summary"]
     admr = m.get("admin_regs") or {}
+    az3 = (m.get("admin_regs_z3") or {}).get("summary", {})
+    ji_st = m.get("ji_static") or {}
     nskel = (m.get("national_skeleton") or {}).get("totals", {})
     nnorm = (m.get("national_norms") or {}).get("totals", {})
 
@@ -1314,13 +1316,17 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     admin_arts_n = int(admr.get("total_articles_scanned", 0))
     admin_faults_n = int(admr.get("total_faults", 0))
     admin_proved_n = int(admr.get("fault_counts_by_basis", {}).get("proved", 0))
+    ji_dirs_n = int(ji_st.get("mirror_directories_total", 727))
+    ji_live_n = int(ji_st.get("live_jis_scanned", 576))
+    az3_regs_n = int(az3.get("distinct_regulations_with_findings", 50))
+    az3_thms_n = int(m.get("admin_z3_lean_theorems", 62))
 
     if zh:
         toc = [
             ("overview", "一、三项核心实时进度"),
             ("two-layers", "二、基础形式化与深度语义建模"),
             ("departments", "三、官方八大法律部门覆盖矩阵"),
-            ("funnel", "四、双桶缺陷账本与五通道去重漏斗"),
+            ("funnel", "四、双桶缺陷账本与七通道去重漏斗"),
             ("kernel-audit", "五、纯内核 Lean 4 零妥协公理审计"),
         ]
         layers_table = dashboard_table(
@@ -1329,7 +1335,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 (
                     '基础形式化与全网体检',
                     '全国现行法律 100% 广度体检、跨法失效引用扫描、双模型盲审与 Z3 数值求解',
-                    f"<strong>{p['baseline_laws_done']} / {p['baseline_laws_total']} 部</strong>全国法律（{p['baseline_articles_done']:,} 条实质条文、{p['baseline_rules']:,} 条原文核验规则、{int(nnorm.get('numeric_penalty_rules', 0)):,} 条数值/罚则目录）+ <strong>{admin_regs_n} 部</strong>国务院行政法规（{admin_arts_n:,} 条、{admin_faults_n} 处静态线索）",
+                    f"<strong>{p['baseline_laws_done']} / {p['baseline_laws_total']} 部</strong>全国法律（{p['baseline_articles_done']:,} 条实质条文、{p['baseline_rules']:,} 条原文核验规则、{int(nnorm.get('numeric_penalty_rules', 0)):,} 条数值/罚则目录）+ <strong>{admin_regs_n} 部</strong>国务院行政法规（静态体检 {admin_faults_n} 处 + Z3 求解 {raw_ch.get('admin_regs_z3', 0)} 处）+ <strong>{ji_dirs_n} 件</strong>两高司法解释目录（{ji_live_n} 件现行静态体检 {raw_ch.get('ji_static_audit', 0)} 处）",
                     '独立骨架库、原文核验规范集、静态与 Z3 缺陷清单',
                 ),
                 (
@@ -1376,7 +1382,19 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                     f"扫描全部正面语义建模模块，过滤守恒律与补丁定理后<strong>新浮出 {ls.get('deep_semantics_exposed_new_unique', 0)} 项独立法定冲突</strong>（含《民法典》动产担保五类顺位病理、《公司法》第 250/253 条罚则倒挂、偶数董事会僵局与《刑法》第 70/71 条并罚上限倒挂），其余自动与既有条目去重合并",
                 ),
                 (
-                    '五通道跨源去重汇总',
+                    f'6. {admin_regs_n} 部行政法规 Z3 数值求解',
+                    f"{raw_ch.get('admin_regs_z3', 0)}",
+                    f"{dedup_ch.get('admin_regs_z3', 0)}",
+                    f"横跨 {az3_regs_n} 部现行国务院行政法规，覆盖罚则倒挂、边界真空/重叠与复议/起诉期冲突，<strong>{ls.get('admin_regs_z3_proved_raw', 0)} / {raw_ch.get('admin_regs_z3', 0)} 全部附 Lean 4 证明</strong>（{az3_thms_n} 条定理，<a href=\"{GITHUB_BLOB}/CnLaw/Findings/AdminRegsZ3Discoveries.lean\" target=\"_blank\" rel=\"noopener\">AdminRegsZ3Discoveries ↗</a>）",
+                ),
+                (
+                    f'7. {ji_dirs_n} 件两高司法解释静态体检',
+                    f"{raw_ch.get('ji_static_audit', 0)}",
+                    f"{dedup_ch.get('ji_static_audit', 0)}",
+                    f"覆盖 {ji_live_n} 件现行两高司法解释的跨层级失效款项、已废止上位法引用、标点失衡与机构旧称（<strong>{ls.get('ji_static_proved_raw', 0)} 项 Lean 证成</strong> + {ls.get('ji_static_mechanical_raw', 0)} 项机械旧称，<a href=\"{GITHUB_BLOB}/CnLaw/Generated/JudicialInterpAudit.lean\" target=\"_blank\" rel=\"noopener\">JudicialInterpAudit ↗</a>）",
+                ),
+                (
+                    '七通道跨源去重汇总',
                     f"<strong>{ls['raw_total_before_dedup']}</strong>",
                     f"<strong>{ls['total_deduplicated']}</strong>",
                     f"精确去重合并 {ls['deduplicated_merged_count']} 项重复线索 → <strong>已实锤 {ls['confirmed_total']} + 待人工复核 {ls['candidate_to_review_total']} = {ls['total_deduplicated']} 项</strong>（总计 <strong>{ls['total_with_lean_proof']} 项</strong>附 Lean 4 数学证明）",
@@ -1458,7 +1476,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:{review_width}%"></span></div>
                 <span class="progress-ledger-pct">{p['review_pct']:.1f}%</span>
               </div>
-              <p class="progress-ledger-detail">五通道去重后总计 {ls['total_deduplicated']} 项：已人工复核实锤 {ls['confirmed_total']} 项（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、待补解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）；机器筛出待人工复核 {ls['candidate_to_review_total']} 项，其中 {ls['candidate_with_lean_proof']} 项已附 Lean 4 数学证明。</p>
+              <p class="progress-ledger-detail">七通道去重后总计 {ls['total_deduplicated']} 项：已人工复核实锤 {ls['confirmed_total']} 项（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、待补解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）；机器筛出待人工复核 {ls['candidate_to_review_total']} 项，其中 {ls['candidate_with_lean_proof']} 项已附 Lean 4 数学证明。</p>
             </div>
           </div>
         </div>
@@ -1484,9 +1502,9 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
       </section>
 
       <section id="funnel">
-        <h2>四、统一双桶缺陷账本与五通道去重漏斗</h2>
+        <h2>四、统一双桶缺陷账本与七通道去重漏斗</h2>
         <p>
-          为消除“核心精证、静态扫描、双模型语义、Z3 求解”多套数字彼此重叠造成的困惑，同时严格区分“机器已给出数学反例”与“人类法学复核实锤结论”，全仓所有缺陷线索统一归入<strong>两个公开桶</strong>——<strong>已人工复核实锤（{ls['confirmed_total']} 项）</strong>与<strong>机器筛出待人工复核（{ls['candidate_to_review_total']} 项）</strong>。复核全程平等开放，不设任何头衔等级。
+          为消除“核心精证、全国法静态/语义/Z3、行政法规 Z3 与两高司法解释静态体检”多套数字彼此割裂造成的困惑，同时严格区分“机器已给出数学反例”与“人类法学复核实锤结论”，全仓所有缺陷线索统一归入<strong>两个公开桶</strong>——<strong>已人工复核实锤（{ls['confirmed_total']} 项）</strong>与<strong>机器筛出待人工复核（{ls['candidate_to_review_total']} 项）</strong>。复核全程平等开放，不设任何头衔等级。
         </p>
         <p>
           同时，为了把仓库宪法中的<strong>反隐藏冲突铁律（No-Hiding Rule）</strong>落到实处，账本引擎每次生成都会确定性扫描全部 <code>CnLaw/Semantics/**/*.lean</code> 正面深度建模模块，将正面形式化过程中暴露出的罚则倒挂、表决死锁与动产担保顺位循环病理自动汇总入桶，杜绝“只在代码里证明却未进入复核进度条”的沉默漏洞。
@@ -1508,13 +1526,13 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         return render_shell(
             lang="zh",
             title="详细进度仪表盘",
-            description="LEAN-CHINA-LAW 实时覆盖与核验进度仪表盘：八大法律部门矩阵、基础形式化与深度语义建模拆解、双桶统一缺陷账本五通道去重漏斗及纯内核公理审计。",
+            description="LEAN-CHINA-LAW 实时覆盖与核验进度仪表盘：八大法律部门矩阵、基础形式化与深度语义建模拆解、双桶统一缺陷账本七通道去重漏斗及纯内核公理审计。",
             canonical_rel="docs/dashboard.html",
             nav_active="dashboard",
             lang_switch_href="../en/docs/dashboard.html",
             h1="详细进度仪表盘",
             lead_html=(
-                '<p class="article-lead">面向法学界、立法工作者与公众的透明进度账本：完整呈现全国 300 部现行法律与 584 部行政法规的基础体检、八大法律部门深度语义建模覆盖，以及五通道去重后的双桶漏洞复核全景。</p>'
+                '<p class="article-lead">面向法学界、立法工作者与公众的透明进度账本：完整呈现全国 300 部现行法律、584 部行政法规与 727 件两高司法解释的基础体检、八大法律部门深度语义建模覆盖，以及七通道去重后的双桶漏洞复核全景。</p>'
                 '<p class="article-lead"><a href="../defects/index.html">前往《疑似漏洞复核中心》按部门筛选并参与复核 →</a></p>'
             ),
             meta_items=[
@@ -1530,7 +1548,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         ("overview", "1. Live Overview Across Three Dimensions"),
         ("two-layers", "2. Baseline vs. Topic-level Semantic Modeling"),
         ("departments", "3. Official 8-Department Coverage Matrix"),
-        ("funnel", "4. Unified 2-Bucket Ledger & 5-Channel Funnel"),
+        ("funnel", "4. Unified 2-Bucket Ledger & 7-Channel Funnel"),
         ("kernel-audit", "5. Pure-Kernel Lean 4 Zero-Sorry Audit Summary"),
     ]
     layers_table = dashboard_table(
@@ -1539,7 +1557,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             (
                 'Baseline Formalization &amp; Sweeps',
                 '100% nationwide breadth, stale citation detection, dual-LLM blind screening, and Z3 boundary solving',
-                f"<strong>{p['baseline_laws_done']} / {p['baseline_laws_total']}</strong> national laws ({p['baseline_articles_done']:,} substantive articles, {p['baseline_rules']:,} verbatim-verified rules, {int(nnorm.get('numeric_penalty_rules', 0)):,} numeric rules) + <strong>{admin_regs_n}</strong> State Council admin regulations ({admin_arts_n:,} articles, {admin_faults_n} static leads)",
+                f"<strong>{p['baseline_laws_done']} / {p['baseline_laws_total']}</strong> national laws ({p['baseline_articles_done']:,} substantive articles, {p['baseline_rules']:,} verbatim-verified rules, {int(nnorm.get('numeric_penalty_rules', 0)):,} numeric rules) + <strong>{admin_regs_n}</strong> State Council admin regulations ({admin_faults_n} static leads + {raw_ch.get('admin_regs_z3', 0)} Z3 findings) + <strong>{ji_dirs_n}</strong> SPC/SPP JI directories ({ji_live_n} active, {raw_ch.get('ji_static_audit', 0)} static findings)",
                 'Skeleton proof library, verbatim rule IR, static &amp; Z3 defect queues',
             ),
             (
@@ -1586,7 +1604,19 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 f"Scans all positive semantic modules while filtering conservation/patch proofs, surfacing <strong>{ls.get('deep_semantics_exposed_new_unique', 0)} newly exposed unique statutory conflicts</strong> (Civil Code movable-security pathologies I–V, Company Law Arts. 250/253 inversions &amp; board deadlock, Criminal Law Arts. 70/71 merge inversion)",
             ),
             (
-                'Unified 5-Channel Deduplicated Total',
+                f'6. {admin_regs_n}-Admin-Reg M3.4 Z3 Solver',
+                f"{raw_ch.get('admin_regs_z3', 0)}",
+                f"{dedup_ch.get('admin_regs_z3', 0)}",
+                f"Across {az3_regs_n} active State Council regulations (penalty inversions, boundary gaps/overlaps, reconsideration/litigation deadline clashes): <strong>{ls.get('admin_regs_z3_proved_raw', 0)} / {raw_ch.get('admin_regs_z3', 0)} Lean-4-proved</strong> ({az3_thms_n} theorems, <a href=\"{GITHUB_BLOB}/CnLaw/Findings/AdminRegsZ3Discoveries.lean\" target=\"_blank\" rel=\"noopener\">AdminRegsZ3Discoveries ↗</a>)",
+            ),
+            (
+                f'7. {ji_dirs_n}-JI M3.2 Static Audit',
+                f"{raw_ch.get('ji_static_audit', 0)}",
+                f"{dedup_ch.get('ji_static_audit', 0)}",
+                f"Across {ji_live_n} active SPC/SPP judicial interpretations (dangling upper-law paragraphs, repealed parent laws, punctuation, stale agencies): <strong>{ls.get('ji_static_proved_raw', 0)} Lean-4-proved</strong> + {ls.get('ji_static_mechanical_raw', 0)} mechanical (<a href=\"{GITHUB_BLOB}/CnLaw/Generated/JudicialInterpAudit.lean\" target=\"_blank\" rel=\"noopener\">JudicialInterpAudit ↗</a>)",
+            ),
+            (
+                'Unified 7-Channel Deduplicated Total',
                 f"<strong>{ls['raw_total_before_dedup']}</strong>",
                 f"<strong>{ls['total_deduplicated']}</strong>",
                 f"{ls['deduplicated_merged_count']} cross-channel duplicates merged cleanly → <strong>{ls['confirmed_total']} confirmed + {ls['candidate_to_review_total']} awaiting review = {ls['total_deduplicated']}</strong> (<strong>{ls['total_with_lean_proof']}</strong> backed by Lean 4 proofs)",
@@ -1668,7 +1698,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:{review_width}%"></span></div>
                 <span class="progress-ledger-pct">{p['review_pct']:.1f}%</span>
               </div>
-              <p class="progress-ledger-detail">{ls['total_deduplicated']} deduplicated entries across 5 channels: {ls['confirmed_total']} confirmed by human review ({conf_tax.get('legislativeDefect', 0)} legislative defects, {conf_tax.get('interpretiveGap', 0)} interpretive gaps, {conf_tax.get('constructiveLeave', 0)} constructive leaves) and {ls['candidate_to_review_total']} machine-screened candidates awaiting human legal review ({ls['candidate_with_lean_proof']} backed by Lean 4 mathematical proofs).</p>
+              <p class="progress-ledger-detail">{ls['total_deduplicated']} deduplicated entries across 7 channels: {ls['confirmed_total']} confirmed by human review ({conf_tax.get('legislativeDefect', 0)} legislative defects, {conf_tax.get('interpretiveGap', 0)} interpretive gaps, {conf_tax.get('constructiveLeave', 0)} constructive leaves) and {ls['candidate_to_review_total']} machine-screened candidates awaiting human legal review ({ls['candidate_with_lean_proof']} backed by Lean 4 mathematical proofs).</p>
             </div>
           </div>
         </div>
@@ -1694,9 +1724,9 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
       </section>
 
       <section id="funnel">
-        <h2>4. Unified 2-Bucket Defect Ledger &amp; 5-Channel Deduplication Funnel</h2>
+        <h2>4. Unified 2-Bucket Defect Ledger &amp; 7-Channel Deduplication Funnel</h2>
         <p>
-          To keep public reporting transparent and strictly distinguish machine-proved counterexamples from human-adjudicated legal conclusions, all findings across five discovery channels flow into <strong>exactly two public buckets</strong>: <strong>Confirmed &amp; Doctrinally Adjudicated ({ls['confirmed_total']})</strong> and <strong>Machine-Screened Candidates Awaiting Review ({ls['candidate_to_review_total']})</strong>. Community review is completely equal with zero artificial rank labels.
+          To keep public reporting transparent and strictly distinguish machine-proved counterexamples from human-adjudicated legal conclusions, all findings across seven discovery channels flow into <strong>exactly two public buckets</strong>: <strong>Confirmed &amp; Doctrinally Adjudicated ({ls['confirmed_total']})</strong> and <strong>Machine-Screened Candidates Awaiting Review ({ls['candidate_to_review_total']})</strong>. Community review is completely equal with zero artificial rank labels.
         </p>
         <p>
           Enforcing the repository's <strong>No-Hiding Rule</strong>, the ledger engine also deterministically scans every module under <code>CnLaw/Semantics/**/*.lean</code> so statutory conflicts, penalty inversions, board deadlocks, and priority-cycle pathologies uncovered during positive semantic formalization are surfaced automatically into the ledger and review progress bar.
@@ -1718,13 +1748,13 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     return render_shell(
         lang="en",
         title="Progress Dashboard",
-        description="Live verification progress dashboard for LEAN-CHINA-LAW: official 8-department matrix, Baseline vs. Topic-level Modeling breakdown, 5-channel deduplicated defect funnel, and pure-kernel Lean 4 audit summary.",
+        description="Live verification progress dashboard for LEAN-CHINA-LAW: official 8-department matrix, Baseline vs. Topic-level Modeling breakdown, 7-channel deduplicated defect funnel, and pure-kernel Lean 4 audit summary.",
         canonical_rel="en/docs/dashboard.html",
         nav_active="dashboard",
         lang_switch_href="../../docs/dashboard.html",
         h1="Progress Dashboard",
         lead_html=(
-            '<p class="article-lead">A transparent, auto-synced ledger of our progress across all 300 active PRC national statutes, 584 State Council administrative regulations, 8 official legal departments, and our five-channel deduplicated defect review funnel.</p>'
+            '<p class="article-lead">A transparent, auto-synced ledger of our progress across all 300 active PRC national statutes, 584 State Council administrative regulations, 727 SPC/SPP judicial interpretations, 8 official legal departments, and our seven-channel deduplicated defect review funnel.</p>'
             '<p class="article-lead"><a href="../defects/index.html">Open the interactive Defect Review Center →</a></p>'
         ),
         meta_items=[
@@ -1760,7 +1790,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
         h1 = "疑似漏洞复核中心"
         lead = (
-            "这里汇聚全仓五个检出通道精确去重后的全部法律漏洞与疑似线索，严格划分为<strong>已人工复核实锤</strong>与<strong>机器筛出待人工复核</strong>两个公开桶。"
+            "这里汇聚全仓七个检出通道精确去重后的全部法律漏洞与疑似线索，严格划分为<strong>已人工复核实锤</strong>与<strong>机器筛出待人工复核</strong>两个公开桶。"
             "您无需懂代码——任选一条您熟悉的部门法条文，核对官方原文与实务司法解释后点击「去复核这条漏洞」，即可在 GitHub 用自然语言留下专业法学评议。"
         )
         progress_label = "人工法学复核进度"
@@ -1808,7 +1838,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
         h1 = "Defect Review Center"
         lead = (
-            "Browse every deduplicated finding across all five discovery channels, organized cleanly into exactly two public buckets: "
+            "Browse every deduplicated finding across all seven discovery channels, organized cleanly into exactly two public buckets: "
             "<strong>Confirmed &amp; Doctrinally Adjudicated</strong> and <strong>Machine-Screened Candidates Awaiting Review</strong>. "
             "No coding is needed — filter by legal department, inspect the verbatim statutory text and counterexample, and leave a plain-language doctrinal review directly on GitHub."
         )

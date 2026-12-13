@@ -31,7 +31,7 @@
 |---|---|
 | [`docs/ROADMAP.md`](ROADMAP.md) | 三层使命评估框架、四阶段战略演进蓝图、M3.1–M3.6 四轨纵深里程碑与长期认领入口 |
 | [`docs/STATUS.md`](STATUS.md) | **自动同步的实时仪表盘**（由 `scripts/sync_registry.py --sync-status` 生成，勿手改数字） |
-| [在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（[`site/docs/dashboard.html`](../site/docs/dashboard.html)） | **官方八大法律部门覆盖矩阵**、基础形式化 vs 逐条深度形式化拆解、五通道缺陷去重漏斗与纯内核公理审计 |
+| [在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（[`site/docs/dashboard.html`](../site/docs/dashboard.html)） | **官方八大法律部门覆盖矩阵**、基础形式化 vs 深度语义建模拆解、七通道缺陷去重漏斗与纯内核公理审计 |
 | [在线《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)（[`site/defects/index.html`](../site/defects/index.html)） | **零代码双桶缺陷复核工作台**（数据源 [`results/unified_defects_ledger.json`](../results/unified_defects_ledger.json)，由 [`scripts/build_defect_ledger.py`](../scripts/build_defect_ledger.py) 确定性构建） |
 | [按问题复核](https://lean-cn-law.com/review.html) · [抽三题试试](https://lean-cn-law.com/pilot.html)（[`docs/review/README.md`](review/README.md)） | **按问题引导的零代码复核试点**：四类日常法学问题抽题试手、完整示范案例（[`docs/review/examples.md`](review/examples.md)）与可复现分流说明 |
 
@@ -46,6 +46,11 @@
 | [`reports/national_300_z3_audit.md`](../reports/national_300_z3_audit.md) | **内部技术报告**：全国 300 部现行法律全网 Z3 数值与边界求解扫描报告（附 [`NationalZ3Discoveries.lean`](../CnLaw/Findings/NationalZ3Discoveries.lean)） |
 | [`reports/peer_ecosystem_integration.md`](../reports/peer_ecosystem_integration.md) | **内部技术报告**：国内中文形式化法学开源生态（MIT / Apache-2.0）兼容深融与纯内核重构记录 |
 | [`results/admin_regs/summary.json`](../results/admin_regs/summary.json) | **M3.2 静态体检基线**：584 部现行国务院行政法规确定性静态体检与线索统计 |
+| [`reports/admin_regs_z3_audit.md`](../reports/admin_regs_z3_audit.md) | **M3.4 行政法规全网 Z3 求解报告**：584 部现行国务院行政法规 Z3 数值求解、95 处高置信发现与 62 条 Lean 4 证明（附 [`AdminRegsZ3Discoveries.lean`](../CnLaw/Findings/AdminRegsZ3Discoveries.lean)） |
+| [`reports/ji_static_audit.md`](../reports/ji_static_audit.md) | **M3.2 两高司法解释全网静态体检报告**：727 件目录 / 576 件现行有效司法解释静态体检、80 处线索与 71 项 Lean 4 证成（附 [`JudicialInterpAudit.lean`](../CnLaw/Generated/JudicialInterpAudit.lean)） |
+| [`docs/guiding-case-calibration.md`](guiding-case-calibration.md) | **M3.5 最高法指导性案例回放校准指南**：12 件里程碑指导性案例导入 15 个实定法模块回放与 37 条校准定理（附[逐案校准报告](../reports/guiding_case_calibration.md)） |
+| [`docs/local-filing-review.md`](local-filing-review.md) | **M3.6 地方立法备案审查与六省市横向比较指南**：《立法法》越权备案审查契约与六省市婚育假期对照模型（32 条纯内核定理） |
+| [`docs/semantic-mutation-testing.md`](semantic-mutation-testing.md) | **Stage-4 Lean 4 语义证明变异测试指南**：零原地改写隔离式语义变异检验引擎与 8 大部门 80.8% 击杀率基准（附[实测报告](../reports/semantic_mutation_benchmark.md)） |
 | [`docs/admin-version-regression.md`](admin-version-regression.md) | **M3.4 行政法规相邻版本数值回归**：1,301 个历史正文版本数值门槛回归、经营者集中双版本 Lean 证明与历史异文核对（附[逐项回归表](../reports/admin_version_regression.md)） |
 | [`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py) | **RSI 递归自进化治理引擎**：PR 流动性、合并热点、高信噪比队列与结构性根治指标采集脚本 |
 | [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | **内部技术报告**：基于 `lexifina/china-law` 立法史的修法预测力实证回测 |

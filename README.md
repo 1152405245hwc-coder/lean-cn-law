@@ -20,7 +20,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 |---|---|---|
 | **全国 300 部法律基础形式化** | `██████████` **100%** | 全部 **300 / 300 部**现行全国性法律完成基础形式化与全网体检（覆盖 **23,256 条**实质条文、**48,546 条**逐字核验规则，完成静态、双模型语义与 Z3 数值全扫），并完成 **584 部**现行国务院行政法规静态体检基线 |
 | **深度语义建模（Lean 4）** | `█████░░░░░` **53.0%**（全国法律） | **159 / 300** 部全国性法律已有至少一个专题的规则模型和数学证明。每部法律只计一次，逐条完成度另计。核心库还收录了 36 件司法解释、16 部行政法规和 38 件部门规章与地方细则。核心库共有 11,742 项公开的 Lean 证明。 |
-| **法律漏洞发现与人工复核** | `█░░░░░░░░░` **2.9%** | 已人工复核实锤 **16 项** · 机器筛出待人工复核 **535 项**（其中 **334 项**已附 Lean 4 数学证明）——[**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) |
+| **法律漏洞发现与人工复核** | `█░░░░░░░░░` **2.2%** | 已人工复核实锤 **16 项** · 机器筛出待人工复核 **710 项**（其中 **500 项**已附 Lean 4 数学证明）——[**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**疑似漏洞复核中心**](https://lean-cn-law.com/defects/index.html) |
 <!-- status-summary:end -->
 
 完整八大法律部门覆盖明细见[详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)，逐条浏览并零代码参与复核请前往[疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)；更多阶段规划与可认领方向见[演进路线图](docs/ROADMAP.md)与[在线阅读门户](https://lean-cn-law.com/)。
@@ -81,7 +81,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   - [第二期研究报告（v0.2）：《民法典全编、商事与刑法总则专题及司法解释核验》](https://lean-cn-law.com/research/phase-2.html)（涵盖《民法典》七编及附则、公司资本、破产重整、刑法总则、劳动与民事司法解释，以及可复现的边界搜索）
   - [第一期研究报告：《劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议》](https://lean-cn-law.com/research/phase-1.html)（含[白皮书原稿](docs/findings-for-public.md)、[修法草案对照表](docs/amendment-proposals.md)、[法条映射索引](docs/legal-mapping.md)）
 - **实时进度与互动复核**：
-  - [详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（八大法律部门覆盖矩阵、基础形式化 vs 逐条深度形式化拆解、五通道去重漏斗）
+  - [详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（八大法律部门覆盖矩阵、基础形式化 vs 深度语义建模拆解、七通道去重漏斗）
   - [疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)（按双桶复核状态、八大部门、是否附带 Lean 4 证明与关键词即时筛选，一键直达复核）
 - **路线图与参与共建**：
   - [演进路线图与优先认领队列](https://lean-cn-law.com/docs/roadmap.html)（[Markdown 原稿](docs/ROADMAP.md)）

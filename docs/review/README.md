@@ -1,6 +1,6 @@
 # 按问题参与法学复核：使用说明与维护手册
 
-> **在线入口**：[按问题复核法条（`review.html`）](https://lean-cn-law.com/review.html) · [三题一轮复核试点（`pilot.html`）](https://lean-cn-law.com/pilot.html) · [《疑似漏洞复核中心》（550 项权威去重台账）](https://lean-cn-law.com/defects/index.html)  
+> **在线入口**：[按问题复核法条（`review.html`）](https://lean-cn-law.com/review.html) · [三题一轮复核试点（`pilot.html`）](https://lean-cn-law.com/pilot.html) · [《疑似漏洞复核中心》（权威去重台账）](https://lean-cn-law.com/defects/index.html)  
 > **延伸阅读**：[三个可重算的复核示例](examples.md)（[English](../en/review/examples.md)） · [社区讨论 #1023](https://github.com/lean-cn-law/lean-cn-law/discussions/1023#discussioncomment-20350745)
 
 ---
@@ -14,7 +14,7 @@
 - **计算结果合理吗？** 核对金额单位、上下限与临界点，检查边界算例的各个假设在现行法下能否同时成立。
 - **名称和引用对吗？** 核对机构名称、术语定义以及跨法条号引用是否与现行有效版本一致。
 
-> **口径提示**：页面上方显示的数字是**按问题归类的待核对任务数**，不等同于已认定或疑似法律漏洞总数。其中「两条规定冲突吗？」收纳了台账之外补充的 2,079 组规范配对核对任务（含同条不同款），「名称和引用对吗？」另包含 534 项行政法规静态检查；权威的五通道去重缺陷台账请以 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html) 为准。
+> **口径提示**：页面上方显示的数字是**按问题归类的待核对任务数**，不等同于已认定或疑似法律漏洞总数。其中「两条规定冲突吗？」收纳了台账之外补充的 2,079 组规范配对核对任务（含同条不同款），「名称和引用对吗？」另包含 534 项行政法规静态检查；权威的七通道去重缺陷台账请以 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html) 为准。
 
 ---
 

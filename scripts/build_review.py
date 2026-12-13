@@ -216,8 +216,8 @@ def questions(root, semantic, pairs, numeric, texts):
         parts = [sources.pop(rid) for rid in ids if rid in sources]
         # Put each question in one place even if it appears in several scans.
         channels = item["source_channels"]
-        group = 2 if "national_z3_300" in channels else (
-            3 if item["id"].startswith("national_static_300:") else 0)
+        group = 2 if ("national_z3_300" in channels or "admin_regs_z3" in channels) else (
+            3 if (item["id"].startswith("national_static_300:") or item["id"].startswith("ji_static_audit:")) else 0)
         row = next((r.copy() for r in parts if r["id"] == primary), None)
         if not row:
             row = dict(title=item["citation_zh"], headline=item["title_zh"],

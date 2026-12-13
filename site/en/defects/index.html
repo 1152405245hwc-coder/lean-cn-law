@@ -49,16 +49,16 @@
   <main class="defects-shell" id="defectsApp" data-ledger-url="../../assets/defects_ledger.json">
     <header class="defects-header">
       <h1>Defect Review Center</h1>
-      <p class="defects-lead">Browse every deduplicated finding across all five discovery channels, organized cleanly into exactly two public buckets: <strong>Confirmed &amp; Doctrinally Adjudicated</strong> and <strong>Machine-Screened Candidates Awaiting Review</strong>. No coding is needed — filter by legal department, inspect the verbatim statutory text and counterexample, and leave a plain-language doctrinal review directly on GitHub.</p>
+      <p class="defects-lead">Browse every deduplicated finding across all seven discovery channels, organized cleanly into exactly two public buckets: <strong>Confirmed &amp; Doctrinally Adjudicated</strong> and <strong>Machine-Screened Candidates Awaiting Review</strong>. No coding is needed — filter by legal department, inspect the verbatim statutory text and counterexample, and leave a plain-language doctrinal review directly on GitHub.</p>
       <div class="defects-summary-strip">
         <div class="progress-ledger-row" style="border-bottom:none;padding:6px 0 0">
           <div class="progress-ledger-label">Human Legal Review Progress</div>
           <div class="progress-ledger-body">
             <div class="progress-ledger-meter">
               <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
-              <span class="progress-ledger-pct">2.9% (16 / 551)</span>
+              <span class="progress-ledger-pct">2.2% (16 / 726)</span>
             </div>
-            <p class="progress-ledger-detail"><strong>16</strong> confirmed by human review (4 legislativeDefect · 7 interpretiveGap · 5 constructiveLeave) · <strong>535</strong> machine-screened candidates awaiting review (<strong>334</strong> backed by Lean 4 mathematical proofs, <strong>201</strong> doctrinal/mechanical) — <a href="../docs/dashboard.html">View Progress Dashboard →</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md">Semantic review history ↗</a></p>
+            <p class="progress-ledger-detail"><strong>16</strong> confirmed by human review (4 legislativeDefect · 7 interpretiveGap · 5 constructiveLeave) · <strong>710</strong> machine-screened candidates awaiting review (<strong>500</strong> backed by Lean 4 mathematical proofs, <strong>210</strong> doctrinal/mechanical) — <a href="../docs/dashboard.html">View Progress Dashboard →</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md">Semantic review history ↗</a></p>
           </div>
         </div>
       </div>
@@ -69,7 +69,7 @@
       <div class="defects-tabs" role="tablist">
         <button class="defects-tab is-active" type="button" role="tab" aria-selected="true" data-bucket="all">
           <span>All Entries</span>
-          <span class="defects-tab-count" id="tabCountAll">551</span>
+          <span class="defects-tab-count" id="tabCountAll">726</span>
         </button>
         <button class="defects-tab" type="button" role="tab" aria-selected="false" data-bucket="confirmed">
           <span>Confirmed</span>
@@ -77,7 +77,7 @@
         </button>
         <button class="defects-tab" type="button" role="tab" aria-selected="false" data-bucket="candidate_to_review">
           <span>Candidates Awaiting Review</span>
-          <span class="defects-tab-count" id="tabCountCandidate">535</span>
+          <span class="defects-tab-count" id="tabCountCandidate">710</span>
         </button>
       </div>
 

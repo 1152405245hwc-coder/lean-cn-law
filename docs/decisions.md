@@ -172,5 +172,14 @@ For each counterexample, state the edition, interpretation and factual assumptio
 - **适用范围 / Scope**：适用于全仓治理、`.agents/skills/` 官方技能套件、双语协作文档、缺陷复核队列及后续全部阶段研发；历史一、二期归档报告保持原貌。
 - **出处 / Source**：[Discussion #1616](https://github.com/lean-cn-law/lean-cn-law/discussions/1616)、[Discussion #1463](https://github.com/lean-cn-law/lean-cn-law/discussions/1463)、[Issue #1685](https://github.com/lean-cn-law/lean-cn-law/issues/1685)、[`AGENTS.md`](../AGENTS.md) 与 [`.agents/skills/README.md`](../.agents/skills/README.md)
 
+## 2026-12-13 · 深度语义覆盖进度条准入红线（方案 A，防范古德哈特定律） / Headline Semantic Coverage Threshold (Option A — Guarding Against Goodhart's Law)
+
+- **决定（ZH）**：针对 [PR #1755](https://github.com/lean-cn-law/lean-cn-law/pull/1755) 引发的覆盖率口径讨论，项目所有者余荫铠明确采纳**方案 A**：首页与仪表盘的**全国性法律深度语义建模进度条（`data/semantic_coverage/`）仅统计具备实质多要件/完整条文逻辑的深度 Lean 4 模型**，绝不将单句定额罚款模板或薄壳占位文件计入主进度条。批量单条数值或定额罚款校验（如 [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 的 62 部法律定额罚款核验与《水法》第 67 条多解释对照）仍然欢迎作为有价值的**辅助核验子轨**独立归档与运行，待升级为完整条文实质建模后再正式计入主覆盖进度条。
+- **Decision (EN)**: On the coverage-metric question raised by [PR #1755](https://github.com/lean-cn-law/lean-cn-law/pull/1755), project owner Yinkai Yu explicitly adopted **Option A**: the headline national-law semantic modeling progress bar (`data/semantic_coverage/`) counts **only substantive multi-clause / full-article Lean 4 models**, and never single-sentence template stubs. Batched single-clause numeric or fixed-fine template checks (such as the 62-statute `FixedFines` suite and dual-reading *Water Law* Art. 67 check in [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771)) remain welcome as valuable **separate auxiliary checks** under an independent sub-metric until upgraded to full-article substantive formalization.
+- **理由 / Rationale**：防止“为了拉高覆盖率百分比而批量刷单句模板”的古德哈特定律（Goodhart's Law）失真，守住项目面向法学界、立法实务界与公众的长期公信力，同时以诚实分层的方式肯定辅助批量核验工具的真实工程价值。 / Protects the project's credibility before legal scholars, lawmakers, and the public against Goodhart's Law inflation while honestly recognizing the engineering value of auxiliary batch checks under a separate track.
+- **适用范围 / Scope**：适用于 `data/semantic_coverage/` 注册清单、`scripts/sync_registry.py`、`scripts/build_site.py`、`scripts/semantic_batch.py` 及后续全部深度语义建模 PR 审查。
+- **出处 / Source**：[PR #1752](https://github.com/lean-cn-law/lean-cn-law/pull/1752)（可追溯专题覆盖登记）、[PR #1755](https://github.com/lean-cn-law/lean-cn-law/pull/1755)（拆分后的 19 部法律法定期间实质建模）、[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771)（独立于主进度条的 62 部定额罚款辅助校验与《水法》多解释分歧证明）
+
+
 
 
