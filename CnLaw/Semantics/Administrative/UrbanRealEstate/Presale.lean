@@ -1,4 +1,4 @@
-import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.Organization
 
 /-!
@@ -32,19 +32,46 @@ open CnLaw CnLaw.Organization
   registeredWithHousingAuthority : FactStatus
   presalePermit : FactStatus
 
-@[legal_model] def eligible (f : Facts) : FactStatus :=
-  FactStatus.all [f.premiumPaidInFull, f.landUseCertificate, f.planningPermit,
-    investment f.investedAndTotalFen, f.progressFixed, f.completionDeliveryDateFixed,
-    f.registeredWithHousingAuthority, f.presalePermit]
+/-- 四项条件展开为八项分别核实的事实。 -/
+@[legal_model, legal_non_action] inductive Requirement where
+  | premium | certificate | planning | funds | progress | delivery | registration | permit
+  deriving DecidableEq
 
-@[legal_model] def conditionsBinding := LegalModel.mk
+@[legal_model] def requirements : LegalModel (List Requirement) := LegalModel.mk
   { source := conditionsText
     methods := [.literal]
     conclusion := "四项累积。第三项含恰好四分之一，施工进度和竣工交付日期均须确定。第四项分别查向县级以上人民政府房产管理部门登记和取得许可证明。"
     scopeNote := "限本款商品房预售条件，不推定已实施预售、许可申请必获批准或合同效力。"
     assumptions := ["同口径非负整数分交叉相乘。金额缺证或总额为零时比例未定，其他已否定条件仍排除符合。"]
     externalFacts := ["出让金交付、各证照、登记机关及手续、施工进度与竣工交付日期的确定情况、按提供预售的商品房核定的投入和工程建设总投资。"] }
-  (investment, eligible)
+  [.premium, .certificate, .planning, .funds, .progress, .delivery, .registration, .permit]
+
+@[legal_model] def requirementMapping : LegalModel.EnumerationMapping requirements where
+  entries := [("已交付全部土地使用权出让金", [.premium]), ("取得土地使用权证书", [.certificate]),
+    ("持有建设工程规划许可证", [.planning]),
+    ("投入开发建设的资金达到工程建设总投资的百分之二十五以上", [.funds]),
+    ("已经确定施工进度和竣工交付日期", [.progress, .delivery]),
+    ("办理预售登记", [.registration]), ("取得商品房预售许可证明", [.permit])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def checkRequirement (f : Facts) : Requirement → FactStatus
+  | .premium => f.premiumPaidInFull
+  | .certificate => f.landUseCertificate
+  | .planning => f.planningPermit
+  | .funds => investment f.investedAndTotalFen
+  | .progress => f.progressFixed
+  | .delivery => f.completionDeliveryDateFixed
+  | .registration => f.registeredWithHousingAuthority
+  | .permit => f.presalePermit
+
+@[legal_model] def eligible (f : Facts) : FactStatus :=
+  FactStatus.all (requirements.expected.map (checkRequirement f))
+
+@[legal_model] def conditionsBinding := LegalModel.mk requirements.reading
+  (investment, checkRequirement, eligible)
 
 theorem investment_iff (p t : Nat) :
     investment (some (p, t)) = .established ↔ 0 < t ∧ t ≤ 4 * p := by
@@ -76,7 +103,7 @@ theorem eligible_iff (f : Facts) :
       f.planningPermit = .established ∧ investment f.investedAndTotalFen = .established ∧
       f.progressFixed = .established ∧ f.completionDeliveryDateFixed = .established ∧
       f.registeredWithHousingAuthority = .established ∧ f.presalePermit = .established := by
-  simp [eligible, FactStatus.all, FactStatus.and_eq_established_iff]
+  simp [eligible, requirements, checkRequirement, FactStatus.all, FactStatus.and_eq_established_iff]
 
 /-! ## 合同备案与款项用途，按各自义务已发生的场景核对。 -/
 
@@ -101,6 +128,20 @@ theorem eligible_iff (f : Facts) :
     scopeNote := "逐项查履行，不要求跑两个窗口，不确定备案期限或合同效力。"
     externalFacts := ["两部门各自备案要求是否满足，所得款项是否用于有关工程建设。"] }
   performance
+
+@[legal_model, legal_non_action] inductive FilingAuthority where
+  | housing | land
+  deriving DecidableEq
+
+@[legal_model] def filingAuthorities : LegalModel (List FilingAuthority) :=
+  ⟨performanceBinding.reading, [.housing, .land]⟩
+
+@[legal_model] def filingMapping : LegalModel.EnumerationMapping filingAuthorities where
+  entries := [("房产管理部门", [.housing]), ("土地管理部门", [.land])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
 
 theorem filing_iff (h l u : FactStatus) :
     (performance h l u).1 = .established ↔ h = .established ∧ l = .established :=
@@ -131,10 +172,34 @@ theorem filing_iff (h l u : FactStatus) :
     externalFacts := ["是否实际预售及当时各条件的证据。"] }
   enforcement
 
+/-- 处理行为的类别。应为与可以的区别由 Measures 的三个字段保留。 -/
+@[legal_model, legal_action] inductive Measure where
+  | orderStop | confiscate | addFine
+  deriving DecidableEq
+
+@[legal_model] def listedMeasures : LegalModel (List Measure) :=
+  ⟨liabilityBinding.reading, [.orderStop, .confiscate, .addFine]⟩
+
+@[legal_model] def measureMapping : LegalModel.EnumerationMapping listedMeasures where
+  entries := [("责令停止预售活动", [.orderStop]), ("没收违法所得", [.confiscate]),
+    ("可以并处罚款", [.addFine])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def measureActions : LegalModel (Measure → List Shared.ActionVocabulary.Action) :=
+  ⟨{ liabilityBinding.reading with
+     conclusion := "三类处理均抽象为采取措施，具体行为及应为、可以的区别保留在本条模型中。"
+     scopeNote := "仅对应第68条房产管理部门的处理行为，不据共享动作推定权限或裁量。" },
+   fun _ => [.takeMeasure]⟩
+
+@[legal_auxiliary "三值合取为否定当且仅当至少一项为否定，与具体预售条件无关"]
 private theorem failed_iff (a b : FactStatus) :
     a.and b = .negated ↔ a = .negated ∨ b = .negated := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "三值取反结果为肯定的真值表性质，不判断个案证据"]
 private theorem not_established_iff (a : FactStatus) :
     a.not = .established ↔ a = .negated := by
   cases a <;> decide
@@ -147,7 +212,7 @@ theorem enforcement_iff (s : FactStatus) (f : Facts) :
        f.progressFixed = .negated ∨ f.completionDeliveryDateFixed = .negated ∨
        f.registeredWithHousingAuthority = .negated ∨ f.presalePermit = .negated) := by
   simp [enforcement, FactStatus.and_eq_established_iff, not_established_iff,
-    eligible, FactStatus.all, failed_iff]
+    eligible, requirements, checkRequirement, FactStatus.all, failed_iff]
 
 theorem no_presale (f : Facts) :
     enforcement .negated f = ⟨.negated, .negated, .negated⟩ := by
@@ -158,23 +223,20 @@ theorem separate_duties (f : Facts) (ok : eligible f = .established) (u : FactSt
     enforcement .established f = ⟨.negated, .negated, .negated⟩ := by
   simp [performance, enforcement, ok, FactStatus.and, FactStatus.not]
 
-/-- 合成对照，其他事实均已核实。 -/
-@[legal_auxiliary "仅为下列临界算例提供合成输入，不作法定推定"] private def sample
-    (p t : Nat) (permit : FactStatus) : Facts :=
-  ⟨.established, .established, .established, some (p, t),
-   .established, .established, .established, permit⟩
-
-theorem presale_boundary :
+-- 合成对照，除投入、总额和许可证明外均已核实满足。
+example :
+    let sample (p t : Nat) (permit : FactStatus) : Facts :=
+      ⟨.established, .established, .established, some (p, t),
+       .established, .established, .established, permit⟩
     eligible (sample 24 100 .established) = .negated ∧
     eligible (sample 25 100 .established) = .established ∧
     eligible (sample 26 100 .established) = .established ∧
     eligible (sample 1 5 .established) = .negated ∧
-    eligible (sample 1 4 .established) = .established := by decide
-
-theorem permit_and_unknown :
+    eligible (sample 1 4 .established) = .established ∧
     enforcement .established (sample 25 100 .negated) = ⟨.established, .established, .established⟩ ∧
     enforcement .established (sample 25 100 .undetermined) = ⟨.undetermined, .undetermined, .undetermined⟩ ∧
     enforcement .established (sample 0 0 .established) = ⟨.undetermined, .undetermined, .undetermined⟩ ∧
-    enforcement .established (sample 24 100 .undetermined) = ⟨.established, .established, .established⟩ := by exact ⟨rfl, rfl, rfl, rfl⟩
+    enforcement .established (sample 24 100 .undetermined) = ⟨.established, .established, .established⟩ := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end CnLaw.Semantics.Administrative.UrbanRealEstate.Presale

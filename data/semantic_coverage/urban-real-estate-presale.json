@@ -52,17 +52,5 @@
     "article": "68",
     "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
     "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.separate_duties"
-  },
-  {
-    "law_id": "cn_04_021",
-    "article": "45",
-    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
-    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.presale_boundary"
-  },
-  {
-    "law_id": "cn_04_021",
-    "article": "68",
-    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
-    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.permit_and_unknown"
   }
 ]
