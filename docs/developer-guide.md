@@ -173,6 +173,20 @@ python scripts/verify_all.py --base "<base-ref>"
 
 引用去重同时区分来源、目标、解析状态与错误诊断。同一端点的合法引用和非法引用分别保留，不同错误各有独立的机械发现 ID；同一诊断的重复引用仍合并。因此，调整两处引用的排列顺序不会把错误诊断隐藏在合法引用之后。
 
+### 生成和检查静态站点
+
+| 场景 | 在仓库根目录运行 | 检查或写入范围 |
+| --- | --- | --- |
+| 更新文档 | `python scripts/build_site.py --exclude-phase3` | 只刷新双语文档和跳转页，保留仪表盘、研究页、缺陷中心和复核页面 |
+| 专题 PR | `python scripts/build_site.py --check-topic --check-links --base "$(git rev-parse origin/main)"` | 只读核对文档和归档，按基线检查共享页面，在内存中检查本次渲染的完整站点 |
+| 发布预演 | `python scripts/build_site.py --check-links` | 在干净的临时副本中运行，生成完整站点并检查磁盘上的页面和资源 |
+
+生成器只写入内容变化的文件。双语复核页、试点页和 `site/review-version.json` 在发布时一起生成，无需提交。链接检查覆盖 HTML 中的本地文件目标、贡献者和缺陷账本数据，以及四个复核页面的版本与模式。外部网址和页内锚点不在此项检查范围内。
+
+新增站点输入时，同步更新 `.github/workflows/pages.yml` 的推送路径和 `scripts/tests/test_site_build.py` 的回归用例。同步任务完成时若主分支仍停留在任务开始的提交，Pages 跳过该次重复部署。手动触发会重新构建。
+
+[组织官网发布流程](https://github.com/lean-cn-law/lean-cn-law.github.io/blob/main/.github/workflows/pages.yml)单独检出本仓库的 `main`，在已提交的 `site/` 上运行 `python scripts/build_review.py`。修改复核页时也要验证这个独立入口。使用 `python scripts/build_review.py --portable build/review` 可导出四个离线页面。
+
 ### 从固定镜像批量导入逐条语料
 
 在已有项目检出中运行下列命令。镜像提供本地 Git 对象，稀疏检出也可用，只须本地已有指定提交和所选法规的对象。

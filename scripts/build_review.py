@@ -334,19 +334,28 @@ def render(root, data, lang, pilot, portable=False):
 """
 
 
-def build(root=ROOT, destination=None, check=False):
+def render_outputs(root=ROOT, destination=None):
+    """Yield the four pages and, for the live site, their shared revision last."""
     data = collect(root)
     data["revision"] = digest(canonical(data))
-    if not check and not destination:
-        (root / "site/review-version.json").write_bytes((canonical(data["revision"]) + "\n").encode())
     for lang in ("zh", "en"):
         directory = (destination or root / "site") / ("en" if lang == "en" else "")
         for pilot in (False, True):
             page = render(root, data, lang, pilot, portable=destination is not None)
+            yield directory / ("pilot.html" if pilot else "review.html"), page
+    if destination is None:
+        yield root / "site/review-version.json", canonical(data["revision"]) + "\n"
+
+
+def build(root=ROOT, destination=None, check=False):
+    from site_output import write_if_changed
+    from sync_registry import reuse_theorem_scans
+
+    # The community website and portable exports run this entry point directly.
+    with reuse_theorem_scans():
+        for path, content in render_outputs(root, destination):
             if not check:
-                directory.mkdir(exist_ok=True, parents=True)
-                (directory / ("pilot.html" if pilot else "review.html")).write_text(
-                    page, encoding="utf-8", newline="\n")
+                write_if_changed(path, content)
 
 
 if __name__ == "__main__":

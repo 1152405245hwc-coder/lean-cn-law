@@ -173,6 +173,20 @@ Use a repository-relative `local_file` for both formats and paths relative to th
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
 
+### Build and check the static site
+
+| Task | Run from the repository root | Scope |
+| --- | --- | --- |
+| Update documentation | `python scripts/build_site.py --exclude-phase3` | Refresh bilingual docs and redirects only. Leave dashboards, research, defect centers and review pages untouched. |
+| Check a topic PR | `python scripts/build_site.py --check-topic --check-links --base "$(git rev-parse origin/main)"` | Check docs and archives, compare shared pages against the base, and validate the freshly rendered site in memory without writing files. |
+| Rehearse deployment | `python scripts/build_site.py --check-links` | Run in a clean temporary checkout to generate the complete site and check the pages and assets on disk. |
+
+The generator writes only changed files. Both languages of the review and pilot pages ship with `site/review-version.json` at deployment. Leave these files out of commits. The link check covers local file targets in HTML, contributor and defect ledger data, and the revision and mode of all four review pages. External URLs and in-page fragments are outside its scope.
+
+When adding site inputs, update the push paths in `.github/workflows/pages.yml` and the regression cases in `scripts/tests/test_site_build.py`. Pages skips a repeat deployment when the main branch still points to the commit that started the sync run. A manual dispatch always rebuilds.
+
+The [organization website workflow](https://github.com/lean-cn-law/lean-cn-law.github.io/blob/main/.github/workflows/pages.yml) checks out this repository's `main` branch and runs `python scripts/build_review.py` against the committed `site/` tree. Verify this standalone command when changing the review pages. Use `python scripts/build_review.py --portable build/review` to export four offline pages.
+
 ### Import per-article corpora from the pinned mirror
 
 Run the following commands in an existing project checkout. A sparse mirror checkout works if the specified commit and the selected laws' Git objects are available locally.

@@ -27,16 +27,15 @@ jobs:
       - name: Check isolated registries, AxiomAudit, mappings, snapshots and defect ledger
         run: python3 scripts/verify_all.py --stage topic --ci
 
-      - name: Regenerate Lean skeleton, reports and non-volatile bilingual doc pages
+      - name: Regenerate Lean skeleton, reports and bilingual docs without deployment bundles
         id: regenerate
         run: |
           python3 scripts/verify_all.py --stage regenerate
 
           git add -- CnLaw/Generated reports results \
             site/docs site/en/docs site/reports
-          patch="$RUNNER_TEMP/generated-files.patch"
-          git diff --cached --binary > "$patch"
-          if [ -s "$patch" ]; then
+          if ! git diff --cached --quiet; then
+            git diff --cached --binary > "$RUNNER_TEMP/generated-files.patch"
             git diff --cached --name-only
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -56,7 +55,7 @@ jobs:
         env:
           PATCH_URL: ${{ steps.upload-generated-patch.outputs.artifact-url }}
         run: |
-          printf 'Download [generated-files-patch](%s), extract it, and apply `generated-files.patch` with `git apply`.\n' \
+          printf 'Download [generated-files-patch](%s), extract it, and run git apply generated-files.patch.\n' \
             "$PATCH_URL" >> "$GITHUB_STEP_SUMMARY"
           echo '::error::Generated files are out of date. Apply the patch linked in the run summary and commit the generated changes.'
           exit 1
@@ -64,7 +63,7 @@ jobs:
       - name: Install Z3 witness dependencies
         run: python3 -m pip install -r scripts/search-requirements.txt
 
-      - name: Verify archives, isolated site pages, Z3 witnesses and contributor wall
+      - name: Verify archives, isolated pages, local links, review bundles, Z3 witnesses and contributor wall
         run: python3 scripts/verify_all.py --stage checks --ci
 
       - name: Cache elan & pinned Lean toolchain
