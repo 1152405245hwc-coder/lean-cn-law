@@ -36,10 +36,62 @@ open CnLaw CnLaw.Organization
   belowLabel : FactStatus
   quarantinePest : FactStatus
 
+/-- 第48条第2、3款的认定条件。构造子表示待核查的事实，未定性由 FactStatus 表示。 -/
+@[legal_model, legal_non_action] inductive Ground where
+  | nonSeedPassedOff | varietyPassedOff | kindOrVarietyMismatch | noLabel
+  | belowNational | belowLabel | quarantinePest
+  deriving DecidableEq
+
+@[legal_model] def fakeGrounds : LegalModel (List Ground) := LegalModel.mk
+  { source := art48p2
+    methods := [.literal]
+    conclusion := "两项各按或者拆分，种类或品种与标签不符共用一项事实。"
+    scopeNote := "限假种子认定条件，不含质量指标比较。"
+    assumptions := ["同批次各条件可并存。"]
+    externalFacts := ["冒充、标签有无及其标注与实际种类或品种的比对结果。"] }
+  [.nonSeedPassedOff, .varietyPassedOff, .kindOrVarietyMismatch, .noLabel]
+
+@[legal_model] def fakeMapping : LegalModel.EnumerationMapping fakeGrounds where
+  entries := [("以非种子冒充种子", [.nonSeedPassedOff]),
+              ("以此种品种种子冒充其他品种种子", [.varietyPassedOff]),
+              ("种子种类、品种与标签标注的内容不符", [.kindOrVarietyMismatch]),
+              ("没有标签", [.noLabel])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def inferiorGrounds : LegalModel (List Ground) := LegalModel.mk
+  { source := art48p3
+    methods := [.literal]
+    conclusion := "分别核查两种质量比较及检疫性有害生物条件。"
+    scopeNote := "限劣种子认定条件，不推导具体检验标准。"
+    assumptions := ["同批次各条件可并存。"]
+    externalFacts := ["质量与国家规定标准、标签标注指标的比较及检疫结果。"] }
+  [.belowNational, .belowLabel, .quarantinePest]
+
+@[legal_model] def inferiorMapping : LegalModel.EnumerationMapping inferiorGrounds where
+  entries := [("质量低于国家规定标准", [.belowNational]),
+              ("质量低于标签标注指标", [.belowLabel]),
+              ("带有国家规定的检疫性有害生物", [.quarantinePest])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def Evidence.status (e : Evidence) : Ground → FactStatus
+  | .nonSeedPassedOff => e.nonSeedPassedOff
+  | .varietyPassedOff => e.varietyPassedOff
+  | .kindOrVarietyMismatch => e.kindOrVarietyMismatch
+  | .noLabel => e.noLabel
+  | .belowNational => e.belowNational
+  | .belowLabel => e.belowLabel
+  | .quarantinePest => e.quarantinePest
+
 /-- 分别输出假、劣两项认定，尚不判断是否生产经营。 -/
 @[legal_model] def classify (e : Evidence) : FactStatus × FactStatus :=
-  (((e.nonSeedPassedOff.or e.varietyPassedOff).or e.kindOrVarietyMismatch).or e.noLabel,
-   (e.belowNational.or e.belowLabel).or e.quarantinePest)
+  let check := fun (gs : List Ground) => gs.foldl (fun acc g => acc.or (e.status g)) .negated
+  (check fakeGrounds.expected, check inferiorGrounds.expected)
 
 @[legal_model] def classificationBinding := LegalModel.mk
   { source := art48p2
@@ -51,22 +103,21 @@ open CnLaw CnLaw.Organization
     externalFacts := ["冒充、种类或品种标注不符、缺标签、两种质量比较及国家规定的检疫性有害生物均由外部核定。"] }
   classify
 
+@[legal_auxiliary "三值析取的成立条件，供两款的充要性证明复用"]
+private theorem or_established (a b : FactStatus) :
+    a.or b = .established ↔ a = .established ∨ b = .established := by
+  cases a <;> cases b <;> decide
+
 theorem fake_iff (e : Evidence) :
     (classify e).1 = .established ↔
       e.nonSeedPassedOff = .established ∨ e.varietyPassedOff = .established ∨
       e.kindOrVarietyMismatch = .established ∨ e.noLabel = .established := by
-  have or_established (a b : FactStatus) :
-      a.or b = .established ↔ a = .established ∨ b = .established := by
-    cases a <;> cases b <;> decide
-  simp [classify, or_established, or_assoc]
+  simp [classify, fakeGrounds, Evidence.status, or_established, or_assoc]
 
 theorem inferior_iff (e : Evidence) :
     (classify e).2 = .established ↔ e.belowNational = .established ∨
       e.belowLabel = .established ∨ e.quarantinePest = .established := by
-  have or_established (a b : FactStatus) :
-      a.or b = .established ↔ a = .established ∨ b = .established := by
-    cases a <;> cases b <;> decide
-  simp [classify, or_established, or_assoc]
+  simp [classify, inferiorGrounds, Evidence.status, or_established, or_assoc]
 
 /-- 仅标签指标比较待查，其他情形均排除时，劣种子认定随该比较变化。 -/
 theorem label_quality_only (q : FactStatus) :
@@ -122,7 +173,8 @@ theorem common_fine_iff (v n : Nat) :
   unfold bands
   split <;> simp <;> omega
 
-theorem threshold_edges :
+-- 固定档起点、门槛及相邻分值。
+example :
     bands 0 = ((2000000, 20000000), (1000000, 10000000)) ∧
     bands 1 = ((2000000, 20000000), (1000000, 10000000)) ∧
     bands 1999999 = ((2000000, 20000000), (1000000, 10000000)) ∧
@@ -188,9 +240,9 @@ theorem no_activity (e : Evidence) (s : FactStatus) (v : Option Nat) :
       (⟨.negated, none, .negated⟩, ⟨.negated, none, .negated⟩) := by
   simp [assess, FactStatus.and]
 
-/-- 合成反例：无标签且低于国家标准。未认定情节严重仍触发两款罚款，
+/- 合成反例：无标签且低于国家标准。未认定情节严重仍触发两款罚款，
 只有第74条吊证确定。证据相同而货值待查时，仍能判断吊证。 -/
-theorem simultaneous_grounds (s : FactStatus) :
+example (s : FactStatus) :
     let e : Evidence := ⟨.negated, .negated, .negated, .established,
                          .established, .negated, .negated⟩
     assess e .established s (some 2000000) =

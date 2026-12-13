@@ -43,12 +43,6 @@
   },
   {
     "law_id": "cn_05_031",
-    "article": "74",
-    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
-    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.threshold_edges"
-  },
-  {
-    "law_id": "cn_05_031",
     "article": "75",
     "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
     "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.revocation_iff"
@@ -70,12 +64,6 @@
     "article": "74",
     "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
     "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.no_activity"
-  },
-  {
-    "law_id": "cn_05_031",
-    "article": "75",
-    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
-    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.simultaneous_grounds"
   },
   {
     "law_id": "cn_05_031",
