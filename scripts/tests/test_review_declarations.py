@@ -26,7 +26,7 @@ class DeclarationTests(unittest.TestCase):
             "type": hashlib.sha256(b"prop").hexdigest(), "value": None, "deps": ["a", "z"],
         })
         self.assertEqual(data["z"]["value"], hashlib.sha256(b"z").hexdigest())
-        self.assertEqual(json.loads(run.call_args.kwargs["input"]), ["t", unknown])
+        self.assertEqual(json.loads(run.call_args.kwargs["input"]), [["t", unknown], []])
         self.assertNotIn(unknown, " ".join(run.call_args.args[0]))
 
     def test_no_roots(self, run):

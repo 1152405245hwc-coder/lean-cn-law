@@ -116,8 +116,8 @@ class ImpactTests(unittest.TestCase):
         first["aliases"] = ["merged"]
         first["evidence"]["sources"].append(["channel", "merged"])
         with patch("review_declarations.collect", return_value={}) as collect:
-            current = impact.snapshot(data, "head", lean=True)
-        collect.assert_called_once_with(["a", "b", "support", "t"])
+            current = impact.snapshot(data, "head", lean=True, modules=["CnLaw.Semantics.Extra"], anchors=["m"])
+        collect.assert_called_once_with(["a", "b", "support", "t"], modules=["CnLaw.Semantics.Extra"], anchors=["m"])
         changed = impact.compare(self.base, impact.decode(impact.encode(current)))["affected"]
         self.assertEqual(changed["control"]["material"], ["removed"])
         self.assertEqual(changed["new"]["material"], ["added"])

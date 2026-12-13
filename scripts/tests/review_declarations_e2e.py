@@ -1,6 +1,7 @@
 """Explicit Lean integration tests. Run python scripts/tests/review_declarations_e2e.py."""
 
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -35,6 +36,24 @@ class CompiledDeclarations(unittest.TestCase):
     def collect(self, source, *roots):
         self.module.write_text(source, encoding="utf-8", newline="\n")
         return review_declarations.collect(list(roots))
+
+    def test_prebuilt_model_module_outside_umbrella(self):
+        root = self.module.parent
+        path = root / "CnLaw/Semantics/Extra.lean"
+        path.parent.mkdir(parents=True)
+        path.write_text("def extra : Nat := 7\ntheorem extra_ok : extra = 7 := rfl\n", encoding="utf-8")
+        self.module.write_text("", encoding="utf-8")
+        name = "CnLaw.Semantics.Extra"
+        subprocess.run(verify.lean_cmd("lake build " + name), cwd=root, check=True, capture_output=True)
+        self.assertEqual(review_declarations.collect(["extra_ok"]), {})
+        graph = review_declarations.collect(["extra_ok"], modules=[name])
+        self.assertEqual(graph["extra_ok"]["deps"], ["extra"])
+        self.assertEqual(review_declarations.collect([], modules=[name], anchors=["extra"]),
+                         {"extra": graph["extra"]})
+        with self.assertRaises(RuntimeError):
+            review_declarations.collect(["extra"], modules=[name], anchors=["extra"])
+        with self.assertRaises(RuntimeError):
+            review_declarations.collect(["extra_ok"], modules=["CnLaw.Semantics.Unknown"])
 
     def test_art97_compiles_with_changed_premise_or_window(self):
         source = (ROOT / "CnLaw/Findings/NationalAudit/Social.lean").read_text(encoding="utf-8")

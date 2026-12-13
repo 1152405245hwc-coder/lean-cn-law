@@ -15,7 +15,7 @@ from review_exchange import unique_fields
 FORMAT = "cnlaw.review-impact.v1"
 
 
-def snapshot(data, head, *, lean=False):
+def snapshot(data, head, *, lean=False, modules=(), anchors=()):
     """Use the exact same projection as the site, including closed and claimed questions."""
     questions = {row["id"]: review.evidence_material(row)
                  for group in data["groups"] for row in group if "evidence" in row}
@@ -24,7 +24,8 @@ def snapshot(data, head, *, lean=False):
     declarations = None
     if lean:
         import review_declarations
-        declarations = review_declarations.collect(sorted({t for q in questions.values() for t in roots(q)}))
+        declarations = review_declarations.collect(
+            sorted({t for q in questions.values() for t in roots(q)}), modules=modules, anchors=anchors)
     return dict(format=FORMAT, head=head, edition=data["edition"], questions=questions,
                 declarations=declarations)
 
@@ -85,6 +86,11 @@ def decode(text):
     data = doc["snapshot"]
     if doc["sha256"] != review.digest(review.canonical(data)):
         raise ValueError("snapshot SHA-256 mismatch")
+    return validate(data)
+
+
+def validate(data):
+    """Check the evidence projection independently of the transport envelope."""
     if (not isinstance(data, dict) or data.get("format") != FORMAT or
             set(data) != {"format", "head", "edition", "questions", "declarations"} or
             not all(isinstance(data[k], str) and data[k] for k in ("head", "edition")) or
