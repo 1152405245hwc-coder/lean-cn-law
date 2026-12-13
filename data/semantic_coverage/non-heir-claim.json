@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1131",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim",
+    "theorem": "CnLaw.Semantics.Succession.NonHeirClaim.known_comparison_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1131",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim",
+    "theorem": "CnLaw.Semantics.Succession.NonHeirClaim.standing_right_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1131",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.NonHeirClaim",
+    "theorem": "CnLaw.Semantics.Succession.NonHeirClaim.less_not_infringement_examples"
+  }
+]

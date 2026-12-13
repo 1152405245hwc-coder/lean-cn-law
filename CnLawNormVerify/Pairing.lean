@@ -1,14 +1,15 @@
-import CnLawNormVerify.Pilot
+import CnLaw.Generated.CivilCommercial.NormVerify
 
 /-! Advisory lookup diagnostics for M3.3. A candidate is not a proof of
 semantic equivalence, conflict, or legal validity. -/
 namespace NormSemanticsPilot
 
-open CnLaw
+open CnLaw CnLaw.LawSource
 
 /-- Preserve every lookup failure and distinguish empty from nonempty results. -/
 def pairingReason (result : Lookup) : String :=
   match result with
+  | .unregisteredLaw => "unregisteredLaw"
   | .unavailableEdition => "unavailableEdition"
   | .missingPosition => "missingPosition"
   | .ambiguousPosition => "ambiguousPosition"
@@ -23,6 +24,7 @@ theorem pairingReason_candidates_iff (result : Lookup) :
        | .found (_ :: _) => True
        | _ => False) := by
   cases result with
+  | unregisteredLaw => decide
   | unavailableEdition => decide
   | missingPosition => decide
   | ambiguousPosition => decide
@@ -36,6 +38,7 @@ theorem pairingReason_emptyRules_iff (result : Lookup) :
        | .found [] => True
        | _ => False) := by
   cases result with
+  | unregisteredLaw => decide
   | unavailableEdition => decide
   | missingPosition => decide
   | ambiguousPosition => decide
@@ -81,13 +84,17 @@ private def pairingFixtureItem : Item :=
   ⟨⟨s, "1", some 0⟩, [], true⟩
 
 private def pairingFixtureProvision : Provision :=
-  ⟨"pairing-fixture", "test-edition", ⟨1, 0⟩, "1"⟩
+  ⟨.registered "pairing-fixture", "test-edition", ⟨1, 0⟩, "1"⟩
 
 private def pairingFixtureSnapshot (items : List Item) : Snapshot :=
   ⟨"pairing-fixture", "test-edition", items⟩
 
 example : pairingReason (lookup pairingFixtureProvision
     (pairingFixtureSnapshot [pairingFixtureItem])) = "emptyRules" := by decide
+
+example : pairingReason (lookup
+    { pairingFixtureProvision with law := .pending "pairing-fixture" "Synthetic law" }
+    (pairingFixtureSnapshot [pairingFixtureItem])) = "unregisteredLaw" := by decide
 
 example : pairingReason (lookup pairingFixtureProvision
     (pairingFixtureSnapshot [{ pairingFixtureItem with read := false }])) =
