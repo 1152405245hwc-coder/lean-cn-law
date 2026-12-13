@@ -22,7 +22,7 @@ description: "飞书组织协作与内部知识库可选接入。帮助尚未加
 
 | 当前状态 / 用户意图 | 立即执行的动作（只读对应 1 份文档） |
 | :--- | :--- |
-| **情形 A：维护者尚未加入 `Lean CN Law` 飞书组织**（想加入团队、开通 `@lean-cn-law.com` 个人邮箱、共用 `hello@lean-cn-law.com` 公共邮箱，或海外/港澳台成员咨询接入方式） | 读取 [`references/team-onboarding.md`](references/team-onboarding.md)，按国内 `+86` / 海外成员路径给出清晰申请步骤与客户端 IMAP/SMTP 配置指引。 |
+| **情形 A：维护者尚未加入 `Lean CN Law` 飞书组织**（想自助入组、开通 `@lean-cn-law.com` 个人邮箱、共用 `hello@lean-cn-law.com` 公共邮箱，或海外/港澳台成员咨询接入方式） | 读取 [`references/team-onboarding.md`](references/team-onboarding.md)，优先用维护者本机 `gh` 权限自助读取私有仓库 `lean-cn-law/maintainer-portal` 获取最新免审邀请链接（符合 `lean-cn-law` 组织成员或主仓库 `write+` 权限即自动放行，零人工打扰 Owner）；无权限时静默提示并保持离线协作。 |
 | **情形 B：已加入飞书组织，但当前 AI 环境未挂载 `lark-mcp`**（工具列表中无 `wiki_v2_*` / `bitable_v1_*` / `drive_v1_*` 工具，用户希望配置 Antigravity / Claude Code / Cursor / Codex 接入飞书） | 读取 [`references/mcp-setup.md`](references/mcp-setup.md)，核查本机 Node.js 环境，指导从组织内部文档或开放平台获取凭证、写入本机配置，并在外部浏览器完成一次性 OAuth 授权。 |
 | **情形 C：当前环境已挂载 `lark-mcp`，需要检索或沉淀内部资料**（如配合[`法学复核`](../lean-cn-law-legal-review/SKILL.md)查公有领域司法解释/指导性案例多维表格、查团队历史复核笔记、或整理内部协作文档） | 读取 [`references/kb-retrieval.md`](references/kb-retrieval.md)，严格执行**三级渐进式检索协议**（先查索引与摘要 → 仅按需读取 1–3 篇目标文档 → 避免全库遍历）。 |
 | **情形 D：普通外部贡献者，或当前任务无需飞书资料** | **立即静默降级**，不提及或强推飞书配置，直接回到本地 `corpus/`、`local_refs/public_domain/`（若存在）与 GitHub 仓库完成主线任务。 |
