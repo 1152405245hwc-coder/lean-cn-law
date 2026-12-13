@@ -264,8 +264,8 @@ def render(root, data, lang, pilot, portable=False):
     site = root / "site"
     en = lang == "en"
     name = "pilot.html" if pilot else "review.html"
-    title = (("Review sample" if en else "条款复核试点") if pilot else
-             ("Review index" if en else "法条复核索引"))
+    title = (("Three-Question Review Pilot" if en else "三题一轮 · 条款复核试点") if pilot else
+             ("Review Provisions by Question" if en else "按问题复核法条"))
     home = read(site / ("en" if en else "") / "index.html")
     header = home[home.index('<div class="progress-bar"'):home.index("<main")]
     header = header.replace(' aria-current="page"', '')

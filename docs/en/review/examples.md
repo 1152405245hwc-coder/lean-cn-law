@@ -1,25 +1,54 @@
-# What can a proof tell us?
+# What Can a Mathematical Proof Tell Us? Three Worked Legal Review Examples
 
-Choose a question in the [review index](https://lean-cn-law.com/en/review.html). Compare the text with the assumptions behind the calculation.
+> Open [Review Provisions by Question (`review.html`)](https://lean-cn-law.com/en/review.html) or the [Defect Review Center](https://lean-cn-law.com/en/defects/index.html), pick a statute you know well, and compare the official text against the assumptions behind the calculation. **Even when every arithmetic step is airtight, changing a single legal precondition or interpretive reading can flip the conclusion**—which is exactly where doctrinal legal review makes the difference.
 
-## Can one fen change the result?
+These three worked examples illustrate what Lean 4 proves with certainty and what must remain a matter of legal judgment.
 
-Under [Company Law, Article 252](https://www.ncsti.gov.cn/zcfg/flfg/202401/t20240102_146197.html) (2023 revision, effective 1 July 2024), the ordinary fine, if imposed, starts at CNY 50,000. The aggravated range is 5% to 15% of the relevant contribution amount.
+---
 
-Before rounding, 15% of CNY 333,333.33 is CNY 49,999.9995. One fen more raises that ceiling to CNY 50,000.001. The search reads the numeric record and locates this transition. Lean checks both cases and proves exactly when the aggravated maximum falls below the ordinary minimum for any nonnegative base in fen. The comparison assumes each tier separately. The amount alone cannot establish aggravation. Review discretion and rounding practices separately. [Community comment](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015698)
+## 1. Can a single fen separate two statutory penalty ranges?
 
-## Does this worker count toward the dispatch cap?
+**Provisions**: [Company Law, Article 252](https://www.ncsti.gov.cn/zcfg/flfg/202401/t20240102_146197.html) (2023 revision, effective 1 July 2024)
 
-Read [Labor Contract Law, Article 66(3)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) (2012 amendment, effective 1 July 2013) alongside [Interim Provisions on Labor Dispatch, Articles 4, 25 and 27](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html) (effective 1 March 2014).
+Article 252 sets two tiers of fines for false or overdue capital contributions by promoters or shareholders: an ordinary fine (when imposed) starting at CNY 50,000, and an aggravated fine set at 5% to 15% of the relevant contribution amount.
 
-After the transition, suppose an ordinary unit has nine direct workers, one dispatched worker and one other worker. Genuine outsourcing gives 1/10, exactly at the cap. Confirmed dispatch gives 2/11, above it. Unresolved scope and an Article 25 exemption produce distinct outcomes.
+Evaluating the statutory percentages exactly before any rounding:
+- On a base amount of **CNY 333,333.33**, the aggravated ceiling (15%) is **CNY 49,999.9995**—still below the CNY 50,000 floor of the ordinary tier.
+- Add just **one fen** (CNY 333,333.34), and the aggravated ceiling rises to **CNY 50,000.001**, crossing the ordinary floor.
 
-## Does an extension count as a second contract?
+Our boundary script locates this exact one-fen transition from the extracted numeric record, and Lean 4 proves both concrete cases alongside the universal iff theorem characterizing every nonnegative base in fen where the aggravated ceiling stays strictly below the ordinary floor (`fen < 33333334`).
 
-Assume [Article 14(2)(3) of the same Labor Contract Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) and [Article 10(1) of the second judicial interpretation on labour disputes](https://www.court.gov.cn/fabu/xiangqing/472691.html) (effective 1 September 2025) apply. Start with one counted contract and one negotiated extension. At expiry, 11 and 12 completed months give different results. The extension must also expire. Other requirements for an open-ended contract remain separate.
+**What requires legal review**: This comparison evaluates each tier independently; the monetary amount alone does not establish whether conduct qualifies as "aggravated circumstances." Reviewers should consider administrative sentencing guidelines and practical rounding rules ([Community comment #443](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015698)).
 
-## How to contribute
+---
 
-Choose a pair in the [pilot](https://lean-cn-law.com/en/pilot.html), compare the parties, conduct and timing, and record the sources that affect the outcome. Export your notes to resume later. Share redacted feedback in the [relevant discussion thread](https://github.com/lean-cn-law/lean-cn-law/issues/1599) with the provision and record ID.
+## 2. Does this worker count toward the 10% labor-dispatch cap?
 
-These checks test existing models without changing their legal classifications. [Search](../../../scripts/review_examples.py) · [Lean checks](../../../CnLaw/Generated/BoundaryWitnesses.lean)
+**Provisions**: [Labor Contract Law, Article 66(3)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) (2012 amendment, effective 1 July 2013) and [Interim Provisions on Labor Dispatch, Articles 4, 25, and 27](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20240813/t0035_1427021.html) (effective 1 March 2014)
+
+Suppose the statutory transition period has passed and an ordinary enterprise employs 9 direct workers, 1 dispatched worker, and 1 additional worker whose classification is contested:
+- If that worker is genuinely outsourced, the dispatch ratio is `1 / 10` (10%)—right at the statutory cap.
+- If the arrangement is outsourcing in name only and is treated as labor dispatch under Article 27, the ratio becomes `2 / 11` (about 18.2%)—above the cap.
+
+Crucially, the formal model never infers factual classification from the ratio itself: unresolved scope remains flagged for human review, and statutory exemptions under Article 25 (such as resident representative offices of foreign enterprises) are handled as a distinct branch.
+
+---
+
+## 3. Does a negotiated one-year extension count as a second fixed-term contract?
+
+**Provisions**: [Labor Contract Law, Article 14(2)(3)](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) (2012 amendment) and [Supreme People's Court Second Judicial Interpretation on Labor Disputes, Article 10(1)](https://www.court.gov.cn/fabu/xiangqing/472691.html) (Fa Shi [2025] No. 12, effective 1 September 2025)
+
+Where both provisions apply, start with one counted fixed-term contract followed by one negotiated extension:
+- Once the extension expires, **11 completed months** and **12 completed months** yield opposite outcomes on the two-contract threshold.
+- Even if cumulative extensions reach 12 months, the count condition is still not satisfied under this clause until the extension has actually expired.
+
+Whether an employer ultimately owes an open-ended contract still depends on the remaining statutory conditions outside the count check.
+
+---
+
+## Try reviewing a few yourself
+
+Open the [Three-Question Review Pilot (`pilot.html`)](https://lean-cn-law.com/en/pilot.html), pick a pair or question, compare the parties, conduct, and timing in the official text, and note which statutory clauses control the outcome—even flagging a missing exception is immediately helpful. You can export your notes locally to resume later, or share redacted feedback with the statute name, article, and record ID in the [community review thread](https://github.com/lean-cn-law/lean-cn-law/issues/1599).
+
+> These worked examples test existing formal models without altering any prior legal classification.  
+> Source & verification: [Boundary search script](../../../scripts/review_examples.py) · [Lean 4 witnesses](../../../CnLaw/Generated/BoundaryWitnesses.lean) · [Chinese maintenance guide](../../review/README.md)

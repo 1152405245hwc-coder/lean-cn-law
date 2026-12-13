@@ -1830,6 +1830,21 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
 
+    review_callout = (
+        '<div class="review-callout">'
+        '<span class="review-callout-copy"><strong>想先试手？</strong>无需通读整张清单，可按常见法学问题浏览，或直接进入三题一轮的轻量复核。</span>'
+        '<span class="review-callout-links">'
+        '<a href="../pilot.html">按问题「抽三题试试」→</a>'
+        '<a href="../review.html">按问题浏览全部任务 →</a>'
+        '</span></div>'
+        if zh
+        else '<div class="review-callout">'
+        '<span class="review-callout-copy"><strong>Want to warm up first?</strong> Browse tasks by legal question or try a quick three-question review round.</span>'
+        '<span class="review-callout-links">'
+        '<a href="../pilot.html">Try 3 questions →</a>'
+        '<a href="../review.html">Browse by question →</a>'
+        '</span></div>'
+    )
     return f"""<!DOCTYPE html>
 <html lang="{html_lang}">
 <head>
@@ -1882,7 +1897,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
       </div>
     </header>
 
-    <p><a class="action-primary" href="../review.html">{'按问题参与复核' if zh else 'Review by question'} →</a></p>
+    {review_callout}
     <section id="defectsFiltersAnchor" aria-label="Filter defects">
       <div class="defects-tabs" role="tablist">
         <button class="defects-tab is-active" type="button" role="tab" aria-selected="true" data-bucket="all">

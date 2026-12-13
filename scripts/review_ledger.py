@@ -116,19 +116,31 @@ def group_events(rows, index):
 
 def render(index, grouped):
     counts = Counter(r["proof_status"] for r in index.values())
+    proved_total = counts["lean_proved_new"] + counts["lean_proved_existing"]
     out = [
-        "# 全国法律语义体检 · 法学复核追踪 / Legal review ledger", "",
-        f"共 {len(index)} 项。新增证明索引 {counts['lean_proved_new']} 项，既有证明索引 "
-        f"{counts['lean_proved_existing']} 项，单列法学判断 {counts['doctrinal_review_only']} 项。"
-        f"已有认领或意见关联 {len(grouped)} 项。", "",
-        "证明仅针对模型前提。下表记录意见和认领，处置以链接中的独立复核记录为准。空白表示尚无关联记录。"
-        "点击分册序号查看候选，点击证明查看首条定理。检索编号可在 "
-        "[A 组](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 "
-        "[B 组](../../results/national_300_semantic_audit/proof_index_part_b.json) 查看完整证明列表。", "",
-        "Proof links concern model assumptions. Claims and opinions do not establish legal conclusions. "
-        "Open the linked discussion to challenge a premise or supply evidence.", "",
-        "生成方法见[维护手册](../../docs/maintainer-playbook.md) · "
-        "[Maintenance](../../docs/en/maintainer-playbook.md)", "",
+        "# 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger", "",
+        f"本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **{len(index)} 项**候选线索"
+        f"（其中 **{proved_total} 项**已关联 Lean 4 证明：新增证明 {counts['lean_proved_new']} 项、既有证明 "
+        f"{counts['lean_proved_existing']} 项；另有 **{counts['doctrinal_review_only']} 项**单列为法学判断待核线索），"
+        f"目前已有 **{len(grouped)} 项**关联社区认领或复核意见。", "",
+        "**无需看代码即可参与复核**：欢迎直接打开在线 "
+        "[**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，"
+        "或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。", "",
+        "**阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，"
+        "最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示尚待社区认领；"
+        "点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，"
+        "如需查阅某编号关联的全部定理，可按候选编号检索 "
+        "[A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 "
+        "[B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。", "",
+        f"> **English**: This ledger tracks all **{len(index)}** candidates from the 300-statute semantic audit "
+        f"({proved_total} linked to Lean 4 proofs, {counts['doctrinal_review_only']} flagged for doctrinal review, "
+        f"{len(grouped)} with recorded community claims or comments). "
+        "Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) "
+        "or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). "
+        "Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish "
+        "final legal conclusions—open any linked thread to challenge a premise or contribute statutory/judicial authority.", "",
+        "台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · "
+        "[Maintainer Playbook](../../docs/en/maintainer-playbook.md)。", "",
     ]
     last = None
     for cid, row in sorted(index.items(), key=lambda pair: pair[1]["location"]):

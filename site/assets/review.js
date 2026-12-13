@@ -26,9 +26,25 @@
   };
   const questions = [
     t("原文支持结论吗？","Does the law support this reading?"),
-    t("两条规定冲突吗？","Do the rules conflict?"),
-    t("计算结果合理吗？","Does the result make sense?"),
-    t("名称和引用对吗？","Are names and references correct?")
+    t("两条规定冲突吗？","Do these two provisions conflict?"),
+    t("计算结果合理吗？","Does this calculation hold up?"),
+    t("名称和引用对吗？","Are names and citations accurate?")
+  ];
+  const tabSubs = [
+    t("核对条件、但书与司法解释","Check conditions & exceptions"),
+    t("补充条文配对 · 非漏洞统计","Supplementary pairs · not defect count"),
+    t("核对单位、上下限与临界点","Check units, caps & thresholds"),
+    t("含行政法规静态检查","Incl. admin-reg static checks")
+  ];
+  const tabHints = [
+    t("对照官方条文原文与触发情形，核查机器推导是否遗漏了适用前提、但书例外或现行司法解释。",
+      "Compare the verbatim provision and concrete scenario to see whether the reading overlooks a precondition, statutory exception, or active judicial interpretation."),
+    t("本栏收录补充的跨条文配对核对任务（并非法律漏洞统计）：请并排核对两条规定的主体、行为与时间前提，判断二者属于义务与后果、一般与例外，还是在同一情形下确有冲突。",
+      "Supplementary cross-article verification pairs (not a statutory defect count): compare both provisions side by side to check whether they cover different conditions, form a rule-and-exception pair, or conflict in the same scenario."),
+    t("核对条文中的金额单位、上下限与临界点，重点检查边界算例的前提在现行法下能否同时成立。",
+      "Verify monetary units, floors, ceilings, and threshold transitions, and check whether the boundary assumptions can hold simultaneously under current law."),
+    t("涵盖全国性法律与行政法规静态检查任务：核对条文中的机构名称、术语定义以及跨法引用是否与现行有效版本一致。",
+      "Includes national-statute and administrative-regulation static checks: verify agency names, term definitions, and cross-references against current official editions.")
   ];
   const records = data.groups.flat();
   const ids = new Map();
@@ -70,7 +86,7 @@
   const rank = (a,b) => priority(b)-priority(a);
   const title = r => r.sides ? r.sides.map(s=>s.label).join("　/　")+"　"+r.actor : r.headline;
   const feedback = r => link(data.repo+(r.sides ? "discussions/1023#discussioncomment-20350745" : "issues/"+r.issue),
-    t("到社区留言","Comment on GitHub"));
+    t("前往 GitHub 讨论区留言","Post in GitHub discussion"));
   const filters = records => '<select id="dep" aria-label="'+t("部门","Field")+'">'+options(
     [["",t("全部领域","All fields")],...list(records.map(r=>r.dep)).map(d=>[d,d])])+'</select>';
   const quote = s => '<blockquote lang="zh-CN">'+esc(s)+'</blockquote>';
@@ -110,17 +126,27 @@
       [t("社区已复核","Reviewed by community"),closed],[t("有人认领","Claimed"),claimed],[t("全部","All"),()=>true]];
     const fields = [[t("全部材料","All evidence"),()=>true],[t("附有证明","With proofs"),proof],
       [t("有社区意见","With comments"),opinion],[t("未附证明","No linked proof"),r=>!proof(r)]];
-    root.innerHTML=heading(t("一起复核法条","Review the law"),t("抽三题试试","Try three pairs"),"pilot.html")+
-      '<nav class="rv-tabs">'+questions.map(q=>'<button>'+q+'<span></span></button>').join("")+'</nav>'+
+    const pairTotal = data.groups[1].length;
+    const adminTotal = data.groups[3].filter(r => r.dep === "行政法规").length;
+    const ledgerTotal = data.groups[0].length + data.groups[2].length + data.groups[3].filter(r => r.dep !== "行政法规").length;
+    const scopeNote = en
+      ? '<p class="rv-scope-note"><strong>Counting note:</strong> These numbers track review tasks grouped by question type, not statutory defect counts. “Do these two provisions conflict?” lists <strong>'+fmt(pairTotal)+' supplementary cross-article verification pairs</strong>, and “Are names and citations accurate?” also includes '+fmt(adminTotal)+' administrative-regulation static checks. For the authoritative '+fmt(ledgerTotal)+'-item deduplicated defect ledger, visit the <a href="defects/index.html">Defect Review Center →</a></p>'
+      : '<p class="rv-scope-note"><strong>口径说明：</strong>上方数字代表按问题归类的待核对任务数，不等同于已认定或疑似法律漏洞总数。「两条规定冲突吗？」中的 <strong>'+fmt(pairTotal)+' 组条文配对</strong>属于补充的跨条文核对任务，「名称和引用对吗？」另含 '+fmt(adminTotal)+' 项行政法规静态检查；权威的 '+fmt(ledgerTotal)+' 项五通道去重缺陷台账，请见 <a href="defects/index.html">《疑似漏洞复核中心》→</a></p>';
+    root.innerHTML=heading(t("按问题复核法条","Review Provisions by Question"),t("抽三题试试","Try 3 questions"),"pilot.html")+
+      '<p class="rv-lead">'+t("挑一个您熟悉的法律问题，核对官方原文与适用前提并留下法学判断。个人笔记仅保存在本地浏览器，公开意见由您自行粘贴到对应 GitHub 讨论区。",
+        "Choose a legal question in your practice area, read the official text side by side, and record your doctrinal view. Draft notes stay locally in your browser until you export or share them on GitHub.")+'</p>'+
+      '<nav class="rv-tabs" aria-label="'+t("问题分类","Question categories")+'">'+questions.map((q,i)=>'<button><strong>'+q+'</strong><small class="rv-tab-sub">'+tabSubs[i]+'</small><span></span></button>').join("")+'</nav>'+
+      scopeNote+'<p class="rv-tab-hint" id="tabHint"></p>'+
       '<div class="rv-bar rv-search"><input id="q" type="search" aria-label="'+t("搜索","Search")+
-      '" placeholder="'+t("搜法名、条号或关键词","Search law, article or keyword")+'">'+filters(records)+
+      '" placeholder="'+t("搜法名、条号或关键词","Search statute, article, or keyword")+'">'+filters(records)+
       '<select id="material" aria-label="'+t("材料","Evidence")+'">'+options(fields.map(([s],i)=>[i,s]))+'</select>'+
       '<select id="state" aria-label="'+t("进度","Status")+'">'+options(states.map(([s],i)=>[i,s]))+'</select>'+
-      '<button id="clear">'+t("重置","Reset")+'</button></div><div id="list"></div>'+
+      '<button id="clear">'+t("重置筛选","Reset")+'</button></div><div id="list"></div>'+
       '<div class="rv-pages"><button id="prev">'+t("上一页","Previous")+'</button><span id="page" aria-live="polite"></span>'+
       '<button id="next">'+t("下一页","Next")+'</button></div>'+
-      '<div class="rv-links">'+link(data.repo+"blob/main/docs/"+(en?"en/":"")+"review/examples.md",t("看三个复核示例","Three examples"))+
-      link(data.repo+"discussions/1023#discussioncomment-20350745",t("参与讨论","Discussion"))+'</div>';
+      '<div class="rv-links"><a href="defects/index.html">'+t("返回《疑似漏洞复核中心》","Back to Defect Review Center")+' →</a>'+
+      link(data.repo+"blob/main/docs/"+(en?"en/":"")+"review/examples.md",t("阅读三个复核示例","Read three worked examples"))+
+      link(data.repo+"discussions/1023#discussioncomment-20350745",t("参与社区讨论","Join discussion"))+'</div>';
     const tabs = root.querySelectorAll(".rv-tabs button");
     let group=0, page=0;
     function draw(n=0, target=null){
@@ -133,6 +159,7 @@
         tab.setAttribute("aria-pressed",group===i);
         tab.querySelector("span").textContent=fmt(groups[i].length);
       });
+      $("tabHint").textContent=tabHints[group];
       const found=groups[group].sort(rank);
       page=Math.min(n,Math.max(0,Math.ceil(found.length/12)-1));
       $("page").textContent=(page+1)+" / "+Math.max(1,Math.ceil(found.length/12));
@@ -145,8 +172,8 @@
           '<span class="rv-desc">'+esc(title(r))+'</span></span><span class="rv-label">'+esc(label)+'</span></summary>'+
           '<div class="rv-content">'+(r.date?'<p>'+t("施行日期　","Effective ")+esc(r.date)+'</p>':"")+detail(r)+
           '<div class="rv-links">'+(pending(r)?'<a class="action-primary" href="pilot.html#'+esc(r.id)+'">'+
-          t("写下判断","Write a review")+' →</a>':"")+feedback(r)+'</div></div></details>';
-      }).join("") || '<p>'+t("这里没有符合条件的问题。","No matching questions.")+'</p>';
+          t("进入核对","Review this item")+' →</a>':"")+feedback(r)+'</div></div></details>';
+      }).join("") || '<p>'+t("当前筛选条件下暂无待核对的问题，可点「重置筛选」或切换其他状态查看。","No matching questions under the current filters—reset filters or switch status to view more.")+'</p>';
       if(target){
         const entry=$("r-"+target.id);
         entry.open=true;
@@ -191,8 +218,8 @@
 
     function choices(r){
       return r.sides ? pairChoices : [
-        ["yes",t("是","Yes")],["no",t("否","No")],
-        ["depends",t("要看具体条件","It depends")],["unknown",t("还缺材料","More evidence needed")]
+        ["yes",t("是，原文支持","Yes, supported by text")],["no",t("否，原文不支持","No, not supported")],
+        ["depends",t("需结合具体条件判断","Depends on specific conditions")],["unknown",t("材料不足，需进一步核对","More evidence needed")]
       ];
     }
     const first=byHash();
@@ -200,7 +227,9 @@
     const drafts=new Map();
     const version="review-2/"+data.edition;
     let batch=[], i=0, dirty=false;
-    root.innerHTML=heading(t("法条复核","Legal review"),t("返回问题列表","All questions"),"review.html")+
+    root.innerHTML=heading(t("三题一轮 · 法条复核试点","Three-Question Review Pilot"),t("返回问题列表","All questions"),"review.html")+
+      '<p class="rv-lead">'+t("每次专注核对三道题：先读条文原文与适用前提，选一个判断并写清依据，点击「记下这一题」点亮一枚进度印记。个人草稿仅保存在本地浏览器，不自动上传。",
+        "Focus on three questions at a time: check the official text and assumptions, choose your assessment with a brief statutory basis, and save each answer locally in your browser—nothing is uploaded automatically.")+'</p>'+
       '<div class="rv-bar rv-travel">'+filters(pool)+'<button id="prev">'+t("上一题","Previous")+'</button>'+
       '<button id="next">'+t("换一题","Skip")+'</button><div id="done" role="status"></div></div>'+
       '<section id="task"><div id="case"></div><div class="rv-form">'+
@@ -236,7 +265,7 @@
       $("next").disabled=!r || (batch.length<2 && !drafts.get(r.id)?.finished);
       progress();
       if(!r){
-        $("end").textContent=t("这一批已经看完了。","You’ve reached the end of this set.");
+        $("end").textContent=t("这一批题目已全部核对完毕，可切换其他法律部门或返回问题列表继续。","You’ve completed this set—switch fields or return to all questions to keep going.");
         return;
       }
       const draft=drafts.get(r.id);
@@ -333,7 +362,7 @@
           drafts.clear(); next.forEach((x,k)=>drafts.set(k,x));
           dirty=false; $("dep").value=""; start(ids.get(next.keys().next().value));
         }
-        $("message").textContent=t("已导入 ","Imported ")+next.size+(skipped?t("，已复核或有变化，跳过 "," · Closed or changed, skipped ")+skipped:"");
+        $("message").textContent=t("已导入 ","Imported ")+next.size+(skipped?t(" 题（另有已复核或材料更新，已跳过 "," items (skipped ")+skipped+t(" 题）"," closed or updated)") : t(" 题"," items"));
       } catch {
         $("message").textContent=t("文件格式或版本不符，保留当前记录。","File or version mismatch. Current notes kept.");
       } finally {$("file").value="";}

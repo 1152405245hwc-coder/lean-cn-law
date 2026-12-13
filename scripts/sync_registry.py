@@ -1199,8 +1199,24 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
         out.append("          </div>")
         out.append("        </div>")
     out.append("      </div>")
-    review_label = "查看线索，参与法学复核" if lang == "zh" else "Review a legal question"
-    out.append(f'      <p><a class="action-secondary" href="review.html">{review_label} →</a></p>')
+    if lang == "zh":
+        out.append(
+            '      <div class="review-callout">'
+            '<span class="review-callout-copy"><strong>想先试手参与法学复核？</strong>无需懂代码，按问题浏览待核条文，或直接抽三题体验一轮。</span>'
+            '<span class="review-callout-links">'
+            '<a href="pilot.html">按问题「抽三题试试」→</a>'
+            '<a href="review.html">按问题浏览全部任务 →</a>'
+            '</span></div>'
+        )
+    else:
+        out.append(
+            '      <div class="review-callout">'
+            '<span class="review-callout-copy"><strong>Ready to help review?</strong> No coding needed—browse open prompts by legal question or try a quick 3-question round.</span>'
+            '<span class="review-callout-links">'
+            '<a href="pilot.html">Try 3 questions →</a>'
+            '<a href="review.html">Review by question →</a>'
+            '</span></div>'
+        )
     return "\n".join(out)
 
 

@@ -7,7 +7,12 @@ from xml.etree import ElementTree
 
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-GENERATED_ON_DEPLOY = {SITE / "review.html", SITE / "en/review.html"}
+GENERATED_ON_DEPLOY = {
+    SITE / "review.html",
+    SITE / "pilot.html",
+    SITE / "en/review.html",
+    SITE / "en/pilot.html",
+}
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
          "docs/roadmap.html", "docs/dashboard.html", "defects/index.html", "docs/contributing.html"]
 

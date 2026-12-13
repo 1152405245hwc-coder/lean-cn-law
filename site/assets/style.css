@@ -2712,6 +2712,49 @@ html[lang="en"] .doc-item-title {
   font-size: 16px;
 }
 
+/* Minimalist book-editorial inline callout bar for interactive question review */
+.review-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 18px 0 28px;
+  padding: 13px 18px;
+  border-left: 2.5px solid var(--accent);
+  background: var(--bg-subtle);
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.review-callout-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.review-callout-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.review-callout-links a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-silk), border-color 0.2s var(--ease-silk);
+}
+
+.review-callout-links a:hover {
+  color: var(--accent-hover);
+  border-bottom-color: currentColor;
+}
+
 @media (max-width: 960px) {
   .dashboard-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));

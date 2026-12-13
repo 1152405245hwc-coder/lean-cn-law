@@ -89,3 +89,27 @@ class ReviewTests(unittest.TestCase):
             self.assertIn("assets/review.js", html)
             self.assertIn('class="lang-switch"', html)
             self.assertIn("themeToggle", html)
+
+    def test_editorial_callout_and_scope_clarification(self):
+        import build_site
+        import sync_registry
+
+        data = build_site._load_dashboard_data(review.ROOT)
+        for lang in ("zh", "en"):
+            defects_html = build_site.render_defects_center_page(lang, review.ROOT, data=data)
+            self.assertIn('class="review-callout"', defects_html)
+            self.assertIn('href="../pilot.html"', defects_html)
+            self.assertIn('href="../review.html"', defects_html)
+            self.assertNotIn('<p><a class="action-primary" href="../review.html">', defects_html)
+
+            progress_html = sync_registry.render_portal_progress_html(data["metrics"], lang=lang)
+            self.assertIn('class="review-callout"', progress_html)
+            self.assertIn('href="pilot.html"', progress_html)
+            self.assertIn('href="review.html"', progress_html)
+            self.assertNotIn('<p><a class="action-secondary" href="review.html">', progress_html)
+
+        review_js = review.read(review.ROOT / "site/assets/review.js")
+        self.assertIn("rv-scope-note", review_js)
+        self.assertIn("supplementary cross-article verification pairs", review_js)
+        self.assertIn("补充的跨条文核对任务", review_js)
+        self.assertIn('href="defects/index.html"', review_js)
