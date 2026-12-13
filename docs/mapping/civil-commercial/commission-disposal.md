@@ -53,6 +53,41 @@
 对具体处分的同意另外区分明确同意、明确拒绝、
 未取得同意及事实未明。
 
+#### 2.1 法源与实际规则绑定
+
+绑定采用 `CnLaw.Kernel.LegalModel.Attributes`：`source2020Art953`
+与 `source2020Art954` 分别定位 `cn_03_001` 的 2020-05-28 版
+第953、954条第1款，生效日仍为2021-01-01。原文引自上述官方来源，
+与 `corpus/civil_code_contracts.md` 核对。
+`source2020Art922`、`source2020Art960` 仅为拒绝敏感解释的
+配套依据（`.relatedProvision`），不新增独立覆盖或裁定事后报告义务。
+
+| 实际规则 | `LegalModel` 绑定 | 对应法源 |
+| --- | --- | --- |
+| `careDuty` | `careDutyModelBinding` | 953，文义 |
+| `careBreach` | `careBreachModelBinding` | 953，文义 |
+| `consentFinding` | `consentModelBinding` | 954，文义 |
+| `qualifies` | `deliveryModelBinding` | 954，文义 |
+| `disposal` | `disposalModelBinding` | 954，文义 |
+| `refusalAware` | `refusalAwareModelBinding` | 954，体系（922、960） |
+| `qualifyingDelivery` | `qualifyingDeliveryModelBinding` | 954，文义；仅比较域 |
+| `textualCandidate` | `textualCandidateModelBinding` | 954，文义；未核验候选 |
+| `refusalCandidate` | `refusalCandidateModelBinding` | 954，体系（922、960）；未核验候选 |
+
+`Consent` 是非动作的法律条件表示类型；`grantedConsentBinding`
+从四种现有状态按实际 `consentFinding` 谓词筛出肯定值，
+`grantedConsentMapping` 将原文“经委托人同意”映射到 `Consent.granted`。
+其余三个构造子并非法条明列类别，仅作为证据状态或解释对照输入分类；
+仍完整参与原处分规则，尤其保留明确拒绝的分歧见证。
+瑕疵、易腐烂、易变质是可同时成立的三个事实字段，不改成互斥枚举。
+`Finding`、三值逻辑运算及其三个纯逻辑定理为辅助定义；其余法律判断、
+事实记录 `DisposalFacts` 与候选解释均纳入实际绑定的依赖链。
+
+下节原有定理的名称、命题及证明保持不变。新增回归直接使用绑定的
+`expected` 值，核验同意映射、保管义务、易腐物、瑕疵物失联及
+合理处分的单变量边界，以及明确拒绝未决和两个候选的未核验状态。
+法源绑定及结构核验不表示法学采纳或最终裁断。
+
 ### 3. 第953条：占有与妥善保管
 
 `careDuty` 根据相关考察期间内是否占有委托物，

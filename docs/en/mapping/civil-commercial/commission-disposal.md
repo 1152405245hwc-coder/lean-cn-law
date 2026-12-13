@@ -62,6 +62,50 @@ Consent to the particular disposal additionally
 distinguishes express consent, express refusal,
 consent not obtained, and unresolved consent.
 
+#### 2.1 Source bindings to the actual rules
+
+The bindings use `CnLaw.Kernel.LegalModel.Attributes`: `source2020Art953`
+and `source2020Art954` locate paragraph 1 of Articles 953 and 954 of
+`cn_03_001`, in the 2020-05-28 edition, effective 2021-01-01. The quotations
+are taken from the official source above and checked against
+`corpus/civil_code_contracts.md`. `source2020Art922` and `source2020Art960`
+are supporting authorities (`.relatedProvision`) only for the refusal-sensitive
+reading; neither independently extends coverage nor decides the subsequent
+reporting duty.
+
+| Actual rule | `LegalModel` binding | Source |
+| --- | --- | --- |
+| `careDuty` | `careDutyModelBinding` | 953, literal |
+| `careBreach` | `careBreachModelBinding` | 953, literal |
+| `consentFinding` | `consentModelBinding` | 954, literal |
+| `qualifies` | `deliveryModelBinding` | 954, literal |
+| `disposal` | `disposalModelBinding` | 954, literal |
+| `refusalAware` | `refusalAwareModelBinding` | 954, systematic (922, 960) |
+| `qualifyingDelivery` | `qualifyingDeliveryModelBinding` | 954, literal; comparison domain only |
+| `textualCandidate` | `textualCandidateModelBinding` | 954, literal; unverified candidate |
+| `refusalCandidate` | `refusalCandidateModelBinding` | 954, systematic (922, 960); unverified candidate |
+
+`Consent` represents a legal condition, not an action taxonomy.
+`grantedConsentBinding` filters the four existing states by the actual
+`consentFinding` predicate to obtain the affirmative value;
+`grantedConsentMapping` maps the statutory phrase “经委托人同意” to
+`Consent.granted`. The other three constructors are evidence states or
+interpretive comparison inputs, not separately enumerated statutory categories.
+They remain fully operative in the original disposal rules, including the
+express-refusal disagreement witness. Defect, susceptibility to rotting,
+and susceptibility to deterioration are three independently applicable factual
+fields, not a mutually exclusive enumeration. `Finding`, the three-valued
+logical operators and their three purely logical theorems are auxiliary;
+the other legal judgments, the `DisposalFacts` record and both candidates
+remain within the actual model dependency graph.
+
+Existing theorem names, statements and proofs are unchanged. Added regressions
+use the bindings' `expected` values directly to check the consent mapping,
+safekeeping duty, rot-prone goods, defective goods and single-variable contact
+and reasonableness boundaries, as well as unresolved express refusal and the
+unverified status of both candidates. Source binding and architecture checks
+are not legal adoption or a final adjudication.
+
 ### 3. Article 953: possession and proper safekeeping
 
 `careDuty` determines whether possession during the
