@@ -529,6 +529,39 @@ def _parse_iso_dt(value: str | None) -> datetime | None:
         return None
 
 
+class SnapshotTimestampError(ValueError):
+    """A snapshot timestamp cannot be used to compute the merge window."""
+
+
+_SNAPSHOT_TIMESTAMP_FORMAT = (
+    "YYYY-MM-DDTHH:MM:SS[.fraction] (T or space, 1 to 6 fractional digits if present) "
+    "with a whole-minute UTC offset (Z, ±HH, ±HHMM, or ±HH:MM)"
+)
+_SNAPSHOT_TIMESTAMP_RE = re.compile(
+    r"([0-9]{4}-[0-9]{2}-[0-9]{2})[T ]([0-9]{2}:[0-9]{2}:[0-9]{2})"
+    r"(?:\.([0-9]{1,6}))?(?:Z|([+-](?:[01][0-9]|2[0-3]))(?::?([0-5][0-9]))?)"
+)
+
+
+def _parse_snapshot_timestamp(value: object, field: str) -> datetime | None:
+    if value is None:
+        return None
+    match = _SNAPSHOT_TIMESTAMP_RE.fullmatch(value) if isinstance(value, str) else None
+    if match is None:
+        raise SnapshotTimestampError(f"{field}: expected {_SNAPSHOT_TIMESTAMP_FORMAT}, got {value!r}")
+
+    date, time, fraction, hours, minutes = match.groups()
+    # Canonicalize to the extended form supported by Python 3.10.
+    microseconds = (fraction or "").ljust(6, "0")
+    parsed = _parse_iso_dt(f"{date}T{time}.{microseconds}{hours or '+00'}:{minutes or '00'}")
+    if parsed is None:
+        raise SnapshotTimestampError(f"{field}: invalid calendar date or clock time in {value!r}")
+    try:
+        return parsed.astimezone(timezone.utc)
+    except OverflowError as exc:
+        raise SnapshotTimestampError(f"{field}: timestamp is out of UTC range: {value!r}") from exc
+
+
 @dataclass
 class RSIMetrics:
     repo: str
@@ -614,9 +647,9 @@ def compare_queues(metrics: RSIMetrics, previous: dict[str, Any]) -> dict[str, A
     if not isinstance(previous, dict) or previous.get("repo") != metrics.repo:
         raise ValueError("expected --json-out for the same repository")
     stamp = previous.get("generated_at")
-    before = _parse_iso_dt(stamp)
-    after = _parse_iso_dt(metrics.generated_at)
-    if before is None or before.tzinfo is None or after is None or after.tzinfo is None or before >= after:
+    before = _parse_snapshot_timestamp(stamp, "generated_at")
+    after = _parse_snapshot_timestamp(metrics.generated_at, "current generated_at")
+    if before is None or after is None or before >= after:
         raise ValueError("expected an earlier --json-out timestamp with timezone")
     if type(previous.get("window_hours")) is not int:
         raise ValueError("expected window_hours from --json-out")
@@ -662,19 +695,27 @@ def compute_rsi_metrics(
     window_hours: int = 24,
 ) -> RSIMetrics:
     """Compute deterministic RSI governance metrics from a repo snapshot dict."""
-    ref_now = now or _parse_iso_dt(snapshot.get("generated_at")) or datetime.now(timezone.utc)
-    if ref_now.tzinfo is not None:
-        ref_now = ref_now.astimezone(timezone.utc)
-    ref_now = ref_now.replace(microsecond=0)
-    cutoff = ref_now - timedelta(hours=window_hours)
+    if now is None:
+        now = _parse_snapshot_timestamp(snapshot.get("generated_at"), "generated_at")
+        if now is None:
+            now = datetime.now(timezone.utc)
+    if now.utcoffset() is None:
+        raise SnapshotTimestampError("now: expected a timezone-aware datetime")
+    try:
+        ref_now = now.astimezone(timezone.utc).replace(microsecond=0)
+        cutoff = ref_now - timedelta(hours=window_hours)
+    except OverflowError as exc:
+        raise SnapshotTimestampError(
+            f"Merge window is out of range for reference time {now.isoformat()} and {window_hours} hours"
+        ) from exc
 
     open_prs: list[dict[str, Any]] = list(snapshot.get("open_prs", []))
     open_issues: list[dict[str, Any]] = list(snapshot.get("open_issues", []))
     merged_prs_all: list[dict[str, Any]] = list(snapshot.get("merged_prs", []))
 
     merged_recent = []
-    for pr in merged_prs_all:
-        merged_dt = _parse_iso_dt(pr.get("merged_at"))
+    for index, pr in enumerate(merged_prs_all):
+        merged_dt = _parse_snapshot_timestamp(pr.get("merged_at"), f"merged_prs[{index}].merged_at")
         if merged_dt is None or cutoff <= merged_dt <= ref_now:
             merged_recent.append(pr)
 
@@ -787,7 +828,7 @@ def compute_rsi_metrics(
 
     return RSIMetrics(
         repo=str(snapshot.get("repo", DEFAULT_REPO)),
-        generated_at=ref_now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        generated_at=ref_now.isoformat(timespec="seconds").replace("+00:00", "Z"),
         window_hours=window_hours,
         open_prs_total=len(open_prs),
         open_prs_ready=ready_count,
@@ -1414,7 +1455,10 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--repo", default=DEFAULT_REPO, help="Target owner/repo")
     parser.add_argument("--hours", type=int, default=24, help="Lookback window in hours for merged PRs")
-    parser.add_argument("--input-json", type=Path, help="Read snapshot JSON offline instead of calling GitHub API")
+    parser.add_argument(
+        "--input-json", type=Path,
+        help=f"Read snapshot JSON offline. Timestamp format: {_SNAPSHOT_TIMESTAMP_FORMAT}.",
+    )
     parser.add_argument("--output", type=Path, help="Write Markdown digest to path (defaults to stdout)")
     parser.add_argument("--json-out", type=Path, help="Optionally write structured metrics JSON")
     parser.add_argument("--baseline", type=Path, help="Compare queues with an earlier --json-out for the same repository")
@@ -1459,13 +1503,12 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(snapshot, dict) or ("open_prs_total" in snapshot and "open_prs" not in snapshot):
             parser.error("--input-json needs a raw snapshot. Pass prior --json-out metrics to --baseline")
         if validate_queues:
-            current = _parse_iso_dt(snapshot.get("generated_at"))
-            if current is None or current.tzinfo is None:
-                parser.error("queue snapshot needs generated_at with timezone")
             try:
+                if _parse_snapshot_timestamp(snapshot.get("generated_at"), "generated_at") is None:
+                    raise ValueError("queue snapshot needs generated_at with timezone")
                 _validate_open_items(snapshot.get("open_prs"), snapshot.get("open_issues"))
             except ValueError as error:
-                parser.error(f"--input-json: {error}")
+                parser.error(f"--input-json {args.input_json}: {error}")
     else:
         token = _resolve_github_token()
         try:
@@ -1479,7 +1522,10 @@ def main(argv: list[str] | None = None) -> int:
         except ValueError as error:
             parser.error(f"GitHub snapshot: {error}")
 
-    metrics = compute_rsi_metrics(snapshot, window_hours=args.hours)
+    try:
+        metrics = compute_rsi_metrics(snapshot, window_hours=args.hours)
+    except SnapshotTimestampError as exc:
+        parser.error(f"{args.input_json}: {exc}" if args.input_json else str(exc))
     if args.baseline:
         try:
             metrics.queue_changes = compare_queues(metrics, previous)
