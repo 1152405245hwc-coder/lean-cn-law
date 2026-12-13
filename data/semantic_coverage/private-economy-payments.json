@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_068",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.barred_reason_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.process_always_barred"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.audit_wait_contract"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.public_account_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.forced_audit_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.third_party_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.independent_breach"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.correction_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.consequences_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.large_liability_iff"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.soe_overlap"
+  },
+  {
+    "law_id": "cn_05_068",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.PrivateEconomy.Payments",
+    "theorem": "CnLaw.Semantics.PrivateEconomy.no_refusal_or_delay"
+  }
+]
