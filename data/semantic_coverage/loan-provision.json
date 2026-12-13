@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "671",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.LoanProvision",
+    "theorem": "CnLaw.Semantics.LoanProvision.art671_paths"
+  }
+]

@@ -96,9 +96,12 @@ class TriageWorkflowSecurityTests(unittest.TestCase):
         self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", self.raw)
 
-    def test_uses_only_builtin_github_token(self) -> None:
-        secret_refs = set(re.findall(r"secrets\.([A-Za-z0-9_]+)", self.text))
-        self.assertEqual(secret_refs, {"GITHUB_TOKEN"})
+    def test_only_archive_job_uses_project_token(self) -> None:
+        triage, marker, archive = self.text.partition("\n  archive-done:\n")
+        self.assertTrue(marker)
+        pattern = r"secrets\.([A-Za-z0-9_]+)"
+        self.assertEqual(set(re.findall(pattern, triage)), {"GITHUB_TOKEN"})
+        self.assertEqual(set(re.findall(pattern, archive)), {"PROJECT_ARCHIVE_TOKEN"})
 
     def test_fork_safety_guards_present(self) -> None:
         self.assertIn("ref: main", self.text)
@@ -225,6 +228,22 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
     def test_issue_wechat_qr_ignored(self) -> None:
         added = rsi.classify_issue("社区微信群二维码失效，请更新", "二维码已失效", [])
         self.assertEqual(added, [])
+
+    def test_pr_constitution_semantics_path(self) -> None:
+        for path in (
+            "CnLaw/Semantics/Constitution/StateInstitutions/InstitutionalPowers.lean",
+            "CnLaw/Semantics/Constitutional/Organization/Authority.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(rsi.classify_pr([path], []), ["dept:constitutional", rsi.TRACK_CROSS])
+
+    def test_pr_constitution_generated_path(self) -> None:
+        for path in (
+            "CnLaw/Generated/Constitution/NormVerify.lean",
+            "CnLaw/Generated/Constitutional/NormVerify.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(rsi.classify_pr([path], []), ["dept:constitutional", rsi.TRACK_LEAN])
 
     def test_pr_classification_departments_tracks_and_escalations(self) -> None:
         # Pure economic semantics PR

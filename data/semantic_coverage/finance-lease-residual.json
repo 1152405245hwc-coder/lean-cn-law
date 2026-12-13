@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.refund_available_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.refund_positive_and_balanced"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.refund_at_or_below_debt"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.refund_one_cent_above"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.compensation_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.compensation_each_cause"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "758",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FinanceLeaseResidual",
+    "theorem": "CnLaw.Semantics.FinanceLeaseResidual.rights_disjoint"
+  }
+]
