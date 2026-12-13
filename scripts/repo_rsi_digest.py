@@ -28,6 +28,7 @@ import argparse
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from functools import cache
 import json
 import os
 from pathlib import Path
@@ -42,17 +43,19 @@ from urllib.request import Request, urlopen
 DEFAULT_REPO = "lean-cn-law/lean-cn-law"
 API_BASE = "https://api.github.com"
 
-# 8 canonical PRC legal department labels
-DEPT_LABELS: tuple[str, ...] = (
-    "dept:constitutional",
-    "dept:civil-commercial",
-    "dept:administrative",
-    "dept:economic",
-    "dept:social",
-    "dept:ecological",
-    "dept:criminal",
-    "dept:procedural",
-)
+# The national index separates the Constitution from related statutes.
+INDEX_DEPT_LABELS = {
+    "Constitution": "dept:constitutional",
+    "Constitutional": "dept:constitutional",
+    "CivilCommercial": "dept:civil-commercial",
+    "Administrative": "dept:administrative",
+    "Economic": "dept:economic",
+    "Social": "dept:social",
+    "Ecology": "dept:ecological",
+    "Criminal": "dept:criminal",
+    "Procedural": "dept:procedural",
+}
+DEPT_LABELS: tuple[str, ...] = tuple(dict.fromkeys(INDEX_DEPT_LABELS.values()))
 
 # Standardized specialty tracks (#1616)
 TRACK_LEAN = "track:lean-engineering"
@@ -114,6 +117,8 @@ ISSUE_DEPT_DROPDOWN_MAP: tuple[tuple[tuple[str, ...], str], ...] = (
 
 # Path prefix rules -> dept:* label (excludes Shared/ and cross-department/)
 PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
+    ("CnLaw/Semantics/Constitution/", "dept:constitutional"),
+    ("CnLaw/Generated/Constitution/", "dept:constitutional"),
     ("CnLaw/Semantics/Constitutional/", "dept:constitutional"),
     ("CnLaw/Generated/Constitutional/", "dept:constitutional"),
     ("docs/mapping/constitutional/", "dept:constitutional"),
@@ -295,8 +300,23 @@ def infer_departments_from_paths(paths: list[str]) -> list[str]:
     return sorted(found)
 
 
+@cache
+def _statute_titles() -> tuple[re.Pattern[str], dict[str, set[str]]]:
+    """Load the checked-in index only when triaging text without an explicit path."""
+    index = Path(__file__).resolve().parents[1] / "reports/national_300_skeleton_index.json"
+    titles: dict[str, set[str]] = {}
+    for law in json.loads(index.read_text(encoding="utf-8"))["statutes"]:
+        label = INDEX_DEPT_LABELS[law["department_en"]]
+        for title in (law["title_zh"], law["short_title"]):
+            titles.setdefault(title, set()).add(label)
+    # Match delimited names and bare citations like 社会保险法第十条.
+    # Boundaries keep short names such as 刑法 out of unrelated words.
+    names = "|".join(map(re.escape, sorted(titles, key=len, reverse=True)))
+    return re.compile(rf"(?<!\w)(?:{names})(?=第|\W|$)"), titles
+
+
 def infer_department_from_text(text: str) -> list[str]:
-    """Infer department label(s) from embedded paths or guarded statute names."""
+    """Prefer paths, then indexed titles, with hints for the remaining text."""
     if not text:
         return []
     # 1. Explicit repo paths inside text have highest precision
@@ -307,8 +327,16 @@ def infer_department_from_text(text: str) -> list[str]:
     if path_hits:
         return sorted(path_hits)
 
-    # 2. Guarded statute keywords (specifically avoids matching generic "行政法规" as 行政法)
+    # Consume whole titles so 保险法 inside 社会保险法 cannot add a second label.
+    # Keep independent references (including hints like 合同编) for conflict detection.
+    title_pattern, titles = _statute_titles()
     keyword_hits: set[str] = set()
+
+    def record_title(match: re.Match[str]) -> str:
+        keyword_hits.update(titles[match.group()])
+        return " "
+
+    text = title_pattern.sub(record_title, text)
     for pattern, label in STATUTE_KEYWORD_DEPT_HINTS:
         if pattern.search(text):
             keyword_hits.add(label)

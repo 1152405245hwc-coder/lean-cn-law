@@ -132,6 +132,12 @@ _LEAN_SCAN_RE = re.compile(
 _MD_LINK_RE = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
 
 
+def is_advisory_norm_module(path: Path) -> bool:
+    """Explicit opt-in marker for cross-layer advisory modules beside semantics."""
+    with path.open(encoding="utf-8") as source:
+        return source.readline().strip() == "-- @norm-verify-advisory"
+
+
 def discover_cnlaw_modules(root: Path = ROOT) -> list[str]:
     """Return all non-shard Lean modules under CnLaw/ (excluding AxiomAudit) in canonical post-#1248 layer order."""
     cnlaw_dir = root / "CnLaw"
@@ -146,7 +152,7 @@ def discover_cnlaw_modules(root: Path = ROOT) -> list[str]:
     other: list[str] = []
 
     for path in sorted(cnlaw_dir.rglob("*.lean")):
-        if path.name == "AxiomAudit.lean":
+        if path.name == "AxiomAudit.lean" or is_advisory_norm_module(path):
             continue
         if SHARD_PART_RE.match(path.name):
             continue
@@ -363,7 +369,7 @@ def discover_public_theorems_by_module(root: Path = ROOT) -> dict[str, list[str]
 
     by_module: dict[str, list[str]] = {}
     for path in paths:
-        if path == root / "CnLaw" / "AxiomAudit.lean":
+        if path == root / "CnLaw" / "AxiomAudit.lean" or is_advisory_norm_module(path):
             continue
         mod = ".".join(path.relative_to(root).with_suffix("").parts)
         theorems = scan_public_theorems_in_source(path.read_text(encoding="utf-8"))

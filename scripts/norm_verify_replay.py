@@ -135,12 +135,15 @@ def main(argv=None):
             snapshot = export_snapshot(args.case_id)
             args.output.write_text(_json_text(snapshot), encoding="utf-8", newline="\n")
             return 0
-        snapshot = json.loads(args.input.read_text(encoding="utf-8"),
-                              object_pairs_hook=_unique_object)
+        source = args.input.read_text(encoding="utf-8")
+        try:
+            snapshot = json.loads(source, object_pairs_hook=_unique_object)
+        except (ValueError, RecursionError) as exc:
+            raise ReplayError(str(exc)) from exc
         differences = replay_snapshot(snapshot)
         print(_json_text({"match": not differences, "differences": differences}), end="")
         return 1 if differences else 0
-    except (ReplayError, ImportError, OSError, UnicodeError, json.JSONDecodeError) as exc:
+    except (ReplayError, ImportError, OSError, UnicodeError) as exc:
         print(f"norm verify replay: {exc}", file=sys.stderr)
         return 2
 

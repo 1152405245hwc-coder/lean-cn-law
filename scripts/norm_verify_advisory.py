@@ -6,7 +6,8 @@ import subprocess
 
 # Preserve the original parser-helper import surface.
 from norm_verify_cases import (
-    DEFAULT_CASES, RESIDUAL, anchor, list_cases, parse_diagnostic_span, run_cases, typed,
+    DEFAULT_CASES, RESIDUAL, anchor, check_generated_registry, list_cases,
+    parse_diagnostic_span, run_cases, typed,
 )
 
 
@@ -23,11 +24,13 @@ def main(argv: list[str] | None = None) -> None:
     explicit = args.all or args.case is not None
     ids = list_cases() if args.all else args.case if explicit else list(DEFAULT_CASES)
     try:
+        if not explicit:
+            check_generated_registry()
         rows = run_cases(ids)
     except ValueError as exc:
         parser.error(str(exc))
     except subprocess.CalledProcessError as exc:
-        parser.exit(1, f"Lean check failed: {exc}\n{exc.output or ''}\n")
+        parser.exit(1, f"Norm verification failed: {exc}\n{exc.output or ''}\n")
     if explicit:
         print(json.dumps(rows, ensure_ascii=False, indent=2))
         return

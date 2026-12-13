@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "612",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense",
+    "theorem": "CnLaw.Semantics.SaleTitleDefense.art612_delivery_breach"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "613",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense",
+    "theorem": "CnLaw.Semantics.SaleTitleDefense.art613_knowledge_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "614",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense",
+    "theorem": "CnLaw.Semantics.SaleTitleDefense.art614_iff_cap"
+  }
+]

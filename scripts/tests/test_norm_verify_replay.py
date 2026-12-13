@@ -148,6 +148,25 @@ class NormVerifyReplayTest(unittest.TestCase):
                 self.cases.run_cases.assert_not_called()
                 self.assertIn("duplicate JSON key", err.getvalue())
 
+    def test_cli_rejects_json_decoder_limits_before_running_cases(self):
+        nested = "[" * 20_000 + "0" + "]" * 20_000
+        huge_number = "1" * 5_000
+        invalid = (
+            '{"schema_version":1,"rows":' + nested + ',"sha256":"invalid"}',
+            '{"schema_version":' + huge_number + ',"rows":[],"sha256":"invalid"}',
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / "snapshot.json"
+            for index, text in enumerate(invalid):
+                with self.subTest(index=index):
+                    path.write_text(text, encoding="utf-8")
+                    out, err = io.StringIO(), io.StringIO()
+                    with redirect_stdout(out), redirect_stderr(err):
+                        self.assertEqual(replay.main(["replay", str(path)]), 2)
+                    self.assertEqual(out.getvalue(), "")
+                    self.assertIn("norm verify replay:", err.getvalue())
+        self.cases.run_cases.assert_not_called()
+
     def test_missing_dependency_fails_closed(self):
         with patch.dict(sys.modules, {"norm_verify_cases": None}), \
                 redirect_stderr(io.StringIO()), tempfile.TemporaryDirectory() as tmp:
