@@ -22,6 +22,9 @@ identification. Lookup returns candidates, not an assertion of equivalence.
 - **Python:** the M3.4 scanner and this pilot share exact numeral conversion and
   boundary vocabulary. The Python bridge only proposes evidence on explicit
   source spans; Lean checks the typed comparison, not the parsing semantics.
+  The shared `parse_at` parses the selected slice as supplied. The NormVerify
+  entry point rejects a selection that drops an adjacent negation; this does
+  not change M3.4 scanning or attempt to interpret wider sentence context.
 
 The fixtures cover Civil Code 192 (two prohibitions at one position), Civil Code
 194 (calendar months versus an explicit 180-day approximation; a separately
@@ -29,3 +32,14 @@ reviewable residual), Constitution 34 (source candidate without a manually
 paired theorem), and a synthetic day-10 strict/inclusive counterexample.
 No global pairing table, model call, required status check, or legal defect
 finding is introduced.
+
+## Cross-provision regression
+
+`CnLawNormVerify.CrossProvision` links Civil Code 188(1), 188(2), and 195(1)
+to the existing `CivilTimeLimits.timely_demand_restarts` theorem. The
+reviewed scope covers the ordinary three-year period and its knowledge-date
+origin, the twenty-year ceiling, and interruption by a timely holder demand.
+It separately records that special periods, court-granted extensions, and other
+grounds for interruption are not proved by this theorem. The fixture checks
+candidate retrieval and a concrete capped restart with a synthetic calendar;
+it does not rank the extracted rules or claim to cover either article in full.
