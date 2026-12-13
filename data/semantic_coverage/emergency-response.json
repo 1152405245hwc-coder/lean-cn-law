@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_04_049",
+    "article": "7",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.ban_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.EmergencyResponse.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.EmergencyResponse.edges1"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.EmergencyResponse.edges2"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "96",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.EmergencyResponse.common_positive_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.warning_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.fabrication_without_spread"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.spread_boundary"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.knowledge_boundary"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.suspension_or_revocation_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.discipline_iff"
+  },
+  {
+    "law_id": "cn_04_049",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation",
+    "theorem": "CnLaw.Semantics.EmergencyResponse.no_additional_without_basis"
+  }
+]
