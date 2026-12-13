@@ -5795,6 +5795,28 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 公职、合议与表决
+
+法名链接到官方发布的文本，条号链接到全国目录锁定版本，定理链接到 Lean 源码。每项核验以已经查明的事实为输入。身份、关系、期间起止与适用程序由相应法律和案件材料确定，未知事实不能填作否。结论限于所列条件。
+
+| 版本生效日 | 法律与条号 | 核验范围与边界 | 代表定理 |
+|---|---|---|---|
+| 2019-01-01 | [人民法院组织法](https://xzfy.moj.gov.cn/c/2021-01-06/487594.shtml) [30](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E7%BB%84%E7%BB%87%E6%B3%95/%E7%AC%AC030%E6%9D%A1.md) · [31](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E6%B3%95%E9%99%A2%E7%BB%84%E7%BB%87%E6%B3%95/%E7%AC%AC031%E6%9D%A1.md) | 至少三人、单数、至少一名法官。全员表决且二选一时，审判长与他人同票权，少数意见未记入笔录仅在全体一致且全员签名时可通过核验。具体组成和指定审判长另核。 | [CourtPanel.unanimity_without_record](../CnLaw/Semantics/Constitutional/PublicOffice/Deliberation.lean#L34) |
+| 2019-01-01 | [人民检察院组织法](https://nx.jcy.gov.cn/dwky/dwkqwfb/202011/t20201118_619579.html) [32](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E6%A3%80%E5%AF%9F%E9%99%A2%E7%BB%84%E7%BB%87%E6%B3%95/%E7%AC%AC032%E6%9D%A1.md) | 出席过半且由检察长或受委托的副检察长主持。地方院检察长不同意多数意见时，区分办案与重大事项。两类均可报上一级院，重大事项还可报同级人大常委会。 | [ProcuratorialCommittee.higher_only_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Deliberation.lean#L67) |
+| 2018-04-27 | [人民陪审员法](https://www.court.gov.cn/shenpan/xiangqing/94492.html) [22](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E9%99%AA%E5%AE%A1%E5%91%98%E6%B3%95/%E7%AC%AC022%E6%9D%A1.md) · [14](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E9%99%AA%E5%AE%A1%E5%91%98%E6%B3%95/%E7%AC%AC014%E6%9D%A1.md) · [21](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E9%99%AA%E5%AE%A1%E5%91%98%E6%B3%95/%E7%AC%AC021%E6%9D%A1.md) · [23](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%BA%E6%B0%91%E9%99%AA%E5%AE%A1%E5%91%98%E6%B3%95/%E7%AC%AC023%E6%9D%A1.md) | 三人庭中陪审员对事实与法律均可表决。七人庭中四名陪审员仅对事实投票，对法律适用可以发表意见。证明同一组意见仅在事实问题上取得二选一多数的精确范围。 | [AssessorVote.fact_only_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Deliberation.lean#L114) |
+| 2021-03-12 | [全国人民代表大会组织法](https://czt.ln.gov.cn/czt/attachDir/2022/12/2022121214164096706.pdf#page=1) [34](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E7%BB%84%E7%BB%87%E6%B3%95/%E7%AC%AC034%E6%9D%A1.md) | 第 3 款的在会与闭会程序。大会期间由主席团在代表中提名并经大会表决。闭会期间由委员长会议提名、常委会表决，任免范围限副主任委员和委员。核验提名与表决机关，其他资格另核。 | [SpecialCommittee.no_carry_over](../CnLaw/Semantics/Constitutional/PublicOffice/Assembly.lean#L32) |
+| 2022-06-25 | [全国人民代表大会常务委员会议事规则](https://www.hmo.gov.cn/2026/08/21/ARTIN8oeMqeizcyhnc952f5I260821.shtml) [45](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%B8%B8%E5%8A%A1%E5%A7%94%E5%91%98%E4%BC%9A%E8%AE%AE%E4%BA%8B%E8%A7%84%E5%88%99/%E7%AC%AC045%E6%9D%A1.md) · [7](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%B8%B8%E5%8A%A1%E5%A7%94%E5%91%98%E4%BC%9A%E8%AE%AE%E4%BA%8B%E8%A7%84%E5%88%99/%E7%AC%AC007%E6%9D%A1.md) | 按全体组成人员计算出席和通过门槛。证明达到通过票数时仍可能有出席者未投票，明确区别未投票与弃权。出席资格、表决方式和宣布结果另核。 | [StandingVote.threshold_without_participation_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Assembly.lean#L65) |
+| 2021-03-12 | [全国人民代表大会议事规则](https://www.hmo.gov.cn/2026/08/21/ARTIBpW38tBABFEYxddDDEa0260821.shtml) [59](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E8%AE%AE%E4%BA%8B%E8%A7%84%E5%88%99/%E7%AC%AC059%E6%9D%A1.md) · [4](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E8%AE%AE%E4%BA%8B%E8%A7%84%E5%88%99/%E7%AC%AC004%E6%9D%A1.md) | 开会须全体代表三分之二以上出席。证明同一票数通过普通议案但不足以修宪的区间。开会人数不足或赞成票数异常时不作判定，与表决未通过区分。表决方式另核。 | [Plenary.ordinary_only_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Assembly.lean#L108) |
+| 2025-03-12 | [全国人民代表大会和地方各级人民代表大会代表法](https://www.ln.gov.cn/web/qmzx/2025qglh/hydt/2025031209012587462/index.shtml) [61](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E6%B3%95/%E7%AC%AC061%E6%9D%A1.md) · [62](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E6%B3%95/%E7%AC%AC062%E6%9D%A1.md) | 在同一任期内复核此前暂停履职的代表。羁押与服刑须分别核明，自行辞职或责令辞职均须已获接受。资格终止优先于恢复履职，包括未经批准两次缺席、被剥夺政治权利或死亡等情形。 | [DeputyStatus.restore_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Assembly.lean#L158) |
+| 1980-09-10 | [国籍法](https://xzfy.moj.gov.cn/c/2021-01-06/487584.shtml) [12](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E7%B1%8D%E6%B3%95/%E7%AC%AC012%E6%9D%A1.md) · [9](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E7%B1%8D%E6%B3%95/%E7%AC%AC009%E6%9D%A1.md) · [10](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E7%B1%8D%E6%B3%95/%E7%AC%AC010%E6%9D%A1.md) · [11](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E7%B1%8D%E6%B3%95/%E7%AC%AC011%E6%9D%A1.md) · [14](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E7%B1%8D%E6%B3%95/%E7%AC%AC014%E6%9D%A1.md) | 分别核验退籍事由、身份禁限、申请批准与自动丧失国籍。定居外国且自愿取得外国国籍时，自动丧失条件可与退籍禁限并存。违法批准的效力另核。 | [Nationality.automatic_with_bar_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Eligibility.lean#L24) |
+| 1997-07-01 | [香港特别行政区基本法](https://www.basiclaw.gov.hk/sc/basiclaw/chapter4.html) [44](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%9F%BA%E6%9C%AC%E6%B3%95/%E7%AC%AC044%E6%9D%A1.md) · [46](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%9F%BA%E6%9C%AC%E6%B3%95/%E7%AC%AC046%E6%9D%A1.md) | 行政长官须符合国籍、永久居民与外国居留权条件，连续任期另计。证明在身份和任期记录不变、年龄与连续通常居住年数同步增长的观测中，满足四十岁与二十年门槛最少还需的整年数。产生程序另核。 | [ChiefExecutive.wait_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Eligibility.lean#L60) |
+| 2019-10-01 | [检察官法](https://xzfy.moj.gov.cn/c/2021-01-06/487587.shtml) [12](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%A3%80%E5%AF%9F%E5%AE%98%E6%B3%95/%E7%AC%AC012%E6%9D%A1.md) · [13](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%A3%80%E5%AF%9F%E5%AE%98%E6%B3%95/%E7%AC%AC013%E6%9D%A1.md) | 第 12 条第一款前四项合并输入。区分三种学历路径、限时地区放宽、法律工作年限、初任资格和第 13 条禁限。满三年时仍须有法学博士学位且依法采用三年放宽。 | [ProsecutorEntry.three_year_entry_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Eligibility.lean#L131) |
+| 2019-10-01 | [法官法](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201904/t20190424_781213.html) [36](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B3%95%E5%AE%98%E6%B3%95/%E7%AC%AC036%E6%9D%A1.md) | 离任法官拟代理或辩护。区分两年内以律师身份代理或辩护的禁限与原法院案件、开除后的持续限制。监护人、近亲属例外按代理身份核验，仅作用于后两款。 | [FormerJudge.expiry_changes_result_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Restrictions.lean#L25) |
+| 2022-01-01 | [监察官法](https://jjw.bjmtg.gov.cn/jjw/c101692/202603/496ccfc1032c40b58db32f2b5e358717.shtml) [49](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%9B%91%E5%AF%9F%E5%AE%98%E6%B3%95/%E7%AC%AC049%E6%9D%A1.md) | 离任监察官的三年职业限制同时要求工作关联和潜在利益冲突，即使未承接代理或辩护也可能触发。具体案件的代理限制另查原机关、开除和身份例外。 | [FormerSupervisor.no_representation_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Restrictions.lean#L71) |
+| 2020-07-01 | [公职人员政务处分法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ab57f6e13fa04bb0be9401980ae52af5.html) [15](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E6%94%BF%E5%8A%A1%E5%A4%84%E5%88%86%E6%B3%95/%E7%AC%AC015%E6%9D%A1.md) · [8](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E6%94%BF%E5%8A%A1%E5%A4%84%E5%88%86%E6%B3%95/%E7%AC%AC008%E6%9D%A1.md) | 已分别确定且适用同种处分合并期间规则时，按月计算可选区间和四十八个月上限。证明六、十二、十八、二十四个月四种期限首次可达上限的次数。不同处分的选择及是否同种另核。 | [RepeatedSanction.cap_reachable_iff](../CnLaw/Semantics/Constitutional/PublicOffice/Restrictions.lean#L112) |
+
+---
+
 ## 县乡另行选举一席，什么时候两人都达线却分不出高低？
 
 [《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》](https://www.jsrd.gov.cn/zt/d_xxrdhjxj/flwj/202610/t20261008_1363205.shtml)于 2020 年 10 月 17 日第七次修正，[10 月 18 日起施行](https://wb.flk.npc.gov.cn/flfg/PDF/806564dfba8d4e23bf132d25a01035fe.pdf)。[计票模块](../CnLaw/Semantics/Constitutional/Election/SingleSeat.lean)使用命名空间 `CnLaw.Semantics.SingleSeatElection`。`source_locations` 核对全国层 `Constitutional.S002` 的款位。
@@ -6228,6 +6250,27 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 ## 破产受理后的续营借款
 
 [《企业破产法规定（三）》第 2 条第 1 款（2020 年修正）](https://www.court.gov.cn/fabu/xiangqing/282631.html)参照[企业破产法第 42 条第 4 项](../corpus/enterprise_bankruptcy_law.md)。`ContinuationLoan.eligible_iff` 核对主体、用途及借款前的会议决议或首次会议召开前的法院许可。`relative_priority` 区分普通债权与既存特定财产担保。另设抵押适用第 2 款，详见[模型边界](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/civil-commercial/continuation-loan.md)。
+
+---
+
+## 民法典合同编通则司法解释核心联动规则（`CnLaw/Semantics/CivilCommercial/Contracts/ContractGeneralInterpCore.lean`）
+
+[官方全文](https://www.court.gov.cn/zixun/xiangqing/419382.html) · [司法解释语料](../corpus/civil_code_contract_general_interp.md) · [民法典合同编语料](../corpus/civil_code_contracts.md) · [形式化模型](../CnLaw/Semantics/CivilCommercial/Contracts/ContractGeneralInterpCore.lean)
+
+本专题依据《最高人民法院关于适用〈中华人民共和国民法典〉合同编通则若干问题的解释》（法释〔2023〕13号，2023年5月23日通过，2023年12月5日起施行）第六至八条、第三十二条、第五十一条、第六十四至六十五条及第六十七至六十八条，直接联动《中华人民共和国民法典》（2021年1月1日起施行）第四百九十五条、第五百三十三条、第五百五十一条至第五百五十二条、第五百八十五条至第五百八十八条、第五百九十条及第七百条，并桥接既有 `LiquidatedDamagesAdjustment`、`ContractDeposit`、`DebtAssumption`、`CreditSupport` 与 `ForceMajeureExemption` 模块。全部 23 条公开定理均通过纯 Lean 4.36.0 内核审计，金额以精确整数“分”及“五分之一分”表示，零舍入误差。
+
+| 法条联动 | 填补的主法空白或关键规范边界 | 核心定理 |
+|---|---|---|
+| 解释第 6–8 条 ↔ 民法典第 495 条 | 区分意向书、预约合同与本约合同；填补民法典第 495 条第 2 款未写明预约违约赔偿标准的空白（有约定从约定，无约定留由法院结合内容完备程度与本约条件成就程度酌定） | `art6_accepted_performance_upgrades_to_main`、`art6_intent_letter_excluded`、`art8_agreed_damages_preempt_calibration`、`art8_fills_art495_and_separates_intent_letter`、`art6_art8_stage_boundary_concrete` |
+| 解释第 32 条 ↔ 民法典第 533、590 条 | 事先排除情势变更条款绝对无效；当事人仅请求变更时法院不得径行解除；大宗商品及股票、期货等高波动风险资产排除适用情势变更，与民法典第 590 条不可抗力免责路径形成精确分流 | `art32_prior_exclusion_clause_invalid`、`art32_active_market_bars_hardship`、`art32_modify_only_forbids_termination`、`art32_split_request_allows_fair_choice`、`art32_vs_art590_active_market_divergence` |
+| 解释第 51 条 ↔ 民法典第 552、700 条及担保解释第 36 条 | 填补民法典第 552 条对债务加入人内部追偿权的沉默：按约定追偿或不当得利追偿并扣减债务人对债权人的抗辩；未约定且明知/应知损害债务人利益时追偿归零，与民法典第 700 条保证人法定追偿权证出同事实分歧 | `art51_recourse_defense_conservation`、`art51_debtor_defense_monotone`、`art51_known_harm_bars_unagreed_recourse`、`art51_joiner_vs_art700_guarantor_divergence`、`art51_bridge_to_debt_assumption_and_security_concrete` |
+| 解释第 64–65、67–68 条 ↔ 民法典第 585–588 条 | 违约金 130% 过分高于损失的精准 1 分相变；非定金名目须明示约定定金性质；双方根本违约阻却罚则而轻微违约不阻却；部分履行按未履行比例适用定金罚则的精确守恒与目的落空跃变；不可抗力阻却定金罚则 | `art65_exact_thirty_percent_phase_transition`、`art67_label_and_default_breach_earnest`、`art68_mutual_fundamental_bars_but_minor_preserves`、`art68_proportional_penalty_conserved`、`art68_purpose_defeat_whole_vs_proportional_cliff`、`art68_force_majeure_bars_earnest_penalty`、`art64_art68_integrated_remedy_concrete` |
+
+**典型算例与规范边界说明**：
+
+- **违约金 30% 线与部分履行定金**：实际损失 100,000 元（10,000,000 分）时，约定违约金 130,000.00 元未超过第 65 条第 2 款 30% 参考线，增至 130,000.01 元即触发过高认定。主合同标的 100,000 元、实交定金 25,000 元时，依民法典第 586 条第 2 款有效定金封顶于 20,000 元；合同已履行 60% 且对方接受、剩余 40% 未致合同目的落空的，仅按未履行比例适用 8,000 元定金罚则；若剩余 40% 致使合同目的落空，罚则即跃升至整体 20,000 元。
+- **债务加入与保证的术语相对性**：100,000 元债务中第三人直接加入 40,000 元并实际向债权人清偿 40,000 元，债务人对债权人享有 5,000 元抗辩时，有约定或善意无约定追偿均可追回 35,000 元；若未约定追偿权且明知加入损害债务人利益，债务加入人的追偿额归零，而同等履行下的民法典第 700 条保证人仍享有 35,000 元法定追偿权。上述规则差异属于有意制度区分（`constructiveLeave`），建模中严格按所属条款限定作用域，不将“债务加入”与“保证”混为单一类型。
+- **建模边界**：预约未约定赔偿额时的酌定比例、情势变更中“明显不公平”的事实认定、诚实信用违背判断以及违约金酌减后的具体裁判金额均诚实留作外部裁量输入，模型不越权替代裁判。
 
 ---
 
@@ -6821,6 +6864,99 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 不认定现行法律冲突、立法缺陷或跨解释稳健结论。
 
 关联[专题看板任务](https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=339486606)。
+
+---
+
+## 遗产分割方法与再婚配偶处分权
+
+### 规范来源
+
+- 《中华人民共和国民法典》第1156条第1、2款、第1157条，2021年1月1日起施行。[官方文本](https://ipc.court.gov.cn/zh-cn/news/view-371.html)
+- 《最高人民法院关于适用〈中华人民共和国民法典〉继承编的解释（一）》（法释〔2020〕23号）第42条，2021年1月1日起施行。[官方文本](https://www.court.gov.cn/zixun/xiangqing/282091.html)
+- 仓库语料：`corpus/civil_code_succession.md`、`corpus/civil_code_succession_interp1.md`。
+- Lean 模块：`CnLaw/Semantics/CivilCommercial/Succession/EstatePartitionMethods.lean`。
+- 命名空间：`CnLaw.Semantics.EstatePartitionMethods`。
+
+### 事实前提与证据语义
+
+输入为遗产范围确定后的分割方案、财产类别、处理主体及相关外部事实评价，不重新认定遗产权属。
+
+`Evidence` 区分确认成立、确认不成立、待核及证据冲突。要求合取优先保留冲突，其次为明确不满足，再其次为待核；适用域合取中，任一必要条件已确认不成立即排除该条适用。这是模型的证据汇总约定，不是法定证据采信顺序。
+
+`Option Evidence` 的 `none` 仅表示本条不适用，不表示其他法律依据下的权利不存在。
+
+### 第1156条第1款：遗产分割的一般要求
+
+一般要求同时涉及生产和生活需要、遗产效用保护，不以人民法院介入为前提。
+
+`generalReview` 接受对生产和生活需要的整体评价及遗产效用是否得到保护的评价。模型不设定具体利益权重。
+
+### 第1156条第2款：不宜分割遗产的处理
+
+`methodRoute` 区分折价、补偿、共有及其他方法。不宜分割已经确认时，折价、共有及经确认适当的补偿属于本款列举的候选方法。
+
+候选方法并非必选方案，也不代表整体合法性已经确认。其他方法保持开放待定，不因未列举而禁止或许可。补偿是否适当由外部评价，不计算金额。
+
+### 继承编解释（一）第42条：法院分割特殊财产
+
+`courtScope` 限定于人民法院分割遗产中的房屋、生产资料或特定职业所需要的财产。
+
+类别为外部认定的适用域标签，允许现实类别交叉；确认属于其中任一类别即可。其他类别表示确认不属于三类。
+
+`courtReview` 分别核验是否以有利于发挥使用效益、继承人实际需要为依据，以及是否兼顾各继承人的利益。
+
+非诉分割不直接适用本条特别要求，但仍受第1156条一般要求约束。本条不预设方法优先级，不自动选择财产取得人。
+
+### 第1157条：再婚配偶处分权与禁止干涉
+
+`spouseScope` 分别核验配偶死亡、生存配偶在死亡后再婚、标的属于其已经继承的财产。
+
+`dispositionRight` 输出本条处分权保障，`nonInterferenceDuty` 输出组织或个人不得干涉的规范要求，`interferenceReview` 单独核验干涉事实。
+
+未再婚或标的不属于已经继承的财产，只排除本条对应的保护路径，不反推当事人没有处分权。
+
+### 定理映射
+
+以下定理均位于上述命名空间。
+
+| Lean 定理 | 规范依据与形式化结论 |
+|---|---|
+| `meet_yes_iff` | 两项要求汇总为确认满足，当且仅当两项均确认满足。 |
+| `meet_conflict_iff` | 两项要求汇总为冲突，当且仅当至少一项存在证据冲突。 |
+| `scope_meet_yes_iff` | 两项适用条件汇总为成立，当且仅当两项均确认成立。 |
+| `all_three_yes_iff` | 三项要求汇总为确认满足，当且仅当三项均确认满足。 |
+| `general_review_iff` | 第1156条第1款：一般要求确认满足，当且仅当有利于生产和生活需要且不损害遗产效用均已确认。 |
+| `method_named_iff` | 第1156条第2款：属于列举候选方法，当且仅当已确认不宜分割，并采用折价、共有或经确认适当的补偿。 |
+| `method_outside_iff` | 不宜分割条件确认不成立，当且仅当退出本款特别方法路径。 |
+| `method_open_iff` | 已确认不宜分割且采用其他方法，当且仅当输出开放待定。 |
+| `method_evidence_boundaries` | 对任意方法及补偿评价，不宜分割事实待核或冲突时，分别输出待核或冲突。 |
+| `compensation_evidence_boundaries` | 已确认不宜分割时，补偿明确不适当、适当性待核或冲突分别输出对应状态。 |
+| `named_method_not_general_compliance` | 共有可以是列举候选方法，但效用损害使一般要求不满足；一般要求中的待核和冲突不被静默转换为满足。 |
+| `scoped_review_yes_iff` | 有适用域的评价输出确认满足，当且仅当适用域成立且评价结果确认满足。 |
+| `special_asset_iff` | 确认属于第42条列举类别，当且仅当标签为房屋、生产资料或特定职业所需要的财产。 |
+| `court_scope_iff` | 第42条适用域成立，当且仅当确认由法院分割且属于三类财产之一。 |
+| `court_review_iff` | 第42条要求确认满足，当且仅当适用域成立且使用效益依据、实际需要依据、各继承人利益兼顾均确认满足。 |
+| `court_nonjudicial` | 确认非由法院分割时，不论财产类别和各项评价如何，第42条特别路径均不适用。 |
+| `court_other_asset` | 确认不属于三类财产时，第42条特别路径不适用。 |
+| `court_interests_omission` | 第42条适用且前两项满足时，继承人利益兼顾明确缺失、待核或冲突分别产生不满足、待核或冲突。 |
+| `court_scope_boundaries` | 法院处理事实待核、类别冲突分别保留相应状态；三类财产在法院处理且全部要求满足时均通过本条评价。 |
+| `spouse_scope_iff` | 第1157条适用域成立，当且仅当配偶死亡、死亡后再婚、标的为已继承财产均已确认。 |
+| `disposition_right_iff` | 第1157条处分权保障确认成立，当且仅当上述三项适用条件均确认成立。 |
+| `noninterference_duty_iff` | 对任意组织或个人，第1157条禁止干涉要求确认成立，当且仅当上述三项适用条件均确认成立。 |
+| `interference_prohibited_iff` | 对任意组织或个人，确认存在本条禁止的干涉，当且仅当适用域成立且干涉事实确认成立。 |
+| `no_remarriage_outside` | 对任意死亡事实、已继承财产事实及主体，确认未在配偶死亡后再婚时，两项特别保护路径均不适用。 |
+| `protected_without_interference` | 三项适用条件成立时，处分权保障与禁止干涉要求成立，不因实际干涉不存在、待核或冲突而消失；干涉评价分别保留对应状态。 |
+| `inherited_property_boundaries` | 死亡及再婚确认时，标的非已继承财产、待核或冲突分别导致处分权特别路径不适用、待核或冲突；实际干涉不能替代已继承财产条件，条件全部满足且确认干涉时才输出本条禁止的干涉。 |
+
+### 建模边界
+
+第1156条列举方法的开放性及第42条的司法裁量属于规范保留的评价空间，不直接认定为立法缺陷。
+
+本模块不规定未列举方法的具体合法性，不自动确定分割方案，不设定效用或利益评价权重，不计算估价、补偿金额及继承份额，不认定财产所有权、处分行为效力、干涉责任或救济。
+
+第1153条先行析产由 `EstatePartitionFirst.lean` 负责，本模块不重复建模。
+
+形式化结论仅限所列输入事实与规则输出之间的逻辑关系，不能替代事实认定或个案裁判。
 
 ---
 
@@ -7746,6 +7882,27 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 婚姻家庭编司法解释（一）抚养费比例边界、隐藏财产时效与夫妻共债联动（`CnLaw/Semantics/CivilCommercial/Family/MarriageInterpCore.lean`）
+
+[官方全文](https://www.court.gov.cn/zixun/xiangqing/282071.html) · [司法解释语料](../corpus/civil_code_family_interp1.md) · [民法典婚姻家庭编语料](../corpus/civil_code_family.md) · [形式化模型](../CnLaw/Semantics/CivilCommercial/Family/MarriageInterpCore.lean)
+
+本专题依据《最高人民法院关于适用〈中华人民共和国民法典〉婚姻家庭编的解释（一）》（法释〔2020〕22号，2020年12月25日通过，2021年1月1日起施行）第三十三至三十六条、第四十九条、第五十三条及第八十三至八十四条（已对照2025年2月1日施行的《婚姻家庭编解释（二）》确认上述条款持续有效），直接联动《中华人民共和国民法典》第一百八十八条、第一千零六十条、第一千零六十四条、第一千零八十五条及第一千零九十二条，并桥接既有 `ChildSupportRatio`、`HiddenCommonPropertyPenalty` 与 `SpousalJointDebt` 模块。全部 15 条公开定理均通过纯 Lean 4.36.0 内核审计，金额以精确整数“分”、时效期间以精确月数（3 年 = 36 个月，20 年 = 240 个月）表达。
+
+| 法条联动 | 填补的主法空白、结构悬崖或解释分歧 | 核心定理 |
+|---|---|---|
+| 解释第 49、53 条 ↔ 民法典第 1085 条 | 填补民法典第 1085 条缺乏抚养费比例标准的空白；证成两子女各 20% 可行而各 30% 破顶，以及**三子女及以上家庭在 50% 一般上限内数学上不可能使每人均达 20% 单子女下限**的结构挤压规律；同时刻画第 53 条 16 周岁与 18 周岁给付期限双阈值 | `art49_two_children_twenty_feasible_thirty_infeasible`、`art49_three_child_per_child_compression`、`art49_general_ratio_preserves_payer_subsistence`、`art53_age_sixteen_and_eighteen_boundaries` |
+| 解释第 83–84 条 ↔ 民法典第 1092、188 条 | 补齐民法典第 1092 条与既有 `HiddenCommonPropertyPenalty` 留白的发现起算 3 年（36 个月）时效精准边界；借助 `CnLaw.Interpretation.DisagreeOn` 显性证成“仅依第 84 条从发现起算 3 年”与“叠加民法典第 188 条第 2 款自离婚起 20 年最长保护期”的分歧（`interpretiveGap`）；并对照第 83 条遗漏未分割财产不受该 3 年惩罚时效限制的不对称性 | `art84_three_year_exact_boundary`、`art84_requires_art1092_claim`、`art84_vs_art188_long_stop_divergence`、`art83_omitted_property_survives_after_art84_expiry` |
+| 解释第 33–36 条 ↔ 民法典第 1060、1064 条 | 证成民法典第 1060 条第 2 款日常家事代理内部限制不得对抗善意相对人、第 1064 条共签与超日常举证倒置、解释第 33 条婚前债务举证倒置悬崖、第 35 条离婚内部债务划分对外独立性与超额清偿内部追偿守恒，以及第 36 条丧偶生存配偶清偿责任延续 | `art1060_internal_restriction_vs_good_faith`、`art1064_joint_signature_vs_beyond_daily_bridge`、`art33_premarital_vs_during_marriage_burden_cliff`、`art35_external_independence_and_internal_recourse_conserved`、`art36_death_preserves_joint_debt_liability`、`marriage_interp_integrated_concrete` |
+
+**典型算例与规范定性说明**：
+
+- **三子女抚养费结构压缩与年龄边界**：给付方月总收入 10,000 元时，2 名子女按每人 20%（2,000 元）合计 4,000 元符合 50% 上限；若抚养 3 名子女且每人均给 2,000 元，合计 6,000 元即突破 5,000 元一般上限。这体现的是立法与司法在保障子女基本需要与维持给付方基本生活之间作出的有意政策平衡（`constructiveLeave`），个案须结合第 49 条第 4 款“特殊情况”调节。在年龄边界上，15 岁未成年人即使有劳动收入仍不得停付，16 岁同时满足“以劳动收入为主要生活来源”且“能维持当地一般生活水平”时方允许提前停止给付。
+- **离婚后隐藏财产 3 年时效 vs 20 年最长保护期 vs 遗漏财产**：第 20 月发现对方隐藏财产、第 56 月（满 36 个月）起诉仍属及时，第 57 月（满 37 个月）起诉即过第 84 条 3 年诉讼时效，但若该财产属于离婚时未涉及分割的共同财产，按第 83 条主张普通分割仍具诉权。若第 10 月离婚、直到第 260 月（20 年零 10 个月后）才发现对方隐匿财产并于第 266 月起诉且未获法院延长，单纯按第 84 条发现起算口径支持起诉，而叠加民法典第 188 条第 2 款 20 年最长保护期口径则阻却起诉——模型按反隐藏冲突原则如实保留该解释分歧（`interpretiveGap`）供法学复核。
+- **离婚内部分担与对外清偿守恒**：100,000 元夫妻共同债务在离婚协议中约定由甲承担 30,000 元、乙承担 70,000 元，债权人仍可依第 35 条第 1 款向甲主张全额 100,000 元；若甲对外实付 80,000 元，可依第 35 条第 2 款向乙内部追偿 50,000 元（30,000 + 50,000 = 80,000 元守恒）。
+- **建模边界**：子女实际需要与当地生活水平的综合权重、相对人是否“善意”、以及民法典第 188 条第 2 款“特殊情况”是否准予延长等事实裁量均留作外部输入。
+
+---
+
 ## 财产保险的比例赔款与独立施救费限额
 
 [保险法](https://fw.scjgj.sh.gov.cn/alc/law/11/1/20240117133006.html)（2015 年 4 月 24 日修正）第 55、57 条及[保险法解释（四）](https://www.court.gov.cn/fabu/xiangqing/282631.html)（2020 年修正，修正决定自 2021 年 1 月 1 日起施行）第 6 条。[MitigationExpense](../CnLaw/Semantics/CivilCommercial/Insurance/MitigationExpense.lean) 限上述版本适用的单一财产保险承保事故，无重复保险、免赔、特别赔付约定或其他抗辩。金额单位为分。
@@ -8073,6 +8230,27 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 民间借贷司法解释利率上限、砍头息放大、变利率复利与拆单合算核验（`CnLaw/Semantics/CivilCommercial/Contracts/PrivateLendingRates.lean`）
+
+[官方全文](https://www.court.gov.cn/zixun/xiangqing/282621.html) · [司法解释语料](../corpus/private_lending_interp.md) · [民法典合同编语料](../corpus/civil_code_contracts.md) · [形式化模型](../CnLaw/Semantics/CivilCommercial/Contracts/PrivateLendingRates.lean)
+
+本专题依据《最高人民法院关于审理民间借贷案件适用法律若干问题的规定》（2020年第二次修正，法释〔2020〕17号，2020年12月23日通过，2021年1月1日起施行）第二十四至三十一条，直接联动《中华人民共和国民法典》（2021年1月1日起施行）第六百七十条、第六百七十九条及第六百八十条，并与仓库既有的 `LoanInterestStructure`（民法典借款主法框架）和 `PrivateLending`（定利率基础模型）深度桥接。全部 18 条公开定理均通过纯 Lean 4.36.0 内核与标准公理审计，利率以万分率基点（`bps`）、本金以“分”（`fen`）精确表达，零浮点误差。
+
+| 法条联动 | 填补的主法空白或深层算术边界 | 核心定理 |
+|---|---|---|
+| 解释第 25 条 ↔ 民法典第 680 条第 1 款 | 填补民法典第 680 条第 1 款“不得违反国家有关规定”未写明具体上限的空白（未给上限时主法返回 `none`），注入“合同成立时一年期 LPR 四倍”后闭合合规判定、受保护年息拆分守恒与 1 基点精准悬崖 | `art25_fills_civil_code_art680_cap_gap`、`art25_exact_one_bps_ceiling_cliff`、`art25_interest_numerator_split_conserved`、`art25_protected_interest_monotone` |
+| 解释第 26 条 ↔ 民法典第 670 条 | 预扣利息（“砍头息”）同时核减计息本金与年息分子且总和守恒；更证成即便表面约定“0% 无息借款”，只要预扣额满足 `(face - pre) * (4 * lprBps) < pre * 10_000`，单年期隐性成本即严格突破 4 倍 LPR 上限 | `art26_principal_and_interest_reduction_conserved`、`art26_zero_nominal_interest_can_be_hidden_usury`、`art26_invalid_prededuction_fail_closed` |
+| 解释第 27 条 | 将复利滚算从固定利率推广至任意变利率列表 `List Nat`（各结算期等长、利率可逐期变化），证明其与定利率模型完全一致、逐期单调、恒受第 2 款全程单利封顶，且期数 `≥ 2` 且各期达 4 倍 LPR 正上限时必然触发二次截断 | `art27_variable_matches_uniform`、`art27_variable_monotone_in_rates`、`art27_variable_overall_cap_always_holds`、`art27_variable_single_period_unclipped`、`art27_variable_maxed_periods_strictly_clipped` |
+| 解释第 28–29、31 条 | 证成第 29 条防拆单不变性（总费率相同时无论如何拆分为逾期利息、违约金或服务费，受保护上限恒等）与触顶零增量；同时显性暴露第 25 条“合同成立时 LPR”与第 31 条第 2 款“起诉时 LPR”在 LPR 变动时的基准分歧 | `art29_combined_claim_split_conserved`、`art29_splitting_cannot_evade_cap`、`art29_saturated_overdue_zero_extra_for_penalties`、`art31_benchmark_date_divergence_when_lpr_changes`、`private_lending_rates_integrated_concrete` |
+
+**典型算例与规范边界说明**：
+
+- **零名义利率下的隐性高利**：以借据面额 100,000 元、合同成立时一年期 LPR 3.45%（4 倍上限 13.80%，即 `1380 bps`）为例，即便借据写明“年利率 0%”，若出借人预扣 15,000 元（实付 85,000 元）却要求到期归还 100,000 元，实际年化资金成本约 17.65%，严格突破 13.80% 保护上限；若仅预扣 10,000 元（实付 90,000 元，约 11.11%），则未突破上限。
+- **变利率两期滚算与防拆单合算**：100,000 元本金按两期变利率 `[12.00%, 18.00%]` 滚算时，第二期先被第 27 条第 1 款截断至 13.80%，两期复利总额 127,456.00 元仍低于第 2 款全程 13.80% 单利上限 127,600.00 元而完整保留；若两期为 `[15.00%, 18.00%]`（两期均触顶 13.80%），则复利总额 129,504.40 元必然被第 2 款二次截断至 127,600.00 元。逾期后同时主张 9% 逾期利率、4% 违约金与 3% 服务费（合计 16%），与单一主张 16% 逾期利率相同，均被第 29 条封顶于 13.80%（削减 2.20%）。
+- **跨期过渡基准日张力与建模边界**：2020年8月20日前成立的借款合同在之后起诉时，第 31 条第 2 款对后段利息采用“起诉时”4 倍 LPR（如 3.45% 对应 13.80%），而第 25 条常态规则采用“合同成立时”4 倍 LPR（如 3.85% 对应 15.40%）。模型诚实揭示该跨期基准差异（属过渡期制度设计 `constructiveLeave` / 适用口径边界），不覆盖不规则变长计息期间、职业放贷人认定或借款合同无效等外部事实裁量。
+
+---
+
 ## 人身安全保护令代申请与发令
 
 [专题说明](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/civil-commercial/protection-order.md) · [Lean 模型](../CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean)
@@ -8104,6 +8282,98 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 建模符号 | 全称定理 |
 |---|---|
 | `Art78Facts`, `art78Duty` | `art78_trigger_iff`, `art78_missing_prerequisite`, `art78_deterioration_only`, `art78_rescuable`, `art78_debtor_prevents_performance`, `art78_rescue_changes_duty_iff` |
+
+---
+
+## 直系晚辈代位继承、多分与适当分给
+
+### 法源与模块
+
+- [《中华人民共和国民法典》](https://ipc.court.gov.cn/zh-cn/news/view-371.html)第1125、1128、1129条。
+- [《最高人民法院关于适用〈中华人民共和国民法典〉继承编的解释（一）》](https://www.court.gov.cn/zixun/xiangqing/282091.html)第16至18条，法释〔2020〕23号。
+- 上述规范均自2021年1月1日起施行。
+- 仓库语料：[民法典继承编](../corpus/civil_code_succession.md)、[继承编解释（一）](../corpus/civil_code_succession_interp1.md)。
+- 语义模块：[RepresentationRelief.lean](../CnLaw/Semantics/CivilCommercial/Succession/RepresentationRelief.lean)。
+- 命名空间：`CnLaw.Semantics.Succession.RepresentationRelief`。
+
+本模块补充 `Basic.lean` 的代位深度模型和 `Disqualification.lean` 的继承权丧失模型，不替换既有规则。
+
+### 事实前提与法律效果
+
+仅处理依法适用现行规则的直系晚辈代位分支。
+
+`baseEligibility` 综合被继承人的子女先死亡、法定直系晚辈关系、相关遗产适用法定继承及其他资格。
+
+亲属关系包含依法认可的收养等关系，不限于自然血缘。其他资格由外部核定，不得将被代位人未失权或申请人已经取得代位资格作为适当分给的前提。
+
+`predecessorLost` 表示依据第1125条综合全部适用失权事由、悔改及宽恕等例外后的最终失权状态，不表示仅发生某一行为。第三至五项的例外与第一、二项的绝对失权须依法区分。
+
+| 规则 | 条件与效果 |
+|---|---|
+| 第1128条第一款 | 共同前提成立且被代位人确定未失权，代位资格成立。 |
+| 解释第16条 | 代位资格成立，且同时缺乏劳动能力、没有生活来源，或尽过主要赡养义务，可以多分。 |
+| 解释第17条第一句 | 被代位人确定失权，其直系晚辈不得通过该人代位继承。 |
+| 解释第17条第二句 | 共同前提成立且被代位人失权，申请人满足困难双条件或尽赡养义务较多，可以适当分给遗产。 |
+| 第1129条、解释第18条 | 符合其他资格的丧偶儿媳或丧偶女婿，对相应公婆或岳父母尽了主要赡养义务，作为第一顺序继承人，不论是否再婚，均不排斥其子女代位继承。 |
+
+主要赡养与较多赡养分别输入，不互相代填事实认定，也不主张二者在实体法上必然互斥。
+
+四值状态为 `yes`（确定成立）、`no`（确定不成立）、`unknown`（缺证）、`conflict`（未解决的证据冲突）。
+
+确定的合取否定条件或析取肯定条件优先；否则保留冲突或缺证状态。原始证据仍须保存，确定输出不表示相关证据争议已经解决。
+
+多分和适当分给的 `yes` 仅表示相应许可条件成立，不表示必须给予或已经取得遗产。`no` 仅否定本专题的对应路径。
+
+### 定理映射
+
+| 定理 | 前提与结论 |
+|---|---|
+| `both_yes_iff` | 任意两事实的合取确定成立，当且仅当两者均确定成立。 |
+| `both_no_iff` | 合取确定不成立，当且仅当至少一项确定不成立。 |
+| `either_yes_iff` | 析取确定成立，当且仅当至少一项确定成立。 |
+| `either_no_iff` | 析取确定不成立，当且仅当两项均确定不成立。 |
+| `negate_yes_iff` | 否定确定成立，当且仅当原事实确定不成立。 |
+| `negate_no_iff` | 否定确定不成立，当且仅当原事实确定成立。 |
+| `base_yes_iff` | 共同前提确定成立，当且仅当四项资格事实全部确定成立。 |
+| `base_no_iff` | 共同前提确定不成立，当且仅当至少一项资格事实确定不成立。 |
+| `hardship_yes_iff` | 困难条件成立，当且仅当缺乏劳动能力和没有生活来源均确定成立。 |
+| `hardship_no_iff` | 困难条件确定不成立，当且仅当上述至少一项确定不成立。 |
+| `representation_yes_iff` | 代位资格成立，当且仅当共同前提成立且被代位人确定未失权。 |
+| `representation_no_iff` | 代位资格确定不成立，当且仅当共同前提确定不成立或被代位人确定失权。 |
+| `more_yes_iff` | 多分许可成立，当且仅当代位资格成立且困难条件或主要赡养至少一项成立。对应解释第16条。 |
+| `more_no_iff` | 多分许可确定不成立，当且仅当代位资格确定不成立，或困难与主要赡养均确定不成立。 |
+| `grant_yes_iff` | 适当分给许可成立，当且仅当共同前提成立、被代位人确定失权且困难条件或较多赡养至少一项成立。对应解释第17条。 |
+| `grant_no_iff` | 适当分给许可确定不成立，当且仅当共同前提确定不成立、被代位人确定未失权，或困难与较多赡养均确定不成立。 |
+| `loss_blocks_representation` | 被代位人确定失权时，无论其他输入如何，均不得通过该人代位。 |
+| `grant_never_restores_representation` | 适当分给许可成立必然伴随代位资格及第16条多分许可不成立。 |
+| `unresolved_loss_preserved` | 共同前提成立时，失权缺证或冲突分别使代位资格保留缺证或冲突状态。 |
+| `first_order_yes_iff` | 丧偶姻亲第一顺序资格成立，当且仅当对应姻亲关系、主要赡养及其他资格均成立。 |
+| `first_order_no_iff` | 上述第一顺序资格确定不成立，当且仅当三项条件至少一项确定不成立。 |
+| `remarriage_invariant` | 对任意姻亲记录，单独改变再婚状态不改变第一顺序资格判断。 |
+| `widow_independent` | 固定子女事实，改变姻亲记录不改变子女代位、多分及适当分给三项判断。 |
+| `widow_and_child_coexist` | 子女代位与姻亲第一顺序资格分别成立时，两项资格同时保留。 |
+| `support_threshold_witness` | 四组构造输入分别验证主要赡养触发多分、不能代填较多赡养；较多赡养触发失权后的适当分给、不能代填主要赡养。 |
+| `hardship_double_condition_witness` | 单独缺乏劳动能力不能触发多分，单独没有生活来源不能触发失权后的适当分给；双条件成立分别触发相应许可。 |
+| `missing_and_conflict_witness` | 共同前提与两种赡养均成立时，失权缺证或冲突使代位、多分及适当分给分别保持对应待核状态。 |
+| `decisive_support_witness` | 困难证据缺失且冲突时，独立成立的主要赡养或较多赡养仍分别触发其适用的许可路径。 |
+| `no_predecease_witness` | 先死亡明确不成立，即使失权冲突且两种赡养均成立，本专题三项子女路径仍不成立。 |
+| `remarriage_witness` | 其余姻亲资格均成立时，未再婚、再婚、再婚缺证及冲突均不改变第一顺序资格。 |
+| `widow_evidence_witness` | 姻亲主要赡养缺证或冲突使其自身资格待核，但不影响已经成立的子女代位资格。 |
+| `coexistence_witness` | 构造再婚姻亲第一顺序资格与子女代位资格同时成立的非空见证。 |
+
+前六项为私有逻辑辅助定理，其余为公开语义定理及边界见证。
+
+### 模型边界
+
+不覆盖旁系代位、具体份额计算、继承人之间的份额调整、遗产分割、时间效力及事实裁量。
+
+不将适当分给视为继承权恢复，不将第16条多分解释为必然超过被代位人的份额。
+
+不把第1129条第一顺序资格与子女代位份额合并计算，也不因再婚自动推定主要赡养义务成立或消灭。
+
+赡养事实错配算例仅用于检验输入独立性，不主张人为构造的证据组合是已经查明的法律事实。
+
+本模块证明形式化规则的性质，不证明具体案件事实或裁判结果。
 
 ---
 
@@ -9280,6 +9550,100 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 定额罚款的适用条件与金额边界
+
+本表单独核验罚款幅度，不据此登记全国法律深度建模覆盖率。
+按全国目录所列版本逐款核对。点击条号查原文，点击专题查 Lean 模型。表内金额为人民币元。
+每一行只处理所列行为的一名已确定对象和一次执法阶段。主体资格、事实定性、外部转致和严重程度由外部认定。
+事实未知时不能填否。先核对触发条件，再看分档条件。空格连接同时需要的事实，斜线连接任选其一的事实，! 表示否定。
+
+分档为否用第一档，为真用第二档。entity 区分个人与单位，责任人员标志区分行为主体与条文指定的个人，
+船舶一行分别指所有人、经营人或管理人和船长、责任船员或其他责任人员。overdueStage 指逾期仍未履行的阶段，
+不推定两次处罚可以累加。模型只核算通常罚款幅度，其他措施、竞合、减免和裁量决定另核。
+《突发事件应对法》第 96 条只计算第一款的候选档，第二款要求在其他法律也有处罚规定时另行比较并适用较重规定。
+《统计法》第 44 条第二款适用于企业事业单位或其他组织，不按所有制区分，第三款个体工商户另核。
+
+**[生态环境法复核队列 #447](https://github.com/lean-cn-law/lean-cn-law/issues/447) · 部分履行待复核。**
+[《水法》第 67 条第 1 款](https://www.mee.gov.cn/ywgz/fgbz/fl/201610/t20161008_365107.shtml)（2016 年修正）下列两行共用一档罚款。
+orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复原状。逾期后，两项均未履行时两种读法都触发，全部履行时均不触发。
+若仅拆除未恢复，或仅恢复未拆除，按两个否定条件同时成立的读法不触发，按完整履行义务的读法触发。
+[分歧证明](../CnLaw/Semantics/Administrative/FixedFines/WaterOutlet.lean)并列两项待核假设，未选定现行解释。
+请复核部分履行的事实可行性、适用依据及与《生态环境法典》第 1109 条的衔接。本表未裁定规范竞合。
+对照[《粮食安全保障法》第 68 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_a42c9f9bfd5c4cdb9b7a4823a204f015.html)（2024 年 6 月 1 日施行），
+恢复原状和采取其他补救措施可择一履行，逾期两者均未采取才进入该罚款档。
+
+执行时用整数分，0 表示拟不罚款。只列上限时，正金额从最小计量单位 1 分开始，未设法定下限。
+未触发返回 outside，不能据此推断免罚。每项 admissible_iff 对所有事实组合和金额刻画合规提案，
+含裁量不罚、上下界及界外。双档的 common_positive_iff 在其余触发条件满足时，给出两档共同接受的全部正金额。
+
+| 版本生效日 | 法律及条、款 | 专题 | 触发条件 | 分档条件 | 第一档 | 第二档 |
+|---|---|---|---|---|---|---|
+| 2017-12-28 | [招标投标法 52(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%8B%9B%E6%A0%87%E6%8A%95%E6%A0%87%E6%B3%95/%E7%AC%AC052%E6%9D%A1.md) | [招标人泄露已获招标文件的潜在投标人名称数量、其他可能影响公平竞争的信息或标底](../CnLaw/Semantics/Administrative/FixedFines/CivilCommercial.lean#L9) | mandatoryTender recipientNameOrCountDisclosed/otherCompetitionInfoDisclosed/reserveDisclosed | — | 可处 10,000–100,000 | — |
+| 2022-08-01 | [期货和衍生品法 144(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%9C%9F%E8%B4%A7%E5%92%8C%E8%A1%8D%E7%94%9F%E5%93%81%E6%B3%95/%E7%AC%AC144%E6%9D%A1.md) | [仅期货机构等泄露或毁损等档，不含保管不当档及个人责任](../CnLaw/Semantics/Administrative/FixedFines/CivilCommercial.lean#L32) | disclosure/concealment/falsification/alteration/destruction | serious | 处 200,000–2,000,000 | 处 500,000–5,000,000 |
+| 2025-03-01 | [文物保护法 91(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%96%87%E7%89%A9%E4%BF%9D%E6%8A%A4%E6%B3%95/%E7%AC%AC091%E6%9D%A1.md) | [隐匿拒交或未移交文物](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L9) | concealWithoutReport/refuseSurrender/sortingTransferBreach serious | entity | 处 5,000–50,000 | 处 100,000–3,000,000 |
+| 2021-09-01 | [海上交通安全法 104(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B5%B7%E4%B8%8A%E4%BA%A4%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95/%E7%AC%AC104%E6%9D%A1.md) | [国际航行船舶未经许可进出口岸](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L46) | internationalVoyage unlicensedPortPassage | masterOrLiableCrewOrOtherResponsiblePerson | 处 3,000–30,000 | 处 2,000–20,000 |
+| 2025-01-01 | [国境卫生检疫法 46(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E5%A2%83%E5%8D%AB%E7%94%9F%E6%A3%80%E7%96%AB%E6%B3%95/%E7%AC%AC046%E6%9D%A1.md) | [关系公共卫生安全的货物物品擅自出入境](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L83) | coveredGoods unauthorizedPassage missingApproval/notCleared | serious | 处 10,000–500,000 | 处 500,000–2,000,000 |
+| 2021-01-01 | [档案法 49(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%A1%A3%E6%A1%88%E6%B3%95/%E7%AC%AC049%E6%9D%A1.md) | [利用馆藏档案违反第四十八条指定项](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L120) | archiveHoldingsUsed itemOne/itemTwo/itemFour | entity | 处 500–5,000 | 处 10,000–100,000 |
+| 2025-09-01 | [传染病防治法 109(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BC%A0%E6%9F%93%E7%97%85%E9%98%B2%E6%B2%BB%E6%B3%95/%E7%AC%AC109%E6%9D%A1.md) | [自然疫源地大型建设项目的调查与防控](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L157) | confirmedFocus majorProject builtWithoutSurvey/controlsOmitted | overdueStage | 处 100,000–500,000 | 处 500,000–1,000,000 |
+| 2023-01-01 | [体育法 116(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BD%93%E8%82%B2%E6%B3%95/%E7%AC%AC116%E6%9D%A1.md) | [高危险性体育项目无证经营](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L194) | highRiskSport unlicensed missedClosure | — | 处 100,000–500,000 | — |
+| 1998-10-01 | [献血法 20(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%8C%AE%E8%A1%80%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md) | [临床用血包装储运卫生不合规](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L217) | packagingBreach/storageBreach/transportBreach | — | 可处 ≤10,000 | — |
+| 2009-05-01 | [防震减灾法 85(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%98%B2%E9%9C%87%E5%87%8F%E7%81%BE%E6%B3%95/%E7%AC%AC085%E6%9D%A1.md) | [监测设施未按要求增建或新建](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L239) | interferenceControlMissing/monitoringStationMissing overdue | — | 处 20,000–200,000 | — |
+| 2021-04-29 | [消防法 65(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B6%88%E9%98%B2%E6%B3%95/%E7%AC%AC065%E6%9D%A1.md) | [人员密集场所使用不合规消防产品](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L262) | crowdedSite fireProductUsed defective/nationallyObsolete overdue | responsiblePerson | 处 5,000–50,000 | 处 500–2,000 |
+| 2016-11-07 | [气象法 38(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B0%94%E8%B1%A1%E6%B3%95/%E7%AC%AC038%E6%9D%A1.md) | [非法向社会发布预报或警报（第一项）](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L299) | illegalPublicIssue publicForecast/disasterWarning | — | 可处 ≤50,000 | — |
+| 2012-01-01 | [居民身份证法 19(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%B1%85%E6%B0%91%E8%BA%AB%E4%BB%BD%E8%AF%81%E6%B3%95/%E7%AC%AC019%E6%9D%A1.md) | [单位违反前款规定且未构成犯罪的责任人员](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L321) | unitBreach responsiblePerson !crime | — | 处 100,000–500,000 | — |
+| 2021-04-29 | [道路交通安全法 106(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%81%93%E8%B7%AF%E4%BA%A4%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95/%E7%AC%AC106%E6%9D%A1.md) | [道路两侧或隔离带妨碍安全视距](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L344) | roadsideOrMedian listedPlantingOrInstallation lightsSignalsOrSignsBlocked sightImpaired removalOrdered refusal | — | 处 200–2,000 | — |
+| 2007-01-01 | [护照法 17(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%8A%A4%E7%85%A7%E6%B3%95/%E7%AC%AC017%E6%9D%A1.md) | [骗取护照](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L367) | deception passportObtained | — | 处 2,000–5,000 | — |
+| 2024-11-01 | [突发事件应对法 96(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%AA%81%E5%8F%91%E4%BA%8B%E4%BB%B6%E5%BA%94%E5%AF%B9%E6%B3%95/%E7%AC%AC096%E6%9D%A1.md) | [预防措施或隐患处理失当致较大以上事件（第一、二项）](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L390) | coveredUnit preventionOmission/knownHazardUnresolved causedMajorOrHigher | especiallySerious | 处 50,000–200,000 | 处 200,000–1,000,000 |
+| 2019-04-23 | [城乡规划法 67(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9F%8E%E4%B9%A1%E8%A7%84%E5%88%92%E6%B3%95/%E7%AC%AC067%E6%9D%A1.md) | [竣工验收资料逾期未补报](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L427) | sixMonthBreach makeUpOrdered makeUpOverdue | — | 处 10,000–50,000 | — |
+| 2011-06-01 | [非物质文化遗产法 41(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E6%B3%95/%E7%AC%AC041%E6%9D%A1.md) | [境外个人违反第十五条第一款境内调查规定](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L450) | overseasIndividual article15FirstBreach serious | — | 处 10,000–50,000 | — |
+| 2018-04-27 | [精神卫生法 76(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%B2%BE%E7%A5%9E%E5%8D%AB%E7%94%9F%E6%B3%95/%E7%AC%AC076%E6%9D%A1.md) | [心理咨询人员越权诊疗（第一项）](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L473) | counsellor psychotherapy/mentalDiagnosis/mentalTreatment | — | 处 5,000–10,000 | — |
+| 2017-03-01 | [电影产业促进法 51(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%94%B5%E5%BD%B1%E4%BA%A7%E4%B8%9A%E4%BF%83%E8%BF%9B%E6%B3%95/%E7%AC%AC051%E6%9D%A1.md) | [影院在明示开场后至结束前放映广告](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L496) | adPlayed afterAnnouncedStart beforeEnd serious | — | 处 10,000–50,000 | — |
+| 2017-07-01 | [中医药法 54(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8C%BB%E8%8D%AF%E6%B3%95/%E7%AC%AC054%E6%9D%A1.md) | [中医诊所超出备案范围开展医疗活动](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L519) | tcmClinic medicalActivity beyondFiling | — | 处 10,000–30,000 | — |
+| 2020-01-01 | [密码法 37(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AF%86%E7%A0%81%E6%B3%95/%E7%AC%AC037%E6%9D%A1.md) | [商用密码使用或评估义务](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L542) | criticalOperator useBreach/assessmentBreach refusal/harm | directSupervisor | 处 100,000–1,000,000 | 处 10,000–100,000 |
+| 2021-04-29 | [反食品浪费法 28(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%8F%8D%E9%A3%9F%E5%93%81%E6%B5%AA%E8%B4%B9%E6%B3%95/%E7%AC%AC028%E6%9D%A1.md) | [诱导误导超量点餐造成明显浪费](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L579) | inducedOrMisled excessOrder obviousWaste refusal | — | 处 1,000–10,000 | — |
+| 2025-11-01 | [突发公共卫生事件应对法 58(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%AA%81%E5%8F%91%E5%85%AC%E5%85%B1%E5%8D%AB%E7%94%9F%E4%BA%8B%E4%BB%B6%E5%BA%94%E5%AF%B9%E6%B3%95/%E7%AC%AC058%E6%9D%A1.md) | [突发公共卫生事件报告违法造成严重后果](../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L602) | affectedOrAtRisk reportingBreach/interference seriousConsequences | — | 处 10,000–100,000 | — |
+| 2024-09-13 | [统计法 44(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%BB%9F%E8%AE%A1%E6%B3%95/%E7%AC%AC044%E6%9D%A1.md) | [企业事业单位或其他组织违反统计调查规定](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L9) | enterpriseInstitutionOrOtherOrganization listedConduct | serious | 可处 ≤100,000 | 处 100,000–500,000 |
+| 2024-07-01 | [会计法 41(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BC%9A%E8%AE%A1%E6%B3%95/%E7%AC%AC041%E6%9D%A1.md) | [会计违法直接责任人员的裁量幅度](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L45) | listedAccountingBreach responsiblePerson | serious | 可处 100,000–500,000 | 可处 500,000–2,000,000 |
+| 2015-04-24 | [邮政法 72(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%82%AE%E6%94%BF%E6%B3%95/%E7%AC%AC072%E6%9D%A1.md) | [无证快递或非邮政企业等经营专营业务等](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L82) | unlicensedExpress/reservedLettersByOutsider/officialMailByOutsider | serious | 处 50,000–100,000 | 处 100,000–200,000 |
+| 2018-12-29 | [产品质量法 57(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%B3%95/%E7%AC%AC057%E6%9D%A1.md) | [检验认证机构伪造结果或虚假证明](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L119) | inspectionOrCertificationBody forgedResult/falseCertificate | responsiblePerson | 处 50,000–100,000 | 处 10,000–50,000 |
+| 2026-03-01 | [对外贸易法 72(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AF%B9%E5%A4%96%E8%B4%B8%E6%98%93%E6%B3%95/%E7%AC%AC072%E6%9D%A1.md) | [自由进出口技术合同备案](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L156) | freeTechnologyTrade unfiled refusal | — | 处 ≤50,000 | — |
+| 2004-02-01 | [中国人民银行法 45(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95/%E7%AC%AC045%E6%9D%A1.md) | [印制发售代币票券替代人民币](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L178) | printed/sold substitutesCurrency | — | 处 ≤200,000 | — |
+| 2018-12-29 | [电力法 62(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%94%B5%E5%8A%9B%E6%B3%95/%E7%AC%AC062%E6%9D%A1.md) | [电力建设使用明令淘汰的设备和技术](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L200) | powerConstruction bannedEquipmentAndTechnology | — | 处 ≤50,000 | — |
+| 2021-05-01 | [动物防疫法 98(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%8A%A8%E7%89%A9%E9%98%B2%E7%96%AB%E6%B3%95/%E7%AC%AC098%E6%9D%A1.md) | [动物防疫条件合格证缺失（第一项）](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L222) | listedFacility missingCertificate | serious | 处 3,000–30,000 | 处 30,000–100,000 |
+| 2016-07-02 | [防洪法 57(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%98%B2%E6%B4%AA%E6%B3%95/%E7%AC%AC057%E6%9D%A1.md) | [影响行洪且尚可补救的指定工程](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L259) | projectBreach obstructsFlow remediable | — | 可处 10,000–100,000 | — |
+| 1998-05-01 | [价格法 42(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BB%B7%E6%A0%BC%E6%B3%95/%E7%AC%AC042%E6%9D%A1.md) | [经营者违反明码标价规定](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L282) | operator priceDisclosureBreach | — | 可处 ≤5,000 | — |
+| 2022-03-01 | [种子法 71(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%A7%8D%E5%AD%90%E6%B3%95/%E7%AC%AC071%E6%9D%A1.md) | [品种测试试验或检验造假](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L304) | coveredLaboratory fabricatedData/falseCertificate | responsiblePerson | 处 50,000–100,000 | 处 10,000–50,000 |
+| 2014-08-31 | [政府采购法 76(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%B3%95/%E7%AC%AC076%E6%9D%A1.md) | [采购文件隐匿销毁或伪造变造](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L341) | buyer/agent retentionBreach/forgedOrAltered | — | 处 20,000–100,000 | — |
+| 2007-01-01 | [银行业监督管理法 46(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%93%B6%E8%A1%8C%E4%B8%9A%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%B3%95/%E7%AC%AC046%E6%9D%A1.md) | [任职未经审查或阻碍监管（第一、二项）](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L364) | bankingInstitution unreviewedAppointment/inspectionObstruction | — | 处 200,000–500,000 | — |
+| 2023-03-01 | [畜牧法 91(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%95%9C%E7%89%A7%E6%B3%95/%E7%AC%AC091%E6%9D%A1.md) | [畜禽屠宰质量安全义务](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L387) | missingQualitySystem/mishandledRejectedProducts refusal | responsiblePerson | 处 5,000–50,000 | 处 2,000–20,000 |
+| 2023-01-01 | [农产品质量安全法 76(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%86%9C%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E5%AE%89%E5%85%A8%E6%B3%95/%E7%AC%AC076%E6%9D%A1.md) | [拒绝或阻挠农产品质量法定检查等](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L424) | lawfulListedAction refusal/obstruction | — | 处 2,000–50,000 | — |
+| 2016-07-02 | [航道法 40(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%88%AA%E9%81%93%E6%B3%95/%E7%AC%AC040%E6%9D%A1.md) | [航道工程临时设施及残留物清除](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L447) | untimelyRemoval navigationAffected | overdueStage | 处 ≤20,000 | 处 30,000–200,000 |
+| 2016-12-01 | [资产评估法 47(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%B5%84%E4%BA%A7%E8%AF%84%E4%BC%B0%E6%B3%95/%E7%AC%AC047%E6%9D%A1.md) | [评估机构未备案或不符合条件](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L483) | missingFiling/article15Failure refusal | — | 可处 10,000–50,000 | — |
+| 2026-01-01 | [网络安全法 70(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E6%B3%95/%E7%AC%AC070%E6%9D%A1.md) | [网络运营者拒绝阻碍检查或拒绝法定协助](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L506) | inspectionRefusedOrObstructed/assistanceRefused refusalToCorrect/serious | responsiblePerson | 处 50,000–500,000 | 处 10,000–100,000 |
+| 2019-01-01 | [电子商务法 81(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%94%B5%E5%AD%90%E5%95%86%E5%8A%A1%E6%B3%95/%E7%AC%AC081%E6%9D%A1.md) | [平台经营者违反公示等列举义务](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L543) | platformOperator listedPlatformBreach | serious | 可处 20,000–100,000 | 处 100,000–500,000 |
+| 2020-01-01 | [外商投资法 37(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%A4%96%E5%95%86%E6%8A%95%E8%B5%84%E6%B3%95/%E7%AC%AC037%E6%9D%A1.md) | [外商投资信息未按要求报送](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L580) | foreignInvestor/investedCompany reportingFailure overdue | — | 处 100,000–500,000 | — |
+| 2024-06-01 | [粮食安全保障法 68(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%B2%AE%E9%A3%9F%E5%AE%89%E5%85%A8%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC068%E6%9D%A1.md) | [政府投资粮食流通设施受损后逾期未恢复补救](../CnLaw/Semantics/Administrative/FixedFines/Economic.lean#L603) | governmentFunded occupationOrDamage/unauthorizedRemovalOrRelocation/unauthorizedRepurposing overdue noRestoration noRemedy | entity | 处 5,000–50,000 | 处 50,000–500,000 |
+| 2023-01-01 | [妇女权益保障法 83(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%A6%87%E5%A5%B3%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC083%E6%9D%A1.md) | [用人单位违反所引规定](../CnLaw/Semantics/Administrative/FixedFines/Social.lean#L9) | employer citedProvisionsBreach refusal/serious | — | 处 10,000–50,000 | — |
+| 2018-12-29 | [职业病防治法 75(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%81%8C%E4%B8%9A%E7%97%85%E9%98%B2%E6%B2%BB%E6%B3%95/%E7%AC%AC075%E6%9D%A1.md) | [隐瞒职业病危害或真实情况（第一、二项）](../CnLaw/Semantics/Administrative/FixedFines/Social.lean#L32) | concealedHazardAndUsed/concealedWorkplaceFacts | — | 处 50,000–300,000 | — |
+| 2021-09-01 | [安全生产法 109(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AE%89%E5%85%A8%E7%94%9F%E4%BA%A7%E6%B3%95/%E7%AC%AC109%E6%9D%A1.md) | [高危行业领域应保未保](../CnLaw/Semantics/Administrative/FixedFines/Social.lean#L55) | highRisk requiredCoverMissing | overdueStage | 处 50,000–100,000 | 处 100,000–200,000 |
+| 2014-01-01 | [特种设备安全法 89(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%89%B9%E7%A7%8D%E8%AE%BE%E5%A4%87%E5%AE%89%E5%85%A8%E6%B3%95/%E7%AC%AC089%E6%9D%A1.md) | [特种设备事故迟报谎报瞒报（第二项）](../CnLaw/Semantics/Administrative/FixedFines/Social.lean#L92) | equipmentAccident lateReport/falseReport/concealed | principal | 处 50,000–200,000 | 处 10,000–50,000 |
+| 2023-09-01 | [无障碍环境建设法 65(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%97%A0%E9%9A%9C%E7%A2%8D%E7%8E%AF%E5%A2%83%E5%BB%BA%E8%AE%BE%E6%B3%95/%E7%AC%AC065%E6%9D%A1.md) | [无障碍建设违法逾期未改正](../CnLaw/Semantics/Administrative/FixedFines/Social.lean#L129) | listedAccessBreach correctionOrdered overdue | entity | 处 100–500 | 处 10,000–30,000 |
+| 2026-05-01 | [渔业法 76(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B8%94%E4%B8%9A%E6%B3%95/%E7%AC%AC076%E6%9D%A1.md) | [未经批准捕捞指定对象或在保护区捕捞](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L9) | unapproved listedCatch/reserveFishing | serious | 处 10,000–200,000 | 处 200,000–2,000,000 |
+| 2016-07-02 | [水法 67(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B0%B4%E6%B3%95/%E7%AC%AC067%E6%9D%A1.md) | [饮用水水源保护区排污口限期拆除与恢复原状 · 两项均未履行](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L46) | protectedWater outletInstalled orderedBoth overdue notRemoved notRestored | — | 处 50,000–100,000 | — |
+| 2016-07-02 | [水法 67(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B0%B4%E6%B3%95/%E7%AC%AC067%E6%9D%A1.md) | [饮用水水源保护区排污口限期拆除与恢复原状 · 至少一项未履行](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L69) | protectedWater outletInstalled orderedBoth overdue notRemoved/notRestored | — | 处 50,000–100,000 | — |
+| 2016-11-07 | [煤炭法 62(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%85%A4%E7%82%AD%E6%B3%95/%E7%AC%AC062%E6%9D%A1.md) | [煤矿采区内危及安全的作业](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L92) | inMiningArea endangersOperations unapproved/noSafeguards | — | 可处 ≤50,000 | — |
+| 2002-01-01 | [海域使用管理法 45(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B5%B7%E5%9F%9F%E4%BD%BF%E7%94%A8%E7%AE%A1%E7%90%86%E6%B3%95/%E7%AC%AC045%E6%9D%A1.md) | [海域使用权期满仍继续使用的初次处理](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L114) | termExpired formalitiesMissing useContinues initialStage | — | 可处 ≤10,000 | — |
+| 2018-10-26 | [循环经济促进法 56(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%BE%AA%E7%8E%AF%E7%BB%8F%E6%B5%8E%E4%BF%83%E8%BF%9B%E6%B3%95/%E7%AC%AC056%E6%9D%A1.md) | [循环利用相关列举行为](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L136) | sale unlabeledReusedElectronics/unlabeledRemanufactureOrRefurbishment | — | 可处 5,000–50,000 | — |
+| 2010-03-01 | [海岛保护法 50(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B5%B7%E5%B2%9B%E4%BF%9D%E6%8A%A4%E6%B3%95/%E7%AC%AC050%E6%9D%A1.md) | [领海基点地貌及无居民海岛建设违法](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L159) | baselineZoneBreach/permanentBuildingOrFacilityOnTemporaryUninhabitedIsland/touristIslandSettlement | — | 处 20,000–200,000 | — |
+| 2016-05-01 | [深海海底区域资源勘探开发法 25(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95/%E7%AC%AC025%E6%9D%A1.md) | [深海区域勘探开发无许可或合同](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L182) | explorationOrDevelopment missingPermit/missingContract | — | 处 100,000–500,000 | — |
+| 2024-04-26 | [生物安全法 75(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%94%9F%E7%89%A9%E5%AE%89%E5%85%A8%E6%B3%95/%E7%AC%AC075%E6%9D%A1.md) | [违反生物技术研发安全管理规范](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L205) | researchOrDevelopment safetyStandardsBreach | refusal/seriousConsequences | 可处 20,000–200,000 | 处 200,000–2,000,000 |
+| 2021-03-01 | [长江保护法 84(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%95%BF%E6%B1%9F%E4%BF%9D%E6%8A%A4%E6%B3%95/%E7%AC%AC084%E6%9D%A1.md) | [禁航区航行或未减扰（第一、二项）](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L242) | prohibitedNavigation/authorizedButMissingMitigation | serious | 处 10,000–100,000 | 处 100,000–500,000 |
+| 2022-06-01 | [湿地保护法 56(2)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B9%BF%E5%9C%B0%E4%BF%9D%E6%8A%A4%E6%B3%95/%E7%AC%AC056%E6%9D%A1.md) | [红树林湿地投放或种植妨碍生长物种](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L279) | mangroveWetland impedingSpecies introduced/planted | seriousConsequences | 处 20,000–100,000 | 处 100,000–1,000,000 |
+| 2023-04-01 | [黄河保护法 111(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%BB%84%E6%B2%B3%E4%BF%9D%E6%8A%A4%E6%B3%95/%E7%AC%AC111%E6%9D%A1.md) | [干流或重要支流水工程未纳入生态调度](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L316) | mainRiver/majorTributary waterProject ecoDispatchOmitted | serious | 处 10,000–100,000 | 处 100,000–500,000 |
+| 2025-01-01 | [能源法 73(1)](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%83%BD%E6%BA%90%E6%B3%95/%E7%AC%AC073%E6%9D%A1.md) | [能源应急状态下拒不改正](../CnLaw/Semantics/Administrative/FixedFines/Ecology.lean#L353) | emergency disobedience/dutyBreach/noncooperation refusal | entity | 处 10,000–50,000 | 处 100,000–500,000 |
+
+---
+
 ## 行政法规历史异文复核清单
 
 - **待核原件**。《中华人民共和国烟草专卖法实施条例》1997 年发布本第六十条（2013 年首次修订前）。[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=1185&Query=)与[北京市政府转载](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/199707/t19970703_780539.html)的下限分别为 50% 和 5%。`CnLaw.AdminVersionRegression.reversed_0` 证明前一种读数与 10% 上限在任意正基数下无法同时满足。以分计，定理中的 `amount` 为罚款额乘 100，`base` 为进货总额。
@@ -9316,6 +9680,23 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 地方性法规与规章越权备案审查契约（`LocalUltraViresContract`）
+
+依据[《中华人民共和国立法法》](https://jtyst.jl.gov.cn/zw_133208/zcfg/flfg/202309/t20230904_8792129.html)（2023 年 3 月 13 日修正，2023 年 3 月 15 日施行，见 [`corpus/legislation_law.md`](../corpus/legislation_law.md)）第 11、80–82、88、93、99、107–110 条，[《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（2021 年 1 月 22 日修订，2021 年 7 月 15 日施行，见 [`corpus/administrative_penalty_law/`](../corpus/administrative_penalty_law/README.md)）第 9、12–14 条，以及《中华人民共和国行政许可法》（2019 年 4 月 23 日修正施行，见 [`CnLawNational/S/Administrative/S043.lean`](../CnLawNational/S/Administrative/S043.lean)）第 15 条，模块 [`LocalUltraViresContract`](../CnLaw/Semantics/Administrative/FilingReview/LocalUltraViresContract.lean)（共 16 条纯内核公开定理）直接衔接 [`LocalLegislation`](../CnLaw/Semantics/Constitutional/Legislation/LocalLegislation.lean)、[`Supervision`](../CnLaw/Semantics/Constitutional/Legislation/Supervision.lean)、[`RecordReview`](../CnLaw/Semantics/Constitutional/Legislation/RecordReview.lean) 与 [`WheelchairRegistration`](../CnLaw/Semantics/Administrative/VehicleRegistration/WheelchairRegistration.lean)，构建可复用的地方规范备案审查体检契约。全景说明见[《地方备案审查与跨省横向比较专题》](local-filing-review.md)。
+
+| 法定依据与版本 | 审查维度与模型边界 | 核心证明定理 |
+|---|---|---|
+| 《立法法》第 11、80–82、88 条（2023 版） | 地方性法规侵入第 11 条绝对法律保留、先制法规在上位国家法生效当日抵触失效、设区的市地方性法规未经省级人大常委会批准公布 | `art11_reserved_matter_always_triggers_ultra_vires`、`first_mover_displacement_boundary_bridge`、`unapproved_city_regulation_flagged` |
+| 《行政处罚法》第 9、12–14 条（2021 版） | 地方性法规禁设限制人身自由与吊销营业执照；上位法已有规定须严守行为、种类与罚款幅度（分）；补充设定须履行听证论证与备案说明；部门规章与地方政府规章无上位法时限警告/通报批评/限额内罚款 | `local_reg_never_permits_freedom_or_business_license`、`local_reg_exceeding_upper_penalty_bounds_flagged`、`local_reg_supplemental_penalty_requires_procedure`、`rules_without_upper_law_reject_heavy_penalties`、`local_gov_rule_fine_over_cap_flagged` |
+| 《行政许可法》第 15、17 条（2019 版） | 禁设国家统一资格资质许可、企业设立登记及其前置许可、限制外地个人企业经营与外地商品进入许可；省级规章临时性许可严格满 1 年（12 个月）边界且须尚无地方性法规；设区的市规章、部门规章及规范性文件一律无权创设许可（`unauthorizedLicenseCreator`） | `licensing_art15_prohibited_scope_always_flagged`、`licensing_temporary_one_year_and_city_rule_boundary` |
+| 《立法法》第 93 条第 6 款、第 99、107–110 条（2023 版） | 压低全国法定最低底线（如 98 天国家产假底线）、规章无上位法依据减损权利或增加义务、全国人大常委会撤销权与公民审查建议通道、三类法学定性严格三分（`legislativeDefect` / `interpretiveGap` / `constructiveLeave`） | `floor_regression_iff`、`local_gov_rule_unbacked_burden_flagged`、`assessment_taxonomy_partition`、`hierarchy_art99_and_rule_supervision_bridge`、`npcsc_local_reg_supervision_and_citizen_suggestion_bridge` |
+| 议题 [`#245`](https://github.com/lean-cn-law/lean-cn-law/issues/245) 实证基准（北京与杭州残疾人机动轮椅车登记） | 接入 `WheelchairRegistration.screen` 对照[《北京市非机动车管理条例》](https://www.bjrd.gov.cn/rdzl/dfxfgk/dfxfg/202512/t20251201_4315157.html)第 14–15、20 条下的[北京 2026 年 12 月 2 日版办事指南](https://jtgl.beijing.gov.cn/jgj/93950/jwgk/fjdcgl/744001086/index.html)与[专项登记规定](https://jtgl.beijing.gov.cn/jgj/93950/jwgk/fjdcgl/606505/index.html)，以及经[2025 年全国人大常委会法工委备案审查报告](https://news.bjd.com.cn/2025/12/27/11489497.shtml)推动、[杭州 2026 年修法决定](https://hzdaily.hangzhou.com.cn/hzrb/2026/04/14/article_detail_1_20260414A053.html)及[杭州市政府令第 355 号](https://zfgb.hangzhou.gov.cn/9/106220263/t109220263064/530493.shtml)修订后的住所地 + 居住凭证路径 | `beijing_vs_hangzhou_wheelchair_filing_review_benchmark` |
+
+- **Fail-Closed 与三类定性隔离**：`assessment_taxonomy_partition` 证明事实未核实（`factsVerified = false`）时一律返回 `pendingVerification`（归类 `interpretiveGap`），绝不静默放行；检出任意越权或程序瑕疵归入 `ultraViresConflict`（待核 `legislativeDefect`）并按《立法法》第 108 条给出对应监督主体路径；零瑕疵且已核实归入 `lawfulLocalDiversity`（合法地方政策裁量 `constructiveLeave`）。
+- **实证边界说明**：在议题 `#245` 基准中，模型仅依据公开指南与规范文本核验“本地户籍”筛选条件相对于上位法授权的越权触发，与 `WheelchairRegistration` 一致，不推定尚未查见的北京窗口个案拒办决定或生效裁判；同时明确规范性文件/办事指南不直接落入《立法法》第 108 条列举的法规规章撤销权，而是经由备案审查移送与上级行政机关/同级人大常委会监督纠正。
+
+---
+
 ## 公证出证的十五个工作日怎样计算？材料尚可补充时如何分流？
 
 [《公证法》](https://xzfy.moj.gov.cn/c/2021-01-06/487828.shtml)第 27–31 条（2017 年修正，2018 年 1 月 1 日起施行，全国库行政法 S047）与[《公证程序规则》](https://sf.yingkou.gov.cn/008/20260703/c4698972-0ca5-44a0-8b60-07bbf0d3077d.html)第 24、25、35、48–51、64 条（司法部令第 145 号修正，[2021 年 1 月 1 日起施行](https://www.gov.cn/gbgl/f9df83cada2e43a8ac09b6da2fe552e1/files/438a0715c99f49e78e09f07ba00391ab.pdf#page=39)）。[Issuance](../CnLaw/Semantics/Administrative/Notarization/Issuance.lean) 只核验已受理的一般办证，排除[提速清单](https://www.moj.gov.cn/pub/sfbgw/zwfw/zwfwbszn/bszngzfw/202604/t20260417_533997.html)、特殊程序及地方更短承诺。
@@ -9326,6 +9707,26 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 30 条与规则第 35 条。从受理到核验时点按工作日逐日输入，起算、日历及各项所需时间由外部核定。不可抗力、补充证明材料、核实有关情况在同一天重叠只扣一次（`ledger_partition`、`excluded_block`）。已计 15 日时再加一个排除日仍在期限内，再加一个普通日即超期。固定审查事实，追加工作日不能消除超期（`fifteen_then_sixteen`、`overdue_persists`）。
 
 全国初筛线索 `6b004423f5a0` 仍待法学复核。`arbitrarily_long_ledger` 仅证明若另有任意多个已核定的核实工作日，净计数仍可为 15。规则第 35 条另要求及时告知，第 64 条对复查中的补充、核实另设六个月限制。模型不把该限制移植到首次出证，也不认定任何具体延误合理或存在立法瑕疵。
+
+---
+
+## 教育、身份与文化服务的适用边界
+
+表列版本来自全国目录，条号链接到锁定的条文，法名链接到政府发布的全文。事实均须核明，未知不作否定。年龄和年数按已满数计算，事件日序不含工作日折算、顺延和同日先后认定。各项只核所述要件。
+
+| 版本生效日 | 法律及条号 | 范围与边界 | 代表定理 |
+|---|---|---|---|
+| 1958-01-09 | [户口登记条例](https://www.cqkz.gov.cn/kz/fzhggwyh_80867/zwgk_72016/zfxxgk/hjgllyjczwgk/flfg/202603/t20260303_15487767.html) [18](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%88%B7%E5%8F%A3%E7%99%BB%E8%AE%B0%E6%9D%A1%E4%BE%8B/%E7%AC%AC018%E6%9D%A1.md) | 仅核姓名变更申请的列明主体。申请人本人不受十八岁门槛限制，父母、收养人的列明资格在满十八岁时消失。其他代理依据和准予变更另核。 | [NameChange.loss_iff](../CnLaw/Semantics/Administrative/PublicServices/Identity.lean#L21) |
+| 2018-12-29 | [义务教育法](https://xxgk.jcgov.gov.cn/szfgzbm/jcsjyj/fdzdgknr_31128/fgwj_31138/202008/t20200803_957766.shtml) [11](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%B9%89%E5%8A%A1%E6%95%99%E8%82%B2%E6%B3%95/%E7%AC%AC011%E6%9D%A1.md) | 尚未入学儿童的入学义务通常满六岁起算，地区条件不足最多推迟到七岁。因身体状况延缓另核监护人申请及乡镇政府或县级教育部门批准。仅提出申请不生效，休学另核。 | [Compulsory.independent_health_ground](../CnLaw/Semantics/Administrative/PublicServices/Education.lean#L69) |
+| 2021-01-01 | [档案法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_1b5ebeb5375f485789fd0e6bfe415a7f.html) [27](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%A1%A3%E6%A1%88%E6%B3%95/%E7%AC%AC027%E6%9D%A1.md) | 县级以上档案馆以形成满二十五年为基准。提前开放类别与延后事由分别记录，重合时保留两项标志。第28条利用路径另看已开放状态和合法证明，其他利用路径、权利限制另核。 | [Archives.default_and_exception](../CnLaw/Semantics/Administrative/PublicServices/Culture.lean#L29) |
+| 2022-05-01 | [职业教育法](https://www.sdcourt.gov.cn/jningweisfy/385991/385992/8661201/index.html) [50](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%81%8C%E4%B8%9A%E6%95%99%E8%82%B2%E6%B3%95/%E7%AC%AC050%E6%9D%A1.md) | 核验实习接纳单位的休息休假、安全卫生、保险和技能指导。上岗实习另需协议及适当报酬。已支付报酬不能补足保险缺失。仅核明列事项，校方和培训机构义务另核。 | [Placement.change_of_role](../CnLaw/Semantics/Administrative/PublicServices/Education.lean#L160) |
+| 2018-12-29 | [高等教育法](https://jyt.hlj.gov.cn/jyt/c110585/202104/c00_30609217.shtml) [19](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%AB%98%E7%AD%89%E6%95%99%E8%82%B2%E6%B3%95/%E7%AC%AC019%E6%9D%A1.md) | 博士常规路径核验硕士研究生毕业或同等学力、考试合格和相应高校或获批科研机构录取。特定学科、专业本科毕业生的直接途径另核实施办法是否满足，不能仅凭毕业判定。 | [Doctoral.direct_makes_difference](../CnLaw/Semantics/Administrative/PublicServices/Education.lean#L115) |
+| 2012-01-01 | [居民身份证法](https://www.miluo.gov.cn/25287/25292/25293/42753/content_1231204.html) [5](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%B1%85%E6%B0%91%E8%BA%AB%E4%BB%BD%E8%AF%81%E6%B3%95/%E7%AC%AC005%E6%9D%A1.md) | 对境内居住的中国公民，结合第2、7条区分未满十六岁自愿申领、监护人代办与满十六岁后的申领义务。申请与期限核定年龄分开输入，核验五年、十年、二十年和长期有效。申领时限另核。 | [ResidentCard.term_partition](../CnLaw/Semantics/Administrative/PublicServices/Identity.lean#L58) |
+| 2007-01-01 | [护照法](https://www.nia.gov.cn/n741440/n741547/c1014017/content.html) [6](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%8A%A4%E7%85%A7%E6%B3%95/%E7%AC%AC006%E6%9D%A1.md) | 普通护照以收到材料日为第0日。偏远、交通不便或特殊情况导致不能按期签发且经签发机关负责人批准，才可从十五日延至总计三十日。合理加急另核及时办理，拒发另核书面理由与两项救济告知。第7条与身份证有效期同龄对照。 | [OrdinaryPassport.extra_days_iff](../CnLaw/Semantics/Administrative/PublicServices/Identity.lean#L96) |
+| 2011-06-01 | [非物质文化遗产法](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1955) [15](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%9D%9E%E7%89%A9%E8%B4%A8%E6%96%87%E5%8C%96%E9%81%97%E4%BA%A7%E6%B3%95/%E7%AC%AC015%E6%9D%A1.md) | 境外调查者在境内调查。一个省级行政区向省级文化主管部门报批，跨区由国务院文化主管部门批准，调查结束向批准机关提交报告及取得的实物图片、资料复制件。境外组织另需境内非遗学术机构合作。第16条同意、尊重习俗和权益保护均保留。 | [Heritage.recipient_follows_scope](../CnLaw/Semantics/Administrative/PublicServices/Culture.lean#L87) |
+| 2017-03-01 | [公共文化服务保障法](https://www.ytlaishan.gov.cn/art/2024/9/27/art_104632_2948041.html) [31](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%AC%E5%85%B1%E6%96%87%E5%8C%96%E6%9C%8D%E5%8A%A1%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC031%E6%9D%A1.md) | 收费审批与款项用途同时适用于开放收费和培训等服务收费。开放收费另须每月定期向中小学生免费开放。核验服务项目、时间公示及临时停开及时公告。免费或优惠开放的具体标准另核。 | [Facility.extra_obligation_iff](../CnLaw/Semantics/Administrative/PublicServices/Culture.lean#L132) |
+| 2018-10-26 | [公共图书馆法](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/fl/202012/t20201204_905426.html) [38](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%AC%E5%85%B1%E5%9B%BE%E4%B9%A6%E9%A6%86%E6%B3%95/%E7%AC%AC038%E6%9D%A1.md) | 闭馆或更改开放时间时，不可抗力可免提前公告，服务内容、开放时间和借阅规则的公告仍单独核验。分别检查公休日开放和法定节假日有开放时间。若同时适用公共文化服务保障法第31条，另核临时停开及时公告。 | [Library.force_majeure_difference](../CnLaw/Semantics/Administrative/PublicServices/Culture.lean#L170) |
+| 2025-06-01 | [学前教育法](https://edu.sh.gov.cn/mbjy_fgwx_qt/20241126/6140e1e4c61942e5945940e67dcdb50e.html) [15](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AD%A6%E5%89%8D%E6%95%99%E8%82%B2%E6%B3%95/%E7%AC%AC015%E6%9D%A1.md) | 结合第2条，从满三岁到入小学前，核幼儿园入园考试测试禁令和必要健康检查例外。第17条分别核普惠性幼儿园接收并帮助能适应的残疾儿童，及入园争议触发的联合评估与处理义务。特殊需求告知与具体评估步骤另核。 | [Kindergarten.test_scope](../CnLaw/Semantics/Administrative/PublicServices/Education.lean#L25) |
 
 ---
 
@@ -9509,6 +9910,31 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 13 条第 2 款、第 22–23 条。合并等承继转移核对接收方名称或姓名、联系方式告知及义务延续。向其他处理者提供还要告知目的、方式和种类，核对在原范围内处理及提供时的单独同意。若接收方拟变更目的或方式，另查重新同意，原先的单独同意不能替代。两次各按其法律基础判断，第 13 条第 1 款第 2–7 项事由已确认时该次免同意，基础未明则待核（`permission_iff`、`succession_iff`、`provision_iff`、`separate_not_renewal`）。不判断新范围的其他义务。
 - 第 55 条第 3 项、第 56 条。委托与提供均须事前评估并记录，其他触发事由另行输入。核对合法正当必要性、权益影响及安全风险、保护措施三方面均有评估。已届满的留存窗口按报告与记录各自实际完整保留的周年核验（`assessment_iff`、`short_retention`）。例如两者各三年通过此项，报告两年、记录四年仍有缺项。
 - `chain_iff`、`chain_gap_iff`、`chain_review_iff` 对任意非空链证明，已确认的缺项优先，其余情形中任一环待核则全链待核。仅在所查项目全部满足时返回 `met`。[网络数据安全管理条例](https://app.www.gov.cn/govdata/gov/202409/30/520076/article.html)（2025 年 1 月 1 日起施行）第 12、14 条的网络数据义务另核，不能据此推出整体合规。
+
+---
+
+## 市场主体、监管程序和交易义务
+
+法名链接官方文本，条号链接全国目录锁定的版本。各专题单独核验所列要件。事实认定、主体身份、特别规则及其他法律的影响另核，未知事实不填否。金额单位为分，日数以起算日为第 0 日，工作日换算、节假日顺延和同日先后另核。
+
+| 施行日 | 法律及条号 | 适用条件与边界 | 代表证明 |
+|---|---|---|---|
+| 2017-12-28 | [招标投标法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_1f79dd79321441a0831f3aed697b4535.html) [37](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%8B%9B%E6%A0%87%E6%8A%95%E6%A0%87%E6%B3%95/%E7%AC%AC037%E6%9D%A1.md) | 限依法必须招标项目的两类不重叠席位，核验五人下限、奇数和专家不少于三分之二。从合规名单增加一名专家反而破坏奇数条件，增加两名可保留。资历与来源另核，利害关系人须更换。 | [TenderPanel.odd_then_even](../CnLaw/Semantics/Economic/MarketDuties/Organizations.lean#L24) |
+| 2016-12-01 | [资产评估法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a57124de6414b9eb2db48bfcdaef0c3.html) [15](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%B5%84%E4%BA%A7%E8%AF%84%E4%BC%B0%E6%B3%95/%E7%AC%AC015%E6%9D%A1.md) | 合格出资人须为从业满三年且近三年未受停止从业处罚的评估师。两人时均须合格。公司至少八名评估师和两名股东，合伙至少两名评估师，人员资格及组织效力先核定。 | [Valuation.two_owners](../CnLaw/Semantics/Economic/MarketDuties/Organizations.lean#L54) |
+| 2024-07-01 | [会计法](https://czj.sh.gov.cn/zys_8908/zcfg_8983/flfg_8984/20240816/xxfboswf0000002928.html) [36](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BC%9A%E8%AE%A1%E6%B3%95/%E7%AC%AC036%E6%9D%A1.md) [38](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BC%9A%E8%AE%A1%E6%B3%95/%E7%AC%AC038%E6%9D%A1.md) | 区分普通会计工作与主管任职。会计师以上资格和三年会计工作经历可择一满足附加条件，不能代替专业能力或排除第 38 条职务相关犯罪禁业。 | [Accounting.promotion_only_barrier](../CnLaw/Semantics/Economic/MarketDuties/Organizations.lean#L80) |
+| 2014-08-31 | [注册会计师法](https://jdjc.mof.gov.cn/ckjd/201912/t20191221_3447441.htm) [24](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B3%A8%E5%86%8C%E4%BC%9A%E8%AE%A1%E5%B8%88%E6%B3%95/%E7%AC%AC024%E6%9D%A1.md) | 只核有限责任法人形式，三十万元注册资本与五名专职注册会计师均须达标。人数充足性、业务范围和其他条件另行认定。[新法施行](https://qh.mof.gov.cn/bszn/zhengcefagui/202607/t20260724_3994228.htm)的 2027 年 1 月 1 日起，本版返回未适用。 | [AuditFirm.old_permission_iff](../CnLaw/Semantics/Economic/MarketDuties/Organizations.lean#L106) |
+| 2024-09-13 | [统计法](https://www.stats.gov.cn/gk/tjfg/tjfl/202410/P020241211632705411409.pdf#page=10) [38](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%BB%9F%E8%AE%A1%E6%B3%95/%E7%AC%AC038%E6%9D%A1.md) | 县级以上政府统计机构检查，人员不足两名但出示证件仍违反人数要求。本款明示的拒绝事由限未出示证件。调查或核查中登记保存有关资料还须负责人批准。 | [Statistics.staffing_without_express_refusal](../CnLaw/Semantics/Economic/MarketDuties/Supervision.lean#L20) |
+| 2007-01-01 | [银行业监督管理法](https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=879932) [34](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%93%B6%E8%A1%8C%E4%B8%9A%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%B3%95/%E7%AC%AC034%E6%9D%A1.md) | 审慎监管现场检查按缺任一文件可拒绝的读法核验。没有明示拒绝事由仍不足以封存资料，须有负责人批准、资料相关性和转移、隐匿或毁损风险。两种证件读法见下。 | [BankInspection.no_refusal_still_insufficient](../CnLaw/Semantics/Economic/MarketDuties/Supervision.lean#L64) |
+| 2022-08-01 | [期货和衍生品法](https://jdjc.mof.gov.cn/fgzd/202205/t20220518_3811215.htm) [62](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%9C%9F%E8%B4%A7%E5%92%8C%E8%A1%8D%E7%94%9F%E5%93%81%E6%B3%95/%E7%AC%AC062%E6%9D%A1.md) | 同日受理分项核验。注册资本变更并调整股权结构，或监管规定的其他重大事项，按二十日决定。第 1、2、4 项按六十日。两组并存须分别及时，核准与否均计决定。 | [FuturesApproval.two_clocks](../CnLaw/Semantics/Economic/MarketDuties/Supervision.lean#L101) |
+| 2004-02-01 | [中国人民银行法](https://fgw.sh.gov.cn/ys-hqjrfw-1.3.1.1/20240820/a73ac7fd3b714200ba2c7402831447ea.html) [28](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95/%E7%AC%AC028%E6%9D%A1.md) [29](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95/%E7%AC%AC029%E6%9D%A1.md) [30](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95/%E7%AC%AC030%E6%9D%A1.md) | 商业银行贷款以货币政策需要和整月合同一年上限为界。国务院决定只例外许可特定非银行金融机构贷款，不延伸到担保、财政透支或直接认购、包销政府债券。 | [CentralBank.no_transfer](../CnLaw/Semantics/Economic/MarketDuties/Supervision.lean#L148) |
+| 2015-04-24 | [邮政法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a75c57f63864fc88e8ccfcca0e8c352.html) [19](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%82%AE%E6%94%BF%E6%B3%95/%E7%AC%AC019%E6%9D%A1.md) | 完整一周。城市营业至少六日且每日投递，乡镇政府所在地营业至少五日、投递至少五次。集中投递无法替代每日投递。另有规定的地区另核。 | [Postal.daily_implies_weekly](../CnLaw/Semantics/Economic/MarketDuties/Transactions.lean#L27) |
+| 2018-01-01 | [标准化法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d7040b9f1d0f4980a0e55089a57bf37d.html) [27](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%A0%87%E5%87%86%E5%8C%96%E6%B3%95/%E7%AC%AC027%E6%9D%A1.md) | 逐项核对标准名称、编号。自行制定的企业标准还要公开功能指标，产品另有性能指标。公共平台是鼓励渠道，信息公开不保证技术达标。 | [Standards.service_vs_product](../CnLaw/Semantics/Economic/MarketDuties/Transactions.lean#L73) |
+| 2018-12-29 | [产品质量法](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_579118cd202a45fba28b7edfd9f6fd72.html) [42](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%B3%95/%E7%AC%AC042%E6%9D%A1.md) [41](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%B3%95/%E7%AC%AC041%E6%9D%A1.md) [43](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%B3%95/%E7%AC%AC043%E6%9D%A1.md) | 限缺陷致人身或产品以外财产损害。区分生产者三种举证免责、销售者过错及无法指明来源。无致缺陷过错时，指明生产者或供货者之一即可排除本条来源责任。已赔偿与最终责任归属另决定追偿。 | [Product.innocent_seller](../CnLaw/Semantics/Economic/MarketDuties/Transactions.lean#L116) |
+| 2014-08-31 | [政府采购法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_47b5807c40c040368eb5f13b489d6c43.html) [49](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%B3%95/%E7%AC%AC049%E6%9D%A1.md) [31](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%94%BF%E5%BA%9C%E9%87%87%E8%B4%AD%E6%B3%95/%E7%AC%AC031%E6%9D%A1.md) | 第 49 条同标的、其他条款不变、协商一致时，拆分补充合同不能绕过累计一成上限。另比第 31 条第 3 项货物或服务添购，按原项目一致性或服务配套及原供应商必要性独立判断。 | [Procurement.no_splitting](../CnLaw/Semantics/Economic/MarketDuties/Transactions.lean#L154) |
+| 2019-01-01 | [电子商务法](https://www.cac.gov.cn/2018-09/01/c_1123362506.htm) [34](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%94%B5%E5%AD%90%E5%95%86%E5%8A%A1%E6%B3%95/%E7%AC%AC034%E6%9D%A1.md) | 平台规则修改须首页显著征求意见、合理保障表达并提前七日公示。拒绝修改并要求退出的，除不得阻止外仍按修改前规则承责。 | [Platform.exit_breach](../CnLaw/Semantics/Economic/MarketDuties/Transactions.lean#L188) |
+| 2020-01-01 | [外商投资法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_b8551debdf8a4ddd91a9cb1bdb80dd9e.html) [28](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%A4%96%E5%95%86%E6%8A%95%E8%B5%84%E6%B3%95/%E7%AC%AC028%E6%9D%A1.md) [29](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%A4%96%E5%95%86%E6%8A%95%E8%B5%84%E6%B3%95/%E7%AC%AC029%E6%9D%A1.md) | 负面清单外实行内外资一致管理，仍须独立判断项目核准或备案。手续完备不消除禁止投资或限制条件未满足的障碍。 | [Investment.procedural_obstacle](../CnLaw/Semantics/Economic/MarketDuties/Transactions.lean#L216) |
+
+[经济法复核队列 #445](https://github.com/lean-cn-law/lean-cn-law/issues/445) · 《银行业监督管理法》第 34 条第 2 款。若合法证件、检查通知书只出示一项，按未完整出示或两件全未出示理解，在检查人员达到两名时结论分歧。[两种读法及证明](../CnLaw/Semantics/Economic/MarketDuties/Supervision.lean)均待法学核对。其他法源的拒绝权另核。
 
 ---
 
@@ -9778,6 +10204,26 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 照护、就业与社会参与
+
+日期为全国目录所列版本的施行日。点击条号查看固定版本原文，点击定理查看可执行规则。适用范围、事实认定和例外依据须逐项查明，未知事实不得填否。
+
+| 施行日 | 法律及条号 | 范围与边界 | 证明 |
+|---|---|---|---|
+| 2024-04-26 | 未成年人保护法 [21](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E4%BF%9D%E6%8A%A4%E6%B3%95/%E7%AC%AC021%E6%9D%A1.md) | 区分无人看护、临时照护不适格、脱离监护单独生活。满八岁仍可能需要特别照顾。只核本条的禁止范围。 | [ChildCare.two_independent_limits](../CnLaw/Semantics/Social/CareAndAccess/Care.lean#L26) |
+| 2022-01-01 | 家庭教育促进法 [20](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AE%B6%E5%BA%AD%E6%95%99%E8%82%B2%E4%BF%83%E8%BF%9B%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md), [21](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AE%B6%E5%BA%AD%E6%95%99%E8%82%B2%E4%BF%83%E8%BF%9B%E6%B3%95/%E7%AC%AC021%E6%9D%A1.md) | 父母分居或离异并依法委托照护时，两组义务并存。法定例外只针对阻碍另一方实施家庭教育。 | [FamilyEducation.exception_scope](../CnLaw/Semantics/Social/CareAndAccess/Care.lean#L76) |
+| 2018-12-29 | 老年人权益保障法 [2](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%80%81%E5%B9%B4%E4%BA%BA%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC002%E6%9D%A1.md), [19](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%80%81%E5%B9%B4%E4%BA%BA%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC019%E6%9D%A1.md), [20](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%80%81%E5%B9%B4%E4%BA%BA%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md), [21](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%80%81%E5%B9%B4%E4%BA%BA%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC021%E6%9D%A1.md) | 以已认定的赡养人为对象。满六十周岁的公民同意订约仍须核协议内容及实际履行。放弃继承和再婚均不消灭请求。仅查干涉离婚、再婚，婚后生活另核。 | [Support.agreement_and_performance](../CnLaw/Semantics/Social/CareAndAccess/Care.lean#L123) |
+| 2023-01-01 | 妇女权益保障法 [43](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%A6%87%E5%A5%B3%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC043%E6%9D%A1.md), [44](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%A6%87%E5%A5%B3%E6%9D%83%E7%9B%8A%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC044%E6%9D%A1.md) | 五项招录行为逐项核国家例外。已录用时再核第44条第1款个人合同或服务协议，集体合同另核。 | [Recruitment.exhaustive](../CnLaw/Semantics/Social/CareAndAccess/Work.lean#L28) |
+| 2018-12-29 | 职业病防治法 [35](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%81%8C%E4%B8%9A%E7%97%85%E9%98%B2%E6%B2%BB%E6%B3%95/%E7%AC%AC035%E6%9D%A1.md) | 第2款针对接触职业病危害的劳动者。依次记录上岗前未检、禁忌岗位、未调离或未妥善安置、离岗前未检即解除或终止，允许同时命中。 | [HealthCheck.clear_iff](../CnLaw/Semantics/Social/CareAndAccess/Work.lean#L76) |
+| 2021-09-01 | 安全生产法 [24](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AE%89%E5%85%A8%E7%94%9F%E4%BA%A7%E6%B3%95/%E7%AC%AC024%E6%9D%A1.md), [26](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AE%89%E5%85%A8%E7%94%9F%E4%BA%A7%E6%B3%95/%E7%AC%AC026%E6%9D%A1.md) | 第24条分行业核配置，其他单位一百人整仍可仅配兼职。第26条第4款任免告知对象范围更窄。经营与装卸分别认定。 | [SafetyStaff.part_time_only](../CnLaw/Semantics/Social/CareAndAccess/Work.lean#L118) |
+| 2018-10-26 | 残疾人保障法 [50](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%AE%8B%E7%96%BE%E4%BA%BA%E4%BF%9D%E9%9A%9C%E6%B3%95/%E7%AC%AC050%E6%9D%A1.md) | 前两款分别核对免费携带必备辅助器具、持证盲人乘坐适用的市内公共交通和盲人读物邮件免费寄递。其他地方优惠另核。 | [Mobility.independent_entitlements](../CnLaw/Semantics/Social/CareAndAccess/Participation.lean#L22) |
+| 2023-09-01 | 无障碍环境建设法 [30](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%97%A0%E9%9A%9C%E7%A2%8D%E7%8E%AF%E5%A2%83%E5%BB%BA%E8%AE%BE%E6%B3%95/%E7%AC%AC030%E6%9D%A1.md) | 财政资金设立的电视台同步字幕要求独立。具备条件时每天至少一次配播手语的新闻，多播不能跨日抵扣。逐步扩大范围另核。 | [Broadcast.every_day](../CnLaw/Semantics/Social/CareAndAccess/Participation.lean#L52) |
+| 2021-06-01 | 预防未成年人犯罪法 [44](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A2%84%E9%98%B2%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E7%8A%AF%E7%BD%AA%E6%B3%95/%E7%AC%AC044%E6%9D%A1.md), [45](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A2%84%E9%98%B2%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E7%8A%AF%E7%BD%AA%E6%B3%95/%E7%AC%AC045%E6%9D%A1.md) | 第44条专门教育和第45条第1款专门矫治教育分别核对事由、评估同意和共同决定主体。结论只表示有权决定。第43条申请路径另核。 | [EducationRoutes.school_grounds](../CnLaw/Semantics/Social/CareAndAccess/Participation.lean#L103) |
+| 1999-09-01 | 公益事业捐赠法 [16](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%AC%E7%9B%8A%E4%BA%8B%E4%B8%9A%E6%8D%90%E8%B5%A0%E6%B3%95/%E7%AC%AC016%E6%9D%A1.md), [18](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%85%AC%E7%9B%8A%E4%BA%8B%E4%B8%9A%E6%8D%90%E8%B5%A0%E6%B3%95/%E7%AC%AC018%E6%9D%A1.md) | 核对收据、登记和保管。订有协议时改变用途须确有必要且经同意。未订协议时不推断捐赠财产可任意使用。 | [PublicDonation.change_iff](../CnLaw/Semantics/Social/CareAndAccess/Donations.lean#L28) |
+| 2017-05-08 | 红十字会法 [21](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%BA%A2%E5%8D%81%E5%AD%97%E4%BC%9A%E6%B3%95/%E7%AC%AC021%E6%9D%A1.md) | 查询、复制与要求改正分开。核对违反指定用途、滥用及拒不改正，区分民政投诉、举报和法院起诉。尚未回复不直接当作拒绝。反馈义务另核。 | [RedCross.recourse_iff](../CnLaw/Semantics/Social/CareAndAccess/Donations.lean#L69) |
+
+---
+
 ## 女职工劳动保护的按人罚款与固定区间
 
 [女职工劳动保护特别规定](https://xzfg.moj.gov.cn/front/law/detail?LawID=343)（国务院令第 619 号，2012 年 4 月 28 日施行）第 13 条对应 [WomenWorkerPenalty](../CnLaw/Semantics/Social/LaborContract/WomenWorkerPenalty.lean)。每次核验一项已确认的用人单位违法行为，沿用条文所列县级以上人民政府部门名称。模型不判断现行机构分工或多个行为如何并罚。
@@ -9826,6 +10272,27 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 第 5 条第 2 款，不认定工伤 | 在因工外出期间，从事与工作或所指派的外出学习、开会无关的个人活动而受伤。 |
 
 证据情况待查与已查明没有相应证据分开处理。工作关联、合理区域和证据判断由外部核实。`recognition` 与 `denial` 均以已发生伤害为前提。`review` 表示仍有影响结果的事实待查，未命中列举项不能推出相反认定应获支持。
+
+---
+
+## 劳动争议司法解释（一）竞业限制补偿、解除与成本倒挂悬崖联动（`CnLaw/Semantics/Social/Labor/LaborDisputeInterpCore.lean`）
+
+[官方全文](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [司法解释（一）语料](../corpus/labor_dispute_interp1.md) · [劳动合同法语料](../corpus/labor_contract_law.md) · [形式化模型](../CnLaw/Semantics/Social/Labor/LaborDisputeInterpCore.lean)
+
+本专题依据《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》（法释〔2020〕26号，2020年12月29日发布，2021年1月1日起施行）第三十六至四十条，直接联动《中华人民共和国劳动合同法》（2012年12月28日修正，2013年7月1日起施行）第二十三至二十四条，并对照2025年9月1日起施行的《劳动争议司法解释（二）》（法释〔2025〕12号，第十三、十五、二十一条，确认解释（一）第三十六至四十条持续有效），同时桥接仓库既有的 `NoncompeteCompensation` 与 `LaborNoncompete` 模块。全部 17 条公开定理均通过纯 Lean 4.36.0 内核与标准公理审计，月补偿以 `1/120` 分精确整数单位表达，零舍入误差。
+
+| 法条联动 | 填补的主法空白、精确交叉点或解释分歧 | 核心定理 |
+|---|---|---|
+| 劳动合同法第 23–24 条 + 解释（二）第 13 条 | 24 个月法定最高竞业限制期拆分守恒（24 个月全额有效 vs 25 个月剥离 1 个月）；普通非保密员工直接排除，名义负保密岗位但实际未知悉/接触商业秘密或知识产权保密事项者依解释（二）第 13 条触发条款不生效 | `art24_term_cap_conserved_and_boundary`、`art24_and_interp2_art13_exposure_gate` |
+| 解释（一）第 36 条 ↔ 劳动合同法第 23 条 | 填补劳动合同法第 23 条未写明“约定竞业限制但未约定经济补偿标准”时的兜底空白；证明当地月最低工资严格支配 30% 月均工资的精确充要条件为**前 12 个月总工资严格低于最低工资的 40 倍**（月均工资 `< 10/3` 倍最低工资）；同时揭示双方约定了低于最低工资的象征性补偿时文义维持与司法兜底重定之间的分歧（`interpretiveGap`） | `art36_bridges_noncompete_compensation`、`art36_dominates_both_floors`、`art36_minimum_wage_crossover_iff`、`art36_monotone_in_wages_and_min_wage`、`art36_low_agreed_amount_divergence` |
+| 解释（一）第 38 条 | 桥接 `NoncompeteCompensation.article38Request`，证成 2 个月与 3 个月未付边界及“因用人单位原因”归责门控；并按反隐藏冲突铁律，借助 `CnLaw.Interpretation.DisagreeOn` 显性证成原文“约定了竞业限制和经济补偿”对第 36 条未约定补偿场景的文义沉默与目的扩张分歧（`interpretiveGap`） | `art38_bridges_existing_when_comp_agreed`、`art38_three_month_exact_boundary_and_attribution`、`art38_omitted_compensation_interpretive_divergence` |
+| 解释（一）第 39–40 条 ↔ 劳动合同法第 24 条 | 首次形式化第 39 条用人单位单方解除并额外支付 3 个月补偿规则：剩余期限 `≥ 3` 个月时双口径一致且提前解除节省 `(剩余月数 - 3)` 个月支出；**当剩余期限仅剩 1 或 2 个月时，按第 39 条第 2 款严格文义额外付 3 个月将导致提前解除比履满全期更贵，并在 24 个月协议第 22/23 个月解除时总付达 25/26 个月，突破劳动合同法第 24 条 24 个月上限**，与实务剩余期限封顶口径形成精确 `DisagreeOn` 分歧；同时证成第 40 条支付违约金不消灭继续履行义务 | `art39_expired_agreement_fail_closed`、`art39_at_least_three_remaining_agrees_and_saves`、`art39_short_remaining_term_cost_inversion`、`art39_short_remaining_interpretive_divergence`、`art40_breach_penalty_does_not_extinguish_continued_performance`、`labor_dispute_interp_integrated_concrete` |
+
+**典型算例与规范边界说明**：
+
+- **第 36 条 40 倍最低工资精确交叉点**：以履行地月最低工资 2,500 元（250,000 分）为例，精确交叉点恰为离职前 12 个月总工资 100,000 元（月均 8,333.33… 元）。若前 12 个月总工资为 99,999.99 元，30% 月均工资为 2,499.99975 元，由最低工资 2,500 元兜底；若前 12 个月总工资为 100,000.01 元，则由 30% 月均工资（2,500.00025 元）支配，以 `1/120` 分整数精确刻画，无任何舍入偏差。
+- **第 39 条剩余不足 3 个月的成本倒挂悬崖**：在一份有效期限为 24 个月的竞业限制协议中，若用人单位在第 6 个月单方解除，共付 9 个月补偿（较履满全期节省 15 个月）；在第 21 个月解除，共付 24 个月（与履满全期持平）；但在第 22 个月（仅剩 2 个月）解除时，按第 39 条第 2 款文义须额外付 3 个月，合计支付 25 个月，既比继续限制至满期多付 1 个月，又超过劳动合同法第 24 条 24 个月最长竞业期。模型将文义口径与实务“以剩余期限为限”口径并列呈现为待复核解释张力（`interpretiveGap`），供法学界与立法司法实务评估。
+- **建模边界**：竞业限制地域与行业范围的合理比例、违约金酌减、以及地方特别立法（如深圳技术秘密 50% 最低标准）由既有 `Noncompete` / `NoncompeteCompensation` 模块或个案事实裁量另行处理。
 
 ---
 
@@ -9918,6 +10385,26 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 `checkFine` 以整数分核验拟罚金额，含两端。金额越界时直接排除，在区间内且逾期事实未明时返回 `none`。期限尚未届满和按期改正均未触发这两条的罚款条件。模型不决定是否实际处罚，也不合并多个违法行为。
 
 第 53 条第 2 款还要求依法责令加付赔偿金。`additionalOrder` 只核验前款第 1、2 项的列举范围。适用[劳动合同法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012 年修正）第 85 条时，限期支付、逾期不支付等要件另核，不能用罚款区间计算赔偿金。
+
+---
+
+## 六省市婚育假期横向比较与国家 98 天底线不减损（`SixProvinceFamilyLeave`）
+
+围绕上位国家法——《中华人民共和国人口与计划生育法》（2021 年 8 月 20 日修正施行，见 [`CnLawNational/S/Administrative/S039.lean`](../CnLawNational/S/Administrative/S039.lean)）第 25 条与[《女职工劳动保护特别规定》](https://xzfg.moj.gov.cn/front/law/detail?LawID=343)（国务院令第 619 号，2012 年 4 月 28 日施行，见 [`corpus/women_workers_protection.md`](../corpus/women_workers_protection.md) 第 29 行）第 7 条第 1 款——模块 [`SixProvinceFamilyLeave`](../CnLaw/Semantics/Social/LocalComparison/SixProvinceFamilyLeave.lean)（共 16 条纯内核公开定理）直接复用 [`MaternityLeave`](../CnLaw/Semantics/Social/LaborContract/MaternityLeave.lean) 的国家 98 天基础产假公式并接入 [`LocalUltraViresContract`](../CnLaw/Semantics/Administrative/FilingReview/LocalUltraViresContract.lean) 的全国底线备案审查契约，在相同家庭与生育事实下横向比对**北京、上海、广东、深圳、浙江、江苏**六地现行法定婚假、产假（含难产与多胞胎）、陪产假/护理假及育儿假，并按各省官方配套规章与实施口径精确区分六类假期计算单位（`LeaveUnit`）。专题解读见[《地方备案审查与跨省横向比较专题》](local-filing-review.md)。
+
+| 法域 | 核验现行法源与生效日期 | 婚假 | 顺产一孩总产假（二/三孩） | 难产加假 | 陪产假/护理假 | 育儿假（单方/年，子女 < 3 岁） |
+|---|---|---|---|---|---|---|
+| **国家底线** | 《女职工劳动保护特别规定》第 7 条（2012-04-28）；《人口与计划生育法》第 25 条（2021-08-20）；〔80〕劳总薪字 29 号（1980-02-20） | 1–3 天（各地加假以 3 天基准） | 98 天（自然日） | +15 天 | 无国家统一天数 | 法律支持有条件地方设立 |
+| **北京** | 《北京市人口与计划生育条例》（2021-11-26 修正施行）第 16、19 条；市人社局婚假工作日口径 | 10 日（**工作日**，`workingDays`，3 + 7） | 158 日（98 + 60；延长假条文写“日”未载换算口径 `statutoryDaysUnspecified`） | +15 天 | 15 日（条文写“日”未载换算口径 `statutoryDaysUnspecified`） | **5 个工作日**（`workingDays`） |
+| **上海** | 《上海市人口与计划生育条例》（2021-11-25 修正）第 31 条；《上海市计划生育奖励与补助若干规定》（沪府规〔2022〕18 号，2022-11-01 施行）第 2–3 条 | 10 天（3 + 7，**增加的 7 天遇法定节假日顺延**） | 158 天（98 自然日 + 60 天生育假**遇法定节假日顺延**） | +15 天 | 10 天（**遇法定节假日顺延**） | 5 天（条文写“各 5 天”未标自然日 `statutoryDaysUnspecified`，实务多按工作日） |
+| **广东** | 《广东省人口与计划生育条例》（2021-12-01 修正）第 30 条；粤府令第 227 号（2017-02-01）第 11 条；粤人社规〔2023〕17 号（2023-07-01）第 3、9 条 | 3 天（自然日，第 9 条明文不另加） | **178 天**（自然日，98 + 80 奖励假） | **+30 天**（一孩难产达 208 天） | 15 日（自然日） | 10 日（自然日，第 9 条明文不另加） |
+| **深圳** | 原《深圳经济特区人口与计划生育条例》（2017-03-21 废止）及原《深圳市计划生育若干规定》（2023-04-06 深圳市政府令第 348 号废止）废止后，统一适用广东现行上述规定 | 3 天（自然日） | **178 天**（自然日，98 + 80 奖励假） | **+30 天**（一孩难产达 208 天） | 15 日（自然日） | 10 日（自然日） |
+| **浙江** | 《浙江省人口与计划生育条例》（2021-11-25 修正）第 22 条；《浙江省婚假规定》（公告第 24 号，2024-09-27 施行）第 3、9 条；省政府令第 402 号（2023-12-29）第 14 条；省卫健委实施口径 | **13 天**（不计国家法定休假日、休息日；第 9 条含施行前 1 年内结婚补足规则） | 158 天（一孩）/ **188 天**（二、三孩，均明文按自然日；四孩及以上返回 `none`） | +15 天 | **15 天**（省卫健委口径不含法定节假日、休息日和职业假） | **10 天**（省卫健委口径不含法定节假日、休息日和职业假） |
+| **江苏** | 《江苏省人口与计划生育条例》（2021-09-29 第四次修正）第 24 条；《实施方案》（苏发〔2022〕8 号，2022-02-10）第 13 项及省官方口径；省政府令第 122 号（2018-07-01）第 12 条 | **13 天**（不计国家法定休假日，3 + 10） | 条例底线 **128 天**（+30）/ 实施方案 **158 天**（+60，延长部分不计法定休假日） | +15 天 | 15 天（不计法定休假日） | 条例未定天数（`none`）/ 方案 **10 天**（不计国家法定休假日） |
+
+- **国家 98 天底线不减损与合法地方多样性**：`zero_infants_returns_none`、`all_six_provinces_never_regress_below_national_floor`、`compliant_birth_strictly_exceeds_national_floor`、`noncompliant_birth_keeps_national_floor` 与 `six_provinces_pass_national_floor_filing_review` 联合证明：在全部六省市与江苏双口径下，任一有效分娩均严格不低于国家第 7 条基础产假（符合法规 1–3 孩生育至少高出 30 天；即使非合规生育也完整保留国家 98 天底线），并在 `LocalUltraViresContract` 下统一归类为《人口与计划生育法》第 25 条授权范围内的合法地方政策差异（`constructiveLeave`）。
+- **同事实横向分化、时际过渡与特区废止对齐**：`same_fact_first_child_maternity_divergence`、`same_fact_second_child_zhejiang_leads`、`same_fact_difficult_birth_guangdong_shenzhen_advantage`、`same_fact_marriage_leave_divergence`、`same_fact_paternity_and_parental_divergence`、`parental_leave_three_year_age_boundary`、`shenzhen_aligns_with_guangdong_after_repeal`、`zhejiang_marriage_leave_2024_effective_boundary` 与 `zhejiang_marriage_art9_transitional_catchup` 精确刻画六地天数与计算口径分化、三周岁边界、深圳废止特区旧规后自 2023-07-01 起与广东完全对齐，以及《浙江省婚假规定》2024-09-27 生效前适用闸门与第 9 条“施行前登记结婚未满一年可补足至 13 天”过渡规则。
+- **反隐藏规范留白与适用边界**：`zhejiang_fourth_child_extension_gap` 如实保留浙江第 22 条第 1 款未列举四孩及以上延长天数的法定文本空白（返回 `none`，属地方条例待明示口径，不损及国家 98 天底线）；`jiangsu_statute_vs_implementing_plan_gap` 显性区分江苏地方性法规底线（+30 天、育儿假留白）与党委政府《实施方案》（+60 天、育儿假 10 天）。育儿假按单名未满 3 周岁子女的条文基准建模，多孩是否叠加（如上海沪府规〔2022〕18 号第 3 条按子女数累计、广东/江苏实务口径不叠加）及北京第 19 条第 2、4 款经单位同意另增 1–3 个月或配偶间调配假期均留作外部实务口径，不混入法定刚性底线。
 
 ---
 
@@ -10364,6 +10851,36 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 法定期间的起算与程序衔接
+
+以全国目录中相应版本的条文为准。点击条号查看锁定的镜像文本，点击定理查看模型和输入。表中核验各条明示的期间和相关条件。事实、适用主体、指定机关、同日先后和是否适用特别规定须先核明，未知事实不填否。各条之外的救济竞合、强制执行通则与法定顺延另核。
+
+[日数模型](../CnLaw/Semantics/Procedural/StatutoryPeriods/DayCount.lean)按原始日序计算。触发当日为第 0 日，当日触发后至第 n 日均落入窗口，早于触发另行识别。窗口外不直接推定行为无效。公历换算调用 [TimePeriod](../CnLaw/Kernel/TimePeriod.lean)，筹设周年无对应日时取月末。工作日折算、节假日顺延和末日截止时刻依具体程序另行核实。
+
+| 版本生效日 | 法律及条号 | 专题范围 | 代表定理 |
+|---|---|---|---|
+| 2001-02-28 | [民族区域自治法 20](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%97%8F%E5%8C%BA%E5%9F%9F%E8%87%AA%E6%B2%BB%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md) | 上级收到报告后 60 日内答复。不同意、未答复和已批准分开处理，迟复不自动赋权 | [Autonomy.authorization_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L24) |
+| 2009-08-27 | [集会游行示威法 31](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%9B%86%E4%BC%9A%E6%B8%B8%E8%A1%8C%E7%A4%BA%E5%A8%81%E6%B3%95/%E7%AC%AC031%E6%9D%A1.md) | 对第 28 条第 2 款或第 30 条拘留不服并对裁决不服。接到通知、接到申诉、接到裁决通知各起算 5 日，两段送达时间另计 | [Assemblies.elapsed_bound](../CnLaw/Semantics/Procedural/StatutoryPeriods/Proceedings.lean#L29) |
+| 1999-12-20 | [澳门特别行政区基本法 55](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%BE%B3%E9%97%A8%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E5%9F%BA%E6%9C%AC%E6%B3%95/%E7%AC%AC055%E6%9D%A1.md) | 短期不能履职与职位出缺分别核验。出缺时代理须报批，另核第 47 条程序和 120 日期限 | [Macao.vacancy_duties](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L57) |
+| 2026-01-01 | [村民委员会组织法 24](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%9D%91%E6%B0%91%E5%A7%94%E5%91%98%E4%BC%9A%E7%BB%84%E7%BB%87%E6%B3%95/%E7%AC%AC024%E6%9D%A1.md) | 从新一届产生起算 10 日，另核村民选举委员会主持及乡、民族乡或镇政府监督 | [Village.handover_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L80) |
+| 2024-11-08 | [各级人民代表大会常务委员会监督法 41](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%B8%B8%E5%8A%A1%E5%A7%94%E5%91%98%E4%BC%9A%E7%9B%91%E7%9D%A3%E6%B3%95/%E7%AC%AC041%E6%9D%A1.md) | 两高具体应用法律的解释，公布后 30 日内向全国人大常委会备案，区分作出日和公布日 | [Oversight.filing_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L103) |
+| 2009-08-27 | [教师法 39](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%95%99%E5%B8%88%E6%B3%95/%E7%AC%AC039%E6%9D%A1.md) | 学校等教育机构侵权或处理争议，教育行政部门接诉后 30 日内处理。对地方行政部门的另一途径仅标明本条未列天数 | [Teacher.thirty_day_scope](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L147) |
+| 2026-09-01 | [律师法 24](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%BE%8B%E5%B8%88%E6%B3%95/%E7%AC%AC024%E6%9D%A1.md) | 律师事务所多项变更可并存，分别核原审核部门批准及住所、合伙人变更后 15 日内备案 | [LawFirm.concurrent](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L172) |
+| 2018-12-29 | [民办教育促进法 14](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E6%B0%91%E5%8A%9E%E6%95%99%E8%82%B2%E4%BF%83%E8%BF%9B%E6%B3%95/%E7%AC%AC014%E6%9D%A1.md) | 受理筹设后 30 日内书面决定，核准附批准书，否决说明理由。筹设满 3 年另按周年对应日核算，超过才重报 | [PrivateSchool.decision_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L202) |
+| 2020-07-01 | [社区矫正法 49](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E5%8C%BA%E7%9F%AB%E6%AD%A3%E6%B3%95/%E7%AC%AC049%E6%9D%A1.md) | 暂予监外执行且收监条件已核明。收到建议书后 30 日内作决定，送达、抄送与立即执行主体分开核验 | [CommunityCorrection.complete_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Proceedings.lean#L78) |
+| 2025-01-01 | [学位法 23](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AD%A6%E4%BD%8D%E6%B3%95/%E7%AC%AC023%E6%9D%A1.md) | 仅对非学位授予单位的应届毕业生单独核验毕业单位推荐。按申请截止日而非提前提交日起算 60 日，检查受理决定及通知顺序 | [Degree.review_window](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L242) |
+| 2018-10-26 | [计量法 31](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%AE%A1%E9%87%8F%E6%B3%95/%E7%AC%AC031%E6%9D%A1.md) | 接到处罚通知起 15 日的起诉窗口。仅就罚款或没收违法所得，核验期满未诉且未履行 | [Metrology.application_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Proceedings.lean#L108) |
+| 2018-12-29 | [预算法 80](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E9%A2%84%E7%AE%97%E6%B3%95/%E7%AC%AC080%E6%9D%A1.md) | 决算获批后 20 日内批复部门，部门收到后 15 日内批复所属单位。证明含在途时间的上界及可达性 | [FinalAccounts.bound_with_transit](../CnLaw/Semantics/Procedural/StatutoryPeriods/Fiscal.lean#L15) |
+| 2022-01-01 | [审计法 44](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%AE%A1%E8%AE%A1%E6%B3%95/%E7%AC%AC044%E6%9D%A1.md) | 被审计单位收到报告后 10 日内送交书面意见。对有意见的记录另核报送前征求及一并报送 | [AuditReport.combined_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Fiscal.lean#L41) |
+| 2019-04-23 | [建筑法 8](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%BB%BA%E7%AD%91%E6%B3%95/%E7%AC%AC008%E6%9D%A1.md) | 接到申请后 7 日发证，仅在 6 项条件齐备时触发，规划许可和拆迁分别按需判断 | [Construction.trigger_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Institutions.lean#L282) |
+| 2025-10-28 | [环境保护税法 20](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%8E%AF%E5%A2%83%E4%BF%9D%E6%8A%A4%E7%A8%8E%E6%B3%95/%E7%AC%AC020%E6%9D%A1.md) | 核验数据比对，申报数据异常或未按期申报可提请复核。已提请时以收到数据起算 15 日，按复核数据调整税额另核 | [EnvironmentalTax.complete_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Fiscal.lean#L76) |
+| 2018-07-01 | [烟叶税法 9](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E7%83%9F%E5%8F%B6%E7%A8%8E%E6%B3%95/%E7%AC%AC009%E6%9D%A1.md) | 按纳税义务发生月的公历月末起算 15 日。申报与缴税分别核验，含闰年 2 月 | [TobaccoLeaf.both_actions_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Fiscal.lean#L138) |
+| 2019-09-01 | [耕地占用税法 13](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E8%80%95%E5%9C%B0%E5%8D%A0%E7%94%A8%E7%A8%8E%E6%B3%95/%E7%AC%AC013%E6%9D%A1.md) | 分别核验共享、配合与定期供数。异常或未按期申报纳税可提请复核，收到复核申请起算 30 日 | [FarmlandTax.record_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Fiscal.lean#L105) |
+| 2020-01-01 | [土地管理法 83](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9C%9F%E5%9C%B0%E7%AE%A1%E7%90%86%E6%B3%95/%E7%AC%AC083%E6%9D%A1.md) | 已责令限期拆除。制止续建单独判断。申请执行仅核接到决定起 15 日起诉期届满、未诉且未拆，不推定另定拆除期限已满或可立即执行 | [Land.stop_during_suit_window](../CnLaw/Semantics/Procedural/StatutoryPeriods/Proceedings.lean#L143) |
+| 2018-10-26 | [国际刑事司法协助法 33](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/%E6%B3%95%E5%BE%8B/%E5%9B%BD%E9%99%85%E5%88%91%E4%BA%8B%E5%8F%B8%E6%B3%95%E5%8D%8F%E5%8A%A9%E6%B3%95/%E7%AC%AC033%E6%9D%A1.md) | 证人、鉴定人离境前，核对条约期限或通知后 15 日。不可抗力等致不能离境时保留保护，入境后违法犯罪被采取强制措施仅涉及人身自由分支 | [JudicialAssistance.expiry_iff](../CnLaw/Semantics/Procedural/StatutoryPeriods/Proceedings.lean#L195) |
+
+---
+
 ## 第三人撤销之诉的对象和程序排除
 
 [民事诉讼法](https://enipc.court.gov.cn/zh-cn/news/view-6231.html)第 57–59 条（2023 年修正，[2024 年 1 月 1 日起施行](https://www.court.gov.cn/xinshidai/xiangqing/410562.html)）与[民诉法解释](https://ipc.court.gov.cn/zh-cn/news/view-6228.html)第 290、293–295 条（2022 年修正，4 月 10 日起施行）对应 `CnLaw.Semantics.ThirdPartyRevocation`。全国库 `N.Procedural.S003.Part001` 的 `i_90` 已抽取第 59 条第 3 款。
@@ -10394,6 +10911,91 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 《反垄断法》（2022 修正）第 56 条第 1 款、第 58 条、第 62 条（兼验第 63 条加重倍数） | 第 58 条有害集中（10% 销售额、无零销售额兜底）在 `[0, 5,000 万元)` 反低于无害集中 500 万元上限（且第 63 条 2–5 倍加重不改变倒挂方向）；第 56 条第 1 款与第 62 条分别在 `(0, 5,000 万)` / `(0, 3,000 万)` / `(0, 5 亿)` 全区间倒挂；统一增设 500 万元兜底后全称单调不降。 | `antimonopoly_art58_harmful_below_harmless_witness`、`antimonopoly_art58_inversion_band_and_art63`、`antimonopoly_art56_zero_and_unimplemented_witness`、`antimonopoly_art62_obstruction_inversion_witness`、`antimonopoly_art62_inversion_band`、`antimonopoly_patched_monotone` |
 | 《公司法》（2023 修订）第 265 条第（二）项 & 《公共文化服务保障法》（2016）第 62 条第 1 款 | 前者对 50% 出资/持股同时使用严格“超过”与“低于”致 50% 控股股东定义真空（改为“不超过”后严格互斥完备）；后者在 5,000 元处同时命中“五千元以上”（必处 2–5 倍）与“五千元以下”（可处 1 万元以下）致边界冲突重叠（低档改为“不足五千元”后互斥且上限单调）。 | `company_art265_exact_fifty_percent_gap`、`company_art265_patched_partition`、`publicCulture_art62_boundary_overlap_at_5000`、`publicCulture_art62_patched_disjoint_and_monotone` |
 | 《公证法》（2017 修正）第 18×24 条、《立法法》（2023 修正）第 13 条、《行政复议法》（2023 修订）第 20 条 × 四部旧法（含 5 处【Z3 独家】） | 分别证明 65 周岁任职资格与免职边界重叠、授权期限 `1–5` 个月时届满前 6 个月报告无自然数解，以及《烟草专卖法》第 41 条、《进出境动植物检疫法》第 44 条、《注册会计师法》（2014 固定镜像）第 11/13/41 条与《矿山安全法》第 45 条共 6 处 15 日旧法复议期在第 16–60 日与《行政复议法》60 日底线直接冲突；配套补丁全称无冲突。 | `notary_art18_art24_age_65_overlap`、`notary_art18_art24_patched_disjoint_and_exhaustive`、`legislation_art13_short_auth_report_unsat`、`legislation_art13_patched_always_solvable`、`reconsideration_15day_clashes_with_art20`、`reconsideration_patched_consistent` |
+
+---
+
+## 通用法律公历内核（`CnLaw/Kernel/TimePeriod.lean`，#1311）跨三部门五专题落地与精确期间对照（跟踪 #1641）
+
+本专题模块 [`CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean`](../CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean) 在**不修改既有模块任何公开签名**的前提下，将通用公历期间内核 `CnLaw.Kernel.TimePeriod`（#1311）对接至民法商法、行政法、诉讼与非诉讼程序法三大部门的五部已核验法规专题，并在独立对照目标 [`CnLawNormVerify/ExactTimePeriod.lean`](../CnLawNormVerify/ExactTimePeriod.lean) 中闭合 #1641「对齐精确期间与开放条件」检查项（完整保留既有 `180` 日旧模型告警对照，同时证明精确公历模型零单位错配与兜底要件防静默否定）。所有定理均为纯 Lean 4.36.0 内核证明，零 `sorry`、零自定义公理。
+
+### 一、全称公历跨度定理：为什么固定日数近似必然产生系统性偏差
+
+| 期间长度与固定日数近似 | 纯内核全称定理与数学结论 | 典型公历见证 | Lean 公开定理（`CnLaw.Semantics.StatutoryTimePeriodBridge.*`） |
+|---|---|---|---|
+| **六个月** vs. `180` 日近似 | 对**任意**有效公历起算日 `d`，按公历加六个月（`addMonthsClamped? d 6`）的序数日差恒落在 **`[181, 184]`** 闭区间内——**100% 严格大于 `180` 日**，无一例外；经法定节假日顺延后亦恒严格大于 `180` 日。 | `2023-01-31 → 2023-07-31`（**181 日**）；`2024-03-11 → 2024-09-11`（**184 日**） | `addMonthsClamped_six_months_ordinal_bounds`、`six_calendar_months_never_180_days`、`computePeriodEnd_six_months_strictly_exceeds_180` |
+| **三个月** vs. `90` 日近似 | 对任意有效公历起算日，加三个月的序数日差落在 **`[89, 92]`** 区间——相对 `90` 日近似会在**偏长与偏短两个方向**同时失准。 | `2023-01-31 → 2023-04-30`（**89 日**，短于 90 日）；`2023-07-01 → 2023-10-01`（**92 日**，长于 90 日） | `addMonthsClamped_three_months_ordinal_bounds`、`statutory_time_period_bridge_concrete_regression` |
+| **一年 / 二年 / 五年** vs. `365 / 730 / 1825` 日平年近似 | 全称界定公历跨度：一年 ∈ `[365, 366]` 日、二年 ∈ `[730, 731]` 日、五年 ∈ `[1825, 1827]` 日；跨闰日时平年近似提前 1–2 日截断法定期间。 | `2023-03-11 + 2年 = 2025-03-11`（**731 日**）；`2021-03-11 + 5年 = 2026-03-11`（**1,826 日**） | `addYearsClamped_one_year_ordinal_bounds`、`addYearsClamped_two_years_ordinal_bounds`、`addYearsClamped_five_years_ordinal_bounds` |
+
+### 二、三大部门五专题精确公历接入与对照
+
+| 部门法与规范依据 | 对接既有模块与核验边界 | Lean 公开声明与定理（`CnLaw.Semantics.StatutoryTimePeriodBridge.*`） |
+|---|---|---|
+| **民法商法**：《中华人民共和国民法典》（2020-05-28 通过，2021-01-01 施行）第 194、200–204 条 | 对接 `PrescriptionSuspensionWindow`、`ComparisonConditions.Residual` 与 `StatutoryTimePeriod`（#1641）：以精确公历 6 个月替代 `sixMonthsDays = 180`；将第 194 条第 1 款前四项与第（五）项兜底条款（`其他导致权利人不能行使请求权的障碍`）严格分离，未作个案认定时保持 `.undeterminedObstacle` 不静默归入未中止；全称证明消除日后的精确 6 个自然月宽限届满日恒严格晚于 `c + 180`。 | `Art194ExactInput`、`Art194ExactOutcome`、`evaluateArt194Exact`、`art194_exact_grace_strictly_exceeds_180_days`、`art194_exact_unassessed_residual_stays_undetermined` |
+| **民法商法**：《中华人民共和国民法典》第 199、541 条（债权人撤销权一年/五年双除斥期间） | 对接 `CreditorRevocation`：采用精确公历一年（知道日）与五年（行为日）双上限取较小值，全称证明超过精确五年上限时对任意 `known : Option Ymd`（含未明与已明知道日，先于一年期查询短路截断）恒归消灭，并证出 `2021-03-11` 起算五年至 `2026-03-11`（1,826 日）有效、而 1,825 日近似误判消灭的分歧见证。 | `CreditorRevocationExactInput`、`evaluateCreditorRevocationExact`、`art541_exact_five_year_cap_extinguishes` |
+| **民法商法**：《中华人民共和国票据法》（2004-08-28 修正施行）第 17 条（四项五档票据权利时效） | 对接 `BillLimitationPeriods`：将五类票据权利映射为精确公历 `PeriodSpec`（2 年 / 2 年 / 6 个月 / 6 个月 / 3 个月），全称证明第 17 条第 2、3 项两档 6 个月期限恒严格长于 180 日近似，并给出跨闰年 2 年 731 日（`2023-03-11 → 2025-03-11`）、6 个月 184 日（`2024-03-11 → 2024-09-11`）与 3 个月 89 日（`2023-01-31 → 2023-04-30`）三档见证。 | `billRightPeriodSpec`、`BillLimitationExactInput`、`evalBillLimitationExact`、`bill_six_month_exact_strictly_exceeds_approx` |
+| **行政法**：《中华人民共和国行政处罚法》（2021-01-22 修订，2021-07-15 施行）第 36 条（二年/五年追责时效与连续违法起算位移） | 对接 `AdministrativePenaltyLimitation`：保留「法律另有规定」兜底 `none` 与连续/继续违法自行为终了日起算规则，并依部门法规则相对性默认 `.noRollover`（第 36 条无法定节假日顺延规定，避免向不利于相对人方向扩大追责期限）；全称证明公历跨度恰为 `730 / 1825` 日时与既有 `limitationVerdictContinuous` 完全一致，并证出跨 2024 闰年二年期（`2023-03-11 → 2025-03-11`，731 日）的分歧见证。 | `adminPenaltyPeriodSpec`、`evalAdminPenaltyLimitationExact`、`admin_penalty_exact_agrees_when_span_matches` |
+| **程序法**：《中华人民共和国民事诉讼法》（2023-09-01 修正，2024-01-01 施行）第 85、212、213、215、216 条（再审 6 个月申请期与 3 个月审查期） | 对接 `CivilRetrialWindow`：直接将 `TimePeriod.computePeriodEnd` 算出的精确 6 个月/3 个月公历跨度与第 85 条第 3 款法定休假日顺延天数注入既有 `RetrialApplicationInput` / `RetrialReviewInput`；全称证明合算届满日精确等于公历调整后末日且 `sixMonthDays ∈ [181, 184]`，并结合国办发明电〔2023〕7号核验 2024 年五一假期顺延（`2023-11-01 + 6m = 2024-05-01 → 2024-05-06`，182 + 5 = 187 日）。 | `retrialApplicationExactInput`、`retrialReviewExactInput`、`retrialApplicationExactInput_deadline_exact`、`statutory_time_period_bridge_concrete_regression` |
+| **跨层对照（`CnLawNormVerify`）**：《民法典》第 194 条第 1–2 款 `Norm`–`Semantics` 精确期间与兜底对照 | 独立目标 [`CnLawNormVerify/ExactTimePeriod.lean`](../CnLawNormVerify/ExactTimePeriod.lean) 与 [`scripts/norm_verify_advisory.py`](../scripts/norm_verify_advisory.py)：保留对 180 日旧模型的单位差异提示，同时证明 `StatutoryTimePeriodBridge.evaluateArt194Exact` 与 `满六个月` 规范单位严格对齐（`disagreesAt = some false`）且保留第（五）项兜底未决态。 | `NormSemanticsPilot.ExactTimePeriod.art194p2_exact_bound_unit_aligned`、`art194p2_exact_strictly_exceeds_legacy_180`、`art194_exact_calendar_and_residual_witness` |
+
+---
+
+## 国务院 584 部现行行政法规 Z3 数值、罚则与期限全网体检与纯 Lean 4.36.0 证明
+
+本专题将面向全国 300 部法律打磨成熟的 Z3 自动数值求解与防误报引擎（`scripts/legal_numeric_parse.py` + `scripts/national_z3_sweep.py`）扩展至与司法部国家行政法规库对账锁定的全部 **584 部现行有效国务院行政法规**（`22,155` 条编号条文、`33,156` 款，另含 `22` 部无条号全文 `2,379` 行，锚定固定官方原文镜像 `lexifina/china-law@8cfb75cfc5`）。经 Z3 `4.15.4` 精确整数/有理数求解与多道防误报守门过滤后，全网共检出 **95 处**跨 **50 部**现行行政法规的高置信规范瑕疵（全部诚实标注为 `underReview` 待法学专家复核），并在纯 Lean 4.36.0 模块 [`CnLaw/Findings/AdminRegsZ3Discoveries.lean`](../CnLaw/Findings/AdminRegsZ3Discoveries.lean) 中完成 **62 条公开定理**的纯内核形式化证明（零 Mathlib、零 `sorry`/`admit`/`native_decide`、零自定义公理、仅依赖 `{propext, Classical.choice, Quot.sound}`）。
+
+- **完整体检报告**：[`reports/admin_regs_z3_audit.md`](../reports/admin_regs_z3_audit.md)
+- **机读发现数据表**：[`results/admin_regs_z3/z3_findings.json`](../results/admin_regs_z3/z3_findings.json) · [`results/admin_regs_z3/z3_findings.csv`](../results/admin_regs_z3/z3_findings.csv)
+- **确定性求解脚本与测试**：[`scripts/admin_regs_z3_sweep.py`](../scripts/admin_regs_z3_sweep.py) · [`scripts/tests/test_admin_regs_z3_sweep.py`](../scripts/tests/test_admin_regs_z3_sweep.py)
+
+### 四大求解类别汇总
+
+| 求解大类 | 检出条文数 | 覆盖法规数 | 证明与防误报核心结论 |
+|---|---:|---:|---|
+| Class A · 罚则上下限与轻重倒挂 | **50** | 18 | 含 10 处阈值上限倒挂、1 处纯下限倒挂（2026 年《道路运输条例》第 74 条）、1 处较重情节全区间倒挂（2025 年《麻醉药品和精神药品管理条例》第 82 条）及 38 处零基数兜底倒挂；同时验证 179 条单调罚则与 2 条兜底折算规则无误。 |
+| Class B · 离散人数/席位比例无解 | **0** | 0 | **诚实阴性结果**：584 部行政法规中未见选举法式离散比例无解；Z3 与 Lean 4 均构造性验证 5 处离散人数/单数委员会规则恒有自然数解。 |
+| Class C · 临界边界真空与重叠冲突 | **10** | 7 | 检出 5 处严格不等号真空（含《飞行基本规则》第 72 条恰好 8 公里能见度真空与 2026 年《道路运输条例》第 63 条 1 万/2 万元真空）与 5 处实质重叠（含《地质灾害防治条例》第 4 条全部 6 个分级临界点重叠）；自动过滤 5 部自带“以下不包括本数”的同类安全法规与 1 处显性等号条款。 |
+| Class D · 跨层级复议与直接起诉期限冲突 | **35** | 27 | 检出 20 部法规 21 处 15 日行政复议期（违背 2023 年《行政复议法》第 20 条 60 日底线与法律位阶保留）及 14 部法规 14 处 15 日直接起诉期（违背《行政诉讼法》第 46 条 6 个月底线）；自动排除《集会游行示威法实施条例》第 14 条 3 日加急轨道与复议后 15 日起诉条款。 |
+| **合计** | **95** | **50（去重）** | **100% 由 `AdminRegsZ3Discoveries.lean`（62 条公开定理）提供纯内核见证与修法补丁证明** |
+
+### 代表性行政法规与 Lean 4 公开定理映射表
+
+| 监管领域 | 代表行政法规与条款 | 形式化证成结论摘要 | 代表公开定理（`CnLaw.Findings.AdminRegsZ3Discoveries.*`） |
+|---|---|---|---|
+| 数字与电信监管 | 《互联网信息服务管理办法》（2025-01-20）第 19 条、《电信条例》（2016-02-06）第 67–70 条 | 证成 5 万元临界点法定上限由 100 万元骤降至 25 万元（`[5 万, 20 万)` 倒挂），1 万元临界点由 10 万元骤降至 5 万元/3 万元，并证成调高分界线后的全局单调补丁。 | `internetInfo_art19_telecom_art69_ceiling_inversion`、`internetInfo_art19_telecom_art69_patch_monotone`、`telecom_art67_art68_ceiling_inversion`、`telecom_art70_ceiling_inversion` |
+| 出口管制与宏观经济 | 《两用物项出口管制条例》（2024-12-01）第 42 条、《统计法实施条例》（2017-08-01）第 54 条 | 证成 50 万元临界点上限分别由 300 万元降至 250 万元（`[50 万, 60 万)`）及由 200 万元降至 150 万元（`[50 万, 200/3 万)`），附单调补丁证明。 | `dualUseExport_art42_ceiling_inversion`、`dualUseExport_art42_patch_monotone`、`statisticsReg_art54_ceiling_inversion` |
+| 金融与货币监管 | 《证券公司监督管理条例》（2014-07-29）第 84、86、87 条、《人民币管理条例》第 39、40、43 条、《金融违法行为处罚办法》第 7–28 条（15 处） | 证成 3 万元/10 万元临界点上限倒挂（30 万→15 万、60 万→50 万）以及 18 处零违法所得高定额 vs 1 元所得极低比例上限的全区间倒挂。 | `securitiesFirm_art84_ceiling_inversion`、`securitiesFirm_art86_art87_ceiling_inversion`、`rmbReg_arts39_40_43_complete_inversion`、`financialPenalty_zero_fallback_complete_inversion` |
+| 交通与航空安全 | 《道路运输条例》（2026-03-20）第 63、74 条、《飞行基本规则》（2007-11-22）第 72 条 | 证成第 74 条 1 万元分界最低罚款由 3 万元跌至 2 万元（**纯下限倒挂**，`[1 万, 1.5 万)`）；第 63 条 1 万/2 万元严格不等号真空；第 72 条恰好 8,000 米水平能见度航空通行规则真空及安全优先补丁。 | `roadTransport_art74_floor_inversion`、`roadTransport_art74_patch_monotone`、`roadTransport_art63_exact_threshold_gaps`、`flightRules_art72_exact_8km_visibility_gap`、`flightRules_art72_patch_partition` |
+| 应急与生态环境 | 《地质灾害防治条例》（2004-03-01）第 4 条、《危险废物经营许可证管理办法》第 23 条、《水生/陆生野生动物保护实施条例》第 26/32 条 | 证成《地质灾害防治条例》全 49 条遗漏“以下不包括本数”导致死亡 3/10/30 人与损失 100/500/1000 万元全部 6 个分级点同时命中两级应急响应，并证成半开分区补丁；证成危废 10 万元真空与野生动物无捕获物 1 万 vs 10 元倒挂。 | `geologicalDisaster_art4_all_six_boundaries_overlap`、`geologicalDisaster_art4_patched_half_open_boundaries`、`hazWaste_art23_exact_100k_gap`、`wildlifeReg_zero_catch_inversion` |
+| 卫生健康与民生保障 | 《麻醉药品和精神药品管理条例》（2025-01-20）第 81、82 条、《殡葬管理条例》（2026-03-30）第 68 条、《血液制品管理条例》第 34、37、39 条 | 证成麻精药品第 82 条“情节严重”按 2–5 倍计罚在 `[0, 1 万元)` 最高罚反低于一般档 5 万元最低罚（全区间倒挂）；第 81 条、殡葬第 68 条与血液制品零所得全区间倒挂及保序修法补丁。 | `narcotics_art82_severity_complete_inversion`、`narcotics_art82_patch_order_preserving`、`narcotics_art81_zero_fallback_complete_inversion`、`funeralReg_art68_zero_fallback_complete_inversion`、`bloodProducts_art34_art39_complete_inversion` |
+| 市场秩序与知识产权 | 《消费者权益保护法实施条例》（2024-07-01）第 50 条、《价格违法行为行政处罚规定》第 4–10 条、《公共文化体育设施条例》第 31 条、《著作权法实施条例》第 36 条、《信息网络传播权保护条例》第 18、19 条、《博物馆条例》第 39、40 条 | 证成消保条例 30 万→5 元 / 50 万→10 元倒挂、价格处罚规定 7 条全区间倒挂、5,000 元三维度重叠冲突及 5 万元上限连续但下限 5 万 vs 0 元冲突。 | `consumerReg_art50_zero_fallback_inversion`、`pricePenalty_arts4_to_10_complete_inversion`、`publicCultureSports_art31_overlap_at_5000`、`copyrightReg_art36_networkReg_art18_art19_floor_overlap_at_50k`、`museumReg_art39_art40_complete_inversion` |
+| 跨层级行政救济 | 20 部行政法规 21 处 15 日行政复议条款 × 《行政复议法》（2023）第 20 条；14 部行政法规 14 处 15 日直接起诉条款 × 《行政诉讼法》（2017）第 46 条 | 双重证成行政法规既无权突破“法律规定”位阶保留、15 日又违反 60 日复议底线（第 16–60 日冲突）与 6 个月直接起诉底线（第 16–180 日冲突）；同时证成复议后 15 日起诉符合第 45 条。 | `adminReg_reconsideration_15day_clashes_with_art20`、`adminReg_reconsideration_hierarchy_bar`、`adminReg_direct_litigation_15day_clashes_with_art46`、`adminReg_litigation_patch_and_art45_control` |
+| Class B 阴性对照与反误报守门 | 《上海航运交易所管理规定》第 6 条、《医疗事故处理条例》第 25 条、《人体器官捐献和移植条例》第 18 条、《人类遗传资源管理条例》第 36/41/42 条、1955 年《工作年限暂行规定》第 9 条 | 构造性证成 3 类行政法规离散委员会/单数比例规则恒有自然数解；全称证成 2024 年《人类遗传资源管理条例》罚则单调不降与 1955 年“六个月和不满六个月”无真空。 | `shanghaiShipping_art6_council_sat`、`medicalAccident_art25_panel_sat`、`organTransplant_art18_ethics_sat`、`humanGeneticResources_art36_art41_art42_monotone`、`workYears1955_item9_exhaustive_no_gap` |
+
+---
+
+## 两高司法解释全量确定性静态体检与 Lean 4.36.0 内核证明（M3.2 收口）
+
+在完成 310 部全国性法律与 716 部国务院行政法规的确定性静态体检后，本项工作将零大模型静态体检流水线完整推广至固定镜像 `lexifina/china-law@8cfb75cfc5` 下的全部 **727 个最高人民法院与最高人民检察院司法解释目录**（最高人民法院 681 件、最高人民检察院 46 件，另排除 180 个历史目录树）。经过逐目录效力核对并前置排除 137 件已废止目录（含 6 件经官方公告核实的镜像漏标已废止目录）、7 件旧版/旧名被取代目录及 7 件日期待核目录后，共对 **576 件现行有效司法解释**（最高法 536 件、最高检 40 件；含 366 件分条式、203 件全文/批复式与 7 件罪名补充规定表，合计 **9,016 条 / 14,160 款** 及 **3,451 行**序言、全文与附件正文）实施了全量静态核验，并在 250 处已知缺陷变异注入基准上取得 **100.0%（250/250）** 精确召回率。
+
+全部 **71 项**可由算术与登记表严格判定的静态结论已生成纯 Lean 4.36.0 内核证明证书 [`CnLaw/Generated/JudicialInterpAudit.lean`](../CnLaw/Generated/JudicialInterpAudit.lean)（采用 32 条分块 `list_all_append` 构造，零 `sorry`、零 `admit`、零 `native_decide`、零 `maxRecDepth`、零自定义公理，全部 **8 条公开定理**仅依赖标准公理 `{propext, Classical.choice, Quot.sound}`）；其余 **9 项**机构改革前旧称线索按规范标为 `mechanical` 留待人工区分现行适用与历史引述。
+
+- **完整报告与机读数据**：[全量静态体检报告](../reports/ji_static_audit.md) · [标准化 CSV 清单](../results/ji_static_audit/faults.csv) · [JSONL 明细](../results/ji_static_audit/faults.jsonl) · [统计摘要](../results/ji_static_audit/summary.json) · [审计脚本](../scripts/ji_static_audit.py)
+
+### 检出分类与 Lean 4 定理索引（`CnLaw.Generated.JudicialInterpAudit.*`）
+
+| 核验维度 / 缺陷类别 | 判定依据 | 实测数量 | 关键发现摘要 | 对应 Lean 4 公开定理 |
+| --- | --- | ---: | --- | --- |
+| 镜像两高机构守恒 | `proved` | 681 + 46 = 727 | 最高人民法院 681 个与最高人民检察院 46 个目录严格相加等于镜像全部 727 个司法解释目录 | `court_partition_sound` |
+| 镜像四态效力守恒 | `proved` | 576 + 7 + 137 + 7 = 727 | 现行扫描、旧版/更名取代、已废止与日期待核四态互斥且严格守恒 | `catalog_partition_sound` |
+| 已废止规范登记表时效 | `proved` | 48 部 | 全部 48 部已明文废止全国性法律与旧条例的废止日期均不晚于基准日 `2026-12-12` | `repealed_registry_dates_valid` |
+| 援引已废止上位法（`refToInactive`） | `proved` | **17 处** | 涵盖 2026-08-15 随《生态环境法典》第 1242 条废止的旧环保单行法（如《环境侵权解释》《矿业权解释》及《民诉法解释》第 282 条），以及《船舶碰撞规定》2020 年修正后仍遗留在第 3 条第 2 款的《民法通则》援引等 | `all_repealed_citations_verified` |
+| 跨层级/解释内条号越界（`danglingRef`） | `proved` | **0 处** | 4,310 处显式引用中无条号越界，与 `scripts/judicial_links.py` 独立统计一致 | `all_dangling_out_of_range_verified` |
+| 跨层级上位法款号悬空（`danglingRef`） | `proved` | **50 处** | 集中反映 2014–2025 年多部主干法律修订重排条号后的未同步漂移：《民事诉讼法》19 处、《反不正当竞争法》13 处、《公司法》6 处、《刑事诉讼法》4 处、《海商法》2 处、《仲裁法》2 处及《刑法》《专利法》《行政诉讼法》《行政处罚法》各 1 处（32 条分块证明） | `all_dangling_para_verified` |
+| 解释内条号跳号（`designationGap`） | `proved` | **0 处** | 366 件分条式现行司法解释（9,016 条）内部编号完整连续，无跳号或重号 | `all_numbering_gaps_verified` |
+| 成对标点失衡（`punctuation`） | `proved` | **4 处** | 包括《农村集体土地行政案件规定》第 14 条 `《中华人民共和国行政诉讼法>`、《确定罪名的补充规定（七）》第 299 条 `（《刑法修正案（十》）` 以及 2 处附件全半角括号混用 | `all_punctuation_imbalances_verified` |
+| 机构改革前旧称（`staleName`） | `mechanical` | **9 处** | 如《北京金融法院案件管辖的规定》第 6/10 条“中国银行保险监督管理委员会”、《劳动争议解释（二）》第 17 条“国务院安全生产监督管理部门”等，标为机械线索供复核 | —（`mechanical`） |
+
+> 本批次同时定位并前置隔离了 12 项上游镜像勘误与切分边界（包括 6 件镜像漏标废止目录、1 件更名旧版重复目录、《刑诉法解释》附件 1 实含第 181–655 条续编正文、《专利侵权解释（二）》混入 30 个 `-2`/`-3` 打包修正文件，以及 3 处无条号通知被误切条号文件），详见 [报告第五节](../reports/ji_static_audit.md)。
 
 ---
 
@@ -10587,7 +11189,7 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 |---|---|---|---|
 | 经济法（`CnLaw.Findings.NationalAudit.Economic.*`） | 《公路法》第 74 条（Z3 `ec46f3daec35`）、《反洗钱法》第 55 条、《出口管制法》第 34/36 条、《船舶吨税法》第 4/9 条、《关税法》第 14 条 | 证成零所得 2 万元 vs 1 元所得 3 元倒挂及 `(0, 20000/3)` 区间；1,000 万元临界点 +150 万元断崖与重叠带；出口管制 +200 万/+20 万断崖；4–23 净吨 30 日执照永久免税套利；配额内暂定税率倒挂及单调修法补丁。 | `highway_art74_inversion_band`、`aml_art55_cliff_and_overlap_witness`、`exportControl_art34_cliff_witness`、`tonnageTax_art4_art9_exemption_arbitrage_band`、`tariff_art14_universal_inversion_and_patch` |
 | 经济法（`CnLaw.Findings.NationalAudit.Economic.*`） | 《资源税法》第 3/4/6/16 条、《个人所得税法》第 2/3/12/13 条、《预算法》第 77/82 条、《数据安全法》第 45/48 条、8 处失效旧法援引与 6 处零基数比例罚 | 证成跨从价/从量“从高适用税率”无单价无关全序；SI 量纲指数证明“每秒五十毫帕”`(1,-1,-3) ≠ (1,-1,-1)`；非居民前四项税率真空及 91 日境外经营申报冲突；乡镇无常委会致第 82 条落空；第 45/48 条个人档倒挂；价格/广告/质检/反垄断/商检/种子法零基数坍缩与 8 处失效旧法引用。 | `resourceTax_art4_advalorem_vs_specific_incomparable`、`resourceTax_art16_viscosity_dimension_mismatch`、`pit_art2_art3_nonresident_four_categories_rate_vacuum`、`budget_art82_township_reapproval_empty`、`zero_base_proportional_fine_collapses`、`economic_stale_external_refs_all_inactive` |
-| 社会法（`CnLaw.Findings.NationalAudit.Social.*`） | 《安全生产法》第 92 条、《境外非政府组织境内活动管理法》第 31 条、《劳动合同法》第 97 条、《反家庭暴力法》第 30–32 条、《矿山安全法》第 37 条、《慈善法》第 58 条 | 证成 10 万元临界点 +10 万元最低罚断崖；3 月 31 日后出意见致报送无自然数解；2008 年前老员工补签制裁区间全落于施行前；送达晚于第 5 日致保护令复议期先于知悉届满；伤亡一般矿山事故调查主体互斥；第 58 条“或者”德摩根冲突与补丁。 | `workSafety_art92_min_fine_cliff_witness`、`ngo_art31_late_opinion_unsat`、`laborContract_art97_legacy_employee_sanction_vacuum`、`domesticViolence_art30_art31_art32_expired_before_service`、`mineSafety_art37_clashes_with_reg_art19_when_casualties`、`charity_art58_or_de_morgan_conflict_and_patch` |
+| 社会法（`CnLaw.Findings.NationalAudit.Social.*`） | 《安全生产法》第 92 条、《境外非政府组织境内活动管理法》第 31 条、《劳动合同法》第 97 条、《反家庭暴力法》第 30–32 条、《矿山安全法》第 37 条、《慈善法》第 58 条 | 证成 10 万元临界点 +10 万元最低罚断崖；3 月 31 日后出意见致报送无自然数解；按月模型中，第 82 条窗口整体早于施行月当且仅当用工始于 2007 年 1 月或更早，该月入职的满一年节点恰在施行月；送达晚于第 5 日致保护令复议期先于知悉届满；伤亡一般矿山事故调查主体互斥；第 58 条“或者”德摩根冲突与补丁。 | `workSafety_art92_min_fine_cliff_witness`、`ngo_art31_late_opinion_unsat`、`laborContract_art97_legacy_employee_sanction_vacuum`、`laborContract_art97_month_boundary`、`domesticViolence_art30_art31_art32_expired_before_service`、`mineSafety_art37_clashes_with_reg_art19_when_casualties`、`charity_art58_or_de_morgan_conflict_and_patch` |
 | 生态环境法（`CnLaw.Findings.NationalAudit.Ecological.*`） | 《草原法》第 66–69 条（Z3 `c1a663a83fa4`/`42d2947c0492`/`4b325d8ddf50`）、《森林法》第 77 条（Z3 `39900e7dd2bd`）、《水土保持法》第 20/23/51 条（Z3 `506df5d98e5d`）、《青藏高原生态保护法》第 56 条、《生态环境法典》第 92/93/1174/1183/1226 条 | 证成全部 5 项生态领域 Z3 零所得倒挂及第 69 条双参数产值倒挂（120 万 vs 2 元）；10 万元临界 +90 万元断崖；25 度临界坡度重叠；碳配额逾期罚款未乘数量之双读法分歧；能源/野保/可再生能源/法典零基数坍缩及海岛/循环经济/法典/野保/土地/森林矩阵缺口。 | `grassland_art66_art67_inversion_witness_and_band`、`grassland_art69_witness_and_universal_band`、`forest_art77_inversion_witness_and_band`、`soilWater_art51_inversion_witness_and_band`、`qinghaiTibet_art56_min_fine_cliff_witness`、`ecoCode_art1226_unit_vs_total_divergence`、`soilWater_art20_art23_overlap_at_25_and_patch` |
 | 刑法（`CnLaw.Findings.NationalAudit.CriminalProcedural.*`） | 《刑法》第 37 条之一、第 69 条、第 145–148 条、第 165 条、第 205/206/208 条、《反间谍法》第 62 条、《反有组织犯罪法》第 36/37 条 | 证成有期徒刑吸收拘役在 `6 ≤ im < det ≤ 12` 全区间加罪反减刑（12 月→6 月）；购买伪造发票（5 年）重于伪造出售及增虚开反降为 3 年；第 145–148 条未销售零基数罚金坍缩；缓刑期满职业禁止起算为空；第 165 条以损入罪与按利量刑失配；第 62 条 16 状态真值表唯一漏项。 | `criminal_art69_universal_inversion_and_patch`、`criminal_art208_double_sentencing_inversion`、`criminal_art145_to_148_zero_sales_no_positive_fine`、`criminal_art37_1_probation_start_date_empty`、`criminal_art165_para2_guilty_without_para1_tier`、`counterEspionage_art62_non_confiscable_related_property_gap` |
 | 诉讼与非诉讼程序法（`CnLaw.Findings.NationalAudit.CriminalProcedural.*`） | 《海事诉讼特别程序法》第 86/108 条、《引渡法》第 18/25 条（Z3 `241d186f57b0`）、《仲裁法》第 47/51/67/82 条、《刑事诉讼法》第 40/96/156/160/172/175/193/236/268 条、《民事诉讼法》第 37–39/200 条、《农村土地承包经营纠纷调解仲裁法》第 24/25/31/34/35 条 | 证成第 86 条“或/或”德摩根直接抵触；第 25 条 7 日报请与 10 日意见期倒挂（第 8–10 日冲突窗口）；临时仲裁机构盖章不能；5 工作日开庭通知压缩 10 日答辩期；反请求申请人缺席死锁；第 200 条法定代理人候选池空集；自诉律师阅卷权倒挂；第 108 条重复计息或无终点分歧。 | `maritimeProcedure_art86_de_morgan_contradiction_and_patch`、`extradition_art25_premature_approval_witness_and_window`、`arbitration_art67_art82_adhoc_seal_impossible`、`ruralLandArb_art25_art31_hearing_cuts_defense_period`、`civilProc_art200_empty_representative_pool`、`maritimeProcedure_art108_guarantee_double_interest_or_indeterminate` |

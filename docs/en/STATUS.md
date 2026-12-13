@@ -14,7 +14,7 @@
 | Current corpus entries (Civil Code books & excerpts separate) / historical editions | **132 (106 distinct laws & regulations: 16 national laws, 36 judicial interpretations, 16 admin regulations, 38 departmental/local rules) / 2 historical editions** | [Corpus manifest](../../corpus/manifest.json) |
 | Current numbered articles / paragraphs / items | **4,973 + 10 unnumbered sections / 7,523 / 2,656** | [Structural audit](../../reports/skeleton_audit.json) |
 | Resolved in-corpus article references / historical locations / external targets | **1,217 / 1 / 1** (0 numbering errors, 0 parenthesis mismatches, 0 unresolved in-corpus refs) | [Reference proofs](../../CnLaw/Generated/SkeletonProofs.lean) |
-| Core Lean source files / public theorems (`CnLaw`, zero `sorry` / zero custom axioms) | **955 / 11,099** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
+| Core Lean source files / public theorems (`CnLaw`, zero `sorry` / zero custom axioms) | **991 / 11,742** | [Axiom audit](../../CnLaw/AxiomAudit.lean) |
 | Registered deep findings and legal assessments | **22 total (16 classifications retained, 6 under review; 4 retained legislative technical defects)** | [Current summary](../../results/summary.json) |
 | 300-statute national deterministic static audit | **300/300 live laws · 23,257 articles · 137 high-signal findings (24 Lean-proved)** | [National static audit](../../reports/national_310_static_audit.md) |
 | 300-statute dual-model semantic sweep & blind screening | **300 laws / 854 units · 393 surviving review (148 high-priority, 799 filtered) · 10 newly Lean-proved** | [National semantic audit](../../reports/national_300_semantic_audit/README.md) |
@@ -22,7 +22,7 @@
 | 300-statute Layer-2 `Norm` IR Lean 4 library (`CnLawNational.N`) | **300/300 laws · 23,256/23,257 articles (100.00%) · 48,546 verbatim-verified norms · 543 files · 922 theorems (6,937 numeric/penalty rules & 2,079 tension pairs exported)** | [Layer-2 coverage report](../../reports/national_300_norm_coverage.md) |
 | 300-statute M3.4 Z3 numeric & boundary solver (`NationalZ3Discoveries`) | **300 laws / 6,937 numeric rules · 36 high-confidence findings (5/5 benchmark recall, 6 Z3-exclusive) · 22 provisions (10 topics / 38 theorems) newly Lean-4-proved** | [National Z3 audit report](../../reports/national_300_z3_audit.md) |
 | State Council administrative regulations M3.2 static baseline | **584 active regulations · 22,155 articles · 534 high-signal leads (58 deterministically proved)** | [Admin regs summary](../../results/admin_regs/summary.json) |
-| Unified 2-bucket defect ledger (5-channel deduplicated) | **550 deduplicated entries: 16 confirmed by human review · 534 machine-screened candidates awaiting review (333 Lean-4-proved, 9 newly surfaced from deep semantics)** | [Unified defect ledger](../../results/unified_defects_ledger.json) |
+| Unified 2-bucket defect ledger (5-channel deduplicated) | **551 deduplicated entries: 16 confirmed by human review · 535 machine-screened candidates awaiting review (334 Lean-4-proved, 10 newly surfaced from deep semantics)** | [Unified defect ledger](../../results/unified_defects_ledger.json) |
 <!-- status:end -->
 
 ## 2. Recent results
