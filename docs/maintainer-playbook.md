@@ -131,7 +131,9 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
    - **按专业背景移交审查与 `CODEOWNERS` 反邮件轰炸原则**：[`.github/CODEOWNERS`](../.github/CODEOWNERS) 严禁设置 `*` 通配符或将仓库 Owner 挂到日常语义/文档路径以免造成邮件轰炸；Owner 仅保留在核心宪法与治理路径（`AGENTS.md`、`GOVERNANCE.md`、`LICENSE`、`docs/decisions.md`、`docs/{,en/}ROADMAP.md`、`.github/`），八大法律部门子树仅路由给主动认领的对应部门维护者。涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，仅移交给具备法学专业背景的维护者与领域专家；纯工程基建与条文清晰且通过三维审查的 PR 由工程维护者直接验证并合入。
 
 2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
-   - 依托 `.github/workflows/triage-and-label.yml`（仅用内置 `GITHUB_TOKEN`、遵循 Fork 只读安全边界），自动为新 Issue（解析 YAML 表单部门下拉项）与 PR（按修改路径）贴上 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）；
+   - `.github/workflows/triage-and-label.yml` 的打标作业（仅用内置 `GITHUB_TOKEN`、遵循 Fork 只读安全边界），自动为新 Issue（解析 YAML 表单部门下拉项）与 PR（按修改路径）贴上 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）；
+   - 同一工作流在上游每小时第 17、47 分钟（UTC）另行检查组织看板 Project #1。归档作业只按 `Status` 选择 `Done / 已完成`，覆盖所有赛道的草稿卡、Issue 和 PR。归档保留字段，可从看板归档页恢复。恢复后若需留在看板上，请在下一轮前更改状态。
+   - 启用前用有看板读取权限的 GitHub CLI 运行 `python scripts/archive_project_done.py` 预览。维护者在仓库 Actions secrets 中配置专用的 `PROJECT_ARCHIVE_TOKEN`，授予该组织 Projects 读写权限。未配置时跳过归档。停用时移除该密钥，不影响打标。
    - 严守三类高信噪比人工标签边界：
      - **`needs-owner-decision`**：**仅**用于需人类 Owner 拍板的战略方向、公开定性调整、架构/接口兼容性或发布取舍，防止日常琐事淹没 Owner 决策队列；
      - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
