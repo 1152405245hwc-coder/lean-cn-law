@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.Shared.ActionVocabulary
 
 /-!
 # 《中华人民共和国缔结条约程序法》（1990年12月28日通过、公布并施行）
@@ -13,20 +14,20 @@ open CnLaw CnLaw.Organization
 
 /-- 按本法对应款次区分两类程序。批准适用于条约和重要协定，
 核准适用于协定和其他具有条约性质的文件。 -/
-@[legal_model] inductive Procedure where
+@[legal_model, legal_non_action] inductive Procedure where
   | ratification
   | approval
   deriving DecidableEq, Repr
 
 /-- 仅区分对外手续涉及的双边和多边关系。 -/
-@[legal_model] inductive Parties where
+@[legal_model, legal_non_action] inductive Parties where
   | bilateral
   | multilateral
   deriving DecidableEq, Repr
 
 /-- 拟办理的完整动作。互换和照会均针对缔约另一方，交存区分两类法定受领者。
 单方发照会未达到相互通知。其他对象或方式归入 other。 -/
-@[legal_model] inductive Action where
+@[legal_model, legal_action] inductive Action where
   | exchange
   | depositState
   | depositOrganization
@@ -36,12 +37,16 @@ open CnLaw CnLaw.Organization
   deriving DecidableEq, Repr
 
 /-- 签署人身份。副署另行核实，不能代替签署。 -/
-@[legal_model] inductive Signer where
+@[legal_model, legal_non_action] inductive Signer where
   | president
   | premier
   | foreignMinister
   | other
   deriving DecidableEq, Repr
+
+attribute [legal_auxiliary "单方发出照会是检验相互通知条件的反例，未列为办理方式"] Action.unilateralNote
+attribute [legal_auxiliary "容纳两款未列的办理方式或受领对象"] Action.other
+attribute [legal_auxiliary "容纳两款明列签署人以外的身份"] Signer.other
 
 /-- 只核对相应文书的明列签署要素。核准书不以外交部长另行副署为条件。 -/
 @[legal_model] def signature (p : Procedure) (s : Signer) (ministerCountersigned : FactStatus) :
@@ -90,6 +95,91 @@ open CnLaw CnLaw.Organization
       externalFacts := ["协定或其他具有条约性质的文件的双多边属性、核准状态、办理机关、通知内容、交存对象和签署人。"] }
     (signature .approval, listed .approval, handling .approval)
 
+/-! ## 两款明列范围
+
+Procedure 标识适用程序，不表示作出批准或核准决定的行为。
+办理方式按程序、缔约方结构和动作组合核对。签署人名单只列签署人，不含副署人，
+以副署已核实来隔离身份条件，实际副署状态仍由 signature 单独核对。 -/
+
+@[legal_model] def ratificationMethods : LegalModel (List (Procedure × Parties × Action)) :=
+  LegalModel.mk ratificationRules.reading
+    ([(.ratification, .bilateral, .exchange),
+       (.ratification, .multilateral, .depositState),
+       (.ratification, .multilateral, .depositOrganization)].filter fun (p, b, a) => listed p b a)
+
+@[legal_model] def ratificationMethodsMapping : LegalModel.EnumerationMapping ratificationMethods where
+  entries :=
+    [("与缔约另一方互换批准书",
+        [(.ratification, .bilateral, .exchange)]),
+     ("向条约、协定的保存国或者国际组织交存批准书",
+        [(.ratification, .multilateral, .depositState), (.ratification, .multilateral, .depositOrganization)])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def approvalMethods : LegalModel (List (Procedure × Parties × Action)) :=
+  LegalModel.mk approvalRules.reading
+    ([(.approval, .bilateral, .exchange),
+       (.approval, .bilateral, .mutualApprovalNotes),
+       (.approval, .multilateral, .depositState),
+       (.approval, .multilateral, .depositOrganization)].filter fun (p, b, a) => listed p b a)
+
+@[legal_model] def approvalMethodsMapping : LegalModel.EnumerationMapping approvalMethods where
+  entries :=
+    [("与缔约另一方互换核准书或者以外交照会方式相互通知业已核准",
+        [(.approval, .bilateral, .exchange), (.approval, .bilateral, .mutualApprovalNotes)]),
+     ("向有关保存国或者国际组织交存该核准书",
+        [(.approval, .multilateral, .depositState), (.approval, .multilateral, .depositOrganization)])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def ratificationSigners : LegalModel (List (Procedure × Signer)) :=
+  LegalModel.mk ratificationRules.reading
+    ([(.ratification, .president)].filter fun (p, s) => decide (signature p s .established = .established))
+
+@[legal_model] def ratificationSignersMapping : LegalModel.EnumerationMapping ratificationSigners where
+  entries :=
+    [("批准书由中华人民共和国主席签署",
+        [(.ratification, .president)])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def approvalSigners : LegalModel (List (Procedure × Signer)) :=
+  LegalModel.mk approvalRules.reading
+    ([(.approval, .premier),
+       (.approval, .foreignMinister)].filter fun (p, s) => decide (signature p s .established = .established))
+
+@[legal_model] def approvalSignersMapping : LegalModel.EnumerationMapping approvalSigners where
+  entries :=
+    [("核准书由国务院总理签署",
+        [(.approval, .premier)]),
+     ("也可以由外交部长签署",
+        [(.approval, .foreignMinister)])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+/-- 共享词汇只记录外交部办理手续中的行为成分。 -/
+@[legal_model] def actionConcepts : LegalModel (Action → List Shared.ActionVocabulary.Action) :=
+  LegalModel.mk
+    { source := art7, methods := [.literal]
+      supporting := [⟨art8, .relatedProvision, "核准书的互换、交存及双边核准的相互通知。"⟩]
+      conclusion := "互换含交付和接收文书，交存含向指定对象提交文书，相互通知含传达和接收核准消息。"
+      scopeNote := "仅提取两款明列方式的动作成分，受领对象和双多边限制由 listed 判断。"
+      assumptions := ["成分排列不表示先后顺序，未列方式不作适配。"]
+      externalFacts := ["外交部实际办理的方式、文书或通知内容及受领对象。"] }
+    (fun
+      | .exchange => [.submit, .receive]
+      | .depositState | .depositOrganization => [.submit]
+      | .mutualApprovalNotes => [.convey, .receive]
+      | .unilateralNote | .other => [])
+
 /-! ## 全称刻画及合成边界回归 -/
 
 /-- 主席签署且外交部长副署，缺一不可。 -/
@@ -134,16 +224,16 @@ theorem pending_iff (p : Procedure) (b : Parties) (a : Action) (d m : FactStatus
   unfold handling
   cases listed p b a <;> cases d <;> cases m <;> decide
 
-/-- 同一双边核准场景中，单方发出与相互通知的核对结果不同。 -/
-theorem notes_boundary :
+-- 同一双边核准场景中，单方发出与相互通知的核对结果不同。
+example :
     handling .approval .bilateral .mutualApprovalNotes .established .established = .established ∧
     handling .approval .bilateral .unilateralNote .established .established = .negated ∧
     handling .approval .multilateral .mutualApprovalNotes .established .established = .negated ∧
     handling .ratification .bilateral .mutualApprovalNotes .established .established = .negated := by
   decide
 
-/-- 外交部长签署核准书与副署批准书的身份不能对调。 -/
-theorem signature_boundary :
+-- 外交部长签署核准书与副署批准书的身份不能对调。
+example :
     signature .approval .foreignMinister .negated = .established ∧
     signature .ratification .foreignMinister .established = .negated ∧
     signature .ratification .president .negated = .negated ∧

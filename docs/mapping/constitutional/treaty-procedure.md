@@ -13,9 +13,9 @@
 |---|---|---|
 | 第七条第四款 | 条约和重要协定经批准后，双边与另一方互换批准书，多边向保存国或国际组织交存。主席签署且外交部长副署。 | `ratification_handling_iff`、`ratification_signature_iff`、`countersignature_boundary` |
 | 第八条第二款 | 协定和其他具有条约性质的文件经核准后，双边可互换核准书或以外交照会相互通知业已核准，多边向有关保存国或国际组织交存。总理或外交部长可签署核准书。 | `approval_handling_iff`、`approval_signature_iff` |
-| 两款对照 | 其他要素相符而完成状态或办理机关待核时保留待定。外交部长可单独签署核准书，不能代替主席签署批准书。单方发照会不足以成立相互通知。 | `pending_iff`、`signature_boundary`、`notes_boundary` |
+| 两款对照 | 其他要素相符而完成状态或办理机关待核时保留待定。外交部长可单独签署核准书，不能代替主席签署批准书。单方发照会不足以成立相互通知。 | `pending_iff` |
 
-合成回归仅检验上述列举。第十条的通知、生效条件及[《缔结条约管理办法》](https://xzfg.moj.gov.cn/law/download?LawID=1477&type=pdf)（国务院令第756号，2023年1月1日起施行）第二十八、二十九条的国内通知、声明及期限另行核对。
+两组匿名 `example` 分别核对照会方式和签署身份，仅检验上述列举。第十条的通知、生效条件及[《缔结条约管理办法》](https://xzfg.moj.gov.cn/law/download?LawID=1477&type=pdf)（国务院令第756号，2023年1月1日起施行）第二十八、二十九条的国内通知、声明及期限另行核对。
 第八条第二款的 Lean 引文采用外交部文本“交存该核准书”。全国镜像（`lexifina/china-law@8cfb75cf`，`法律/缔结条约程序法/第008条.md`）与仓内 Norm（`N.Constitutional.S020` 的 `i_16`）均作“交存核准书”，少一个“该”字。独立 Norm 对照与法学复核尚待完成。
 
 ### 补登记原有研究

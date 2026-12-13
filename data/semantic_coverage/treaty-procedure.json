@@ -64,17 +64,5 @@
     "article": "8",
     "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
     "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.pending_iff"
-  },
-  {
-    "law_id": "cn_02_020",
-    "article": "8",
-    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
-    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.notes_boundary"
-  },
-  {
-    "law_id": "cn_02_020",
-    "article": "7",
-    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
-    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.signature_boundary"
   }
 ]
