@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "953",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal",
+    "theorem": "CnLaw.Semantics.CommissionDisposal.art953_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "954",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.CommissionDisposal",
+    "theorem": "CnLaw.Semantics.CommissionDisposal.art954_iff"
+  }
+]
