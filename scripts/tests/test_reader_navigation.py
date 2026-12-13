@@ -1,18 +1,17 @@
 """Check the paths readers can follow in each language without JavaScript."""
 from html.parser import HTMLParser
 from pathlib import Path
+import sys
+import tempfile
 import unittest
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import build_review
+
 SITE = Path(__file__).resolve().parents[2] / "site"
-GENERATED_ON_DEPLOY = {
-    SITE / "review.html",
-    SITE / "pilot.html",
-    SITE / "en/review.html",
-    SITE / "en/pilot.html",
-}
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
          "docs/roadmap.html", "docs/dashboard.html", "defects/index.html", "docs/contributing.html"]
 
@@ -73,6 +72,11 @@ class ReaderNavigationTests(unittest.TestCase):
                 self.assertIn("/issues/", discussion.get("href"))
 
     def test_shared_navigation_and_language_switch(self):
+        # Deployment builds the review pages. Check a fresh copy even if a local build exists.
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        generated = Path(temporary.name)
+        build_review.build(destination=generated)
         for root, other in [(SITE, SITE / "en"), (SITE / "en", SITE)]:
             for name in ORDER + ["docs/developer-guide.html", "docs/maintainer-playbook.html",
                                  "docs/audit-log.html", "research/phase-3.html"]:
@@ -87,9 +91,9 @@ class ReaderNavigationTests(unittest.TestCase):
                     if name in ORDER[:4] + ["docs/contributing.html"]:
                         for link in links.local:
                             dest = (page.parent / link.path).resolve()
-                            if dest in GENERATED_ON_DEPLOY and not dest.is_file():
-                                self.assertTrue((SITE.parent / "scripts/build_review.py").is_file())
-                                continue
+                            if dest in (root / "review.html", root / "pilot.html"):
+                                dest = generated / dest.relative_to(SITE)
+                                self.assertIn('id="review-data"', dest.read_text(encoding="utf-8"))
                             self.assertTrue(dest.is_file(), dest)
                             if link.fragment:
                                 self.assertIn(f'id="{link.fragment}"', dest.read_text(encoding="utf-8"))

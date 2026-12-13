@@ -110,6 +110,12 @@ class ReviewTests(unittest.TestCase):
 
         review_js = review.read(review.ROOT / "site/assets/review.js")
         self.assertIn("rv-scope-note", review_js)
-        self.assertIn("supplementary cross-article verification pairs", review_js)
-        self.assertIn("补充的跨条文核对任务", review_js)
-        self.assertIn('href="defects/index.html"', review_js)
+        self.assertIn("supplementary provision pairs, including pairs within one article", review_js)
+        self.assertIn("补充的规范配对核对任务（含同条不同款）", review_js)
+        self.assertIn("esc(data.reviewCenter)", review_js)
+        for lang, prefix in (("zh", ""), ("en", "en/")):
+            for portable in (False, True):
+                html = review.render(review.ROOT, self.data, lang, False, portable=portable)
+                data = json.loads(html.split('id="review-data">', 1)[1].split("</script>", 1)[0])
+                base = "https://lean-cn-law.com/" + prefix if portable else ""
+                self.assertEqual(data["reviewCenter"], base + "defects/index.html")

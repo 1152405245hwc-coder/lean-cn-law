@@ -39,8 +39,8 @@
   const tabHints = [
     t("对照官方条文原文与触发情形，核查机器推导是否遗漏了适用前提、但书例外或现行司法解释。",
       "Compare the verbatim provision and concrete scenario to see whether the reading overlooks a precondition, statutory exception, or active judicial interpretation."),
-    t("本栏收录补充的跨条文配对核对任务（并非法律漏洞统计）：请并排核对两条规定的主体、行为与时间前提，判断二者属于义务与后果、一般与例外，还是在同一情形下确有冲突。",
-      "Supplementary cross-article verification pairs (not a statutory defect count): compare both provisions side by side to check whether they cover different conditions, form a rule-and-exception pair, or conflict in the same scenario."),
+    t("本栏收录补充的规范配对核对任务（含同条不同款）（并非法律漏洞统计）：请并排核对两条规定的主体、行为与时间前提，判断二者属于义务与后果、一般与例外，还是在同一情形下确有冲突。",
+      "Supplementary provision pairs, including pairs within one article (not a statutory defect count): compare both provisions side by side to check whether they cover different conditions, form a rule-and-exception pair, or conflict in the same scenario."),
     t("核对条文中的金额单位、上下限与临界点，重点检查边界算例的前提在现行法下能否同时成立。",
       "Verify monetary units, floors, ceilings, and threshold transitions, and check whether the boundary assumptions can hold simultaneously under current law."),
     t("涵盖全国性法律与行政法规静态检查任务：核对条文中的机构名称、术语定义以及跨法引用是否与现行有效版本一致。",
@@ -130,8 +130,8 @@
     const adminTotal = data.groups[3].filter(r => r.dep === "行政法规").length;
     const ledgerTotal = data.groups[0].length + data.groups[2].length + data.groups[3].filter(r => r.dep !== "行政法规").length;
     const scopeNote = en
-      ? '<p class="rv-scope-note"><strong>Counting note:</strong> These numbers track review tasks grouped by question type, not statutory defect counts. “Do these two provisions conflict?” lists <strong>'+fmt(pairTotal)+' supplementary cross-article verification pairs</strong>, and “Are names and citations accurate?” also includes '+fmt(adminTotal)+' administrative-regulation static checks. For the authoritative '+fmt(ledgerTotal)+'-item deduplicated defect ledger, visit the <a href="defects/index.html">Defect Review Center →</a></p>'
-      : '<p class="rv-scope-note"><strong>口径说明：</strong>上方数字代表按问题归类的待核对任务数，不等同于已认定或疑似法律漏洞总数。「两条规定冲突吗？」中的 <strong>'+fmt(pairTotal)+' 组条文配对</strong>属于补充的跨条文核对任务，「名称和引用对吗？」另含 '+fmt(adminTotal)+' 项行政法规静态检查；权威的 '+fmt(ledgerTotal)+' 项五通道去重缺陷台账，请见 <a href="defects/index.html">《疑似漏洞复核中心》→</a></p>';
+      ? '<p class="rv-scope-note"><strong>Counting note:</strong> These numbers track review tasks grouped by question type, not statutory defect counts. “Do these two provisions conflict?” lists <strong>'+fmt(pairTotal)+' supplementary provision pairs, including pairs within one article</strong>, and “Are names and citations accurate?” also includes '+fmt(adminTotal)+' administrative-regulation static checks. For the authoritative '+fmt(ledgerTotal)+'-item deduplicated defect ledger, visit the <a href="'+esc(data.reviewCenter)+'">Defect Review Center →</a></p>'
+      : '<p class="rv-scope-note"><strong>口径说明：</strong>上方数字代表按问题归类的待核对任务数，不等同于已认定或疑似法律漏洞总数。「两条规定冲突吗？」中的 <strong>'+fmt(pairTotal)+' 组条文配对</strong>属于补充的规范配对核对任务（含同条不同款），「名称和引用对吗？」另含 '+fmt(adminTotal)+' 项行政法规静态检查；权威的 '+fmt(ledgerTotal)+' 项五通道去重缺陷台账，请见 <a href="'+esc(data.reviewCenter)+'">《疑似漏洞复核中心》→</a></p>';
     root.innerHTML=heading(t("按问题复核法条","Review Provisions by Question"),t("抽三题试试","Try 3 questions"),"pilot.html")+
       '<p class="rv-lead">'+t("挑一个您熟悉的法律问题，核对官方原文与适用前提并留下法学判断。个人笔记仅保存在本地浏览器，公开意见由您自行粘贴到对应 GitHub 讨论区。",
         "Choose a legal question in your practice area, read the official text side by side, and record your doctrinal view. Draft notes stay locally in your browser until you export or share them on GitHub.")+'</p>'+
@@ -144,7 +144,7 @@
       '<button id="clear">'+t("重置筛选","Reset")+'</button></div><div id="list"></div>'+
       '<div class="rv-pages"><button id="prev">'+t("上一页","Previous")+'</button><span id="page" aria-live="polite"></span>'+
       '<button id="next">'+t("下一页","Next")+'</button></div>'+
-      '<div class="rv-links"><a href="defects/index.html">'+t("返回《疑似漏洞复核中心》","Back to Defect Review Center")+' →</a>'+
+      '<div class="rv-links"><a href="'+esc(data.reviewCenter)+'">'+t("返回《疑似漏洞复核中心》","Back to Defect Review Center")+' →</a>'+
       link(data.repo+"blob/main/docs/"+(en?"en/":"")+"review/examples.md",t("阅读三个复核示例","Read three worked examples"))+
       link(data.repo+"discussions/1023#discussioncomment-20350745",t("参与社区讨论","Join discussion"))+'</div>';
     const tabs = root.querySelectorAll(".rv-tabs button");

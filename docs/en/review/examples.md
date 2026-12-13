@@ -10,7 +10,7 @@ These three worked examples illustrate what Lean 4 proves with certainty and wha
 
 **Provisions**: [Company Law, Article 252](https://www.ncsti.gov.cn/zcfg/flfg/202401/t20240102_146197.html) (2023 revision, effective 1 July 2024)
 
-Article 252 sets two tiers of fines for false or overdue capital contributions by promoters or shareholders: an ordinary fine (when imposed) starting at CNY 50,000, and an aggravated fine set at 5% to 15% of the relevant contribution amount.
+Article 252 sets two tiers of fines for false, undelivered or late capital contributions by promoters or shareholders: an ordinary fine (when imposed) starting at CNY 50,000, and an aggravated fine set at 5% to 15% of the relevant contribution amount.
 
 Evaluating the statutory percentages exactly before any rounding:
 - On a base amount of **CNY 333,333.33**, the aggravated ceiling (15%) is **CNY 49,999.9995**—still below the CNY 50,000 floor of the ordinary tier.
@@ -18,7 +18,7 @@ Evaluating the statutory percentages exactly before any rounding:
 
 Our boundary script locates this exact one-fen transition from the extracted numeric record, and Lean 4 proves both concrete cases alongside the universal iff theorem characterizing every nonnegative base in fen where the aggravated ceiling stays strictly below the ordinary floor (`fen < 33333334`).
 
-**What requires legal review**: This comparison evaluates each tier independently; the monetary amount alone does not establish whether conduct qualifies as "aggravated circumstances." Reviewers should consider administrative sentencing guidelines and practical rounding rules ([Community comment #443](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015698)).
+**What requires legal review**: This comparison evaluates each tier independently; the monetary amount alone does not establish whether conduct qualifies as "aggravated circumstances." Reviewers should consider guidelines for the exercise of discretion in imposing administrative fines and practical rounding rules ([Community comment #443](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015698)).
 
 ---
 

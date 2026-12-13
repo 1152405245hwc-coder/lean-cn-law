@@ -1,6 +1,6 @@
 ## 汇票提示承兑逾期或拒绝证明缺失后还能向谁追索
 
-[《票据法》](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3509878.html)（2004 年 8 月 28 日修正施行）第 40 条、第二章第七节与[最高人民法院关于审理票据纠纷案件若干问题的规定](https://cicc.court.gov.cn/html/1/218/62/84/12842.html)（2020 年修正，2021 年 1 月 1 日施行）。[BillSettlement](../../../CnLaw/Semantics/CivilCommercial/Bills/RecourseSettlement.lean) 的 `source_locations` 对接全国层 S009。限境内纸质汇票，持票资格、签章先后、时效与抗辩另核，无期后背书或司法解释第 3 条的特殊情形。
+[《票据法》](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3509878.html)（2004 年 8 月 28 日修正施行）第 40 条、第二章第六节与[最高人民法院关于审理票据纠纷案件若干问题的规定](https://cicc.court.gov.cn/html/1/218/62/84/12842.html)（2020 年修正，2021 年 1 月 1 日施行）。[BillSettlement](../../../CnLaw/Semantics/CivilCommercial/Bills/RecourseSettlement.lean) 的 `source_locations` 对接全国层 S009。限境内纸质汇票，持票资格、签章先后、时效与抗辩另核，无期后背书或司法解释第 3 条的特殊情形。
 
 - 第 61 条和司法解释第 4、5 条。区分已请求付款而到期拒付与到期前的拒绝承兑、承兑人或付款人死亡或逃匿、被依法宣告破产或因违法被责令终止业务。第 62–64 条与司法解释第 10、70 条的证明资格、期限另核。`matching_substitute` 只认与事由匹配的第 64 条等效文书。错配时保留复核，其他被依法认可且按时提交的替代证明另有入口。
 - 第 65、69 条和司法解释第 18 条。先排除持票人为出票人向前手、持票人为背书人向后手追索的两种关系（`position_iff`）。其余仅检查普通持票人或向前手主张的背书人对出票人、前手背书人的追索。到期拒付已查明，且已确认不能出示或未按期提供法定证明时，对前手背书人失权，对出票人仍保留追索（`loss_iff`、`drawer_exception`）。资料待核不推定失权，出票人例外也不免除举证。
