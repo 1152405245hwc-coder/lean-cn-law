@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "1130",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors",
+    "theorem": "CnLaw.Semantics.HeirShareFactors.ordinary_equal_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1130",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors",
+    "theorem": "CnLaw.Semantics.HeirShareFactors.care_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1130",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors",
+    "theorem": "CnLaw.Semantics.HeirShareFactors.more_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1130",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors",
+    "theorem": "CnLaw.Semantics.HeirShareFactors.reduce1130_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1130",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors",
+    "theorem": "CnLaw.Semantics.HeirShareFactors.unequal_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1130",
+    "module": "CnLaw.Semantics.CivilCommercial.Succession.HeirShareFactors",
+    "theorem": "CnLaw.Semantics.HeirShareFactors.overlap_iff"
+  }
+]
