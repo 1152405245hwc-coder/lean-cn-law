@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "896",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.CustodyClaims",
+    "theorem": "CnLaw.Semantics.CustodyClaims.art896_rules"
+  }
+]
