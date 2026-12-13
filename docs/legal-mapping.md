@@ -6040,6 +6040,24 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 外国国家与外国中央银行财产的司法强制措施豁免
+
+[《外国国家豁免法》](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/202309/t20230901_11137076.shtml)（2024 年 1 月 1 日起施行）和[《外国中央银行财产司法强制措施豁免法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=11106)（2005 年 10 月 25 日起施行）适用范围不同。[StateProperty.lean](../CnLaw/Semantics/Constitutional/Immunity/StateProperty.lean) 对 2024 年 1 月 1 日以后的同一项保全或执行措施分别核验两法，见[条文登记](../data/semantic_coverage/state-property-immunity.json)。`sources_live` 核对全国层 S052、S038 相应款的效力状态。
+
+| 依据 | 核验内容 | 代表定理 |
+|---|---|---|
+| 外国国家豁免法第 13、14 条 | 接受我国法院管辖本身不改变司法强制措施豁免。明示放弃、已经拨出或专门指定财产、执行我国法院生效判决或裁定的商业财产路径分别判断。最后一项还须财产位于我国境内、用于商业活动且与诉讼有联系 | `jurisdiction_alone`、`state_exception_iff`、`commercial_route_iff` |
+| 第 15 条 | 公务用途的外交等财产、军事财产、中央银行等财产、文化遗产或档案、特定展品、法院认定的其他排除情形可重叠。第 4、5 项须无出售及出售意图。出售或拟出售不自动成立商业用途，亦不解除其他排除 | `sale_scope`、`no_sale_exclusion`、`central_blocks_only_commercial` |
+| 第 21、22 条 | 在范围内，外国对我国国家及其财产豁免待遇较低，或已核实适用的条约另有规定，转入另核。条约输入已剔除我国声明保留的条款 | `state_refer_iff` |
+| 外国中央银行财产司法强制措施豁免法第 1、2 条 | 包括外国及区域经济一体化组织的中央银行、履行中央银行职能的金融管理机构所拥有的财产。银行或其所属国政府书面放弃、财产已指定用于相应保全和执行是独立例外 | `central_property_iff`、`bank_exception_iff` |
+| 第 3 条 | 对我国央行或特别行政区金融管理机构的财产不予豁免或待遇较低时，另核对等原则的处理方式 | `bank_refer_iff` |
+
+例如，同一银行存款如确属外国国家且位于我国境内、用于商业活动并与诉讼有联系，执行我国法院生效裁判时，其他条件相同且无排除事由，第三项路径成立。改为外国中央银行自有财产，第 15 条阻断该路径，但不阻断第 14 条前两项。若仅核实银行书面放弃，另经认定其不构成国家明示放弃、亦无拨出或指定，则两法分别得到例外成立与仍享豁免。`overlap_agreement` 证明两法均覆盖且无需转介时，结果相同当且仅当两组放弃或财产指定等条件的真假一致。两项法律判断是否能在具体案件中并存以及法律适用顺序，留待复核。
+
+所有输入均为针对本项措施已核实的事实或法律判断，不以否定值代替未知。`missionOfficial` 包括第 15 条第 1 项的既有及拟定公务用途，`military` 包括军事性质、既有及拟定军事用途，`valuedExhibit` 限用于展览且有科学、文化或历史价值的物品。外国国家范围依第 2 条另核，账户开户行不决定财产归属。第 20 条保留的特权与豁免、适用条约及程序要件仍须独立审查。命中例外不等于法院可直接采取措施。
+
+---
+
 ## 外国船舶通过领海的义务与违法后果
 
 [《中华人民共和国领海及毗连区法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019569.shtml)（`cn_02_022`，1992-02-25 通过、公布，依第十七条当日施行）。
@@ -10283,6 +10301,28 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 
 ---
 
+## 普通公募基金恰募足两亿份，能否进入验资备案？
+
+[模型](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/PublicOffering.lean)按[《证券投资基金法》2015 年修正本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f70635e95c74402c878c9f9a0a362c16.html)与[《公开募集证券投资基金运作管理办法》](https://www.csrc.gov.cn/csrc/c106256/c1653978/content.shtml)（[证监会令第 104 号](https://www.csrc.gov.cn/csrc/c101877/c1029566/content.shtml)，2014 年 8 月 8 日起施行）联核。`sources_live` 检查全国层 S018 的条文定位。[登记分片](../data/semantic_coverage/public-offering-thresholds.json)只列法律第 58–60 条。
+
+法第 52 条第 4 项区分基金合同中两种份额数据。以募集期限届满时核实的准予注册数、实募份额、人民币金额和持有人人数为输入。每份分为 `extra + 1` 个最小单位，登记与实募精度相同。金额独立按分计。发起式基金依办法第 12 条第 2 款另行审核，模型不认定其资格或法律豁免。特别规则、数据存疑或口径未定时传入 `review`。这两类均输出 `verifyRegime`，见 `special_iff`。
+
+| 条文 | 普通基金的核验规则 | Lean 证明 |
+|---|---|---|
+| 法第 58 条、办法第 12 条第 1 款 | 封闭式达到注册规模的 80%，开放式严格超过注册最低份额，持有人至少 200 人。再核不少于两亿份及人民币两亿元。最少单位数取相对门槛与绝对下限的较大者。 | `relative_iff`、`law58_iff`、`filing_iff`、`exact_boundary` |
+| 法第 59 条 | 逐笔核验专户存放及募集结束前无人动用。可按批次合并检查，空清单通过也不证明实际收齐。 | `safeguard_violation_iff`、`safeguard_batches` |
+| 法第 60 条第 2 款 | 第 58 条所列条件不满足时，管理人以固有财产承担募集债务与费用，届满后 30 日内向投资人返还实缴款加银行同期存款利息。利息为核定输入，债务增加不扣减返还。 | `failure_iff`、`liability_iff`、`no_netting` |
+
+验资备案分支仅表示达到这组条件。第 58 条聘请验资机构、提交报告办理备案的两个十日期间分别从募集期限届满、收到验资报告起算。这里不计算日历期限，也不判断公告是否完成。依第 60 条第 1 款及办法第 13 条，交款成立与备案生效应分开核验，后者另需证监会书面确认。
+
+**民商法待复核 · [#443](https://github.com/lean-cn-law/lean-cn-law/issues/443)**
+
+- 办法第 12 条仍援引法第 59 条。[2012 年修订本](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2013/art_5100a2f92cc142af911a85a2c94a758b.html)第 59 条对应募集条件，2015 年修正本同一主题见第 58 条。这里按内容衔接，保留原条号供复核。开放式登记最低两亿份，恰募两亿份、两亿元、200 人，即使专户合规也未超过最低份额。`citation_mismatch` 见证机械套用同号条的遗漏。
+- 对照审计第 10 项，`equality_changes_result_iff` 和 `open_end_witness` 证明改成含本数仅在恰等登记最低数且所有绝对下限均满足时改变验资结论。若登记最低数低于两亿份，两种读法在满足绝对下限的输入上等价，见 `below_absolute_floor`。封闭式登记 2.5 亿份则两亿份恰达 80%。开放式登记最低两亿份，若允许百分之一份的精度，多募 0.01 份即可跨过相对门槛。
+- 若开放式登记最低 199,999,999 份，实募两亿份、200 人、人民币两亿元差一分，仅缺办法的金额下限。第 60 条第 2 款是否连同办法的附加条件一并适用？`additional_iff`、`liability_scope_iff` 和 `liability_scope_witness` 刻画并见证两种读法的分歧。计算按第 58 条明列条件触发，单缺附加下限转入 `additionalFloorMissed`。`none` 表示此处未自动给出责任，仍须复核，不能据此认定免除责任或返还为零。
+
+---
+
 ## 重整期间谁行使财产管理和营业经营职权？
 
 [《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 72 至 74 条对应 `corpus/enterprise_bankruptcy_law.md` 和 `CnLaw.Semantics.ReorganizationManagement`。`provisions_live` 核对四处款位。以法院裁定债务人重整之日起至重整程序终止为重整期间，期间外 `allocate` 返回 `none`（`outside_iff`）。
@@ -10571,6 +10611,28 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396830
 第 40 条第（二）、（三）项分别输入负债、取债时的知情、法定原因和原因日期。任一路已查明禁抵即阻断该普通路径。以第 10 日受理为例，第 9 日收件不能产生该程序的生效日，第 10 日收件须查明当日先后，第 11 日由管理人合法收件且审查无异议则生效于第 11 日。已提出异议并核实未起诉、异议或起诉记录待查，以及经审查无异议各自留有记录。第 43、46 条只评价已查明的异议事由，生效裁判另行输入。经核实的异议末日按适用截止时刻判断，恰在截止仍属期内。时刻未知，或逾期后正当理由待查，保留未决。[解释（二）第 41–46 条](../corpus/bankruptcy_interp2.md) · [《民法典》第 203 条](../corpus/civil_code_general.md)
 
 第 45 条优先受偿特例另核。已有生效裁判时，异议记录缺失不影响裁判输入。
+
+对任意日期，只要受理日或收件日缺失，即使填有同日先后，仍无法确定收件顺序与本次通知的效力。两日期相同但先后待查时，效力也保持未决。已确认受理后收件、尚无生效裁判时，异议记录未经核查、是否起诉待查，或已逾期而正当理由待查，均返回未决。逾期证明同时覆盖末日营业截止后起诉和此后任一天起诉。[收件与异议的全称定理](../CnLaw/Semantics/CivilCommercial/Bankruptcy/Setoff.lean)
+
+---
+
+## 土地经营权流转中谁能提出终止请求？
+
+限家庭承包耕地，受让方是本次核验的土地经营权人。[《农村土地承包法》](https://www.forestry.gov.cn/c/www/gklcfl/300020.jhtml)按 2018 年修正、2019 年 1 月 1 日起施行的文本，[《农村土地经营权流转管理办法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/202102/t20210225_2288606.html)按农业农村部令 2021 年第 1 号，自 2021 年 3 月 1 日起施行。[模型](../CnLaw/Semantics/CivilCommercial/RuralLand/TransferRemedies.lean)中的 `sources_live` 检查全国层 S017 的三个条文定位。[登记分片](../data/semantic_coverage/rural-land-transfer-remedies.json)列出代表定理。
+
+| 法源 | 待核问题 | Lean 证明 |
+|---|---|---|
+| 法第 42 条、办法第 20 条第 1 款 | 承包方单方解除禁令的例外包括擅改农业用途、连续弃耕抛荒满两年、严重损害土地或严重破坏土地生态环境、其他严重违约。 | `contractor_iff`、`longIdle_iff`、`no_aggregation`、`interrupted`、`reaching_second_year` |
+| 法第 64 条、办法第 20 条第 2 款 | 发包方要求终止还要核实承包方是否在合理期限内未解除。就各自列举的事由，法律的肯定结果必为办法按全文读取的肯定结果。 | `statutory_iff`、`measures_iff`、`statutory_implies_measures`、`request_unknown_iff` |
+| 法第 46 条、办法第 12 条 | 再流转时分别检查承包方书面同意与向本集体经济组织备案，以及事先书面同意与向发包方备案。两对象相同时可用同一事实，不要求重复备案。 | `statute46_iff`、`both_filings_iff` |
+
+弃耕期间按每段已经核定的连续满年数输入，跨段有中断。两段各一年，即使合计两年也未达到该项条件。若第二段连续满两年且无其他事由，承包方即进入例外。此时合理期限内是否未解除仍待核，发包方的请求条件返回 `none`。若已确认逾期未解除，两种读取均为肯定。擅自性、严重性、期间计算和合理期限均需另行认定。
+
+**民商法待复核 · [#443](https://github.com/lean-cn-law/lean-cn-law/issues/443)**
+
+第 64 条没有列出第 42 条第 4 项，办法第 20 条第 2 款的“有以上情形”按前款全文读取则包含该项。`measures_only_iff` 精确定位分歧，须仅有其他严重违约且承包方在合理期限内未解除。`scope_divergence` 给出两种读法的共同域见证，`pending_difference` 另证合理期限事实未明时的差别。请复核该回指应否依上位法限缩。这里不认定办法可独立扩大法定请求权，也不判定合同已终止或损害赔偿额。
+
+再流转只核对明示要件，不据备案缺失径判严重违约或无效。[最高法农村土地承包纠纷解释](https://www.zc.gov.cn/zx/ztjj/xzfy/fgzc/content/post_9653858.html)（2020 年修正，2021 年 1 月 1 日起施行）第 14 条涉及承包方依法流转后，发包方仅以未报其备案主张无效，不在此扩及受让方再流转。该条也未解决上述终止请求的范围问题。
 
 ---
 
@@ -13574,6 +13636,27 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 科普款物、场馆和奖励的责任边界
+
+[《科学技术普及法》](https://most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202412/t20241226_192778.html)于 2024 年 12 月 25 日修订并施行。[Lean 模块](../CnLaw/Semantics/Social/Science/Support.lean)的 `sources_live` 核对全国层 S017 第 49、50、53、55–57 条第 1 款。[专题证据](../data/semantic_coverage/science-support.json)只登记后四条，第 49、50 条仅说明优惠背景。
+
+| 依据 | 输入和结论 | 代表定理 |
+|---|---|---|
+| 第 53 条后段 | 经费或组织、个人资助科普的财产，有克扣、截留、挪用之一即命中。单独违反专款专用要求能否归入三项行为须另核 | `diversion_iff` |
+| 第 55 条 | 上述三项行为或骗取科普优惠政策支持，触发主管部门责令限期退还及对负有责任的领导人员和直接责任人员依法处分。情节严重另加一定期限禁申该支持 | `return_order_iff`、`ban_iff` |
+| 第 56 条 | 擅自改变政府投资建设的科普场馆用途，主管部门责令限期改正。情节严重再予警告或通报批评，并对负有责任的领导人员和直接责任人员依法处分 | `venue_response_iff`、`venue_escalation_iff` |
+| 第 57 条 | 骗取表彰或奖励，授予部门或单位按实撤销荣誉、收回奖章和证书、追回奖金等物质奖励，所在单位或有关部门依法处分。仅有荣誉而无奖金仍可触发 | `award_iff`、`award_only` |
+
+### 只有税收减免，能指认什么退还对象？
+
+沿用[社会法清单第 16 项](../reports/national_300_semantic_audit/06_social.md)及[议题 #446](https://github.com/lean-cn-law/lean-cn-law/issues/446)待复核状态。把已转付的相关现金和实物作为第一种口径。第二种另将骗取的税收减免额计作款项。两项均为未核实假设，`proposals_pending` 证明均未进入现行可接受解释集。
+
+若已认定骗取科普优惠，仅减税 1 分，无现金和实物，第 55 条基本责任触发。两种口径分别得出无法指认、可以指认退还对象（`readings_disagree`）。`object_gap_iff` 证明这种分歧恰限于已认定骗取优惠、减免额为正且没有现金和实物的情形。若另有 50 分相关现金，金额分别为 50、51 分，两者均有对象（`amount_gap`）。改变严重程度不改变退还范围（`severity_independent`）。
+
+分类、骗取、严重程度、责任人员和实际受领内容均须外部核实。两条中的严重程度各自判定。金额用分，现金与减免不重复计量。场馆、款物与奖励三路可分别命中，不累加同一笔款项。未指认对象不能推出没有救济。资格撤销、用地处理和税务追缴均须另核。例如[《税收征收管理法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html)（2015 年 4 月 24 日修正）第 63 条第 1 款的追缴另有偷税构成要件，不能从骗取科普优惠直接推定。本对照不认定立法缺陷。
+
+---
+
 ## 深圳工资支付违规的改正、罚款与加付赔偿金
 
 [深圳市员工工资支付条例](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html)（第四次修正决定于 2025 年 10 月 30 日通过，12 月 5 日施行）第 52、53 条对应 [ShenzhenWageSanctions](../CnLaw/Semantics/Social/WagePayment/ShenzhenSanctions.lean)。按第 2、3 条核实适用范围和工资性质后，每次输入一项已查明的用人单位违法行为。主管机关为人力资源主管部门。
@@ -14227,7 +14310,7 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 | 部门法与规范依据 | 对接既有模块与核验边界 | Lean 公开声明与定理（`CnLaw.Semantics.StatutoryTimePeriodBridge.*`） |
 |---|---|---|
 | **民法商法**：《中华人民共和国民法典》（2020-05-28 通过，2021-01-01 施行）第 194、200–204 条 | 对接 `PrescriptionSuspensionWindow`、`ComparisonConditions.Residual` 与 `StatutoryTimePeriod`（#1641）：以精确公历 6 个月替代 `sixMonthsDays = 180`；将第 194 条第 1 款前四项与第（五）项兜底条款（`其他导致权利人不能行使请求权的障碍`）严格分离，未作个案认定时保持 `.undeterminedObstacle` 不静默归入未中止；全称证明消除日后的精确 6 个自然月宽限届满日恒严格晚于 `c + 180`。 | `Art194ExactInput`、`Art194ExactOutcome`、`evaluateArt194Exact`、`art194_exact_grace_strictly_exceeds_180_days`、`art194_exact_unassessed_residual_stays_undetermined` |
-| **民法商法**：《中华人民共和国民法典》第 199、541 条（债权人撤销权一年/五年双除斥期间） | 对接 `CreditorRevocation`：采用精确公历一年（知道日）与五年（行为日）双上限取较小值，全称证明超过精确五年上限时对任意 `known : Option Ymd`（含未明与已明知道日，先于一年期查询短路截断）恒归消灭，并证出 `2021-03-11` 起算五年至 `2026-03-11`（1,826 日）有效、而 1,825 日近似误判消灭的分歧见证。 | `CreditorRevocationExactInput`、`evaluateCreditorRevocationExact`、`art541_exact_five_year_cap_extinguishes` |
+| **民法商法**：《中华人民共和国民法典》第 199、541 条（债权人撤销权一年/五年双除斥期间） | 对接 `CreditorRevocation`：采用精确公历一年（知道日）与五年（行为日）双上限取较小值，全称证明超过精确五年上限时对任意 `known : Option Ymd`（含未明与已明知道日，先于一年期查询短路截断）恒归消灭；同时明确 `knownDay = none` 为知悉日缺失/证据不足，全称证明五年上限内缺失知悉日 fail-closed 返回 `.undetermined`（不静默判为 `.timely`），并补齐五年上限内外对照算例（`2021-03-11` 行为、`2024-03-12` 行使时 `2022-03-10` 消灭 / `2023-06-07` 及时 / `none` 未定）及闰年分歧见证（`2021-03-11` 起算五年至 `2026-03-11` 共 1,826 日有效、而 1,825 日近似误判消灭）。 | `CreditorRevocationExactInput`、`evaluateCreditorRevocationExact`、`art541_exact_five_year_cap_extinguishes`、`art541_exact_missing_known_day_within_five_years_undetermined` |
 | **民法商法**：《中华人民共和国票据法》（2004-08-28 修正施行）第 17 条（四项五档票据权利时效） | 对接 `BillLimitationPeriods`：将五类票据权利映射为精确公历 `PeriodSpec`（2 年 / 2 年 / 6 个月 / 6 个月 / 3 个月），全称证明第 17 条第 2、3 项两档 6 个月期限恒严格长于 180 日近似，并给出跨闰年 2 年 731 日（`2023-03-11 → 2025-03-11`）、6 个月 184 日（`2024-03-11 → 2024-09-11`）与 3 个月 89 日（`2023-01-31 → 2023-04-30`）三档见证。 | `billRightPeriodSpec`、`BillLimitationExactInput`、`evalBillLimitationExact`、`bill_six_month_exact_strictly_exceeds_approx` |
 | **行政法**：《中华人民共和国行政处罚法》（2021-01-22 修订，2021-07-15 施行）第 36 条（二年/五年追责时效与连续违法起算位移） | 对接 `AdministrativePenaltyLimitation`：保留「法律另有规定」兜底 `none` 与连续/继续违法自行为终了日起算规则，并依部门法规则相对性默认 `.noRollover`（第 36 条无法定节假日顺延规定，避免向不利于相对人方向扩大追责期限）；全称证明公历跨度恰为 `730 / 1825` 日时与既有 `limitationVerdictContinuous` 完全一致，并证出跨 2024 闰年二年期（`2023-03-11 → 2025-03-11`，731 日）的分歧见证。 | `adminPenaltyPeriodSpec`、`evalAdminPenaltyLimitationExact`、`admin_penalty_exact_agrees_when_span_matches` |
 | **程序法**：《中华人民共和国民事诉讼法》（2023-09-01 修正，2024-01-01 施行）第 85、212、213、215、216 条（再审 6 个月申请期与 3 个月审查期） | 对接 `CivilRetrialWindow`：直接将 `TimePeriod.computePeriodEnd` 算出的精确 6 个月/3 个月公历跨度与第 85 条第 3 款法定休假日顺延天数注入既有 `RetrialApplicationInput` / `RetrialReviewInput`；全称证明合算届满日精确等于公历调整后末日且 `sixMonthDays ∈ [181, 184]`，并结合国办发明电〔2023〕7号核验 2024 年五一假期顺延（`2023-11-01 + 6m = 2024-05-01 → 2024-05-06`，182 + 5 = 187 日）。 | `retrialApplicationExactInput`、`retrialReviewExactInput`、`retrialApplicationExactInput_deadline_exact`、`statutory_time_period_bridge_concrete_regression` |
