@@ -4577,6 +4577,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_suspension_window_conserved
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_threshold_cliffs_concrete
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_within_last_six_months_iff
+#print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.assessArt194Obstacle_assessed
+#print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.assessArt194Obstacle_missing
+#print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.assessSuspension_agrees
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.SelfDealingAgency
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_alone_sufficient
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_ratification_equivalent
@@ -9324,6 +9327,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborContract.severance_patched_monotone_wage
 #print axioms CnLaw.Semantics.LaborContract.severance_total_cap_monotone_tenure
 #print axioms CnLaw.Semantics.LaborContract.severance_total_cap_monotone_wage
+#print axioms CnLaw.Semantics.LaborContract.sixMonthProbationThreshold_iff
 #print axioms CnLaw.Semantics.LaborContract.unlawful_damages_eq_two_times_severance
 -- CnLaw.Semantics.Social.LaborContract.BreastfeedingProtection
 #print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance

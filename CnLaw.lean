@@ -720,6 +720,8 @@ import CnLaw.Semantics.Procedural.Maritime.MaritimeEligibility
 import CnLaw.Semantics.Procedural.PeopleMediation.Agreement
 import CnLaw.Semantics.Shared.ComparisonConditions
 import CnLaw.Semantics.Shared.LookupProvisionGenerated
+import CnLaw.Semantics.Shared.NumericBounds
+import CnLaw.Semantics.Shared.OpenEnumeration
 import CnLaw.Semantics.Shared.StatutoryAllocation
 import CnLaw.Semantics.Social.Charity.FoundationSpending
 import CnLaw.Semantics.Social.Employment.DisabilityEmployment
