@@ -102,9 +102,37 @@ class NumericRuleTraceTests(unittest.TestCase):
         with patch.object(trace, "rule_id", return_value="collision"), self.assertRaisesRegex(ValueError, "ambiguous"):
             trace.trace(map(json.dumps, self.sample), self.sources)
 
+    def test_optional_scope_preserves_full_rule_identity(self):
+        legacy = dict(self.sample[0])
+        legacy.pop("scope", None)
+        edition, _ = trace.locate(legacy, self.sources)
+        legacy_id = trace.rule_id(legacy, edition)
+        variants = [legacy, *(dict(legacy, scope=s) for s in ("", "范围甲", "范围乙"))]
+        lines = list(map(json.dumps, variants))
+        reordered = json.dumps(dict(reversed(variants[2].items())), ensure_ascii=False)
+        records, errors = trace.trace([*lines, reordered], self.sources)
+        self.assertEqual(len(records), 4)
+        self.assertEqual(records[legacy_id]["rule"], legacy)
+        self.assertEqual(records[legacy_id]["catalog_lines"], [1])
+        for i, rule in enumerate(variants, 1):
+            key = trace.rule_id(rule, edition)
+            self.assertEqual(records[key]["rule"], rule)
+            self.assertEqual(records[key]["catalog_lines"], [3, 5] if i == 3 else [i])
+        self.assertEqual(errors, [dict(code="duplicate_rule",
+                                      rule_id=trace.rule_id(variants[2], edition), catalog_lines=[3, 5])])
+
+    def test_scope_rejects_non_strings_and_other_unknown_fields(self):
+        sample = self.sample[0]
+        for value in (None, False, 1, 1.5, [], {}):
+            with self.subTest(value=value):
+                self.assertEqual(trace.trace([json.dumps(dict(sample, scope=value))], self.sources),
+                                 ({}, [dict(code="invalid_string", field="scope", catalog_line=1)]))
+        self.assertEqual(trace.trace([json.dumps(dict(sample, scope="", extra=1))], self.sources),
+                         ({}, [dict(code="unknown_field", field="rule.extra", catalog_line=1)]))
+
     def test_missing_or_malformed_fields_and_unknown_sources_never_match(self):
         sample = self.sample[0]
-        for field in sample:
+        for field in sample.keys() - {"scope"}:
             bad = {k: v for k, v in sample.items() if k != field}
             self.assertEqual(trace.trace([json.dumps(bad)], self.sources),
                              ({}, [dict(code="missing_field", field=f"rule.{field}", catalog_line=1)]))

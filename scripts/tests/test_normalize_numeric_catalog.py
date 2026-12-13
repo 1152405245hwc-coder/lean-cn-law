@@ -49,6 +49,44 @@ class NumericCatalogTests(unittest.TestCase):
         self.assertIsNone(parse_amount("三十日内")["lower"])
         self.assertTrue(parse_amount("不得超过百分之十")["upper"]["closed"])
 
+    def test_count_and_age(self):
+        def bound(value, closed=True):
+            return {"value": value, "closed": closed}
+
+        for unit in ("人", "名", "周岁"):
+            a, b = "一" + unit, "五" + unit
+            for literal, low, high in (
+                (a, bound(1), bound(1)),
+                ("零" + unit, bound(0), bound(0)),
+                ("十" + unit, bound(10), bound(10)),
+                ("一万" + unit, bound(10000), bound(10000)),
+                ("1.2万" + unit, bound(12000), bound(12000)),
+                (a + "以上", bound(1), None),
+                ("超过" + a, bound(1, False), None),
+                (b + "以下", None, bound(5)),
+                ("不满" + b, None, bound(5, False)),
+                (a + "至" + b, bound(1), bound(5)),
+                (a + "以上不满" + b, bound(1), bound(5, False)),
+                ("超过" + a + "且低于" + b, bound(1, False), bound(5, False)),
+                (a + "以上" + a + "以下", bound(1), bound(1)),
+            ):
+                with self.subTest(literal=literal):
+                    self.assertEqual(parse_amount(literal),
+                                     {"unit": unit, "lower": low, "upper": high})
+            for literal in ("1.5" + unit, "一点五" + unit, "一万二" + unit,
+                            "一至" + b, b + "至" + a, a + "以上不满" + a,
+                            a + "或" + b, a + "以上且须批准", a + "罚款",
+                            a + "的罚金", "违法所得" + a):
+                with self.subTest(literal=literal):
+                    self.assertIsNone(parse_amount(literal))
+        for literal in ("一人至二名", "一名至二人", "一周至二周岁",
+                        "一周岁至二年", "一人至二元", "一人一票", "一名代表"):
+            with self.subTest(literal=literal):
+                self.assertIsNone(parse_amount(literal))
+        for unit in ("周", "年"):
+            self.assertEqual(parse_amount("十" + unit),
+                             {"unit": unit, "lower": bound(10), "upper": bound(10)})
+
     def test_no_partial_matches(self):
         for text in ("", "十", "一至五万元", "五元以上三元以下", "五元以上不满五元",
                      "超过一万元以上",
@@ -117,6 +155,23 @@ class NumericCatalogTests(unittest.TestCase):
         for prefix in ("违法经营额五万元以上的", "没有违法经营额或者违法经营额不足五万元的"):
             index = locate("cn_03_002", "51", 1, prefix)
             self.assertIsNone(results[index]["interval"])
+        def bound(value, closed=True):
+            return {"value": value, "closed": closed}
+
+        for law, article, para, literal, unit, low, high, reasons in (
+            ("cn_01_001", "34", 1, "十八周岁", "周岁", bound(18), bound(18), ["cond", "exc", "when"]),
+            ("cn_02_001", "26", 2, "十人以上", "人", bound(10), None, ["cond"]),
+            ("cn_04_059", "32", 2, "二名", "名", bound(2), bound(2), ["cond"]),
+            ("cn_04_032", "2", 2, "十八周岁至五十五周岁", "周岁", bound(18), bound(55), ["cond"]),
+            ("cn_03_001", "20", 1, "不满八周岁", "周岁", None, bound(8, False), ["source_context_unverified"]),
+        ):
+            index = locate(law, article, para, literal)
+            self.assertEqual(rows[index]["amt"], literal)
+            self.assertEqual(results[index]["interval"], {"unit": unit, "lower": low, "upper": high})
+            self.assertEqual(results[index]["review_reasons"], reasons)
+        index = locate("cn_02_007", "13", 1, "二至五人")
+        self.assertIsNone(results[index]["interval"])
+        self.assertIn("unsupported_or_compound", results[index]["review_reasons"])
         summary = json.loads(subprocess.check_output(command + ["--check"]))
         self.assertEqual(sum(summary["units"].values()), len(rows))
         self.assertEqual(summary["review_reasons"]["missing_amt"], sum(not r["amt"] for r in rows))

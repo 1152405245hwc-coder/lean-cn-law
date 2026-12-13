@@ -252,8 +252,10 @@ class AdvisoryCliTest(unittest.TestCase):
         run.assert_called_once_with(cases.list_cases())
         self.assertEqual(json.loads(out.getvalue()), rows)
         rows = [{"case_id": i} for i in cases.DEFAULT_CASES]
-        with patch.object(advisory, "run_cases", return_value=rows) as run, redirect_stdout(io.StringIO()) as out:
+        with patch.object(advisory, "check_generated_registry") as check, \
+                patch.object(advisory, "run_cases", return_value=rows) as run, redirect_stdout(io.StringIO()) as out:
             advisory.main([])
+        check.assert_called_once_with()
         run.assert_called_once_with(list(cases.DEFAULT_CASES))
         self.assertEqual(out.getvalue().splitlines(), [
             "WARNING [synthetic, Lean witness] <10 calendar days vs ≤10: day 10.",
