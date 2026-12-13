@@ -379,3 +379,158 @@ All names below have the prefix
 
 Coverage registration uses `art941_rules`, `art942_rules`
 and `art943_rules`, one representative theorem per article.
+
+### 8. #1864 source, reading and actual model associations
+
+This architecture revision follows public head `2dd960b3096f739f3bc180291f53ff777b5148c8`
+and the verification interfaces at `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92`.
+All original theorems, counterexamples, unresolved-evidence branches and
+alternative interpretations above are retained without changing their premises,
+conclusions or calculations.
+
+- `source941First` / `source941Second`, `source942First` / `source942Second`,
+  `source943` (the sole paragraph of Article 943), and `source285First` all use
+  `cn_03_001` with edition key `2020-05-28`; the effective date remains
+  `2021-01-01`. These dates are distinct: `NormSemanticsPilot.civilCode` and
+  the immediately following effective-date check in
+  `CnLaw/Generated/CivilCommercial/NormVerify.lean` at fixed main
+  `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92` confirm them separately.
+  All six quotations were checked paragraph by paragraph against the official
+  Civil Code text linked above. `source285First` is contextual support for Article 943:
+  Article 285(1) separately requires acceptance of owner supervision and timely
+  replies to inquiries. This topic does not adjudicate that separate reply duty,
+  equate supervision with completed disclosure/reporting, or substitute supervision
+  of a delegate for Article 941 responsibility to owners.
+- `reading941First`, `reading941Second`, `reading942First`, `reading942Second`
+  and `reading943` record literal and systematic interpretation, scope,
+  modeling assumptions and external findings. The two paragraphs of Articles
+  941 and 942 are related provisions, not substitute conditions.
+  Part XIV, item 3 of Fa Shi [2020] No. 17 expressly deletes former Articles 2
+  and 3, among others. The decision remains historical amendment context as
+  explained above; no invented pending identifier or operative provision is introduced.
+- `specialResponsibilityModel`, `thirdPartyModel`, `totalProhibitionModel`,
+  `servicePerformanceModel`, `safetyMeasuresModel`, `violationTriggerModel`,
+  `violationResponseModel`, `informationCompletenessModel`, `ownerDisclosureModel`
+  and `organizationReportModel` use the actual original functions as `expected`,
+  thereby associating their input structures, intermediate judgments and original
+  theorem propositions. `art941RuleStatementModel`, `art942RuleStatementModel`
+  and `art943RuleStatementModel` carry the complete original universal representative
+  propositions, proved by reusing the original proofs in `art941_bound_rule_statement`,
+  `art942_bound_rule_statement` and `art943_bound_rule_statement` respectively.
+
+| Express statutory enumeration | Actual model and its `EnumerationMapping` (suffix `Mapping`) | Role |
+| --- | --- | --- |
+| 941(1) Professional service organization and other third party | `delegationRecipients` | Non-action (recipient) |
+| 941(2) Total and split total delegation | `prohibitedArrangements` | Action |
+| 942(1) Repair, upkeep, cleaning, greening, operation/management, basic-order maintenance and reasonable protective measures | `serviceActions` | Action |
+| 942(1) Personal and property safety interests | `safetyInterests` | Non-action (protected interest) |
+| 942(2) Public security, environmental protection, fire safety | `listedViolationDomains` | Non-action (open examples of domains) |
+| 942(2) Stopping, reporting and assistance | `responseActions` | Action |
+| 943 Listed information (operation and revenue phrase maps to two fields) | `listedInformation` | Non-action (information object) |
+| 943 Owners, owners' assembly and owners' committee | `disclosureChannels` | Non-action (recipient) |
+| 943 Disclosure and reporting | `disclosureActions` | Action |
+
+Each of the nine mappings refers to its exact actual list model, with canonical
+terms from the same edition and paragraph. `Recipient.notThirdParty`,
+`Recipient.unknown`, `OverallArrangement.notTotalDelegation` and
+`OverallArrangement.unknown` are negative or unresolved evidence contrasts,
+not invented statutory items. Other applicable information remains represented
+by `otherApplicableInformation`; violation domains remain open, and the new
+list does not restrict `coveredViolation` to three domains. `Fact`, `DutyCheck`,
+generic conjunction and conditional evaluation, their purely logical theorems,
+and synthetic all-affirmative fixtures are non-normative auxiliaries; actual
+legal judgments are associated with models.
+
+`arrangementActionAdapter`, `serviceActionAdapter`, `responseActionAdapter` and
+`disclosureActionAdapter` are source-bound shared action adapters. The shared
+vocabulary is an abstract conceptual layer: repair, upkeep, cleaning and greening
+remain distinct topic duties even when abstracted to management, and split total
+transfer records division and assignment concepts. The abstract lists do not
+establish authorization, synonym substitution, execution order or legal effects.
+
+Additional regression and evidence-bridge theorems:
+
+| Theorem (same namespace as above) | Review subject |
+| --- | --- |
+| `art941_bound_slices` | Both listed third-party recipients and prohibited arrangements enter the original judgments |
+| `art942_service_slice` | Universal: conjunction of evidence for seven actions equals the original eight-condition performance check |
+| `art942_safety_slice` | Universal: the two protected interests correspond to the original reasonable-measures check |
+| `art942_response_slice` | Universal: the listed response conjunction and independent checks equal the original functions |
+| `art943_information_slice` | Universal: listed information plus the open residual equals the original ten-condition completeness check |
+| `art943_channel_slice` | Universal: each channel's action and assessment correspond to the original disclosure and reporting functions |
+| `art943_independent_channel_case` | Adequate disclosure and assembly reporting do not cure deficient or unresolved committee reporting |
+
+All original alternative readings and open review issues remain: nominal versus
+substantive management, reasonable measures versus accident outcomes, actual
+cessation versus reasonable action, method and interval of reporting, and
+substitute channels for unformed organizations require external assessment.
+Structural conformance is not adoption of a legal interpretation.
+
+
+### v3 supplement: Connecting the express domains in Article 942(2) to actual violation findings
+
+`listedViolationDomains` and its existing `listedViolationDomainsMapping` retain
+only the express terms for public security, environmental protection and fire
+safety. Neither the open-ended wording nor any other domain is invented as a
+listed item. The new `ViolationDomainFindings` records external findings of
+actual violations for the same conduct in each listed domain and in
+`otherApplicable` (other unlawful conduct covered by applicable law).
+All four findings concern actual legal violations, not domain membership or an
+administrative penalty label. Fire-safety-related conduct, for example, is not
+necessarily unlawful. A negative finding must be externally established;
+unassessed matters are unknown, and the residual must not default to negative.
+The applicable legal scope of other domains remains an external assessment.
+
+Actual evaluation chain: `listedViolationDomains.expected` is mapped through
+`domainViolationFinding` to the respective external findings, then supplemented
+by `otherApplicable`. `domainCoveredViolation` evaluates their three-valued
+existential combination: any affirmative finding suffices, all negative
+findings are required for a negative result, and otherwise the result is unknown.
+`violationEvidenceForDomains` replaces only the original `coveredViolation`
+field with that combined finding, preserving location, timely and reasonable
+stopping, competent administrative reporting and assistance findings.
+`violationResponseForDomains` then actually invokes the original
+`violationResponse`, rather than merely returning a domain list.
+The old aggregate input is neither an extra prerequisite nor an override of the
+new findings. The original five-field interface, theorems, conditions and legal
+effects remain unchanged. The converted evidence can also be supplied to each
+of the three original independent response checks.
+`domainViolationFindingModel`, `domainCoveredViolationModel`,
+`violationEvidenceForDomainsModel` and `violationResponseForDomainsModel`
+bind the actual functions to the same versioned source and `reading942Second`.
+
+Neutral review question: Does classification as fire-safety-related conduct
+alone trigger the three response duties without an established violation?
+Where other covered unlawful conduct is established but none of the three
+listed domains yields a violation, can the express list alone exclude the
+response duties? Disputed domain classification and applicability of relevant
+laws or regulations remain matters for external assessment.
+
+The following contrasts assume conduct in the service area and adequate
+performance of all three response duties, except where noted:
+
+| Public security violation | Environmental violation | Fire safety violation | Other applicable violation | Change or result |
+| --- | --- | --- | --- | --- |
+| No | No | No | No | Not triggered (domain membership is not a violation) |
+| Yes | No | No | No | Met |
+| No | Yes | No | No | Met |
+| No | No | Yes | No | Met |
+| No | No | No | Yes | Met; residual finding independently triggers the duties |
+| Unknown | No | No | No | Undetermined |
+| No | Unknown | No | No | Undetermined |
+| No | No | Unknown | No | Undetermined |
+| No | No | No | Unknown | Undetermined |
+| Yes | Unknown | No | No | Met; uncertainty elsewhere does not erase an affirmative finding |
+| Unknown | Unknown | Unknown | Yes | Met |
+| No | No | No | Yes | Only location changed to no: not triggered; to unknown: undetermined |
+| No | No | No | Yes | Only stopping, reporting or assistance changed to no: unmet; assistance to unknown: undetermined |
+
+New theorems (same namespace): `art942_domain_response_iff` (universal actual
+response conditions), `art942_domain_response_preserved` (equal aggregates
+preserve all four response outcomes), `art942_domain_legacy_coverage` (each
+original input has a representable combination; an existential logical witness,
+not a finding of actual domain facts), `art942_domain_selection_cases`
+(selection of distinct external findings by typed domain), and
+`art942_domain_response_cases` (the contrasts above).
+All prior disagreements and review boundaries remain; no coercive administrative
+power, damages, joint liability or new exemption condition is inferred.

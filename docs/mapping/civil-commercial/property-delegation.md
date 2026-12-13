@@ -346,3 +346,126 @@
 
 覆盖登记分别采用 `art941_rules`、`art942_rules`、
 `art943_rules`，每条法律条文登记一个代表定理。
+
+### 八、#1864 法源—解释—实际模型关联
+
+本次架构返修以公开头 `2dd960b3096f739f3bc180291f53ff777b5148c8`
+及 `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92` 的核验接口为依据。
+保留上述全部原定理、反例、证据不足分支与其他合理解释；不变更其前提、结论或计算式。
+
+- `source941First` / `source941Second`、`source942First` / `source942Second`、
+  `source943`（第943条唯一一款）及 `source285First` 均使用 `cn_03_001`、
+  版别键 `2020-05-28`，施行日仍为 `2021-01-01`。两者不得混用：固定 main
+  `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92` 的
+  `CnLaw/Generated/CivilCommercial/NormVerify.lean` 中 `NormSemanticsPilot.civilCode`
+  及紧随其后的施行日校验分别确认这两个日期。六处引文逐款核对上述民法典官方正文。
+  `source285First` 仅作为第943条解释的体系关联法源：第285条第1款另有
+  接受业主监督及及时答复询问的规定。本卡不另行裁判该答复义务，
+  不将接受监督等同于公开报告已经履行，也不以监督外包者替代第941条的对业主责任。
+- `reading941First`、`reading941Second`、`reading942First`、`reading942Second`、
+  `reading943` 明列文义及体系解释、适用边界、建模约定与外部事实。
+  第941、942条两款互为关联法源但不是相互替代条件。
+  法释〔2020〕17号第十四部分第3项明确删除原解释第2、3条等条文；
+  该决定仍仅作上述历史修正说明，不虚构待登记编号或现行条款。
+- `specialResponsibilityModel`、`thirdPartyModel`、`totalProhibitionModel`，
+  `servicePerformanceModel`、`safetyMeasuresModel`、`violationTriggerModel`、
+  `violationResponseModel`、`informationCompletenessModel`、`ownerDisclosureModel`、
+  `organizationReportModel` 的 `expected` 直接使用原实际函数，
+  从而关联其输入结构、中间判断及原定理命题。
+  `art941RuleStatementModel`、`art942RuleStatementModel`、`art943RuleStatementModel`
+  直接保存原代表定理的完整全称命题，分别由 `art941_bound_rule_statement`、
+  `art942_bound_rule_statement`、`art943_bound_rule_statement` 复用原证明。
+
+| 法定明列对象 | 实际模型及 `EnumerationMapping`（后缀 `Mapping`） | 表示角色 |
+| --- | --- | --- |
+| 941(1) 专业性服务组织、其他第三人 | `delegationRecipients` | 非动作（接收主体） |
+| 941(2) 全部转委托、支解后分别转委托 | `prohibitedArrangements` | 动作 |
+| 942(1) 维修、养护、清洁、绿化、经营管理、维护基本秩序、合理保护措施 | `serviceActions` | 动作 |
+| 942(1) 人身、财产 | `safetyInterests` | 非动作（保护对象） |
+| 942(2) 治安、环保、消防 | `listedViolationDomains` | 非动作（开放列举的领域） |
+| 942(2) 制止、报告、协助处理 | `responseActions` | 动作 |
+| 943 明列信息（经营与收益一词组对应两字段） | `listedInformation` | 非动作（信息对象） |
+| 943 业主、业主大会、业主委员会 | `disclosureChannels` | 非动作（信息接收主体） |
+| 943 公开、报告 | `disclosureActions` | 动作 |
+
+以上九组映射均绑定各自真实列表模型；词组按同版同款正文匹配。
+`Recipient.notThirdParty` / `Recipient.unknown` 与
+`OverallArrangement.notTotalDelegation` / `OverallArrangement.unknown`
+仅是反面或未知证据分支，不冒充法定明列词项。
+其他适用信息仍由 `otherApplicableInformation` 保留，违法领域仍是开放列举，
+不得用新列表将 `coveredViolation` 限制为三类。`Fact`、`DutyCheck`、
+通用合取和条件评估及其纯逻辑定理、全肯定合成测试夹具仅属非法律辅助；
+其余实际法律判断均关联模型。
+
+`arrangementActionAdapter`、`serviceActionAdapter`、`responseActionAdapter`、
+`disclosureActionAdapter` 是与原文绑定的共享动作适配。共享词汇只表达抽象概念，
+例如维修、养护、清洁、绿化属于不同的专题义务但都可抽象为管理，
+拆分转委托对应拆分和委托概念；不能从抽象列表推导授权、同义替代、执行顺序或法律效果。
+
+新增回归与证据桥接定理：
+
+| 定理（同上命名空间） | 审查内容 |
+| --- | --- |
+| `art941_bound_slices` | 两类第三人和两种禁止安排的明列值进入原判断 |
+| `art942_service_slice` | 全称：七类动作的实际证据合取等于原八项履行核验 |
+| `art942_safety_slice` | 全称：人身、财产两保护对象对应原合理措施核验 |
+| `art942_response_slice` | 全称：明列处置的合取和三个独立判断等于原函数 |
+| `art943_information_slice` | 全称：明列信息加开放项等于原十项完整性核验 |
+| `art943_channel_slice` | 全称：各渠道的动作及评价分别对应原公开与报告函数 |
+| `art943_independent_channel_case` | 公开及大会报告充分不能补足业委会报告不足或未知 |
+
+原有分歧及待复核事项继续适用：名义管理与实质职责、合理措施与事故结果、
+实际制止与合理措施、报告方式与周期、组织未成立的替代渠道均需外部认定；
+结构符合性不代表法律解释获采纳。
+
+
+### v3 补充：第942条第2款明列领域与实际违法认定的桥接
+
+`listedViolationDomains` 与原 `listedViolationDomainsMapping` 仍只列出原文
+“治安”“环保”“消防”，不把“等”或其他领域伪造为明列词项。
+新增 `ViolationDomainFindings` 记录同一待核验行为在三个明列领域的外部
+违法认定以及 `otherApplicable`（其他依法适用的违法行为认定）。
+四项均为违法认定，不是领域归属或是否存在行政处罚的标签；某行为属于消防
+等领域，不等于已经违反相关法律法规。`no` 须有外部否定认定，未核验为 `unknown`，
+不得默认其他领域为 `no`。其他领域的法律适用范围仍须在外部确定。
+
+实际求值链：`listedViolationDomains.expected` 经 `domainViolationFinding` 读取
+各类型化领域的外部认定，加上开放项 `otherApplicable`，由 `domainCoveredViolation`
+作三值存在性汇总。有任一肯定即为肯定；全部否定才为否定；其余为未知。
+`violationEvidenceForDomains` 只将汇总结果写入原 `coveredViolation` 字段；
+保留区域内、及时合理制止、行政主管部门报告、协助处理四项证据不变。
+`violationResponseForDomains` 随后实际调用原 `violationResponse`，不是只输出领域列表。
+传入的旧汇总字段不作为第二个前提或覆盖新认定的依据；原五字段接口、原定理、
+原条件和原法律效果均保留。调用者亦可对转换后的证据分别执行原三个独立处置判断。
+`domainViolationFindingModel`、`domainCoveredViolationModel`、
+`violationEvidenceForDomainsModel`、`violationResponseForDomainsModel`
+均使用第942条第2款原版别法源和解释 `reading942Second`，绑定实际函数。
+
+中性审查问题：若行为涉及消防，但没有确立违法事实，能否仅凭领域归属触发
+三项处置义务？若已认定存在其他依法适用的违法行为，三项明列领域均不成立，
+能否仅凭它不在明列领域中排除处置义务？领域与相关法律法规适用的争议仍须外部认定。
+
+以下对照均以区域内、三项处置充分为基准，另有标注的除外：
+
+| 治安违法 | 环保违法 | 消防违法 | 其他适用违法 | 变化或结果 |
+| --- | --- | --- | --- | --- |
+| 否 | 否 | 否 | 否 | 不触发（领域归属不等于违法） |
+| 是 | 否 | 否 | 否 | 已满足 |
+| 否 | 是 | 否 | 否 | 已满足 |
+| 否 | 否 | 是 | 否 | 已满足 |
+| 否 | 否 | 否 | 是 | 已满足，开放项独立触发 |
+| 未知 | 否 | 否 | 否 | 待认定 |
+| 否 | 未知 | 否 | 否 | 待认定 |
+| 否 | 否 | 未知 | 否 | 待认定 |
+| 否 | 否 | 否 | 未知 | 待认定 |
+| 是 | 未知 | 否 | 否 | 已满足，其他领域未知不消除肯定认定 |
+| 未知 | 未知 | 未知 | 是 | 已满足 |
+| 否 | 否 | 否 | 是 | 仅区域改为否：不触发；改为未知：待认定 |
+| 否 | 否 | 否 | 是 | 仅制止、报告或协助任一改为否：未满足；协助改为未知：待认定 |
+
+新增定理（同上命名空间）：`art942_domain_response_iff`（全称实际处置条件）、
+`art942_domain_response_preserved`（汇总相同时保持全部四种处置结果）、
+`art942_domain_legacy_coverage`（每一原输入仍存在可表示的领域认定组合，
+仅为逻辑见证，不据此推定实际领域事实）、`art942_domain_selection_cases`
+（同一组不同外部认定按领域选择）及 `art942_domain_response_cases`（上述反例）。
+原有分歧及待复核事项保持，不推定行政强制权限、损害、连带责任或新增免责条件。
