@@ -67,6 +67,14 @@
 5. **工程开发 PR 与公众科普报告分离**
    - 常规形式化建模、语料收录与工具链 PR 不得混入图文公众报告（`site/public/`）；历史已冻结的一、二期研究报告与公众报告归档 HTML 严禁改动。
 
+### 按专题推进全国法律建模与证据登记
+
+每部法律只计一次。补充例外、梳理法律间的衔接和纠正已有模型，与首次建模同样重要。欢迎在[社区分工讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1735)找搭档。
+
+1. **挑一个问题。** 运行 `python scripts/semantic_coverage.py --uncovered --department Economic` 查经济法中尚无专题登记的法律，去掉部门参数可查全国。先在源码、[开放 PR](https://github.com/lean-cn-law/lean-cn-law/pulls) 和 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 查重。已有成果可以补登记。新工作按章或专题共用一张 `Statute Batch` 卡，写明适用场景、关联条款、分工和验收边界。
+2. **一起核对。** 熟悉法律的伙伴可直接在卡片关联的 PR 上说明适用版本、条件、例外，以及改变哪个事实会怎样改变结论。建模者把这些判断写入双语映射，证明可执行规则的全称性质，并用从法源独立推得的[临界结果](https://github.com/lean-cn-law/lean-cn-law/discussions/1739)检验模型。
+3. **登记并送审。** 在 `data/semantic_coverage/<topic>.json` 单独提交 JSON 数组。每条用 `law_id`、`article`（字符串）、`module`、`theorem` 指向全国目录条文、完整模块名及该模块的公开定理。运行 `python scripts/semantic_coverage.py` 核查，PR 的 CI 摘要会区分首次登记与已有法律新增条号。审查者逐项核对法律后果和证明。仅收录文本、校验条号或给同一通用结论换名均不计入。合入后把 PR 链接和待复核问题回填到原卡。
+
 ---
 
 ## 三、Lean 4 / Python 开发与 Pull Request 核验规范

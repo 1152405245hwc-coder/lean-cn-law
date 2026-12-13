@@ -26,6 +26,7 @@ description: "Department and single-statute lead coordination workflow for lean-
 先逐张数出眼前可见的卡片及各状态数量，再与历史描述核对。过去的数量不能当作当前积压。即使只看到部分卡片，也直接把这几张的核对结果写成原帖回复。逐卡列出 **卡片链接、关联 PR 与版本、已核事实、未决问题、建议状态**。区分曾经发生的问题和现在仍存在的差异。标题里的 PR 编号只是线索，查正文、仓库、合入记录和实际主干差异。草稿卡与原生 PR 卡分别核对。保留待法学复核卡，遇到多 PR、状态矛盾或缺失证据就列明原因。缺写权限时把结果整理成原帖回复草稿。
 
 1. **拉取本部门现存线索与进度**：
+   - 每周用 `python scripts/semantic_coverage.py --uncovered` 核查本部门未登记法律，结合开放 PR、已有模块及卡片区分待补登记和待建模。每轮优先安排能填补真实缺口或修正既有规则的批次，为已就绪批次协调独立审查；有积压时先协助疏通再增加并行任务。
    - 核查本部门语义扫雷分册（[`reports/national_300_semantic_audit/`](../../../reports/national_300_semantic_audit/README.md) 对应 `01`–`09` 文件）、Z3 求解报告（[`reports/national_300_z3_audit.md`](../../../reports/national_300_z3_audit.md)）、零大模型静态体检（[`reports/national_310_static_audit.md`](../../../reports/national_310_static_audit.md)）与定义评审包（[`reports/expert_review_packets/`](../../../reports/expert_review_packets/)）；
    - 查询本部门开放 Issue（`#442`–`#449`、`dept:*` 标签）与 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 上按 `Department` 筛选的全部卡片。
 2. **按章 / 按专题合批拆解（拒绝碎片化）**：

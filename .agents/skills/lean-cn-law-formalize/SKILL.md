@@ -10,6 +10,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
 执行[入口的查重步骤](../lean-cn-law-start/SKILL.md)。已有选题就深入该题。没有指定时，自行比较至少两个可行方向，按**能解决的实际问题、可惠及的同类任务、证据能否复验、与现有工作的重叠**选一项。简述选择、受影响范围和验收例，随即动手。用户时间有限，先做最小的完整验证，再把方法推广到同一专题。
 
 - 从[路线图](../../../docs/ROADMAP.md)未完成项出发。结合看板与原帖回复定位一批尚未解决的例外、同类反例或共用工具的缺口。看板只有复核总入口时也能从实际争议反推工程任务。
+- **全国法律专题合批**。运行 `python scripts/semantic_coverage.py --uncovered`，可追加 `--department Economic` 等部门过滤。先核实是否有未登记成果。按完整法律问题组织批次，优先可复核的空缺、例外和跨法衔接，兼顾已有模型的修正。同一法律只计一次，禁止为增加部数拆单。
 - **有证明的候选**先读原定理，改变一个争议前提，检验正例、边界和反例。**只有法学问题的候选**先查依据，可计算的部分建模，保留尚须人判断的分歧。查多个来源合并的旧 ID、[复核意见](../../../reports/national_300_semantic_audit/review-ledger.md)、关联 PR 和现有模块，避免重证。
 - **收到法学纠偏**先复现旧反例，固定能区分两种前提的最小场景和应保持不变的正例。若错误来自共同的抽取规则或生成器，追到上游修复，重跑同类题，逐批回传受影响编号、前后差异和未决问题给[复核者](../lean-cn-law-legal-review/SKILL.md)。跨法推广要先核对各自的法定作用域。
 - **工程任务**直接走实现与核验。先复现失败，找出同类输入，修改共用脚本并补正反例测试。给出修复前后同输入的结果、覆盖范围和剩余异常。**只读会话**也要用手头数据做一次实际核对，直接逐项核对并交付带证据的差异和检验用例。若材料包含看板，数出可见样本和各状态，列明每个编号的处理依据。
@@ -52,6 +53,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
   - 中文：`docs/mapping/<dept>/<topic>.md`
   - 英文：`docs/en/mapping/<dept>/<topic>.md`
   - `<dept>` 对应目录：`constitutional`、`civil-commercial`、`administrative`、`economic`、`social`、`ecology`、`criminal`、`procedural`、`cross-department`。
+- **全国法律专题登记**。按[贡献指南](../../../CONTRIBUTING.md)将明确法源、条款与实质公开定理登记在 `data/semantic_coverage/<topic>.json`。由法源独立推得预期结果，检查省略例外或改变临界点比较符时，证明能否揭示差异。执行 `python scripts/semantic_coverage.py` 并区分本次新建与补录。
 - **独立专题笔记（按需）**：`docs/topics/<dept>/<topic>.md` 与 `docs/en/topics/<dept>/<topic>.md`。
 - **判例回放（按需）**：`scripts/judgments/<name>.lean`（须含 `main : IO UInt32`，非零退出码表示失配）。
 - **严禁在专题 PR 中手改以下全局自动生成热点与归档**：

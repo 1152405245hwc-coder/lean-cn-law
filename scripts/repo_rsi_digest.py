@@ -420,6 +420,7 @@ def classify_pr(
             (f.startswith("CnLaw/Semantics/") and not f.startswith("CnLaw/Semantics/Shared/"))
             or f.startswith("CnLaw/Findings/")
             or f.startswith("CnLawNational/")
+            or f.startswith("data/semantic_coverage/")
             or f.startswith("corpus/")
             for f in norm_files
         )

@@ -104,6 +104,14 @@ jobs:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
 
+      - name: Summarize changes to national law topics
+        if: github.event_name == 'pull_request'
+        run: |
+          base_sha=$(git rev-parse --verify HEAD^1)
+          if ! git diff --quiet "$base_sha" HEAD -- CnLaw/Semantics CnLaw/Findings data/semantic_coverage; then
+            python3 scripts/semantic_batch.py --base "$base_sha" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Install elan and pinned Lean toolchain
         run: |
           if [ ! -x "$HOME/.elan/bin/elan" ]; then

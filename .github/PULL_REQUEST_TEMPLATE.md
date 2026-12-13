@@ -2,6 +2,11 @@
 请简要说明本 PR 的目标、涉及的法规章节或基建范围，以及对应的 [GitHub Projects 看板](https://github.com/orgs/lean-cn-law/projects/1) 或关联 Issue（如有）。
 Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibration, or tooling update) and link the tracking Project item or Issue if applicable.
 
+**全国法律专题（如适用） / National statute topics (if applicable)**
+
+- 关联看板卡、法律及版本、条款、登记分片与代表定理 / Project card, statute, edition, articles, evidence shard and theorem
+- 哪个事实改变时，法律后果应怎样变化？请标明新增、补登记或修正的范围。 / Which fact changes the expected outcome? Identify new models, registrations of previous work and corrections.
+
 ## PR 类型 / PR Category
 - [ ] 新增法规 / 司法解释语料骨架（Corpus & Skeleton）
 - [ ] Lean 4 语义建模与全称定理证明（Batched Formal Semantics & Proofs）

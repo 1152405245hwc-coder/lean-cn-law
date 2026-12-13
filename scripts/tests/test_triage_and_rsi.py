@@ -196,6 +196,9 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
         self.assertEqual(added_econ, ["dept:economic", rsi.TRACK_CROSS])
         self.assertNotIn(rsi.LABEL_LEGAL_REVIEW, added_econ)
 
+        # Backfilling existing evidence still needs cross-disciplinary review.
+        self.assertEqual(rsi.classify_pr(["data/semantic_coverage/duties.json"], []), [rsi.TRACK_CROSS])
+
         # Pure kernel/tooling PR
         added_eng = rsi.classify_pr(
             ["CnLaw/Kernel/TimePeriod.lean", "scripts/repo_rsi_digest.py"],
