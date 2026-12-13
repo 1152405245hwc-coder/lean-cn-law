@@ -11,39 +11,39 @@
     }
   },
   "summary": {
-    "total_deduplicated": 550,
+    "total_deduplicated": 551,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 534,
-    "candidate_with_lean_proof": 333,
+    "candidate_to_review_total": 535,
+    "candidate_with_lean_proof": 334,
     "candidate_doctrinal_only": 201,
-    "total_with_lean_proof": 349,
-    "review_progress_pct": 2.91,
+    "total_with_lean_proof": 350,
+    "review_progress_pct": 2.9,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 36
+      "deep_semantics_exposed": 37
     },
-    "raw_total_before_dedup": 624,
+    "raw_total_before_dedup": 625,
     "deduplicated_merged_count": 74,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 30
+      "deep_semantics_exposed": 31
     },
     "semantic_300_proved_raw": 305,
     "semantic_300_doctrinal_only_raw": 88,
     "z3_300_proved_raw": 36,
-    "deep_semantics_exposed_scanned": 36,
-    "deep_semantics_exposed_new_unique": 9
+    "deep_semantics_exposed_scanned": 37,
+    "deep_semantics_exposed_new_unique": 10
   },
   "by_department": [
     {
@@ -100,10 +100,10 @@
       "slug": "economic",
       "issue_number": 445,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
-      "total": 116,
+      "total": 117,
       "confirmed": 2,
-      "candidate_to_review": 114,
-      "candidate_with_lean_proof": 69,
+      "candidate_to_review": 115,
+      "candidate_with_lean_proof": 70,
       "candidate_doctrinal_only": 45
     },
     {
@@ -10250,6 +10250,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E9%93%81%E8%B7%AF%E6%B3%95%E3%80%8B%E7%AC%AC60%E6%9D%A1%20%28b4926de37cc4%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:d0502d427e78",
+      "primary_id": "d0502d427e78",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "银行业监督管理法",
+      "articles": [
+        34
+      ],
+      "citation_zh": "《银行业监督管理法》第34条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "《银行业监督管理法》第34条第2款",
+      "summary_zh": "《银行业监督管理法》第34条第2款。检查人员至少两名时，只出示一类文件的拒绝权范围随解释而不同，待法学复核。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/MarketDuties/Supervision.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/MarketDuties/Supervision.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.MarketDuties.BankInspection.readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "d0502d427e78"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E9%93%B6%E8%A1%8C%E4%B8%9A%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%B3%95%E3%80%8B%E7%AC%AC34%E6%9D%A1%20%28d0502d427e78%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/MarketDuties/Supervision.lean"
     },
     {
       "id": "national_semantic_300:d08145e9f20a",

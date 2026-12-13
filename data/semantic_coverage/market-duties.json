@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_015",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Organizations",
+    "theorem": "CnLaw.Semantics.MarketDuties.TenderPanel.odd_then_even"
+  },
+  {
+    "law_id": "cn_05_047",
+    "article": "15",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Organizations",
+    "theorem": "CnLaw.Semantics.MarketDuties.Valuation.two_owners"
+  },
+  {
+    "law_id": "cn_05_004",
+    "article": "36",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Organizations",
+    "theorem": "CnLaw.Semantics.MarketDuties.Accounting.promotion_only_barrier"
+  },
+  {
+    "law_id": "cn_05_017",
+    "article": "24",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Organizations",
+    "theorem": "CnLaw.Semantics.MarketDuties.AuditFirm.old_permission_iff"
+  },
+  {
+    "law_id": "cn_05_003",
+    "article": "38",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Supervision",
+    "theorem": "CnLaw.Semantics.MarketDuties.Statistics.staffing_without_express_refusal"
+  },
+  {
+    "law_id": "cn_05_035",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Supervision",
+    "theorem": "CnLaw.Semantics.MarketDuties.BankInspection.no_refusal_still_insufficient"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "62",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Supervision",
+    "theorem": "CnLaw.Semantics.MarketDuties.FuturesApproval.two_clocks"
+  },
+  {
+    "law_id": "cn_05_023",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Supervision",
+    "theorem": "CnLaw.Semantics.MarketDuties.CentralBank.no_transfer"
+  },
+  {
+    "law_id": "cn_05_006",
+    "article": "19",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Transactions",
+    "theorem": "CnLaw.Semantics.MarketDuties.Postal.daily_implies_weekly"
+  },
+  {
+    "law_id": "cn_05_007",
+    "article": "27",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Transactions",
+    "theorem": "CnLaw.Semantics.MarketDuties.Standards.service_vs_product"
+  },
+  {
+    "law_id": "cn_05_013",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Transactions",
+    "theorem": "CnLaw.Semantics.MarketDuties.Product.innocent_seller"
+  },
+  {
+    "law_id": "cn_05_032",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Transactions",
+    "theorem": "CnLaw.Semantics.MarketDuties.Procurement.no_splitting"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "34",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Transactions",
+    "theorem": "CnLaw.Semantics.MarketDuties.Platform.exit_breach"
+  },
+  {
+    "law_id": "cn_05_055",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.MarketDuties.Transactions",
+    "theorem": "CnLaw.Semantics.MarketDuties.Investment.procedural_obstacle"
+  }
+]
