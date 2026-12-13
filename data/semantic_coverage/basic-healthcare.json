@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_071",
+    "article": "99",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.healthLaw_art99_forger_without_license_cannot_revoke"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.department_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "39",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.distribution_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "40",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.cooperation_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.trigger_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.excluded_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.cooperation_invariant"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.withheld_iff"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.floor_band"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.proportional_band"
+  },
+  {
+    "law_id": "cn_04_071",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines",
+    "theorem": "CnLaw.Semantics.BasicHealthcare.ordered_bands"
+  }
+]
