@@ -556,11 +556,11 @@ check_card
 
 收回价值比欠款总额多一分钱时，返还请求有何变化？
 
-新增融资租赁模型，适用 2021 年 1 月 1 日起施行的《民法典》。[PR #1795 摘要中的原卡 339656536](https://github.com/lean-cn-law/lean-cn-law/pull/1795) · [登记分片](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/data/semantic_coverage/finance-lease-residual.json) · [中文映射](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/mapping/civil-commercial/finance-lease-residual.md) · [英文映射](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/docs/en/mapping/civil-commercial/finance-lease-residual.md)
+新增融资租赁模型，适用 2021 年 1 月 1 日起施行的《民法典》。[PR #1795 摘要中的原卡 339656536](https://github.com/lean-cn-law/lean-cn-law/pull/1795) · [登记分片](https://github.com/lean-cn-law/lean-cn-law/blob/6ac5c9fe12a8e1703c059efb00c9cb8fa0e02cb9/data/semantic_coverage/finance-lease-residual.json) · [中文映射](https://github.com/lean-cn-law/lean-cn-law/blob/6ac5c9fe12a8e1703c059efb00c9cb8fa0e02cb9/docs/mapping/civil-commercial/finance-lease-residual.md) · [英文映射](https://github.com/lean-cn-law/lean-cn-law/blob/6ac5c9fe12a8e1703c059efb00c9cb8fa0e02cb9/docs/en/mapping/civil-commercial/finance-lease-residual.md)
 
 | 官方法源 | 关键边界 | Lean 证明 |
 | --- | --- | --- |
-| [第758条第1款](https://ipc.court.gov.cn/zh-cn/news/view-371.html) | 其他要件成立时，收回价值恰好抵清欠租及其他费用与多出一分钱，差额如何变化？ | [等值](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L137) · [超一分](https://github.com/zaenzhang/lean-cn-law/blob/c2f313592b7e803a107abe52daca28b393924dc0/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L144) |
+| [第758条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | 其他要件成立时，收回价值恰好抵清欠租及其他费用与多出一分钱，差额如何变化？ | [等值](https://github.com/lean-cn-law/lean-cn-law/blob/6ac5c9fe12a8e1703c059efb00c9cb8fa0e02cb9/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L137) · [超一分](https://github.com/lean-cn-law/lean-cn-law/blob/6ac5c9fe12a8e1703c059efb00c9cb8fa0e02cb9/CnLaw/Semantics/CivilCommercial/Contracts/FinanceLeaseResidual.lean#L144) |
 
 第一款的比较以约定期满归承租人、已付大部分租金、无力支付余租且出租人因此解除并收回为前提。模型未设定“大部分”的比例或合理补偿金额。
 
@@ -569,14 +569,14 @@ check_card
 [PR #1800](https://github.com/lean-cn-law/lean-cn-law/pull/1800) 用一张原卡（见摘要中的 339664205）覆盖委托合同的四个场景。认领时可按下例写明范围和验收标准，审查时沿用场景编号。
 
 - 范围 · 2021 年 1 月 1 日起施行的《民法典》第 929、930 条，核验委托双方的损失请求及越权责任。
-- 验收 · A1 至 A4 逐项提供可执行模型、全称证明及边界算例，关联[登记分片](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/data/semantic_coverage/mandate-loss.json)、[中文映射](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/docs/mapping/civil-commercial/mandate-loss.md)和[英文映射](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/docs/en/mapping/civil-commercial/mandate-loss.md)。
+- 验收 · A1 至 A4 逐项提供可执行模型、全称证明及边界算例，关联[登记分片](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/data/semantic_coverage/mandate-loss.json)、[中文映射](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/docs/mapping/civil-commercial/mandate-loss.md)和[英文映射](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/docs/en/mapping/civil-commercial/mandate-loss.md)。
 
 | 官方法源 | 验证场景 | 关键边界 | Lean 模型与证明 |
 | --- | --- | --- | --- |
-| [第929条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A1 · 有偿委托 | 固定损失与因果关系，普通过失是否足够？ | [切换有偿性](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L370) |
-| [第929条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A2 · 无偿委托 | 普通过失与重大过失、故意有何区别？ | [过错门槛](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L129) |
-| [第929条第2款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A3 · 超越权限 | 越权行为未造成委托人损失时如何处理？ | [反例](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L401) |
-| [第930条](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A4 · 受托人损失 | 处理委托事务时，损失事由能否归责于受托人？ | [请求条件](https://github.com/zaenzhang/lean-cn-law/blob/782991f32c61eff12afde0685a7addb05a260f7a/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L271) |
+| [第929条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A1 · 有偿委托 | 固定损失与因果关系，普通过失是否足够？ | [切换有偿性](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L370) |
+| [第929条第1款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A2 · 无偿委托 | 普通过失与重大过失、故意有何区别？ | [过错门槛](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L129) |
+| [第929条第2款](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A3 · 超越权限 | 越权行为未造成委托人损失时如何处理？ | [反例](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L401) |
+| [第930条](https://www.court.gov.cn/zixun/xiangqing/233181.html) | A4 · 受托人损失 | 处理委托事务时，损失事由能否归责于受托人？ | [请求条件](https://github.com/lean-cn-law/lean-cn-law/blob/5a85823cc893db14f7f7e5ec710d5d7b0f63d77c/CnLaw/Semantics/CivilCommercial/Contracts/MandateLoss.lean#L271) |
 
 #### 多项任务合并提交
 
