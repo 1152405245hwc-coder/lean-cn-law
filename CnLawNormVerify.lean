@@ -1,7 +1,4 @@
-import CnLaw.Semantics.Shared.ComparisonConditions
-import CnLawNormVerify.CrossProvision
-import CnLawNormVerify.OrganizationAuthority
-import CnLawNormVerify.ConstitutionAuthority
-import CnLawNormVerify.ExactTimePeriod
+import CnLawNormVerify.Adapter
+import CnLawNormVerify.Comparison
 
-/-! Explicit, advisory cross-layer checking target (not part of default builds). -/
+/-! 通用 Norm 与 Semantics 对照接口。具体法律的样本及回归测试由独立目标 CnLaw.Generated.NormVerify 构建。 -/
