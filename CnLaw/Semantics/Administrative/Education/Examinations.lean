@@ -1,4 +1,4 @@
-import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.Organization
 
 /-!
@@ -10,10 +10,12 @@ import CnLaw.Kernel.Organization
 namespace CnLaw.Semantics.Education.Examinations
 open CnLaw CnLaw.Organization
 
+@[legal_auxiliary "三值析取成立的充要条件，供两组名单的折叠证明复用"]
 private theorem or_established (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "可判定命题转为三值事实时保持真值，供年限、金额和日数证明复用"]
 private theorem check_established (p : Prop) [Decidable p] :
     FactStatus.ofBool (decide p) = .established ↔ p := by
   by_cases h : p <;> simp [h, FactStatus.ofBool]
@@ -22,6 +24,34 @@ private theorem check_established (p : Prop) [Decidable p] :
 @[legal_source] def candidateText : LawSource.SourceText where
   provision := ⟨.registered "cn_04_024", "2021-04-30", ⟨79, 0⟩, "1"⟩
   quotation := "考生在国家教育考试中有下列行为之一的，由组织考试的教育考试机构工作人员在考试现场采取必要措施予以制止并终止其继续参加考试；组织考试的教育考试机构可以取消其相关考试资格或者考试成绩；情节严重的，由教育行政部门责令停止参加相关国家教育考试一年以上三年以下；构成违反治安管理行为的，由公安机关依法给予治安管理处罚；构成犯罪的，依法追究刑事责任：（一）非法获取考试试题或者答案的；（二）携带或者使用考试作弊器材、资料的；（三）抄袭他人答案的；（四）让他人代替自己参加考试的；（五）其他以不正当手段获得考试成绩的作弊行为。"
+
+@[legal_model, legal_action] inductive CandidateAct where
+  | illegalAccess | carriedOrUsed | copied | usedProxy | otherCheating
+  deriving DecidableEq, Repr
+
+@[legal_model] def candidateActs : LegalModel (List CandidateAct) :=
+  ⟨{ source := candidateText, methods := [.literal]
+     conclusion := "第79条明列五项，任一项成立即可满足行为要件。第五项须独立核定以不正当手段获得考试成绩的作弊行为。"
+     scopeNote := "共享层只记录实施行为（conduct），不由让人代考推定请求方式或报酬。具体要件由本条各项保留，共享概念不用于认定行为。"
+     assumptions := ["同一行为人可同时符合多项，未查明不等于符合第五项。"]
+     externalFacts := ["同一场考试中归属于该行为人的各项事实。"] },
+    [.illegalAccess, .carriedOrUsed, .copied, .usedProxy, .otherCheating]⟩
+
+@[legal_model] def candidateActMapping : LegalModel.EnumerationMapping candidateActs where
+  entries :=
+    [("非法获取考试试题或者答案的", [.illegalAccess]),
+      ("携带或者使用考试作弊器材、资料的", [.carriedOrUsed]),
+      ("抄袭他人答案的", [.copied]),
+      ("让他人代替自己参加考试的", [.usedProxy]),
+      ("其他以不正当手段获得考试成绩的作弊行为", [.otherCheating])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def candidateActionConcepts :
+    LegalModel (CandidateAct → List Shared.ActionVocabulary.Action) :=
+  ⟨candidateActs.reading, (fun _ => [.conduct])⟩
 
 /-- 同一考试与行为人；后五项依原文顺序分别核定，可同时成立。 -/
 @[legal_model] structure CandidateFacts where
@@ -36,7 +66,13 @@ private theorem check_established (p : Prop) [Decidable p] :
 /-- 现场制止并终止的义务、可取消资格或成绩的权限、拟停考整年数是否符合严重情节档。 -/
 @[legal_model] def candidateMeasures (f : CandidateFacts) (serious : FactStatus) (years : Nat) :
     FactStatus × FactStatus × FactStatus :=
-  let acts := f.illegalAccess.or (f.carriedOrUsed.or (f.copied.or (f.usedProxy.or f.otherCheating)))
+  let status : CandidateAct → FactStatus := fun
+    | .illegalAccess => f.illegalAccess
+    | .carriedOrUsed => f.carriedOrUsed
+    | .copied => f.copied
+    | .usedProxy => f.usedProxy
+    | .otherCheating => f.otherCheating
+  let acts := candidateActs.expected.foldr (fun act rest => (status act).or rest) .negated
   let applies := f.nationalExam.and (f.candidate.and acts)
   (applies, applies, (applies.and serious).and (.ofBool (decide (1 ≤ years ∧ years ≤ 3))))
 
@@ -56,10 +92,11 @@ theorem candidate_iff (f : CandidateFacts) (s : FactStatus) (y : Nat) :
        f.usedProxy = .established ∨ f.otherCheating = .established)) ∧
     m.2.1 = m.1 ∧
     (m.2.2 = .established ↔ m.1 = .established ∧ s = .established ∧ 1 ≤ y ∧ y ≤ 3) := by
-  simp only [candidateMeasures, FactStatus.and_eq_established_iff, or_established,
+  simp only [candidateMeasures, candidateActs, List.foldr, FactStatus.and_eq_established_iff,
+    or_established, reduceCtorEq, or_false,
     check_established, and_assoc, and_self]
 
-theorem proxy_request_edges :
+example :
     let f : CandidateFacts := ⟨.established, .established, .negated, .negated, .negated,
       .established, .undetermined⟩
     candidateMeasures f .negated 1 = (.established, .established, .negated) ∧
@@ -75,6 +112,38 @@ theorem proxy_request_edges :
   provision := ⟨.registered "cn_04_024", "2021-04-30", ⟨80, 0⟩, "1"⟩
   quotation := "任何组织或者个人在国家教育考试中有下列行为之一，有违法所得的，由公安机关没收违法所得，并处违法所得一倍以上五倍以下罚款；情节严重的，处五日以上十五日以下拘留；构成犯罪的，依法追究刑事责任；属于国家机关工作人员的，还应当依法给予处分：（一）组织作弊的；（二）通过提供考试作弊器材等方式为作弊提供帮助或者便利的；（三）代替他人参加考试的；（四）在考试结束前泄露、传播考试试题或者答案的；（五）其他扰乱考试秩序的行为。"
 
+@[legal_model, legal_action] inductive OrderAct where
+  | organized | facilitated | satForAnother | disclosedOrSpread | otherDisruption
+  deriving DecidableEq, Repr
+
+@[legal_model] def orderActs : LegalModel (List OrderAct) :=
+  ⟨{ source := orderText, methods := [.literal]
+     conclusion := "第80条明列五项，任一项成立即可满足行为要件。第四项同时要求泄露或传播与结束前，末项须独立核定。"
+     scopeNote := "组织、帮助和传递信息分别提取 organize、assist 和 convey，代考和兜底项仅提取实施行为（conduct）。具体要件由本条各项保留，共享概念不用于认定行为。"
+     assumptions := ["同一行为人可同时符合多项，未查明不等于符合第五项。"]
+     externalFacts := ["同一场考试中归属于该行为人的各项事实。"] },
+    [.organized, .facilitated, .satForAnother, .disclosedOrSpread, .otherDisruption]⟩
+
+@[legal_model] def orderActMapping : LegalModel.EnumerationMapping orderActs where
+  entries :=
+    [("组织作弊的", [.organized]),
+      ("通过提供考试作弊器材等方式为作弊提供帮助或者便利的", [.facilitated]),
+      ("代替他人参加考试的", [.satForAnother]),
+      ("在考试结束前泄露、传播考试试题或者答案的", [.disclosedOrSpread]),
+      ("其他扰乱考试秩序的行为", [.otherDisruption])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def orderActionConcepts :
+    LegalModel (OrderAct → List Shared.ActionVocabulary.Action) :=
+  ⟨orderActs.reading, (fun
+      | .organized => [.organize]
+      | .facilitated => [.assist]
+      | .disclosedOrSpread => [.convey]
+      | .satForAnother | .otherDisruption => [.conduct])⟩
+
 /-- 组织或个人。第四项拆成泄露或传播事实与时点，末项须独立核定。 -/
 @[legal_model] structure OrderFacts where
   nationalExam : FactStatus
@@ -86,8 +155,14 @@ theorem proxy_request_edges :
   otherDisruption : FactStatus
 
 @[legal_model] def disruption (f : OrderFacts) : FactStatus :=
-  f.nationalExam.and (f.organized.or (f.facilitated.or (f.satForAnother.or
-    ((f.disclosedOrSpread.and f.beforeEnd).or f.otherDisruption))))
+  let status : OrderAct → FactStatus := fun
+    | .organized => f.organized
+    | .facilitated => f.facilitated
+    | .satForAnother => f.satForAnother
+    | .disclosedOrSpread => f.disclosedOrSpread.and f.beforeEnd
+    | .otherDisruption => f.otherDisruption
+  let acts := orderActs.expected.foldr (fun act rest => (status act).or rest) .negated
+  f.nationalExam.and acts
 
 @[legal_model] def disruptionBinding : LegalModel (OrderFacts → FactStatus) :=
   ⟨{ source := orderText, methods := [.literal]
@@ -101,9 +176,10 @@ theorem disruption_iff (f : OrderFacts) :
       (f.organized = .established ∨ f.facilitated = .established ∨ f.satForAnother = .established ∨
        (f.disclosedOrSpread = .established ∧ f.beforeEnd = .established) ∨
        f.otherDisruption = .established) := by
-  simp only [disruption, FactStatus.and_eq_established_iff, or_established]
+  simp only [disruption, orderActs, List.foldr, FactStatus.and_eq_established_iff,
+    or_established, reduceCtorEq, or_false]
 
-theorem disclosure_edges :
+example :
     let f : OrderFacts := ⟨.established, .negated, .negated, .negated, .established, .negated, .negated⟩
     disruption f = .negated ∧
     disruption { f with beforeEnd := .established } = .established ∧
@@ -157,7 +233,7 @@ theorem detention_iff (f : OrderFacts) (i s : FactStatus) (d : Nat) :
       s = .established ∧ 5 ≤ d ∧ d ≤ 15 := by
   simp only [detention, FactStatus.and_eq_established_iff, check_established]
 
-theorem proxy_actor_edges :
+example :
     let f : OrderFacts := ⟨.established, .negated, .negated, .established, .negated, .negated, .negated⟩
     monetary f none 1 = (.undetermined, .undetermined) ∧
     monetary f (some 0) 0 = (.negated, .negated) ∧

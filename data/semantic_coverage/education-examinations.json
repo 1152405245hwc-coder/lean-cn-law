@@ -19,21 +19,9 @@
   },
   {
     "law_id": "cn_04_024",
-    "article": "79",
-    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
-    "theorem": "CnLaw.Semantics.Education.Examinations.proxy_request_edges"
-  },
-  {
-    "law_id": "cn_04_024",
     "article": "80",
     "module": "CnLaw.Semantics.Administrative.Education.Examinations",
     "theorem": "CnLaw.Semantics.Education.Examinations.disruption_iff"
-  },
-  {
-    "law_id": "cn_04_024",
-    "article": "80",
-    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
-    "theorem": "CnLaw.Semantics.Education.Examinations.disclosure_edges"
   },
   {
     "law_id": "cn_04_024",
@@ -52,11 +40,5 @@
     "article": "80",
     "module": "CnLaw.Semantics.Administrative.Education.Examinations",
     "theorem": "CnLaw.Semantics.Education.Examinations.detention_iff"
-  },
-  {
-    "law_id": "cn_04_024",
-    "article": "80",
-    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
-    "theorem": "CnLaw.Semantics.Education.Examinations.proxy_actor_edges"
   }
 ]
