@@ -24,30 +24,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check registries, AxiomAudit, sharded mappings, and isolated dashboard generation
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # The event base can differ from the merge commit's first parent in a shallow checkout.
-            base_sha=$(git rev-parse --verify HEAD^1)
-            python3 scripts/sync_registry.py --check-topic --base "$base_sha"
-          else
-            python3 scripts/sync_registry.py --check-topic
-          fi
-
-      - name: Check unified 2-bucket defect ledger in isolation
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            base_sha=$(git rev-parse --verify HEAD^1)
-            python3 scripts/build_defect_ledger.py --check-topic --base "$base_sha"
-          else
-            python3 scripts/build_defect_ledger.py --check-topic
-          fi
+      - name: Check isolated registries, AxiomAudit, mappings, snapshots and defect ledger
+        run: python3 scripts/verify_all.py --stage topic --ci
 
       - name: Regenerate Lean skeleton, reports and non-volatile bilingual doc pages
         id: regenerate
         run: |
-          python scripts/build_skeleton.py
-          python scripts/build_site.py --exclude-phase3
+          python3 scripts/verify_all.py --stage regenerate
 
           git add -- CnLaw/Generated reports results \
             site/docs site/en/docs site/reports
@@ -78,24 +61,11 @@ jobs:
           echo '::error::Generated files are out of date. Apply the patch linked in the run summary and commit the generated changes.'
           exit 1
 
-      - name: Verify frozen Phase-1/2 archives and isolated Phase-3, dashboard & defect-center pages
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            # The event base can differ from the merge commit's first parent in a shallow checkout.
-            base_sha=$(git rev-parse --verify HEAD^1)
-            python3 scripts/build_site.py --check-topic --base "$base_sha"
-          else
-            python3 scripts/build_site.py --check-topic
-          fi
+      - name: Install Z3 witness dependencies
+        run: python3 -m pip install -r scripts/search-requirements.txt
 
-      - name: Reproduce boundary witnesses with Z3
-        run: |
-          python -m pip install -r scripts/search-requirements.txt
-          python scripts/search_boundaries.py --check
-
-      - name: Verify contributor wall is synced with contributors.json
-        run: python3 scripts/sync_contributors.py --check
-
+      - name: Verify archives, isolated site pages, Z3 witnesses and contributor wall
+        run: python3 scripts/verify_all.py --stage checks --ci
 
       - name: Cache elan & pinned Lean toolchain
         id: cache-elan
@@ -121,7 +91,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       - name: Verify isolated department builds
-        run: python3 scripts/check_department_builds.py
+        run: python3 scripts/verify_all.py --stage departments
 
       - name: Cache Lake build artifacts
         uses: actions/cache@v5
@@ -132,7 +102,7 @@ jobs:
             lake-${{ runner.os }}-
 
       - name: Run full verification suite
-        run: python3 scripts/verify.py
+        run: python3 scripts/verify_all.py --stage core
 
   verify-national:
     runs-on: ubuntu-latest
@@ -170,4 +140,4 @@ jobs:
             lake-national-${{ runner.os }}-
 
       - name: Verify 300-statute CnLawNational library & axiom audit
-        run: python3 scripts/verify_national.py
+        run: python3 scripts/verify_all.py --stage national

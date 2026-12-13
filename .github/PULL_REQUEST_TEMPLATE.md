@@ -23,12 +23,9 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 - [ ] **法条原文逐字核对与三类诚实定性**：所有引文逐字核对自 `corpus/` 或权威官方数据源；诚实区分立法瑕疵（`legislativeDefect`）、解释空白（`interpretiveGap`）与有意留白（`constructiveLeave`）
 - [ ] **新增发现跨规范核验 / Cross-Norm Check (for new findings)**：已列明核对过的生效司法解释、行政法规、部门规章及登记规范与条款，说明已填补、部分回应或待明确场景（未查到时注明检索来源与日期）
 - [ ] **纯内核与零依赖公理审计**：`CnLaw/` 与 `Main.lean` 不包含 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或模块顶层 `set_option maxRecDepth`
-- [ ] **UTF-8 无 BOM + LF 换行与本地核验**：已全部通过以下检查（如修改了 `build_site.py` 渲染文档页，先运行 `python scripts/build_site.py --exclude-phase3`）：
-  - `python scripts/build_skeleton.py --check`
-  - `python scripts/sync_registry.py --check-topic`
-  - `python scripts/build_site.py --check-topic`
-  - `python scripts/sync_contributors.py --check`
-  - `python scripts/verify.py`
+- [ ] **UTF-8 无 BOM + LF 换行与本地全量核验 / Full local verification**。若修改了站点渲染的文档，已运行 `python scripts/build_site.py --exclude-phase3` 同步页面。已安装 Z3 依赖并通过全量核验。将 `<base-ref>` 替换为本 PR 要比较的本地基线提交或引用（use the local comparison commit or ref）。
+  - `python -m pip install -r scripts/search-requirements.txt`
+  - `python scripts/verify_all.py --base "<base-ref>"`
 
 ---
 

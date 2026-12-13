@@ -91,18 +91,11 @@ Each law counts once. Extending an existing model to cover exceptions, interacti
    - Install the pinned Lean toolchain (`v4.36.0` in [`lean-toolchain`](lean-toolchain)) and Python 3.10+. Install the boundary solver with `python -m pip install -r scripts/search-requirements.txt`.
    - Update `CnLaw/Generated/`, `reports/`, `results/`, and generated site HTML pages only via scripts. If you edit site-rendered doc pages (`ROADMAP.md`, `CONTRIBUTING_EN.md`, `developer-guide.md`, `maintainer-playbook.md`, `audit-log.md`), run `python scripts/build_site.py --exclude-phase3` to refresh their HTML pages.
    - If CI reports out-of-date generated files, download `generated-files-patch` from the run summary, apply `generated-files.patch` with `git apply`, and commit.
-   - Before requesting review (or moving a `Draft` PR to `Ready for review`), run from the repository root:
+   - Before requesting review or moving a PR from `Draft` to `Ready for review`, run full verification from the repository root. Replace `<base-ref>` with the local commit or ref you want to compare the PR against.
      ```sh
-     python scripts/build_skeleton.py --check
-     python scripts/sync_registry.py --check-topic
-     python scripts/build_defect_ledger.py --check-topic
-     python scripts/build_site.py --check-topic
-     python scripts/sync_contributors.py --check
-     python scripts/search_boundaries.py --check
-     python scripts/check_department_builds.py
-     python scripts/verify.py
-     python scripts/verify_national.py
+     python scripts/verify_all.py --base "<base-ref>"
      ```
+     For verification on `main` without a comparison base, run `python scripts/verify_all.py --no-base`.
    - Place judgment replays directly under `scripts/judgments/` as `.lean` files citing the decision and issue checked, exporting `main : IO UInt32` (nonzero on disagreement). Use anonymous `example` declarations or private theorems in replays; place reusable public theorems under `CnLaw/`. To run a single replay, run `lake build` followed by `lake env lean --run scripts/judgments/<filename>.lean`.
 3. **Independent Audit & Documentation Map**
    - Once ready, one independent reviewer audits all three dimensions (statutory fidelity, formal/engineering rigor, legislative technique & bilingual parity) and records `VERDICT: CONVERGED`; maintainers inspect the full external fork diff before approving CI.

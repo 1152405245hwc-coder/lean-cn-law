@@ -91,18 +91,11 @@
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。运行 `python -m pip install -r scripts/search-requirements.txt` 安装边界求解器。
    - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的站点 HTML 页面只通过脚本更新；若修改了由 `build_site.py` 渲染的文档页面（如 `ROADMAP.md`、`CONTRIBUTING.md`、`developer-guide.md`、`maintainer-playbook.md`、`audit-log.md`），请运行 `python scripts/build_site.py --exclude-phase3` 同步对应 HTML。
    - 若 CI 提示生成文件未同步，可从运行摘要下载 `generated-files-patch`，在 PR 分支根目录用 `git apply` 应用并提交。
-   - 在提交审查或由 `Draft` 转为 `Ready for review` 前，请在仓库根目录依次跑通：
+   - 在提交审查或由 `Draft` 转为 `Ready for review` 前，在仓库根目录运行全量核验。将 `<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用。
      ```sh
-     python scripts/build_skeleton.py --check
-     python scripts/sync_registry.py --check-topic
-     python scripts/build_defect_ledger.py --check-topic
-     python scripts/build_site.py --check-topic
-     python scripts/sync_contributors.py --check
-     python scripts/search_boundaries.py --check
-     python scripts/check_department_builds.py
-     python scripts/verify.py
-     python scripts/verify_national.py
+     python scripts/verify_all.py --base "<base-ref>"
      ```
+     在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base`。
    - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源与核对争点，提供 `main : IO UInt32`（非零退出码表示核对失败）。回放可用匿名 `example` 或私有定理；可复用的公开定理放在 `CnLaw/`。单独复测时执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 3. **独立审查与文档索引**
    - PR 就绪后，由一名未参与撰写的独立审查者同步覆盖法条忠实度、形式化与工程严谨性、立法技术与双语表达三个维度，实质问题解决后给出 `VERDICT: CONVERGED`；外部 Fork PR 由维护者完整审阅差异后核准 CI。

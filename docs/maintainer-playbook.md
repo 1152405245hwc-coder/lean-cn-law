@@ -9,7 +9,7 @@
    - 若发现规范偏差，应在 PR 评论区一次性给出具体、可执行的修订建议（例如拆分公众报告、消除全局 `maxRecDepth` 等），等待作者将其转为 `Ready for review` 后再启动审查与协同修订。
 2. **开发 PR 与公众报告严格分离、保持批量粒度与热点隔离**
    - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/mapping/` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
-   - **按法/按章合批与零冲突隔离**：引导贡献者将同一法律、同一章节或同一专题的规则合批为一个专题 PR 或 Stacked PR（除非系证成独立法定缺陷或定向修补）；任务认领引导至 [GitHub Projects](https://github.com/orgs/lean-cn-law/projects/1) 与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，不新开单条认领 Issue；专题 PR 只写自身模块与 `docs/{,en/}mapping/<dept>/` 分片，不手改全仓自动生成文件，由 `--check-topic` 离线验收并在合入后自动刷新。
+   - **按法/按章合批与零冲突隔离**：引导贡献者将同一法律、同一章节或同一专题的规则合批为一个专题 PR 或 Stacked PR（除非系证成独立法定缺陷或定向修补）；任务认领引导至 [GitHub Projects](https://github.com/orgs/lean-cn-law/projects/1) 与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，不新开单条认领 Issue；专题 PR 只写自身模块与 `docs/{,en/}mapping/<dept>/` 分片，不手改全仓自动生成文件，按第四节完成本地全量核验，合入后由自动化刷新生成文件。
 3. **历史归档纯度红线**
    - 涉及增量更新时，在 `docs/findings-for-public.md`、`docs/amendment-proposals.md`、`docs/legal-mapping.md`（及对应 `docs/en/` 英文版）中的所有新增内容**必须置于最新分期标记下方**（专题映射优先写入 `docs/{,en/}mapping/<dept>/` 分片）。
    - 合入前须检查已冻结的一、二期研究与公众报告归档 HTML 对 `main` 保持零预期外差异。
@@ -69,21 +69,18 @@ python scripts/preview_merge.py branch-a branch-b
 
 ## 四、本地核验、版本发布与状态页维护
 
-1. **禁止并发运行 `lake build`**：在 Windows/WSL 环境下切勿同时启动两个 Lake 构建进程，防止触发 Lake 文件锁冲突；统一顺序运行 `python scripts/verify.py`。
+1. **禁止并发运行 `lake build`**：在 Windows/WSL 环境下切勿同时启动两个 Lake 构建进程，防止触发 Lake 文件锁冲突；请顺序运行下方的全量核验。
 2. **保护本地未追踪工作目录**：每次执行 Git 暂存前先运行 `git status -sb`，**严禁使用 `git add -A` 或 `git add .`**；务必使用显式路径列表 `git add -- <paths...>`，避免误把本地未追踪目录（如 `xhs_promo/`）带入暂存区。
 3. **换行符与 GFM 渲染**：
    - Windows 上落盘后运行 LF 规范化并确认已暂存文件 `CRLF 计数 = 0`。
    - GitHub Flavored Markdown（GFM）中原始 HTML 块（如 `<table>...</table>` 及其末尾注释标记 `<!-- contributors:end -->`）后**必须保留至少一行空行**，否则后续的 Markdown 列表（`- **开源协议**：...`）会被吞入 HTML 块而无法正常渲染。
 4. **PowerShell 内联 Python 注意事项**：在 PowerShell 中避免使用双引号包裹多行 `python -c "..."`（引号易被吞并）；请统一使用单引号 Here-String 管道 `@' ... '@ | python -`。
-5. **标准核验命令顺序**：
+5. **标准全量核验**。在仓库根目录运行以下命令，并将 `<base-ref>` 替换为专题 PR 要比较的本地基线提交或引用。
    ```sh
-   python scripts/build_skeleton.py --check
-   python scripts/sync_registry.py --check-topic
-   python scripts/build_site.py --check-topic
-   python scripts/sync_contributors.py --check
-   python scripts/check_department_builds.py
-   python scripts/verify.py
+   python -m pip install -r scripts/search-requirements.txt
+   python scripts/verify_all.py --base "<base-ref>"
    ```
+   主干无基线核验使用 `python scripts/verify_all.py --no-base`。CI 的 `verify` 和 `verify-national` 门禁调用同一入口的各阶段。PR 的比较基线取实际检出的合并提交的第一父提交 `HEAD^1`。
 6. **合入后线上巡检**：合入或推送至 `main` 后，必须跟踪确认三条线上工作流全部 `success`：
    - `Verify Lean 4 Formalization & Corpus Sync`（`.github/workflows/ci.yml`）
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）

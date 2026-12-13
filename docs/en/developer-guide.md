@@ -32,7 +32,8 @@ lean-cn-law/
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure
 │   ├── lean_inventory.lean # Native Lean parsing and compiled metadata for theorem/audit inventories
-│   └── verify.py           # Unified end-to-end verification pipeline
+│   ├── verify.py           # Core suite for corpus checks, tests, Lean builds and axiom audits
+│   └── verify_all.py       # Full local verification using shared CI stages
 ├── reports/                # Machine-generated skeleton audit JSON
 ├── results/                # Structured findings tables aligned with lexifina/lean-us-law SCHEMA.md
 ├── docs/                   # Bilingual research docs, sharded mappings (mapping/), topic notes (topics/<dept>/), developer guide, and maintainer playbook (including docs/en/)
@@ -134,24 +135,19 @@ The generator verifies that the registered evidence can be located in the origin
 ## 2. Development Environment & Verification Pipeline
 
 - **Pinned Lean Toolchain**: See [`lean-toolchain`](../../lean-toolchain) (pure Lean 4 `v4.36.0`, no Mathlib; must stay UTF-8 without BOM and LF `\n`).
-- **Python**: Python 3.10+ (CI uses 3.12). For the boundary search, install `python -m pip install -r scripts/search-requirements.txt`.
-- **Windows / WSL Note**: On Windows development machines where Lean runs inside WSL (`~/.elan/bin`), invoke verification through `python scripts/verify.py` and **never run concurrent `lake build` processes** to avoid Lake lock contention.
+- **Python**: Python 3.10+ (CI uses 3.12).
+- **Windows / WSL Note**: On Windows development machines where Lean runs inside WSL (`~/.elan/bin`), run the full verification below as one process to avoid Lake lock contention. **Never run concurrent `lake build` processes.**
 
-Before committing or marking a PR ready, run from the repository root:
+Before committing on a topic branch or marking its PR ready, install the pinned Z3 dependency and run full verification from the repository root. Replace `<base-ref>` with the local commit or ref you want to compare the changes against.
 
 ```sh
-python scripts/build_skeleton.py --check
-python scripts/sync_registry.py --check-topic
-python scripts/build_defect_ledger.py --check-topic
-python scripts/build_site.py --check-topic
-python scripts/sync_contributors.py --check
-python scripts/search_boundaries.py --check
-python scripts/check_department_builds.py
-python scripts/verify.py
-python scripts/verify_national.py
+python -m pip install -r scripts/search-requirements.txt
+python scripts/verify_all.py --base "<base-ref>"
 ```
 
-`scripts/verify.py` executes 8 sequential stages:
+On `main`, install the same dependency and run `python scripts/verify_all.py --no-base` to verify without a comparison base. PR checks in CI use the first parent (`HEAD^1`) of the checked-out merge commit.
+
+`scripts/verify_all.py` runs full verification across registries, the defect ledger, the site, Z3 boundary witnesses, the contributor wall, isolated department cold builds, the core library and the national library. The core suite, `scripts/verify.py`, includes the following eight checks.
 1. Verifies whole-file SHA-256 digests for current and historical corpora against `corpus/manifest.json`, including every file in a per-article directory. For texts with an official source in `fetch_corpus.SPECS`, it also checks pinned body digests and source/version metadata and retains the civil-interpretation-specific checks;
 2. Runs the `scripts/tests/` unit test suite;
 3. Runs offline sync checks `build_skeleton.py --check` and `sync_contributors.py --check`;
@@ -222,11 +218,11 @@ This repository supports two parallel engineering tracks: the **5-step single-st
    - Place new findings and amendment proposals below `<!-- phase:v0.3 -->` in `docs/findings-for-public.md`, `docs/amendment-proposals.md`, and their English counterparts. The `v0.2.0` tag pins both published research archives.
    - Keep development PRs separate from illustrated public reports (`site/public/`);
    - If you edit site-rendered documentation pages (`ROADMAP.md`, `CONTRIBUTING*.md`, `developer-guide.md`, `maintainer-playbook.md`, `audit-log.md`), run `python scripts/build_site.py --exclude-phase3` to refresh their HTML pages;
-   - Run the full verification sequence in section 2.
+   - Follow Section 2 to install the Z3 dependency, then run `python scripts/verify_all.py --base "<base-ref>"` from the repository root with the comparison base for your changes.
 
 ### Track B: Stage III Batch Pipeline Constraints (M3.1–M3.6)
 
-- **Topic PRs (zero global hotspot conflicts)** — Add your module under `CnLaw/Semantics/<Dept>/...` and its sharded bilingual mapping under `docs/mapping/<dept>/<topic>.md` and `docs/en/mapping/<dept>/<topic>.md` (or the department file `docs/{,en/}mapping/<dept>.md`). Topic PRs do **not** need to hand-edit `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `docs/{,en/}legal-mapping.md`, `site/{,en/}research/phase-3.html`, or the six dashboard snapshot blocks in the READMEs, STATUS pages, and portal homepages. Run `python scripts/sync_registry.py --check-topic`, `python scripts/build_site.py --check-topic`, and `python scripts/verify.py` locally to verify full kernel axioms and isolated generation; post-merge automation refreshes all generated global files centrally.
+- **Topic PRs (zero global hotspot conflicts)** — Add your module under `CnLaw/Semantics/<Dept>/...` and its sharded bilingual mapping under `docs/mapping/<dept>/<topic>.md` and `docs/en/mapping/<dept>/<topic>.md` (or the department file `docs/{,en/}mapping/<dept>.md`). Topic PRs do **not** need to hand-edit `CnLaw.lean`, `CnLaw/AxiomAudit.lean`, `docs/{,en/}legal-mapping.md`, `site/{,en/}research/phase-3.html`, or the six dashboard snapshot blocks in the READMEs, STATUS pages, and portal homepages. Follow Section 2 to install the Z3 dependency, then run `python scripts/verify_all.py --base "<base-ref>"` from the repository root with the topic PR's comparison base. Post-merge automation refreshes all generated global files centrally.
 
 For automated batch compilation across national laws, administrative regulations, and SPC/SPP judicial interpretations (see [`ROADMAP.md`](ROADMAP.md)), enforce four architectural rules:
 

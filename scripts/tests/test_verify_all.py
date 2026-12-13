@@ -1,0 +1,105 @@
+"""Regression tests for the shared local and CI verification commands."""
+
+import contextlib
+import io
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+from unittest.mock import call, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import verify_all  # noqa: E402
+
+
+class VerifyAllTests(unittest.TestCase):
+    def setUp(self) -> None:
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
+        stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
+        self.run = stack.enter_context(patch.object(verify_all.subprocess, "run"))
+        self.run.return_value.returncode = 0
+        self.git = stack.enter_context(patch.object(verify_all.subprocess, "check_output"))
+
+    def commands(self) -> list[tuple[str, ...]]:
+        for invocation in self.run.call_args_list:
+            self.assertEqual(invocation.args[0][0], sys.executable)
+            self.assertEqual(invocation.kwargs["cwd"], verify_all.ROOT)
+        return [tuple(invocation.args[0][1:]) for invocation in self.run.call_args_list]
+
+    def test_local_matches_ci_verification_stages(self) -> None:
+        self.assertEqual(verify_all.main(["--no-base"]), 0)
+        local = self.commands()
+        self.assertEqual(local, [
+            ("scripts/sync_registry.py", "--check-topic"),
+            ("scripts/build_defect_ledger.py", "--check-topic"),
+            ("scripts/build_site.py", "--check-topic"),
+            ("scripts/search_boundaries.py", "--check"),
+            ("scripts/sync_contributors.py", "--check"),
+            ("scripts/check_department_builds.py",),
+            ("scripts/verify.py",),
+            ("scripts/verify_national.py",),
+        ])
+        self.run.reset_mock()
+        workflow = (verify_all.ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="push"):
+            for line in workflow.splitlines():
+                _, found, args = line.partition("python3 scripts/verify_all.py ")
+                if found:
+                    self.assertEqual(verify_all.main(args.split()), 0)
+        self.assertEqual(self.commands(), local[:2] + [
+            ("scripts/build_skeleton.py",),
+            ("scripts/build_site.py", "--exclude-phase3"),
+        ] + local[2:])
+        self.git.assert_not_called()
+
+    def test_local_base_is_explicit_and_forwarded_only_to_topic_checks(self) -> None:
+        self.git.return_value = "a" * 40 + "\n"
+        self.assertEqual(verify_all.main(["--base", "origin/main"]), 0)
+        self.git.assert_called_once_with(
+            ["git", "rev-parse", "--verify", "--end-of-options", "origin/main^{commit}"],
+            cwd=verify_all.ROOT, text=True,
+        )
+        self.assertEqual([cmd[0] for cmd in self.commands() if "--base" in cmd],
+                         ["scripts/sync_registry.py", "scripts/build_defect_ledger.py", "scripts/build_site.py"])
+        for cmd in self.commands():
+            if "--check-topic" in cmd:
+                self.assertEqual(cmd[2:], ("--base", "a" * 40))
+        self.run.reset_mock()
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as missing:
+            verify_all.main([])
+        self.assertEqual(missing.exception.code, 2)
+        self.run.assert_not_called()
+
+    def test_pr_stages_use_the_actual_merge_first_parent(self) -> None:
+        self.git.side_effect = ["b" * 40 + "\n", "a" * 40 + "\n"] * 2
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="pull_request"):
+            for stage in ("topic", "checks"):
+                self.assertEqual(verify_all.main(["--stage", stage, "--ci"]), 0)
+        self.assertEqual(self.git.call_args_list, [
+            call(["git", "rev-parse", "--verify", "--end-of-options", f"HEAD^{n}^{{commit}}"],
+                 cwd=verify_all.ROOT, text=True)
+            for n in (2, 1, 2, 1)
+        ])
+        self.assertEqual(self.commands()[:3], [
+            (f"scripts/{script}", "--check-topic", "--base", "a" * 40)
+            for script in ("sync_registry.py", "build_defect_ledger.py", "build_site.py")
+        ])
+
+    def test_pr_without_merge_checkout_fails_before_checks(self) -> None:
+        self.git.side_effect = subprocess.CalledProcessError(128, "git")
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="pull_request"):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as invalid:
+                verify_all.main(["--stage", "topic", "--ci"])
+        self.assertEqual(invalid.exception.code, 2)
+        self.run.assert_not_called()
+
+    def test_child_failure_is_returned_and_stops_later_commands(self) -> None:
+        self.run.side_effect = [subprocess.CompletedProcess([], 0), subprocess.CompletedProcess([], 7)]
+        self.assertEqual(verify_all.main(["--no-base"]), 7)
+        self.assertEqual(self.commands(), [
+            ("scripts/sync_registry.py", "--check-topic"),
+            ("scripts/build_defect_ledger.py", "--check-topic"),
+        ])
