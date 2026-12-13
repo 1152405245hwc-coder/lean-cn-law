@@ -20,8 +20,10 @@ actual takeover by a qualifying successor.
 Related judicial interpretation: Interpretation of the
 Supreme People's Court on Issues Concerning the Application
 of Law in the Trial of Property Service Disputes,
-Articles 2 and 3, as amended under Fa Shi [2020] No. 17,
-promulgated on 2020-12-29 and effective from 2021-01-01.
+Articles 2 and 3, as amended under Fa Shi [2020] No. 17.
+The amendment decision was adopted on 2020-12-23 and dated
+2020-12-29 (posted on the Supreme People's Court website on 2020-12-31).
+The revised version is effective from 2021-01-01.
 
 Official amendment decision, Part XIV:
 https://www.court.gov.cn/zixun/xiangqing/282621.html
@@ -72,7 +74,12 @@ constitute actual takeover.
 
 `actualService` and `breach949` represent established
 facts and legal assessments. Insufficient evidence must
-not automatically be converted to false.
+not automatically be converted to false or true.
+Unresolved termination, takeover, service or bar facts require review
+before evaluation; neither established non-termination, pending takeover
+nor a Boolean value may stand for unknown evidence. This module does not
+return a three-valued evidentiary judgment. An unassessed amount may still
+be represented by the existing `assessedFeeFen = none`.
 
 ### 3. Formalization
 
@@ -87,7 +94,8 @@ Time values represent ordered effective instants rather
 than calendar-day billing rules. T is the earliest instant
 at which the contract has already terminated.
 Including T does not authorize pre-termination fees
-or fees for an entire calendar day.
+or fees for an entire calendar day. Excluding H and later instants
+does not itself determine whole-day billing on the day of takeover.
 
 For a nonempty half-open claimed interval [a,b):
 
@@ -107,6 +115,58 @@ be separately identified and assessed.
 Nonperformance and the statutory fee bar are evaluated
 independently. The Article 949 fee bar does not by itself
 extinguish the Article 950 continuing service duty.
+
+### 3a. Versioned sources and actual model associations
+
+`art950Source`, `art948ContinuationSource`, `art949HandoverSource`,
+and `art949BarSource` locate Civil Code Article 950 paragraph 1,
+Article 948 paragraph 1, and Article 949 paragraphs 1 and 2, respectively.
+The national registered identity is `cn_03_001`; the edition key
+`2020-05-28` denotes adoption; commencement is `2021-01-01`.
+This matches `NormSemanticsPilot.civilCode` and its commencement check in
+`CnLaw/Generated/CivilCommercial/NormVerify.lean` at the fixed main
+`b87ece69ba37b53ddc4fd0ae3b78a38a76542f92`.
+
+`feeDefenseSource` and `prepaidRefundSource` locate Article 2 paragraph 1
+and Article 3 paragraph 1 of the property service disputes interpretation,
+revision date 2020-12-23 and commencement date 2021-01-01.
+`property_service_interp` is the actual corpus key in `corpus/manifest.json`;
+`LawIdentity.pending` does not assert an established national registry ID.
+The quotations are checked against the official amendment decision above
+and `corpus/property_service_interp.md`. Fa Shi [2020] No. 17 identifies
+the amendment decision, not an invented number for the interpretation.
+Part XIV, items 5, 6 and 8 of the amendment decision revise former Articles
+5 and 9 and reorder the provisions. The anchors use the resulting Article 2
+paragraph 1 and Article 3 paragraph 1, not the former article numbers.
+
+| Actual `LegalModel` | `expected` and actual dependencies | Reading and scope |
+| --- | --- | --- |
+| `takeoverModel` | `[Takeover.newProvider 0, Takeover.selfManaged 0]` | Article 950's enumerated successors; the zero payload is a representative constructor value, not a statutory or factual instant |
+| `dutyModel` | `dutyAt`, depending on `afterTermination`, `beforeTakeover`, `TransitionCase` and `Takeover` | `transitionReading`: duty after effective termination and before actual takeover; Article 948 continuing contracts are a related boundary |
+| `windowModel` | `periodWithin`, depending on `afterTermination` and `endsByTakeover` | Same reading, nonempty half-open claim slices and splitting at boundaries |
+| `feeModel` | `feeEligible`, depending on `periodWithin`, service and bar inputs | `feeReading`: Articles 950 and both paragraphs of 949; interpretation Article 2 paragraph 1 and Article 3 support the reading without replacing independent defenses and refund assessment |
+| `amountModel` | `claimAmountFen`, depending on `feeEligible` | Same reading, preserving externally assessed integer fen without calculating a rate |
+
+`takeoverMapping : LegalModel.EnumerationMapping takeoverModel` maps the
+enumerated Article 950 phrases separately:
+
+| Exact statutory phrase | Actual model value |
+| --- | --- |
+| 业主或者业主大会选聘的新物业服务人 | `[Takeover.newProvider 0]` |
+| 决定自行管理的业主 | `[Takeover.selfManaged 0]` |
+
+The mapping checks nonempty phrases, distinct phrases and values, and
+exact coverage of the modeled slice. The architecture auditor computes
+whether the terms occur in the actual source quotation.
+`Takeover` represents successor roles and factual states (`legal_non_action`),
+not a list of legal authority or procedural actions. `pending` is not a third
+statutory successor; it is classified only as a non-enumerated state constructor.
+Its temporal effect remains in the bound rules. `sample` is synthetic input
+only. Neither auxiliary classification exempts substantive judgments or theorems.
+The other substantive types, rules and intermediate functions are bound
+through the actual `expected` dependencies above. The original theorem
+statements below refer directly to the bound model definitions, not merely
+in their proof bodies.
 
 ### 4. Theorem mapping
 
@@ -131,6 +191,7 @@ All theorems use namespace
 | `art950_single_change_examples` | 950, 949 | Single changes in breach or performance alter fee eligibility |
 | `art950_abnormal_examples` | 950 | Empty, reversed, absent transition and unterminated cases |
 | `art950_amount_examples` | 950 | Unknown and zero amounts distinguished from eligibility |
+| `art950_pending_handover_examples` | 950, 949 | With takeover pending and services continuing, changing only the established handover bar excludes fees without extinguishing the duty |
 
 ### 5. Counterexamples and interpretive boundaries
 
@@ -144,6 +205,14 @@ but excludes the fee claim.
 
 Changing only `actualService` to false preserves the duty
 but excludes a fee claim based solely on that duty.
+
+The new `art950_pending_handover_examples` compares the same terminated
+contract, pending takeover and actual services, changing only the Article 949
+bar (for example, established refusal to hand over). The claim for [20,21)
+changes from 12345 fen to ineligible while the duty at instant 21 remains.
+Pending takeover does not itself establish refusal, and the example does not
+eliminate the independent unlawful-charging defense under interpretation
+Article 2, which requires separate assessment.
 
 The takeover instant and subsequent instants are outside
 the Article 950 continuing duty.
@@ -189,6 +258,15 @@ Article 946 dismissal is not the exclusive entry condition.
 The continuing contract governed by Article 948 is
 outside this module. This module does not determine
 whether a contract has become indefinite under Article 948.
+The Article 948 paragraph 1 anchor here and the renewal module
+`PropertyRenewal` (Articles 947–948) concern the same Civil Code version:
+`2020-05-28`, effective `2021-01-01`. The original head's
+`indefiniteContinuation`, `art948_s2` and
+`art948_missing_renewal_decision` state the continuation conditions and
+the missing-evidence boundary. Insufficient evidence of a renewal decision
+is not established absence of such a decision, and does not establish
+effective termination. This module neither replaces that assessment nor
+automatically derives the effective termination instant from its result.
 
 No existing module is modified.
 Article 949 is not registered again.

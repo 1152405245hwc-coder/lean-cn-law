@@ -17,8 +17,9 @@
 
 关联司法解释：《最高人民法院关于审理物业服务纠纷
 案件适用法律若干问题的解释》第2条、第3条，
-依据法释〔2020〕17号修正，2020年12月29日公布，
-2021年1月1日起施行。
+依据法释〔2020〕17号修正，2020年12月23日通过修改决定，
+公布落款为2020年12月29日（最高人民法院网站2020年12月31日发布），
+修正版自2021年1月1日起施行。
 
 官方修正决定第十四部分：
 https://www.court.gov.cn/zixun/xiangqing/282621.html
@@ -60,7 +61,10 @@ https://www.court.gov.cn/zixun/xiangqing/483521.html
 选聘、签约、进场准备不自动等同实际接管。
 
 `actualService` 与 `breach949` 为已认定事实及法律评价，
-不得将证据不足直接转换为 false。
+不得将证据不足直接转换为 false 或 true。
+有效终止、接管、实际服务及阻却事实不明时，应先复核，
+不得以未终止、尚未接管或任一布尔值替代未知；本模块不输出三值证据判断。
+金额尚未核定仍可按既有 `assessedFeeFen = none` 表示。
 
 ### 三、形式化口径
 
@@ -71,7 +75,8 @@ https://www.court.gov.cn/zixun/xiangqing/483521.html
 
 这里使用有序有效时点而非自然日计费规则。
 T 表示合同已经终止的最早有效状态。
-因此包含 T 不等于主张终止前服务或者整日费用。
+因此包含 T 不等于主张终止前服务或者整日费用；
+排除 H 及之后的时点，不自行裁定接管当日的整日计费。
 
 物业费请求对应非空半开区间 [a,b)，要求：
 
@@ -87,6 +92,49 @@ T 表示合同已经终止的最早有效状态。
 
 未履行与违约阻却分别核验。
 第949条收费阻却不当然消灭第950条过渡服务义务。
+
+### 三之一、版本化法源与实际模型绑定
+
+`art950Source`、`art948ContinuationSource`、`art949HandoverSource`、
+`art949BarSource` 分别锚定民法典第950条第1款、第948条第1款、
+第949条第1、2款；全国登记身份为 `cn_03_001`，版别键为
+`2020-05-28`（通过日），施行日为 `2021-01-01`。
+与固定 main `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92` 的
+`CnLaw/Generated/CivilCommercial/NormVerify.lean` 中
+`NormSemanticsPilot.civilCode` 及其施行日核验一致。
+
+`feeDefenseSource`、`prepaidRefundSource` 锚定物业服务纠纷司法解释
+第2条第1款、第3条第1款，版本日期2020-12-23，施行日2021-01-01。
+`property_service_interp` 是 `corpus/manifest.json` 中的真实语料键；
+这里采用 `LawIdentity.pending`，不冒称已经取得全国登记编号。
+原文依上述官方修正决定和 `corpus/property_service_interp.md` 核对。
+修改决定第十四部分第5、6、8项分别对应原第5条、原第9条的修订及
+条文顺序调整；本处采用调整后的第2条第1款、第3条第1款，不用旧条号。
+法释〔2020〕17号是修改决定的文号，不另造解释编号。
+
+| 实际 `LegalModel` | `expected` 及实际依赖 | 解释及适用边界 |
+| --- | --- | --- |
+| `takeoverModel` | `[Takeover.newProvider 0, Takeover.selfManaged 0]` | 第950条明列接管主体；载荷0仅为构造子代表值，不是法定或事实时点 |
+| `dutyModel` | `dutyAt`、实际依赖 `afterTermination`、`beforeTakeover`、`TransitionCase`、`Takeover` | `transitionReading`：有效终止至实际接管前的义务，第948条继续有效情形为关联边界 |
+| `windowModel` | `periodWithin`、实际依赖 `afterTermination`、`endsByTakeover` | 同一解释下的非空半开请求区间及拆分边界 |
+| `feeModel` | `feeEligible`、实际依赖 `periodWithin` 及服务、阻却输入 | `feeReading`：第950条、第949条两款；司法解释第2条第1款及第3条为配套解释，不代替独立抗辩和退费判断 |
+| `amountModel` | `claimAmountFen`、实际依赖 `feeEligible` | 同一解释下仅传递外部核定整数分，不推算费率 |
+
+`takeoverMapping : LegalModel.EnumerationMapping takeoverModel` 逐项核对：
+
+| 第950条明列原文词组 | 实际模型值 |
+| --- | --- |
+| 业主或者业主大会选聘的新物业服务人 | `[Takeover.newProvider 0]` |
+| 决定自行管理的业主 | `[Takeover.selfManaged 0]` |
+
+明列映射检查非空词组、词组及值不重复、值与该模型切片恰好覆盖；
+原文包含性由架构核验器对实际映射及其法源计算。
+`Takeover` 是接管主体及状态的非动作表示（`legal_non_action`），
+而非权限或程序动作清单。`pending` 不是第三类法定接管主体，
+仅作为非明列状态构造子说明；其实际时间效果仍由绑定规则核验。
+`sample` 只是合成输入。两处辅助分类不排除任何实质判断或定理。
+其余实质类型、规则、中间函数均通过上述实际 `expected` 依赖绑定；
+下表原定理的命题直接引用这些模型定义，而不只在证明体中引用。
 
 ### 四、逐项定理映射
 
@@ -110,6 +158,7 @@ T 表示合同已经终止的最早有效状态。
 | `art950_single_change_examples` | 950、949 | 仅改变违约或履行事实即改变收费资格 |
 | `art950_abnormal_examples` | 950 | 空区间、倒置、无过渡区间及未终止反例 |
 | `art950_amount_examples` | 950 | 未核定金额、零金额与请求资格分离 |
+| `art950_pending_handover_examples` | 950、949 | 尚未接管且仍服务时，仅改变已认定移交违约阻却即排除物业费，但不消灭义务 |
 
 ### 五、反例及解释边界
 
@@ -121,6 +170,12 @@ T 表示合同已经终止的最早有效状态。
 
 仅改变 `actualService` 为 false：
 过渡服务义务仍存在，但不能仅凭义务存在取得费用。
+
+新增 `art950_pending_handover_examples`：同一已终止、尚未接管、
+仍实际服务的场景，仅改变第949条阻却认定（例如已认定拒绝移交），
+[20,21) 的费用由可请求12345分变为不可请求，21时点义务仍存在。
+该反例不以尚未接管自动认定拒绝移交，也不消灭司法解释第2条
+独立的违规收费抗辩；后者须另行核验。
 
 接管时点本身及以后不适用本条过渡服务义务。
 尚未接管时不以选聘决定推定已经接管。
@@ -153,6 +208,12 @@ T 表示合同已经终止的最早有效状态。
 
 第948条所规定合同继续有效的情形不属于本模块。
 本模块不判定合同是否依据第948条转为不定期。
+本模块第948条第1款锚点与续聘项 `PropertyRenewal`（第947、948条）
+采用同一民法典版本：`2020-05-28`，施行日 `2021-01-01`。
+原头中的 `indefiniteContinuation`、`art948_s2` 和
+`art948_missing_renewal_decision` 分别说明继续有效的条件及缺证边界；
+续聘决定证据不足不是已认定没有续聘决定，也不能据此推定有效终止。
+本模块不代替该项判断或从其结果自动推导有效终止时点。
 
 不修改既有模块，不重复登记第949条。
 
