@@ -139,6 +139,49 @@ whether notice has actually been given.
 It does not presume breach merely because a proceeding
 or application unknown to the custodian exists.
 
+#### 2.4 Typed source and interpretation bindings
+
+The bindings use `cn_03_001` and edition date `2020-05-28`;
+the effective date remains `2021-01-01`. The source objects
+`source2020Art896p1` and `source2020Art896p2` retain the verbatim
+text of the two paragraphs. The systematic reading of general
+return conditions records `source2020Art899p1`, `source2020Art899p2`,
+`source2020Art900p1` and `source2020Art903p1` as supporting authorities.
+
+| Actual legal model binding | Original rule and theorem association |
+|---|---|
+| `returnEffectModelBinding` | `returnEffect`; `return_preserved_iff`, `return_exception_iff`, `return_review_iff`, `return_outside_iff`, `art896_rules`, `procedures_independent`, `present_return_rules` |
+| `noticeRequiredModelBinding` | `noticeRequired`; `notice_iff`, `art896_rules` |
+| `assessModelBinding` | `assess`; `procedures_independent`, `boundary_witnesses`, associated with both return and notice rules |
+| `presentReturnModelBinding` | `presentReturn`; `present_return_rules`, `baseline_witnesses` |
+
+The following typed enumeration mappings are computed from the
+original rules. The full computational state spaces are not
+presented as statutory enumerations.
+
+| Source-bound model and mapping | Positive interpretive values |
+|---|---|
+| `effectiveMeasureBinding` / `effectiveMeasureMapping` | Lawfully taken preservation or enforcement under Article 896(1); with the other measure absent, each route selects `MeasureState.effective` |
+| `returnEffectEnumerationBinding` / `returnEffectMapping` | Article 896(1): preservation of the return obligation (`ReturnEffect.preserved`) and the measure exception (`ReturnEffect.exception`) |
+| `returnBasisEnumerationBinding` / `returnBasisMapping` | Article 900 as positive authority for the return obligation; with an established claim and no measures, selects `ReturnBasis.due` without treating Article 900 alone as conclusive of case-specific conditions |
+| `presentReturnEnumerationBinding` / `presentReturnMapping` | Holding general return conditions established, compares `PresentReturn.required` and `PresentReturn.exception` |
+
+The four state types are non-action legal representations.
+Explicit constructor-level classification reasons are limited to
+states not positively enumerated by the statutory text:
+`MeasureState.absent`, `pending`, `ineffective`, `unresolved`;
+`ReturnEffect.outside`, `review`; `ReturnBasis.notEstablished`,
+`unresolved`; `PresentReturn.outside`, `notEstablished`, `review`.
+These negative, evidentiary or outside-scope states remain in the
+original models, theorems and counterexamples. No rule function or
+theorem is excluded, and no input domain is narrowed.
+
+Direct evaluation regressions on the bindings cover a bare third-party
+claim, litigation, a pending seizure application, effective preservation,
+independent enforcement and unestablished general return conditions.
+Structural binding is not legal adoption; compilation and architecture
+conformance are determined by actual execution records.
+
 ### 3. Complete theorem mapping
 
 All theorem names below belong to the namespace

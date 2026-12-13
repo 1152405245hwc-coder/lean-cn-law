@@ -111,6 +111,43 @@ Lean 模块：
 本模块不量化“及时”，不判断通知是否已经履行，
 也不预设保管人在不知悉诉讼或申请时已经违约。
 
+#### 2.4 类型化法源与解释绑定
+
+绑定采用 `cn_03_001`、版别日 `2020-05-28`，生效日仍为
+`2021-01-01`。法源对象 `source2020Art896p1`、
+`source2020Art896p2` 分别逐字保存两款原文；一般返还条件的体系解释
+另列 `source2020Art899p1`、`source2020Art899p2`、
+`source2020Art900p1`、`source2020Art903p1` 为配套依据。
+
+| 实际法律模型绑定 | 原规则及定理对应 |
+|---|---|
+| `returnEffectModelBinding` | `returnEffect`；`return_preserved_iff`、`return_exception_iff`、`return_review_iff`、`return_outside_iff`、`art896_rules`、`procedures_independent`、`present_return_rules` |
+| `noticeRequiredModelBinding` | `noticeRequired`；`notice_iff`、`art896_rules` |
+| `assessModelBinding` | `assess`；`procedures_independent`、`boundary_witnesses`，同时关联返还与通知规则 |
+| `presentReturnModelBinding` | `presentReturn`；`present_return_rules`、`baseline_witnesses` |
+
+下列类型化枚举映射以原规则的实际求值为基础，
+不把模型中的全部状态冒充法条明列事项。
+
+| 法源绑定及映射 | 正面解释值 |
+|---|---|
+| `effectiveMeasureBinding` / `effectiveMeasureMapping` | 第896条第1款的依法保全或执行措施；分别固定另一路无措施，筛得 `MeasureState.effective` |
+| `returnEffectEnumerationBinding` / `returnEffectMapping` | 第896条第1款的返还义务保留 `ReturnEffect.preserved` 与措施例外 `ReturnEffect.exception` |
+| `returnBasisEnumerationBinding` / `returnBasisMapping` | 第900条归还义务的正面依据；在主张成立且无措施时筛得 `ReturnBasis.due`，并不由第900条单独认定个案条件 |
+| `presentReturnEnumerationBinding` / `presentReturnMapping` | 固定一般返还条件成立，对照 `PresentReturn.required` 与 `PresentReturn.exception` |
+
+四个状态类型均为非动作的法律表示类型。仅对未由法条正面列明的
+构造器说明分类理由：`MeasureState.absent`、`pending`、`ineffective`、
+`unresolved`；`ReturnEffect.outside`、`review`；
+`ReturnBasis.notEstablished`、`unresolved`；
+`PresentReturn.outside`、`notEstablished`、`review`。
+这些否定、证据状态或域外结果仍参与原模型、原定理及反例，
+未排除任何规则函数或定理，未缩小输入域。
+
+绑定新增直接求值回归，覆盖单纯第三人主张、诉讼、待决扣押申请、
+有效保全、独立执行及一般返还条件未成立。结构绑定不代表法学采纳，
+编译及架构门禁结果以实际运行记录为准。
+
 ### 三、逐项定理映射
 
 下表定理名称均位于命名空间
