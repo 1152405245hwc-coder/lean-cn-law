@@ -11,6 +11,6 @@
 
 监察委员会的组织和职权由法律规定。2018年3月20日公布施行的监察法第11条列出监督、调查、处置三项职责。核验某一措施时仍需选择当日适用的普通法律、事项、对象、管辖和程序证据。宪法条款生效、特定机关实际履职、具体人员任期和某一措施获授权是不同问题；本例仅覆盖宪法条文沿革。[2018年监察法原始版本](https://www.moj.gov.cn/pub/sfbgw/jgsz/gjjwzsfbjjz/zyzsfbjjztzcfg/202102/t20210223_181403.html)
 
-独立运行 `lake build CnLawNormVerify.SupervisionCommissionHistory`。下一项可核查第124条关于主任任期与国家监察委员会主任连续任职限制的不同适用范围。
+独立运行 `lake build CnLaw.Generated.NormVerify`。下一项可核查第124条关于主任任期与国家监察委员会主任连续任职限制的不同适用范围。
 
 [English note](../../en/topics/constitutional/supervision-commission-history.md)

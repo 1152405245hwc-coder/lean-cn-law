@@ -74,6 +74,35 @@ class NationalBatchAuditTests(unittest.TestCase):
         self.assertEqual(kinds.count("danglingRef"), 1)
         self.assertEqual(kinds.count("staleName"), 1)
 
+    def test_cli_rejects_proved_rows_missing_from_generated_certificate(self) -> None:
+        for texts, proof_type in (
+            ({1: "本条第二款。"}, "dangling_para"),
+            ({3: "示例。"}, "start_gap"),
+        ):
+            statute = _make_statute("示例法", texts)
+            (row,), _ = nba.audit_statutes([statute])
+            self.assertEqual(row["proof_meta"]["type"], proof_type)
+            self.assertEqual(row["basis"], "proved")
+            with (
+                self.subTest(proof_type=proof_type),
+                patch.object(sys, "argv", ["national_batch_audit.py", "--mirror", "unused"]),
+                patch.object(nba, "load_national_310", return_value=([statute], [])),
+                patch.object(nba, "run_seeded_mutation_benchmark", return_value={}),
+                patch("builtins.print") as output,
+            ):
+                with self.assertRaisesRegex(ValueError, row["id"]):
+                    nba.main()
+                output.assert_not_called()
+
+    def test_certificate_covers_normal_dangling_article_and_internal_gap(self) -> None:
+        statute = _make_statute("示例法", {1: "依照本法第九十九条。", 3: "示例。"})
+        rows, stats = nba.audit_statutes([statute])
+        self.assertEqual({row["proof_meta"]["type"] for row in rows}, {"dangling_art", "gap"})
+        coverage = nba.static_witness_ids(nba.generate_lean_certificate([statute], rows, stats))
+        for row in rows:
+            self.assertEqual(row["basis"], "proved")
+            self.assertIn(row["id"], coverage[row["kind"]])
+
     def test_stale_institution_boundary_guards_and_eco_repeals(self) -> None:
         self.assertIn("清洁生产促进法", nba.REPEALED_STATUTES)
         self.assertIn("放射性污染防治法", nba.REPEALED_STATUTES)

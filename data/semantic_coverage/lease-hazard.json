@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "724",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard",
+    "theorem": "CnLaw.Semantics.LeaseHazard.art724_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "731",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.LeaseHazard",
+    "theorem": "CnLaw.Semantics.LeaseHazard.art731_iff"
+  }
+]

@@ -21,7 +21,7 @@ CATALOG = ROOT / "results/national_300_norms/numeric_penalty_catalog.jsonl"
 REPORT = ROOT / "reports/national_300_norm_coverage.json"
 DIGITS = "零一二三四五六七八九"
 NUMBER = r"(?:[0-9]+(?:\.[0-9]+)?[万亿]?|[零一二两三四五六七八九十百千万亿]+(?:点[零一二三四五六七八九]+[万亿]?)?)"
-ATOM = rf"(?:{NUMBER}分之{NUMBER}|{NUMBER}(?:元|倍|[%％‰]|年|个月|月|个工作日|工作日|日|天|周|小时|分钟))"
+ATOM = rf"(?:{NUMBER}分之{NUMBER}|{NUMBER}(?:元|倍|[%％‰]|年|个月|月|个工作日|工作日|日|天|周岁|周|小时|分钟|人|名))"
 LOWER = {"不低于": True, "不少于": True, "不得少于": True, "至少": True,
          "超过": False, "大于": False, "高于": False}
 UPPER = {"不超过": True, "不得超过": True, "至多": True,

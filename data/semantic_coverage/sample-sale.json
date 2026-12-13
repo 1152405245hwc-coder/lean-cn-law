@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "635",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SampleSale",
+    "theorem": "CnLaw.Semantics.SampleSale.art635_requirements"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "636",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.SampleSale",
+    "theorem": "CnLaw.Semantics.SampleSale.art636_requirements"
+  }
+]

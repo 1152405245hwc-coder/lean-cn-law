@@ -1,0 +1,93 @@
+[
+  {
+    "file": "edition-1954.txt",
+    "source": "https://news.12371.cn/2015/03/18/ARTI1426665514681575.shtml",
+    "html_sha256": "4ee21d743e4263307a6c7249dd7c0997f89d7c0cfe49f8f7f50db7b6f140f7c0",
+    "body_selector": ".word",
+    "body_sha256": "45f86dad31082c00c12cac0cfac7415bd3ac2d09e074a7df8088fbb172aac35f"
+  },
+  {
+    "file": "edition-1975.txt",
+    "source": "https://news.12371.cn/2015/03/18/ARTI1426666984513758.shtml",
+    "html_sha256": "c302f016632ff0b1788576ca4becf744a27b376560968a58f209b7c928f99c0e",
+    "body_selector": ".word",
+    "body_sha256": "cc0c5bedb00ba1919b32f8db82db0eca81e5cf99f223c5e8742d1abb1d0715b7"
+  },
+  {
+    "file": "edition-1978.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/197803/t19780301_444121.html",
+    "html_sha256": "e3e316b668032d1293d587c6efeba53c5133d353ea85ef0c86fa6a6c3fb9615b",
+    "body_selector": ".TRS_Editor",
+    "body_sha256": "a1d1a87e5eb7bc035324d9aa9939a4e3f6a58bb3f0eee127a7f8d778f0001072"
+  },
+  {
+    "file": "amendment-1979.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/197907/t19790701_444123.html",
+    "html_sha256": "644d062a2c46e98d2bde90df800a56f7055ed152ae16ae5c67554e406888065c",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "9e7cf3dab2a423b129e940c4975ec579178544a775cae9a89fdd582f3c3d21c5"
+  },
+  {
+    "file": "amendment-1980.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/198009/t19800901_444124.html",
+    "html_sha256": "7776e13055074bff179009b424b45f51556ecd5740be13b724becc0a792f0309",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "9c42cbf1a05bb95b085f66e4e240120069a96a00d1c2b2bbcb8a219d7986d844"
+  },
+  {
+    "file": "edition-1982.txt",
+    "source": "https://news.12371.cn/2015/03/18/ARTI1426664689523381.shtml",
+    "html_sha256": "189871379b0d5e4dc5fcdad1227fd4c14970ad54c6ec15d3e4433666770c943e",
+    "body_selector": ".word",
+    "body_sha256": "475f0b97618c0cb1e9e3ba19de3558117ef042fc69dbe01cb62b8e9745a069d3"
+  },
+  {
+    "file": "amendment-1988.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/198804/t19880401_444128.html",
+    "html_sha256": "c0e753fffc6e0c0ebb7ba7c632aaafa60f8fffbb5633f6f9a6eab75e6087a93b",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "2784af6f83419d5ee8c0256b7db2c190c98d181301885e39b9792da8aeb64343"
+  },
+  {
+    "file": "amendment-1993.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/199303/t19930301_444129.html",
+    "html_sha256": "4c7288530f0bee4cd487b855b4ae3bb9ae4bec1016cf3e843a75aae82f56b8a0",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "071245f6fce7a7bdca105a3e9799b669d9558c934fd30043381d50952f0ca18e"
+  },
+  {
+    "file": "amendment-1999.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/199903/t19990301_444130.html",
+    "html_sha256": "cda311ce98acda2ec25ce8a184c1331afae8cb768f9ebfe611c59739c93f7621",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "f9c2d3208bbeee13ea5da97d96c7c48ee0d078a8da176a41356ac1e5e5cec427"
+  },
+  {
+    "file": "edition-2004.txt",
+    "source": "https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2004/03/1601761496924922.htm",
+    "html_sha256": "f14a89d3fe3e1a3f0c0a863c229378c56f9d4abf9f47fcc029b2224caa82291d",
+    "body_selector": "#tex",
+    "body_sha256": "d8deb870558057f3b9297a917a195ff300879a8eda713cbe5787798afbe87385"
+  },
+  {
+    "file": "amendment-2004.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/200403/t20040301_444133.html",
+    "html_sha256": "c2b20a217fd4341e338dc6720fc60e010721af29a8bd5f980b3e52f9c176ea50",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "684890b13760696d39cb60e01f7cbe9e431876e1567204738aafceefad69b91d"
+  },
+  {
+    "file": "edition-2018.txt",
+    "source": "https://www.cac.gov.cn/2018-03/22/c_1122572643.htm",
+    "html_sha256": "31dd420782b65b1a94411249f40dd2c91f6bfa82b3bc490b6e8c229d2b8ceffc",
+    "body_selector": "#BodyLabel",
+    "body_sha256": "68431ae41b965d0f9c2c06588f0933873c91c6b7e8de1987f865a63485804cdb"
+  },
+  {
+    "file": "amendment-2018.txt",
+    "source": "https://jjjcz.mee.gov.cn/djfg/gjflfg/xf/201803/t20180311_444138.html",
+    "html_sha256": "1990aa68d9d60453706bca6986fbe53b6654516bdd76182f39a4738e7ff97929",
+    "body_selector": ".xqy_con .Epro_Editor",
+    "body_sha256": "c2e20577c776dd7a01d2805e227103fe176d25cdef712239568fb725e8350843"
+  }
+]

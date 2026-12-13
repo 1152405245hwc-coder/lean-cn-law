@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "825",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure",
+    "theorem": "CnLaw.Semantics.FreightDisclosure.art825_rule_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "826",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.FreightDisclosure",
+    "theorem": "CnLaw.Semantics.FreightDisclosure.art826_rule_iff"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "798",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay",
+    "theorem": "CnLaw.Semantics.ConstructionDelay.art798_rule"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "803",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay",
+    "theorem": "CnLaw.Semantics.ConstructionDelay.art803_rule"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "804",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.ConstructionDelay",
+    "theorem": "CnLaw.Semantics.ConstructionDelay.art804_rule"
+  }
+]

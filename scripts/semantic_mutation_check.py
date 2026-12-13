@@ -83,7 +83,7 @@ DIRECTIVE_KEYWORDS = frozenset(
 )
 
 _DECL_HEADER_RE = re.compile(
-    r"^(?:@\[[^\]]*\]\s+)*"
+    r"^(?:@\[[^\]]*\]\s*)*"
     r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local)\s+)*"
     r"(def|abbrev|theorem|lemma|example|structure|inductive|class|instance|axiom|opaque|mutual)\b"
     r"(?:\s+([A-Za-z_«][A-Za-z0-9_.'»]*))?"
@@ -379,7 +379,7 @@ def _find_def_body_start(masked: str, start: int, end: int) -> int | None:
 
 
 def parse_declarations(source: str, masked: str | None = None) -> list[Declaration]:
-    """Parse top-level column-0 Lean declarations with exact offsets and body spans."""
+    """Parse column-0 declarations and indented proof boundaries with exact spans."""
     if masked is None:
         masked = mask_lean_source(source)
     starts = _line_starts(source)
@@ -389,16 +389,22 @@ def parse_declarations(source: str, masked: str | None = None) -> list[Declarati
     # Each entry: (start_offset, start_line_1based, kind_or_None_for_barrier, name_or_None)
     offset = 0
     for line_idx, line in enumerate(lines, start=1):
-        if line and not line[0].isspace():
-            stripped = line.strip()
-            if stripped:
-                m = _DECL_HEADER_RE.match(line)
-                if m:
-                    kind = m.group(1)
-                    name = m.group(2) or f"<{kind}@L{line_idx}>"
-                    raw_boundaries.append((offset, line_idx, kind, name))
-                elif _DIRECTIVE_RE.match(line) or _STANDALONE_ATTR_RE.match(line):
-                    raw_boundaries.append((offset, line_idx, None, None))
+        header = line.lstrip()
+        column_zero = bool(line and not line[0].isspace())
+        m = _DECL_HEADER_RE.match(header)
+        # Proof commands may be indented, but do not discover new mutable defs.
+        if m and (
+            column_zero
+            or (
+                m.group(1) in PROOF_DECL_KINDS
+                and re.match(r"[\s:({\[⦃«]|$", header[m.end(1):])
+            )
+        ):
+            kind = m.group(1)
+            name = m.group(2) or f"<{kind}@L{line_idx}>"
+            raw_boundaries.append((offset, line_idx, kind, name))
+        elif (column_zero and _DIRECTIVE_RE.match(header)) or _STANDALONE_ATTR_RE.match(header):
+            raw_boundaries.append((offset, line_idx, None, None))
         offset += len(line)
 
     declarations: list[Declaration] = []

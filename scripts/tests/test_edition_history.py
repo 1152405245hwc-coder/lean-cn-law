@@ -30,6 +30,33 @@ class EditionHistoryTests(unittest.TestCase):
         return render_history([self.old, self.current], [self.old], self.texts, [event],
                               {self.old["id"]: "LaborContractLaw2007"})
 
+    def test_cross_instrument_codification_retains_continuing_sources(self):
+        # Synthetic metadata using existing parsed article shapes, not legal history.
+        old = dict(self.old, id="fixture-law")
+        old.pop("historical_edition_of", None)
+        regulation = dict(old, id="fixture-regulation", sha256="b" * 64)
+        code = dict(self.current, id="fixture-code")
+        texts = {"fixture-law": self.texts[self.old["id"]],
+                 "fixture-regulation": self.texts[self.old["id"]],
+                 "fixture-code": self.texts[self.current["id"]]}
+        event = dict(self.event, event_id="fixture-codification", kind="codification", source_url="synthetic fixture",
+                     old_editions=["fixture-law"], source_editions=["fixture-regulation"],
+                     new_editions=["fixture-code"], changes=[{
+                         "from": [["fixture-law", 57, 0, []], ["fixture-regulation", 57, 0, []]],
+                         "to": [["fixture-code", 57, 0, [1, 1]], ["fixture-code", 57, 0, [1, 4]]]}])
+        def render(ev):
+            return render_history([old, regulation, code], [old], texts, [ev],
+                                  {"fixture-law": "SyntheticLaw"})
+        result = render(event)
+        self.assertIn('kind := .codification', result)
+        self.assertIn('sourceEditions := ["fixture-regulation"]', result)
+        self.assertIn('oldEditions := ["fixture-law"]', result)
+        self.assertIn('20130701, .repealed)', result)
+        self.assertIn(f'⟨"fixture-regulation", "fixture-regulation", "{regulation["sha256"]}", 20080101, none⟩', result)
+        for invalid in (["fixture-law"], ["fixture-code"], ["nonexistent"]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                render(dict(event, source_editions=invalid))
+
     def test_real_change_set_and_new_item_labels(self):
         old, new = (self.texts[r["id"]] for r in (self.old, self.current))
         self.assertEqual([article_parts(a.article_no) for a in old], [(i, 0) for i in range(1, 99)])
