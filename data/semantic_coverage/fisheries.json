@@ -55,12 +55,6 @@
   },
   {
     "law_id": "cn_07_004",
-    "article": "45",
-    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
-    "theorem": "CnLaw.Semantics.Fisheries.denominator_boundary"
-  },
-  {
-    "law_id": "cn_07_004",
     "article": "78",
     "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
     "theorem": "CnLaw.Semantics.Fisheries.confiscation_iff"
@@ -88,18 +82,6 @@
     "article": "78",
     "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
     "theorem": "CnLaw.Semantics.Fisheries.unresolved_band"
-  },
-  {
-    "law_id": "cn_07_004",
-    "article": "78",
-    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
-    "theorem": "CnLaw.Semantics.Fisheries.fine_edges"
-  },
-  {
-    "law_id": "cn_07_004",
-    "article": "78",
-    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
-    "theorem": "CnLaw.Semantics.Fisheries.catch_edges"
   },
   {
     "law_id": "cn_07_004",

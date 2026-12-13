@@ -37,10 +37,14 @@ theorem closure_iff (a t : FactStatus) :
   quotation := "禁止使用的捕捞方法、禁用渔具目录、最小网目尺寸和推荐渔具目录，由国务院渔业渔政主管部门或者省、自治区、直辖市人民政府渔业渔政主管部门规定，并及时调整。"
 
 /-- 非网具、同单位精确整数刻度的网目实测值与适用下限、无法比较。 -/
-@[legal_model] inductive Mesh where
+@[legal_model, legal_non_action] inductive Mesh where
   | noNet
   | measured (actual minimum : Nat)
   | unknown
+
+attribute [legal_auxiliary "未用网时尺寸比较不适用，属范围外输入"] Mesh.noNet
+attribute [legal_auxiliary "实测值和适用下限是外部数值输入，第45条未列举具体数值对"] Mesh.measured
+attribute [legal_auxiliary "缺少可比较的尺寸资料，仅记录证据状态"] Mesh.unknown
 
 @[legal_model] def undersized : Mesh → FactStatus
   | .noNet => .negated
@@ -100,9 +104,9 @@ theorem juvenile_equal (x cap : Share) (h : x.part * cap.total = cap.part * x.to
     juvenile.expected (some (x, cap)) = .negated := by
   simp [juvenile, excess, h, FactStatus.ofBool]
 
-/-- 复算全国审计第46项。固定幼鱼15千克，合成上限1/4，分母取100或50千克。
+/- 复算全国审计第46项。固定幼鱼15千克，合成上限1/4，分母取100或50千克。
 仅展示计量口径敏感性，不主张任一分母或上限在个案适用。 -/
-theorem denominator_boundary :
+example :
     let cap : Share := ⟨1, 4, by decide, by decide⟩
     juvenile.expected none = .undetermined ∧
     juvenile.expected (some (⟨15, 100, by decide, by decide⟩, cap)) = .negated ∧
@@ -112,6 +116,48 @@ theorem denominator_boundary :
 @[legal_source] def art78p1 : LawSource.SourceText where
   provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨78, 0⟩, "1"⟩
   quotation := "违反本法规定，有下列情形之一的，没收渔获物、违法所得和渔具，并处二十万元以下的罚款；情节严重的，并处二十万元以上二百万元以下的罚款，吊销捕捞许可证，可以没收船舶：\n（一）违反禁渔区、禁渔期的规定从事捕捞活动；\n（二）使用禁用的渔具、小于最小网目尺寸的网具进行捕捞；\n（三）渔获物中幼鱼超过规定比例。"
+
+/-- 第78条第1款按项区分的触发条件。 -/
+@[legal_model, legal_non_action] inductive Ground where
+  | closureBreach | gearBreach | juvenileExcess
+  deriving DecidableEq
+
+@[legal_model] def grounds : LegalModel (List Ground) :=
+  ⟨{ source := art78p1
+     methods := [.literal]
+     conclusion := "第1至3项分别列举禁渔规定、渔具和幼鱼比例三类违规情形。"
+     scopeNote := "每项内部的判断由第44、45条模型给出，限本款。" },
+   [.closureBreach, .gearBreach, .juvenileExcess]⟩
+
+@[legal_model] def groundsMapping : LegalModel.EnumerationMapping grounds where
+  entries := [("违反禁渔区、禁渔期的规定从事捕捞活动", [.closureBreach]),
+              ("使用禁用的渔具、小于最小网目尺寸的网具进行捕捞", [.gearBreach]),
+              ("渔获物中幼鱼超过规定比例", [.juvenileExcess])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+/-- 两档共同没收的客体。 -/
+@[legal_model, legal_non_action] inductive ConfiscatedObject where
+  | catchProduct | proceeds | gear
+  deriving DecidableEq
+
+@[legal_model] def commonObjects : LegalModel (List ConfiscatedObject) :=
+  ⟨{ source := art78p1
+     methods := [.literal]
+     conclusion := "渔获物、违法所得和渔具均属共同没收范围。"
+     scopeNote := "限两档均须没收的客体，严重时可以没收的船舶另行判断。" },
+   [.catchProduct, .proceeds, .gear]⟩
+
+@[legal_model] def commonObjectsMapping : LegalModel.EnumerationMapping commonObjects where
+  entries := [("渔获物", [.catchProduct]),
+              ("违法所得", [.proceeds]),
+              ("渔具", [.gear])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
 
 /-- 同次捕捞的三项独立事由。任一成立即可，不按命中项数累加。 -/
 @[legal_model] structure Catch where
@@ -159,6 +205,7 @@ theorem denominator_boundary :
      assumptions := ["以上、以下含本数，正整数分表示已处罚款，未定档取两档一致的判断。"]
      externalFacts := ["同一次捕捞的各项事实、情节严重与否及拟罚金额。"] }, penalties⟩
 
+@[legal_auxiliary "三值事实析取的真值表引理，供嵌套析取逐层化简"]
 private theorem either_iff (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
@@ -204,7 +251,7 @@ theorem unresolved_band (n : Nat) :
     by_cases b : 20000000 ≤ n ∧ n ≤ 200000000 <;>
     simp [inBand, a, b, FactStatus.ofBool] <;> (repeat' split) <;> simp_all <;> omega
 
-theorem fine_edges :
+example :
     inBand .negated 0 = .negated ∧ inBand .negated 1 = .established ∧
     inBand .established 19999999 = .negated ∧
     inBand .negated 20000000 = .established ∧ inBand .established 20000000 = .established ∧
@@ -212,8 +259,8 @@ theorem fine_edges :
     inBand .established 200000000 = .established ∧
     inBand .established 200000001 = .negated := by decide
 
-/-- 合成标准：网目下限40刻度，幼鱼上限1/5。实测等值、超出、缺测及独立触发。 -/
-theorem catch_edges :
+/- 合成标准：网目下限40刻度，幼鱼上限1/5。实测等值、超出、缺测及独立触发。 -/
+example :
     let c : Catch := ⟨.negated, .negated, .negated, .measured 40 40,
       some (⟨20, 100, by decide, by decide⟩, ⟨1, 5, by decide, by decide⟩)⟩
     trigger c = .negated ∧
@@ -231,11 +278,27 @@ theorem catch_edges :
   quotation := "违反本法规定，具有《中华人民共和国行政处罚法》规定的从轻、减轻或者不予处罚情形的，依照其规定从轻、减轻或者不予处罚。"
 
 /-- 分别提示三种转致，不自行认定行政处罚法上的要件或折算减轻幅度。 -/
-@[legal_model] inductive Treatment where
+@[legal_model, legal_non_action] inductive Treatment where
   | lighter
   | mitigated
   | noPenalty
   deriving DecidableEq
+
+@[legal_model] def treatments : LegalModel (List Treatment) :=
+  ⟨{ source := art84p1
+     methods := [.literal]
+     conclusion := "从轻、减轻、不予处罚分别作为转致所需的外部情形类别。"
+     scopeNote := "仅列情形，不判断要件、优先顺序或最终处罚。" },
+   [.lighter, .mitigated, .noPenalty]⟩
+
+@[legal_model] def treatmentsMapping : LegalModel.EnumerationMapping treatments where
+  entries := [("从轻", [.lighter]),
+              ("减轻", [.mitigated]),
+              ("不予处罚", [.noPenalty])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
 
 @[legal_model] def referral : LegalModel (Catch → (Treatment → FactStatus) →
     Treatment → FactStatus) :=

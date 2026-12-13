@@ -8,10 +8,12 @@
 | --- | --- | --- |
 | Art. 44(2), fishing clause | Breaching either an area or season restriction suffices. Check the applicable operations and exceptions before finding a breach. | `closure_iff` |
 | Art. 45(2)–(3) | Using banned gear is an independent ground. Mesh size must fall strictly below the applicable minimum. Lists and standards require external verification. | `gear_iff`, `mesh_boundary` |
-| Art. 45(4) | Cross-multiply shares with positive denominators. Equality is within the cap. Missing measurements or standards leave the result open. | `juvenile_iff`, `juvenile_equal`, `denominator_boundary` |
-| Art. 78(1), items 1–3 | Any ground triggers confiscation of catch, illegal proceeds and gear plus a fine. Serious cases also require licence revocation and permit vessel confiscation. | `confiscation_iff`, `outside_iff`, `aggravated_iff`, `catch_edges` |
-| Art. 78(1), fines | Ordinary cases require a positive fine up to CNY 200,000. Serious cases carry CNY 200,000–2,000,000 inclusive. Only CNY 200,000 fits both bands when severity is unresolved. | `fine_iff`, `unresolved_band`, `fine_edges` |
+| Art. 45(4) | Cross-multiply shares with positive denominators. Equality is within the cap. Missing measurements or standards leave the result open. | `juvenile_iff`, `juvenile_equal` |
+| Art. 78(1), items 1–3 | Any ground triggers confiscation of catch, illegal proceeds and gear plus a fine. Serious cases also require licence revocation and permit vessel confiscation. | `confiscation_iff`, `outside_iff`, `aggravated_iff` |
+| Art. 78(1), fines | Ordinary cases require a positive fine up to CNY 200,000. Serious cases carry CNY 200,000–2,000,000 inclusive. Only CNY 200,000 fits both bands when severity is unresolved. | `fine_iff`, `unresolved_band` |
 | Art. 84 | Check referrals for lighter, mitigated or no punishment separately using externally verified Administrative Penalty Law grounds. | `referral_iff`, `noPenalty_pending` |
+
+The source mappings cover the three grounds and mandatory confiscation objects in Art. 78(1) and the three referral conditions in Art. 84. Mesh measurements are external inputs. Anonymous examples retain the denominator, fine and catch regressions.
 
 Synthetic tests compare mesh sizes 39 and 40 against 40 units and juvenile shares 20/100 and 21/100 against 1/5. Zero fen denotes omission and one fen is the computational unit. One fen below or above CNY 200,000 excludes the serious or ordinary band respectively. Discretion, final outcomes, aggregation and other paragraphs on navigation, berthing and angling remain outside scope.
 
