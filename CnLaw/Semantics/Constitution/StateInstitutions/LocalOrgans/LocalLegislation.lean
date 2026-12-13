@@ -19,7 +19,9 @@ import CnLaw.Semantics.Constitutional.Legislation.LocalLegislation
 namespace CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation
 
 open CnLaw CnLaw.Organization
-open DeputiesAndPowers (Edition)
+/-- 本专题核对2004及2018版第100条；其他版本不自动采用这两个文本。 -/
+@[legal_auxiliary "复用宪法统一版别身份，仅接收本专题有法源的两个版本"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .amended2018]
 
 /-! ## 共用类型（非独立法律判断） -/
 

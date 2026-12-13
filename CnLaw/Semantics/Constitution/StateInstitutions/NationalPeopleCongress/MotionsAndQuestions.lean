@@ -24,7 +24,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] inductive Capacity where | deputy | committeeMember deriving DecidableEq, Repr
 
 /-- 把提出者身份映射到相应机关，仅供核验提出范围与会期条件，不从机关直接推断现实身份。 -/
-def Capacity.body : Capacity → OrgId
+@[legal_model] def Capacity.body : Capacity → OrgId
   | .deputy => npcOrgId
   | .committeeMember => npcscOrgId
 

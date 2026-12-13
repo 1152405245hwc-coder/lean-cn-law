@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Personnel
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.StandingCommitteeTerm
@@ -50,18 +51,20 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority CnLaw.Semantics.Co
 /-! ## 第79条第3款：各版届期及连任限制 -/
 
 /-- 这里只核对所引版本第79条第三款明定的连续任职届数；某版未列上限，仍须另查个案资格。 -/
-@[legal_model] inductive Edition where | enacted1982 | amended2004 | amended2018 deriving DecidableEq, Repr
+@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.enacted1982, .amended2004, .amended2018]
 
 /-- 第79条第3款按版本查明示届数上限；2018年无此明示上限不代表个案无条件可以连任。 -/
 @[legal_model] def consecutiveCeiling : Edition → Option Nat
-  | .enacted1982 | .amended2004 => some 2
-  | .amended2018 => none
+  | ⟨.enacted1982, _⟩ | ⟨.amended2004, _⟩ => some 2
+  | ⟨.amended2018, _⟩ => none
 
 /-- 仅在所引版本明确上限时比较连续任职届数，缺少明示上限返回 none。 -/
 @[legal_model] def satisfiesExpressCeiling (e : Edition) (terms : Nat) :=
   (consecutiveCeiling e).map (fun n => decide (terms ≤ n))
 
-abbrev sameTerm := StandingCommitteeTerm.sameTerm
+/-- 复用届期相等的一般判断，由本条的解释关联确定适用机关。 -/
+@[legal_model] abbrev sameTerm := StandingCommitteeTerm.sameTerm
 
 @[legal_source] def termCeilingBindingSource : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_01_001","2018-03-11",⟨79,0⟩,"3"⟩
@@ -92,7 +95,7 @@ abbrev sameTerm := StandingCommitteeTerm.sameTerm
   ⟨{ source := termCeilingBindingSource, methods := [.literal]
      conclusion := "主席和副主席的每届任期同全国人大每届任期相同。"
      scopeNote := "任期相等，不推定实际起止。" },
-   StandingCommitteeTerm.sameTerm⟩
+   sameTerm⟩
 
 @[legal_model] def originalPresidentTermBinding : CnLaw.LegalModel (Option Nat) :=
   ⟨{ source := source1982Art79p3, methods := [.literal]

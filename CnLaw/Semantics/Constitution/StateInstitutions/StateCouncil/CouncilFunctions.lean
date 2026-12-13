@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
 
@@ -25,7 +26,8 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 -/
 
 /-- 只建模1982、2004及2018的明列字样；版本选择由相关法源确定，其他历史版本不在此默认外推。 -/
-@[legal_model] inductive Edition where | enacted1982 | amended2004 | amended2018 deriving DecidableEq, Repr
+@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.enacted1982, .amended2004, .amended2018]
 
 /-- 国务院第89条明列动作和事项的共用表示；跨版构造子全集不是某一版的授权全集。 -/
 @[legal_model] inductive Function where
@@ -289,6 +291,7 @@ example : eighthItemScope .amended2018 .leadManageSupervision (fun _ _ => .undet
      scopeNote := "三类身份与权益是否正当或合法需要实际证据。" }, functionUniverse.filter (fun a => item .amended2018 stateCouncilOrgId a == some 12)⟩
 
 /-- 已有审核入口复用明确的各项绑定，避免另建第二份法源清单。 -/
+@[legal_auxiliary "按零基索引读取已经独立绑定的职权清单，供审核入口使用，不新增权限判断"]
 def councilFunctionBinding (i : Nat) : Option (CnLaw.LegalModel (List Function)) :=
   [functionBinding1, functionBinding2, functionBinding3, functionBinding4, functionBinding5, functionBinding6, functionBinding7, functionBinding8, functionBinding9, functionBinding10, functionBinding11, functionBinding12][i]?
 

@@ -1738,14 +1738,14 @@ end NormSemanticsPilot.CommitteeTermFixtures
 end
 
 section
-/-! 2018年宪法修正案第52条的局部条号沿革。旧版以外部版本地址标注；
+/-! 2018年宪法修正案第52条的局部条号沿革。旧版以已固定历史正文的版本和摘要标注；
 2018年版另从全国抽取数据回读。法源、手工核对范围及未决问题见专题说明。 -/
 namespace NormSemanticsPilot.SupervisionCommissionHistory
 
 open CnLaw CnLaw.Semantics.Constitution.SupervisionCommissions
 
 -- An empty predecessor lookup also succeeds when the addition record is missing.
-example : ⟨[], [firstParagraph after2018 124]⟩ ∈ amendment.changes := by decide
+example : ⟨[], [CnLaw.Semantics.Constitution.edition2018.position ⟨124,0⟩ [1]]⟩ ∈ amendment.changes := by decide
 
 private def sourceText (article : Nat) (path : String) : Option String :=
   match lookup ⟨.registered "cn_01_001", "2018-03-11", ⟨article, 0⟩, path⟩ constitution with

@@ -89,8 +89,8 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 /-- 第89条第16项版本术语：1982年戒严，2004及2018年紧急状态。 -/
 @[legal_model] def namedRegime : CouncilFunctions.Edition → Regime
-  | .enacted1982 => .martialLaw
-  | .amended2004 | .amended2018 => .emergency
+  | ⟨.enacted1982, _⟩ => .martialLaw
+  | ⟨.amended2004, _⟩ | ⟨.amended2018, _⟩ => .emergency
 
 /-- 第16项（2004、2018文本）。地域须经核定为省、自治区、直辖市范围内的部分地区；
 适用法律依据另查。1982年的戒严条文仅在 namedRegime 中作历史定位。

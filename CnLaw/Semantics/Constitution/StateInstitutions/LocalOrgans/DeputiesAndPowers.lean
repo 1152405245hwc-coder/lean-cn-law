@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Establishment
 
@@ -35,7 +36,8 @@ open CnLaw CnLaw.Organization
 @[legal_model] inductive ElectionMatter where | allocation | method deriving DecidableEq
 
 /-- 第98条各版届期的计算共用此版本参数，版本须由已核对法源确定。 -/
-@[legal_model] inductive Edition where | enacted1982 | amended1993 | amended2004 | amended2018 deriving DecidableEq
+@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.enacted1982, .amended1993, .amended2004, .amended2018]
 
 /-- 第99条列举的地方人大职能；具体行权的地域、事实及依据分别作为条件。 -/
 @[legal_model] inductive Function where
@@ -152,28 +154,28 @@ example : statutoryElectionMatters = [.allocation,.method] := by decide
   quotation := "地方各级人民代表大会每届任期五年。"
 
 /-- 版本选择法源；相同条文的两个版本依然有各自的定位。 -/
-def termSource : Edition → CnLaw.LawSource.SourceText
-  | .enacted1982 => enactedTermSource
-  | .amended1993 => amended1993TermSource
-  | .amended2004 => amended2004TermSource
-  | .amended2018 => currentTermSource
+@[legal_model] def termSource : Edition → CnLaw.LawSource.SourceText
+  | ⟨.enacted1982, _⟩ => enactedTermSource
+  | ⟨.amended1993, _⟩ => amended1993TermSource
+  | ⟨.amended2004, _⟩ => amended2004TermSource
+  | ⟨.amended2018, _⟩ => currentTermSource
 
 /-- 同一届期模型的版本化解释；即使2004、2018内容相同，也各自绑定独立原文。 -/
 def termReading (e : Edition) : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText :=
   { source := termSource e, methods := [.literal,.historical]
     conclusion := match e with
-      | .enacted1982 => "省、直辖市、设区的市五年；其余明列地方人大三年。"
-      | .amended1993 => "省、直辖市、县、市、市辖区五年；乡、民族乡、镇三年。"
-      | .amended2004 | .amended2018 => "地方各级人民代表大会每届任期均为五年。"
+      | ⟨.enacted1982, _⟩ => "省、直辖市、设区的市五年；其余明列地方人大三年。"
+      | ⟨.amended1993, _⟩ => "省、直辖市、县、市、市辖区五年；乡、民族乡、镇三年。"
+      | ⟨.amended2004, _⟩ | ⟨.amended2018, _⟩ => "地方各级人民代表大会每届任期均为五年。"
     scopeNote := "各自宪法版本的通常届期，按届期条文选择范围，不以选举方式作为法律依据。"
     assumptions := ["1993年的市用现有两类市表示；2004和2018均在已建模的九类地方层级内核验。"]
     externalFacts := ["所适用的宪法版本和该人大实际行政层级。"] }
 
 /-- 各版只改变五年届期的明列范围。不把选举方式当成届期的独立法律依据。 -/
 @[legal_model] def fiveYearDistricts : Edition → List District
-  | .enacted1982 => [.province,.municipality,.dividedCity]
-  | .amended1993 => [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict]
-  | .amended2004 | .amended2018 => [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict,.township,.ethnicTownship,.town]
+  | ⟨.enacted1982, _⟩ => [.province,.municipality,.dividedCity]
+  | ⟨.amended1993, _⟩ => [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict]
+  | ⟨.amended2004, _⟩ | ⟨.amended2018, _⟩ => [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict,.township,.ethnicTownship,.town]
 
 /-- 共有届期计算，版本仅提供适用范围。 -/
 @[legal_model] def termYears (e : Edition) (d : District) : Nat :=

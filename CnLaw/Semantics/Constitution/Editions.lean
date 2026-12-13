@@ -1,0 +1,74 @@
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.Edition
+
+/-!
+# 宪法版本的统一身份
+
+本文件复用 Kernel 的版本和文本地址结构，仅提供本法版本身份与已经固定的文本见证。
+列出四次独立制宪及其修正后的版别，身份存在不代表已经取得独立整合正文或已完成模型。
+目前法律模型实际使用1982年原始文本及1993、2004、2018年修正文本。
+各专题可通过限定版本集合接收经过该模型核对的版本；身份可统一比较，不因共同使用类型自动扩大适用范围。
+-/
+namespace CnLaw.Semantics.Constitution
+
+@[legal_auxiliary "统一宪法版别身份，不表示该版本各条的法律结论"]
+inductive Edition where
+  | enacted1954 | enacted1975 | enacted1978 | amended1979 | amended1980
+  | enacted1982 | amended1988 | amended1993 | amended1999 | amended2004 | amended2018
+  deriving DecidableEq, Repr
+
+/-- 专题只接受已有依据的版本集合；此类型不另分配版本身份。 -/
+@[legal_auxiliary "把同一版别身份限制在专题已核对的版本集合"]
+abbrev ScopedEdition (editions : List Edition) := CnLaw.Edition.Selection editions
+
+namespace ScopedEdition
+
+@[legal_auxiliary "构造受限版本输入，成员证明防止扩大模型范围"]
+def enacted1982 {es : List Edition} (h : Edition.enacted1982 ∈ es := by decide) : ScopedEdition es :=
+  ⟨.enacted1982, h⟩
+
+@[legal_auxiliary "构造受限版本输入，不改变版本身份"]
+def amended1993 {es : List Edition} (h : Edition.amended1993 ∈ es := by decide) : ScopedEdition es :=
+  ⟨.amended1993, h⟩
+
+@[legal_auxiliary "构造受限版本输入，不改变版本身份"]
+def amended2004 {es : List Edition} (h : Edition.amended2004 ∈ es := by decide) : ScopedEdition es :=
+  ⟨.amended2004, h⟩
+
+@[legal_auxiliary "构造受限版本输入，不改变版本身份"]
+def amended2018 {es : List Edition} (h : Edition.amended2018 ∈ es := by decide) : ScopedEdition es :=
+  ⟨.amended2018, h⟩
+
+end ScopedEdition
+
+/-! ## 已固定的修正前后正文（监察机关沿革核验所用）
+
+正文摘要来自 corpus/constitution-history/sources.json，并以实际文本字节校验。
+路径只是本历史文本集合的文本身份，不宣称旧版已经进入全国 Norm 登记。
+-/
+
+/-- 2004年修正文本至2018年修正案生效前。 -/
+@[legal_auxiliary "固定历史正文的版本元数据；有效期供统一版本内核选择"]
+def edition2004 : CnLaw.Edition.Version :=
+  ⟨"cn_01_001", "constitution-history/edition-2004.txt",
+   "d8deb870558057f3b9297a917a195ff300879a8eda713cbe5787798afbe87385",
+   20040314, some (20180311, .superseded)⟩
+
+/-- 2018年修正文本；当前历史记录未给出终止日期。 -/
+@[legal_auxiliary "固定历史正文的版本元数据，不代替版本适用审查"]
+def edition2018 : CnLaw.Edition.Version :=
+  ⟨"cn_01_001", "constitution-history/edition-2018.txt",
+   "68431ae41b965d0f9c2c06588f0933873c91c6b7e8de1987f865a63485804cdb",
+   20180311, none⟩
+
+/-- 仅返回本文件已固定的两版正文，其他身份不伪造摘要或适用窗口。 -/
+@[legal_auxiliary "从统一版别身份选择已固定的正文元数据；缺数据返回 none"]
+def Edition.pinnedText : Edition → Option CnLaw.Edition.Version
+  | .amended2004 => some edition2004
+  | .amended2018 => some edition2018
+  | _ => none
+
+example : Edition.pinnedText .enacted1982 = none := rfl
+example : Edition.pinnedText .amended1993 = none := rfl
+
+end CnLaw.Semantics.Constitution

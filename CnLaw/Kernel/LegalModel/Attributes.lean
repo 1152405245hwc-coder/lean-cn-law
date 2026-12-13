@@ -24,4 +24,25 @@ initialize modelTag : TagAttribute ←
     unless (match info with | .defnInfo _ | .inductInfo _ => true | _ => false) do
       throwError "@[legal_model] requires a model definition or inductive model type: {decl}"
 
+/-- 明确分类不承载具体法律判断的辅助定义，并保留人工可审阅的理由。
+不能用此标记将实质法律模型排除在法源及解释关联之外。 -/
+syntax (name := legal_auxiliary) "legal_auxiliary " str : attr
+
+initialize auxiliaryTag : ParametricAttribute String ←
+  registerParametricAttribute {
+    name := `legal_auxiliary
+    descr := "标记非实质法律模型的辅助定义及分类理由"
+    getParam := fun decl stx => do
+      let info ← getConstInfo decl
+      unless (match info with | .defnInfo _ | .inductInfo _ => true | _ => false) do
+        throwError "@[legal_auxiliary] requires a definition or inductive type: {decl}"
+      match stx with
+      | `(attr| legal_auxiliary $reason:str) =>
+        let explanation := reason.getString
+        if explanation.trimAscii.isEmpty then
+          throwError "@[legal_auxiliary] requires a nonempty reason: {decl}"
+        return explanation
+      | _ => throwError "expected @[legal_auxiliary \"reason\"]"
+  }
+
 end CnLaw.LegalModel

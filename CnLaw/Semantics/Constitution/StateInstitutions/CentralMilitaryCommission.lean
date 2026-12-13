@@ -78,7 +78,8 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 /-! ## 第93条第7款：任期 -/
 
-abbrev sameTerm := StandingCommitteeTerm.sameTerm
+/-- 复用届期相等的一般判断，由本条的解释关联确定适用机关。 -/
+@[legal_model] abbrev sameTerm := StandingCommitteeTerm.sameTerm
 
 @[legal_source] def source2018Art93p7 : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_01_001","2018-03-11",⟨93,0⟩,"7"⟩
@@ -88,7 +89,7 @@ abbrev sameTerm := StandingCommitteeTerm.sameTerm
   ⟨{ source := source2018Art93p7, methods := [.literal]
      conclusion := "中央军委每届任期同全国人大每届任期相同。"
      scopeNote := "任期相等，不推定个案任期起止。" },
-   StandingCommitteeTerm.sameTerm⟩
+   sameTerm⟩
 
 /-! ## 第94条：负责对象与义务范围 -/
 

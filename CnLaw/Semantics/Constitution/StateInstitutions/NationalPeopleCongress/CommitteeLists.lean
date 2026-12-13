@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitutional.Organization.Authority
 
@@ -21,7 +22,8 @@ open CnLaw.LawSource (SourceText)
 /-! ## 共用类型 -/
 
 /-- 模型只选择2004及2018两个已锚定版本，不能拿旧版名称或现代类别自动推断未建模版本条文。 -/
-@[legal_model] inductive Edition where | amended2004 | amended2018 deriving DecidableEq, Repr
+@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .amended2018]
 
 /-- 第65条末款的机关职务类别；跨版全集包含后版新增监察机关，具体版别另行筛选。 -/
 @[legal_model] inductive OfficeClass where
@@ -46,21 +48,21 @@ open CnLaw.LawSource (SourceText)
 
 def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading SourceText :=
   { source := match edition with
-      | .amended2004 => source2004Art65p8
-      | .amended2018 => incompatibilitySource
+      | ⟨.amended2004, _⟩ => source2004Art65p8
+      | ⟨.amended2018, _⟩ => incompatibilitySource
     methods := [.literal,.historical]
 
     conclusion := match edition with
-      | .amended2004 => "常委会组成人员不得担任行政、审判、检察机关职务。"
-      | .amended2018 => "常委会组成人员不得担任行政、监察、审判、检察机关职务。"
+      | ⟨.amended2004, _⟩ => "常委会组成人员不得担任行政、审判、检察机关职务。"
+      | ⟨.amended2018, _⟩ => "常委会组成人员不得担任行政、监察、审判、检察机关职务。"
     scopeNote := "仅各版第65条明列的兼职限制，不把没有明列解释为其他法律允许兼职。"
     assumptions := ["OfficeClass 表示2004和2018所列机关类别的并集；构造子存在不代表某版已明列。"]
     externalFacts := ["同一人在同一期间的常委会成员身份、实际任职及机关类别。"] }
 
 /-- 按版本给出兼职禁止的完整明列范围。 -/
 @[legal_model] def incompatibleOffices : Edition → List OfficeClass
-  | .amended2004 => [.administration, .adjudication, .prosecution]
-  | .amended2018 => [.administration, .supervision, .adjudication, .prosecution]
+  | ⟨.amended2004, _⟩ => [.administration, .adjudication, .prosecution]
+  | ⟨.amended2018, _⟩ => [.administration, .supervision, .adjudication, .prosecution]
 
 /-- 常委会成员身份和在相应机关任职须属于同一人在同一时间的事实；此处仅核验第65条明文规定的兼职限制。
 检查常委会成员实际兼任某机关职务的前提，并按版本确认类别是否明列禁止。未知职务或事实不能自动形成违法判断。 -/
@@ -104,13 +106,13 @@ example : expressIncompatibility .amended2004 (some .supervision) .established .
 
 def oversightReading (edition : Edition) : CnLaw.Interpretation.Reading SourceText :=
   { source := match edition with
-      | .amended2004 => source2004Art67p1Item6
-      | .amended2018 => oversightSource
+      | ⟨.amended2004, _⟩ => source2004Art67p1Item6
+      | ⟨.amended2018, _⟩ => oversightSource
     methods := [.literal,.historical]
 
     conclusion := match edition with
-      | .amended2004 => "常委会监督国务院、中央军委、最高法、最高检的工作。"
-      | .amended2018 => "常委会监督国务院、中央军委、国家监察委、最高法、最高检的工作。"
+      | ⟨.amended2004, _⟩ => "常委会监督国务院、中央军委、最高法、最高检的工作。"
+      | ⟨.amended2018, _⟩ => "常委会监督国务院、中央军委、国家监察委、最高法、最高检的工作。"
     scopeNote := "本项明列机关与监督工作的职权，不推定其他授权或已经监督。"
     assumptions := ["OversightTarget 表示两版具体受监督机关的并集，不等同于第65条的机关类别。"]
     externalFacts := ["实际行为机关及受监督机关身份。"] }
@@ -118,8 +120,8 @@ def oversightReading (edition : Edition) : CnLaw.Interpretation.Reading SourceTe
 /-- 按版本给出监督机关名单，2004年不含2018年新增的监察机关。
 给出对应版别明列监督的机关列表，不是所有依法可受监督组织的全集。 -/
 @[legal_model] def oversightTargets : Edition → List OversightTarget
-  | .amended2004 => [.stateCouncil, .militaryCommission, .supremeCourt, .supremeProcuratorate]
-  | .amended2018 => [.stateCouncil, .militaryCommission, .supervisionCommission, .supremeCourt,
+  | ⟨.amended2004, _⟩ => [.stateCouncil, .militaryCommission, .supremeCourt, .supremeProcuratorate]
+  | ⟨.amended2018, _⟩ => [.stateCouncil, .militaryCommission, .supervisionCommission, .supremeCourt,
       .supremeProcuratorate]
 
 /-- 核验该机关是否属于本项明列的监督对象，并非个案监督行为授权。 -/

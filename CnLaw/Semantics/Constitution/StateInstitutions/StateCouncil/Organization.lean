@@ -99,7 +99,8 @@ example : responsibleOffice .commission = .commissionDirector := rfl
 /-! ## 第87条第一款：国务院届期 -/
 
 
-abbrev sameTerm := StandingCommitteeTerm.sameTerm
+/-- 复用届期相等的一般判断，由本条的解释关联确定适用机关。 -/
+@[legal_model] abbrev sameTerm := StandingCommitteeTerm.sameTerm
 
 @[legal_source] def source2018Art87p1 : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_01_001","2018-03-11",⟨87,0⟩,"1"⟩
@@ -111,7 +112,7 @@ abbrev sameTerm := StandingCommitteeTerm.sameTerm
      scopeNote := "届期关系；全国人大通常届期和非常情况延任据第60条另核。"
      supporting := [⟨Congress.source2018Art60p1,.relatedProvision,"全国人大通常届期。"⟩,
        ⟨Congress.source2018Art60p2,.relatedProvision,"非常情况延任条件。"⟩]
-     externalFacts := ["对应两机关实际届期。"] }, StandingCommitteeTerm.sameTerm⟩
+     externalFacts := ["对应两机关实际届期。"] }, sameTerm⟩
 
 -- 同一计数口径下国务院与人大的届期长度相等。
 example : sameTerm 6 6 = true := rfl
