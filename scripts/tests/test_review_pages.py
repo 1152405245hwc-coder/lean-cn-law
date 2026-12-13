@@ -50,6 +50,23 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(any(x["kind"] == "opinion" for x in company["links"]))
         self.assertFalse(any("reviewStatus" in x for x in numeric))
 
+    def test_month_boundary_scope_matches_live_ledger(self):
+        from build_defect_ledger import build_ledger
+
+        cid = "896a74238945"
+        item = next(r for r in build_ledger()["items"] if r["primary_id"] == cid)
+        record = next(r for group in self.data["groups"] for r in group if r["id"] == cid)
+        self.assertEqual(record["headline"], item["title_zh"])
+        self.assertEqual(record["summary"], item["summary_zh"])
+        self.assertIn("窗口末月为2007年12月", record["summary"])
+        self.assertIn("满一年节点恰在2008年1月", record["summary"])
+        self.assertIn("2005年1月1日", record["example"])
+        self.assertCountEqual(record["theorems"], item["lean_theorems"])
+        self.assertIn("laborContract_art97_month_boundary", record["theorems"][0])
+        self.assertTrue(any(t.endswith("art97_legacy_employee_sanction_vacuum") for t in record["theorems"]))
+        line = review.read(review.ROOT / record["proof"]).splitlines()[record["line"] - 1]
+        self.assertIn("theorem laborContract_art97_month_boundary", line)
+
     def test_review_is_explicit_versioned_and_reopenable(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d, "docs/review/links/test.jsonl")

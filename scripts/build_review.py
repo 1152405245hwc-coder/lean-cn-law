@@ -177,7 +177,7 @@ def semantic_records(root, edition):
     result = []
     for x in candidates:
         p = proof[x["id"]]
-        title = x["refined_title"] or x["headline"]
+        title = p.get("scope_title") or x["refined_title"] or x["headline"]
         for zid in p.get("z3_finding_ids", []) + ([p["z3_finding_id"]] if p.get("z3_finding_id") else []):
             zlinks[zid].append(x["id"])
         name, line, num = p["location"]
