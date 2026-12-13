@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_060",
+    "article": "31",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.counterTerror_art7_art31_county_office_absent_gap"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.duties_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "14",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.performance_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.release_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "95",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.review_without_revocation"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.breach_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.ordinary_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.serious_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.shared_package_iff"
+  },
+  {
+    "law_id": "cn_04_060",
+    "article": "83",
+    "module": "CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze",
+    "theorem": "CnLaw.Semantics.Counterterrorism.AssetFreeze.pending_grade_iff"
+  }
+]
