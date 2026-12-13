@@ -105,6 +105,21 @@ python scripts/review_impact.py diff ../before.json ../after.json
 - 在 `affected` 中按题号查 `material` 变化字段和 `paths` 依赖路径。每个受影响的根定理给出一条最短路径，按定理到变化声明的方向排列。例如 `896a74238945` 的 `laborContract_art97_month_boundary` 依赖 `inArt82DoubleWageWindow`。即使定理名称和命题保持不变，窗口定义的修改也可沿此路径查到。可在 `declaration_changes` 区分类型、定义体和依赖变化。新增或移除指在本次比较的依赖范围中出现或消失。
 - 结果供安排复验。工具不比较证明策略或外部库实现，不判定数学等价、法源适用性或法律结论。未关联的依据和未解析的声明仍需另查。报告不会自动改动浏览器进度、公开事件或确认统计。
 
+### 生成增量题包和前后对照页
+
+要把变化交给协作者核对，请在**新快照对应的检出目录**运行第一条命令。第二条命令只读取两份快照，可单独运行。请在已有目录下为题包和页面各选一个新路径。
+
+```sh
+python scripts/review_queue.py ../before.json ../after.json --bundle ../follow-up
+python scripts/review_diff.py ../before.json ../after.json -o ../comparison.html
+```
+
+- 终端输出按主编号排序的队列。省略 `--bundle` 可只看队列。目录中的 `questions.jsonl` 仅包含受影响、当前可领且材料和标识均匹配的题目。非空时可直接用于上文的 `review_exchange.py import`，导入结果仍为待核备料。
+- `manifest.json` 保留前后依据、变化字段、依赖路径和覆盖缺口。先查 `excluded` 了解哪些题未发出。移除和材料过期分别列出。`missing_or_unavailable` 表示没有当前可领题包，具体认领或复核状态请查公开台账。
+- 用浏览器离线打开 `comparison.html`，按主编号查新旧材料和声明变化。加 `--lang en` 可生成英文界面，引用保留原文。对照页包含所有受影响题，队列只列出可发出的题目。
+
+若只改了 Lean 定义，材料标识可能不变。此时请沿依赖路径复验，不能从标识相同推定证明等价。生成题包和页面均不读取个人意见，也不修改本机完成标记或正式复核状态。
+
 ### 算例与边界重放校验
 
 安装 `scripts/search-requirements.txt` 中的依赖后，在仓库根目录依次运行：
