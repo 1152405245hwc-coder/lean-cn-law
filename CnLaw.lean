@@ -12,6 +12,7 @@ import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.RulePair
+import CnLaw.Kernel.StatutoryHolidayCalendar
 import CnLaw.Kernel.TextPosition
 import CnLaw.Kernel.ThresholdChange
 import CnLaw.Kernel.TimePeriod
@@ -1062,6 +1063,7 @@ import CnLaw.Semantics.Social.WorkInjury.SurvivorPension
 import CnLaw.Semantics.Social.WorkInjury.ThirdPartyRecognitionAndBenefits
 import CnLaw.Semantics.Social.WorkInjury.WorkActivity
 import CnLaw.Examples.ExceptionCases
+import CnLaw.Examples.PrcStateCouncilHolidays2024To2025
 import CnLaw.Findings.AdminRegsZ3Discoveries
 import CnLaw.Findings.NationalAudit.Administrative
 import CnLaw.Findings.NationalAudit.CivilCommercial

@@ -243,6 +243,28 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Kernel.RulePair
 #print axioms CnLaw.RulePair.blocked_has_no_effect
 #print axioms CnLaw.RulePair.conflict_iff
+-- CnLaw.Kernel.StatutoryHolidayCalendar
+#print axioms CnLaw.TimePeriod.AnnualHolidayEntry.classify_uncovered
+#print axioms CnLaw.TimePeriod.AnnualHolidayEntry.wellFormed_covered_determined
+#print axioms CnLaw.TimePeriod.AnnualHolidayEntry.wellFormed_no_conflict
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.adjustForHoliday_uncovered_fails_closed
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.classify_conflict_of_disagree
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.classify_conflict_of_mem
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.classify_empty
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.classify_merge
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.classify_uncovered_is_unknown
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.classify_unique_covering_entry
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.rollover_sound_and_minimal
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.six_months_strictly_exceeds_180_days
+#print axioms CnLaw.TimePeriod.StatutoryHolidayCalendar.workingDays_result_is_workday
+#print axioms CnLaw.TimePeriod.combineDayClass_assoc
+#print axioms CnLaw.TimePeriod.combineDayClass_comm
+#print axioms CnLaw.TimePeriod.combineDayClass_conflict_left
+#print axioms CnLaw.TimePeriod.combineDayClass_conflict_right
+#print axioms CnLaw.TimePeriod.combineDayClass_disagree_conflict
+#print axioms CnLaw.TimePeriod.combineDayClass_idem
+#print axioms CnLaw.TimePeriod.combineDayClass_unknown_left
+#print axioms CnLaw.TimePeriod.combineDayClass_unknown_right
 -- CnLaw.Kernel.TextPosition
 #print axioms CnLaw.PinnedRef.validIn_sound
 #print axioms CnLaw.TextPosition.ofLoc_hasPath
@@ -13082,6 +13104,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ExceptionCases.extension_has_own_premises
 #print axioms CnLaw.Semantics.ExceptionCases.historical_conflict_iff
 #print axioms CnLaw.Semantics.ExceptionCases.priority_restores_expiry
+-- CnLaw.Examples.PrcStateCouncilHolidays2024To2025
+#print axioms CnLaw.Examples.PrcStateCouncilHolidays2024To2025.prcStateCouncil2024To2025_rollover_workingDays_and_failClosed
+#print axioms CnLaw.Examples.PrcStateCouncilHolidays2024To2025.prcStateCouncil2024To2025_six_months_vs_180_days_divergence
+#print axioms CnLaw.Examples.PrcStateCouncilHolidays2024To2025.prcStateCouncil2024To2025_wellFormed_and_provenance
 
 -- === CnLaw.Findings ===
 -- CnLaw.Findings.AdminRegsZ3Discoveries
