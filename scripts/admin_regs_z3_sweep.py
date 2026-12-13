@@ -58,7 +58,9 @@ from legal_numeric_parse import (  # noqa: E402
     CN_INT_N,
     CN_N,
     comparison_patterns,
+    comparison_value_pattern,
     parse_cn_number,
+    parse_comparison_number,
 )
 import national_z3_sweep as z3s  # noqa: E402
 from parsers import article_label, article_parts  # noqa: E402
@@ -1093,17 +1095,17 @@ def run_sweep_on_records(
     # ------------------------------------------------------------------
     # CLASS (c): Boundary gaps & substantive inclusive overlaps
     # ------------------------------------------------------------------
-    val_re = rf"(?:百分之({CN_N})|({CN_INT_N})分之({CN_INT_N})|({CN_N})(亿元|万元|千元|百元|十元|元|周岁|年|个月|日|天|小时|人|名|倍|%|亩|公顷|平方米|吨|公斤|千克|克|米|公里|千米))"
+    val_re = comparison_value_pattern("亿元|万元|千元|百元|十元|元|周岁|年|个月|日|天|小时|人|名|倍|%|亩|公顷|平方米|吨|公斤|千克|克|米|公里|千米")
 
     def _norm_val(m: re.Match[str]) -> tuple[str, Fraction] | None:
         if m.group(1):
-            v = parse_cn_number(m.group(1))
+            v = parse_comparison_number(m, 1)
             return ("pct", v / 100) if v is not None else None
         if m.group(2) and m.group(3):
-            d = parse_cn_number(m.group(2))
-            n = parse_cn_number(m.group(3))
+            d = parse_comparison_number(m, 2, integer_only=True)
+            n = parse_comparison_number(m, 3, integer_only=True)
             return ("pct", n / d) if (d and n is not None) else None
-        v = parse_cn_number(m.group(4))
+        v = parse_comparison_number(m, 4)
         u = m.group(5)
         if v is None:
             return None
@@ -1152,8 +1154,10 @@ def run_sweep_on_records(
                         after = utext[m.end() : m.end() + 12]
                         if re.match(r"(?:的)?(?:罚款|罚金|有期徒刑|拘役|管制|行政拘留|拘留|没收)", after):
                             continue
-                        if op == ">=" and re.match(rf"{val_re}(?:以下|以内)", after):
-                            continue
+                        if op == ">=":
+                            following = re.compile(rf"{val_re}(?:以下|以内)").match(utext, m.end())
+                            if following is not None and _norm_val(following) is not None:
+                                continue
                         if op == "<=" and re.search(r"以上$", utext[max(0, m.start() - 4) : m.start()]):
                             continue
                         ucomps.append((op, nv[0], nv[1], m.start(), m.end(), m.group(0)))
@@ -1168,8 +1172,11 @@ def run_sweep_on_records(
                         # Anti-FP guard: explicit `X和不满X` / `X或者不满X` covers equality!
                         lt_toks = [c for c in lst if c[0] == "<"]
                         explicit_eq = any(
-                            re.search(rf"{val_re}(?:和|以及|或者|与)$", utext[max(0, lt[3] - 10) : lt[3]])
+                            _norm_val(eq) == (unit, val)
                             for lt in lt_toks
+                            for eq in re.compile(rf"{val_re}(?:和|以及|或者|与)$").finditer(
+                                utext, 0, lt[3]
+                            )
                         )
                         if explicit_eq:
                             explicit_equal_guards_filtered.append(
@@ -1337,8 +1344,10 @@ def run_sweep_on_records(
                     after = full[m.end() : m.end() + 12]
                     if re.match(r"(?:的)?(?:罚款|罚金|有期徒刑|拘役|管制|行政拘留|拘留|没收)", after):
                         continue
-                    if op == ">=" and re.match(rf"{val_re}(?:以下|以内)", after):
-                        continue
+                    if op == ">=":
+                        following = re.compile(rf"{val_re}(?:以下|以内)").match(full, m.end())
+                        if following is not None and _norm_val(following) is not None:
+                            continue
                     if op == "<=" and re.search(r"以上$", full[max(0, m.start() - 4) : m.start()]):
                         continue
                     art_comps.append((op, nv[0], nv[1], m.start(), m.end(), m.group(0)))
