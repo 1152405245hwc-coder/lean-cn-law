@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "677",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension",
+    "theorem": "CnLaw.Semantics.LoanExtension.art677_actual_period"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "678",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.LoanExtension",
+    "theorem": "CnLaw.Semantics.LoanExtension.art678_timely_consent"
+  }
+]
