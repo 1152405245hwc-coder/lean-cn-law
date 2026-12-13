@@ -1,0 +1,18 @@
+---
+
+## 黄河保护法 · 农业灌溉取用深层地下水
+
+[《中华人民共和国黄河保护法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202210/t20221030_998324.shtml)（2022-10-30 通过，依第122条自 2023-04-01 施行）。第55条第1款、第111条、第116条正文与固定镜像 `lexifina/china-law@8cfb75cf` 逐字及标点一致。模块 `CnLaw.Semantics.Ecology.YellowRiver.Irrigation`，定理前缀 `CnLaw.Semantics.YellowRiver.Irrigation`。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 第55条第1款末句 | 同一行为须在黄河流域内、取用深层地下水且用于农业灌溉。任一要件已否定即排除本禁令，其余要件成立但水层未核时保留待定。 | `ban_iff` |
+| 第116条 | 违法即责令限期整改。情节严重时还须吊销取水许可证，无须先等整改逾期。 | `orders_iff` |
+| 第116条普通档与严重档 | 普通档可不处罚款，若罚则不超过10万元。严重档必须罚款10万至50万元。候选金额合规仍须满足禁令要件。 | `omission_iff`、`bands_iff`、`proposed_iff` |
+| 第116条共同端点 | 违法已确认但严重性未定时，仅10万元同时满足两档。该金额不能决定是否吊证。零金额或超过50万元均排除。 | `pending_iff`、`shared_endpoint` |
+
+`authorities` 与 `authorityMapping` 对照县级以上地方人民政府水行政主管部门、黄河流域管理机构及其所属管理机构。具体管辖、依第2条核定的流域归属、水层、用途及严重性由外部查明。模型将限期整改读作两档共通要求，待复核。未推定已有许可证，也未处理无证时的执行、一般减免及其他规范竞合。
+
+以分为单位，`none` 表示不罚款，`some 0` 不作为实际罚款。1分符合普通档金额约束，仅是计算边界。9999999分低于严重档，10000001分超普通档，50000000分在严重档内，50000001分超限。共同端点不构成罚则倒挂的证据。
+
+**补登记**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 在 `CnLaw.Semantics.Administrative.FixedFines.Ecology` 中的 `CnLaw.Semantics.FixedFine.YellowRiver` 四项证明保持原样。第111条针对黄河干流、重要支流水工程未将生态用水调度纳入日常运行调度规程。`admissible_iff`、`edges1`、`edges2` 核对普通档1万至10万元、严重档10万至50万元及两侧边界，`common_positive_iff` 核对唯一共同金额10万元。旧证明仅核对罚款，不覆盖责令改正或警告。
