@@ -15,12 +15,6 @@
     "law_id": "cn_04_005",
     "article": "46",
     "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
-    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.decision_edges"
-  },
-  {
-    "law_id": "cn_04_005",
-    "article": "46",
-    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
     "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.temporary_iff"
   },
   {
@@ -31,21 +25,9 @@
   },
   {
     "law_id": "cn_04_005",
-    "article": "46",
-    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
-    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.passage_edges"
-  },
-  {
-    "law_id": "cn_04_005",
     "article": "104",
     "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
     "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.revoke_iff"
-  },
-  {
-    "law_id": "cn_04_005",
-    "article": "104",
-    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
-    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.revoke_edges"
   },
   {
     "law_id": "cn_04_005",
@@ -58,12 +40,6 @@
     "article": "104",
     "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
     "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.fine_pending_iff"
-  },
-  {
-    "law_id": "cn_04_005",
-    "article": "104",
-    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
-    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.fine_edges"
   },
   {
     "law_id": "cn_04_005",

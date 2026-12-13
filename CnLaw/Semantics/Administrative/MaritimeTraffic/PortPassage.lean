@@ -55,7 +55,7 @@ theorem decision_iff (d : Option Nat) :
   | none => simp [timelyDecision]
   | some n => by_cases h : n ≤ 5 <;> simp [timelyDecision, h] <;> omega
 
-theorem decision_edges :
+example :
     timelyDecision (some 0) = .established ∧ timelyDecision (some 4) = .established ∧
     timelyDecision (some 5) = .established ∧ timelyDecision (some 6) = .negated ∧
     timelyDecision none = .undetermined := by decide
@@ -97,12 +97,37 @@ theorem temporary_iff (f t w : FactStatus) :
      scopeNote := "只判义务触发，等字不封闭报告内容，不因一项记录缺失直接认定违法。"
      externalFacts := ["国内航行属性、进出港口及进出港外装卸站事实。"] }, reportDue⟩
 
+@[legal_model, legal_non_action] inductive ReportPlace where
+  | port | station
+  deriving DecidableEq
+
+@[legal_model] def reportPlaces : LegalModel (List ReportPlace) :=
+  ⟨{ source := reportText, methods := [.literal]
+     conclusion := "港口与港外装卸站并列，任一地点均可单独满足地点条件。"
+     scopeNote := "仅列进出地点，不封闭报告事项。"
+     externalFacts := ["进出地点的性质。"] },
+   [.port, .station]⟩
+
+@[legal_model] def reportPlaceMapping : LegalModel.EnumerationMapping reportPlaces :=
+  { entries := [("港口", [.port]), ("港外装卸站", [.station])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
 theorem report_iff (d p s : FactStatus) :
     reportDue d p s = .established ↔
       d = .established ∧ (p = .established ∨ s = .established) := by
   cases d <;> cases p <;> cases s <;> decide
 
-theorem passage_edges :
+-- 将明列地点逐一代入，核对每一地点单独触发报告义务的结果。
+example (place : ReportPlace) :
+    place ∈ reportPlaces.expected ↔
+      reportDue .established (if place = .port then .established else .negated)
+        (if place = .station then .established else .negated) = .established := by
+  cases place <;> decide
+
+example :
     applicationAndInspection .established .negated = .negated ∧
     temporaryPermit .established .established .undetermined = .undetermined ∧
     temporaryPermit .established .established .established = .established ∧
@@ -117,7 +142,7 @@ theorem passage_edges :
   quotation := "国际航行船舶未经许可进出口岸的，由海事管理机构对违法船舶的所有人、经营人或者管理人处三千元以上三万元以下的罚款，对船长、责任船员或者其他责任人员，处二千元以上二万元以下的罚款；情节严重的，吊销船长、责任船员的船员适任证书。"
 
 /-- 本次核验的法定身份组。其他责任人员指仅以该身份受查者。 -/
-@[legal_model] inductive Party where
+@[legal_model, legal_non_action] inductive Party where
   | ownerOperatorManager
   | masterOrResponsibleCrew
   | otherResponsible
@@ -139,6 +164,19 @@ theorem passage_edges :
      scopeNote := "仅本款吊证，否定不排除罚款。"
      externalFacts := ["航行属性、实际进出口岸、许可效力、情节严重性和责任身份。"] }, revoke⟩
 
+@[legal_model] def revocationParties : LegalModel (List Party) :=
+  ⟨{ source := revocationText, methods := [.literal]
+     conclusion := "吊证分句仅列船长、责任船员，两者归入同一身份组。"
+     scopeNote := "仅核对吊证身份，不由罚款对象推定吊证对象。" },
+   [.masterOrResponsibleCrew]⟩
+
+@[legal_model] def revocationPartyMapping : LegalModel.EnumerationMapping revocationParties :=
+  { entries := [("船长、责任船员", [.masterOrResponsibleCrew])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
+
 theorem revoke_iff (i p l s : FactStatus) (a : Party) :
     revoke i p l s a = .established ↔
       a = .masterOrResponsibleCrew ∧ i = .established ∧ p = .established ∧
@@ -146,7 +184,12 @@ theorem revoke_iff (i p l s : FactStatus) (a : Party) :
   cases a <;> cases l <;>
     simp [revoke, FactStatus.and_eq_established_iff, application_iff, FactStatus.not, and_assoc]
 
-theorem revoke_edges :
+example (a : Party) :
+    a ∈ revocationParties.expected ↔
+      revoke .established .established .negated .established a = .established := by
+  cases a <;> decide
+
+example :
     revoke .established .established .negated .established .masterOrResponsibleCrew = .established ∧
     revoke .established .established .negated .established .otherResponsible = .negated ∧
     revoke .established .established .negated .undetermined .masterOrResponsibleCrew = .undetermined ∧
@@ -162,6 +205,25 @@ theorem revoke_edges :
 @[legal_model] def domesticBand : Party → Route
   | .ownerOperatorManager => .band false 3000 30000
   | .masterOrResponsibleCrew | .otherResponsible => .band false 500 5000
+
+/-- 从实际罚款函数取得身份与罚款档的配对，保留吊证所需的身份区分。 -/
+@[legal_model] def domesticBands : LegalModel (List (Party × Route)) :=
+  ⟨{ source := fineText, methods := [.literal, .systematic]
+     supporting := [⟨revocationText, .relatedProvision, "第一款吊证分句单列船长、责任船员，故与其他责任人员分组。"⟩]
+     conclusion := "所有人、经营人或者管理人适用三千至三万元档，船长、责任船员和其他责任人员同适用五百至五千元档。"
+     scopeNote := "仅列第二款普通罚款，按元记上下限，不判断是否违法。"
+     externalFacts := ["本次受查身份。"] },
+   [Party.ownerOperatorManager, .masterOrResponsibleCrew, .otherResponsible].map
+     (fun a => (a, domesticBand a))⟩
+
+@[legal_model] def domesticBandMapping : LegalModel.EnumerationMapping domesticBands :=
+  { entries := [("所有人、经营人或者管理人", [(.ownerOperatorManager, .band false 3000 30000)]),
+                ("船长、责任船员", [(.masterOrResponsibleCrew, .band false 500 5000)]),
+                ("其他责任人员", [(.otherResponsible, .band false 500 5000)])]
+    termsPresent := by decide
+    distinctTerms := by decide
+    distinctValues := by decide
+    complete := by decide }
 
 /-- reported 表示已依法向海事管理机构报告。未核定是否违法时保留待定。
 否定表示本款不支持该提案，不区分未触发与金额不符。 -/
@@ -201,7 +263,7 @@ theorem fine_pending_iff (d p s r : FactStatus) (a : Party) (n : Nat) :
   cases reportDue d p s <;> cases r <;> simp [FactStatus.and, FactStatus.not]
   split <;> decide
 
-theorem fine_edges :
+example :
     domesticFine .established .negated .established .negated .otherResponsible 49999 = .negated ∧
     domesticFine .established .negated .established .negated .otherResponsible 50000 = .established ∧
     domesticFine .established .established .negated .negated .masterOrResponsibleCrew 500000 = .established ∧
