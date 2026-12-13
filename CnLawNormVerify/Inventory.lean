@@ -3,7 +3,7 @@ import Lean
 /-!
 Inventory standard explicit theorem declarations from the compiled environment.
 
-The Python verifier prepends imports for every project source module before
+The Python verifier imports this tool and every project source module before
 running `collectInventory`. Lean supplies the canonical declaration names and
 source ranges; its own parser identifies `theorem` commands. Compiler-generated
 theorems without declaration ranges and structure projections are outside this

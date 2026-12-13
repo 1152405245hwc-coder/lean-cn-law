@@ -7,7 +7,9 @@ supplies only paired statute and items constants from the skeleton index.
 -/
 open Lean CnLaw CnLawNational
 
-private def positions (law : Statute) (items : List Item) : IO Unit := do
+namespace CnLawNormVerify.NationalNormPositions
+
+def positions (law : Statute) (items : List Item) : IO Unit := do
   let mut byId : Std.HashMap String Sec := {}
   let mut sections := #[]
   for sec in law.sections do
@@ -29,9 +31,11 @@ private def positions (law : Statute) (items : List Item) : IO Unit := do
     ("mirror_path", toJson law.chinaLawPath), ("sections", Json.arr sections),
     ("items", Json.arr locations)]
 
-#eval IO.println <| Json.compress <| Json.mkObj [
+def emitHeader : IO Unit := IO.println <| Json.compress <| Json.mkObj [
   ("pinned_mirror_commit", toJson S.Index.pinnedMirrorCommit),
   ("as_of_date", toJson S.Index.asOfDate),
   ("statutes", toJson S.Index.totalStatutes), ("compiled_statutes", toJson N.Index.compiledStatutes),
   ("units", toJson S.Index.totalArticles), ("paragraphs", toJson S.Index.totalParagraphs),
   ("items", toJson N.Index.totalItems), ("norms", toJson N.Index.totalNorms)]
+
+end CnLawNormVerify.NationalNormPositions

@@ -6,6 +6,8 @@ import Lean.Data.Json
 
 open CnLaw Lean
 
+namespace CnLawNormVerify.NationalTensionEvidence
+
 private def locationJson (loc : Loc) : Json :=
   let s := loc.sec
   Json.mkObj [
@@ -23,7 +25,7 @@ private def ruleJson (n : Norm) : Json :=
     ("when", toJson n.when), ("amt", toJson n.amt), ("scope", toJson n.scope),
     ("refs", toJson (n.refs.map locationJson)), ("quote", toJson n.quote)]
 
-private def dumpRules (law : Statute) (digest : String) (items : List Item) : IO Unit := do
+def dumpRules (law : Statute) (digest : String) (items : List Item) : IO Unit := do
   IO.println (Json.mkObj [
     ("law_id", toJson law.id), ("title_zh", toJson law.titleZh),
     ("sha256", toJson digest), ("effective_date", toJson law.effectiveDate)]).compress
@@ -35,6 +37,8 @@ private def dumpRules (law : Statute) (digest : String) (items : List Item) : IO
     IO.println (Json.mkObj [
       ("location", locationJson loc), ("rules", toJson (item.rules.map ruleJson))]).compress
 
-#eval IO.println (Json.mkObj [
+def emitHeader : IO Unit := IO.println (Json.mkObj [
   ("pinned_mirror_commit", toJson CnLawNational.S.Index.pinnedMirrorCommit),
   ("as_of_date", toJson CnLawNational.S.Index.asOfDate)]).compress
+
+end CnLawNormVerify.NationalTensionEvidence
