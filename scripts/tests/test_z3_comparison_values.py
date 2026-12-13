@@ -208,6 +208,27 @@ class ComparisonValuesTest(unittest.TestCase):
 class AdminExplicitEqualitySweepTest(unittest.TestCase):
     """Exercise the full administrative sweep, with its real Z3 solver."""
 
+    def test_strict_operand_is_not_an_explicit_equality_guard(self):
+        from scripts.tests.test_admin_regs_z3_sweep import (
+            Paragraph, XZFY_ANCHOR, XZSS_ANCHOR, _make_reg, az3,
+        )
+
+        title = "合成边界等值条例"
+        for text, expected in (
+            ("超过百分之12.345或者不满百分之12.345的，适用乙。", (1, 0)),
+            ("超过百分之12.345适用甲，百分之12.345或者不满百分之12.345的，适用乙。", (0, 1)),
+        ):
+            with self.subTest(text=text):
+                reg = _make_reg(title, {
+                    1: (f"行政法规/{title}/第001条.md", [Paragraph(1, text, line_no=3)]),
+                })
+                result = az3.run_sweep_on_records(
+                    [reg], xzfy_art20=XZFY_ANCHOR, xzss_art46=XZSS_ANCHOR,
+                )
+                gaps = [f for f in result["findings"] if f["kind"] == "boundary-gap"]
+                filtered = result["summary"]["explicit_equal_guards_filtered"]
+                self.assertEqual((len(gaps), len(filtered)), expected)
+
     def check_guard(self, bound, middle, link, *, covered, unit, value):
         from scripts.tests.test_admin_regs_z3_sweep import (
             Paragraph, XZFY_ANCHOR, XZSS_ANCHOR, _make_reg, az3,

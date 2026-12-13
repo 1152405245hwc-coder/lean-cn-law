@@ -1204,8 +1204,14 @@ def run_sweep_on_records(
                     if ">" in ops and "<" in ops and ">=" not in ops and "<=" not in ops:
                         # Anti-FP guard: explicit `X和不满X` / `X或者不满X` covers equality!
                         lt_toks = [c for c in lst if c[0] == "<"]
+                        # A strict comparison operand is not an equality guard.
                         explicit_eq = any(
                             _norm_val(eq) == (unit, val)
+                            and not any(
+                                c[0] in ("<", ">")
+                                and c[3] < eq.end() and eq.start() < c[4]
+                                for c in ucomps
+                            )
                             for lt in lt_toks
                             for eq in re.compile(rf"{val_re}(?:和|以及|或者|与)$").finditer(
                                 utext, 0, lt[3]
