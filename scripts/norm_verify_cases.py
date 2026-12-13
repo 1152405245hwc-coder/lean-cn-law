@@ -17,9 +17,7 @@ from legal_numeric_parse import parse_at, Token
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = "CnLaw.Semantics.Shared.ComparisonConditions"
 LABOR = "CnLaw.Semantics.Social.LaborContract.Basic"
-PILOT = "CnLawNormVerify.Pilot"
-EXACT = "CnLawNormVerify.ExactTimePeriod"
-CROSS = "CnLawNormVerify.CrossProvision"
+CIVIL_VERIFY = "CnLaw.Generated.CivilCommercial.NormVerify"
 SUSPENSION = "CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow"
 NS = "CnLaw.Semantics.ComparisonConditions"
 RESIDUAL = "其他导致权利人不能行使请求权的障碍"
@@ -260,23 +258,23 @@ _CASES = {
         "CnLaw.Semantics.StatutoryTimePeriodBridge.addMonthsClamped_six_months_ordinal_bounds",
         "independent proof of extracted 6-month bound and both comparisons; "
         "2024-03-11 to 2024-09-11 = 184 days; residual remains explicit",
-        "aligned", (SHARED, EXACT), _exact),
+        "aligned", (SHARED, CIVIL_VERIFY), _exact),
     "civil-194-residual": _Case(
         "cn_03_001", "2020-05-28", "194(1)(5)",
         "NormSemanticsPilot.lookup; assessArt194Obstacle (generated examples)",
         "explicit residual retained in text; missing assessment stays undetermined",
-        "review", (SHARED, SUSPENSION, PILOT), _residual),
+        "review", (SHARED, SUSPENSION, CIVIL_VERIFY), _residual),
     "civil-192-defense": _Case(
         "cn_03_001", "2020-05-28", "192(1);192(2)",
         "NormSemanticsPilot.baselineDefense_certified; "
         "NormSemanticsPilot.barDefense_not_certified_by_outcome_alone",
         "right/prohibition lookup and afterExpiry; overlapping facts expose enum scope",
-        "partial", (PILOT,), _defense),
+        "partial", (CIVIL_VERIFY,), _defense),
     "civil-188-195-demand": _Case(
         "cn_03_001", "2020-05-28", "188(1);188(2);195(1)",
         "NormSemanticsPilot.CrossProvision.timely_demand_respects_original_ceiling",
         "three Norm anchors; synthetic calendar day 8 demand capped at day 20; outsideProof retained",
-        "partial", (CROSS,), _demand),
+        "partial", (CIVIL_VERIFY,), _demand),
     # OrganizationAuthority and ConstitutionAuthority have only private or
     # anonymous witnesses at this baseline. Do not register build-only cases.
 }
@@ -298,6 +296,12 @@ def _run(command: list[str]) -> None:
                             stderr=subprocess.STDOUT, encoding="utf-8", errors="replace", check=True)
     if result.stdout:
         print(result.stdout, end="", file=sys.stderr)
+
+
+def check_generated_registry() -> None:
+    """Preserve the aggregate checks from the no-argument advisory."""
+    _run([sys.executable, "scripts/build_norm_verify.py", "--check"])
+    _run(["lake", "build", "CnLaw.Generated.NormVerify"])
 
 
 def run_cases(ids: list[str]) -> list[dict]:

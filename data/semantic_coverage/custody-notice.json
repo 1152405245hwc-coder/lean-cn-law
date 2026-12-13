@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "893",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.CustodyNotice",
+    "theorem": "CnLaw.Semantics.CustodyNotice.art893_rules"
+  }
+]
