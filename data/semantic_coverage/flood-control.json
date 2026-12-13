@@ -9,12 +9,6 @@
     "law_id": "cn_05_028",
     "article": "41",
     "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
-    "theorem": "CnLaw.Semantics.FloodControl.Emergency.declaration_edges"
-  },
-  {
-    "law_id": "cn_05_028",
-    "article": "41",
-    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
     "theorem": "CnLaw.Semantics.FloodControl.Emergency.actor_difference"
   },
   {
@@ -28,12 +22,6 @@
     "article": "42",
     "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
     "theorem": "CnLaw.Semantics.FloodControl.Emergency.disposal_iff"
-  },
-  {
-    "law_id": "cn_05_028",
-    "article": "42",
-    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
-    "theorem": "CnLaw.Semantics.FloodControl.Emergency.clearance_edges"
   },
   {
     "law_id": "cn_05_028",
@@ -52,12 +40,6 @@
     "article": "45",
     "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
     "theorem": "CnLaw.Semantics.FloodControl.Emergency.aftercare_iff"
-  },
-  {
-    "law_id": "cn_05_028",
-    "article": "45",
-    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
-    "theorem": "CnLaw.Semantics.FloodControl.Emergency.aftercare_edges"
   },
   {
     "law_id": "cn_05_028",
