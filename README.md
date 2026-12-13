@@ -122,13 +122,13 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 仓库内置的[六个官方技能](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成验证；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)开始，指出一处会改变判断的条件（草稿留在本地，点击题目内的反馈链接即可公开参与）。
 
 ### 方式三：加入微信交流群（诚邀法学专业人士与维护者）
-当前社区贡献十分活跃，维护团队急需更多**法学研究者、实务律师、立法/司法工作者与开源维护者**共同参与法条复核、PR 评审与第三阶段批量流水线建设。欢迎扫码加入 **Lean CN Law 社区微信群**：
+当前社区贡献十分活跃，维护团队急需更多**法学研究者、实务律师、立法/司法工作者与开源维护者**共同参与法条复核、PR 评审与第三阶段批量流水线建设。欢迎打开[**在线微信群入口（实时更新）**](https://lean-cn-law.com/wechat/)或扫描下方二维码加入 **Lean CN Law 社区微信群**：
 
 <p>
-  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law 社区微信群二维码">
+  <a href="https://lean-cn-law.com/wechat/"><img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law 社区微信群二维码"></a>
 </p>
 
-> 微信群二维码 7 天内有效（若已过期，欢迎在 [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) 留言提醒我们刷新；公众交流与法学复核请致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)，机构/科研合作与企业赞助请联系 [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com)）。
+> 微信群二维码 7 天内有效，推荐直接访问 [**https://lean-cn-law.com/wechat/**](https://lean-cn-law.com/wechat/) 获取最新群码（若页面群码已过期，欢迎点击[反馈群码失效](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=wechat_qr.yml)提醒我们刷新；公众交流与法学复核请致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com)，机构/科研合作与企业赞助请联系 [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com)）。
 
 ---
 

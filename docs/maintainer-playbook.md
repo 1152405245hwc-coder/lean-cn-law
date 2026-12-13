@@ -19,6 +19,10 @@
 5. **外部 Fork PR 的 GitHub Actions 核准**
    - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
    - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
+6. **高影响仓库基建变更的治理对称原则（含发起人豁免）**
+   - 凡修改全仓级 CI 与工作流（`.github/workflows/`）、核心验证门禁脚本（如 `scripts/verify*`、`scripts/check_*`、`scripts/sync_registry.py`）、仓库目录架构、核心内核（`CnLaw/Kernel/`）或官方 Agent Skills（`.agents/skills/`）的 PR，**在合入前必须获得至少 1 名非作者独立审查者的复核确认（`VERDICT: CONVERGED`），禁止任何维护者或 Owner 零审查直接自合**。
+   - 此类 PR 须在描述中明确说明**对在途开放 PR 的影响范围**；若引入新的强制校验门禁或目录结构迁移，应提供过渡窗口或迁移指引，避免突然阻塞大批在途社区 PR。
+   - **发起人显式豁免**：项目发起人 **`@YinkaiYu`** 在紧急维护或发起人直接统筹的维护场景下不受“等待非作者复核”强制约束，但在变更影响在途 PR 时仍须写明影响说明（详见 [`docs/decisions.md`](decisions.md)）。
 
 ### 并行 PR 的只读合并预检
 

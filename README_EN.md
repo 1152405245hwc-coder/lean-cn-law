@@ -115,13 +115,13 @@ Ask when you need my judgment and confirm before publishing on my behalf.
 
 The [six official skills](.agents/skills/README.md) adapt automatically to your goal: a coding agent checks for overlap, implements a batch, and verifies it, while browser-only readers can [try three questions](https://lean-cn-law.com/en/pilot.html) or [review an issue](https://lean-cn-law.com/en/review.html) and flag one condition that changes the outcome (notes stay local until shared through the question’s feedback link).
 
-3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:
+3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the [**live WeChat group page**](https://lean-cn-law.com/wechat/) or by scanning the **Lean CN Law Community** QR code below:
 
 <p>
-  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code">
+  <a href="https://lean-cn-law.com/wechat/"><img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code"></a>
 </p>
 
-> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) so we can refresh it. For general inquiries and doctrinal review, email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com); for institutional/academic partnerships and corporate sponsorship, email [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com).
+> WeChat group QR codes expire after 7 days; open [**https://lean-cn-law.com/wechat/**](https://lean-cn-law.com/wechat/) for the latest live QR code (if it has expired, [report an expired QR code](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=wechat_qr.yml) so we can refresh it). For general inquiries and doctrinal review, email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com); for institutional/academic partnerships and corporate sponsorship, email [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com).
 
 ---
 

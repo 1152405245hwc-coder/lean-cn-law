@@ -19,6 +19,10 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 5. **External Fork PR CI Approval**
    - Pushes to external fork PR branches may pause GitHub Actions in `action_required`.
    - **Security rule**: Inspect the entire fork PR diff first (checking for workflow edits, malicious scripts, or unexpected changes) before approving via `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve`.
+6. **Governance Symmetry for High-Impact Infrastructure Changes (with Founder Exemption)**
+   - Any PR touching repository-wide CI/workflows (`.github/workflows/`), core validation gates (e.g., `scripts/verify*`, `scripts/check_*`, `scripts/sync_registry.py`), repository directory architecture, core `CnLaw/Kernel/`, or official Agent Skills (`.agents/skills/`) **must receive at least 1 independent non-author review (`VERDICT: CONVERGED`) before merge—zero-review self-merge by Maintainers or Owners is prohibited**.
+   - Every such PR must explicitly state its **in-flight PR impact** in the PR description; breaking validation gates or structural migrations must provide a bounded transition window or migration guidance so active community PRs are not abruptly stalled.
+   - **Explicit Founder Exemption**: Project Founder **`@YinkaiYu`** is explicitly exempted from the mandatory non-author review wait during emergency or founder-directed maintenance, while still documenting in-flight PR impact whenever relevant (see [`docs/decisions.md`](../decisions.md)).
 
 ### Read-only merge preview for parallel PRs
 
