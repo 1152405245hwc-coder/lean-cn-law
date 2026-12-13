@@ -104,6 +104,16 @@ def is_open(row):
     return row.get("status") not in {"confirmed", "independent", "adopted", "decision"}
 
 
+GROUP_NAMES = ("premises", "pairs", "arithmetic", "references")
+
+
+def available(row, focus=""):
+    """Select unclaimed questions using the same status rules as the public queue."""
+    if not is_open(row) or (row.get("claimed") and row.get("status") != "reopened"):
+        return False
+    return not focus or any(focus in field for field in (row["dep"], row["title"], row["id"], *row.get("aliases", [])))
+
+
 def sample(pairs):
     buckets = defaultdict(list)
     for row in pairs:
