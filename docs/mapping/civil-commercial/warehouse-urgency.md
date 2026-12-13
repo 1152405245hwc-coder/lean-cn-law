@@ -78,6 +78,37 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 | `properPost` | 第913条第二句但书 | 事后及时向适格对象通知有关情况 |
 | `positiveGround917` | 第917条第一句 | 储存期内保管不善致毁损、灭失的正向构成 |
 
+**法源绑定（结构返修）**：`sourceArt912`、`sourceArt913`、`sourceArt917`
+分别定位 `cn_03_001` 的第912、913、917条第1款，引用该款完整原文。
+版别键为 `2020-05-28`（语料元数据 `enacted_date` 与 `amended_date` 均为该日），
+与 `2021-01-01` 施行日区分；
+依据固定基线 `corpus/manifest.json`、`corpus/civil_code_contracts.md`，
+并与中央网信办公布的民法典全文交叉核对：
+https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm 。
+
+| 原定义 | 实际 `LegalModel` 绑定 | 主要法源及解释方法 |
+| --- | --- | --- |
+| `eligible` | `eligibleBinding` | 913条，文义；912条为配套条文 |
+| `damageTrigger` | `damageTriggerBinding` | 912条，文义；913条为配套条文 |
+| `noticeDuty` / `properNotice` | `noticeDutyBinding` / `properNoticeBinding` | 912条，文义 |
+| `demandDuty` / `properDemand` | `demandDutyBinding` / `properDemandBinding` | 913条，文义 |
+| `ordinaryDemandDuty` | `ordinaryDemandDutyBinding` | 913条，体系，待复核 |
+| `emergencyPermission` | `emergencyPermissionBinding` | 913条，文义 |
+| `postDuty` | `postDutyBinding` | 913条，目的，待复核 |
+| `authorizedPostDuty` | `authorizedPostDutyBinding` | 913条，体系，待复核 |
+| `properPost` | `properPostBinding` | 913条，文义 |
+| `positiveGround917` | `positiveGround917Binding` | 917条，文义，仅第一句正向构成 |
+| `demandCandidate` / `ordinaryDemandCandidate` | `demandCandidateBinding` / `ordinaryDemandCandidateBinding` | 913条，对应规则解释 |
+| `postCandidate` / `authorizedPostCandidate` | `postCandidateBinding` / `authorizedPostCandidateBinding` | 913条，对应规则解释 |
+
+`recipientBinding` / `recipientMapping` 将“存货人”“仓单持有人”绑定至实际明列对象；
+`postTimingBinding` / `postTimingMapping` 将“事后应当将该情况及时通知”绑定至事后及时类别。
+无对象、其他对象、未通知、事前及迟延均保留为非明列的对照输入；
+`emergencyWitness` 是具体反例事实而非法律判断。原18项公开定理及私有见证证明不变，
+命题使用被实际绑定的规则；四个候选的比较域、规则和 `unverified` 状态均不变。
+新增匿名回归直接使用绑定的实际值，验证对象枚举、通知时间枚举、非紧急催告、
+紧急处置与事后通知、迟延通知，以及两种解释分歧。
+
 ### 五、全部定理映射
 
 以下定理均位于命名空间

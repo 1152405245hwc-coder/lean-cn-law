@@ -93,6 +93,42 @@ check. Article 917 is not comprehensively modeled.
 | `properPost` | Article 913, second sentence, proviso | Timely subsequent notification describing the situation |
 | `positiveGround917` | Article 917, first sentence | Damage or loss caused by improper custody during storage |
 
+**Source bindings (architecture migration):** `sourceArt912`, `sourceArt913` and
+`sourceArt917` locate paragraph 1 of Articles 912, 913 and 917 of `cn_03_001`,
+respectively, quoting each complete paragraph. The edition key is `2020-05-28`
+(both `enacted_date` and `amended_date` in the corpus metadata), distinct from
+commencement on `2021-01-01`, according to
+`corpus/manifest.json` and `corpus/civil_code_contracts.md` at the fixed baseline,
+cross-checked against the official Civil Code text at:
+https://www.cac.gov.cn/2020-06/01/c_15925617772683192.htm .
+
+| Existing definition | Actual `LegalModel` binding | Principal source and method |
+| --- | --- | --- |
+| `eligible` | `eligibleBinding` | Article 913, literal; Article 912 supports it |
+| `damageTrigger` | `damageTriggerBinding` | Article 912, literal; Article 913 supports it |
+| `noticeDuty` / `properNotice` | `noticeDutyBinding` / `properNoticeBinding` | Article 912, literal |
+| `demandDuty` / `properDemand` | `demandDutyBinding` / `properDemandBinding` | Article 913, literal |
+| `ordinaryDemandDuty` | `ordinaryDemandDutyBinding` | Article 913, systematic, pending review |
+| `emergencyPermission` | `emergencyPermissionBinding` | Article 913, literal |
+| `postDuty` | `postDutyBinding` | Article 913, purposive, pending review |
+| `authorizedPostDuty` | `authorizedPostDutyBinding` | Article 913, systematic, pending review |
+| `properPost` | `properPostBinding` | Article 913, literal |
+| `positiveGround917` | `positiveGround917Binding` | Article 917, literal, first-sentence positive ground only |
+| `demandCandidate` / `ordinaryDemandCandidate` | `demandCandidateBinding` / `ordinaryDemandCandidateBinding` | Article 913, respective rule readings |
+| `postCandidate` / `authorizedPostCandidate` | `postCandidateBinding` / `authorizedPostCandidateBinding` | Article 913, respective rule readings |
+
+`recipientBinding` / `recipientMapping` bind the terms “存货人” and “仓单持有人”
+to the actual listed recipients. `postTimingBinding` / `postTimingMapping` bind
+“事后应当将该情况及时通知” to the timely subsequent-notification category.
+Absent and other recipients, absent, prior and late notification are retained
+as unlisted counterstates; `emergencyWitness` supplies concrete counterexample
+facts rather than a legal judgment. All 18 original public theorems and the
+private witness proof remain unchanged, with statements using actual bound
+rules. All four candidates retain their comparison domain, rules and `unverified`
+status. New anonymous regressions exercise the bound values for both enumerations,
+nonurgent demand, emergency permission and subsequent notification, late notice,
+and both interpretive disagreements.
+
 ### 5. Complete theorem mapping
 
 All theorems are in
