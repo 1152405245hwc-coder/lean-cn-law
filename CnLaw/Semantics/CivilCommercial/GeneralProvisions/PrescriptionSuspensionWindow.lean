@@ -1,4 +1,4 @@
-import Init
+import CnLaw.Semantics.Shared.OpenEnumeration
 
 /-!
 # CnLaw.Semantics.PrescriptionSuspensionWindow — 《民法典》第 194 条诉讼时效中止门槛与满六个月宽限语义建模、守恒证明
@@ -72,6 +72,21 @@ import Init
 
 namespace CnLaw.Semantics.PrescriptionSuspensionWindow
 
+open CnLaw.Organization (FactStatus)
+
+/-- 第194条第1款第5项：由个案认定提供其他导致权利人不能行使请求权的障碍。
+前四项及兜底项的输入均包含不能行使请求权的因果认定；时间窗口另行判断。 -/
+def assessArt194Obstacle (listed : FactStatus) (other : Option FactStatus) : FactStatus :=
+  let residual : ComparisonConditions.Residual (Option FactStatus) :=
+    .explicit (fun assessment => assessment.getD .undetermined)
+  residual.assess listed other
+
+theorem assessArt194Obstacle_missing (listed : FactStatus) :
+    assessArt194Obstacle listed none = listed.or .undetermined := rfl
+
+theorem assessArt194Obstacle_assessed (listed other : FactStatus) :
+    assessArt194Obstacle listed (some other) = listed.or other := rfl
+
 /-- 六个月的近似日数：按每月 `30` 日计，`6 × 30 = 180` 日。 -/
 def sixMonthsDays : Nat := 180
 
@@ -107,6 +122,19 @@ def suspensionTriggered (w : PrescriptionWindow) : Bool :=
   match w.obstacle with
   | none => false
   | some ev => withinLastSixMonths ⟨w.periodStart, w.originalExpiry, ev.obstacleDay⟩
+
+/-- 对有待认定的障碍事件，沿用原有时间窗口，再合取前四项或第五项的事实认定。 -/
+def assessSuspension (w : Window) (listed : FactStatus) (other : Option FactStatus) : FactStatus :=
+  (FactStatus.ofBool (withinLastSixMonths w)).and (assessArt194Obstacle listed other)
+
+/-- 一旦障碍已获认定，三值适配器与原有模型对同一事件的中止判断一致。 -/
+theorem assessSuspension_agrees (s e : Nat) (ev : SuspensionEvent)
+    (listed : FactStatus) (other : Option FactStatus)
+    (h : assessArt194Obstacle listed other = .established) :
+    assessSuspension ⟨s, e, ev.obstacleDay⟩ listed other =
+      FactStatus.ofBool (suspensionTriggered ⟨s, e, some ev⟩) := by
+  simp only [assessSuspension, h, suspensionTriggered]
+  cases withinLastSixMonths ⟨s, e, ev.obstacleDay⟩ <;> rfl
 
 /-- 第 194 条第 2 句届满日判定：无障碍或者中止不成立的，按原届满日届满；中止成立而原因尚未消除的，期间
 暂停、届满日不确定（`none`）；中止成立且原因已于某日消除的，自该日起满六个月届满。 -/
