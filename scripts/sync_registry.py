@@ -147,9 +147,9 @@ def discover_cnlaw_modules(root: Path = ROOT) -> list[str]:
     other: list[str] = []
 
     for path in sorted(cnlaw_dir.rglob("*.lean")):
-        if path.name == "AxiomAudit.lean" or is_advisory_norm_module(path):
+        if path == cnlaw_dir / "AxiomAudit.lean" or is_advisory_norm_module(path):
             continue
-        if SHARD_PART_RE.match(path.name):
+        if path.relative_to(cnlaw_dir).parts[0] == "Generated" and SHARD_PART_RE.match(path.name):
             continue
         rel = path.relative_to(root).with_suffix("")
         mod = ".".join(rel.parts)

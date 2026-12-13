@@ -256,6 +256,50 @@ class SyncRegistryTests(unittest.TestCase):
                 ],
             )
 
+    def test_renderers_keep_semantic_modules_named_like_generated_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            sources = {
+                "AxiomAudit.lean": "",
+                "Generated/Part001.lean": "",
+                "Generated/Nested/Part002.lean": "",
+                "Semantics/Constitution/AxiomAudit.lean":
+                    "theorem auditNamed : True := True.intro\n",
+                "Semantics/Constitution/Definitions.lean":
+                    "def definitionOnly : Nat := 1\n",
+                "Semantics/Constitution/Ordinary.lean":
+                    "theorem ordinary : True := True.intro\n",
+                "Semantics/Constitution/Part001.lean":
+                    "theorem partNamed : True := True.intro\n",
+                "Semantics/Constitution/Advisory.lean":
+                    "-- @norm-verify-advisory\n"
+                    "theorem advisoryOnly : True := True.intro\n",
+            }
+            for relative, source in sources.items():
+                path = root / "CnLaw" / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(source, encoding="utf-8")
+
+            self.assertEqual(
+                [line for line in sync_registry.render_cnlaw_root(root).splitlines()
+                 if line.startswith("import ")],
+                [
+                    "import CnLaw.Semantics.Constitution.AxiomAudit",
+                    "import CnLaw.Semantics.Constitution.Definitions",
+                    "import CnLaw.Semantics.Constitution.Ordinary",
+                    "import CnLaw.Semantics.Constitution.Part001",
+                ],
+            )
+            self.assertEqual(
+                [line for line in sync_registry.render_axiom_audit(root).splitlines()
+                 if line.startswith("#print axioms ")],
+                [
+                    "#print axioms auditNamed",
+                    "#print axioms ordinary",
+                    "#print axioms partNamed",
+                ],
+            )
+
     def test_scan_public_theorems_handles_lean_scopes_and_escapes(self) -> None:
         source = """namespace Outer.Inner
 section LocalSec
