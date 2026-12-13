@@ -24,11 +24,12 @@ import argparse
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 from typing import Any
+
+from topic_base import TopicBaseError, read_base_file as _git_show_optional
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -1250,20 +1251,15 @@ def render_snapshots(root: Path, metrics: dict[str, Any], *, base: str | None = 
     for rel, start, end, block in targets:
         text = (root / rel).read_text(encoding="utf-8")
         snapshots[rel] = replace_marker_block(text, start, end, block, rel)
-        if base:
-            previous = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
+        if base is not None:
+            previous = _git_show_optional(root, base, rel)
+            if previous is None:
+                raise TopicBaseError(f"Missing required snapshot in --base {base}: {rel}")
             changed |= split_block(previous, start, end, rel)[1] != split_block(text, start, end, rel)[1]
             stale |= text != snapshots[rel]
     if changed and stale:
         raise ValueError("Restore the base snapshot blocks or regenerate the complete dashboard snapshot")
     return snapshots
-
-
-def _git_show_optional(root: Path, rev: str, rel: str) -> str | None:
-    try:
-        return subprocess.check_output(["git", "show", f"{rev}:{rel}"], cwd=root).decode("utf-8")
-    except subprocess.CalledProcessError:
-        return None
 
 
 def _check_isolated_generated_file(
@@ -1273,7 +1269,7 @@ def _check_isolated_generated_file(
     if not path.exists():
         raise FileNotFoundError(f"Missing generated target: {rel}")
     current = path.read_text(encoding="utf-8").replace("\r\n", "\n")
-    if base:
+    if base is not None:
         previous = _git_show_optional(root, base, rel)
         if previous is not None:
             previous_norm = previous.replace("\r\n", "\n")
@@ -1322,10 +1318,10 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
         ) != expected_mapping:
             raise ValueError(f"Non-deterministic mapping assembly for {rel}")
         cur_block = _mapping_block(cur_text, rel)
-        if base and cur_block != _mapping_block(expected_mapping, rel):
+        prev_text = _git_show_optional(root, base, rel) if base is not None else None
+        if base is not None and cur_block != _mapping_block(expected_mapping, rel):
             # A full regeneration also repairs a malformed marker pair in base.
             # Only a deferred refresh needs to match the previous block.
-            prev_text = _git_show_optional(root, base, rel)
             prev_block = _mapping_block((prev_text or "").replace("\r\n", "\n"), rel)
             if cur_block != prev_block:
                 raise ValueError(
@@ -1404,12 +1400,16 @@ def main() -> int:
     )
     parser.add_argument("--base", help="Base commit SHA for detecting partial edits to global generated blocks in PRs")
     args = parser.parse_args()
-    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+    if args.base is not None and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
         parser.error("--base requires --check-topic and a full commit SHA")
     if args.check_topic:
         if args.all or args.sync_status or args.sync_imports or args.sync_audit or args.sync_mapping or args.check:
             parser.error("--check-topic must be used alone")
-        return check_topic(base=args.base)
+        try:
+            return check_topic(base=args.base)
+        except TopicBaseError as exc:
+            print(exc, file=sys.stderr)
+            return 1
     any_explicit = args.sync_imports or args.sync_audit or args.sync_mapping or args.sync_status
     do_imports = args.all or args.sync_imports or (not any_explicit)
     do_audit = args.all or args.sync_audit or (not any_explicit)

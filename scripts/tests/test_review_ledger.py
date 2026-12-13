@@ -61,7 +61,7 @@ class ReviewLedgerTests(unittest.TestCase):
         from unittest.mock import patch
         import build_site
         with TemporaryDirectory() as directory, patch.object(
-            build_site.subprocess, "check_output", return_value=b"previous"
+            build_site, "read_base_file", return_value="previous"
         ):
             root = Path(directory)
             page = root / "dashboard.html"

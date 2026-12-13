@@ -30,12 +30,14 @@ import hashlib
 import html
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+
+from topic_base import TopicBaseError, read_base_file  # noqa: E402
+
 SITE_DIR = ROOT / "site"
 EN_SITE_DIR = SITE_DIR / "en"
 GITHUB_BLOB = "https://github.com/lean-cn-law/lean-cn-law/blob/main"
@@ -2029,11 +2031,12 @@ def check_isolated_pages(root: Path, targets: list[tuple[Path, str, str]], base:
         if not path.is_file():
             errors.append(f"Missing {rel}")
             continue
-        if base:
+        if base is not None:
             try:
-                prev = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
-            except subprocess.CalledProcessError:
-                prev = None
+                prev = read_base_file(root, base, rel)
+            except TopicBaseError as exc:
+                errors.append(str(exc))
+                break
             if prev is not None:
                 cur = path.read_text(encoding="utf-8").replace("\r\n", "\n")
                 prev_norm = prev.replace("\r\n", "\n")
@@ -2063,7 +2066,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+    if args.base is not None and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
         parser.error("--base requires --check-topic and a full commit SHA")
     if args.check_topic and (args.check or args.exclude_phase3):
         parser.error("--check-topic cannot be combined with --check or --exclude-phase3")

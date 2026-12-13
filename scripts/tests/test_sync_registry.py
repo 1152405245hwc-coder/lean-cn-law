@@ -125,8 +125,8 @@ class SyncRegistryTests(unittest.TestCase):
                 )
                 original[rel] = path.read_bytes()
 
-            def base_file(args, cwd):
-                return original[args[-1].split(":", 1)[1]]
+            def base_file(root, base, rel):
+                return original[rel].decode("utf-8")
 
             # Two independent topic contributions before the next post-merge sync.
             # Neither touches CnLaw.lean, AxiomAudit.lean, legal-mapping.md, or the 6 dashboard snapshots.
@@ -134,7 +134,7 @@ class SyncRegistryTests(unittest.TestCase):
                 ("CivilCommercial", "First", "civil-commercial", "first"),
                 ("Social", "Second", "social", "second"),
             )
-            with patch.object(sync_registry.subprocess, "check_output", side_effect=base_file):
+            with patch.object(sync_registry, "_git_show_optional", side_effect=base_file):
                 for dept, mod, slug, topic in topic_specs:
                     (lean / "Semantics" / dept / f"{mod}.lean").write_text(
                         f"namespace CnLaw.Semantics.{mod}\ntheorem {topic}_ok : True := True.intro\nend CnLaw.Semantics.{mod}\n",

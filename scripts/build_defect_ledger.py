@@ -31,7 +31,6 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -42,6 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import sync_registry  # noqa: E402
+from topic_base import TopicBaseError, read_base_file  # noqa: E402
 
 SCHEMA_VERSION = "cnlaw.unified_defect_ledger.v1"
 GITHUB_REPO = "https://github.com/lean-cn-law/lean-cn-law"
@@ -1366,12 +1366,13 @@ def check_topic_ledger(root: Path = ROOT, *, base: str | None = None) -> int:
     if s["confirmed_total"] + s["candidate_to_review_total"] != s["total_deduplicated"]:
         print("Unified defect ledger 2-bucket partition invariant violated", file=sys.stderr)
         return 1
-    if base:
+    if base is not None:
         rel = LEDGER_OUTPUT_REL.as_posix()
         try:
-            prev = subprocess.check_output(["git", "show", f"{base}:{rel}"], cwd=root).decode("utf-8")
-        except subprocess.CalledProcessError:
-            prev = None
+            prev = read_base_file(root, base, rel)
+        except TopicBaseError as exc:
+            print(exc, file=sys.stderr)
+            return 1
         if prev is not None:
             cur = out_path.read_text(encoding="utf-8").replace("\r\n", "\n")
             prev_norm = prev.replace("\r\n", "\n")
@@ -1407,7 +1408,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if args.base and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
+    if args.base is not None and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
         parser.error("--base requires --check-topic and a full commit SHA")
     if args.check_topic and args.check:
         parser.error("--check-topic cannot be combined with --check")

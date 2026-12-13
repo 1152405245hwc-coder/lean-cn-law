@@ -224,10 +224,10 @@ class RepoInfraTests(unittest.TestCase):
             rel = "site/docs/dashboard.html"
             target = sandbox / rel
             target.parent.mkdir(parents=True, exist_ok=True)
-            base_bytes = b"<html>base</html>\n"
+            base_text = "<html>base</html>\n"
             rendered = "<html>fresh</html>\n"
-            target.write_bytes(base_bytes)
-            with patch.object(build_site.subprocess, "check_output", return_value=base_bytes):
+            target.write_text(base_text, encoding="utf-8", newline="\n")
+            with patch.object(build_site, "read_base_file", return_value=base_text):
                 self.assertEqual(
                     build_site.check_isolated_pages(sandbox, [(target, rel, rendered)], "a" * 40),
                     [],
