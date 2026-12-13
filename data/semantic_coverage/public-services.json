@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_001",
+    "article": "18",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Identity",
+    "theorem": "CnLaw.Semantics.PublicServices.NameChange.loss_iff"
+  },
+  {
+    "law_id": "cn_04_008",
+    "article": "11",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Education",
+    "theorem": "CnLaw.Semantics.PublicServices.Compulsory.independent_health_ground"
+  },
+  {
+    "law_id": "cn_04_011",
+    "article": "27",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Culture",
+    "theorem": "CnLaw.Semantics.PublicServices.Archives.default_and_exception"
+  },
+  {
+    "law_id": "cn_04_029",
+    "article": "50",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Education",
+    "theorem": "CnLaw.Semantics.PublicServices.Placement.change_of_role"
+  },
+  {
+    "law_id": "cn_04_035",
+    "article": "19",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Education",
+    "theorem": "CnLaw.Semantics.PublicServices.Doctoral.direct_makes_difference"
+  },
+  {
+    "law_id": "cn_04_042",
+    "article": "5",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Identity",
+    "theorem": "CnLaw.Semantics.PublicServices.ResidentCard.term_partition"
+  },
+  {
+    "law_id": "cn_04_048",
+    "article": "6",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Identity",
+    "theorem": "CnLaw.Semantics.PublicServices.OrdinaryPassport.extra_days_iff"
+  },
+  {
+    "law_id": "cn_04_056",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Culture",
+    "theorem": "CnLaw.Semantics.PublicServices.Heritage.recipient_follows_scope"
+  },
+  {
+    "law_id": "cn_04_064",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Culture",
+    "theorem": "CnLaw.Semantics.PublicServices.Facility.extra_obligation_iff"
+  },
+  {
+    "law_id": "cn_04_067",
+    "article": "38",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Culture",
+    "theorem": "CnLaw.Semantics.PublicServices.Library.force_majeure_difference"
+  },
+  {
+    "law_id": "cn_04_080",
+    "article": "15",
+    "module": "CnLaw.Semantics.Administrative.PublicServices.Education",
+    "theorem": "CnLaw.Semantics.PublicServices.Kindergarten.test_scope"
+  }
+]
