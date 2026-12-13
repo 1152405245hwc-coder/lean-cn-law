@@ -1,0 +1,164 @@
+[
+  {
+    "law_id": "cn_05_048",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art25_clearance_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art25_single_path_suffices"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art25_supplyCleared_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art37_reviewRequired_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "37",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art37_art67_procured_unused_gap"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_applicable_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_specialLaw_displaces"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_specialLaw_unknown_pending"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_measure_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_fineAllowed_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_fineBand_wellFormed"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_threshold_cliff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "63",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art63_fineBand_monotone"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art67_penalty_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art67_entityFine_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art67_personFine_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art67_zero_procurement_collapse"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art67_positive_procurement_positive_fine"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.NetworkOversight.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.NetworkOversight.edges1"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.NetworkOversight.edges2"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "70",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.NetworkOversight.common_positive_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art73_referral_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.art73_no_violation_negated"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.scope_iff"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "79",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.stateSecret_cumulative"
+  },
+  {
+    "law_id": "cn_05_048",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview",
+    "theorem": "CnLaw.Semantics.Cybersecurity.SupplyChainReview.military_excluded"
+  }
+]
