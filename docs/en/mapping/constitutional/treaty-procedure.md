@@ -16,7 +16,7 @@ Given the applicable paragraph, check a proposed signature and an external proce
 | Both | Unknown completion or ministry involvement remains pending if other conditions hold. The Foreign Minister can sign an instrument of approval alone but cannot replace the President for ratification. One outgoing note does not establish mutual notification. | `pending_iff`, `signature_boundary`, `notes_boundary` |
 
 Synthetic regressions test only these listed elements. Separate checks are needed for Article 10 notification and entry into force, and for domestic notices, declarations and deadlines under Articles 28–29 of the [Measures for the Administration of the Conclusion of Treaties](https://xzfg.moj.gov.cn/law/download?LawID=1477&type=pdf) (State Council Order 756, effective 1 January 2023).
-Article 8(2) follows the Ministry's “交存核准书”. Extracted item `i_16` in `N.Constitutional.S020` reads “交存核准书”. Independent Norm comparison and legal review remain pending.
+The Lean quotation for Article 8(2) follows the Ministry of Foreign Affairs text, “交存该核准书”. The national mirror (`lexifina/china-law@8cfb75cf`, `法律/缔结条约程序法/第008条.md`) and the repository’s Norm item `i_16` in `N.Constitutional.S020` both read “交存核准书”, omitting the character “该”. Independent Norm comparison and legal review remain pending.
 
 ### Earlier findings registered here
 

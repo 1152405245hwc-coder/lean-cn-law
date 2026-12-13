@@ -79,7 +79,7 @@ open CnLaw CnLaw.Organization
 
 @[legal_source] def art8 : LawSource.SourceText where
   provision := ⟨.registered "cn_02_020", "1990-12-28", ⟨8, 0⟩, "2"⟩
-  quotation := "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存核准书的手续。核准书由国务院总理签署，也可以由外交部长签署。"
+  quotation := "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存该核准书的手续。核准书由国务院总理签署，也可以由外交部长签署。"
 
 @[legal_model] def approvalRules :=
   LegalModel.mk
