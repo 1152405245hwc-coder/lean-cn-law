@@ -1,0 +1,194 @@
+{
+  "as_of": "2026-12-12",
+  "pinned_mirror_commit": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "mirror_directories_total": 727,
+  "historical_trees_excluded": 180,
+  "court_counts_total": {
+    "最高人民检察院": 46,
+    "最高人民法院": 681
+  },
+  "raw_mirror_status_counts": {
+    "mirror_active": 583,
+    "mirror_amended": 6,
+    "mirror_repealed": 124,
+    "repeal_notice": 7,
+    "undetermined": 7
+  },
+  "reconciled_status_counts": {
+    "live_scanned": 576,
+    "amended_or_superseded": 7,
+    "repealed": 137,
+    "undetermined": 7
+  },
+  "known_repealed_or_superseded_excluded": 7,
+  "live_jis_scanned": 576,
+  "live_jis_by_court": {
+    "最高人民检察院": 40,
+    "最高人民法院": 536
+  },
+  "live_jis_by_layout": {
+    "numbered": 366,
+    "offence_table": 7,
+    "unnumbered": 203
+  },
+  "upper_live_statutes_loaded": 300,
+  "upper_statutes_indexed": 292,
+  "upper_decision_files_excluded": 8,
+  "repealed_registry_size": 48,
+  "total_articles_scanned": 9016,
+  "total_paragraphs_scanned": 14160,
+  "extra_text_lines_scanned": 3451,
+  "total_references_checked": 4310,
+  "enactment_repealed_hits": 5,
+  "filter_stats": {
+    "attached_request_truncated": 18,
+    "repeal_catalog_docs_filtered": 7,
+    "transitional_cross_ref_filtered": 49,
+    "transitional_ref_filtered": 1,
+    "version_marked_upper_ref_filtered": 39
+  },
+  "fault_counts_by_family": {
+    "outdated": 9,
+    "reference": 67,
+    "wording": 4
+  },
+  "fault_counts_by_kind": {
+    "danglingRef": 50,
+    "punctuation": 4,
+    "refToInactive": 17,
+    "staleName": 9
+  },
+  "fault_counts_by_basis": {
+    "mechanical": 9,
+    "proved": 71
+  },
+  "total_faults": 80,
+  "upstream_mirror_errata": [
+    {
+      "kind": "bundled_duplicate_suffix_files",
+      "path": "司法解释/最高人民法院/最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）",
+      "title": "最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）",
+      "detail": "目录混入 30 个带 `-2`/`-3` 后缀的分拆文件（如 第001条-2.md），系上游镜像将打包修正决定中的多件解释并入同一目录所致；已由主条号解析器自动跳过，避免误计为重复条号。"
+    },
+    {
+      "kind": "continuation_articles_in_annex",
+      "path": "司法解释/最高人民法院/最高人民法院关于适用《中华人民共和国刑事诉讼法》的解释",
+      "title": "最高人民法院关于适用《中华人民共和国刑事诉讼法》的解释",
+      "detail": "附件1.md 实为正文续编（第181条至第655条，共 475 条），系上游切分器遇“附带民事诉讼”误切为附件所致；审计已完整恢复并纳入逐条核验。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于超过诉讼时效期间借款人在催款通知单上签字或者盖章的法律效力问题的批复",
+      "title": "最高人民法院关于超过诉讼时效期间借款人在催款通知单上签字或者盖章的法律效力问题的批复",
+      "effective_on": "2021-01-01",
+      "authority": "《最高人民法院关于废止部分司法解释及相关规范性文件的决定》（法释〔2020〕16号）",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/282641.html",
+      "detail": "已于 2021-01-01 由法释〔2020〕16号废止，规则吸收进现行诉讼时效司法解释第十九条。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于适用《中华人民共和国合同法》若干问题的解释（二）",
+      "title": "最高人民法院关于适用《中华人民共和国合同法》若干问题的解释（二）",
+      "effective_on": "2021-01-01",
+      "authority": "《最高人民法院关于废止部分司法解释及相关规范性文件的决定》（法释〔2020〕16号）",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/282641.html",
+      "detail": "随《民法典》施行已于 2021-01-01 全文废止，固定镜像未标注已废止。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于适用《中华人民共和国婚姻法》若干问题的解释（三）",
+      "title": "最高人民法院关于适用《中华人民共和国婚姻法》若干问题的解释（三）",
+      "effective_on": "2021-01-01",
+      "authority": "《最高人民法院关于废止部分司法解释及相关规范性文件的决定》（法释〔2020〕16号）",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/282641.html",
+      "detail": "随《民法典》施行已于 2021-01-01 全文废止，现行由民法典婚姻家庭编解释（一）取代。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于适用《中华人民共和国婚姻法》若干问题的解释（二）的补充规定",
+      "title": "最高人民法院关于适用《中华人民共和国婚姻法》若干问题的解释（二）的补充规定",
+      "effective_on": "2021-01-01",
+      "authority": "《最高人民法院关于废止部分司法解释及相关规范性文件的决定》（法释〔2020〕16号）",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/282641.html",
+      "detail": "随《民法典》施行已于 2021-01-01 全文废止，固定镜像未标注已废止。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于适用《中华人民共和国物权法》若干问题的解释（一）",
+      "title": "最高人民法院关于适用《中华人民共和国物权法》若干问题的解释（一）",
+      "effective_on": "2021-01-01",
+      "authority": "《最高人民法院关于废止部分司法解释及相关规范性文件的决定》（法释〔2020〕16号）",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/282641.html",
+      "detail": "随《民法典》施行已于 2021-01-01 全文废止，现行由民法典物权编解释（一）取代。"
+    },
+    {
+      "kind": "missing_repeal_marker_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于适用《中华人民共和国行政诉讼法》若干问题的解释",
+      "title": "最高人民法院关于适用《中华人民共和国行政诉讼法》若干问题的解释",
+      "effective_on": "2018-02-08",
+      "authority": "《最高人民法院关于适用〈中华人民共和国行政诉讼法〉的解释》（法释〔2018〕1号）第一百六十三条",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/80452.html",
+      "detail": "法释〔2015〕9号已由法释〔2018〕1号第一百六十三条明文同时废止，固定镜像未标注已废止。"
+    },
+    {
+      "kind": "superseded_old_title_duplicate_in_mirror",
+      "path": "司法解释/最高人民法院/最高人民法院关于审理侵犯植物新品种权纠纷案件具体应用法律问题的若干规定",
+      "title": "最高人民法院关于审理侵犯植物新品种权纠纷案件具体应用法律问题的若干规定",
+      "effective_on": "2021-01-01",
+      "authority": "《最高人民法院关于修改〈最高人民法院关于审理侵犯专利权纠纷案件应用法律若干问题的解释（二）〉等十八件知识产权类司法解释的决定》（法释〔2020〕19号）",
+      "source": "https://www.court.gov.cn/fabu/xiangqing/282631.html",
+      "detail": "2007 年旧名旧版已被 2020 年修正并更名为《最高人民法院关于审理侵害植物新品种权纠纷案件具体应用法律问题的若干规定》（同镜像已收录该现行新版目录）。"
+    },
+    {
+      "kind": "upstream_non_article_split",
+      "path": "司法解释/最高人民法院/最高人民法院、最高人民检察院、公安部印发《关于当前办理集团犯罪案件中具体应用法律的若干问题的解答》的通知",
+      "title": "最高人民法院、最高人民检察院、公安部印发《关于当前办理集团犯罪案件中具体应用法律的若干问题的解答》的通知",
+      "detail": "原件系无条号问答通知，文首摘录《刑法》第22–26条被上游切分器误拆为第022–026条.md。"
+    },
+    {
+      "kind": "upstream_non_article_split",
+      "path": "司法解释/最高人民法院/最高人民法院关于执行我国加入的《承认及执行外国仲裁裁决公约》的通知",
+      "title": "最高人民法院关于执行我国加入的《承认及执行外国仲裁裁决公约》的通知",
+      "detail": "原件系无条号通知，附载《1958年纽约公约》第4–5条译文被上游切分器误拆为第004–005条.md。"
+    },
+    {
+      "kind": "upstream_non_article_split",
+      "path": "司法解释/最高人民法院/最高人民法院最高人民检察院关于适用《中华人民共和国刑法》第三百四十四条有关问题的批复",
+      "title": "最高人民法院最高人民检察院关于适用《中华人民共和国刑法》第三百四十四条有关问题的批复",
+      "detail": "原件系单段无条号批复，标题折行处“第三百四十四条”被上游切分器误拆为第344条.md。"
+    }
+  ],
+  "seeded_mutation_recall": {
+    "matching_mode": "exact_expected_id_intersection",
+    "total_seeded": 250,
+    "total_caught": 250,
+    "overall_recall": 1.0,
+    "by_kind": {
+      "refToInactive": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "danglingRef": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "designationGap": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "punctuation": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      },
+      "staleName": {
+        "seeded": 50,
+        "caught": 50,
+        "recall": 1.0
+      }
+    }
+  }
+}
