@@ -25,6 +25,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Detect changed file scope
+        id: scope
+        run: python3 scripts/ci_scope.py --ci --job verify
+
       - name: Check isolated registries, AxiomAudit, mappings, snapshots and defect ledger
         run: python3 scripts/verify_all.py --stage topic --ci
 
@@ -62,13 +66,33 @@ jobs:
           echo '::error::Generated files are out of date. Apply the patch linked in the run summary and commit the generated changes.'
           exit 1
 
+      - name: Verify isolated site pages, contributor wall and doc unit tests (docs-only fast path)
+        if: steps.scope.outputs.docs_only == 'true'
+        run: |
+          base_sha=$(git rev-parse --verify HEAD^1)
+          python3 scripts/build_site.py --check-topic --base "$base_sha"
+          python3 scripts/sync_contributors.py --check
+          python3 -m unittest \
+            scripts/tests/test_ci_scope.py \
+            scripts/tests/test_contribution_brief.py \
+            scripts/tests/test_edition_links.py \
+            scripts/tests/test_judicial_links.py \
+            scripts/tests/test_legislation_coverage.py \
+            scripts/tests/test_reader_navigation.py \
+            scripts/tests/test_repo_infra.py \
+            scripts/tests/test_review_pages.py \
+            scripts/tests/test_triage_and_rsi.py
+
       - name: Install Z3 witness dependencies
+        if: steps.scope.outputs.docs_only != 'true'
         run: python3 -m pip install -r scripts/search-requirements.txt
 
       - name: Verify archives, isolated site pages, Z3 witnesses and contributor wall
+        if: steps.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage checks --ci
 
       - name: Cache elan & pinned Lean toolchain
+        if: steps.scope.outputs.docs_only != 'true'
         id: cache-elan
         uses: actions/cache@v5
         with:
@@ -76,7 +100,7 @@ jobs:
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
 
       - name: Summarize changes to national law topics
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: steps.scope.outputs.docs_only != 'true' && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
         run: |
           base_sha=$(git rev-parse --verify HEAD^1)
           if ! git diff --quiet "$base_sha" HEAD -- CnLaw/Semantics CnLaw/Findings data/semantic_coverage; then
@@ -84,6 +108,7 @@ jobs:
           fi
 
       - name: Install elan and pinned Lean toolchain
+        if: steps.scope.outputs.docs_only != 'true'
         run: |
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -92,9 +117,11 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       - name: Verify isolated department builds
+        if: steps.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage departments
 
       - name: Cache Lake build artifacts
+        if: steps.scope.outputs.docs_only != 'true'
         uses: actions/cache@v5
         with:
           path: .lake/build
@@ -103,14 +130,15 @@ jobs:
             lake-${{ runner.os }}-
 
       - name: Run full verification suite
+        if: steps.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage core
 
       - name: Require new Semantics architecture on changed files
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: steps.scope.outputs.docs_only != 'true' && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
         run: python3 scripts/check_semantics_conformance.py --base "$(git rev-parse HEAD^1)"
 
       - name: Inventory existing Semantics migration debt (advisory)
-        if: github.event_name == 'pull_request'
+        if: steps.scope.outputs.docs_only != 'true' && github.event_name == 'pull_request'
         continue-on-error: true
         shell: bash
         run: |
@@ -124,7 +152,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Report Norm–Semantics verification (advisory; independent review required)
-        if: github.event_name == 'pull_request'
+        if: steps.scope.outputs.docs_only != 'true' && github.event_name == 'pull_request'
         continue-on-error: true
         shell: bash
         run: |
@@ -157,19 +185,26 @@ jobs:
         uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
+      - name: Detect changed file scope
+        id: scope
+        run: python3 scripts/ci_scope.py --ci --job verify-national
+
       - name: Cache elan & pinned Lean toolchain
+        if: steps.scope.outputs.docs_only != 'true'
         uses: actions/cache@v5
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
 
       - name: Install elan and pinned Lean toolchain
+        if: steps.scope.outputs.docs_only != 'true'
         run: |
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -178,6 +213,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       - name: Cache National Lake build artifacts
+        if: steps.scope.outputs.docs_only != 'true'
         uses: actions/cache@v5
         with:
           path: .lake/build
@@ -186,6 +222,7 @@ jobs:
             lake-national-${{ runner.os }}-
 
       - name: Verify 300-statute CnLawNational library & axiom audit
+        if: steps.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage national
 
   report-sync-results:
