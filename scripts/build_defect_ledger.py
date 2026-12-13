@@ -45,6 +45,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import sync_registry  # noqa: E402
+from national_batch_audit import (  # noqa: E402
+    STATIC_CERTIFICATE, STATIC_DECLS, require_static_witness, static_witness_ids,
+)
 from topic_base import TopicBaseError, read_base_file  # noqa: E402
 
 SCHEMA_VERSION = "cnlaw.unified_defect_ledger.v1"
@@ -1244,10 +1247,9 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
             if line.strip()
         ]
         channel_raw_counts["national_static_300"] = len(static_rows)
-        static_lean_file = "CnLaw/Generated/NationalAudit310.lean"
-        if not (root / static_lean_file).exists():
-            # Fallback to CnLawNational if relocated
-            static_lean_file = "CnLawNational/AxiomAudit.lean"
+        static_lean_file = STATIC_CERTIFICATE
+        static_theorems = None
+        static_witnesses = {}
         for row in static_rows:
             sid = str(row.get("id", "")).strip()
             cit = str(row.get("citation", "")).strip()
@@ -1255,8 +1257,25 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
             dept = canonical_department(str(row.get("department", "")), law=law)
             raw_kind = str(row.get("kind", "")).strip()
             tcls = map_topic_class(raw_kind)
-            is_proved = str(row.get("basis", "")).strip() == "proved" and bool(row.get("lean_decl"))
-            lean_decl = str(row.get("lean_decl", "")).strip() if is_proved else ""
+            is_proved = str(row.get("basis", "")).strip() == "proved"
+            raw_decl = row.get("lean_decl")
+            lean_decl = "" if raw_decl is None else str(raw_decl).strip()
+            label = f"national_static_300 {sid}"
+            if is_proved:
+                if lean_decl != STATIC_DECLS.get(raw_kind):
+                    raise ValueError(f"{label}: invalid {raw_kind} declaration: {lean_decl!r}")
+                if static_theorems is None:
+                    lean_abs = root / static_lean_file
+                    if not lean_abs.is_file():
+                        raise ValueError(f"{label}: missing {static_lean_file}")
+                    source = lean_abs.read_text(encoding="utf-8")
+                    static_theorems = set(sync_registry.scan_public_theorems_in_source(source))
+                    static_witnesses = static_witness_ids(source)
+                if lean_decl not in static_theorems:
+                    raise ValueError(f"{label}: missing theorem {lean_decl}")
+                require_static_witness(static_witnesses, raw_kind, row.get("id"))
+            elif lean_decl:
+                raise ValueError(f"{label}: non-proved declaration")
             expl_zh = str(row.get("explanation", "")).strip()
             title_zh = expl_zh.split("。")[0].strip() if expl_zh else cit
             if len(title_zh) > 88:
