@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_005",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Care",
+    "theorem": "CnLaw.Semantics.CareAndAccess.ChildCare.two_independent_limits"
+  },
+  {
+    "law_id": "cn_06_028",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Care",
+    "theorem": "CnLaw.Semantics.CareAndAccess.FamilyEducation.exception_scope"
+  },
+  {
+    "law_id": "cn_06_012",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Care",
+    "theorem": "CnLaw.Semantics.CareAndAccess.Support.agreement_and_performance"
+  },
+  {
+    "law_id": "cn_06_007",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Work",
+    "theorem": "CnLaw.Semantics.CareAndAccess.Recruitment.exhaustive"
+  },
+  {
+    "law_id": "cn_06_015",
+    "article": "35",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Work",
+    "theorem": "CnLaw.Semantics.CareAndAccess.HealthCheck.clear_iff"
+  },
+  {
+    "law_id": "cn_06_016",
+    "article": "24",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Work",
+    "theorem": "CnLaw.Semantics.CareAndAccess.SafetyStaff.part_time_only"
+  },
+  {
+    "law_id": "cn_06_004",
+    "article": "50",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Participation",
+    "theorem": "CnLaw.Semantics.CareAndAccess.Mobility.independent_entitlements"
+  },
+  {
+    "law_id": "cn_06_029",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Participation",
+    "theorem": "CnLaw.Semantics.CareAndAccess.Broadcast.every_day"
+  },
+  {
+    "law_id": "cn_06_013",
+    "article": "44",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Participation",
+    "theorem": "CnLaw.Semantics.CareAndAccess.EducationRoutes.school_grounds"
+  },
+  {
+    "law_id": "cn_06_014",
+    "article": "16",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Donations",
+    "theorem": "CnLaw.Semantics.CareAndAccess.PublicDonation.change_iff"
+  },
+  {
+    "law_id": "cn_06_009",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.CareAndAccess.Donations",
+    "theorem": "CnLaw.Semantics.CareAndAccess.RedCross.recourse_iff"
+  }
+]
