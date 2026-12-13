@@ -254,6 +254,10 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.TextPosition.resolveValidity_inForce_all_ancestors_inForce
 #print axioms CnLaw.TextPosition.resolveValidity_nonexistent_position
 #print axioms CnLaw.TextPosition.resolveValidity_unverified_digest
+-- CnLaw.Kernel.ThresholdChange
+#print axioms CnLaw.ThresholdChange.certified
+#print axioms CnLaw.ThresholdChange.change_iff
+#print axioms CnLaw.ThresholdChange.same_iff
 -- CnLaw.Kernel.TimePeriod
 #print axioms CnLaw.TimePeriod.addDays?_spec
 #print axioms CnLaw.TimePeriod.addHours_total_minutes
@@ -304,6 +308,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.AdminRegAudit.all_repealed_citations_verified
 #print axioms CnLaw.Generated.AdminRegAudit.catalog_partition_sound
 #print axioms CnLaw.Generated.AdminRegAudit.repealed_registry_dates_valid
+-- CnLaw.Generated.AdminVersionRegression
+#print axioms CnLaw.AdminVersionRegression.all_bands
+#print axioms CnLaw.AdminVersionRegression.all_valid
+#print axioms CnLaw.AdminVersionRegression.reversed_0
+#print axioms CnLaw.AdminVersionRegression.v2018_matches
+#print axioms CnLaw.AdminVersionRegression.v2024_matches
 -- CnLaw.Generated.BoundaryWitnesses
 #print axioms CnLaw.Search.adjacent_bonus_inversions
 #print axioms CnLaw.Search.archived_and_corrected_witness
@@ -1383,9 +1393,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BillLimitationPeriods.art18_restitution_concrete
 -- CnLaw.Semantics.CivilCommercial.Bills.RecourseSettlement
 #print axioms CnLaw.Semantics.BillSettlement.additional_targets
+#print axioms CnLaw.Semantics.BillSettlement.combined_loss_iff
 #print axioms CnLaw.Semantics.BillSettlement.drawer_exception
+#print axioms CnLaw.Semantics.BillSettlement.drawer_unchanged
 #print axioms CnLaw.Semantics.BillSettlement.eligible_iff
 #print axioms CnLaw.Semantics.BillSettlement.evidence_failed_iff
+#print axioms CnLaw.Semantics.BillSettlement.flight_with_substitute
 #print axioms CnLaw.Semantics.BillSettlement.full_payment_link
 #print axioms CnLaw.Semantics.BillSettlement.further_iff
 #print axioms CnLaw.Semantics.BillSettlement.further_pending_iff
@@ -1395,7 +1408,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BillSettlement.loss_iff
 #print axioms CnLaw.Semantics.BillSettlement.matching_substitute
 #print axioms CnLaw.Semantics.BillSettlement.no_double_count
+#print axioms CnLaw.Semantics.BillSettlement.no_presentment_bar
 #print axioms CnLaw.Semantics.BillSettlement.order_independent
+#print axioms CnLaw.Semantics.BillSettlement.pending_presentment
 #print axioms CnLaw.Semantics.BillSettlement.position_iff
 #print axioms CnLaw.Semantics.BillSettlement.prior_review_iff
 #print axioms CnLaw.Semantics.BillSettlement.source_locations
@@ -4562,6 +4577,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_suspension_window_conserved
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_threshold_cliffs_concrete
 #print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.art194_within_last_six_months_iff
+#print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.assessArt194Obstacle_assessed
+#print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.assessArt194Obstacle_missing
+#print axioms CnLaw.Semantics.PrescriptionSuspensionWindow.assessSuspension_agrees
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.SelfDealingAgency
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_alone_sufficient
 #print axioms CnLaw.Semantics.SelfDealingAgency.art168_consent_ratification_equivalent
@@ -5904,6 +5922,43 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TestamentaryBequestDiscretion.art1131_supporter_branch_sufficient
 #print axioms CnLaw.Semantics.TestamentaryBequestDiscretion.art1131_two_branches_concrete
 #print axioms CnLaw.Semantics.TestamentaryBequestDiscretion.art1131_unfixed_allotment_preserved_none
+-- CnLaw.Semantics.CivilCommercial.Succession.TestamentaryObligations
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.actual_cancellation_enables_continuation
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.actual_cancellation_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.actual_ruling_independent_of_permission
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.attached_part_only
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.both_transfer_kinds
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.code_feasibility_independent
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.conflicting_evidence_boundaries
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.continuation_coupled
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.court_yes_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.default_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.duty_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.feasibility_projection_difference
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.impossible_blocks29
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.join_yes_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.justified_blocks
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.may_cancel1144_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.may_cancel29_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.meet_no_left
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.meet_no_right
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.meet_yes_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.missing_evidence_boundaries
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.neg_yes_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.no_cancellation_before_ruling
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.no_request_blocks
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.organization_only_difference
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.other_claimants_irrelevant
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.other_heir_projection_difference
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.performed_blocks
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.permission_not_cancellation
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.request1144_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.request29_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.request_evidence_boundaries
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.scope_yes_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.split_claimants_cannot_combine
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.successor_path_iff
+#print axioms CnLaw.Semantics.Succession.TestamentaryObligations.unburdened_unaffected
 -- CnLaw.Semantics.CivilCommercial.Succession.Transmission
 #print axioms CnLaw.Semantics.SuccessionTransmission.acceptance_chronology_boundaries
 #print axioms CnLaw.Semantics.SuccessionTransmission.acceptance_met_iff
@@ -6863,6 +6918,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MarketDominance.tenth_included
 #print axioms CnLaw.Semantics.MarketDominance.triple
 #print axioms CnLaw.Semantics.MarketDominance.triple_only
+-- CnLaw.Semantics.Economic.MarketRegulation.MergerNotification
+#print axioms CnLaw.Semantics.MergerNotification.boundary_iff
+#print axioms CnLaw.Semantics.MergerNotification.count_antitone
+#print axioms CnLaw.Semantics.MergerNotification.exits_iff
+#print axioms CnLaw.Semantics.MergerNotification.no_new_trigger
+#print axioms CnLaw.Semantics.MergerNotification.one_participant_insufficient
+#print axioms CnLaw.Semantics.MergerNotification.raising_thresholds
+#print axioms CnLaw.Semantics.MergerNotification.rejected_iff
 -- CnLaw.Semantics.Economic.MarketRegulation.ProcurementAdditions
 #print axioms CnLaw.Semantics.ProcurementAdditions.additions_examples
 #print axioms CnLaw.Semantics.ProcurementAdditions.art31_entry_iff
@@ -9264,6 +9327,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborContract.severance_patched_monotone_wage
 #print axioms CnLaw.Semantics.LaborContract.severance_total_cap_monotone_tenure
 #print axioms CnLaw.Semantics.LaborContract.severance_total_cap_monotone_wage
+#print axioms CnLaw.Semantics.LaborContract.sixMonthProbationThreshold_iff
 #print axioms CnLaw.Semantics.LaborContract.unlawful_damages_eq_two_times_severance
 -- CnLaw.Semantics.Social.LaborContract.BreastfeedingProtection
 #print axioms CnLaw.Semantics.BreastfeedingProtection.acceptance
