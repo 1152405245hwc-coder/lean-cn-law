@@ -44,6 +44,9 @@ from typing import Any
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import norm_sources  # noqa: E402
+from norm_batch import string as validate_string  # noqa: E402
+
 from build_national_skeleton import load_live_300_complete  # noqa: E402
 from norm_batch import KINDS  # noqa: E402
 from parsers import ARTICLE_LABEL_RE, Article, Paragraph, article_parts, parse_article_label  # noqa: E402
@@ -197,6 +200,19 @@ def validate_norm(
     """Fail-closed validation of one extracted norm against exact Layer-1 article & paragraph."""
     if not isinstance(raw_norm, dict):
         return None, "not_object"
+
+    # JSON escapes may decode to lone surrogates. Reject the entire rule before
+    # either its retained text or a diagnostic (such as unknown_kind) is written.
+    # Existing type checks below still govern non-string values and empty fields.
+    try:
+        for key in ("kind", "who", "what", "quote", "when", "amt", "scope", "cond", "exc"):
+            value = raw_norm.get(key)
+            values = value if key in ("cond", "exc") and isinstance(value, list) else [value]
+            for item in values:
+                if isinstance(item, str):
+                    validate_string(item, key, allow_empty=True)
+    except norm_sources.Rejection as exc:
+        return None, f"{exc.code}:{exc.field}"
 
     akey = normalize_article_key(raw_norm.get("article"))
     if akey is None:
@@ -553,6 +569,9 @@ def current_checkpoints(
                     break
                 try:
                     clean, _ = validate_norm(norm, lid, articles)
+                    # Replay retains the whole accepted record, including metadata
+                    # outside the normalized rule. It must be writable unchanged.
+                    json.dumps(norm, ensure_ascii=False).encode("utf-8")
                 except ValueError:
                     break
                 if (clean is None or (clean["article"], clean["para"]) not in paragraphs
