@@ -199,7 +199,7 @@ class ScopeIsolationAndMaskingTests(unittest.TestCase):
             self.assertGreaterEqual(m.line, 2, f"Mutated signature on line 1: {m}")
             self.assertNotEqual(m.original, "10")
 
-    def test_indented_proofs_end_mutable_declarations(self) -> None:
+    def test_proofs_end_mutable_declarations(self) -> None:
         cases = (
             ("theorem", "  theorem test : 10 = 10 := rfl\n", 0),
             ("lemma", "  private lemma test : 10 = 10 := rfl\n", 0),
@@ -207,6 +207,10 @@ class ScopeIsolationAndMaskingTests(unittest.TestCase):
             ("example", "  example: 10 = 10 := rfl\n", 0),
             ("example", "  example(n : Nat) : 10 = 10 := rfl\n", 0),
             ("theorem", "  theorem«test» : 10 = 10 := rfl\n", 0),
+            ("theorem", "@[simp]theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "@[simp] theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "  @[simp]theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "  @[simp] theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
             ("theorem", "  @[simp] private theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
             ("theorem", "  @[simp]\n  theorem test : (10 : Nat) + 0 = 10 := rfl\n", 1),
         )

@@ -83,7 +83,7 @@ DIRECTIVE_KEYWORDS = frozenset(
 )
 
 _DECL_HEADER_RE = re.compile(
-    r"^(?:@\[[^\]]*\]\s+)*"
+    r"^(?:@\[[^\]]*\]\s*)*"
     r"(?:(?:private|protected|noncomputable|partial|unsafe|scoped|local)\s+)*"
     r"(def|abbrev|theorem|lemma|example|structure|inductive|class|instance|axiom|opaque|mutual)\b"
     r"(?:\s+([A-Za-z_«][A-Za-z0-9_.'»]*))?"
