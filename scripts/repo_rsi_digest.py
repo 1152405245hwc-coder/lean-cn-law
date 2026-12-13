@@ -117,6 +117,8 @@ ISSUE_DEPT_DROPDOWN_MAP: tuple[tuple[tuple[str, ...], str], ...] = (
 
 # Path prefix rules -> dept:* label (excludes Shared/ and cross-department/)
 PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
+    ("CnLaw/Semantics/Constitution/", "dept:constitutional"),
+    ("CnLaw/Generated/Constitution/", "dept:constitutional"),
     ("CnLaw/Semantics/Constitutional/", "dept:constitutional"),
     ("CnLaw/Generated/Constitutional/", "dept:constitutional"),
     ("docs/mapping/constitutional/", "dept:constitutional"),

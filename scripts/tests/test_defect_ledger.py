@@ -8,11 +8,131 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_defect_ledger as bdl  # noqa: E402
+import national_batch_audit as nba  # noqa: E402
+
+
+class StaticProofTests(unittest.TestCase):
+    def test_proof_linkage(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        faults = root / "results/national_310/faults.jsonl"
+        lean = root / "CnLaw/Generated/NationalAudit310.lean"
+        for path in (faults, lean):
+            path.parent.mkdir(parents=True)
+        decl = bdl.STATIC_DECLS["punctuation"]
+        other = bdl.STATIC_DECLS["danglingRef"]
+        good = {"lean_decl": decl}
+
+        def write(*rows):
+            faults.write_text("".join(json.dumps(dict(
+                id=f"{i:012x}", basis="proved", kind="punctuation",
+                citation=f"《示范法》第{i}条",
+            ) | row) + "\n" for i, row in enumerate(rows, 1)), encoding="utf-8")
+
+        write({"basis": "mechanical"})
+        item, = bdl.build_ledger(root)["items"]
+        self.assertFalse(item["has_lean_proof"])
+        self.assertEqual(item["lean_theorems"], [])
+        namespace = "CnLaw.Generated.NationalAudit310"
+        source = (
+            f"namespace {namespace}\n"
+            'def punctuationWitnesses : List PunctuationWitness := [\n'
+            '  ⟨"000000000001", "示范法", 1, 0⟩,\n'
+            '  ⟨"000000000002", "示范法", 0, 1⟩\n'
+            ']\n'
+            + "".join(f"theorem {d.rsplit('.', 1)[1]} : True := True.intro\n" for d in (decl, other))
+            + f"end {namespace}\n"
+        )
+        lean.write_text(source, encoding="utf-8")
+        for row in ({}, {"lean_decl": " "}, {"lean_decl": other},
+                    good | {"basis": "mechanical"}):
+            write(row)
+            with self.assertRaisesRegex(ValueError, "000000000001"):
+                bdl.build_ledger(root)
+        write(good, good)
+        with patch.object(bdl.sync_registry, "scan_public_theorems_in_source",
+                          wraps=bdl.sync_registry.scan_public_theorems_in_source) as scan:
+            items = bdl.build_ledger(root)["items"]
+            scan.assert_called_once()
+        self.assertEqual(len(items), 2)
+        for i in items:
+            self.assertTrue(i["has_lean_proof"])
+            self.assertEqual(i["lean_theorems"], [decl])
+        fallback = root / "CnLawNational/AxiomAudit.lean"
+        fallback.parent.mkdir()
+        fallback.write_text(source, encoding="utf-8")
+        lean.write_text("", encoding="utf-8")
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, "000000000001"):
+                bdl.build_ledger(root)
+            if lean.exists():
+                lean.unlink()
+
+    def test_proof_requires_witness_id_in_matching_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            faults = root / "results/national_310/faults.jsonl"
+            lean = root / "CnLaw/Generated/NationalAudit310.lean"
+            for path in (faults, lean):
+                path.parent.mkdir(parents=True)
+            certificate = (ROOT / lean.relative_to(root)).read_text(encoding="utf-8")
+            lean.write_text(certificate, encoding="utf-8")
+            source_rows = [json.loads(line) for line in
+                           (ROOT / faults.relative_to(root)).read_text(encoding="utf-8").splitlines()]
+            normal = next(r for r in source_rows if r["basis"] == "proved" and r["kind"] == "punctuation")
+
+            def build(row):
+                faults.write_text(json.dumps(row) + "\n", encoding="utf-8")
+                item, = bdl.build_ledger(root)["items"]
+                return item
+
+            self.assertTrue(build(normal)["has_lean_proof"])
+            with self.assertRaisesRegex(ValueError, normal["id"]):
+                build(dict(normal, id=f" {normal['id']} "))
+            for fid, kind, citation in (
+                ("aabbccddeeff", "danglingRef", "《示范法》第三条援引第二条第四款"),
+                ("bbccddeeff00", "designationGap", "《示范法》起始条号（第三条）"),
+                (normal["id"], "danglingRef", "《示范法》第三条援引第二条第四款"),
+            ):
+                with self.subTest(id=fid, kind=kind), self.assertRaisesRegex(ValueError, fid):
+                    build(dict(normal, id=fid, kind=kind, citation=citation, lean_decl=bdl.STATIC_DECLS[kind]))
+
+            # A same-named list in a nested namespace can compile without
+            # contributing to the theorem over the canonical witness list.
+            fid = "aabbccddeeff"
+            header = "def danglingOutOfRangeWitnesses : List DanglingArticleWitness := ["
+            shadow = f'namespace Other\n{header}\n  ⟨"{fid}", "示例法", "示例法", 99, 1⟩\n]\nend Other\n'
+            lean.write_text(certificate.replace(header, shadow + header), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, fid):
+                build(dict(normal, id=fid, kind="danglingRef", lean_decl=bdl.STATIC_DECLS["danglingRef"]))
+
+            # The ID appears in the source but the comment removes it from the proof.
+            fid = normal["id"]
+            uncommented = next(line for line in certificate.splitlines() if f'⟨"{fid}",' in line)
+            lean.write_text(certificate.replace(uncommented, f"/-\n{uncommented}\n-/"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, fid):
+                build(normal)
+
+    def test_export_rejects_uncovered_proved_rows_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            lean = root / nba.STATIC_CERTIFICATE
+            lean.parent.mkdir(parents=True)
+            lean.write_bytes((ROOT / nba.STATIC_CERTIFICATE).read_bytes())
+            with patch.object(nba, "ROOT", root):
+                for kind, proof_type in (("danglingRef", "dangling_para"), ("designationGap", "start_gap")):
+                    fid = nba.stable_fault_id(proof_type)
+                    row = {"id": fid, "kind": kind, "basis": "proved", "proof_meta": {"type": proof_type}}
+                    with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, fid):
+                        nba.write_exports([], [row], {}, [], {})
+            self.assertFalse((root / "results").exists())
 
 
 class UnifiedDefectLedgerTests(unittest.TestCase):

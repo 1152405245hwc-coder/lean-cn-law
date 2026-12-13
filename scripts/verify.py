@@ -199,9 +199,11 @@ def verify_corpus_checksums() -> None:
 def project_lean_modules() -> list[str]:
     """Enumerate source modules independently of the root library's imports."""
     paths = sorted((ROOT / "CnLaw").rglob("*.lean")) + [ROOT / "CnLaw.lean", ROOT / "Main.lean"]
+    from sync_registry import is_advisory_norm_module
+
     modules = []
     for path in paths:
-        if path == ROOT / "CnLaw" / "AxiomAudit.lean":
+        if path == ROOT / "CnLaw" / "AxiomAudit.lean" or is_advisory_norm_module(path):
             continue
         parts = path.relative_to(ROOT).with_suffix("").parts
         if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", part) for part in parts):

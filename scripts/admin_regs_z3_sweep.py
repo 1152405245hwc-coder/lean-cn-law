@@ -61,7 +61,7 @@ from legal_numeric_parse import (  # noqa: E402
     parse_cn_number,
 )
 import national_z3_sweep as z3s  # noqa: E402
-from parsers import article_label, article_parts  # noqa: E402
+from parsers import ARTICLE_LABEL, article_label, article_parts, parse_article_label  # noqa: E402
 
 
 PINNED_COMMIT = z3s.PINNED_COMMIT
@@ -753,6 +753,39 @@ def _lean_info(short_title: str, art_str: str, kind: str) -> tuple[str, str, str
     if decl:
         return ("proved", decl, LEAN_FILE)
     return ("mechanical", "", "")
+
+
+def _check_lean_registration(f: dict[str, Any], errors: list[str]) -> None:
+    """Bind every row to the same evidence registry used by the sweep."""
+    fid = f.get("id", "")
+    title, kind, citation, pid = (
+        f.get(key) for key in ("reg_short_title", "kind", "citation_zh", "provision_id")
+    )
+    if not all(isinstance(v, str) and v for v in (title, kind, citation, pid)):
+        errors.append(f"Invalid Lean registration key for {fid}")
+        return
+    # The first citation is the source; a later cross-law citation is not the key.
+    loc = re.match(
+        rf"《{re.escape(title)}》(?:（[^）]*）)?({ARTICLE_LABEL}|全文)"
+        r"(?=第[0-9]+款|（第[0-9]+行）| × |$)", citation,
+    )
+    try:
+        if loc is None:
+            raise ValueError("missing source article")
+        art = "0" if loc[1] == "全文" else str(parse_article_label(loc[1]))
+    except ValueError:
+        errors.append(f"Invalid Lean registration source article for {fid}: {citation!r}")
+        return
+    # Keep inserted/dotted article identities intact; never match a numeric prefix.
+    tail = r"full(?:/line[0-9]+)?" if art == "0" else rf"art{re.escape(art)}(?:/p[0-9]+(?:/i[0-9]+)?)?"
+    if not re.fullmatch(r"/cn/admin_reg/[0-9a-f]{12}/" + tail, pid):
+        errors.append(f"Lean registration article mismatch for {fid}: {pid!r} vs {art!r}")
+        return
+    for field, expected in zip(("basis", "lean_decl", "lean_file"), _lean_info(title, art, kind)):
+        if f.get(field) != expected:
+            errors.append(
+                f"Lean registration mismatch for {fid}: {field} must equal {expected!r}, got {f.get(field)!r}"
+            )
 
 
 def run_admin_regs_z3_sweep(mirror: pathlib.Path) -> dict[str, Any]:
@@ -1998,9 +2031,35 @@ def _independent_replay_witness(f: dict[str, Any], errors: list[str]) -> None:
     elif kind == "boundary-gap":
         if not w.get("patch_gap_free_verified") or not w.get("uncovered_value"):
             errors.append(f"Incomplete boundary-gap witness for {fid}")
+        if {"overlap_value", "overlaps", "overlap_count", "patch_disjoint_verified"} & w.keys():
+            errors.append(f"Boundary-gap witness kind mismatch for {fid}")
     elif kind == "boundary-overlap":
         if not w.get("patch_disjoint_verified"):
             errors.append(f"Unverified boundary-overlap patch for {fid}")
+        if {"uncovered_value", "patch_gap_free_verified"} & w.keys():
+            errors.append(f"Boundary-overlap witness kind mismatch for {fid}")
+        # Classify by key presence so a falsey field cannot hide a mixed witness.
+        if {"overlaps", "overlap_count"} & w.keys():
+            overlaps = w.get("overlaps")
+            valid = (
+                "overlap_value" not in w
+                and isinstance(overlaps, list) and bool(overlaps)
+                and type(w.get("overlap_count")) is int
+                and w["overlap_count"] == len(overlaps)
+            )
+        else:
+            value = w.get("overlap_value")
+            valid = isinstance(value, str) and bool(value)
+        if not valid:
+            errors.append(f"Incomplete boundary-overlap witness for {fid}")
+    elif kind == "age-boundary-overlap":
+        # Age and deadline findings share class D, but not their evidence shape.
+        if (
+            not {"overlap_age_years", "eligibility_range", "dismissal_threshold"} <= w.keys()
+            or not w.get("patch_disjoint_verified")
+            or "special_reg_days" in w
+        ):
+            errors.append(f"Incomplete or mismatched age-boundary-overlap witness for {fid}")
     elif kind == "period-limitation-clash":
         sp = w.get("special_reg_days")
         gen = w.get("admin_reconsideration_law_days")
@@ -2106,11 +2165,13 @@ def check_committed_outputs() -> list[str]:
 
     # Verify per-finding integrity, witness arithmetic, and Lean theorem presence
     seen_ids: set[str] = set()
-    valid_classes = {
-        "class_a_penalty_inversion",
-        "class_b_integer_ratio_unsat",
-        "class_c_boundary_gap_overlap",
-        "class_d_age_period_limitation",
+    valid_kinds_by_class = {
+        "class_a_penalty_inversion": ("penalty-inversion",),
+        "class_b_integer_ratio_unsat": ("integer-unsat",),
+        "class_c_boundary_gap_overlap": ("boundary-gap", "boundary-overlap"),
+        "class_d_age_period_limitation": (
+            "age-boundary-overlap", "period-limitation-clash", "litigation-limitation-clash",
+        ),
     }
     valid_taxonomies = {"legislativeDefect", "interpretiveGap", "constructiveLeave"}
     lean_cache: dict[str, str] = {}
@@ -2122,8 +2183,12 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"Duplicate finding id: {fid}")
         else:
             seen_ids.add(fid)
-        if f.get("defect_class") not in valid_classes:
-            errors.append(f"Invalid defect_class for {fid}: {f.get('defect_class')!r}")
+        defect_class, kind = f.get("defect_class"), f.get("kind")
+        allowed_kinds = valid_kinds_by_class.get(defect_class, ()) if isinstance(defect_class, str) else ()
+        if not allowed_kinds:
+            errors.append(f"Invalid defect_class for {fid}: {defect_class!r}")
+        elif kind not in allowed_kinds:
+            errors.append(f"Invalid kind for {fid}: {kind!r} not allowed for defect_class {defect_class!r}")
         if f.get("taxonomy") not in valid_taxonomies:
             errors.append(f"Invalid taxonomy for {fid}: {f.get('taxonomy')!r}")
         if not f.get("words") or len(str(f["words"])) < 8:
@@ -2132,7 +2197,11 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"official_url not pinned to {PINNED_COMMIT} for {fid}")
         if re.search(r"全文第\d+款", str(f.get("citation_zh", ""))):
             errors.append(f"Fabricated unnumbered paragraph citation for {fid}: {f.get('citation_zh')!r}")
-        _independent_replay_witness(f, errors)
+        # Do not dispatch a witness to an unrelated replay branch or treat an
+        # unknown kind as an unregistered mechanical finding.
+        if kind in allowed_kinds:
+            _independent_replay_witness(f, errors)
+            _check_lean_registration(f, errors)
 
         if f.get("basis") == "proved":
             decl = str(f.get("lean_decl", ""))

@@ -104,6 +104,51 @@ jobs:
       - name: Run full verification suite
         run: python3 scripts/verify_all.py --stage core
 
+      - name: Require new Semantics architecture on changed files
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/check_semantics_conformance.py --base "$(git rev-parse HEAD^1)"
+
+      - name: Inventory existing Semantics migration debt (advisory)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        shell: bash
+        run: |
+          report="$RUNNER_TEMP/semantics-inventory.txt"
+          python3 scripts/check_semantics_conformance.py --inventory | tee "$report"
+          {
+            echo '### Semantics 存量迁移盘点（非门禁）'
+            grep '^Semantics architecture:' "$report"
+            echo "PASS: $(grep -c '^ARCHITECTURE PASS ' "$report" || true); REVIEW: $(grep -c '^ARCHITECTURE REVIEW ' "$report" || true)"
+            echo 'See this step log for each module and declaration.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report Norm–Semantics verification (advisory; independent review required)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set +e
+          report="$RUNNER_TEMP/law-binding-report.txt"
+          python3 scripts/build_norm_verify.py --report | tee "$report"
+          report_status=${PIPESTATUS[0]}
+          python3 scripts/build_norm_verify.py --check
+          generation_status=$?
+          lake build CnLaw.Generated.NormVerify CnLawNormVerify
+          build_status=$?
+          {
+            echo '### 法源绑定及 Norm–Semantics 核验（非合并门禁）'
+            echo "Discovery: $report_status; generated freshness: $generation_status; independent Lean build: $build_status"
+            echo 'Candidates and discrepancies require independent human review; assembly matches are not legal verdicts.'
+            grep -E '^(NormVerify discovery:|PENDING |  CANDIDATE |  No exact |MATCHED |REVIEW )' "$report" || true
+            if (( report_status || generation_status || build_status )); then
+              echo '⚠️ 核验失败：必须由独立审阅者检查本步骤日志并明确处理，不得视为已一致。'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if (( report_status || generation_status || build_status )); then
+            echo "::warning::Norm–Semantics verification failed; independent review required."
+            exit 1
+          fi
+
   verify-national:
     runs-on: ubuntu-latest
     steps:

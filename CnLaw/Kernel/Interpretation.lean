@@ -75,6 +75,37 @@ def CandidateStatus.inCurrentRuleSet : CandidateStatus → Bool
   | .supersededByAuthority => false
   | .counterfactual => false
 
+/-- 配套证据的用途不能仅由它的出现推断。 -/
+inductive SupportRole where
+  | relatedProvision | companionNorm | authoritativeInterpretation | historicalText
+  deriving DecidableEq, Repr
+
+structure InterpretiveSupport (Source : Type) where
+  source : Source
+  role : SupportRole
+  scopeNote : String
+
+/-- 作者对从原文到形式化判断的溯源说明，法源类型由调用方给定。
+本记录不实现候选解释的适用、权威或冲突判断；这些仍由 Candidate 及 InterpretiveAuthority 处理。
+方法仅为溯源；不保存采纳状态，避免与 Candidate.status 平行。
+该说明不构成法律审核结论。
+建模约定与需要外部认定的事实分别列明，不伪装成法条明文。 -/
+structure Reading (Source : Type) where
+  source : Source
+  methods : List Method
+  conclusion : String
+  scopeNote : String
+  supporting : List (InterpretiveSupport Source) := []
+  assumptions : List String := []
+  externalFacts : List String := []
+
+/-- 仅检查说明完整性；不据此确认解释是否正确、是否有权或是否适用于个案。 -/
+def Reading.described (r : Reading Source) : Bool :=
+  !r.methods.isEmpty && !r.conclusion.trimAscii.isEmpty && !r.scopeNote.trimAscii.isEmpty &&
+  r.supporting.all (fun s => !s.scopeNote.trimAscii.isEmpty) &&
+  r.assumptions.all (fun s => !s.trimAscii.isEmpty) &&
+  r.externalFacts.all (fun s => !s.trimAscii.isEmpty)
+
 /-- 挂载在同一法定条文标识上的有类型候选解释。 -/
 structure Candidate (C : Type) where
   id : String

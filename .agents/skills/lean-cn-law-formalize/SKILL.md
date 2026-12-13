@@ -32,6 +32,127 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
 - **按法、按条限定作用域**：除非制定法明文规定转致适用另一部法律的定义，**严禁将异义术语强行抽象为单一全局共享类型或全局谓词**；应将定义限定在所属法律与专题命名空间下（如区分物权法上的善意与票据法上的善意），并在映射文档注明定义条文与版本锚点。
 - **共享原语的边界**：仅将真正与具体法律无关的通用原语（精确金额、正分母有理数、公历期间、效力时间窗、层级权限、多解释框架）放入 `CnLaw/Kernel/` 或 `CnLaw/Semantics/Shared/`。
 
+### 法源—解释—模型关联（适用于新建或迁移的实质法律模型）
+
+本节是作者实际操作规范；[开发指南](../../../docs/developer-guide.md#法源解释与模型关联)解释总体架构。
+
+#### A. 先区分对象，再选择模型所在层
+
+| 对象 | 作者操作 |
+|---|---|
+| 具体法条中的主体、权利义务、许可禁止、数额期限、权限、条件及例外 | 建立所属法律专题的模型，以 `@[legal_model]` 标记实质定义及其直接 `LegalModel` 关联 |
+| 法条列举的表示类型、分类与有实质法律含义的辅助函数 | 同样纳入解释关联；例如法定主体的枚举、期限类别或例外分支。不得因辅助函数名或返回类型而逃避绑定 |
+| 可跨法调用的法律概念模型，如数值比较、开放列举、期限计算 | 先查 Kernel/Shared 现有组件，复用或证明适配等价；具体哪条法律采用该概念及其范围，留在对应专题绑定 |
+| 纯算术、通用数据结构、证明工具、仅存原文的参考文件 | 不虚构某一法条或解释来提高覆盖率 |
+| 反事实、修法草案、合成事实或竞争性解释 | 显式标明研究性质、适用域与依据；不能冒充现行规则或正面法定结论 |
+
+普通 Semantics 不 import `CnLawNational.N`、`CnLawNormVerify`、生成核验入口或审核夹具，不直接操作抽取字段。依赖只在独立核验层汇合。Kernel 只收与具体法律、版本无关的可复用结构。
+
+#### B. 法源声明：身份、版本、条款、原文均须可核验
+
+1. 核对官方法名、文本版本、条/款/项位置、施行时间及逐字原文。已有正式编号使用 `LawSource.LawIdentity.registered`；未登记来源使用 `.pending customKey officialTitle`，键由作者明示，同时保留法名、具体版本、位置和引句。即使只有一个候选，也不能自动把自定义键当作确认编号。
+2. `LawSource.SourceText` 由 `provision` 和 `quotation` 组成；版本日依来源元数据确定，不把公布日、修正日、施行日一概混同。条款路径使用仓库定位口径；同一款包含多项时以真实定位及原文区分，不能凭抽取序号识别条文。
+3. 第一次使用法源时就近声明；复用源用 `@[legal_source]` 的类型化声明。单次使用的法源可直接内联在解释记录中。多个模型共享法源时只抄录一次，允许多对多关联，不为每项绑定重复录入同一原文。
+4. 不同版条号或内容变化时，分别保留各版原文及定位，必要时关联修正案。若模式相同应共用计算而非复制模型；类型全集不等于每版实际适用范围。历史正文或修正案重构不能冒充该版本真实结构化 Norm。
+5. 无 Norm 或登记未完成是待核验状态，不阻止依法先建模。不要编造编号、日期、引句或假的快照以取得通过。
+
+跨版本建模先复用 `Kernel.Edition` 的版本、已核实范围（`Selection`）及修正事件结构。同一法律的版别身份和正文元数据集中供各专题引用；同一条文读法共用模型，仅变更经核实的参数。缺少版本证据时限制输入或保留待定，不能把未核验版本套入现行模型。条款沿革区分明确新增/删除与未记录；有正文摘要时用内核已固定的文本地址，不另建专题版别对象。
+
+#### C. 每项法律模型要经解释层关联
+
+使用 `CnLaw.Kernel.LegalModel.Attributes`，以直接 `@[legal_model] def … : LegalModel α`（或 `LegalModel.mk`）把实际模型值与 `Interpretation.Reading LawSource.SourceText` 关联。不得只在注释写条号、单独登记无关期望值或使用已经移除的旧绑定包装/属性；实质类型和辅助判断应被直接关联所引用。
+
+- `source` 是主法原文；`methods` 是实际采用的文义、体系、历史等方法；`conclusion` 写明从原文得到的具体读法；`scopeNote` 写明适用域及不能推出的判断。普通文义也需说明为何如此表达，不写空标签。
+- `supporting` 使用 `.relatedProvision`、`.companionNorm`、`.authoritativeInterpretation` 或 `.historicalText` 区分证据用途，并说明其版本与适用范围；出现一条配套法不等于其可在个案适用。
+- `assumptions` 明示建模约定（如有限类型表示、日期计数约定）；`externalFacts` 明示资格、实际日期、授权、抵触等需从外部核定的输入。不要把建模假设或外部事实写成法条明文。
+- `Reading` 是溯源说明，不是有权解释或法律审核结论。确有竞争读法时复用 `Interpretation.Candidate` 与 `InterpretiveAuthority` 表达依据、适用范围及采纳状态；没有真实证据不要制造法学争议。共同事实下不同已支持读法可以得出不同结果，未知优先规则不能自动选择。
+- 对事实判断复用 `Organization.FactStatus` 等既有类型，按协议保留未定；不存在证据不等于法律条件已经否定，也不等于该条件成立。需要外部裁量的开放概念不能仅凭数值最低线确定化。
+
+下面以真实的2018年宪法第96条第二款作**可独立编译的接口教学片段**。它演示法源、解释、类型化范围及边界；不是要求在仓库复制已有模型，亦不是实际 Norm 核验。正式模型应绑定完整适用主体，复用已存在的类型和判断。
+
+```lean
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.Organization
+
+namespace SourceBindingExample
+open CnLaw CnLaw.Organization
+
+/-- 本条地方人大的三个层级分类；none 表示具体层级未核定。 -/
+@[legal_model] inductive Level where
+  | belowCounty | county | aboveCounty
+  deriving DecidableEq
+
+/-- 只判断已核定为地方人大后的设置要求，不证明现实已设立。 -/
+@[legal_model] def required : Option Level → FactStatus
+  | some .belowCounty => .negated
+  | some .county | some .aboveCounty => .established
+  | none => .undetermined
+
+@[legal_source] def art96p2 : LawSource.SourceText where
+  provision := ⟨.registered "cn_01_001", "2018-03-11", ⟨96, 0⟩, "2"⟩
+  quotation := "县级以上的地方各级人民代表大会设立常务委员会。"
+
+@[legal_model] def settingRequirement : LegalModel (Option Level → FactStatus) :=
+  ⟨{ source := art96p2
+     methods := [.literal]
+     conclusion := "县级以上包含县级。"
+     scopeNote := "仅地方人大；不判断现实机构是否已成立。"
+     externalFacts := ["已核定主体为地方人大及其实际层级。"] },
+   required⟩
+
+/-- 县级端点在范围内；低于、未知层级具有不同结果。 -/
+example : settingRequirement.expected (some .county) = .established ∧
+    settingRequirement.expected (some .belowCounty) = .negated ∧
+    settingRequirement.expected none = .undetermined := by decide
+
+end SourceBindingExample
+```
+
+非合规反例：把 `required` 改为 `fun _ => .established`，或把县级排除，虽可通过函数类型检查，却必须被上述边界证明或独立审核拒绝。仅用原文字符串、空解释、平行的预期数字或 `example : True` 代替真实计算，都不能满足作者接口。实际法学适用或抽取结构字段未核验时，不能把片段编译称为一致结论。
+
+#### D. 文件组织和中文注释
+
+- 文件头写明正式法名、版别、已建模条款、阅读导航、共用计算口径及模型边界；不在文件头集中登记所有法源。
+- 按条款或同一法律问题组织类型、模型、首次使用处的法源及解释绑定、性质定理与回归。跨版同模式就近保留版本差异及各自锚点；共享定义在首次使用处附近，后续引用。
+- 类型与构造子解释其法律含义和外延；模型参数说明单位、分母、起算事件、事实条件、适用主体及未知状态；解释记录说明为什么这样理解而不是复述原文；定理与反例说明证明了什么、不能推出什么。
+- 注释要充分可读但不凑行数，不能改写引文。中文为主，双语映射按既有仓库规范同步。具体模型不能仅靠阅读注释获得其法定条件，重要条件应真实参与类型化判断及证明。
+
+#### E. 独立 Norm–Semantics 对照验收
+
+作者提供真实模型和版本化解释；审核方才在现有核验层把实际 Norm 投影为可比较的类型化事实。先确认唯一适用的实际快照及精确原文，再独立从证据推导期望，与模型的同一输入比较。保持查找结果、结构字段覆盖、引句覆盖、语义结果及法学审查状态分离。仅凭版本、名称、字符、字段总数或把两侧都调用同一个计算，均不是独立一致性证据。
+
+| 类别 | 必须核对的方面及独立负例（适用时） |
+|---|---|
+| 法源、版本、引用与支持依据 | 法源存在、定位、逐字引句、版本、支持本判断的实际依据分别核验。错版真实同项引句、错引用或缺支持不得通过；无历史 Norm 如实记待核验 |
+| 条件、例外与逻辑 | 合取/析取改变、等价换序或重组、漏/加条件、例外与否定及其作用域。改变条件的输入本身而非只比常量；引句保留但缺结构字段记为部分 |
+| 明列与开放列举 | 完整元素范围、换序/等价分段、遗漏、额外、重复。明确兜底需要何种依据；不能因“等”字自动认定开放，更不能从兜底自动取得权限 |
+| 主体、职权与授权 | 谁提名、谁决定、谁撤销；同机关不同权限，作用范围、时间、地域、授权法源及程序条件。相同名称不意味着具有授权，缺授权不是冲突 |
+| 数量、单位与期间 | 开闭边界、单位/分母/计数基准、起算事件、日历月、自然/工作日及顺延；使用既有精确运算及日历组件。同数异单位或异触发不是等价 |
+| 法律效果与跨法术语 | 权利、义务、许可、禁止、豁免及效力分开；不负义务不等于禁止。同名异义、同义异名、配套定义的版别/适用范围须有证据 |
+| 解释与未决事实 | 原文开放用语、支持不足的确定化、不同已支持读法、授权优先与缺证；分别明确事实未核定、解释未核验及真实竞争依据，合成冲突不得写为真实有权解释冲突 |
+
+每个适用方面至少安排真实原始输入、等价表示（适用时）、真实差异或明确标注的合成反例、证据不足，区别哪些字段已经覆盖、哪些仍待审核。比较结果 `some true` 仅表示此比较范围通过，`some false` 仅表示可比较输入下有差异，`none` 表示无法比较或证据不足；不能据此自动定性法律漏洞或宣布解释获采纳。
+
+实际审核用例遵循现有生成流程：在审核侧 `scripts/norm_verify_witnesses.lean` 增加对应比较与真实输入回归，按现有已核验用例、快照和法律归属登记机制接入生成器。普通作者不维护集中法源配对表；现有生成注册仍负责审核快照及专题导入范围，不能把自动发现误称为已经覆盖整个仓库。审核侧基线不得删改以使退化静默通过。生成叶置于既有 `CnLaw/Generated/<专题>/NormVerify.lean`，由统一入口汇集；不得手改生成文件。尚无独立对照或对照失败的模型应报告待审核；NormVerify 结果暂不阻塞 CI，但独立审阅者必须明确处理差异和缺证，不能删除回归换取通过。架构门禁与语义核验分开。
+
+#### F. 存量迁移及提交验收
+
+新增或修改的整个 Semantics Lean 文件（包括 Shared）必须通过架构门禁；未修改的历史文件允许逐步迁移。明确标记实质定义和表示类型为 `@[legal_model]`，并由含完整 Reading 的直接 LegalModel 关联覆盖；可复用原文用 `@[legal_source]`，纯辅助定义或抽象工具用 `@[legal_auxiliary "具体理由"]`，不得以此规避法律解释绑定。仅有原文的文件不强造模型。Shared 中的具体法律判断也必须绑定，不应以目录豁免。CI 根据编译声明和依赖检查，不能代替审阅者判断分类或法律含义是否正确。用 `python scripts/check_semantics_conformance.py --base <base-commit>` 检查已提交的改动；法源版本必须明确，技能自身的修订由 Git 提交追踪。
+
+按法律专题逐步迁移已有模型，先盘点原定义、定理、法源、真实与合成回归的输入和结果；迁移后逐项核对，不删除已有测试、不改变法定范围、不因追求覆盖率补造解释。共同函数只维护一次，不能靠重复绑定增加数量；有结构重组时说明计数变化、检查原关联未漏。注释整理应对比除注释之外的源码或编译声明，保持引文与判断不变。
+
+先对新/改模型用 pinned Lean 编译，并运行以下专用核验；新登记或改关联时按现有生成流程先执行生成，再检查一致性。若要扫描尚未纳入已审核专题的普通 Semantics 声明，使用 `python scripts/build_norm_verify.py --report` 作建议性诊断；其输出不生成文件、不替代下面的独立核验，也不是全部语义覆盖统计：
+
+```sh
+python scripts/build_norm_verify.py
+python scripts/build_norm_verify.py --check
+lake build CnLaw.Generated.NormVerify CnLawNormVerify
+python scripts/norm_verify_advisory.py
+python scripts/verify_all.py --base "<base-ref>"
+```
+
+独立目标测试应在工作副本有意改变一个有实质区别的模型值或条件（删除枚举、翻转比较符、遗漏前提、错版或删支持证据），确认为失败后恢复并重新核验；不得将临时变异提交。最后区分“法源/解释结构关联”“经过独立真实语义对照”“历史正文见证”“合成控制”“缺法源/版本/结构字段”“待法学审核”，报告跑过的构建和测试、未审核范围与对应声明，不用绿色普通 CI 代替独立目标证据。
+
 ### 3. 纯内核与精确算术
 - **纯 Lean 4.36.0**（严格对齐 [`lean-toolchain`](../../../lean-toolchain)）：零 Mathlib、零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零模块顶层 `set_option maxRecDepth`、零编译告警。
 - 全部公开定理的公理依赖必须严格限于 `{propext, Classical.choice, Quot.sound}`。
@@ -48,7 +169,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
 严格遵守专题 PR 隔离边界，避免多人并行合并冲突：
 
 - **语义模块路径**：`CnLaw/Semantics/<Dept>/<Topic>/<Module>.lean`
-  - 可用 `<Dept>` 目录：`Constitutional`、`CivilCommercial`、`Administrative`、`Economic`、`Social`、`Ecology`、`Criminal`、`Procedural`、`Shared`（或全网扫描证明置于 `CnLaw/Findings/...`）。
+  - 可用 `<Dept>` 目录：`Constitution`（宪法本典）、`Constitutional`、`CivilCommercial`、`Administrative`、`Economic`、`Social`、`Ecology`、`Criminal`、`Procedural`、`Shared`（或全网扫描证明置于 `CnLaw/Findings/...`）。
 - **双语分片映射**（必须对称成对提供）：
   - 中文：`docs/mapping/<dept>/<topic>.md`
   - 英文：`docs/en/mapping/<dept>/<topic>.md`

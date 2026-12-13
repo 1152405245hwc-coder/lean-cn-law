@@ -51,9 +51,14 @@ private def parseCheckedFile (env : Environment) (path : System.FilePath) :
   return (source, commands)
 
 /-- The supported command subset contains no user-defined command elaborators. -/
-private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) :
+private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attributeMetadata : Bool := false) :
     Except String (Array (Nat × Nat)) := do
   let kind := cmd.getKind
+  if attributeMetadata && kind == ``Parser.Command.initialize then return #[]
+  -- The designated metadata module may declare the argument grammar of its
+  -- auxiliary classification attribute, not new theorem/command elaborators.
+  if attributeMetadata && kind == ``Parser.Command.syntax &&
+      cmd[5][0][3].getId == `legal_auxiliary && cmd[9].getId == `attr then return #[]
   if kind == ``Parser.Command.declaration then
     let decl := cmd[1]
     if decl.isOfKind ``Parser.Command.theorem then
@@ -68,10 +73,10 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) :
     return #[]
   if kind == ``Parser.Command.mutual then
     let mut result := #[]
-    for child in cmd[1].getArgs do result := result ++ (← theoremSpans child replay)
+    for child in cmd[1].getArgs do result := result ++ (← theoremSpans child replay attributeMetadata)
     return result
   if kind == ``Parser.Command.in then
-    return (← theoremSpans cmd[0] replay) ++ (← theoremSpans cmd[2] replay)
+    return (← theoremSpans cmd[0] replay attributeMetadata) ++ (← theoremSpans cmd[2] replay attributeMetadata)
   if replay && #[``Parser.Command.eval, ``Parser.Command.evalBang, ``Parser.Command.check,
       ``Parser.Command.guardCmd].contains kind then
     return #[]
@@ -123,7 +128,7 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     sources := sources.insert mod source
     let mut spans := #[]
     for cmd in commands do
-      match theoremSpans cmd with
+      match theoremSpans cmd (attributeMetadata := mod == `CnLaw.Kernel.LegalModel.Attributes) with
       | .error message => throwError "{mod}: {message}"
       | .ok found => spans := spans ++ found
     expectedSpans := expectedSpans.insert mod spans
@@ -132,6 +137,12 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
   let mut coveredSpans : Std.HashMap Name (Array (Nat × Nat)) := {}
   let mut ignoredWithoutRange := 0
   for (name, ci) in env.constants.toList do
+    -- The one attribute-registration module may use initialize, but it must not
+    -- produce any theorem or axiom (including private or generated ones).
+    if let some idx := env.getModuleIdxFor? name then
+      if env.header.moduleNames[idx.toNat]! == `CnLaw.Kernel.LegalModel.Attributes then
+        if ci.isTheorem || (match ci with | .axiomInfo _ => true | _ => false) then
+          throwError "Attribute metadata module must not produce theorem or axiom: {name}"
     unless ci.isTheorem && !isPrivateName name && !env.isProjectionFn name do
       continue
     let some idx := env.getModuleIdxFor? name | continue
