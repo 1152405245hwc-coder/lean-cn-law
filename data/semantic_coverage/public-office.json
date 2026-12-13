@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_02_003",
+    "article": "30",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Deliberation",
+    "theorem": "CnLaw.Semantics.PublicOffice.CourtPanel.unanimity_without_record"
+  },
+  {
+    "law_id": "cn_02_004",
+    "article": "32",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Deliberation",
+    "theorem": "CnLaw.Semantics.PublicOffice.ProcuratorialCommittee.higher_only_iff"
+  },
+  {
+    "law_id": "cn_02_044",
+    "article": "22",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Deliberation",
+    "theorem": "CnLaw.Semantics.PublicOffice.AssessorVote.fact_only_iff"
+  },
+  {
+    "law_id": "cn_02_006",
+    "article": "34",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Assembly",
+    "theorem": "CnLaw.Semantics.PublicOffice.SpecialCommittee.no_carry_over"
+  },
+  {
+    "law_id": "cn_02_012",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Assembly",
+    "theorem": "CnLaw.Semantics.PublicOffice.StandingVote.threshold_without_participation_iff"
+  },
+  {
+    "law_id": "cn_02_014",
+    "article": "59",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Assembly",
+    "theorem": "CnLaw.Semantics.PublicOffice.Plenary.ordinary_only_iff"
+  },
+  {
+    "law_id": "cn_02_023",
+    "article": "61",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Assembly",
+    "theorem": "CnLaw.Semantics.PublicOffice.DeputyStatus.restore_iff"
+  },
+  {
+    "law_id": "cn_02_005",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Eligibility",
+    "theorem": "CnLaw.Semantics.PublicOffice.Nationality.automatic_with_bar_iff"
+  },
+  {
+    "law_id": "cn_02_017",
+    "article": "44",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Eligibility",
+    "theorem": "CnLaw.Semantics.PublicOffice.ChiefExecutive.wait_iff"
+  },
+  {
+    "law_id": "cn_02_027",
+    "article": "12",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Eligibility",
+    "theorem": "CnLaw.Semantics.PublicOffice.ProsecutorEntry.three_year_entry_iff"
+  },
+  {
+    "law_id": "cn_02_026",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Restrictions",
+    "theorem": "CnLaw.Semantics.PublicOffice.FormerJudge.expiry_changes_result_iff"
+  },
+  {
+    "law_id": "cn_02_049",
+    "article": "49",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Restrictions",
+    "theorem": "CnLaw.Semantics.PublicOffice.FormerSupervisor.no_representation_iff"
+  },
+  {
+    "law_id": "cn_02_046",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.PublicOffice.Restrictions",
+    "theorem": "CnLaw.Semantics.PublicOffice.RepeatedSanction.cap_reachable_iff"
+  }
+]
