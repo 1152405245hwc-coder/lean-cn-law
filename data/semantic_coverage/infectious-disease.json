@@ -9,12 +9,6 @@
     "law_id": "cn_04_015",
     "article": "37",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
-    "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.phase_edges"
-  },
-  {
-    "law_id": "cn_04_015",
-    "article": "37",
-    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.surveyor_iff"
   },
   {
@@ -22,12 +16,6 @@
     "article": "109",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.enforcer_iff"
-  },
-  {
-    "law_id": "cn_04_015",
-    "article": "109",
-    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
-    "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.authority_edges"
   },
   {
     "law_id": "cn_04_015",
@@ -46,12 +34,6 @@
     "article": "109",
     "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
     "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.timely_correction"
-  },
-  {
-    "law_id": "cn_04_015",
-    "article": "109",
-    "module": "CnLaw.Semantics.Administrative.InfectiousDisease.Construction",
-    "theorem": "CnLaw.Semantics.InfectiousDisease.Construction.enforcement_edges"
   },
   {
     "law_id": "cn_04_015",

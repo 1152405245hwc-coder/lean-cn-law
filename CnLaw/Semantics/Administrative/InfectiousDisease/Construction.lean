@@ -48,7 +48,8 @@ theorem duties_iff (f m d a : FactStatus) :
       (f = .established ∧ m = .established) ∧ (d = .established ∨ a = .established)) := by
   cases d <;> cases a <;> simp [duties, FactStatus.and_eq_established_iff, FactStatus.or]
 
-theorem phase_edges :
+-- 回归：施工前、施工期间、竣工后及地域待定。
+example :
     duties .established .established .negated .negated =
       ⟨.established, .established, .negated, .negated⟩ ∧
     duties .established .established .established .negated =
@@ -59,9 +60,12 @@ theorem phase_edges :
       ⟨.undetermined, .undetermined, .negated, .undetermined⟩ := by decide
 
 /-- 仅核验承担调查者的机构性质和层级，不能据此推定已及时完成调查。 -/
-@[legal_model] inductive Level where
+@[legal_model, legal_non_action] inductive Level where
   | belowCounty | countyToBelowProvince | provinceOrHigher | unknown
   deriving DecidableEq
+
+attribute [legal_auxiliary "低于县级在第37条和第109条的层级范围之外"] Level.belowCounty
+attribute [legal_auxiliary "尚未核定机构或部门层级的事实状态，不表示法定层级"] Level.unknown
 
 @[legal_model] def surveyor (isInstitute : FactStatus) : Level → FactStatus
   | .provinceOrHigher => isInstitute
@@ -73,6 +77,19 @@ theorem phase_edges :
      conclusion := "省级本级及以上的疾病预防控制机构符合调查主体要求。"
      scopeNote := "只判断第37条施工环境卫生调查主体。"
      externalFacts := ["疾控机构身份及层级。"] }, surveyor⟩
+
+/-- 主体身份已核定时，按本条判断筛出“省级以上”涵盖的层级。 -/
+@[legal_model] def surveyorScope : LegalModel (List Level) :=
+  ⟨surveyorBinding.reading,
+    [Level.belowCounty, .countyToBelowProvince, .provinceOrHigher, .unknown].filter fun l =>
+      surveyor .established l == .established⟩
+
+@[legal_model] def surveyorScopeMapping : LegalModel.EnumerationMapping surveyorScope where
+  entries := [("省级以上", [.provinceOrHigher])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
 
 theorem surveyor_iff (i : FactStatus) (l : Level) :
     surveyor i l = .established ↔ i = .established ∧ l = .provinceOrHigher := by
@@ -93,12 +110,26 @@ theorem surveyor_iff (i : FactStatus) (l : Level) :
      scopeNote := "不判定地域管辖，亦不赋予该部门直接责令停建、拆除的权限。"
      externalFacts := ["人民政府疾控部门身份及层级。"] }, enforcer⟩
 
+/-- 主体身份已核定时，按本条判断筛出“县级以上”涵盖的层级。 -/
+@[legal_model] def enforcerScope : LegalModel (List Level) :=
+  ⟨enforcerBinding.reading,
+    [Level.belowCounty, .countyToBelowProvince, .provinceOrHigher, .unknown].filter fun l =>
+      enforcer .established l == .established⟩
+
+@[legal_model] def enforcerScopeMapping : LegalModel.EnumerationMapping enforcerScope where
+  entries := [("县级以上", [.countyToBelowProvince, .provinceOrHigher])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
 theorem enforcer_iff (i : FactStatus) (l : Level) :
     enforcer i l = .established ↔ i = .established ∧
       (l = .countyToBelowProvince ∨ l = .provinceOrHigher) := by
   cases i <;> cases l <;> decide
 
-theorem authority_edges :
+-- 回归：层级端点、层级待定及主体身份否定。
+example :
     enforcer .established .belowCounty = .negated ∧
     enforcer .established .countyToBelowProvince = .established ∧
     surveyor .established .countyToBelowProvince = .negated ∧
@@ -151,7 +182,8 @@ theorem timely_correction (f m b s c e r : FactStatus) :
   simp only [measures]
   cases (f.and m).and ((b.and s.not).or c) <;> cases e <;> constructor <;> rfl
 
-theorem enforcement_edges :
+-- 回归：未施工、初始违法、逾期、事实待定及个人责任。
+example :
     let query := measures .established .established
     query .negated .negated .negated .established .negated .established =
       ⟨.negated, .negated, .negated⟩ ∧
@@ -215,7 +247,8 @@ theorem initial_disagreement :
       (fun n => accepts (implementingRoute true false true true) n = true) := by
   exact ⟨2000000, by decide, .inr (by decide)⟩
 
-theorem implementing_edges :
+-- 回归：省略罚款、金额端点及可能是自然疫源地的地区。
+example :
     let band := implementingRoute true false true true
     inspect band 0 = .discretionaryOmission ∧ inspect band 199999 = .below ∧
     inspect band 200000 = .within ∧ inspect band 2000000 = .within ∧
