@@ -154,6 +154,49 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
         self.assertIn(rsi.TRACK_LEGAL, added)
         self.assertIn(rsi.LABEL_LEGAL_REVIEW, added)
 
+    def test_review_targets_route_full_and_short_titles_by_index_department(self) -> None:
+        index = ROOT / "reports/national_300_skeleton_index.json"
+        statutes = json.loads(index.read_text(encoding="utf-8"))["statutes"]
+        departments = {
+            "宪法": "dept:constitutional",
+            "宪法相关法": "dept:constitutional",
+            "民法商法": "dept:civil-commercial",
+            "行政法": "dept:administrative",
+            "经济法": "dept:economic",
+            "社会法": "dept:social",
+            "生态环境法": "dept:ecological",
+            "刑法": "dept:criminal",
+            "诉讼与非诉讼程序法": "dept:procedural",
+        }
+        self.assertEqual({law["department"] for law in statutes}, set(departments))
+        heading = "### 涉及的文件路径、发现编号或定理名 / Target File, Finding ID, or Theorem\n\n"
+        for law in statutes:
+            expected = departments[law["department"]]
+            for field in ("title_zh", "short_title"):
+                target = f"《{law[field]}》"
+                with self.subTest(target=target, field=field):
+                    added = rsi.classify_issue("[法学复核] 示例", heading + target, ["legal-review"])
+                    self.assertEqual(added, [expected, rsi.LABEL_LEGAL_REVIEW, rsi.TRACK_LEGAL])
+
+    def test_statute_names_do_not_hide_other_references(self) -> None:
+        self.assertEqual(rsi.infer_department_from_text("社会保险法第十条"), ["dept:social"])
+        self.assertEqual(rsi.infer_department_from_text("《军人保险法》与《社会保险法》"), ["dept:social"])
+        for text in ("《社会保险法》与《保险法》", "《社会保险法》与合同编"):
+            with self.subTest(text=text):
+                self.assertEqual(rsi.infer_department_from_text(text), ["dept:civil-commercial", "dept:social"])
+                added = rsi.classify_issue("[法学复核] 示例", text, ["legal-review"])
+                self.assertFalse(any(label.startswith("dept:") for label in added))
+        self.assertEqual(rsi.infer_department_from_text("减刑法定条件"), [])
+
+    def test_indexed_title_yields_to_path_dropdown_and_manual_department(self) -> None:
+        target = "《社会保险法》 CnLaw/Semantics/Economic/Taxation/Basic.lean"
+        self.assertEqual(rsi.infer_department_from_text(target), ["dept:economic"])
+        body = "### 所属法律部门 / Legal Department\n\n刑法（Criminal）\n\n### 涉及的官方成文法\n\n《社会保险法》"
+        added = rsi.classify_issue("[漏洞线索] 示例", body, ["defect-lead"])
+        self.assertEqual([label for label in added if label.startswith("dept:")], ["dept:criminal"])
+        added = rsi.classify_issue("[法学复核] 示例", "《社会保险法》", ["legal-review", "dept:economic"])
+        self.assertFalse(any(label.startswith("dept:") for label in added))
+
     def test_issue_architecture_routes_to_lean_engineering(self) -> None:
         added = rsi.classify_issue("[技术故障] lake build timeout", "### 受影响子系统\n\nCI", ["bug", "architecture"])
         self.assertEqual(added, [rsi.TRACK_LEAN])
@@ -182,6 +225,22 @@ class IssueAndPrTriageLogicTests(unittest.TestCase):
     def test_issue_wechat_qr_ignored(self) -> None:
         added = rsi.classify_issue("社区微信群二维码失效，请更新", "二维码已失效", [])
         self.assertEqual(added, [])
+
+    def test_pr_constitution_semantics_path(self) -> None:
+        for path in (
+            "CnLaw/Semantics/Constitution/StateInstitutions/InstitutionalPowers.lean",
+            "CnLaw/Semantics/Constitutional/Organization/Authority.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(rsi.classify_pr([path], []), ["dept:constitutional", rsi.TRACK_CROSS])
+
+    def test_pr_constitution_generated_path(self) -> None:
+        for path in (
+            "CnLaw/Generated/Constitution/NormVerify.lean",
+            "CnLaw/Generated/Constitutional/NormVerify.lean",
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(rsi.classify_pr([path], []), ["dept:constitutional", rsi.TRACK_LEAN])
 
     def test_pr_classification_departments_tracks_and_escalations(self) -> None:
         # Pure economic semantics PR

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LEAN = r'''
 import CnLawNormVerify.Pairing
 
-open CnLaw NormSemanticsPilot
+open CnLaw CnLaw.LawSource NormSemanticsPilot
 
 private def atPosition (p : Provision) (i : Item) : Bool :=
   i.loc.sec.articleId == p.article && i.loc.path == p.paragraph
@@ -26,10 +26,9 @@ private def emit (label : String) (p : Provision) (s : Snapshot) : IO Unit :=
 
 def main : IO Unit := do
   IO.println ("baseline=" ++ pairingReason (lookup art192p1 civilCode))
-  let p2 := { art192p1 with paragraph := "2" }
   let [first] := civilCode.items.filter (atPosition art192p1)
     | throw (IO.userError "expected exactly one real Art. 192(1) item")
-  let [second] := civilCode.items.filter (atPosition p2)
+  let [second] := civilCode.items.filter (atPosition art192p2)
     | throw (IO.userError "expected exactly one real Art. 192(2) item")
   let unread := { first with read := false }
   let empty := { first with rules := [] }
@@ -45,7 +44,8 @@ def main : IO Unit := do
   let mixed := { civilCode with items := [first, unread] }
 
   emit "wrongEdition" art192p1 { civilCode with edition := "fixture-other-edition" }
-  emit "wrongLaw" { art192p1 with law := "fixture-other-law" } civilCode
+  emit "wrongLaw" { art192p1 with law := .registered "fixture-other-law" } civilCode
+  emit "unregisteredLaw" { art192p1 with law := .pending civilCode.law "中华人民共和国民法典" } civilCode
   emit "missing" art192p1 missing
   emit "missingReversed" art192p1 { missing with items := missing.items.reverse }
   emit "duplicate" art192p1 duplicate
@@ -75,6 +75,7 @@ class NormVerifyLookupE2ETests(unittest.TestCase):
             "baseline=candidates",
             "wrongEdition=unavailableEdition",
             "wrongLaw=unavailableEdition",
+            "unregisteredLaw=unregisteredLaw",
             "missing=missingPosition",
             "missingReversed=missingPosition",
             "duplicate=ambiguousPosition",
