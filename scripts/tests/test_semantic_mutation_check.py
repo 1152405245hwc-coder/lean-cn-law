@@ -199,6 +199,86 @@ class ScopeIsolationAndMaskingTests(unittest.TestCase):
             self.assertGreaterEqual(m.line, 2, f"Mutated signature on line 1: {m}")
             self.assertNotEqual(m.original, "10")
 
+    def test_proofs_end_mutable_declarations(self) -> None:
+        cases = (
+            ("theorem", "  theorem test : 10 = 10 := rfl\n", 0),
+            ("lemma", "  private lemma test : 10 = 10 := rfl\n", 0),
+            ("example", "  example : 10 = 10 := by\n    rfl\n", 0),
+            ("example", "  example: 10 = 10 := rfl\n", 0),
+            ("example", "  example(n : Nat) : 10 = 10 := rfl\n", 0),
+            ("theorem", "  theorem«test» : 10 = 10 := rfl\n", 0),
+            ("theorem", "@[simp]theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "@[simp] theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "  @[simp]theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "  @[simp] theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "  @[simp] private theorem test : (10 : Nat) + 0 = 10 := rfl\n", 0),
+            ("theorem", "  @[simp]\n  theorem test : (10 : Nat) + 0 = 10 := rfl\n", 1),
+        )
+        for def_kind in ("def", "abbrev"):
+            for proof_kind, proof, attr_lines in cases:
+                with self.subTest(def_kind=def_kind, proof=proof):
+                    before = f"{def_kind} x : Nat := 5\n"
+                    after = "def y : Nat :=\n  7\n"
+                    src = before + proof + after
+                    decls, mutants = smc.generate_mutants_for_source(src, "CnLaw/Indented.lean")
+                    self.assertEqual([d.kind for d in decls], [def_kind, proof_kind, "def"])
+                    x, p, y = decls
+                    self.assertEqual((x.name, y.name), ("x", "y"))
+                    self.assertEqual((x.end_offset, x.end_line), (len(before), 1))
+                    self.assertIsNone(p.body_start_offset)
+                    attr_size = sum(len(s) for s in proof.splitlines(keepends=True)[:attr_lines])
+                    self.assertEqual(p.start_offset, len(before) + attr_size)
+                    self.assertEqual(p.start_line, 2 + attr_lines)
+                    self.assertEqual(p.end_offset, len(before + proof))
+                    self.assertEqual(y.start_offset, len(before + proof))
+                    self.assertEqual(y.start_line, 2 + proof.count("\n"))
+                    self.assertEqual(y.end_line, y.start_line + 1)
+
+                    expected = {
+                        ("x", "5", "4", before.index("5"), 1),
+                        ("x", "5", "6", before.index("5"), 1),
+                        ("y", "7", "6", src.rindex("7"), y.end_line),
+                        ("y", "7", "8", src.rindex("7"), y.end_line),
+                    }
+                    self.assertEqual(len(mutants), len(expected))
+                    self.assertEqual(
+                        {(m.decl_name, m.original, m.replacement, m.start_offset, m.line)
+                         for m in mutants},
+                        expected,
+                    )
+                    for m in mutants:
+                        self.assertEqual(m.end_offset, m.start_offset + 1)
+                        self.assertEqual(src[m.start_offset:m.end_offset], m.original)
+
+    def test_indented_definitions_do_not_expand_mutation_scope(self) -> None:
+        src = (
+            "  def hidden : Nat := 9\n"
+            "  abbrev hiddenAlias : Nat := 11\n"
+            "  theorem test : 10 = 10 := rfl\n"
+        )
+        decls, mutants = smc.generate_mutants_for_source(src, "CnLaw/Indented.lean")
+        self.assertEqual([d.kind for d in decls], ["theorem"])
+        self.assertEqual(mutants, [])
+
+    def test_indented_proof_prefix_identifiers_are_not_boundaries(self) -> None:
+        for name in ("theorem'", "lemma?", "example!", "theorem.foo", "theorem℘"):
+            with self.subTest(name=name):
+                src = (
+                    f"def {name} (x : Nat) : Nat := x\n"
+                    "def x : Nat :=\n"
+                    f"  {name} 42\n"
+                )
+                decls, mutants = smc.generate_mutants_for_source(src, "CnLaw/Indented.lean")
+                self.assertEqual([d.kind for d in decls], ["def", "def"])
+                self.assertEqual(decls[1].end_line, 3)
+                pos = src.index("42")
+                self.assertEqual(len(mutants), 2)
+                self.assertEqual(
+                    {(m.decl_name, m.original, m.replacement,
+                      m.start_offset, m.end_offset, m.line) for m in mutants},
+                    {("x", "42", replacement, pos, pos + 2, 3)
+                     for replacement in ("41", "43")},
+                )
 
 class MutationOperatorTests(unittest.TestCase):
     def test_all_four_operator_families_generated_on_sample(self) -> None:
