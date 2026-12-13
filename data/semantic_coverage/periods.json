@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_02_009",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Autonomy.authorization_iff"
+  },
+  {
+    "law_id": "cn_02_015",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Proceedings",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Assemblies.elapsed_bound"
+  },
+  {
+    "law_id": "cn_02_024",
+    "article": "55",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Macao.vacancy_duties"
+  },
+  {
+    "law_id": "cn_02_033",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Village.handover_iff"
+  },
+  {
+    "law_id": "cn_02_039",
+    "article": "41",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Oversight.filing_iff"
+  },
+  {
+    "law_id": "cn_04_020",
+    "article": "39",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Teacher.thirty_day_scope"
+  },
+  {
+    "law_id": "cn_04_027",
+    "article": "24",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.LawFirm.concurrent"
+  },
+  {
+    "law_id": "cn_04_040",
+    "article": "14",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.PrivateSchool.decision_iff"
+  },
+  {
+    "law_id": "cn_04_072",
+    "article": "49",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Proceedings",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.CommunityCorrection.complete_iff"
+  },
+  {
+    "law_id": "cn_04_079",
+    "article": "23",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Degree.review_window"
+  },
+  {
+    "law_id": "cn_05_005",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Proceedings",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Metrology.application_iff"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "80",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Fiscal",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.FinalAccounts.bound_with_transit"
+  },
+  {
+    "law_id": "cn_05_021",
+    "article": "44",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Fiscal",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.AuditReport.combined_iff"
+  },
+  {
+    "law_id": "cn_05_029",
+    "article": "8",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Institutions",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Construction.trigger_iff"
+  },
+  {
+    "law_id": "cn_05_049",
+    "article": "20",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Fiscal",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.EnvironmentalTax.complete_iff"
+  },
+  {
+    "law_id": "cn_05_050",
+    "article": "9",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Fiscal",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.TobaccoLeaf.both_actions_iff"
+  },
+  {
+    "law_id": "cn_05_053",
+    "article": "13",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Fiscal",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.FarmlandTax.record_iff"
+  },
+  {
+    "law_id": "cn_07_006",
+    "article": "83",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Proceedings",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.Land.stop_during_suit_window"
+  },
+  {
+    "law_id": "cn_09_010",
+    "article": "33",
+    "module": "CnLaw.Semantics.Procedural.StatutoryPeriods.Proceedings",
+    "theorem": "CnLaw.Semantics.StatutoryPeriods.JudicialAssistance.expiry_iff"
+  }
+]
