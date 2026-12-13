@@ -27,11 +27,13 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 
 ---
 
-## 独立三维审查收敛区 / Independent 3-Track Audit (`VERDICT: CONVERGED`)
-> 由一名**未参与撰写**的独立审查者完成只读审查后填写或于 PR 评论区留档（详见 `docs/maintainer-playbook.md`）。
+## 独立三维审查 / Independent 3-Track Audit
+> 由未参与撰写的独立审查者只读审查实际 HEAD，在此处或 PR 评论中记录 SHA 和三轨结果（`PASS` 或 `BLOCK`），修订后复核新的 HEAD 并更新记录。按 [维护者手册](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/maintainer-playbook.md) 将最终占位值替换为 `CONVERGED`（实质问题均已解决）或 `CHANGES_REQUIRED`（仍有实质问题）。
+>
+> An independent reviewer who did not author the changes reviews the actual HEAD read-only, records its SHA and each track result (`PASS` or `BLOCK`) here or in a PR comment, and rechecks the new HEAD and updates the record after revisions. Follow the [maintainer playbook](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/maintainer-playbook.md) and replace the final placeholder with `CONVERGED` if all substantive issues are resolved or `CHANGES_REQUIRED` if any remain.
 
 - **Reviewed Commit SHA**: `<!-- fill reviewed HEAD SHA -->`
-- **Track 1 — Statutory Fidelity & Doctrinal Honesty**: `PASS / CHANGES_REQUIRED`
-- **Track 2 — Pure-Kernel & Engineering Purity**: `PASS / CHANGES_REQUIRED`
-- **Track 3 — Bilingual Editorial & UX Hygiene**: `PASS / CHANGES_REQUIRED`
-- **Final Verdict**: `VERDICT: CONVERGED` <!-- or VERDICT: CHANGES_REQUIRED -->
+- **Track 1 — Statutory Fidelity & Doctrinal Honesty**: `PENDING`
+- **Track 2 — Pure-Kernel & Engineering Purity**: `PENDING`
+- **Track 3 — Bilingual Editorial & UX Hygiene**: `PENDING`
+- **Final Verdict**: `VERDICT: PENDING`
