@@ -20,11 +20,11 @@ def _require_digest(relative_path: str, expected: str, actual: str) -> None:
         raise ValueError(f"Checksum mismatch for {relative_path}: expected {expected}, got {actual}")
 
 
-# `pathlib.PurePath.is_reserved()` was removed in Python 3.15, and its documented replacement
-# `os.path.isreserved()` only exists from 3.13, so neither is available across the declared 3.10+
-# floor and the CI-pinned 3.12. The sibling conditions in `_relative_path` already reject empty
-# segments, traversal, trailing dots and spaces, and every reserved character, so the only part of
-# the standard-library check left to reproduce is its DOS device name set.
+# `pathlib.PurePath.is_reserved()` was removed in Python 3.15. Its documented replacement,
+# `os.path.isreserved()`, is only available on Windows (`ntpath`) from Python 3.13, so it is absent
+# on the POSIX CI even after an interpreter upgrade. The sibling conditions in `_relative_path`
+# already reject empty segments, traversal, trailing dots and spaces, and every reserved character,
+# so the only part of the standard-library check left to reproduce is its DOS device name set.
 _RESERVED_DOS_NAMES = frozenset(
     {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
     | {f"COM{suffix}" for suffix in "123456789\xb9\xb2\xb3"}

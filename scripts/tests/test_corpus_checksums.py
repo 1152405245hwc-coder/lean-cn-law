@@ -12,7 +12,9 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_skeleton
 import verify
-from corpus_checksums import _relative_path, article_directory_digest, read_verified_corpus
+from corpus_checksums import (
+    _RESERVED_DOS_NAMES, _relative_path, article_directory_digest, read_verified_corpus,
+)
 from extract_definitions import definition_report
 from norm_sources import CorpusIndex, Position, Rejection
 
@@ -27,9 +29,9 @@ class CorpusChecksumsTests(unittest.TestCase):
         "corpus/alias./test.md", "corpus/alias /test.md", "corpus/test\x00.md",
     )
 
-    # The device names pinned here match the standard-library reserved-name set exactly
-    # (`pathlib._WIN_RESERVED_NAMES` on 3.12, `ntpath._reserved_names` on 3.13+), so replacing the
-    # removed `PurePath.is_reserved()` call cannot silently narrow the accepted filename space.
+    # Representative device-name sample for the path-level guard; the exhaustive 30-name set is
+    # pinned separately by test_reserved_device_name_set_matches_the_documented_names, so a future
+    # edit cannot silently narrow the accepted filename space.
     reserved_device_paths = tuple(
         f"corpus/{device}{extension}"
         for device in ("CON", "PRN", "AUX", "NUL", "con", "nul", "CoN",
@@ -126,6 +128,14 @@ class CorpusChecksumsTests(unittest.TestCase):
         for name in self.device_lookalike_paths:
             with self.subTest(name=name):
                 self.assertEqual(str(_relative_path(name, "local_file")), name)
+
+    def test_reserved_device_name_set_matches_the_documented_names(self):
+        expected = frozenset(
+            {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"}
+            | {f"COM{suffix}" for suffix in "123456789\u00b9\u00b2\u00b3"}
+            | {f"LPT{suffix}" for suffix in "123456789\u00b9\u00b2\u00b3"}
+        )
+        self.assertEqual(_RESERVED_DOS_NAMES, expected)
 
     def test_rejects_linked_entries_and_ancestors(self):
         linked_file = self.root / "linked.md"
