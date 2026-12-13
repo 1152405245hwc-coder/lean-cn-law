@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LEAN-CHINA-LAW — 中国法律体系形式化建模与立法验证</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
-  <meta name="description" content="LEAN-CHINA-LAW 是中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目，致力于构建覆盖中国完整法律体系的形式化建模与立法验证基础设施，提供面向广泛大众的分期公众报告与面向法学与立法界线的分期研究报告。">
+  <meta name="description" content="LEAN-CHINA-LAW 是中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目，致力于构建覆盖中国完整法律体系的形式化建模与立法验证基础设施，提供面向广泛大众的分期公众报告与面向法学与立法界的分期研究报告。">
   <link rel="canonical" href="https://lean-cn-law.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -30,12 +30,12 @@
       </a>
       <nav class="header-nav" aria-label="主导航">
         <a href="index.html" aria-current="page">门户</a>
-        <a href="docs/dashboard.html">进度仪表盘</a>
-        <a href="defects/index.html">复核中心</a>
         <a href="docs/about-lean.html">认识 Lean</a>
         <a href="public/index.html">公众报告</a>
         <a href="research/index.html">研究报告</a>
         <a href="docs/roadmap.html">演进路线</a>
+        <a href="docs/dashboard.html">进度仪表盘</a>
+        <a href="defects/index.html">复核中心</a>
         <a href="docs/contributing.html">参与共建</a>
         <a class="lang-switch" href="en/index.html" aria-label="Switch to English">EN</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
@@ -55,10 +55,10 @@
           LEAN-CHINA-LAW 是<strong>中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目</strong>。我们逐字对照国家法律法规数据库现行文本，借助交互式定理证明器检验法律条文中的计算公式、先后顺位与逻辑衔接，在法律适用和修订之前发现隐蔽的计算断崖与规则盲区，并对修法方案进行严密的前置验证。
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="defects/index.html">疑似漏洞复核中心 →</a>
-          <a class="action-secondary" href="docs/dashboard.html">详细进度仪表盘</a>
+          <a class="action-primary" href="docs/about-lean.html">认识 Lean →</a>
           <a class="action-secondary" href="public/phase-2.html">第二期公众报告</a>
-          <a class="action-secondary" href="docs/about-lean.html">从零认识 Lean</a>
+          <a class="action-secondary" href="docs/dashboard.html">详细进度仪表盘</a>
+          <a class="action-secondary" href="defects/index.html">疑似漏洞复核中心</a>
         </div>
       </div>
 
@@ -69,48 +69,6 @@
           <span class="hero-art-seal">谕示裁定枢机</span>
         </figcaption>
       </figure>
-    </section>
-
-    <!-- Live Progress Ledger -->
-    <section class="portal-section" id="progress">
-      <div class="section-header">
-        <h2 class="section-title">覆盖与复核进度</h2>
-      </div>
-<!-- portal-progress:start -->
-      <div class="progress-ledger">
-        <div class="progress-ledger-row">
-          <div class="progress-ledger-label">全国 300 部法律基础形式化</div>
-          <div class="progress-ledger-body">
-            <div class="progress-ledger-meter">
-              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
-              <span class="progress-ledger-pct">100%</span>
-            </div>
-            <p class="progress-ledger-detail">全部 300 / 300 部现行全国性法律完成基础形式化与全网体检（覆盖 23,256 条实质条文、48,546 条逐字核验规则，完成静态、双模型语义与 Z3 数值全扫），并完成 584 部现行国务院行政法规静态体检基线</p>
-          </div>
-        </div>
-        <div class="progress-ledger-row">
-          <div class="progress-ledger-label">逐条深度形式化（Lean 4）</div>
-          <div class="progress-ledger-body">
-            <div class="progress-ledger-meter">
-              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
-              <span class="progress-ledger-pct">5.3%</span>
-            </div>
-            <p class="progress-ledger-detail">覆盖全部 8 大法律部门，深度建模 106 部法律法规、4,973 条法条，完成 11,018 项规则逻辑验证（含 16 / 300 部全国性法律、36 件司法解释、16 部行政法规、38 件部门规章与地方细则）</p>
-          </div>
-        </div>
-        <div class="progress-ledger-row">
-          <div class="progress-ledger-label">法律漏洞发现与人工复核</div>
-          <div class="progress-ledger-body">
-            <div class="progress-ledger-meter">
-              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
-              <span class="progress-ledger-pct">2.9%</span>
-            </div>
-            <p class="progress-ledger-detail">已人工复核实锤 16 项 · 机器筛出待人工复核 534 项（其中 333 项已附 Lean 4 数学证明）——<a href="docs/dashboard.html">详细进度仪表盘 →</a> · <a href="defects/index.html">疑似漏洞复核中心 →</a></p>
-          </div>
-        </div>
-      </div>
-      <p><a class="action-secondary" href="review.html">查看线索，参与法学复核 →</a></p>
-<!-- portal-progress:end -->
     </section>
 
     <!-- Series 1: Public Reports -->
@@ -192,6 +150,48 @@
       </div>
     </section>
 
+    <!-- Live Progress Ledger -->
+    <section class="portal-section" id="progress">
+      <div class="section-header">
+        <h2 class="section-title">覆盖与复核进度</h2>
+      </div>
+<!-- portal-progress:start -->
+      <div class="progress-ledger">
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">全国 300 部法律基础形式化</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
+              <span class="progress-ledger-pct">100%</span>
+            </div>
+            <p class="progress-ledger-detail">全部 300 / 300 部现行全国性法律完成基础形式化与全网体检（覆盖 23,256 条实质条文、48,546 条逐字核验规则，完成静态、双模型语义与 Z3 数值全扫），并完成 584 部现行国务院行政法规静态体检基线</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">逐条深度形式化（Lean 4）</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
+              <span class="progress-ledger-pct">5.3%</span>
+            </div>
+            <p class="progress-ledger-detail">覆盖全部 8 大法律部门，深度建模 106 部法律法规、4,973 条法条，完成 11,018 项规则逻辑验证（含 16 / 300 部全国性法律、36 件司法解释、16 部行政法规、38 件部门规章与地方细则）</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">法律漏洞发现与人工复核</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
+              <span class="progress-ledger-pct">2.9%</span>
+            </div>
+            <p class="progress-ledger-detail">已人工复核实锤 16 项 · 机器筛出待人工复核 534 项（其中 333 项已附 Lean 4 数学证明）——<a href="docs/dashboard.html">详细进度仪表盘 →</a> · <a href="defects/index.html">疑似漏洞复核中心 →</a></p>
+          </div>
+        </div>
+      </div>
+      <p><a class="action-secondary" href="review.html">查看线索，参与法学复核 →</a></p>
+<!-- portal-progress:end -->
+    </section>
+
     <!-- Cross-Phase Project Resources (Zero Overlap) -->
     <section class="portal-section" id="project">
       <div class="section-header">
@@ -199,22 +199,6 @@
       </div>
 
       <div class="doc-directory">
-        <a class="doc-item" href="docs/dashboard.html">
-          <h3 class="doc-item-title">
-            <span>详细进度仪表盘</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">实时查阅八大法律部门覆盖矩阵、基础形式化与逐条深度形式化拆解、五通道去重漏斗及纯内核公理审计汇总。</p>
-        </a>
-
-        <a class="doc-item" href="defects/index.html">
-          <h3 class="doc-item-title">
-            <span>疑似漏洞复核中心</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">按双桶复核状态、八大法律部门、Lean 4 证明状态与关键词即时筛选全部候选线索，零代码一键直达法学复核。</p>
-        </a>
-
         <a class="doc-item" href="docs/about-lean.html">
           <h3 class="doc-item-title">
             <span>认识 Lean：原理、架构与前景</span>
@@ -229,6 +213,22 @@
             <span aria-hidden="true">→</span>
           </h3>
           <p class="doc-item-desc">第一、二阶段已完成；第三阶段全面推进 300 部全国性法律批量体检、司法解释深度形式化、案例反演校准与地方规章专题对照（M3.1–M3.6）。</p>
+        </a>
+
+        <a class="doc-item" href="docs/dashboard.html">
+          <h3 class="doc-item-title">
+            <span>详细进度仪表盘</span>
+            <span aria-hidden="true">→</span>
+          </h3>
+          <p class="doc-item-desc">按八大法律部门查看基础形式化与逐条深度建模的进度、去重后的问题数量及 Lean 4 公理审计结果。</p>
+        </a>
+
+        <a class="doc-item" href="defects/index.html">
+          <h3 class="doc-item-title">
+            <span>疑似漏洞复核中心</span>
+            <span aria-hidden="true">→</span>
+          </h3>
+          <p class="doc-item-desc">按法律部门、复核进度、证明状态或关键词筛选问题，查阅依据并提交法学复核意见。</p>
         </a>
 
         <a class="doc-item" href="docs/audit-log.html">
@@ -300,10 +300,10 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="docs/dashboard.html">进度仪表盘</a>
-        <a href="defects/index.html">复核中心</a>
         <a href="public/index.html">公众报告</a>
         <a href="research/index.html">研究报告</a>
+        <a href="docs/dashboard.html">进度仪表盘</a>
+        <a href="defects/index.html">复核中心</a>
         <a href="docs/contributing.html">参与共建</a>
         <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>
         <a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -30,12 +30,12 @@
       </a>
       <nav class="header-nav" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Portal</a>
-        <a href="docs/dashboard.html">Dashboard</a>
-        <a href="defects/index.html">Defects</a>
         <a href="docs/about-lean.html">About Lean</a>
         <a href="public/index.html">Public Reports</a>
         <a href="research/index.html">Research Reports</a>
         <a href="docs/roadmap.html">Roadmap</a>
+        <a href="docs/dashboard.html">Dashboard</a>
+        <a href="defects/index.html">Defects</a>
         <a href="docs/contributing.html">Contribute</a>
         <a class="lang-switch" href="../index.html" aria-label="切换中文">中文</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle reading theme">
@@ -55,10 +55,10 @@
           LEAN-CHINA-LAW is <strong>China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification</strong>. Working verbatim from authoritative texts in the National Laws and Regulations Database, we apply interactive theorem proving to audit statutory formulas, priority orders, and logical transitions—surfacing hidden arithmetic cliffs and drafting blind spots before statutes are applied or revised, and rigorously testing proposed amendments in advance.
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="defects/index.html">Defect Review Center →</a>
-          <a class="action-secondary" href="docs/dashboard.html">Progress Dashboard</a>
+          <a class="action-primary" href="docs/about-lean.html">About Lean →</a>
           <a class="action-secondary" href="public/phase-2.html">Phase 2 Public Report</a>
-          <a class="action-secondary" href="docs/about-lean.html">What Is Lean?</a>
+          <a class="action-secondary" href="docs/dashboard.html">Progress Dashboard</a>
+          <a class="action-secondary" href="defects/index.html">Defect Review Center</a>
         </div>
       </div>
 
@@ -69,48 +69,6 @@
           <span class="hero-art-seal">谕示裁定枢机</span>
         </figcaption>
       </figure>
-    </section>
-
-    <!-- Live Progress Ledger -->
-    <section class="portal-section" id="progress">
-      <div class="section-header">
-        <h2 class="section-title">Coverage &amp; Review Progress</h2>
-      </div>
-<!-- portal-progress:start -->
-      <div class="progress-ledger">
-        <div class="progress-ledger-row">
-          <div class="progress-ledger-label">300 National Laws: Baseline</div>
-          <div class="progress-ledger-body">
-            <div class="progress-ledger-meter">
-              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
-              <span class="progress-ledger-pct">100%</span>
-            </div>
-            <p class="progress-ledger-detail">All 300 / 300 active national laws completed baseline formalization and full-network sweeps (23,256 substantive articles, 48,546 verbatim-verified rules across static, dual-model semantic, and Z3 audits), plus a static audit baseline across 584 active State Council administrative regulations</p>
-          </div>
-        </div>
-        <div class="progress-ledger-row">
-          <div class="progress-ledger-label">Article-by-Article Deep Formalization</div>
-          <div class="progress-ledger-body">
-            <div class="progress-ledger-meter">
-              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
-              <span class="progress-ledger-pct">5.3%</span>
-            </div>
-            <p class="progress-ledger-detail">Covering all 8 legal departments: 106 laws &amp; regulations, 4,973 articles, and 11,018 verified rule logic checks (16 / 300 national laws, 36 judicial interpretations, 16 administrative regulations, and 38 departmental &amp; local rules)</p>
-          </div>
-        </div>
-        <div class="progress-ledger-row">
-          <div class="progress-ledger-label">Defect Discovery &amp; Legal Review</div>
-          <div class="progress-ledger-body">
-            <div class="progress-ledger-meter">
-              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
-              <span class="progress-ledger-pct">2.9%</span>
-            </div>
-            <p class="progress-ledger-detail">16 confirmed by human review · 534 machine-screened candidates awaiting human legal review (333 backed by Lean 4 mathematical proofs) — <a href="docs/dashboard.html">Progress Dashboard →</a> · <a href="defects/index.html">Defect Review Center →</a></p>
-          </div>
-        </div>
-      </div>
-      <p><a class="action-secondary" href="review.html">Review a legal question →</a></p>
-<!-- portal-progress:end -->
     </section>
 
     <!-- Series 1: Public Reports -->
@@ -192,6 +150,48 @@
       </div>
     </section>
 
+    <!-- Live Progress Ledger -->
+    <section class="portal-section" id="progress">
+      <div class="section-header">
+        <h2 class="section-title">Coverage &amp; Review Progress</h2>
+      </div>
+<!-- portal-progress:start -->
+      <div class="progress-ledger">
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">300 National Laws: Baseline</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill" style="width:100.0%"></span></div>
+              <span class="progress-ledger-pct">100%</span>
+            </div>
+            <p class="progress-ledger-detail">All 300 / 300 active national laws completed baseline formalization and full-network sweeps (23,256 substantive articles, 48,546 verbatim-verified rules across static, dual-model semantic, and Z3 audits), plus a static audit baseline across 584 active State Council administrative regulations</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">Article-by-Article Deep Formalization</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:5.3%"></span></div>
+              <span class="progress-ledger-pct">5.3%</span>
+            </div>
+            <p class="progress-ledger-detail">Covering all 8 legal departments: 106 laws &amp; regulations, 4,973 articles, and 11,018 verified rule logic checks (16 / 300 national laws, 36 judicial interpretations, 16 administrative regulations, and 38 departmental &amp; local rules)</p>
+          </div>
+        </div>
+        <div class="progress-ledger-row">
+          <div class="progress-ledger-label">Defect Discovery &amp; Legal Review</div>
+          <div class="progress-ledger-body">
+            <div class="progress-ledger-meter">
+              <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
+              <span class="progress-ledger-pct">2.9%</span>
+            </div>
+            <p class="progress-ledger-detail">16 confirmed by human review · 534 machine-screened candidates awaiting human legal review (333 backed by Lean 4 mathematical proofs) — <a href="docs/dashboard.html">Progress Dashboard →</a> · <a href="defects/index.html">Defect Review Center →</a></p>
+          </div>
+        </div>
+      </div>
+      <p><a class="action-secondary" href="review.html">Review a legal question →</a></p>
+<!-- portal-progress:end -->
+    </section>
+
     <!-- Cross-Phase Project Resources (Zero Overlap) -->
     <section class="portal-section" id="project">
       <div class="section-header">
@@ -199,22 +199,6 @@
       </div>
 
       <div class="doc-directory">
-        <a class="doc-item" href="docs/dashboard.html">
-          <h3 class="doc-item-title">
-            <span>Progress Dashboard</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Live official 8-department coverage matrix, Baseline vs. Deep Formalization breakdown, five-channel deduplication funnel, and pure-kernel Lean 4 audit totals.</p>
-        </a>
-
-        <a class="doc-item" href="defects/index.html">
-          <h3 class="doc-item-title">
-            <span>Defect Review Center</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Zero-code interactive workbench filtering every confirmed finding and machine-screened candidate by review bucket, 8 legal departments, Lean 4 proof coverage, and keyword.</p>
-        </a>
-
         <a class="doc-item" href="docs/about-lean.html">
           <h3 class="doc-item-title">
             <span>About Lean: Principles, Architecture &amp; Vision</span>
@@ -229,6 +213,22 @@
             <span aria-hidden="true">→</span>
           </h3>
           <p class="doc-item-desc">Stages I and II are complete; Stage III advances 300-statute national diagnostics, deep judicial-interpretation modeling, case-law calibration, and cross-province rule comparisons (M3.1–M3.6).</p>
+        </a>
+
+        <a class="doc-item" href="docs/dashboard.html">
+          <h3 class="doc-item-title">
+            <span>Progress Dashboard</span>
+            <span aria-hidden="true">→</span>
+          </h3>
+          <p class="doc-item-desc">Compare baseline and detailed modeling across eight fields of law, review distinct findings and check Lean 4 axiom audits.</p>
+        </a>
+
+        <a class="doc-item" href="defects/index.html">
+          <h3 class="doc-item-title">
+            <span>Defect Review Center</span>
+            <span aria-hidden="true">→</span>
+          </h3>
+          <p class="doc-item-desc">Filter by field of law, review status, proof availability or keyword, examine the evidence and submit a legal review.</p>
         </a>
 
         <a class="doc-item" href="docs/audit-log.html">
@@ -300,10 +300,10 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="docs/dashboard.html">Dashboard</a>
-        <a href="defects/index.html">Defect Review</a>
         <a href="public/index.html">Public Reports</a>
         <a href="research/index.html">Research Reports</a>
+        <a href="docs/dashboard.html">Dashboard</a>
+        <a href="defects/index.html">Defect Review</a>
         <a href="docs/contributing.html">Contribute</a>
         <a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub Repository</a>
         <a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>

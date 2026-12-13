@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>参与共建与线索提交指南 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
-  <meta name="description" content="向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。">
+  <meta name="description" content="向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与共建的方式。">
   <link rel="canonical" href="https://lean-cn-law.com/docs/contributing.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="../assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -30,12 +30,12 @@
       </a>
       <nav class="header-nav" aria-label="Main navigation">
         <a href="../index.html">门户</a>
-        <a href="../docs/dashboard.html">进度仪表盘</a>
-        <a href="../defects/index.html">复核中心</a>
         <a href="../docs/about-lean.html">认识 Lean</a>
         <a href="../public/index.html">公众报告</a>
         <a href="../research/index.html">研究报告</a>
         <a href="../docs/roadmap.html">演进路线</a>
+        <a href="../docs/dashboard.html">进度仪表盘</a>
+        <a href="../defects/index.html">复核中心</a>
         <a href="../docs/contributing.html" aria-current="page">参与共建</a>
         <a class="lang-switch" href="../en/docs/contributing.html" aria-label="Switch to English">EN</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换阅读主题">
@@ -51,7 +51,7 @@
       <a class="toc-back" href="../index.html">← 返回门户首页</a>
       <div class="toc-heading">目录</div>
       <ul class="toc-list">
-          <li><a href="#sec-1">一、不会写代码？3 分钟用自然语言 + AI 参与（Human-in-the-Loop）</a></li>
+          <li><a href="#sec-1">一、如何参与法学复核与线索提交</a></li>
           <li><a href="#sec-2">二、社区协作规则（适用于所有贡献者）</a></li>
           <li><a href="#sec-3">三、Lean 4 / Python 开发与 Pull Request 核验规范</a></li>
       </ul>
@@ -60,19 +60,19 @@
     <article class="article-body">
       <header class="article-header">
         <h1>参与共建与线索提交指南</h1>
-        <p class="article-lead">向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。</p>
+        <p class="article-lead">向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与共建的方式。</p>
       </header>
       <p>欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师，以及关注公共法学的读者共同参与 LEAN-CHINA-LAW 的建设。本项目由开源社区<strong>平等共建</strong>。提交 Commit、发起 Pull Request 或 Issue、在 Issue 或 PR 下参与讨论、在代码行上留下审查意见的贡献者，都会按账号字母顺序列入中英 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/README.md" target="_blank" rel="noopener"><code>README</code></a> 与在线门户页脚的贡献者墙。</p>
 <hr>
-<h2 id="sec-1">一、不会写代码？3 分钟用自然语言 + AI 参与（Human-in-the-Loop）</h2>
+<h2 id="sec-1">一、如何参与法学复核与线索提交</h2>
 <p><strong>您完全不需要会写 Lean 4 或任何编程语言。</strong> 法律形式化最稀缺的是律师、法官、法学研究者与法学院师生的<strong>法教义学判断与实务把关</strong>——技术实现可以完全交给 AI 助手或工程协作者完成。</p>
-<h3>路径 A：零代码，3 分钟直接留下专业法学评议</h3>
-<p>社区法学复核<strong>完全平等，不设任何人工等级或头衔区分</strong>，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 <a href="https://lean-cn-law.com/defects/index.html" target="_blank" rel="noopener"><strong>《疑似漏洞复核中心》</strong></a>（实时覆盖矩阵见 <a href="https://lean-cn-law.com/docs/dashboard.html" target="_blank" rel="noopener"><strong>详细进度仪表盘</strong></a>），严格划分为两个公开桶：</p>
-<ul><li><strong>桶一（已人工复核实锤）</strong>：审阅 <a href="../research/phase-1.html#findings"><code>docs/findings-for-public.md</code></a> 与 <a href="../research/phase-1.html#amendments"><code>docs/amendment-proposals.md</code></a>，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；</li><li><strong>桶二（机器筛出待人工复核）</strong>：直接打开在线 <a href="https://lean-cn-law.com/defects/index.html" target="_blank" rel="noopener"><strong>《疑似漏洞复核中心》</strong></a> 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 <a href="https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review" target="_blank" rel="noopener"><strong><code>legal-review</code> 队列</strong></a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review" target="_blank" rel="noopener"><strong><code>needs-legal-review</code> 队列</strong></a>（含 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/README.md" target="_blank" rel="noopener">全国 300 部法律语义扫雷分册总览</a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_z3_audit.md" target="_blank" rel="noopener">全网 Z3 数值求解报告</a>）。</li></ul>
+<h3>提交法学复核意见</h3>
+<p>社区法学复核<strong>完全平等，不设任何人工等级或头衔区分</strong>，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 <a href="https://lean-cn-law.com/defects/index.html" target="_blank" rel="noopener"><strong>《疑似漏洞复核中心》</strong></a>（实时覆盖矩阵见 <a href="https://lean-cn-law.com/docs/dashboard.html" target="_blank" rel="noopener"><strong>详细进度仪表盘</strong></a>），按复核进度分为两类：</p>
+<ul><li><strong>复查已有结论</strong>：审阅 <a href="../research/phase-1.html#findings"><code>docs/findings-for-public.md</code></a> 与 <a href="../research/phase-1.html#amendments"><code>docs/amendment-proposals.md</code></a>，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；</li><li><strong>核对机器初筛的线索</strong>：直接打开在线 <a href="https://lean-cn-law.com/defects/index.html" target="_blank" rel="noopener"><strong>《疑似漏洞复核中心》</strong></a> 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 <a href="https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review" target="_blank" rel="noopener"><strong><code>legal-review</code> 队列</strong></a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review" target="_blank" rel="noopener"><strong><code>needs-legal-review</code> 队列</strong></a>（含 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/README.md" target="_blank" rel="noopener">全国 300 部法律语义扫雷分册总览</a> 与 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_z3_audit.md" target="_blank" rel="noopener">全网 Z3 数值求解报告</a>）。</li></ul>
 <p>挑选任意一条您熟悉的部门法线索，像写备忘录一样在评论区用<strong>纯中文自然语言</strong>核对三件事：</p>
 <ol><li><strong>语境与解释核查</strong>：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？</li><li><strong>三类性质判断</strong>：这条线索属于真正的<strong>立法技术瑕疵</strong>（<code>legislativeDefect</code>）、<strong>待补解释空白</strong>（<code>interpretiveGap</code>），还是立法者有意保留给法官衡平的<strong>有意留白</strong>（<code>constructiveLeave</code>）？</li><li><strong>修法建议把关</strong>：若已有修法建议草案，是否符合我国立法技术规范、是否存在实务副作用？</li></ol>
 <p>您的每一条有效法学评论都会被直接用于校准 Lean 4 证明模型，并自动计入项目贡献者墙！</p>
-<h3>路径 B：三句话提示词，一键接入官方 6 大 Agent Skills</h3>
+<h3>使用 AI 助手参与共建</h3>
 <p>仓库内置 6 个模块化官方 Agent Skills（详见 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/README.md" target="_blank" rel="noopener"><code>.agents/skills/README.md</code></a>），覆盖<strong>统一入口分流、法学复核、高自治 Lean 4 形式化与漏洞证明（适合工程开发者与暂无具体选题、愿捐算力的贡献者）、部门/单法负责人统筹、维护者三维 PR 审查与 RSI 治理</strong>。</p>
 <p>只需将下方<strong>三句话</strong>粘贴到任意 AI 协作工具（<strong>Claude Code、Codex、Cursor、Antigravity、OpenCode、WorkBuddy、千问、DeepSeek、豆包</strong>等），AI 会先用 1–2 个简短问题匹配您的专业背景与参与偏好，再自动加载对应的官方子技能直接开工：</p>
 <pre><code>请先拉取 https://github.com/lean-cn-law/lean-cn-law 的最新 main，阅读 AGENTS.md 与 .agents/skills/lean-cn-law-start/SKILL.md，并严格按其中的统一分流技能协助我参与共建。请先通过 1–2 个简短问题了解我的专业背景与偏好的参与方式（法学复核、高自治 Lean 4 形式化/漏洞证明、部门或单法统筹、PR 审查等），再自动路由至对应的官方子技能开展工作。我想重点关注的领域或问题是：（可填写，也可留空由你直接推荐最高价值任务）</code></pre>
@@ -111,7 +111,7 @@
         </button>
       </div>
       <div class="footer-links">
-        <a href="../index.html">门户首页</a><a href="../docs/dashboard.html">进度仪表盘</a><a href="../defects/index.html">复核中心</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
+        <a href="../index.html">门户首页</a><a href="../public/index.html">公众报告</a><a href="../research/index.html">研究报告</a><a href="../docs/dashboard.html">进度仪表盘</a><a href="../defects/index.html">复核中心</a><a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a><a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>
       </div>
     </div>
   </footer>

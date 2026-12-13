@@ -4,16 +4,16 @@ We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law stu
 
 ---
 
-## 1. No Coding Needed? Join in 3 Minutes with Plain Language + AI (Human-in-the-Loop)
+## 1. Reviewing provisions and sharing leads
 
 **You do not need to know Lean 4 or write a single line of code.** The scarcest resource in formalizing statutory law is doctrinal expertise from lawyers, judges, legal scholars, and law students—your AI assistant or engineering collaborators can handle all formal coding and verification.
 
-### Path A: Zero Code — Leave a Doctrinal Review Comment in 3 Minutes
+### Submit a legal review
 
-Community legal review is **completely equal, with zero artificial rank tiers or titles**—every comment is evaluated strictly on statutory authority and doctrinal reasoning. All deduplicated findings and leads flow through the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) (live breakdown on the [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html)), organized into exactly two public buckets:
+Community legal review is **completely equal, with zero artificial rank tiers or titles**—every comment is evaluated strictly on statutory authority and doctrinal reasoning. All deduplicated findings and leads flow through the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) (live breakdown on the [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html)), grouped by review status:
 
-- **Bucket 1 (Confirmed & Doctrinally Adjudicated)**: Inspect [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) for overlooked judicial interpretations, departmental rules, or Guiding Cases.
-- **Bucket 2 (Machine-Screened Candidates Awaiting Review)**: Filter directly in the interactive [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) by legal department and Lean 4 proof status, or open the durable [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and [**`needs-legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review) (backed by the 8-department [300-Statute Semantic Audit Dossiers](reports/national_300_semantic_audit/README.md) and [National Z3 Audit Report](reports/national_300_z3_audit.md)).
+- **Revisit reviewed findings**: Inspect [`docs/en/findings-for-public.md`](docs/en/findings-for-public.md) and [`docs/en/amendment-proposals.md`](docs/en/amendment-proposals.md) for overlooked judicial interpretations, departmental rules, or Guiding Cases.
+- **Check machine-screened candidates**: Filter directly in the interactive [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) by legal department and Lean 4 proof status, or open the durable [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) and [**`needs-legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review) (backed by the 8-department [300-Statute Semantic Audit Dossiers](reports/national_300_semantic_audit/README.md) and [National Z3 Audit Report](reports/national_300_z3_audit.md)).
 
 Pick any flagged provision in your practice area and post a plain-language legal comment checking three things:
 1. **Statutory & regulatory context**: Has an active judicial interpretation, administrative regulation, ministerial rule, registration specification, or Guiding Case already resolved or clarified this edge case?
@@ -22,7 +22,7 @@ Pick any flagged provision in your practice area and post a plain-language legal
 
 Every substantive review comment directly calibrates our Lean 4 models and automatically earns equal recognition on the Contributor Wall.
 
-### Path B: One 3-Sentence Prompt — Launch the 6 Official Agent Skills
+### Contributing with an AI assistant
 
 This repository ships 6 modular official Agent Skills (see [`.agents/skills/README.md`](.agents/skills/README.md)) covering **unified entry triage, doctrinal legal review, high-autonomy Lean 4 formalization & defect proofs (for both engineers and zero-idea compute contributors), department/statute lead coordination, maintainer 3-track PR review, and owner RSI governance**.
 

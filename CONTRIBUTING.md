@@ -4,16 +4,16 @@
 
 ---
 
-## 一、不会写代码？3 分钟用自然语言 + AI 参与（Human-in-the-Loop）
+## 一、如何参与法学复核与线索提交
 
 **您完全不需要会写 Lean 4 或任何编程语言。** 法律形式化最稀缺的是律师、法官、法学研究者与法学院师生的**法教义学判断与实务把关**——技术实现可以完全交给 AI 助手或工程协作者完成。
 
-### 路径 A：零代码，3 分钟直接留下专业法学评议
+### 提交法学复核意见
 
-社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），严格划分为两个公开桶：
+社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），按复核进度分为两类：
 
-- **桶一（已人工复核实锤）**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
-- **桶二（机器筛出待人工复核）**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
+- **复查已有结论**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
+- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
 
 挑选任意一条您熟悉的部门法线索，像写备忘录一样在评论区用**纯中文自然语言**核对三件事：
 1. **语境与解释核查**：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？
@@ -22,7 +22,7 @@
 
 您的每一条有效法学评论都会被直接用于校准 Lean 4 证明模型，并自动计入项目贡献者墙！
 
-### 路径 B：三句话提示词，一键接入官方 6 大 Agent Skills
+### 使用 AI 助手参与共建
 
 仓库内置 6 个模块化官方 Agent Skills（详见 [`.agents/skills/README.md`](.agents/skills/README.md)），覆盖**统一入口分流、法学复核、高自治 Lean 4 形式化与漏洞证明（适合工程开发者与暂无具体选题、愿捐算力的贡献者）、部门/单法负责人统筹、维护者三维 PR 审查与 RSI 治理**。
 

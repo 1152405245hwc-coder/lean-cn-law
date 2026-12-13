@@ -75,7 +75,7 @@ ZH_DOC_SPECS = [
         "lang": "zh",
         "lang_switch_href": "../en/docs/contributing.html",
         "page_title": "参与共建与线索提交指南",
-        "description": "向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与补充的方式。",
+        "description": "向 LEAN-CHINA-LAW 提交疑似法条漏洞线索、法学复核意见、提名新法规或借助 AI 助手参与共建的方式。",
     },
     {
         "src": ROOT / "docs" / "audit-log.md",
@@ -584,6 +584,28 @@ def parse_list(
     return f"<{tag}>" + "".join(items) + f"</{tag}>", i
 
 
+# The navigation test also checks the hand-authored landing pages.
+# Mobile navigation clones the header, preserving keyboard and reading order.
+NAVIGATION = (
+    ("home", "index.html", "门户", "Portal"),
+    ("lean", "docs/about-lean.html", "认识 Lean", "About Lean"),
+    ("public", "public/index.html", "公众报告", "Public Reports"),
+    ("research", "research/index.html", "研究报告", "Research Reports"),
+    ("roadmap", "docs/roadmap.html", "演进路线", "Roadmap"),
+    ("dashboard", "docs/dashboard.html", "进度仪表盘", "Dashboard"),
+    ("defects", "defects/index.html", "复核中心", "Defects"),
+    ("contributing", "docs/contributing.html", "参与共建", "Contribute"),
+)
+
+
+def navigation(lang: str, active: str) -> str:
+    links = []
+    for key, path, zh, en in NAVIGATION:
+        current = ' aria-current="page"' if active == key else ""
+        links.append(f'<a href="../{path}"{current}>{en if lang == "en" else zh}</a>')
+    return "\n        ".join(links)
+
+
 def render_shell(
     *,
     lang: str,
@@ -604,9 +626,6 @@ def render_shell(
     html_lang = "en" if is_en else "zh-CN"
     author_meta = author_meta or ("Yin-Kai Yu (余荫铠)" if is_en else "余荫铠 (Yin-Kai Yu)")
 
-    def nav_attr(key: str) -> str:
-        return ' aria-current="page"' if nav_active == key else ""
-
     toc_items = "\n".join(
         f'          <li><a href="#{sec_id}">{html.escape(label)}</a></li>'
         for sec_id, label in toc
@@ -620,7 +639,6 @@ def render_shell(
     )
 
     if is_en:
-        nav_labels = ("Portal", "Dashboard", "Defects", "About Lean", "Public Reports", "Research Reports", "Roadmap", "Contribute")
         lang_btn = f'<a class="lang-switch" href="{html.escape(lang_switch_href, quote=True)}" aria-label="切换中文">中文</a>'
         theme_label = "Pneuma"
         theme_aria = "Toggle reading theme"
@@ -637,16 +655,15 @@ def render_shell(
         epigraph_title = "Cycle epigraph and tribute"
         footer_links = (
             '<a href="../index.html">Portal</a>'
-            '<a href="../docs/dashboard.html">Dashboard</a>'
-            '<a href="../defects/index.html">Defect Review</a>'
             '<a href="../public/index.html">Public Reports</a>'
             '<a href="../research/index.html">Research Reports</a>'
+            '<a href="../docs/dashboard.html">Dashboard</a>'
+            '<a href="../defects/index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
-        nav_labels = ("门户", "进度仪表盘", "复核中心", "认识 Lean", "公众报告", "研究报告", "演进路线", "参与共建")
         lang_btn = f'<a class="lang-switch" href="{html.escape(lang_switch_href, quote=True)}" aria-label="Switch to English">EN</a>'
         theme_label = "芒"
         theme_aria = "切换阅读主题"
@@ -663,10 +680,10 @@ def render_shell(
         epigraph_title = "点击切换题记与彩蛋"
         footer_links = (
             '<a href="../index.html">门户首页</a>'
-            '<a href="../docs/dashboard.html">进度仪表盘</a>'
-            '<a href="../defects/index.html">复核中心</a>'
             '<a href="../public/index.html">公众报告</a>'
             '<a href="../research/index.html">研究报告</a>'
+            '<a href="../docs/dashboard.html">进度仪表盘</a>'
+            '<a href="../defects/index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
@@ -685,7 +702,7 @@ def render_shell(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -696,14 +713,7 @@ def render_shell(
         {BRAND_SVG}
       </a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="../index.html">{nav_labels[0]}</a>
-        <a href="../docs/dashboard.html"{nav_attr('dashboard')}>{nav_labels[1]}</a>
-        <a href="../defects/index.html"{nav_attr('defects')}>{nav_labels[2]}</a>
-        <a href="../docs/about-lean.html"{nav_attr('lean')}>{nav_labels[3]}</a>
-        <a href="../public/index.html"{nav_attr('public')}>{nav_labels[4]}</a>
-        <a href="../research/index.html"{nav_attr('research')}>{nav_labels[5]}</a>
-        <a href="../docs/roadmap.html"{nav_attr('roadmap')}>{nav_labels[6]}</a>
-        <a href="../docs/contributing.html"{nav_attr('contributing')}>{nav_labels[7]}</a>
+        {navigation(lang, nav_active)}
         {lang_btn}
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="{theme_aria}">
           <span class="arkhe-dot"></span>
@@ -1195,6 +1205,33 @@ def _load_dashboard_data(root: Path = ROOT) -> dict:
     }
 
 
+def dashboard_table(headers, rows, *, numeric=(), caption="", layout=""):
+    """Render a semantic table with the same headings beside narrow-screen values.
+
+    Labels are plain text. Cell contents are HTML assembled by the dashboard.
+    """
+    headings = [html.escape(label) for label in headers]
+    parts = [f'<div class="dashboard-table {layout}"><table>']
+    if caption:
+        parts.append(f"<caption>{html.escape(caption)}</caption>")
+    parts.append("<thead><tr>")
+    for col, label in enumerate(headings):
+        align = ' class="num"' if col in numeric else ""
+        parts.append(f'<th scope="col"{align}>{label}</th>')
+    parts.append("</tr></thead>\n<tbody>")
+    for row in rows:
+        if len(row) != len(headers):
+            raise ValueError(f"Wrong cell count in dashboard row {row[0]}")
+        parts.append(f'<tr><th scope="row">{row[0]}</th>')
+        for col, value in enumerate(row[1:], 1):
+            align = ' class="num"' if col in numeric else ""
+            parts.append(f'<td{align}><span class="cell-label" aria-hidden="true">{headings[col]}</span>'
+                         f'<span class="cell-value">{value}</span></td>')
+        parts.append("</tr>\n")
+    parts.append("</tbody></table></div>")
+    return "".join(parts)
+
+
 def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = None) -> str:
     """Render minimalist book-editorial Progress Dashboard (site/{,en/}docs/dashboard.html)."""
     from urllib.parse import quote as url_quote
@@ -1216,7 +1253,8 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     review_width = max(3.0, min(100.0, p["review_pct"]))
 
     # Build 8-department + Constitution coverage matrix rows
-    dept_rows_html: list[str] = []
+    coverage_rows = []
+    review_rows = []
     for d in ledger["by_department"]:
         d_zh = d["department"]
         d_label = d_zh if zh else d["department_en"]
@@ -1228,30 +1266,36 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         deep_nat = data["deep_nat_by_dept"].get(d_zh, 0)
         filter_href = f"../defects/index.html?dept={url_quote(d_zh, safe='')}"
         issue_num = d["issue_number"]
-        review_cell = (
-            f'<a href="{filter_href}">筛选 {d["total"]} 条</a> · '
+        label = html.escape(d_label)
+        review_link = f"筛选 {d['total']} 条" if zh else f"Filter {d['total']}"
+        links = (
+            f'<a href="{filter_href}">{review_link}</a> '
             f'<a href="{html.escape(d["issue_url"], quote=True)}" target="_blank" rel="noopener">#{issue_num}</a>'
-            if zh
-            else f'<a href="{filter_href}">Filter {d["total"]}</a> · '
-            f'<a href="{html.escape(d["issue_url"], quote=True)}" target="_blank" rel="noopener">#{issue_num}</a>'
         )
-        deep_cell = (
-            f"{deep_entries} 份（{deep_nat} 部国法）"
-            if zh
-            else f"{deep_entries} ({deep_nat} nat.)"
-        )
-        dept_rows_html.append(
-            "<tr>"
-            f"<td><strong>{html.escape(d_label)}</strong></td>"
-            f'<td class="num">{nat_laws} / {nat_laws}</td>'
-            f'<td class="num">{nat_arts:,} / {nat_norms:,}</td>'
-            f'<td class="num">{deep_cell}</td>'
-            f'<td class="num">{d["confirmed"]}</td>'
-            f'<td class="num">{d["candidate_to_review"]} ({d["candidate_with_lean_proof"]})</td>'
-            f"<td>{review_cell}</td>"
-            "</tr>"
-        )
+        coverage_rows.append((label, f"{nat_laws} / {nat_laws}", f"{nat_arts:,}", f"{nat_norms:,}",
+                              deep_entries, deep_nat))
+        review_rows.append((label, d["confirmed"], d["candidate_to_review"],
+                            d["candidate_with_lean_proof"], links))
 
+    total = "全国性法律合计" if zh else "National total"
+    coverage_rows.append((total, f"{p['baseline_laws_done']} / {p['baseline_laws_total']}",
+                          f"{p['baseline_articles_done']:,}", f"{p['baseline_rules']:,}",
+                          m["corpora_count"], p["distinct_national"]))
+    review_center = "复核中心" if zh else "Review center"
+    review_rows.append((total, ls["confirmed_total"], ls["candidate_to_review_total"],
+                        ls["candidate_with_lean_proof"], f'<a href="../defects/index.html">{review_center} →</a>'))
+    coverage_table = dashboard_table(
+        ("法律部门", "已覆盖 / 总数", "条文", "规则", "深度建模语料", "其中全国性法律") if zh else
+        ("Field of law", "Laws covered / total", "Articles", "Rules", "Modeled texts", "National laws modeled"),
+        coverage_rows, numeric=(1, 2, 3, 4, 5), layout="coverage",
+        caption="各部门法律覆盖与深度建模" if zh else "Coverage and modeling by field",
+    )
+    review_table = dashboard_table(
+        ("法律部门", "已复核", "待复核", "待核且附证明", "复核与讨论") if zh else
+        ("Field of law", "Reviewed", "Pending", "Pending with proof", "Review and discussion"),
+        review_rows, numeric=(1, 2, 3), layout="reviews",
+        caption="各部门法学复核进度" if zh else "Legal review by field",
+    )
     admin_regs_n = int(admr.get("live_admin_regs_scanned", 0))
     admin_arts_n = int(admr.get("total_articles_scanned", 0))
     admin_faults_n = int(admr.get("total_faults", 0))
@@ -1265,6 +1309,87 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             ("funnel", "四、双桶缺陷账本与五通道去重漏斗"),
             ("kernel-audit", "五、纯内核 Lean 4 零妥协公理审计"),
         ]
+        layers_table = dashboard_table(
+            ('层次', '核心目标', '实时核验覆盖规模', '输出形态'),
+            [
+                (
+                    '基础形式化与全网体检',
+                    '全国现行法律 100% 广度体检、跨法失效引用扫描、双模型盲审与 Z3 数值求解',
+                    f"<strong>{p['baseline_laws_done']} / {p['baseline_laws_total']} 部</strong>全国法律（{p['baseline_articles_done']:,} 条实质条文、{p['baseline_rules']:,} 条原文核验规则、{int(nnorm.get('numeric_penalty_rules', 0)):,} 条数值/罚则目录）+ <strong>{admin_regs_n} 部</strong>国务院行政法规（{admin_arts_n:,} 条、{admin_faults_n} 处静态线索）",
+                    '独立骨架库、原文核验规范集、静态与 Z3 缺陷清单',
+                ),
+                (
+                    '逐条深度形式化（Lean 4 语义建模）',
+                    '针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理',
+                    f"<strong>{p['distinct_total']} 部</strong>法律法规（{m['corpora_count']} 份现行语料 + {m['historical_count']} 个历史版本）、<strong>{p['deep_articles']:,} 条</strong>条文、<strong>{m['resolved_refs']:,} 处</strong>库内互引闭合、<strong>{m['audited_theorems']:,} 条</strong>纯内核证明",
+                    '可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告',
+                ),
+            ], numeric=(), layout="layers",
+        )
+        channels_table = dashboard_table(
+            ('检出通道', '原始检出', '去重后关联数', '说明与证明链接'),
+            [
+                (
+                    '1. 重点法规深度精证',
+                    f"{raw_ch.get('core_deep_audit', 0)}",
+                    f"{dedup_ch.get('core_deep_audit', 0)}",
+                    f"{ls['confirmed_total']} 项已人工复核实锤（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）+ {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} 项复核纠偏中，全部附纯内核证明",
+                ),
+                (
+                    '2. 300 部法律双模型语义扫雷',
+                    f"{raw_ch.get('national_semantic_300', 0)}",
+                    f"{dedup_ch.get('national_semantic_300', 0)}",
+                    f"关联 Part A（211 项）与 Part B（182 项）证明索引：<strong>{ls.get('semantic_300_proved_raw', 0)} 项已附 Lean 4 证明</strong>（高优 148/148 全覆盖）、{ls.get('semantic_300_doctrinal_only_raw', 0)} 项纯法理待核",
+                ),
+                (
+                    '3. 300 部法律 Z3 数值边界求解',
+                    f"{raw_ch.get('national_z3_300', 0)}",
+                    f"{dedup_ch.get('national_z3_300', 0)}",
+                    f"关联 Part A/B 与深度语义模块后实现 <strong>{ls.get('z3_300_proved_raw', 0)} / {raw_ch.get('national_z3_300', 0)} 全部附 Lean 4 证明</strong>（含 6 项双模型未发现的 Z3 独家新发现）",
+                ),
+                (
+                    '4. 300 部法律确定性静态体检',
+                    f"{raw_ch.get('national_static_300', 0)}",
+                    f"{dedup_ch.get('national_static_300', 0)}",
+                    '覆盖过时机构名称、已废止旧法引用、标点失衡与跨法定义分歧（24 项确定性 Lean 证成 + 113 项机械检出）',
+                ),
+                (
+                    '5. 深度语义建模暴露冲突扫描',
+                    f"{raw_ch.get('deep_semantics_exposed', 0)}",
+                    f"{dedup_ch.get('deep_semantics_exposed', 0)}",
+                    f"扫描全部正面语义建模模块，过滤守恒律与补丁定理后<strong>新浮出 {ls.get('deep_semantics_exposed_new_unique', 0)} 项独立法定冲突</strong>（含《民法典》动产担保五类顺位病理、《公司法》第 250/253 条罚则倒挂、偶数董事会僵局与《刑法》第 70/71 条并罚上限倒挂），其余自动与既有条目去重合并",
+                ),
+                (
+                    '五通道跨源去重汇总',
+                    f"<strong>{ls['raw_total_before_dedup']}</strong>",
+                    f"<strong>{ls['total_deduplicated']}</strong>",
+                    f"精确去重合并 {ls['deduplicated_merged_count']} 项重复线索 → <strong>已实锤 {ls['confirmed_total']} + 待人工复核 {ls['candidate_to_review_total']} = {ls['total_deduplicated']} 项</strong>（总计 <strong>{ls['total_with_lean_proof']} 项</strong>附 Lean 4 数学证明）",
+                ),
+            ], numeric=(1, 2), layout="channels",
+        )
+        audit_table = dashboard_table(
+            ('验证库', 'Lean 源文件', '公理审计公开定理', '公理依赖红线'),
+            [
+                (
+                    '精证核心库（<code>CnLaw</code>）',
+                    f"{m['lean_files']:,}",
+                    f"{m['audited_theorems']:,}",
+                    '严格限定于标准逻辑公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code>',
+                ),
+                (
+                    '300 部全国法律库（<code>CnLawNational</code>）',
+                    f"{int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}",
+                    f"{m['national_audited_theorems']:,}",
+                    f"骨架 {int(nskel.get('public_theorems', 0)):,} 条 + 原文规范 {m['national_norm_audited_theorems']:,} 条，全部零 <code>sorry</code> 零自定义公理",
+                ),
+                (
+                    '全仓合计',
+                    f"<strong>{m['lean_files'] + int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}</strong>",
+                    f"<strong>{m['audited_theorems'] + m['national_audited_theorems']:,}</strong>",
+                    f"""<a href="{GITHUB_BLOB}/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">查看核心公理审计清单 ↗</a> · <a href="{GITHUB_BLOB}/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">查看全国库审计清单 ↗</a>""",
+                ),
+            ], numeric=(1, 2), layout="audit",
+        )
         body_html = f"""
       <section id="overview">
         <h2>一、三项核心实时进度</h2>
@@ -1274,19 +1399,19 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <div class="dashboard-facts">
           <div>
             <div class="dashboard-fact-value is-accent">{p['baseline_laws_done']} / {p['baseline_laws_total']}</div>
-            <div class="dashboard-fact-label">现行全国性法律基础形式化（100%）<br>另含 {admin_regs_n} 部国务院行政法规静态基线</div>
+            <div class="dashboard-fact-label">全国性法律基础形式化<br>另检查 {admin_regs_n} 部行政法规</div>
           </div>
           <div>
-            <div class="dashboard-fact-value is-teal">{p['distinct_total']} 部 · {p['deep_articles']:,} 条</div>
-            <div class="dashboard-fact-label">逐条深度形式化法规与条文<br>覆盖全部 {p['deep_depts']} 大法律部门</div>
+            <div class="dashboard-fact-value is-teal">{p['deep_articles']:,}</div>
+            <div class="dashboard-fact-label">深度建模条文（条）<br>{p['distinct_total']} 部法律法规，覆盖 {p['deep_depts']} 个法律部门</div>
           </div>
           <div>
             <div class="dashboard-fact-value is-crimson">{ls['confirmed_total']} / {ls['total_deduplicated']}</div>
-            <div class="dashboard-fact-label">已人工复核实锤 / 统一去重总池<br>待复核 {ls['candidate_to_review_total']} 项（{ls['candidate_with_lean_proof']} 项已附证明）</div>
+            <div class="dashboard-fact-label">已复核 / 去重后总数<br>待复核 {ls['candidate_to_review_total']} 项，其中 {ls['candidate_with_lean_proof']} 项附证明</div>
           </div>
           <div>
             <div class="dashboard-fact-value">{m['audited_theorems'] + m['national_audited_theorems']:,}</div>
-            <div class="dashboard-fact-label">纯内核公理审计公开定理总数<br>0 sorry · 0 自定义公理 · 0 Mathlib</div>
+            <div class="dashboard-fact-label">通过公理审计的定理<br>0 sorry · 0 自定义公理 · 0 Mathlib</div>
           </div>
         </div>
         <div class="progress-ledger">
@@ -1328,32 +1453,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           面对庞大的中国现行成文法体系，我们把形式化工作拆分为清晰互补的两个层次：先通过<strong>基础形式化</strong>以确定性流水线覆盖全国每一部法律的条文结构、跨法引用与核心权责规则，把全网高风险线索迅速筛出；再把社区的法学判断与定理证明精力集中在<strong>逐条深度形式化</strong>，对重点法典、司法解释与高危边界编写精确可执行模型与修法补丁证明。
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>层次</th>
-                <th>核心目标</th>
-                <th>实时核验覆盖规模</th>
-                <th>输出形态</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>基础形式化与全网体检</strong></td>
-                <td>全国现行法律 100% 广度体检、跨法失效引用扫描、双模型盲审与 Z3 数值求解</td>
-                <td><strong>{p['baseline_laws_done']} / {p['baseline_laws_total']} 部</strong>全国法律（{p['baseline_articles_done']:,} 条实质条文、{p['baseline_rules']:,} 条原文核验规则、{int(nnorm.get('numeric_penalty_rules', 0)):,} 条数值/罚则目录）+ <strong>{admin_regs_n} 部</strong>国务院行政法规（{admin_arts_n:,} 条、{admin_faults_n} 处静态线索）</td>
-                <td>独立骨架库、原文核验规范集、静态与 Z3 缺陷清单</td>
-              </tr>
-              <tr>
-                <td><strong>逐条深度形式化（Lean 4 语义建模）</strong></td>
-                <td>针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理</td>
-                <td><strong>{p['distinct_total']} 部</strong>法律法规（{m['corpora_count']} 份现行语料 + {m['historical_count']} 个历史版本）、<strong>{p['deep_articles']:,} 条</strong>条文、<strong>{m['resolved_refs']:,} 处</strong>库内互引闭合、<strong>{m['audited_theorems']:,} 条</strong>纯内核证明</td>
-                <td>可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {layers_table}
       </section>
 
       <section id="departments">
@@ -1361,42 +1461,9 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           全仓部门划分严格对齐全国人大官方<strong>306 部现行有效法律分类</strong>（《宪法》1 部 + 八大法律部门 305 部），以 2026 年 3 月全国人大目录快照扣除 2026 年 8 月随《生态环境法典》施行废止的 10 部单行法后的 <strong>300 部</strong>作为当前 100% 确定性编译基线（新施行法律持续增量同步），并同步扩展至 M3.2 阶段的 <strong>{admin_regs_n} 部现行国务院行政法规</strong>静态体检基线。
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>法律部门</th>
-                <th class="num">基础形式化（部）</th>
-                <th class="num">已编译条文 / 规则</th>
-                <th class="num">深度精证语料</th>
-                <th class="num">已实锤</th>
-                <th class="num">待复核（附证明）</th>
-                <th>直达复核入口</th>
-              </tr>
-            </thead>
-            <tbody>
-              {"".join(dept_rows_html)}
-              <tr>
-                <td><strong>全国性法律合计</strong></td>
-                <td class="num"><strong>{p['baseline_laws_done']} / {p['baseline_laws_total']}</strong></td>
-                <td class="num"><strong>{p['baseline_articles_done']:,} / {p['baseline_rules']:,}</strong></td>
-                <td class="num"><strong>{m['corpora_count']} 份（{p['distinct_national']} 部国法）</strong></td>
-                <td class="num"><strong>{ls['confirmed_total']}</strong></td>
-                <td class="num"><strong>{ls['candidate_to_review_total']} ({ls['candidate_with_lean_proof']})</strong></td>
-                <td><a href="../defects/index.html">打开复核中心 →</a></td>
-              </tr>
-              <tr>
-                <td><strong>国务院行政法规（M3.2 静态基线）</strong></td>
-                <td class="num">{admin_regs_n} / {admin_regs_n}</td>
-                <td class="num">{admin_arts_n:,} 条</td>
-                <td class="num">{p['distinct_admin']} 部深度入库</td>
-                <td class="num">—</td>
-                <td class="num">{admin_faults_n} 处静态线索（{admin_proved_n} 项确定性证成）</td>
-                <td><a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {coverage_table}
+        {review_table}
+        <p><strong>国务院行政法规</strong>　已检查 {admin_regs_n} / {admin_regs_n} 部，共 {admin_arts_n:,} 条，其中 {p['distinct_admin']} 部已深度建模。静态检查发现 {admin_faults_n} 处线索，其中 {admin_proved_n} 项已附证明。<a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></p>
       </section>
 
       <section id="funnel">
@@ -1407,56 +1474,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           同时，为了把仓库宪法中的<strong>反隐藏冲突铁律（No-Hiding Rule）</strong>落到实处，账本引擎每次生成都会确定性扫描全部 <code>CnLaw/Semantics/**/*.lean</code> 正面深度建模模块，将正面形式化过程中暴露出的罚则倒挂、表决死锁与动产担保顺位循环病理自动汇总入桶，杜绝“只在代码里证明却未进入复核进度条”的沉默漏洞。
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>检出通道</th>
-                <th class="num">原始检出</th>
-                <th class="num">去重后关联条目</th>
-                <th>说明与证明链接</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. 重点法规深度精证</strong></td>
-                <td class="num">{raw_ch.get('core_deep_audit', 0)}</td>
-                <td class="num">{dedup_ch.get('core_deep_audit', 0)}</td>
-                <td>{ls['confirmed_total']} 项已人工复核实锤（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）+ {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} 项复核纠偏中，全部附纯内核证明</td>
-              </tr>
-              <tr>
-                <td><strong>2. 300 部法律双模型语义扫雷</strong></td>
-                <td class="num">{raw_ch.get('national_semantic_300', 0)}</td>
-                <td class="num">{dedup_ch.get('national_semantic_300', 0)}</td>
-                <td>关联 Part A（211 项）与 Part B（182 项）证明索引：<strong>{ls.get('semantic_300_proved_raw', 0)} 项已附 Lean 4 证明</strong>（高优 148/148 全覆盖）、{ls.get('semantic_300_doctrinal_only_raw', 0)} 项纯法理待核</td>
-              </tr>
-              <tr>
-                <td><strong>3. 300 部法律 Z3 数值边界求解</strong></td>
-                <td class="num">{raw_ch.get('national_z3_300', 0)}</td>
-                <td class="num">{dedup_ch.get('national_z3_300', 0)}</td>
-                <td>关联 Part A/B 与深度语义模块后实现 <strong>{ls.get('z3_300_proved_raw', 0)} / {raw_ch.get('national_z3_300', 0)} 全部附 Lean 4 证明</strong>（含 6 项双模型未发现的 Z3 独家新发现）</td>
-              </tr>
-              <tr>
-                <td><strong>4. 300 部法律确定性静态体检</strong></td>
-                <td class="num">{raw_ch.get('national_static_300', 0)}</td>
-                <td class="num">{dedup_ch.get('national_static_300', 0)}</td>
-                <td>覆盖过时机构名称、已废止旧法引用、标点失衡与跨法定义分歧（24 项确定性 Lean 证成 + 113 项机械检出）</td>
-              </tr>
-              <tr>
-                <td><strong>5. 深度语义建模暴露冲突扫描</strong></td>
-                <td class="num">{raw_ch.get('deep_semantics_exposed', 0)}</td>
-                <td class="num">{dedup_ch.get('deep_semantics_exposed', 0)}</td>
-                <td>扫描全部正面语义建模模块，过滤守恒律与补丁定理后<strong>新浮出 {ls.get('deep_semantics_exposed_new_unique', 0)} 项独立法定冲突</strong>（含《民法典》动产担保五类顺位病理、《公司法》第 250/253 条罚则倒挂、偶数董事会僵局与《刑法》第 70/71 条并罚上限倒挂），其余自动与既有条目去重合并</td>
-              </tr>
-              <tr>
-                <td><strong>五通道跨源去重汇总</strong></td>
-                <td class="num"><strong>{ls['raw_total_before_dedup']}</strong></td>
-                <td class="num"><strong>{ls['total_deduplicated']}</strong></td>
-                <td>精确去重合并 {ls['deduplicated_merged_count']} 项重复线索 → <strong>已实锤 {ls['confirmed_total']} + 待人工复核 {ls['candidate_to_review_total']} = {ls['total_deduplicated']} 项</strong>（总计 <strong>{ls['total_with_lean_proof']} 项</strong>附 Lean 4 数学证明）</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {channels_table}
         <div class="editorial-note">
           <p><strong>立即参与复核：</strong>您无需懂代码或 Lean 4——打开<a href="../defects/index.html"><strong>《疑似漏洞复核中心》</strong></a>，按法律部门挑选一条您熟悉的条文，核对官方原文与实务司法解释并点击「去复核这条漏洞」，三分钟即可为科学立法贡献一条高质量法学判断。</p>
         </div>
@@ -1467,38 +1485,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           仓库全部形式化证明严格运行于锁定的纯 <strong>Lean 4.36.0</strong> 环境，不引入 Mathlib 等庞大外部数学库，杜绝 <code>sorry</code>、<code>admit</code>、<code>native_decide</code>、自定义 <code>axiom</code> 及模块顶层放宽递归上限。每次合并均经原生定理清单对账与全量公理依赖审计。
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>验证库</th>
-                <th class="num">Lean 源文件</th>
-                <th class="num">公理审计公开定理</th>
-                <th>公理依赖红线</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>精证核心库（<code>CnLaw</code>）</strong></td>
-                <td class="num">{m['lean_files']:,}</td>
-                <td class="num">{m['audited_theorems']:,}</td>
-                <td>严格限定于标准逻辑公理 <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></td>
-              </tr>
-              <tr>
-                <td><strong>300 部全国法律库（<code>CnLawNational</code>）</strong></td>
-                <td class="num">{int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}</td>
-                <td class="num">{m['national_audited_theorems']:,}</td>
-                <td>骨架 {int(nskel.get('public_theorems', 0)):,} 条 + 原文规范 {m['national_norm_audited_theorems']:,} 条，全部零 <code>sorry</code> 零自定义公理</td>
-              </tr>
-              <tr>
-                <td><strong>全仓合计</strong></td>
-                <td class="num"><strong>{m['lean_files'] + int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}</strong></td>
-                <td class="num"><strong>{m['audited_theorems'] + m['national_audited_theorems']:,}</strong></td>
-                <td><a href="{GITHUB_BLOB}/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">查看核心公理审计清单 ↗</a> · <a href="{GITHUB_BLOB}/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">查看全国库审计清单 ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {audit_table}
       </section>
         """
         return render_shell(
@@ -1529,6 +1516,87 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         ("funnel", "4. Unified 2-Bucket Ledger & 5-Channel Funnel"),
         ("kernel-audit", "5. Pure-Kernel Lean 4 Zero-Sorry Audit Summary"),
     ]
+    layers_table = dashboard_table(
+        ('Layer', 'Purpose', 'Live Verified Scale', 'Deliverables'),
+        [
+            (
+                'Baseline Formalization &amp; Sweeps',
+                '100% nationwide breadth, stale citation detection, dual-LLM blind screening, and Z3 boundary solving',
+                f"<strong>{p['baseline_laws_done']} / {p['baseline_laws_total']}</strong> national laws ({p['baseline_articles_done']:,} substantive articles, {p['baseline_rules']:,} verbatim-verified rules, {int(nnorm.get('numeric_penalty_rules', 0)):,} numeric rules) + <strong>{admin_regs_n}</strong> State Council admin regulations ({admin_arts_n:,} articles, {admin_faults_n} static leads)",
+                'Skeleton proof library, verbatim rule IR, static &amp; Z3 defect queues',
+            ),
+            (
+                'Article-by-Article Deep Formalization',
+                'Exact integer/rational executable models, competing doctrinal readings, No-Hiding conflict proofs, and amendment patches',
+                f"<strong>{p['distinct_total']}</strong> laws &amp; regulations ({m['corpora_count']} active entries + {m['historical_count']} historical editions), <strong>{p['deep_articles']:,}</strong> articles, <strong>{m['resolved_refs']:,}</strong> closed internal citations, <strong>{m['audited_theorems']:,}</strong> pure-kernel proofs",
+                'Executable Lean 4 semantic modules, counterexample &amp; patch proofs, bilingual mappings &amp; reports',
+            ),
+        ], numeric=(), layout="layers",
+    )
+    channels_table = dashboard_table(
+        ('Discovery Channel', 'Raw Findings', 'Deduplicated Links', 'Coverage & Proof Linkage'),
+        [
+            (
+                '1. Core Deep Audit',
+                f"{raw_ch.get('core_deep_audit', 0)}",
+                f"{dedup_ch.get('core_deep_audit', 0)}",
+                f"{ls['confirmed_total']} confirmed ({conf_tax.get('legislativeDefect', 0)} legislativeDefect, {conf_tax.get('interpretiveGap', 0)} interpretiveGap, {conf_tax.get('constructiveLeave', 0)} constructiveLeave) + {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} under recalibration; all Lean-proved",
+            ),
+            (
+                '2. 300-Law Dual-LLM Semantic Audit',
+                f"{raw_ch.get('national_semantic_300', 0)}",
+                f"{dedup_ch.get('national_semantic_300', 0)}",
+                f"Joined with Part A (211) &amp; Part B (182) proof indices: <strong>{ls.get('semantic_300_proved_raw', 0)} Lean-4-proved</strong> (148/148 high-priority covered), {ls.get('semantic_300_doctrinal_only_raw', 0)} doctrinal-review-only",
+            ),
+            (
+                '3. 300-Law M3.4 Z3 Solver',
+                f"{raw_ch.get('national_z3_300', 0)}",
+                f"{dedup_ch.get('national_z3_300', 0)}",
+                f"<strong>{ls.get('z3_300_proved_raw', 0)} / {raw_ch.get('national_z3_300', 0)} Lean-4-proved</strong> when joined with Part A/B and deep semantics (including 6 Z3-exclusive findings missed by dual-LLM sweeps)",
+            ),
+            (
+                '4. 300-Law Deterministic Static Audit',
+                f"{raw_ch.get('national_static_300', 0)}",
+                f"{dedup_ch.get('national_static_300', 0)}",
+                'Outdated agency names, citations to repealed statutes, punctuation mismatches, and cross-statute definition divergences (24 proved + 113 mechanical)',
+            ),
+            (
+                '5. Deep-Semantics Exposed Scanner',
+                f"{raw_ch.get('deep_semantics_exposed', 0)}",
+                f"{dedup_ch.get('deep_semantics_exposed', 0)}",
+                f"Scans all positive semantic modules while filtering conservation/patch proofs, surfacing <strong>{ls.get('deep_semantics_exposed_new_unique', 0)} newly exposed unique statutory conflicts</strong> (Civil Code movable-security pathologies I–V, Company Law Arts. 250/253 inversions &amp; board deadlock, Criminal Law Arts. 70/71 merge inversion)",
+            ),
+            (
+                'Unified 5-Channel Deduplicated Total',
+                f"<strong>{ls['raw_total_before_dedup']}</strong>",
+                f"<strong>{ls['total_deduplicated']}</strong>",
+                f"{ls['deduplicated_merged_count']} cross-channel duplicates merged cleanly → <strong>{ls['confirmed_total']} confirmed + {ls['candidate_to_review_total']} awaiting review = {ls['total_deduplicated']}</strong> (<strong>{ls['total_with_lean_proof']}</strong> backed by Lean 4 proofs)",
+            ),
+        ], numeric=(1, 2), layout="channels",
+    )
+    audit_table = dashboard_table(
+        ('Library', 'Lean Source Files', 'Axiom-Audited Theorems', 'Axiom Boundary'),
+        [
+            (
+                'Core Deep Library (<code>CnLaw</code>)',
+                f"{m['lean_files']:,}",
+                f"{m['audited_theorems']:,}",
+                'Strictly bounded to standard logical axioms <code>&#123;propext, Classical.choice, Quot.sound&#125;</code>',
+            ),
+            (
+                '300-Statute National Library (<code>CnLawNational</code>)',
+                f"{int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}",
+                f"{m['national_audited_theorems']:,}",
+                f"{int(nskel.get('public_theorems', 0)):,} skeleton + {m['national_norm_audited_theorems']:,} verbatim-norm theorems; zero <code>sorry</code>",
+            ),
+            (
+                'Repository Total',
+                f"<strong>{m['lean_files'] + int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}</strong>",
+                f"<strong>{m['audited_theorems'] + m['national_audited_theorems']:,}</strong>",
+                f"""<a href="{GITHUB_BLOB}/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">Core Axiom Audit ↗</a> · <a href="{GITHUB_BLOB}/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">National Axiom Audit ↗</a>""",
+            ),
+        ], numeric=(1, 2), layout="audit",
+    )
     body_en = f"""
       <section id="overview">
         <h2>1. Live Overview Across Three Dimensions</h2>
@@ -1541,12 +1609,12 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             <div class="dashboard-fact-label">Active National Laws: Baseline (100%)<br>Plus {admin_regs_n} State Council Admin Regs</div>
           </div>
           <div>
-            <div class="dashboard-fact-value is-teal">{p['distinct_total']} Laws · {p['deep_articles']:,} Arts</div>
-            <div class="dashboard-fact-label">Article-by-Article Deep Formalization<br>Covering all {p['deep_depts']} legal departments</div>
+            <div class="dashboard-fact-value is-teal">{p['deep_articles']:,}</div>
+            <div class="dashboard-fact-label">Articles modeled in depth<br>{p['distinct_total']} laws and regulations across {p['deep_depts']} fields</div>
           </div>
           <div>
             <div class="dashboard-fact-value is-crimson">{ls['confirmed_total']} / {ls['total_deduplicated']}</div>
-            <div class="dashboard-fact-label">Human-Confirmed / Deduplicated Pool<br>{ls['candidate_to_review_total']} awaiting review ({ls['candidate_with_lean_proof']} Lean-proved)</div>
+            <div class="dashboard-fact-label">Reviewed / total<br>{ls['candidate_to_review_total']} awaiting review ({ls['candidate_with_lean_proof']} Lean-proved)</div>
           </div>
           <div>
             <div class="dashboard-fact-value">{m['audited_theorems'] + m['national_audited_theorems']:,}</div>
@@ -1592,32 +1660,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           Scaling formal verification across an entire national legal system requires two complementary layers: <strong>Baseline Formalization</strong> achieves 100% breadth with deterministic structural proofs, cross-reference checks, compiled verbatim rules, and automated screening across every active national law; <strong>Article-by-Article Deep Formalization</strong> channels human legal judgment and interactive theorem proving into exact executable models, multi-interpretation analyses, and universal legislative patch proofs.
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Layer</th>
-                <th>Purpose</th>
-                <th>Live Verified Scale</th>
-                <th>Deliverables</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Baseline Formalization &amp; Sweeps</strong></td>
-                <td>100% nationwide breadth, stale citation detection, dual-LLM blind screening, and Z3 boundary solving</td>
-                <td><strong>{p['baseline_laws_done']} / {p['baseline_laws_total']}</strong> national laws ({p['baseline_articles_done']:,} substantive articles, {p['baseline_rules']:,} verbatim-verified rules, {int(nnorm.get('numeric_penalty_rules', 0)):,} numeric rules) + <strong>{admin_regs_n}</strong> State Council admin regulations ({admin_arts_n:,} articles, {admin_faults_n} static leads)</td>
-                <td>Skeleton proof library, verbatim rule IR, static &amp; Z3 defect queues</td>
-              </tr>
-              <tr>
-                <td><strong>Article-by-Article Deep Formalization</strong></td>
-                <td>Exact integer/rational executable models, competing doctrinal readings, No-Hiding conflict proofs, and amendment patches</td>
-                <td><strong>{p['distinct_total']}</strong> laws &amp; regulations ({m['corpora_count']} active entries + {m['historical_count']} historical editions), <strong>{p['deep_articles']:,}</strong> articles, <strong>{m['resolved_refs']:,}</strong> closed internal citations, <strong>{m['audited_theorems']:,}</strong> pure-kernel proofs</td>
-                <td>Executable Lean 4 semantic modules, counterexample &amp; patch proofs, bilingual mappings &amp; reports</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {layers_table}
       </section>
 
       <section id="departments">
@@ -1625,42 +1668,9 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           Department coverage is aligned with the NPC official <strong>306 active national statutes classification</strong> (1 Constitution + 305 statutes across 8 legal departments), anchored to the locked March 2026 baseline of <strong>300 active national laws</strong> (after removing 10 statutes repealed on 2026-08-15 by Article 1242 of the <em>Ecological and Environmental Code</em>), alongside the M3.2 static audit baseline of <strong>{admin_regs_n} active State Council administrative regulations</strong>.
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Legal Department</th>
-                <th class="num">Baseline (Laws)</th>
-                <th class="num">Articles / Rules</th>
-                <th class="num">Deep Corpora</th>
-                <th class="num">Confirmed</th>
-                <th class="num">To Review (Proved)</th>
-                <th>Direct Review</th>
-              </tr>
-            </thead>
-            <tbody>
-              {"".join(dept_rows_html)}
-              <tr>
-                <td><strong>National Laws Total</strong></td>
-                <td class="num"><strong>{p['baseline_laws_done']} / {p['baseline_laws_total']}</strong></td>
-                <td class="num"><strong>{p['baseline_articles_done']:,} / {p['baseline_rules']:,}</strong></td>
-                <td class="num"><strong>{m['corpora_count']} ({p['distinct_national']} nat.)</strong></td>
-                <td class="num"><strong>{ls['confirmed_total']}</strong></td>
-                <td class="num"><strong>{ls['candidate_to_review_total']} ({ls['candidate_with_lean_proof']})</strong></td>
-                <td><a href="../defects/index.html">Open Review Center →</a></td>
-              </tr>
-              <tr>
-                <td><strong>State Council Admin Regs (M3.2)</strong></td>
-                <td class="num">{admin_regs_n} / {admin_regs_n}</td>
-                <td class="num">{admin_arts_n:,} arts</td>
-                <td class="num">{p['distinct_admin']} in deep core</td>
-                <td class="num">—</td>
-                <td class="num">{admin_faults_n} static leads ({admin_proved_n} proved)</td>
-                <td><a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {coverage_table}
+        {review_table}
+        <p><strong>State Council regulations</strong> · {admin_regs_n} / {admin_regs_n} regulations screened ({admin_arts_n:,} articles), {p['distinct_admin']} modeled in depth. Static checks flagged {admin_faults_n} leads, including {admin_proved_n} with proofs. <a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></p>
       </section>
 
       <section id="funnel">
@@ -1671,56 +1681,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           Enforcing the repository's <strong>No-Hiding Rule</strong>, the ledger engine also deterministically scans every module under <code>CnLaw/Semantics/**/*.lean</code> so statutory conflicts, penalty inversions, board deadlocks, and priority-cycle pathologies uncovered during positive semantic formalization are surfaced automatically into the ledger and review progress bar.
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Discovery Channel</th>
-                <th class="num">Raw Findings</th>
-                <th class="num">Deduplicated Links</th>
-                <th>Coverage &amp; Proof Linkage</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>1. Core Deep Audit</strong></td>
-                <td class="num">{raw_ch.get('core_deep_audit', 0)}</td>
-                <td class="num">{dedup_ch.get('core_deep_audit', 0)}</td>
-                <td>{ls['confirmed_total']} confirmed ({conf_tax.get('legislativeDefect', 0)} legislativeDefect, {conf_tax.get('interpretiveGap', 0)} interpretiveGap, {conf_tax.get('constructiveLeave', 0)} constructiveLeave) + {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} under recalibration; all Lean-proved</td>
-              </tr>
-              <tr>
-                <td><strong>2. 300-Law Dual-LLM Semantic Audit</strong></td>
-                <td class="num">{raw_ch.get('national_semantic_300', 0)}</td>
-                <td class="num">{dedup_ch.get('national_semantic_300', 0)}</td>
-                <td>Joined with Part A (211) &amp; Part B (182) proof indices: <strong>{ls.get('semantic_300_proved_raw', 0)} Lean-4-proved</strong> (148/148 high-priority covered), {ls.get('semantic_300_doctrinal_only_raw', 0)} doctrinal-review-only</td>
-              </tr>
-              <tr>
-                <td><strong>3. 300-Law M3.4 Z3 Solver</strong></td>
-                <td class="num">{raw_ch.get('national_z3_300', 0)}</td>
-                <td class="num">{dedup_ch.get('national_z3_300', 0)}</td>
-                <td><strong>{ls.get('z3_300_proved_raw', 0)} / {raw_ch.get('national_z3_300', 0)} Lean-4-proved</strong> when joined with Part A/B and deep semantics (including 6 Z3-exclusive findings missed by dual-LLM sweeps)</td>
-              </tr>
-              <tr>
-                <td><strong>4. 300-Law Deterministic Static Audit</strong></td>
-                <td class="num">{raw_ch.get('national_static_300', 0)}</td>
-                <td class="num">{dedup_ch.get('national_static_300', 0)}</td>
-                <td>Outdated agency names, citations to repealed statutes, punctuation mismatches, and cross-statute definition divergences (24 proved + 113 mechanical)</td>
-              </tr>
-              <tr>
-                <td><strong>5. Deep-Semantics Exposed Scanner</strong></td>
-                <td class="num">{raw_ch.get('deep_semantics_exposed', 0)}</td>
-                <td class="num">{dedup_ch.get('deep_semantics_exposed', 0)}</td>
-                <td>Scans all positive semantic modules while filtering conservation/patch proofs, surfacing <strong>{ls.get('deep_semantics_exposed_new_unique', 0)} newly exposed unique statutory conflicts</strong> (Civil Code movable-security pathologies I–V, Company Law Arts. 250/253 inversions &amp; board deadlock, Criminal Law Arts. 70/71 merge inversion)</td>
-              </tr>
-              <tr>
-                <td><strong>Unified 5-Channel Deduplicated Total</strong></td>
-                <td class="num"><strong>{ls['raw_total_before_dedup']}</strong></td>
-                <td class="num"><strong>{ls['total_deduplicated']}</strong></td>
-                <td>{ls['deduplicated_merged_count']} cross-channel duplicates merged cleanly → <strong>{ls['confirmed_total']} confirmed + {ls['candidate_to_review_total']} awaiting review = {ls['total_deduplicated']}</strong> (<strong>{ls['total_with_lean_proof']}</strong> backed by Lean 4 proofs)</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {channels_table}
         <div class="editorial-note">
           <p><strong>Join Doctrinal Review:</strong> No coding or Lean background required — open the <a href="../defects/index.html"><strong>Defect Review Center</strong></a>, filter by your practice area, inspect the verbatim statutory text, and leave a plain-language doctrinal comment in three minutes.</p>
         </div>
@@ -1731,38 +1692,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           All formalizations compile under pinned pure <strong>Lean 4.36.0</strong> with zero external math libraries (no Mathlib), zero <code>sorry</code>, zero <code>admit</code>, zero <code>native_decide</code>, and zero custom axioms. Every merge verifies native theorem inventory parity and runs complete axiom auditing.
         </p>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Library</th>
-                <th class="num">Lean Source Files</th>
-                <th class="num">Axiom-Audited Theorems</th>
-                <th>Axiom Boundary</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Core Deep Library (<code>CnLaw</code>)</strong></td>
-                <td class="num">{m['lean_files']:,}</td>
-                <td class="num">{m['audited_theorems']:,}</td>
-                <td>Strictly bounded to standard logical axioms <code>&#123;propext, Classical.choice, Quot.sound&#125;</code></td>
-              </tr>
-              <tr>
-                <td><strong>300-Statute National Library (<code>CnLawNational</code>)</strong></td>
-                <td class="num">{int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}</td>
-                <td class="num">{m['national_audited_theorems']:,}</td>
-                <td>{int(nskel.get('public_theorems', 0)):,} skeleton + {m['national_norm_audited_theorems']:,} verbatim-norm theorems; zero <code>sorry</code></td>
-              </tr>
-              <tr>
-                <td><strong>Repository Total</strong></td>
-                <td class="num"><strong>{m['lean_files'] + int(nskel.get('lean_files', 0)) + int(m.get('national_norm_lean_files', 0)):,}</strong></td>
-                <td class="num"><strong>{m['audited_theorems'] + m['national_audited_theorems']:,}</strong></td>
-                <td><a href="{GITHUB_BLOB}/CnLaw/AxiomAudit.lean" target="_blank" rel="noopener">Core Axiom Audit ↗</a> · <a href="{GITHUB_BLOB}/CnLawNational/AxiomAudit.lean" target="_blank" rel="noopener">National Axiom Audit ↗</a></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        {audit_table}
       </section>
     """
     return render_shell(
@@ -1805,7 +1735,6 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
     if zh:
         title = "疑似漏洞复核中心"
         description = "LEAN-CHINA-LAW 统一双桶疑似漏洞复核中心：按已人工复核实锤与机器筛出待人工复核、八大法律部门、Lean 4 数学证明状态与关键词实时筛选，零代码直达法学复核。"
-        nav_labels = ("门户", "进度仪表盘", "复核中心", "认识 Lean", "公众报告", "研究报告", "演进路线", "参与共建")
         lang_btn = f'<a class="lang-switch" href="{lang_switch_href}" aria-label="Switch to English">EN</a>'
         theme_label, theme_aria = "芒", "切换阅读主题"
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
@@ -1844,17 +1773,16 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         epigraph_default, epigraph_title = "水之流转，法之衡平。", "点击切换题记与彩蛋"
         footer_links = (
             '<a href="../index.html">门户首页</a>'
-            '<a href="../docs/dashboard.html">进度仪表盘</a>'
-            '<a href="index.html">复核中心</a>'
             '<a href="../public/index.html">公众报告</a>'
             '<a href="../research/index.html">研究报告</a>'
+            '<a href="../docs/dashboard.html">进度仪表盘</a>'
+            '<a href="index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
     else:
         title = "Defect Review Center"
         description = "Interactive unified 2-bucket Defect Review Center for LEAN-CHINA-LAW: filter confirmed findings and machine-screened candidates across 8 PRC legal departments, Lean 4 proof coverage, source channels, and live search."
-        nav_labels = ("Portal", "Dashboard", "Defects", "About Lean", "Public Reports", "Research Reports", "Roadmap", "Contribute")
         lang_btn = f'<a class="lang-switch" href="{lang_switch_href}" aria-label="切换中文">中文</a>'
         theme_label, theme_aria = "Pneuma", "Toggle reading theme"
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
@@ -1894,10 +1822,10 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         epigraph_default, epigraph_title = "As water flows, so justice holds its balance.", "Cycle epigraph and tribute"
         footer_links = (
             '<a href="../index.html">Portal</a>'
-            '<a href="../docs/dashboard.html">Dashboard</a>'
-            '<a href="index.html">Defect Review</a>'
             '<a href="../public/index.html">Public Reports</a>'
             '<a href="../research/index.html">Research Reports</a>'
+            '<a href="../docs/dashboard.html">Dashboard</a>'
+            '<a href="index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
         )
@@ -1915,7 +1843,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213a">
+  <link rel="stylesheet" href="{asset_root}assets/style.css?v=20261213reader">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -1926,14 +1854,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
         {BRAND_SVG}
       </a>
       <nav class="header-nav" aria-label="Main navigation">
-        <a href="../index.html">{nav_labels[0]}</a>
-        <a href="../docs/dashboard.html">{nav_labels[1]}</a>
-        <a href="../defects/index.html" aria-current="page">{nav_labels[2]}</a>
-        <a href="../docs/about-lean.html">{nav_labels[3]}</a>
-        <a href="../public/index.html">{nav_labels[4]}</a>
-        <a href="../research/index.html">{nav_labels[5]}</a>
-        <a href="../docs/roadmap.html">{nav_labels[6]}</a>
-        <a href="../docs/contributing.html">{nav_labels[7]}</a>
+        {navigation(lang, "defects")}
         {lang_btn}
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="{theme_aria}">
           <span class="arkhe-dot"></span>

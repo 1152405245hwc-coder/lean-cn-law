@@ -1786,6 +1786,7 @@ main, .site-footer {
 
 .mobile-nav-drawer {
   display: none;
+  visibility: hidden;
   overflow: hidden;
   max-height: 0;
   opacity: 0;
@@ -1795,7 +1796,9 @@ main, .site-footer {
 }
 
 .site-header.is-menu-open .mobile-nav-drawer {
-  max-height: 360px;
+  visibility: visible;
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
   opacity: 1;
   border-top-color: var(--border);
 }
@@ -1911,18 +1914,15 @@ main, .site-footer {
   }
 }
 
-@media (max-width: 768px) {
-  body {
-    font-size: 16px;
-    line-height: 1.84;
-  }
+html[lang="en"] .header-inner {
+  max-width: 1240px;
+}
 
-  .header-inner {
-    padding: 0 max(18px, env(safe-area-inset-left));
-    height: 58px;
-    gap: 10px;
-  }
+html[lang="en"] .header-nav {
+  gap: 12px;
+}
 
+@media (max-width: 1199px) {
   .header-nav {
     display: none;
   }
@@ -1933,6 +1933,19 @@ main, .site-footer {
 
   .mobile-nav-drawer {
     display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    line-height: 1.84;
+  }
+
+  .header-inner {
+    padding: 0 max(18px, env(safe-area-inset-left));
+    height: 58px;
+    gap: 10px;
   }
 
   .brand-emblem {
@@ -2099,6 +2112,23 @@ main, .site-footer {
 }
 
 @media (max-width: 420px) {
+  .header-mobile-controls .arkhe-label {
+    display: none;
+  }
+
+  .header-mobile-controls {
+    gap: 3px;
+  }
+
+  .header-inner {
+    padding-inline: 12px;
+    gap: 4px;
+  }
+
+  .brand-link {
+    gap: 6px;
+  }
+
   .brand-morph {
     font-size: 15.5px;
     letter-spacing: 0.07em;
@@ -2134,7 +2164,7 @@ html[lang="en"] .doc-item-title {
 .dashboard-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: 16px;
   padding: 24px 0;
   margin: 24px 0 36px;
   border-top: 1.5px solid var(--ink);
@@ -2142,13 +2172,14 @@ html[lang="en"] .doc-item-title {
 }
 
 .dashboard-fact-value {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.15;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 6px;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  margin-bottom: 10px;
 }
 
 .dashboard-fact-value.is-crimson { color: var(--crimson); }
@@ -2156,9 +2187,160 @@ html[lang="en"] .doc-item-title {
 .dashboard-fact-value.is-accent { color: var(--accent); }
 
 .dashboard-fact-label {
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: var(--ink-muted);
+}
+
+.dashboard-table {
+  container-type: inline-size;
+  margin: 26px 0 32px;
+}
+
+.dashboard-table table {
+  table-layout: fixed;
+  border-block: 1.5px solid var(--ink);
+}
+
+.dashboard-table caption {
+  text-align: left;
+  padding-bottom: 12px;
+  color: var(--ink);
+  font: 600 18px/1.5 var(--font-serif);
+}
+
+.dashboard-table :is(th, td),
+.dashboard-table :is(th, td).num {
+  min-width: 0;
+  white-space: normal;
+  padding: 12px 8px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.dashboard-table th[scope="row"] {
+  border-color: var(--border);
+}
+
+.dashboard-table thead th {
+  vertical-align: bottom;
+  text-wrap: balance;
+}
+
+.dashboard-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.dashboard-table .cell-label {
+  display: none;
+}
+
+.dashboard-table .num .cell-value {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.dashboard-table :is(th, td):first-child {
+  width: 23%;
+  padding-left: 0;
+}
+
+.dashboard-table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.dashboard-table.layers thead th:nth-child(3) {
+  width: 33%;
+}
+
+.dashboard-table:is(.audit, .channels) thead th:last-child {
+  width: 44%;
+}
+
+.dashboard-table.coverage thead th:nth-child(2) {
+  width: 17%;
+}
+
+/* The two count columns need less room than the Chinese modeling headings. */
+:lang(zh) .dashboard-table.coverage thead th:is(:nth-child(3), :nth-child(4)) {
+  width: 11%;
+}
+
+.dashboard-table.reviews thead th:last-child {
+  width: 26%;
+}
+
+.dashboard-table.reviews :is(th, td):last-child {
+  text-align: right;
+}
+
+.dashboard-table.reviews a {
+  display: inline-block;
+}
+
+.dashboard-table.reviews a + a {
+  margin-inline-start: 8px;
+}
+
+.dashboard-table:is(.coverage, .reviews) tbody tr:last-child {
+  border-top: 1.5px solid var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Keep column headings beside each value when a comparison no longer fits. */
+@container (max-width: 659px) {
+  .dashboard-table :is(table, tbody, tr) {
+    display: block;
+  }
+
+  .dashboard-table caption {
+    display: block;
+    padding-top: 14px;
+  }
+
+  .dashboard-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .dashboard-table tbody tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dashboard-table tbody th[scope="row"] {
+    display: block;
+    width: auto;
+    font-size: 17px;
+    padding: 0 0 6px;
+    border: 0;
+  }
+
+  .dashboard-table tbody td,
+  .dashboard-table tbody td.num {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 15px;
+    border: 0;
+  }
+
+  .dashboard-table .cell-label {
+    display: block;
+    text-align: left;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .dashboard-table:not(.coverage, .reviews) tbody td:not(.num) {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
 }
 
 .dashboard-bar-cell {
