@@ -74,3 +74,28 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 ```
 
 欢迎社区协作者在 [`scripts/semantic_mutation_check.py`](../scripts/semantic_mutation_check.py) 基础上继续扩展更多法律领域算子（例如 `min`↔`max` 封顶/保底互换、除数/取整方向切换、日期起算点 `±1` 偏移，以及针对幸存变异的自动边界锚定理补全）。
+
+## 五、存活变异改变了什么
+
+针对 [#1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739) 的追问，[回放工具](../scripts/semantic_survivor_feedback.py)用[固定观察条件](../scripts/semantic_survivor_cases.py)逐个核对存活变异。只在可信检出中运行。先构建导入依赖，再按需运行。无需模型密钥，不写入原模块或历史基准。
+
+```sh
+lake build CnLaw.Semantics.Social.LaborContract.Basic CnLaw.Semantics.Constitutional.Legislation.RecordReview
+python scripts/semantic_survivor_feedback.py --list
+python scripts/semantic_survivor_feedback.py --case social-03 --case constitutional-03
+python scripts/semantic_survivor_feedback.py --jobs 4 > survivor-feedback.json
+```
+
+回放先校验基准中的存活集合，再用选中模块的 SHA-256 和原引擎重建的变异指纹定位编辑。原模型须通过固定断言。变体须先通过模块原有证明，再被同一断言拒绝，最后由 Lean 正面证出不同的输出。每次只重编当前模块，不重跑下游或替换八部门基准。数值与主体例子如下。
+
+| 样本 | 对照和结果 |
+|---|---|
+| `social-03` | 固定期限 2 个月时两版均输出 0。恰满 3 个月时，将 `<` 改成 `≤` 使试用期上限从 1 个月变为 0。 |
+| `constitutional-03` | 删除主体枚举的一项后，`requestBody .stateCouncil` 从真变假，`.otherStateOrgan` 仍为假。 |
+| `economic-14` | 13 个月输入被两版校验器拒绝。直接调用金额函数得到 480000 分与 520000 分。两版均证明，所有通过 `valid` 的输入满足同一金额公式。 |
+| `social-24` | 对任意自然数 `n`，两版双倍工资差额月数均等于 `min (n - 1) 11`。在 1 个月处改变比较符不改变结果。 |
+| `property-control` | 单列的合成对照，未计入基准。第 100 日通知，第 159 日把未产生金额的 `none` 改成 `some 0`，第 160 日仍为 `some 1`（分）。 |
+
+**回放快照（Lean 4.36.0，基线 `34657066`）**。历史基准 167 个有效变异中有 32 个存活。这 32 个在模块内全部复现，新增断言检出 31 个输出差异。其中 `changed` 30 个（24 个模型计算、3 个输入校验、3 个研究性修法方案），`outside_valid_only` 1 个。另 1 个 `equivalent` 有全称证明。这些是针对已知变异设计的回归条件，不能外推未知样本检出率，也不代表法律存在缺陷或已获法学复核。
+
+**消费反馈**。JSON 版本 1 的 `cases` 包含基准项和单列对照。按 `source_sha256` 与 `fingerprint` 复核来源，查看 `input`、`expected`、`observed` 和 `control`。用 `assertion` 复查原行为，用 `counterexample` 定位变化。聚合只统计选中的基准项。退出码 0 表示所选案例均有结论，1 表示存在 `inconclusive`（查 `stage`、`diagnostic`），2 表示参数、来源或工具链预检失败。未找到反例、超时或编译失败都不能证明等价。反馈用于定位待补的模型约束，不自动修改定理。
