@@ -1,5 +1,7 @@
 # Lean 4 法律语义证明变异测试指南（Semantic Proof Mutation Testing）
 
+配套实验[用 Lean 反例修正本地模型提出的定理](semantic-llm-repair.md)支持无需模型的离线复验。
+
 [变异测试引擎](../scripts/semantic_mutation_check.py) · [8 大法律部门实测报告](../reports/semantic_mutation_benchmark.md) · [机器基准数据](../results/semantic_mutation/benchmark.json) · [单元测试](../scripts/tests/test_semantic_mutation_check.py) · [English](en/semantic-mutation-testing.md)
 
 在 [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739) 中，社区贡献者 `@zaenzhang` 提出了一个直击法律形式化验证核心的问题：**当法律语义模型中的关键条件被错误改写、甚至已经改变最终法律计算结果时，现有的 Lean 4 定理能否及时发现？**

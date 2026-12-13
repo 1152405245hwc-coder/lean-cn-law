@@ -1,5 +1,7 @@
 # Semantic Proof Mutation Testing for Lean 4 Legal Models
 
+The [local theorem repair experiment](semantic-llm-repair.md) includes offline replay without a model.
+
 [Mutation engine](../../scripts/semantic_mutation_check.py) · [8-department benchmark report](../../reports/semantic_mutation_benchmark.md) · [Benchmark JSON](../../results/semantic_mutation/benchmark.json) · [Unit tests](../../scripts/tests/test_semantic_mutation_check.py) · [中文](../semantic-mutation-testing.md)
 
 In [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739), community contributor `@zaenzhang` raised a foundational question for legal formalization: **if a key statutory condition in a Lean 4 legal model is altered—even enough to change the final legal calculation—will the existing Lean proofs catch it?**
