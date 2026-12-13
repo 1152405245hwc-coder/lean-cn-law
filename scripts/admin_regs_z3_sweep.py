@@ -2038,16 +2038,19 @@ def _independent_replay_witness(f: dict[str, Any], errors: list[str]) -> None:
             errors.append(f"Unverified boundary-overlap patch for {fid}")
         if {"uncovered_value", "patch_gap_free_verified"} & w.keys():
             errors.append(f"Boundary-overlap witness kind mismatch for {fid}")
-        # Ordinary overlaps have a scalar witness; geological tiers have a list.
-        overlaps = w.get("overlaps")
-        if not (
-            (isinstance(w.get("overlap_value"), str) and w["overlap_value"])
-            or (
-                isinstance(overlaps, list) and overlaps
+        # Classify by key presence so a falsey field cannot hide a mixed witness.
+        if {"overlaps", "overlap_count"} & w.keys():
+            overlaps = w.get("overlaps")
+            valid = (
+                "overlap_value" not in w
+                and isinstance(overlaps, list) and bool(overlaps)
                 and type(w.get("overlap_count")) is int
                 and w["overlap_count"] == len(overlaps)
             )
-        ):
+        else:
+            value = w.get("overlap_value")
+            valid = isinstance(value, str) and bool(value)
+        if not valid:
             errors.append(f"Incomplete boundary-overlap witness for {fid}")
     elif kind == "age-boundary-overlap":
         # Age and deadline findings share class D, but not their evidence shape.

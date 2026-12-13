@@ -244,6 +244,24 @@ class OfflineArtifactIntegrityTests(unittest.TestCase):
             cases.append((fid, dict(changes, z3_witness=json.dumps(mixed)), expected))
         self._assert_rerendered_row_cases(payload, cases)
 
+    def test_boundary_overlap_witness_formats_are_mutually_exclusive(self) -> None:
+        payload = json.loads(az3.OUT_JSON.read_text(encoding="utf-8"))
+        rows = {f["id"]: f for f in payload["findings"]}
+        scalar_id, tier_id = "1b920dd8fe22", "4141af92326d"
+        scalar, tiers = (json.loads(rows[fid]["z3_witness"]) for fid in (scalar_id, tier_id))
+        self.assertEqual(len(tiers["overlaps"]), 6)
+        cases = [(scalar_id, {}, None), (tier_id, {}, None)]
+        for fid, witness, extra in (
+            (tier_id, tiers, {"overlap_value": scalar["overlap_value"], "overlap_count": 0}),
+            (tier_id, tiers, {"overlap_value": scalar["overlap_value"]}),
+            (tier_id, tiers, {"overlap_value": None}),
+            (scalar_id, scalar, {"overlap_count": 0}),
+            (scalar_id, scalar, {"overlaps": [], "overlap_count": 0}),
+        ):
+            cases.append((fid, {"z3_witness": json.dumps(witness | extra)},
+                          f"Incomplete boundary-overlap witness for {fid}"))
+        self._assert_rerendered_row_cases(payload, cases)
+
     def test_unregistered_mechanical_rows_remain_valid(self) -> None:
         payload = json.loads(az3.OUT_JSON.read_text(encoding="utf-8"))
         # Synthetic rows exercise the validator at an unregistered source key;
