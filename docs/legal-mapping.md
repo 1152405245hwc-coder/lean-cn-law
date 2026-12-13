@@ -8603,6 +8603,121 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 附义务的遗嘱继承和遗赠
+
+### 法源与版本
+
+- 《中华人民共和国民法典》第1144条第一句、第二句，
+  2020年5月28日通过，2021年1月1日起施行。
+  [官方文本](https://www.court.gov.cn/zixun/xiangqing/233181.html)
+- 《最高人民法院关于适用〈中华人民共和国民法典〉继承编的解释（一）》
+  第29条，法释〔2020〕23号，2021年1月1日起施行。
+  [官方文本](https://www.court.gov.cn/zixun/xiangqing/282091.html)
+- 仓库语料：`corpus/civil_code_succession.md`、
+  `corpus/civil_code_succession_interp1.md`。
+- 模块：`CnLaw.Semantics.CivilCommercial.Succession.TestamentaryObligations`。
+- 命名空间：`CnLaw.Semantics.Succession.TestamentaryObligations`。
+
+### 规范投影与事实前提
+
+第1144条第一句规定附义务遗嘱继承或遗赠中的履行义务。
+第二句规定，无正当理由不履行时，经利害关系人或有关组织
+请求，法院可以取消原取得人接受附义务部分遗产的权利。
+
+解释（一）第29条另明示义务能够履行，以受益人或其他继承人
+提出请求为条件，并规定取消后由提出请求的继承人或受益人
+按遗嘱人的意愿履行义务、接受遗产。
+
+每个 `CaseFacts` 对应同一原取得人、同一遗产部分及相关义务。
+遗嘱效力、主体身份、附义务状态、履行情况、可履行性、
+正当理由、取消请求及实际裁判均由外部核定。
+
+`Fact` 区分确认、否定、待核、矛盾四种状态。
+确定否定阻断合取，确定肯定满足析取；
+其他未决情形保留矛盾或待核状态。
+该组合方式是证据状态建模约定，而非诉讼证明责任规则。
+
+`claimant p` 将请求与四种独立身份绑定于同一主体标识。
+身份可以重叠，不预设某类主体当然具有另一类身份。
+
+`mayCancel1144`、`mayCancel29` 分别投影两条规范的明示条件，
+不表示法院必须取消，也不表示权利已经取消。
+`actualCancellation` 使用外部裁判事实，并限定于附义务部分。
+`continuation29` 同时表示按遗嘱人意愿履行义务和接受遗产
+的规范承接路径，不表示已经履行或实际取得遗产。
+
+### 定理映射
+
+下列定理均位于上述命名空间。
+
+| 定理 | 法源及精确结论 |
+| --- | --- |
+| `meet_yes_iff` | 证据合取确认当且仅当两个输入均确认。 |
+| `join_yes_iff` | 证据析取确认当且仅当至少一个输入确认。 |
+| `neg_yes_iff` | 证据否定确认当且仅当原输入确定否定。 |
+| `meet_no_left` | 合取左项确定否定时，结果确定否定。 |
+| `meet_no_right` | 合取右项确定否定时，结果确定否定。 |
+| `scope_yes_iff` | 1144条、29条：适用类型确认当且仅当为遗嘱继承或遗赠。 |
+| `court_yes_iff` | 实际取消裁判状态确认当且仅当输入为已取消。 |
+| `duty_iff` | 1144条第一句：履行义务确认当且仅当属于适用类型且确认附有义务。 |
+| `default_iff` | 1144条第二句、29条：共有不履行要件确认当且仅当存在该履行义务、确定未履行且确定无正当理由。 |
+| `request1144_iff` | 1144条第二句：同一主体确已请求且具有利害关系人或有关组织身份，当且仅当该条请求要件确认。 |
+| `request29_iff` | 29条：同一主体确已请求且具有受益人或其他继承人身份，当且仅当该条请求要件确认。 |
+| `may_cancel1144_iff` | 1144条第二句：法院可以取消的文本要件确认，当且仅当共有不履行要件及该条请求要件均确认。 |
+| `may_cancel29_iff` | 29条：法院可以取消的文本要件确认，当且仅当共有不履行要件、可履行性及该条请求要件均确认。 |
+| `actual_cancellation_iff` | 本专题实际取消确认，当且仅当适用的附义务部分已被法院实际取消接受权利。 |
+| `successor_path_iff` | 29条：当前请求人的承接路径确认，当且仅当实际取消及该请求人的29条取消条件均确认。 |
+| `continuation_coupled` | 29条：同一请求人的按遗嘱人意愿履行与接受附义务部分遗产，两项输出均等于其承接路径状态。 |
+| `code_feasibility_independent` | 单独改变可履行性输入，不改变1144条第二句的文本投影。 |
+| `impossible_blocks29` | 确定义务不能履行时，29条取消条件及承接路径均否定。 |
+| `justified_blocks` | 确有正当理由时，两条取消条件及29条承接路径均否定。 |
+| `performed_blocks` | 确认已经履行时，两条取消条件及29条承接路径均否定。 |
+| `no_request_blocks` | 当前主体确定未提出请求时，其两条取消条件及承接路径均否定。 |
+| `no_cancellation_before_ruling` | 尚未裁判或法院拒绝取消时，实际取消及29条承接路径均否定。 |
+| `unburdened_unaffected` | 确认未附义务时，本专题履行义务、两条取消条件、实际取消及承接路径均否定。 |
+| `other_claimants_irrelevant` | 保持当前主体记录及其他案件字段不变，任意替换主体记录函数不改变当前主体的两条取消条件及承接路径。 |
+| `both_transfer_kinds` | 封闭见证：遗嘱继承和遗赠均可产生履行义务；遗赠满足两条取消条件；域外类型不产生本专题义务。 |
+| `permission_not_cancellation` | 两条取消条件均满足，尚未裁判时仍未实际取消且无承接路径；法院拒绝取消亦未实际取消。 |
+| `actual_cancellation_enables_continuation` | 29条条件满足的见证中，实际取消后，同一请求人的履行及接受路径均确认。 |
+| `feasibility_projection_difference` | 固定其余输入，义务不能履行时，1144条文本投影确认而29条投影否定。 |
+| `organization_only_difference` | 仅有有关组织身份的请求人满足1144条条件，但不满足29条条件；即使实际取消，也不当然取得29条承接路径。 |
+| `other_heir_projection_difference` | 独立身份输入中，仅其他继承人身份确认时，1144条投影否定、29条投影及取消后承接路径确认。 |
+| `split_claimants_cannot_combine` | 一人具备相关身份但未请求，另一人请求但不具备相关身份，不能拼接满足任一请求规则或承接路径。 |
+| `missing_evidence_boundaries` | 正当理由、履行、可履行性或裁判待核的指定见证保留待核；可履行性待核不改变1144条投影。 |
+| `conflicting_evidence_boundaries` | 正当理由、可履行性或裁判证据矛盾的指定见证保留矛盾状态。 |
+| `request_evidence_boundaries` | 在其他输入如见证所设时，请求待核、29条身份待核或身份矛盾分别保留相应状态。 |
+| `actual_ruling_independent_of_permission` | 实际取消记录与正当理由确认可以同时输入；取消条件否定不抹除实际裁判记录。 |
+| `attached_part_only` | 同一见证改为未附义务部分后，本专题实际取消及承接路径均否定。 |
+
+### 文本差异与待复核边界
+
+两条规范分别保留其明示主体范围和可履行性要件。
+`feasibility_projection_difference`、
+`organization_only_difference` 和
+`other_heir_projection_difference` 显示同一形式输入上的
+文本投影差异，不宣称两条现行规范存在实质冲突。
+
+独立身份输入允许研究不同事实组合，不证明现实法律身份互斥。
+不能履行与无正当理由的关系亦由外部法学判断核定，
+不得通过预设两者关系消除文本差异。
+
+待法学复核：有关组织请求后的具体遗产处理方式、
+两条规范请求主体范围的衔接，以及可履行性在第1144条
+适用中的解释关系。
+
+法院裁量不是自动取消机制。多人满足承接条件时，
+模型仅分别标记规范路径，不赋予每人全部遗产，
+不决定请求竞合、承接顺序或份额。
+
+不处理遗嘱效力认定、义务合法性及事实认定、
+第1125条继承权丧失、遗赠扶养协议、遗产实际交付、
+物权变动和其他未附义务部分的独立处分依据。
+
+本专题不提出已证成的立法缺陷结论。
+待复核事项关联[专题看板](https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=339511441)。
+
+---
+
 ## 第三人代偿后，谁对债务人享有债权？
 
 [《中华人民共和国民法典》](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html)（2021 年 1 月 1 日施行）第 524 条两款与[合同编通则解释](https://www.court.gov.cn/zixun/xiangqing/419382.html)（法释〔2023〕13 号）第 30 条对应 `CnLaw.Semantics.ThirdPartyPayment`。按解释第 69 条，限民法典施行后的法律事实引起、解释施行（2023 年 12 月 5 日）后尚未终审的民事案件，排除施行前已终审后申请或决定再审的案件。时际适用与事实均须先核定。
@@ -9081,6 +9196,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 行政法规历史异文复核清单
+
+- **待核原件**。《中华人民共和国烟草专卖法实施条例》1997 年发布本第六十条（2013 年首次修订前）。[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=1185&Query=)与[北京市政府转载](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/199707/t19970703_780539.html)的下限分别为 50% 和 5%。`CnLaw.AdminVersionRegression.reversed_0` 证明前一种读数与 10% 上限在任意正基数下无法同时满足。以分计，定理中的 `amount` 为罚款额乘 100，`base` 为进货总额。
+- **待核原件**。《中华人民共和国船舶登记条例》1994 年发布本第五十条第三项（1995 年 1 月 1 日施行，2014 年修订前）。[国家行政法规库](https://xzfg.moj.gov.cn/front/law/detail?LawID=1329)与[商务部转载](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=38517)的罚款上限相差一万倍。`CnLaw.AdminVersionRegression.all_bands` 覆盖镜像两版上限的差异区间。需同时复核第五十一至五十三条转引的数额。
+
+两项先查同期国务院公报、原令与勘误，再判断属于文本转录问题还是规范本身的问题。
+
+---
+
 ## 行政许可的撤销与信赖保护（`CnLaw/Semantics/Administrative/Licensing/LicenseRevocation.lean`）
 
 [《中华人民共和国行政许可法》](https://qhca.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_954fae3da24640c396747eb94c697709.html)（2019 年 4 月 23 日修正施行）第六十九条。对应全国库 `S043.s_69` 与 `S043` 的 `i_110` 至 `i_113`。以已经授予许可、相关事实已查明为前提。
@@ -9301,6 +9425,15 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 - 第 13 条第 2 款、第 22–23 条。合并等承继转移核对接收方名称或姓名、联系方式告知及义务延续。向其他处理者提供还要告知目的、方式和种类，核对在原范围内处理及提供时的单独同意。若接收方拟变更目的或方式，另查重新同意，原先的单独同意不能替代。两次各按其法律基础判断，第 13 条第 1 款第 2–7 项事由已确认时该次免同意，基础未明则待核（`permission_iff`、`succession_iff`、`provision_iff`、`separate_not_renewal`）。不判断新范围的其他义务。
 - 第 55 条第 3 项、第 56 条。委托与提供均须事前评估并记录，其他触发事由另行输入。核对合法正当必要性、权益影响及安全风险、保护措施三方面均有评估。已届满的留存窗口按报告与记录各自实际完整保留的周年核验（`assessment_iff`、`short_retention`）。例如两者各三年通过此项，报告两年、记录四年仍有缺项。
 - `chain_iff`、`chain_gap_iff`、`chain_review_iff` 对任意非空链证明，已确认的缺项优先，其余情形中任一环待核则全链待核。仅在所查项目全部满足时返回 `met`。[网络数据安全管理条例](https://app.www.gov.cn/govdata/gov/202409/30/520076/article.html)（2025 年 1 月 1 日起施行）第 12、14 条的网络数据义务另核，不能据此推出整体合规。
+
+---
+
+## 经营者集中申报标准的两版对照
+
+《国务院关于经营者集中申报标准的规定》第三条第一款第一、二项。[2018 年修订本](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=282)与[2024 年修订本](https://www.samr.gov.cn/fldes/jyzjzsbxbz/art/2024/art_eb4235b9a196486c8df15c7a61d51744.html)分别按 2018 年 9 月 18 日和 2024 年 1 月 22 日的文本比较。
+
+- `CnLaw.Semantics.MergerNotification` 按已去重、核定的上一会计年度营业额逐人计数。`rejected_iff` 刻画输入缺口，`one_participant_insufficient` 核对共同人数条件，`boundary_iff` 核对两项合计门槛的等号与一分差额。
+- `raising_thresholds`、`no_new_trigger` 和 `exits_iff` 分别证明提高门槛的单调性、两版达标集合的包含关系和退出条件。`CnLaw.AdminVersionRegression.v2018_matches` 与 `v2024_matches` 将两组参数接到镜像证书。第四条的另行申报要求需单独判断。
 
 ---
 
