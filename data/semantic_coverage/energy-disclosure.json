@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_07_024",
+    "article": "71",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.energyLaw_art71_zero_loss_no_positive_fine"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.EnergyEmergency.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.EnergyEmergency.edges1"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.EnergyEmergency.edges2"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "73",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.EnergyEmergency.common_positive_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "36",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.supply_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "43",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.network_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.costs_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "65",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.reporting_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.initial_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.fine_iff"
+  },
+  {
+    "law_id": "cn_07_024",
+    "article": "72",
+    "module": "CnLaw.Semantics.Ecology.Energy.Disclosure",
+    "theorem": "CnLaw.Semantics.Energy.refusal_pending"
+  }
+]
