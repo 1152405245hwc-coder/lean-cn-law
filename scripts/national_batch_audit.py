@@ -59,6 +59,13 @@ from parsers import (  # noqa: E402
 
 AS_OF_DATE = "2026-12-12"
 AS_OF_INT = 20261212
+STATIC_DECLS = {
+    "refToInactive": "CnLaw.Generated.NationalAudit310.all_repealed_citations_verified",
+    "danglingRef": "CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified",
+    "designationGap": "CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified",
+    "punctuation": "CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified",
+}
+
 CATALOG_CSV = ROOT / "corpus/catalog/npc_20260312.csv"
 MIRROR_LOCK = ROOT / "corpus/catalog/mirror_8cfb75c.json"
 SOURCES_LOCK = ROOT / "corpus/catalog/sources.json"
@@ -1299,12 +1306,6 @@ def write_exports(
         "id", "family", "kind", "basis", "department", "citation",
         "official_url", "words", "target_citation", "explanation", "lean_decl", "as_of",
     ]
-    lean_decl_map = {
-        "refToInactive": "CnLaw.Generated.NationalAudit310.all_repealed_citations_verified",
-        "danglingRef": "CnLaw.Generated.NationalAudit310.all_dangling_out_of_range_verified",
-        "designationGap": "CnLaw.Generated.NationalAudit310.all_numbering_gaps_verified",
-        "punctuation": "CnLaw.Generated.NationalAudit310.all_punctuation_imbalances_verified",
-    }
     clean_rows = []
     for f in faults:
         row = {
@@ -1318,7 +1319,7 @@ def write_exports(
             "words": f["words"],
             "target_citation": f["target_citation"],
             "explanation": f["explanation"],
-            "lean_decl": lean_decl_map.get(f["kind"], "") if f["basis"] == "proved" else "",
+            "lean_decl": STATIC_DECLS.get(f["kind"], "") if f["basis"] == "proved" else "",
             "as_of": f["as_of"],
         }
         clean_rows.append(row)

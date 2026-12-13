@@ -8,11 +8,62 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_defect_ledger as bdl  # noqa: E402
+
+
+class StaticProofTests(unittest.TestCase):
+    def test_proof_linkage(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name)
+        faults = root / "results/national_310/faults.jsonl"
+        lean = root / "CnLaw/Generated/NationalAudit310.lean"
+        for path in (faults, lean):
+            path.parent.mkdir(parents=True)
+        decl = bdl.STATIC_DECLS["punctuation"]
+        other = bdl.STATIC_DECLS["danglingRef"]
+        good = {"lean_decl": decl}
+
+        def write(*rows):
+            faults.write_text("".join(json.dumps(dict(
+                id=f"static-{i}", basis="proved", kind="punctuation",
+                citation=f"《示范法》第{i}条",
+            ) | row) + "\n" for i, row in enumerate(rows, 1)), encoding="utf-8")
+
+        write({"basis": "mechanical"})
+        item, = bdl.build_ledger(root)["items"]
+        self.assertFalse(item["has_lean_proof"])
+        self.assertEqual(item["lean_theorems"], [])
+        source = "".join(f"theorem {d} : True := True.intro\n" for d in (decl, other))
+        lean.write_text(source, encoding="utf-8")
+        for row in ({}, {"lean_decl": " "}, {"lean_decl": other},
+                    good | {"basis": "mechanical"}):
+            write(row)
+            with self.assertRaisesRegex(ValueError, "static-1"):
+                bdl.build_ledger(root)
+        write(good, good)
+        with patch.object(bdl.sync_registry, "scan_public_theorems_in_source",
+                          wraps=bdl.sync_registry.scan_public_theorems_in_source) as scan:
+            items = bdl.build_ledger(root)["items"]
+            scan.assert_called_once()
+        self.assertEqual(len(items), 2)
+        for i in items:
+            self.assertTrue(i["has_lean_proof"])
+            self.assertEqual(i["lean_theorems"], [decl])
+        fallback = root / "CnLawNational/AxiomAudit.lean"
+        fallback.parent.mkdir()
+        fallback.write_text(source, encoding="utf-8")
+        lean.write_text("", encoding="utf-8")
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, "static-1"):
+                bdl.build_ledger(root)
+            if lean.exists():
+                lean.unlink()
 
 
 class UnifiedDefectLedgerTests(unittest.TestCase):
