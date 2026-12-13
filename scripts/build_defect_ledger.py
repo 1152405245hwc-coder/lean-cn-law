@@ -975,7 +975,7 @@ def _make_entry(inc: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def build_ledger(root: Path = ROOT) -> dict[str, Any]:
+def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> dict[str, Any]:
     """Build the complete deduplicated 2-bucket defect ledger deterministically."""
     from review_ledger import apply_proof_scopes
 
@@ -985,6 +985,20 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
     # Raw channel counters for funnel transparency
     channel_raw_counts: dict[str, int] = {ch: 0 for ch in CHANNEL_ORDER}
     entries: list[dict[str, Any]] = []
+
+    def add_source(inc: dict[str, Any], matched: dict[str, Any] | None = None) -> dict[str, Any]:
+        if matched is None:
+            matched = _make_entry(inc)
+            entries.append(matched)
+        else:
+            _merge_into(matched, inc)
+        if include_source_proofs:
+            # The public unions lose which source supplied a shared reference.
+            matched.setdefault("_source_proofs", {})[inc["source_id"]] = {
+                "lean_file": inc["lean_file"],
+                "lean_theorems": sorted(set(inc["lean_theorems"])),
+            }
+        return matched
 
     # ------------------------------------------------------------------
     # Channel 1: Core deep audit (results/faults.json)
@@ -1028,7 +1042,7 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                 "review_bucket": bucket,
                 "taxonomy": str(row.get("taxonomy", "")).strip() if bucket == "confirmed" else None,
             }
-            entries.append(_make_entry(inc))
+            add_source(inc)
 
     # ------------------------------------------------------------------
     # Channel 3: National 300-statute dual-LLM semantic audit + Part A/B proofs
@@ -1115,13 +1129,7 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                 ):
                     matched = existing
                     break
-            if matched is not None:
-                _merge_into(matched, inc)
-                sem_entry_by_cand_id[cid] = matched
-            else:
-                new_e = _make_entry(inc)
-                entries.append(new_e)
-                sem_entry_by_cand_id[cid] = new_e
+            sem_entry_by_cand_id[cid] = add_source(inc, matched)
 
     # ------------------------------------------------------------------
     # Channel 4: National 300-statute M3.4 Z3 solver (results/national_300_z3/z3_findings.json)
@@ -1228,10 +1236,7 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                     ):
                         matched = existing
                         break
-            if matched is not None:
-                _merge_into(matched, inc)
-            else:
-                entries.append(_make_entry(inc))
+            add_source(inc, matched)
 
     # ------------------------------------------------------------------
     # Channel 2: National 300-statute static audit (results/national_310/faults.jsonl)
@@ -1296,10 +1301,7 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                     ):
                         matched = existing
                         break
-            if matched is not None:
-                _merge_into(matched, inc)
-            else:
-                entries.append(_make_entry(inc))
+            add_source(inc, matched)
 
     # ------------------------------------------------------------------
     # Channel 6: State Council 584 Admin-Reg M3.4 Z3 Sweep (results/admin_regs_z3/z3_findings.json)
@@ -1407,10 +1409,7 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                 ):
                     matched = existing
                     break
-            if matched is not None:
-                _merge_into(matched, inc)
-            else:
-                entries.append(_make_entry(inc))
+            add_source(inc, matched)
 
     # ------------------------------------------------------------------
     # Channel 7: 727 SPC/SPP Judicial Interpretations Static Audit (results/ji_static_audit/faults.jsonl)
@@ -1501,10 +1500,7 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                     ):
                         matched = existing
                         break
-            if matched is not None:
-                _merge_into(matched, inc)
-            else:
-                entries.append(_make_entry(inc))
+            add_source(inc, matched)
 
     # ------------------------------------------------------------------
     # Channel 5: Deep-Semantics Exposed Conflicts Scanner (CnLaw/Semantics/**/*.lean)
@@ -1544,10 +1540,8 @@ def build_ledger(root: Path = ROOT) -> dict[str, Any]:
                     continue
                 matched = existing
                 break
-        if matched is not None:
-            _merge_into(matched, inc)
-        else:
-            entries.append(_make_entry(inc))
+        add_source(inc, matched)
+        if matched is None:
             deep_exposed_new_unique += 1
 
     # ------------------------------------------------------------------
