@@ -489,6 +489,8 @@ def zeroDayEndpoint : RefusalCase :=
     noticePhase := .atExpiry }
 
 /--
+第947条第二款待复核的解释分歧：物业服务人已于届满前表示不续聘，另约零日且该约定适用时，恰逢届满时点的书面通知是否及时？
+
 Explicit divergence between strict-before-expiry and
 agreed-period endpoint readings.
 
