@@ -7,7 +7,8 @@
 
 rule_id 为版本信息和完整目录记录的 SHA-256。保留字符串及数组顺序，忽略
 JSON 键序、格式、输入行号和盘点日期。完全重复的记录共用标识，catalog_lines
-列出全部行号。source_file 和 article_line 来自全国库 Sec，指向固定镜像内的
+列出全部行号。可选 scope 为字符串（可空），缺省与显式空字符串不同，均保留原记录。
+source_file 和 article_line 来自全国库 Sec，指向固定镜像内的
 文件与条文或正文起始行。quote 沿用目录引文，工具不重新校勘原文或判定法律效果。
 目录没有逐行版本号，批次按编译覆盖报告的镜像提交、基准日及行数核对。
 目录行异常或查询无命中时输出 diagnostics，来源证据不可用时向 stderr 报错，
@@ -130,11 +131,13 @@ def load_sources(index, root=ROOT):
 
 
 def locate(rule, sources):
-    fields(rule, (*TEXT, "para", "amt", "when", "cond", "exc"), (), "rule")
+    fields(rule, (*TEXT, "para", "amt", "when", "cond", "exc"), ("scope",), "rule")
     for k in TEXT:
         string(rule[k], k)
     for k in ("amt", "when"):
         string(rule[k], k, allow_empty=True)
+    if "scope" in rule:
+        string(rule["scope"], "scope", allow_empty=True)
     for k in ("cond", "exc"):
         for value in array(rule[k], k):
             string(value, k)
