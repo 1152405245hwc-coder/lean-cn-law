@@ -22,9 +22,42 @@ open CnLaw CnLaw.Organization
   provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨22, 0⟩, "3"⟩
   quotation := "港口经营包括码头和其他港口设施的经营，港口旅客运输服务经营，在港区内从事货物的装卸、驳运、仓储的经营和港口拖轮经营等。"
 
+/-- 许可和兼营限制所指的业务类别。同一经营人可以涉及多类。 -/
+@[legal_model, legal_non_action] inductive Business where
+  | facilities | passengers | handling | lighterage | storage | towage
+  deriving DecidableEq
+
+@[legal_model] def listedBusinesses : LegalModel (List Business) :=
+  ⟨{ source := scopeText, methods := [.literal]
+     conclusion := "设施、客运、港区内三类货物经营及拖轮为明列业务。"
+     scopeNote := "码头与其他港口设施合为一类。“等”所及的未列业务另行核定。" },
+   [.facilities, .passengers, .handling, .lighterage, .storage, .towage]⟩
+
+@[legal_model] def listedBusinessesMapping : LegalModel.EnumerationMapping listedBusinesses where
+  entries := [
+      ("码头和其他港口设施的经营", [.facilities]),
+      ("港口旅客运输服务经营", [.passengers]),
+      ("装卸", [.handling]),
+      ("驳运", [.lighterage]),
+      ("仓储", [.storage]),
+      ("港口拖轮经营", [.towage])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+/-- 只取分别采集的港区货物经营事实。其余业务由许可判断的合并输入承接。 -/
+@[legal_model] def cargoFacts (businesses : List Business) (h s l : FactStatus) :
+    List FactStatus :=
+  businesses.filterMap fun
+    | .handling => some h
+    | .storage => some s
+    | .lighterage => some l
+    | .facilities | .passengers | .towage => none
+
 /-- 港区内货物装卸、仓储、驳运及其余需许可的港口经营。各业务可并存。 -/
 @[legal_model] def permitDue (handling storage lighterage other : FactStatus) : FactStatus :=
-  (handling.or storage).or (lighterage.or other)
+  (cargoFacts listedBusinesses.expected handling storage lighterage).foldr FactStatus.or other
 
 @[legal_model] def permitModel : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -49,10 +82,26 @@ theorem permitDue_iff (h s l o : FactStatus) :
   provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨25, 0⟩, "3"⟩
   quotation := "港口理货业务经营人应当公正、准确地办理理货业务；不得兼营本法第二十二条第三款规定的货物装卸经营业务和仓储经营业务。"
 
+@[legal_model] def prohibitedBusinesses : LegalModel (List Business) :=
+  ⟨{ source := concurrentText, methods := [.literal]
+     conclusion := "禁止兼营的业务类别为货物装卸和仓储。"
+     scopeNote := "仅列本款转引的两类业务，不由许可范围推及驳运。" },
+   [.handling, .storage]⟩
+
+@[legal_model] def prohibitedBusinessesMapping : LegalModel.EnumerationMapping prohibitedBusinesses where
+  entries := [
+      ("货物装卸经营业务", [.handling]),
+      ("仓储经营业务", [.storage])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
 /-- 理货经营人的备案义务违反与禁止兼营违反分别判断。 -/
 @[legal_model] def tallyBreaches (tally filed handling storage : FactStatus) :
     FactStatus × FactStatus :=
-  (tally.and filed.not, tally.and (handling.or storage))
+  let facts := cargoFacts prohibitedBusinesses.expected handling storage .undetermined
+  (tally.and filed.not, tally.and (facts.foldr FactStatus.or .negated))
 
 @[legal_source] def sanctionText : LawSource.SourceText where
   provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨49, 0⟩, "1"⟩
@@ -78,13 +127,36 @@ theorem concurrent_iff (t f h s : FactStatus) :
     (tallyBreaches t f h s).2 = .established ↔
       t = .established ∧ (h = .established ∨ s = .established) := by
   simp only [tallyBreaches, FactStatus.and_eq_established_iff]
-  cases h <;> cases s <;> simp [FactStatus.or]
+  cases h <;> cases s <;> simp [cargoFacts, prohibitedBusinesses, FactStatus.or]
+
+/-- 第49条的两种触发条件，允许同时成立。 -/
+@[legal_model, legal_non_action] inductive Ground where
+  | unlicensed | concurrent
+  deriving DecidableEq
+
+@[legal_model] def grounds : LegalModel (List Ground) :=
+  ⟨{ source := sanctionText, methods := [.literal]
+     conclusion := "“或者”连接无证经营与理货违法兼营两个独立条件。"
+     scopeNote := "仅指本条共同法律效果的触发条件。" },
+   [.unlicensed, .concurrent]⟩
+
+@[legal_model] def groundsMapping : LegalModel.EnumerationMapping grounds where
+  entries := [
+      ("未依法取得港口经营许可证从事港口经营", [.unlicensed]),
+      ("港口理货业务经营人兼营货物装卸经营业务、仓储经营业务", [.concurrent])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
 
 /-- 港口行政管理部门责令停止违法经营、没收违法所得的共同触发状态。
 licensed 指已依法取得覆盖所查经营的许可证。 -/
 @[legal_model] def stopAndConfiscate
     (h s l o licensed tally filed : FactStatus) : FactStatus :=
-  ((permitDue h s l o).and licensed.not).or (tallyBreaches tally filed h s).2
+  let facts := grounds.expected.map fun
+    | .unlicensed => (permitDue h s l o).and licensed.not
+    | .concurrent => (tallyBreaches tally filed h s).2
+  facts.foldr FactStatus.or .negated
 
 @[legal_model] def enforcementModel : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
@@ -105,10 +177,11 @@ theorem enforcement_iff (h s l o p t f : FactStatus) :
       a.or b = .established ↔ a = .established ∨ b = .established := by
     cases a <;> cases b <;> decide
   have hn : p.not = .established ↔ p = .negated := by cases p <;> decide
-  rw [stopAndConfiscate, orYes, FactStatus.and_eq_established_iff, permitDue_iff, hn, concurrent_iff]
+  simp only [stopAndConfiscate, grounds, List.map, List.foldr, orYes,
+    FactStatus.and_eq_established_iff, permitDue_iff, hn, concurrent_iff, reduceCtorEq, or_false]
 
-/-- 理货漏备案、持证兼营单项、仅驳运及证照缺证。 -/
-theorem business_edges :
+-- 理货漏备案、持证兼营单项、仅驳运及证照缺证。
+example :
     tallyBreaches .established .negated .negated .negated = (.established, .negated) ∧
     stopAndConfiscate .negated .negated .negated .negated .negated .established .negated = .negated ∧
     stopAndConfiscate .established .negated .negated .negated .established .established .established = .established ∧
@@ -170,13 +243,13 @@ theorem cross_band_iff (g k n : Nat) (low : g < 10000000) (high : 10000000 ≤ k
   rw [fineFits_iff, fineFits_iff]
   simp only [true_and] <;> omega
 
-/-- 所得跨过一分时，罚款下限跳升十五万元，上限跳升三十万元。 -/
-theorem threshold_jump :
+-- 所得跨过一分时，罚款下限跳升十五万元，上限跳升三十万元。
+example :
     fineBand 9999999 = (5000000, 20000000) ∧
     fineBand 10000000 = (20000000, 50000000) ∧
     fineBand 10000001 = (20000002, 50000005) := by decide
 
-theorem fine_edges :
+example :
     fineFits .established (some 0) 5000000 = .established ∧
     fineFits .established (some 1) 4999999 = .negated ∧
     fineFits .established (some 9999999) 20000001 = .negated ∧

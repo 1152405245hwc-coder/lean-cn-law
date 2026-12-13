@@ -27,12 +27,6 @@
     "law_id": "cn_05_034",
     "article": "49",
     "module": "CnLaw.Semantics.Economic.Ports.Operation",
-    "theorem": "CnLaw.Semantics.Ports.Operation.business_edges"
-  },
-  {
-    "law_id": "cn_05_034",
-    "article": "49",
-    "module": "CnLaw.Semantics.Economic.Ports.Operation",
     "theorem": "CnLaw.Semantics.Ports.Operation.fineFits_iff"
   },
   {
@@ -58,17 +52,5 @@
     "article": "49",
     "module": "CnLaw.Semantics.Economic.Ports.Operation",
     "theorem": "CnLaw.Semantics.Ports.Operation.cross_band_iff"
-  },
-  {
-    "law_id": "cn_05_034",
-    "article": "49",
-    "module": "CnLaw.Semantics.Economic.Ports.Operation",
-    "theorem": "CnLaw.Semantics.Ports.Operation.threshold_jump"
-  },
-  {
-    "law_id": "cn_05_034",
-    "article": "49",
-    "module": "CnLaw.Semantics.Economic.Ports.Operation",
-    "theorem": "CnLaw.Semantics.Ports.Operation.fine_edges"
   }
 ]
