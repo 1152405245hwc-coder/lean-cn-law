@@ -31,6 +31,9 @@ example : ExternalEdition.lookup [before2018, after2018] "constitution" 20180310
 example : amendment.successors (firstParagraph before2018 124) = [firstParagraph after2018 129] ∧
     amendment.predecessors (firstParagraph after2018 124) = [] := by decide
 
+-- An empty predecessor lookup also succeeds when the addition record is missing.
+example : ⟨[], [firstParagraph after2018 124]⟩ ∈ amendment.changes := by decide
+
 private def sourceText (article : Nat) (path : String) : Option String :=
   match lookup ⟨"cn_01_001", "2018-03-11", ⟨article, 0⟩, path⟩ constitution with
   | .found [r] => some r.quote
