@@ -39,7 +39,9 @@ across three PRC legal departments (without altering any existing module's publi
    (`NationalZ3Discoveries`)**:
    - Constitution Art. 64(1) (`≥ 2/3` all deputies) vs. Art. 64(2) (`> 1/2` all deputies),
      both enforcing the statutory `≥ 2/3` attendance quorum under *NPC Rules of Procedure*
-     Art. 4, proving constitutional-amendment passage strictly implies ordinary-statute passage;
+     Art. 4 via dedicated 3-count entrypoints (`total`, `present`, `yes`; `excluded := 0`) that
+     fix the denominator strictly to all NPC deputies (全体代表), proving constitutional-amendment
+     passage strictly implies ordinary-statute passage;
    - Verbatim equivalence between differential-election predicates and `ExcessRatioBand.satisfiedBy`,
      deriving both small-seat unsat theorems (`1..4` seats for `[1/10, 1/5]` and `1` seat for
      `[1/5, 1/2]`) and the `2`-seat unique solution directly from universal kernel theorems.
@@ -355,38 +357,99 @@ theorem collectiveContractVote_agrees_with_evaluateVote (v : CollectiveContractV
 
 /-! ## 5. Constitutional & Election Law Bridge -/
 
-/-- PRC Constitution (2018-03-11 Amend.) Art. 64(1) combined with *Rules of Procedure for the
-National People's Congress* (《全国人民代表大会议事规则》, 2021-03-11 Amend., eff. 2021-03-12)
-Art. 4 (`≥ 2/3` attendance quorum to hold a session): constitutional amendments require
-`≥ 2/3` of **all** NPC deputies (`atLeastTwoThirds`, `.totalEligible`).
-Assumes the Art. 64(1) proposal prerequisite (NPCSC or `≥ 1/5` of deputies) is externally verified. -/
-def constitutionAmendmentArt64Rule : VoteRule :=
+/-- Internal kernel `VoteRule` for PRC Constitution (2018-03-11 Amend.) Art. 64(1) +
+*Rules of Procedure for the National People's Congress* (2021-03-11 Amend., eff. 2021-03-12)
+Art. 4. Kept `private` so public callers must go through `evaluateConstitutionAmendmentArt64`
+with `excluded := 0` (全体代表, no statutory deduction). -/
+private def constitutionAmendmentArt64Rule : VoteRule :=
   { quorum := some atLeastTwoThirds
     approval := atLeastTwoThirds
     approvalBase := .totalEligible
     minTotal := 1
     minPresent := 0 }
 
-/-- PRC Constitution (2018-03-11 Amend.) Art. 64(2) combined with *Rules of Procedure for the
-National People's Congress* (2021-03-11 Amend., eff. 2021-03-12) Art. 4 (`≥ 2/3` attendance
-quorum): laws and other bills require `> 1/2` of **all** NPC deputies (`strictHalf`, `.totalEligible`). -/
-def npcOrdinaryStatuteArt64Rule : VoteRule :=
+/-- Internal kernel `VoteRule` for PRC Constitution (2018-03-11 Amend.) Art. 64(2) +
+*Rules of Procedure for the National People's Congress* (2021-03-11 Amend., eff. 2021-03-12)
+Art. 4. Kept `private` so public callers must go through `evaluateNpcOrdinaryStatuteArt64`
+with `excluded := 0` (全体代表, no statutory deduction). -/
+private def npcOrdinaryStatuteArt64Rule : VoteRule :=
   { quorum := some atLeastTwoThirds
     approval := strictHalf
     approvalBase := .totalEligible
     minTotal := 1
     minPresent := 0 }
 
+/-- Evaluate a constitutional amendment vote under PRC Constitution (2018-03-11 Amend.) Art. 64(1)
+combined with *Rules of Procedure for the National People's Congress* (《全国人民代表大会议事规则》,
+2021-03-11 Amend., eff. 2021-03-12) Art. 4: accepts strictly three counts (`total`, `present`, `yes`)
+with `excluded := 0`, fixing both the `≥ 2/3` attendance quorum and the `≥ 2/3` passage threshold
+to all NPC deputies (全体代表). Assumes the Art. 64(1) proposal prerequisite (NPCSC or `≥ 1/5` of
+deputies) is externally verified. -/
+def evaluateConstitutionAmendmentArt64 (total present yes : Nat) : Option VoteOutcome :=
+  evaluateVote constitutionAmendmentArt64Rule
+    { total := total, excluded := 0, present := present, yes := yes }
+
+/-- Evaluate an ordinary statute / bill vote under PRC Constitution (2018-03-11 Amend.) Art. 64(2)
+combined with *Rules of Procedure for the National People's Congress* (2021-03-11 Amend.,
+eff. 2021-03-12) Art. 4: accepts strictly three counts (`total`, `present`, `yes`) with
+`excluded := 0`, fixing both the `≥ 2/3` attendance quorum and the `> 1/2` passage threshold
+to all NPC deputies (全体代表). -/
+def evaluateNpcOrdinaryStatuteArt64 (total present yes : Nat) : Option VoteOutcome :=
+  evaluateVote npcOrdinaryStatuteArt64Rule
+    { total := total, excluded := 0, present := present, yes := yes }
+
+/-- Exact specification of `evaluateConstitutionAmendmentArt64`: both attendance (`≥ 2/3`) and
+approval (`≥ 2/3`) are measured strictly against all `total` NPC deputies without deduction. -/
+theorem evaluateConstitutionAmendmentArt64_approved_iff (total present yes : Nat) :
+    evaluateConstitutionAmendmentArt64 total present yes = some .approved ↔
+      1 ≤ total ∧ present ≤ total ∧ yes ≤ present ∧
+        2 * total ≤ 3 * present ∧ 2 * total ≤ 3 * yes := by
+  unfold evaluateConstitutionAmendmentArt64
+  rw [evaluateVote_approved_iff]
+  have hrv : constitutionAmendmentArt64Rule.valid = true := by decide
+  simp only [hrv, true_and]
+  unfold constitutionAmendmentArt64Rule VoteRule.hasQuorum VoteRule.hasApproval
+    Tally.valid Tally.eligibleTotal atLeastTwoThirds RatioThreshold.meets
+  dsimp only
+  simp only [Nat.sub_zero, Nat.zero_le, decide_true, Bool.true_and, decide_eq_true_eq]
+  constructor
+  · rintro ⟨⟨h1, _, _, hp, hy⟩, hq, ha⟩
+    exact ⟨h1, hp, hy, hq, ha⟩
+  · rintro ⟨h1, hp, hy, hq, ha⟩
+    exact ⟨⟨h1, trivial, by omega, hp, hy⟩, hq, ha⟩
+
+/-- Exact specification of `evaluateNpcOrdinaryStatuteArt64`: both attendance (`≥ 2/3`) and
+approval (`> 1/2`) are measured strictly against all `total` NPC deputies without deduction. -/
+theorem evaluateNpcOrdinaryStatuteArt64_approved_iff (total present yes : Nat) :
+    evaluateNpcOrdinaryStatuteArt64 total present yes = some .approved ↔
+      1 ≤ total ∧ present ≤ total ∧ yes ≤ present ∧
+        2 * total ≤ 3 * present ∧ total < 2 * yes := by
+  unfold evaluateNpcOrdinaryStatuteArt64
+  rw [evaluateVote_approved_iff]
+  have hrv : npcOrdinaryStatuteArt64Rule.valid = true := by decide
+  simp only [hrv, true_and]
+  unfold npcOrdinaryStatuteArt64Rule VoteRule.hasQuorum VoteRule.hasApproval
+    Tally.valid Tally.eligibleTotal atLeastTwoThirds strictHalf RatioThreshold.meets
+  dsimp only
+  simp only [Nat.sub_zero, Nat.zero_le, decide_true, Bool.true_and, decide_eq_true_eq, Nat.one_mul]
+  constructor
+  · rintro ⟨⟨h1, _, _, hp, hy⟩, hq, ha⟩
+    exact ⟨h1, hp, hy, hq, ha⟩
+  · rintro ⟨h1, hp, hy, hq, ha⟩
+    exact ⟨⟨h1, trivial, by omega, hp, hy⟩, hq, ha⟩
+
 /-- Universal constitutional dominance theorem (Constitution Art. 64 + NPC Rules of Procedure
-Art. 4): any valid NPC deputy tally approving a constitutional amendment (`≥ 2/3` attendance and
-`≥ 2/3` of all deputies approving) strictly approves an ordinary statute (`≥ 2/3` attendance and
-`> 1/2` of all deputies approving). -/
-theorem constitution_amendment_implies_ordinary_statute (t : Tally)
-    (h : evaluateVote constitutionAmendmentArt64Rule t = some .approved) :
-    evaluateVote npcOrdinaryStatuteArt64Rule t = some .approved := by
+Art. 4): for any three counts (`total`, `present`, `yes`) with denominator fixed to all NPC
+deputies, approving a constitutional amendment (`≥ 2/3` attendance and `≥ 2/3` of all deputies)
+strictly approves an ordinary statute (`≥ 2/3` attendance and `> 1/2` of all deputies). -/
+theorem constitution_amendment_implies_ordinary_statute (total present yes : Nat)
+    (h : evaluateConstitutionAmendmentArt64 total present yes = some .approved) :
+    evaluateNpcOrdinaryStatuteArt64 total present yes = some .approved := by
+  unfold evaluateConstitutionAmendmentArt64 at h
+  unfold evaluateNpcOrdinaryStatuteArt64
   rw [evaluateVote_approved_iff] at h ⊢
   rcases h with ⟨_, ht, hq, ha⟩
-  have hpos : 0 < t.eligibleTotal := by
+  have hpos : 0 < ({ total := total, excluded := 0, present := present, yes := yes } : Tally).eligibleTotal := by
     unfold Tally.valid at ht
     rw [decide_eq_true_eq] at ht
     exact ht.2.2.1
@@ -455,10 +518,13 @@ theorem plaElectionArt19_one_unsat_and_two_unique_via_kernel :
 3. Bankruptcy Law Art. 62 (`quarter 400 [100] = some true`, `quarter 400 [99] = some false`) &
    multi-class `evaluateAllClasses` consensus (passes when all classes approve, rejects if one fails);
 4. Collective Contract Art. 36(2): `90/60/44 → rejected`, `90/60/45 → approved`, `90/59/59 → quorumNotMet`;
-5. Constitution Art. 64 + NPC Rules of Procedure Art. 4 (2,980 NPC deputies): `1,500` present
-   (`3*1500 = 4500 < 5960`) returns `.quorumNotMet` even if all `1,500` vote yes; with `2,980`
-   present, `1,490` fails both, `1,491` passes ordinary statute only, `1,986` fails amendment,
-   `1,987` passes both;
+5. Constitution Art. 64 + NPC Rules of Procedure Art. 4 (fixed all-deputy denominator, no
+   deduction): for `12` deputies / `8` present (`2/3` quorum met) / `6` yes, ordinary statute is
+   `.rejected` (`6/12` fails strict majority, whereas `7/12` passes `.approved`; contrasting with
+   generic kernel `evaluateVote`, where setting `excluded := 2` turns `6/10` into `.approved`);
+   for `2,980` NPC deputies, `1,500` present (`3*1500 = 4500 < 5960`) returns `.quorumNotMet` even
+   if all `1,500` vote yes; with `2,980` present, `1,490` fails both, `1,491` passes ordinary
+   statute only, `1,986` fails amendment, `1,987` passes both;
 6. Election Law bands: `localOrgArt27Band` min/max excess at `seats = 4` (`1 > 0`, unsat) vs.
    `seats = 5` (`1 ≤ 1`, unique `excess = 1`). -/
 theorem statutory_voting_concrete_regression :
@@ -490,12 +556,25 @@ theorem statutory_voting_concrete_regression :
     evaluateVote collectiveContractArt36Rule ⟨90, 0, 60, 44⟩ = some .rejected ∧
     evaluateVote collectiveContractArt36Rule ⟨90, 0, 60, 45⟩ = some .approved ∧
     evaluateVote collectiveContractArt36Rule ⟨90, 0, 59, 59⟩ = some .quorumNotMet ∧
-    -- 5. Constitution Art. 64 + NPC Rules of Procedure Art. 4 (2,980 deputies)
-    evaluateVote npcOrdinaryStatuteArt64Rule ⟨2980, 0, 1500, 1500⟩ = some .quorumNotMet ∧
-    evaluateVote npcOrdinaryStatuteArt64Rule ⟨2980, 0, 2980, 1490⟩ = some .rejected ∧
-    evaluateVote npcOrdinaryStatuteArt64Rule ⟨2980, 0, 2980, 1491⟩ = some .approved ∧
-    evaluateVote constitutionAmendmentArt64Rule ⟨2980, 0, 2980, 1986⟩ = some .rejected ∧
-    evaluateVote constitutionAmendmentArt64Rule ⟨2980, 0, 2980, 1987⟩ = some .approved ∧
+    -- 5. Constitution Art. 64 + NPC Rules of Procedure Art. 4 (fixed all-deputy denominator)
+    evaluateNpcOrdinaryStatuteArt64 12 8 6 = some .rejected ∧
+    evaluateNpcOrdinaryStatuteArt64 12 8 7 = some .approved ∧
+    evaluateConstitutionAmendmentArt64 12 8 7 = some .rejected ∧
+    evaluateConstitutionAmendmentArt64 12 8 8 = some .approved ∧
+    -- Generic kernel continues to support denominator exclusion (6/12 rejected vs. 6/10 approved)
+    evaluateVote
+      { quorum := some atLeastTwoThirds, approval := strictHalf,
+        approvalBase := .totalEligible, minTotal := 1, minPresent := 0 }
+      ⟨12, 0, 8, 6⟩ = some .rejected ∧
+    evaluateVote
+      { quorum := some atLeastTwoThirds, approval := strictHalf,
+        approvalBase := .totalEligible, minTotal := 1, minPresent := 0 }
+      ⟨12, 2, 8, 6⟩ = some .approved ∧
+    evaluateNpcOrdinaryStatuteArt64 2980 1500 1500 = some .quorumNotMet ∧
+    evaluateNpcOrdinaryStatuteArt64 2980 2980 1490 = some .rejected ∧
+    evaluateNpcOrdinaryStatuteArt64 2980 2980 1491 = some .approved ∧
+    evaluateConstitutionAmendmentArt64 2980 2980 1986 = some .rejected ∧
+    evaluateConstitutionAmendmentArt64 2980 2980 1987 = some .approved ∧
     -- 6. Election excess-ratio bounds
     localOrgArt27Band.minExcess 4 = 1 ∧ localOrgArt27Band.maxExcess 4 = 0 ∧
     localOrgArt27Band.minExcess 5 = 1 ∧ localOrgArt27Band.maxExcess 5 = 1 ∧
