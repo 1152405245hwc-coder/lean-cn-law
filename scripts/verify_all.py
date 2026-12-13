@@ -59,8 +59,11 @@ def main(argv: list[str] | None = None) -> int:
                     # The event base can differ from the checked-out merge commit's first parent.
                     resolve_commit("HEAD^2")
                     ref = "HEAD^1"
+                elif event == "workflow_dispatch":
+                    # The wall bot dispatches CI on its single commit on top of main.
+                    ref = "HEAD^1"
                 elif event != "push":
-                    parser.error("--ci requires a pull_request or push event")
+                    parser.error("--ci requires a pull_request, workflow_dispatch or push event")
             elif ref is None and not args.no_base:
                 parser.error("specify --base for a topic branch or --no-base for main")
             if ref is not None:
