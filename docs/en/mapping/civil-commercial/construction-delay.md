@@ -12,7 +12,7 @@
 - Articles 584 and 592 provide related background on
   compensable losses and contributory fault.
 - Official statutory text:
-  https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html
+  https://www.court.gov.cn/zixun/xiangqing/233181.html
 - Supreme People's Court Interpretation on Construction
   Contract Disputes (I), Article 10,
   Fa Shi [2020] No. 25, effective 1 January 2021.
@@ -44,7 +44,7 @@ Namespace: `CnLaw.Semantics.ConstructionDelay`
 | 804 | Mid-project suspension or slowdown attributable to employer | `Trigger804` |
 | 804 | Employer's obligation to remedy or reduce losses | `OwnerMitigationDuty` |
 | 804 | Established failure to perform that obligation | `OwnerMitigationFailure` |
-| 804 | Stoppage, idle work, additional handling, equipment relocation and accumulation of materials or components | `Scope804`, `Direct804` |
+| 804 | Stoppage, idle work, additional handling, equipment relocation and accumulation of materials or components, plus externally recognized losses and actual expenses | `Scope804`, `Direct804` |
 | 591 | Non-breaching party's mitigation obligation | `ContractorMitigationDuty` |
 | 591 | Exclusion of causally aggravated losses | `Expansion`, `Money.net` |
 | 591 | Reasonable mitigation expenditure | `MitigationFee` |
@@ -91,6 +91,15 @@ and reasonableness are externally assessed when establishing
 `gross`. This module does not prescribe their amounts
 or allocation percentages.
 
+For an unlisted loss or actual expense, `otherRecognized804`
+records an external finding that the item falls within Article 804.
+A record labeled `mitigationExpense` can qualify under Article 804
+with that finding, an employer-caused mid-project suspension or
+slowdown, and a causal link to the expense. The Article 591 route
+still requires the applicable breach, reasonable expenditure and
+causation. The adjudicator determines scope, reasonableness and
+any Article 591 exclusion of aggravated losses in the individual case.
+
 ### 3. Complete theorem mapping
 
 All theorem names below belong to
@@ -134,6 +143,7 @@ All theorem names below belong to
 | `contractor_duty803` | Non-breaching contractor mitigation under Article 803 |
 | `contractor_duty804_with_breach` | Article 591 duty where Article 804 and breach are established |
 | `mitigation_expense_recoverable798` | Reasonable causally connected mitigation expenditure |
+| `mitigation_expense_scope804` | A mitigation expense enters Article 804 scope only with an affirmative external scope finding |
 | `unproved_reasonable_fee` | Missing reasonableness evidence |
 | `mitigation_excludes_expansion` | Exclusion limited to causally aggravated loss |
 | `no_expansion_no_deduction` | No deduction without aggravated loss |
@@ -153,14 +163,16 @@ All theorem names below belong to
 | `notice_single_change_witness` | Counterexample changing only notice |
 | `supply_single_change_witness` | Counterexample changing only supply timing |
 | `owner_single_change_witness` | Counterexample changing only employer attribution |
+| `recognized_actual_expense804_witness` | A recognized actual expense of 100 cents with 30 cents paid leaves 70 cents under Article 804 even with Article 591 unestablished |
 | `monetary_boundary_witness` | One-cent, equality, overpayment and invalid-input boundaries |
 
 ### 4. Concurrent grounds and non-duplication
 
 One actual economic loss is represented by one reconciled
-`Loss.id`. Articles 798, 803 and 804 may concurrently
-provide legal grounds without creating multiple awards
-for that same loss.
+`Loss.id`. Direct grounds under Articles 798, 803 and 804 can
+overlap. The same recognized mitigation expense can also qualify
+under both Articles 804 and 591. Each loss has one `Settlement`
+amount, which accounts for prior payments for that loss.
 
 `LedgerTotal` requires unique loss identifiers and a
 determinate settlement for each included item.

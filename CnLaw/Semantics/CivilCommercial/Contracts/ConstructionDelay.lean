@@ -254,6 +254,7 @@ def EarlyScope
   | .mitigationExpense => False
   | _ => otherRecognized = some true
 
+/-- Unlisted Article 804 losses and actual expenses require external recognition. -/
 def Scope804 (l : Loss) : Prop :=
   match l.kind with
   | .stoppage => True
@@ -261,8 +262,7 @@ def Scope804 (l : Loss) : Prop :=
   | .additionalHandling => True
   | .equipmentRelocation => True
   | .materialAccumulation => True
-  | .other => l.otherRecognized804 = some true
-  | .mitigationExpense => False
+  | .other | .mitigationExpense => l.otherRecognized804 = some true
 
 def Direct798 (c : Facts) (l : Loss) : Prop :=
   Trigger798 c ∧
@@ -560,6 +560,11 @@ theorem loss_independent_of_extension803
 
 /-! ## Mitigation and monetary boundaries -/
 
+theorem mitigation_expense_scope804
+    (l : Loss) (hk : l.kind = .mitigationExpense) :
+    Scope804 l ↔ l.otherRecognized804 = some true := by
+  simp [Scope804, hk]
+
 theorem owner_duty_independent_of_performance
     (c : Facts)
     (ht : Trigger804 c)
@@ -854,6 +859,20 @@ theorem owner_single_change_witness :
   constructor
   · exact ⟨rfl, Or.inl rfl, rfl⟩
   · exact no_owner_cause_blocks_804 _ rfl
+
+theorem recognized_actual_expense804_witness :
+    let c : Facts :=
+      { midway := some true, stage := some .stopped, ownerCause := some true }
+    let m : Money :=
+      { gross := 100, excluded := 0, paid := 30, expansion := .notApplicable }
+    let l : Loss :=
+      { id := 1, kind := .mitigationExpense, cause804 := some true
+        otherRecognized804 := some true, money := some m }
+    Direct804 c l ∧ ¬ MitigationFee c l ∧ Settlement c l 70 := by
+  intro c m l
+  have hd : Direct804 c l := ⟨⟨rfl, Or.inl rfl, rfl⟩, rfl, rfl⟩
+  refine ⟨hd, ?_, ⟨Or.inr (Or.inr (Or.inl hd)), m, rfl, by decide⟩⟩
+  simp [MitigationFee, l]
 
 theorem monetary_boundary_witness :
     ({ sampleMoney with paid := 79 }).net = some 1 ∧

@@ -9,7 +9,7 @@
 - 同法第591条：减损义务、扩损排除及合理减损费用。
 - 同法第584、592条：损失赔偿范围及双方过错的相关背景。
 - 官方文本：
-  https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html
+  https://www.court.gov.cn/zixun/xiangqing/233181.html
 - 最高人民法院《关于审理建设工程施工合同纠纷案件
   适用法律问题的解释（一）》第10条，
   法释〔2020〕25号，2021年1月1日起施行。
@@ -41,7 +41,7 @@ Lean 模块：
 | 804 | 因发包人原因中途停建或缓建 | `Trigger804` |
 | 804 | 发包人弥补或者减少损失 | `OwnerMitigationDuty` |
 | 804 | 未履行上述义务的已认定事实 | `OwnerMitigationFailure` |
-| 804 | 停工、窝工、倒运、设备调迁、材料及构件积压等 | `Scope804`、`Direct804` |
+| 804 | 停工、窝工、倒运、设备调迁、材料及构件积压等损失及经外部认定的实际费用 | `Scope804`、`Direct804` |
 | 591 | 违约后守约方减损义务 | `ContractorMitigationDuty` |
 | 591 | 未适当减损导致的扩损排除 | `Expansion`、`Money.net` |
 | 591 | 合理减损费用 | `MitigationFee` |
@@ -84,6 +84,14 @@ Lean 模块：
 其他赔偿范围、可预见性、双方过错及合理性等
 判断在形成 `gross` 时外部处理；本模型不推定
 其数额或者比例。
+
+对于未列举的损失或实际费用，`otherRecognized804`
+记录该项目属于第804条范围的外部认定。标为减损费用
+的项目具有该认定，且已认定发包人原因导致中途停缓建、
+费用由此产生时，可依第804条处理。第591条路径仍须
+分别成立适用的违约条件、费用合理性及因果关系。
+个案中的赔偿范围、费用合理性及第591条是否排除扩损，
+由裁判者认定。
 
 ### 三、全部定理映射
 
@@ -128,6 +136,7 @@ Lean 模块：
 | `contractor_duty803` | 803条相关守约方减损义务 |
 | `contractor_duty804_with_breach` | 804条并有违约认定时适用591条 |
 | `mitigation_expense_recoverable798` | 合理且具有因果关系的减损费用 |
+| `mitigation_expense_scope804` | 减损费用须有肯定的外部范围认定才纳入第804条 |
 | `unproved_reasonable_fee` | 减损费用合理性缺证 |
 | `mitigation_excludes_expansion` | 仅排除因未适当减损造成的扩损 |
 | `no_expansion_no_deduction` | 无扩损时扣减额为零 |
@@ -147,13 +156,15 @@ Lean 模块：
 | `notice_single_change_witness` | 仅改变通知事实的反例 |
 | `supply_single_change_witness` | 仅改变供给时间事实的反例 |
 | `owner_single_change_witness` | 仅改变发包人原因事实的反例 |
+| `recognized_actual_expense804_witness` | 第591条路径未成立时，经认定的实际费用100分扣除已赔30分，依第804条剩余70分 |
 | `monetary_boundary_witness` | 一分、等值、超一分及异常金额 |
 
 ### 四、竞合与不重复赔偿
 
 同一实际经济损失由一个规范化 `Loss.id` 表示。
-第798、803、804条的法律依据可以同时成立，
-但仅形成一个 `Settlement` 金额。
+第798、803、804条的直接赔偿依据可以竞合。
+同一笔经认定的减损费用也可同时满足第804、591条。
+每笔损失只形成一个 `Settlement` 金额，并扣减同笔已赔款。
 
 `LedgerTotal` 要求损失标识无重复，并要求所有
 纳入合计的项目均已形成确定金额。
