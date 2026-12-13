@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_04_019",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.inactivity_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.state_use_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.justified_use"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.approval_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.approval_excluded_iff"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.licence_boundary"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.authority_paths"
+  },
+  {
+    "law_id": "cn_04_019",
+    "article": "34",
+    "module": "CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP",
+    "theorem": "CnLaw.Semantics.SciTechProgress.authority_pending"
+  }
+]
