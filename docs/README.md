@@ -44,6 +44,7 @@
 | [`reports/national_300_z3_audit.md`](../reports/national_300_z3_audit.md) | **内部技术报告**：全国 300 部现行法律全网 Z3 数值与边界求解扫描报告（附 [`NationalZ3Discoveries.lean`](../CnLaw/Findings/NationalZ3Discoveries.lean)） |
 | [`reports/peer_ecosystem_integration.md`](../reports/peer_ecosystem_integration.md) | **内部技术报告**：国内中文形式化法学开源生态（MIT / Apache-2.0）兼容深融与纯内核重构记录 |
 | [`results/admin_regs/summary.json`](../results/admin_regs/summary.json) | **M3.2 静态体检基线**：584 部现行国务院行政法规确定性静态体检与线索统计 |
+| [`docs/admin-version-regression.md`](admin-version-regression.md) | **M3.4 行政法规相邻版本数值回归**：1,301 个历史正文版本数值门槛回归、经营者集中双版本 Lean 证明与历史异文核对（附[逐项回归表](../reports/admin_version_regression.md)） |
 | [`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py) | **RSI 递归自进化治理引擎**：PR 流动性、合并热点、高信噪比队列与结构性根治指标采集脚本 |
 | [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | **内部技术报告**：基于 `lexifina/china-law` 立法史的修法预测力实证回测 |
 | [`reports/china_law_upstream_errata.md`](../reports/china_law_upstream_errata.md) | 上游 `lexifina/china-law` 对账与勘误清单 |

@@ -1,0 +1,6 @@
+## Historical administrative texts awaiting source review
+
+- **Check the original**. Tobacco Monopoly Law Implementation Regulations, Article 60 as issued in 1997, before the 2013 revision. The [Ministry of Justice](https://xzfg.moj.gov.cn/front/law/detail?LawID=1185&Query=) and [Beijing](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/199707/t19970703_780539.html) texts give lower bounds of 50% and 5% respectively. `CnLaw.AdminVersionRegression.reversed_0` proves that the first reading conflicts with the 10% ceiling for every positive base. With amounts in fen, `amount` denotes 100 times the fine and `base` denotes total purchases.
+- **Check the original**. Ship Registration Regulations, Article 50(3) as issued in 1994, effective 1 January 1995, before the 2014 revision. The [Ministry of Justice](https://xzfg.moj.gov.cn/front/law/detail?LawID=1329) and [Ministry of Commerce](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=38517) ceilings differ by a factor of 10,000. `CnLaw.AdminVersionRegression.all_bands` covers the interval affected by the two ceilings in the mirror. Review the amounts referenced by Articles 51–53 as well.
+
+Check the contemporary State Council Gazettes, original orders and corrections before attributing either discrepancy to transcription or legislation.

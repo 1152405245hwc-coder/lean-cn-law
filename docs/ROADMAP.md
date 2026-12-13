@@ -137,7 +137,8 @@
 #### M3.4（v0.6，进行中）：全网 Z3 批量数值求解与立法史实证回测
 - [x] **自动逻辑筛查器与修法预测力实证回测**：已落地 `scripts/screen_logic.py`，并基于 `lexifina/china-law` 立法史完成 2019/2021 双历史锚点修法预测力回测（2019 锚点 1 年期相对风险 3.95×、Fisher *p* = 0.0081；被修法律对机器标红过时词句的精确修复率达 61.1%–80.0%）。[修法预测力回测报告](../reports/legislative_predictive_power.md)
 - [x] **全国 300 部现行法律全网 Z3 批量数值与边界求解引擎**：已落地 `scripts/national_z3_sweep.py` 与 `CnLaw/Findings/NationalZ3Discoveries.lean`（PR [#1517](https://github.com/lean-cn-law/lean-cn-law/pull/1517)），覆盖全部 300 部法律与 6,937 条数值/罚则规则，确定性检出 36 项数值/比例/期限矛盾（含 6 项双模型语义扫雷未发现的 Z3 独家发现）并完成 38 条 Lean 4 公开定理证明。[全网 Z3 求解报告](../reports/national_300_z3_audit.md) · [Lean 4 证明](../CnLaw/Findings/NationalZ3Discoveries.lean)
-- [ ] **逐条立法史考古与双版本回归证明**：将 Z3 与 Lean 回归验证推广至行政法规及历史修订前后双版本自动对照。
+- [x] **行政法规相邻版本数值回归与经营者集中双版本证明**：在固定镜像的 716 部目录、1,301 个正文版本与 585 对相邻版本间完成自动比对，Z3 求解 27 处门槛变化的最小差异输入，Lean 4 验证完整差异区间，并独立证成《经营者集中申报标准规定》2018/2024 两版多条件门槛的单调包含与退出条件。[回归表](../reports/admin_version_regression.md) · [复现与历史异文](admin-version-regression.md)
+- [ ] **逐条立法史考古与双版本回归证明**：继续扩展至条文拆并、条件改写、例外与跨条引用，核查历史公布原件，并将多条件双版本回归推广到更多行政法规与全国性法律。
 
 #### M3.5（v0.7，纵深核心支柱）：两高司法解释深度形式化与指导性案例/裁判文书反演校准
 - [x] **司法解释双向联核、首批深度可执行建模与指导性案例回放落地**：已核验 35 件现行司法解释、10 个公开裁判与指导性案例回放脚本（`scripts/judgments/`），并落地首批独立可执行司法解释深度模块——《民法典时间效力规定》（法释〔2020〕15号，22 条全称与边界定理，`CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilCodeTimeEffect.lean`）、《涉彩礼纠纷规定》（法释〔2024〕1号联动婚姻家庭编解释（一）第 5 条，12 条定理，`CnLaw/Semantics/CivilCommercial/Family/BridePriceRules.lean`）及最高法指导性案例第 18 号、第 183 号回归回放（`scripts/judgments/guiding_cases_labor_and_time_effect.lean`）；同时已通过社区复核机制对《民法典》第 1121 条、《公司法》第 52/66 条、《劳动合同法》第 14 条等完成结构性纠偏。[司法解释联核清单](interpretation-crosscheck.md) · [裁判回放目录](../scripts/judgments/)
