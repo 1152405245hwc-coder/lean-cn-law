@@ -285,7 +285,7 @@ def report(data: dict) -> str:
             lines.append(f"- **第 {key} 条**：{kinds[change['kind']]}{suffix}（行号 {positions}）")
         lines.extend(["", "### 数值门槛与边界变化", "",
                       f"共定位 **{len(data['comparisons'])} 处**原子条件边界变化、**{len(data['empty_intervals'])} 处**整数空区间，"
-                      f"另有 **{len(data['unpaired'])} 组**识别到的数值条件因语境改动未能唯一配对（差异区间均为左闭右开 `[下界, 上界)`）：", ""])
+                      f"另有 **{len(data['unpaired'])} 组**识别到的数值条件未能唯一配对（差异区间均为左闭右开 `[下界, 上界)`）：", ""])
         for row in data["comparisons"]:
             outcomes = "满足 → 不满足" if row["old_result"] else "不满足 → 满足"
             lines.append(f"- **第 {row['article']} 条**：`{row['before']['quote']}` → `{row['after']['quote']}`，"
@@ -343,7 +343,7 @@ def report(data: dict) -> str:
             lines.append(f"- **新旧表首次分叉**：最小差异输入为 `{d['x']:,}`，旧表输出 `{d['before']:,}`，新表输出 `{d['after']:,}`。")
         elif table["comparison"] == "equal":
             lines.append("- 旧表与新表在全部非负整数输入上的输出完全一致。")
-    lines.extend(["", f"本次共生成 **{data['claims']} 条**待重放 Lean 4 算术命题，完整输入、位置与证据详见 [result.json](result.json) 与 [Replay.lean](Replay.lean)。",
+    lines.extend(["", f"本次共生成 **{data['claims']} 条**待重放 Lean 4 算术命题，输入摘要、变动位置与证据详见 [result.json](result.json) 与 [Replay.lean](Replay.lean)。",
                   "提示：仅生成 `Replay.lean` 本身不代表已通过内核校验，请附加 `--verify-lean` 参数完成公理审计与内核重放。"])
     return "\n".join(lines) + "\n"
 

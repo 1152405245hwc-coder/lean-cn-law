@@ -2,7 +2,7 @@
 
 [Scan report & review table](../../reports/judicial_links.md) · [Machine index](../../results/judicial_links/) · [24 priority triage questions](judicial-triage.md) · [Cross-edition article alignments](edition-links.md) · [中文](../judicial-links.md)
 
-Whenever automated screening flags a potential statutory gap or boundary conflict in a national law, the first question any legal reviewer asks is whether the Supreme People's Court (SPC) or Supreme People's Procuratorate (SPP) has already clarified the point in an active judicial interpretation. Scanning 727 SPC/SPP directories and 180 distinct historical directory editions from the pinned upstream mirror, this tool indexes article-level citations to national statutes and links all 393 retained semantic-audit candidates to the exact interpretive provisions worth reading first.
+Whenever automated screening flags a potential statutory gap or boundary conflict in a national law, the first question any legal reviewer asks is whether the Supreme People's Court (SPC) or Supreme People's Procuratorate (SPP) has already clarified the point in an active judicial interpretation. Scanning 727 SPC/SPP directories and 180 distinct historical directory editions from the pinned upstream mirror, this tool indexes article-level citations to national statutes and checks all 393 retained semantic-audit candidates. It finds same-article leads for 38 of them. The remaining 355 have no such match.
 
 ## Look up a candidate or statute
 

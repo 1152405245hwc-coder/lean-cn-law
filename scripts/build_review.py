@@ -285,6 +285,9 @@ def render(root, data, lang, pilot, portable=False):
         footer = re.sub(r'href="([^"]+)"', online, footer)
     payload = dict(data)
     payload["practice"] = pilot
+    center = "defects/index.html"
+    payload["reviewCenter"] = ("https://lean-cn-law.com/" + ("en/" if en else "") + center
+                               if portable else center)
     payload["pilot"] = [x["id"] for x in data["pilot"]]
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     styles, scripts = "", ""
