@@ -322,7 +322,7 @@
 
 | 分册 | 候选编号 | 法条 | 模型 | 意见与进度 |
 |---|---|---|---|---|
-| [1](06_social.md?plain=1#L26) | `6fc6e93306fe` | 劳动合同法第47条 | [证明](../../CnLaw/Semantics/Social/LaborContract/Basic.lean#L354) |  |
+| [1](06_social.md?plain=1#L26) | `6fc6e93306fe` | 劳动合同法第47条 | [证明](../../CnLaw/Semantics/Social/LaborContract/Basic.lean#L367) |  |
 | [2](06_social.md?plain=1#L38) | `391b833bb005` | 安全生产法第92条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L26) |  |
 | [3](06_social.md?plain=1#L50) | `fb08a5bb7034` | 母婴保健法第10条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L60) |  |
 | [4](06_social.md?plain=1#L62) | `80178bf0154d` | 特种设备安全法第72条、第73条 | [证明](../../CnLaw/Findings/NationalAudit/Social.lean#L99) |  |

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.Interpretation
+import CnLaw.Semantics.Shared.NumericBounds
 
 /-!
 # CnLaw.Semantics.LaborContract — 《劳动合同法》及《实施条例》语义建模与漏洞证明
@@ -46,6 +47,18 @@ def maxProbationMonths : ContractKind → Nat
   | .openEnded => 6
   | .projectBased => 0
   | .partTime => 0
+
+/-- 第19条固定期限合同跨入最长六个月试用期档的门槛。输入为合同期限月数。 -/
+def sixMonthProbationThreshold : ComparisonConditions.Bound :=
+  ⟨.ge, 36, .calendarMonth, ⟨"固定期限劳动合同期限", "以合同月数计"⟩⟩
+
+theorem sixMonthProbationThreshold_iff (months : Nat) :
+    sixMonthProbationThreshold.holds months = true ↔ maxProbationMonths (.fixedTerm months) = 6 := by
+  change decide (36 ≤ months) = true ↔ _
+  rw [decide_eq_true_eq]
+  simp only [maxProbationMonths]
+  repeat' split
+  all_goals omega
 
 /-- 发现1（边界跳变）：35个月固定期限合同最长试用期 2 个月，36个月骤增至 6 个月。 -/
 theorem probation_cliff_at_36_months :

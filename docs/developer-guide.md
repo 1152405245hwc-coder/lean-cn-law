@@ -547,3 +547,5 @@ check_card
 - **多顺位清偿瀑布**：`waterfallTiers`（顺位总额瀑布）与 `waterfallDetailed`（顺位 × 顺位内按比例精确分配两级瀑布），证明全局守恒、层和与 `waterfallTiers` 精确一致、正/逆否跨顺位严格隔离、顺位内比例公平、财产单调性与后缀顺位无关性。
 
 跨法域语义桥接 [`CnLaw/Semantics/Shared/StatutoryAllocation.lean`](../CnLaw/Semantics/Shared/StatutoryAllocation.lean)（命名空间 `CnLaw.Semantics.StatutoryAllocation`，24 条公开定理）在不改动既有模块签名的前提下，证明通用内核与《民法典》继承编 `Succession.Frac`（无损同构）、《企业破产法》第 41–43 条与第 113 条 `Bankruptcy.Basic`（静态顺位瀑布、逐人 5 顺位精确分配及按比例取整衔接）、《民法典》第 560 条 `ContractDebtAllocation.allocate` 与《公司法》第 210 条第 1 款、第 214 条第 2 款（结合财资〔2025〕101 号一（一））及第 225 条第 1 款 `CompanyLaw.ReservesWaterfall` 的精确一致。
+
+新手写模型若形式化等价的数值门槛或开放列举条件，应复用 `NumericBounds`、`OpenEnumeration` 或证明等价的适配器。仅收录法条原文的模块无需导入。可将具名模型的边界见证显式加入非阻断检查 `python3 scripts/norm_verify_advisory.py`。

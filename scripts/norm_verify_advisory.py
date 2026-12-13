@@ -40,7 +40,8 @@ def typed(t: Token, basis: str) -> str:
 
 
 def main() -> None:
-    subprocess.run(["lake", "build", "CnLawNormVerify"], cwd=ROOT, check=True)
+    subprocess.run(["lake", "build", "CnLawNormVerify",
+                    "CnLaw.Semantics.Social.LaborContract.Basic"], cwd=ROOT, check=True)
     art = LAW.read_text().split("第一百九十四条 ", 1)[1].split("第一百九十五条 ", 1)[0]
     clause = next(p for p in art.splitlines() if p.startswith("自中止时效"))
     deadline = anchor(clause, "满六个月")
@@ -55,8 +56,21 @@ def main() -> None:
         tmp = pathlib.Path(w)
         contents = f"""import {SHARED.replace('/', '.')}
 import CnLawNormVerify.Pilot
+import CnLaw.Semantics.Social.LaborContract.Basic
 open {NS}
 open CnLaw.Semantics.PrescriptionSuspensionWindow (sixMonthsDays)
+-- Registered hand-written witnesses for Art. 19 and Art. 194(1)(5).
+open CnLaw.Semantics.LaborContract
+example : sixMonthProbationThreshold.holds 35 = false ∧
+    sixMonthProbationThreshold.holds 36 = true ∧
+    maxProbationMonths (.fixedTerm 35) = 2 ∧ maxProbationMonths (.fixedTerm 36) = 6 :=
+  ⟨by decide, (sixMonthProbationThreshold_iff 36).2 probation_cliff_at_36_months.2,
+    probation_cliff_at_36_months⟩
+open CnLaw.Semantics.PrescriptionSuspensionWindow (assessArt194Obstacle assessSuspension)
+example : assessSuspension ⟨0, 230, 50⟩ .negated none = .undetermined := rfl
+example : assessArt194Obstacle .negated none = .undetermined := rfl
+example : assessArt194Obstacle .negated (some .negated) = .negated := rfl
+example : assessArt194Obstacle .negated (some .established) = .established := rfl
 def syntheticBasis : Basis := ⟨"days after receipt", "same calendar-day convention (fixture)"⟩
 def suspensionBasis : Basis := ⟨"Art. 194(2), post-suspension deadline", "requires calendar comparison"⟩
 example : Bound.disagreesAt {typed(synthetic, 'syntheticBasis')} ⟨.le, 10, .calendarDay, syntheticBasis⟩ 10 =
