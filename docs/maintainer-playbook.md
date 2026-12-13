@@ -146,10 +146,6 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
    - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。
    - **读者友好与自信表达**：公众报告面向从未读过仓库代码的外部读者，完整讲清前因后果、不用内部代码黑话、少打牵强比喻；只展示经 Lean 4 证明且法理稳固的硬核成果，自信克制地呈现价值，不堆砌多余的防御性免责套话。
 
-5. **维护者组织飞书、官方域名邮箱与可选 `lark-mcp` 协作（零密钥入仓、自助鉴权入组）**：
-   - `lean-cn-law` GitHub 组织成员与主仓库 `write+` 维护者可按 [`.agents/skills/lean-cn-law-feishu/SKILL.md`](../.agents/skills/lean-cn-law-feishu/SKILL.md) 通过私有门户仓库 `lean-cn-law/maintainer-portal` 自助获取飞书免审邀请链接加入组织（内部知识空间已对组织全员自动可见），开通 `@lean-cn-law.com` 邮箱（及按需共享官网公共邮箱 `hello@lean-cn-law.com`），并在本机 AI 客户端可选配置飞书官方 `@larksuiteoapi/lark-mcp` 渐进检索内部公有领域法源多维表格与复核笔记。
-   - **安全与版权边界**：严禁将飞书 `App Secret`、OAuth 令牌、免审入组链接或受著作权保护的商业出版专著（`local_refs/commercial_books_local_only/`）写入公开仓库或面向社区共享的飞书知识库；主仓库验证流水线始终保持 100% 离线零依赖。
-
 ## 法学复核追踪
 
 收到转交意见，先与本人确认可公开的文字和署名方式。把公开链接、处置理由和后续修订回传给本人。私下交流和工具备料留在台账之外，独立意见和正式采纳按[复核规范](review/README.md)核实。疑似误报要追查共享前提，复跑原例和正例，列出受影响编号、应保持不变的对照组及未决异议。
