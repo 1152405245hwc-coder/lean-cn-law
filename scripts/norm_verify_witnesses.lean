@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeLists
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteePersonnel
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeDecisions
@@ -4108,4 +4109,97 @@ def motionsAndQuestionsNormRegressions (constitution : CnLawNormVerify.Snapshot)
    mayPropose .committeeMember npcscOrgId .established .negated == .negated,
    mayInterpellate .committeeMember (fun body => if body == npcOrgId then .established else .negated) .councilMinistry .established == .negated]
 end CnLaw.Semantics.Constitution.MotionsAndQuestions
+end
+
+section
+/-! 第101条真实 Norm 与独立模型的明列职务及批准程序对照。 -/
+namespace CnLaw.Semantics.Constitution.LocalOrgans.Personnel
+open CnLaw CnLaw.Organization
+open NormSemanticsPilot (lookup)
+
+private def ordinaryFields (r : Norm) : Bool :=
+  r.exc.isEmpty && r.when.isEmpty && r.amt.isEmpty && r.scope.isEmpty && r.refs.isEmpty
+
+-- 明确的审核侧术语数据，只处理已核对表达。未知形式不猜测。
+private def governmentPair : String → Option (List GovernmentOffice)
+  | "省长和副省长" => some [.governor,.deputyGovernor]
+  | "市长和副市长" => some [.mayor,.deputyMayor]
+  | "县长和副县长" => some [.countyHead,.deputyCountyHead]
+  | "区长和副区长" => some [.districtHead,.deputyDistrictHead]
+  | "乡长和副乡长" => some [.townshipHead,.deputyTownshipHead]
+  | "镇长和副镇长" => some [.townHead,.deputyTownHead]
+  | _ => none
+
+private def compareGovernment (r : Norm) : Option Bool := do
+  guard (ordinaryFields r && r.cond.isEmpty)
+  let leading := "选举并且有权罢免本级人民政府的"
+  guard (r.what.startsWith leading)
+  let lists ← ((r.what.drop leading.length).toString.splitOn "、").mapM governmentPair
+  return r.kind == .power && r.who == "地方各级人民代表大会" &&
+    decide (lists.flatten.Perm governmentOfficeBinding.expected)
+
+private def judicialOffice : String → Option JudicialOffice
+  | "本级监察委员会主任" => some .supervisionDirector
+  | "本级人民法院院长" => some .courtPresident
+  | "本级人民检察院检察长" => some .procuratorGeneral
+  | _ => none
+
+private def compareJudicial (r : Norm) : Option Bool := do
+  guard (ordinaryFields r && r.cond.isEmpty)
+  let leading := "选举并且有权罢免"
+  guard (r.what.startsWith leading)
+  let offices ← (((r.what.drop leading.length).toString.replace "和" "、").splitOn "、").mapM judicialOffice
+  return r.kind == .power && r.who == "县级以上的地方各级人民代表大会" &&
+    decide (offices.Perm judicialOfficeBinding.expected)
+
+private def compareApproval (r : Norm) : Option Bool := do
+  guard (ordinaryFields r)
+  guard (r.cond == ["选出或者罢免人民检察院检察长"])
+  let stages ← match r.what with
+    | "选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准" =>
+      some [ApprovalStage.upperProcuratorSubmission,.correspondingCommitteeApproval]
+    | "选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请" =>
+      some [.upperProcuratorSubmission]
+    | _ => none
+  return r.kind == .procedure && r.who == "县级以上的地方各级人民代表大会" &&
+    decide (stages.Perm (procuratorApprovalBinding.expected .procuratorGeneral .elect)) &&
+    decide (stages.Perm (procuratorApprovalBinding.expected .procuratorGeneral .remove))
+
+def localPersonnelRegressions (snapshot : CnLawNormVerify.Snapshot)
+    (edition2004 edition2018 : String) : List Bool :=
+  let rows (p : LawSource.Provision) := (lookup p snapshot).decode some
+  let government (edit : Norm → Norm) : Option Bool := do
+    let [r] ← rows governmentOfficeBinding.provision | none
+    compareGovernment (edit r)
+  let judicial (edit : Norm → Norm) : Option Bool := do
+    let [r,_] ← rows judicialOfficeBinding.provision | none
+    compareJudicial (edit r)
+  let approval (edit : Norm → Norm) : Option Bool := do
+    let [_,r] ← rows procuratorApprovalBinding.provision | none
+    compareApproval (edit r)
+  let articleLines (text : String) := (text.splitOn "\n").dropWhile (!·.startsWith "第一百零一条")
+  let quotes (p : LawSource.Provision) := (rows p).map (fun rs => String.join (rs.map Norm.quote))
+  [government id == some true,
+   government (fun r => {r with what := r.what.replace "省长和副省长、市长和副市长" "市长和副市长、省长和副省长"}) == some true,
+   government (fun r => {r with what := r.what.replace "、镇长和副镇长" ""}) == some false,
+   government (fun r => {r with who := "全国人民代表大会"}) == some false,
+   judicial id == some true,
+   judicial (fun r => {r with what := r.what.replace "本级监察委员会主任、" ""}) == some false,
+   judicial (fun r => {r with what := r.what.replace "本级人民法院院长" "本级监察委员会主任"}) == some false,
+   judicial (fun r => {r with who := "地方各级人民代表大会"}) == some false,
+   judicial (fun r => {r with scope := "其他机关"}) == none,
+   approval id == some true,
+   approval (fun r => {r with what := r.what.replace "该级人民代表大会常务委员会批准" ""}) == some false,
+   approval (fun r => {r with cond := []}) == none,
+   quotes governmentOfficeBinding.provision == some governmentOfficeBinding.quotation,
+   quotes judicialOfficeBinding.provision == some judicialOfficeBinding.quotation,
+   ((articleLines edition2018).head?).map (fun s => (s.drop "第一百零一条　".length).toString) == some governmentOfficeBinding.quotation,
+   (articleLines edition2018)[1]? == some judicialOfficeBinding.quotation,
+   ((articleLines edition2004).head?).map (fun s => (s.drop "第一百零一条 ".length).toString) == some historicGovernmentOfficeBinding.quotation,
+   (articleLines edition2004)[1]? == some historicJudicialOfficeBinding.quotation,
+   (lookup historicJudicialOfficeBinding.provision snapshot).decode some == none,
+   (lookup judicialOfficeBinding.provision {snapshot with items := []}).decode some == none,
+   judicialAuthority .amended2018 .procuratorGeneral .elect none .established .established == .undetermined,
+   approvalEvidence .procuratorGeneral .elect (fun _ => .undetermined) == .undetermined]
+end CnLaw.Semantics.Constitution.LocalOrgans.Personnel
 end

@@ -87,7 +87,8 @@
         "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Personnel",
         "CnLaw.Kernel.Interpretation",
         "CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.StandingCommitteeTerm",
-        "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions"
+        "CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions",
+        "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel"
       ],
       "checks": [
         {
@@ -315,6 +316,20 @@
               "text": "corpus/constitution-history/edition-2018.txt"
             }
           ]
+        },
+        {
+          "function": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.localPersonnelRegressions",
+          "arguments": [
+            {
+              "declaration": "NormSemanticsPilot.constitution"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2004.txt"
+            },
+            {
+              "text": "corpus/constitution-history/edition-2018.txt"
+            }
+          ]
         }
       ],
       "witnesses": [
@@ -340,7 +355,8 @@
         "CnLaw.Semantics.Constitution.CommitteeWork",
         "CnLaw.Semantics.Constitution.DeputyMandate",
         "CnLaw.Semantics.Constitution.DeputyProtection",
-        "CnLaw.Semantics.Constitution.MotionsAndQuestions"
+        "CnLaw.Semantics.Constitution.MotionsAndQuestions",
+        "CnLaw.Semantics.Constitution.LocalOrgans.Personnel"
       ],
       "sources": [
         "NormSemanticsPilot.constitution"
