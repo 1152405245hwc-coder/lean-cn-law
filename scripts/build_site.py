@@ -1169,28 +1169,10 @@ def _load_dashboard_data(root: Path = ROOT) -> dict:
 
         ledger = build_defect_ledger.build_ledger(root)
 
-    manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
-    deep_by_dept: dict[str, int] = {}
-    deep_nat_by_dept: dict[str, set[str]] = {}
-    dir_to_zh = {
-        "Constitutional": "宪法相关法",
-        "CivilCommercial": "民法商法",
-        "Administrative": "行政法",
-        "Economic": "经济法",
-        "Social": "社会法",
-        "Ecology": "生态环境法",
-        "Criminal": "刑法",
-        "Procedural": "诉讼与非诉讼程序法",
-    }
-    for entry in manifest.get("corpora", []):
-        d_zh = dir_to_zh.get(str(entry.get("department", "")).strip(), "")
-        if not d_zh:
-            continue
-        deep_by_dept[d_zh] = deep_by_dept.get(d_zh, 0) + 1
-        if entry.get("norm_level") == "nationalLaw" and entry.get("title_zh"):
-            deep_nat_by_dept.setdefault(d_zh, set()).add(
-                sync_registry._canonical_statute_title(str(entry["title_zh"]))
-            )
+    theorem_lines: dict[str, int] = {}
+    for module in sorted({r["module"] for r in metrics["semantic_coverage"]["records"]}):
+        source = root.joinpath(*module.split(".")).with_suffix(".lean").read_text(encoding="utf-8")
+        sync_registry.scan_public_theorems_in_source(source, lines=theorem_lines)
 
     norm_by_dept: dict[str, dict] = {}
     nnorm = metrics.get("national_norms") or {}
@@ -1201,8 +1183,7 @@ def _load_dashboard_data(root: Path = ROOT) -> dict:
         "metrics": metrics,
         "pub": pub,
         "ledger": ledger,
-        "deep_by_dept": deep_by_dept,
-        "deep_nat_by_dept": {k: len(v) for k, v in deep_nat_by_dept.items()},
+        "theorem_lines": theorem_lines,
         "norm_by_dept": norm_by_dept,
     }
 
@@ -1234,9 +1215,39 @@ def dashboard_table(headers, rows, *, numeric=(), caption="", layout=""):
     return "".join(parts)
 
 
+def semantic_evidence(coverage: dict, lines: dict[str, int], zh: bool) -> str:
+    """Keep the national tally compact, with one expandable source link per law."""
+    from urllib.parse import quote
+
+    titles = {row["law_id"]: row["short_title"] for row in coverage["statutes"]}
+    examples = {}
+    for record in coverage["records"]:
+        examples.setdefault(record["law_id"], record)
+    summary = "按法律查看代表条文和 Lean 证明" if zh else "Browse one article and Lean proof per law (Chinese short titles)"
+    rows = []
+    for law, row in sorted(examples.items()):
+        name = html.escape(titles[law])
+        article = row["article"]
+        if article == "body":
+            location = "无条号正文" if zh else "unnumbered text"
+        elif zh:
+            location = "第 " + article.replace("_", " 条之") + ("" if "_" in article else " 条")
+        else:
+            location = "Art. " + article.replace("_", "-")
+        src = quote(row["module"].replace(".", "/"))
+        line = lines[row["theorem"]]
+        theorem = html.escape(row["theorem"].split(".")[-1])
+        rows.append(
+            f'<li><span lang="zh">{name}</span> · {location}<br>'
+            f'<a href="{GITHUB_BLOB}/{src}.lean#L{line}" target="_blank" rel="noopener">{theorem}</a></li>'
+        )
+    return f'<details class="evidence-drawer"><summary>{summary}</summary><ul>' + "".join(rows) + "</ul></details>"
+
+
 def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = None) -> str:
     """Render minimalist book-editorial Progress Dashboard (site/{,en/}docs/dashboard.html)."""
     from urllib.parse import quote as url_quote
+    from sync_registry import semantic_detail
 
     zh = lang == "zh"
     data = data if data is not None else _load_dashboard_data(root)
@@ -1251,7 +1262,9 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     conf_tax = ls.get("confirmed_by_taxonomy", {})
     raw_ch = ls.get("raw_channel_counts", {})
     dedup_ch = ls.get("channel_dedup_presence", {})
-    deep_width = max(4.0, min(100.0, p["deep_nat_pct"]))
+    deep_width = max(0.0, min(100.0, p["deep_nat_pct"]))
+    coverage = m["semantic_coverage"]
+    evidence = semantic_evidence(coverage, data["theorem_lines"], zh)
     review_width = max(3.0, min(100.0, p["review_pct"]))
 
     # Build 8-department + Constitution coverage matrix rows
@@ -1264,8 +1277,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         nat_laws = int(nrow.get("statutes", 0))
         nat_arts = int(nrow.get("articles_covered", 0))
         nat_norms = int(nrow.get("norms_compiled", 0))
-        deep_entries = data["deep_by_dept"].get(d_zh, 0)
-        deep_nat = data["deep_nat_by_dept"].get(d_zh, 0)
+        deep_nat = coverage["by_department"][d_zh]
         filter_href = f"../defects/index.html?dept={url_quote(d_zh, safe='')}"
         issue_num = d["issue_number"]
         label = html.escape(d_label)
@@ -1275,20 +1287,20 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             f'<a href="{html.escape(d["issue_url"], quote=True)}" target="_blank" rel="noopener">#{issue_num}</a>'
         )
         coverage_rows.append((label, f"{nat_laws} / {nat_laws}", f"{nat_arts:,}", f"{nat_norms:,}",
-                              deep_entries, deep_nat))
+                              deep_nat, nat_laws - deep_nat))
         review_rows.append((label, d["confirmed"], d["candidate_to_review"],
                             d["candidate_with_lean_proof"], links))
 
     total = "全国性法律合计" if zh else "National total"
     coverage_rows.append((total, f"{p['baseline_laws_done']} / {p['baseline_laws_total']}",
                           f"{p['baseline_articles_done']:,}", f"{p['baseline_rules']:,}",
-                          m["corpora_count"], p["distinct_national"]))
+                          coverage["covered"], coverage["uncovered"]))
     review_center = "复核中心" if zh else "Review center"
     review_rows.append((total, ls["confirmed_total"], ls["candidate_to_review_total"],
                         ls["candidate_with_lean_proof"], f'<a href="../defects/index.html">{review_center} →</a>'))
     coverage_table = dashboard_table(
-        ("法律部门", "已覆盖 / 总数", "条文", "规则", "深度建模语料", "其中全国性法律") if zh else
-        ("Field of law", "Laws covered / total", "Articles", "Rules", "Modeled texts", "National laws modeled"),
+        ("法律部门", "基础覆盖 / 总数", "条文", "规则", "已登记专题的法律", "待登记的法律") if zh else
+        ("Field of law", "Baseline / total", "Articles", "Rules", "Laws with topics", "Laws unregistered"),
         coverage_rows, numeric=(1, 2, 3, 4, 5), layout="coverage",
         caption="各部门法律覆盖与深度建模" if zh else "Coverage and modeling by field",
     )
@@ -1306,7 +1318,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     if zh:
         toc = [
             ("overview", "一、三项核心实时进度"),
-            ("two-layers", "二、基础形式化与逐条深度形式化"),
+            ("two-layers", "二、基础形式化与深度语义建模"),
             ("departments", "三、官方八大法律部门覆盖矩阵"),
             ("funnel", "四、双桶缺陷账本与五通道去重漏斗"),
             ("kernel-audit", "五、纯内核 Lean 4 零妥协公理审计"),
@@ -1321,9 +1333,11 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                     '独立骨架库、原文核验规范集、静态与 Z3 缺陷清单',
                 ),
                 (
-                    '逐条深度形式化（Lean 4 语义建模）',
+                    '深度语义建模（Lean 4）',
                     '针对重点法规与司法解释编写无浮点、多解释、恪守法律术语相对性的可执行语义模型与反例/补丁定理',
-                    f"<strong>{p['distinct_total']} 部</strong>法律法规（{m['corpora_count']} 份现行语料 + {m['historical_count']} 个历史版本）、<strong>{p['deep_articles']:,} 条</strong>条文、<strong>{m['resolved_refs']:,} 处</strong>库内互引闭合、<strong>{m['audited_theorems']:,} 条</strong>纯内核证明",
+                    f"<strong>{p['deep_laws']} / {p['deep_total']} 部</strong>全国性法律有专题证明。"
+                    f"核心库收录 {m['corpora_count']:,} 份现行语料，解析了 {m['resolved_refs']:,} 处库内法条互引，"
+                    f"共有 {m['audited_theorems']:,} 条公开定理通过 Lean 内核验证。",
                     '可执行 Lean 4 语义模块、反例与全称补丁定理、双语映射与公众/研究报告',
                 ),
             ], numeric=(), layout="layers",
@@ -1396,7 +1410,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
       <section id="overview">
         <h2>一、三项核心实时进度</h2>
         <p>
-          本仪表盘所有数字均由仓库单源核验数据自动同步生成，覆盖全国现行法律基础形式化、逐条深度语义建模以及统一双桶缺陷复核三条主线。需要逐条浏览法条原文与反例，请直接前往<a href="../defects/index.html"><strong>《疑似漏洞复核中心》→</strong></a>。
+          本仪表盘所有数字均由仓库单源核验数据自动同步生成，覆盖全国现行法律基础形式化、深度语义建模以及统一双桶缺陷复核三条主线。需要逐条浏览法条原文与反例，请直接前往<a href="../defects/index.html"><strong>《疑似漏洞复核中心》→</strong></a>。
         </p>
         <div class="dashboard-facts">
           <div>
@@ -1404,8 +1418,8 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             <div class="dashboard-fact-label">全国性法律基础形式化<br>另检查 {admin_regs_n} 部行政法规</div>
           </div>
           <div>
-            <div class="dashboard-fact-value is-teal">{p['deep_articles']:,}</div>
-            <div class="dashboard-fact-label">深度建模条文（条）<br>{p['distinct_total']} 部法律法规，覆盖 {p['deep_depts']} 个法律部门</div>
+            <div class="dashboard-fact-value is-teal">{p['deep_laws']} / {p['deep_total']}</div>
+            <div class="dashboard-fact-label">全国性法律深度语义建模<br>每部法律至少登记一个专题</div>
           </div>
           <div>
             <div class="dashboard-fact-value is-crimson">{ls['confirmed_total']} / {ls['total_deduplicated']}</div>
@@ -1428,13 +1442,13 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             </div>
           </div>
           <div class="progress-ledger-row">
-            <div class="progress-ledger-label">逐条深度形式化（Lean 4）</div>
+            <div class="progress-ledger-label">深度语义建模（Lean 4）</div>
             <div class="progress-ledger-body">
               <div class="progress-ledger-meter">
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:{deep_width}%"></span></div>
                 <span class="progress-ledger-pct">{p['deep_nat_pct']:.1f}%（全国法律）</span>
               </div>
-              <p class="progress-ledger-detail">覆盖全部 {p['deep_depts']} 大法律部门，深度建模 {p['distinct_total']} 部法律法规（{p['distinct_national']} / {p['live_laws']} 部全国性法律、{p['distinct_ji']} 件司法解释、{p['distinct_admin']} 部行政法规、{p['distinct_local']} 件部门规章与地方细则）、{p['deep_articles']:,} 条法条与 {p['deep_checks']:,} 项纯内核逻辑验证。</p>
+              <p class="progress-ledger-detail">{semantic_detail(p, lang=lang)}</p>
             </div>
           </div>
           <div class="progress-ledger-row">
@@ -1451,21 +1465,22 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
       </section>
 
       <section id="two-layers">
-        <h2>二、基础形式化与逐条深度形式化的区别</h2>
+        <h2>二、基础形式化与深度语义建模的区别</h2>
         <p>
-          面对庞大的中国现行成文法体系，我们把形式化工作拆分为清晰互补的两个层次：先通过<strong>基础形式化</strong>以确定性流水线覆盖全国每一部法律的条文结构、跨法引用与核心权责规则，把全网高风险线索迅速筛出；再把社区的法学判断与定理证明精力集中在<strong>逐条深度形式化</strong>，对重点法典、司法解释与高危边界编写精确可执行模型与修法补丁证明。
+          基础形式化检查法律的条文结构、引用和规则。深度语义建模进一步验证具体问题，例如加班时长怎样计算、表决达到什么条件才能通过。进度条表示已有专题证明的法律占比，不能据此推算已完成建模的条文比例。
         </p>
         {layers_table}
+        {evidence}
       </section>
 
       <section id="departments">
-        <h2>三、官方八大法律部门覆盖矩阵（对齐 306 部现行分类与 M3.2 行政法规基线）</h2>
+        <h2>三、各法律部门的覆盖情况</h2>
         <p>
-          全仓部门划分严格对齐全国人大官方<strong>306 部现行有效法律分类</strong>（《宪法》1 部 + 八大法律部门 305 部），以 2026 年 3 月全国人大目录快照扣除 2026 年 8 月随《生态环境法典》施行废止的 10 部单行法后的 <strong>300 部</strong>作为当前 100% 确定性编译基线（新施行法律持续增量同步），并同步扩展至 M3.2 阶段的 <strong>{admin_regs_n} 部现行国务院行政法规</strong>静态体检基线。
+          下表按<a href="{GITHUB_BLOB}/reports/national_300_skeleton_index.json" target="_blank" rel="noopener">全国法律目录</a>分部门统计。选题时请先查看已有模型和进行中的工作。有些标为“待登记”的法律可能已有证明，欢迎补充登记。
         </p>
         {coverage_table}
         {review_table}
-        <p><strong>国务院行政法规</strong>　已检查 {admin_regs_n} / {admin_regs_n} 部，共 {admin_arts_n:,} 条，其中 {p['distinct_admin']} 部已深度建模。静态检查发现 {admin_faults_n} 处线索，其中 {admin_proved_n} 项已附证明。<a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></p>
+        <p><strong>国务院行政法规</strong>　已检查 {admin_regs_n} / {admin_regs_n} 部，共 {admin_arts_n:,} 条，其中 {m['distinct_admin_reg_count']} 部收录在精证语料库。静态检查发现 {admin_faults_n} 处线索，其中 {admin_proved_n} 项已附证明。<a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></p>
       </section>
 
       <section id="funnel">
@@ -1493,18 +1508,18 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         return render_shell(
             lang="zh",
             title="详细进度仪表盘",
-            description="LEAN-CHINA-LAW 实时覆盖与核验进度仪表盘：八大法律部门矩阵、基础形式化与逐条深度形式化拆解、双桶统一缺陷账本五通道去重漏斗及纯内核公理审计。",
+            description="LEAN-CHINA-LAW 实时覆盖与核验进度仪表盘：八大法律部门矩阵、基础形式化与深度语义建模拆解、双桶统一缺陷账本五通道去重漏斗及纯内核公理审计。",
             canonical_rel="docs/dashboard.html",
             nav_active="dashboard",
             lang_switch_href="../en/docs/dashboard.html",
             h1="详细进度仪表盘",
             lead_html=(
-                '<p class="article-lead">面向法学界、立法工作者与公众的透明进度账本：完整呈现全国 300 部现行法律与 584 部行政法规的基础体检、八大法律部门逐条深度形式化覆盖，以及五通道去重后的双桶漏洞复核全景。</p>'
+                '<p class="article-lead">面向法学界、立法工作者与公众的透明进度账本：完整呈现全国 300 部现行法律与 584 部行政法规的基础体检、八大法律部门深度语义建模覆盖，以及五通道去重后的双桶漏洞复核全景。</p>'
                 '<p class="article-lead"><a href="../defects/index.html">前往《疑似漏洞复核中心》按部门筛选并参与复核 →</a></p>'
             ),
             meta_items=[
                 f"全国法律基础形式化：{p['baseline_laws_done']} / {p['baseline_laws_total']}（100%）",
-                f"深度建模：{p['distinct_total']} 部 / {p['deep_articles']:,} 条",
+                f"深度语义建模：{p['deep_laws']} / {p['deep_total']} 部",
                 f"统一缺陷池：{ls['confirmed_total']} 已实锤 · {ls['candidate_to_review_total']} 待复核",
             ],
             toc=toc,
@@ -1513,7 +1528,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
 
     toc_en = [
         ("overview", "1. Live Overview Across Three Dimensions"),
-        ("two-layers", "2. Baseline vs. Article-by-Article Deep Formalization"),
+        ("two-layers", "2. Baseline vs. Topic-level Semantic Modeling"),
         ("departments", "3. Official 8-Department Coverage Matrix"),
         ("funnel", "4. Unified 2-Bucket Ledger & 5-Channel Funnel"),
         ("kernel-audit", "5. Pure-Kernel Lean 4 Zero-Sorry Audit Summary"),
@@ -1528,9 +1543,11 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 'Skeleton proof library, verbatim rule IR, static &amp; Z3 defect queues',
             ),
             (
-                'Article-by-Article Deep Formalization',
+                'Topic-level Semantic Modeling',
                 'Exact integer/rational executable models, competing doctrinal readings, No-Hiding conflict proofs, and amendment patches',
-                f"<strong>{p['distinct_total']}</strong> laws &amp; regulations ({m['corpora_count']} active entries + {m['historical_count']} historical editions), <strong>{p['deep_articles']:,}</strong> articles, <strong>{m['resolved_refs']:,}</strong> closed internal citations, <strong>{m['audited_theorems']:,}</strong> pure-kernel proofs",
+                f"<strong>{p['deep_laws']} / {p['deep_total']}</strong> national laws have a registered topic. "
+                f"The core library has {m['corpora_count']:,} current corpus entries, {m['resolved_refs']:,} resolved internal article references "
+                f"and {m['audited_theorems']:,} public theorems checked by the Lean kernel.",
                 'Executable Lean 4 semantic modules, counterexample &amp; patch proofs, bilingual mappings &amp; reports',
             ),
         ], numeric=(), layout="layers",
@@ -1603,7 +1620,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
       <section id="overview">
         <h2>1. Live Overview Across Three Dimensions</h2>
         <p>
-          Every figure on this dashboard is generated deterministically from single-source repository verification outputs across nationwide baseline formalization, article-by-article deep semantic modeling, and the unified two-bucket defect review queue. To browse individual provisions, verbatim texts, and counterexamples directly, open the <a href="../defects/index.html"><strong>Defect Review Center →</strong></a>.
+          Every figure on this dashboard is generated deterministically from single-source repository verification outputs across nationwide baseline formalization, topic-level semantic modeling, and the unified two-bucket defect review queue. To browse individual provisions, verbatim texts, and counterexamples directly, open the <a href="../defects/index.html"><strong>Defect Review Center →</strong></a>.
         </p>
         <div class="dashboard-facts">
           <div>
@@ -1611,8 +1628,8 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             <div class="dashboard-fact-label">Active National Laws: Baseline (100%)<br>Plus {admin_regs_n} State Council Admin Regs</div>
           </div>
           <div>
-            <div class="dashboard-fact-value is-teal">{p['deep_articles']:,}</div>
-            <div class="dashboard-fact-label">Articles modeled in depth<br>{p['distinct_total']} laws and regulations across {p['deep_depts']} fields</div>
+            <div class="dashboard-fact-value is-teal">{p['deep_laws']} / {p['deep_total']}</div>
+            <div class="dashboard-fact-label">National laws with a model<br>At least one registered topic per law</div>
           </div>
           <div>
             <div class="dashboard-fact-value is-crimson">{ls['confirmed_total']} / {ls['total_deduplicated']}</div>
@@ -1635,13 +1652,13 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
             </div>
           </div>
           <div class="progress-ledger-row">
-            <div class="progress-ledger-label">Article-by-Article Deep Formalization</div>
+            <div class="progress-ledger-label">Topic-level Semantic Modeling</div>
             <div class="progress-ledger-body">
               <div class="progress-ledger-meter">
                 <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-teal" style="width:{deep_width}%"></span></div>
                 <span class="progress-ledger-pct">{p['deep_nat_pct']:.1f}% (national laws)</span>
               </div>
-              <p class="progress-ledger-detail">Covering all {p['deep_depts']} legal departments: {p['distinct_total']} laws &amp; regulations ({p['distinct_national']} / {p['live_laws']} national laws, {p['distinct_ji']} judicial interpretations, {p['distinct_admin']} administrative regulations, and {p['distinct_local']} departmental &amp; local rules), {p['deep_articles']:,} articles, and {p['deep_checks']:,} pure-kernel logic checks.</p>
+              <p class="progress-ledger-detail">{semantic_detail(p, lang=lang)}</p>
             </div>
           </div>
           <div class="progress-ledger-row">
@@ -1658,21 +1675,22 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
       </section>
 
       <section id="two-layers">
-        <h2>2. Baseline Formalization vs. Article-by-Article Deep Formalization</h2>
+        <h2>2. Baseline Formalization vs. Topic-level Semantic Modeling</h2>
         <p>
-          Scaling formal verification across an entire national legal system requires two complementary layers: <strong>Baseline Formalization</strong> achieves 100% breadth with deterministic structural proofs, cross-reference checks, compiled verbatim rules, and automated screening across every active national law; <strong>Article-by-Article Deep Formalization</strong> channels human legal judgment and interactive theorem proving into exact executable models, multi-interpretation analyses, and universal legislative patch proofs.
+          Baseline checks cover the structure, references, and rules of a law. Topic-level modeling tests specific questions, such as how to calculate overtime or when a vote passes. The percentage tracks laws with at least one registered proof. It does not measure the share of all articles modeled.
         </p>
         {layers_table}
+        {evidence}
       </section>
 
       <section id="departments">
-        <h2>3. Official 8-Department Coverage Matrix (306-Statute Taxonomy + M3.2 Admin Regs)</h2>
+        <h2>3. Coverage by field of law</h2>
         <p>
-          Department coverage is aligned with the NPC official <strong>306 active national statutes classification</strong> (1 Constitution + 305 statutes across 8 legal departments), anchored to the locked March 2026 baseline of <strong>300 active national laws</strong> (after removing 10 statutes repealed on 2026-08-15 by Article 1242 of the <em>Ecological and Environmental Code</em>), alongside the M3.2 static audit baseline of <strong>{admin_regs_n} active State Council administrative regulations</strong>.
+          The table groups laws by field using the <a href="{GITHUB_BLOB}/reports/national_300_skeleton_index.json" target="_blank" rel="noopener">national statute index</a>. Before choosing a topic, check existing models and work in progress. Some unregistered laws may already have proofs you can help document.
         </p>
         {coverage_table}
         {review_table}
-        <p><strong>State Council regulations</strong> · {admin_regs_n} / {admin_regs_n} regulations screened ({admin_arts_n:,} articles), {p['distinct_admin']} modeled in depth. Static checks flagged {admin_faults_n} leads, including {admin_proved_n} with proofs. <a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></p>
+        <p><strong>State Council regulations</strong> · {admin_regs_n} / {admin_regs_n} regulations screened ({admin_arts_n:,} articles), {m['distinct_admin_reg_count']} listed in the core corpus. Static checks flagged {admin_faults_n} leads, including {admin_proved_n} with proofs. <a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></p>
       </section>
 
       <section id="funnel">
@@ -1700,7 +1718,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     return render_shell(
         lang="en",
         title="Progress Dashboard",
-        description="Live verification progress dashboard for LEAN-CHINA-LAW: official 8-department matrix, Baseline vs. Deep Formalization breakdown, 5-channel deduplicated defect funnel, and pure-kernel Lean 4 audit summary.",
+        description="Live verification progress dashboard for LEAN-CHINA-LAW: official 8-department matrix, Baseline vs. Topic-level Modeling breakdown, 5-channel deduplicated defect funnel, and pure-kernel Lean 4 audit summary.",
         canonical_rel="en/docs/dashboard.html",
         nav_active="dashboard",
         lang_switch_href="../../docs/dashboard.html",
@@ -1711,7 +1729,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         ),
         meta_items=[
             f"National Baseline: {p['baseline_laws_done']} / {p['baseline_laws_total']} (100%)",
-            f"Deep Formalization: {p['distinct_total']} laws / {p['deep_articles']:,} articles",
+            f"Topic-level modeling: {p['deep_laws']} / {p['deep_total']} laws",
             f"Unified Pool: {ls['confirmed_total']} confirmed · {ls['candidate_to_review_total']} to review",
         ],
         toc=toc_en,

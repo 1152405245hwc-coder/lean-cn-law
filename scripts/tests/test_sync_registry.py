@@ -381,15 +381,15 @@ end Outer
 
         # Public README and portal ledgers use plain language for general readers (zero internal jargon).
         self.assertIn("全国 300 部法律基础形式化", zh_block)
-        self.assertIn("逐条深度形式化（Lean 4 语义建模）", zh_block)
+        self.assertIn("深度语义建模（Lean 4）", zh_block)
         self.assertIn("法律漏洞发现与人工复核", zh_block)
-        self.assertIn("8 大法律部门", zh_block)
+        self.assertIn("至少一个专题", zh_block)
         self.assertIn("详细进度仪表盘", zh_block)
         self.assertIn("疑似漏洞复核中心", zh_block)
         self.assertIn("300 National Laws: Baseline Formalization", en_block)
-        self.assertIn("Article-by-Article Deep Formalization (Lean 4)", en_block)
+        self.assertIn("Topic-level Semantic Modeling (Lean 4)", en_block)
         self.assertIn("Defect Discovery & Human Legal Review", en_block)
-        self.assertIn("8 legal departments", en_block)
+        self.assertIn("at least one topic", en_block)
         self.assertIn("Progress Dashboard", en_block)
         self.assertIn("Defect Review Center", en_block)
 
@@ -414,11 +414,26 @@ end Outer
         self.assertIn(f"{dl_summary['candidate_to_review_total']} machine-screened", en_portal)
 
         norms_str = f"{metrics['national_norms']['totals']['norms_compiled']:,}"
-        checks_str = f"{metrics['audited_theorems']:,}"
         self.assertIn(norms_str, zh_portal)
         self.assertIn(norms_str, en_portal)
-        self.assertIn(checks_str, zh_portal)
-        self.assertIn(checks_str, en_portal)
+        coverage = metrics["semantic_coverage"]
+        unique = {record["law_id"] for record in coverage["records"]}
+        self.assertEqual(len(unique), sum(coverage["by_department"].values()))
+        self.assertEqual(coverage["total"], 300)
+        self.assertGreaterEqual(len(unique), 57)
+        for text in (zh_block, en_block, zh_portal, en_portal):
+            self.assertIn(f"{len(unique)} / 300", text)
+            self.assertIn(f"{len(unique) / 300:.1%}", text)
+            self.assertNotIn(f"{metrics['numbered_articles']:,}", text)
+            self.assertIn(f"{metrics['audited_theorems']:,}", text)
+        for text in (zh_block, zh_portal):
+            self.assertIn(f"{metrics['distinct_ji_count']} 件司法解释", text)
+            self.assertIn(f"{metrics['distinct_admin_reg_count']} 部行政法规", text)
+            self.assertIn(f"{metrics['distinct_dept_local_count']} 件部门规章与地方细则", text)
+        for text in (en_block, en_portal):
+            self.assertIn(f"{metrics['distinct_ji_count']} judicial interpretations", text)
+            self.assertIn(f"{metrics['distinct_admin_reg_count']} administrative regulations", text)
+            self.assertIn(f"{metrics['distinct_dept_local_count']} departmental and local rules", text)
 
     def test_optional_national_json_fallbacks(self) -> None:
         base = sync_registry.collect_live_metrics(ROOT)

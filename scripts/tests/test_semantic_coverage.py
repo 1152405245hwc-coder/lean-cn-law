@@ -1,0 +1,144 @@
+"""Source links, distinct-law coverage and public reporting across topic PRs."""
+
+import contextlib
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_site
+import semantic_coverage as sc
+import sync_registry
+
+
+class CoverageTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.first = {
+            "law_id": "cn_05_001", "article": "17_1",
+            "module": "CnLaw.Semantics.Economic.Proof", "theorem": "Rules.double",
+        }
+        self.second = {**self.first, "article": "17", "theorem": "Rules.extra"}
+        self.shard = self.root / "data/semantic_coverage/first.json"
+        self.shard.parent.mkdir(parents=True)
+        self.write_records(self.first)
+        index = self.root / "reports/national_300_skeleton_index.json"
+        index.parent.mkdir()
+        statutes = []
+        for i, (dept, zh) in enumerate([("Economic", "经济法"), ("Social", "社会法")], 5):
+            law = f"cn_0{i}_001"
+            statutes.append({
+                "law_id": law, "short_title": zh, "department": zh, "department_en": dept,
+                "article_count": 2, "module": f"CnLawNational.S.{dept}.S001",
+            })
+            directory = self.root / "CnLawNational/S" / dept
+            (directory / "S001").mkdir(parents=True)
+            (directory / "S001.lean").write_text(f"import CnLawNational.S.{dept}.S001.Part001\n")
+            (directory / "S001/Part001.lean").write_text(
+                f'def s_17 : Sec := ⟨"{law}#art17", "{law}", 17, .inForce, []⟩\n'
+                f'def s_17_1 : Sec := ⟨"{law}#art17_1", "{law}", 17, .inForce, []⟩\n'
+                f'def s_18 : Sec := ⟨"{law}#art18", "{law}", 18, .repealed, []⟩\n',
+                encoding="utf-8",
+            )
+        index.write_text(json.dumps({"statutes": statutes, "totals": {"live_statutes": 2}}))
+        # No AxiomAudit.lean or CnLaw.lean yet. A topic must work before post-merge sync.
+        proof = self.root / "CnLaw/Semantics/Economic/Proof.lean"
+        proof.parent.mkdir(parents=True)
+        proof.write_text(
+            "namespace Rules\n"
+            "theorem double (x : Nat) : x + x = 2 * x := by omega\n"
+            "theorem extra (x : Nat) : x + 1 > x := by omega\n"
+            "private theorem hidden : True := True.intro\n"
+            "-- theorem fake : False := by contradiction\n"
+            "end Rules\n",
+            encoding="utf-8",
+        )
+
+    def write_records(self, *rows):
+        self.shard.write_text(json.dumps(rows), encoding="utf-8")
+
+    def test_distinct_laws_and_article_insertions(self):
+        self.write_records(self.first, self.second)
+        result = sc.collect_coverage(self.root)
+        self.assertEqual((result["covered"], result["uncovered"], result["total"]), (1, 1, 2))
+        self.assertEqual(result["by_department"], {"经济法": 1, "社会法": 0})
+        self.assertEqual(result["law_ids"], ["cn_05_001"])
+        self.write_records(self.first, {**self.second, "law_id": "cn_06_001"})
+        self.assertEqual(sc.collect_coverage(self.root)["covered"], 2)
+
+    def test_invalid_references(self):
+        for change in (
+            {"law_id": "cn_05_999"}, {"article": "17_2"}, {"article": "18"},
+            {"article": 17}, {"article": ""}, {"article": " 17"}, {"extra": "value"},
+            {"module": "CnLaw.Generated.Audit"}, {"module": "CnLaw.Semantics.Wrong"},
+            {"theorem": "Rules.hidden"}, {"theorem": "Rules.fake"}, {"theorem": "double"},
+        ):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "first.json row 1"):
+                self.write_records({**self.first, **change})
+                sc.collect_coverage(self.root)
+
+    def test_no_reusing_one_witness_across_shards(self):
+        other = self.shard.with_name("second.json")
+        for law in ("cn_05_001", "cn_06_001"):
+            other.write_text(json.dumps([{**self.first, "law_id": law}]))
+            with self.subTest(law=law), self.assertRaisesRegex(ValueError, "duplicate theorem"):
+                sc.collect_coverage(self.root)
+
+    def test_missing_and_empty_data(self):
+        self.write_records()
+        with self.assertRaisesRegex(ValueError, "non-empty JSON array"):
+            sc.collect_coverage(self.root)
+        self.shard.unlink()
+        with self.assertRaisesRegex(ValueError, "No evidence"):
+            sc.collect_coverage(self.root)
+
+    def test_cli_filters_keep_national_totals(self):
+        result = sc.collect_coverage(self.root)
+        out = io.StringIO()
+        with patch.object(sc, "collect_coverage", return_value=result), \
+                patch.object(sys, "argv", ["cli", "--json", "--uncovered", "--department", "Social"]), \
+                contextlib.redirect_stdout(out):
+            sc.main()
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["total"], 2)
+        self.assertEqual([r["law_id"] for r in data["statutes"]], ["cn_06_001"])
+
+    def test_dashboard_totals_and_source_links(self):
+        data = build_site._load_dashboard_data(ROOT)
+        metrics = data["metrics"]
+        coverage = metrics["semantic_coverage"]
+        registered = coverage["covered"]
+        # Changing only corpus size or theorem inventory cannot move the coverage bar.
+        changed = dict(metrics, distinct_national_laws=1, numbered_articles=1, audited_theorems=1)
+        self.assertEqual(sync_registry._public_ledger_metrics(changed)["deep_laws"], registered)
+        for lang in ("zh", "en"):
+            page = build_site.render_dashboard_page(lang, data=data)
+            self.assertIn(f"{registered} / {coverage['total']}", page)
+            self.assertIn(f"{registered / coverage['total']:.1%}", page)
+            self.assertIn(sync_registry.semantic_detail(data["pub"], lang=lang), page)
+            layers = page.split('<section id="two-layers">')[1].split("</table>")[0]
+            for key in ("corpora_count", "resolved_refs", "audited_theorems"):
+                self.assertIn(f"{metrics[key]:,}", layers)
+            drawer = page.split('<details class="evidence-drawer">')[1].split("</details>")[0]
+            self.assertEqual(drawer.count(".lean#L"), registered)
+            self.assertEqual(drawer.count('target="_blank" rel="noopener"'), registered)
+            self.assertEqual(drawer.count('<span lang="zh">'), registered)
+            if lang == "en":
+                self.assertIn("Chinese short titles", drawer)
+            self.assertIn('/reports/national_300_skeleton_index.json" target="_blank" rel="noopener"', page)
+            src = "CnLaw/Semantics/Economic/FinancialRegulation/CommercialBankFines.lean"
+            number = next(i for i, line in enumerate((ROOT / src).read_text(encoding="utf-8").splitlines(), 1)
+                          if "theorem ceiling_drop_iff " in line)
+            self.assertIn(f"/{src}#L{number}", page)
+
+
+if __name__ == "__main__":
+    unittest.main()

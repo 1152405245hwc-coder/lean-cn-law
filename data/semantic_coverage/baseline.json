@@ -1,0 +1,350 @@
+[
+  {
+    "law_id": "cn_02_002",
+    "article": "45",
+    "module": "CnLaw.Semantics.Constitutional.Election.SingleSeat",
+    "theorem": "CnLaw.Semantics.SingleSeatElection.low_participation_iff"
+  },
+  {
+    "law_id": "cn_02_007",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Organization.Authority",
+    "theorem": "CnLaw.Semantics.OrganizationAuthority.orgTypeOfDepartment_agrees_with_legislation_art91"
+  },
+  {
+    "law_id": "cn_02_025",
+    "article": "36",
+    "module": "CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationProperty",
+    "theorem": "CnLaw.Semantics.StateCompensationProperty.release_iff"
+  },
+  {
+    "law_id": "cn_02_035",
+    "article": "106",
+    "module": "CnLaw.Semantics.Constitutional.Legislation.Conflict",
+    "theorem": "CnLaw.Semantics.Legislation.department_local_routes"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "1201",
+    "module": "CnLaw.Semantics.CivilCommercial.Tort.SchoolLiabilityDualTrack",
+    "theorem": "CnLaw.Semantics.SchoolLiabilityDualTrack.art1201_recourse_iff_paid_supplementary"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkPriority",
+    "theorem": "CnLaw.Semantics.TrademarkPriority.foreign_eligibility_requirements"
+  },
+  {
+    "law_id": "cn_03_003",
+    "article": "77",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.PatentLawfulSource",
+    "theorem": "CnLaw.Semantics.PatentLawfulSource.exempt_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright",
+    "theorem": "CnLaw.Semantics.AudiovisualCopyright.producer_for_film_or_drama"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.LivestreamDisclosure",
+    "theorem": "CnLaw.Semantics.LivestreamDisclosure.compensation_iff"
+  },
+  {
+    "law_id": "cn_03_007",
+    "article": "146",
+    "module": "CnLaw.Semantics.CivilCommercial.Company.Transactions",
+    "theorem": "CnLaw.Semantics.CompanyLaw.capital_reduction_all_classes"
+  },
+  {
+    "law_id": "cn_03_008",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.CommercialBankFines",
+    "theorem": "CnLaw.Semantics.CommercialBankFines.ceiling_drop_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillDates",
+    "theorem": "CnLaw.Semantics.BillDates.bill_reply_day"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.MitigationExpense",
+    "theorem": "CnLaw.Semantics.MitigationExpense.expenses_capped"
+  },
+  {
+    "law_id": "cn_03_011",
+    "article": "57",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.AuctionCommission",
+    "theorem": "CnLaw.Semantics.AuctionCommission.special_buyer_only"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.DebtExposure",
+    "theorem": "CnLaw.Semantics.PartnerDebt.unlimited_iff"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "9",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.PublicOffer",
+    "theorem": "CnLaw.Semantics.PublicOffer.all_above_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation",
+    "theorem": "CnLaw.Semantics.SoleProprietorshipLiquidation.windows_differ_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "17",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.TrustEnforcement",
+    "theorem": "CnLaw.Semantics.TrustEnforcement.barred_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "4",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.DataMessage",
+    "theorem": "CnLaw.Semantics.DataMessage.written_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "33",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.VoidActs",
+    "theorem": "CnLaw.Semantics.BankruptcyVoidActs.art33_item1_conceal_transfer_evasion_void"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.Surplus",
+    "theorem": "CnLaw.Semantics.CooperativeSurplus.minimumReturn_le_iff"
+  },
+  {
+    "law_id": "cn_03_022",
+    "article": "31",
+    "module": "CnLaw.Semantics.Procedural.ForeignRelated.Succession",
+    "theorem": "CnLaw.Semantics.ForeignSuccession.intestacy_iff"
+  },
+  {
+    "law_id": "cn_04_026",
+    "article": "72",
+    "module": "CnLaw.Semantics.Administrative.AdministrativePenalty.LateSurcharge",
+    "theorem": "CnLaw.Semantics.AdministrativePenaltyLateSurcharge.art72_surcharge100_eq_cap_iff"
+  },
+  {
+    "law_id": "cn_04_036",
+    "article": "78",
+    "module": "CnLaw.Semantics.Administrative.Reconsideration.ReconsiderationEnforcement",
+    "theorem": "CnLaw.Semantics.ReconsiderationEnforcement.route_iff"
+  },
+  {
+    "law_id": "cn_04_043",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.Licensing.Intake",
+    "theorem": "CnLaw.Semantics.LicenseIntake.silence_iff"
+  },
+  {
+    "law_id": "cn_04_047",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.Notarization.Issuance",
+    "theorem": "CnLaw.Semantics.NotarizationIssuance.issuance_iff"
+  },
+  {
+    "law_id": "cn_04_052",
+    "article": "148",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.FoodSafetyTenfold",
+    "theorem": "CnLaw.Semantics.FoodSafetyTenfold.art148_seller_without_knowledge_no_punitive"
+  },
+  {
+    "law_id": "cn_04_057",
+    "article": "51",
+    "module": "CnLaw.Semantics.Administrative.Enforcement.SubstitutePerformance",
+    "theorem": "CnLaw.Semantics.SubstitutePerformance.proceed_iff"
+  },
+  {
+    "law_id": "cn_05_002",
+    "article": "4",
+    "module": "CnLaw.Semantics.Economic.Taxation.IndividualIncomeTaxExempt",
+    "theorem": "CnLaw.Semantics.IndividualIncomeTaxExempt.art4_only_tenth_item_requires_npc_filing"
+  },
+  {
+    "law_id": "cn_05_012",
+    "article": "88",
+    "module": "CnLaw.Semantics.Economic.Taxation.PeerTaxAdministration",
+    "theorem": "CnLaw.Semantics.PeerTaxAdministration.art88_tax_dispute_requires_pay_or_guarantee"
+  },
+  {
+    "law_id": "cn_05_016",
+    "article": "39",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TradeSecretBurdens",
+    "theorem": "CnLaw.Semantics.TradeSecretBurdens.allocation_iff"
+  },
+  {
+    "law_id": "cn_05_026",
+    "article": "74",
+    "module": "CnLaw.Semantics.Administrative.Highway.HighwayFine",
+    "theorem": "CnLaw.Semantics.HighwayFine.inversion_iff"
+  },
+  {
+    "law_id": "cn_05_040",
+    "article": "28",
+    "module": "CnLaw.Semantics.Economic.Taxation.SmallLowProfitCIT",
+    "theorem": "CnLaw.Semantics.SmallLowProfitCIT.discounted"
+  },
+  {
+    "law_id": "cn_05_041",
+    "article": "26",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.ConcentrationFiling",
+    "theorem": "CnLaw.Semantics.ConcentrationFiling.call_in_iff"
+  },
+  {
+    "law_id": "cn_05_044",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.VehicleVesselTax",
+    "theorem": "CnLaw.Semantics.VehicleVesselTax.art2_authority_by_asset_kind"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "67",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.TourismRefund",
+    "theorem": "CnLaw.Semantics.TourismRefund.applies_iff"
+  },
+  {
+    "law_id": "cn_05_054",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.Taxation.NevPurchaseRelief",
+    "theorem": "CnLaw.Semantics.NevPurchaseRelief.ordinary_spec"
+  },
+  {
+    "law_id": "cn_05_057",
+    "article": "2",
+    "module": "CnLaw.Semantics.Economic.Taxation.UrbanMaintenanceTaxRates",
+    "theorem": "CnLaw.Semantics.UrbanMaintenanceTaxRates.art2_tax_base_conservation"
+  },
+  {
+    "law_id": "cn_05_058",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.DeedTaxRateBand",
+    "theorem": "CnLaw.Semantics.DeedTaxRateBand.art3_valid_rate_band_iff"
+  },
+  {
+    "law_id": "cn_05_059",
+    "article": "33",
+    "module": "CnLaw.Semantics.Economic.MarketRegulation.ExportControlFineJump",
+    "theorem": "CnLaw.Semantics.ExportControlFineJump.art33_minFine_of_below"
+  },
+  {
+    "law_id": "cn_05_063",
+    "article": "3",
+    "module": "CnLaw.Semantics.Economic.Taxation.StampTaxSchedules",
+    "theorem": "CnLaw.Semantics.StampTaxSchedules.art3_securities_transferee_zero_tax"
+  },
+  {
+    "law_id": "cn_05_064",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.PersonalInformation.HandlingChain",
+    "theorem": "CnLaw.Semantics.HandlingChain.permission_iff"
+  },
+  {
+    "law_id": "cn_05_067",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.Taxation.VatStatutoryZeroRate",
+    "theorem": "CnLaw.Semantics.VatStatutoryZeroRate.goods_iff"
+  },
+  {
+    "law_id": "cn_06_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.TradeUnions.Funds",
+    "theorem": "CnLaw.Semantics.TradeUnionFunds.shortfall_iff"
+  },
+  {
+    "law_id": "cn_06_010",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.LaborContract.OvertimeHoursCap",
+    "theorem": "CnLaw.Semantics.OvertimeHoursCap.art41_lawful_iff"
+  },
+  {
+    "law_id": "cn_06_018",
+    "article": "83",
+    "module": "CnLaw.Semantics.Social.LaborContract.ProbationOverrun",
+    "theorem": "CnLaw.Semantics.ProbationOverrun.art83_compensation_exact"
+  },
+  {
+    "law_id": "cn_06_020",
+    "article": "41",
+    "module": "CnLaw.Semantics.Social.WorkInjury.FundAdvance",
+    "theorem": "CnLaw.Semantics.WorkInjuryFundAdvance.employer_duty_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.Social.Charity.FoundationSpending",
+    "theorem": "CnLaw.Semantics.FoundationSpending.minimum_iff"
+  },
+  {
+    "law_id": "cn_06_027",
+    "article": "43",
+    "module": "CnLaw.Semantics.Social.LegalAid.AidReview",
+    "theorem": "CnLaw.Semantics.AidReview.deadline_iff"
+  },
+  {
+    "law_id": "cn_08_001",
+    "article": "53",
+    "module": "CnLaw.Semantics.Criminal.Sentencing.CriminalFine",
+    "theorem": "CnLaw.Semantics.CriminalFine.compel_iff"
+  },
+  {
+    "law_id": "cn_09_001",
+    "article": "288",
+    "module": "CnLaw.Semantics.Procedural.CriminalProcedure.Reconciliation",
+    "theorem": "CnLaw.Semantics.CriminalReconciliation.eligibility_iff"
+  },
+  {
+    "law_id": "cn_09_002",
+    "article": "86",
+    "module": "CnLaw.Semantics.Procedural.AdministrativeLitigation.AdminAppealHearing",
+    "theorem": "CnLaw.Semantics.AdminAppealHearing.hearingRequired_iff"
+  },
+  {
+    "law_id": "cn_09_003",
+    "article": "165",
+    "module": "CnLaw.Semantics.Procedural.CivilProcedure.SmallClaims",
+    "theorem": "CnLaw.Semantics.SmallClaims.cent_boundaries"
+  },
+  {
+    "law_id": "cn_09_004",
+    "article": "28",
+    "module": "CnLaw.Semantics.Procedural.Arbitration.ArbitrationAgreement",
+    "theorem": "CnLaw.Semantics.ArbitrationAgreement.invalid28_iff"
+  },
+  {
+    "law_id": "cn_09_005",
+    "article": "86",
+    "module": "CnLaw.Semantics.Procedural.Maritime.MaritimeEligibility",
+    "theorem": "CnLaw.Semantics.MaritimeEligibility.overlap_iff"
+  },
+  {
+    "law_id": "cn_09_006",
+    "article": "25",
+    "module": "CnLaw.Semantics.Procedural.Extradition.ExtraditionReview",
+    "theorem": "CnLaw.Semantics.ExtraditionReview.later_opinion_iff"
+  },
+  {
+    "law_id": "cn_09_007",
+    "article": "43",
+    "module": "CnLaw.Semantics.Procedural.LaborArbitration.Period",
+    "theorem": "CnLaw.Semantics.LaborArbitrationPeriod.limit_bounds"
+  },
+  {
+    "law_id": "cn_09_009",
+    "article": "29",
+    "module": "CnLaw.Semantics.Procedural.PeopleMediation.Agreement",
+    "theorem": "CnLaw.Semantics.PeopleMediationAgreement.written_by_iff"
+  }
+]

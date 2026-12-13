@@ -1,0 +1,200 @@
+[
+  {
+    "law_id": "cn_02_001",
+    "article": "27",
+    "module": "CnLaw.Findings.NationalZ3Discoveries",
+    "theorem": "CnLaw.Semantics.NationalZ3Discoveries.localOrg_art27_art29_solvable_iff"
+  },
+  {
+    "law_id": "cn_02_016",
+    "article": "26",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.urbanComm_art26_zero_incumbents_deadlock"
+  },
+  {
+    "law_id": "cn_02_029",
+    "article": "19",
+    "module": "CnLaw.Findings.NationalZ3Discoveries",
+    "theorem": "CnLaw.Semantics.NationalZ3Discoveries.plaElection_art19_one_seat_unsat"
+  },
+  {
+    "law_id": "cn_02_043",
+    "article": "56",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.supervision_art56_overdue_locks_rereview"
+  },
+  {
+    "law_id": "cn_03_005",
+    "article": "58",
+    "module": "CnLaw.Findings.NationalAudit.CivilCommercial",
+    "theorem": "CnLaw.Findings.NationalAudit.CivilCommercial.maritime_art58_inversion_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "119",
+    "module": "CnLaw.Findings.NationalAudit.CivilCommercial",
+    "theorem": "CnLaw.Findings.NationalAudit.CivilCommercial.fundLaw_art119_inversion_band"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "22",
+    "module": "CnLaw.Findings.NationalAudit.CivilCommercial",
+    "theorem": "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art22_bootstrap_deadlock"
+  },
+  {
+    "law_id": "cn_04_007",
+    "article": "117",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.drug_art117_retail_inversion_band"
+  },
+  {
+    "law_id": "cn_04_018",
+    "article": "65",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.surveying_art65_para2_zero_and_inversion_band"
+  },
+  {
+    "law_id": "cn_04_045",
+    "article": "95",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.civilServant_art95_art96_overdue_review_locks_both_appeals"
+  },
+  {
+    "law_id": "cn_04_046",
+    "article": "27",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.security_art27_aggravated_fine_inverts_for_all_gains"
+  },
+  {
+    "law_id": "cn_04_058",
+    "article": "60",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.exitEntry_art60_delayed_ascertainment_exceeds_60days"
+  },
+  {
+    "law_id": "cn_04_066",
+    "article": "28",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.nuclear_art28_short_design_life_deadline_before_start"
+  },
+  {
+    "law_id": "cn_04_076",
+    "article": "16",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.physician_art16_during_sentence_gap"
+  },
+  {
+    "law_id": "cn_04_078",
+    "article": "53",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.reserve_art53_art54_premise_overlap_iff"
+  },
+  {
+    "law_id": "cn_05_022",
+    "article": "44",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.advertising_art44_art62_network_disruption_with_close_btn_unpenalized"
+  },
+  {
+    "law_id": "cn_05_039",
+    "article": "55",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.aml_art55_overlap_band"
+  },
+  {
+    "law_id": "cn_05_043",
+    "article": "42",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.pipeline_art42_art50_omits_filing_breach"
+  },
+  {
+    "law_id": "cn_05_051",
+    "article": "9",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.tonnageTax_art4_art9_exemption_arbitrage_band"
+  },
+  {
+    "law_id": "cn_05_056",
+    "article": "4",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.resourceTax_art4_advalorem_vs_specific_incomparable"
+  },
+  {
+    "law_id": "cn_05_066",
+    "article": "14",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.tariff_art14_universal_inversion_and_patch"
+  },
+  {
+    "law_id": "cn_06_008",
+    "article": "37",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.mineSafety_art37_clashes_with_reg_art19_when_casualties"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "69",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.specialEquip_art69_art83_no_drill_penalty_gap"
+  },
+  {
+    "law_id": "cn_06_023",
+    "article": "31",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.domesticViolence_art30_art31_art32_expired_before_service"
+  },
+  {
+    "law_id": "cn_06_025",
+    "article": "31",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.ngo_art31_late_opinion_unsat"
+  },
+  {
+    "law_id": "cn_07_001",
+    "article": "1226",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.ecoCode_art1226_unit_vs_total_divergence"
+  },
+  {
+    "law_id": "cn_07_002",
+    "article": "77",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.forest_art77_inversion_witness_and_band"
+  },
+  {
+    "law_id": "cn_07_003",
+    "article": "69",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.grassland_art69_witness_and_universal_band"
+  },
+  {
+    "law_id": "cn_07_005",
+    "article": "64",
+    "module": "CnLaw.Findings.NationalSweepDiscoveries",
+    "theorem": "CnLaw.Semantics.NationalSweepDiscoveries.mineral_art64_inversion_band"
+  },
+  {
+    "law_id": "cn_07_008",
+    "article": "55",
+    "module": "CnLaw.Findings.NationalZ3Discoveries",
+    "theorem": "CnLaw.Semantics.NationalZ3Discoveries.wildlife_art55_inversion_band"
+  },
+  {
+    "law_id": "cn_07_009",
+    "article": "51",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.soilWater_art51_inversion_witness_and_band"
+  },
+  {
+    "law_id": "cn_08_002",
+    "article": "62",
+    "module": "CnLaw.Findings.NationalAudit.CriminalProcedural",
+    "theorem": "CnLaw.Findings.NationalAudit.CriminalProcedural.counterEspionage_art62_non_confiscable_related_property_gap"
+  },
+  {
+    "law_id": "cn_09_008",
+    "article": "34",
+    "module": "CnLaw.Findings.NationalAudit.CriminalProcedural",
+    "theorem": "CnLaw.Findings.NationalAudit.CriminalProcedural.ruralLandArb_art34_art35_claimant_default_with_counterclaim_deadlock"
+  }
+]

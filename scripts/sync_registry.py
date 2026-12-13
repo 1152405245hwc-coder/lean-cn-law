@@ -293,7 +293,7 @@ def _canonicalize_lean_name(parts: list[str]) -> str:
     return ".".join(_canonicalize_lean_part(p) for p in parts if p)
 
 
-def scan_public_theorems_in_source(source: str) -> list[str]:
+def scan_public_theorems_in_source(source: str, *, lines: dict[str, int] | None = None) -> list[str]:
     """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
     cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"))
     stack: list[tuple[str, list[str]]] = []
@@ -343,7 +343,10 @@ def scan_public_theorems_in_source(source: str) -> list[str]:
                 full_parts = raw_parts[1:]
             else:
                 full_parts = ns_parts + raw_parts
-            out.append(_canonicalize_lean_name(full_parts))
+            name = _canonicalize_lean_name(full_parts)
+            out.append(name)
+            if lines is not None:
+                lines[name] = 1 + cleaned.count("\n", 0, m.start("thm_name"))
 
     return out
 
@@ -599,11 +602,12 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     external_refs = int(totals.get("external_refs", 0))
 
     lean_files = sorted((root / "CnLaw").rglob("*.lean")) + [root / "CnLaw.lean", root / "Main.lean"]
-    discovered_theorems = discover_public_theorems(root)
+    theorem_modules = discover_public_theorems_by_module(root)
+    discovered_count = sum(map(len, theorem_modules.values()))
     axiom_audit_path = root / "CnLaw" / "AxiomAudit.lean"
     axiom_audit_text = axiom_audit_path.read_text(encoding="utf-8") if axiom_audit_path.exists() else ""
     audited_in_file = len(re.findall(r"^\s*#print\s+axioms\s+", axiom_audit_text, re.MULTILINE))
-    audited_theorems = len(discovered_theorems) if discovered_theorems else audited_in_file
+    audited_theorems = discovered_count or audited_in_file
 
     total_findings = int(summary.get("total_registered", summary.get("total_faults", 0)))
     confirmed_findings = int(summary.get("total_faults", 0))
@@ -625,6 +629,14 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     sem = json.loads(sem_path.read_text(encoding="utf-8")) if sem_path.exists() else None
     skel_idx_path = root / "reports" / "national_300_skeleton_index.json"
     nat_skel = json.loads(skel_idx_path.read_text(encoding="utf-8")) if skel_idx_path.exists() else None
+    if __package__:
+        from .semantic_coverage import collect_coverage
+    else:
+        from semantic_coverage import collect_coverage
+
+    coverage = None
+    if nat_skel is not None or (root / "data/semantic_coverage").exists():
+        coverage = collect_coverage(root, theorems=theorem_modules)
     norm_cov_path = root / "reports" / "national_300_norm_coverage.json"
     nat_norms = json.loads(norm_cov_path.read_text(encoding="utf-8")) if norm_cov_path.exists() else None
     nat_audit_path = root / "CnLawNational" / "AxiomAudit.lean"
@@ -689,6 +701,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "national_310": nat,
         "semantic_300": sem,
         "national_skeleton": nat_skel,
+        "semantic_coverage": coverage,
         "national_norms": nat_norms,
         "national_norm_lean_files": nat_norm_lean_files,
         "national_audited_theorems": nat_audited_theorems,
@@ -878,13 +891,10 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
         baseline_articles_total = total_nat_articles
         baseline_rules = 0
 
-    distinct_total = int(m.get("distinct_total_statutes", m["corpora_count"]))
-    distinct_ji = int(m.get("distinct_ji_count", m["ji_count"]))
-    distinct_admin = int(m.get("distinct_admin_reg_count", m["admin_reg_count"]))
-    distinct_local = int(m.get("distinct_dept_local_count", m["dept_local_count"]))
-    deep_depts = int(m.get("deep_departments_count", 0))
-
-    deep_nat_ratio = m["distinct_national_laws"] / max(1, live_laws)
+    coverage = m["semantic_coverage"]
+    deep_laws = coverage["covered"] if coverage else 0
+    deep_total = coverage["total"] if coverage else live_laws
+    deep_nat_ratio = deep_laws / deep_total
     deep_nat_pct = round(deep_nat_ratio * 100.0, 1)
     core_reviewed_ratio = m["confirmed_findings"] / max(1, m["total_findings"])
     core_reviewed_pct = int(round(core_reviewed_ratio * 100))
@@ -933,16 +943,14 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
         "baseline_articles_done": baseline_articles_done,
         "baseline_articles_total": baseline_articles_total,
         "baseline_rules": baseline_rules,
-        "distinct_total": distinct_total,
-        "distinct_national": int(m["distinct_national_laws"]),
-        "distinct_ji": distinct_ji,
-        "distinct_admin": distinct_admin,
-        "distinct_local": distinct_local,
-        "deep_depts": deep_depts,
-        "deep_articles": int(m["numbered_articles"]),
-        "deep_checks": int(m["audited_theorems"]),
+        "deep_laws": deep_laws,
+        "deep_total": deep_total,
         "deep_nat_ratio": deep_nat_ratio,
         "deep_nat_pct": deep_nat_pct,
+        "distinct_ji_count": m["distinct_ji_count"],
+        "distinct_admin_reg_count": m["distinct_admin_reg_count"],
+        "distinct_dept_local_count": m["distinct_dept_local_count"],
+        "audited_theorems": m["audited_theorems"],
         "total_confirmed_verified": total_confirmed_verified,
         "confirmed_findings": int(m["confirmed_findings"]),
         "total_findings": int(m["total_findings"]),
@@ -963,6 +971,24 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
         "high_pri": high_pri,
         "dismissed": dismissed,
     }
+
+
+def semantic_detail(p: dict[str, Any], *, lang: str, markdown: bool = False) -> str:
+    """One law can have many proofs. This measures reach across laws only."""
+    tally = f"{p['deep_laws']} / {p['deep_total']}"
+    if markdown:
+        tally = f"**{tally}**"
+    if lang == "zh":
+        return (
+            f"{tally} 部全国性法律已有至少一个专题的规则模型和数学证明。每部法律只计一次，逐条完成度另计。"
+            f"核心库还收录了 {p['distinct_ji_count']} 件司法解释、{p['distinct_admin_reg_count']} 部行政法规和"
+            f" {p['distinct_dept_local_count']} 件部门规章与地方细则。核心库共有 {p['audited_theorems']:,} 项公开的 Lean 证明。"
+        )
+    return (
+        f"{tally} national laws have a model and proof for at least one topic. Each law counts once, regardless of how many articles are modeled. "
+        f"The core library also includes {p['distinct_ji_count']} judicial interpretations, {p['distinct_admin_reg_count']} administrative regulations "
+        f"and {p['distinct_dept_local_count']} departmental and local rules. It contains {p['audited_theorems']:,} public Lean proofs in total."
+    )
 
 
 def render_readme_summary_zh(m: dict[str, Any]) -> str:
@@ -988,13 +1014,8 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
             f"（覆盖 **{p['baseline_articles_total']:,} 条**法条）{admin_suffix}"
         )
 
-    dept_prefix = f"覆盖全部 **{p['deep_depts']} 大法律部门**，" if p["deep_depts"] > 0 else ""
     deep_bar = f"`{render_progress_bar(p['deep_nat_ratio'])}` **{p['deep_nat_pct']:.1f}%**（全国法律）"
-    deep_detail = (
-        f"{dept_prefix}深度建模 **{p['distinct_total']} 部**法律法规、**{p['deep_articles']:,} 条**法条，"
-        f"完成 **{p['deep_checks']:,} 项**规则逻辑验证（含 **{p['distinct_national']} / {p['live_laws']} 部**全国性法律、"
-        f"**{p['distinct_ji']} 件**司法解释、**{p['distinct_admin']} 部**行政法规、**{p['distinct_local']} 件**部门规章与地方细则）"
-    )
+    deep_detail = semantic_detail(p, lang="zh", markdown=True)
 
     review_bar = f"`{render_progress_bar(p['review_ratio'])}` **{p['review_pct']:.1f}%**"
     review_detail = (
@@ -1008,7 +1029,7 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
         "| 公众关切 | 当前进度 | 实时核验明细（每次合并自动同步） |",
         "|---|---|---|",
         f"| **全国 {p['live_laws']} 部法律基础形式化** | {baseline_bar} | {baseline_detail} |",
-        f"| **逐条深度形式化（Lean 4 语义建模）** | {deep_bar} | {deep_detail} |",
+        f"| **深度语义建模（Lean 4）** | {deep_bar} | {deep_detail} |",
         f"| **法律漏洞发现与人工复核** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
@@ -1038,14 +1059,8 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
             f"and health checks (**{p['baseline_articles_total']:,}** articles){admin_suffix}"
         )
 
-    dept_prefix = f"Covering all **{p['deep_depts']} legal departments**: " if p["deep_depts"] > 0 else ""
     deep_bar = f"`{render_progress_bar(p['deep_nat_ratio'])}` **{p['deep_nat_pct']:.1f}%** (national laws)"
-    deep_detail = (
-        f"{dept_prefix}**{p['distinct_total']}** laws & regulations, **{p['deep_articles']:,}** articles, and "
-        f"**{p['deep_checks']:,}** verified rule logic checks "
-        f"(**{p['distinct_national']} / {p['live_laws']}** national laws, **{p['distinct_ji']}** judicial interpretations, "
-        f"**{p['distinct_admin']}** administrative regulations, and **{p['distinct_local']}** departmental & local rules)"
-    )
+    deep_detail = semantic_detail(p, lang="en", markdown=True)
 
     review_bar = f"`{render_progress_bar(p['review_ratio'])}` **{p['review_pct']:.1f}%**"
     review_detail = (
@@ -1059,7 +1074,7 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         "| Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |",
         "|---|---|---|",
         f"| **{p['live_laws']} National Laws: Baseline Formalization** | {baseline_bar} | {baseline_detail} |",
-        f"| **Article-by-Article Deep Formalization (Lean 4)** | {deep_bar} | {deep_detail} |",
+        f"| **Topic-level Semantic Modeling (Lean 4)** | {deep_bar} | {deep_detail} |",
         f"| **Defect Discovery & Human Legal Review** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
@@ -1068,7 +1083,7 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
 def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
     """Render minimalist plain-language 3-row hairline progress ledger for site/index.html & site/en/index.html."""
     p = _public_ledger_metrics(m)
-    deep_width = max(4.0, min(100.0, p["deep_nat_pct"]))
+    deep_width = max(0.0, min(100.0, p["deep_nat_pct"]))
     review_width = max(3.0, min(100.0, p["review_pct"]))
     rows: list[tuple[str, str, float, str, str]] = []
 
@@ -1101,16 +1116,13 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 )
             )
 
-        dept_prefix = f"覆盖全部 {p['deep_depts']} 大法律部门，" if p["deep_depts"] > 0 else ""
         rows.append(
             (
-                "逐条深度形式化（Lean 4）",
+                "深度语义建模（Lean 4）",
                 f"{p['deep_nat_pct']:.1f}%",
                 deep_width,
                 "is-teal",
-                f"{dept_prefix}深度建模 {p['distinct_total']} 部法律法规、{p['deep_articles']:,} 条法条，"
-                f"完成 {p['deep_checks']:,} 项规则逻辑验证（含 {p['distinct_national']} / {p['live_laws']} 部全国性法律、"
-                f"{p['distinct_ji']} 件司法解释、{p['distinct_admin']} 部行政法规、{p['distinct_local']} 件部门规章与地方细则）",
+                semantic_detail(p, lang=lang),
             )
         )
 
@@ -1157,17 +1169,13 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 )
             )
 
-        dept_prefix = f"Covering all {p['deep_depts']} legal departments: " if p["deep_depts"] > 0 else ""
         rows.append(
             (
-                "Article-by-Article Deep Formalization",
+                "Topic-level Semantic Modeling (Lean 4)",
                 f"{p['deep_nat_pct']:.1f}%",
                 deep_width,
                 "is-teal",
-                f"{dept_prefix}{p['distinct_total']} laws &amp; regulations, {p['deep_articles']:,} articles, and "
-                f"{p['deep_checks']:,} verified rule logic checks ({p['distinct_national']} / {p['live_laws']} "
-                f"national laws, {p['distinct_ji']} judicial interpretations, {p['distinct_admin']} administrative "
-                f"regulations, and {p['distinct_local']} departmental &amp; local rules)",
+                semantic_detail(p, lang=lang),
             )
         )
 
