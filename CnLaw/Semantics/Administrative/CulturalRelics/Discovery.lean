@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Administrative.FixedFines.Administrative
 
 /-!
@@ -13,6 +14,10 @@ import CnLaw.Semantics.Administrative.FixedFines.Administrative
 namespace CnLaw.Semantics.CulturalRelics.Discovery
 open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 
+@[legal_auxiliary "按三值析取汇总列表中各项的事实状态，空表以否定为单位元"]
+private def anyStatus {α : Type} (items : List α) (status : α → FactStatus) : FactStatus :=
+  items.foldr (fun item rest => (status item).or rest) .negated
+
 /-! ## 第46条 -/
 
 @[legal_source] def discoveryText : LawSource.SourceText where
@@ -23,10 +28,32 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
   provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨46, 0⟩, "2"⟩
   quotation := "依照前款规定发现的文物属于国家所有，任何单位或者个人不得哄抢、私分、藏匿。"
 
+/-- 文物、疑似文物任一类别均可触发保护和报告义务。 -/
+@[legal_model, legal_non_action] inductive DiscoveryObject where
+  | relic | suspected
+  deriving DecidableEq
+
+@[legal_model] def reportObjects : LegalModel (List DiscoveryObject) :=
+  ⟨{ source := discoveryText, methods := [.literal]
+     conclusion := "文物、疑似文物任一类别均可触发保护和报告义务。"
+     scopeNote := "两项可重叠。第二款的国家所有和禁止行为仅针对文物。" },
+    [.relic, .suspected]⟩
+
+@[legal_model] def reportObjectsMapping : LegalModel.EnumerationMapping reportObjects where
+  entries := [("文物", [.relic]),
+    ("疑似文物", [.suspected])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
 /-- 同一单位或个人在一次活动中发现的物品。分别返回保护现场并立即报告的义务、
 国家所有与禁止哄抢、私分、藏匿的适用状态。 -/
 @[legal_model] def discovery (inActivity relic suspected : FactStatus) : FactStatus × FactStatus :=
-  (inActivity.and (relic.or suspected), inActivity.and relic)
+  let reportable := anyStatus reportObjects.expected fun
+    | .relic => relic
+    | .suspected => suspected
+  (inActivity.and reportable, inActivity.and relic)
 
 @[legal_model] def discoveryBinding : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
@@ -60,7 +87,8 @@ theorem timely_iff (s l c : Nat) :
     ((timely s l c).2.1 = true ↔ l ≤ 7) ∧
     ((timely s l c).2.2 = true ↔ c ≤ 15) := by simp [timely]
 
-theorem time_edges :
+/-- 各期限的前一单位、端点与后一单位。 -/
+example :
     timely 86399 6 14 = (true, true, true) ∧
     timely 86400 7 15 = (true, true, true) ∧
     timely 86401 8 16 = (false, false, false) := by decide
@@ -71,9 +99,35 @@ theorem time_edges :
   provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨76, 0⟩, "1"⟩
   quotation := "银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物。拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。移交拣选文物，应当给予合理补偿。"
 
+/-- 四类单位中任一身份即可满足共同拣选的单位身份条件。 -/
+@[legal_model, legal_non_action] inductive SortingParty where
+  | bank | smelter | paperMill | recycler
+  deriving DecidableEq
+
+@[legal_model] def sortingParties : LegalModel (List SortingParty) :=
+  ⟨{ source := sortingText, methods := [.literal]
+     conclusion := "四类单位中任一身份即可满足共同拣选的单位身份条件。"
+     scopeNote := "只列与当地文物行政部门共同负责的单位，不判断个案身份。" },
+    [.bank, .smelter, .paperMill, .recycler]⟩
+
+@[legal_model] def sortingPartiesMapping : LegalModel.EnumerationMapping sortingParties where
+  entries := [("银行", [.bank]),
+    ("冶炼厂", [.smelter]),
+    ("造纸厂", [.paperMill]),
+    ("废旧物资回收单位", [.recycler])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
 /-- 银行、冶炼厂、造纸厂、废旧物资回收单位可有重叠身份。 -/
 @[legal_model] def jointSorting (bank smelter paperMill recycler mixed : FactStatus) : FactStatus :=
-  (bank.or (smelter.or (paperMill.or recycler))).and mixed
+  let listed := anyStatus sortingParties.expected fun
+    | .bank => bank
+    | .smelter => smelter
+    | .paperMill => paperMill
+    | .recycler => recycler
+  listed.and mixed
 
 @[legal_model] def sortingBinding : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -111,7 +165,8 @@ theorem disposition_iff (h n p t : FactStatus) :
     ((disposition h n p t).2.2 = .established ↔ t = .established) := by
   cases h <;> cases n <;> cases p <;> cases t <;> decide
 
-theorem retention_edges :
+/-- 留用资格、实际行使与研究必要性待定的区别。 -/
+example :
     disposition .established .established .established .negated =
       (.established, .negated, .negated) ∧
     disposition .established .established .negated .established =
@@ -127,11 +182,42 @@ theorem retention_edges :
   provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨91, 0⟩, "1"⟩
   quotation := "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款：（一）发现文物隐匿不报或者拒不上交；（二）未按照规定移交拣选文物。"
 
+/-- 第一项的隐匿不报与拒不上交为两个选择分支，第二项独立成立。 -/
+@[legal_model, legal_action] inductive Violation where
+  | concealWithoutReport | refuseSurrender | transferBreach
+  deriving DecidableEq
+
+@[legal_model] def violations : LegalModel (List Violation) :=
+  ⟨{ source := sanctionText, methods := [.literal]
+     conclusion := "第一项的隐匿不报与拒不上交为两个选择分支，第二项独立成立。"
+     scopeNote := "第一项两支均以发现文物为前提。第二项须另核移交违规事实。" },
+    [.concealWithoutReport, .refuseSurrender, .transferBreach]⟩
+
+@[legal_model] def violationsMapping : LegalModel.EnumerationMapping violations where
+  entries := [("隐匿不报", [.concealWithoutReport]),
+    ("拒不上交", [.refuseSurrender]),
+    ("未按照规定移交拣选文物", [.transferBreach])]
+  termsPresent := by decide
+  distinctTerms := by decide
+  distinctValues := by decide
+  complete := by decide
+
+@[legal_model] def violationActions : LegalModel (Violation → List Shared.ActionVocabulary.Action) :=
+  ⟨{ source := sanctionText, methods := [.literal]
+     conclusion := "按所涉义务提取报告、上交和移交的动作成分，后两者均涉及交付。"
+     scopeNote := "只标识所涉动作。隐匿不报、拒绝或未按规定履行的区别由本条行为类型保留，不能据此认定已履行。" },
+    fun
+      | .concealWithoutReport => [.report]
+      | .refuseSurrender | .transferBreach => [.submit]⟩
+
 /-- 第一项的发现文物事实不限于第46条活动。第二项是否违反移交规定另核，
 不能把尚未移交直接判为违法。依次为追缴并警告、罚款。 -/
 @[legal_model] def consequences (foundRelic concealedWithoutReport refused transferBreach serious :
     FactStatus) : FactStatus × FactStatus :=
-  let act := (foundRelic.and (concealedWithoutReport.or refused)).or transferBreach
+  let act := anyStatus violations.expected fun
+    | .concealWithoutReport => foundRelic.and concealedWithoutReport
+    | .refuseSurrender => foundRelic.and refused
+    | .transferBreach => transferBreach
   (act, act.and serious)
 
 @[legal_model] def consequencesBinding : LegalModel
@@ -151,7 +237,8 @@ theorem consequences_iff (r h f b s : FactStatus) :
     ((consequences r h f b s).2 = .established ↔ trigger ∧ s = .established) := by
   cases r <;> cases h <;> cases f <;> cases b <;> cases s <;> decide
 
-theorem suspicion_and_severity_edges :
+/-- 疑似、文物属性待定与情节严重待定分别检验。 -/
+example :
     discovery .established .undetermined .established = (.established, .undetermined) ∧
     consequences .undetermined .established .negated .negated .established =
       (.undetermined, .undetermined) ∧
@@ -194,7 +281,7 @@ theorem fine_bridge (r h f b s unit : Bool) (fen : Nat) :
       ((unit = false ∧ 500000 ≤ fen ∧ fen ≤ 5000000) ∨
        (unit = true ∧ 10000000 ≤ fen ∧ fen ≤ 300000000)) := by
   rw [RelicTransfer.admissible_iff]
-  cases r <;> cases h <;> cases f <;> cases b <;> cases s <;> simp [consequences,
+  cases r <;> cases h <;> cases f <;> cases b <;> cases s <;> simp [consequences, anyStatus, violations,
     FactStatus.ofBool, FactStatus.and, FactStatus.or]
 
 end CnLaw.Semantics.CulturalRelics.Discovery
