@@ -105,6 +105,8 @@ python scripts/review_impact.py diff ../before.json ../after.json
 - 在 `affected` 中按题号查 `material` 变化字段和 `paths` 依赖路径。每个受影响的根定理给出一条最短路径，按定理到变化声明的方向排列。例如 `896a74238945` 的 `laborContract_art97_month_boundary` 依赖 `inArt82DoubleWageWindow`。即使定理名称和命题保持不变，窗口定义的修改也可沿此路径查到。可在 `declaration_changes` 区分类型、定义体和依赖变化。新增或移除指在本次比较的依赖范围中出现或消失。
 - 结果供安排复验。工具不比较证明策略或外部库实现，不判定数学等价、法源适用性或法律结论。未关联的依据和未解析的声明仍需另查。报告不会自动改动浏览器进度、公开事件或确认统计。
 
+维护提取器时，可用 `lake build CnLawNormVerify.ReviewDeclarations` 单独构建 `CnLawNormVerify/ReviewDeclarations.lean`。运行 `python scripts/tests/review_declarations_e2e.py` 可检查同名定理的前提变化和依赖定义变化。
+
 ### 生成增量题包和前后对照页
 
 要把变化交给协作者核对，请在**新快照对应的检出目录**运行第一条命令。第二条命令只读取两份快照，可单独运行。请在已有目录下为题包和页面各选一个新路径。

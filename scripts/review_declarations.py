@@ -11,6 +11,7 @@ from review_exchange import unique_fields
 from verify import lean_cmd
 
 ROOT = Path(__file__).resolve().parents[1]
+EXTRACTOR = "CnLawNormVerify/ReviewDeclarations.lean"
 
 
 def _digest(encoded: str) -> str:
@@ -28,7 +29,7 @@ def collect(theorems: list[str]) -> dict[str, dict]:
     if not theorems:
         return {}
     proc = subprocess.run(
-        lean_cmd("lake build CnLaw </dev/null >&2 && lake env lean --run scripts/review_declarations.lean"),
+        lean_cmd(f"lake build CnLaw </dev/null >&2 && lake env lean --run {EXTRACTOR}"),
         cwd=ROOT, input=json.dumps(sorted(set(theorems)), ensure_ascii=False),
         capture_output=True, text=True, encoding="utf-8",
     )

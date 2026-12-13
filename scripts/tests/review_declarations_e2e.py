@@ -20,9 +20,10 @@ class CompiledDeclarations(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         root = Path(directory.name).resolve()
-        (root / "scripts").mkdir()
+        extractor = root / review_declarations.EXTRACTOR
+        extractor.parent.mkdir()
         shutil.copy(ROOT / "lean-toolchain", root)
-        shutil.copy(ROOT / "scripts/review_declarations.lean", root / "scripts")
+        shutil.copy(ROOT / review_declarations.EXTRACTOR, extractor)
         (root / "lakefile.toml").write_text(
             'name = "CnLaw"\n[[lean_lib]]\nname = "CnLaw"\n', encoding="utf-8")
         self.module = root / "CnLaw.lean"
