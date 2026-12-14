@@ -16,7 +16,7 @@ open CnLaw CnLaw.Organization
 /-! ## 宣布权限与实际期间分开 -/
 
 @[legal_source] def declarationText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_028", "2016-07-02", ⟨41, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_028", "2016-07-02", 41, "2"⟩
   quotation := "当江河、湖泊的水情接近保证水位或者安全流量，水库水位接近设计洪水位，或者防洪工程设施发生重大险情时，有关县级以上人民政府防汛指挥机构可以宣布进入紧急防汛期。"
 
 /-- 按 mayDeclare 的后四项输入区分江河湖泊的两个接近指标、水库接近指标及工程险情。 -/
@@ -74,7 +74,7 @@ example :
 https://xzfg.moj.gov.cn/front/law/detail?LawID=1586
 https://swj.sz.gov.cn/xxgk/zfxxgkml/lsgd/zcfg/content/post_2946475.html -/
 @[legal_source] def regulationText : LawSource.SourceText where
-  provision := ⟨.registered "1586", "2011-01-08", ⟨23, 0⟩, "1"⟩
+  provision := ⟨.registered "1586", "2011-01-08", 23, "1"⟩
   quotation := "当江河、湖泊、水库的水情接近保证水位或者安全流量时，或者防洪工程设施发生重大险情，情况紧急时，县级以上地方人民政府可以宣布进入紧急防汛期，并报告上级人民政府防汛指挥部。"
 
 /-- 对同一拟署名主体分别核对两条明列的身份。两个事实独立输入，容许兼具或未定。 -/
@@ -100,7 +100,7 @@ theorem actor_difference :
 /-! ## 限期清障与特定工程紧急处置 -/
 
 @[legal_source] def clearanceText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_028", "2016-07-02", ⟨42, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_028", "2016-07-02", 42, "1"⟩
   quotation := "对河道、湖泊范围内阻碍行洪的障碍物，按照谁设障、谁清除的原则，由防汛指挥机构责令限期清除；逾期不清除的，由防汛指挥机构组织强行清除，所需费用由设障者承担。"
 
 /-- 河道与湖泊均属限期清障的位置范围。 -/
@@ -144,7 +144,7 @@ theorem clearance_iff (z i o r : FactStatus) :
   simp [clearance, FactStatus.and_eq_established_iff, and_assoc]
 
 @[legal_source] def disposalText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_028", "2016-07-02", ⟨42, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_028", "2016-07-02", 42, "2"⟩
   quotation := "在紧急防汛期，国家防汛指挥机构或者其授权的流域、省、自治区、直辖市防汛指挥机构有权对壅水、阻水严重的桥梁、引道、码头和其他跨河工程设施作出紧急处置。"
 
 /-- 国家防指对应 national，后四项共用防汛指挥机构这一中心词，对应 basinOrProvince。 -/
@@ -224,7 +224,7 @@ example :
 /-! ## 调用与善后 -/
 
 @[legal_source] def mobilizationText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_028", "2016-07-02", ⟨45, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_028", "2016-07-02", 45, "1"⟩
   quotation := "在紧急防汛期，防汛指挥机构根据防汛抗洪的需要，有权在其管辖范围内调用物资、设备、交通运输工具和人力，决定采取取土占地、砍伐林木、清除阻水障碍物和其他必要的紧急措施；必要时，公安、交通等有关部门按照防汛指挥机构的决定，依法实施陆地和水面交通管制。"
 
 /-- 调用对象包括三类财物和人力。 -/
@@ -272,7 +272,7 @@ theorem declaration_not_entry (period : FactStatus) :
   cases period <;> decide
 
 @[legal_source] def returnText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_028", "2016-07-02", ⟨45, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_028", "2016-07-02", 45, "2"⟩
   quotation := "依照前款规定调用的物资、设备、交通运输工具等，在汛期结束后应当及时归还；造成损坏或者无法归还的，按照国务院有关规定给予适当补偿或者作其他处理。取土占地、砍伐林木的，在汛期结束后依法向有关部门补办手续；有关地方人民政府对取土后的土地组织复垦，对砍伐的林木组织补种。"
 
 /-- 损坏与无法归还分别对应 damaged 和 impossible，可同时成立。 -/
