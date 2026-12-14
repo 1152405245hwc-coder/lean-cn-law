@@ -44,11 +44,11 @@ open CnLaw.Semantics.Shared.ActionVocabulary
 /-! ## 一、适用范围：涉密网络叠加适用与军事网络排除（第79条、第80条） -/
 
 @[legal_source] def art79Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨79, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 79, "1"⟩
   quotation := "存储、处理涉及国家秘密信息的网络的运行安全保护，除应当遵守本法外，还应当遵守保密法律、行政法规的规定。"
 
 @[legal_source] def art80Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨80, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 80, "1"⟩
   quotation := "军事网络的安全保护，由中央军事委员会另行规定。"
 
 /-- 第79条、第80条区分的特殊网络类别，以及未落入该两条的一般网络与未核定状态。 -/
@@ -138,7 +138,7 @@ theorem military_excluded :
 /-! ## 二、网络关键设备和网络安全专用产品准入（第25条） -/
 
 @[legal_source] def art25Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨25, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 25, "1"⟩
   quotation := "网络关键设备和网络安全专用产品应当按照相关国家标准的强制性要求，由具备资格的机构安全认证合格或者安全检测符合要求后，方可销售或者提供。国家网信部门会同国务院有关部门制定、公布网络关键设备和网络安全专用产品目录，并推动安全认证和安全检测结果互认，避免重复认证、检测。"
 
 /-- 第25条明列的两类目录内产品。 -/
@@ -242,7 +242,7 @@ theorem art25_supplyCleared_iff (kind : ListedProductKind) (inCat cert insp : Fa
 /-! ## 三、违反第25条的法律责任与违法所得10万元分档（第63条） -/
 
 @[legal_source] def art63Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨63, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 63, "1"⟩
   quotation := "违反本法第二十五条规定，销售或者提供未经安全认证、安全检测或者安全认证不合格、安全检测不符合要求的网络关键设备和网络安全专用产品的，由有关主管部门责令停止销售或者提供，给予警告，没收违法所得；没有违法所得或者违法所得不足十万元的，并处二万元以上十万元以下罚款；违法所得十万元以上的，并处违法所得一倍以上五倍以下罚款；情节严重的，并可以责令暂停相关业务、停业整顿、吊销相关业务许可证或者吊销营业执照。法律、行政法规另有规定的，依照其规定。"
 
 /-- 第63条明列的行政处罚与处置措施（前3项为基本必处措施，后4项为情节严重时的可选附加措施）。 -/
@@ -476,11 +476,11 @@ theorem art63_fineBand_monotone {p1 p2 : Nat} (h : p1 ≤ p2) :
 /-! ## 四、关键信息基础设施采购国家安全审查与使用罚则（第37条、第67条） -/
 
 @[legal_source] def art37Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨37, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 37, "1"⟩
   quotation := "关键信息基础设施的运营者采购网络产品和服务，可能影响国家安全的，应当通过国家网信部门会同国务院有关部门组织的国家安全审查。"
 
 @[legal_source] def art67Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨67, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 67, "1"⟩
   quotation := "关键信息基础设施的运营者违反本法第三十七条规定，使用未经安全审查或者安全审查未通过的网络产品或者服务的，由有关主管部门责令限期改正、停止使用、消除对国家安全的影响，处采购金额一倍以上十倍以下罚款，对直接负责的主管人员和其他直接责任人员处一万元以上十万元以下罚款。"
 
 /-- 第37条与第67条涉及的国家安全审查状态。 -/
@@ -723,7 +723,7 @@ theorem art67_positive_procurement_positive_fine {amountFen fineFen : Nat}
 /-! ## 五、从轻、减轻或者不予处罚转致《行政处罚法》（第73条，2025年新增） -/
 
 @[legal_source] def art73Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_048", "2026-01-01", ⟨73, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_048", "2026-01-01", 73, "1"⟩
   quotation := "违反本法规定，但具有《中华人民共和国行政处罚法》规定的从轻、减轻或者不予处罚情形的，依照其规定从轻、减轻或者不予处罚。"
 
 /-- 第73条明列的三类转致《行政处罚法》处理方式。 -/
