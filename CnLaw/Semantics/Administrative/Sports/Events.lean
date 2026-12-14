@@ -15,11 +15,11 @@ namespace CnLaw.Semantics.Sports.Events
 open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 
 @[legal_source] def consultText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨90, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 90, "2"⟩
   quotation := "大型体育赛事活动组织者应当和参与者协商投保体育意外伤害保险。"
 
 @[legal_source] def insureText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨90, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 90, "3"⟩
   quotation := "高危险性体育赛事活动组织者应当投保体育意外伤害保险。"
 
 /-- 分别检查尚未履行的协商、投保义务。 -/
@@ -45,11 +45,11 @@ example :
     insuranceGaps .established .negated .established .negated = (.negated, .negated) := by decide
 
 @[legal_source] def applicationText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨106, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 106, "1"⟩
   quotation := "举办高危险性体育赛事活动，应当符合下列条件，并向县级以上地方人民政府体育行政部门提出申请：（一）配备具有相应资格或者资质的专业技术人员；（二）配置符合相关标准和要求的场地、器材和设施；（三）制定通信、安全、交通、卫生健康、食品、应急救援等相关保障措施。"
 
 @[legal_source] def catalogueText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨106, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 106, "3"⟩
   quotation := "国务院体育行政部门会同有关部门制定、调整高危险性体育赛事活动目录并予以公布。"
 
 /-- 第106条第一款三项条件的核定栏位，依次为人员、场地器材设施、保障措施。 -/
@@ -96,7 +96,7 @@ theorem requirements_iff (s f g a : FactStatus) :
   simp only [requirementsMet, requirements, List.foldr, FactStatus.and_eq_established_iff]
 
 @[legal_source] def reviewText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨106, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 106, "2"⟩
   quotation := "县级以上地方人民政府体育行政部门应当自收到申请之日起三十日内进行实地核查，并作出批准或者不予批准的决定。"
 
 /-- 两个已完成行为各自的法定计日数，从收到申请这一事件统一计量。 -/
@@ -119,7 +119,7 @@ example :
     timelyReview 30 31 = false ∧ timelyReview 31 30 = false := by decide
 
 @[legal_source] def stopText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨102, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 102, "4"⟩
   quotation := "体育赛事活动因发生极端天气、自然灾害、公共卫生事件等突发事件，不具备办赛条件的，体育赛事活动组织者应当及时予以中止；未中止的，县级以上人民政府应当责令其中止。"
 
 /-- 第一分量为组织者及时中止义务，第二分量为当前政府责令中止义务。 -/
@@ -141,7 +141,7 @@ theorem suspension_iff (e l s : FactStatus) :
   cases s <;> simp [suspension, FactStatus.and_eq_established_iff, FactStatus.not]
 
 @[legal_source] def liabilityText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_025", "2023-01-01", ⟨113, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_025", "2023-01-01", 113, "1"⟩
   quotation := "体育赛事活动组织者有下列行为之一的，由县级以上地方人民政府体育行政部门责令改正，处五万元以上五十万元以下的罚款；有违法所得的，没收违法所得；情节严重的，给予一年以上三年以下禁止组织体育赛事活动的处罚：（一）未经许可举办高危险性体育赛事活动的；（二）体育赛事活动因突发事件不具备办赛条件时，未及时中止的；（三）安全条件不符合要求的；（四）有违反体育道德和体育赛事规则，弄虚作假、营私舞弊等行为的；（五）未按要求采取风险防范及应急处置预案等保障措施的。"
 
 /-- 第113条各项成立与否的判断依据，依次为许可缺失、中止迟延或遗漏、安全不达标、违规舞弊及保障不足。可同时成立。 -/
