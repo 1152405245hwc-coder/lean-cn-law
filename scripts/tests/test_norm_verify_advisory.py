@@ -508,3 +508,29 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
             self.assertEqual(resolve_discovered([a, b], registered_sources(regs), regs), {})
             with self.assertRaisesRegex(ValueError, "Duplicate or overlapping"):
                 resolve_discovered([a, dict(b, meaningType="List Seat")], registered_sources(regs), regs)
+
+    def test_parser_change_rechecks_confirmed_article_owners(self):
+        import subprocess
+        from generation import build_norm_verify as verifier
+
+        previous = {"articles": [
+            {"status": "complete", "owners": ["CnLaw.Kernel.Basic"]},
+            {"status": "partial", "owners": ["CnLaw.Kernel.LawSource"]},
+        ]}
+        baseline = subprocess.CompletedProcess([], 0, stdout=json.dumps(previous))
+        for path, required in (("README.md", False), ("scripts/parsers.py", True),
+                               ("scripts/generation/build_norm_verify.py", True)):
+            with self.subTest(path=path), \
+                    patch("verification.check_semantics_conformance.changed_modules", return_value=[]), \
+                    patch.object(verifier.subprocess, "check_output", return_value=path.encode()+b"\0"), \
+                    patch.object(verifier.subprocess, "run", return_value=baseline), \
+                    patch.object(verifier, "with_validity_snapshots", return_value={}), \
+                    patch.object(verifier, "registered_sources", return_value={}), \
+                    patch.object(verifier, "discover_bindings", side_effect=StopIteration) as discover:
+                if required:
+                    with self.assertRaises(StopIteration):
+                        verifier.verify_complete_articles({}, "base")
+                    self.assertEqual(discover.call_args.kwargs["extra_modules"], ["CnLaw.Kernel.Basic"])
+                else:
+                    verifier.verify_complete_articles({}, "base")
+                    discover.assert_not_called()
