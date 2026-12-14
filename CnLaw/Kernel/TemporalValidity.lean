@@ -1738,44 +1738,150 @@ end CnLaw.TemporalValidity
 
 /-! Compatibility aliases for code outside the incremental migration. New callers use TemporalValidity. -/
 namespace CnLaw.DatedReference
-export CnLaw.TemporalValidity (Day Target Window Answer resolve unique_sound exactEndExcluded RepealEvent EndReason ValidityStatus ValidityScope pathPrefix pathPrefix_refl pathPrefix_length_le pathPrefix_same_length_eq ProvisionWindow BoundaryExceptionKind BoundaryException intervalsCoverRange intervalsCoverRange_sound earlyProtrusion finiteRetainedProtrusion ValidityBasis UnknownReason ValidityAnswer hasScopeConflict maxSpecificity basisFor effectiveEndFor pairBoundaryConflictWith pairBoundaryConflict hasBoundaryConflict resolveProvisionWith resolveProvision resolveProvisionWith_determined_sound resolveProvision_determined_sound resolveProvisionWith_inForce_ancestors_authorized resolveProvision_inForce_all_ancestors_inForce resolveProvisionWith_inForce_unique_ancestor_authorized resolveProvision_unknown_iff_no_match resolveProvision_sibling_isolation resolveProvision_direct_overrides_corpus resolveProvision_conflict_of_late_child_end resolveProvision_conflict_of_early_child_start resolveProvision_inherits_corpus_end resolveProvisionWith_authorized_child_inForce)
+abbrev Day := @CnLaw.TemporalValidity.Day
+abbrev Target := @CnLaw.TemporalValidity.Target
+abbrev Window := @CnLaw.TemporalValidity.Window
+abbrev Answer := @CnLaw.TemporalValidity.Answer
+abbrev resolve := @CnLaw.TemporalValidity.resolve
+abbrev unique_sound := @CnLaw.TemporalValidity.unique_sound
+abbrev exactEndExcluded := @CnLaw.TemporalValidity.exactEndExcluded
+abbrev RepealEvent := @CnLaw.TemporalValidity.RepealEvent
+abbrev EndReason := @CnLaw.TemporalValidity.EndReason
+abbrev ValidityStatus := @CnLaw.TemporalValidity.ValidityStatus
+abbrev ValidityScope := @CnLaw.TemporalValidity.ValidityScope
+abbrev pathPrefix := @CnLaw.TemporalValidity.pathPrefix
+abbrev pathPrefix_refl := @CnLaw.TemporalValidity.pathPrefix_refl
+abbrev pathPrefix_length_le := @CnLaw.TemporalValidity.pathPrefix_length_le
+abbrev pathPrefix_same_length_eq := @CnLaw.TemporalValidity.pathPrefix_same_length_eq
+abbrev ProvisionWindow := @CnLaw.TemporalValidity.ProvisionWindow
+abbrev BoundaryExceptionKind := @CnLaw.TemporalValidity.BoundaryExceptionKind
+abbrev BoundaryException := @CnLaw.TemporalValidity.BoundaryException
+abbrev intervalsCoverRange := @CnLaw.TemporalValidity.intervalsCoverRange
+abbrev intervalsCoverRange_sound := @CnLaw.TemporalValidity.intervalsCoverRange_sound
+abbrev earlyProtrusion := @CnLaw.TemporalValidity.earlyProtrusion
+abbrev finiteRetainedProtrusion := @CnLaw.TemporalValidity.finiteRetainedProtrusion
+abbrev ValidityBasis := @CnLaw.TemporalValidity.ValidityBasis
+abbrev UnknownReason := @CnLaw.TemporalValidity.UnknownReason
+abbrev ValidityAnswer := @CnLaw.TemporalValidity.ValidityAnswer
+abbrev hasScopeConflict := @CnLaw.TemporalValidity.hasScopeConflict
+abbrev maxSpecificity := @CnLaw.TemporalValidity.maxSpecificity
+abbrev basisFor := @CnLaw.TemporalValidity.basisFor
+abbrev effectiveEndFor := @CnLaw.TemporalValidity.effectiveEndFor
+abbrev pairBoundaryConflictWith := @CnLaw.TemporalValidity.pairBoundaryConflictWith
+abbrev pairBoundaryConflict := @CnLaw.TemporalValidity.pairBoundaryConflict
+abbrev hasBoundaryConflict := @CnLaw.TemporalValidity.hasBoundaryConflict
+abbrev resolveProvisionWith := @CnLaw.TemporalValidity.resolveProvisionWith
+abbrev resolveProvision := @CnLaw.TemporalValidity.resolveProvision
+abbrev resolveProvisionWith_determined_sound := @CnLaw.TemporalValidity.resolveProvisionWith_determined_sound
+abbrev resolveProvision_determined_sound := @CnLaw.TemporalValidity.resolveProvision_determined_sound
+abbrev resolveProvisionWith_inForce_ancestors_authorized := @CnLaw.TemporalValidity.resolveProvisionWith_inForce_ancestors_authorized
+abbrev resolveProvision_inForce_all_ancestors_inForce := @CnLaw.TemporalValidity.resolveProvision_inForce_all_ancestors_inForce
+abbrev resolveProvisionWith_inForce_unique_ancestor_authorized := @CnLaw.TemporalValidity.resolveProvisionWith_inForce_unique_ancestor_authorized
+abbrev resolveProvision_unknown_iff_no_match := @CnLaw.TemporalValidity.resolveProvision_unknown_iff_no_match
+abbrev resolveProvision_sibling_isolation := @CnLaw.TemporalValidity.resolveProvision_sibling_isolation
+abbrev resolveProvision_direct_overrides_corpus := @CnLaw.TemporalValidity.resolveProvision_direct_overrides_corpus
+abbrev resolveProvision_conflict_of_late_child_end := @CnLaw.TemporalValidity.resolveProvision_conflict_of_late_child_end
+abbrev resolveProvision_conflict_of_early_child_start := @CnLaw.TemporalValidity.resolveProvision_conflict_of_early_child_start
+abbrev resolveProvision_inherits_corpus_end := @CnLaw.TemporalValidity.resolveProvision_inherits_corpus_end
+abbrev resolveProvisionWith_authorized_child_inForce := @CnLaw.TemporalValidity.resolveProvisionWith_authorized_child_inForce
 namespace Window
-export CnLaw.TemporalValidity.Window (covers mk target begins ends)
+abbrev covers (self : Window) := CnLaw.TemporalValidity.Window.covers self
+@[match_pattern] abbrev mk := @CnLaw.TemporalValidity.Window.mk
+abbrev target (self : Window) := CnLaw.TemporalValidity.Window.target self
+abbrev begins (self : Window) := CnLaw.TemporalValidity.Window.begins self
+abbrev ends (self : Window) := CnLaw.TemporalValidity.Window.ends self
 end Window
 namespace ValidityStatus
-export CnLaw.TemporalValidity.ValidityStatus (ofEndReason notYetInForce inForce superseded repealed expired)
+abbrev ofEndReason := @CnLaw.TemporalValidity.ValidityStatus.ofEndReason
+@[match_pattern] abbrev notYetInForce := @CnLaw.TemporalValidity.ValidityStatus.notYetInForce
+@[match_pattern] abbrev inForce := @CnLaw.TemporalValidity.ValidityStatus.inForce
+@[match_pattern] abbrev superseded := @CnLaw.TemporalValidity.ValidityStatus.superseded
+@[match_pattern] abbrev repealed := @CnLaw.TemporalValidity.ValidityStatus.repealed
+@[match_pattern] abbrev expired := @CnLaw.TemporalValidity.ValidityStatus.expired
 end ValidityStatus
 namespace ValidityScope
-export CnLaw.TemporalValidity.ValidityScope (covers isExact specificity isExact_covers covers_specificity_le isExact_specificity covers_same_specificity_eq corpus provision)
+abbrev covers (self : ValidityScope) := CnLaw.TemporalValidity.ValidityScope.covers self
+abbrev isExact (self : ValidityScope) := CnLaw.TemporalValidity.ValidityScope.isExact self
+abbrev specificity (self : ValidityScope) := CnLaw.TemporalValidity.ValidityScope.specificity self
+abbrev isExact_covers := @CnLaw.TemporalValidity.ValidityScope.isExact_covers
+abbrev covers_specificity_le := @CnLaw.TemporalValidity.ValidityScope.covers_specificity_le
+abbrev isExact_specificity := @CnLaw.TemporalValidity.ValidityScope.isExact_specificity
+abbrev covers_same_specificity_eq := @CnLaw.TemporalValidity.ValidityScope.covers_same_specificity_eq
+@[match_pattern] abbrev corpus := @CnLaw.TemporalValidity.ValidityScope.corpus
+@[match_pattern] abbrev provision := @CnLaw.TemporalValidity.ValidityScope.provision
 end ValidityScope
 namespace ProvisionWindow
-export CnLaw.TemporalValidity.ProvisionWindow (statusAt isEndedAt validInterval statusAt_before_begins statusAt_inForce_iff statusAt_ended not_inForce_cases mk scope begins ending)
+abbrev statusAt (self : ProvisionWindow) := CnLaw.TemporalValidity.ProvisionWindow.statusAt self
+abbrev isEndedAt (self : ProvisionWindow) := CnLaw.TemporalValidity.ProvisionWindow.isEndedAt self
+abbrev validInterval (self : ProvisionWindow) := CnLaw.TemporalValidity.ProvisionWindow.validInterval self
+abbrev statusAt_before_begins := @CnLaw.TemporalValidity.ProvisionWindow.statusAt_before_begins
+abbrev statusAt_inForce_iff := @CnLaw.TemporalValidity.ProvisionWindow.statusAt_inForce_iff
+abbrev statusAt_ended := @CnLaw.TemporalValidity.ProvisionWindow.statusAt_ended
+abbrev not_inForce_cases := @CnLaw.TemporalValidity.ProvisionWindow.not_inForce_cases
+@[match_pattern] abbrev mk := @CnLaw.TemporalValidity.ProvisionWindow.mk
+abbrev scope (self : ProvisionWindow) := CnLaw.TemporalValidity.ProvisionWindow.scope self
+abbrev begins (self : ProvisionWindow) := CnLaw.TemporalValidity.ProvisionWindow.begins self
+abbrev ending (self : ProvisionWindow) := CnLaw.TemporalValidity.ProvisionWindow.ending self
 end ProvisionWindow
 namespace BoundaryException
-export CnLaw.TemporalValidity.BoundaryException (applicable authorizes mk kind ancestorScope targetScope begins ending authorityRef)
+abbrev applicable (verify : BoundaryException → Bool) (kind : BoundaryExceptionKind)
+    (ex : BoundaryException) (anc : ProvisionWindow) (cid : String) (art : ArticleId)
+    (path : StructuralPath) :=
+  CnLaw.TemporalValidity.BoundaryException.applicable verify kind ex anc cid art path
+abbrev authorizes (verify : BoundaryException → Bool) (ex : BoundaryException)
+    (anc : ProvisionWindow) (cid : String) (art : ArticleId) (path : StructuralPath) (d : Day) :=
+  CnLaw.TemporalValidity.BoundaryException.authorizes verify ex anc cid art path d
+@[match_pattern] abbrev mk := @CnLaw.TemporalValidity.BoundaryException.mk
+abbrev kind (self : BoundaryException) := CnLaw.TemporalValidity.BoundaryException.kind self
+abbrev ancestorScope (self : BoundaryException) := CnLaw.TemporalValidity.BoundaryException.ancestorScope self
+abbrev targetScope (self : BoundaryException) := CnLaw.TemporalValidity.BoundaryException.targetScope self
+abbrev begins (self : BoundaryException) := CnLaw.TemporalValidity.BoundaryException.begins self
+abbrev ending (self : BoundaryException) := CnLaw.TemporalValidity.BoundaryException.ending self
+abbrev authorityRef (self : BoundaryException) := CnLaw.TemporalValidity.BoundaryException.authorityRef self
 end BoundaryException
 namespace ValidityBasis
-export CnLaw.TemporalValidity.ValidityBasis (window isDirect direct inherited)
+abbrev window (self : ValidityBasis) := CnLaw.TemporalValidity.ValidityBasis.window self
+abbrev isDirect (self : ValidityBasis) := CnLaw.TemporalValidity.ValidityBasis.isDirect self
+@[match_pattern] abbrev direct := @CnLaw.TemporalValidity.ValidityBasis.direct
+@[match_pattern] abbrev inherited := @CnLaw.TemporalValidity.ValidityBasis.inherited
 end ValidityBasis
 namespace Target
-export CnLaw.TemporalValidity.Target (mk instrument article suffix paragraph)
+@[match_pattern] abbrev mk := @CnLaw.TemporalValidity.Target.mk
+abbrev instrument (self : Target) := CnLaw.TemporalValidity.Target.instrument self
+abbrev article (self : Target) := CnLaw.TemporalValidity.Target.article self
+abbrev suffix (self : Target) := CnLaw.TemporalValidity.Target.suffix self
+abbrev paragraph (self : Target) := CnLaw.TemporalValidity.Target.paragraph self
 end Target
 namespace Answer
-export CnLaw.TemporalValidity.Answer (unknownTarget outsideKnownWindows unique conflict)
+@[match_pattern] abbrev unknownTarget := @CnLaw.TemporalValidity.Answer.unknownTarget
+@[match_pattern] abbrev outsideKnownWindows := @CnLaw.TemporalValidity.Answer.outsideKnownWindows
+@[match_pattern] abbrev unique := @CnLaw.TemporalValidity.Answer.unique
+@[match_pattern] abbrev conflict := @CnLaw.TemporalValidity.Answer.conflict
 end Answer
 namespace RepealEvent
-export CnLaw.TemporalValidity.RepealEvent (mk authority target date)
+@[match_pattern] abbrev mk := @CnLaw.TemporalValidity.RepealEvent.mk
+abbrev authority (self : RepealEvent) := CnLaw.TemporalValidity.RepealEvent.authority self
+abbrev target (self : RepealEvent) := CnLaw.TemporalValidity.RepealEvent.target self
+abbrev date (self : RepealEvent) := CnLaw.TemporalValidity.RepealEvent.date self
 end RepealEvent
 namespace EndReason
-export CnLaw.TemporalValidity.EndReason (superseded repealed expired)
+@[match_pattern] abbrev superseded := @CnLaw.TemporalValidity.EndReason.superseded
+@[match_pattern] abbrev repealed := @CnLaw.TemporalValidity.EndReason.repealed
+@[match_pattern] abbrev expired := @CnLaw.TemporalValidity.EndReason.expired
 end EndReason
 namespace BoundaryExceptionKind
-export CnLaw.TemporalValidity.BoundaryExceptionKind (earlyCommencement retainedValidity)
+@[match_pattern] abbrev earlyCommencement := @CnLaw.TemporalValidity.BoundaryExceptionKind.earlyCommencement
+@[match_pattern] abbrev retainedValidity := @CnLaw.TemporalValidity.BoundaryExceptionKind.retainedValidity
 end BoundaryExceptionKind
 namespace UnknownReason
-export CnLaw.TemporalValidity.UnknownReason (unverifiedDigest nonexistentPosition missingValidityData unrecordedValidityPeriod)
+@[match_pattern] abbrev unverifiedDigest := @CnLaw.TemporalValidity.UnknownReason.unverifiedDigest
+@[match_pattern] abbrev nonexistentPosition := @CnLaw.TemporalValidity.UnknownReason.nonexistentPosition
+@[match_pattern] abbrev missingValidityData := @CnLaw.TemporalValidity.UnknownReason.missingValidityData
+@[match_pattern] abbrev unrecordedValidityPeriod := @CnLaw.TemporalValidity.UnknownReason.unrecordedValidityPeriod
 end UnknownReason
 namespace ValidityAnswer
-export CnLaw.TemporalValidity.ValidityAnswer (unknown determined conflict)
+@[match_pattern] abbrev unknown := @CnLaw.TemporalValidity.ValidityAnswer.unknown
+@[match_pattern] abbrev determined := @CnLaw.TemporalValidity.ValidityAnswer.determined
+@[match_pattern] abbrev conflict := @CnLaw.TemporalValidity.ValidityAnswer.conflict
 end ValidityAnswer
 end CnLaw.DatedReference

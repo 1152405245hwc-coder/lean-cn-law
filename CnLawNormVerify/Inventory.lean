@@ -55,6 +55,9 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
     Except String (Array (Nat × Nat)) := do
   let kind := cmd.getKind
   if attributeMetadata && kind == ``Parser.Command.initialize then return #[]
+  -- Lean's built-in module deprecation records metadata only; unlike an
+  -- arbitrary command elaborator it cannot introduce a theorem.
+  if kind == ``Parser.Command.deprecated_module then return #[]
   -- The designated metadata module may declare the argument grammar of its
   -- auxiliary classification attribute, not new theorem/command elaborators.
   if attributeMetadata && kind == ``Parser.Command.syntax &&

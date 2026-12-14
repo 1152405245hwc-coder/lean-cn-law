@@ -219,7 +219,11 @@ def run_native_inventory_query(command: str, modules: list[str] | None = None) -
     imports = "\n".join(f"import {module}" for module in modules or [])
     source = imports + "\n" + helper + "\nopen Lean Elab Command\n" + command + "\n"
     output = run_cmd(
-        lean_cmd("lake env lean --stdin"), input_text=source, display_output=False,
+        # This machine-readable inventory also imports deprecated compatibility
+        # modules deliberately. Ordinary compilation and changed-file conformance
+        # still report their use; silence only this built-in warning for JSON.
+        lean_cmd("lake env lean -Dlinter.deprecated.module=false --stdin"),
+        input_text=source, display_output=False,
     )
     try:
         return json.loads(output)
