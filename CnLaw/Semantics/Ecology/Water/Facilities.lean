@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.Water.Facilities
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art53p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_007", "2016-07-02", ⟨53, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_007", "2016-07-02", 53, "1"⟩
   quotation := "新建、扩建、改建建设项目，应当制订节水措施方案，配套建设节水设施。节水设施应当与主体工程同时设计、同时施工、同时投产。"
 
 /-- 仅区分本款明列的建设类型、已查明的其他类型及未核定类型。 -/
@@ -83,7 +83,7 @@ theorem scope_pending (b d c t : FactStatus) :
   rfl
 
 @[legal_source] def art71 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_007", "2016-07-02", ⟨71, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_007", "2016-07-02", 71, "1"⟩
   quotation := "建设项目的节水设施没有建成或者没有达到国家规定的要求，擅自投入使用的，由县级以上人民政府有关部门或者流域管理机构依据职权，责令停止使用，限期改正，处五万元以上十万元以下的罚款。"
 
 /-- 同一建设项目投入使用时的状态。建成与符合国家规定分别核定。 -/
