@@ -94,12 +94,19 @@ jobs:
       - name: Verify isolated department builds
         run: python3 scripts/verify_all.py --stage departments
 
+      - name: Compute stable Lake cache input key
+        id: lake-key
+        run: |
+          key=$(python3 scripts/verification/lake_cache_key.py)
+          printf 'key=%s\n' "$key" >> "$GITHUB_OUTPUT"
+
       - name: Cache Lake build artifacts
         uses: actions/cache@v5
         with:
           path: .lake/build
-          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'CnLaw/**/*.lean', 'CnLaw.lean', 'Main.lean') }}
+          key: lake-${{ runner.os }}-v2-${{ steps.lake-key.outputs.key }}
           restore-keys: |
+            lake-${{ runner.os }}-v2-
             lake-${{ runner.os }}-
 
       - name: Run full formal verification and axiom audit
@@ -147,12 +154,19 @@ jobs:
 
       # Workers are isolated and read-only cache consumers. No concurrent Lake
       # processes share a build directory, and no shard races to save a cache.
+      - name: Compute stable Lake cache input key
+        id: lake-key
+        run: |
+          key=$(python3 scripts/verification/lake_cache_key.py)
+          printf 'key=%s\n' "$key" >> "$GITHUB_OUTPUT"
+
       - name: Restore Lake build artifacts
         uses: actions/cache/restore@v5
         with:
           path: .lake/build
-          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'CnLaw/**/*.lean', 'CnLaw.lean', 'Main.lean') }}
+          key: lake-${{ runner.os }}-v2-${{ steps.lake-key.outputs.key }}
           restore-keys: |
+            lake-${{ runner.os }}-v2-
             lake-${{ runner.os }}-
 
       - name: Run exhaustive regression shard
@@ -194,12 +208,19 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       # The advisory worker has its own build directory and restores only.
+      - name: Compute stable Lake cache input key
+        id: lake-key
+        run: |
+          key=$(python3 scripts/verification/lake_cache_key.py)
+          printf 'key=%s\n' "$key" >> "$GITHUB_OUTPUT"
+
       - name: Restore Lake build artifacts
         uses: actions/cache/restore@v5
         with:
           path: .lake/build
-          key: lake-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'CnLaw/**/*.lean', 'CnLaw.lean', 'Main.lean') }}
+          key: lake-${{ runner.os }}-v2-${{ steps.lake-key.outputs.key }}
           restore-keys: |
+            lake-${{ runner.os }}-v2-
             lake-${{ runner.os }}-
 
       - name: Inventory existing Semantics migration debt (advisory)
