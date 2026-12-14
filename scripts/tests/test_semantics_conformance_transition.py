@@ -173,6 +173,9 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             captured_drivers: list[str] = []
 
             def fake_run(cmd, **kwargs):
+                if cmd[:2] == ["git", "show"]:
+                    # Demo is a new module absent from the baseline.
+                    return subprocess.CompletedProcess(cmd, 128, stdout=b"")
                 if cmd[:3] == ["lake", "env", "lean"]:
                     captured_drivers.append(Path(cmd[3]).read_text(encoding="utf-8"))
                     if kwargs.get("stdout") == subprocess.PIPE:
@@ -227,6 +230,9 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             )
 
             def fake_run(cmd, **kwargs):
+                if cmd[:2] == ["git", "show"]:
+                    # Demo is a new module absent from the baseline.
+                    return subprocess.CompletedProcess(cmd, 128, stdout=b"")
                 if cmd[:3] == ["lake", "env", "lean"]:
                     return subprocess.CompletedProcess(cmd, 1, stdout="fatal type error\n")
                 return subprocess.CompletedProcess(cmd, 0)
