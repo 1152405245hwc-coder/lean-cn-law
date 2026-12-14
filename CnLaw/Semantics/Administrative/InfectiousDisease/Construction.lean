@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.InfectiousDisease.Construction
 open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 
 @[legal_source] def projectText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_015", "2025-09-01", ⟨37, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_015", "2025-09-01", 37, "1"⟩
   quotation := "在国家确认的自然疫源地计划兴建水利、交通、旅游、能源等大型建设项目的，应当事先由省级以上疾病预防控制机构对施工环境进行卫生调查。建设单位应当根据疾病预防控制机构的意见，采取必要的传染病预防、控制措施。施工期间，建设单位应当设专人负责工地上的卫生防疫工作。施工期间和工程竣工后，疾病预防控制机构应当对可能发生的传染病进行监测。"
 
 /-- 对同一计划兴建的项目，分别查询前置调查、按意见防控、现场专人和监测。
@@ -96,7 +96,7 @@ theorem surveyor_iff (i : FactStatus) (l : Level) :
   cases i <;> cases l <;> decide
 
 @[legal_source] def enforcementText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_015", "2025-09-01", ⟨109, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_015", "2025-09-01", 109, "1"⟩
   quotation := "违反本法规定，在国家确认的自然疫源地兴建水利、交通、旅游、能源等大型建设项目，未经卫生调查进行施工，或者未按照疾病预防控制机构的意见采取必要的传染病预防、控制措施的，由县级以上人民政府疾病预防控制部门责令限期改正，给予警告，并处十万元以上五十万元以下罚款；逾期不改正的，处五十万元以上一百万元以下罚款，提请有关人民政府依据职责权限责令停建、拆除，对直接负责的主管人员和其他直接责任人员依法给予处分。"
 
 @[legal_model] def enforcer (isDepartment : FactStatus) : Level → FactStatus
@@ -211,7 +211,7 @@ theorem fine_scope_iff (f m b s c stage : Bool) (e t r : FactStatus) :
 
 @[legal_source] def implementingText : LawSource.SourceText where
   provision := ⟨.pending "moj-1451" "中华人民共和国传染病防治法实施办法",
-    "1991-12-06", ⟨67, 0⟩, "1"⟩
+    "1991-12-06", 67, "1"⟩
   quotation := "在自然疫源地和可能是自然疫源地的地区兴建大型建设项目未经卫生调查即进行施工的，由县级以上政府卫生行政部门责令限期改正，可以处二千元以上二万元以下的罚款。"
 
 /-- 仅接收已核定事实。地类按《实施办法》分别核定，不沿用主法的国家确认标志。 -/
