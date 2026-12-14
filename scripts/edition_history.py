@@ -194,6 +194,9 @@ def _render_edition_aliases(editions, events):
     participants = {key for event in events
                     for field in ("old_editions", "new_editions", "source_editions")
                     for key in event.get(field, [])}
+    known_keys = {(meta[key].get("historical_edition_of", key),
+                   meta[key].get("amended_date") or meta[key].get("enacted_date"))
+                  for key in participants}
     rows = []
     for key in sorted(participants):
         entry = meta[key]
@@ -203,6 +206,13 @@ def _render_edition_aliases(editions, events):
             continue
         ref = edition_decl("editionRef", key)
         rows.append(f"def {ref} : Reference := ⟨{lean_string(law)}, {lean_string(edition)}⟩")
+        # The source inventory can identify the original enactment without a
+        # separately pinned original text or force interval. Do not duplicate
+        # an original key already supplied by an archived event participant.
+        enacted = entry.get("enacted_date")
+        if key == law and enacted and (law, enacted) not in known_keys:
+            enacted_ref = edition_decl("originalEditionRef", key)
+            rows.append(f"def {enacted_ref} : Reference := ⟨{lean_string(law)}, {lean_string(enacted)}⟩")
         if entry.get("title_zh"):
             label = edition_decl("editionLabel", key)
             rows.append(f"def {label} : String := {lean_string(entry['title_zh'])}")

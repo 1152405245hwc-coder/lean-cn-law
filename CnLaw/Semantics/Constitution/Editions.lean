@@ -16,16 +16,25 @@ inductive Edition where
   | enacted1982 | amended1988 | amended1993 | amended1999 | amended2004 | amended2018
   deriving DecidableEq, Repr
 
-/-- 本法唯一版别身份关联。当前模型所用的四个明确日期键可以引用；
-其他版别保留在类型中，未声明关联并不表示它们没有历史法律效力。
-完整正文见证和文本效力窗口仍由下方独立证据决定。 -/
+/-- 本法唯一版别身份关联。四次独立制宪及七次修正的日期键
+取自 corpus/constitution-history 中已固定正文或修正案的通过日期。
+登记身份并不推定存在独立整合后的全篇正文，更不将通过日一律视为施行日。
+完整正文与效力窗口的联合见证仍由下方独立证据决定。 -/
 @[legal_edition_family]
 def constitutionFamily : CnLaw.Edition.Family Edition :=
+  let title := "中华人民共和国宪法"
   { instrument := "cn_01_001"
-    registered := [(.enacted1982, ⟨⟨"cn_01_001", "1982-12-04"⟩, "中华人民共和国宪法"⟩),
-      (.amended1993, ⟨⟨"cn_01_001", "1993-03-29"⟩, "中华人民共和国宪法"⟩),
-      (.amended2004, ⟨⟨"cn_01_001", "2004-03-14"⟩, "中华人民共和国宪法"⟩),
-      (.amended2018, ⟨⟨"cn_01_001", "2018-03-11"⟩, "中华人民共和国宪法"⟩)]
+    registered := [(.enacted1954, ⟨⟨"cn_01_001", "1954-09-20"⟩, title⟩),
+      (.enacted1975, ⟨⟨"cn_01_001", "1975-01-17"⟩, title⟩),
+      (.enacted1978, ⟨⟨"cn_01_001", "1978-03-05"⟩, title⟩),
+      (.amended1979, ⟨⟨"cn_01_001", "1979-07-01"⟩, title⟩),
+      (.amended1980, ⟨⟨"cn_01_001", "1980-09-10"⟩, title⟩),
+      (.enacted1982, ⟨⟨"cn_01_001", "1982-12-04"⟩, title⟩),
+      (.amended1988, ⟨⟨"cn_01_001", "1988-04-12"⟩, title⟩),
+      (.amended1993, ⟨⟨"cn_01_001", "1993-03-29"⟩, title⟩),
+      (.amended1999, ⟨⟨"cn_01_001", "1999-03-15"⟩, title⟩),
+      (.amended2004, ⟨⟨"cn_01_001", "2004-03-14"⟩, title⟩),
+      (.amended2018, ⟨⟨"cn_01_001", "2018-03-11"⟩, title⟩)]
     nonempty := by decide
     sameInstrument := by decide
     uniqueKeys := by decide
@@ -98,6 +107,12 @@ example : CnLaw.Edition.resolveNamed constitutionFamily.namedReferences "中华�
 example : CnLaw.Edition.resolveNamed constitutionFamily.namedReferences "中华人民共和国宪法"
     (some "2004-03-14") = some ⟨"cn_01_001", "2004-03-14"⟩ := by decide
 
+example : constitutionFamily.keys.length = 11 := by decide
+example : constitutionFamily.reference? .enacted1954 =
+    some ⟨"cn_01_001", "1954-09-20"⟩ := by decide
+example : constitutionFamily.reference? .amended1980 =
+    some ⟨"cn_01_001", "1980-09-10"⟩ := by decide
+example : Edition.pinnedText .enacted1954 = none := rfl
 example : Edition.pinnedText .enacted1982 = none := rfl
 example : Edition.pinnedText .amended1993 = none := rfl
 

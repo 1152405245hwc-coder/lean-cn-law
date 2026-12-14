@@ -76,6 +76,19 @@ class EditionHistoryTests(unittest.TestCase):
         self.assertNotIn("def reviewedChange_labor_contract_law_2012_amendment_0", self.build(item))
         self.assertIn("[1, 1]", self.build(item))
 
+    def test_original_identity_without_original_window(self):
+        editions = [r for r in self.manifest["corpora"] + self.manifest["historical_editions"]
+                    if r["id"] in {"legislation_law", "legislation_law_2015"}]
+        texts = {r["id"]: parse_single_markdown(r["id"], ROOT / r["local_file"], r["local_file"])
+                 for r in editions}
+        event = next(e for e in json.loads((ROOT / "corpus/edition_events.json").read_text(encoding="utf-8"))
+                     if e["event_id"] == "legislation_law_2023_amendment")
+        rendered = render_history(editions, [r for r in editions if r.get("historical_edition_of")],
+                                  texts, [event], MODULE_NAMES)
+        self.assertIn('originalEditionRef_legislation_law : Reference := ⟨"legislation_law", "2000-03-15"⟩', rendered)
+        self.assertNotIn("editionVersion_legislation_law_2000", rendered)
+        self.assertIn('editionLabel_legislation_law_2015 : String := "中华人民共和国立法法（2015年修正）"', rendered)
+
     def test_real_change_set_and_new_item_labels(self):
         old, new = (self.texts[r["id"]] for r in (self.old, self.current))
         self.assertEqual([article_parts(a.article_no) for a in old], [(i, 0) for i in range(1, 99)])

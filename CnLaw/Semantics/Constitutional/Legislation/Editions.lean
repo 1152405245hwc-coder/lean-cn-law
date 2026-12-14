@@ -15,7 +15,7 @@ inductive Edition where
 @[legal_edition_family]
 def legislationFamily : CnLaw.Edition.Family Edition :=
   { instrument := editionRef_legislation_law.instrument
-    registered := [ (.amended2015, ⟨editionRef_legislation_law_2015, "中华人民共和国立法法"⟩), (.amended2023, ⟨editionRef_legislation_law, "中华人民共和国立法法"⟩) ]
+    registered := [(.enacted2000, ⟨originalEditionRef_legislation_law, "中华人民共和国立法法"⟩), (.amended2015, ⟨editionRef_legislation_law_2015, "中华人民共和国立法法"⟩), (.amended2023, ⟨editionRef_legislation_law, "中华人民共和国立法法"⟩) ]
     nonempty := by decide
     sameInstrument := by decide
     uniqueKeys := by decide
@@ -47,6 +47,8 @@ example : CnLaw.Edition.resolveNamed legislationFamily.namedReferences "中华�
 example : CnLaw.Edition.resolveNamed legislationFamily.namedReferences editionLabel_legislation_law_2015
     (some "2015-03-15") = none := by decide
 
+-- 制定日期的身份已由现有语料的原制定日元数据核对；仍没有原版全文窗口。
+example : legislationFamily.reference? .enacted2000 = some originalEditionRef_legislation_law := by decide
 example : Edition.pinnedText .enacted2000 = none := rfl
 example : textInForceOn [.enacted2000] 20000701 = .outsideRecordedPeriods := by decide
 example :

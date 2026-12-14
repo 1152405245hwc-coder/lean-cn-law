@@ -315,6 +315,7 @@ def editionRef_labor_contract_law_2007 : Reference := ⟨"labor_contract_law", "
 def editionLabel_labor_contract_law_2007 : String := "中华人民共和国劳动合同法"
 
 def editionRef_legislation_law : Reference := ⟨"legislation_law", "2023-03-13"⟩
+def originalEditionRef_legislation_law : Reference := ⟨"legislation_law", "2000-03-15"⟩
 def editionLabel_legislation_law : String := "中华人民共和国立法法"
 
 def editionRef_legislation_law_2015 : Reference := ⟨"legislation_law", "2015-03-15"⟩
