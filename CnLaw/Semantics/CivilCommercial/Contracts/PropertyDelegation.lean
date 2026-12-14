@@ -540,27 +540,27 @@ attribute [legal_auxiliary "Negative arrangement finding; not a prohibited actio
 attribute [legal_auxiliary "Unresolved arrangement finding; not a prohibited action."] OverallArrangement.unknown
 
 @[legal_source] def source941First : SourceText :=
-  ⟨⟨.registered "cn_03_001", "2020-05-28", ⟨941, 0⟩, "1"⟩,
+  ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 941, "1"⟩,
    "物业服务人将物业服务区域内的部分专项服务事项委托给专业性服务组织或者其他第三人的，应当就该部分专项服务事项向业主负责。"⟩
 
 @[legal_source] def source941Second : SourceText :=
-  ⟨⟨.registered "cn_03_001", "2020-05-28", ⟨941, 0⟩, "2"⟩,
+  ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 941, "2"⟩,
    "物业服务人不得将其应当提供的全部物业服务转委托给第三人，或者将全部物业服务支解后分别转委托给第三人。"⟩
 
 @[legal_source] def source942First : SourceText :=
-  ⟨⟨.registered "cn_03_001", "2020-05-28", ⟨942, 0⟩, "1"⟩,
+  ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 942, "1"⟩,
    "物业服务人应当按照约定和物业的使用性质，妥善维修、养护、清洁、绿化和经营管理物业服务区域内的业主共有部分，维护物业服务区域内的基本秩序，采取合理措施保护业主的人身、财产安全。"⟩
 
 @[legal_source] def source942Second : SourceText :=
-  ⟨⟨.registered "cn_03_001", "2020-05-28", ⟨942, 0⟩, "2"⟩,
+  ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 942, "2"⟩,
    "对物业服务区域内违反有关治安、环保、消防等法律法规的行为，物业服务人应当及时采取合理措施制止、向有关行政主管部门报告并协助处理。"⟩
 
 @[legal_source] def source943 : SourceText :=
-  ⟨⟨.registered "cn_03_001", "2020-05-28", ⟨943, 0⟩, "1"⟩,
+  ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 943, "1"⟩,
    "物业服务人应当定期将服务的事项、负责人员、质量要求、收费项目、收费标准、履行情况，以及维修资金使用情况、业主共有部分的经营与收益情况等以合理方式向业主公开并向业主大会、业主委员会报告。"⟩
 
 @[legal_source] def source285First : SourceText :=
-  ⟨⟨.registered "cn_03_001", "2020-05-28", ⟨285, 0⟩, "1"⟩,
+  ⟨⟨.registered "cn_03_001", "2020-05-28", .ordinary 285, "1"⟩,
    "物业服务企业或者其他管理人根据业主的委托，依照本法第三编有关物业服务合同的规定管理建筑区划内的建筑物及其附属设施，接受业主的监督，并及时答复业主对物业服务情况提出的询问。"⟩
 
 def reading941First : Reading SourceText where

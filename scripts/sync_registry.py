@@ -21,6 +21,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import os
 import re
@@ -113,14 +115,15 @@ _LEAN_KEYWORDS = frozenset(
 
 _LEAN_IDENT_PART = r"(?:«[^»\n]+»|[^\s:({\[⦃.]+)"
 _LEAN_IDENT_PATH = rf"{_LEAN_IDENT_PART}(?:\.{_LEAN_IDENT_PART})*"
+AUDIT_DIRECTIVE_RE = re.compile(rf"^\s*#print\s+axioms\s+({_LEAN_IDENT_PATH})\s*$")
 _LEAN_SCAN_RE = re.compile(
     r"(?:^|\n)[ \t]*(?:"
-    r"(?P<ns>namespace)[ \t]+(?P<ns_name>[^\s\n]+)"
-    r"|(?P<sec>section)(?:[ \t]+(?P<sec_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    rf"(?P<ns>namespace)[ \t]+(?P<ns_name>{_LEAN_IDENT_PATH})"
+    rf"|(?P<sec>section)(?:[ \t]+(?P<sec_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?P<mut>mutual)(?=[ \t]*(?:\n|$))"
-    r"|(?P<end>end)(?:[ \t]+(?P<end_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    rf"|(?P<end>end)(?:[ \t]+(?P<end_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin[ \t]+)*"
-    r"(?P<thm>(?:(?:@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
+    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
     rf"(?P<thm_name>{_LEAN_IDENT_PATH})"
     r")"
 )
@@ -263,11 +266,22 @@ def validate_semantics_reachability(
         cnlaw_path = root / "CnLaw.lean"
         if not cnlaw_path.exists():
             raise FileNotFoundError("Missing generated target: CnLaw.lean")
-        on_disk_imports = {
-            line[len("import "):].strip()
-            for line in cnlaw_path.read_text(encoding="utf-8").splitlines()
-            if line.startswith("import ")
-        }
+        cnlaw_text = cnlaw_path.read_text(encoding="utf-8")
+        # The generated header has one import per line. Stop before any commands.
+        on_disk_imports: set[str] = set()
+        for raw_line, clean_line in zip(
+            cnlaw_text.split("\n"),
+            strip_lean_comments_and_strings(cnlaw_text).split("\n"),
+        ):
+            parts = clean_line.split()
+            if not parts:
+                continue
+            if len(parts) != 2 or parts[0] != "import" or '"' in parts[1]:
+                break
+            module = parts[1]
+            if not raw_line.startswith(f"import {module}"):
+                break
+            on_disk_imports.add(module)
         missing_on_disk = [m for m in expected_mods if m not in on_disk_imports]
         if missing_on_disk:
             raise ValueError(
@@ -279,18 +293,31 @@ def validate_semantics_reachability(
     return expected_mods
 
 
-def strip_lean_comments_and_strings(text: str) -> str:
-    """Remove nested Lean block comments `/- ... -/`, `--` line comments, and string literals."""
+def strip_lean_comments_and_strings(
+    text: str, *, continued_lines: dict[int, int | None] | None = None,
+) -> str:
+    """Strip comments and strings, optionally mapping continued lines to where source resumes.
+
+    Keys are 1-based lines that start inside a block comment or string. Values
+    are zero-based columns after its closing delimiter, or None if it stays open.
+    """
     out: list[str] = []
     n = len(text)
     i = 0
     block_depth = 0
     in_line_comment = False
     in_string = False
+    line_no = 1
+    line_start = 0
 
     while i < n:
         ch = text[i]
         nxt = text[i + 1] if i + 1 < n else ""
+        if continued_lines is not None and (ch == "\n" or (in_string and ch == "\\" and nxt == "\n")):
+            line_no += 1
+            line_start = i + (1 if ch == "\n" else 2)
+            if in_string or block_depth > 0:
+                continued_lines[line_no] = None
 
         if in_line_comment:
             if ch == "\n":
@@ -306,6 +333,8 @@ def strip_lean_comments_and_strings(text: str) -> str:
             elif ch == "-" and nxt == "/":
                 block_depth -= 1
                 i += 2
+                if block_depth == 0 and continued_lines is not None and continued_lines.get(line_no, 0) is None:
+                    continued_lines[line_no] = i - line_start
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -314,11 +343,15 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
         if in_string:
             if ch == "\\" and i + 1 < n:
+                if nxt == "\n":
+                    out.append("\n")
                 i += 2
             elif ch == '"':
                 in_string = False
                 out.append('"')
                 i += 1
+                if continued_lines is not None and continued_lines.get(line_no, 0) is None:
+                    continued_lines[line_no] = i - line_start
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -330,6 +363,7 @@ def strip_lean_comments_and_strings(text: str) -> str:
             i += 2
             continue
         if ch == "/" and nxt == "-":
+            out.append(" ")  # A block comment separates adjacent Lean tokens.
             block_depth = 1
             i += 2
             continue
@@ -378,9 +412,28 @@ def _canonicalize_lean_name(parts: list[str]) -> str:
     return ".".join(_canonicalize_lean_part(p) for p in parts if p)
 
 
-def scan_public_theorems_in_source(source: str, *, lines: dict[str, int] | None = None) -> list[str]:
+# Several independent site renderers read the same sources. Keep their shared
+# results local to one build, including when a renderer raises an exception.
+_theorem_cache: ContextVar[dict[str, tuple[str, ...]] | None] = ContextVar("theorem_cache", default=None)
+
+
+@contextmanager
+def reuse_theorem_scans():
+    token = _theorem_cache.set({})
+    try:
+        yield
+    finally:
+        _theorem_cache.reset(token)
+
+
+def scan_public_theorems_in_source(
+    source: str, *, lines: dict[str, int] | None = None, continued_lines: dict[int, int | None] | None = None,
+) -> list[str]:
     """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
-    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"))
+    cache = _theorem_cache.get() if lines is None and continued_lines is None else None
+    if cache is not None and source in cache:
+        return list(cache[source])
+    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"), continued_lines=continued_lines)
     stack: list[tuple[str, list[str]]] = []
     ns_parts: list[str] = []
     out: list[str] = []
@@ -433,6 +486,8 @@ def scan_public_theorems_in_source(source: str, *, lines: dict[str, int] | None 
             if lines is not None:
                 lines[name] = 1 + cleaned.count("\n", 0, m.start("thm_name"))
 
+    if cache is not None:
+        cache[source] = tuple(out)
     return out
 
 
@@ -644,6 +699,52 @@ def _canonical_statute_title(title_zh: str) -> str:
     return _STATUTE_PART_SUFFIX_RE.sub("", title_zh.strip()).strip()
 
 
+def read_normverify_article_snapshot(root: Path) -> dict | None:
+    """Read only a generated whole-run result; incremental observations are not
+    a national progress snapshot. The revision makes old results explicit."""
+    path = root / "reports/norm_verify_article_conclusions.json"
+    if not path.exists():
+        return None
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != 1 or report.get("selection") != "discovered":
+        raise ValueError("Expected a full generated NormVerify article conclusion snapshot")
+    summary = report["summary"]
+    if not (0 <= summary["covered"] <= summary["total"] and
+            summary["observedConclusions"] == len(report["articles"])):
+        raise ValueError("Invalid NormVerify article conclusion totals")
+    return {**summary,"revision":report["revision"]}
+
+
+def normverify_article_rate(metrics: dict, lang: str) -> str:
+    result = metrics.get("normverify_article_coverage")
+    if not result or not result["total"]:
+        return "待核验" if lang == "zh" else "Pending"
+    return f"{100 * result['covered'] / result['total']:.2f}%"
+
+
+def normverify_article_progress(metrics: dict, lang: str) -> str:
+    """Use the same Markdown progress meter as the other README rows."""
+    result = metrics.get("normverify_article_coverage")
+    rate = normverify_article_rate(metrics, lang)
+    if not result or not result["total"]:
+        return f"**{rate}**"
+    ratio = result["covered"] / result["total"]
+    return f"`{render_progress_bar(ratio)}` **{rate}**"
+
+
+def normverify_article_detail(metrics: dict, lang: str) -> str:
+    result = metrics.get("normverify_article_coverage")
+    if not result:
+        return ("待首次完整核验；仅计原文映射与已选结构化投影完整覆盖的编号条文。" if lang == "zh" else
+                "Awaiting the first full run; count only numbered articles with complete text mapping and selected structured projections.")
+    n,t,rev,observed = (result[k] for k in ("covered","total","revision","observedConclusions"))
+    if lang == "zh":
+        return (f"上次机器核验快照 {rev[:8]}：**{n:,} / {t:,}** 条原文映射与已选结构化投影完整覆盖，"
+                f"已检查 {observed:,} 个条文/版别组；部分或证据不足不计，不代表全部法律判断已核验。")
+    return (f"Last machine verification snapshot {rev[:8]}: **{n:,} / {t:,}** numbered articles "
+            f"with complete text mapping and selected structured projections; {observed:,} article/edition groups examined; partial or uncertain excluded. This does not verify every legal judgment.")
+
+
 def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     """Read authoritative counts from manifest, audit reports, results, and Lean source tree."""
     manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
@@ -797,6 +898,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "semantic_300": sem,
         "national_skeleton": nat_skel,
         "semantic_coverage": coverage,
+        "normverify_article_coverage": read_normverify_article_snapshot(root),
         "national_norms": nat_norms,
         "national_norm_lean_files": nat_norm_lean_files,
         "national_audited_theorems": nat_audited_theorems,
@@ -1114,7 +1216,7 @@ def semantic_detail(p: dict[str, Any], *, lang: str, markdown: bool = False) -> 
 
 
 def render_readme_summary_zh(m: dict[str, Any]) -> str:
-    """Plain-language 3-row public progress ledger for README.md (zero internal jargon)."""
+    """Plain-language public progress ledger for README.md (zero internal jargon)."""
     p = _public_ledger_metrics(m)
 
     admin_suffix = (
@@ -1152,13 +1254,14 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| **全国 {p['live_laws']} 部法律基础形式化** | {baseline_bar} | {baseline_detail} |",
         f"| **深度语义建模（Lean 4）** | {deep_bar} | {deep_detail} |",
+        f"| **NormVerify 条文覆盖率** | {normverify_article_progress(m,'zh')} | {normverify_article_detail(m,'zh')} |",
         f"| **法律漏洞发现与人工复核** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
 
 
 def render_readme_summary_en(m: dict[str, Any]) -> str:
-    """Plain-language 3-row public progress ledger for README_EN.md (zero internal jargon)."""
+    """Plain-language public progress ledger for README_EN.md (zero internal jargon)."""
     p = _public_ledger_metrics(m)
 
     admin_suffix = (
@@ -1197,13 +1300,14 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| **{p['live_laws']} National Laws: Baseline Formalization** | {baseline_bar} | {baseline_detail} |",
         f"| **Topic-level Semantic Modeling (Lean 4)** | {deep_bar} | {deep_detail} |",
+        f"| **NormVerify Article Coverage** | {normverify_article_progress(m,'en')} | {normverify_article_detail(m,'en')} |",
         f"| **Defect Discovery & Human Legal Review** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
 
 
 def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
-    """Render minimalist plain-language 3-row hairline progress ledger for site/index.html & site/en/index.html."""
+    """Render minimalist plain-language hairline progress ledger for site/index.html & site/en/index.html."""
     p = _public_ledger_metrics(m)
     deep_width = max(0.0, min(100.0, p["deep_nat_pct"]))
     review_width = max(3.0, min(100.0, p["review_pct"]))
@@ -1313,6 +1417,12 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 '<a href="defects/index.html">Defect Review Center →</a>',
             )
         )
+
+    snapshot = m.get("normverify_article_coverage")
+    width = 100 * snapshot["covered"] / snapshot["total"] if snapshot and snapshot["total"] else 0.0
+    rows.insert(2,("NormVerify 条文覆盖率" if lang == "zh" else "NormVerify Article Coverage",
+                   normverify_article_rate(m,lang),width,"is-teal",
+                   normverify_article_detail(m,lang).replace("**","")))
 
     out = ['      <div class="progress-ledger">']
     for label, pct_label, width_num, cls, detail in rows:

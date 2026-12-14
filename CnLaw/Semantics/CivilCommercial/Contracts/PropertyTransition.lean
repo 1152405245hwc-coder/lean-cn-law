@@ -7,31 +7,31 @@ open CnLaw.LawSource CnLaw.Interpretation
 
 /-- Civil Code, national edition key 2020-05-28 (adoption); effective 2021-01-01. -/
 @[legal_source] def art950Source : SourceText :=
-  { provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨950, 0⟩, "1"⟩
+  { provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 950, "1"⟩
     quotation := "物业服务合同终止后，在业主或者业主大会选聘的新物业服务人或者决定自行管理的业主接管之前，原物业服务人应当继续处理物业服务事项，并可以请求业主支付该期间的物业费。" }
 
 @[legal_source] def art948ContinuationSource : SourceText :=
-  { provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨948, 0⟩, "1"⟩
+  { provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 948, "1"⟩
     quotation := "物业服务期限届满后，业主没有依法作出续聘或者另聘物业服务人的决定，物业服务人继续提供物业服务的，原物业服务合同继续有效，但是服务期限为不定期。" }
 
 @[legal_source] def art949HandoverSource : SourceText :=
-  { provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨949, 0⟩, "1"⟩
+  { provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 949, "1"⟩
     quotation := "物业服务合同终止的，原物业服务人应当在约定期限或者合理期限内退出物业服务区域，将物业服务用房、相关设施、物业服务所必需的相关资料等交还给业主委员会、决定自行管理的业主或者其指定的人，配合新物业服务人做好交接工作，并如实告知物业的使用和管理状况。" }
 
 @[legal_source] def art949BarSource : SourceText :=
-  { provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨949, 0⟩, "2"⟩
+  { provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 949, "2"⟩
     quotation := "原物业服务人违反前款规定的，不得请求业主支付物业服务合同终止后的物业费；造成业主损失的，应当赔偿损失。" }
 
 /-- Corpus key property_service_interp; no national registry ID is asserted.
 2020-12-23 revision under Fa Shi [2020] No. 17, effective 2021-01-01. -/
 @[legal_source] def feeDefenseSource : SourceText :=
   { provision := ⟨.pending "property_service_interp" "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
-      "2020-12-23", ⟨2, 0⟩, "1"⟩
+      "2020-12-23", .ordinary 2, "1"⟩
     quotation := "物业服务人违反物业服务合同约定或者法律、法规、部门规章规定，擅自扩大收费范围、提高收费标准或者重复收费，业主以违规收费为由提出抗辩的，人民法院应予支持。" }
 
 @[legal_source] def prepaidRefundSource : SourceText :=
   { provision := ⟨.pending "property_service_interp" "最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释",
-      "2020-12-23", ⟨3, 0⟩, "1"⟩
+      "2020-12-23", .ordinary 3, "1"⟩
     quotation := "物业服务合同的权利义务终止后，业主请求物业服务人退还已经预收，但尚未提供物业服务期间的物业费的，人民法院应予支持。" }
 
 /-- Actual qualifying takeover, not a selection or contract-signing event. -/

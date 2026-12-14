@@ -29,19 +29,19 @@ The edition is the Civil Code adopted on 2020-05-28, effective 2021-01-01.
 The quotations are the four paragraphs, not paraphrases. -/
 
 @[legal_source] def sourceArt947p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨947, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 947, "1"⟩
   quotation := "物业服务期限届满前，业主依法共同决定续聘的，应当与原物业服务人在合同期限届满前续订物业服务合同。"
 
 @[legal_source] def sourceArt947p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨947, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 947, "2"⟩
   quotation := "物业服务期限届满前，物业服务人不同意续聘的，应当在合同期限届满前九十日书面通知业主或者业主委员会，但是合同对通知期限另有约定的除外。"
 
 @[legal_source] def sourceArt948p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨948, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 948, "1"⟩
   quotation := "物业服务期限届满后，业主没有依法作出续聘或者另聘物业服务人的决定，物业服务人继续提供物业服务的，原物业服务合同继续有效，但是服务期限为不定期。"
 
 @[legal_source] def sourceArt948p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨948, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 948, "2"⟩
   quotation := "当事人可以随时解除不定期物业服务合同，但是应当提前六十日书面通知对方。"
 
 /-- Established, disproved, or insufficiently established. -/

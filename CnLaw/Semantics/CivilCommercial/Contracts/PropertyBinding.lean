@@ -100,19 +100,19 @@ private theorem owners_yes (s : Signer) :
 
 /-- 民法典2020-05-28版，2021-01-01施行；采用登记的版别日，不以施行日替代。 -/
 @[legal_source] def source939 : SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨939, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 939, "1"⟩
   quotation := "建设单位依法与物业服务人订立的前期物业服务合同，以及业主委员会与业主大会依法选聘的物业服务人订立的物业服务合同，对业主具有法律约束力。"
 
 @[legal_source] def source937p2 : SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨937, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 937, "2"⟩
   quotation := "物业服务人包括物业服务企业和其他管理人。"
 
 @[legal_source] def source465p2 : SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨465, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 465, "2"⟩
   quotation := "依法成立的合同，仅对当事人具有法律约束力，但是法律另有规定的除外。"
 
 @[legal_source] def source502p1 : SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨502, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 502, "1"⟩
   quotation := "依法成立的合同，自成立时生效，但是法律另有规定或者当事人另有约定的除外。"
 
 /-- 法释〔2009〕8号原第1条，2009-04-20通过、2009-10-01施行。
@@ -120,7 +120,7 @@ private theorem owners_yes (s : Signer) :
 未核定国家库身份，明确使用待登记键，不当作已登记编号。 -/
 @[legal_source] def historicalPropertyArticle1 : SourceText where
   provision := ⟨.pending "property_service_disputes_2009" "最高人民法院关于审理物业服务纠纷案件具体应用法律若干问题的解释",
-    "2009-04-20", ⟨1, 0⟩, "1"⟩
+    "2009-04-20", .ordinary 1, "1"⟩
   quotation := "建设单位依法与物业服务企业签订的前期物业服务合同，以及业主委员会与业主大会依法选聘的物业服务企业签订的物业服务合同，对业主具有约束力。业主以其并非合同当事人为由提出抗辩的，人民法院不予支持。"
 
 /-- 只列第939条的两种订约主体，不把第940条的业主订约路径移入。 -/
@@ -334,11 +334,11 @@ example : binding939ModelBinding.expected
 /-! ## S2 — 第940条 -/
 
 @[legal_source] def source940 : SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨940, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 940, "1"⟩
   quotation := "建设单位依法与物业服务人订立的前期物业服务合同约定的服务期限届满前，业主委员会或者业主与新物业服务人订立的物业服务合同生效的，前期物业服务合同终止。"
 
 @[legal_source] def source490p2 : SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨490, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 490, "2"⟩
   quotation := "法律、行政法规规定或者当事人约定合同应当采用书面形式订立，当事人未采用书面形式但是一方已经履行主要义务，对方接受时，该合同成立。"
 
 /-- 第940条新合同订约主体，不包含仅订立原前期合同的建设单位。 -/

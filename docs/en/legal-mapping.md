@@ -6016,6 +6016,24 @@ The conduct, prospective harm and legal status of revocation require external as
 
 ---
 
+## Immunity of foreign State and central bank property from compulsory judicial measures
+
+The [Foreign State Immunity Law](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/202309/t20230901_11137076.shtml) (effective 1 January 2024) and the [law on immunity of foreign central bank property](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=11106) (effective 25 October 2005) have distinct scopes. [StateProperty.lean](../../CnLaw/Semantics/Constitutional/Immunity/StateProperty.lean) checks each law separately for the same contemplated preservation or enforcement measure on or after 1 January 2024. See the [article register](../../data/semantic_coverage/state-property-immunity.json). `sources_live` verifies paragraph status in national modules S052 and S038.
+
+| Authority | Check | Representative theorems |
+|---|---|---|
+| Foreign State Immunity Law, Arts. 13–14 | Submission to jurisdiction alone leaves immunity from compulsory measures unchanged. Separate routes cover express waiver, allocation or earmarking, and enforcement of an effective Chinese court judgment or ruling against property in China used for commercial activities and connected with the suit | `jurisdiction_alone`, `state_exception_iff`, `commercial_route_iff` |
+| Art. 15 | Official mission property, military property, central bank assets, heritage or archives, qualifying exhibits and other judicial exclusions can overlap. Items 4 and 5 require no current or intended sale. A sale or intent to sell neither establishes commercial use nor removes other exclusions | `sale_scope`, `no_sale_exclusion`, `central_blocks_only_commercial` |
+| Arts. 21–22 | Less favorable treatment of China and its property, or a differing applicable treaty term, calls for separate review. The treaty input excludes clauses reserved by China | `state_refer_iff` |
+| Foreign central bank property law, Arts. 1–2 | The property must belong to a central bank or a financial authority performing central bank functions of a foreign State or regional economic integration organization. Written waiver by the bank or its home government and designation for preservation and enforcement are independent exceptions | `central_property_iff`, `bank_exception_iff` |
+| Art. 3 | Review reciprocity separately when immunity is denied or reduced for property of China's central bank or of the financial authorities of a Chinese special administrative region | `bank_refer_iff` |
+
+Consider a deposit owned by a foreign State in China, used commercially and connected with the suit. Enforcement of an effective Chinese judgment can meet Art. 14(3) in the absence of exclusions. If the deposit belongs to a foreign central bank, Art. 15 blocks that route but leaves Arts. 14(1) and (2) available. Suppose the bank alone waives immunity in writing, this is separately assessed as no express State waiver, and there is no allocation or designation. The bank rule then finds an exception while the State rule retains immunity. For overlapping coverage without referral, `overlap_agreement` proves that the outcomes coincide exactly when the two waiver or allocation tests agree. Whether those assessments can coexist on the facts and which law governs remain open to review.
+
+All facts and legal classifications must be established for the measure at issue. Unknowns cannot be entered as false. `missionOfficial` covers actual or intended official use under Art. 15(1), `military` covers military character or actual or intended military use, and `valuedExhibit` covers exhibits of scientific, cultural or historical value. State coverage under Art. 2, ownership independent of the depository bank, privileges preserved by Art. 20, applicable treaties and procedural requirements need separate examination. An exception alone does not authorize the measure.
+
+---
+
 ## Foreign vessels in the territorial sea and consequences of violations
 
 [PRC Law on the Territorial Sea and the Contiguous Zone](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019569.shtml) (`cn_02_022`, adopted and promulgated on 1992-02-25, effective that day under Article 17).
@@ -10688,6 +10706,28 @@ This module formalizes Articles 24–31 of the Supreme People's Court *Provision
 
 ---
 
+## Can an ordinary public fund proceed to verification and filing at exactly 200 million units?
+
+The [model](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/PublicOffering.lean) reads the [Securities Investment Fund Law as amended in 2015](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f70635e95c74402c878c9f9a0a362c16.html) alongside the [CSRC Measures on the Operation of Publicly Offered Securities Investment Funds](https://www.csrc.gov.cn/csrc/c106256/c1653978/content.shtml) ([Order No. 104](https://www.csrc.gov.cn/csrc/c101877/c1029566/content.shtml), effective 8 August 2014). `sources_live` checks the national S018 locations. The [evidence shard](../../data/semantic_coverage/public-offering-thresholds.json) registers only Law arts. 58–60.
+
+Law art. 52(4) distinguishes the two figures recorded in the fund contract. Use verified registration and subscription data at the offering deadline. Both quantities use the same precision of `extra + 1` ticks per fund unit. Enter RMB amounts independently in fen. Sponsor-initiated funds require separate analysis under Measures art. 12(2). The model decides neither sponsor status nor the extent of any statutory exemption. Select `review` for special rules or uncertain data. Both routes return `verifyRegime` by `special_iff`.
+
+| Source | Ordinary fund test | Lean proofs |
+|---|---|---|
+| Law art. 58 and Measures art. 12(1) | Closed-end funds must reach 80% of registered size. Open-end funds must strictly exceed the registered minimum. Require at least 200 holders, 200 million units and RMB 200 million. The first passing tick is the larger of the relative and absolute floors. | `relative_iff`, `law58_iff`, `filing_iff`, `exact_boundary` |
+| Law art. 59 | Check each receipt for deposit in a dedicated account and absence of any use before the offering ends. Checks compose across batches. An empty list cannot establish completeness. | `safeguard_violation_iff`, `safeguard_batches` |
+| Law art. 60(2) | On failure of art. 58 conditions the manager bears offering debts and expenses from its own property. Within 30 days after the deadline it must refund the investor's payment plus bank deposit interest for the period. Interest is supplied separately. Increasing debt leaves the refund intact. | `failure_iff`, `liability_iff`, `no_netting` |
+
+The successful branch signals eligibility for verification and filing. Article 58 gives ten days from the offering deadline to engage a verifier and ten days from receipt of the report to submit it and file. Calendar computation and publication checks are outside scope. Under Law art. 60(1) and Measures art. 13, payment forms the contract. Effectiveness requires completed filing upon written CSRC confirmation.
+
+**Civil and commercial law review · [#443](https://github.com/lean-cn-law/lean-cn-law/issues/443)**
+
+- Measures art. 12 cites Law art. 59. That number identified the offering test in the [2012 revision](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2013/art_5100a2f92cc142af911a85a2c94a758b.html). We follow the subject to art. 58 in the 2015 amendment and retain the original citation for review. For an open-end fund with a registered minimum of 200 million units, exactly that many units, RMB 200 million and 200 holders fail the strict test even with compliant custody. `citation_mismatch` witnesses the omission if the old number is followed literally.
+- For audit item 10, `equality_changes_result_iff` and `open_end_witness` show that an inclusive alternative changes eligibility exactly at the registered minimum when every absolute floor is met. If the registered minimum is below 200 million units, both readings agree on inputs meeting those floors by `below_absolute_floor`. A closed-end size of 250 million units makes 200 million exactly 80%. At hundredth-unit precision an extra 0.01 unit clears the open-end relative test in the preceding example.
+- With a registered open-end minimum of 199,999,999 units, 200 million units raised, 200 holders and RMB 200 million less one fen, only the monetary floor fails. Should art. 60(2) extend to failure of the additional regulatory floors alone? `additional_iff`, `liability_scope_iff` and `liability_scope_witness` identify and illustrate the divergence. Computation triggers liability on the express art. 58 conditions and sends a regulatory shortfall alone to `additionalFloorMissed`. Here `none` leaves responsibility open for review and implies neither an exemption nor a zero refund.
+
+---
+
 ## Who manages property and business during reorganization?
 
 Articles 72–74 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007) map to `corpus/enterprise_bankruptcy_law.md` and `CnLaw.Semantics.ReorganizationManagement`. `provisions_live` checks four paragraph positions. The period runs from the court's reorganization ruling until the procedure ends. Outside it, `allocate` returns `none` (`outside_iff`).
@@ -10976,6 +11016,28 @@ The calculation assumes a given order. Priority involving third parties remains 
 Article 40(2) and (3) take separate evidence of knowledge, statutory cause and cause date when the debt was incurred or the claim acquired. Either established bar blocks this ordinary route. With acceptance on day 10, receipt on day 9 cannot establish an effective date. Day 10 requires evidence of order within the day. Lawful administrator receipt on day 11 and a completed review without objection give effect on day 11. An evidenced objection with no suit, missing objection or filing records, and review without objection are distinct. Articles 43 and 46 assess established grounds. A final judgment is a separate input. Filing exactly at the applicable closing time on the adjusted last day is timely. Missing time evidence or an unverified excuse for delay leaves the issue open. [Interpretation II Articles 41–46](../../corpus/bankruptcy_interp2.md) · [Civil Code Article 203](../../corpus/civil_code_general.md)
 
 Check the Article 45 priority exception separately. A final ruling can be supplied even if objection records are missing.
+
+For any dates, if either the acceptance date or the receipt date is missing, even a recorded within-day order leaves both the order of receipt and the effect of this notice unresolved. Known dates on the same day also leave the effect unresolved if their order is unknown. Once receipt after acceptance is established, and without a final judgment, the effect remains unresolved if the objection record is unchecked, filing is unverified, or the excuse for a late filing is unknown. The proof covers filing after closing on the last day and filing on any later day. [General proofs on receipt and objections](../../CnLaw/Semantics/CivilCommercial/Bankruptcy/Setoff.lean)
+
+---
+
+## Who may seek termination of a transfer of rural land management rights?
+
+The case concerns household-contracted farmland. The transferee holds the management right at issue. The [Rural Land Contracting Law](https://www.forestry.gov.cn/c/www/gklcfl/300020.jhtml) is the 2018 amendment effective 1 January 2019. The [Measures on the Transfer of Rural Land Management Rights](https://www.beijing.gov.cn/zhengce/zhengcefagui/202102/t20210225_2288606.html) are Ministry of Agriculture and Rural Affairs Order No. 1 of 2021, effective 1 March 2021. In the [model](../../CnLaw/Semantics/CivilCommercial/RuralLand/TransferRemedies.lean), `sources_live` checks three article references in the national S017 module. The [evidence file](../../data/semantic_coverage/rural-land-transfer-remedies.json) lists representative theorems.
+
+| Authority | Question | Proofs |
+|---|---|---|
+| Law Art. 42, Measures Art. 20(1) | Exceptions to the bar on unilateral rescission by the contracting household include changing agricultural use without authority, abandonment for at least two consecutive years, serious harm to land or its ecology, and other serious breaches. | `contractor_iff`, `longIdle_iff`, `no_aggregation`, `interrupted`, `reaching_second_year` |
+| Law Art. 64, Measures Art. 20(2) | The request by the party awarding the contract also requires the household to have failed to rescind within a reasonable time. Every affirmative result under the statutory list also passes the full-list reading of the Measures. | `statutory_iff`, `measures_iff`, `statutory_implies_measures`, `request_unknown_iff` |
+| Law Art. 46, Measures Art. 12 | For a further transfer, check the household's written consent and filing with the collective economic organization. Separately check prior written consent and filing with the awarding party. One filing can establish both facts if the recipients coincide. | `statute46_iff`, `both_filings_iff` |
+
+Each spell records verified whole years of continuous abandonment. A break separates spells. Two one-year spells do not qualify. If the second spell reaches two full years, the household qualifies even without another ground. If timely inaction remains unresolved, the request test returns `none`. Confirming that the household failed to act within a reasonable time yields two affirmative results. Authority, severity, calculation of periods and reasonableness are assessed externally.
+
+**Civil and commercial law review · [#443](https://github.com/lean-cn-law/lean-cn-law/issues/443)**
+
+Article 64 omits the residual ground in Art. 42(4). Reading the reference in Art. 20(2) of the Measures as incorporating the entire preceding list includes that ground. By `measures_only_iff`, the affirmative and negative readings diverge precisely when another serious breach is the only ground and the household failed to rescind within a reasonable time. `scope_divergence` witnesses the difference on a shared domain. `pending_difference` covers unresolved inaction. Whether the statutory list should narrow the reference remains open for review. The model establishes neither an independent power to extend the statutory right nor actual termination or damages.
+
+Failure to file alone does not determine severity or validity in this model. Article 14 of the [SPC interpretation on rural land contract disputes](https://www.zc.gov.cn/zx/ztjj/xzfy/fgzc/content/post_9653858.html) (2020 amendment effective 1 January 2021) concerns an awarding party challenging an otherwise lawful transfer by the household solely for failure to file with it. We do not extend this to a further transfer by the transferee. That article does not settle the scope of termination requests.
 
 ---
 
@@ -13422,6 +13484,24 @@ Module and namespace: `CnLaw.Semantics.Economic.AgriculturalMechanization.Subsid
 
 ---
 
+## Legal review of the Article 55 threshold of the Anti-Money Laundering Law
+
+Article 55 of the [Anti-Money Laundering Law of the People's Republic of China](https://www.pbc.gov.cn/tiaofasi/144941/144951/5548765/index.html) (revised 8 November 2024; effective 1 January 2025 under Article 65; see also [gov.cn](https://www.gov.cn/yaowen/liebiao/202411/content_6985765.htm)) applies where a financial institution commits an act listed in Article 53 or 54 and, as a result, criminal proceeds and gains derived from them are disguised or concealed through the institution, or terrorist financing consequences occur. The fine portion reads: “涉及金额不足一千万元的，处五十万元以上一千万元以下罚款；涉及金额一千万元以上的，处涉及金额百分之二十以上二倍以下罚款” (where the amount involved is less than RMB 10 million, a fine of RMB 500,000 to RMB 10 million; where the amount involved is RMB 10 million or more, a fine of 20% to two times the amount involved). The order to make corrections within a time limit and, where the circumstances are serious, restrictions or prohibitions on business, suspension for rectification, or revocation of the business licence are separate.
+
+| Amount involved | Fine range for the financial institution | Basis |
+|---|---|---|
+| RMB 9,999,999 | RMB 500,000 to RMB 10 million | Article 55, first segment |
+| RMB 10,000,000 | RMB 2 million to RMB 20 million | Article 55, second segment, 20% and two times |
+| RMB 10 million up to but excluding RMB 50 million | Minimum below RMB 10 million | Minimum of the second segment = amount involved × 20% |
+
+The figures correspond to the existing theorems [`aml_art55_cliff_and_overlap_witness` and `aml_art55_overlap_band`](../../CnLaw/Findings/NationalAudit/Economic.lean#L362). This note adds no Lean code and does not change the existing model.
+
+**Related provisions and scope.** Article 56(2) fines responsible personnel RMB 200,000 to RMB 1 million, without tiers based on the amount involved; Article 56(3) provides that those who exercised due diligence may be exempted from penalty. Article 61 requires discretion benchmarks for administrative penalties to be formulated, taking into account factors such as business scale, implementation of internal controls, degree of due diligence, duration of the violation, degree of harm and rectification. As of 14 December 2026, a public search did not find that dedicated anti-money laundering discretion benchmarks had been published; the [*Provisions on the Application of Discretion Benchmarks for Administrative Penalties of the People's Bank of China*](https://www.pbc.gov.cn/zhengwugongkai/4081330/4406346/4406348/2025092319185540935/index.html) (PBOC Order [2024] No. 6, effective 1 January 2025) contain no coordination rule for this threshold.
+
+**Still open for legal review.** The tiering itself may be a deliberate design. Whether the discontinuity of the minimum across the dividing point is a legislative drafting defect depends on the legislative background and on any later discretion benchmarks. This note does not find a legislative defect and does not infer actual penalties. Source: [review comment on economic law item 16](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7691801922) (prepared with AI assistance).
+
+---
+
 ## Two employers and the two settlement thresholds (`CnLaw/Semantics/Economic/Taxation/AnnualSettlementThreshold.lean`)
 
 - Individual Income Tax Law (2018 revision, `corpus/income_tax_law.md`), Articles 3, 6 and 11 and Schedule 1. For wages alone the income threshold uses gross wages, not the taxable base. `twoJobs` reuses `IncomeTax.comprehensiveTaxQuickFen`. In 2025 both employments span all twelve months. A pays RMB 6,000 monthly with RMB 1,000 in special deductions; B pays RMB 4,000 monthly plus ordinary December wages. No other deductions, relief or income.
@@ -14162,6 +14242,27 @@ Under Articles 3–4 of State Council Order 514 (effective 2008-01-01) and Artic
 
 ---
 
+## Science popularization funds, venues and awards
+
+The [Science and Technology Popularization Law](https://most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202412/t20241226_192778.html) was revised and took effect on 25 December 2024. In the [Lean module](../../CnLaw/Semantics/Social/Science/Support.lean), `sources_live` checks the first paragraphs of Articles 49, 50, 53 and 55–57 in national module S017. Articles 49 and 50 supply context for preferential treatment. The [evidence file](../../data/semantic_coverage/science-support.json) covers the other four articles.
+
+| Provision | Facts and consequences | Main theorems |
+|---|---|---|
+| Art. 53, second part | Improper deduction, interception or diversion of science popularization funds or property contributed by organizations or individuals. Other breaches of the earmarking duty require separate classification. | `diversion_iff` |
+| Art. 55 | Any of those acts or fraudulently obtaining preferential policy support triggers a time-bound return order by the competent authority and disciplinary action against responsible managers and directly responsible personnel. Serious cases also carry a temporary bar on applications for such support. | `return_order_iff`, `ban_iff` |
+| Art. 56 | Unauthorized repurposing of a venue built with government investment triggers a time-bound corrective order by the competent authority. Serious cases add a warning or circulated criticism and disciplinary action against responsible managers and directly responsible personnel. | `venue_response_iff`, `venue_escalation_iff` |
+| Art. 57 | For a fraudulent commendation or award, the granting authority or organization revokes honors, retrieves medals and certificates, and recovers bonuses and other material awards as received. The recipient's employer or relevant department imposes discipline. An honor alone suffices even without a bonus. | `award_iff`, `award_only` |
+
+### What can be identified for return if the only benefit is a tax saving?
+
+[Social law review item 16](../../reports/national_300_semantic_audit/06_social.md) remains pending under [issue #446](https://github.com/lean-cn-law/lean-cn-law/issues/446). One reading counts related money and goods actually transferred. The other also counts fraudulently obtained tax savings as money. Both hypotheses remain unverified. The theorem `proposals_pending` keeps both outside the current set of accepted interpretations.
+
+Suppose fraudulently obtained support saves one fen in tax with no transfer of cash or goods. Article 55 applies. Only the second reading identifies an object for return (`readings_disagree`). The theorem `object_gap_iff` proves that the readings disagree on that question exactly when support fraud is established, tax savings are positive and there is neither cash nor goods. With another 50 fen in related cash, both identify an object but give amounts of 50 and 51 fen respectively (`amount_gap`). Severity alone leaves the scope of return unchanged (`severity_independent`).
+
+Classification, fraud, severity, responsibility and items received require external findings. Assess severity independently under each article. Cash and tax savings are disjoint amounts in fen. Evaluate all three routes independently without adding up overlapping recoveries. Failure to identify an object leaves other remedies open. Revocation of eligibility, land benefits and tax recovery require separate review. For example, Article 63(1) of the [Tax Collection and Administration Law](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html) (amended 24 April 2015) has separate tax evasion requirements. Fraud in obtaining support alone cannot establish them. The comparison leaves the question of a legislative defect open.
+
+---
+
 ## Orders, fines and additional compensation for Shenzhen wage violations
 
 [ShenzhenWageSanctions](../../CnLaw/Semantics/Social/WagePayment/ShenzhenSanctions.lean) covers Articles 52–53 of the [Shenzhen Employee Wage Payment Regulation](https://www.sz.gov.cn/zfgb/2026/gb1402/content/post_12621646.html) (fourth amendment adopted October 30, 2025, effective December 5, 2025). Each run assumes one established violation by an employer after checking coverage and the nature of the payment under Articles 2–3. The human resources authority acts under both provisions.
@@ -14815,7 +14916,7 @@ Extending the single-range `RangeSchedule` in [`CnLaw/Kernel/TimePeriod.lean`](.
 | Department & Statutory Authority | Bridged Module & Verified Scope | Public Declarations & Theorems (`CnLaw.Semantics.StatutoryTimePeriodBridge.*`) |
 |---|---|---|
 | **Civil & Commercial**: *PRC Civil Code* (enacted 2020-05-28, eff. 2021-01-01) Arts. 194, 200–204 | Bridges `PrescriptionSuspensionWindow`, `ComparisonConditions.Residual`, and `StatutoryTimePeriod` (#1641): replaces `sixMonthsDays = 180` with exact 6-calendar-month window & post-clearing grace computation; separates items (1)–(4) from the item (5) explicit residual (`其他导致权利人不能行使请求权的障碍`) so unassessed residuals stay `.undeterminedObstacle`; proves universally that exact grace expiry strictly exceeds `c + 180`. | `Art194ExactInput`, `Art194ExactOutcome`, `evaluateArt194Exact`, `art194_exact_grace_strictly_exceeds_180_days`, `art194_exact_unassessed_residual_stays_undetermined` |
-| **Civil & Commercial**: *PRC Civil Code* Arts. 199, 541 (Creditor revocation 1-year / 5-year dual exclusion period) | Bridges `CreditorRevocation`: computes exact 1-year relative (`knownDay`) and 5-year absolute (`actDay`) exclusion deadlines, proves universal extinguishment past the exact 5-year Gregorian cap across arbitrary `known : Option Ymd` (short-circuiting before the 1-year lookup), and exhibits leap-year divergence (`2021-03-11 + 5y = 2026-03-11`, 1,826 days timely vs. 1,825-day approx extinguished). | `CreditorRevocationExactInput`, `evaluateCreditorRevocationExact`, `art541_exact_five_year_cap_extinguishes` |
+| **Civil & Commercial**: *PRC Civil Code* Arts. 199, 541 (Creditor revocation 1-year / 5-year dual exclusion period) | Bridges `CreditorRevocation`: computes exact 1-year relative (`knownDay`) and 5-year absolute (`actDay`) exclusion deadlines, proves universal extinguishment past the exact 5-year Gregorian cap across arbitrary `known : Option Ymd` (short-circuiting before the 1-year lookup), specifies `knownDay = none` as a missing/unestablished knowledge date that fails closed to `.undetermined` within the 5-year cap (never silently `.timely`), adds comparative inside/outside 5-year witnesses (`2021-03-11` act, `2024-03-12` exercise: `2022-03-10` extinguished / `2023-06-07` timely / `none` undetermined), and exhibits leap-year divergence (`2021-03-11 + 5y = 2026-03-11`, 1,826 days timely vs. 1,825-day approx extinguished). | `CreditorRevocationExactInput`, `evaluateCreditorRevocationExact`, `art541_exact_five_year_cap_extinguishes`, `art541_exact_missing_known_day_within_five_years_undetermined` |
 | **Civil & Commercial**: *PRC Negotiable Instruments Law* (2004, eff. 2004-08-28) Art. 17 (5 bill-right limitation tiers) | Bridges `BillLimitationPeriods`: maps all five `BillRightCategory` tiers to exact `PeriodSpec` (`2y`, `2y`, `6m`, `6m`, `3m`), proves universal strict divergence from `limitationDaysApprox = 180` for both Art. 17 items (2)–(3) 6-month categories (`checkDrawerIssue`, `recourseAgainstPrior`), and provides 731-day 2-year, 184-day 6-month, and 89-day 3-month witnesses. | `billRightPeriodSpec`, `BillLimitationExactInput`, `evalBillLimitationExact`, `bill_six_month_exact_strictly_exceeds_approx` |
 | **Administrative**: *PRC Administrative Penalty Law* (2021 Rev., eff. 2021-07-15) Art. 36 (2-year / 5-year limitation & continuous-violation shift) | Bridges `AdministrativePenaltyLimitation`: preserves `otherLawProvides` fail-closed `none`, continuous-violation start shift (`occurrenceDay → endDay`), and `.noRollover` default (respecting legal-rule relativity: Art. 36 has no statutory holiday rollover); proves universal identity with `limitationVerdictContinuous` when spans equal `730`/`1825`, plus leap-year divergence (`2023-03-11 + 2y = 2025-03-11`, 731 days timely vs. 730-day approx expired). | `adminPenaltyPeriodSpec`, `evalAdminPenaltyLimitationExact`, `admin_penalty_exact_agrees_when_span_matches` |
 | **Procedural**: *PRC Civil Procedure Law* (2023 Amend., eff. 2024-01-01) Arts. 85, 212, 213, 215, 216 (6-month retrial application & 3-month review) | Bridges `CivilRetrialWindow`: validates all supplied `Ymd` dates fail-closed and feeds exact Gregorian 6-month/3-month spans and Art. 85(3) holiday rollover directly into `RetrialApplicationInput` / `RetrialReviewInput`; proves exact deadline soundness with `sixMonthDays ∈ [181, 184]` and verifies May 2024 Labor Day rollover under 国办发明电〔2023〕7号 (`2023-11-01 + 6m = 2024-05-01 → 2024-05-06`, 182 + 5 = 187 days). | `retrialApplicationExactInput`, `retrialReviewExactInput`, `retrialApplicationExactInput_deadline_exact`, `statutory_time_period_bridge_concrete_regression` |

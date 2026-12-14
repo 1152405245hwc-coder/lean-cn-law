@@ -1,5 +1,6 @@
 """Required incremental architecture check; semantic agreement is a separate advisory."""
 import argparse
+import hashlib
 from datetime import date, datetime, timezone
 import json
 import os
@@ -10,7 +11,74 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 TRANSITION_MANIFEST = Path(__file__).resolve().with_name("semantics_conformance_transition.json")
+NORMVERIFY_TRANSITION_MANIFEST = Path(__file__).resolve().with_name("normverify_transition.json")
 sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def complete_source_articles(source: dict):
+    """Read independently pinned source articles; no model quotation as authority."""
+    text = source.get("complete_text")
+    if text is None:
+        return []
+    from parsers import parse_single_markdown
+    manifest = (ROOT / text["manifest"]).resolve()
+    file = (manifest.parent / text["file"]).resolve()
+    if not (manifest.is_relative_to(ROOT / "corpus") and file.is_relative_to(ROOT / "corpus")):
+        raise ValueError("Complete source evidence must be in the corpus")
+    [row] = [r for r in json.loads(manifest.read_text(encoding="utf-8"))
+             if r["file"] == text["file"]]
+    if (row.get("law_id"), row.get("edition"), row.get("kind")) != (
+            source["law"], source["edition"], "consolidated_edition"):
+        raise ValueError(f"Complete source does not attest the registered law edition: {file}")
+    raw = file.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != row["body_sha256"]:
+        raise ValueError(f"Complete source digest mismatch: {file}")
+    return parse_single_markdown(source["law"], file, file.relative_to(ROOT).as_posix(), source_bytes=raw)
+
+
+def complete_source_rows(source: dict) -> list[str]:
+    """Lean source anchors for the independent structural check."""
+    from parsers import lean_article_id, child_paths, ITEM_RE, parse_cn_numeral
+    articles = complete_source_articles(source)
+    q = lambda x: json.dumps(x, ensure_ascii=False)
+    result = []
+    for article in articles:
+        article_id = lean_article_id(article.article_no)
+        paragraphs = "[" + ", ".join(q(str(p.para_no)) for p in article.paragraphs) + "]"
+        children = json.dumps(child_paths(article))
+        def add(path: str, quote: str) -> None:
+            if quote.strip():
+                result.append(f"⟨⟨⟨.registered {q(source['law'])}, {q(source['edition'])}, "
+                              f"{article_id}, {q(path)}⟩, {q(quote)}⟩, {paragraphs}, {children}⟩")
+        add("0", article.full_text)
+        for para in article.paragraphs:
+            add(str(para.para_no), "\n".join([para.text, *para.items]))
+            for item in para.items:
+                label = ITEM_RE.match(item)
+                if label:
+                    n = parse_cn_numeral(label.group(1) or label.group(2))
+                    add(f"{para.para_no}.{n}", item)
+    return result
+
+
+def structural_snapshot_inputs() -> tuple[list[str], str, str]:
+    """Reuse independently reviewed snapshot metadata; import skeletons only."""
+    records = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))["sources"]
+    imports, values, complete = set(), [], []
+    for source in records:
+        statute, fingerprint = source["statute"], source["fingerprint"]
+        for decl in (statute, fingerprint):
+            if not all(part.isidentifier() for part in decl.split(".")):
+                raise ValueError(f"Invalid structural source declaration: {decl}")
+            imports.add(decl.rsplit(".", 1)[0])
+        quote = lambda key: json.dumps(source[key], ensure_ascii=False)
+        values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
+                      f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
+        complete.extend(complete_source_rows(source))
+    # Bound elaboration depth without changing the Lean proof budget.
+    chunks = ["[" + ",\n".join(complete[i:i+64]) + "]" for i in range(0,len(complete),64)]
+    rendered_complete = "(List.flatten [" + ",\n".join(chunks) + "])"
+    return sorted(imports), "[" + ", ".join(values) + "]", rendered_complete
 
 
 def _is_positive_int(value) -> bool:
@@ -91,6 +159,37 @@ def is_grandfathered_pr(
     return (False, None)
 
 
+def new_gate_transition(pr_number: int | None, paths: set[str], *,
+                        today: date | None = None,
+                        manifest_path: Path = NORMVERIFY_TRANSITION_MANIFEST) -> tuple[bool, str | None]:
+    """Only frozen topical PR scopes receive #2074-specific transition relief."""
+    active, expires = is_grandfathered_pr(pr_number, today=today, manifest_path=manifest_path)
+    if not active:
+        return False, None
+    config = json.loads(manifest_path.read_text(encoding="utf-8"))
+    allowed = config.get("semantics_paths", {}).get(str(pr_number), [])
+    semantics = {p for p in paths if p.startswith("CnLaw/Semantics/") and p.endswith(".lean")}
+    infrastructure = ("CnLaw/Kernel/", "CnLawNormVerify/", "scripts/",
+                      ".github/workflows/", ".agents/skills/")
+    if (not isinstance(allowed, list) or not all(isinstance(p, str) for p in allowed)
+            or not semantics or not semantics <= set(allowed)
+            or any(p.startswith(infrastructure) for p in paths)):
+        return False, None
+    return True, expires
+
+
+def new_gate_transition_for_base(base: str, pr_number: int | None) -> tuple[bool, str | None]:
+    # No Git diff or scope probe is needed for an unlisted PR or expired window.
+    # This also prevents an unrelated CI run's PR environment from activating
+    # transition-specific probes in the existing architecture check.
+    if not is_grandfathered_pr(pr_number, manifest_path=NORMVERIFY_TRANSITION_MANIFEST)[0]:
+        return False, None
+    paths = set(subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base, "HEAD"], cwd=ROOT
+    ).decode().split("\0"))
+    return new_gate_transition(pr_number, paths)
+
+
 def changed_modules(base):
     output = subprocess.check_output(
         ["git", "diff", "--name-only", "-z", "--diff-filter=ACMR", base, "HEAD", "--", "CnLaw/Semantics"],
@@ -120,10 +219,93 @@ def scripts_lean_violations(base, root=ROOT, head="HEAD"):
     return violations
 
 
+def edition_owner_candidates(root=ROOT) -> set[str]:
+    """Find import candidates, not owners. Lean checks actual compiled attributes.
+
+    Keep dedicated Editions modules visible for older direct metadata. An explicit
+    family attribute in an ordinary single-file topic must also be visible even
+    if a new duplicate owner deliberately does not import it.
+    """
+    return {".".join(p.relative_to(root).with_suffix("").parts)
+            for p in (root / "CnLaw/Semantics").rglob("*.lean")
+            if p.name == "Editions.lean" or
+            "legal_edition_family" in p.read_text(encoding="utf-8")}
+
+
+def organization_owner_candidates(root=ROOT) -> set[str]:
+    """Load explicit owner/adapter candidates; compiled attributes decide identity.
+
+    This does not search source for institution names or classify legal content.
+    """
+    return {".".join(p.relative_to(root).with_suffix("").parts)
+            for p in (root / "CnLaw/Semantics").rglob("*.lean")
+            if "legal_organization" in p.read_text(encoding="utf-8")}
+
+
+def changed_edition_candidates(changed: list[str], candidates: set[str],
+                               base: str | None, root=ROOT) -> set[str]:
+    """Also inspect previous text so deleting a family marker cannot hide its consumers."""
+    result = set(changed) & candidates
+    if base is not None:
+        for module in set(changed) - result:
+            path = module.replace(".", "/") + ".lean"
+            previous = subprocess.run(["git", "show", f"{base}:{path}"], cwd=root,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      check=False)
+            if previous.returncode == 0 and b"legal_edition_family" in previous.stdout:
+                result.add(module)
+    return result
+
+
+def edition_reverse_dependents(changed_owners: set[str], root=ROOT) -> set[str]:
+    """Import candidates only: the authoritative identity/key check is in Lean.
+
+    If an Editions owner changes, validate its contract against source bindings
+    in unchanged consumers without turning all of their old architecture debt
+    into a new required gate.
+    """
+    from semantic_mutation_check import discover_direct_importers
+    seen = set()
+    queue = [m.replace(".", "/") + ".lean" for m in changed_owners]
+    same_topics = {p.relative_to(root).as_posix()
+                   for owner in queue if Path(owner).name == "Editions.lean"
+                   for p in (root / owner).parent.rglob("*.lean")}
+    while queue:
+        path = queue.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        queue.extend(p for p in discover_direct_importers(path, root)
+                     if p.startswith("CnLaw/Semantics/") and p not in seen)
+    return {p.removesuffix(".lean").replace("/", ".") for p in seen | same_topics}
+
+
+def module_build_batches(imports, platform=None):
+    """Use a single Lake graph on POSIX when safely within the argument budget."""
+    if (os.name if platform is None else platform) == "nt":
+        return [imports[i:i + 140] for i in range(0, len(imports), 140)]
+    # Bound the direct subprocess argv (not a shell string). Keep space for
+    # the environment and fixed command, even on systems with lower ARG_MAX.
+    limit = 60_000
+    batches, batch = [], []
+    used = 0
+    for module in imports:
+        size = len(os.fsencode(module)) + 1
+        if batch and used + size > limit:
+            batches.append(batch)
+            batch, used = [], 0
+        batch.append(module)
+        used += size
+    if batch:
+        batches.append(batch)
+    return batches
+
+
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--base")
+    mode.add_argument("--new-gate-transition-base", help="report the bounded #2074 transition decision for CI")
     mode.add_argument("--inventory", action="store_true", help="report all existing Semantics files; advisory")
     parser.add_argument(
         "--pr-number",
@@ -138,6 +320,20 @@ def main(argv: list[str] | None = None):
         help=argparse.SUPPRESS,
     )
     args = parser.parse_args(argv)
+    if args.new_gate_transition_base:
+        pr_number = detect_pr_number()
+        active, expires = new_gate_transition_for_base(args.new_gate_transition_base, pr_number)
+        if active:
+            print(f"::warning::PR #{pr_number}: #2074 new gates are advisory until {expires}; existing gates remain required.")
+            if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(summary, "a", encoding="utf-8") as fh:
+                    fh.write(f"\n### #2074 新门禁过渡期：PR #{pr_number}（截止 {expires}）\n"
+                             "旧门禁仍严格执行；组织与条文核验由审阅者查看 advisory 报告。\n")
+        if output := os.environ.get("GITHUB_OUTPUT"):
+            with open(output, "a", encoding="utf-8") as fh:
+                fh.write(f"advisory={str(active).lower()}\n")
+        return 0
+    new_gate_advisory = False
     advisory_transition = False
     expires_on = None
     pr_number = None
@@ -156,19 +352,32 @@ def main(argv: list[str] | None = None):
         advisory_transition, expires_on = is_grandfathered_pr(
             pr_number, manifest_path=args.transition_manifest
         )
+        # CLI-only PR overrides cannot activate the newer transition.
+        new_gate_advisory, new_expires = new_gate_transition_for_base(args.base, detect_pr_number())
+        if new_gate_advisory:
+            print(f"::warning::#2074 new architecture gates advisory until {new_expires}; other diagnostics remain strict.")
     if not modules:
         print("No added or modified Semantics modules.")
         return 0
     if any(not all(part.isidentifier() for part in m.split(".")) for m in modules):
         raise ValueError("Unsupported module name in Semantics change")
-    subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *modules], cwd=ROOT, check=True)
-    advisory = args.inventory or advisory_transition
+    # Central owners must be visible even if a parallel definition does not
+    # import the pre-existing owner. The checked set remains the diff only.
+    owners = edition_owner_candidates()
+    organization_owners = organization_owner_candidates()
+    changed_owners = changed_edition_candidates(modules, owners, args.base)
+    structural_imports, structures, complete_sources = structural_snapshot_inputs()
+    imports = sorted(set(modules) | owners | organization_owners | edition_reverse_dependents(changed_owners) | set(structural_imports))
+    for batch in module_build_batches(imports):
+        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *batch],
+                       cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         driver = Path(tmp) / "Audit.lean"
-        driver.write_text("".join(f"import {m}\n" for m in modules)
+        driver.write_text("".join(f"import {m}\n" for m in imports)
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
-                          + (' "." true' if advisory else "") + "\n",
+                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
+                          + ' ' + structures + ' ' + complete_sources + (" true" if new_gate_advisory else "") + "\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(

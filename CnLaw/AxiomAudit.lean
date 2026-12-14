@@ -121,33 +121,6 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Sec.hasPath_take
 #print axioms CnLaw.Sec.live_has
 #print axioms CnLaw.nth_mem
--- CnLaw.Kernel.DatedReference
-#print axioms CnLaw.DatedReference.ProvisionWindow.not_inForce_cases
-#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_before_begins
-#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_ended
-#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_inForce_iff
-#print axioms CnLaw.DatedReference.ValidityScope.covers_same_specificity_eq
-#print axioms CnLaw.DatedReference.ValidityScope.covers_specificity_le
-#print axioms CnLaw.DatedReference.ValidityScope.isExact_covers
-#print axioms CnLaw.DatedReference.ValidityScope.isExact_specificity
-#print axioms CnLaw.DatedReference.exactEndExcluded
-#print axioms CnLaw.DatedReference.intervalsCoverRange_sound
-#print axioms CnLaw.DatedReference.pathPrefix_length_le
-#print axioms CnLaw.DatedReference.pathPrefix_refl
-#print axioms CnLaw.DatedReference.pathPrefix_same_length_eq
-#print axioms CnLaw.DatedReference.resolveProvisionWith_authorized_child_inForce
-#print axioms CnLaw.DatedReference.resolveProvisionWith_determined_sound
-#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
-#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_unique_ancestor_authorized
-#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_early_child_start
-#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_late_child_end
-#print axioms CnLaw.DatedReference.resolveProvision_determined_sound
-#print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
-#print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
-#print axioms CnLaw.DatedReference.resolveProvision_inherits_corpus_end
-#print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
-#print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
-#print axioms CnLaw.DatedReference.unique_sound
 -- CnLaw.Kernel.Edition
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.Edition.origins?_agrees
@@ -184,21 +157,35 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
 #print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding
 #print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
-#print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.missing_competence_not_authorized
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_is_not_incompetent
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
 #print axioms CnLaw.InterpretiveAuthority.wrong_document_number_not_authorized
+-- CnLaw.Kernel.LegalModel
+#print axioms CnLaw.LegalModel.supportedEdition_hasRule
 -- CnLaw.Kernel.Norm
 #print axioms CnLaw.Coverage.complete_of_readComplete
 #print axioms CnLaw.Coverage.exists_read_of_readComplete
 #print axioms CnLaw.Coverage.readComplete_examples
 #print axioms CnLaw.Coverage.readComplete_iff
 #print axioms CnLaw.Coverage.readComplete_nil
+-- CnLaw.Kernel.OfficeHolding
+#print axioms CnLaw.OfficeHolding.at_beginning
+#print axioms CnLaw.OfficeHolding.conflicting_holders_are_undetermined
+#print axioms CnLaw.OfficeHolding.exact_end_excluded
+#print axioms CnLaw.OfficeHolding.known_holder_preserves_authority
+#print axioms CnLaw.OfficeHolding.lookup_handoff
+#print axioms CnLaw.OfficeHolding.lookup_single
+#print axioms CnLaw.OfficeHolding.lookup_unique_sound
+#print axioms CnLaw.OfficeHolding.missing_record_is_undetermined
+#print axioms CnLaw.OfficeHolding.unconfirmed_holder_is_undetermined
 -- CnLaw.Kernel.Organization
 #print axioms CnLaw.Organization.FactStatus.all_eq_established_iff
 #print axioms CnLaw.Organization.FactStatus.and_eq_established_iff
+#print axioms CnLaw.Organization.FactStatus.and_established
 #print axioms CnLaw.Organization.FactStatus.and_undetermined_not_established
+#print axioms CnLaw.Organization.FactStatus.established_and
 #print axioms CnLaw.Organization.FactStatus.or_eq_negated_iff
 #print axioms CnLaw.Organization.distinct_actor_without_chain_never_authorized
 #print axioms CnLaw.Organization.dynamicDivision_ended_not_anchored
@@ -265,6 +252,33 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.TimePeriod.combineDayClass_idem
 #print axioms CnLaw.TimePeriod.combineDayClass_unknown_left
 #print axioms CnLaw.TimePeriod.combineDayClass_unknown_right
+-- CnLaw.Kernel.TemporalValidity
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.not_inForce_cases
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.statusAt_before_begins
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.statusAt_ended
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.statusAt_inForce_iff
+#print axioms CnLaw.TemporalValidity.ValidityScope.covers_same_specificity_eq
+#print axioms CnLaw.TemporalValidity.ValidityScope.covers_specificity_le
+#print axioms CnLaw.TemporalValidity.ValidityScope.isExact_covers
+#print axioms CnLaw.TemporalValidity.ValidityScope.isExact_specificity
+#print axioms CnLaw.TemporalValidity.exactEndExcluded
+#print axioms CnLaw.TemporalValidity.intervalsCoverRange_sound
+#print axioms CnLaw.TemporalValidity.pathPrefix_length_le
+#print axioms CnLaw.TemporalValidity.pathPrefix_refl
+#print axioms CnLaw.TemporalValidity.pathPrefix_same_length_eq
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_authorized_child_inForce
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_determined_sound
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_inForce_ancestors_authorized
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_inForce_unique_ancestor_authorized
+#print axioms CnLaw.TemporalValidity.resolveProvision_conflict_of_early_child_start
+#print axioms CnLaw.TemporalValidity.resolveProvision_conflict_of_late_child_end
+#print axioms CnLaw.TemporalValidity.resolveProvision_determined_sound
+#print axioms CnLaw.TemporalValidity.resolveProvision_direct_overrides_corpus
+#print axioms CnLaw.TemporalValidity.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.TemporalValidity.resolveProvision_inherits_corpus_end
+#print axioms CnLaw.TemporalValidity.resolveProvision_sibling_isolation
+#print axioms CnLaw.TemporalValidity.resolveProvision_unknown_iff_no_match
+#print axioms CnLaw.TemporalValidity.unique_sound
 -- CnLaw.Kernel.TextPosition
 #print axioms CnLaw.PinnedRef.validIn_sound
 #print axioms CnLaw.TextPosition.ofLoc_hasPath
@@ -1827,6 +1841,9 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.InsolvencySetoff.filing_time_and_excuse
 #print axioms CnLaw.Semantics.InsolvencySetoff.initiator_benefit
 #print axioms CnLaw.Semantics.InsolvencySetoff.known_recent_cause_example
+#print axioms CnLaw.Semantics.InsolvencySetoff.late_filing_without_verified_excuse
+#print axioms CnLaw.Semantics.InsolvencySetoff.missing_notice_dates
+#print axioms CnLaw.Semantics.InsolvencySetoff.missing_notice_dates_unresolved
 #print axioms CnLaw.Semantics.InsolvencySetoff.month_end_example
 #print axioms CnLaw.Semantics.InsolvencySetoff.no_ordinary_ground
 #print axioms CnLaw.Semantics.InsolvencySetoff.notice_acceptance_example
@@ -1834,6 +1851,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.InsolvencySetoff.older_cause_exception
 #print axioms CnLaw.Semantics.InsolvencySetoff.statutory_cause_exception
 #print axioms CnLaw.Semantics.InsolvencySetoff.timing_changes_eligibility
+#print axioms CnLaw.Semantics.InsolvencySetoff.unknown_same_day_order_unresolved
+#print axioms CnLaw.Semantics.InsolvencySetoff.unverified_objection_records_unresolved
 -- CnLaw.Semantics.CivilCommercial.Bankruptcy.SubstituteRecovery
 #print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.components
 #print axioms CnLaw.Semantics.Bankruptcy.SubstituteRecovery.conserved
@@ -3042,6 +3061,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CreditorRevocation.art539_onerous_requires_counterparty_knowledge
 #print axioms CnLaw.Semantics.CreditorRevocation.art540_divisible_revocable_le_claim
 #print axioms CnLaw.Semantics.CreditorRevocation.art541_five_year_absolute_cap_extinguishes
+#print axioms CnLaw.Semantics.CreditorRevocation.art541_missing_known_day_within_five_years_undetermined
 #print axioms CnLaw.Semantics.CreditorRevocation.art541_one_year_and_five_year_cliff_concrete
 #print axioms CnLaw.Semantics.CreditorRevocation.art541_unexercised_none_is_unexercised
 #print axioms CnLaw.Semantics.CreditorRevocation.art542_revoked_act_void_ab_initio
@@ -6579,6 +6599,42 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_none_claim_not_alive
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.art462_vs_art235_one_year_cliff_concrete
 #print axioms CnLaw.Semantics.UsufructHabitationPossession.habitation_mortgage_strict_registration_order
+-- CnLaw.Semantics.CivilCommercial.RuralLand.TransferRemedies
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.both_filings_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.contractor_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.interrupted
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.longIdle_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.measures_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.measures_only_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.no_aggregation
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.pending_difference
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.reaching_second_year
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.request_unknown_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.scope_divergence
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.sources_live
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.statute46_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.statutory_iff
+#print axioms CnLaw.Semantics.RuralLand.TransferRemedies.statutory_implies_measures
+-- CnLaw.Semantics.CivilCommercial.SecuritiesFunds.PublicOffering
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.additional_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.below_absolute_floor
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.citation_mismatch
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.equality_changes_result_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.exact_boundary
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.failure_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.filing_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.law58_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.liability_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.liability_scope_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.liability_scope_witness
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.no_netting
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.no_statutory_output_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.open_end_witness
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.relative_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.safeguard_batches
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.safeguard_violation_iff
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.sources_live
+#print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.special_iff
 -- CnLaw.Semantics.CivilCommercial.SoleProprietorship.Liquidation
 #print axioms CnLaw.Semantics.SoleProprietorshipLiquidation.after_iff
 #print axioms CnLaw.Semantics.SoleProprietorshipLiquidation.allocate_none_iff
@@ -7486,6 +7542,8 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress
 #print axioms CnLaw.Semantics.Constitution.Congress.mayExtendTerm_iff
 #print axioms CnLaw.Semantics.Constitution.Congress.proposalGround_iff
+-- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.LegislativePowers
+#print axioms CnLaw.Semantics.Constitution.LegislativePowers.adoptedByVote_matches_threshold
 -- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.ListedPowers
 #print axioms CnLaw.Semantics.Constitution.ListedPowers.actionUniverse_complete
 -- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Personnel
@@ -7549,6 +7607,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HeroesMartyrs.OnlineProtection.requireMeasures_iff
 #print axioms CnLaw.Semantics.HeroesMartyrs.OnlineProtection.transmissionOnly
 #print axioms CnLaw.Semantics.HeroesMartyrs.OnlineProtection.unknownOrigin
+-- CnLaw.Semantics.Constitutional.Immunity.StateProperty
+#print axioms CnLaw.Semantics.StateProperty.bank_exception_iff
+#print axioms CnLaw.Semantics.StateProperty.bank_outside_iff
+#print axioms CnLaw.Semantics.StateProperty.bank_refer_iff
+#print axioms CnLaw.Semantics.StateProperty.central_blocks_only_commercial
+#print axioms CnLaw.Semantics.StateProperty.central_property_iff
+#print axioms CnLaw.Semantics.StateProperty.commercial_route_iff
+#print axioms CnLaw.Semantics.StateProperty.jurisdiction_alone
+#print axioms CnLaw.Semantics.StateProperty.no_sale_exclusion
+#print axioms CnLaw.Semantics.StateProperty.overlap_agreement
+#print axioms CnLaw.Semantics.StateProperty.sale_scope
+#print axioms CnLaw.Semantics.StateProperty.sources_live
+#print axioms CnLaw.Semantics.StateProperty.state_exception_iff
+#print axioms CnLaw.Semantics.StateProperty.state_outside_iff
+#print axioms CnLaw.Semantics.StateProperty.state_refer_iff
 -- CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations
 #print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.chapter_three_reference_iff
 #print axioms CnLaw.Semantics.Legislation.AdministrativeRegulations.defense_orders
@@ -10433,6 +10506,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.StatutoryPeriods.Metrology.expiry_boundary
 
 -- === CnLaw.Semantics.Shared ===
+-- CnLaw.Semantics.Shared.ActionManners
+#print axioms CnLaw.Semantics.Shared.ActionManners.matched_degree
+#print axioms CnLaw.Semantics.Shared.ActionManners.matched_rule
+#print axioms CnLaw.Semantics.Shared.ActionManners.mismatched_rule
+#print axioms CnLaw.Semantics.Shared.ActionManners.missing_rule
 -- CnLaw.Semantics.Shared.FixedFine
 #print axioms CnLaw.Semantics.FixedFine.accepts_band
 #print axioms CnLaw.Semantics.FixedFine.accepts_gate
@@ -10467,6 +10545,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.CorpusPosition.resolveAt_inForce_all_ancestors_inForce
 #print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 #print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+-- CnLaw.Semantics.Shared.QuantityCriteria
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_exact
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_mismatch
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_missing
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_qualitative
+#print axioms CnLaw.Semantics.ComparisonConditions.reportedQuantity_mismatched
+-- CnLaw.Semantics.Shared.Relations
+#print axioms CnLaw.Semantics.Shared.Relations.mutual_established_iff
 -- CnLaw.Semantics.Shared.StatutoryAllocation
 #print axioms CnLaw.Semantics.StatutoryAllocation.bankruptcyArt43And113Detailed_claim_capped
 #print axioms CnLaw.Semantics.StatutoryAllocation.bankruptcyArt43And113Detailed_conserved
@@ -10502,6 +10588,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.art194_exact_grace_strictly_exceeds_180_days
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.art194_exact_unassessed_residual_stays_undetermined
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.art541_exact_five_year_cap_extinguishes
+#print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.art541_exact_missing_known_day_within_five_years_undetermined
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.bill_six_month_exact_strictly_exceeds_approx
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.computePeriodEnd_six_months_strictly_exceeds_180
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.retrialApplicationExactInput_deadline_exact
@@ -12242,6 +12329,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PensionVerification.stop_iff
 #print axioms CnLaw.Semantics.PensionVerification.stop_pending_iff
 #print axioms CnLaw.Semantics.PensionVerification.suspicion_pending
+-- CnLaw.Semantics.Social.Science.Support
+#print axioms CnLaw.Semantics.ScienceSupport.amount_gap
+#print axioms CnLaw.Semantics.ScienceSupport.award_iff
+#print axioms CnLaw.Semantics.ScienceSupport.award_only
+#print axioms CnLaw.Semantics.ScienceSupport.ban_iff
+#print axioms CnLaw.Semantics.ScienceSupport.diversion_iff
+#print axioms CnLaw.Semantics.ScienceSupport.object_gap_iff
+#print axioms CnLaw.Semantics.ScienceSupport.proposals_pending
+#print axioms CnLaw.Semantics.ScienceSupport.readings_disagree
+#print axioms CnLaw.Semantics.ScienceSupport.return_order_iff
+#print axioms CnLaw.Semantics.ScienceSupport.severity_independent
+#print axioms CnLaw.Semantics.ScienceSupport.sources_live
+#print axioms CnLaw.Semantics.ScienceSupport.venue_escalation_iff
+#print axioms CnLaw.Semantics.ScienceSupport.venue_response_iff
 -- CnLaw.Semantics.Social.SocialInsurance.Arrears
 #print axioms CnLaw.Semantics.SocialInsuranceArrears.balance_boundary
 #print axioms CnLaw.Semantics.SocialInsuranceArrears.court_iff
