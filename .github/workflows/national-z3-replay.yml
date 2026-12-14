@@ -1,0 +1,104 @@
+name: National Z3 replay
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Prepare diagnostics
+        timeout-minutes: 1
+        run: mkdir -p "$RUNNER_TEMP/national-z3-replay"
+
+      - name: Checkout repository
+        id: checkout
+        timeout-minutes: 5
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        id: python
+        timeout-minutes: 5
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned solver
+        id: dependencies
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python -m pip install -r scripts/search-requirements.txt 2>&1 |
+            tee "$RUNNER_TEMP/national-z3-replay/dependencies.log"
+
+      - name: Fetch pinned mirror and its history
+        id: mirror
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          (
+            set -e
+            pin=$(PYTHONPATH=scripts python -c 'from national_z3_sweep import PINNED_COMMIT; print(PINNED_COMMIT)')
+            printf 'Fetching lexifina/china-law at %s with complete history.\n' "$pin"
+            mirror="$RUNNER_TEMP/china-law"
+            git init -q "$mirror"
+            git -C "$mirror" fetch --no-tags https://github.com/lexifina/china-law.git "$pin"
+            git -C "$mirror" -c core.autocrlf=false checkout --detach "$pin"
+            test "$(git -C "$mirror" rev-parse HEAD)" = "$pin"
+            test "$(git -C "$mirror" rev-parse --is-shallow-repository)" = false
+          ) 2>&1 | tee "$RUNNER_TEMP/national-z3-replay/mirror.log"
+
+      - name: Replay and compare committed outputs
+        id: replay
+        timeout-minutes: 25
+        shell: bash
+        run: |
+          python -u scripts/verification/replay_national_z3.py \
+            --mirror "$RUNNER_TEMP/china-law" \
+            --diagnostics "$RUNNER_TEMP/national-z3-replay" 2>&1 |
+            tee "$RUNNER_TEMP/national-z3-replay/replay.log"
+
+      - name: Summarize replay
+        if: ${{ always() }}
+        timeout-minutes: 1
+        shell: bash
+        env:
+          CHECKOUT: ${{ steps.checkout.outcome }}
+          PYTHON: ${{ steps.python.outcome }}
+          DEPENDENCIES: ${{ steps.dependencies.outcome }}
+          MIRROR: ${{ steps.mirror.outcome }}
+          REPLAY: ${{ steps.replay.outcome }}
+        run: |
+          diagnostics="$RUNNER_TEMP/national-z3-replay"
+          mkdir -p "$diagnostics"
+          {
+            printf '## National Z3 replay\n\n'
+            printf -- '- Checkout: %s\n- Python setup: %s\n- Solver installation: %s\n- Mirror fetch: %s\n- Replay and comparison: %s\n' \
+              "$CHECKOUT" "$PYTHON" "$DEPENDENCIES" "$MIRROR" "$REPLAY"
+            for diff in "$diagnostics"/*.diff; do
+              if [[ -f "$diff" ]]; then
+                printf -- '- Difference: `%s`\n' "${diff##*/}"
+              fi
+            done
+            if [[ "$REPLAY" != success ]]; then
+              printf '\nOpen the first failed step and download the national-z3-replay-diagnostics artifact.\n'
+            fi
+          } | tee "$diagnostics/status.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload failure diagnostics
+        if: ${{ failure() }}
+        timeout-minutes: 5
+        uses: actions/upload-artifact@v6
+        with:
+          name: national-z3-replay-diagnostics
+          path: ${{ runner.temp }}/national-z3-replay/
+          if-no-files-found: error
+          retention-days: 14
