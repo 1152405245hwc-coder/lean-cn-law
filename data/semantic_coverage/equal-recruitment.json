@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_06_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.hiring_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.raised_only"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.terms_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.job_exception_limited"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.disability_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.rural_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "31",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.distinct_scopes"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.court_iff"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.raised_suffices"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.rural_suffices"
+  },
+  {
+    "law_id": "cn_06_019",
+    "article": "62",
+    "module": "CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment",
+    "theorem": "CnLaw.Semantics.EqualRecruitment.contract_only"
+  }
+]

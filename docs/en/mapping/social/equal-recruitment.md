@@ -1,0 +1,16 @@
+## Employment Promotion Law · Hiring criteria, contract terms and a worker’s right to sue
+
+The [statute](https://www.jyg.gov.cn/rsj/zwxxgk/zc/gjfg/jycy/art/2022/art_e4fecc8f78e7429ab0c267e397024588.html) (`cn_06_019`) originally took effect on 1 January 2008. This topic uses the [amendment effective on 24 April 2015](https://www.samr.gov.cn/djzcj/zcfg/fl/art/2023/art_b1691ebb86de439abaaeae675d4947d7.html). The [Lean model](../../../../CnLaw/Semantics/Social/EmploymentPromotion/EqualRecruitment.lean) uses the theorem prefix `CnLaw.Semantics.EqualRecruitment`.
+
+| Provisions | Scope of the test | Public theorems |
+| --- | --- | --- |
+| Art. 27(2) | Check an employer’s refusal to hire a woman and the use of higher hiring standards because of sex separately. Once the nationally specified occupation or post exception is ruled out, raising the bar alone can qualify. | `hiring_iff`, `raised_only` |
+| Art. 27(3) | Once a woman is hired, check restrictions on marriage and childbirth in her employment contract separately. The occupational exception in the preceding paragraph does not carry over. | `terms_iff`, `job_exception_limited` |
+| Arts. 29(3) and 31 | The former covers disability discrimination by an employer during recruitment. The latter concerns discriminatory barriers to urban employment for rural workers, without an additional recruitment-stage condition. | `disability_iff`, `rural_iff`, `distinct_scopes` |
+| Art. 62 read with Art. 3(2) | Within these routes a worker may sue in a people’s court where the same conduct violates this law and constitutes employment discrimination. One qualifying route suffices. | `court_iff`, `raised_suffices`, `rural_suffices`, `contract_only` |
+
+Use consistent facts for one worker and one defendant. Identity, a national basis for the exception, sex as the reason, contractual content and the nature of the treatment or restriction require external findings. Reading Article 27(2) with Article 3(2), this model treats sex-based distinctions that violate Article 27(2) as employment discrimination. The conduct inputs for Articles 29 and 31 already include the corresponding assessment of discrimination. Disability or rural status alone is insufficient.
+
+For example, a higher standard imposed because of sex leaves the first route open if the occupational exception is unresolved. Proven disability discrimination in the same recruitment can still support a worker’s claim. If the only finding is a restriction on marriage in the employment contract, Article 27(3) can be breached even while its classification as employment discrimination remains unresolved. The classification of a childbirth restriction cannot fill that gap. An external finding is an input to this test and implies no prior administrative clearance to sue.
+
+[Articles 43 and 44 of the Law on the Protection of Women’s Rights and Interests](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html) also address recruitment conditions and service agreements. Only the specified routes under the Employment Promotion Law are checked here. Other causes of action, contract validity, court acceptance, success on the merits, damages and employment agency liability remain outside the model.
