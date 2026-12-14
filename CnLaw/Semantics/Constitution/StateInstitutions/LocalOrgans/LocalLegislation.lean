@@ -22,15 +22,15 @@ namespace CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation
 
 open CnLaw CnLaw.Organization
 @[legal_source] def source2004Art100p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨100,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨100,0⟩ "1"
     "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。"
 
 @[legal_source] def provincialLegislationScopeSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨100,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨100,0⟩ "1"
     "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。"
 
 @[legal_source] def cityLegislationScopeSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨100,0⟩ "2"
+  constitutionFamily.source .amended2018 ⟨100,0⟩ "2"
     "设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以依照法律规定制定地方性法规，报本省、自治区人民代表大会常务委员会批准后施行。"
 
 /-! ## 共用类型（非独立法律判断） -/
@@ -113,7 +113,7 @@ def localRegionModel :=
       (ordinaryLocalPowersReading, (provincialLegislationScope.expected, cityLegislationScope.expected))
     ]
 
-@[legal_auxiliary "仅由当前规则组的实际版别绑定限定地域权限输入"]
+@[edition_selection]
 abbrev Edition := CnLaw.Edition.Selection
   localRegionModel.supported
 
@@ -185,8 +185,6 @@ example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.const
     complete := by decide }
 
 
-
-
 @[legal_model] def cityBodies : CnLaw.LegalModel (List Body) :=
   CnLaw.LegalModel.mk cityLegislationReading expressBodies
 
@@ -218,8 +216,6 @@ example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.const
     complete := by decide }
 
 
-
-
 @[legal_model] def ordinaryLocalPowersModelBinding :=
   CnLaw.LegalModel.mk ordinaryLocalPowersReading ((competence, expressRegions, expressBodies, superiorSources, requiredProcedure, proceduralCompliance))
 
@@ -229,7 +225,6 @@ example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.const
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 /-! ### 模型回归 -/
@@ -254,33 +249,11 @@ example : competence (CnLaw.Edition.select .amended2018) .dividedCity .congress 
   Legislation.LocalLegislation.ordinaryLocalCompetence
     (if region == .dividedCity then .city else .province) facts
 
-@[legal_source] def legislationReservedHeading : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_035","2023-03-13",⟨11,0⟩,"1"⟩
-  quotation := "下列事项只能制定法律："
-
-@[legal_source] def legislationProvinceCompetence : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_035","2023-03-13",⟨80,0⟩,"1"⟩
-  quotation := "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。"
 
 @[legal_source] def legislationCityCompetence : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_02_035","2023-03-13",⟨81,0⟩,"1"⟩
   quotation := "设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。"
 
-@[legal_source] def legislationCityStart : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_035","2023-03-13",⟨81,0⟩,"3"⟩
-  quotation := "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。"
-
-@[legal_source] def legislationLocalMatters : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"1"⟩
-  quotation := "地方性法规可以就下列事项作出规定：（一）为执行法律、行政法规的规定，需要根据本行政区域的实际情况作具体规定的事项；（二）属于地方性事务需要制定地方性法规的事项。"
-
-@[legal_source] def legislationPriorRoute : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"2"⟩
-  quotation := "除本法第十一条规定的事项外，其他事项国家尚未制定法律或者行政法规的，省、自治区、直辖市和设区的市、自治州根据本地方的具体情况和实际需要，可以先制定地方性法规。"
-
-@[legal_source] def legislationCityMatterLimit : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"3"⟩
-  quotation := "设区的市、自治州根据本条第一款、第二款制定地方性法规，限于本法第八十一条第一款规定的事项。"
 
 def ordinaryLocalLawBridgeReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := cityLegislationScopeSource
@@ -288,13 +261,13 @@ def ordinaryLocalLawBridgeReading : CnLaw.Interpretation.Reading CnLaw.LawSource
   conclusion := "普通地方立法权限还取决于立法法明示的实际需要、事项范围、启动权限、法定保留及三类立法路径；不得仅据宪法机关名称推出权限。"
   scopeNote := "2023年立法法规范与2018年宪法的省、直辖市、设区市普通立法权限交集；此处仅处理已核定布尔前提，不判断自治州独立授权、批准、生效或个案事实。"
   supporting := [⟨provincialLegislationScopeSource,.relatedProvision,"宪法第100条第一款的制定权。"⟩,
-    ⟨legislationReservedHeading,.companionNorm,"立法保留规则；具体事项的归类另行核定，不凭标题判定。"⟩,
-    ⟨legislationProvinceCompetence,.companionNorm,"第80条实际需要与不抵触条件。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨11,0⟩,"1"⟩, quotation := "下列事项只能制定法律：" } : CnLaw.LawSource.SourceText),.companionNorm,"立法保留规则；具体事项的归类另行核定，不凭标题判定。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨80,0⟩,"1"⟩, quotation := "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。" } : CnLaw.LawSource.SourceText),.companionNorm,"第80条实际需要与不抵触条件。"⟩,
     ⟨legislationCityCompetence,.companionNorm,"第81条第一款事项范围、另有规定及抵触条件。"⟩,
-    ⟨legislationCityStart,.companionNorm,"第81条第三款启动步骤与时间。"⟩,
-    ⟨legislationLocalMatters,.companionNorm,"第82条第一款实施上位法及地方事务路径。"⟩,
-    ⟨legislationPriorRoute,.companionNorm,"第82条第二款先行立法及法定保留例外。"⟩,
-    ⟨legislationCityMatterLimit,.companionNorm,"第82条第三款再次限定设区市事项范围。"⟩]
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨81,0⟩,"3"⟩, quotation := "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。" } : CnLaw.LawSource.SourceText),.companionNorm,"第81条第三款启动步骤与时间。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"1"⟩, quotation := "地方性法规可以就下列事项作出规定：（一）为执行法律、行政法规的规定，需要根据本行政区域的实际情况作具体规定的事项；（二）属于地方性事务需要制定地方性法规的事项。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第一款实施上位法及地方事务路径。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"2"⟩, quotation := "除本法第十一条规定的事项外，其他事项国家尚未制定法律或者行政法规的，省、自治区、直辖市和设区的市、自治州根据本地方的具体情况和实际需要，可以先制定地方性法规。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第二款先行立法及法定保留例外。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"3"⟩, quotation := "设区的市、自治州根据本条第一款、第二款制定地方性法规，限于本法第八十一条第一款规定的事项。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第三款再次限定设区市事项范围。"⟩]
   assumptions := ["布尔输入均是外部已经核定的前提；未核定不能直接选择布尔值，本绑定不代替三态宪法权限判断。"]
   externalFacts := ["实际需要、兼容性、事项分类、特别法适用及启动依据、国家规范是否已经制定。"]
 

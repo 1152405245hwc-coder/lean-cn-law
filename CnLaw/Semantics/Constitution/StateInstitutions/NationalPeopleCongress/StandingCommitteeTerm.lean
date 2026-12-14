@@ -22,30 +22,15 @@ open CnLaw.LawSource (SourceText)
 
 /-! ## 第65条第二至五款：常委会组成人员的职务类别 -/
 
-@[legal_source] def committeeChairSource : SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "2"
-    "委员长，"
-
-@[legal_source] def committeeViceChairSource : SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "3"
-    "副委员长若干人，"
-
-@[legal_source] def committeeSecretarySource : SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "4"
-    "秘书长，"
-
-@[legal_source] def committeeMemberSource : SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "5"
-    "委员若干人。"
 
 def committeeOfficeReading : CnLaw.Interpretation.Reading SourceText where
-  source := committeeChairSource
+  source := (constitutionFamily.source .amended2018 ⟨65,0⟩ "2" "委员长，")
   methods := [.literal,.systematic]
   conclusion := "委员长、副委员长、秘书长、委员为常委会所列职务类别；若干人未指定数值。"
   scopeNote := "将明列职务表示为四个类型构造子，不据此推定任职人数或人员身份。"
-  supporting := [⟨committeeViceChairSource,.relatedProvision,"副委员长若干人。"⟩,
-    ⟨committeeSecretarySource,.relatedProvision,"秘书长。"⟩,
-    ⟨committeeMemberSource,.relatedProvision,"委员若干人。"⟩]
+  supporting := [⟨(constitutionFamily.source .amended2018 ⟨65,0⟩ "3" "副委员长若干人，"),.relatedProvision,"副委员长若干人。"⟩,
+    ⟨(constitutionFamily.source .amended2018 ⟨65,0⟩ "4" "秘书长，"),.relatedProvision,"秘书长。"⟩,
+    ⟨(constitutionFamily.source .amended2018 ⟨65,0⟩ "5" "委员若干人。"),.relatedProvision,"委员若干人。"⟩]
   assumptions := ["模型用构造子表示职务类别，不将每个构造子当作一个人员。"]
   externalFacts := ["具体人员的实际职务、身份与人数。"]
 
@@ -72,12 +57,9 @@ example : committeeOfficeTypeModel.expected.length = 4 := rfl
 
 /-! ## 第65条第六款：少数民族名额 -/
 
-@[legal_source] def source2018Art65p6 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "6"
-    "全国人民代表大会常务委员会组成人员中，应当有适当名额的少数民族代表。"
 
 def committeeMinorityReading : CnLaw.Interpretation.Reading SourceText where
-  source := source2018Art65p6
+  source := (constitutionFamily.source .amended2018 ⟨65,0⟩ "6" "全国人民代表大会常务委员会组成人员中，应当有适当名额的少数民族代表。")
   methods := [.literal]
   conclusion := "常委会组成人员中应有适当名额的少数民族代表，条文未指定数值。"
   scopeNote := "该常委会的代表名额，不直接沿用全国人大代表最低名额。"
@@ -97,12 +79,9 @@ example : minorityAllocationCompliance .undetermined = .undetermined := by decid
 
 /-! ## 第65条第七款：选举及罢免常委会组成人员 -/
 
-@[legal_source] def source2018Art65p7 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "7"
-    "全国人民代表大会选举并有权罢免全国人民代表大会常务委员会的组成人员。"
 
 def committeeElectionReading : CnLaw.Interpretation.Reading SourceText where
-  source := source2018Art65p7
+  source := (constitutionFamily.source .amended2018 ⟨65,0⟩ "7" "全国人民代表大会选举并有权罢免全国人民代表大会常务委员会的组成人员。")
   methods := [.literal]
   conclusion := "全国人大选举并有权罢免常委会组成人员。"
   scopeNote := "机关与人员关系，不确认个人资格、投票或个案罢免是否有效。"
@@ -125,16 +104,13 @@ example : electsOrMayRemoveMembers npcscOrgId npcscOrgId = false := by decide
 
 /-! ## 第66条第一款：届期与履职延续 -/
 
-@[legal_source] def source2018Art66p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨66,0⟩ "1"
-    "全国人民代表大会常务委员会每届任期同全国人民代表大会每届任期相同，它行使职权到下届全国人民代表大会选出新的常务委员会为止。"
 
 def committeeTermReading : CnLaw.Interpretation.Reading SourceText where
-  source := source2018Art66p1
+  source := (constitutionFamily.source .amended2018 ⟨66,0⟩ "1" "全国人民代表大会常务委员会每届任期同全国人民代表大会每届任期相同，它行使职权到下届全国人民代表大会选出新的常务委员会为止。")
   methods := [.literal,.systematic]
   conclusion := "常委会届期同本届全国人大相同，行权延续至下届人大选出新常委会为止。"
   scopeNote := "届期相等与继续履职为不同判断；不能把届期届满自动当作新常委会已选出。"
-  supporting := [⟨Congress.source2018Art60p2,.relatedProvision,"非常情况可依法延长本届全国人大届期；实际是否延长须核定。"⟩]
+  supporting := [⟨(constitutionFamily.source .amended2018 ⟨60,0⟩ "2" "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。"),.relatedProvision,"非常情况可依法延长本届全国人大届期；实际是否延长须核定。"⟩]
   externalFacts := ["对应两机关实际届期、下届人大是否已经选出新常委会。"]
 
 /-- 第66条第一款以相应全国人大的届期为输入；届期可能依第60条延长。
@@ -159,12 +135,9 @@ example : outgoingContinues .undetermined = .undetermined := by decide
 
 /-! ## 第66条第二款：委员长、副委员长不得连续任职超过两届 -/
 
-@[legal_source] def source2018Art66p2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨66,0⟩ "2"
-    "委员长、副委员长连续任职不得超过两届。"
 
 def committeeTermLimitReading : CnLaw.Interpretation.Reading SourceText where
-  source := source2018Art66p2
+  source := (constitutionFamily.source .amended2018 ⟨66,0⟩ "2" "委员长、副委员长连续任职不得超过两届。")
   methods := [.literal]
   conclusion := "委员长、副委员长连续任职至多两届，含第二届；本款未明定其余常委会职务的届数上限。"
   scopeNote := "仅该款两类职务和连续任职届数，不推定其他法源无限制。"

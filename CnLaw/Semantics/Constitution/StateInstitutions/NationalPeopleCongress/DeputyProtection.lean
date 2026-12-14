@@ -32,13 +32,10 @@ open CnLaw.Organization
   | .sitting => presidium.not
   | .recess => standingCommittee.not
 
-@[legal_source] def protectionSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨74,0⟩ "1"
-    "全国人民代表大会代表，非经全国人民代表大会会议主席团许可，在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判。"
 
 @[legal_model] def protectionBinding :=
   CnLaw.LegalModel.mk
-    { source := protectionSource, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨74,0⟩ "1" "全国人民代表大会代表，非经全国人民代表大会会议主席团许可，在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判。"), methods := [.literal]
       conclusion := "人大开会期间须主席团许可，闭会期间须常委会许可，否则代表不受逮捕或刑事审判。"
       scopeNote := "许可须针对该代表及措施；未知许可不作否定认定。" }
     ((protectionApplies))

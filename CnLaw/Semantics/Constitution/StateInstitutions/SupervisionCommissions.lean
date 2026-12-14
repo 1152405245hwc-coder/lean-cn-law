@@ -44,15 +44,12 @@ open CnLaw CnLaw.TemporalValidity CnLaw.Semantics.OrganizationAuthority
 
 
 @[legal_source] def source2018Art124p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨124,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨124,0⟩ "1"
     "中华人民共和国设立国家监察委员会和地方各级监察委员会。"
 
-@[legal_source] def source2018Art129p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨129,0⟩ "1"
-    "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
 
 @[legal_source] def source2004Art124p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨124,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨124,0⟩ "1"
     "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
 
 @[legal_source] def source2018Amendment52 : CnLaw.LawSource.SourceText where
@@ -64,7 +61,7 @@ open CnLaw CnLaw.TemporalValidity CnLaw.Semantics.OrganizationAuthority
     { source := source2018Art124p1, methods := [.literal]
       conclusion := "2018修正案增加监察委员会条文，原第124条法院条文移至第129条。"
       scopeNote := "只表示已核实修正动作和版本，不由机构设立推定具体权限。"
-      supporting := [⟨source2004Art124p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art129p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Amendment52,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨source2004Art124p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨129,0⟩ "1" "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Amendment52,.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((amendment))
 
 /-- 本专题只选择经核对的2004、2018版，不扩展到未纳入本模型的其他历史正文。 -/
@@ -109,13 +106,10 @@ level 确定国家或地方层级，directorTerm、congressTerm 采用同一届�
 @[legal_model] def directorTermWithinArt124 (level : Level) (directorTerm congressTerm consecutiveTerms : Nat) : Prop :=
   directorTerm = congressTerm ∧ (level = .national → consecutiveTerms ≤ 2)
 
-@[legal_source] def source2018Art124p6 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨124,0⟩ "6"
-    "监察委员会主任每届任期同本级人民代表大会每届任期相同。国家监察委员会主任连续任职不得超过两届。"
 
 @[legal_model] def supervisionDirectorTermModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art124p6, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨124,0⟩ "6" "监察委员会主任每届任期同本级人民代表大会每届任期相同。国家监察委员会主任连续任职不得超过两届。"), methods := [.literal]
       conclusion := "监察委员会主任每届任期同本级人大，国家监察委员会主任连续任职不得超过两届。"
       scopeNote := "两届限制仅国家监察委员会主任；个案职位及届数另查。" }
     ((directorTermWithinArt124))

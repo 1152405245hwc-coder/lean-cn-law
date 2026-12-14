@@ -306,7 +306,7 @@ def functionModel12 :=
 def functionModels : List (Nat × CnLaw.LegalModel.Versioned CnLaw.Semantics.Constitution.Edition (List Function)) :=
   [(1,functionModel1), (2,functionModel2), (3,functionModel3), (4,functionModel4), (5,functionModel5), (6,functionModel6), (7,functionModel7), (8,functionModel8), (9,functionModel9), (10,functionModel10), (11,functionModel11), (12,functionModel12)]
 
-@[legal_auxiliary "版别范围由十二项实际模型派生"]
+@[edition_selection]
 abbrev Edition := CnLaw.Edition.Selection
   (CnLaw.LegalModel.Versioned.supportedAcross constitutionFamily (functionModels.map Prod.snd))
 
@@ -613,7 +613,6 @@ example : eighthItemScope (CnLaw.Edition.select .amended2018) .leadManageSupervi
   CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item6Mapping rfl
 
 
-
 @[legal_model] def historicalFunctions1982Item8Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions1982Item8 :=
   { entries := [("民政",[.leadManageCivilAffairs]), ("公安",[.leadManagePublicSecurity]), ("司法行政",[.leadManageJudicialAdministration]), ("监察",[.leadManageSupervision])]
     termsPresent := by decide
@@ -629,7 +628,6 @@ example : eighthItemScope (CnLaw.Edition.select .amended2018) .leadManageSupervi
 
 @[legal_model] def historicalFunctions1999Item8Mapping : CnLaw.LegalModel.EnumerationMapping functionModel8.case3 :=
   CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item8Mapping rfl
-
 
 
 @[legal_model] def historicalFunctions2004Item6Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions2004Item6 :=

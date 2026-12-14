@@ -18,7 +18,7 @@ class ConformanceTest(unittest.TestCase):
     def setUpClass(cls):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes", "CnLaw.Kernel.DatedReference"], cwd=ROOT, check=True)
 
-    def audit(self, body, discover=False, strict_validity=False):
+    def audit(self, body, discover=False, strict_validity=False, extra_modules=()):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / (MODULE.replace(".", "/") + ".lean")
@@ -36,6 +36,14 @@ class ConformanceTest(unittest.TestCase):
                 action_dest.symlink_to(action_source)
             except OSError:
                 shutil.copy2(action_source, action_dest)
+            # Additional actual Semantics dependencies used by a particular
+            # cross-file fixture must share its isolated module root.
+            for module in extra_modules:
+                rel = Path(*module.split(".")).with_suffix(".olean")
+                origin = ROOT / ".lake/build/lib/lean" / rel
+                target = root / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(origin, target)
             user_imports = []
             while body.startswith("import "):
                 line, _, body = body.partition("\n")
@@ -747,6 +755,48 @@ end EditionEvidenceFixture
         bad = self.audit(no_family, strict_validity=True)
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("direct Edition.Family must be marked", bad.stdout)
+
+    def test_cross_file_raw_source_is_rejected_but_bound_model_or_local_citation_is_not(self):
+        fixture = """
+import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Establishment
+namespace CrossSourceFixture
+open CnLaw.Semantics.Constitution.LocalOrgans
+@[legal_model] def bound : LegalModel Nat :=
+  ⟨{ source := standingCommitteeSource, methods := [.literal], conclusion := "fixture",
+     scopeNote := "synthetic test; not a legal conclusion" }, 1⟩
+end CrossSourceFixture
+""".lstrip()
+        imports = ("CnLaw.Semantics.Constitution.Editions",
+                   "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Establishment")
+        bad = self.audit(fixture, strict_validity=True, extra_modules=imports)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("cross-file legal_source reference", bad.stdout)
+        good = self.audit(fixture.replace("standingCommitteeSource",
+                                           "standingCommitteeScope.reading.source"), strict_validity=True, extra_modules=imports)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+
+    def test_generated_edition_selection_only_exposes_actual_members(self):
+        fixture = """
+namespace ScopeMembersFixture
+inductive V where | earlier | later deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"scope_fixture", [(.earlier, ⟨⟨"scope_fixture","v1"⟩,"Fixture"⟩),
+    (.later, ⟨⟨"scope_fixture","v2"⟩,"Fixture"⟩)],
+    by decide, by decide, by decide, by decide, []⟩
+@[edition_selection] abbrev Scope := Edition.Selection [V.earlier]
+@[legal_auxiliary "exercise a proved scope member"] def chosen : Scope := .earlier
+example : chosen.val = V.earlier := rfl
+end ScopeMembersFixture
+"""
+        good = self.audit(fixture, strict_validity=True)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        # A separate Lean fixture exercises the actual membership failure;
+        # no generated constructor for the unbound later version exists.
+        bad = fixture.replace("def chosen : Scope := .earlier",
+                              "def chosen : Scope := .later")
+        with self.assertRaises(subprocess.CalledProcessError) as rejected:
+            self.audit(bad, strict_validity=True)
+        self.assertIn("Scope.later", rejected.exception.stdout)
 
     def test_cross_version_input_requires_unified_model_but_single_version_does_not(self):
         setup = """

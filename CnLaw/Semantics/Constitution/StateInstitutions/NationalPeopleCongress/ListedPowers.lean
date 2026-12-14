@@ -50,27 +50,27 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   | .sarEstablishment | .sarSystem | .warAndPeace => FactStatus.ofBool (action == .decide)
 
 @[legal_source] def source2018Art62p1Item10 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨62,0⟩ "1"
     "（十）审查和批准国民经济和社会发展计划和计划执行情况的报告；"
 
 @[legal_source] def source2018Art62p1Item11 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨62,0⟩ "1"
     "（十一）审查和批准国家的预算和预算执行情况的报告；"
 
 @[legal_source] def source2018Art62p1Item12 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨62,0⟩ "1"
     "（十二）改变或者撤销全国人民代表大会常务委员会不适当的决定；"
 
 @[legal_source] def source2018Art62p1Item13 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨62,0⟩ "1"
     "（十三）批准省、自治区和直辖市的建置；"
 
 @[legal_source] def source2018Art62p1Item14 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨62,0⟩ "1"
     "（十四）决定特别行政区的设立及其制度；"
 
 @[legal_source] def source2018Art62p1Item15 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨62,0⟩ "1"
     "（十五）决定战争和和平的问题；"
 
 @[legal_model] def listedFunctionsModelBinding :=
@@ -174,13 +174,10 @@ basis 是针对具体 matter 的外部依据评估；即使机关为人大，缺
     .explicit (fun m => (basis.map (fun assess => assess m)).getD .undetermined)
   (FactStatus.ofBool (some actor == orgIdOfBody .npc)).and (other.assess .negated matter)
 
-@[legal_source] def source2018Art62p1Item16 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（十六）应当由最高国家权力机关行使的其他职权。"
 
 @[legal_model] def residualPowerModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art62p1Item16, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（十六）应当由最高国家权力机关行使的其他职权。"), methods := [.literal]
       conclusion := "全国人大行使应当由最高国家权力机关行使的其他职权。"
       scopeNote := "其他事项是否应属最高国家权力机关须有依据，缺证待定。" }
     (((fun actor matter basis => otherPower (Matter := _root_.Unit) actor matter basis)))

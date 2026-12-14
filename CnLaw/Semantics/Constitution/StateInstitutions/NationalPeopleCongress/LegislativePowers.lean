@@ -40,24 +40,12 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def holder (_ : Function) := orgIdOfBody .npc
 
 
-@[legal_source] def source2018Art62p1Item1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（一）修改宪法；"
-
-@[legal_source] def source2018Art62p1Item2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（二）监督宪法的实施；"
-
-@[legal_source] def source2018Art62p1Item3 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（三）制定和修改刑事、民事、国家机构的和其他的基本法律；"
-
 @[legal_model] def legislativeFunctionsModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art62p1Item1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（一）修改宪法；"), methods := [.literal]
       conclusion := "全国人大修改宪法、监督实施，并制定修改基本法律。"
       scopeNote := "基本法律性质和具体程序须另查。"
-      supporting := [⟨source2018Art62p1Item2,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art62p1Item3,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（二）监督宪法的实施；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（三）制定和修改刑事、民事、国家机构的和其他的基本法律；"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((holder))
 
 @[legal_model] def legislativeFunctions : CnLaw.LegalModel (List Function) :=
@@ -71,7 +59,6 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
     complete := by decide }
 
 
-
 /-! ## 第64条：修宪提议与不同议案的表决（第一款法源复用） -/
 
 /-! ### 修宪提议 -/
@@ -82,7 +69,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   committeeProposes || (total > 0 && deputies ≤ total && 5 * deputies ≥ total)
 
 @[legal_source] def source2018Art64p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨64,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨64,0⟩ "1"
     "宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。"
 
 @[legal_model] def amendmentProposalModelBinding :=
@@ -108,16 +95,13 @@ motion 决定严格或包含等号的门槛；actor 须为全国人大，yes 不
     | .constitutionalAmendment => 3 * yes ≥ 2 * total
     | .lawOrOtherBill => 2 * yes > total
 
-@[legal_source] def source2018Art64p2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨64,0⟩ "2"
-    "法律和其他议案由全国人民代表大会以全体代表的过半数通过。"
 
 @[legal_model] def adoptionVoteModelBinding :=
   CnLaw.LegalModel.mk
     { source := source2018Art64p1, methods := [.literal]
       conclusion := "修宪须全体代表三分之二以上，法律及其他议案须全体代表过半数。"
       scopeNote := "只核验赞成票法定门槛，不等于会议出席条件或程序合法。"
-      supporting := [⟨source2018Art64p2,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2018 ⟨64,0⟩ "2" "法律和其他议案由全国人民代表大会以全体代表的过半数通过。"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((adoptedByVote))
 
 @[legal_model] def motionTypes : CnLaw.LegalModel (List Motion) :=
@@ -129,7 +113,6 @@ motion 决定严格或包含等号的门槛；actor 须为全国人大，yes 不
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 /-! ## 共享动作概念的本条解释适配

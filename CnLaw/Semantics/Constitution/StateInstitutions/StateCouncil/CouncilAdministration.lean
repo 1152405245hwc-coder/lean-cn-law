@@ -42,11 +42,11 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   (FactStatus.ofBool (actor == stateCouncilOrgId && listed)).and inappropriate
 
 @[legal_source] def source2018Art89p1Item13 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨89,0⟩ "1"
     "（十三）改变或者撤销各部、各委员会发布的不适当的命令、指示和规章；"
 
 @[legal_source] def source2018Art89p1Item14 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨89,0⟩ "1"
     "（十四）改变或者撤销地方各级国家行政机关的不适当的决定和命令；"
 
 @[legal_model] def administrativeReviewModelBinding : CnLaw.LegalModel (OrgId → ReviewAction → Issuer → Instrument → FactStatus → FactStatus) :=
@@ -132,7 +132,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
     [Division.autonomousPrefecture,.county,.autonomousCounty,.city].contains unit)
 
 @[legal_source] def provincialDivisionBindingSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨89,0⟩ "1"
     "（十五）批准省、自治区、直辖市的区域划分，批准自治州、县、自治县、市的建置和区域划分；"
 
 @[legal_model] def provincialDivisionBinding : CnLaw.LegalModel
@@ -189,16 +189,16 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   FactStatus.all [.ofBool (actor == stateCouncilOrgId),
     (area.map (fun a => FactStatus.ofBool (a == .subprovincial))).getD .undetermined,basis]
 
-/-- 复用两个机关权限地域比较的同一法源对象，不重复抄录版本原文。 -/
-@[legal_source] abbrev source2018Art89p1Item16 : CnLaw.LawSource.SourceText :=
-  CommitteeDecisions.subprovincialScopeSource
+/-- 本项两处语义绑定共享核对后的国务院紧急状态权限原文。 -/
+@[legal_source] def source2018Art89p1Item16 : CnLaw.LawSource.SourceText :=
+  (constitutionFamily.source .amended2018 ⟨89,0⟩ "1" "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；")
 
 @[legal_source] def source1982Art89p1Item16 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .enacted1982 ⟨89,0⟩ "1"
+  constitutionFamily.source .enacted1982 ⟨89,0⟩ "1"
     "（十六）决定省、自治区、直辖市的范围内部分地区的戒严；"
 
 @[legal_source] def source2004Art89p1Item16 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨89,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨89,0⟩ "1"
     "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；"
 
 /-- 第16项名称沿革独立派生已建模版别，不再依赖第1—12项的版别范围。
@@ -229,7 +229,7 @@ def regimeModel :=
           scopeNote := "仅本项明列用语，具体适用须另核。" }) .emergency
   ] (projectionNames := ["originalRegimeBinding", "", "", "", "historicRegimeBinding", ""])
 
-@[legal_auxiliary "第16项自身的实际模型版别"]
+@[edition_selection]
 abbrev RegimeEdition := CnLaw.Edition.Selection regimeModel.supported
 
 /-- 由该项实际绑定取得这一版的术语。 -/
@@ -289,12 +289,9 @@ abbrev RegimeEdition := CnLaw.Edition.Selection regimeModel.supported
     (applicableBasis : PersonnelAction → FactStatus) :=
   FactStatus.all [.ofBool (actor == stateCouncilOrgId),administrativePersonnel,applicableBasis action]
 
-@[legal_source] def source2018Art89p1Item17 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
-    "（十七）审定行政机构的编制，依照法律规定任免、培训、考核和奖惩行政人员；"
 
 @[legal_model] def staffingAndPersonnelModelBinding : CnLaw.LegalModel ((OrgId → FactStatus → FactStatus) × (OrgId → PersonnelAction → FactStatus → (PersonnelAction → FactStatus) → FactStatus)) :=
-  ⟨{ source := source2018Art89p1Item17, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨89,0⟩ "1" "（十七）审定行政机构的编制，依照法律规定任免、培训、考核和奖惩行政人员；"), methods := [.literal]
      conclusion := "审定行政机构编制和依法管理行政人员是分列事项。"
      scopeNote := "机构及人员身份、任免等具体依据须核实。" },
    (approvesStaffing, personnel)⟩

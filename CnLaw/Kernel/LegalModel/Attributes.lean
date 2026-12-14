@@ -53,6 +53,45 @@ initialize editionFamilyTag : TagAttribute ←
     unless info.type.isAppOf ``CnLaw.Edition.Family do
       throwError "@[legal_edition_family] requires a direct Edition.Family declaration: {decl}"
 
+/-- 从已有版别选择类型生成可读的点号构造，不声明第二份范围。
+只有可证明属于实际集合的无参数归纳构造子才生成；不改变内核 Selection 的成员证明。 -/
+initialize editionSelectionTag : TagAttribute ←
+  registerTagAttribute `edition_selection "为实际版别集合生成有限构造"
+    (applicationTime := .afterCompilation) fun decl => do
+    let info ← getConstInfo decl
+    let some body := info.value? | throwError "edition_selection requires a Selection alias"
+    unless body.isAppOf ``CnLaw.Edition.Selection do
+      throwError "edition_selection requires an explicit Edition.Selection alias"
+    let args := body.getAppArgs
+    let some identity := args[0]?.bind Expr.constName? |
+      throwError "edition_selection requires a named identity type"
+    let scope := args[1]!
+    let inductiveInfo ← getConstInfoInduct identity
+    for ctor in inductiveInfo.ctors do
+      let ci ← getConstInfoCtor ctor
+      if ci.numFields != 0 || ci.numParams != 0 then
+        throwError "edition_selection requires unparameterized identity constructors"
+      let result ← (do
+        let value := mkConst ctor
+        let fn := mkApp3 (mkConst ``CnLaw.Edition.select) args[0]! scope value
+        let goal ← Meta.mkAppM ``Membership.mem #[scope, value]
+        let inst ← Meta.synthInstance (mkApp (mkConst ``Decidable) goal)
+        let test := mkApp2 (mkConst ``decide) goal inst
+        let reduced ← Meta.withTransparency .all (Meta.whnf test)
+        if reduced.isConstOf ``Bool.false then return none
+        unless reduced.isConstOf ``Bool.true do
+          throwError "edition_selection requires a closed, decidable edition set: {reduced}"
+        let proof ← Meta.mkDecideProof goal
+        return some (mkApp fn proof)
+        : MetaM (Option Expr)).run'
+      if let some value := result then
+        let name := decl.str ctor.getString!
+        let declaration : Declaration := .defnDecl {
+          name, levelParams := info.levelParams, type := mkConst decl, value,
+          hints := .regular 0, safety := .safe }
+        addDecl declaration
+        compileDecl declaration
+
 /-- 特定条文变迁（而非整部法律的版别替代）使用已登记的前后定位。 -/
 initialize provisionChangeTag : TagAttribute ←
   registerTagAttribute `legal_provision_change "标记法源与解释绑定的条文变迁模型" fun decl => do

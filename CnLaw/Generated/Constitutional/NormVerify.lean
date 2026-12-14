@@ -539,7 +539,7 @@ private def compareExtracted (edition : Edition) (i : Nat) (base r : Norm) : Opt
   if r.who != "国务院" then return false
   let actions ← observed r.what
   let binding ← councilFunctionBinding i
-  guard (edition == (CnLaw.Edition.select .amended2018) && r.quote == binding.quotation)
+  guard (edition == .amended2018 && r.quote == binding.quotation)
   let expected := binding.expected
   return decide (actions.Perm (expected.map ObservedAction.council))
 
@@ -562,7 +562,7 @@ def councilFunctionRegressions (constitution legislation2023 : CnLawNormVerify.S
     return r
   let comparison (i : Nat) (edit : Norm → Norm) : Option Bool := do
     let base ← selected i
-    compareExtracted (CnLaw.Edition.select .amended2018) i base (edit base)
+    compareExtracted .amended2018 i base (edit base)
   let corroborates (edition : String) : Option Bool := do
     let [r] ← (lookup ⟨.registered legislation2023.law,edition,⟨72,0⟩,"1"⟩ legislation2023).decode some | none
     return r.kind == .power && r.who == "国务院" && r.what == "根据宪法和法律，制定行政法规" &&
@@ -583,9 +583,9 @@ def councilFunctionRegressions (constitution legislation2023 : CnLawNormVerify.S
    comparison 5 (fun r => {r with what := "领导和管理经济工作和城乡建设"}) == some false,
    comparison 0 (fun r => {r with cond := ["未经核验的依据"]}) == none,
    comparison 1 (fun r => {r with who := ""}) == none,
-   item (CnLaw.Edition.select .amended2004) stateCouncilOrgId .leadAndManageEcologicalCivilization == none,
-   item (CnLaw.Edition.select .amended2018) npcOrgId .makeAdministrativeRegulations == none,
-   item (CnLaw.Edition.select .amended2018) stateCouncilOrgId (.submitBill stateCouncilOrgId) == none,
+   item .amended2004 stateCouncilOrgId .leadAndManageEcologicalCivilization == none,
+   item .amended2018 npcOrgId .makeAdministrativeRegulations == none,
+   item .amended2018 stateCouncilOrgId (.submitBill stateCouncilOrgId) == none,
    firstItemBasis stateCouncilOrgId .makeAdministrativeRegulations .undetermined == .undetermined,
    comparison 7 (fun r => {r with what := r.what.replace "司法行政等" "司法行政和监察等"}) == some false,
    comparison 8 (fun r => {r with what := "同外国缔结条约和协定，管理对外事务"}) == some true,
@@ -593,9 +593,9 @@ def councilFunctionRegressions (constitution legislation2023 : CnLawNormVerify.S
    comparison 9 (fun r => {r with what := "领导全国武装力量"}) == some false,
    comparison 11 (fun r => {r with what := r.what.replace "归侨和侨眷" "归侨"}) == some false,
    comparison 7 (fun r => {r with what := "领导和管理其他工作"}) == none,
-   eighthItemScope (CnLaw.Edition.select .amended2004) .leadManageSupervision (fun _ _ => .undetermined) == .established,
-   eighthItemScope (CnLaw.Edition.select .amended2018) .leadManageSupervision (fun _ _ => .undetermined) == .undetermined,
-   eighthItemScope (CnLaw.Edition.select .amended2018) .leadManageEducation (fun _ _ => .undetermined) == .undetermined,
+   eighthItemScope .amended2004 .leadManageSupervision (fun _ _ => .undetermined) == .established,
+   eighthItemScope .amended2018 .leadManageSupervision (fun _ _ => .undetermined) == .undetermined,
+   eighthItemScope .amended2018 .leadManageEducation (fun _ _ => .undetermined) == .undetermined,
    lookup ⟨.registered constitution.law,"2004-03-14",⟨89,0⟩,"1"⟩ constitution == .unavailableEdition,
    corroborates "2023-03-13" == some true,
    corroborates "2023-03-15" == none,

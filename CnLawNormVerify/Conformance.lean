@@ -490,12 +490,17 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: missing complete EnumerationMapping")
   let covered := dependencies env roots
   let mut byModule : Std.HashMap String (Array (Name × ConstantInfo)) := {}
+  let mut sourceUsers : Std.HashMap Name (Array Name) := {}
   let mut metadataOwners := families.map (fun f => (f.instrument, f.moduleName))
   for (n, c) in env.constants.toList do
     let m := moduleOf env n
     if modules.contains m then
       byModule := byModule.insert m ((byModule.getD m #[]).push (n, c))
     if ordinary m then
+      if (← findDeclarationRangesCore? n).isSome then
+        for dep in (c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])).toList.eraseDups do
+          if sourceTag.hasTag env dep && n != dep then
+            sourceUsers := sourceUsers.insert dep ((sourceUsers.getD dep #[]).push n)
       if let some body := c.value? then
         -- A mere alias of an imported version is not a second owner. A direct
         -- constructor has an independently maintained instrument identity.
@@ -559,6 +564,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       unless authored do continue
       let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
       for dep in refs do
+        if sourceTag.hasTag env dep && ordinary (moduleOf env dep) && moduleOf env dep != m then
+          let message := s!"{n}: cross-file legal_source reference {dep}; cite its law source locally or reuse the bound model"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
         if Lean.Linter.isDeprecated env dep then
           let message := s!"{n}: uses deprecated declaration {dep}"
           strictErrors := strictErrors.push message
@@ -578,7 +587,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         continue
       let model := modelTag.hasTag env n
       let source := sourceTag.hasTag env n
-      let auxiliary := (auxiliaryTag.getParam? env n).isSome
+      let auxiliary := (auxiliaryTag.getParam? env n).isSome || editionSelectionTag.hasTag env n
       let projection := projectionTag.hasTag env n
       let editionFamily := editionFamilyTag.hasTag env n
       let editionIdentity := families.any (fun f => f.identityType == n && f.moduleName == m)
@@ -764,6 +773,9 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
         unless validAnchor s.provision s.quotation && knownEdition s.provision do
           errors := errors.push s!"{n}: incomplete source anchor"
+        let users := (sourceUsers.getD n #[]).filter (fun u => moduleOf env u == m)
+        if users.size == 1 then
+          IO.println s!"REVIEW {n}: one compiled local source consumer; inline at first binding unless review evidence requires a separate declaration"
       else if versionMetadata then
         pure () -- family registration and its identity type are classified directly
       else if projection then

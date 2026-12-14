@@ -66,11 +66,11 @@ open CnLaw.Organization
 @[legal_model] def autonomousPrincipleSections : List Nat := [5,6]
 
 @[legal_source] def source2018Art95p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨95,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨95,0⟩ "1"
     "省、直辖市、县、市、市辖区、乡、民族乡、镇设立人民代表大会和人民政府。"
 
 @[legal_source] def source2018Art95p3 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨95,0⟩ "3"
+  constitutionFamily.source .amended2018 ⟨95,0⟩ "3"
     "自治区、自治州、自治县设立自治机关。自治机关的组织和工作根据宪法第三章第五节、第六节规定的基本原则由法律规定。"
 
 def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
@@ -110,7 +110,6 @@ def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
     complete := by decide }
 
 
-
 /-- 从已绑定的单位—机关配对解码原文单位，不另维护硬编码名称表。 -/
 @[legal_model] def unitFromText (text : String) : Option Unit := do
   let pairs ← ordinaryEstablishmentMapping.decode text <|> autonomousEstablishmentMapping.decode text
@@ -121,7 +120,7 @@ def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
   CnLaw.LegalModel.mk localEstablishmentReading ((requiredByArt95, unitsInFirstParagraph, autonomousUnits, unitFromText))
 
 @[legal_source] def source2018Art95p2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨95,0⟩ "2"
+  constitutionFamily.source .amended2018 ⟨95,0⟩ "2"
     "地方各级人民代表大会和地方各级人民政府的组织由法律规定。"
 
 def localOrganizationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
@@ -171,7 +170,6 @@ def localOrganizationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sour
     complete := by decide }
 
 
-
 /-! ### 模型回归 -/
 
 -- 民族乡是独立法定类别，不将名称近似等同于自治地方。
@@ -186,12 +184,9 @@ example : statutoryMatters .autonomousOrgan = [.organization,.work] := by decide
 
 @[legal_model] def organOfLocalStatePower : Organ := .congress
 
-@[legal_source] def source2018Art96p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨96,0⟩ "1"
-    "地方各级人民代表大会是地方国家权力机关。"
 
 def localStatePowerReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art96p1
+  source := (constitutionFamily.source .amended2018 ⟨96,0⟩ "1" "地方各级人民代表大会是地方国家权力机关。")
   methods := [.literal]
   conclusion := "地方各级人民代表大会是地方国家权力机关。"
   scopeNote := "机关性质，不推出所有具体职权或其实际行使。"
@@ -214,7 +209,7 @@ example : organOfLocalStatePower = .congress := rfl
 
 /-- 2018年宪法第96条第二款原文。声明不依赖抽取层。 -/
 @[legal_source] def standingCommitteeSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨96,0⟩ "2"
+  constitutionFamily.source .amended2018 ⟨96,0⟩ "2"
     "县级以上的地方各级人民代表大会设立常务委员会。"
 
 /-- 文义：以上含本数；本条只规定设置要求，不证明机关已实际设立。 -/
@@ -252,7 +247,6 @@ attribute [legal_auxiliary "县级以下不在第96条县级以上的明列层�
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 /-! ### 模型回归 -/

@@ -32,13 +32,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
   | .preside | .convene => o == .chair
   | .assist => o == .viceChair || o == .secretaryGeneral
 
-@[legal_source] def source2018Art68p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨68,0⟩ "1"
-    "全国人民代表大会常务委员会委员长主持全国人民代表大会常务委员会的工作，召集全国人民代表大会常务委员会会议。副委员长、秘书长协助委员长工作。"
 
 @[legal_model] def committeeOfficersModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art68p1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨68,0⟩ "1" "全国人民代表大会常务委员会委员长主持全国人民代表大会常务委员会的工作，召集全国人民代表大会常务委员会会议。副委员长、秘书长协助委员长工作。"), methods := [.literal]
       conclusion := "委员长主持常委会工作、召集常委会会议；副委员长和秘书长协助。"
       scopeNote := "主持、召集及协助不是同一职权。" }
     ((officerTask))
@@ -54,7 +51,6 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
     complete := by decide }
 
 
-
 /-! ## 第68条第2款：委员长会议 -/
 
 /-- 第68条第二款名单为委员长、副委员长、秘书长，不含普通委员。名单描述职务类别而非人员数。 -/
@@ -64,7 +60,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 @[legal_model] def chairMeetingWork (important daily : FactStatus) := important.and daily
 
 @[legal_source] def chairMeetingBindingSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨68,0⟩ "2"
+  constitutionFamily.source .amended2018 ⟨68,0⟩ "2"
     "委员长、副委员长、秘书长组成委员长会议，处理全国人民代表大会常务委员会的重要日常工作。"
 
 @[legal_model] def chairMeetingBinding :=
@@ -80,7 +76,6 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 @[legal_model] def chairMeetingWorkModelBinding :=
@@ -99,13 +94,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 @[legal_model] def owes (actor recipient : OrgId) (_ : Accountability) :=
   actor == npcscOrgId && recipient == npcOrgId
 
-@[legal_source] def source2018Art69p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨69,0⟩ "1"
-    "全国人民代表大会常务委员会对全国人民代表大会负责并报告工作。"
 
 @[legal_model] def committeeAccountabilityModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art69p1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨69,0⟩ "1" "全国人民代表大会常务委员会对全国人民代表大会负责并报告工作。"), methods := [.literal]
       conclusion := "常委会向全国人大负责并报告工作。"
       scopeNote := "两项义务相对主体相同，不等于授权。" }
     ((owes))
@@ -119,7 +111,6 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 /-! ## 第70条第1款：专门委员会与领导关系（2004、2018版） -/
@@ -143,26 +134,19 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 @[legal_model] def recessLeadership (leader : OrgId) (recess : FactStatus) :=
   (FactStatus.ofBool (leader == npcscOrgId)).and recess
 
-@[legal_source] def source2018Art70p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨70,0⟩ "1"
-    "全国人民代表大会设立民族委员会、宪法和法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
-
-@[legal_source] def source2004Art70p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨70,0⟩ "1"
-    "全国人民代表大会设立民族委员会、法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
 
 /-- 两版共享设立判断，法律委员会和宪法和法律委员会的明列范围由真实版别绑定区分。 -/
 @[legal_versioned_model] def specialCommitteeModel :=
   CnLaw.LegalModel.Versioned.ofCases constitutionFamily establishFor [
-    ({ source := source2004Art70p1, methods := [.literal,.historical]
+    ({ source := (constitutionFamily.source .amended2004 ⟨70,0⟩ "1" "全国人民代表大会设立民族委员会、法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"), methods := [.literal,.historical]
        conclusion := "2004年本款明列法律委员会；其他委员会须有需要。"
        scopeNote := "不把后版宪法和法律委员会名称反投历史版本。" }, false),
-    ({ source := source2018Art70p1, methods := [.literal,.historical]
+    ({ source := (constitutionFamily.source .amended2018 ⟨70,0⟩ "1" "全国人民代表大会设立民族委员会、宪法和法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"), methods := [.literal,.historical]
        conclusion := "人大设立明列专门委员会；其他专门委员会取决于需要，闭会时受常委会领导。"
        scopeNote := "委员会类型按版本区分；需要及闭会为事实。" }, true)
   ] (projectionNames := ["historicSpecialCommitteeBinding","specialCommitteeEstablishmentModelBinding"])
 
-@[legal_auxiliary "输入版别由本组实际法源绑定自动派生"]
+@[edition_selection]
 abbrev Edition := CnLaw.Edition.Selection specialCommitteeModel.supported
 
 /-- 仅在本组已绑定版别下选择设立规则。 -/
@@ -196,7 +180,6 @@ abbrev Edition := CnLaw.Edition.Selection specialCommitteeModel.supported
     complete := by decide }
 
 
-
 /-! ## 第70条第2款：研究、审议及拟订议案 -/
 
 /-- 研究、审议、拟订是第70条第二款的三项独立动作，不证明通过议案的权限。 -/
@@ -207,13 +190,10 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
 @[legal_model] def committeeProposalTask (_ : ProposalTask) (related underLeadership : FactStatus) :=
   related.and underLeadership
 
-@[legal_source] def source2018Art70p2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨70,0⟩ "2"
-    "各专门委员会在全国人民代表大会和全国人民代表大会常务委员会领导下，研究、审议和拟订有关议案。"
 
 @[legal_model] def committeeProposalModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art70p2, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨70,0⟩ "2" "各专门委员会在全国人民代表大会和全国人民代表大会常务委员会领导下，研究、审议和拟订有关议案。"), methods := [.literal]
       conclusion := "专门委员会在领导关系下研究、审议和拟订有关议案。"
       scopeNote := "有关事项与领导关系须核实，不推定两份签署。" }
     ((committeeProposalTask))
@@ -229,7 +209,6 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
     complete := by decide }
 
 
-
 /-! ## 第71条第1款：特定问题调查及决议 -/
 
 /-- 人大或常委会是可能组织者，还必须证明机关认为必要且对象为特定问题；不直接从调查请求推出必要性。 -/
@@ -240,13 +219,10 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
 @[legal_model] def inquiryResolution (actor : OrgId) (onThisCommissionReport corresponding : FactStatus) :=
   FactStatus.all [.ofBool (actor == npcOrgId || actor == npcscOrgId), onThisCommissionReport, corresponding]
 
-@[legal_source] def source2018Art71p1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨71,0⟩ "1"
-    "全国人民代表大会和全国人民代表大会常务委员会认为必要的时候，可以组织关于特定问题的调查委员会，并且根据调查委员会的报告，作出相应的决议。"
 
 @[legal_model] def inquiryModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art71p1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨71,0⟩ "1" "全国人民代表大会和全国人民代表大会常务委员会认为必要的时候，可以组织关于特定问题的调查委员会，并且根据调查委员会的报告，作出相应的决议。"), methods := [.literal]
       conclusion := "全国人大或常委会在认为必要时组织特定问题调查委员会，并据其报告作相应决议。"
       scopeNote := "必要、特定问题、报告及相应性均须核实。" }
     (((mayOrganizeInquiry, inquiryResolution)))
@@ -260,13 +236,10 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
 @[legal_model] def owesMaterial (supplier : Supplier) (investigating related necessary forThisCommission : FactStatus) :=
   FactStatus.all [.ofBool (supplier != .other), investigating, related, necessary, forThisCommission]
 
-@[legal_source] def source2018Art71p2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨71,0⟩ "2"
-    "调查委员会进行调查的时候，一切有关的国家机关、社会团体和公民都有义务向它提供必要的材料。"
 
 @[legal_model] def inquiryMaterialsModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art71p2, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨71,0⟩ "2" "调查委员会进行调查的时候，一切有关的国家机关、社会团体和公民都有义务向它提供必要的材料。"), methods := [.literal]
       conclusion := "有关国家机关、社会团体和公民有义务向调查委员会供给必要材料。"
       scopeNote := "须确认调查、关联性、必要性及具体委员会。" }
     ((owesMaterial))
@@ -283,7 +256,6 @@ attribute [legal_auxiliary "不是本条明列提供材料义务主体"] Supplie
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 /-! ## 共享动作概念的本条解释适配

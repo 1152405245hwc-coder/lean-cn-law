@@ -22,9 +22,6 @@ open CnLaw.LawSource (SourceText)
 /-! ## 共用类型 -/
 
 
-
-
-
 /-- 第65条末款的机关职务类别；跨版全集包含后版新增监察机关，具体版别另行筛选。 -/
 @[legal_model, legal_non_action] inductive OfficeClass where
   | administration | supervision | adjudication | prosecution
@@ -36,8 +33,6 @@ open CnLaw.LawSource (SourceText)
   deriving DecidableEq, Repr
 
 /-! ## 第65条末款：常委会成员兼职限制（各版共用模型） -/
-
-
 
 
 def incompatibilityReadingFor (source : SourceText) (conclusion : String) :
@@ -59,7 +54,7 @@ def incompatibilityModel :=
       [.administration,.supervision,.adjudication,.prosecution]
   ] (projectionNames := ["historicIncompatibilityBinding","incompatibilityBinding"])
 
-@[legal_auxiliary "兼职限制的输入由该项实际绑定派生，不引用其他权力的版别名单"]
+@[edition_selection]
 abbrev Edition := CnLaw.Edition.Selection
   incompatibilityModel.supported
 
@@ -90,7 +85,6 @@ def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading So
     complete := by decide }
 
 
-
 @[legal_model] def incompatibilityConditionsModelBinding : CnLaw.LegalModel
     (Option OfficeClass → FactStatus → FactStatus → FactStatus) :=
   ⟨incompatibilityReading (CnLaw.Edition.select .amended2018), expressIncompatibility (CnLaw.Edition.select .amended2018)⟩
@@ -104,7 +98,6 @@ def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading So
     complete := by decide }
 
 
-
 @[legal_model] def historicIncompatibilityConditionsModelBinding : CnLaw.LegalModel
     (Option OfficeClass → FactStatus → FactStatus → FactStatus) :=
   ⟨incompatibilityReading (CnLaw.Edition.select .amended2004), expressIncompatibility (CnLaw.Edition.select .amended2004)⟩
@@ -116,8 +109,6 @@ example : expressIncompatibility (CnLaw.Edition.select .amended2018) (some .supe
 example : expressIncompatibility (CnLaw.Edition.select .amended2004) (some .supervision) .established .established = .negated := by decide
 
 /-! ## 第67条第6项：明列受监督机关（各版共用模型） -/
-
-
 
 
 def oversightReadingFor (source : SourceText) (conclusion : String) :
@@ -140,7 +131,7 @@ def oversightModel :=
   ] (projectionNames := ["historicOversightBinding","oversightBinding"])
 
 /-- 此项独立派生版本输入；同机关的第65条兼职限制不能扩大本项范围。 -/
-@[legal_auxiliary "监督对象的版本输入仅由该项的实际模型绑定派生"]
+@[edition_selection]
 abbrev OversightEdition := CnLaw.Edition.Selection
   oversightModel.supported
 
@@ -170,7 +161,6 @@ example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.consti
     complete := by decide }
 
 
-
 @[legal_model] def oversightActorModelBinding : CnLaw.LegalModel (OrgId → OversightTarget → Bool) :=
   ⟨oversightReading (CnLaw.Edition.select .amended2018), hasListedOversight (CnLaw.Edition.select .amended2018)⟩
 
@@ -181,7 +171,6 @@ example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.consti
     distinctTerms := by decide
     distinctValues := by decide
     complete := by decide }
-
 
 
 @[legal_model] def historicOversightActorModelBinding : CnLaw.LegalModel (OrgId → OversightTarget → Bool) :=

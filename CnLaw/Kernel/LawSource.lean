@@ -62,3 +62,16 @@ def PositionedSource.addressMatches (s : PositionedSource) : Bool :=
     else String.intercalate "." (s.position.path.map toString))
 
 end CnLaw.LawSource
+
+
+namespace CnLaw.Edition
+
+/-- 已登记法律家族提供简洁的法源绑定入口。版别必须有正式身份；
+条款定位与引文仍须由独立证据核验。 -/
+def Family.source [DecidableEq α] (family : Family α)
+    (version : α) (article : ArticleId) (paragraph quotation : String)
+    (registered : (family.reference? version).isSome = true := by decide) :
+    CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily family version article paragraph quotation registered
+
+end CnLaw.Edition

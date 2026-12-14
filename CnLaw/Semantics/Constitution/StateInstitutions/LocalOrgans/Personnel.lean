@@ -37,11 +37,11 @@ open CnLaw CnLaw.Organization
     localCongress, sameLevel]
 
 @[legal_source] def source2018Art101p1 : LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨101,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨101,0⟩ "1"
     "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
 
 @[legal_source] def source2004Art101p1 : LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨101,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨101,0⟩ "1"
     "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
 
 @[legal_model] def governmentOfficeBinding : LegalModel (List GovernmentOffice) :=
@@ -95,11 +95,11 @@ theorem governmentAuthority_iff (o : GovernmentOffice) (a : Action) (c l : FactS
 /-! ## 第101条第二款：县级以上人大的人事职权及检察长批准程序 -/
 
 @[legal_source] def source2004Art101p2 : LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨101,0⟩ "2"
+  constitutionFamily.source .amended2004 ⟨101,0⟩ "2"
     "县级以上的地方各级人民代表大会选举并且有权罢免本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
 
 @[legal_source] def source2018Art101p2 : LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨101,0⟩ "2"
+  constitutionFamily.source .amended2018 ⟨101,0⟩ "2"
     "县级以上的地方各级人民代表大会选举并且有权罢免本级监察委员会主任、本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
 
 @[legal_model, legal_non_action] inductive JudicialOffice where
@@ -121,7 +121,7 @@ def judicialOfficeModel :=
   ] (projectionNames := ["historicJudicialOfficeBinding","judicialOfficeBinding"])
 
 /-- 只接收实际绑定的版别；历史说明本身不扩大范围。 -/
-@[legal_auxiliary "从职务范围的实际法律模型派生版本输入"]
+@[edition_selection]
 abbrev Edition := CnLaw.Edition.Selection
   judicialOfficeModel.supported
 
@@ -154,7 +154,6 @@ example : LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutio
 @[legal_model] def approvalEvidence (office : JudicialOffice) (action : Action)
     (evidence : ApprovalStage → FactStatus) : FactStatus :=
   FactStatus.all ((approvalStages office action).map evidence)
-
 
 
 /-- 两版按各自正文和同一类型区分明列范围，而非从现行类型全集推断旧版权限。 -/

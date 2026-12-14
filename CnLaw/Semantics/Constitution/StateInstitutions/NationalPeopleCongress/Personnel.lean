@@ -74,36 +74,15 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
 @[legal_model] def Power.nominationEvidence (power : Power) (assessment : Nominator → FactStatus) : FactStatus :=
   power.nomination.elim .established assessment
 
-@[legal_source] def source2018Art62p1Item4 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（四）选举中华人民共和国主席、副主席；"
 
-@[legal_source] def source2018Art62p1Item5 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（五）根据中华人民共和国主席的提名，决定国务院总理的人选；根据国务院总理的提名，决定国务院副总理、国务委员、各部部长、各委员会主任、审计长、秘书长的人选；"
 
-@[legal_source] def source2018Art62p1Item6 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（六）选举中央军事委员会主席；根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
-
-@[legal_source] def source2018Art62p1Item7 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（七）选举国家监察委员会主任；"
-
-@[legal_source] def source2018Art62p1Item8 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（八）选举最高人民法院院长；"
-
-@[legal_source] def source2018Art62p1Item9 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
-    "（九）选举最高人民检察院检察长；"
 
 @[legal_model] def selectionRouteModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art62p1Item4, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（四）选举中华人民共和国主席、副主席；"), methods := [.literal]
       conclusion := "全国人大按所列职务分别选举或根据特定提名人决定人选。"
       scopeNote := "提名须针对该次人选；决定人选不等同于任命生效。"
-      supporting := [⟨source2018Art62p1Item5,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art62p1Item6,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art62p1Item7,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art62p1Item8,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art62p1Item9,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（五）根据中华人民共和国主席的提名，决定国务院总理的人选；根据国务院总理的提名，决定国务院副总理、国务委员、各部部长、各委员会主任、审计长、秘书长的人选；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（六）选举中央军事委员会主席；根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（七）选举国家监察委员会主任；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（八）选举最高人民法院院长；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（九）选举最高人民检察院检察长；"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     (((selection, Power.nominationEvidence)))
 
 /-- 保留完整职务—动作—提名人记录；交换不同职务的提名或决定方式会改变这份名单。 -/
@@ -130,35 +109,16 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
 @[legal_model] def removal (office : Office) : Power := ⟨npcOrgId, .remove, office, none⟩
 
 @[legal_source] def source2018Art63p1Item1 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨63,0⟩ "1"
     "（一）中华人民共和国主席、副主席；"
 
-@[legal_source] def source2018Art63p1Item2 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
-    "（二）国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长；"
-
-@[legal_source] def source2018Art63p1Item3 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
-    "（三）中央军事委员会主席和中央军事委员会其他组成人员；"
-
-@[legal_source] def source2018Art63p1Item4 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
-    "（四）国家监察委员会主任；"
-
-@[legal_source] def source2018Art63p1Item5 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
-    "（五）最高人民法院院长；"
-
-@[legal_source] def source2018Art63p1Item6 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
-    "（六）最高人民检察院检察长。"
 
 @[legal_model] def removalRouteModelBinding :=
   CnLaw.LegalModel.mk
     { source := source2018Art63p1Item1, methods := [.literal]
       conclusion := "全国人大有权罢免各项所列职务。"
       scopeNote := "本条未列提名条件，其他程序法源另查。"
-      supporting := [⟨source2018Art63p1Item2,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art63p1Item3,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art63p1Item4,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art63p1Item5,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Art63p1Item6,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1" "（二）国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1" "（三）中央军事委员会主席和中央军事委员会其他组成人员；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1" "（四）国家监察委员会主任；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1" "（五）最高人民法院院长；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1" "（六）最高人民检察院检察长。"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((removal))
 
 @[legal_source] def source2018Art63Heading : CnLaw.LawSource.SourceText :=
