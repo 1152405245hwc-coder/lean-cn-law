@@ -48,7 +48,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   deriving DecidableEq, Repr
 
 /-- 按各版明列职务确定人事依据和闭会要求，2004年不会产生国家监察委员会路线。 -/
-private def routeFor (modern : Bool) : Office → Option Route
+@[legal_model] private def routeFor (modern : Bool) : Office → Option Route
   | .cabinet o =>
     if [Personnel.Office.minister,.commissionDirector,.auditorGeneral,.secretaryGeneral].contains o
     then some ⟨9,.decideCandidate,.nomination .premier,true⟩ else none
@@ -138,6 +138,13 @@ route 给出版本化的法定行为、是否闭会及依据类型。若无路�
   let r ← route edition office
   return FactStatus.all [.ofBool (actor == npcscOrgId && requested == r.action),
     if r.recessRequired then recess else .established, evidence r.basis]
+
+/-- 同一路线的程序判断在两版分别绑定，事实缺证不因版别选择而消失。 -/
+@[legal_model] def appointmentProcedure2018 :=
+  LegalModel.mk remainingAppointmentRoutesModelBinding.reading (supported .amended2018)
+
+@[legal_model] def appointmentProcedure2004 :=
+  LegalModel.mk historicAppointmentsBinding.reading (supported .amended2004)
 
 @[legal_model] def cabinetRouteBinding : LegalModel (Office → Option Route) :=
   ⟨{ source := cabinetRouteSource, methods := [.literal]

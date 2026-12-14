@@ -130,7 +130,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
   deriving DecidableEq, Repr
 
 /-- 第70条区分各版本明列委员会及因需要设立的其他委员会。后者需外部依据。 -/
-private def establishFor (modern : Bool) (actor : OrgId) (s : Specialty)
+@[legal_model] private def establishFor (modern : Bool) (actor : OrgId) (s : Specialty)
     (needed : FactStatus) : FactStatus :=
   if actor != npcOrgId then .negated else
   match s with
