@@ -728,6 +728,40 @@ class RSIDigestTests(unittest.TestCase):
             self.assertEqual(parsed["merged_prs_window"], 1)
             self.assertEqual(parsed["open_prs_mergeability_unknown"], 0)
 
+    def test_known_hotspots_and_high_impact_infra_scope(self) -> None:
+        for rel in (
+            "results/unified_defects_ledger.json",
+            "site/assets/defects_ledger.json",
+            "site/docs/dashboard.html",
+            "site/en/docs/dashboard.html",
+            "site/defects/index.html",
+            "site/en/defects/index.html",
+        ):
+            self.assertIn(rel, rsi.KNOWN_HOTSPOT_FILES)
+
+        for path in (
+            ".github/workflows/ci.yml",
+            "./.github/workflows/ci.yml",
+            "scripts/verify_all.py",
+            "scripts/check_semantics_conformance.py",
+            "scripts/verification/verify.py",
+            "scripts/sync_registry.py",
+            "./scripts/sync_registry.py",
+            "CnLaw/Kernel/TemporalValidity.lean",
+            r".\CnLaw\Kernel\Norm.lean",
+            ".agents/skills/lean-cn-law-pr-review/SKILL.md",
+        ):
+            self.assertTrue(rsi.is_high_impact_infra_path(path), path)
+            self.assertNotIn(path, rsi.CONSTITUTIONAL_PATHS)
+            self.assertNotIn(rsi.LABEL_OWNER_DECISION, rsi.classify_pr([path], []))
+
+        for path in (
+            "CnLaw/Semantics/Social/Labor.lean",
+            "scripts/contribution_brief.py",
+            "docs/mapping/social/labor.md",
+        ):
+            self.assertFalse(rsi.is_high_impact_infra_path(path), path)
+
 
 if __name__ == "__main__":
     unittest.main()
