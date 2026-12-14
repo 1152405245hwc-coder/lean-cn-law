@@ -8,22 +8,61 @@ private def identityFields : LawIdentity → List (String × Json)
   | .registered id => [("registration", toJson "registered"), ("law", toJson id), ("title", toJson "")]
   | .pending key title => [("registration", toJson "pending"), ("law", toJson key), ("title", toJson title)]
 
+/-- 消去实际可计算的字段投影，但不展开法律计算本身。版本参数从
+(Reading × parameters).2 取得时，不应将被丢弃的 Reading 计为判断依赖。 -/
+private partial def judgmentReferences (value : Expr) : MetaM (Array Name) := do
+  let projected := match value with
+    | .proj .. => true
+    | _ => value.getAppFn.constName?.any fun name =>
+      name == ``Prod.snd || name == ``LegalModel.Versioned.EditionCase.parameters
+  if projected && !value.hasLooseBVars then
+    let reduced ← Meta.whnf value
+    if reduced != value then return ← judgmentReferences reduced
+  match value with
+  | .app f a => return (← judgmentReferences f) ++ (← judgmentReferences a)
+  | .lam _ t b _ | .forallE _ t b _ =>
+    return (← judgmentReferences t) ++ (← judgmentReferences b)
+  | .letE _ t v b _ =>
+    return (← judgmentReferences t) ++ (← judgmentReferences v) ++ (← judgmentReferences b)
+  | .mdata _ e | .proj _ _ e => judgmentReferences e
+  | _ => return value.getUsedConstants
+
+/-- 取实际 LegalModel 构造的 expected 字段；不抽取 Reading 的依赖。 -/
+private def expectedReferences (value : Expr) : MetaM (Array Name) := do
+  if value.isAppOf ``LegalModel.Versioned.caseAt then
+    let args := value.getAppArgs
+    -- The trailing membership proof may retain the elaborated source data.
+    -- Only the actual versioned rule argument is a judgment dependency.
+    return args[args.size - 3]!.getUsedConstants
+  if value.constName?.isSome then return value.getUsedConstants
+  let body ← Meta.whnf value
+  if body.isAppOf ``LegalModel.mk then
+    return ← judgmentReferences body.getAppArgs.back!
+  return #[]
+
 /-- 解释引用另一模型的原文不等于复用其法律判断。
-直接绑定从 expected 字段而非整个 Reading 取得判断依赖；
+直接绑定和每一版本的实际规则均只从 expected 取得判断依赖；
 版本化投影及直接模型别名仍保留实际规则来源。 -/
 def modelMeaningReferences (info : ConstantInfo) : MetaM (Array Name) := do
   let typeRefs := info.type.getUsedConstants
   let some value := info.value? | return typeRefs
   let ty ← Meta.whnf info.type
-  if !ty.isAppOf ``LegalModel then return value.getUsedConstants ++ typeRefs
-  if value.isAppOf ``LegalModel.Versioned.caseAt || value.constName?.isSome then
-    return value.getUsedConstants ++ typeRefs
-  let body ← Meta.whnf value
-  if body.isAppOf ``LegalModel.mk then
-    return body.getAppArgs.back!.getUsedConstants ++ typeRefs
-  -- A nonreducible model declaration is a root in its own right. Do not
-  -- manufacture judgment dependencies from an opaque interpretation body.
-  return typeRefs
+  if ty.isAppOf ``LegalModel.Versioned then
+    let expr := mkConst info.name
+    let count ← Meta.whnf (← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[expr])
+    let .lit (.natVal n) := count | return typeRefs
+    let mut rules ← Meta.mkAppM ``LegalModel.Versioned.rules #[expr]
+    let mut refs := typeRefs
+    for _ in [:n] do
+      let row ← Meta.whnf rules
+      unless row.isAppOf ``List.cons do return refs
+      let args := row.getAppArgs
+      refs := refs ++ (← expectedReferences args[1]!)
+      rules := args[2]!
+    return refs
+  if ty.isAppOf ``LegalModel then
+    return (← expectedReferences value) ++ typeRefs
+  return value.getUsedConstants ++ typeRefs
 
 unsafe def discoverNormVerify : MetaM Unit := do
   let env ← getEnv

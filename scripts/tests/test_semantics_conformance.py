@@ -858,6 +858,35 @@ end SourceCoverageFixture
         self.assertIn("SourceCoverageFixture.second", second["models"])
         self.assertNotIn("SourceCoverageFixture.first", second["models"])
 
+    def test_versioned_source_projection_is_not_a_normative_model_dependency(self):
+        fixture = """
+namespace VersionSourceFixture
+inductive V where | old | new deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"fixture", [(.old, ⟨⟨"fixture","v1"⟩,"Fixture"⟩),
+    (.new, ⟨⟨"fixture","v2"⟩,"Fixture"⟩)], by decide, by decide, by decide, by decide, []⟩
+@[legal_model] def first : LegalModel Nat :=
+  ⟨{source := family.source .old ⟨1,0⟩ "1" "fixture",
+     methods := [.literal], conclusion := "first", scopeNote := "fixture"},1⟩
+@[legal_model] def computed (n : Nat) : Nat := n + 1
+@[legal_versioned_model] def second :=
+  LegalModel.Versioned.fromEditions family computed [
+    .at .old ⟨1,0⟩ "1" "fixture" (fun source => {
+      source := source, methods := [.literal], conclusion := "second", scopeNote := "fixture",
+      supporting := [⟨first.reading.source,.relatedProvision,"source only"⟩] }) 2,
+    .at .new ⟨1,0⟩ "1" "fixture" (fun source => {
+      source := source, methods := [.literal], conclusion := "second", scopeNote := "fixture",
+      supporting := [⟨first.reading.source,.historicalText,"source only"⟩] }) 3]
+end VersionSourceFixture
+"""
+        result = self.audit(fixture, discover=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+        for name in ("case0", "case1"):
+            case = next(r for r in rows if r["declaration"] == "VersionSourceFixture.second."+name and r.get("directModel"))
+            self.assertIn("VersionSourceFixture.computed", case["coveredModels"])
+            self.assertNotIn("VersionSourceFixture.first", case["coveredModels"])
+
     def test_real_constitution_item_projection_does_not_use_rule_index(self):
         subprocess.run(["lake", "build", "CnLawNational.N.Constitution.S001",
                         "CnLawNational.S.Constitution.S001", "CnLawNormVerify.Adapter"], cwd=ROOT, check=True)

@@ -94,6 +94,10 @@ def verifiedCompleteSource? (declared : SourceText) (structures : List SourceStr
       r.statute.id == law && r.statute.effectiveDate == r.effective &&
       !r.expectedDigest.isEmpty && r.actualDigest == r.expectedDigest) | none
   let [sec] := row.statute.sections.filter (·.articleId == declared.provision.article) | none
+  let path ← if declared.provision.paragraph == "0" then some []
+    else (declared.provision.paragraph.splitOn ".").mapM String.toNat?
+  guard (sec.hasPath path)
+  guard (declared.provision.paragraph == (if path.isEmpty then "0" else String.intercalate "." (path.map toString)))
   let [entry] := evidence.filter (fun e => e.full.provision == declared.provision &&
     e.paragraphLabels == sec.subs.map Prod.fst &&
     decide (e.childPaths.Perm sec.childPaths)) | none
