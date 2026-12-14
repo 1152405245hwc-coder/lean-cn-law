@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Shared.ActionVocabulary
+import CnLaw.Generated.ValidityEvents
 import Lean
 
 open Lean CnLaw CnLaw.LawSource CnLaw.LegalModel
@@ -9,6 +10,15 @@ private def validAnchor (p : Provision) (quote : String) : Bool :=
     | .registered id => !id.trimAscii.isEmpty
     | .pending key title => !key.trimAscii.isEmpty && !title.trimAscii.isEmpty) &&
   !p.edition.trimAscii.isEmpty && !p.paragraph.trimAscii.isEmpty && !quote.trimAscii.isEmpty
+
+/-- Only positively registered edition families are enforced here; unknown families
+remain in the migration inventory rather than being silently assigned a latest edition. -/
+private def knownEdition (p : Provision) : Bool :=
+  match p.law with
+  | .pending _ _ => true
+  | .registered id =>
+    let rows := CnLaw.Generated.ValidityEvents.knownEditions.filter (·.instrument == id)
+    rows.isEmpty || rows.any (·.key == p.edition)
 
 private def ordinary (m : String) : Bool := m.startsWith "CnLaw.Semantics."
 
@@ -80,10 +90,76 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         (← Meta.mkAppM ``LegalModel.supporting #[mkConst decl])
       let complete ← Meta.evalExpr (Option Bool) (mkApp (mkConst ``Option [0]) (mkConst ``Bool))
         (← Meta.mkAppM ``LegalModel.readingCompleteness #[mkConst decl])
+      if modules.contains m && (!knownEdition p || !support.all (fun s => knownEdition s.provision)) then
+        incomplete := incomplete.insert m ((incomplete.getD m #[]).push
+          s!"{decl}: unregistered edition for known legal source family")
       if complete == some true && validAnchor p q && support.all (fun s => validAnchor s.provision s.quotation) then
         roots := roots.push decl
       else if modules.contains m then
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: incomplete interpretation/source")
+  -- A registered effect-only authority must be modeled by the typed Directive.
+  -- Matching is by reviewed legal position, not by declaration names or keywords.
+  -- Ordinary legal clauses need no validity declaration; mixed clauses may have
+  -- other models, but must provide the reviewed effect binding when modeled here.
+  let reviewed := CnLaw.Generated.ValidityEvents.reviewed
+  let mut checkedEvents : Array (String × Provision) := #[]
+  let mut mixedClaims : Array (String × Provision × Name) := #[]
+  for decl in roots do
+    let m := moduleOf env decl
+    unless modules.contains m do continue
+    let modelType ← Meta.whnf (← getConstInfo decl).type
+    let target ← Meta.whnf modelType.getAppArgs[0]!
+    let isDirective := target.isConstOf ``CnLaw.TemporalValidity.Directive
+    let marked := validityEventTag.hasTag env decl
+    let p ← Meta.evalExpr Provision (mkConst ``Provision)
+      (← Meta.mkAppM ``LegalModel.provision #[mkConst decl])
+    let q ← Meta.evalExpr String (mkConst ``String)
+      (← Meta.mkAppM ``LegalModel.quotation #[mkConst decl])
+    let atPosition := reviewed.filter (fun row =>
+      row.source.provision.law == p.law && row.source.provision.article == p.article &&
+        row.source.provision.paragraph == p.paragraph)
+    let exact := atPosition.filter (fun row => row.source.provision == p)
+    let err (message : String) := s!"{decl}: {message}"
+    if !atPosition.isEmpty && exact.isEmpty then
+      incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "unregistered validity edition at reviewed position"))
+    else if let [row] := exact then
+      if !isDirective || !marked then
+        if row.effectOnly || isDirective then
+          incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "registered validity clause requires legal_validity_event and LegalModel TemporalValidity.Directive"))
+        else
+          mixedClaims := mixedClaims.push (m,p,decl)
+      else
+        let actual ← Meta.evalExpr CnLaw.TemporalValidity.Directive
+          (mkConst ``CnLaw.TemporalValidity.Directive)
+          (← Meta.mkAppM ``LegalModel.expected #[mkConst decl])
+        -- Require the designated constructor and the generated declaration as
+        -- its actual argument; merely mentioning it in a proof/dead branch is
+        -- not enough. The reading source is proof-indexed by that constructor.
+        let body := (← getConstInfo decl).value?.getD (mkConst ``True)
+        let genArg := body.getAppArgs[1]?.bind Expr.constName?
+        let usesRegistered := body.isAppOf ``LegalModel.validity &&
+          (genArg.any (fun n => moduleOf env n == "CnLaw.Generated.ValidityEvents"))
+        if !usesRegistered then
+          incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "validity model must use LegalModel.validity with the generated registered directive"))
+        else if q != row.source.quotation || !actual.agrees row.expected then
+          incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "validity directive disagrees with registered quotation, edition, date or scope"))
+        else if checkedEvents.contains (m,p) then
+          incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "duplicate validity directive for registered source"))
+        else
+          checkedEvents := checkedEvents.push (m,p)
+    else if !exact.isEmpty then
+      incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "ambiguous validity registration"))
+    else if marked || isDirective then
+      if !marked || !isDirective then
+        incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "legal_validity_event requires a marked typed Directive"))
+      else
+        match p.law with
+        | .pending _ _ => IO.println s!"REVIEW pending validity source {decl}: register before resolving an actual version"
+        | .registered _ => incomplete := incomplete.insert m ((incomplete.getD m #[]).push (err "no reviewed validity anchor; register source and effects first"))
+  for (m,p,decl) in mixedClaims do
+    unless checkedEvents.contains (m,p) do
+      incomplete := incomplete.insert m ((incomplete.getD m #[]).push
+        s!"{decl}: mixed validity provision requires its complete legal_validity_event directive")
   -- Find source/interpretation-bound, typed adapters from local action types
   -- to the common abstraction. Merely importing Shared is not evidence.
   let mut actionAdapters : Std.HashMap Name (Array Name) := {}
@@ -196,6 +272,12 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     -- Follow the actual per-module import DAG, not the union across unrelated
     -- modules in a full inventory.
     let mut imports := env.header.moduleNames.filter (fun n => n.toString == m)
+    if let some idx := (env.header.moduleNames.find? (fun n => n.toString == m)).bind env.getModuleIdx? then
+      for imp in env.header.moduleData[idx]!.imports do
+        if let some depIdx := env.getModuleIdx? imp.module then
+          if (env.getDeprecatedModuleByIdx? depIdx).isSome then
+            errors := errors.push s!"{m}: direct import of deprecated module {imp.module}"
+
     let mut visited : Std.HashSet Name := {}
     let mut j := 0
     while j < imports.size do
@@ -222,6 +304,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       -- declarations have a different name from that range.
       let authored := n.toString == selected || n.toString.endsWith ("." ++ selected)
       unless authored do continue
+      let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
+      for dep in refs do
+        if Lean.Linter.isDeprecated env dep then
+          errors := errors.push s!"{n}: uses deprecated declaration {dep}"
+
       -- Public proof statements must depend on an actual bound legal model;
       -- proof-body references alone do not justify a new normative assertion.
       if let .thmInfo _ := c then
@@ -238,9 +325,17 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let source := sourceTag.hasTag env n
       let auxiliary := (auxiliaryTag.getParam? env n).isSome
       let projection := projectionTag.hasTag env n
+      if validityEventTag.hasTag env n then
+        let directType ← Meta.whnf c.type
+        let valid ← if directType.isAppOf ``LegalModel then do
+          let meaning ← Meta.whnf directType.getAppArgs[0]!
+          pure (meaning.isConstOf ``CnLaw.TemporalValidity.Directive)
+        else pure false
+        unless model && valid do
+          errors := errors.push s!"{n}: legal_validity_event requires a directly marked LegalModel TemporalValidity.Directive"
       let result ← Meta.forallTelescope c.type fun _ t => Meta.whnf t
       let reading := result.isAppOf ``Interpretation.Reading
-      if (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n)) ||
+      if (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
           (model && (source || auxiliary || projection)) || (source && (auxiliary || projection)) ||
           (auxiliary && (projection || reading || result.isAppOf ``LegalModel ||
             result.isAppOf ``LegalModel.EnumerationProjection || result.isConstOf ``SourceText)) then
@@ -266,7 +361,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           errors := errors.push s!"{n}: no complete LegalModel association"
       else if source then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
-        unless validAnchor s.provision s.quotation do
+        unless validAnchor s.provision s.quotation && knownEdition s.provision do
           errors := errors.push s!"{n}: incomplete source anchor"
       else if projection then
         pure () -- exact model association already checked, never a coverage root

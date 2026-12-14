@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LawSource
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.TemporalValidity
 
 /-! 具体法律模型的解释关联。
 不加载全国抽取，也不判断解释的法律权威。 -/
@@ -19,6 +20,19 @@ def quotation (m : LegalModel α) : String := m.reading.source.quotation
 def supporting (m : LegalModel α) : List SourceText := m.reading.supporting.map (·.source)
 def readingCompleteness (m : LegalModel α) : Option Bool := some (m.reading.described && !m.quotation.trimAscii.isEmpty &&
     m.supporting.all (fun s => !s.quotation.trimAscii.isEmpty))
+
+/-- 经登记的效力条款，一处来源可同时承载整体和局部效力事件。 -/
+structure ReviewedValidity where
+  source : SourceText
+  expected : CnLaw.TemporalValidity.Directive
+  effectOnly : Bool
+
+/-- 法源及解释与登记效力相连；实际值只从登记对象取得。
+作者不另行提供施行日期、效力窗口或重复比较函数。 -/
+def validity (reading : CnLaw.Interpretation.Reading SourceText)
+    (registered : ReviewedValidity) (_ : reading.source = registered.source) :
+    LegalModel CnLaw.TemporalValidity.Directive :=
+  ⟨reading, registered.expected⟩
 
 /-- 明列模型的原文术语与类型化值精确对应。映射关联实际模型声明（包括版别），
 正面表内的每个词组非空、互不重复，且它们的值恰好覆盖模型明列集合。

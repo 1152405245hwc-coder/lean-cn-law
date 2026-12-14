@@ -1,7 +1,11 @@
 """Regression probes for the compiled architecture audit, using isolated fixture modules."""
 import os
+import json
+import re
+import shutil
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -12,7 +16,7 @@ MODULE = "CnLaw.Semantics.Shared.ArchitectureTestFixture"
 class ConformanceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes"], cwd=ROOT, check=True)
+        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes", "CnLaw.Kernel.DatedReference"], cwd=ROOT, check=True)
 
     def audit(self, body, discover=False):
         with tempfile.TemporaryDirectory() as tmp:
@@ -21,10 +25,22 @@ class ConformanceTest(unittest.TestCase):
             source.parent.mkdir(parents=True)
             for entry in (ROOT / ".lake/build/lib/lean/CnLaw").iterdir():
                 if entry.name != "Semantics":
-                    (root / "CnLaw" / entry.name).symlink_to(entry)
-            (source.parent / "ActionVocabulary.olean").symlink_to(
-                ROOT / ".lake/build/lib/lean/CnLaw/Semantics/Shared/ActionVocabulary.olean")
-            source.write_text("import CnLaw.Kernel.LegalModel.Attributes\nimport CnLaw.Semantics.Shared.ActionVocabulary\nopen CnLaw\n" + body)
+                    dest = root / "CnLaw" / entry.name
+                    try:
+                        dest.symlink_to(entry, target_is_directory=entry.is_dir())
+                    except OSError:
+                        shutil.copytree(entry, dest) if entry.is_dir() else shutil.copy2(entry, dest)
+            action_source = ROOT / ".lake/build/lib/lean/CnLaw/Semantics/Shared/ActionVocabulary.olean"
+            action_dest = source.parent / "ActionVocabulary.olean"
+            try:
+                action_dest.symlink_to(action_source)
+            except OSError:
+                shutil.copy2(action_source, action_dest)
+            user_imports = []
+            while body.startswith("import "):
+                line, _, body = body.partition("\n")
+                user_imports.append(line + "\n")
+            source.write_text("import CnLaw.Kernel.LegalModel.Attributes\nimport CnLaw.Semantics.Shared.ActionVocabulary\nimport CnLaw.Generated.ValidityEvents\n" + "".join(user_imports) + "open CnLaw\n" + body, encoding="utf-8")
             subprocess.run(["lake", "env", "lean", "--root=" + tmp, "-o", str(source.with_suffix(".olean")), str(source)],
                            cwd=ROOT, check=True, capture_output=True, text=True)
             driver = root / "Audit.lean"
@@ -32,10 +48,10 @@ class ConformanceTest(unittest.TestCase):
                               "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n" if discover else
                               "import " + MODULE + "\n" +
                               "import CnLawNormVerify.Conformance\n" +
-                              f'\n#eval auditSemantics ["{MODULE}"] "{tmp}"\n')
+                              f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}\n', encoding="utf-8")
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
-                ["lake", "env", "printenv", "LEAN_PATH"], cwd=ROOT, text=True).strip()
+                ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"], cwd=ROOT, text=True).strip()
             return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
                                   capture_output=True, text=True)
 
@@ -408,6 +424,44 @@ theorem notModel : source.quotation = "one" := rfl
 """)
         self.assertNotEqual(source_only.returncode, 0)
         self.assertIn("theorem statement has no bound legal model", source_only.stdout)
+
+    def test_registered_validity_cannot_bypass_canonical_constructor(self):
+        text = (ROOT / "CnLaw/Generated/ValidityEvents.lean").read_text(encoding="utf-8")
+        names = re.findall(r"^def (review_[A-Za-z0-9_]+) : ReviewedValidity :=", text, re.M)
+        self.assertTrue(names)
+        for name in names:
+            ref = "CnLaw.Generated.ValidityEvents." + name
+            reading = f'{{ source := {ref}.source, methods := [.literal], conclusion := "reviewed effect", scopeNote := "fixture" }}'
+            correct = f'@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive := LegalModel.validity {reading} {ref} rfl\n'
+            good = self.audit(correct)
+            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+            # Same value, but independent hand-rolled model isn't the registered binding.
+            raw = f'@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive := ⟨{reading}, {ref}.expected⟩\n'
+            bad = self.audit(raw)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn("must use LegalModel.validity", bad.stdout)
+            bad = self.audit(correct.replace(", legal_validity_event", ""))
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn("requires legal_validity_event", bad.stdout)
+            wrong_edition = reading.replace(f"{ref}.source,", f'{{ {ref}.source with provision := {{ {ref}.source.provision with edition := "unregistered-edition" }} }},')
+            bad = self.audit(raw.replace(reading, wrong_edition))
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn("unregistered validity edition", bad.stdout)
+
+    def test_validity_attribute_cannot_mark_unrelated_helper(self):
+        result = self.audit("""
+@[legal_model, legal_validity_event] def fakeDate : Nat := 123
+@[legal_model] def binding : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "ordinary"⟩
+     methods := [.literal], conclusion := "ordinary", scopeNote := "fixture" }, fakeDate⟩
+""")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("legal_validity_event requires a directly marked LegalModel", result.stdout)
+
+    def test_deprecated_validity_entrypoint_is_rejected_incrementally(self):
+        result = self.audit('import CnLaw.Kernel.DatedReference\n@[legal_auxiliary "fixture"] def old := 1')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("direct import of deprecated module", result.stdout)
 
     def test_incomplete_source(self):
         result = self.audit('''

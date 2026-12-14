@@ -34,7 +34,7 @@ def render_argument(argument: dict[str, str], output: Path) -> str:
         path = ROOT / argument["text"]
         if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():
             raise ValueError(f"Missing or invalid corpus source: {argument['text']}")
-        return f"(include_str {json.dumps(os.path.relpath(path, output.parent))})"
+        return f"(include_str {json.dumps(Path(os.path.relpath(path, output.parent)).as_posix())})"
     raise ValueError(f"Unsupported argument registration: {argument}")
 
 
@@ -404,7 +404,7 @@ def main() -> None:
                 raise SystemExit(f"Stale NormVerify module: {path.relative_to(ROOT)}")
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8")
+            path.write_text(content, encoding="utf-8", newline="\n")
         print(f"NormVerify {'matches' if args.check else 'written'}: {path.relative_to(ROOT)}")
 
 

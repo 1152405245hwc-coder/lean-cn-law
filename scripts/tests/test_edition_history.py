@@ -241,7 +241,7 @@ class EditionHistoryTests(unittest.TestCase):
 
     @staticmethod
     def version_rows(rendered):
-        block = rendered.split("def versions : List Version := [\n", 1)[1].split("]\n\ndef events", 1)[0]
+        block = rendered.split("def versions : List Version := [\n", 1)[1].split("] ++ CnLaw.Generated.ValidityEvents.nationalVersions\n\ndef events", 1)[0]
         return [line for line in block.splitlines() if line.strip()]
 
     def test_current_edition_without_event_has_commencement_and_digest(self):

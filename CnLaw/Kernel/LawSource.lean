@@ -1,4 +1,4 @@
-import CnLaw.Kernel.Basic
+import CnLaw.Kernel.Edition
 
 /-! 法源身份、版本定位与原文。只记录来源，不承载模型或法律解释判断。 -/
 namespace CnLaw.LawSource
@@ -23,5 +23,10 @@ structure SourceText where
   provision : Provision
   quotation : String
   deriving DecidableEq
+
+/-- 法源引用明确版别，不从当前日期推定最新版本。 -/
+def SourceText.inEdition (edition : CnLaw.Edition.Reference) (article : ArticleId)
+    (paragraph : String) (quotation : String) : SourceText :=
+  ⟨⟨.registered edition.instrument, edition.key, article, paragraph⟩, quotation⟩
 
 end CnLaw.LawSource

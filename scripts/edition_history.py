@@ -2,7 +2,7 @@
 
 import json
 
-from dated_references import day_key
+from dated_references import day_key, END_REASON_BY_EVENT
 from parsers import article_parts, child_paths
 
 
@@ -104,7 +104,7 @@ def _checked_history_rows(editions, archived, articles, events):
             raise ValueError(f"An edition is introduced by multiple events: {ident}")
         introduced.update(new)
         histories.update(old + new)
-        end_reason = {"amendment": "superseded", "codification": "repealed", "repeal": "repealed", "expiry": "expired"}
+        end_reason = END_REASON_BY_EVENT
         for key in old:
             if kind not in end_reason:
                 raise ValueError("Enactment cannot terminate a previous edition")
@@ -177,9 +177,9 @@ def render_history(editions, archived, articles, events, modules):
     imports = [f"import CnLaw.Generated.{modules[c['id']]}" for c in archived]
     return "\n".join([
         "-- Generated from corpus/manifest.json and corpus/edition_events.json.",
-        "import CnLaw.Kernel.Edition", *imports, "", "namespace CnLaw.Generated.EditionHistory",
+        "import CnLaw.Kernel.Edition", "import CnLaw.Generated.ValidityEvents", *imports, "", "namespace CnLaw.Generated.EditionHistory",
         "open CnLaw.Edition", "", "def versions : List Version := [",
-        ",\n".join(version_rows) + "]", "", "def events : List Event := [",
+        ",\n".join(version_rows) + "] ++ CnLaw.Generated.ValidityEvents.nationalVersions", "", "def events : List Event := [",
         ",\n".join(event_rows) + "]", "", "def archivedStatutes : List Statute :=",
         "  " + lean_list(f"CnLaw.Generated.{modules[c['id']]}.statute" for c in archived),
         "", "end CnLaw.Generated.EditionHistory", "",

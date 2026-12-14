@@ -1376,6 +1376,8 @@ def main() -> int:
 
     outputs: Dict[pathlib.Path, str] = {}
     outputs[ROOT / INDEX_PATH] = render_citation_index(editions, all_statutes, all_refs, repealed_locations)
+    from generation.temporal_validity import render_validity_events
+    outputs[ROOT / "CnLaw" / "Generated" / "ValidityEvents.lean"] = render_validity_events(ROOT, editions, parsed_articles, historical_refs, authority_digests)
     from edition_history import render_history
 
     events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
@@ -1384,11 +1386,12 @@ def main() -> int:
     )
     digest_lines = [
         "-- Auto-generated from corpus/manifest.json by scripts/build_skeleton.py.",
+        "import CnLaw.Generated.ValidityEvents",
         "namespace CnLaw.Generated",
         "",
         "def corpusDigest? : String → Option String",
         *(f"  | {lean_str(c['id'])} => some {lean_str(c['sha256'])}" for c in editions),
-        "  | _ => none",
+        "  | id => (ValidityEvents.nationalVersions.find? (fun v => v.corpusId == id)).map (·.sha256)",
         "",
         "end CnLaw.Generated",
         "",

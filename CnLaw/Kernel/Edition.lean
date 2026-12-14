@@ -2,12 +2,18 @@ import CnLaw.Kernel.TextPosition
 
 namespace CnLaw.Edition
 
-abbrev Day := DatedReference.Day
+abbrev Day := TemporalValidity.Day
 
-abbrev EndReason := DatedReference.EndReason
+abbrev EndReason := TemporalValidity.EndReason
 
 /-- 限定规则已经核验的版本集合；不会创建新的法律版本身份。 -/
 abbrev Selection {α : Type} (editions : List α) := { e : α // e ∈ editions }
+
+/-- 稳定法律版本引用：版别标识与施行日是不同概念。同一版本可有多个正文快照。 -/
+structure Reference where
+  instrument : String
+  key : String
+  deriving DecidableEq, Repr
 
 structure Version where
   instrument : String
@@ -20,6 +26,10 @@ structure Version where
 /-- 组合已固定版本的摘要与条款地址；地址存在性仍须核验相应正文。 -/
 def Version.position (v : Version) (article : ArticleId) (path : StructuralPath) : TextPosition :=
   ⟨v.corpusId, v.sha256, article, path⟩
+
+/-- 整法版本窗口由既有版本数据派生，不在专题里另外重复日期。 -/
+def Version.validityWindow (v : Version) : TemporalValidity.ProvisionWindow :=
+  ⟨.corpus v.corpusId, v.firstDay, v.ending⟩
 
 inductive State where
   | notYetInForce | inForce | ended (reason : EndReason)

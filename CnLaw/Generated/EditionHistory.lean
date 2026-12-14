@@ -1,5 +1,6 @@
 -- Generated from corpus/manifest.json and corpus/edition_events.json.
 import CnLaw.Kernel.Edition
+import CnLaw.Generated.ValidityEvents
 import CnLaw.Generated.Constitutional.LegislationLaw2015
 import CnLaw.Generated.Social.LaborContractLaw2007
 
@@ -140,7 +141,7 @@ def versions : List Version := [
   ⟨"work_injury_regulation_article_64", "work_injury_regulation_article_64", "f5ad861a981ade1879056d1803d9dc06a460bb719be93ea301bfc9bf3208defe", 20110101, none⟩,
   ⟨"work_injury_regulation_articles_26_28", "work_injury_regulation_articles_26_28", "e2e70fc6bcf7c62ada333fc06a0c2ec90c67362bfbed9c0b4a75443d0f3ff261", 20110101, none⟩,
   ⟨"work_injury_regulation_articles_39_41", "work_injury_regulation_articles_39_41", "bd0117bd40c4a83569b4d096b867315a600ac153f6fd0b43c9c66d18ee235291", 20110101, none⟩,
-  ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩]
+  ⟨"work_time_wage_conversion_2025", "work_time_wage_conversion_2025", "57330dc59d69d9a3829dc7d749a323770a9c8d73c2df36a1a613c57049970b93", 20250101, none⟩] ++ CnLaw.Generated.ValidityEvents.nationalVersions
 
 def events : List Event := [
   { id := "labor_contract_law_2012_amendment", kind := .amendment, decided := 20121228, effective := 20130701,

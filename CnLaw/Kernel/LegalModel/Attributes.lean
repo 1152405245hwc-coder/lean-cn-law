@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel
+import CnLaw.Kernel.TemporalValidity
 import Lean.Attributes
 
 /-! 模型作者声明的法源绑定属性。仅标记已有类型化绑定，不加载抽取数据。 -/
@@ -37,6 +38,13 @@ initialize nonActionTypeTag : TagAttribute ←
     let info ← getConstInfo decl
     unless (match info with | .inductInfo _ => true | _ => false) do
       throwError "@[legal_non_action] requires an inductive type: {decl}"
+
+/-- 法条明示的效力事件（按版本及局部范围），不是每个普通规则都要声明。 -/
+initialize validityEventTag : TagAttribute ←
+  registerTagAttribute `legal_validity_event "标记法源与解释绑定的效力事件模型" fun decl => do
+    let info ← getConstInfo decl
+    unless (match info with | .defnInfo _ => true | _ => false) do
+      throwError "@[legal_validity_event] requires a LegalModel definition: {decl}"
 
 /-- 标记由生成入口注入真实抽取的核验描述，不是法律模型或法律辅助判断。
 具体类型及其确切模型关联由架构核验验证。 -/
