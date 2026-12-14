@@ -4,22 +4,30 @@
 
 [**Online Portal (EN)**](https://lean-cn-law.com/en/) | [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) | [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) | [**About Lean**](https://lean-cn-law.com/en/docs/about-lean.html) | [**Public Reports**](https://lean-cn-law.com/en/public/index.html) | [**Research Reports**](https://lean-cn-law.com/en/research/index.html) | [**Roadmap**](https://lean-cn-law.com/en/docs/roadmap.html) | [**简体中文**](README.md)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
-[![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages)](https://lean-cn-law.com/en/)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-181830.svg)](lean-toolchain)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1854C0.svg)](LICENSE)
-[![Awesome Formal Law: #1 CN](https://img.shields.io/badge/awesome--formal--law-Listed_%231_CN-2e7d32.svg)](https://github.com/lexifina/awesome-formal-law)
-[![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean-cn-law?style=flat&color=f59e0b)](https://github.com/lean-cn-law/lean-cn-law/stargazers)
+[![CI](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law/ci.yml?branch=main&label=CI&labelColor=181830)](https://github.com/lean-cn-law/lean-cn-law/actions/workflows/ci.yml)
+[![Pages](https://img.shields.io/github/actions/workflow/status/lean-cn-law/lean-cn-law.github.io/pages.yml?branch=main&label=Pages&labelColor=181830)](https://lean-cn-law.com/en/)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0-1854C0?labelColor=181830)](lean-toolchain)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-1B8CA8?labelColor=181830)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/lean-cn-law/lean-cn-law?style=flat&label=Stars&labelColor=181830&color=B49060&logo=github&logoColor=DFBD7E)](https://github.com/lean-cn-law/lean-cn-law/stargazers)
 
-LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification**, progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
+<p>
+  <a href="https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/gigalean-en-dark.svg"><img alt="MIT Global Lean Index: #3 Overall, #2 Growth, behind Google and DeepMind" src="site/assets/badges/gigalean-en-light.svg" height="70"></picture></a>
+  <a href="https://github.com/lexifina/awesome-formal-law/blob/f88b18defd6b95698b382dc8893073a682d01215/README.md#L225-L236"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/awesome-formal-law-en-dark.svg"><img alt="Global Formal Law Directory: #1 China, #4 Worldwide, #2 Asia-Pacific" src="site/assets/badges/awesome-formal-law-en-light.svg" height="70"></picture></a>
+  <a href="https://lszoszk.github.io/lean-law-map/#china-lean-cn-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-en-dark.svg"><img alt="Global Lean Law Community: #1 in Contributors, 1,000+ Merged PRs, Cited in Papers" src="site/assets/badges/momentum-en-light.svg" height="70"></picture></a>
+</p>
 
-Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III is now running system-wide diagnostics across all 300 active PRC national statutes alongside four deep formalization tracks—ranked #1 in China on [`lexifina/awesome-formal-law`](https://github.com/lexifina/awesome-formal-law):
+LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4**—and the **largest, most active Lean legal-formalization community worldwide by contributors and merged PRs**—progressively building executable logical and mathematical models across PRC statutes, administrative regulations, and judicial interpretations to uncover hidden arithmetic cliffs, textual blind spots, and unintended traps, and to test legislative amendments before they take effect.
+
+> Passed **100 stars in under 61 hours** and **[1,000 merged PRs](https://github.com/lean-cn-law/lean-cn-law/pull/1793) in under 5 days**, hitting **[#2 in 24-hour growth](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L827-L893)** and **[#3 overall](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107)** on MIT's global Lean leaderboard—behind only **Google** and **Google DeepMind**, ahead of **Lean 4 itself**, with **10 consecutive Top-4 updates**—ranking **#1 worldwide in contributors and merged PRs** on [Lean Law Map](https://lszoszk.github.io/lean-law-map/#china-lean-cn-law) while exporting its methodology to U.S. legal-formalization projects. [See rankings & citations →](#rankings-research-citations-and-international-listings)
+
+Following the completed Phase-1 pilot (`v0.1`) and Stage II (`v0.2`: all 1,260 articles of the *Civil Code* plus commercial and criminal pillars), Stage III pairs full-network diagnostics across all 300 active PRC national statutes with deep topic-level verification:
 
 <!-- status-summary:start -->
 | Public Question | Progress | Live Verified Ledger (Auto-Synced on Merge) |
 |---|---|---|
 | **300 National Laws: Baseline Formalization** | `██████████` **100%** | All **300 / 300** active national laws completed baseline formalization and full-network sweeps (**23,256** substantive articles, **48,546** verbatim-verified rules across static, dual-model semantic, and Z3 audits), plus a static audit baseline across **584** active State Council administrative regulations |
-| **Topic-level Semantic Modeling (Lean 4)** | `█████░░░░░` **53.0%** (national laws) | **159 / 300** national laws have a model and proof for at least one topic. Each law counts once, regardless of how many articles are modeled. The core library also includes 36 judicial interpretations, 16 administrative regulations and 38 departmental and local rules. It contains 11,742 public Lean proofs in total. |
+| **Topic-level Semantic Modeling (Lean 4)** | `███████░░░` **69.0%** (national laws) | **207 / 300** national laws have a model and proof for at least one topic. Each law counts once, regardless of how many articles are modeled. The core library also includes 36 judicial interpretations, 16 administrative regulations and 38 departmental and local rules. It contains 12,723 public Lean proofs in total. |
+| **NormVerify Article Coverage** | `█░░░░░░░░░` **0.35%** | Last machine verification snapshot 5ff488f5: **82 / 23,249** numbered articles with complete text mapping and selected structured projections; 96 article/edition groups examined; partial or uncertain excluded. This does not verify every legal judgment. |
 | **Defect Discovery & Human Legal Review** | `█░░░░░░░░░` **2.2%** | **16** confirmed by human review · **710** machine-screened candidates awaiting human legal review (**500** backed by Lean 4 mathematical proofs) — [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) |
 <!-- status-summary:end -->
 
@@ -108,17 +116,25 @@ Ask when you need my judgment and confirm before publishing on my behalf.
 
 The [six official skills](.agents/skills/README.md) adapt automatically to your goal: a coding agent checks for overlap, implements a batch, and verifies it, while browser-only readers can [try three questions](https://lean-cn-law.com/en/pilot.html) or [review an issue](https://lean-cn-law.com/en/review.html) and flag one condition that changes the outcome (notes stay local until shared through the question’s feedback link).
 
-3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the **Lean CN Law Community** WeChat group:
+3. **Join the Community WeChat Group (Legal Specialists & Maintainers Welcome)**: Community contributions are growing rapidly, and we warmly welcome legal scholars, practitioners, and open-source maintainers to join doctrinal review, PR audits, and Stage III pipeline work via the [**live WeChat group page**](https://lean-cn-law.com/wechat/) or by scanning the **Lean CN Law Community** QR code below:
 
 <p>
-  <img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code">
+  <a href="https://lean-cn-law.com/wechat/"><img src="site/assets/wechat-group-qr.png" width="220" alt="Lean CN Law Community WeChat Group QR Code"></a>
 </p>
 
-> WeChat group QR codes expire after 7 days; if it has expired, please drop a quick note in [GitHub Issues](https://github.com/lean-cn-law/lean-cn-law/issues) so we can refresh it. For academic collaboration, doctrinal review, or general inquiries, you can also reach us at [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com).
+> WeChat group QR codes expire after 7 days; open [**https://lean-cn-law.com/wechat/**](https://lean-cn-law.com/wechat/) for the latest live QR code (if it has expired, [report an expired QR code](https://github.com/lean-cn-law/lean-cn-law/issues/new?template=wechat_qr.yml) so we can refresh it). For general inquiries and doctrinal review, email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com); for institutional/academic partnerships and corporate sponsorship, email [`partners@lean-cn-law.com`](mailto:partners@lean-cn-law.com).
 
 ---
 
-## 5. Related Open-Source Projects
+## 5. Global Recognition & Open-Source Ecosystem
+
+### Rankings, Research Citations, and International Listings
+
+- **Top 3 on MIT's Global Lean Leaderboard**: Ranked **[#2 in 24-hour growth](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L827-L893)** and **[#3 overall](https://github.com/ricfulop/mit-cba-gigalean/blob/e2924f08b482809704762bbb94ac5f6febfc31e2/api/trending.json#L1-L107)** on MIT's GigaLean leaderboard (behind only **Google** and **Google DeepMind**, ahead of **Lean 4 itself**), holding Top 4 for **[10 consecutive updates](https://github.com/ricfulop/mit-cba-gigalean/blob/95422935921e6a92ef39408ed53beb895752f2f1/api/trending.json#L109)** alongside **OpenAI, Google DeepMind, and Google**.
+- **Largest & Most Active Lean Formal-Law Community Worldwide**: Surpassed **[1,000 merged PRs](https://github.com/lean-cn-law/lean-cn-law/pull/1793) in under 5 days**; ranked **#1 worldwide in both contributors and merged PRs** on [Lean Law Map](https://lszoszk.github.io/lean-law-map/#china-lean-cn-law), **[#1 by forks](https://github.com/search?type=repositories&s=forks&o=desc&q=topic%3Acomputational-law)** across GitHub's `computational-law` topic, and tied for **#2 by forks** among all Lean repositories created in December (behind only Google DeepMind).
+- **Flagship Chinese Project in Global Formal-Law Directories**: Ranked **#1 in China, #2 in Asia-Pacific, and #4 worldwide** on [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law/blob/f88b18defd6b95698b382dc8893073a682d01215/README.md#L225-L236), featured as China's **biggest project** in the 64-country [World Laws in Lean](https://github.com/kaminskypavel/lean-world-laws/blob/61788fa31a7f94d129aa35051834923751448d54/README.md#L46-L49) atlas, and listed by [Legalese](https://github.com/legalese/legal-formalization-resources/blob/c149c7c3c97c1d41d878adbc611ddb72700d9fe5/README.md#L252) and [Silent Stars](https://github.com/capuz/silentstars/blob/88ff65a309ec022459aa389e281d143d6b2735a6/src/content/projects/lean-cn-law--lean-cn-law.md).
+- **Cross-Jurisdiction Methodology Export & Academic Citations**: U.S. immigration-law formalization project [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration/blob/123443743bd76b80e77ed533700fb13a79351e6d/NOTICE#L4-L6) formally credits our proof discipline and corpus review workflow in its `NOTICE`; the [StatuteCert-CN paper](https://github.com/ctf714/lean-china-law/blob/8ce02708b19bd0d7880c9816132bcf13def2f9bf/paper/main.tex#L92) formally [cites](https://github.com/ctf714/lean-china-law/blob/8ce02708b19bd0d7880c9816132bcf13def2f9bf/paper/references.bib#L152-L157) LEAN-CHINA-LAW as having **pioneered** Lean 4 formalization of Chinese statutory law; also cited by [LawDiff](https://github.com/hhr2449/LawDiff/blob/3cbf5af80f3e3ff55642ab511a5b22e5061baba8/docs/RELATED_WORK.md#L11) and [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison/issues/5).
+- **Selected into International Benchmarks, MIT Corpus & AI Directories**: Included in [vjeux/slean](https://github.com/vjeux/slean/blob/e6cd606c6cc641dc4dd9d3c0602bbb2c3cdc92ef/corpus/v4.36-law.json#L120-L126)'s Lean 4.36 legal test suite, with 1,939 formalization files archived in MIT's [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus/blob/5c0af5f5b0053352d030cfb19441e225066561ce/README.md#L186-L187), and all six official Agent Skills indexed on [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot/blob/3d091e5516d76e4380a3b7bb6cd61498b0c25456/data/skills/history/2026-12-14.json).
 
 ### Direct Comparison with `lexifina/lean-us-law`
 
@@ -210,6 +226,12 @@ One commit, a single comment, a Discussion reply or a public project draft count
 <table>
   <tr>
     <td align="center" width="145">
+      <a href="https://github.com/1152405245hwc-coder">
+        <img src="https://avatars.githubusercontent.com/u/279400421?v=4&amp;s=96" width="64" height="64" alt="1152405245hwc-coder" /><br />
+        <sub><b>@1152405245hwc-coder</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/Acfufu">
         <img src="https://avatars.githubusercontent.com/u/73582072?v=4&amp;s=96" width="64" height="64" alt="Acfufu" /><br />
         <sub><b>@Acfufu</b></sub>
@@ -233,14 +255,20 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@asecond001</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Athanasy-uni">
         <img src="https://avatars.githubusercontent.com/u/72398914?v=4&amp;s=96" width="64" height="64" alt="Athanasy-uni" /><br />
         <sub><b>@Athanasy-uni</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
+    <td align="center" width="145">
+      <a href="https://github.com/Charlie-Wang-03">
+        <img src="https://avatars.githubusercontent.com/u/133667618?v=4&amp;s=96" width="64" height="64" alt="Charlie-Wang-03" /><br />
+        <sub><b>@Charlie-Wang-03</b></sub>
+      </a>
+    </td>
     <td align="center" width="145">
       <a href="https://github.com/ChenfaZheng">
         <img src="https://avatars.githubusercontent.com/u/80394200?v=4&amp;s=96" width="64" height="64" alt="ChenfaZheng" /><br />
@@ -259,6 +287,8 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@crazywoola</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/GarrisonDivision">
         <img src="https://avatars.githubusercontent.com/u/143795476?v=4&amp;s=96" width="64" height="64" alt="GarrisonDivision" /><br />
@@ -271,8 +301,6 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@HDH666</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/jiashenggu">
         <img src="https://avatars.githubusercontent.com/u/32376856?v=4&amp;s=96" width="64" height="64" alt="jiashenggu" /><br />
@@ -291,6 +319,8 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@laazy</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/LaugHan">
         <img src="https://avatars.githubusercontent.com/u/41116918?v=4&amp;s=96" width="64" height="64" alt="LaugHan" /><br />
@@ -303,8 +333,6 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@LianghongMo</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Luminous50">
         <img src="https://avatars.githubusercontent.com/u/367756206?v=4&amp;s=96" width="64" height="64" alt="Luminous50" /><br />
@@ -323,6 +351,8 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@mengmengjiang1999</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/messyqokee">
         <img src="https://avatars.githubusercontent.com/u/59786486?v=4&amp;s=96" width="64" height="64" alt="messyqokee" /><br />
@@ -335,8 +365,6 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@Nimm0ny</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Penryn-wu">
         <img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="64" height="64" alt="Penryn-wu" /><br />
@@ -355,6 +383,8 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@RichardHuang0001</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/ripple-zhu">
         <img src="https://avatars.githubusercontent.com/u/367739163?v=4&amp;s=96" width="64" height="64" alt="ripple-zhu" /><br />
@@ -367,8 +397,6 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sierror0908">
         <img src="https://avatars.githubusercontent.com/u/168181687?v=4&amp;s=96" width="64" height="64" alt="Sierror0908" /><br />
@@ -381,6 +409,14 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
+    <td align="center" width="145">
+      <a href="https://github.com/TingRubato">
+        <img src="https://avatars.githubusercontent.com/u/29974463?u=90e21a077d5b1efdfafeeaac39060291cc8ec705&amp;v=4&amp;s=96" width="64" height="64" alt="TingRubato" /><br />
+        <sub><b>@TingRubato</b></sub>
+      </a>
+    </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
@@ -399,8 +435,6 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@w1ndz321</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/weartem13">
         <img src="https://avatars.githubusercontent.com/u/146886523?v=4&amp;s=96" width="64" height="64" alt="weartem13" /><br />
@@ -413,6 +447,8 @@ One commit, a single comment, a Discussion reply or a public project draft count
         <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/xueli142">
         <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
@@ -426,19 +462,25 @@ One commit, a single comment, a Discussion reply or a public project draft count
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/youwei16">
+        <img src="https://avatars.githubusercontent.com/u/40784982?v=4&amp;s=96" width="64" height="64" alt="youwei16" /><br />
+        <sub><b>@youwei16</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/zaenzhang">
         <img src="https://avatars.githubusercontent.com/u/23573175?v=4&amp;s=96" width="64" height="64" alt="zaenzhang" /><br />
         <sub><b>@zaenzhang</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Zhen1999">
         <img src="https://avatars.githubusercontent.com/u/64884652?v=4&amp;s=96" width="64" height="64" alt="Zhen1999" /><br />
         <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zhoukirk">
         <img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="64" height="64" alt="zhoukirk" /><br />
@@ -453,5 +495,7 @@ One commit, a single comment, a Discussion reply or a public project draft count
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.
 
 ## 8. Star History
+
+Crossed 100 GitHub stars in under 61 hours and 1,000 merged PRs in under 5 days, with 10 consecutive Top-4 updates on MIT's global Lean leaderboard.
 
 [![GitHub stars over time](https://api.star-history.com/svg?repos=lean-cn-law/lean-cn-law&type=Date)](https://www.star-history.com/#lean-cn-law/lean-cn-law&Date)

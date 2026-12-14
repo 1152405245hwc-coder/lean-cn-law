@@ -57,6 +57,14 @@ OPERATOR_LABELS: dict[str, tuple[str, str]] = {
 
 VALID_STATUSES = frozenset({"KILLED", "SURVIVED", "INVALID"})
 VALID_KILL_STAGES = frozenset({"local", "downstream", "none"})
+LOCAL_INVALID_REASONS = frozenset({
+    "timeout", "environment_error", "resource_limit", "def_elaboration_or_syntax_error",
+    "unknown_compile_failure", "other_def_elaboration_error",
+})
+DOWNSTREAM_INVALID_REASONS = frozenset({
+    "downstream_timeout", "downstream_environment_error", "downstream_resource_limit",
+    "downstream_syntax_or_elab_error", "downstream_unknown_compile_failure", "downstream_incomplete",
+})
 
 MUTABLE_DECL_KINDS = frozenset({"def", "abbrev"})
 PROOF_DECL_KINDS = frozenset({"theorem", "lemma", "example"})
@@ -90,7 +98,7 @@ _DECL_HEADER_RE = re.compile(
 )
 
 _DIRECTIVE_RE = re.compile(
-    r"^(namespace|end|section|open|import|variable|universe|set_option|attribute|run_cmd"
+    r"^(namespace|end|section|open|import|variable|universe|set_option|attribute"
     r"|#eval|#check|#print|#guard_msgs)\b"
 )
 
@@ -99,7 +107,9 @@ _COMPARISON_RE = re.compile(r"(?<=\s)(<=|>=|<|≤|>|≥)(?=\s)")
 _BOOL_CONN_RE = re.compile(r"(?<=\s)(&&|\|\||∧|∨)(?=\s)")
 _INT_LITERAL_RE = re.compile(r"(?<![A-Za-z0-9_.])(\d+(?:_\d+)*)(?![A-Za-z0-9_])")
 _SOME_RE = re.compile(r"(?<![A-Za-z0-9_.])some(?=[ \t]+)")
-_LEAN_ERROR_RE = re.compile(r"^.+?:(\d+):(\d+):\s*error:\s*(.*)$")
+_LEAN_ERROR_RE = re.compile(
+    r"^(?P<file>.+?):(?P<line>\d+):\d+:\s*error(?:\([^\r\n)]+\))?:\s*(?P<message>.*)$"
+)
 
 _SYNTAX_INVALID_MARKERS = (
     "expected token",
@@ -112,10 +122,16 @@ _SYNTAX_INVALID_MARKERS = (
     "invalid syntax",
     "fail to show termination",
     "structural recursion cannot be used",
-    "object file",
-    "does not exist",
-    "incompatible header",
-    "failed to read file",
+)
+
+_ENVIRONMENT_ERROR_MARKERS = (
+    "command not found", "no such file or directory", "permission denied",
+    "object file", "does not exist", "unknown module prefix", "incompatible header", "failed to read file",
+    "no default toolchain", "error: toolchain",
+    "lean process failure (exit ",
+)
+_RESOURCE_LIMIT_MARKERS = (
+    "(deterministic) timeout", "maximum number of heartbeats", "maximum recursion depth",
 )
 
 _NON_SEMANTIC_RETURN_RE = re.compile(r":\s*(?:String|IO(?:\s|$)|List\s+String)\b")
@@ -403,7 +419,15 @@ def parse_declarations(source: str, masked: str | None = None) -> list[Declarati
             kind = m.group(1)
             name = m.group(2) or f"<{kind}@L{line_idx}>"
             raw_boundaries.append((offset, line_idx, kind, name))
-        elif (column_zero and _DIRECTIVE_RE.match(header)) or _STANDALONE_ATTR_RE.match(header):
+        elif (
+            (m and re.match(r"[\s:({\[⦃«]|$", header[m.end(1):]))
+            or (header.startswith("#") and not header.startswith(("#[", "#v[")))
+            or re.match(r"run_cmd(?=$|[\s:({\[⦃«])", header)
+            or (column_zero and _DIRECTIVE_RE.match(header))
+            or _STANDALONE_ATTR_RE.match(header)
+        ):
+            # Commands such as #guard and indented non-proof declarations must not
+            # be attributed to the preceding theorem, nor become mutation candidates.
             raw_boundaries.append((offset, line_idx, None, None))
         offset += len(line)
 
@@ -1007,22 +1031,46 @@ def _module_name_from_rel(module_rel: str) -> str:
 
 
 def discover_direct_importers(module_rel: str, root: Path = ROOT) -> list[str]:
-    """Find direct semantic/finding Lean modules importing `module_rel` (excluding aggregate roots)."""
+    """Find directly compilable consumers, excluding aggregate roots and source fragments.
+
+    CnLaw/CnLawNormVerify are Lake libraries; scripts/judgments contains standalone
+    witnesses. Compiling a witness checks its proofs but does not execute its `main`.
+    Keep the former Semantics/Findings order, then append the additional consumers.
+    """
     mod_name = _module_name_from_rel(module_rel)
-    pat = re.compile(rf"^\s*import\s+{re.escape(mod_name)}(?:\s|$)", re.MULTILINE)
     importers: list[str] = []
-    for sub in ("Semantics", "Findings"):
-        base = root / "CnLaw" / sub
-        if not base.exists():
-            continue
+    for sub in ("CnLaw", "CnLawNormVerify", "scripts/judgments"):
+        base = root / sub
         for path in sorted(base.rglob("*.lean")):
             rel = path.relative_to(root).as_posix()
-            if rel == module_rel:
+            if rel == module_rel or any(
+                part.startswith(".") or part == "__pycache__" for part in path.relative_to(base).parts
+            ):
                 continue
-            text = path.read_text(encoding="utf-8")
-            if pat.search(text):
+            if _directly_imports(path.read_text(encoding="utf-8"), mod_name):
                 importers.append(rel)
-    return importers
+    return sorted(importers, key=lambda rel: (
+        0 if rel.startswith("CnLaw/Semantics/") else 1 if rel.startswith("CnLaw/Findings/") else 2,
+        rel,
+    ))
+
+
+def _directly_imports(source: str, module_name: str) -> bool:
+    masked = mask_lean_source(source)
+    return any(
+        module_name in match.group(1).split()
+        for match in re.finditer(r"^[ \t]*import\s+([^\n]+)", masked, re.MULTILINE)
+    )
+
+
+def _downstream_unchecked_sources(module_rel: str, root: Path) -> list[str]:
+    # This file is generator input: snapshots/imports are supplied by the generated
+    # CnLaw/Generated/*/NormVerify.lean entries, which are discovered above.
+    rel = "scripts/norm_verify_witnesses.lean"
+    path = root / rel
+    if path.is_file() and _directly_imports(path.read_text(encoding="utf-8"), _module_name_from_rel(module_rel)):
+        return [rel]
+    return []
 
 
 def _to_wsl_path(path: Path) -> str:
@@ -1037,6 +1085,7 @@ def _lean_shell_cmd(inner: str, root: Path = ROOT) -> list[str]:
         wsl_root = _to_wsl_path(root)
         return [
             "wsl",
+            "--exec",
             "bash",
             "-lc",
             f'export PATH="$HOME/.elan/bin:$PATH"; cd {shlex.quote(wsl_root)} && {inner}',
@@ -1206,7 +1255,10 @@ def _run_isolated_lean_compile(
                 except subprocess.TimeoutExpired:
                     return 0, proc.stdout, ds_rel, "timeout", checked
                 if ds_proc.returncode != 0:
-                    return 0, proc.stdout, ds_rel, ds_proc.stdout, checked
+                    ds_output = ds_proc.stdout
+                    if ds_proc.returncode != 1:
+                        ds_output = f"Lean process failure (exit {ds_proc.returncode})\n{ds_output}"
+                    return 0, proc.stdout, ds_rel, ds_output, checked
             return 0, proc.stdout, None, "", checked
 
     # Windows host delegating to WSL temp directory cleanly via stdin.
@@ -1247,10 +1299,13 @@ def _run_isolated_lean_compile(
         'if [ "$rc" -ne 0 ]; then printf "%s\\n" "$local_out"; exit "$rc"; fi; '
         f'for ds in {ds_arg}; do '
         '  echo "__CNLAW_DS_CHECK__:$ds"; '
-        '  ds_out=$(lake env sh -c "LEAN_PATH=\\"$1:\\$LEAN_PATH\\" exec lean \\"$2\\"" _ "$td/olean" "$ds" 2>&1); drc=$?; '
-        '  if [ "$drc" -ne 0 ]; then echo "__CNLAW_DS_FAIL__:$ds"; printf "%s\\n" "$ds_out"; exit 0; fi; '
+        '  ds_out=$(lake env sh -c \'LEAN_PATH="$1:$LEAN_PATH" exec lean "$2"\' _ "$td/olean" "$ds" 2>&1); drc=$?; '
+        '  if [ "$drc" -ne 0 ]; then echo "__CNLAW_DS_FAIL__:$ds"; '
+        '    if [ "$drc" -ne 1 ]; then echo "Lean process failure (exit $drc)"; fi; '
+        '    printf "%s\\n" "$ds_out"; exit 0; fi; '
         'done; exit 0'
     )
+    timed_out = False
     try:
         proc = subprocess.run(
             _lean_shell_cmd(wsl_script, root=root),
@@ -1262,15 +1317,20 @@ def _run_isolated_lean_compile(
             errors="replace",
             timeout=timeout_sec * (1 + len(downstream_rels)),
         )
-    except subprocess.TimeoutExpired:
-        return 124, "timeout", None, "", []
-    if proc.returncode != 0:
-        return proc.returncode, proc.stdout, None, "", []
+    except subprocess.TimeoutExpired as exc:
+        timed_out = True
+        output = exc.output or ""
+        if isinstance(output, bytes):
+            output = output.decode("utf-8", errors="replace")
+    else:
+        if proc.returncode != 0:
+            return proc.returncode, proc.stdout, None, "", []
+        output = proc.stdout
     checked = []
     ds_killed: str | None = None
     ds_lines: list[str] = []
     collecting = False
-    for line in proc.stdout.splitlines():
+    for line in output.splitlines():
         if line.startswith("__CNLAW_DS_CHECK__:"):
             checked.append(line.split(":", 1)[1])
         elif line.startswith("__CNLAW_DS_FAIL__:"):
@@ -1278,6 +1338,10 @@ def _run_isolated_lean_compile(
             collecting = True
         elif collecting:
             ds_lines.append(line)
+    if timed_out:
+        if checked:
+            return 0, "", checked[-1], "timeout", checked
+        return 124, "timeout", None, "", []
     return 0, "", ds_killed, "\n".join(ds_lines), checked
 
 
@@ -1289,10 +1353,19 @@ def classify_compile_result(
     line_delta: int = 0,
     killed_downstream_rel: str | None = None,
     downstream_output: str = "",
+    downstream_declarations: list[Declaration] | None = None,
+    *,
+    allow_stdin: bool = True,
 ) -> tuple[str, str, str, list[str], str]:
-    """Classify Lean compile output into (status, kill_stage, reason_category, killed_by_decls, excerpt)."""
+    """Classify Lean compile output into (status, kill_stage, reason_category, killed_by_decls, excerpt).
+
+    Standalone callers also compile the mutant via lean --stdin. File-compiling
+    callers must disable that source; downstream diagnostics are always file-only.
+    """
     if returncode == 124:
         return "INVALID", "none", "timeout", [], "timeout"
+    if returncode not in (0, 1):
+        return "INVALID", "none", "environment_error", [], _first_error_excerpt(output)
 
     if returncode == 0:
         if killed_downstream_rel is not None:
@@ -1300,20 +1373,55 @@ def classify_compile_result(
                 return "INVALID", "none", "downstream_timeout", [], "downstream timeout"
             excerpt = _first_error_excerpt(downstream_output)
             lower = downstream_output.lower()
+            if any(marker in lower for marker in _ENVIRONMENT_ERROR_MARKERS):
+                return "INVALID", "none", "downstream_environment_error", [], excerpt
+            if any(marker in lower for marker in _RESOURCE_LIMIT_MARKERS):
+                return "INVALID", "none", "downstream_resource_limit", [], excerpt
             if any(marker in lower for marker in _SYNTAX_INVALID_MARKERS):
                 return "INVALID", "none", "downstream_syntax_or_elab_error", [], excerpt
-            return "KILLED", "downstream", "downstream_proof_rejected", [], excerpt
+            diagnostics = [m for line in downstream_output.splitlines()
+                           if (m := _LEAN_ERROR_RE.match(line.strip()))]
+            if not diagnostics or downstream_declarations is None:
+                return "INVALID", "none", "downstream_unknown_compile_failure", [], excerpt
+            killed_by: list[str] = []
+            for diagnostic in diagnostics:
+                path = diagnostic.group("file").replace("\\", "/")
+                if ("<" in path or ">" in path or
+                        (path != killed_downstream_rel and not path.endswith("/" + killed_downstream_rel))):
+                    return "INVALID", "none", "downstream_unknown_compile_failure", [], excerpt
+                owner = _find_decl_for_line(downstream_declarations, int(diagnostic.group("line")))
+                if owner is None or owner.kind not in PROOF_DECL_KINDS:
+                    return "INVALID", "none", "downstream_syntax_or_elab_error", [], excerpt
+                if owner.name not in killed_by:
+                    killed_by.append(owner.name)
+            return "KILLED", "downstream", "downstream_proof_rejected", killed_by, excerpt
         return "SURVIVED", "none", "all_theorems_passed", [], ""
 
     # Parse all structured `<file>:<line>:<col>: error: <msg>` diagnostics.
     errors: list[tuple[int, str]] = []
+    stdin_source: bool | None = None
     for raw_line in output.splitlines():
         m = _LEAN_ERROR_RE.match(raw_line.strip())
         if m:
-            errors.append((int(m.group(1)), m.group(3).strip()))
+            path = m.group("file").replace("\\", "/")
+            is_stdin = path == "<stdin>"
+            if is_stdin:
+                valid_source = allow_stdin
+            else:
+                valid_source = "<" not in path and ">" not in path and any(
+                    path == rel or path.endswith("/" + rel) for rel in (mutant.module_rel, "Mutant.lean")
+                )
+            if not valid_source or (stdin_source is not None and stdin_source != is_stdin):
+                return "INVALID", "none", "unknown_compile_failure", [], _first_error_excerpt(output)
+            stdin_source = is_stdin
+            errors.append((int(m.group("line")), m.group("message").strip()))
 
     excerpt = errors[0][1] if errors else _first_error_excerpt(output)
     lower_all = output.lower()
+    if any(marker in lower_all for marker in _ENVIRONMENT_ERROR_MARKERS):
+        return "INVALID", "none", "environment_error", [], excerpt
+    if any(marker in lower_all for marker in _RESOURCE_LIMIT_MARKERS):
+        return "INVALID", "none", "resource_limit", [], excerpt
     if any(marker in lower_all for marker in _SYNTAX_INVALID_MARKERS):
         return "INVALID", "none", "def_elaboration_or_syntax_error", [], excerpt
 
@@ -1361,7 +1469,7 @@ def _first_error_excerpt(output: str) -> str:
         s = raw_line.strip()
         m = _LEAN_ERROR_RE.match(s)
         if m:
-            return m.group(3).strip()[:180]
+            return m.group("message").strip()[:180]
     for raw_line in output.splitlines():
         s = raw_line.strip()
         if s:
@@ -1389,6 +1497,11 @@ def _evaluate_one_mutant(
         downstream_rels=downstream_rels,
     )
     elapsed_ms = int(round((time.perf_counter() - t0) * 1000))
+    ds_path = root / ds_killed_rel if ds_killed_rel is not None else None
+    ds_declarations = (
+        parse_declarations(ds_path.read_text(encoding="utf-8"))
+        if ds_path is not None and ds_path.is_file() else None
+    )
     status, kill_stage, reason_cat, killed_by, excerpt = classify_compile_result(
         rc,
         out,
@@ -1397,7 +1510,12 @@ def _evaluate_one_mutant(
         line_delta=line_delta,
         killed_downstream_rel=ds_killed_rel,
         downstream_output=ds_out,
+        downstream_declarations=ds_declarations,
+        allow_stdin=False,
     )
+    if status == "SURVIVED" and ds_checked != downstream_rels:
+        status, reason_cat = "INVALID", "downstream_incomplete"
+        excerpt = "Downstream checks did not complete the planned importers"
     return {
         "mutant_id": mutant.mutant_id,
         "fingerprint": mutant.fingerprint,
@@ -1467,6 +1585,7 @@ def run_module_mutation(
     mutable_defs = sum(1 for d in declarations if d.kind in MUTABLE_DECL_KINDS and d.body_start_offset is not None)
     proof_decls = sum(1 for d in declarations if d.kind in PROOF_DECL_KINDS)
     downstream_rels = discover_direct_importers(module_rel, root=root) if check_downstream else []
+    unchecked_sources = _downstream_unchecked_sources(module_rel, root) if check_downstream else []
 
     if dry_run:
         return {
@@ -1476,15 +1595,22 @@ def run_module_mutation(
             "proof_decls_count": proof_decls,
             "candidates_generated": len(all_candidates),
             "downstream_importers": downstream_rels,
+            "downstream_unchecked_sources": unchecked_sources,
             "selected_mutants": [dataclasses.asdict(m) for m in selected],
         }
 
-    # Verify baseline compiles cleanly in an isolated temp copy first.
+    # Verify the same local module/overlay and the complete downstream plan first.
     t0 = time.perf_counter()
-    base_rc, base_out, _, _, _ = _run_isolated_lean_compile(source, root=root, timeout_sec=timeout_sec)
+    base_rc, base_out, base_ds, base_ds_out, base_checked = _run_isolated_lean_compile(
+        source, root=root, timeout_sec=timeout_sec, module_rel=module_rel, downstream_rels=downstream_rels,
+    )
     base_ms = int(round((time.perf_counter() - t0) * 1000))
-    if base_rc != 0:
-        raise RuntimeError(f"Unmutated baseline failed for {module_rel}:\n{base_out}")
+    if base_rc != 0 or base_ds is not None or base_checked != downstream_rels:
+        detail = base_ds_out if base_ds is not None else base_out
+        raise RuntimeError(
+            f"Unmutated baseline failed for {base_ds or module_rel}:\n"
+            f"{detail or 'Incomplete downstream baseline checks'}"
+        )
 
     results_by_id: dict[str, dict[str, Any]] = {}
     if jobs <= 1 or len(selected) <= 1:
@@ -1522,10 +1648,12 @@ def run_module_mutation(
         "module_sha256": mod_sha,
         "baseline_ok": True,
         "baseline_compile_ms": base_ms,
+        "baseline_downstream_checked": base_checked,
         "mutable_defs_count": mutable_defs,
         "proof_decls_count": proof_decls,
         "candidates_generated": len(all_candidates),
         "downstream_importers": downstream_rels,
+        "downstream_unchecked_sources": unchecked_sources,
         "summary": _summarize_records(ordered_results),
         "mutants": ordered_results,
     }
@@ -1865,6 +1993,66 @@ def _validate_summary_block(block: Any, label: str, errors: list[str]) -> None:
         errors.append(f"{label}.kill_rate ({kr}) does not match expected {expected_kr}")
 
 
+def _validate_evidence_list(value: Any, label: str, errors: list[str]) -> bool:
+    if not isinstance(value, list) or any(not isinstance(v, str) or not v.strip() for v in value):
+        errors.append(f"{label} must be a list of non-empty strings")
+        return False
+    if len(value) != len(set(value)):
+        errors.append(f"{label} must not contain duplicates")
+        return False
+    return True
+
+
+def _validate_mutant_evidence(
+    mut: dict[str, Any], plan: list[str], label: str, errors: list[str],
+) -> None:
+    """Check the recorded execution trace, not today's possibly expanded import graph."""
+    declarations = mut.get("killed_by_declarations")
+    checked = mut.get("downstream_checked")
+    valid_declarations = _validate_evidence_list(declarations, f"{label}.killed_by_declarations", errors)
+    valid_checked = _validate_evidence_list(checked, f"{label}.downstream_checked", errors)
+    if not valid_declarations or not valid_checked:
+        return
+    status, stage, reason = mut.get("status"), mut.get("kill_stage"), mut.get("reason_category")
+    killed_module = mut.get("killed_by_module")
+    if checked != plan[:len(checked)]:
+        errors.append(f"{label}.downstream_checked must be an ordered prefix of downstream_importers")
+    if status != "KILLED" and stage != "none":
+        errors.append(f"{label}.kill_stage must be none for {status}")
+    if (status, stage) != ("KILLED", "downstream") and killed_module is not None:
+        errors.append(f"{label}.killed_by_module must be null outside a downstream kill")
+
+    if status == "KILLED":
+        if stage == "local":
+            if reason != "proof_rejected" or not declarations or checked:
+                errors.append(f"{label}: local KILLED requires proof_rejected, declarations and no downstream checks")
+        elif stage == "downstream":
+            # Older v1 records did not retain downstream declaration names.
+            if reason != "downstream_proof_rejected" or not checked or killed_module != checked[-1]:
+                errors.append(f"{label}: downstream KILLED requires proof rejection in the last checked module")
+        else:
+            errors.append(f"{label}: KILLED requires local or downstream kill_stage")
+    elif status == "SURVIVED":
+        if reason != "all_theorems_passed" or declarations:
+            errors.append(f"{label}: SURVIVED requires all_theorems_passed and no killing declarations")
+        if checked != plan:
+            errors.append(f"{label}: SURVIVED requires the complete downstream_importers plan")
+    elif status == "INVALID":
+        if not isinstance(reason, str) or reason not in LOCAL_INVALID_REASONS | DOWNSTREAM_INVALID_REASONS:
+            errors.append(f"{label}.reason_category is not an INVALID reason")
+        elif reason in LOCAL_INVALID_REASONS and checked:
+            errors.append(f"{label}: local INVALID cannot have downstream checks")
+        elif reason == "downstream_incomplete":
+            if len(checked) >= len(plan):
+                errors.append(f"{label}: downstream_incomplete requires an unfinished plan")
+        elif reason in DOWNSTREAM_INVALID_REASONS and not checked:
+            errors.append(f"{label}: downstream INVALID requires an attempted downstream check")
+        # Existing local mixed def/proof failures retain partial declaration evidence,
+        # but are excluded from the valid denominator and never assigned a kill stage.
+        if declarations and reason != "other_def_elaboration_error":
+            errors.append(f"{label}: INVALID reason does not support killing declarations")
+
+
 def validate_benchmark_payload(payload: Any) -> list[str]:
     """Validate schema, invariants, and 8-department completeness of `benchmark.json`."""
     errors: list[str] = []
@@ -1938,8 +2126,14 @@ def validate_benchmark_payload(payload: Any) -> list[str]:
                 errors.append(f"{label}.{int_key} must be a non-negative integer")
         if isinstance(mod.get("candidates_generated"), int):
             total_candidates += mod["candidates_generated"]
-        if not isinstance(mod.get("downstream_importers"), list):
-            errors.append(f"{label}.downstream_importers must be a list")
+        plan = mod.get("downstream_importers")
+        plan_valid = _validate_evidence_list(plan, f"{label}.downstream_importers", errors)
+        if plan_valid:
+            if not policy["check_downstream"] and plan:
+                errors.append(f"{label}.downstream_importers must be empty when check_downstream is false")
+            # This evidence is recorded by new runs; do not invent it for historical v1 data.
+            if "baseline_downstream_checked" in mod and mod["baseline_downstream_checked"] != plan:
+                errors.append(f"{label}.baseline_downstream_checked must match downstream_importers")
 
         ms = mod.get("summary")
         _validate_summary_block(ms, f"{label}.summary", errors)
@@ -1962,19 +2156,25 @@ def validate_benchmark_payload(payload: Any) -> list[str]:
                 seen_ids.add(mid)
             if mut.get("operator") not in OPERATOR_ORDER:
                 errors.append(f"{ml}.operator invalid: {mut.get('operator')!r}")
-            if mut.get("status") not in VALID_STATUSES:
+            if not isinstance(mut.get("status"), str) or mut["status"] not in VALID_STATUSES:
                 errors.append(f"{ml}.status invalid: {mut.get('status')!r}")
-            if mut.get("kill_stage") not in VALID_KILL_STAGES:
+            if not isinstance(mut.get("kill_stage"), str) or mut["kill_stage"] not in VALID_KILL_STAGES:
                 errors.append(f"{ml}.kill_stage invalid: {mut.get('kill_stage')!r}")
             for req in ("fingerprint", "decl_name", "sub_operator", "original", "replacement", "reason_category"):
                 if not isinstance(mut.get(req), str):
                     errors.append(f"{ml}.{req} must be a string")
             if not isinstance(mut.get("line"), int) or isinstance(mut.get("line"), bool) or mut["line"] <= 0:
                 errors.append(f"{ml}.line must be a positive integer")
-            if not isinstance(mut.get("killed_by_declarations"), list):
-                errors.append(f"{ml}.killed_by_declarations must be a list")
-            if not isinstance(mut.get("downstream_checked"), list):
-                errors.append(f"{ml}.downstream_checked must be a list")
+            if plan_valid:
+                _validate_mutant_evidence(mut, plan, ml, errors)
+                if (
+                    "baseline_downstream_checked" in mod
+                    and (mut.get("status"), mut.get("kill_stage")) == ("KILLED", "downstream")
+                    and not mut.get("killed_by_declarations")
+                ):
+                    errors.append(
+                        f"{ml}.killed_by_declarations must be non-empty when baseline_downstream_checked is recorded"
+                    )
 
         if isinstance(ms, dict) and not errors:
             recomputed = _summarize_records(muts)
@@ -2110,7 +2310,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check-downstream",
         action="store_true",
-        help="Also recompile direct downstream importers against isolated temp .olean for locally surviving mutants.",
+        help="Precheck direct consumers, then recompile against isolated mutant .olean. Includes CnLaw, "
+             "CnLawNormVerify and scripts/judgments; compilation only, without executing witness main.",
     )
     parser.add_argument(
         "--dry-run",
@@ -2157,6 +2358,12 @@ def main(argv: list[str] | None = None) -> int:
             out_p = Path(args.json_out)
             out_p.parent.mkdir(parents=True, exist_ok=True)
             out_p.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+        if args.check_downstream:
+            print(f"Direct downstream plan ({len(res['downstream_importers'])}; compile only, no witness main execution):")
+            for ds_rel in res["downstream_importers"]:
+                print(f"  {ds_rel}")
+            for rel_source in res["downstream_unchecked_sources"]:
+                print(f"  Not compiled independently: {rel_source} (generator input; check generated NormVerify entries)")
         if args.dry_run:
             print(
                 f"{rel}: {res['mutable_defs_count']} mutable defs, {res['proof_decls_count']} proof decls, "

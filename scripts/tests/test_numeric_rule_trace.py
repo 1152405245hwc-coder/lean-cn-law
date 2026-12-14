@@ -1,10 +1,13 @@
 """Read-only regressions for the committed catalog and in-memory counterexamples."""
 
 from collections import Counter
+from contextlib import contextmanager
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -24,11 +27,257 @@ class NumericRuleTraceTests(unittest.TestCase):
                       == ("cn_03_002", "51", 1, "penalty")]
         cls.meta = next(m for m in cls.index["statutes"] if m["law_id"] == "cn_03_002")
 
+    @contextmanager
+    def statute_copy(self, law="cn_02_001"):
+        meta = next(m for m in self.index["statutes"] if m["law_id"] == law)
+        relative = Path(*meta["module"].split("."))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            module = (root / relative).with_suffix(".lean")
+            module.parent.mkdir(parents=True)
+            shutil.copyfile((trace.ROOT / relative).with_suffix(".lean"), module)
+            if meta["sharded_parts"]:
+                shutil.copytree(trace.ROOT / relative, root / relative)
+            yield root, meta, module
+
     def query(self, *args, status=0):
         with patch.object(trace, "load_sources", return_value=self.sources), patch.object(sys, "stdout") as out:
             out.buffer = io.BytesIO()
             self.assertEqual(trace.main(args), status)
             return json.loads(out.buffer.getvalue())
+
+    def test_block_comment_cannot_replace_live_section_source_line(self):
+        meta = next(m for m in self.index["statutes"] if m["law_id"] == "cn_02_001")
+        rel = Path(*meta["module"].split(".")).with_suffix(".lean")
+        source = (trace.ROOT / rel).read_text(encoding="utf-8")
+        live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+        stale = live.replace('.md", 1, 0,', '.md", 99, 0,')
+        self.assertNotEqual(stale, live)
+        with tempfile.TemporaryDirectory() as tmp:
+            module = Path(tmp) / rel
+            module.parent.mkdir(parents=True)
+            for separator in (" ", "\n"):
+                with self.subTest(separator=separator):
+                    replacement = f"/-\n{stale}\n-/{separator}{live}"
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    self.assertEqual(trace.read_sections(Path(tmp), meta)["82"], self.sources["cn_02_001"][3]["82"])
+
+    def test_nested_and_trailing_comments_keep_live_section_literals(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            stale = live.replace('.md", 1, 0,', '.md", 99, 0,')
+            expected = ({1, 2, 3}, meta["mirror_path"] + "/第082条.md", 1)
+            for replacement in (
+                f"/- outer /- inner -/\n{stale}\n-/ {live}",
+                f"/- outer\n/- {stale} -/\n{stale}\n-/\t{live}",
+                f"/-! {stale} -/{live}",
+                f"-- {stale}\n{live} -- {stale}",
+                f"{live} /- {stale} -/",
+                f"{live} /- outer\n/- inner -/\n{stale}\n-/",
+            ):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    self.assertEqual(trace.read_sections(root, meta)["82"], expected)
+
+    def test_commented_sections_cannot_fill_a_missing_article(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            for replacement in ("", f"-- {live}", f"/-\n{live}\n-/",
+                                f"/- outer /- inner -/\n{live}\n-/"):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "inconsistent section count"):
+                        trace.read_sections(root, meta)
+
+    def test_real_duplicates_include_declarations_after_generated_proofs(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            for modified in (source.replace(live, live + "\n" + live),
+                             source.replace(live, live + "\n/- note -/ " + live),
+                             source.replace(f"end {meta['module']}", live + f"\nend {meta['module']}")):
+                with self.subTest(modified=modified[-200:]):
+                    module.write_text(modified, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "ambiguous Sec"):
+                        trace.read_sections(root, meta)
+
+    def test_comment_boundaries_never_join_section_tokens(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            for old, new in (("def ", "de/- gap -/f "), ("s_82", "s_8/- gap -/2"),
+                             (".inForce", ".in/- gap -/Force"), (", 1, 0,", ", 1/- gap -/0, 0,")):
+                with self.subTest(new=new):
+                    module.write_text(source.replace(live, live.replace(old, new)), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        trace.read_sections(root, meta)
+
+    def test_string_contents_are_preserved_in_paths_metadata_and_other_definitions(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            mirror = "法律/保留--文本/-测试-/目录"
+            title = '测试 "引号"、\\转义与-- /- -/ 标记'
+            changed = dict(meta, mirror_path=mirror, title_zh=title)
+            source = source.replace(meta["mirror_path"], mirror)
+            source = source.replace(trace.lean_str(meta["title_zh"]), trace.lean_str(title))
+            # The escaped newline stays inside one ordinary Lean string.
+            note = trace.lean_str(live + "\nimport " + meta["module"] + ".Part999\n/- -- -/")
+            module.write_text(source + f"\ndef note : String := {note}\n", encoding="utf-8")
+            actual = trace.read_sections(root, changed)
+            self.assertEqual(actual["82"], ({1, 2, 3}, mirror + "/第082条.md", 1))
+            self.assertEqual(len(actual), 90)
+
+    def test_non_generated_literals_cannot_supply_sections(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            for replacement in (
+                f'def note := "\n{live}\n"',
+                f'def note := "\\\n{live}\n"',
+                f'def note := r"\n{live}\n"',
+                f'def note := r#"\n{live}\n"#',
+                f'def note := r###"\n{live}\n"###',
+                'def marker : Char := \'"\'\n' + f'def note := r#"\n{live}\n"#',
+                'def note := s!"{r#"\n' + live + '\n"#}"',
+                'def note := m!"{r#"\n' + live + '\n"#}"',
+                'def note := s! /- gap -/ "{r#"\n' + live + '\n"#}"',
+            ):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "unsupported generated (literal|string)"):
+                        trace.read_sections(root, meta)
+
+    def test_quotations_and_unclosed_strings_cannot_supply_evidence(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            for replacement in (f'def note := `(command|\n{live}\n)',
+                                f'def «note\n{live}\n» : Nat := 0',
+                                'def note : String := "unterminated'):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "unsupported generated"):
+                        trace.read_sections(root, meta)
+
+    def test_only_live_header_imports_load_shards(self):
+        with self.statute_copy("cn_08_001") as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = f"import {meta['module']}.Part001"
+            stale = f"import {meta['module']}.Part999"
+            for replacement in (
+                f"/-\n{stale}\n-/ {live}",
+                f"/- outer /- inner -/\n{stale}\n-/\t{live}",
+                f"-- {stale}\n{live} -- {stale}",
+                f"{live} /- trailing {stale} -/",
+                live.replace("import ", "import/- gap -/"),
+            ):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    self.assertEqual(trace.read_sections(root, meta), self.sources[meta["law_id"]][3])
+            # A real-looking import after the header must not create another shard.
+            module.write_text(source + "\n" + stale + "\n", encoding="utf-8")
+            self.assertEqual(trace.read_sections(root, meta), self.sources[meta["law_id"]][3])
+
+    def test_missing_commented_or_misplaced_imports_do_not_load_orphan_shards(self):
+        with self.statute_copy("cn_08_001") as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = f"import {meta['module']}.Part001"
+            for replacement in ("", f"-- {live}", f"/-\n{live}\n-/",
+                                f"/- outer /- inner -/\n{live}\n-/",
+                                live.replace("Part001", "Part00/- gap -/1")):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    with self.assertRaises(ValueError):
+                        trace.read_sections(root, meta)
+            module.write_text(source.replace(live, "") + "\n" + live + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "inconsistent shard count"):
+                trace.read_sections(root, meta)
+
+    def test_shard_count_order_and_file_presence_remain_required(self):
+        with self.statute_copy("cn_08_001") as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = f"import {meta['module']}.Part001"
+            for replacement in (live.replace("Part001", "Part000"),
+                                live.replace("Part001", "Part002"),
+                                live.replace("Part001", "PartBackup.Part001"),
+                                live.replace("Part001", "Part001.Part001"), live + "\n" + live):
+                with self.subTest(replacement=replacement):
+                    module.write_text(source.replace(live, replacement), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "unexpected shard|inconsistent shard count"):
+                        trace.read_sections(root, meta)
+            module.write_text(source, encoding="utf-8")
+            (module.with_suffix("") / "Part001.lean").unlink()
+            with self.assertRaises(FileNotFoundError):
+                trace.read_sections(root, meta)
+
+    def test_shard_sections_share_comment_missing_and_duplicate_checks(self):
+        with self.statute_copy("cn_08_001") as (root, meta, module):
+            part = module.with_suffix("") / "Part001.lean"
+            source = part.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_1 "))
+            stale = live.replace('.md", 1, 0,', '.md", 99, 0,')
+            part.write_text(source.replace(live, f"/- outer /- inner -/\n{stale}\n-/ {live}"), encoding="utf-8")
+            self.assertEqual(trace.read_sections(root, meta)["1"], ({1}, "法律/刑法/第001条.md", 1))
+            for replacement, error in ((f"/-\n{live}\n-/", "inconsistent section count"),
+                                       (live + "\n/- note -/ " + live, "ambiguous Sec")):
+                with self.subTest(error=error):
+                    part.write_text(source.replace(live, replacement), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, error):
+                        trace.read_sections(root, meta)
+
+    def test_comments_cannot_satisfy_metadata_or_snapshot_checks(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            for prefix, field in (("def sha256 : String", "sha256"), ("  { id", "law_id"),
+                                  ("    titleZh", "title_zh"), ("    effectiveDate", "effective_date"),
+                                  ("    chinaLawPath", "mirror_path")):
+                line = f"{prefix} := {trace.lean_str(meta[field])}"
+                self.assertIn(line, source)
+                with self.subTest(field=field):
+                    module.write_text(source.replace(line, f"/-\n{line}\n-/"), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, f"inconsistent {field}"):
+                        trace.read_sections(root, meta)
+            module.write_text(source, encoding="utf-8")
+            pins = root / "CnLawNational/S/Index.lean"
+            original = (trace.ROOT / "CnLawNational/S/Index.lean").read_text(encoding="utf-8")
+            for name in ("pinnedMirrorCommit", "asOfDate"):
+                line = next(line for line in original.splitlines() if line.startswith(f"def {name} "))
+                with self.subTest(pin=name):
+                    pins.write_text(original.replace(line, f"/-\n{line}\n-/"), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "inconsistent national snapshot"):
+                        trace.load_sources(dict(self.index, statutes=[meta]), root)
+
+    def test_unterminated_comments_are_rejected_after_complete_evidence(self):
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            for suffix in ("\n/-", "\n/- outer /- inner -/"):
+                with self.subTest(suffix=suffix):
+                    module.write_text(source + suffix, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "unterminated block comment"):
+                        trace.read_sections(root, meta)
+
+    def test_real_catalog_does_not_silently_trace_to_the_commented_line(self):
+        expected, errors = trace.trace(self.lines, self.sources)
+        self.assertEqual(errors, [])
+        self.assertEqual(len(expected), 6937)
+        with self.statute_copy() as (root, meta, module):
+            source = module.read_text(encoding="utf-8")
+            live = next(line for line in source.splitlines() if line.startswith("def s_82 "))
+            stale = live.replace('.md", 1, 0,', '.md", 99, 0,')
+            module.write_text(source.replace(live, f"/-\n{stale}\n-/ {live}"), encoding="utf-8")
+            old_meta, edition, as_of, _ = self.sources[meta["law_id"]]
+            sources = dict(self.sources)
+            sources[meta["law_id"]] = (old_meta, edition, as_of, trace.read_sections(root, meta))
+            actual, errors = trace.trace(self.lines, sources)
+            self.assertEqual(errors, [])
+            target = [r for r in actual.values() if (r["rule"]["law_id"], r["rule"]["article"], r["rule"]["para"])
+                      == ("cn_02_001", "82", 3)]
+            self.assertTrue(target)
+            self.assertEqual({r["source"]["article_line"] for r in target}, {1})
+            self.assertEqual(actual, expected)
 
     def test_entire_catalog_matches_original_lines_in_either_order(self):
         forward, errors = trace.trace(self.lines, self.sources)

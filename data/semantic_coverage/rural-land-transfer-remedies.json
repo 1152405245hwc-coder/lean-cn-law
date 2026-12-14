@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_03_017",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.TransferRemedies",
+    "theorem": "CnLaw.Semantics.RuralLand.TransferRemedies.contractor_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "46",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.TransferRemedies",
+    "theorem": "CnLaw.Semantics.RuralLand.TransferRemedies.statute46_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.TransferRemedies",
+    "theorem": "CnLaw.Semantics.RuralLand.TransferRemedies.statutory_iff"
+  },
+  {
+    "law_id": "cn_03_017",
+    "article": "64",
+    "module": "CnLaw.Semantics.CivilCommercial.RuralLand.TransferRemedies",
+    "theorem": "CnLaw.Semantics.RuralLand.TransferRemedies.scope_divergence"
+  }
+]

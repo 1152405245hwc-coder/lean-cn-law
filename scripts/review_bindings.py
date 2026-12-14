@@ -10,6 +10,21 @@ Only binding/source sets are sorted, retaining duplicates; declarations must
 be unique. Reading lists retain order and duplicates. Text is never trimmed
 or Unicode-normalized. Supports are paired BEFORE sorting. A SHA256 detects
 changes, not authenticity or independent Norm verification.
+
+Article identity follows compiled Discovery JSON: nonnegative integers for
+ordinary/inserted articles (0 is unnumbered body), or ASCII dotted strings such
+as "91.03", retaining all digits. Body and dotted articles require suffix 0;
+positive integer articles retain their nonnegative inserted suffix. No numeric
+coercion or reconstruction of article identity is performed.
+
+Rows are discriminated by kind. scope/value retain their existing fields and
+readingDetail. edition_family preserves names [{law, edition, title}], while
+historical_projection preserves sources [SourceText fields]. Neither auxiliary
+entity is a LegalModel or gets a fabricated reading. Their arrays retain order
+and duplicates: historical witness indices refer to the original sources list.
+coverage(impact, rows) recomputes kind counts, entities without readingDetail and
+unresolved exact declaration anchors; it does not infer question impact or Norm
+verification. Existing model-only v1 files remain readable with unchanged fields.
 """
 
 from __future__ import annotations
@@ -17,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -47,6 +63,8 @@ BINDING_FIELDS = (
 READING_FIELDS = (
     "methods", "conclusion", "scopeNote", "assumptions", "externalFacts", "supports",
 )
+MODEL_KINDS = ("scope", "value")
+ENTITY_KINDS = (*MODEL_KINDS, "edition_family", "historical_projection")
 
 
 def _object(value, fields, label, *, project=False):
@@ -78,9 +96,14 @@ def _source(value, *, project=False):
     # Registered sources may have an empty/null title; never invent one.
     if result["title"] is not None or result["registration"] != "registered":
         _text(result["title"], "title", nonempty=result["registration"] == "pending")
-    for key, minimum in (("article", 1), ("suffix", 0)):
-        if type(result[key]) is not int or result[key] < minimum:
-            raise ValueError(f"source: invalid {key}")
+    article, suffix = result["article"], result["suffix"]
+    if type(suffix) is not int or suffix < 0:
+        raise ValueError("source: invalid suffix")
+    dotted = isinstance(article, str) and re.fullmatch(r"[0-9]+\.[0-9]+", article) is not None
+    if not ((type(article) is int and article >= 0) or dotted):
+        raise ValueError("source: invalid article")
+    if (article == 0 or dotted) and suffix != 0:
+        raise ValueError("source: body or dotted article requires suffix 0")
     return result
 
 
@@ -115,16 +138,34 @@ def _bindings(value, *, discovered=False):
     if not isinstance(value, list) or not value:
         raise ValueError("no compiled bindings discovered, or discovery did not return a list")
     result, seen = [], set()
-    fields = BINDING_FIELDS if discovered else (*BINDING_FIELDS, "readingDetail")
     for row in value:
-        item = _object(row, fields, "binding", project=discovered)
+        item = _object(row, ("module", "declaration", "kind"), "entity", project=True)
         for key in ("module", "declaration"):
             _text(item[key], key, nonempty=True)
         if item["declaration"] in seen:
             raise ValueError(f"duplicate declaration: {item['declaration']}")
         seen.add(item["declaration"])
-        if item["kind"] not in ("scope", "value"):
+        if item["kind"] not in ENTITY_KINDS:
             raise ValueError("binding: invalid kind")
+        if item["kind"] not in MODEL_KINDS:
+            key = "names" if item["kind"] == "edition_family" else "sources"
+            item = _object(row, ("module", "declaration", "kind", key), "entity")
+            if not isinstance(item[key], list):
+                raise ValueError(f"entity.{key}: expected array")
+            entries = []
+            for entry in item[key]:
+                if key == "sources":
+                    entries.append(_source(entry))
+                else:
+                    name = _object(entry, ("law", "edition", "title"), "edition name")
+                    for field in name:
+                        _text(name[field], f"edition name {field}")
+                    entries.append(name)
+            item[key] = entries
+            result.append(item)
+            continue
+        fields = BINDING_FIELDS if discovered else (*BINDING_FIELDS, "readingDetail")
+        item = _object(row, fields, "binding", project=discovered)
         if item["reading"] not in ("declared", "incomplete", "missing"):
             raise ValueError("binding: invalid reading status")
         item.update(_source(item, project=True))
@@ -178,6 +219,28 @@ def decode(text):
     return _compiled_impact(payload["impact"]), _bindings(payload["bindings"])
 
 
+def _anchors(rows):
+    return sorted({b["declaration"] for b in rows} |
+                  {name for b in rows if b["kind"] in MODEL_KINDS for name in b["models"]})
+
+
+def coverage(impact, rows):
+    """Recompute evidence gaps for downstream reports, not a coverage verdict.
+
+    names/sources are retained evidence, not LegalModel readings. An anchor's
+    presence in the graph does not mean any question depends on that entity.
+    """
+    declarations = _compiled_impact(impact)["declarations"]
+    rows = _bindings(rows)
+    return {
+        "kinds": {kind: sum(b["kind"] == kind for b in rows) for kind in ENTITY_KINDS},
+        "without_reading_detail": [{"declaration": b["declaration"], "kind": b["kind"]}
+                                   for b in rows if b["kind"] not in MODEL_KINDS],
+        "unresolved_anchors": [name for name in _anchors(rows) if name not in declarations],
+        "independent_norm": "unverified",
+    }
+
+
 def _run(arguments, *, input=None):
     completed = subprocess.run(
         arguments, cwd=ROOT, input=input, text=True, encoding="utf-8",
@@ -204,8 +267,13 @@ def _lean_name(name):
 
 def _readings(bindings):
     """Read compiled values using only validated names, never law text."""
-    declarations = [(b["declaration"], _lean_name(b["declaration"])) for b in bindings]
-    modules = sorted({_lean_name(b["module"]) for b in bindings})
+    tokens = {b["declaration"]: _lean_name(b["declaration"]) for b in bindings}
+    module_tokens = {b["module"]: _lean_name(b["module"]) for b in bindings}
+    models = [b for b in bindings if b["kind"] in MODEL_KINDS]
+    if not models:
+        return list(bindings)
+    declarations = [(b["declaration"], tokens[b["declaration"]]) for b in models]
+    modules = sorted({module_tokens[b["module"]] for b in models})
     lines = ["import CnLawNormVerify.ReviewReadings", *(f"import {m}" for m in modules)]
     for name, token in declarations:
         lines.append(
@@ -216,7 +284,7 @@ def _readings(bindings):
     if diagnostic:
         print(diagnostic, file=sys.stderr, end="" if diagnostic.endswith("\n") else "\n")
     output = _run(["lake", "env", "lean", "--stdin"], input="\n".join(lines) + "\n")
-    expected = {b["declaration"]: b for b in bindings}
+    expected = {b["declaration"]: b for b in models}
     details = {}
     for line in output.split("\n"):
         if not line.startswith(PREFIX):
@@ -230,7 +298,8 @@ def _readings(bindings):
         details[name] = _detail(record["readingDetail"], expected[name]["supporting"], compiled=True)
     if set(details) != set(expected):
         raise ValueError("compiled readings are incomplete")
-    return [{**b, "readingDetail": details[b["declaration"]]} for b in bindings]
+    return [{**b, "readingDetail": details[b["declaration"]]} if b["kind"] in MODEL_KINDS else b
+            for b in bindings]
 
 
 def collect():
@@ -243,7 +312,7 @@ def collect():
     impact = review_impact.snapshot(
         build_review.collect(), head, lean=True,
         modules=sorted({b["module"] for b in bindings}),
-        anchors=sorted({n for b in bindings for n in [b["declaration"], *b["models"]]}),
+        anchors=_anchors(bindings),
     )
     if impact.get("head") != head or _git_state() != before:
         raise ValueError("checkout HEAD/status changed during collection, or snapshot HEAD disagrees")
@@ -259,9 +328,13 @@ def main(argv=None):
             raise FileExistsError(f"refusing to overwrite {args.output}")
         impact, bindings = collect()
         text = encode(impact, bindings)
+        summary = coverage(impact, bindings)
         with args.output.open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(text)
-        print(f"Created {args.output}: {len(bindings)} bindings; {impact['head']}")
+        print(f"Created {args.output}: {len(bindings)} entities; {impact['head']}")
+        print("Entity kinds: " + json.dumps(summary["kinds"], sort_keys=True), file=sys.stderr)
+        print(f"Without LegalModel readingDetail: {len(summary['without_reading_detail'])}; "
+              f"unresolved declaration anchors: {len(summary['unresolved_anchors'])}", file=sys.stderr)
         print(NOTICE, file=sys.stderr)
     except (Exception, SystemExit) as exc:
         print(f"review_bindings: {exc}", file=sys.stderr)

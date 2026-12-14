@@ -1,6 +1,8 @@
+import CnLaw.Semantics.Constitution.Editions
+import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.TimePeriod
-import CnLaw.Semantics.Shared.NumericBounds
+import CnLaw.Semantics.Shared.QuantityCriteria
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
 
 /-!
@@ -26,12 +28,12 @@ open CnLaw.Semantics.ComparisonConditions CnLaw.TimePeriod
 /-! ## 共用类型（非独立法律判断） -/
 
 /-- 第59条第一款列举的代表选出单位。代表具体名额、选举资格与程序另依法律确定。 -/
-@[legal_model] inductive ElectingUnit where
+@[legal_model, legal_non_action] inductive ElectingUnit where
   | province | autonomousRegion | municipality | specialAdministrativeRegion | armedForces
   deriving DecidableEq, Repr
 
 /-- 主持全国人大代表选举、召集会议、选举国家监察委员会主任的机关。 -/
-@[legal_model] inductive Function where
+@[legal_model, legal_action] inductive Function where
   | presideDeputyElection | conveneSession | electSessionPresidium | electSupervisionDirector
   deriving DecidableEq, Repr
 
@@ -47,12 +49,9 @@ Group 由调用者表示需要考察的少数民族群体；全称要求每个�
 @[legal_model] def minorityRepresentationSupported {Group : Type} (assessment : Group → FactStatus) : Prop :=
   ∀ group, assessment group = .established
 
-@[legal_source] def source2018Art59p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"1"⟩
-  quotation := "全国人民代表大会由省、自治区、直辖市、特别行政区和军队选出的代表组成。各少数民族都应当有适当名额的代表。"
 
 def electingUnitsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art59p1
+  source := (constitutionFamily.source .amended2018 (.ordinary 59) "1" "全国人民代表大会由省、自治区、直辖市、特别行政区和军队选出的代表组成。各少数民族都应当有适当名额的代表。")
   methods := [.literal]
   conclusion := "列举的单位分别为省、自治区、直辖市、特别行政区和军队。"
   scopeNote := "仅确定代表选出单位种类，不决定详细名额、资格和选举程序。"
@@ -60,24 +59,43 @@ def electingUnitsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceTe
 @[legal_model] def electingUnitsModelBinding :=
   CnLaw.LegalModel.mk electingUnitsReading (electingUnits)
 
-@[legal_source] def minorityRepresentationSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"1"⟩
-  quotation := "各少数民族都应当有适当名额的代表。"
+@[legal_model] def electingUnitMapping : CnLaw.LegalModel.EnumerationMapping electingUnitsModelBinding :=
+  { entries := [("省",[.province]), ("自治区",[.autonomousRegion]), ("直辖市",[.municipality]), ("特别行政区",[.specialAdministrativeRegion]), ("军队",[.armedForces])] }
 
-@[legal_source] def electoralMinimumSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_02_002","2020-10-17",⟨18,0⟩,"1"⟩
-  quotation := "人口特少的民族，至少应有代表一人。"
 
 /-- 文义与体系解释：法定最低线不等同于开放的适当性判断。 -/
 def minorityRepresentationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := minorityRepresentationSource
+  source := (constitutionFamily.source .amended2018 (.ordinary 59) "1" "各少数民族都应当有适当名额的代表。")
   methods := [.literal,.systematic]
   conclusion := "适当名额是开放要求；配套法的有条件最低线不能单独推出总体适当。"
   scopeNote := "全国人大代表；配套法仅在相应版本适用且人口特少资格成立时提供最低线。"
-  supporting := [⟨electoralMinimumSource, .companionNorm,
+  supporting := [⟨({ provision := ⟨.registered "cn_02_002","2020-10-17",(.ordinary 18),"1"⟩, quotation := "人口特少的民族，至少应有代表一人。" } : CnLaw.LawSource.SourceText), .companionNorm,
     "2020年选举法第18条的人口特少民族最低名额；不是适当名额的充分解释。"⟩]
   assumptions := ["模型仅消费逐群组的适当性认定，不以最低一席代替该认定。"]
   externalFacts := ["群组及其人口资格、实际席位、适当性认定和配套法的适用日期。"]
+
+/-- 公共数量机制只核对人数、单位和口径，并消费针对该人数的外部认定。
+本条不由最低一席推出适当，也不在这里自行给“适当”确定统一人数。 -/
+@[legal_model] def minoritySeatCriterion : CnLaw.LegalModel (QuantityCriterion (Option CnLaw.Semantics.ComparisonConditions.QuantityFinding)) :=
+  ⟨minorityRepresentationReading,
+    .qualitative .count ⟨"本民族全国人大代表名额", "按本条适用解释核定的代表人数"⟩ reportedQuantity⟩
+
+@[legal_model] def minoritySeatAssessment (sample : QuantitySample)
+    (finding : Option CnLaw.Semantics.ComparisonConditions.QuantityFinding) : FactStatus :=
+  assessQuantity (some minoritySeatCriterion.expected) sample finding
+
+@[legal_model] def minoritySeatAssessmentBinding :
+    CnLaw.LegalModel (QuantitySample → Option CnLaw.Semantics.ComparisonConditions.QuantityFinding → FactStatus) :=
+  ⟨minorityRepresentationReading,minoritySeatAssessment⟩
+
+/-- 无认定时，不论给出多少席位都不能自动推出适当；有数值不等于有解释依据。 -/
+example (sample : QuantitySample) : minoritySeatAssessment sample none = .undetermined := by
+  by_cases h : sample.unit = minoritySeatCriterion.expected.unit ∧
+      sample.basis = minoritySeatCriterion.expected.basis
+  all_goals
+    dsimp only [minoritySeatAssessment,minoritySeatCriterion,assessQuantity,
+      QuantityCriterion.unit,QuantityCriterion.basis,reportedQuantity] at *
+    simp [h]
 
 /-- 用单一抽象群组检查本条认定接口，不预设现实群组名册或适当名额。 -/
 @[legal_model] def minorityRepresentationBinding : CnLaw.LegalModel (FactStatus → Prop) :=
@@ -100,31 +118,23 @@ example : ¬ minorityRepresentationSupported (fun _ : _root_.Unit => .undetermin
   | .presideDeputyElection | .conveneSession => npcscOrgId
   | .electSessionPresidium | .electSupervisionDirector => npcOrgId
 
-@[legal_source] def source2018Art59p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"2"⟩
-  quotation := "全国人民代表大会代表的选举由全国人民代表大会常务委员会主持。"
-
-@[legal_source] def source2018Art61p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨61,0⟩,"1"⟩
-  quotation := "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。"
-
-@[legal_source] def source2018Art61p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨61,0⟩,"2"⟩
-  quotation := "全国人民代表大会举行会议的时候，选举主席团主持会议。"
-
-@[legal_source] def source2018Art62p1Item7 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（七）选举国家监察委员会主任；"
 
 def institutionFunctionsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art59p2
+  source := (constitutionFamily.source .amended2018 (.ordinary 59) "2" "全国人民代表大会代表的选举由全国人民代表大会常务委员会主持。")
   methods := [.literal]
   conclusion := "常委会主持代表选举、召集全国人大会议；全国人大选举主席团和国家监察委员会主任。"
   scopeNote := "分别限于各条明列的行为和机关，不推定相同机关拥有其他职权。"
-  supporting := [⟨source2018Art61p1,.relatedProvision,"会议召集主体。"⟩, ⟨source2018Art61p2,.relatedProvision,"主席团选举。"⟩, ⟨source2018Art62p1Item7,.relatedProvision,"国家监察委员会主任选举。"⟩]
+  supporting := [⟨(constitutionFamily.source .amended2018 (.ordinary 61) "1" "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。"),.relatedProvision,"会议召集主体。"⟩, ⟨(constitutionFamily.source .amended2018 (.ordinary 61) "2" "全国人民代表大会举行会议的时候，选举主席团主持会议。"),.relatedProvision,"主席团选举。"⟩, ⟨(constitutionFamily.source .amended2018 (.ordinary 62) "1.7" "（七）选举国家监察委员会主任；"),.relatedProvision,"国家监察委员会主任选举。"⟩]
 
 @[legal_model] def institutionFunctionsModelBinding :=
   CnLaw.LegalModel.mk institutionFunctionsReading (Function.holder)
+
+@[legal_model] def institutionFunctions : CnLaw.LegalModel (List Function) :=
+  CnLaw.LegalModel.mk institutionFunctionsReading [.presideDeputyElection,.conveneSession,.electSessionPresidium,.electSupervisionDirector]
+
+@[legal_model] def institutionFunctionMapping : CnLaw.LegalModel.EnumerationMapping institutionFunctions :=
+  { entries := [("代表的选举由全国人民代表大会常务委员会主持",[.presideDeputyElection]), ("全国人民代表大会常务委员会召集",[.conveneSession]), ("选举主席团主持会议",[.electSessionPresidium]), ("选举国家监察委员会主任",[.electSupervisionDirector])] }
+
 
 /-! ### 模型回归 -/
 
@@ -139,12 +149,9 @@ example : Function.electSupervisionDirector.holder = npcOrgId := rfl
 /-- 第60条第一款的通常届期，以年计。第二款的非常情况延任见下文。 -/
 @[legal_model] def ordinaryTermYears : Nat := 5
 
-@[legal_source] def source2018Art60p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨60,0⟩,"1"⟩
-  quotation := "全国人民代表大会每届任期五年。"
 
 def congressTermReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art60p1
+  source := (constitutionFamily.source .amended2018 (.ordinary 60) "1" "全国人民代表大会每届任期五年。")
   methods := [.literal]
   conclusion := "全国人大通常每届任期五年。"
   scopeNote := "届期长度，不断言实际起止日或排除法定延长。"
@@ -184,12 +191,9 @@ ended 是非常情况结束日，elected 是选举完成日；排除结束当日
   guard elected.valid
   return ended.lt elected && elected.le deadline
 
-@[legal_source] def ordinaryElectionSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨60,0⟩,"2"⟩
-  quotation := "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。"
 
 def ordinaryElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := ordinaryElectionSource
+  source := (constitutionFamily.source .amended2018 (.ordinary 60) "2" "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。")
   methods := [.literal]
   conclusion := "下届代表选举须在本届届满两个月以前完成；期限含截止日，按日历月而非固定天数。"
   scopeNote := "通常情形，非第二款非常情况的延任路径。"
@@ -199,12 +203,9 @@ def ordinaryElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sourc
 @[legal_model] def ordinaryElectionBinding : CnLaw.LegalModel (Ymd → Ymd → Option Bool) :=
   ⟨ordinaryElectionReading, ordinaryElectionTimely⟩
 
-@[legal_source] def source2018Art60p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨60,0⟩,"2"⟩
-  quotation := "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。"
 
 def extensionVoteReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art60p2
+  source := (constitutionFamily.source .amended2018 (.ordinary 60) "2" "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。")
   methods := [.literal]
   conclusion := "非常情况导致选举不能进行、常委会全体成员三分之二以上通过时，才可推迟选举并延长届期。"
   scopeNote := "分母为全体组成人员，门槛包含恰好三分之二；不混入会议出席门槛。"
@@ -215,7 +216,7 @@ def extensionVoteReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceTe
   CnLaw.LegalModel.mk extensionVoteReading ((extensionVoteBound, mayExtendTerm))
 
 def electionAfterEmergencyReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art60p2
+  source := extensionVoteReading.source
   methods := [.literal]
   conclusion := "在非常情况结束后一年内必须完成下届代表选举。"
   scopeNote := "非常情况结束后至一年期限，非通常两个月截止日。"
@@ -239,6 +240,24 @@ example : mayExtendTerm npcscOrgId true 2 3 = true := by decide
 -- 即使全体赞成，如果非常情况导致无法选举的前提不成立，也不能援用延任。
 example : mayExtendTerm npcscOrgId false 3 3 = false := by decide
 
+/-- 延任包含恰好三分之二；全体人数不变，少一票即不满足。
+机关与不能选举前提已由上面的全称等价定理验证，不再逐项重复算例。 -/
+example : mayExtendTerm npcscOrgId true 8 12 = true ∧
+    mayExtendTerm npcscOrgId true 7 12 = false := by decide
+
+/-- 通常选举用两个公历月，非六十个固定日；闰年月末截取后，截止当天计入。
+异常日期不是逾期事实，而是无法计算；这与已知有效日期晚一天的 false 分开。 -/
+example : ordinaryElectionTimely ⟨2024,4,30⟩ ⟨2024,2,29⟩ = some true ∧
+    ordinaryElectionTimely ⟨2024,4,30⟩ ⟨2024,3,1⟩ = some false ∧
+    ordinaryElectionTimely ⟨2024,4,30⟩ ⟨2023,2,29⟩ = none := by decide
+
+/-- 非常情况结束日是另一独立起点。按已明示的计算约定，结束当天不计入，
+闰年二月二十九日的一年期限截到翌年二月二十八日，末日仍可完成选举。
+这些计算不判断非常情况何时结束或节假日是否另有顺延规则。 -/
+example : electionAfterEmergency ⟨2024,2,29⟩ ⟨2024,2,29⟩ = some false ∧
+    electionAfterEmergency ⟨2024,2,29⟩ ⟨2025,2,28⟩ = some true ∧
+    electionAfterEmergency ⟨2024,2,29⟩ ⟨2025,3,1⟩ = some false := by decide
+
 /-! ## 第61条第一款：临时会议（法源见上文共同机关职权） -/
 
 
@@ -248,7 +267,7 @@ example : mayExtendTerm npcscOrgId false 3 3 = false := by decide
   committeeDeemsNecessary = true ∨ (0 < total ∧ proposers ≤ total ∧ total ≤ 5 * proposers)
 
 def extraordinarySessionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art61p1
+  source := (constitutionFamily.source .amended2018 (.ordinary 61) "1" "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。")
   methods := [.literal]
   conclusion := "常委会认为必要或五分之一以上代表提议，任一路径均可触发临时召集。"
   scopeNote := "仅临时会议的召集依据。"
@@ -280,7 +299,7 @@ example : ¬ extraordinaryGround false 1 10 := by rw [proposalGround_iff]; decid
   elector == Function.electSessionPresidium.holder && inSession && electedForSession
 
 def presidiumReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art61p2
+  source := (constitutionFamily.source .amended2018 (.ordinary 61) "2" "全国人民代表大会举行会议的时候，选举主席团主持会议。")
   methods := [.literal]
   conclusion := "举行会议时，由全国人大选举主席团主持该次会议。"
   scopeNote := "该次全国人大会议，不能外推到其他会议。"
@@ -289,11 +308,339 @@ def presidiumReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText w
 @[legal_model] def presidiumModelBinding :=
   CnLaw.LegalModel.mk presidiumReading (presidiumMayChair)
 
+/-- 第61条所称主席团是该次会议选出的组织类别，而非跨会议同一具名机关。 -/
+@[legal_model] def presidiumType : OrgType := ⟨"prc.npc.session_presidium"⟩
+
+@[legal_model] def presidiumIdentity : CnLaw.LegalModel OrgType :=
+  ⟨{ source := presidiumModelBinding.reading.source
+     methods := [.literal]
+     conclusion := "全国人大举行会议时选举主席团主持该次会议。"
+     scopeNote := "不同次会议的主席团不是凭名称认定的同一个实际组织。" }, presidiumType⟩
+
+@[legal_model, legal_organization] def presidiumNames : IdentityNames presidiumIdentity :=
+  ⟨["主席团"], by decide, by decide, by decide, false, []⟩
+
 /-! ### 模型回归 -/
 
 -- 全国人大正在举行会议且主席团就本次会由其选出，满足主持条件。
 example : presidiumMayChair npcOrgId true true = true := by decide
 -- 没有本次开会事实，即使选举条件输入为真也不能认定该次主持符合条文。
 example : presidiumMayChair npcOrgId false true = false := by decide
+
+/-! ## 共享动作概念的本条解释适配
+只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
+
+@[legal_model] def congressFunctionConcepts : CnLaw.LegalModel (Function → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
+  CnLaw.LegalModel.mk institutionFunctionsReading
+    (fun
+      | .presideDeputyElection => [.preside,.elect]
+      | .conveneSession => [.convene]
+      | .electSessionPresidium => [.elect]
+      | .electSupervisionDirector => [.elect])
+
+
+/-! ## 第59条：代表组成、开放名额及法律保留的结构化对照
+代表来源为封闭的五类明列来源；少数民族适当名额则是普遍要求，
+其实际满足须由外部事实和适用解释证明。两者不使用同一数值模型。 -/
+
+open CnLaw.LegalModel
+open CnLaw.Semantics.Shared.ActionVocabulary (Action)
+
+@[norm_projection] def electingUnitsProjection : EnumerationProjection electingUnitsModelBinding :=
+  { relation := .composition, paragraphRelations := [.composition,.duty], actor := "全国人民代表大会"
+    prerequisites := [], auditModelOmissions := true
+    decode := fun text => do
+      let body ← text.dropPrefix? "由"
+      let units ← body.toString.dropSuffix? "选出的代表组成"
+      let parts := units.toString.splitOn "和"
+      let [listed, final] := parts | none
+      let first ← decodeCoveredClauses "、" electingUnitMapping.decode listed
+      let last ← electingUnitMapping.decode final
+      return first ++ last }
+
+/-- 适当名额要求不是明确数量；每一少数民族均受要求约束。 -/
+@[legal_model, legal_non_action] inductive RepresentationStandard where
+  | eachMinority | appropriateness
+  deriving DecidableEq
+
+@[legal_model] def minorityStandards : CnLaw.LegalModel (List RepresentationStandard) :=
+  ⟨minorityRepresentationBinding.reading,[.eachMinority,.appropriateness]⟩
+
+@[legal_model] def minorityStandardsMapping : EnumerationMapping minorityStandards :=
+  { entries := [("各少数民族都",[.eachMinority]),("应当有适当名额的代表",[.appropriateness])] }
+
+@[norm_projection] def minoritySubjectProjection : EnumerationProjection minorityStandards :=
+  { relation := .duty, focus := .subject "应当有适当名额的代表"
+    prerequisites := []
+    decode := fun text => do
+      let subject ← minorityStandardsMapping.decode (text ++ "都")
+      let standard ← minorityStandardsMapping.decode "应当有适当名额的代表"
+      return subject ++ standard }
+
+@[legal_model] def deputyElectionPresider : CnLaw.LegalModel (List Action) :=
+  ⟨institutionFunctionsModelBinding.reading,[.preside,.elect]⟩
+
+@[legal_model] def deputyElectionPresiderMapping : EnumerationMapping deputyElectionPresider :=
+  { entries := [("代表的选举由全国人民代表大会常务委员会主持",[.preside,.elect])] }
+
+@[norm_projection] def deputyElectionPresiderProjection : EnumerationProjection deputyElectionPresider :=
+  { relation := .procedure,actor := "全国人民代表大会常务委员会"
+    prerequisites := []
+    decode := fun text => do
+      guard (text == "主持全国人民代表大会代表的选举")
+      deputyElectionPresiderMapping.decode "代表的选举由全国人民代表大会常务委员会主持" }
+
+/-- 第59条第三款的法律保留是两个事项：代表名额与代表产生办法。
+不把法律保留本身当作已经给出人数、选举规则或机关的授权。 -/
+@[legal_model, legal_non_action] inductive ReservedElectionMatter where
+  | deputyNumbers | selectionMethod
+  deriving DecidableEq
+
+@[legal_model] def reservedElectionMatters : CnLaw.LegalModel (List ReservedElectionMatter) :=
+  ⟨{ source := constitutionFamily.source .amended2018 (.ordinary 59) "3" "全国人民代表大会代表名额和代表产生办法由法律规定。"
+     methods := [.literal]
+     conclusion := "代表名额和代表产生办法均由法律规定。"
+     scopeNote := "具体人数和产生方式另依适用法律，不由本条决定。" },
+    [.deputyNumbers,.selectionMethod]⟩
+
+@[legal_model] def reservedElectionMattersMapping : EnumerationMapping reservedElectionMatters :=
+  { entries := [("代表名额",[.deputyNumbers]),("代表产生办法",[.selectionMethod])] }
+
+@[norm_projection] def reservedElectionMattersProjection : EnumerationProjection reservedElectionMatters :=
+  { relation := .other, actor := "法律"
+    prerequisites := [], auditModelOmissions := true
+    decode := fun text => do
+      let body ← text.dropPrefix? "规定全国人民代表大会"
+      decodeCoveredClauses "和" reservedElectionMattersMapping.decode body.toString }
+
+
+/-- 全国人大的组成关系，五类代表来源的词项逐一核对；
+整句映射记录同一组成命题，并非另加第六类来源。 -/
+@[legal_model] def deputyComposition : CnLaw.LegalModel (List (OrgId × ElectingUnit)) :=
+  ⟨electingUnitsModelBinding.reading,electingUnitsModelBinding.expected.map (fun u => (npcOrgId,u))⟩
+
+@[legal_model] def deputyCompositionMapping : EnumerationMapping deputyComposition :=
+  { entries := [("全国人民代表大会由省、自治区、直辖市、特别行政区和军队选出的代表组成",
+      [(npcOrgId,.province),(npcOrgId,.autonomousRegion),(npcOrgId,.municipality),
+       (npcOrgId,.specialAdministrativeRegion),(npcOrgId,.armedForces)])] }
+
+@[legal_model, legal_organization_use] def deputyCompositionRefs :
+    OrganizationReferences deputyCompositionMapping := ⟨fun (org,_) => some (.organization org)⟩
+
+@[norm_projection] def deputyCompositionProjection : EnumerationProjection deputyComposition :=
+  { relation := .composition, paragraphRelations := [.composition,.duty], actor := "全国人民代表大会"
+    prerequisites := [], auditModelOmissions := true
+    decode := fun text => do
+      let units ← electingUnitsProjection.decode text
+      return units.map (fun u => (npcOrgId,u)) }
+
+/-- 代表选举主持机关从既有职权模型派生，而不是另造同名机关。
+整句映射绑定主持机关及选举这一具体事项。 -/
+@[legal_model] def electionPresidingActor : CnLaw.LegalModel (List (OrgId × Action)) :=
+  ⟨institutionFunctionsModelBinding.reading,[(Function.presideDeputyElection.holder,.preside)]⟩
+
+@[legal_model] def electionPresidingActorMapping : EnumerationMapping electionPresidingActor :=
+  { entries := [("全国人民代表大会代表的选举由全国人民代表大会常务委员会主持",[(npcscOrgId,.preside)])] }
+
+@[legal_model, legal_organization_use] def electionPresidingActorRefs :
+    OrganizationReferences electionPresidingActorMapping := ⟨fun (org,_) => some (.organization org)⟩
+
+@[norm_projection] def electionPresidingActorProjection : EnumerationProjection electionPresidingActor :=
+  { relation := .procedure, actor := "全国人民代表大会常务委员会"
+    prerequisites := []
+    decode := fun text => do
+      guard (text == "主持全国人民代表大会代表的选举")
+      electionPresidingActorMapping.decode "全国人民代表大会代表的选举由全国人民代表大会常务委员会主持" }
+
+/-- 第三款中的法律保留统一作用于两个明列事项。 -/
+@[legal_model] def reservedElectionRuleMapping : EnumerationMapping reservedElectionMatters :=
+  { entries := [("全国人民代表大会代表名额和代表产生办法由法律规定",[.deputyNumbers,.selectionMethod])] }
+
+
+/-! ## 第60条：期限和表决条件的结构化证据分别核对
+通常届期、通常选举截止和非常情况结束后的截止是不同的时钟。
+非常情况延任的原文含全体组成人员三分之二以上，现有抽取未结构化该比例，
+因此这里保留正式模型及其证明，但不将延任整句标为结构化通过。 -/
+
+@[legal_model] def congressTermQuantity : CnLaw.LegalModel (List (Nat × CnLaw.Semantics.ComparisonConditions.Unit)) :=
+  ⟨congressTermModelBinding.reading,[(ordinaryTermYears,.calendarYear)]⟩
+
+@[legal_model] def congressTermQuantityMapping : EnumerationMapping congressTermQuantity :=
+  { entries := [("每届任期五年",[(5,.calendarYear)])] }
+
+@[norm_projection] def congressTermQuantityProjection : EnumerationProjection congressTermQuantity :=
+  { relation := .procedure, actor := "全国人民代表大会"
+    prerequisites := [], proceduralTiming := some "每届", quantityConstraint := some "五年"
+    decode := congressTermQuantityMapping.decode }
+
+@[legal_model] def congressTermOrgan : CnLaw.LegalModel (List OrgId) :=
+  ⟨congressTermModelBinding.reading,[npcOrgId]⟩
+
+@[legal_model] def congressTermOrganMapping : EnumerationMapping congressTermOrgan :=
+  { entries := [("全国人民代表大会",[npcOrgId])] }
+
+@[legal_model, legal_organization_use] def congressTermOrganRefs :
+    OrganizationReferences congressTermOrganMapping := ⟨fun org => some (.organization org)⟩
+
+@[norm_projection] def congressTermOrganProjection : EnumerationProjection congressTermOrgan :=
+  { relation := .procedure, focus := .subject "每届任期五年"
+    prerequisites := [], proceduralTiming := some "每届", quantityConstraint := some "五年"
+    decode := congressTermOrganMapping.decode }
+
+/-! ## 第61条：常会周期、临时召集的两条路径及本次主席团 -/
+
+/-- 常会年度一次与召集机关分别建模；临时召集不算作常会周期的改变。 -/
+@[legal_model] def annualSessionRule : CnLaw.LegalModel (List (OrgId × Nat × CnLaw.Semantics.ComparisonConditions.Unit)) :=
+  ⟨{ source := constitutionFamily.source .amended2018 (.ordinary 61) "1" "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。"
+     methods := [.literal], conclusion := "普通全国人大会议每年一次，由常委会召集。"
+     scopeNote := "非本款随后规定的临时会议；不预设实际召开日期。" },
+    [(Function.conveneSession.holder,1,.calendarYear)]⟩
+
+@[legal_model] def annualSessionMapping : EnumerationMapping annualSessionRule :=
+  { entries := [("全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集",[(npcscOrgId,1,.calendarYear)])] }
+
+@[legal_model, legal_organization_use] def annualSessionRefs :
+    OrganizationReferences annualSessionMapping := ⟨fun (org,_,_) => some (.organization org)⟩
+
+@[norm_projection] def annualSessionProjection : EnumerationProjection annualSessionRule :=
+  { relation := .procedure,actor := "全国人民代表大会常务委员会"
+    prerequisites := ["全国人民代表大会会议每年举行一次"], proceduralTiming := some "每年"
+    decode := fun text => do
+      guard (text == "召集全国人民代表大会会议")
+      annualSessionMapping.decode "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集" }
+
+/-- 两个触发条件是析取。比例以全国人大代表为分母而非常委会成员。 -/
+@[legal_model, legal_non_action] inductive ExtraSessionTrigger where
+  | committeeNecessity
+  | deputyRatio (numerator denominator : Nat)
+  deriving DecidableEq
+
+@[legal_model] def extraordinaryTriggers : CnLaw.LegalModel (List ExtraSessionTrigger) :=
+  ⟨{ (extraordinarySessionModelBinding.reading) with source :=
+       (constitutionFamily.source .amended2018 (.ordinary 61) "1" "如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。") },
+    [.committeeNecessity,.deputyRatio 1 5]⟩
+
+@[legal_model] def extraordinaryTriggerMapping : EnumerationMapping extraordinaryTriggers :=
+  { entries := [("全国人民代表大会常务委员会认为必要",[.committeeNecessity]),
+     ("五分之一以上的全国人民代表大会代表提议",[.deputyRatio 1 5])] }
+
+@[norm_projection] def extraordinaryTriggersProjection : EnumerationProjection extraordinaryTriggers :=
+  { relation := .procedure, actor := "全国人民代表大会常务委员会"
+    prerequisites := ["全国人民代表大会常务委员会认为必要","或者有五分之一以上的全国人民代表大会代表提议"]
+    quantityConstraint := some "五分之一以上", auditModelOmissions := true
+    decode := fun text => do
+      guard (text == "临时召集全国人民代表大会会议")
+      let necessity ← extraordinaryTriggerMapping.decode "全国人民代表大会常务委员会认为必要"
+      let ratio ← extraordinaryTriggerMapping.decode "五分之一以上的全国人民代表大会代表提议"
+      return necessity ++ ratio }
+
+/-- 召集临时会议的权能与触发条件分列；并不因此证明已经召开。 -/
+@[legal_model] def extraordinaryConvening : CnLaw.LegalModel (List Action) :=
+  ⟨extraordinaryTriggers.reading,[.convene]⟩
+
+@[legal_model] def extraordinaryConveningMapping : EnumerationMapping extraordinaryConvening :=
+  { entries := [("可以临时召集全国人民代表大会会议",[.convene])] }
+
+@[norm_projection] def extraordinaryConveningProjection : EnumerationProjection extraordinaryConvening :=
+  { relation := .procedure,actor := "全国人民代表大会常务委员会"
+    prerequisites := ["全国人民代表大会常务委员会认为必要","或者有五分之一以上的全国人民代表大会代表提议"]
+    quantityConstraint := some "五分之一以上"
+    decode := fun text => extraordinaryConveningMapping.decode ("可以" ++ text) }
+
+@[legal_model] def presidiumAppointment : CnLaw.LegalModel (List (OrgId × Action × OrgType)) :=
+  ⟨presidiumModelBinding.reading,[(Function.electSessionPresidium.holder,.elect,presidiumType)]⟩
+
+@[legal_model] def presidiumAppointmentMapping : EnumerationMapping presidiumAppointment :=
+  { entries := [("全国人民代表大会举行会议的时候，选举主席团主持会议",[(npcOrgId,.elect,presidiumType)])] }
+
+@[legal_model, legal_organization_use] def presidiumAppointmentRefs :
+    OrganizationReferences presidiumAppointmentMapping := ⟨fun (_,_,org) => some (.organizationType org)⟩
+
+@[norm_projection] def presidiumAppointmentProjection : EnumerationProjection presidiumAppointment :=
+  { relation := .procedure, actor := "全国人民代表大会"
+    prerequisites := ["全国人民代表大会举行会议的时候"]
+    decode := fun text => do
+      guard (text == "选举主席团主持会议")
+      presidiumAppointmentMapping.decode "全国人民代表大会举行会议的时候，选举主席团主持会议" }
+
+
+/-- 把“如果……或者……”连同明列的两个触发路径绑定；不是把两项
+合并成必须同时满足的合取。结构字段已核对“或者”，执行谓词使用析取。 -/
+@[legal_model] def extraordinaryAlternativeMapping : EnumerationMapping extraordinaryTriggers :=
+  ⟨[("如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议",
+      [.committeeNecessity,.deputyRatio 1 5])],by simp,by simp,by decide,by decide⟩
+
+/-! ### 第60条第二款：两个截止事件和延任条件
+用历月和历年区分通常期限与非常情况结束后的期限。延任票数在抽取
+条件字段缺失，保留完整法律模型及原文映射，但不登记伪通过投影。 -/
+@[legal_model, legal_non_action] inductive ElectionDeadline where
+  | beforeExpiry (months : Nat)
+  | afterEmergency (years : Nat)
+  deriving DecidableEq
+
+@[legal_model] def ordinaryElectionDeadline : CnLaw.LegalModel (List (OrgId × ElectionDeadline)) :=
+  ⟨ordinaryElectionBinding.reading,[(npcscOrgId,.beforeExpiry 2)]⟩
+
+@[legal_model] def ordinaryElectionDeadlineMapping : EnumerationMapping ordinaryElectionDeadline :=
+  ⟨[("全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举",[(npcscOrgId,.beforeExpiry 2)])],
+    by simp,by simp,by decide,by decide⟩
+
+@[legal_model, legal_organization_use] def ordinaryElectionDeadlineRefs :
+    OrganizationReferences ordinaryElectionDeadlineMapping := ⟨fun (org,_) => some (.organization org)⟩
+
+@[norm_projection] def ordinaryElectionDeadlineProjection : EnumerationProjection ordinaryElectionDeadline :=
+  { relation := .procedure,actor := "全国人民代表大会常务委员会"
+    prerequisites := ["全国人民代表大会任期届满的两个月以前"], proceduralTiming := some "任期届满的两个月以前"
+    decode := fun text => do
+      guard (text == "必须完成下届全国人民代表大会代表的选举")
+      ordinaryElectionDeadlineMapping.decode "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举" }
+
+@[legal_model] def emergencyElectionDeadline : CnLaw.LegalModel (List (OrgId × ElectionDeadline)) :=
+  ⟨{ (electionAfterEmergencyModelBinding.reading) with source :=
+      (constitutionFamily.source .amended2018 (.ordinary 60) "2" "在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。") },
+    [(npcscOrgId,.afterEmergency 1)]⟩
+
+/-- 句尾未重复书写常委会，主体来自同款此前明示的完成选举义务机关。
+期限与义务来自句尾，不视为表决通过。 -/
+@[legal_model] def emergencyElectionDeadlineMapping : EnumerationMapping emergencyElectionDeadline :=
+  { entries := [("在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举",[(npcscOrgId,.afterEmergency 1)])] }
+
+@[legal_model, legal_organization_use] def emergencyElectionDeadlineRefs :
+    OrganizationReferences emergencyElectionDeadlineMapping := ⟨fun (org,_) => some (.organization org)⟩
+
+@[norm_projection] def emergencyElectionDeadlineProjection : EnumerationProjection emergencyElectionDeadline :=
+  { relation := .procedure, actor := "全国人民代表大会常务委员会"
+    prerequisites := ["非常情况结束后一年内"], proceduralTiming := some "非常情况结束后一年内"
+    decode := fun text => do
+      guard (text == "必须完成下届全国人民代表大会代表的选举")
+      emergencyElectionDeadlineMapping.decode "在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举" }
+
+/-- 延任的前提和比例单独建模；不得从每届五年或非常情况单独推出延任。 -/
+@[legal_model, legal_non_action] inductive ExtensionRequirement where
+  | impossibleElection
+  | qualifiedVote (organ : OrgId) (numerator denominator : Nat)
+  deriving DecidableEq
+
+@[legal_model] def extensionRequirements : CnLaw.LegalModel (List ExtensionRequirement) :=
+  ⟨{ (extensionVoteModelBinding.reading) with source :=
+      (constitutionFamily.source .amended2018 (.ordinary 60) "2" "如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。") },
+    [.impossibleElection,.qualifiedVote npcscOrgId 2 3]⟩
+
+@[legal_model] def extensionRequirementsMapping : EnumerationMapping extensionRequirements :=
+  { entries := [("如果遇到不能进行选举的非常情况",[.impossibleElection]),
+     ("由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过",[.qualifiedVote npcscOrgId 2 3])] }
+
+@[legal_model, legal_organization_use] def extensionRequirementsRefs :
+    OrganizationReferences extensionRequirementsMapping := ⟨fun requirement => match requirement with
+    | .qualifiedVote org _ _ => some (.organization org)
+    | .impossibleElection => none⟩
+
+/-- 延任与推迟选举是两项效果；只有前述条件齐备才可行使。
+此映射不声明现有 Norm 已证明表决门槛。 -/
+@[legal_model] def extensionConsequences : CnLaw.LegalModel (List Action) :=
+  ⟨extensionRequirements.reading,[.postpone,.extend]⟩
+
+@[legal_model] def extensionConsequencesMapping : EnumerationMapping extensionConsequences :=
+  { entries := [("可以推迟选举",[.postpone]),("延长本届全国人民代表大会的任期",[.extend])] }
 
 end CnLaw.Semantics.Constitution.Congress

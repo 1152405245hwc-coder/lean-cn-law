@@ -45,6 +45,23 @@ def discovered(name="Fixture.Models.binding", module="Fixture.Modules.Z"):
     }
 
 
+def edition_family():
+    return {
+        "module": "Fixture.Modules.Editions", "declaration": "Fixture.Editions.family",
+        "kind": "edition_family", "names": [
+            {"law": "fixture-law", "edition": "older", "title": " 原题名\r\n版本一 "},
+            {"law": "fixture-law", "edition": "newer", "title": "版本二"},
+        ],
+    }
+
+
+def historical_projection():
+    return {
+        "module": "Fixture.Modules.History", "declaration": "Fixture.History.projection",
+        "kind": "historical_projection", "sources": [source("91.03"), source(0)],
+    }
+
+
 def reading():
     return {
         "methods": ["Method.Z", "Method.A", "Method.Z"],
@@ -133,6 +150,117 @@ class BindingTests(unittest.TestCase):
         self.assertEqual([s["article"] for s in projected["supporting"]], [3, 2])
         self.assertNotIn("readingDetail", projected)
 
+    def test_auxiliary_entities_preserve_kind_complete_fields_order_and_duplicates(self):
+        for raw, field in ((edition_family(), "names"), (historical_projection(), "sources")):
+            raw[field].append(deepcopy(raw[field][0]))
+            original = deepcopy(raw)
+            with self.subTest(kind=raw["kind"]):
+                self.assertEqual(rb._bindings([raw], discovered=True), [original])
+                encoded = rb.encode(self.impact, [raw])
+                decoded = rb.decode(encoded)[1][0]
+                self.assertEqual(decoded, original)
+                self.assertEqual(set(decoded), {"module", "declaration", "kind", field})
+                self.assertNotIn("readingDetail", decoded)
+                self.assertEqual(raw, original)
+                reordered = deepcopy(raw)
+                reordered[field][0], reordered[field][1] = reordered[field][1], reordered[field][0]
+                self.assertNotEqual(encoded, rb.encode(self.impact, [reordered]))
+
+    def test_auxiliary_schema_is_strict_for_discovery_and_stored_evidence(self):
+        invalid = []
+        for factory, field in ((edition_family, "names"), (historical_projection, "sources")):
+            original = factory()
+            for key in original:
+                row = deepcopy(original)
+                del row[key]
+                invalid.append(row)
+            for value in (None, {}, "not a list", [None], [{}]):
+                invalid.append({**original, field: value})
+            invalid.append({**original, "reading": "declared"})
+            for key in original[field][0]:
+                row = deepcopy(original)
+                del row[field][0][key]
+                invalid.append(row)
+            row = deepcopy(original)
+            row[field][0]["unknown"] = "must not disappear"
+            invalid.append(row)
+        for key in ("law", "edition", "title"):
+            row = edition_family()
+            row["names"][0][key] = None
+            invalid.append(row)
+        for article, suffix in ((True, 0), ("1", 0), (0, 1), ("91.03", 1), ("91.03", False)):
+            row = historical_projection()
+            row["sources"][0].update(article=article, suffix=suffix)
+            invalid.append(row)
+        baseline = json.loads(rb.encode(self.impact, [assembled()]))
+        for index, row in enumerate(invalid):
+            with self.subTest(case=index), self.assertRaises(ValueError):
+                rb._bindings([row], discovered=True)
+            document = deepcopy(baseline)
+            document["bindings"] = [row]
+            with self.subTest(stored_case=index), self.assertRaises(ValueError):
+                rb.decode(resign(document))
+
+    def test_auxiliary_records_cannot_hide_unknown_or_duplicate_entities(self):
+        for kind in ("versioned_lineage", "source", "model", "unknown"):
+            row = {**edition_family(), "kind": kind}
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "invalid kind"):
+                rb._bindings([row], discovered=True)
+        row = edition_family()
+        row["declaration"] = discovered()["declaration"]
+        with self.assertRaisesRegex(ValueError, "duplicate declaration"):
+            rb._bindings([discovered(), row], discovered=True)
+        with self.assertRaises(ValueError):
+            rb._bindings([{**edition_family(), "kind": "value"}], discovered=True)
+
+    def test_mixed_entities_extract_readings_only_for_models(self):
+        raw = [edition_family(), discovered(), historical_projection()]
+        rows = rb._bindings(raw, discovered=True)
+        with patch.object(rb, "_run", side_effect=["", protocol()]) as run:
+            assembled_rows = rb._readings(rows)
+        code = run.call_args.kwargs["input"]
+        self.assertEqual(code.count("#eval "), 1)
+        self.assertNotIn("Fixture.Editions.family", code)
+        self.assertNotIn("Fixture.History.projection", code)
+        encoded = rb.encode(self.impact, assembled_rows)
+        self.assertEqual(encoded, rb.encode(self.impact, list(reversed(assembled_rows))))
+        by_kind = {r["kind"]: r for r in rb.decode(encoded)[1]}
+        self.assertEqual(by_kind["edition_family"], edition_family())
+        self.assertEqual(by_kind["historical_projection"], historical_projection())
+        self.assertIn("readingDetail", by_kind["scope"])
+        with patch.object(rb, "_run", side_effect=["", protocol() + protocol(edition_family())]):
+            with self.assertRaisesRegex(ValueError, "unexpected or duplicate"):
+                rb._readings(rows)
+
+    def test_auxiliary_only_input_is_preserved_without_fabricated_readings(self):
+        rows = rb._bindings([edition_family(), historical_projection()], discovered=True)
+        with patch.object(rb, "_run") as run:
+            self.assertEqual(rb._readings(rows), rows)
+            run.assert_not_called()
+        self.assertEqual(rb.decode(rb.encode(self.impact, rows))[1], rows)
+
+    def test_coverage_is_recomputed_and_exposes_non_model_and_missing_anchors(self):
+        rows = [assembled(), edition_family(), historical_projection()]
+        impact, decoded = rb.decode(rb.encode(self.impact, rows))
+        report = rb.coverage(impact, decoded)
+        self.assertEqual(report["kinds"], {"scope": 1, "value": 0, "edition_family": 1, "historical_projection": 1})
+        self.assertEqual(report["without_reading_detail"], [
+            {"declaration": "Fixture.Editions.family", "kind": "edition_family"},
+            {"declaration": "Fixture.History.projection", "kind": "historical_projection"},
+        ])
+        self.assertEqual(report["unresolved_anchors"], [
+            "Fixture.Editions.family", "Fixture.History.projection", "Fixture.Models.binding",
+            "Fixture.modelA", "Fixture.modelZ",
+        ])
+        self.assertEqual(report["independent_norm"], "unverified")
+        self.assertEqual(report, rb.coverage(impact, list(reversed(decoded))))
+        # A present anchor is not an independent Norm or Reading verification.
+        impact["declarations"]["Fixture.Editions.family"] = {"type": "a" * 64, "value": None, "deps": []}
+        present = rb.coverage(impact, decoded)
+        self.assertNotIn("Fixture.Editions.family", present["unresolved_anchors"])
+        self.assertEqual(present["without_reading_detail"], report["without_reading_detail"])
+        self.assertEqual(present["independent_norm"], "unverified")
+
     def test_set_order_is_reproducible_without_losing_duplicates(self):
         rows = [assembled(), assembled(discovered("Fixture.Models.other", "Fixture.Modules.A"))]
         rows[0]["models"].append("Fixture.modelZ")
@@ -155,6 +283,63 @@ class BindingTests(unittest.TestCase):
             row.update(registration="pending", title=title)
             with self.subTest(title=title), self.assertRaises(ValueError):
                 rb.encode(self.impact, [row])
+
+    def test_body_numbered_and_dotted_sources_roundtrip_without_coercion(self):
+        for article, suffix in ((0, 0), (1, 0), (17, 1), ("91.03", 0), ("91.3", 0), ("91.003", 0)):
+            with self.subTest(article=article, suffix=suffix):
+                raw = discovered()
+                raw.update(article=article, suffix=suffix)
+                raw["supporting"][0].update(article=article, suffix=suffix)
+                original = deepcopy(raw)
+                projected = rb._bindings([raw], discovered=True)[0]
+                row = rb.decode(rb.encode(self.impact, [assembled(raw)]))[1][0]
+                paired = next(s["source"] for s in row["readingDetail"]["supports"]
+                              if s["role"] == "Role.ForThree")
+                for actual in (projected, projected["supporting"][0], row, paired):
+                    self.assertIs(type(actual["article"]), type(article))
+                    self.assertEqual((actual["article"], actual["suffix"]), (article, suffix))
+                self.assertEqual(raw, original)
+                self.assertEqual(row["quotation"], original["quotation"])
+
+    def test_dotted_leading_zero_and_inserted_suffix_remain_distinct(self):
+        raw, detail = discovered(), reading()
+        identities = (("91.03", 0), ("91.3", 0), (91, 3))
+        raw["supporting"] = [{**source(a), "suffix": s} for a, s in identities]
+        detail["supports"] = [{"role": f"Role.Source{i}", "scopeNote": f"scope {i}"} for i in range(3)]
+        before = rb.encode(self.impact, [assembled(raw, detail)])
+        paired = rb.decode(before)[1][0]["readingDetail"]["supports"]
+        self.assertEqual({(s["source"]["article"], s["source"]["suffix"]): s["role"] for s in paired},
+                         {identity: f"Role.Source{i}" for i, identity in enumerate(identities)})
+        raw["supporting"].reverse()
+        detail["supports"].reverse()
+        self.assertEqual(before, rb.encode(self.impact, [assembled(raw, detail)]))
+
+    def test_invalid_article_or_suffix_is_rejected_at_every_source_position(self):
+        invalid = [
+            (a, 0) for a in (True, False, -1, 0.0, 1.0, 91.03, None, [], {}, "0", "1", "91",
+                            "91_3", "", "91.", ".03", "91..03", "91.3.1", "-91.03",
+                            "+91.03", " 91.03", "91.03 ", "91.03\n", "９１.03", "91.٣")
+        ] + [(0, 1), ("91.03", 1)] + [
+            (a, s) for a in (0, 17, "91.03") for s in (True, False, -1, 0.0, 1.0, "0", "1", None)
+        ]
+        baseline = json.loads(rb.encode(self.impact, [assembled()]))
+        for article, suffix in invalid:
+            for position in ("primary", "supporting", "readingDetail"):
+                with self.subTest(article=article, suffix=suffix, position=position):
+                    document = deepcopy(baseline)
+                    row = document["bindings"][0]
+                    target = (row if position == "primary" else row["supporting"][0]
+                              if position == "supporting" else row["readingDetail"]["supports"][0]["source"])
+                    target.update(article=article, suffix=suffix)
+                    # A recomputed envelope must not bypass the source schema.
+                    with self.assertRaisesRegex(ValueError, "source:"):
+                        rb.decode(resign(document))
+                    if position != "readingDetail":
+                        raw = discovered()
+                        target = raw if position == "primary" else raw["supporting"][0]
+                        target.update(article=article, suffix=suffix)
+                        with self.assertRaisesRegex(ValueError, "source:"):
+                            rb._bindings([raw], discovered=True)
 
     def test_same_status_different_interpretation_is_visible(self):
         before = assembled()
@@ -217,7 +402,7 @@ class BindingTests(unittest.TestCase):
     def test_invalid_shapes_types_and_enums(self):
         bad = {
             "module": [None, ""], "declaration": [None, "  "], "kind": ["theorem", []],
-            "registration": ["verified", {}], "article": [True, 0, -1, 1.0, "1"],
+            "registration": ["verified", {}], "article": [True, -1, 1.0, "1"],
             "suffix": [False, -1, 0.0], "edition": [None, 2021], "quotation": [None],
             "paragraph": [[]], "reading": ["passed", None], "title": [123],
             "models": [None, "name", [1]], "modelTypes": [{}], "supporting": [None, {}],
@@ -464,6 +649,31 @@ class BindingTests(unittest.TestCase):
                 self.assertEqual(len(rows), 2)
                 discovery.assert_called_once()
                 snap.assert_called_once()
+
+    def test_collection_preserves_auxiliary_entities_and_requests_their_exact_anchors(self):
+        raw_models = [discovered("Fixture.z", "Fixture.Modules.Z"), discovered("Fixture.a", "Fixture.Modules.A")]
+        with self.capture_fixture() as (_, discovery, snap, _):
+            discovery.side_effect = None
+            discovery.return_value = raw_models + [edition_family(), historical_projection()]
+            snap.side_effect = None
+            snap.return_value = deepcopy(self.impact)
+            with tempfile.TemporaryDirectory() as directory:
+                output = Path(directory) / "mixed.json"
+                self.assertEqual(rb.main(["-o", str(output)]), 0)
+                impact, rows = rb.decode(output.read_text(encoding="utf-8"))
+            self.assertEqual(len(rows), 4)
+            self.assertEqual(snap.call_args.kwargs["modules"], [
+                "Fixture.Modules.A", "Fixture.Modules.Editions", "Fixture.Modules.History", "Fixture.Modules.Z",
+            ])
+            self.assertEqual(snap.call_args.kwargs["anchors"], [
+                "Fixture.Editions.family", "Fixture.History.projection", "Fixture.a",
+                "Fixture.modelA", "Fixture.modelZ", "Fixture.z",
+            ])
+            self.assertEqual(rb.coverage(impact, rows)["kinds"],
+                             {"scope": 2, "value": 0, "edition_family": 1, "historical_projection": 1})
+            self.assertIn("Without LegalModel readingDetail: 2", self.err.getvalue())
+            self.assertIn('"edition_family": 1', self.err.getvalue())
+            self.assertIn("remain unverified", self.err.getvalue())
 
     def test_collection_observed_head_or_status_change_is_failure(self):
         for after in (("e" * 40, ""), (HEAD, " M changed\n")):

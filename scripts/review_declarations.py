@@ -24,19 +24,21 @@ def _digest(encoded: str) -> str:
 def collect(theorems: list[str], *, modules=(), anchors=()) -> dict[str, dict]:
     """Return public theorems, discovered model anchors and their dependency closure.
 
-    Rebuild the project first. Missing roots are absent; incomplete dependency
-    graphs and extractor errors must never be treated as an empty result.
+    Rebuild CnLaw and every requested module before extraction, including modules
+    outside the umbrella. Callers need not prebuild them. Missing roots are absent;
+    build failures, incomplete graphs and extractor errors never become empty results.
     """
     if not theorems and not anchors:
         return {}
-    # Discovery has already built these modules. They may not be in CnLaw.lean yet.
+    # Direct collect/snapshot callers may not have run binding discovery first.
     modules = sorted(set(modules))
     for module in modules:
         if not module.startswith("CnLaw.Semantics.") or not all(p.isidentifier() for p in module.split(".")):
             raise ValueError(f"invalid model module: {module!r}")
     extractor = shlex.join(["lake", "env", "lean", "--run", EXTRACTOR, *modules])
+    build = shlex.join(["lake", "build", "CnLaw", *modules])
     proc = subprocess.run(
-        lean_cmd(f"lake build CnLaw </dev/null >&2 && {extractor}"),
+        lean_cmd(f"{build} </dev/null >&2 && {extractor}"),
         cwd=ROOT, input=json.dumps([sorted(set(theorems)), sorted(set(anchors))], ensure_ascii=False),
         capture_output=True, text=True, encoding="utf-8",
     )
