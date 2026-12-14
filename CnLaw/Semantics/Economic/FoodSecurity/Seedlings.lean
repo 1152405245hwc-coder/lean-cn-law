@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.FoodSecurity.Seedlings
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art53p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_065", "2023-12-29", ⟨53, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_065", "2023-12-29", 53, "2"⟩
   quotation := "禁止故意毁坏在耕地上种植的粮食作物青苗。"
 
 /-- 对同一对象的四项事实。每项均可未定。 -/
@@ -49,7 +49,7 @@ theorem intent_pending_iff (d c g : FactStatus) :
   cases d <;> cases c <;> cases g <;> decide
 
 @[legal_source] def art70 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_065", "2023-12-29", ⟨70, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_065", "2023-12-29", 70, "1"⟩
   quotation := "违反本法规定，故意毁坏在耕地上种植的粮食作物青苗的，由县级以上地方人民政府农业农村主管部门责令停止违法行为；情节严重的，可以处毁坏粮食作物青苗价值五倍以下罚款。"
 
 /-- localAgriculture 指地方人民政府农业农村主管部门，countyUp 指所属政府为县级或以上。 -/
