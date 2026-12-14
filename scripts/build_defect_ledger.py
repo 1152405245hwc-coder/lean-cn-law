@@ -197,12 +197,15 @@ _CN_DIGITS: dict[str, int] = {
     "九": 9,
 }
 
-# Patterns for deterministic Deep-Semantics Exposed Conflicts Scanner (`CnLaw/Semantics/**/*.lean`)
-_THM_WITH_DOC_RE = re.compile(
-    r"(?:/--(?P<doc>(?:(?!--/).)*?)-/\s*)?"
-    r"(?:(?:@\[[^\]]*\]|protected|noncomputable)\s+)*theorem\s+(?P<name>[A-Za-z0-9_.'«»]+)",
-    re.S,
+# Other declarations consume an immediate docstring even if the registry does
+# not return them as public theorems.
+_DOC_CONSUMER_RE = re.compile(
+    r"^(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin\s+)*"
+    r"(?:@\[[^\]]*\]\s*|(?:protected|noncomputable|unsafe|partial)\s+)*"
+    r"(?:private|def|abbrev|structure|inductive|class|instance|example|lemma|axiom|opaque|"
+    r"namespace|section|end)\b"
 )
+_BLOCK_COMMENT_DELIMITER = re.compile(r"/-|-/")
 
 # Positive / conservation / patch / safety theorem name filters (strictly excluded)
 _SEM_SAFE_NAME_RE = re.compile(
@@ -541,98 +544,62 @@ def _clean_doc_text(raw: str) -> str:
     return text
 
 
+def _read_block_comment(lines: list[str], index: int, part: str) -> tuple[int, str, str]:
+    """Return the block text and the remaining code on its closing line."""
+    depth = 1
+    body = []
+    while True:
+        for token in _BLOCK_COMMENT_DELIMITER.finditer(part):
+            depth += 1 if token[0] == "/-" else -1
+            if depth == 0:
+                body.append(part[:token.start()])
+                return index, "\n".join(body).strip(), part[token.end():].lstrip()
+        body.append(part)
+        if index + 1 == len(lines):
+            return index, "\n".join(body).strip(), ""
+        index += 1
+        part = lines[index]
+
+
 def _extract_theorem_blocks(source: str) -> list[tuple[str, str, str, str]]:
     """Return list of (canonical_name, short_name, immediate_docstring, nearest_section_doc) for public theorems."""
     normalized = source.replace("\r\n", "\n")
-    public_names = sync_registry.scan_public_theorems_in_source(normalized)
-    if not public_names:
+    declarations: dict[str, int] = {}
+    continued_lines: dict[int, int | None] = {}
+    sync_registry.scan_public_theorems_in_source(normalized, lines=declarations, continued_lines=continued_lines)
+    if not declarations:
         return []
-    short_to_full_queue: dict[str, list[str]] = {}
-    for full in public_names:
-        short = full.rsplit(".", 1)[-1]
-        short_to_full_queue.setdefault(short, []).append(full)
+    names_by_line = {line: name for name, line in declarations.items()}
 
-    results: list[tuple[str, str, str, str]] = []
-    lines = normalized.splitlines()
+    documents: dict[str, tuple[str, str]] = {}
+    lines = normalized.split("\n")
     i = 0
     pending_doc: str = ""
     current_section: str = ""
-    in_plain_block = 0
     while i < len(lines):
-        line = lines[i]
-        s = line.strip()
-        if in_plain_block > 0:
-            in_plain_block += s.count("/-") - s.count("-/")
-            if in_plain_block < 0:
-                in_plain_block = 0
+        code_start = continued_lines.get(i + 1, 0)
+        if code_start is None:
             i += 1
             continue
-        if s.startswith("/-!"):
+        s = lines[i][code_start:].strip()
+        blank = code_start == 0 and not s
+        while s.startswith("/-"):
+            marker = s[:3]
+            i, text, s = _read_block_comment(lines, i, s[3:] if marker in ("/-!", "/--") else s[2:])
+            pending_doc = text if marker == "/--" else ""
+            if marker == "/-!" and text:
+                current_section = text
+        full = names_by_line.get(i + 1)
+        if full is not None:
+            documents[full] = (pending_doc, current_section)
             pending_doc = ""
-            sec_lines = [s[3:]]
-            if "-/" in s[3:]:
-                sec_text = s[3 : s.index("-/", 3)].strip()
-            else:
-                i += 1
-                while i < len(lines):
-                    cur = lines[i]
-                    if "-/" in cur:
-                        sec_lines.append(cur[: cur.index("-/")])
-                        break
-                    sec_lines.append(cur)
-                    i += 1
-                sec_text = "\n".join(sec_lines).strip()
-            if sec_text:
-                current_section = sec_text
-            i += 1
-            continue
-        if s.startswith("/--"):
-            doc_lines = [s[3:]]
-            if "-/" in s[3:]:
-                pending_doc = s[3 : s.index("-/", 3)].strip()
-            else:
-                i += 1
-                while i < len(lines):
-                    cur = lines[i]
-                    if "-/" in cur:
-                        doc_lines.append(cur[: cur.index("-/")])
-                        break
-                    doc_lines.append(cur)
-                    i += 1
-                pending_doc = "\n".join(doc_lines).strip()
-            i += 1
-            continue
-        if s.startswith("/-"):
-            pending_doc = ""
-            if "-/" not in s[2:]:
-                in_plain_block = 1
-            i += 1
-            continue
-        if not s or s.startswith("--") or s.startswith("@[") or s.startswith("attribute "):
-            if not s and pending_doc:
-                pending_doc = ""
-            i += 1
-            continue
-        m = re.match(
-            r"^(?:(?:open|set_option|variable|universe)\b[^\n]*?\bin\s+)*"
-            r"(?P<prefix>(?:(?:@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
-            r"(?P<name>(?:«[^»\n]+»|[^\s:({\[⦃.]+)(?:\.(?:«[^»\n]+»|[^\s:({\[⦃.]+))*)",
-            s,
-        )
-        if m:
-            if not re.search(r"\bprivate\b", m.group("prefix")):
-                raw_name = m.group("name")
-                short = raw_name.rsplit(".", 1)[-1]
-                q = short_to_full_queue.get(short)
-                full = q.pop(0) if q else raw_name
-                results.append((full, short, pending_doc, current_section))
-            pending_doc = ""
-            i += 1
-            continue
-        if re.match(r"^(?:def|abbrev|structure|inductive|class|instance|example|lemma|axiom|opaque|namespace|section|end)\b", s):
+        elif blank or _DOC_CONSUMER_RE.match(s):
             pending_doc = ""
         i += 1
-    return results
+    return [
+        (name, name.rsplit(".", 1)[-1], *documents.get(name, ("", "")))
+        for name in declarations
+    ]
 
 
 def _deep_semantics_topic_group(
