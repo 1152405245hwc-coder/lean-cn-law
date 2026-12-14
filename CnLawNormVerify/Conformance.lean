@@ -605,6 +605,12 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let authored := n.toString == selected || n.toString.endsWith ("." ++ selected)
       unless authored do continue
       let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
+      -- Detect the actual typed constructor, not arbitrary numeric tuples.
+      -- The legacy pair remains compilable for frozen models.
+      if refs.contains ``ArticleId.mk then
+        let message := s!"{n}: use ArticleId.ordinary, .inserted or .dotted (or the ordinary numeral shorthand), not the legacy pair constructor"
+        strictErrors := strictErrors.push message
+        errors := errors.push message
       for dep in refs do
         if sourceTag.hasTag env dep && ordinary (moduleOf env dep) && moduleOf env dep != m then
           let message := s!"{n}: cross-file legal_source reference {dep}; cite its law source locally or reuse the bound model"

@@ -37,13 +37,25 @@ def render_argument(argument: dict[str, str], output: Path) -> str:
         row = argument["supporting_model_source"]
         if set(row) != {"model", "law", "edition", "article", "suffix", "path"}:
             raise ValueError("Supporting source requires an exact registered position")
-        if (type(row["article"]) is not int or row["article"] < 0 or
-            type(row["suffix"]) is not int or row["suffix"] < 0 or
+        if (type(row["suffix"]) is not int or row["suffix"] < 0 or
             not all(isinstance(row[k], str) and row[k].strip() for k in ("law", "edition", "path"))):
             raise ValueError("Invalid supporting model source")
+        article = row["article"]
+        if type(article) is int and article >= 0:
+            if article == 0 and row["suffix"]:
+                raise ValueError("Unnumbered body cannot have an inserted suffix")
+            # Preserve existing generated output while old reviewed registrations migrate.
+            identity = f"⟨{article},{row['suffix']}⟩"
+        elif isinstance(article, str) and row["suffix"] == 0:
+            from parsers import DOTTED, lean_article_id, parse_article_identity
+            if not re.fullmatch(DOTTED, article):
+                raise ValueError("Invalid dotted article identity")
+            identity = lean_article_id(parse_article_identity(f"第{article}条"))
+        else:
+            raise ValueError("Invalid supporting model source article")
         lit = lambda key: json.dumps(row[key], ensure_ascii=False)
         return (f"(CnLaw.LegalModel.supportingSource {lean_name(row['model'])} "
-                f"⟨.registered {lit('law')}, {lit('edition')}, ⟨{row['article']},{row['suffix']}⟩, {lit('path')}⟩)")
+                f"⟨.registered {lit('law')}, {lit('edition')}, {identity}, {lit('path')}⟩)")
     if set(argument) == {"text"}:
         path = ROOT / argument["text"]
         if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():

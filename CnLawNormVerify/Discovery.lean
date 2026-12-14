@@ -8,6 +8,18 @@ private def identityFields : LawIdentity → List (String × Json)
   | .registered id => [("registration", toJson "registered"), ("law", toJson id), ("title", toJson "")]
   | .pending key title => [("registration", toJson "pending"), ("law", toJson key), ("title", toJson title)]
 
+/-- Keep old numeric JSON for ordinary/inserted identifiers. Dotted identifiers
+use the full printed string, so a legacy numeric reader cannot treat them
+as ordinary or inserted articles. -/
+def articleJson (id : ArticleId) : Json :=
+  match id.numberedParts? with
+  | some (base, _) => toJson base
+  | none => toJson id.key
+
+def articleSuffixJson (id : ArticleId) : Json :=
+  toJson (id.numberedParts?.map Prod.snd |>.getD 0)
+
+
 /-- 消去实际可计算的字段投影，但不展开法律计算本身。版本参数从
 (Reading × parameters).2 取得时，不应将被丢弃的 Reading 计为判断依赖。 -/
 private partial def judgmentReferences (value : Expr) : MetaM (Array Name) := do
@@ -93,7 +105,7 @@ unsafe def discoverNormVerify : MetaM Unit := do
           Json.mkObj (identityFields p.source.provision.law ++ [
             ("edition", toJson p.source.provision.edition),
             ("corpus", toJson p.position.corpusId), ("sha256", toJson p.position.sha256),
-            ("article", toJson p.position.article.base), ("suffix", toJson p.position.article.suffix),
+            ("article", articleJson p.position.article), ("suffix", articleSuffixJson p.position.article),
             ("path", toJson p.position.path), ("quotation", toJson p.source.quotation)])
         let changes := lineage.map fun change => Json.mkObj [
           ("event", toJson change.event.id), ("before", toJson (change.before.map endpoint)),
@@ -120,8 +132,8 @@ unsafe def discoverNormVerify : MetaM Unit := do
       let p := source.provision
       let row := Json.mkObj (identityFields p.law ++ [("module", toJson env.header.moduleNames[i]!.toString),
         ("declaration", toJson decl.toString), ("kind", toJson "source"),
-        ("edition", toJson p.edition), ("article", toJson p.article.base),
-        ("suffix", toJson p.article.suffix), ("paragraph", toJson p.paragraph), ("quotation", toJson source.quotation)])
+        ("edition", toJson p.edition), ("article", articleJson p.article),
+        ("suffix", articleSuffixJson p.article), ("paragraph", toJson p.paragraph), ("quotation", toJson source.quotation)])
       IO.println row.compress
     for decl in directModels do
       let info ← getConstInfo decl
@@ -152,7 +164,7 @@ unsafe def discoverNormVerify : MetaM Unit := do
       let supportingJson := supporting.map fun source =>
         let p := source.provision
         Json.mkObj (identityFields p.law ++ [("module", toJson env.header.moduleNames[i]!.toString),
-          ("edition", toJson p.edition), ("article", toJson p.article.base), ("suffix", toJson p.article.suffix),
+          ("edition", toJson p.edition), ("article", articleJson p.article), ("suffix", articleSuffixJson p.article),
           ("paragraph", toJson p.paragraph), ("quotation", toJson source.quotation)])
       -- Only the actual normative model body/type supplies legal coverage.
       -- An auxiliary review descriptor may contain arbitrary test inputs.
@@ -208,6 +220,6 @@ unsafe def discoverNormVerify : MetaM Unit := do
                   coveredRefs := coveredRefs.push r
       let row := Json.mkObj (identityFields p.law ++ [("coveredModels", toJson (coveredRefs.map Name.toString)), ("directModel", toJson direct), ("validityEvent", toJson (validityEventTag.hasTag env decl)), ("meaningType", toJson meaningType), ("reading", toJson readingState), ("models", toJson (modelRefs.map Name.toString)), ("enumerationMappings", toJson ((mappings.filter (fun m => m.1 == decl)).map (fun m => m.2.toString))), ("enumerationProjections", toJson ((projections.filter (fun m => m.1 == decl)).map (fun m => m.2.toString))), ("modelTypes", toJson (typeRefs.map Name.toString)), ("supporting", toJson supportingJson), ("module", toJson env.header.moduleNames[i]!.toString),
         ("declaration", toJson decl.toString), ("kind", toJson (if listModel then "scope" else "value")),
-        ("edition", toJson p.edition), ("article", toJson p.article.base),
-        ("suffix", toJson p.article.suffix), ("paragraph", toJson p.paragraph), ("quotation", toJson q)])
+        ("edition", toJson p.edition), ("article", articleJson p.article),
+        ("suffix", articleSuffixJson p.article), ("paragraph", toJson p.paragraph), ("quotation", toJson q)])
       IO.println row.compress

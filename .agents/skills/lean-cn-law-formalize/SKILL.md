@@ -51,7 +51,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
 #### B. 法源声明：身份、版本、条款、原文均须可核验
 
 1. 核对官方法名、文本版本、条/款/项位置、施行时间及逐字原文。已有正式编号使用 `LawSource.LawIdentity.registered`；未登记来源使用 `.pending customKey officialTitle`，键由作者明示，同时保留法名、具体版本、位置和引句。即使只有一个候选，也不能自动把自定义键当作确认编号。
-2. `LawSource.SourceText` 由 `provision` 和 `quotation` 组成；版本日依来源元数据确定，不把公布日、修正日、施行日一概混同。条款路径使用仓库定位口径；同一款包含多项时以真实定位及原文区分，不能凭抽取序号识别条文。
+2. `LawSource.SourceText` 由 `provision` 和 `quotation` 组成；版本日依来源元数据确定，不把公布日、修正日、施行日一概混同。条款路径使用仓库定位口径；同一款包含多项时以真实定位及原文区分，不能凭抽取序号识别条文。 普通条号直接写 `96`（或 `ArticleId.ordinary 96`），增设号写 `(.inserted 17 1)`，民航点号写 `(.dotted 91 "03")`，无编号正文使用 `ArticleId.body`。保留点后全部字符，前条按版内正文顺序。新增或修改 Semantics 禁止旧 `⟨96, 0⟩`、`⟨17, 1⟩` 及已弃用的 `ArticleKey` 接口；现有旧双字段仅为存量编译兼容。
 3. 法源默认随解释及模型绑定就近内联；确需同文件复用时可取既有模型的 `reading.source` 或精确辅助法源；直接和版本化模型均不得把引用原文算作复用法律判断。仅在确需独立登记完整结构单元（例如尚未建模的原文或独立沿革端点）时使用 `@[legal_source]`。节录只应当在模型内联并明确位置，不独立注册。其他专题引用在使用处明确法源，不以裸法源跨文件复用。
 4. 不同版条号或内容变化时，分别保留各版原文及定位，必要时关联修正案。若模式相同应共用计算而非复制模型；类型全集不等于每版实际适用范围。历史正文或修正案重构不能冒充该版本真实结构化 Norm。
 5. 无 Norm 或登记未完成是待核验状态，不阻止依法先建模。不要编造编号、日期、引句或假的快照以取得通过。 新增／修改专题直接引用外文件的裸 `legal_source` 由增量门禁阻断；单次本地使用的命名法源提示内联复核，不能把无 Norm 或纯法源文件当作法律错误。 带印刷项号的引用应定位到已核对的款.项（如 `1.9`），不以整款冒充某项。门禁独立读取已审核版别与骨架的实际结构路径；抽取仅在父款保存记录时，由 NormVerify 按明确编号及引文核对，不从抽取顺序推断。若已有独立固定全文及匹配的结构证据，门禁拒绝独立法源的节录或错误引文；全文缺证只提示。模型内联的真实节录不因此冒充完整条款或一致结论。
@@ -79,7 +79,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
 
 ```lean
 @[legal_model] def settingRequirement : LegalModel (Organ → Option Level → FactStatus) :=
-  ⟨{ source := constitutionFamily.source .amended2018 ⟨96,0⟩ "2"
+  ⟨{ source := constitutionFamily.source .amended2018 96 "2"
                  "县级以上的地方各级人民代表大会设立常务委员会。"
      methods := [.literal]
      conclusion := "县级以上包含县级。"

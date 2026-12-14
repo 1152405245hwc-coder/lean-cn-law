@@ -145,6 +145,25 @@ def lookup (p : Provision) (s : Snapshot) : Lookup :=
       | [i] => if i.read then .found i.rules else .unreadPosition
       | _ => .ambiguousPosition
 
+/-- 合成快照：相同基号、不同印刷形态决不能互相匹配。
+此回归不声称存在已抽取的民航规则。 -/
+example :
+    let sec : Sec := {
+      id := "fixture#art91.03"
+      lawId := "fixture"
+      articleNo := 91
+      articleSuffix := .dotted "03" (by decide)
+      status := .inForce
+      subs := [("1", .inForce)] }
+    let rule : Norm := { kind := .other, who := "", what := "synthetic", quote := "synthetic" }
+    let snapshot : Snapshot := ⟨"fixture", "v1", [⟨⟨sec, "1", some 0⟩, [rule], true⟩]⟩
+    let p : Provision := ⟨.registered "fixture", "v1", .dotted 91 "03", "1"⟩
+    lookup p snapshot = .found [rule] ∧
+      lookup { p with article := .ordinary 91 } snapshot = .missingPosition ∧
+      lookup { p with article := .inserted 91 3 } snapshot = .missingPosition ∧
+      lookup { p with article := .dotted 91 "3" } snapshot = .missingPosition ∧
+      lookup { p with edition := "v0" } snapshot = .unavailableEdition := by decide
+
 /-- 历史的成组核验先取已登记的父款，再由见证按各项完整引句筛选。
 此入口不返回某个子项的语义一致结论；新的单项核验必须使用精确 lookup。
 错误版别、未知子路径仍不得退化成父款。 -/
