@@ -15,6 +15,24 @@ structure Reference where
   key : String
   deriving DecidableEq, Repr
 
+/-- 同一法律的专题共享一种版别身份。列出的登记键只证明版本身份关联，
+不宣称该版正文或个案适用已核验；尚无键的历史身份可留在类型中。 -/
+structure Family (α : Type) where
+  instrument : String
+  registered : List (α × Reference)
+  nonempty : registered ≠ []
+  sameInstrument : registered.all (fun item => item.2.instrument == instrument) = true
+  uniqueKeys : (registered.map (fun item => item.2.key)).Nodup
+  uniqueValues : (registered.map Prod.fst).Nodup
+
+/-- 已登记的版别键集合，用于核对专题的明确法源声明。 -/
+def Family.keys (family : Family α) : List String :=
+  family.registered.map (fun item => item.2.key)
+
+/-- 只查询已登记的关联；不把没有登记键的旧版当作最新版。 -/
+def Family.reference? [DecidableEq α] (f : Family α) (value : α) : Option Reference :=
+  (f.registered.find? (fun item => item.1 == value)).map Prod.snd
+
 structure Version where
   instrument : String
   corpusId : String

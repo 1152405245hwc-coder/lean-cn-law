@@ -17,6 +17,21 @@ inductive Edition where
   | enacted1982 | amended1988 | amended1993 | amended1999 | amended2004 | amended2018
   deriving DecidableEq, Repr
 
+/-- 本法唯一版别身份关联。当前模型所用的四个明确日期键可以引用；
+其他版别保留在类型中，未声明关联并不表示它们没有历史法律效力。
+完整正文见证和文本效力窗口仍由下方独立证据决定。 -/
+@[legal_auxiliary "统一宪法版别身份与已使用的法源键，不充当个案法律判断", legal_edition_family]
+def constitutionFamily : CnLaw.Edition.Family Edition :=
+  { instrument := "cn_01_001"
+    registered := [(.enacted1982, ⟨"cn_01_001", "1982-12-04"⟩),
+      (.amended1993, ⟨"cn_01_001", "1993-03-29"⟩),
+      (.amended2004, ⟨"cn_01_001", "2004-03-14"⟩),
+      (.amended2018, ⟨"cn_01_001", "2018-03-11"⟩)]
+    nonempty := by decide
+    sameInstrument := by decide
+    uniqueKeys := by decide
+    uniqueValues := by decide }
+
 /-- 专题只接受已有依据的版本集合；此类型不另分配版本身份。 -/
 @[legal_auxiliary "把同一版别身份限制在专题已核对的版本集合"]
 abbrev ScopedEdition (editions : List Edition) := CnLaw.Edition.Selection editions

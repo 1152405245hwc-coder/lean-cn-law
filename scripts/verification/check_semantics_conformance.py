@@ -161,10 +161,15 @@ def main(argv: list[str] | None = None):
         return 0
     if any(not all(part.isidentifier() for part in m.split(".")) for m in modules):
         raise ValueError("Unsupported module name in Semantics change")
-    subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *modules], cwd=ROOT, check=True)
+    # Central owners must be visible even if a parallel definition does not
+    # import the pre-existing owner. The checked set remains the diff only.
+    owners = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
+                    for p in (ROOT / "CnLaw/Semantics").rglob("Editions.lean"))
+    imports = sorted(set(modules) | set(owners))
+    subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports], cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         driver = Path(tmp) / "Audit.lean"
-        driver.write_text("".join(f"import {m}\n" for m in modules)
+        driver.write_text("".join(f"import {m}\n" for m in imports)
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
                           + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else "") + "\n",

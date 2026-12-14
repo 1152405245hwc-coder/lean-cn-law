@@ -312,6 +312,21 @@ def termReading (e : Edition) : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
 
 -- 1982年县届期三年，不能将现行五年规则倒投旧版。
 example : termYears .enacted1982 .county = 3 := by decide
+
+-- 核验实际法源绑定和集中版别键，而不仅仅是底层 termYears 函数。
+-- 两个已登记的键互换仍可通过结构检查，因此此条款还须核对绑定所选分支。
+example :
+    [some enactedTermBinding.provision.edition, some amended1993TermBinding.provision.edition,
+     some amended2004TermBinding.provision.edition, some currentTermBinding.provision.edition] =
+    ([CnLaw.Semantics.Constitution.Edition.enacted1982, .amended1993, .amended2004, .amended2018].map
+      (fun e => (CnLaw.Semantics.Constitution.constitutionFamily.reference? e).map (·.key))) := by decide
+
+-- 1982与1993县级界值不同，2004乡级届期又改变。若保留正确法源而错接旧/新版函数，
+-- 该实际绑定的回归失败；这不是历史 Norm 已抽取的声明。
+example :
+    (enactedTermBinding.expected .county, amended1993TermBinding.expected .county,
+      amended2004TermBinding.expected .township, currentTermBinding.expected) =
+      (3, 5, 5, 5) := by decide
 -- 1993修正后县届期五年，而非仍按1982年间接或直接选举推导。
 example : termYears .amended1993 .county = 5 := by decide
 -- 2004统一五年后乡人大同样五年。

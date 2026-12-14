@@ -46,6 +46,13 @@ initialize validityEventTag : TagAttribute ←
     unless (match info with | .defnInfo _ => true | _ => false) do
       throwError "@[legal_validity_event] requires a LegalModel definition: {decl}"
 
+/-- 标记一部法律在 Editions 模块中的统一版别身份关联。 -/
+initialize editionFamilyTag : TagAttribute ←
+  registerTagAttribute `legal_edition_family "标记统一法律版别身份" fun decl => do
+    let info ← getConstInfo decl
+    unless info.type.isAppOf ``CnLaw.Edition.Family do
+      throwError "@[legal_edition_family] requires a direct Edition.Family declaration: {decl}"
+
 /-- 特定条文变迁（而非整部法律的版别替代）使用已登记的前后定位。 -/
 initialize provisionChangeTag : TagAttribute ←
   registerTagAttribute `legal_provision_change "标记法源与解释绑定的条文变迁模型" fun decl => do

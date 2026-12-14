@@ -497,6 +497,160 @@ def unclassified : LegalModel Nat :=
         self.assertNotEqual(conflicting.returncode, 0)
         self.assertIn("missing or unregistered explicit edition", conflicting.stdout)
 
+    def audit_edition_modules(self, sources, changed, advisory=False):
+        """Compile multiple independent fixture modules, with central owners
+        imported into the audit even when changed topics omit their imports."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "CnLaw").mkdir()
+            for entry in (ROOT / ".lake/build/lib/lean/CnLaw").iterdir():
+                if entry.name != "Semantics":
+                    dest = root / "CnLaw" / entry.name
+                    try:
+                        dest.symlink_to(entry, target_is_directory=entry.is_dir())
+                    except OSError:
+                        shutil.copytree(entry, dest) if entry.is_dir() else shutil.copy2(entry, dest)
+            dest = root / "CnLaw/Semantics/Shared/ActionVocabulary.olean"
+            dest.parent.mkdir(parents=True)
+            shutil.copy2(ROOT / ".lake/build/lib/lean/CnLaw/Semantics/Shared/ActionVocabulary.olean", dest)
+            env = os.environ.copy()
+            env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
+                ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"],
+                cwd=ROOT, text=True).strip()
+            for module, body in sources:
+                path = root.joinpath(*module.split(".")).with_suffix(".lean")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(body, encoding="utf-8")
+                compiled = subprocess.run(["lean", "--root=" + tmp, "-o", str(path.with_suffix(".olean")), str(path)],
+                                          cwd=ROOT, env=env, capture_output=True, text=True)
+                self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+            driver = root / "Audit.lean"
+            driver.write_text("".join(f"import {name}\n" for name, _ in sources) +
+                "import CnLawNormVerify.Conformance\n" +
+                f"#eval auditSemantics {json.dumps(changed)} {json.dumps(root.as_posix())}" +
+                (" true true" if advisory else "") + "\n", encoding="utf-8")
+            return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
+                                  capture_output=True, text=True)
+
+    def test_central_edition_family_and_duplicate_owners(self):
+        def central(namespace, law):
+            return f"""
+import CnLaw.Kernel.LegalModel.Attributes
+open CnLaw
+namespace {namespace}
+@[legal_auxiliary "fixture version identity"]
+inductive Version where | earlier | later deriving DecidableEq
+@[legal_auxiliary "fixture version registry", legal_edition_family]
+def family : Edition.Family Version :=
+  ⟨"{law}", [(.earlier, ⟨"{law}", "earlier"⟩), (.later, ⟨"{law}", "later"⟩)],
+   by decide, by decide, by decide, by decide⟩
+end {namespace}
+""".lstrip()
+        def topic(module, namespace, law):
+            return f"""
+import {module}
+open CnLaw {namespace}
+@[legal_auxiliary "verified slice"]
+abbrev Scoped := Edition.Selection [Version.earlier]
+@[legal_auxiliary "selected evidence"]
+def selected : Scoped := ⟨.earlier, by decide⟩
+@[legal_model] def rule : LegalModel Nat :=
+  ⟨{{ source := LawSource.SourceText.inEdition ⟨"{law}", "earlier"⟩ ⟨1,0⟩ "1" "fixture",
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }},
+   if selected.val = Version.earlier then 1 else 2⟩
+""".lstrip()
+        one = "CnLaw.Semantics.EditionFixture.One.Editions"
+        two = "CnLaw.Semantics.EditionFixture.Two.Editions"
+        t1 = "CnLaw.Semantics.EditionFixture.One.Topic"
+        t2 = "CnLaw.Semantics.EditionFixture.One.OtherTopic"
+        # Two topics import exactly one common family; different law with the
+        # same constructor/type names remains separate.
+        source = [(one, central("FixtureOne", "fixture_a")),
+                  (two, central("FixtureTwo", "fixture_b")),
+                  (t1, topic(one, "FixtureOne", "fixture_a")),
+                  (t2, topic(one, "FixtureOne", "fixture_a").replace("Scoped", "ScopedOther").replace("selected", "selectedOther").replace("def rule", "def otherRule"))]
+        good = self.audit_edition_modules(source, [one, two, t1, t2])
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        duplicate = list(source)
+        duplicate[1] = (two, central("FixtureTwo", "fixture_a"))
+        # Both changed, and only the new owner changed against an older owner.
+        for changed in ([one, two], [two]):
+            rejected = self.audit_edition_modules(duplicate, changed, advisory=True)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("one owning Editions module", rejected.stdout)
+        raw_owner = [(one, central("FixtureOne", "fixture_a")),
+                     (two, """import CnLaw.Kernel.LegalModel.Attributes
+open CnLaw
+@[legal_auxiliary "parallel raw metadata"] def secondVersion : Edition.Reference := ⟨"fixture_a", "earlier"⟩
+""")]
+        rejected = self.audit_edition_modules(raw_owner, [two], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("multiple edition owners for instrument fixture_a", rejected.stdout)
+        malformed = [(one, central("FixtureOne", "fixture_a").replace(
+            "Edition.Family Version", "Edition.Family (Option Version)").replace(
+            "(.earlier,", "(none,").replace("(.later,", "(some .later,"))]
+        rejected = self.audit_edition_modules(malformed, [one], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("requires a named identity type", rejected.stdout)
+        blank_key = [(one, central("FixtureOne", "fixture_a").replace('"fixture_a", "earlier"', '"fixture_a", ""'))]
+        rejected = self.audit_edition_modules(blank_key, [one], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("one owning Editions module", rejected.stdout)
+        same_type = [(one, central("FixtureOne", "fixture_a").replace("end FixtureOne", """
+@[legal_auxiliary "different law shares incorrect identity type", legal_edition_family]
+def otherFamily : Edition.Family Version :=
+  ⟨"fixture_b", [(.earlier, ⟨"fixture_b", "earlier"⟩)],
+   by decide, by decide, by decide, by decide⟩
+end FixtureOne
+"""))]
+        rejected = self.audit_edition_modules(same_type, [one], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("one owning Editions module", rejected.stdout)
+        wrong_law = list(source)
+        wrong_law[2] = (t1, topic(one, "FixtureOne", "fixture_b"))
+        rejected = self.audit_edition_modules(wrong_law, [t1], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("lacks one centralized family for its bound legal source", rejected.stdout)
+        wrong_edition = list(source)
+        wrong_edition[2] = (t1, topic(one, "FixtureOne", "fixture_a").replace('"earlier"⟩ ⟨1,0⟩', '"unknown"⟩ ⟨1,0⟩'))
+        rejected = self.audit_edition_modules(wrong_edition, [t1], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("unregistered edition for known legal source family", rejected.stdout)
+
+    def test_direct_edition_metadata_requires_owner_not_ordinary_dates(self):
+        direct = self.audit("""
+@[legal_auxiliary "fixture"] def localVersion : Edition.Version :=
+  ⟨"fixture", "fixture-v1", "digest", 20260101, none⟩
+""", strict_validity=True)
+        self.assertNotEqual(direct.returncode, 0)
+        self.assertIn("construct edition identities or windows", direct.stdout)
+        ordinary = self.audit("""
+@[legal_auxiliary "individual contract date"] def contractBegins : Nat := 20260101
+@[legal_auxiliary "use supplied version without constructing an edition"] def state (v : Edition.Version) (d : Nat) :=
+  v.stateAt d
+@[legal_auxiliary "provided common version reference"] def existing : Edition.Reference :=
+  CnLaw.Generated.ValidityEvents.edition_cn_02_055_2026_03_12
+""", strict_validity=True)
+        self.assertEqual(ordinary.returncode, 0, ordinary.stdout + ordinary.stderr)
+
+    def test_local_scoped_edition_without_family_is_rejected(self):
+        body = """
+@[legal_auxiliary "fixture local version"] inductive LocalVersion where | earlier | later deriving DecidableEq
+@[legal_auxiliary "fixture scope"] abbrev Scoped := Edition.Selection [LocalVersion.earlier]
+@[legal_auxiliary "fixture local selection"] def localSelection : Scoped := ⟨.earlier, by decide⟩
+@[legal_model] def law : LegalModel Nat :=
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"fixture_a", "earlier"⟩ ⟨1,0⟩ "1" "fixture",
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture" },
+   if localSelection.val = LocalVersion.earlier then 1 else 2⟩
+"""
+        rejected = self.audit(body, strict_validity=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("lacks one centralized family", rejected.stdout)
+        provisional = self.audit(body.replace('LawSource.SourceText.inEdition ⟨"fixture_a", "earlier"⟩ ⟨1,0⟩ "1" "fixture"',
+           '⟨⟨.pending "fixture_a" "Fixture law", "earlier", ⟨1,0⟩, "1"⟩, "fixture"⟩'), strict_validity=True)
+        self.assertEqual(provisional.returncode, 0, provisional.stdout + provisional.stderr)
+        self.assertIn("REVIEW pending law identity", provisional.stdout)
+
     def test_reverse_validity_discovery_from_fixed_source(self):
         reg = "CnLaw.Generated.ValidityEvents.review_annual_leave_regulation_2007_12_14_10_1"
         body = f"""
