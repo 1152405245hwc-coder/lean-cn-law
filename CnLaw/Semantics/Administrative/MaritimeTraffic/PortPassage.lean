@@ -17,7 +17,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 /-! ## 第46条第1款 -/
 
 @[legal_source] def internationalText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_005", "2021-09-01", ⟨46, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_005", "2021-09-01", 46, "1"⟩
   quotation := "国际航行船舶进出口岸，应当依法向海事管理机构申请许可并接受海事管理机构及其他口岸查验机构的监督检查。海事管理机构应当自受理申请之日起五个工作日内作出许可或者不予许可的决定。"
 
 /-- 国际航行属性与进出口岸行为分别核定。申请许可和接受监督检查同时要求。 -/
@@ -63,7 +63,7 @@ example :
 /-! ## 第46条第2、3款 -/
 
 @[legal_source] def temporaryText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_005", "2021-09-01", ⟨46, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_005", "2021-09-01", 46, "2"⟩
   quotation := "外国籍船舶临时进入非对外开放水域，应当依照国务院关于船舶进出口岸的规定取得许可。"
 
 /-- 临时进入非对外开放水域的独立许可要求。 -/
@@ -83,7 +83,7 @@ theorem temporary_iff (f t w : FactStatus) :
   simp only [temporaryPermit, FactStatus.and_eq_established_iff]
 
 @[legal_source] def reportText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_005", "2021-09-01", ⟨46, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_005", "2021-09-01", 46, "3"⟩
   quotation := "国内航行船舶进出港口、港外装卸站，应当向海事管理机构报告船舶的航次计划、适航状态、船员配备和客货载运等情况。"
 
 /-- 进出港口、进出港外装卸站是两个独立触发地点。 -/
@@ -138,7 +138,7 @@ example :
 /-! ## 第104条第1款，吊证对象小于罚款对象范围 -/
 
 @[legal_source] def revocationText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_005", "2021-09-01", ⟨104, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_005", "2021-09-01", 104, "1"⟩
   quotation := "国际航行船舶未经许可进出口岸的，由海事管理机构对违法船舶的所有人、经营人或者管理人处三千元以上三万元以下的罚款，对船长、责任船员或者其他责任人员，处二千元以上二万元以下的罚款；情节严重的，吊销船长、责任船员的船员适任证书。"
 
 /-- 本次核验的法定身份组。其他责任人员指仅以该身份受查者。 -/
@@ -198,7 +198,7 @@ example :
 /-! ## 第104条第2款，国内航行罚款 -/
 
 @[legal_source] def fineText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_005", "2021-09-01", ⟨104, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_005", "2021-09-01", 104, "2"⟩
   quotation := "国内航行船舶进出港口、港外装卸站未依法向海事管理机构报告的，由海事管理机构对违法船舶的所有人、经营人或者管理人处三千元以上三万元以下的罚款，对船长、责任船员或者其他责任人员处五百元以上五千元以下的罚款。"
 
 /-- 已核定身份的普通罚款档。是否进入本款另由报告义务及履行事实决定。 -/
