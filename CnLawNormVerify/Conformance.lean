@@ -123,18 +123,16 @@ private partial def literalSourceIdentities (e : Expr) : MetaM (List String) := 
       match e.getAppArgs[0]? with
       | some law => if law.isAppOf ``LawIdentity.registered then literal law.getAppArgs[0]? else pure []
       | none => pure []
-    else if e.isAppOf ``SourceText.inEdition then
-      match e.getAppArgs[0]? with
-      | some ref => if ref.isAppOf ``CnLaw.Edition.Reference.mk then literal ref.getAppArgs[0]? else pure []
-      | none => pure []
+    else if e.isAppOf ``CnLaw.Edition.Reference.mk then literal e.getAppArgs[0]?
     else pure []
   let rest ← match e with
-    | .app f a => return (← literalSourceIdentities f) ++ (← literalSourceIdentities a)
-    | .lam _ t b _ | .forallE _ t b _ =>
-      return (← literalSourceIdentities t) ++ (← literalSourceIdentities b)
-    | .letE _ t v b _ =>
-      return (← literalSourceIdentities t) ++ (← literalSourceIdentities v) ++
-        (← literalSourceIdentities (b.instantiate1 v))
+    | .app f a => do
+      pure ((← literalSourceIdentities f) ++ (← literalSourceIdentities a))
+    | .lam _ t b _ | .forallE _ t b _ => do
+      pure ((← literalSourceIdentities t) ++ (← literalSourceIdentities b))
+    | .letE _ t v b _ => do
+      pure ((← literalSourceIdentities t) ++ (← literalSourceIdentities v) ++
+        (← literalSourceIdentities (b.instantiate1 v)))
     | .mdata _ b | .proj _ _ b => literalSourceIdentities b
     | _ => pure []
   return own ++ rest
