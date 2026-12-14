@@ -35,10 +35,12 @@ def canonical(obj):
 
 def source_locations(root):
     """Use actual paths from S, never guess mirror names from article numbers."""
+    from numeric_rule_trace import source_lines
+
     locations = {}
     pattern = re.compile(r'^def s_([\d_]+) : Sec := ⟨"[^"]+", "(cn_\d+_\d+)", .*?, "([^"]+)", (\d+), \d+, \[')
     for path in (root / "CnLawNational/S").rglob("*.lean"):
-        for line in read(path).splitlines():
+        for line in source_lines(path):
             if match := pattern.match(line):
                 article, law, file, number = match.groups()
                 key = law, article
