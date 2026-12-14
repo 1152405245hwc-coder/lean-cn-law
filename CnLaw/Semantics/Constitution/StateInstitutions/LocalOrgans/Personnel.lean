@@ -36,23 +36,16 @@ open CnLaw CnLaw.Organization
   FactStatus.all [.ofBool (governmentOffices.contains office), .ofBool (governmentActions.contains action),
     localCongress, sameLevel]
 
-@[legal_source] def source2018Art101p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨101,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
-
-@[legal_source] def source2004Art101p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨101,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
 
 @[legal_model] def governmentOfficeBinding : LegalModel (List GovernmentOffice) :=
-  ⟨{ source := source2018Art101p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨101,0⟩ "1" "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"), methods := [.literal]
      conclusion := "地方各级人大对本级政府明列的十二类正副职拥有选举及罢免职权。"
      scopeNote := "仅明列政府职位，不推定某一人大有权选择其他层级职位。"
-     supporting := [⟨source2004Art101p1,.relatedProvision,"2004版同款保留同一明列范围。"⟩]
+     supporting := [⟨(constitutionFamily.source .amended2004 ⟨101,0⟩ "1" "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"),.relatedProvision,"2004版同款保留同一明列范围。"⟩]
      externalFacts := ["相应政府、职务所属层级及地方人大机关身份。"] }, governmentOffices⟩
 
 @[legal_model] def historicGovernmentOfficeBinding : LegalModel (List GovernmentOffice) :=
-  ⟨{ source := source2004Art101p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2004 ⟨101,0⟩ "1" "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"), methods := [.literal]
      conclusion := "2004年修正文本保留同一明列政府职务。"
      scopeNote := "仅历史原文见证，无独立历史 Norm 对照。" }, governmentOffices⟩
 
@@ -94,18 +87,38 @@ theorem governmentAuthority_iff (o : GovernmentOffice) (a : Action) (c l : FactS
 
 /-! ## 第101条第二款：县级以上人大的人事职权及检察长批准程序 -/
 
-/-- 统一版别，仅接收本专题已核对的两个修正文本。 -/
-@[legal_auxiliary "使用统一宪法版本身份，限制在已核对的2004、2018版"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004,.amended2018]
 
 @[legal_model, legal_non_action] inductive JudicialOffice where
   | supervisionDirector | courtPresident | procuratorGeneral
   deriving DecidableEq, Repr
 
+/-- 同一选择、罢免范围问题：两版仅人事名单发生变化。共同职权计算复用本绑定。 -/
+@[legal_versioned_model]
+def judicialOfficeModel :=
+  LegalModel.Versioned.ofCases constitutionFamily (fun (offices : List JudicialOffice) => offices) [
+    ({ source := (constitutionFamily.source .amended2004 ⟨101,0⟩ "2" "县级以上的地方各级人民代表大会选举并且有权罢免本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"), methods := [.literal]
+       conclusion := "本版明列法院院长及检察院检察长两类。"
+       scopeNote := "限2004修正文本，历史结构化抽取未核验。" }, [.courtPresident,.procuratorGeneral]),
+    ({ source := (constitutionFamily.source .amended2018 ⟨101,0⟩ "2" "县级以上的地方各级人民代表大会选举并且有权罢免本级监察委员会主任、本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"), methods := [.literal,.historical]
+       conclusion := "县级以上的本级人大选举及罢免三类明列职务；2004版仅两类。"
+       scopeNote := "明列权限，具体层级及身份须核定；不从未列出推导一般禁止。"
+       supporting := [⟨(constitutionFamily.source .amended2004 ⟨101,0⟩ "2" "县级以上的地方各级人民代表大会选举并且有权罢免本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"),.relatedProvision,"旧版对照，2018年新增监察委员会主任。"⟩] },
+     [.supervisionDirector,.courtPresident,.procuratorGeneral])
+  ] (projectionNames := ["historicJudicialOfficeBinding","judicialOfficeBinding"])
+
+/-- 只接收实际绑定的版别；历史说明本身不扩大范围。 -/
+@[edition_selection]
+abbrev Edition := CnLaw.Edition.Selection
+  judicialOfficeModel.supported
+
 /-- 2004版没有本款明列的监察委员会主任；不由此判断其他法源或某一案件。 -/
 @[legal_model] def judicialOffices (e : Edition) : List JudicialOffice :=
-  if e == .amended2018 then [.supervisionDirector,.courtPresident,.procuratorGeneral]
-  else [.courtPresident,.procuratorGeneral]
+  LegalModel.expectedAtSupportedEdition
+    CnLaw.Semantics.Constitution.constitutionFamily judicialOfficeModel.rules e
+
+-- 现行规则中的旧版辅助引文不能代替旧版实际绑定。
+example : LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
+    [judicialOfficeBinding] .amended2004 = none := by decide
 
 /-- 第101条第二款要求县级及以上且本级；层级未知须保留待定。 -/
 @[legal_model] def judicialAuthority (e : Edition) (office : JudicialOffice)
@@ -128,25 +141,6 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004,.amen
     (evidence : ApprovalStage → FactStatus) : FactStatus :=
   FactStatus.all ((approvalStages office action).map evidence)
 
-@[legal_source] def source2018Art101p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨101,0⟩,"2"⟩
-  quotation := "县级以上的地方各级人民代表大会选举并且有权罢免本级监察委员会主任、本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
-
-@[legal_source] def source2004Art101p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨101,0⟩,"2"⟩
-  quotation := "县级以上的地方各级人民代表大会选举并且有权罢免本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
-
-@[legal_model] def judicialOfficeBinding : LegalModel (List JudicialOffice) :=
-  ⟨{ source := source2018Art101p2, methods := [.literal,.historical]
-     conclusion := "县级以上的本级人大选举及罢免三类明列职务；2004版仅两类。"
-     scopeNote := "明列权限，具体层级及身份须核定；不从未列出推导一般禁止。"
-     supporting := [⟨source2004Art101p2,.relatedProvision,"旧版对照，2018年新增监察委员会主任。"⟩] },
-   judicialOffices .amended2018⟩
-
-@[legal_model] def historicJudicialOfficeBinding : LegalModel (List JudicialOffice) :=
-  ⟨{ source := source2004Art101p2, methods := [.literal]
-     conclusion := "本版明列法院院长及检察院检察长两类。"
-     scopeNote := "限2004修正文本，历史结构化抽取未核验。" }, judicialOffices .amended2004⟩
 
 /-- 两版按各自正文和同一类型区分明列范围，而非从现行类型全集推断旧版权限。 -/
 @[legal_model] def judicialOfficeMapping : LegalModel.EnumerationMapping judicialOfficeBinding :=
@@ -167,10 +161,10 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004,.amen
 @[legal_model] def judicialAuthorityBinding := LegalModel.mk judicialOfficeBinding.reading judicialAuthority
 
 @[legal_model] def procuratorApprovalBinding : LegalModel (JudicialOffice → Action → List ApprovalStage) :=
-  ⟨{ source := source2018Art101p2, methods := [.literal]
+  ⟨{ source := judicialOfficeBinding.reading.source, methods := [.literal]
      conclusion := "选出或罢免检察长，须报上级检察长提请该级人大常委会批准。"
      scopeNote := "两动作均须追加程序，提请者和批准者不同；其他职务不由本款推定相同程序。"
-     supporting := [⟨source2004Art101p2,.relatedProvision,"旧版同一程序。"⟩]
+     supporting := [⟨historicJudicialOfficeBinding.reading.source,.relatedProvision,"旧版同一程序。"⟩]
      externalFacts := ["上级检察长是否实际提请、该级人大常委会是否批准。"] }, approvalStages⟩
 
 /-- 第101条的检察长追加程序为两阶段。同一追加程序也用于罢免。 -/
@@ -195,10 +189,10 @@ theorem procuratorApproval_iff (a : Action) (e : ApprovalStage → FactStatus) :
       e .upperProcuratorSubmission = .established ∧ e .correspondingCommitteeApproval = .established := by
   simp [approvalEvidence, approvalStages, FactStatus.all, FactStatus.and_eq_established_iff]
 
-example : judicialAuthority .amended2018 .supervisionDirector .elect (some .county) .established .established = .established := by decide
-example : judicialAuthority .amended2004 .supervisionDirector .elect (some .county) .established .established = .negated := by decide
-example : judicialAuthority .amended2018 .courtPresident .remove (some .belowCounty) .established .established = .negated := by decide
-example : judicialAuthority .amended2018 .courtPresident .remove none .established .established = .undetermined := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2018) .supervisionDirector .elect (some .county) .established .established = .established := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2004) .supervisionDirector .elect (some .county) .established .established = .negated := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2018) .courtPresident .remove (some .belowCounty) .established .established = .negated := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2018) .courtPresident .remove none .established .established = .undetermined := by decide
 example : approvalEvidence .procuratorGeneral .remove (fun s => if s == .upperProcuratorSubmission then .established else .undetermined) = .undetermined := by decide
 
 
@@ -214,7 +208,7 @@ attribute [legal_auxiliary "本条机关范围外的已核定分类，不是宪�
 
 /-- 2018年本款涉及的四类机关；不推定真实机关身份。 -/
 @[legal_model] def institutionRoleBinding : LegalModel (List InstitutionalRole) :=
-  ⟨{ source := source2018Art101p2, methods := [.literal]
+  ⟨{ source := judicialOfficeBinding.reading.source, methods := [.literal]
      conclusion := "县级以上地方人大与明列三类本级职务所属机关。"
      scopeNote := "仅为本款机关身份类别；范围外分类不是原文明列。" },
    [.localCongress,.localSupervisionCommission,.localCourt,.localProcuratorate]⟩
@@ -242,12 +236,11 @@ structure InstitutionalClassification where
   levelOf : TerritoryRecord → Option LocalOrgans.Level
 
 /-- 通过共用宪法版本记录按日选版；不补造未纳入本专题的历史版本。 -/
-@[legal_model] def judicialEditionAt (day : CnLaw.DatedReference.Day) : Option Edition :=
-  match CnLaw.Edition.lookup [CnLaw.Semantics.Constitution.edition2004,
-      CnLaw.Semantics.Constitution.edition2018] "cn_01_001" day with
-  | .unique v =>
-    if v == CnLaw.Semantics.Constitution.edition2004 then some .amended2004
-    else if v == CnLaw.Semantics.Constitution.edition2018 then some .amended2018 else none
+@[legal_model] def judicialEditionAt (day : CnLaw.TemporalValidity.Day) : Option Edition :=
+  match constitutionFamily.identityAt
+      judicialOfficeModel.supported day with
+  | some .amended2004 => some (CnLaw.Edition.select .amended2004)
+  | some .amended2018 => some (CnLaw.Edition.select .amended2018)
   | _ => none
 
 /-- 对提出选举或罢免的人大与职务所属机关，解析同一日期的有效记录。
@@ -255,7 +248,7 @@ structure InstitutionalClassification where
 不认定真实人事行为或检察长追加批准已经完成。 -/
 @[legal_model] def judicialAuthorityFromOrganizations
     (classify : InstitutionalClassification) (orgs : List OrgRecord)
-    (territories : List TerritoryRecord) (day : CnLaw.DatedReference.Day)
+    (territories : List TerritoryRecord) (day : CnLaw.TemporalValidity.Day)
     (congress target : OrgId) (office : JudicialOffice) (action : Action) : FactStatus :=
   match judicialEditionAt day, resolveOrgAt orgs congress day, resolveOrgAt orgs target day with
   | some edition, .active actor, .active institution =>
@@ -276,10 +269,10 @@ structure InstitutionalClassification where
 
 @[legal_model] def judicialInstitutionBinding :=
   LegalModel.mk
-    { source := source2018Art101p2, methods := [.literal,.systematic]
+    { source := judicialOfficeBinding.reading.source, methods := [.literal,.systematic]
       conclusion := "本级的职权须同时核对县级以上的地方人大、目标机关类别及同一行政区身份。"
       scopeNote := "不以抽象行政层级相同代替同一辖区；不将修正前后机关身份混同，不判断具体人事行为。"
-      supporting := [⟨source2004Art101p2,.relatedProvision,"2004版保留本级限制但尚未列入监察委员会主任。"⟩]
+      supporting := [⟨historicJudicialOfficeBinding.reading.source,.relatedProvision,"2004版保留本级限制但尚未列入监察委员会主任。"⟩]
       externalFacts := ["已复核的机构类型和行政区分类、查询日期与两个机关的机构记录。"] }
     (officeInstitutionRole, judicialEditionAt, judicialAuthorityFromOrganizations)
 
@@ -287,7 +280,7 @@ structure InstitutionalClassification where
 forces equal jurisdiction identities, not simply a matching rank. -/
 theorem jurisdiction_eq_of_judicialAuthority_established
     {classify : InstitutionalClassification} {orgs : List OrgRecord}
-    {territories : List TerritoryRecord} {day : CnLaw.DatedReference.Day}
+    {territories : List TerritoryRecord} {day : CnLaw.TemporalValidity.Day}
     {congress target : OrgId} {edition : Edition} {office : JudicialOffice} {action : Action}
     {actor institution : OrgRecord} {actorArea institutionArea : TerritoryRecord}
     (hv : judicialEditionAt day = some edition)
@@ -326,7 +319,7 @@ theorem jurisdiction_eq_of_judicialAuthority_established
 
 @[legal_model] def governmentTerminologyBinding :=
   LegalModel.mk
-    { source := source2018Art101p1, methods := [.literal]
+    { source := governmentOfficeBinding.reading.source, methods := [.literal]
       conclusion := "将本级政府职务的成对列举逐一识别为不同的正职、副职。"
       scopeNote := "只识别本款核对过的主体、行为和职务词项，不认定个案的同级关系。" }
     (governmentPair, localCongressPhrase, governmentActionPhrase, governmentOfficeWords)
@@ -347,7 +340,7 @@ theorem jurisdiction_eq_of_judicialAuthority_established
 
 @[legal_model] def judicialTerminologyBinding :=
   LegalModel.mk
-    { source := source2018Art101p2, methods := [.literal]
+    { source := judicialOfficeBinding.reading.source, methods := [.literal]
       conclusion := "县级以上地方人大及三个本级司法监察职务的术语分别识别。"
       scopeNote := "按2018版解释；不能从词项识别推出真实身份、同级关系或个案权限。" }
     (judicialOffice, countyOrHigherCongressPhrase, judicialActionPhrase, judicialOfficeWords)
@@ -356,7 +349,7 @@ theorem jurisdiction_eq_of_judicialAuthority_established
 
 @[legal_model] def approvalTerminologyBinding :=
   LegalModel.mk
-    { source := source2018Art101p2, methods := [.literal]
+    { source := judicialOfficeBinding.reading.source, methods := [.literal]
       conclusion := "提请与批准是不同程序阶段；仅识别到提请不等于已含批准。"
       scopeNote := "限定于本款检察长选任、罢免和明列阶段；不推定实际完成。" }
     approvalTriggerPhrase
@@ -394,13 +387,13 @@ theorem jurisdiction_eq_of_judicialAuthority_established
 
 /-- 版别正文见证的原文标题只用于定位；具体法源仍由模型源对象识别。 -/
 @[legal_auxiliary "2018版正文条号定位，不是法律判断"]
-def governmentText2018 : LegalModel.HistoricalQuotation := ⟨source2018Art101p1,"第一百零一条　"⟩
+def governmentText2018 : LegalModel.HistoricalQuotation := ⟨governmentOfficeBinding.reading.source,"第一百零一条　"⟩
 @[legal_auxiliary "2018版正文条号定位，不是法律判断"]
-def judicialText2018 : LegalModel.HistoricalQuotation := ⟨source2018Art101p2,"第一百零一条　"⟩
+def judicialText2018 : LegalModel.HistoricalQuotation := ⟨judicialOfficeBinding.reading.source,"第一百零一条　"⟩
 @[legal_auxiliary "2004版正文条号定位，不是法律判断"]
-def governmentText2004 : LegalModel.HistoricalQuotation := ⟨source2004Art101p1,"第一百零一条 "⟩
+def governmentText2004 : LegalModel.HistoricalQuotation := ⟨historicGovernmentOfficeBinding.reading.source,"第一百零一条 "⟩
 @[legal_auxiliary "2004版正文条号定位，不是法律判断"]
-def judicialText2004 : LegalModel.HistoricalQuotation := ⟨source2004Art101p2,"第一百零一条 "⟩
+def judicialText2004 : LegalModel.HistoricalQuotation := ⟨historicJudicialOfficeBinding.reading.source,"第一百零一条 "⟩
 
 /-! 合成机构回归。标识与日期不描述实际机关或证明实际任免。 -/
 example :
@@ -425,7 +418,7 @@ example :
      let foreign := { commission with territory := ⟨"b"⟩ }
      let court := { commission with orgType := ⟨"fixture-court"⟩ }
      let unknown := { commission with orgType := ⟨"fixture-unknown"⟩ }
-     let check (orgs : List OrgRecord) (areas : List TerritoryRecord) (day : CnLaw.DatedReference.Day) :=
+     let check (orgs : List OrgRecord) (areas : List TerritoryRecord) (day : CnLaw.TemporalValidity.Day) :=
        judicialAuthorityFromOrganizations fixtureClassification orgs areas day
          congress.org commission.org .supervisionDirector .elect
      let results := [check [congress, commission] [a, b] 20180311 == .established,

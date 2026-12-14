@@ -1,11 +1,11 @@
-import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.TemporalValidity
 
 /-!
 # CnLaw.Kernel.TimePeriod — Generic Legal Calendar, Statutory Period & Limitation Kernel
 
-Pure, law-agnostic kernel primitives (importing only `CnLaw.Kernel.DatedReference`) for:
+Pure, law-agnostic kernel primitives (importing only `CnLaw.Kernel.TemporalValidity`) for:
 1. **Proleptic Gregorian calendar (`Ymd`)** with verified O(1) bijections and strict order
-   preservation to both `DatedReference.Day` (`YYYYMMDD`) and Gregorian ordinal days
+   preservation to both `TemporalValidity.Day` (`YYYYMMDD`) and Gregorian ordinal days
    (`0001-01-01 ↦ 1`, matching `CivilTimeLimits` and standard ISO/Python ordinals), plus
    weekday calculation and exact day/month/year arithmetic;
 2. **Statutory period computation** supporting start-day exclusion vs. inclusion (without
@@ -24,7 +24,7 @@ Pure, law-agnostic kernel primitives (importing only `CnLaw.Kernel.DatedReferenc
 
 namespace CnLaw.TimePeriod
 
-open CnLaw.DatedReference
+open CnLaw.TemporalValidity
 
 /-! ## 1. Epistemic & Result Types -/
 
@@ -138,11 +138,11 @@ def Ymd.lt (a b : Ymd) : Bool :=
 def Ymd.le (a b : Ymd) : Bool :=
   a == b || a.lt b
 
-/-- Convert `Ymd` to a `YYYYMMDD` `DatedReference.Day` key. -/
+/-- Convert `Ymd` to a `YYYYMMDD` `TemporalValidity.Day` key. -/
 def Ymd.toDay (d : Ymd) : Day :=
   d.year * 10000 + d.month * 100 + d.day
 
-/-- Parse and validate a `YYYYMMDD` `DatedReference.Day` key into `Ymd`. -/
+/-- Parse and validate a `YYYYMMDD` `TemporalValidity.Day` key into `Ymd`. -/
 def Ymd.ofDay? (k : Day) : Option Ymd :=
   let d : Ymd := { year := k / 10000, month := (k / 100) % 100, day := k % 100 }
   if d.valid then some d else none

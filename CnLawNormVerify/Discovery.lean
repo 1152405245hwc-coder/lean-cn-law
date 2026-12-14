@@ -8,9 +8,74 @@ private def identityFields : LawIdentity → List (String × Json)
   | .registered id => [("registration", toJson "registered"), ("law", toJson id), ("title", toJson "")]
   | .pending key title => [("registration", toJson "pending"), ("law", toJson key), ("title", toJson title)]
 
+/-- 消去实际可计算的字段投影，但不展开法律计算本身。版本参数从
+(Reading × parameters).2 取得时，不应将被丢弃的 Reading 计为判断依赖。 -/
+private partial def judgmentReferences (value : Expr) : MetaM (Array Name) := do
+  let projected := match value with
+    | .proj .. => true
+    | _ => value.getAppFn.constName?.any fun name =>
+      name == ``Prod.snd || name == ``LegalModel.Versioned.EditionCase.parameters
+  if projected && !value.hasLooseBVars then
+    let reduced ← Meta.whnf value
+    if reduced != value then return ← judgmentReferences reduced
+  match value with
+  | .app f a => return (← judgmentReferences f) ++ (← judgmentReferences a)
+  | .lam _ t b _ | .forallE _ t b _ =>
+    return (← judgmentReferences t) ++ (← judgmentReferences b)
+  | .letE _ t v b _ =>
+    return (← judgmentReferences t) ++ (← judgmentReferences v) ++ (← judgmentReferences b)
+  | .mdata _ e | .proj _ _ e => judgmentReferences e
+  | _ => return value.getUsedConstants
+
+/-- 取实际 LegalModel 构造的 expected 字段；不抽取 Reading 的依赖。 -/
+private def expectedReferences (value : Expr) : MetaM (Array Name) := do
+  if value.isAppOf ``LegalModel.Versioned.caseAt then
+    let args := value.getAppArgs
+    -- The trailing membership proof may retain the elaborated source data.
+    -- Only the actual versioned rule argument is a judgment dependency.
+    return args[args.size - 3]!.getUsedConstants
+  if value.constName?.isSome then return value.getUsedConstants
+  let body ← Meta.whnf value
+  if body.isAppOf ``LegalModel.mk then
+    return ← judgmentReferences body.getAppArgs.back!
+  return #[]
+
+/-- 解释引用另一模型的原文不等于复用其法律判断。
+直接绑定和每一版本的实际规则均只从 expected 取得判断依赖；
+版本化投影及直接模型别名仍保留实际规则来源。 -/
+def modelMeaningReferences (info : ConstantInfo) : MetaM (Array Name) := do
+  let typeRefs := info.type.getUsedConstants
+  let some value := info.value? | return typeRefs
+  let ty ← Meta.whnf info.type
+  if ty.isAppOf ``LegalModel.Versioned then
+    let expr := mkConst info.name
+    let count ← Meta.whnf (← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[expr])
+    let .lit (.natVal n) := count | return typeRefs
+    let mut rules ← Meta.mkAppM ``LegalModel.Versioned.rules #[expr]
+    let mut refs := typeRefs
+    for _ in [:n] do
+      let row ← Meta.whnf rules
+      unless row.isAppOf ``List.cons do return refs
+      let args := row.getAppArgs
+      refs := refs ++ (← expectedReferences args[1]!)
+      rules := args[2]!
+    return refs
+  if ty.isAppOf ``LegalModel then
+    return (← expectedReferences value) ++ typeRefs
+  return value.getUsedConstants ++ typeRefs
+
 unsafe def discoverNormVerify : MetaM Unit := do
   let env ← getEnv
   for i in [:env.header.moduleNames.size] do
+    for decl in editionFamilyTag.ext.getModuleEntries env i do
+      let names ← Meta.evalExpr (List CnLaw.Edition.NamedReference)
+        (mkApp (mkConst ``List [0]) (mkConst ``CnLaw.Edition.NamedReference))
+        (← Meta.mkAppM ``CnLaw.Edition.Family.namedReferences #[mkConst decl])
+      let rows := names.map (fun n => Json.mkObj [("law", toJson n.reference.instrument),
+        ("edition", toJson n.reference.key), ("title", toJson n.title)])
+      IO.println (Json.mkObj [("module", toJson env.header.moduleNames[i]!.toString),
+        ("declaration", toJson decl.toString), ("kind", toJson "edition_family"),
+        ("names", toJson rows)]).compress
     let mut directModels : Array Name := #[]
     let mut mappings : Array (Name × Name) := #[]
     let mut projections : Array (Name × Name) := #[]
@@ -20,6 +85,22 @@ unsafe def discoverNormVerify : MetaM Unit := do
       if ty.isAppOf ``LegalModel then
         directModels := directModels.push decl
         continue
+      if ty.isAppOf ``LegalModel.Versioned then
+        let lineage ← Meta.evalExpr (List ReviewedProvisionChange)
+          (mkApp (mkConst ``List [0]) (mkConst ``ReviewedProvisionChange))
+          (← Meta.mkAppM ``LegalModel.Versioned.lineage #[mkConst decl])
+        let endpoint := fun (p : PositionedSource) =>
+          Json.mkObj (identityFields p.source.provision.law ++ [
+            ("edition", toJson p.source.provision.edition),
+            ("corpus", toJson p.position.corpusId), ("sha256", toJson p.position.sha256),
+            ("article", toJson p.position.article.base), ("suffix", toJson p.position.article.suffix),
+            ("path", toJson p.position.path), ("quotation", toJson p.source.quotation)])
+        let changes := lineage.map fun change => Json.mkObj [
+          ("event", toJson change.event.id), ("before", toJson (change.before.map endpoint)),
+          ("after", toJson (change.after.map endpoint))]
+        IO.println (Json.mkObj [("module", toJson env.header.moduleNames[i]!.toString),
+          ("declaration", toJson decl.toString), ("kind", toJson "versioned_lineage"),
+          ("changes", toJson changes)]).compress
       if ty.isAppOf ``LegalModel.EnumerationMapping then
         if let some target := ty.getAppArgs.back?.bind Expr.constName? then
           mappings := mappings.push (target, decl)
@@ -75,7 +156,7 @@ unsafe def discoverNormVerify : MetaM Unit := do
           ("paragraph", toJson p.paragraph), ("quotation", toJson source.quotation)])
       -- Only the actual normative model body/type supplies legal coverage.
       -- An auxiliary review descriptor may contain arbitrary test inputs.
-      let used := (info.value?.map (·.getUsedConstants) |>.getD #[]) ++ info.type.getUsedConstants
+      let used ← modelMeaningReferences info
       let mut modelRefs : Array Name := #[]
       let mut typeRefs : Array Name := #[]
       for ref in used do
@@ -120,12 +201,12 @@ unsafe def discoverNormVerify : MetaM Unit := do
         let ref := coveredRefs[ci]!
         ci := ci + 1
         if let some d := env.find? ref then
-          for r in d.value?.map (·.getUsedConstants) |>.getD #[] do
+          for r in ← modelMeaningReferences d do
             if modelTag.hasTag env r && !coveredRefs.contains r then
               if let some j := env.getModuleIdxFor? r then
                 if env.header.moduleNames[j]! == env.header.moduleNames[i]! then
                   coveredRefs := coveredRefs.push r
-      let row := Json.mkObj (identityFields p.law ++ [("coveredModels", toJson (coveredRefs.map Name.toString)), ("directModel", toJson direct), ("meaningType", toJson meaningType), ("reading", toJson readingState), ("models", toJson (modelRefs.map Name.toString)), ("enumerationMappings", toJson ((mappings.filter (fun m => m.1 == decl)).map (fun m => m.2.toString))), ("enumerationProjections", toJson ((projections.filter (fun m => m.1 == decl)).map (fun m => m.2.toString))), ("modelTypes", toJson (typeRefs.map Name.toString)), ("supporting", toJson supportingJson), ("module", toJson env.header.moduleNames[i]!.toString),
+      let row := Json.mkObj (identityFields p.law ++ [("coveredModels", toJson (coveredRefs.map Name.toString)), ("directModel", toJson direct), ("validityEvent", toJson (validityEventTag.hasTag env decl)), ("meaningType", toJson meaningType), ("reading", toJson readingState), ("models", toJson (modelRefs.map Name.toString)), ("enumerationMappings", toJson ((mappings.filter (fun m => m.1 == decl)).map (fun m => m.2.toString))), ("enumerationProjections", toJson ((projections.filter (fun m => m.1 == decl)).map (fun m => m.2.toString))), ("modelTypes", toJson (typeRefs.map Name.toString)), ("supporting", toJson supportingJson), ("module", toJson env.header.moduleNames[i]!.toString),
         ("declaration", toJson decl.toString), ("kind", toJson (if listModel then "scope" else "value")),
         ("edition", toJson p.edition), ("article", toJson p.article.base),
         ("suffix", toJson p.article.suffix), ("paragraph", toJson p.paragraph), ("quotation", toJson q)])

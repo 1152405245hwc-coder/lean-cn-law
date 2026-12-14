@@ -11,12 +11,40 @@ from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from build_norm_verify import (REGISTRATIONS, load_national_index, registered_sources,
-                               registration_candidates, resolve_discovered, render)
+                               registration_candidates, resolve_discovered, render, with_validity_snapshots, national_validity_anchors)
 from legal_numeric_parse import parse_at
 from norm_verify_advisory import anchor, parse_diagnostic_span
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_reviewed_source_projections_do_not_require_raw_source_declarations(self):
+        from generation.build_norm_verify import render_witness_sources, render_argument, OUTPUT
+        primary = {"model_source": "Fixture.binding"}
+        support = {"supporting_model_source": {"model": "Fixture.bridge", "law": "fixture",
+                    "edition": "v1", "article": 2, "suffix": 0, "path": "1.3"}}
+        body = 'def x := source.quotation\n-- source\ndef y := "source"\ndef z := companion\n'
+        rendered = render_witness_sources(body, {"source": primary, "companion": support}, OUTPUT)
+        self.assertIn("(Fixture.binding.reading.source).quotation", rendered)
+        self.assertIn("CnLaw.LegalModel.supportingSource Fixture.bridge", rendered)
+        self.assertIn("-- source", rendered)
+        self.assertIn('def y := "source"', rendered)
+        self.assertIn('"1.3"', render_argument(support, OUTPUT))
+        with self.assertRaisesRegex(ValueError, "Unused bound source projection"):
+            render_witness_sources(body, {"missing": primary}, OUTPUT)
+
+    def test_reviewed_parent_scope_is_explicit_and_lexical(self):
+        from generation.build_norm_verify import render_review_scope
+        body = 'open NormSemanticsPilot (lookup)\n-- lookup\ndef x := lookup p snapshot\ndef y := xs.lookup key\ndef z := "lookup"\n'
+        self.assertEqual(render_review_scope(body, False), body)
+        rendered = render_review_scope(body, True)
+        self.assertIn("open NormSemanticsPilot (lookupRecordedParent)", rendered)
+        self.assertIn("def x := lookupRecordedParent p snapshot", rendered)
+        self.assertIn("-- lookup", rendered)
+        self.assertIn("def y := xs.lookup key", rendered)
+        self.assertIn('def z := "lookup"', rendered)
+        with self.assertRaisesRegex(ValueError, "does not call lookup"):
+            render_review_scope('-- lookup\ndef y := xs.lookup key\n', True)
+
     def test_negation_boundaries(self):
         cases = [
             ("不", "满十日", "lt", "ge"),
@@ -54,6 +82,17 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         owner["sources"].remove(source["declaration"])
         with self.assertRaisesRegex(ValueError, "Snapshot not registered by its owning module"):
             render(regs)
+
+    def test_validity_snapshot_comes_from_pinned_catalogue(self):
+        regs = json.loads(REGISTRATIONS.read_text(encoding="utf-8"))
+        anchor = national_validity_anchors()[0]
+        expanded = with_validity_snapshots(regs)
+        source = next(s for s in expanded["sources"] if s["law"] == anchor["law_id"])
+        self.assertEqual(source["edition"], anchor["edition"])
+        self.assertNotIn(source, regs["sources"])
+        self.assertIn(source["declaration"], registered_sources(expanded))
+        with patch("build_norm_verify.norm_data_module", return_value=None):
+            self.assertEqual(with_validity_snapshots(regs), regs)
 
     def test_unregistered_candidate_does_not_confirm_even_identical_key(self):
         regs = json.loads(REGISTRATIONS.read_text(encoding="utf-8"))

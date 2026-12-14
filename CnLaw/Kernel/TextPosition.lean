@@ -1,5 +1,5 @@
 import CnLaw.Kernel.Basic
-import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.TemporalValidity
 
 namespace CnLaw
 
@@ -86,30 +86,30 @@ def verifiedIn (digestFor : String → Option String) (statutes : List Statute)
 /-- Unified provision-level text validity query for arbitrary-depth positions with an
 independently verified boundary-exception layer (`verify`, `exceptions`).
 Verifies the snapshot digest and structural existence first, then resolves validity
-via `DatedReference.resolveProvisionWith` without silently degrading to parent scopes. -/
+via `TemporalValidity.resolveProvisionWith` without silently degrading to parent scopes. -/
 def resolveValidityWith (digestFor : String → Option String) (statutes : List Statute)
-    (verify : DatedReference.BoundaryException → Bool)
-    (exceptions : List DatedReference.BoundaryException)
-    (rows : List DatedReference.ProvisionWindow) (p : TextPosition)
-    (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
+    (verify : TemporalValidity.BoundaryException → Bool)
+    (exceptions : List TemporalValidity.BoundaryException)
+    (rows : List TemporalValidity.ProvisionWindow) (p : TextPosition)
+    (d : TemporalValidity.Day) : TemporalValidity.ValidityAnswer :=
   if digestFor p.corpusId != some p.sha256 then
     .unknown .unverifiedDigest
   else if !p.existsInStatutes statutes then
     .unknown .nonexistentPosition
   else
-    DatedReference.resolveProvisionWith verify exceptions rows p.corpusId p.article p.path d
+    TemporalValidity.resolveProvisionWith verify exceptions rows p.corpusId p.article p.path d
 
 /-- Unified provision-level text validity query with no boundary exceptions. -/
 def resolveValidity (digestFor : String → Option String) (statutes : List Statute)
-    (rows : List DatedReference.ProvisionWindow) (p : TextPosition)
-    (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
+    (rows : List TemporalValidity.ProvisionWindow) (p : TextPosition)
+    (d : TemporalValidity.Day) : TemporalValidity.ValidityAnswer :=
   p.resolveValidityWith digestFor statutes (fun _ => false) [] rows d
 
 /-- Adapt a position to the legacy article/paragraph window lookup.
 A different text, a deeper path, and an invalid paragraph cannot fall back
 to a nearby row. A legacy target uses paragraph zero for the article root. -/
 def datedTarget? (digestFor : String → Option String) (p : TextPosition) :
-    Option DatedReference.Target := do
+    Option TemporalValidity.Target := do
   guard (digestFor p.corpusId == some p.sha256)
   let paragraph ← match p.path with
     | [] => some 0
@@ -151,8 +151,8 @@ theorem ofPath_hasPath {digestFor : String → Option String} {sec : Sec}
       exact ⟨hp, hdig⟩
 
 theorem resolveValidity_unverified_digest (digestFor : String → Option String)
-    (statutes : List Statute) (rows : List DatedReference.ProvisionWindow)
-    (p : TextPosition) (d : DatedReference.Day)
+    (statutes : List Statute) (rows : List TemporalValidity.ProvisionWindow)
+    (p : TextPosition) (d : TemporalValidity.Day)
     (h : digestFor p.corpusId ≠ some p.sha256) :
     p.resolveValidity digestFor statutes rows d = .unknown .unverifiedDigest := by
   unfold resolveValidity resolveValidityWith
@@ -161,8 +161,8 @@ theorem resolveValidity_unverified_digest (digestFor : String → Option String)
   simp [hne]
 
 theorem resolveValidity_nonexistent_position (digestFor : String → Option String)
-    (statutes : List Statute) (rows : List DatedReference.ProvisionWindow)
-    (p : TextPosition) (d : DatedReference.Day)
+    (statutes : List Statute) (rows : List TemporalValidity.ProvisionWindow)
+    (p : TextPosition) (d : TemporalValidity.Day)
     (hdig : digestFor p.corpusId = some p.sha256)
     (hmiss : p.existsInStatutes statutes = false) :
     p.resolveValidity digestFor statutes rows d = .unknown .nonexistentPosition := by
@@ -171,11 +171,11 @@ theorem resolveValidity_nonexistent_position (digestFor : String → Option Stri
 
 theorem resolveValidityWith_determined_sound
     {digestFor : String → Option String} {statutes : List Statute}
-    {verify : DatedReference.BoundaryException → Bool}
-    {exceptions : List DatedReference.BoundaryException}
-    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
-    {d : DatedReference.Day} {st : DatedReference.ValidityStatus}
-    {basis : DatedReference.ValidityBasis}
+    {verify : TemporalValidity.BoundaryException → Bool}
+    {exceptions : List TemporalValidity.BoundaryException}
+    {rows : List TemporalValidity.ProvisionWindow} {p : TextPosition}
+    {d : TemporalValidity.Day} {st : TemporalValidity.ValidityStatus}
+    {basis : TemporalValidity.ValidityBasis}
     (h : p.resolveValidityWith digestFor statutes verify exceptions rows d = .determined st basis) :
     digestFor p.corpusId = some p.sha256 ∧
     (∃ statute ∈ statutes, statute.id = p.corpusId ∧
@@ -201,14 +201,14 @@ theorem resolveValidityWith_determined_sound
         simp only [List.any_eq_true, Bool.and_eq_true, beq_iff_eq] at hex
         rcases hex with ⟨statute, hstMem, hstId, sec, hsecMem, hsecArt, hsecPath⟩
         exact ⟨statute, hstMem, hstId, sec, hsecMem, hsecArt, hsecPath⟩
-      have hprov := DatedReference.resolveProvisionWith_determined_sound h
+      have hprov := TemporalValidity.resolveProvisionWith_determined_sound h
       exact ⟨hdigEq, hexStruct, hprov.1, hprov.2.1, hprov.2.2.1, hprov.2.2.2⟩
 
 theorem resolveValidity_determined_sound
     {digestFor : String → Option String} {statutes : List Statute}
-    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
-    {d : DatedReference.Day} {st : DatedReference.ValidityStatus}
-    {basis : DatedReference.ValidityBasis}
+    {rows : List TemporalValidity.ProvisionWindow} {p : TextPosition}
+    {d : TemporalValidity.Day} {st : TemporalValidity.ValidityStatus}
+    {basis : TemporalValidity.ValidityBasis}
     (h : p.resolveValidity digestFor statutes rows d = .determined st basis) :
     digestFor p.corpusId = some p.sha256 ∧
     (∃ statute ∈ statutes, statute.id = p.corpusId ∧
@@ -221,10 +221,10 @@ theorem resolveValidity_determined_sound
 
 theorem resolveValidityWith_inForce_ancestors_authorized
     {digestFor : String → Option String} {statutes : List Statute}
-    {verify : DatedReference.BoundaryException → Bool}
-    {exceptions : List DatedReference.BoundaryException}
-    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
-    {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    {verify : TemporalValidity.BoundaryException → Bool}
+    {exceptions : List TemporalValidity.BoundaryException}
+    {rows : List TemporalValidity.ProvisionWindow} {p : TextPosition}
+    {d : TemporalValidity.Day} {basis : TemporalValidity.ValidityBasis}
     (h : p.resolveValidityWith digestFor statutes verify exceptions rows d = .determined .inForce basis) :
     ∀ anc ∈ rows, anc.scope.covers p.corpusId p.article p.path = true →
       ∃ a ∈ rows, a.scope = anc.scope ∧ (a.statusAt d = .inForce ∨
@@ -237,12 +237,12 @@ theorem resolveValidityWith_inForce_ancestors_authorized
     | false => simp [hdig, hex] at h
     | true =>
       simp only [hdig, hex, Bool.false_eq_true, Bool.not_true, ↓reduceIte] at h
-      exact DatedReference.resolveProvisionWith_inForce_ancestors_authorized h
+      exact TemporalValidity.resolveProvisionWith_inForce_ancestors_authorized h
 
 theorem resolveValidity_inForce_all_ancestors_inForce
     {digestFor : String → Option String} {statutes : List Statute}
-    {rows : List DatedReference.ProvisionWindow} {p : TextPosition}
-    {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    {rows : List TemporalValidity.ProvisionWindow} {p : TextPosition}
+    {d : TemporalValidity.Day} {basis : TemporalValidity.ValidityBasis}
     (h : p.resolveValidity digestFor statutes rows d = .determined .inForce basis) :
     ∀ anc ∈ rows, anc.scope.covers p.corpusId p.article p.path = true →
       ∃ a ∈ rows, a.scope = anc.scope ∧ a.statusAt d = .inForce := by

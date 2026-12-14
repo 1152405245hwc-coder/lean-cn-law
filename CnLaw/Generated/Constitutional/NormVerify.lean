@@ -9,6 +9,8 @@ import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.InterpretiveAuthority
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.LocalLegislation
 import CnLawNormVerify.Adapter
+import CnLaw.Semantics.Constitutional.EthnicUnity.Editions
+import CnLawNormVerify.TemporalValidity
 import CnLaw.Generated.Constitution.NormVerify
 import CnLawNational.N.Constitutional.S007
 import CnLawNational.S.Constitutional.S007
@@ -16,6 +18,8 @@ import CnLawNational.N.Constitutional.S002
 import CnLawNational.S.Constitutional.S002
 import CnLawNational.N.Constitutional.S035
 import CnLawNational.S.Constitutional.S035
+import CnLawNational.N.Constitutional.S055
+import CnLawNational.S.Constitutional.S055
 
 /-! 按法律归属生成的独立核验入口。 -/
 
@@ -33,6 +37,11 @@ def NormSemanticsPilot.legislation2023 : CnLawNormVerify.Snapshot :=
   ⟨"cn_02_035", "2023-03-13", CnLawNational.N.Constitutional.S035.items⟩
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.legislation2023 CnLawNational.S.Constitutional.S035.statute "2023-03-15"
 #guard CnLawNational.S.Constitutional.S035.sha256 == "60f2a776f5c42086fc97155ffdfe1aa9db15a06e4db9acd79a73ba42116d2fd4"
+
+def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVerify.Snapshot :=
+  ⟨"cn_02_055", "2026-03-12", CnLawNational.N.Constitutional.S055.items⟩
+#guard CnLawNormVerify.snapshotMatchesSource CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 CnLawNational.S.Constitutional.S055.statute "2026-07-01"
+#guard CnLawNational.S.Constitutional.S055.sha256 == "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd"
 
 section
 /-! 2023年《立法法》第105条第1款。全国性法律就同一事项的新一般规定与旧特别规定不一致且
@@ -836,3 +845,14 @@ end
     CnLaw.Semantics.Constitution.DepartmentalWork.departmentIssuingBinding
     NormSemanticsPilot.constitution
     NormSemanticsPilot.legislation2023)
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.TemporalValidity.commencementRegressions
+    CnLaw.Semantics.Constitutional.EthnicUnity.Editions.commencement
+    CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12)
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.editionNameRegressions
+    CnLaw.Semantics.Constitutional.EthnicUnity.Editions.ethnicUnityFamily
+    CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12
+    CnLawNational.S.Constitutional.S055.statute)

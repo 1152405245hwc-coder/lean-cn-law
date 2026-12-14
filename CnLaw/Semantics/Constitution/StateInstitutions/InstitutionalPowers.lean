@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.InterpretiveAuthority
@@ -33,12 +34,9 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def isStandingOrganOf (standing principal : OrgId) : Prop :=
   some standing = orgIdOfBody .standingCommittee ∧ highestOrganOfStatePower principal
 
-@[legal_source] def source2018Art57p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨57,0⟩,"1"⟩
-  quotation := "中华人民共和国全国人民代表大会是最高国家权力机关。它的常设机关是全国人民代表大会常务委员会。"
 
 @[legal_model] def statePowerStatusModelBinding : LegalModel ((OrgId → Prop) × (OrgId → OrgId → Prop)) :=
-  ⟨{ source := source2018Art57p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨57,0⟩ "1" "中华人民共和国全国人民代表大会是最高国家权力机关。它的常设机关是全国人民代表大会常务委员会。"), methods := [.literal]
      conclusion := "全国人大是最高国家权力机关，常委会是其常设机关。"
      scopeNote := "机关性质与常设关系，不由此推定每项法律的具体职权或行权。" },
    (highestOrganOfStatePower, isStandingOrganOf)⟩
@@ -50,12 +48,9 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def exercisesStateLegislativePower (actor : OrgId) : Prop :=
   highestOrganOfStatePower actor ∨ some actor = orgIdOfBody .standingCommittee
 
-@[legal_source] def source2018Art58p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨58,0⟩,"1"⟩
-  quotation := "全国人民代表大会和全国人民代表大会常务委员会行使国家立法权。"
 
 @[legal_model] def legislativePowerModelBinding : LegalModel (OrgId → Prop) :=
-  ⟨{ source := source2018Art58p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨58,0⟩ "1" "全国人民代表大会和全国人民代表大会常务委员会行使国家立法权。"), methods := [.literal]
      conclusion := "全国人大与常委会均行使国家立法权。"
      scopeNote := "机关归属；制定修改具体法律的范围及程序由相关法源另行判断。" }, exercisesStateLegislativePower⟩
 
@@ -87,31 +82,24 @@ theorem stateLegislativePower_iff (actor : OrgId) :
   | .interpretStatute => some .statuteMeaning
   | _ => none
 
-@[legal_source] def source2018Art67p1Item1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（一）解释宪法，监督宪法的实施；"
-
-@[legal_source] def source2018Art67p1Item4 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（四）解释法律；"
 
 @[legal_model] def standingFunctionsModelBinding : LegalModel
     ((OrgId → StandingCommitteeFunction → Prop) × (StandingCommitteeFunction → Option InterpretiveAuthority.InterpretiveMatter)) :=
-  ⟨{ source := source2018Art67p1Item1, methods := [.literal,.systematic]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.1" "（一）解释宪法，监督宪法的实施；"), methods := [.literal,.systematic]
      conclusion := "常委会解释宪法、监督宪法实施以及解释法律；三项权力同属该机关，但解释对象与监督行为不同。"
      scopeNote := "第一项有两项职能，第四项法律解释单列；不自动认定具体解释文件有效。"
-     supporting := [⟨source2018Art67p1Item4,.relatedProvision,"解释法律的独立依据。"⟩] },
+     supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.4" "（四）解释法律；"),.relatedProvision,"解释法律的独立依据。"⟩] },
    (holdsArt67Function, StandingCommitteeFunction.interpretiveMatter)⟩
 
 @[legal_model] def standingItem1Binding : LegalModel (List StandingCommitteeFunction) :=
-  ⟨{ source := source2018Art67p1Item1, methods := [.literal]
+  ⟨{ source := standingFunctionsModelBinding.reading.source, methods := [.literal]
      conclusion := "第一项同时包括解释宪法和监督宪法实施，不能漏掉其一。"
      scopeNote := "本项所列二项职能，不包含第四项解释法律。" },
    ([.interpretConstitution,.superviseImplementation,.interpretStatute] : List StandingCommitteeFunction).filter
      (fun f => f.item == 1)⟩
 
 @[legal_model] def standingItem4Binding : LegalModel (List StandingCommitteeFunction) :=
-  ⟨{ source := source2018Art67p1Item4, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.4" "（四）解释法律；"), methods := [.literal]
      conclusion := "第四项单列解释法律；不与解释宪法或监督宪法实施混同。"
      scopeNote := "仅核对该项明列职能。" },
    ([.interpretConstitution,.superviseImplementation,.interpretStatute] : List StandingCommitteeFunction).filter
@@ -173,14 +161,11 @@ theorem statutoryInterpretation_competent (a : InterpretiveAuthority.Interpretiv
     .explicit (fun e => e.getD .undetermined)
   residual.assess .negated assessment
 
-@[legal_source] def source2018Art89p1Item18 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨89,0⟩,"1"⟩
-  quotation := "（十八）全国人民代表大会和全国人民代表大会常务委员会授予的其他职权。"
 
 @[legal_model] def councilOtherPowerModelBinding : LegalModel
     ((List AuthorityGrant → List OrgRecord → String → AuthorityRequest → Option AuthorityDecision) ×
       (CaseApplicability → FactStatus) × (Option FactStatus → FactStatus)) :=
-  ⟨{ source := source2018Art89p1Item18, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨89,0⟩ "1.18" "（十八）全国人民代表大会和全国人民代表大会常务委员会授予的其他职权。"), methods := [.literal]
      conclusion := "国务院其他职权须全国人大或常委会另行授予，不能由兜底自行取得。"
      scopeNote := "具名授权及范围、期限、地域等条件由原权力内核审查，不自动确认实际授权。"
      externalFacts := ["具体授权档案及外部事实依据。"] },

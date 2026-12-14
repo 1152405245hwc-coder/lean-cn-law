@@ -173,6 +173,9 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             captured_drivers: list[str] = []
 
             def fake_run(cmd, **kwargs):
+                if cmd[:2] == ["git", "show"]:
+                    # Demo is a new module absent from the baseline.
+                    return subprocess.CompletedProcess(cmd, 128, stdout=b"")
                 if cmd[:3] == ["lake", "env", "lean"]:
                     captured_drivers.append(Path(cmd[3]).read_text(encoding="utf-8"))
                     if kwargs.get("stdout") == subprocess.PIPE:
@@ -210,7 +213,7 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             self.assertEqual(rc_grandfathered, 0)
             self.assertEqual(rc_strict, 0)
             self.assertEqual(len(captured_drivers), 2)
-            self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true', captured_drivers[0])
+            self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true true', captured_drivers[0])
             self.assertNotIn('"." true', captured_drivers[1])
             self.assertIn("::warning::Pre-#1864 grandfathered PR #1868: 2 Semantics conformance", buf.getvalue())
             self.assertIn("PR #1868", summary_file.read_text(encoding="utf-8"))
@@ -227,6 +230,9 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             )
 
             def fake_run(cmd, **kwargs):
+                if cmd[:2] == ["git", "show"]:
+                    # Demo is a new module absent from the baseline.
+                    return subprocess.CompletedProcess(cmd, 128, stdout=b"")
                 if cmd[:3] == ["lake", "env", "lean"]:
                     return subprocess.CompletedProcess(cmd, 1, stdout="fatal type error\n")
                 return subprocess.CompletedProcess(cmd, 0)

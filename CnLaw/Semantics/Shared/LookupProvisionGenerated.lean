@@ -1,4 +1,6 @@
 import CnLaw.Kernel.TextPosition
+import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.TimePeriod
 import CnLaw.Generated.EditionHistory
 import CnLaw.Generated.CorpusDigests
 import CnLaw.Generated.SkeletonProofs
@@ -7,23 +9,27 @@ import CnLaw.Generated.DatedReferenceData
 namespace CnLaw.CorpusPosition
 
 /-- All current and archived statutes verified in this checkout. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 def allCheckedStatutes : List Statute :=
-  Generated.allStatutes ++ Generated.EditionHistory.archivedStatutes
+  Generated.allStatutes ++ Generated.EditionHistory.archivedStatutes ++ Generated.ValidityEvents.checkedNationalFragments
 
 /-- Pin a location in this checkout. Look up the section in the generated
 corpus before validating its paragraph, including for supplied or stale Locs. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 def pin (l : Loc) : Option TextPosition := do
   let statute ← Generated.allStatutes.find? (fun s => s.id == l.sec.lawId)
   let sec ← statute.sections.find? (fun s => s.articleId == l.sec.articleId)
   TextPosition.ofLoc? Generated.corpusDigest? { l with sec := sec }
 
 /-- Pin an article, paragraph, item, subitem or deeper node in a current or archived source. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 def pinPath (corpusId : String) (article : ArticleId) (path : StructuralPath) : Option TextPosition := do
   let statute ← allCheckedStatutes.find? (fun s => s.id == corpusId)
   let sec ← statute.sections.find? (fun s => s.articleId == article)
   TextPosition.ofPath? Generated.corpusDigest? sec path
 
 /-- Resolve a dated edition first, then check the actual article and path in that source. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 def pinAt (instrument : String) (day : Edition.Day) (article : ArticleId) (path : StructuralPath) :
     Option TextPosition := do
   let .unique v := Edition.lookup Generated.EditionHistory.versions instrument day | none
@@ -31,6 +37,7 @@ def pinAt (instrument : String) (day : Edition.Day) (article : ArticleId) (path 
 
 /-- Every returned position comes from the unique recorded edition and an existing
 path in that edition. This selects text, not a case-specific applicable rule. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem pinAt_some_iff (instrument : String) (day : Edition.Day) (article : ArticleId)
     (path : List Nat) (position : TextPosition) :
     pinAt instrument day article path = some position ↔
@@ -41,6 +48,7 @@ theorem pinAt_some_iff (instrument : String) (day : Edition.Day) (article : Arti
 
 /-- Unknown instruments, dates outside recorded periods, conflicting editions,
 and absent structural paths cannot produce a pinned position. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem pinAt_none_iff (instrument : String) (day : Edition.Day) (article : ArticleId)
     (path : List Nat) :
     pinAt instrument day article path = none ↔
@@ -51,6 +59,7 @@ theorem pinAt_none_iff (instrument : String) (day : Edition.Day) (article : Arti
 
 /-- Every current corpus has an edition record, including texts whose legislative
 events have not been ingested. Historical intervals remain separately recorded. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem current_editions_registered (statute : Statute) (h : statute ∈ Generated.allStatutes) :
     ∃ version ∈ Generated.EditionHistory.versions,
       version.instrument = statute.id ∧ version.corpusId = statute.id := by
@@ -62,47 +71,52 @@ theorem current_editions_registered (statute : Statute) (h : statute ∈ Generat
 
 /-- Query text validity for any pinned position (article, paragraph, item, subitem or deeper)
 on a calendar day, with an independently verified boundary-exception layer. -/
-def resolveAtWith (verify : DatedReference.BoundaryException → Bool)
-    (exceptions : List DatedReference.BoundaryException)
-    (p : TextPosition) (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
+def resolveAtWith (verify : TemporalValidity.BoundaryException → Bool)
+    (exceptions : List TemporalValidity.BoundaryException)
+    (p : TextPosition) (d : TemporalValidity.Day) : TemporalValidity.ValidityAnswer :=
   p.resolveValidityWith Generated.corpusDigest? allCheckedStatutes verify exceptions
-    DatedReference.Generated.provisionWindows d
+    TemporalValidity.Generated.provisionWindows d
 
 /-- Query text validity for any pinned position (article, paragraph, item, subitem or deeper)
 on a calendar day. Verifies the snapshot digest and structural existence first, then applies
 explicit inheritance from enclosing scopes and local partial-repeal/commencement overrides
 within ancestor bounds. Text validity is kept separate from case-specific intertemporal applicability. -/
-def resolveAt (p : TextPosition) (d : DatedReference.Day) : DatedReference.ValidityAnswer :=
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
+def resolveAt (p : TextPosition) (d : TemporalValidity.Day) : TemporalValidity.ValidityAnswer :=
   p.resolveValidity Generated.corpusDigest? allCheckedStatutes
-    DatedReference.Generated.provisionWindows d
+    TemporalValidity.Generated.provisionWindows d
 
 /-- Legacy article/paragraph-only window lookup adapter, retained for migration compatibility. -/
-def resolveLegacyAt (p : TextPosition) (d : DatedReference.Day) : DatedReference.Answer :=
+@[deprecated "Use CorpusPosition.resolveAt instead" (since := "2026-12-14"), legal_auxiliary "保留旧窗口定位的兼容适配，不新增法律规则"]
+def resolveLegacyAt (p : TextPosition) (d : TemporalValidity.Day) : TemporalValidity.Answer :=
   match p.datedTarget? Generated.corpusDigest? with
-  | some target => DatedReference.resolve DatedReference.Generated.windows target d
+  | some target => TemporalValidity.resolve TemporalValidity.Generated.windows target d
   | none => .unknownTarget
 
 /-- Every determined answer from `resolveAt` is backed by digest verification, structural
 existence in `allCheckedStatutes`, a matching window in `provisionWindows`, matching
 interval status, and accurate direct-vs-inherited provenance. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem resolveAt_determined_sound
-    {p : TextPosition} {d : DatedReference.Day}
-    {st : DatedReference.ValidityStatus} {basis : DatedReference.ValidityBasis}
+    {p : TextPosition} {d : TemporalValidity.Day}
+    {st : TemporalValidity.ValidityStatus} {basis : TemporalValidity.ValidityBasis}
     (h : resolveAt p d = .determined st basis) :
     Generated.corpusDigest? p.corpusId = some p.sha256 ∧
     (∃ statute ∈ allCheckedStatutes, statute.id = p.corpusId ∧
       ∃ sec ∈ statute.sections, sec.articleId = p.article ∧ sec.hasPath p.path = true) ∧
-    basis.window ∈ DatedReference.Generated.provisionWindows ∧
+    basis.window ∈ TemporalValidity.Generated.provisionWindows ∧
     basis.window.scope.covers p.corpusId p.article p.path = true ∧
     basis.window.statusAt d = st ∧
     basis.isDirect = basis.window.scope.isExact p.corpusId p.article p.path :=
   TextPosition.resolveValidity_determined_sound h
 
-private theorem generatedWindow_unique {a b : DatedReference.ProvisionWindow}
-    (ha : a ∈ DatedReference.Generated.provisionWindows)
-    (hb : b ∈ DatedReference.Generated.provisionWindows) (hs : a.scope = b.scope) : a = b := by
-  have checked : DatedReference.Generated.provisionWindows.all (fun a =>
-      DatedReference.Generated.provisionWindows.all (fun b => a.scope != b.scope || a == b)) = true :=
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
+private theorem generatedWindow_unique {a b : TemporalValidity.ProvisionWindow}
+    (ha : a ∈ TemporalValidity.Generated.provisionWindows)
+    (hb : b ∈ TemporalValidity.Generated.provisionWindows) (hs : a.scope = b.scope) : a = b := by
+  have checked : TemporalValidity.Generated.provisionWindows.all (fun a =>
+      TemporalValidity.Generated.provisionWindows.all (fun b => a.scope != b.scope || a == b)) = true :=
     by decide +kernel
   have hab := (List.all_eq_true.mp ((List.all_eq_true.mp checked) a ha)) b hb
   simpa [hs] using hab
@@ -111,12 +125,13 @@ private theorem generatedWindow_unique {a b : DatedReference.ProvisionWindow}
 whenever a query determines `inForce`,
 every covering ancestor window that is not itself `inForce` on day `d` must have a
 verified `BoundaryException` authorizing that position and day. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem resolveAtWith_inForce_ancestors_authorized
-    {verify : DatedReference.BoundaryException → Bool}
-    {exceptions : List DatedReference.BoundaryException}
-    {p : TextPosition} {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    {verify : TemporalValidity.BoundaryException → Bool}
+    {exceptions : List TemporalValidity.BoundaryException}
+    {p : TextPosition} {d : TemporalValidity.Day} {basis : TemporalValidity.ValidityBasis}
     (h : resolveAtWith verify exceptions p d = .determined .inForce basis) :
-    ∀ anc ∈ DatedReference.Generated.provisionWindows,
+    ∀ anc ∈ TemporalValidity.Generated.provisionWindows,
       anc.scope.covers p.corpusId p.article p.path = true →
       anc.statusAt d ≠ .inForce →
       ∃ ex ∈ exceptions, ex.authorizes verify anc p.corpusId p.article p.path d = true := by
@@ -127,10 +142,11 @@ theorem resolveAtWith_inForce_ancestors_authorized
 
 /-- Cross-window containment invariant for default `resolveAt`: without verified boundary
 exceptions, `resolveAt` returns `inForce` only if every covering ancestor window is also `inForce`. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem resolveAt_inForce_all_ancestors_inForce
-    {p : TextPosition} {d : DatedReference.Day} {basis : DatedReference.ValidityBasis}
+    {p : TextPosition} {d : TemporalValidity.Day} {basis : TemporalValidity.ValidityBasis}
     (h : resolveAt p d = .determined .inForce basis) :
-    ∀ anc ∈ DatedReference.Generated.provisionWindows,
+    ∀ anc ∈ TemporalValidity.Generated.provisionWindows,
       anc.scope.covers p.corpusId p.article p.path = true →
       anc.statusAt d = .inForce := by
   intro anc ha hcov
@@ -139,6 +155,7 @@ theorem resolveAt_inForce_all_ancestors_inForce
 
 /-- Article 17-1 is an article in its own right; Article 17 paragraph 1 has a
 different article identifier and a one-step paragraph path. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem criminal_inserted_article_and_paragraph :
     (pin ⟨Generated.CriminalLawGeneral.sec_17_1, "", none⟩).map
         (fun p => (p.article, p.path)) = some (⟨17, 1⟩, []) ∧
@@ -148,6 +165,7 @@ theorem criminal_inserted_article_and_paragraph :
 /-- Article 32(1) of Labor Disputes Interpretation I is partially repealed starting
 1 September 2025 (direct provision override), while Article 32(2) and the article
 root continue in force by explicit inheritance from the instrument window. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem labor_partial_repeal :
     let query := fun path index day =>
       (pin ⟨Generated.LaborDisputeInterp1.sec_32, path, some index⟩).map
@@ -155,9 +173,9 @@ theorem labor_partial_repeal :
     let rootQuery := fun day =>
       (pin ⟨Generated.LaborDisputeInterp1.sec_32, "", none⟩).map
         (fun p => resolveAt p day)
-    let first : DatedReference.ProvisionWindow :=
+    let first : TemporalValidity.ProvisionWindow :=
       ⟨.provision "labor_dispute_interp1" ⟨32, 0⟩ [1], 20210101, some (20250901, .repealed)⟩
-    let corpus : DatedReference.ProvisionWindow :=
+    let corpus : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "labor_dispute_interp1", 20210101, none⟩
     query "1" 0 20201231 = some (.determined .notYetInForce (.direct first)) ∧
     query "1" 0 20250831 = some (.determined .inForce (.direct first)) ∧
@@ -167,6 +185,7 @@ theorem labor_partial_repeal :
 
 /-- The four printed subitems of Income Tax Implementation Regulations Art. 6(1)(5)
 include subitem four. A fifth subitem and a nonexistent item are absent. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem income_tax_subitem_path :
     (pinPath "income_tax_impl" ⟨6, 0⟩ [1, 5, 4]).map TextPosition.path = some [1, 5, 4] ∧
     pinPath "income_tax_impl" ⟨6, 0⟩ [1, 5, 5] = none ∧
@@ -176,8 +195,9 @@ theorem income_tax_subitem_path :
 resolves cleanly via explicit corpus-level inheritance rather than returning unknownTarget
 or silently fabricating subitem-level evidence; nonexistent paths and mismatched digests
 are explicitly rejected. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem income_tax_subitem_validity :
-    let corpusWin : DatedReference.ProvisionWindow :=
+    let corpusWin : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "income_tax_impl", 20190101, none⟩
     let forgedMissing : TextPosition :=
       ⟨"income_tax_impl",
@@ -196,6 +216,7 @@ theorem income_tax_subitem_validity :
 
 /-- Article 57 in the law of 2007 applies as a text version until 30 June 2013.
 Its successor contains four new items. Contract-specific transitions are separate. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem labor_amendment_cutover :
     (pinAt "labor_contract_law" 20121228 ⟨57, 0⟩ []).map TextPosition.corpusId =
       some "labor_contract_law_2007" ∧
@@ -207,10 +228,11 @@ theorem labor_amendment_cutover :
 
 /-- Historical edition validity distinguishes notYetInForce, inForce, and superseded
 across the 2007 -> 2012 Labor Contract Law cutover, including deep item paths. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem labor_2007_superseded_validity :
-    let w2007 : DatedReference.ProvisionWindow :=
+    let w2007 : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "labor_contract_law_2007", 20080101, some (20130701, .superseded)⟩
-    let w2012 : DatedReference.ProvisionWindow :=
+    let w2012 : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "labor_contract_law", 20130701, none⟩
     (pinPath "labor_contract_law_2007" ⟨57, 0⟩ []).map (fun p => resolveAt p 20071231) =
       some (.determined .notYetInForce (.inherited w2007)) ∧
@@ -224,6 +246,7 @@ theorem labor_2007_superseded_validity :
       some (.determined .inForce (.inherited w2012)) := by decide
 
 /-- Arbitrary-depth child nodes can serve as verified citation targets via `PinnedRef`. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem pinned_deep_citation_example :
     (do
       let site ← pinPath "income_tax_law" ⟨2, 0⟩ [1]
@@ -233,23 +256,24 @@ theorem pinned_deep_citation_example :
 
 /-- Provision-level resolution distinguishes expired rules, partial delayed commencement,
 deep child inheritance of a paragraph repeal, missing validity data, and conflicts. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem provision_validity_cases :
-    let corpus : DatedReference.ProvisionWindow :=
+    let corpus : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "demo_law", 20210101, none⟩
-    let delayed : DatedReference.ProvisionWindow :=
+    let delayed : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨5, 0⟩ [1], 20210701, none⟩
-    let expiring : DatedReference.ProvisionWindow :=
+    let expiring : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨6, 0⟩ [1], 20210101, some (20240701, .expired)⟩
     let rows := [corpus, delayed, expiring]
-    DatedReference.resolveProvision rows "demo_law" ⟨5, 0⟩ [1] 20210301 =
+    TemporalValidity.resolveProvision rows "demo_law" ⟨5, 0⟩ [1] 20210301 =
       .determined .notYetInForce (.direct delayed) ∧
-    DatedReference.resolveProvision rows "demo_law" ⟨5, 0⟩ [2] 20210301 =
+    TemporalValidity.resolveProvision rows "demo_law" ⟨5, 0⟩ [2] 20210301 =
       .determined .inForce (.inherited corpus) ∧
-    DatedReference.resolveProvision rows "demo_law" ⟨6, 0⟩ [1, 2] 20240701 =
+    TemporalValidity.resolveProvision rows "demo_law" ⟨6, 0⟩ [1, 2] 20240701 =
       .determined .expired (.inherited expiring) ∧
-    DatedReference.resolveProvision rows "unknown_law" ⟨1, 0⟩ [] 20240701 =
+    TemporalValidity.resolveProvision rows "unknown_law" ⟨1, 0⟩ [] 20240701 =
       .unknown .missingValidityData ∧
-    DatedReference.resolveProvision [corpus, corpus] "demo_law" ⟨1, 0⟩ [] 20240701 =
+    TemporalValidity.resolveProvision [corpus, corpus] "demo_law" ⟨1, 0⟩ [] 20240701 =
       .determined .inForce (.inherited corpus) := by decide
 
 /-! Synthetic windows exercise the resolver independently of corpus enrollment. -/
@@ -343,80 +367,81 @@ example :
    only their target subtree and period without affecting sibling provisions;
 4. Arbitrary-depth chains (`corpus` -> `[1]` -> `[1, 5]` -> `[1, 5, 4, 2]`) enforce the
    same containment, inheritance, conflict detection, and sibling isolation rules. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem ancestor_boundary_invariants :
-    let corpusEnded : DatedReference.ProvisionWindow :=
+    let corpusEnded : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "demo_law", 20200101, some (20250101, .repealed)⟩
-    let art10Open : DatedReference.ProvisionWindow :=
+    let art10Open : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, none⟩
-    let art10SameEnd : DatedReference.ProvisionWindow :=
+    let art10SameEnd : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, some (20250101, .repealed)⟩
-    let art10EarlyExp : DatedReference.ProvisionWindow :=
+    let art10EarlyExp : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, some (20240101, .expired)⟩
-    let art10LateEnd : DatedReference.ProvisionWindow :=
+    let art10LateEnd : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200101, some (20260101, .expired)⟩
-    let retainedEx : DatedReference.BoundaryException :=
+    let retainedEx : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "demo_law", .provision "demo_law" ⟨10, 0⟩ [],
         20250101, some 20260101, "verified-authority-decision"⟩
-    let verifyRetained : DatedReference.BoundaryException → Bool := fun ex => ex == retainedEx
-    let corpus2021 : DatedReference.ProvisionWindow :=
+    let verifyRetained : TemporalValidity.BoundaryException → Bool := fun ex => ex == retainedEx
+    let corpus2021 : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "demo_law", 20210101, none⟩
-    let art10EarlyStart : DatedReference.ProvisionWindow :=
+    let art10EarlyStart : TemporalValidity.ProvisionWindow :=
       ⟨.provision "demo_law" ⟨10, 0⟩ [], 20200701, none⟩
-    let earlyEx : DatedReference.BoundaryException :=
+    let earlyEx : TemporalValidity.BoundaryException :=
       ⟨.earlyCommencement, .corpus "demo_law", .provision "demo_law" ⟨10, 0⟩ [],
         20200701, some 20210101, "verified-early-commencement"⟩
-    let verifyEarly : DatedReference.BoundaryException → Bool := fun ex => ex == earlyEx
+    let verifyEarly : TemporalValidity.BoundaryException → Bool := fun ex => ex == earlyEx
     -- Deep hierarchy: corpus -> para [1] (repealed 2025) -> item [1, 5] -> depth-4 [1, 5, 4, 2]
-    let corpusOpen : DatedReference.ProvisionWindow :=
+    let corpusOpen : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "deep_law", 20200101, none⟩
-    let para1Repealed : DatedReference.ProvisionWindow :=
+    let para1Repealed : TemporalValidity.ProvisionWindow :=
       ⟨.provision "deep_law" ⟨6, 0⟩ [1], 20200101, some (20250101, .repealed)⟩
-    let item15Late : DatedReference.ProvisionWindow :=
+    let item15Late : TemporalValidity.ProvisionWindow :=
       ⟨.provision "deep_law" ⟨6, 0⟩ [1, 5], 20200101, some (20260101, .expired)⟩
-    let item15Delayed : DatedReference.ProvisionWindow :=
+    let item15Delayed : TemporalValidity.ProvisionWindow :=
       ⟨.provision "deep_law" ⟨6, 0⟩ [1, 5], 20210101, none⟩
-    let deepEx : DatedReference.BoundaryException :=
+    let deepEx : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .provision "deep_law" ⟨6, 0⟩ [1], .provision "deep_law" ⟨6, 0⟩ [1, 5],
         20250101, some 20260101, "verified-deep-retention"⟩
-    let verifyDeep : DatedReference.BoundaryException → Bool := fun ex => ex == deepEx
+    let verifyDeep : TemporalValidity.BoundaryException → Bool := fun ex => ex == deepEx
     -- 1. Whole-law repeal consistent with/without independent end date; earlier partial expiry works
-    DatedReference.resolveProvision [corpusEnded, art10Open] "demo_law" ⟨10, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvision [corpusEnded, art10Open] "demo_law" ⟨10, 0⟩ [] 20250601 =
       .determined .repealed (.inherited corpusEnded) ∧
-    DatedReference.resolveProvision [corpusEnded, art10SameEnd] "demo_law" ⟨10, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvision [corpusEnded, art10SameEnd] "demo_law" ⟨10, 0⟩ [] 20250601 =
       .determined .repealed (.direct art10SameEnd) ∧
-    DatedReference.resolveProvision [corpusEnded, art10EarlyExp] "demo_law" ⟨10, 0⟩ [] 20240601 =
+    TemporalValidity.resolveProvision [corpusEnded, art10EarlyExp] "demo_law" ⟨10, 0⟩ [] 20240601 =
       .determined .expired (.direct art10EarlyExp) ∧
     -- 2. Unverified late end date returns conflict (even with an unverified exception record)
-    DatedReference.resolveProvision [corpusEnded, art10LateEnd] "demo_law" ⟨10, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvision [corpusEnded, art10LateEnd] "demo_law" ⟨10, 0⟩ [] 20250601 =
       .conflict ∧
-    DatedReference.resolveProvisionWith (fun _ => false) [retainedEx] [corpusEnded, art10LateEnd]
+    TemporalValidity.resolveProvisionWith (fun _ => false) [retainedEx] [corpusEnded, art10LateEnd]
       "demo_law" ⟨10, 0⟩ [] 20250601 = .conflict ∧
     -- 3. Verified retainedValidity authorizes Art. 10 without affecting sibling Art. 11
-    DatedReference.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
+    TemporalValidity.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
       "demo_law" ⟨10, 0⟩ [] 20250601 = .determined .inForce (.direct art10LateEnd) ∧
-    DatedReference.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
+    TemporalValidity.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
       "demo_law" ⟨10, 0⟩ [] 20260101 = .determined .expired (.direct art10LateEnd) ∧
-    DatedReference.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
+    TemporalValidity.resolveProvisionWith verifyRetained [retainedEx] [corpusEnded, art10LateEnd]
       "demo_law" ⟨11, 0⟩ [] 20250601 = .determined .repealed (.inherited corpusEnded) ∧
     -- 4. Earlier-than-ancestor start: conflict unverified; authorized when verified, sibling unaffected
-    DatedReference.resolveProvision [corpus2021, art10EarlyStart] "demo_law" ⟨10, 0⟩ [] 20200901 =
+    TemporalValidity.resolveProvision [corpus2021, art10EarlyStart] "demo_law" ⟨10, 0⟩ [] 20200901 =
       .conflict ∧
-    DatedReference.resolveProvisionWith verifyEarly [earlyEx] [corpus2021, art10EarlyStart]
+    TemporalValidity.resolveProvisionWith verifyEarly [earlyEx] [corpus2021, art10EarlyStart]
       "demo_law" ⟨10, 0⟩ [] 20200901 = .determined .inForce (.direct art10EarlyStart) ∧
-    DatedReference.resolveProvisionWith verifyEarly [earlyEx] [corpus2021, art10EarlyStart]
+    TemporalValidity.resolveProvisionWith verifyEarly [earlyEx] [corpus2021, art10EarlyStart]
       "demo_law" ⟨11, 0⟩ [] 20200901 = .determined .notYetInForce (.inherited corpus2021) ∧
     -- 5. Arbitrary depth (depth-4 `[1, 5, 4, 2]`): conflict, verified retention, sibling isolation, delayed inheritance
-    DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Late]
+    TemporalValidity.resolveProvision [corpusOpen, para1Repealed, item15Late]
       "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .conflict ∧
-    DatedReference.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
+    TemporalValidity.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
       "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .determined .inForce (.inherited item15Late) ∧
-    DatedReference.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
+    TemporalValidity.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
       "deep_law" ⟨6, 0⟩ [1, 6, 1] 20250601 = .determined .repealed (.inherited para1Repealed) ∧
-    DatedReference.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
+    TemporalValidity.resolveProvisionWith verifyDeep [deepEx] [corpusOpen, para1Repealed, item15Late]
       "deep_law" ⟨6, 0⟩ [2, 1] 20250601 = .determined .inForce (.inherited corpusOpen) ∧
-    DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
+    TemporalValidity.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
       "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20200601 = .determined .notYetInForce (.inherited item15Delayed) ∧
-    DatedReference.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
+    TemporalValidity.resolveProvision [corpusOpen, para1Repealed, item15Delayed]
       "deep_law" ⟨6, 0⟩ [1, 5, 4, 2] 20250601 = .determined .repealed (.inherited para1Repealed) := by decide
 
 /-- Regression checks for exact set-difference protrusion coverage:
@@ -426,129 +451,131 @@ theorem ancestor_boundary_invariants :
    with exception covering `[2026-01-01, 2027-01-01)` (exact `max(anc.ending, child.begins)`);
 3. Chained consecutive extensions vs. gapped extensions;
 4. Child protruding on both ends requiring both early and retained verified exceptions. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem disjoint_and_chained_boundary_exceptions :
     -- Case 1: Disjoint early child
-    let anc1 : DatedReference.ProvisionWindow :=
+    let anc1 : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "early_law", 20250101, some (20300101, .repealed)⟩
-    let child1 : DatedReference.ProvisionWindow :=
+    let child1 : TemporalValidity.ProvisionWindow :=
       ⟨.provision "early_law" ⟨10, 0⟩ [], 20240101, some (20240701, .expired)⟩
-    let ex1 : DatedReference.BoundaryException :=
+    let ex1 : TemporalValidity.BoundaryException :=
       ⟨.earlyCommencement, .corpus "early_law", .provision "early_law" ⟨10, 0⟩ [],
         20240101, some 20240701, "verified-disjoint-early"⟩
-    let ex1Short : DatedReference.BoundaryException :=
+    let ex1Short : TemporalValidity.BoundaryException :=
       ⟨.earlyCommencement, .corpus "early_law", .provision "early_law" ⟨10, 0⟩ [],
         20240101, some 20240601, "verified-too-short"⟩
-    let v1 : DatedReference.BoundaryException → Bool := fun ex => ex == ex1 || ex == ex1Short
+    let v1 : TemporalValidity.BoundaryException → Bool := fun ex => ex == ex1 || ex == ex1Short
     -- Case 2: Disjoint post-termination child
-    let anc2 : DatedReference.ProvisionWindow :=
+    let anc2 : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "late_law", 20200101, some (20250101, .repealed)⟩
-    let child2 : DatedReference.ProvisionWindow :=
+    let child2 : TemporalValidity.ProvisionWindow :=
       ⟨.provision "late_law" ⟨10, 0⟩ [], 20260101, some (20270101, .expired)⟩
-    let ex2 : DatedReference.BoundaryException :=
+    let ex2 : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨10, 0⟩ [],
         20260101, some 20270101, "verified-disjoint-late"⟩
-    let ex2Late : DatedReference.BoundaryException :=
+    let ex2Late : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨10, 0⟩ [],
         20260201, some 20270101, "verified-late-start"⟩
-    let v2 : DatedReference.BoundaryException → Bool := fun ex => ex == ex2 || ex == ex2Late
+    let v2 : TemporalValidity.BoundaryException → Bool := fun ex => ex == ex2 || ex == ex2Late
     -- Case 3: Chained consecutive extensions vs. gapped extensions
-    let child3 : DatedReference.ProvisionWindow :=
+    let child3 : TemporalValidity.ProvisionWindow :=
       ⟨.provision "late_law" ⟨12, 0⟩ [], 20200101, some (20270101, .expired)⟩
-    let extA : DatedReference.BoundaryException :=
+    let extA : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨12, 0⟩ [],
         20250101, some 20260101, "extension-1"⟩
-    let extB : DatedReference.BoundaryException :=
+    let extB : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨12, 0⟩ [],
         20260101, some 20270101, "extension-2"⟩
-    let extGap : DatedReference.BoundaryException :=
+    let extGap : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨12, 0⟩ [],
         20260201, some 20270101, "extension-gapped"⟩
-    let v3 : DatedReference.BoundaryException → Bool :=
+    let v3 : TemporalValidity.BoundaryException → Bool :=
       fun ex => ex == extA || ex == extB || ex == extGap
     -- Case 4: Both-ends protrusion
-    let anc4 : DatedReference.ProvisionWindow :=
+    let anc4 : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "both_law", 20210101, some (20250101, .repealed)⟩
-    let child4 : DatedReference.ProvisionWindow :=
+    let child4 : TemporalValidity.ProvisionWindow :=
       ⟨.provision "both_law" ⟨3, 0⟩ [], 20200101, some (20260101, .expired)⟩
-    let ex4Early : DatedReference.BoundaryException :=
+    let ex4Early : TemporalValidity.BoundaryException :=
       ⟨.earlyCommencement, .corpus "both_law", .provision "both_law" ⟨3, 0⟩ [],
         20200101, some 20210101, "early-end"⟩
-    let ex4Late : DatedReference.BoundaryException :=
+    let ex4Late : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "both_law", .provision "both_law" ⟨3, 0⟩ [],
         20250101, some 20260101, "late-end"⟩
-    let v4 : DatedReference.BoundaryException → Bool := fun ex => ex == ex4Early || ex == ex4Late
+    let v4 : TemporalValidity.BoundaryException → Bool := fun ex => ex == ex4Early || ex == ex4Late
     -- Assertions for Case 1 (exact disjoint early span)
-    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240301 =
+    TemporalValidity.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240301 =
       .determined .inForce (.direct child1) ∧
-    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240701 =
+    TemporalValidity.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240701 =
       .determined .expired (.direct child1) ∧
-    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20231231 =
+    TemporalValidity.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20231231 =
       .determined .notYetInForce (.direct child1) ∧
-    DatedReference.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨11, 0⟩ [] 20240301 =
+    TemporalValidity.resolveProvisionWith v1 [ex1] [anc1, child1] "early_law" ⟨11, 0⟩ [] 20240301 =
       .determined .notYetInForce (.inherited anc1) ∧
-    DatedReference.resolveProvisionWith v1 [ex1Short] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240301 =
+    TemporalValidity.resolveProvisionWith v1 [ex1Short] [anc1, child1] "early_law" ⟨10, 0⟩ [] 20240301 =
       .conflict ∧
     -- Assertions for Case 2 (exact disjoint late span)
-    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20250601 =
       .determined .notYetInForce (.direct child2) ∧
-    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20260601 =
+    TemporalValidity.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20260601 =
       .determined .inForce (.direct child2) ∧
-    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20270101 =
+    TemporalValidity.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20270101 =
       .determined .expired (.direct child2) ∧
-    DatedReference.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨11, 0⟩ [] 20260601 =
+    TemporalValidity.resolveProvisionWith v2 [ex2] [anc2, child2] "late_law" ⟨11, 0⟩ [] 20260601 =
       .determined .repealed (.inherited anc2) ∧
-    DatedReference.resolveProvisionWith v2 [ex2Late] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20260601 =
+    TemporalValidity.resolveProvisionWith v2 [ex2Late] [anc2, child2] "late_law" ⟨10, 0⟩ [] 20260601 =
       .conflict ∧
     -- Assertions for Case 3 (chained vs. gapped extensions)
-    DatedReference.resolveProvisionWith v3 [extA, extB] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvisionWith v3 [extA, extB] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20250601 =
       .determined .inForce (.direct child3) ∧
-    DatedReference.resolveProvisionWith v3 [extA, extB] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20260601 =
+    TemporalValidity.resolveProvisionWith v3 [extA, extB] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20260601 =
       .determined .inForce (.direct child3) ∧
-    DatedReference.resolveProvisionWith v3 [extA, extGap] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvisionWith v3 [extA, extGap] [anc2, child3] "late_law" ⟨12, 0⟩ [] 20250601 =
       .conflict ∧
     -- Assertions for Case 4 (both-ends protrusion)
-    DatedReference.resolveProvisionWith v4 [ex4Early] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20200601 =
+    TemporalValidity.resolveProvisionWith v4 [ex4Early] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20200601 =
       .conflict ∧
-    DatedReference.resolveProvisionWith v4 [ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvisionWith v4 [ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20250601 =
       .conflict ∧
-    DatedReference.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20200601 =
+    TemporalValidity.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20200601 =
       .determined .inForce (.direct child4) ∧
-    DatedReference.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20230101 =
+    TemporalValidity.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20230101 =
       .determined .inForce (.direct child4) ∧
-    DatedReference.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20250601 =
+    TemporalValidity.resolveProvisionWith v4 [ex4Early, ex4Late] [anc4, child4] "both_law" ⟨3, 0⟩ [] 20250601 =
       .determined .inForce (.direct child4) ∧
     -- Case 5: 3-level early-commencement pilot ancestor + open-ended delayed child
-    let pilotCorp : DatedReference.ProvisionWindow :=
+    let pilotCorp : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "pilot_law", 20250101, none⟩
-    let pilotPara : DatedReference.ProvisionWindow :=
+    let pilotPara : TemporalValidity.ProvisionWindow :=
       ⟨.provision "pilot_law" ⟨1, 0⟩ [1], 20200101, some (20230101, .expired)⟩
-    let pilotItem : DatedReference.ProvisionWindow :=
+    let pilotItem : TemporalValidity.ProvisionWindow :=
       ⟨.provision "pilot_law" ⟨1, 0⟩ [1, 1], 20210101, none⟩
-    let pilotEx : DatedReference.BoundaryException :=
+    let pilotEx : TemporalValidity.BoundaryException :=
       ⟨.earlyCommencement, .corpus "pilot_law", .provision "pilot_law" ⟨1, 0⟩ [1],
         20200101, some 20230101, "pilot-auth"⟩
-    let vPilot : DatedReference.BoundaryException → Bool := fun ex => ex == pilotEx
-    DatedReference.resolveProvisionWith vPilot [pilotEx] [pilotCorp, pilotPara, pilotItem]
+    let vPilot : TemporalValidity.BoundaryException → Bool := fun ex => ex == pilotEx
+    TemporalValidity.resolveProvisionWith vPilot [pilotEx] [pilotCorp, pilotPara, pilotItem]
       "pilot_law" ⟨1, 0⟩ [1, 1] 20220601 = .determined .inForce (.direct pilotItem) ∧
-    DatedReference.resolveProvisionWith vPilot [pilotEx] [pilotCorp, pilotPara, pilotItem]
+    TemporalValidity.resolveProvisionWith vPilot [pilotEx] [pilotCorp, pilotPara, pilotItem]
       "pilot_law" ⟨1, 0⟩ [1, 1] 20240601 = .determined .expired (.inherited pilotPara) ∧
     -- Case 6: Standalone `authorizes` rejects a non-enclosing cross-law ancestor
-    let otherAnc : DatedReference.ProvisionWindow := ⟨.corpus "OTHER_LAW", 20250101, none⟩
-    let crossLawEx : DatedReference.BoundaryException :=
+    let otherAnc : TemporalValidity.ProvisionWindow := ⟨.corpus "OTHER_LAW", 20250101, none⟩
+    let crossLawEx : TemporalValidity.BoundaryException :=
       ⟨.earlyCommencement, .corpus "OTHER_LAW", .provision "MY_LAW" ⟨1, 0⟩ [],
         20240101, some 20250101, "cross-law"⟩
     crossLawEx.authorizes (fun _ => true) otherAnc "MY_LAW" ⟨1, 0⟩ [] 20240601 = false ∧
     -- Case 7: Narrower item-only exception does NOT excuse a broader unauthorized paragraph window
-    let narrowEx : DatedReference.BoundaryException :=
+    let narrowEx : TemporalValidity.BoundaryException :=
       ⟨.retainedValidity, .corpus "late_law", .provision "late_law" ⟨10, 0⟩ [1, 1],
         20250101, some 20260101, "item-only"⟩
-    let broadPara : DatedReference.ProvisionWindow :=
+    let broadPara : TemporalValidity.ProvisionWindow :=
       ⟨.provision "late_law" ⟨10, 0⟩ [1], 20200101, some (20260101, .expired)⟩
-    DatedReference.resolveProvisionWith (fun ex => ex == narrowEx) [narrowEx] [anc2, broadPara]
+    TemporalValidity.resolveProvisionWith (fun ex => ex == narrowEx) [narrowEx] [anc2, broadPara]
       "late_law" ⟨10, 0⟩ [1, 1] 20250601 = .conflict := by decide
 
 /-- A current edition starts at its recorded commencement, without requiring a
 separate amendment event. Unrecorded earlier editions are not substituted. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem current_edition_commencement_boundaries :
     pinAt "company_law" 20240630 ⟨1, 0⟩ [] = none ∧
     (pinAt "company_law" 20240701 ⟨1, 0⟩ []).map TextPosition.corpusId =
@@ -561,6 +588,7 @@ theorem current_edition_commencement_boundaries :
 
 /-- The three paragraphs preceding printed subdivision headings have no item
 below them. No item number or deeper suffix can turn a heading into a provision. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem security_section_headings_not_item_paths (item : Nat) (rest : List Nat) :
     pinPath "civil_code_security_interp" ⟨36, 0⟩ (4 :: item :: rest) = none ∧
     pinPath "civil_code_security_interp" ⟨45, 0⟩ (3 :: item :: rest) = none ∧
@@ -583,6 +611,7 @@ theorem security_section_headings_not_item_paths (item : Nat) (rest : List Nat) 
 
 /-- The affected paragraphs and nearby genuine items remain addressable after
 subdivision headings are removed from the item inventory. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem security_section_heading_boundaries :
     (pinPath "civil_code_security_interp" ⟨36, 0⟩ [4]).map TextPosition.path = some [4] ∧
     (pinPath "civil_code_security_interp" ⟨45, 0⟩ [3]).map TextPosition.path = some [3] ∧
@@ -591,19 +620,23 @@ theorem security_section_heading_boundaries :
     (pinPath "civil_code_security_interp" ⟨54, 0⟩ [1, 4]).map TextPosition.path = some [1, 4] := by
   decide
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 private def legislationAmendment : Option Edition.Event :=
   Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 private def successorsInLegislationAmendment (position : Option TextPosition) :
     List (Nat × List Nat) :=
   ((legislationAmendment.map fun event =>
     position.toList.flatMap event.successors).getD []).map (fun pos => (pos.article.base, pos.path))
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 private def predecessorsInLegislationAmendment (position : Option TextPosition) :
     List (Nat × List Nat) :=
   ((legislationAmendment.map fun event =>
     position.toList.flatMap event.predecessors).getD []).map (fun pos => (pos.article.base, pos.path))
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem legislation_edition_switch :
     pinAt "legislation_law" 20150314 ⟨61, 0⟩ [] = none ∧
     (pinAt "legislation_law" 20150315 ⟨61, 0⟩ []).map TextPosition.corpusId =
@@ -615,15 +648,16 @@ theorem legislation_edition_switch :
 
 -- The two genuine edition scopes stay separately addressable across the 2023 cutover.
 example :
-    let old : DatedReference.ProvisionWindow :=
+    let old : TemporalValidity.ProvisionWindow :=
       ⟨.corpus "legislation_law_2015", 20150315, some (20230315, .superseded)⟩
-    let current : DatedReference.ProvisionWindow := ⟨.corpus "legislation_law", 20230315, none⟩
+    let current : TemporalValidity.ProvisionWindow := ⟨.corpus "legislation_law", 20230315, none⟩
     let query := fun corpus article day => (pinPath corpus ⟨article, 0⟩ []).map (resolveAt · day)
     query "legislation_law_2015" 61 20230314 = some (.determined .inForce (.inherited old)) ∧
     query "legislation_law_2015" 61 20230315 = some (.determined .superseded (.inherited old)) ∧
     query "legislation_law" 65 20230314 = some (.determined .notYetInForce (.inherited current)) ∧
     query "legislation_law" 65 20230315 = some (.determined .inForce (.inherited current)) := by decide
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem legislation_renumbering_and_split :
     successorsInLegislationAmendment (pinPath "legislation_law_2015" ⟨61, 0⟩ []) =
       [(65, [])] ∧
@@ -641,12 +675,14 @@ theorem legislation_renumbering_and_split :
       [(72, [6])] := by decide
 
 /-- Edition selection on the day before and the day of the 2023 amendment. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem legislation_edition_cutover :
     (pinAt "legislation_law" 20230314 ⟨61, 0⟩ [3]).map TextPosition.corpusId =
       some "legislation_law_2015" ∧
     (pinAt "legislation_law" 20230315 ⟨65, 0⟩ [4]).map TextPosition.corpusId =
       some "legislation_law" := by decide
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 private def legislationOrigins (article : Nat) (path : List Nat) :
     Option (List (Nat × List Nat)) := do
   let event ← Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
@@ -657,6 +693,7 @@ private def legislationOrigins (article : Nat) (path : List Nat) :
 /-- Paragraph-level view of the 2023 legislative amendment. Item 24 designates
 Article 80 as a whole. Its sole paragraph may be addressed separately without
 recording a second succession arc for the same text. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 def legislationParagraphOrigins (article paragraph : Nat) : Option (List (Nat × List Nat)) := do
   if article == 80 && paragraph == 1 then
     guard ((pinPath "legislation_law" ⟨80, 0⟩ [1]).isSome &&
@@ -666,6 +703,7 @@ def legislationParagraphOrigins (article paragraph : Nat) : Option (List (Nat ×
     if paragraphs.isEmpty then none else some paragraphs
   else legislationOrigins article [paragraph]
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem legislation_paragraph_origins :
     legislationParagraphOrigins 80 1 = some [(72, [1])] ∧
     legislationParagraphOrigins 80 2 = none ∧
@@ -673,20 +711,41 @@ theorem legislation_paragraph_origins :
       legislationParagraphOrigins 81 (i + 1) == some [(72, [i + 2])]) = true := by decide
 
 /-- Decision items 1, 19 and 24; the last two queries distinguish added from unrecorded. -/
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem legislation_recorded_origins :
     legislationOrigins 3 [] = some [(3, [])] ∧ legislationOrigins 4 [] = some [(3, [])] ∧
     legislationOrigins 65 [] = some [(61, [])] ∧ legislationOrigins 65 [4] = some [] ∧
     legislationOrigins 81 [5] = some [(72, [6])] ∧
     legislationOrigins 64 [] = none := by decide
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 private def legislationAfter (n : Nat) : Option (List Nat) := do
   let event ← Generated.EditionHistory.events.find? (·.id == "legislation_law_2023_amendment")
   let old ← pinPath "legislation_law_2015" ⟨n, 0⟩ []
   let targets ← event.successors? old
   return targets.map (fun p => p.article.base)
 
+@[legal_auxiliary "登记数据及结构位置的工程查询或性质证明，不新增具体法律解释或个案判断"]
 theorem legislation_split_and_unknown_source :
     legislationAfter 3 = some [3, 4] ∧ legislationAfter 61 = some [65] ∧
     legislationAfter 72 = some [80, 81] ∧ legislationAfter 65 = none := by decide
+
+/-! 全国已固定的条文片段须走同一公开路径。施行前一日使用公历内核，
+不以 YYYYMMDD 自然数减一伪造日期。未固定的其余条文不从篇幅猜测。 -/
+example :
+    let versions := Generated.ValidityEvents.nationalVersions
+    !versions.isEmpty && versions.all (fun v =>
+      match CnLaw.TimePeriod.Ymd.ofDay? v.firstDay >>= CnLaw.TimePeriod.Ymd.prevDay? with
+      | none => false
+      | some eve =>
+        let fragments := Generated.ValidityEvents.checkedNationalFragments.filter (·.id == v.corpusId)
+        !fragments.isEmpty && fragments.all (fun st => !st.sections.isEmpty && st.sections.all (fun sec =>
+          match pinPath v.corpusId sec.articleId [1], pinAt v.instrument v.firstDay sec.articleId [1] with
+          | some p, some active =>
+            p == active &&
+            (match resolveAt p eve.toDay, resolveAt p v.firstDay with
+             | .determined .notYetInForce _, .determined .inForce _ => true
+             | _, _ => false)
+          | _, _ => false))) = true := by decide
 
 end CnLaw.CorpusPosition

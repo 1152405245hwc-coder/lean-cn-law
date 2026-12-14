@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
@@ -34,12 +35,9 @@ reservedToNpc 表示该法律是否依法属于人大保留；否定该事实才
 @[legal_model] def otherLaw (actor : OrgId) (action : Action) (reservedToNpc : FactStatus) : FactStatus :=
   (FactStatus.ofBool (actor == npcscOrgId && action != .supplement)).and reservedToNpc.not
 
-@[legal_source] def source2018Art67p1Item2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（二）制定和修改除应当由全国人民代表大会制定的法律以外的其他法律；"
 
 @[legal_model] def otherLawsModelBinding : LegalModel (OrgId → Action → FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art67p1Item2, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.2" "（二）制定和修改除应当由全国人民代表大会制定的法律以外的其他法律；"), methods := [.literal]
      conclusion := "制定与修改应由全国人大制定以外的其他法律，不包括第三项的部分补充路径。"
      scopeNote := "只核验明列机关和法律类别；是否为全国人大保留须另核。"
      externalFacts := ["拟议法律是否应当由全国人大制定。"] }, otherLaw⟩
@@ -69,12 +67,9 @@ npcEnacted、partialChange、recess 对应制定机关、部分变更、闭会�
   FactStatus.all [FactStatus.ofBool (actor == npcscOrgId && action != .enact),
     npcEnacted, partialChange, recess, conflictsWithPrinciples.not]
 
-@[legal_source] def source2018Art67p1Item3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（三）在全国人民代表大会闭会期间，对全国人民代表大会制定的法律进行部分补充和修改，但是不得同该法律的基本原则相抵触；"
 
 @[legal_model] def partialNpcLawAmendmentModelBinding : LegalModel (OrgId → Action → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art67p1Item3, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.3" "（三）在全国人民代表大会闭会期间，对全国人民代表大会制定的法律进行部分补充和修改，但是不得同该法律的基本原则相抵触；"), methods := [.literal]
      conclusion := "闭会期间只对全国人大制定的法律部分补充修改，且不得抵触其基本原则。"
      scopeNote := "四项事实均对应同一法案；不得以缺证认定不抵触。"
      externalFacts := ["全国人大制定、部分变更、闭会及基本原则抵触认定。"] }, npcLawChange⟩
@@ -102,7 +97,7 @@ example : npcLawChange npcscOrgId .amend .established .established .established 
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
 
 @[legal_model] def legislativeActionConcepts : CnLaw.LegalModel (Action → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  CnLaw.LegalModel.mk { otherLawsModelBinding.reading with supporting := [⟨source2018Art67p1Item3,.relatedProvision,"部分补充和修改。"⟩] }
+  CnLaw.LegalModel.mk { otherLawsModelBinding.reading with supporting := [⟨partialNpcLawAmendmentModelBinding.reading.source,.relatedProvision,"部分补充和修改。"⟩] }
     (fun
       | .enact => [.enact]
       | .amend => [.amend]

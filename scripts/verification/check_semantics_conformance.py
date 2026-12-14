@@ -1,5 +1,6 @@
 """Required incremental architecture check; semantic agreement is a separate advisory."""
 import argparse
+import hashlib
 from datetime import date, datetime, timezone
 import json
 import os
@@ -11,6 +12,66 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 TRANSITION_MANIFEST = Path(__file__).resolve().with_name("semantics_conformance_transition.json")
 sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def complete_source_rows(source: dict) -> list[str]:
+    """Read optional, independently pinned raw text through the existing corpus parser."""
+    text = source.get("complete_text")
+    if text is None:
+        return []
+    from parsers import article_parts, child_paths, ITEM_RE, parse_cn_numeral, parse_single_markdown
+    manifest = (ROOT / text["manifest"]).resolve()
+    file = (manifest.parent / text["file"]).resolve()
+    if not (manifest.is_relative_to(ROOT / "corpus") and file.is_relative_to(ROOT / "corpus")):
+        raise ValueError("Complete source evidence must be in the corpus")
+    [row] = [r for r in json.loads(manifest.read_text(encoding="utf-8"))
+             if r["file"] == text["file"]]
+    if (row.get("law_id"), row.get("edition"), row.get("kind")) != (
+            source["law"], source["edition"], "consolidated_edition"):
+        raise ValueError(f"Complete source does not attest the registered law edition: {file}")
+    raw = file.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != row["body_sha256"]:
+        raise ValueError(f"Complete source digest mismatch: {file}")
+    articles = parse_single_markdown(source["law"], file, file.relative_to(ROOT).as_posix(), source_bytes=raw)
+    q = lambda x: json.dumps(x, ensure_ascii=False)
+    result = []
+    for article in articles:
+        base, suffix = article_parts(article.article_no)
+        paragraphs = "[" + ", ".join(q(str(p.para_no)) for p in article.paragraphs) + "]"
+        children = json.dumps(child_paths(article))
+        def add(path: str, quote: str) -> None:
+            if quote.strip():
+                result.append(f"⟨⟨⟨.registered {q(source['law'])}, {q(source['edition'])}, "
+                              f"⟨{base},{suffix}⟩, {q(path)}⟩, {q(quote)}⟩, {paragraphs}, {children}⟩")
+        add("0", article.full_text)
+        for para in article.paragraphs:
+            add(str(para.para_no), "\n".join([para.text, *para.items]))
+            for item in para.items:
+                label = ITEM_RE.match(item)
+                if label:
+                    n = parse_cn_numeral(label.group(1) or label.group(2))
+                    add(f"{para.para_no}.{n}", item)
+    return result
+
+
+def structural_snapshot_inputs() -> tuple[list[str], str, str]:
+    """Reuse independently reviewed snapshot metadata; import skeletons only."""
+    records = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))["sources"]
+    imports, values, complete = set(), [], []
+    for source in records:
+        statute, fingerprint = source["statute"], source["fingerprint"]
+        for decl in (statute, fingerprint):
+            if not all(part.isidentifier() for part in decl.split(".")):
+                raise ValueError(f"Invalid structural source declaration: {decl}")
+            imports.add(decl.rsplit(".", 1)[0])
+        quote = lambda key: json.dumps(source[key], ensure_ascii=False)
+        values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
+                      f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
+        complete.extend(complete_source_rows(source))
+    # Bound elaboration depth without changing the Lean proof budget.
+    chunks = ["[" + ",\n".join(complete[i:i+64]) + "]" for i in range(0,len(complete),64)]
+    rendered_complete = "(List.flatten [" + ",\n".join(chunks) + "])"
+    return sorted(imports), "[" + ", ".join(values) + "]", rendered_complete
 
 
 def _is_positive_int(value) -> bool:
@@ -120,6 +181,57 @@ def scripts_lean_violations(base, root=ROOT, head="HEAD"):
     return violations
 
 
+def edition_owner_candidates(root=ROOT) -> set[str]:
+    """Find import candidates, not owners. Lean checks actual compiled attributes.
+
+    Keep dedicated Editions modules visible for older direct metadata. An explicit
+    family attribute in an ordinary single-file topic must also be visible even
+    if a new duplicate owner deliberately does not import it.
+    """
+    return {".".join(p.relative_to(root).with_suffix("").parts)
+            for p in (root / "CnLaw/Semantics").rglob("*.lean")
+            if p.name == "Editions.lean" or
+            "legal_edition_family" in p.read_text(encoding="utf-8")}
+
+
+def changed_edition_candidates(changed: list[str], candidates: set[str],
+                               base: str | None, root=ROOT) -> set[str]:
+    """Also inspect previous text so deleting a family marker cannot hide its consumers."""
+    result = set(changed) & candidates
+    if base is not None:
+        for module in set(changed) - result:
+            path = module.replace(".", "/") + ".lean"
+            previous = subprocess.run(["git", "show", f"{base}:{path}"], cwd=root,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      check=False)
+            if previous.returncode == 0 and b"legal_edition_family" in previous.stdout:
+                result.add(module)
+    return result
+
+
+def edition_reverse_dependents(changed_owners: set[str], root=ROOT) -> set[str]:
+    """Import candidates only: the authoritative identity/key check is in Lean.
+
+    If an Editions owner changes, validate its contract against source bindings
+    in unchanged consumers without turning all of their old architecture debt
+    into a new required gate.
+    """
+    from semantic_mutation_check import discover_direct_importers
+    seen = set()
+    queue = [m.replace(".", "/") + ".lean" for m in changed_owners]
+    same_topics = {p.relative_to(root).as_posix()
+                   for owner in queue if Path(owner).name == "Editions.lean"
+                   for p in (root / owner).parent.rglob("*.lean")}
+    while queue:
+        path = queue.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        queue.extend(p for p in discover_direct_importers(path, root)
+                     if p.startswith("CnLaw/Semantics/") and p not in seen)
+    return {p.removesuffix(".lean").replace("/", ".") for p in seen | same_topics}
+
+
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -161,14 +273,23 @@ def main(argv: list[str] | None = None):
         return 0
     if any(not all(part.isidentifier() for part in m.split(".")) for m in modules):
         raise ValueError("Unsupported module name in Semantics change")
-    subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *modules], cwd=ROOT, check=True)
-    advisory = args.inventory or advisory_transition
+    # Central owners must be visible even if a parallel definition does not
+    # import the pre-existing owner. The checked set remains the diff only.
+    owners = edition_owner_candidates()
+    changed_owners = changed_edition_candidates(modules, owners, args.base)
+    structural_imports, structures, complete_sources = structural_snapshot_inputs()
+    imports = sorted(set(modules) | owners | edition_reverse_dependents(changed_owners) | set(structural_imports))
+    # Avoid exceeding Windows' command-line limit when a common owner changes.
+    for offset in range(0, len(imports), 140):
+        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports[offset:offset+140]],
+                       cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         driver = Path(tmp) / "Audit.lean"
-        driver.write_text("".join(f"import {m}\n" for m in modules)
+        driver.write_text("".join(f"import {m}\n" for m in imports)
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
-                          + (' "." true' if advisory else "") + "\n",
+                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
+                          + ' ' + structures + ' ' + complete_sources + "\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(

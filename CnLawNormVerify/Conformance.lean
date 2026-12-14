@@ -1,5 +1,8 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLawNormVerify.Comparison
+import CnLawNormVerify.Discovery
 import CnLaw.Semantics.Shared.ActionVocabulary
+import CnLaw.Generated.EditionHistory
 import Lean
 
 open Lean CnLaw CnLaw.LawSource CnLaw.LegalModel
@@ -9,6 +12,22 @@ private def validAnchor (p : Provision) (quote : String) : Bool :=
     | .registered id => !id.trimAscii.isEmpty
     | .pending key title => !key.trimAscii.isEmpty && !title.trimAscii.isEmpty) &&
   !p.edition.trimAscii.isEmpty && !p.paragraph.trimAscii.isEmpty && !quote.trimAscii.isEmpty
+
+/-- Only positively registered edition families are enforced here; unknown families
+remain in the migration inventory rather than being silently assigned a latest edition. -/
+private def knownEdition (p : Provision) : Bool :=
+  match p.law with
+  | .pending _ _ => true
+  | .registered id =>
+    let validity := CnLaw.Generated.ValidityEvents.knownEditions.filter (·.instrument == id)
+    let history := CnLaw.Generated.EditionHistory.reviewedChanges.flatMap (fun c =>
+      (c.before ++ c.after).map (·.source.provision))
+    let history := history.filter (·.law == p.law)
+    (validity.isEmpty && history.isEmpty) || validity.any (·.key == p.edition) ||
+      history.any (·.edition == p.edition)
+
+private def unresolvedValidity (p : Provision) : Option (SourceText × String) :=
+  CnLaw.Generated.ValidityEvents.unresolved.find? (fun row => row.1.provision == p)
 
 private def ordinary (m : String) : Bool := m.startsWith "CnLaw.Semantics."
 
@@ -26,6 +45,24 @@ private def dependencies (env : Environment) (roots : Array Name) : Std.HashSet 
     seen := seen.insert n
     if let some c := env.find? n then
       todo := todo ++ c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
+      match c with
+      | .inductInfo d => todo := todo ++ d.ctors.toArray
+      | .ctorInfo d => todo := todo.push d.induct
+      | _ => pure ()
+  return seen
+
+/-- 覆盖法律判断的依赖遍历；不将单纯复用引文的另一模型算为判断依赖。 -/
+private def meaningDependencies (env : Environment) (roots : Array Name) : MetaM (Std.HashSet Name) := do
+  let mut todo := roots
+  let mut seen : Std.HashSet Name := {}
+  let mut i := 0
+  while i < todo.size do
+    let n := todo[i]!
+    i := i + 1
+    if seen.contains n || !ordinary (moduleOf env n) then continue
+    seen := seen.insert n
+    if let some c := env.find? n then
+      todo := todo ++ (← modelMeaningReferences c)
       match c with
       | .inductInfo d => todo := todo ++ d.ctors.toArray
       | .ctorInfo d => todo := todo.push d.induct
@@ -62,11 +99,212 @@ private partial def listConstructorValues (e : Expr) : MetaM (List (Name × Expr
   let args := e.getAppArgs
   return (← valueConstructorNames args[1]!) ++ (← listConstructorValues args[2]!)
 
-unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) : MetaM Unit := do
+/-- Inspect the actual type arguments of the common scoped edition mechanism.
+A type name, a year in a constructor name, or a date constant alone is not a
+legal-version identity. -/
+private partial def selectionTypes (e : Expr) : List Name :=
+  let own := if e.isAppOf ``CnLaw.Edition.Selection then
+      (e.getAppArgs[0]?.bind Expr.constName?).toList
+    else []
+  own ++ match e with
+    | .app f a => selectionTypes f ++ selectionTypes a
+    | .lam _ t b _ | .forallE _ t b _ => selectionTypes t ++ selectionTypes b
+    | .letE _ t v b _ => selectionTypes t ++ selectionTypes v ++ selectionTypes b
+    | .mdata _ b => selectionTypes b
+    | .proj _ _ b => selectionTypes b
+    | _ => []
+
+private structure FamilyOwner where
+  moduleName : String
+  declaration : Name
+  identityType : Name
+  instrument : String
+  keys : List String
+  titlesPresent : Bool
+
+/-- Inspect an actual function input type, not a year string or supporting quote.
+A singleton explicit selection is single-version; only closed, identified scope
+lists are counted. Unknown dependent scopes are not guessed. -/
+private unsafe def crossVersionDomain (families : Array FamilyOwner)
+    (domain : Expr) (fuel : Nat := 12) : MetaM (Option Name) := do
+  if fuel == 0 then return none
+  if domain.isAppOf ``CnLaw.Edition.Selection then
+    let args := domain.getAppArgs
+    let some identity := args[0]?.bind Expr.constName? | return none
+    unless families.any (·.identityType == identity) do return none
+    let some versions := args[1]? | return none
+    if versions.hasFVar || versions.hasLooseBVars || versions.hasMVar then return none
+    let unique ← Meta.mkAppM ``List.eraseDups #[versions]
+    let count ← Meta.mkAppM ``List.length #[unique]
+    if (← Meta.evalExpr Nat (mkConst ``Nat) count) > 1 then return some identity
+    return none
+  if let some identity := domain.constName? then
+    if families.any (fun f => f.identityType == identity && f.keys.length > 1) then
+      return some identity
+  if let some expanded ← Meta.unfoldDefinition? domain then
+    return ← crossVersionDomain families expanded (fuel - 1)
+  return none
+
+/-- Follow function inputs, including functions stored in a product or model;
+an output-only edition lookup and provenance strings are not cross-version judgments. -/
+private unsafe def crossVersionInputs (families : Array FamilyOwner)
+    (type : Expr) : MetaM (List Name) := do
+  let type ← Meta.whnf type
+  match type with
+  | .forallE name domain body binder =>
+    let own ← crossVersionDomain families domain
+    let nested ← crossVersionInputs families domain
+    let later ← Meta.withLocalDecl name binder domain fun v =>
+      crossVersionInputs families (body.instantiate1 v)
+    return own.toList ++ nested ++ later
+  | _ =>
+    if type.isAppOf ``LegalModel || type.isAppOf ``Prod ||
+        type.isAppOf ``Option || type.isAppOf ``List then
+      return (← type.getAppArgs.toList.mapM (crossVersionInputs families)).flatten
+    return []
+
+/-- A model's own value graph must use a versioned rule lookup. Merely
+mentioning a family, a supported input type or a fixed case is not dispatch. -/
+private def usesVersionedDispatch (env : Environment) (root : Name) : Bool := Id.run do
+  let dispatch := #[``LegalModel.Versioned.expectedAt, ``LegalModel.Versioned.expectedAt?,
+    ``LegalModel.Versioned.ruleAt?, ``LegalModel.expectedAtSupportedEdition,
+    ``LegalModel.ruleAtSupportedEdition, ``LegalModel.expectedAtEdition?, ``LegalModel.ruleAtEdition?]
+  let mut todo := #[root]
+  let mut seen : Std.HashSet Name := {}
+  let mut i := 0
+  while i < todo.size do
+    let n := todo[i]!
+    i := i + 1
+    if seen.contains n || !ordinary (moduleOf env n) then continue
+    seen := seen.insert n
+    if let some info := env.find? n then
+      if let some body := info.value? then
+        let refs := body.getUsedConstants
+        if dispatch.any refs.contains then return true
+        todo := todo ++ refs
+  return false
+
+/-- Detect literal legal identity reconstruction in the authored expression.
+Do not unfold the shared family constructor or infer legal identity from a date. -/
+private partial def literalSourceIdentities (e : Expr) : MetaM (List String) := do
+  let literal (arg : Option Expr) : MetaM (List String) := do
+    let some arg := arg | return []
+    if arg.hasLooseBVars || arg.hasFVar then return []
+    -- Preserve literal syntax before reduction: whnf can expand String literals.
+    let rec resolve (arg : Expr) (fuel : Nat) : MetaM (List String) := do
+      match arg, fuel with
+      | .lit (.strVal law), _ => return [law]
+      | .const n _, fuel + 1 =>
+        match (← getEnv).find? n with
+        | some (.defnInfo info) => resolve info.value fuel
+        | _ => return []
+      | _, _ => return []
+    resolve arg 8
+  let own ←
+    if e.isAppOf ``Provision.mk then
+      match e.getAppArgs[0]? with
+      | some law => if law.isAppOf ``LawIdentity.registered then literal law.getAppArgs[0]? else pure []
+      | none => pure []
+    else if e.isAppOf ``CnLaw.Edition.Reference.mk then literal e.getAppArgs[0]?
+    else pure []
+  let rest ← match e with
+    | .app f a => do
+      pure ((← literalSourceIdentities f) ++ (← literalSourceIdentities a))
+    | .lam _ t b _ | .forallE _ t b _ => do
+      pure ((← literalSourceIdentities t) ++ (← literalSourceIdentities b))
+    | .letE _ t v b _ => do
+      pure ((← literalSourceIdentities t) ++ (← literalSourceIdentities v) ++
+        (← literalSourceIdentities (b.instantiate1 v)))
+    | .mdata _ b | .proj _ _ b => literalSourceIdentities b
+    | _ => pure []
+  return own ++ rest
+
+private def familyEditionKnown (families : Array FamilyOwner) (p : Provision) : Bool :=
+  match p.law with
+  | .pending .. => true
+  | .registered law =>
+    let owners := families.filter (·.instrument == law)
+    owners.isEmpty || owners.any (fun owner => owner.keys.contains p.edition)
+
+private def editionFamilyProblems (env : Environment) (families : Array FamilyOwner)
+    (decl : Name) (related : List LawIdentity) : List Name := Id.run do
+  let deps := dependencies env #[decl]
+  let mut used : Std.HashSet Name := {}
+  for dep in deps do
+    if let some info := env.find? dep then
+      let refs := info.type.getUsedConstants ++ (info.value?.map (·.getUsedConstants) |>.getD #[])
+      for f in families do
+        if refs.contains f.identityType then used := used.insert f.identityType
+      let selected := selectionTypes info.type ++ (info.value?.map selectionTypes |>.getD [])
+      for t in selected do
+        if ordinary (moduleOf env t) then used := used.insert t
+  return used.toList.filter (fun identity =>
+    match (families.filter (·.identityType == identity)).toList with
+    | [f] => !((families.filter (·.instrument == f.instrument)).size == 1 &&
+        related.contains (.registered f.instrument))
+    | _ => true)
+
+private def hasRegisteredIdentity (laws : List LawIdentity) : Bool :=
+  laws.any (fun law => match law with | .registered _ => true | .pending .. => false)
+
+private def itemPathMismatch (source : SourceText)
+    (structures : List NormSemanticsPilot.SourceStructure) : Option String := do
+  let path ← NormSemanticsPilot.expectedSingleItemPath? source structures
+  let expected := String.intercalate "." (path.map toString)
+  if source.provision.paragraph == expected then none
+  else some s!"printed item source must use verified structural path {expected}, not {source.provision.paragraph}"
+
+unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) (strictValidity : Bool := false)
+    (structures : List NormSemanticsPilot.SourceStructure := [])
+    (completeSources : List NormSemanticsPilot.CompleteSourceEvidence := []) : MetaM Unit := do
   let env ← getEnv
   let mut errors : Array String := #[]
   let mut roots : Array Name := #[]
   let mut incomplete : Std.HashMap String (Array String) := {}
+  let mut validityIncomplete : Std.HashMap String (Array String) := {}
+  let mut strictErrors : Array String := #[]
+  let mut families : Array FamilyOwner := #[]
+  for i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]!.toString
+    if !ordinary m then continue
+    for decl in editionFamilyTag.ext.getModuleEntries env i do
+      let ty ← Meta.whnf (← getConstInfo decl).type
+      let some identity := ty.getAppArgs[0]?.bind Expr.constName? | do
+        if modules.contains m then
+          validityIncomplete := validityIncomplete.insert m
+            ((validityIncomplete.getD m #[]).push
+              s!"{decl}: legal_edition_family requires a named identity type, not an applied or anonymous type")
+        continue
+      let instrument ← Meta.evalExpr String (mkConst ``String)
+        (← Meta.mkAppM ``CnLaw.Edition.Family.instrument #[mkConst decl])
+      let keys ← Meta.evalExpr (List String) (mkApp (mkConst ``List [0]) (mkConst ``String))
+        (← Meta.mkAppM ``CnLaw.Edition.Family.keys #[mkConst decl])
+      let titles ← Meta.evalExpr (List CnLaw.Edition.NamedReference)
+        (mkApp (mkConst ``List [0]) (mkConst ``CnLaw.Edition.NamedReference))
+        (← Meta.mkAppM ``CnLaw.Edition.Family.namedReferences #[mkConst decl])
+      let evidence ← Meta.evalExpr Bool (mkConst ``Bool)
+        (← Meta.mkAppM ``CnLaw.Edition.Family.pinnedEvidenceValid #[mkConst decl])
+      unless evidence do
+        let message := s!"{decl}: pinned edition evidence must identify distinct registered editions of this instrument"
+        validityIncomplete := validityIncomplete.insert m
+          ((validityIncomplete.getD m #[]).push message)
+      families := families.push ⟨m, decl, identity, instrument, keys,
+        titles.all (fun n => !n.title.trimAscii.isEmpty)⟩
+  for family in families do
+    unless modules.contains family.moduleName do continue
+    let duplicate := families.any (fun f =>
+      (f.instrument == family.instrument || f.identityType == family.identityType) &&
+        f.declaration != family.declaration)
+    let namedIdentity := match env.find? family.identityType with
+      | some (.inductInfo _) => true
+      | _ => false
+    unless namedIdentity &&
+        moduleOf env family.identityType == family.moduleName &&
+        !family.instrument.trimAscii.isEmpty &&
+        family.keys.all (fun k => !k.trimAscii.isEmpty) && family.titlesPresent && !duplicate do
+      let message := s!"{family.declaration}: edition identity must have one owning module for {family.instrument}"
+      validityIncomplete := validityIncomplete.insert family.moduleName
+        ((validityIncomplete.getD family.moduleName #[]).push message)
   for i in [:env.header.moduleNames.size] do
     let m := env.header.moduleNames[i]!.toString
     if !ordinary m then continue
@@ -80,10 +318,117 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         (← Meta.mkAppM ``LegalModel.supporting #[mkConst decl])
       let complete ← Meta.evalExpr (Option Bool) (mkApp (mkConst ``Option [0]) (mkConst ``Bool))
         (← Meta.mkAppM ``LegalModel.readingCompleteness #[mkConst decl])
+      if modules.contains m then
+        for src in ⟨p,q⟩ :: support do
+          let full := NormSemanticsPilot.verifiedCompleteSource? src structures completeSources
+          match NormSemanticsPilot.quotationCoverage src full with
+          | .excerpt =>
+            IO.println s!"REVIEW {decl}: verified source excerpt; not complete structural-unit coverage"
+          | .mismatch =>
+            IO.println s!"REVIEW {decl}: quotation differs from independently pinned full source; not a semantic verdict"
+          | _ => pure ()
+          if let some message := itemPathMismatch src structures then
+            validityIncomplete := validityIncomplete.insert m
+              ((validityIncomplete.getD m #[]).push s!"{decl}: {message}")
+      let related := p.law :: support.map (·.provision.law)
+      for family in families do
+        if modules.contains family.moduleName then
+          for prov in p :: support.map (·.provision) do
+            if prov.law == .registered family.instrument && !family.keys.contains prov.edition then
+              validityIncomplete := validityIncomplete.insert family.moduleName
+                ((validityIncomplete.getD family.moduleName #[]).push
+                  s!"{decl}: changed Editions owner removed or omitted a bound source edition {prov.edition}")
+      for identity in editionFamilyProblems env families decl related do
+        let owner := moduleOf env identity
+        let message := s!"{decl}: scoped edition {identity} lacks one centralized family for its bound legal source"
+        if hasRegisteredIdentity related then
+          if modules.contains m then
+            validityIncomplete := validityIncomplete.insert m
+              ((validityIncomplete.getD m #[]).push message)
+          else if modules.contains owner then
+            validityIncomplete := validityIncomplete.insert owner
+              ((validityIncomplete.getD owner #[]).push message)
+        else if modules.contains m then
+          IO.println s!"REVIEW pending law identity: {message}"
+      if modules.contains m && (p.edition.trimAscii.isEmpty || !knownEdition p || !familyEditionKnown families p || !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision && familyEditionKnown families s.provision)) then
+        validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
+          s!"{decl}: unregistered edition for known legal source family")
       if complete == some true && validAnchor p q && support.all (fun s => validAnchor s.provision s.quotation) then
         roots := roots.push decl
       else if modules.contains m then
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: incomplete interpretation/source")
+        let atEffectPosition := CnLaw.Generated.ValidityEvents.reviewed.any (fun row =>
+          row.source.provision.law == p.law && row.source.provision.article == p.article &&
+            row.source.provision.paragraph == p.paragraph)
+        if validityEventTag.hasTag env decl || (atEffectPosition && (unresolvedValidity p).isNone) then
+          validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
+            s!"{decl}: registered or marked validity model has incomplete interpretation/source")
+  -- A registered effect-only authority must be modeled by the typed Directive.
+  -- Matching is by reviewed legal position, not by declaration names or keywords.
+  -- Ordinary legal clauses need no validity declaration; mixed clauses may have
+  -- other models, but must provide the reviewed effect binding when modeled here.
+  let reviewed := CnLaw.Generated.ValidityEvents.reviewed
+  let mut checkedEvents : Array (String × Provision) := #[]
+  let mut mixedClaims : Array (String × Provision × Name) := #[]
+  for decl in roots do
+    let m := moduleOf env decl
+    unless modules.contains m do continue
+    let modelType ← Meta.whnf (← getConstInfo decl).type
+    let target ← Meta.whnf modelType.getAppArgs[0]!
+    let isDirective := target.isConstOf ``CnLaw.TemporalValidity.Directive
+    let marked := validityEventTag.hasTag env decl
+    let p ← Meta.evalExpr Provision (mkConst ``Provision)
+      (← Meta.mkAppM ``LegalModel.provision #[mkConst decl])
+    let q ← Meta.evalExpr String (mkConst ``String)
+      (← Meta.mkAppM ``LegalModel.quotation #[mkConst decl])
+    let atPosition := reviewed.filter (fun row =>
+      row.source.provision.law == p.law && row.source.provision.article == p.article &&
+        row.source.provision.paragraph == p.paragraph)
+    let exact := atPosition.filter (fun row => row.source.provision == p)
+    let pending := unresolvedValidity p
+    if let some (raw, reason) := pending then
+      IO.println s!"REVIEW {decl}: fixed validity quotation has unresolved metadata ({reason}); model quotation matches: {q == raw.quotation}"
+    let err (message : String) := s!"{decl}: {message}"
+    if !atPosition.isEmpty && exact.isEmpty && pending.isNone then
+      validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "unregistered validity edition at reviewed position"))
+    else if let [row] := exact then
+      if !isDirective || !marked then
+        if row.effectOnly || isDirective then
+          validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "registered validity clause requires legal_validity_event and LegalModel TemporalValidity.Directive"))
+        else
+          mixedClaims := mixedClaims.push (m,p,decl)
+      else
+        let actual ← Meta.evalExpr CnLaw.TemporalValidity.Directive
+          (mkConst ``CnLaw.TemporalValidity.Directive)
+          (← Meta.mkAppM ``LegalModel.expected #[mkConst decl])
+        -- Require the designated constructor and the generated declaration as
+        -- its actual argument; merely mentioning it in a proof/dead branch is
+        -- not enough. The reading source is proof-indexed by that constructor.
+        let body := (← getConstInfo decl).value?.getD (mkConst ``True)
+        let genArg := body.getAppArgs[1]?.bind Expr.constName?
+        let usesRegistered := body.isAppOf ``LegalModel.validity &&
+          (genArg.any (fun n => moduleOf env n == "CnLaw.Generated.ValidityEvents"))
+        if !usesRegistered then
+          validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "validity model must use LegalModel.validity with the generated registered directive"))
+        else if q != row.source.quotation || !actual.agrees row.expected then
+          validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "validity directive disagrees with registered quotation, edition, date or scope"))
+        else if checkedEvents.contains (m,p) then
+          validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "duplicate validity directive for registered source"))
+        else
+          checkedEvents := checkedEvents.push (m,p)
+    else if !exact.isEmpty then
+      validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "ambiguous validity registration"))
+    else if marked || isDirective then
+      if !marked || !isDirective then
+        validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "legal_validity_event requires a marked typed Directive"))
+      else
+        match p.law with
+        | .pending _ _ => IO.println s!"REVIEW pending validity source {decl}: register before resolving an actual version"
+        | .registered _ => validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "no reviewed validity anchor; register source and effects first"))
+  for (m,p,decl) in mixedClaims do
+    unless checkedEvents.contains (m,p) do
+      validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
+        s!"{decl}: mixed validity provision requires its complete legal_validity_event directive")
   -- Find source/interpretation-bound, typed adapters from local action types
   -- to the common abstraction. Merely importing Shared is not evidence.
   let mut actionAdapters : Std.HashMap Name (Array Name) := {}
@@ -185,17 +530,54 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       if meaningType.isAppOf ``List && !mapped.contains decl then
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: missing complete EnumerationMapping")
   let covered := dependencies env roots
+  let judgmentCovered ← meaningDependencies env roots
   let mut byModule : Std.HashMap String (Array (Name × ConstantInfo)) := {}
+  let mut sourceUsers : Std.HashMap Name (Array Name) := {}
+  let mut metadataOwners := families.map (fun f => (f.instrument, f.moduleName))
   for (n, c) in env.constants.toList do
     let m := moduleOf env n
     if modules.contains m then
       byModule := byModule.insert m ((byModule.getD m #[]).push (n, c))
+    if ordinary m then
+      if (← findDeclarationRangesCore? n).isSome then
+        for dep in (c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])).toList.eraseDups do
+          if sourceTag.hasTag env dep && n != dep then
+            sourceUsers := sourceUsers.insert dep ((sourceUsers.getD dep #[]).push n)
+      if let some body := c.value? then
+        -- A mere alias of an imported version is not a second owner. A direct
+        -- constructor has an independently maintained instrument identity.
+        if c.type.isConstOf ``CnLaw.Edition.Version && body.isAppOf ``CnLaw.Edition.Version.mk then
+          let instrument ← Meta.evalExpr String (mkConst ``String)
+            (← Meta.mkAppM ``CnLaw.Edition.Version.instrument #[mkConst n])
+          unless metadataOwners.contains (instrument, m) do
+            metadataOwners := metadataOwners.push (instrument, m)
+        else if c.type.isConstOf ``CnLaw.Edition.Reference && body.isAppOf ``CnLaw.Edition.Reference.mk then
+          let instrument ← Meta.evalExpr String (mkConst ``String)
+            (← Meta.mkAppM ``CnLaw.Edition.Reference.instrument #[mkConst n])
+          unless metadataOwners.contains (instrument, m) do
+            metadataOwners := metadataOwners.push (instrument, m)
+  for (law, owner) in metadataOwners do
+    if modules.contains owner && metadataOwners.any (fun other => other.1 == law && other.2 != owner) then
+      validityIncomplete := validityIncomplete.insert owner
+        ((validityIncomplete.getD owner #[]).push
+          s!"{owner}: multiple edition owners for instrument {law}")
   for m in modules do
     let before := errors.size
     errors := errors ++ incomplete.getD m #[]
+    let independent := validityIncomplete.getD m #[]
+    strictErrors := strictErrors ++ independent
+    errors := errors ++ independent
     -- Follow the actual per-module import DAG, not the union across unrelated
     -- modules in a full inventory.
     let mut imports := env.header.moduleNames.filter (fun n => n.toString == m)
+    if let some idx := (env.header.moduleNames.find? (fun n => n.toString == m)).bind env.getModuleIdx? then
+      for imp in env.header.moduleData[idx]!.imports do
+        if let some depIdx := env.getModuleIdx? imp.module then
+          if (env.getDeprecatedModuleByIdx? depIdx).isSome then
+            let message := s!"{m}: direct import of deprecated module {imp.module}"
+            strictErrors := strictErrors.push message
+            errors := errors.push message
+
     let mut visited : Std.HashSet Name := {}
     let mut j := 0
     while j < imports.size do
@@ -222,6 +604,17 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       -- declarations have a different name from that range.
       let authored := n.toString == selected || n.toString.endsWith ("." ++ selected)
       unless authored do continue
+      let refs := c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
+      for dep in refs do
+        if sourceTag.hasTag env dep && ordinary (moduleOf env dep) && moduleOf env dep != m then
+          let message := s!"{n}: cross-file legal_source reference {dep}; cite its law source locally or reuse the bound model"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        if Lean.Linter.isDeprecated env dep then
+          let message := s!"{n}: uses deprecated declaration {dep}"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+
       -- Public proof statements must depend on an actual bound legal model;
       -- proof-body references alone do not justify a new normative assertion.
       if let .thmInfo _ := c then
@@ -236,11 +629,169 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         continue
       let model := modelTag.hasTag env n
       let source := sourceTag.hasTag env n
-      let auxiliary := (auxiliaryTag.getParam? env n).isSome
+      let auxiliary := (auxiliaryTag.getParam? env n).isSome || editionSelectionTag.hasTag env n
       let projection := projectionTag.hasTag env n
+      let editionFamily := editionFamilyTag.hasTag env n
+      let editionIdentity := families.any (fun f => f.identityType == n && f.moduleName == m)
+      let versionMetadata := editionFamily || editionIdentity
+      -- An already registered family is the source of identity, not repeated
+      -- literals in a topic. Inspect the authored body without unfolding helpers.
+      let owningModule := families.any (fun f => f.moduleName == m)
+      let isDirectMetadata := c.type.isConstOf ``CnLaw.Edition.Reference ||
+        c.type.isConstOf ``CnLaw.Edition.Version
+      unless editionFamily do
+        let literals ← match c.value? with
+          | some body => literalSourceIdentities body
+          | none => pure []
+        for law in literals.eraseDups do
+          if families.any (·.instrument == law) &&
+              !(isDirectMetadata && families.any (fun f => f.instrument == law && f.moduleName == m)) then
+            let message := s!"{n}: use the centralized edition family instead of a literal source identity ({law})"
+            strictErrors := strictErrors.push message
+            errors := errors.push message
+      -- Check direct typed sources independently of old classification debt.
+      let directType ← Meta.whnf c.type
+      if directType.isAppOf ``CnLaw.Edition.Family && !editionFamilyTag.hasTag env n then
+        let message := s!"{n}: direct Edition.Family must be marked legal_edition_family"
+        strictErrors := strictErrors.push message
+        errors := errors.push message
+      if model && !versionedModelTag.hasTag env n then
+        let inputs := (← crossVersionInputs families c.type).eraseDups
+        unless inputs.isEmpty do
+          let deps := dependencies env #[n]
+          for identity in inputs do
+            let mut bound := false
+            for dep in deps.toList do
+              if versionedModelTag.hasTag env dep then
+                if let some info := env.find? dep then
+                  let ty ← Meta.whnf info.type
+                  if ty.isAppOf ``LegalModel.Versioned &&
+                      ty.getAppArgs[0]?.bind Expr.constName? == some identity then
+                    bound := true
+            unless bound && usesVersionedDispatch env n do
+              let message := s!"{n}: cross-version legal model input {identity} requires a legal_versioned_model binding"
+              strictErrors := strictErrors.push message
+              errors := errors.push message
+      if directType.isAppOf ``LegalModel.Versioned then
+        unless model && versionedModelTag.hasTag env n && !auxiliary do
+          let message := s!"{n}: use legal_versioned_model for the complete versioned declaration"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let evidence ← Meta.evalExpr Bool (mkConst ``Bool)
+          (← Meta.mkAppM ``LegalModel.Versioned.exactLineageValid #[mkConst n])
+        unless evidence do
+          let message := s!"{n}: versioned model lineage does not connect exact primary/related source quotations"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let count ← Meta.evalExpr Nat (mkConst ``Nat)
+          (← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[mkConst n])
+        let mut exposed : List Nat := []
+        for (caseName, caseInfo) in byModule.getD m #[] do
+          if modelTag.hasTag env caseName then
+            if let some body := caseInfo.value? then
+              if body.isAppOf ``LegalModel.Versioned.caseAt then
+                let args := body.getAppArgs
+                if args[3]?.bind Expr.constName? == some n then
+                  if let some index := args[4]? then
+                    let i ← Meta.evalExpr Nat (mkConst ``Nat) index
+                    exposed := i :: exposed
+        if exposed.length != count || !(List.range count).all exposed.contains then
+          let message := s!"{n}: every versioned model case requires one automatically discoverable direct projection"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let lineage ← Meta.evalExpr (List ReviewedProvisionChange)
+          (mkApp (mkConst ``List [0]) (mkConst ``ReviewedProvisionChange))
+          (← Meta.mkAppM ``LegalModel.Versioned.lineage #[mkConst n])
+        -- A typed change proves well-formed endpoints, but only independently
+        -- registered exact evidence is accepted as confirmed provision lineage.
+        if !lineage.all (fun row =>
+            CnLaw.Generated.EditionHistory.reviewedChanges.any row.sameRegistration) then
+          let message := s!"{n}: versioned model lineage requires registered exact provision change evidence"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+      if directType.isConstOf ``SourceText then
+        let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
+        if let some message := itemPathMismatch s structures then
+          let issue := s!"{n}: {message}"
+          strictErrors := strictErrors.push issue
+          errors := errors.push issue
+        if s.provision.edition.trimAscii.isEmpty || !knownEdition s.provision || !familyEditionKnown families s.provision then
+          let message := s!"{n}: missing or unregistered explicit edition"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+      -- An unclassified direct model must not bypass new validity checks
+      -- during the old architecture advisory transition.
+      if !model && directType.isAppOf ``LegalModel then
+        let p ← Meta.evalExpr Provision (mkConst ``Provision)
+          (← Meta.mkAppM ``LegalModel.provision #[mkConst n])
+        let support ← Meta.evalExpr (List SourceText) (mkApp (mkConst ``List [0]) (mkConst ``SourceText))
+          (← Meta.mkAppM ``LegalModel.supporting #[mkConst n])
+        let meaning ← Meta.whnf directType.getAppArgs[0]!
+        let related := p.law :: support.map (·.provision.law)
+        for identity in editionFamilyProblems env families n related do
+          let message := s!"{n}: scoped edition {identity} lacks one centralized family for its bound legal source"
+          if hasRegisteredIdentity related then
+            strictErrors := strictErrors.push message
+            errors := errors.push message
+          else IO.println s!"REVIEW pending law identity: {message}"
+        let atPosition := reviewed.any (fun row =>
+          row.source.provision.law == p.law && row.source.provision.article == p.article &&
+            row.source.provision.paragraph == p.paragraph)
+        if (atPosition && (unresolvedValidity p).isNone) || meaning.isConstOf ``CnLaw.TemporalValidity.Directive ||
+            p.edition.trimAscii.isEmpty || !knownEdition p || !familyEditionKnown families p ||
+            !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision && familyEditionKnown families s.provision) then
+          let message := s!"{n}: unclassified direct legal model at reviewed validity position or with invalid edition"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+      if validityEventTag.hasTag env n then
+        let directType ← Meta.whnf c.type
+        let valid ← if directType.isAppOf ``LegalModel then do
+          let meaning ← Meta.whnf directType.getAppArgs[0]!
+          pure (meaning.isConstOf ``CnLaw.TemporalValidity.Directive)
+        else pure false
+        unless model && valid do
+          let message := s!"{n}: legal_validity_event requires a directly marked LegalModel TemporalValidity.Directive"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+      -- A provision-change binding must use the actual checked event group.
+      -- It is independent of whole-law validity and old classification debt.
+      let isChange ← if directType.isAppOf ``LegalModel then do
+        let meaning ← Meta.whnf directType.getAppArgs[0]!
+        pure (meaning.isConstOf ``CnLaw.Edition.Change)
+      else pure false
+      let changeMarked := provisionChangeTag.hasTag env n
+      if isChange || changeMarked then
+        if m.endsWith ".Editions" then
+          let message := s!"{n}: provision change belongs in its topic, not the common Editions module"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let body := c.value?.getD (mkConst ``True)
+        let registration := body.getAppArgs[0]?.bind Expr.constName?
+        let bound := body.isAppOf ``LegalModel.provisionChange &&
+          registration.any (fun d => moduleOf env d == "CnLaw.Generated.EditionHistory")
+        unless isChange && changeMarked && model && bound && roots.contains n do
+          let message := s!"{n}: provision change requires a complete marked LegalModel using the generated registered change"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
       let result ← Meta.forallTelescope c.type fun _ t => Meta.whnf t
+      -- Constructing edition metadata belongs to the central owner; using a
+      -- supplied version in calendar/transition rules is not restricted.
+      let resultRefs := result.getUsedConstants
+      let bodyRefs := c.value?.map (·.getUsedConstants) |>.getD #[]
+      if !(owningModule || m.endsWith ".Editions") &&
+          ((resultRefs.contains ``CnLaw.Edition.Version && bodyRefs.contains ``CnLaw.Edition.Version.mk) ||
+           (resultRefs.contains ``CnLaw.Edition.Reference && bodyRefs.contains ``CnLaw.Edition.Reference.mk)) then
+        let message := s!"{n}: construct edition identities or windows in the owning module"
+        strictErrors := strictErrors.push message
+        errors := errors.push message
+      if result.isAppOf ``Option then
+        if let some t := result.getAppArgs[0]?.bind Expr.constName? then
+          if moduleOf env t == m && !(← enumerationConstructors t).isEmpty &&
+              !(families.any (·.identityType == t)) then
+            IO.println s!"REVIEW {n}: local finite selection result {t}; if it represents legal editions, associate a central family (not inferred)"
       let reading := result.isAppOf ``Interpretation.Reading
-      if (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n)) ||
+      if (versionMetadata && (model || source || auxiliary || projection)) ||
+          (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
           (model && (source || auxiliary || projection)) || (source && (auxiliary || projection)) ||
           (auxiliary && (projection || reading || result.isAppOf ``LegalModel ||
             result.isAppOf ``LegalModel.EnumerationProjection || result.isConstOf ``SourceText)) then
@@ -262,12 +813,26 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               IO.println s!"REVIEW auxiliary constructor {ctor}: {reason}"
           else unless mappedConstructors.contains ctor do
             errors := errors.push s!"{ctor}: missing source-bound enumeration constructor mapping"
-        unless covered.contains n do
-          errors := errors.push s!"{n}: no complete LegalModel association"
+        unless judgmentCovered.contains n do
+          errors := errors.push s!"{n}: no complete LegalModel association in modeled value"
       else if source then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
-        unless validAnchor s.provision s.quotation do
+        unless validAnchor s.provision s.quotation && knownEdition s.provision do
           errors := errors.push s!"{n}: incomplete source anchor"
+        match NormSemanticsPilot.quotationCoverage s
+            (NormSemanticsPilot.verifiedCompleteSource? s structures completeSources) with
+        | .complete => pure ()
+        | .excerpt | .mismatch =>
+          let issue := s!"{n}: standalone legal_source must quote the complete verified structural unit; inline a verified excerpt in the model"
+          strictErrors := strictErrors.push issue
+          errors := errors.push issue
+        | .unavailableEvidence =>
+          IO.println s!"REVIEW {n}: independent complete source text unavailable; completeness not verified"
+        let users := (sourceUsers.getD n #[]).filter (fun u => moduleOf env u == m)
+        if users.size == 1 then
+          IO.println s!"REVIEW {n}: one compiled local source consumer; inline at first binding unless review evidence requires a separate declaration"
+      else if versionMetadata then
+        pure () -- family registration and its identity type are classified directly
       else if projection then
         pure () -- exact model association already checked, never a coverage root
       else if auxiliary then
@@ -277,5 +842,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         errors := errors.push s!"{n}: unclassified authored declaration"
     IO.println s!"ARCHITECTURE {if errors.size == before then "PASS" else "REVIEW"} {m}: {errors.size - before} issue(s)"
   for e in errors do IO.println s!"ERROR {e}"
+  if strictValidity && !strictErrors.isEmpty then
+    throwError "{strictErrors.size} independent edition/validity or deprecation structural errors"
   unless errors.isEmpty || advisory do throwError "{errors.size} structural conformance errors"
   IO.println s!"Semantics architecture: {modules.length} module(s), {errors.size} structural issue(s) (not a legal verdict)"
