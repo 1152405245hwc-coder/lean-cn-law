@@ -98,6 +98,20 @@ end InventoryOuter
         ):
             return verify.collect_native_theorems(modules or [self.module], replays)
 
+    def test_export_outside_designated_compatibility_modules_is_rejected(self) -> None:
+        path = self.root / "UnexpectedExport.lean"
+        path.write_text("""
+namespace Original
+theorem visible : True := True.intro
+end Original
+namespace Alias
+export Original (visible)
+end Alias
+""", encoding="utf-8")
+        self.compile_source(path)
+        with self.assertRaisesRegex(RuntimeError, "Command failed"):
+            self.collect(["UnexpectedExport"])
+
     def test_builtin_module_deprecation_preserves_theorem_inventory(self) -> None:
         path = self.root / "DeprecatedFixture.lean"
         path.write_text("""

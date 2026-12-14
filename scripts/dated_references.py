@@ -339,5 +339,5 @@ def render_dated_references(
             path_expr = "[" + ", ".join(str(x) for x in path) + "]"
             scope_expr = f".provision {cid_lit} ⟨{base}, {suffix}⟩ {path_expr}"
         lines.append(f"  ⟨{scope_expr}, {start}, {_format_ending(ending)}⟩,")
-    lines += ["] ++ CnLaw.Generated.ValidityEvents.nationalVersions.map CnLaw.Edition.Version.validityWindow", "", "end CnLaw.TemporalValidity.Generated", "", "namespace CnLaw.DatedReference.Generated", "abbrev windows := CnLaw.TemporalValidity.Generated.windows", "abbrev events := CnLaw.TemporalValidity.Generated.events", "abbrev provisionWindows := CnLaw.TemporalValidity.Generated.provisionWindows", "end CnLaw.DatedReference.Generated", ""]
+    lines += ["] ++ CnLaw.Generated.ValidityEvents.nationalVersions.map CnLaw.Edition.Version.validityWindow", "", "end CnLaw.TemporalValidity.Generated", "", "namespace CnLaw.DatedReference.Generated", "export CnLaw.TemporalValidity.Generated (windows events provisionWindows)", "end CnLaw.DatedReference.Generated", ""]
     return "\n".join(lines)

@@ -154,7 +154,5 @@ def provisionWindows : List ProvisionWindow := [
 end CnLaw.TemporalValidity.Generated
 
 namespace CnLaw.DatedReference.Generated
-abbrev windows := CnLaw.TemporalValidity.Generated.windows
-abbrev events := CnLaw.TemporalValidity.Generated.events
-abbrev provisionWindows := CnLaw.TemporalValidity.Generated.provisionWindows
+export CnLaw.TemporalValidity.Generated (windows events provisionWindows)
 end CnLaw.DatedReference.Generated
