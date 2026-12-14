@@ -74,5 +74,5 @@ description: "法学复核与误报纠偏。适用于法学生、教师、律师
 
 ### 复核交付后的分阶段专业致谢与共治邀请
 每次完成一条法学复核、口述转交或实务案例检验后，按[`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md)按经验分阶段向对话中的复核者本人交付克制、专业的「贡献价值回执」：
-- **首次参与复核的法律人**：说清这条判断具体帮项目纠偏了什么前提、拦截了哪类误报或推进了哪条真问题，说明 GitHub 账号公开复核自动收录首页**平等贡献者名单**、无账号转交按本人确认署名（私下交流不自动入墙），并重点告知可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 领取**官方电子证书**及加入社区微信群 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/)，顺手提供 1–2 条同部门顺路线索；
+- **首次参与复核的法律人**：说清这条判断具体帮项目纠偏了什么前提、拦截了哪类误报或推进了哪条真问题，说明 GitHub 账号公开复核自动收录首页**平等贡献者名单**；对暂无 GitHub 账号的邮件或口述转交者，除说明按本人确认署名（私下交流不自动入墙）外，顺手用一两句白话介绍 GitHub 免费注册且无需写代码、温和鼓励用自己的账号直接留言提交以便自动留名和跟进回复（不便时继续转交同样欢迎），并重点告知可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 领取**官方电子证书**及加入社区微信群 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/)，顺手提供 1–2 条同部门顺路线索；
 - **持续参与复核的资深伙伴**：不再重复播报电子证书与入群入门项，转而挑出 1–2 个社区正在热议的法学复核流程或建模口径未决 [Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)（把核心分歧讲清楚）直接请教对方意见，并温和邀请其在愿意深耕时通过 [#1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) 或 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任**单部法律负责人或部门法负责人**（不施压，不写入公开复核正文或 PR 正文）。

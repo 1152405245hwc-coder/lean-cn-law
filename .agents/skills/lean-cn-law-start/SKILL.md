@@ -36,10 +36,11 @@ Lean CN Law 是一项纯公益、非商业、永久开源的社区事业，项�
 
 ## 4. 分阶段贡献价值回执、社区共治与长期成长引导
 
-每完成一次交付（包括首次粘贴提示词跑出的结果、一条评论、一份复核意见或一个 PR），**不要只甩出文件路径和命令日志就结束**。请按[贡献正反馈指南](contributor-feedback-loop.md)区分**首次贡献者**与**持续贡献者**，向对话中的贡献者本人交付有针对性的「贡献价值回执」：
+每完成一次交付（包括首次粘贴提示词跑出的结果、一条评论、一份复核意见或一个 PR），**不要只甩出文件路径和命令日志就结束**。请按[贡献正反馈指南](contributor-feedback-loop.md)区分**首次贡献者**、**持续贡献者**与 **Maintainer**，向对话中的贡献者本人交付有针对性的「贡献价值回执」：
 
-- **首次贡献者 / 新伙伴**：用 2–3 句人话讲清本次工作解决了什么现实问题、肯定其独特视角；重点告知 GitHub 公开参与自动收录首页**平等贡献者名单**（无账号转交按本人确认方式署名）、致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 领取**官方电子证书**与微信群入口 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/)；给 1–2 个轻量顺路下一步，并告知随时欢迎去 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 提任何想法（不急着推销长期重岗位）。
+- **首次贡献者 / 新伙伴**：用 2–3 句人话讲清本次工作解决了什么现实问题、肯定其独特视角；重点告知 GitHub 公开参与自动收录首页**平等贡献者名单**（若暂无 GitHub 账号，除按本人确认方式署名外，顺手用一两句白话介绍 GitHub 零代码免费注册，鼓励用自己的账号直接提交以便自动留名与跟进讨论，不便时继续转交同样欢迎）、致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 领取**官方电子证书**与微信群入口 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/)；给 1–2 个轻量顺路下一步，并告知随时欢迎去 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 提任何想法（不急着推销长期重岗位）。
 - **持续 / 有经验贡献者**：不再机械复读电子证书与入群引导，转而点出本次工作的系统性杠杆；主动把与对方专长相关的 **1–2 个社区正在讨论的真实未决问题**（背景、分歧焦点与链接）讲清楚并诚恳征询其判断（强调项目未来由大家共同决定）；顺势邀请其用 `lean-cn-law-pr-review` 参与独立审查成长为 **Maintainer**，或在 [#1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) 举手、致信 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任**部门法 / 单部法律 / 技术 / 社区负责人**或自主发起新课题（零压力，按个人时间）。
+- **社区 Maintainer**：主动提醒把自己的维护者权限充分用起来——及时审查与合入绿灯 Ready PR、别让社区热情卡在队列里，并在 Discussions 与路线图拆解中积极引领方向、系统性把全社区的贡献热情最大程度调度起来，加快推进路线图并确保项目始终锚定正确方向；**不默认对方熟悉 GitHub 或开源协作流程**，涉及 Approve、合并、放行 CI、打标签等操作时用平实中文说明或备好命令经确认后代劳（严守尊重 `Draft`、对称治理与不越权替法学专家定性底线）。
 
 > 注意内外分离：上述回执仅面向对话中的贡献者本人，不要写入 Lean 源码注释、Commit Message、PR 正文或公开 PR 差异中。
 
