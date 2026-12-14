@@ -8,6 +8,8 @@
 {"issue": 444, "comment": 7642898609, "ids": ["a3a0a0d1bd55", "5b2a714e0a57"], "kind": "claim", "note": "同条两项合并核查", "pr": 1640}
 {"issue": 445, "comment": 7640619502, "ids": ["c87d7f2efd25"], "kind": "claim", "note": "区分罚款上限和实际处罚", "pr": 476}
 {"issue": 445, "comment": 7646829102, "ids": ["d7c918ee5f92", "9a17b4d47b0e", "f8b67c24690c", "d5beb5c8f8df", "4bb2d92ecda2"], "kind": "claim", "note": "合并核对普通罚款上限，保留裁量边界", "pr": 1330}
+{"issue": 445, "comment": 7691801922, "ids": ["cc7d54b4d86e"], "kind": "opinion", "note": "核对一千万元临界点罚款下限跳升与区间重叠", "pr": 2090}
+{"issue": 445, "comment": 7692829878, "ids": ["8fc7c36fbc9a"], "kind": "opinion", "note": "核对核心数据条款未单列人员罚款"}
 {"issue": 447, "comment": 7643297765, "ids": ["62a8ac03d6cb", "66ed81d6359b", "32ce65cc0f13"], "kind": "claim", "note": "复核罚款上限与适用条件", "pr": 1642}
 {"issue": 449, "comment": 7640784090, "ids": ["155f9f8588aa"], "kind": "claim", "note": "复核程序期限和意见接收", "pr": 498}
 {"issue": 449, "comment": 7641111684, "ids": ["9d9183316d87"], "kind": "claim", "note": "核对主体资格和结论排除条件", "pr": 530}
