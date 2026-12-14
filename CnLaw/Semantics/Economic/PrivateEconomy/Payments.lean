@@ -20,7 +20,7 @@ open CnLaw CnLaw.Organization
   xs.foldr (fun x acc => (f x).or acc) .negated
 
 @[legal_source] def art67p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_068", "2025-04-30", ⟨67, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_068", "2025-04-30", 67, "1"⟩
   quotation := "国家机关、事业单位、国有企业应当依法或者依合同约定及时向民营经济组织支付账款，不得以人员变更、履行内部付款流程或者在合同未作约定情况下以等待竣工验收批复、决算审计等为由，拒绝或者拖延支付民营经济组织账款；除法律、行政法规另有规定外，不得强制要求以审计结果作为结算依据。"
 
 /-- 国家机关、事业单位、国有企业任一身份即可。 -/
@@ -161,7 +161,7 @@ example :
       test .undetermined = .undetermined := by decide
 
 @[legal_source] def art68p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_068", "2025-04-30", ⟨68, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_068", "2025-04-30", 68, "1"⟩
   quotation := "大型企业向中小民营经济组织采购货物、工程、服务等，应当合理约定付款期限并及时支付账款，不得以收到第三方付款作为向中小民营经济组织支付账款的条件。"
 
 /-- 采购货物、工程、服务任一类均可进入本款。 -/
@@ -211,11 +211,11 @@ example :
       test .established .negated = .negated ∧ test .undetermined .established = .undetermined := by decide
 
 @[legal_source] def art73p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_068", "2025-04-30", ⟨73, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_068", "2025-04-30", 73, "1"⟩
   quotation := "国家机关、事业单位、国有企业违反法律、行政法规规定或者合同约定，拒绝或者拖延支付民营经济组织账款，地方各级人民政府及其有关部门不履行向民营经济组织依法作出的政策承诺、依法订立的合同的，由有权机关予以纠正，造成损失的，依法予以赔偿；造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分。"
 
 @[legal_source] def art73p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_068", "2025-04-30", ⟨73, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_068", "2025-04-30", 73, "2"⟩
   quotation := "大型企业违反法律、行政法规规定或者合同约定，拒绝或者拖延支付中小民营经济组织账款的，依法承担法律责任。"
 
 /-- 同一笔账款。otherBreach 指除第67条禁用理由外，拒付或拖延另有违反法律、
