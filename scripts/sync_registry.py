@@ -263,11 +263,22 @@ def validate_semantics_reachability(
         cnlaw_path = root / "CnLaw.lean"
         if not cnlaw_path.exists():
             raise FileNotFoundError("Missing generated target: CnLaw.lean")
-        on_disk_imports = {
-            line[len("import "):].strip()
-            for line in cnlaw_path.read_text(encoding="utf-8").splitlines()
-            if line.startswith("import ")
-        }
+        cnlaw_text = cnlaw_path.read_text(encoding="utf-8")
+        # The generated header has one import per line. Stop before any commands.
+        on_disk_imports: set[str] = set()
+        for raw_line, clean_line in zip(
+            cnlaw_text.split("\n"),
+            strip_lean_comments_and_strings(cnlaw_text).split("\n"),
+        ):
+            parts = clean_line.split()
+            if not parts:
+                continue
+            if len(parts) != 2 or parts[0] != "import" or '"' in parts[1]:
+                break
+            module = parts[1]
+            if not raw_line.startswith(f"import {module}"):
+                break
+            on_disk_imports.add(module)
         missing_on_disk = [m for m in expected_mods if m not in on_disk_imports]
         if missing_on_disk:
             raise ValueError(

@@ -546,6 +546,31 @@ class SemanticsReachabilityGuardTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must reside under a SEMANTICS_DEPARTMENTS subdirectory"):
                 sync_registry.validate_semantics_reachability(root)
 
+    def test_disk_import_must_be_active(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            module = root / "CnLaw/Semantics/Shared/Probe.lean"
+            module.parent.mkdir(parents=True)
+            module.write_text("def probe : Nat := 1\n", encoding="utf-8")
+            entry = root / "CnLaw.lean"
+            name = "CnLaw.Semantics.Shared.Probe"
+            for text in (
+                "import CnLaw.Semantics.Shared.Pr/- split -/obe\n",
+                f"/- /- nested -/\nimport {name}\n-/\n",
+                f'def note := "\nimport {name}\n"\n',
+                f'def note := r#"open "more\nimport {name}\n"#\n',
+            ):
+                with self.subTest(text=text):
+                    entry.write_text(text, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "Probe"):
+                        sync_registry.validate_semantics_reachability(root, check_on_disk=True)
+            for suffix in ("", " -- active", " /- active -/"):
+                with self.subTest(suffix=suffix):
+                    entry.write_text(f"import {name}{suffix}\n", encoding="utf-8")
+                    self.assertEqual(
+                        sync_registry.validate_semantics_reachability(root, check_on_disk=True), [name]
+                    )
+
     def test_dropped_module_and_stale_on_disk_imports_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

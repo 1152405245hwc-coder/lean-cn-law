@@ -78,7 +78,7 @@ def collect_declared_theorems(files: list[pathlib.Path]) -> set[str]:
     thm_re = re.compile(r"^\s*(?:(?:protected|noncomputable|@\[[^\]]*\])\s+)*theorem\s+([A-Za-z_][A-Za-z0-9_']*)\b")
     found: set[str] = set()
     for path in files:
-        if path.name == "AxiomAudit.lean":
+        if path == ROOT / "CnLawNational" / "AxiomAudit.lean":
             continue
         cleaned = strip_lean_comments_and_strings(path.read_text(encoding="utf-8"))
         ns_stack: list[str] = []
