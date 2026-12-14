@@ -12,7 +12,7 @@ namespace CnLaw.Semantics.Fisheries
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art44p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨44, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_004", "2026-05-01", 44, "2"⟩
   quotation := "禁止违反禁渔区、禁渔期的规定从事捕捞活动，禁止违规垂钓。禁止渔业船舶违反禁渔区、禁渔期的规定航行、停泊。"
 
 /-- 区、期分别核对该次作业是否违反适用规定，地理或日期命中本身不够。 -/
@@ -29,11 +29,11 @@ theorem closure_iff (a t : FactStatus) :
   cases a <;> cases t <;> decide
 
 @[legal_source] def art45p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨45, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_004", "2026-05-01", 45, "2"⟩
   quotation := "禁止制造、销售、使用禁用的渔具。禁止使用小于最小网目尺寸的网具进行捕捞。国家鼓励、支持使用推荐渔具目录规定的渔具从事捕捞作业。"
 
 @[legal_source] def art45p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨45, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_07_004", "2026-05-01", 45, "3"⟩
   quotation := "禁止使用的捕捞方法、禁用渔具目录、最小网目尺寸和推荐渔具目录，由国务院渔业渔政主管部门或者省、自治区、直辖市人民政府渔业渔政主管部门规定，并及时调整。"
 
 /-- 非网具、同单位精确整数刻度的网目实测值与适用下限、无法比较。 -/
@@ -72,7 +72,7 @@ theorem mesh_boundary (low : Nat) :
   simp [gear, undersized, FactStatus.ofBool, FactStatus.or]
 
 @[legal_source] def art45p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨45, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_07_004", "2026-05-01", 45, "4"⟩
   quotation := "捕捞的渔获物中幼鱼不得超过规定的比例。"
 
 /-- 实测幼鱼占比与规定上限共用的精确比例，分母正且分子不超过分母。 -/
@@ -114,7 +114,7 @@ example :
   decide
 
 @[legal_source] def art78p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨78, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_004", "2026-05-01", 78, "1"⟩
   quotation := "违反本法规定，有下列情形之一的，没收渔获物、违法所得和渔具，并处二十万元以下的罚款；情节严重的，并处二十万元以上二百万元以下的罚款，吊销捕捞许可证，可以没收船舶：\n（一）违反禁渔区、禁渔期的规定从事捕捞活动；\n（二）使用禁用的渔具、小于最小网目尺寸的网具进行捕捞；\n（三）渔获物中幼鱼超过规定比例。"
 
 /-- 第78条第1款按项区分的触发条件。 -/
@@ -274,7 +274,7 @@ example :
   decide
 
 @[legal_source] def art84p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_004", "2026-05-01", ⟨84, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_004", "2026-05-01", 84, "1"⟩
   quotation := "违反本法规定，具有《中华人民共和国行政处罚法》规定的从轻、减轻或者不予处罚情形的，依照其规定从轻、减轻或者不予处罚。"
 
 /-- 分别提示三种转致，不自行认定行政处罚法上的要件或折算减轻幅度。 -/
