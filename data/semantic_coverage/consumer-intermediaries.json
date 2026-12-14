@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.direct_claim_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.extra_claims_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.recourse_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.supplier_preserved"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.fair_only"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.platform_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.platform_excluded_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "44",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.measures_pending"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.ad_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.recommendation_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.other_publicity"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "45",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.Intermediaries",
+    "theorem": "CnLaw.Semantics.ConsumerIntermediaries.health_exclusion"
+  }
+]
