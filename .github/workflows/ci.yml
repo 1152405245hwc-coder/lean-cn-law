@@ -197,8 +197,9 @@ jobs:
 
       - name: Run exhaustive regression shard
         env:
-          SHARD: ${{ matrix.shard }}
-        run: python3 scripts/verification/run_regressions.py --index "$SHARD" --count 3
+          SHARD: ${{ strategy.job-index }}
+          SHARD_COUNT: ${{ strategy.job-total }}
+        run: python3 scripts/verification/run_regressions.py --index "$SHARD" --count "$SHARD_COUNT"
 
   # Retain the established required check and bot status; a failed, cancelled
   # or skipped worker cannot become a successful aggregate check.

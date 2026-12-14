@@ -44,6 +44,9 @@ class RegressionShardTests(unittest.TestCase):
                     if line.strip().startswith('test "$CORE"'))
         self.assertEqual(gate, 'test "$CORE" = success && test "$REGRESSIONS" = success')
         self.assertIn("needs: [verify, verify-national]", workflow)
+        self.assertIn("SHARD: ${{ strategy.job-index }}", workflow)
+        self.assertIn("SHARD_COUNT: ${{ strategy.job-total }}", workflow)
+        self.assertIn('--index "$SHARD" --count "$SHARD_COUNT"', workflow)
         shell = shutil.which("sh")
         if not shell:
             return  # CI is POSIX; retain the structural assertion on native Windows.
