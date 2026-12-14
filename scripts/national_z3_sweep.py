@@ -44,6 +44,7 @@ from collections import Counter
 from collections.abc import Iterator
 from fractions import Fraction
 from typing import Any, get_args
+from urllib.parse import unquote, urlsplit
 
 try:
     import z3  # type: ignore[import-untyped]
@@ -53,6 +54,7 @@ except ImportError:  # pragma: no cover - guarded for environments without z3
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import numeric_rule_trace as trace  # noqa: E402
 from legal_numeric_parse import (  # noqa: E402
     CN_DIG,
     CN_INT_N,
@@ -61,6 +63,7 @@ from legal_numeric_parse import (  # noqa: E402
     comparison_patterns,
     parse_cn_number,
 )
+from parsers import ARTICLE_LABEL, NUMERAL, parse_article_label, parse_cn_numeral  # noqa: E402
 
 
 PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
@@ -2281,6 +2284,132 @@ def render_report_md(payload: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+_URL_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _source_url_matches(official_url: Any, mirror_path: str) -> bool:
+    """Match the recorded file or regulation directory, ignoring line fragments."""
+    prefix = GITHUB_MIRROR_BLOB_BASE + "/"
+    if not isinstance(official_url, str) or not official_url.startswith(prefix):
+        return False
+    if _URL_CONTROL.search(official_url):
+        return False
+    try:
+        url = urlsplit(official_url)
+        path = unquote(url.path[len(urlsplit(prefix).path):], errors="strict")
+    except ValueError:
+        return False
+    if url.query or _URL_CONTROL.search(path):
+        return False
+    for candidate in (path, mirror_path):
+        if not isinstance(candidate, str) or "\\" in candidate:
+            return False
+        if any(part in ("", ".", "..") for part in candidate.split("/")):
+            return False
+    if mirror_path.endswith(".md"):
+        return path == mirror_path
+    return path.startswith(mirror_path + "/")
+
+
+def _citation_matches_edition(citation: Any, title: str, effective: str) -> bool:
+    """Only the first citation identifies the source of a cross-law finding."""
+    return isinstance(citation, str) and citation.startswith(f"《{title}》（{effective}）")
+
+
+def _citation_matches_location(citation: str, article: str, paragraph: str | None) -> bool:
+    """Match the first location after its checked edition prefix, without inferring a paragraph."""
+    location = re.fullmatch(
+        rf"({ARTICLE_LABEL}|第[1-9][0-9]*_[1-9][0-9]*条|第0条|全文)"
+        rf"(?:第({NUMERAL})(?:\([1-9][0-9]*\))?款)?(?:〔[^〕]*〕)?",
+        citation.split(" × ", 1)[0],
+    )
+    if location is None:
+        return False
+    label = location[1]
+    try:
+        if label in ("全文", "第0条"):
+            cited_article = "0"
+        elif "_" in label:
+            # The sweep prints str(ArticleId), e.g. 第133_1条.
+            cited_article = label[1:-1]
+        else:
+            cited_article = str(parse_article_label(label))
+        # Class A prints p(item) as 第2(3)款; the item is not a paragraph number.
+        return cited_article == article and (
+            location[2] is None or str(parse_cn_numeral(location[2])) == paragraph
+        )
+    except ValueError:
+        return False
+
+
+def _check_finding_sources(findings: list[dict[str, Any]]) -> list[str]:
+    """Resolve each national provision to the file recorded in its Lean Sec."""
+    try:
+        index = json.loads(
+            SKELETON_INDEX_PATH.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object
+        )
+        if index["pinned_mirror_commit"] != PINNED_COMMIT or index["as_of_date"] != AS_OF_DATE:
+            raise ValueError("national source index has a different pinned commit or as_of_date")
+        sources: dict[str, dict[str, Any]] = {}
+        for statute in index["statutes"]:
+            for field in ("law_id", "mirror_path", "short_title", "effective_date"):
+                if not isinstance(statute[field], str) or not statute[field].strip():
+                    raise ValueError(f"national source index requires non-empty {field}")
+            law_id = statute["law_id"]
+            if law_id in sources:
+                raise ValueError(f"ambiguous national source identity: {law_id}")
+            sources[law_id] = statute
+        # Read each cited statute once, including any sharded sections.
+        cited = {f["law_id"] for f in findings if isinstance(f.get("law_id"), str)}
+        sections = {
+            law_id: trace.read_sections(ROOT, statute)
+            for law_id, statute in sources.items() if law_id in cited
+        }
+    except (OSError, KeyError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Cannot validate national finding sources: {exc}"]
+
+    errors: list[str] = []
+    for finding in findings:
+        fid, law_id = finding.get("id"), finding.get("law_id")
+        statute = sources.get(law_id) if isinstance(law_id, str) else None
+        if statute is None:
+            errors.append(f"Unknown national source law_id for {fid}: {law_id!r}")
+            continue
+        matches_edition = _citation_matches_edition(
+            finding.get("citation_zh"), statute["short_title"], statute["effective_date"]
+        )
+        if not matches_edition:
+            errors.append(f"citation_zh does not match source edition for {fid}")
+        provision_id = finding.get("provision_id")
+        provision = re.fullmatch(
+            r"/cn/law/([^/]+)/art([0-9_]+)(?:/p([1-9][0-9]*))?",
+            provision_id if isinstance(provision_id, str) else "",
+        )
+        if not provision or provision[1] != law_id or provision[2] not in sections[law_id]:
+            errors.append(f"provision_id does not match source article for {fid}")
+            continue
+        paragraphs, source, _ = sections[law_id][provision[2]]
+        if provision[3] is not None and provision[3] not in map(str, paragraphs):
+            errors.append(f"provision_id does not match source paragraph for {fid}")
+        prefix = f"《{statute['short_title']}》（{statute['effective_date']}）"
+        if matches_edition and not _citation_matches_location(
+            finding["citation_zh"][len(prefix):], provision[2], provision[3]
+        ):
+            errors.append(f"citation_zh does not match provision_id for {fid}")
+        if not _source_url_matches(finding.get("official_url"), source):
+            errors.append(f"official_url does not match pinned source {source!r} for {fid}")
+    return errors
+
+
 def _check_benchmark_recall(
     summary: dict[str, Any], findings: list[dict[str, Any]], errors: list[str]
 ) -> None:
@@ -2374,6 +2503,13 @@ def _check_finding_integrity(summary: dict[str, Any], findings: list[dict[str, A
     # Validate the fields used as distribution keys and the CSV boolean projection.
     finding_errors: list[str] = []
     for i, finding in enumerate(findings):
+        # Decode embedded JSON before any witness interpretation.
+        try:
+            json.loads(finding["z3_witness"], object_pairs_hook=_unique_json_object)
+        except (KeyError, TypeError, ValueError, RecursionError) as exc:
+            finding_errors.append(f"Invalid z3_witness JSON for {finding.get('id')}: {exc}")
+        if finding.get("as_of") != summary.get("as_of"):
+            finding_errors.append(f"findings[{i}].as_of must equal summary.as_of")
         for field in FINDING_DISTRIBUTIONS.values():
             if not isinstance(finding.get(field), str):
                 finding_errors.append(f"findings[{i}].{field} must be a string")
@@ -2556,7 +2692,7 @@ def check_committed_outputs() -> list[str]:
     if raw_json.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw_json:
         return ["z3_findings.json must be UTF-8 (no BOM) with LF line endings"]
     try:
-        payload = json.loads(raw_json.decode("utf-8"))
+        payload = json.loads(raw_json.decode("utf-8"), object_pairs_hook=_unique_json_object)
     except (ValueError, RecursionError) as exc:
         return [f"Invalid z3_findings.json: {exc}"]
     if not isinstance(payload, dict):
@@ -2568,6 +2704,7 @@ def check_committed_outputs() -> list[str]:
     if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
         return ["z3_findings.json findings must be an array of objects"]
 
+    errors.extend(_check_finding_sources(findings))
     if summary.get("live_statutes_scanned") != 300:
         errors.append(f"Expected 300 live statutes scanned, got {summary.get('live_statutes_scanned')}")
     integrity_errors = _check_finding_integrity(summary, findings)
@@ -2615,8 +2752,6 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"Invalid taxonomy for {fid}: {taxonomy!r}")
         if not f.get("words") or len(str(f["words"])) < 8:
             errors.append(f"Missing or too-short verbatim words for {fid}")
-        if not str(f.get("official_url", "")).startswith(GITHUB_MIRROR_BLOB_BASE):
-            errors.append(f"official_url not pinned to {PINNED_COMMIT} for {fid}")
         errors.extend(_check_witness(f))
 
     # Verify all 4 classes present and benchmark recall == 100%
