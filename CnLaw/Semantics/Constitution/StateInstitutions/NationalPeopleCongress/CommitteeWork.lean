@@ -59,13 +59,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 /-- 第68条第2款同时要求事务重要且属于日常工作，二者缺证不作成立判断。 -/
 @[legal_model] def chairMeetingWork (important daily : FactStatus) := important.and daily
 
-@[legal_source] def chairMeetingBindingSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨68,0⟩ "2"
-    "委员长、副委员长、秘书长组成委员长会议，处理全国人民代表大会常务委员会的重要日常工作。"
 
 @[legal_model] def chairMeetingBinding :=
   CnLaw.LegalModel.mk
-    { source := chairMeetingBindingSource, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨68,0⟩ "2" "委员长、副委员长、秘书长组成委员长会议，处理全国人民代表大会常务委员会的重要日常工作。"), methods := [.literal]
       conclusion := "委员长、副委员长、秘书长组成委员长会议。"
       scopeNote := "仅明列职务类别，不推定人数或具体权限。" }
     ((chairMeetingOffices))
@@ -80,7 +77,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 
 @[legal_model] def chairMeetingWorkModelBinding :=
   CnLaw.LegalModel.mk
-    { source := chairMeetingBindingSource, methods := [.literal]
+    { source := chairMeetingBinding.reading.source, methods := [.literal]
       conclusion := "委员长会议处理常委会的重要日常工作。"
       scopeNote := "事项的重要性及日常工作归属须核实。" }
     ((chairMeetingWork))

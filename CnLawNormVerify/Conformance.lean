@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLawNormVerify.Comparison
+import CnLawNormVerify.Discovery
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Generated.EditionHistory
 import Lean
@@ -44,6 +45,24 @@ private def dependencies (env : Environment) (roots : Array Name) : Std.HashSet 
     seen := seen.insert n
     if let some c := env.find? n then
       todo := todo ++ c.type.getUsedConstants ++ (c.value?.map (·.getUsedConstants) |>.getD #[])
+      match c with
+      | .inductInfo d => todo := todo ++ d.ctors.toArray
+      | .ctorInfo d => todo := todo.push d.induct
+      | _ => pure ()
+  return seen
+
+/-- 覆盖法律判断的依赖遍历；不将单纯复用引文的另一模型算为判断依赖。 -/
+private def meaningDependencies (env : Environment) (roots : Array Name) : MetaM (Std.HashSet Name) := do
+  let mut todo := roots
+  let mut seen : Std.HashSet Name := {}
+  let mut i := 0
+  while i < todo.size do
+    let n := todo[i]!
+    i := i + 1
+    if seen.contains n || !ordinary (moduleOf env n) then continue
+    seen := seen.insert n
+    if let some c := env.find? n then
+      todo := todo ++ (← modelMeaningReferences c)
       match c with
       | .inductInfo d => todo := todo ++ d.ctors.toArray
       | .ctorInfo d => todo := todo.push d.induct
@@ -236,7 +255,8 @@ private def itemPathMismatch (source : SourceText)
   else some s!"printed item source must use verified structural path {expected}, not {source.provision.paragraph}"
 
 unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) (strictValidity : Bool := false)
-    (structures : List NormSemanticsPilot.SourceStructure := []) : MetaM Unit := do
+    (structures : List NormSemanticsPilot.SourceStructure := [])
+    (completeSources : List NormSemanticsPilot.CompleteSourceEvidence := []) : MetaM Unit := do
   let env ← getEnv
   let mut errors : Array String := #[]
   let mut roots : Array Name := #[]
@@ -300,6 +320,13 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         (← Meta.mkAppM ``LegalModel.readingCompleteness #[mkConst decl])
       if modules.contains m then
         for src in ⟨p,q⟩ :: support do
+          let full := NormSemanticsPilot.verifiedCompleteSource? src structures completeSources
+          match NormSemanticsPilot.quotationCoverage src full with
+          | .excerpt =>
+            IO.println s!"REVIEW {decl}: verified source excerpt; not complete structural-unit coverage"
+          | .mismatch =>
+            IO.println s!"REVIEW {decl}: quotation differs from independently pinned full source; not a semantic verdict"
+          | _ => pure ()
           if let some message := itemPathMismatch src structures then
             validityIncomplete := validityIncomplete.insert m
               ((validityIncomplete.getD m #[]).push s!"{decl}: {message}")
@@ -503,6 +530,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       if meaningType.isAppOf ``List && !mapped.contains decl then
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: missing complete EnumerationMapping")
   let covered := dependencies env roots
+  let judgmentCovered ← meaningDependencies env roots
   let mut byModule : Std.HashMap String (Array (Name × ConstantInfo)) := {}
   let mut sourceUsers : Std.HashMap Name (Array Name) := {}
   let mut metadataOwners := families.map (fun f => (f.instrument, f.moduleName))
@@ -785,12 +813,21 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               IO.println s!"REVIEW auxiliary constructor {ctor}: {reason}"
           else unless mappedConstructors.contains ctor do
             errors := errors.push s!"{ctor}: missing source-bound enumeration constructor mapping"
-        unless covered.contains n do
-          errors := errors.push s!"{n}: no complete LegalModel association"
+        unless judgmentCovered.contains n do
+          errors := errors.push s!"{n}: no complete LegalModel association in modeled value"
       else if source then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
         unless validAnchor s.provision s.quotation && knownEdition s.provision do
           errors := errors.push s!"{n}: incomplete source anchor"
+        match NormSemanticsPilot.quotationCoverage s
+            (NormSemanticsPilot.verifiedCompleteSource? s structures completeSources) with
+        | .complete => pure ()
+        | .excerpt | .mismatch =>
+          let issue := s!"{n}: standalone legal_source must quote the complete verified structural unit; inline a verified excerpt in the model"
+          strictErrors := strictErrors.push issue
+          errors := errors.push issue
+        | .unavailableEvidence =>
+          IO.println s!"REVIEW {n}: independent complete source text unavailable; completeness not verified"
         let users := (sourceUsers.getD n #[]).filter (fun u => moduleOf env u == m)
         if users.size == 1 then
           IO.println s!"REVIEW {n}: one compiled local source consumer; inline at first binding unless review evidence requires a separate declaration"

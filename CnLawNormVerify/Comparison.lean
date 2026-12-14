@@ -66,6 +66,39 @@ def expectedSingleItemPath? (source : SourceText) (structures : List SourceStruc
     match path with | [_, n] => n == ordinal && sec.hasPath path | _ => false) | none
   return path
 
+/-- 完整原文证据与抽取文字分开。仅有 Norm 引句不足以证明结构单元全文。 -/
+inductive QuotationCoverage where
+  | complete | excerpt | mismatch | unavailableEvidence
+  deriving DecidableEq, Repr
+
+def quotationCoverage (declared : SourceText) (complete : Option SourceText) : QuotationCoverage :=
+  match complete with
+  | none => .unavailableEvidence
+  | some full =>
+    if declared.provision != full.provision || declared.quotation.trimAscii.isEmpty then .mismatch
+    else if declared.quotation == full.quotation then .complete
+    else if full.quotation.contains declared.quotation then .excerpt
+    else .mismatch
+
+/-- 从独立固定正文解析的结构单元，结构清单还须与已审定骨架相符。 -/
+structure CompleteSourceEvidence where
+  full : SourceText
+  paragraphLabels : List String
+  childPaths : List StructuralPath
+
+def verifiedCompleteSource? (declared : SourceText) (structures : List SourceStructure)
+    (evidence : List CompleteSourceEvidence) : Option SourceText := do
+  let .registered law := declared.provision.law | none
+  let [row] := structures.filter (fun r =>
+    r.reference.instrument == law && r.reference.key == declared.provision.edition &&
+      r.statute.id == law && r.statute.effectiveDate == r.effective &&
+      !r.expectedDigest.isEmpty && r.actualDigest == r.expectedDigest) | none
+  let [sec] := row.statute.sections.filter (·.articleId == declared.provision.article) | none
+  let [entry] := evidence.filter (fun e => e.full.provision == declared.provision &&
+    e.paragraphLabels == sec.subs.map Prod.fst &&
+    decide (e.childPaths.Perm sec.childPaths)) | none
+  return entry.full
+
 inductive Lookup where
   | unregisteredLaw
   | unavailableEdition

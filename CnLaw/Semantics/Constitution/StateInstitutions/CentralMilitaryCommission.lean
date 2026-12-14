@@ -120,18 +120,15 @@ attribute [legal_auxiliary "用于区别本条未列的报告工作义务，不�
 @[legal_model] def expressDuties (office : Personnel.Office) (recipient : OrgId) : List Duty :=
   if (answerableTo office).contains recipient then [.responsibility] else []
 
-@[legal_source] def responsibilityBindingSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨94,0⟩ "1"
-    "中央军事委员会主席对全国人民代表大会和全国人民代表大会常务委员会负责。"
 
 @[legal_model] def responsibilityBinding : CnLaw.LegalModel (List OrgId) :=
-  ⟨{ source := responsibilityBindingSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨94,0⟩ "1" "中央军事委员会主席对全国人民代表大会和全国人民代表大会常务委员会负责。"), methods := [.literal]
      conclusion := "主席对全国人大和常委会负责。"
      scopeNote := "仅第94条明列负责对象。" },
    answerableTo responsibleOffice⟩
 
 @[legal_model] def militaryAccountabilityModelBinding : CnLaw.LegalModel (Personnel.Office → OrgId → List Duty) :=
-  ⟨{ source := responsibilityBindingSource, methods := [.literal]
+  ⟨{ source := responsibilityBinding.reading.source, methods := [.literal]
      conclusion := "主席对两个机关负责，本条未明列报告义务。"
      scopeNote := "本条明列义务；其他法源另查。" },
    expressDuties⟩

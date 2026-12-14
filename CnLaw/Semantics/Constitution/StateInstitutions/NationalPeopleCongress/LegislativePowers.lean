@@ -68,13 +68,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def amendmentProposal (committeeProposes : Bool) (deputies total : Nat) : Bool :=
   committeeProposes || (total > 0 && deputies ≤ total && 5 * deputies ≥ total)
 
-@[legal_source] def source2018Art64p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨64,0⟩ "1"
-    "宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。"
 
 @[legal_model] def amendmentProposalModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art64p1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨64,0⟩ "1" "宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。"), methods := [.literal]
       conclusion := "常委会提出或五分之一以上代表提议修宪。"
       scopeNote := "分母为全体代表，提议与表决通过分开。" }
     ((amendmentProposal))
@@ -98,7 +95,7 @@ motion 决定严格或包含等号的门槛；actor 须为全国人大，yes 不
 
 @[legal_model] def adoptionVoteModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art64p1, methods := [.literal]
+    { source := amendmentProposalModelBinding.reading.source, methods := [.literal]
       conclusion := "修宪须全体代表三分之二以上，法律及其他议案须全体代表过半数。"
       scopeNote := "只核验赞成票法定门槛，不等于会议出席条件或程序合法。"
       supporting := [⟨(constitutionFamily.source .amended2018 ⟨64,0⟩ "2" "法律和其他议案由全国人民代表大会以全体代表的过半数通过。"),.relatedProvision,"同一判断所涉独立条文。"⟩] }

@@ -1,5 +1,6 @@
 """Required incremental architecture check; semantic agreement is a separate advisory."""
 import argparse
+import hashlib
 from datetime import date, datetime, timezone
 import json
 import os
@@ -13,10 +14,50 @@ TRANSITION_MANIFEST = Path(__file__).resolve().with_name("semantics_conformance_
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
-def structural_snapshot_inputs() -> tuple[list[str], str]:
+def complete_source_rows(source: dict) -> list[str]:
+    """Read optional, independently pinned raw text through the existing corpus parser."""
+    text = source.get("complete_text")
+    if text is None:
+        return []
+    from parsers import article_parts, child_paths, ITEM_RE, parse_cn_numeral, parse_single_markdown
+    manifest = (ROOT / text["manifest"]).resolve()
+    file = (manifest.parent / text["file"]).resolve()
+    if not (manifest.is_relative_to(ROOT / "corpus") and file.is_relative_to(ROOT / "corpus")):
+        raise ValueError("Complete source evidence must be in the corpus")
+    [row] = [r for r in json.loads(manifest.read_text(encoding="utf-8"))
+             if r["file"] == text["file"]]
+    if (row.get("law_id"), row.get("edition"), row.get("kind")) != (
+            source["law"], source["edition"], "consolidated_edition"):
+        raise ValueError(f"Complete source does not attest the registered law edition: {file}")
+    raw = file.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != row["body_sha256"]:
+        raise ValueError(f"Complete source digest mismatch: {file}")
+    articles = parse_single_markdown(source["law"], file, file.relative_to(ROOT).as_posix(), source_bytes=raw)
+    q = lambda x: json.dumps(x, ensure_ascii=False)
+    result = []
+    for article in articles:
+        base, suffix = article_parts(article.article_no)
+        paragraphs = "[" + ", ".join(q(str(p.para_no)) for p in article.paragraphs) + "]"
+        children = json.dumps(child_paths(article))
+        def add(path: str, quote: str) -> None:
+            if quote.strip():
+                result.append(f"⟨⟨⟨.registered {q(source['law'])}, {q(source['edition'])}, "
+                              f"⟨{base},{suffix}⟩, {q(path)}⟩, {q(quote)}⟩, {paragraphs}, {children}⟩")
+        add("0", article.full_text)
+        for para in article.paragraphs:
+            add(str(para.para_no), "\n".join([para.text, *para.items]))
+            for item in para.items:
+                label = ITEM_RE.match(item)
+                if label:
+                    n = parse_cn_numeral(label.group(1) or label.group(2))
+                    add(f"{para.para_no}.{n}", item)
+    return result
+
+
+def structural_snapshot_inputs() -> tuple[list[str], str, str]:
     """Reuse independently reviewed snapshot metadata; import skeletons only."""
     records = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))["sources"]
-    imports, values = set(), []
+    imports, values, complete = set(), [], []
     for source in records:
         statute, fingerprint = source["statute"], source["fingerprint"]
         for decl in (statute, fingerprint):
@@ -26,7 +67,11 @@ def structural_snapshot_inputs() -> tuple[list[str], str]:
         quote = lambda key: json.dumps(source[key], ensure_ascii=False)
         values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
                       f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
-    return sorted(imports), "[" + ", ".join(values) + "]"
+        complete.extend(complete_source_rows(source))
+    # Bound elaboration depth without changing the Lean proof budget.
+    chunks = ["[" + ",\n".join(complete[i:i+64]) + "]" for i in range(0,len(complete),64)]
+    rendered_complete = "(List.flatten [" + ",\n".join(chunks) + "])"
+    return sorted(imports), "[" + ", ".join(values) + "]", rendered_complete
 
 
 def _is_positive_int(value) -> bool:
@@ -232,7 +277,7 @@ def main(argv: list[str] | None = None):
     # import the pre-existing owner. The checked set remains the diff only.
     owners = edition_owner_candidates()
     changed_owners = changed_edition_candidates(modules, owners, args.base)
-    structural_imports, structures = structural_snapshot_inputs()
+    structural_imports, structures, complete_sources = structural_snapshot_inputs()
     imports = sorted(set(modules) | owners | edition_reverse_dependents(changed_owners) | set(structural_imports))
     # Avoid exceeding Windows' command-line limit when a common owner changes.
     for offset in range(0, len(imports), 140):
@@ -244,7 +289,7 @@ def main(argv: list[str] | None = None):
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
                           + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
-                          + ' ' + structures + "\n",
+                          + ' ' + structures + ' ' + complete_sources + "\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(

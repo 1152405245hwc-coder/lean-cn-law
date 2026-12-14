@@ -8,6 +8,23 @@ private def identityFields : LawIdentity → List (String × Json)
   | .registered id => [("registration", toJson "registered"), ("law", toJson id), ("title", toJson "")]
   | .pending key title => [("registration", toJson "pending"), ("law", toJson key), ("title", toJson title)]
 
+/-- 解释引用另一模型的原文不等于复用其法律判断。
+直接绑定从 expected 字段而非整个 Reading 取得判断依赖；
+版本化投影及直接模型别名仍保留实际规则来源。 -/
+def modelMeaningReferences (info : ConstantInfo) : MetaM (Array Name) := do
+  let typeRefs := info.type.getUsedConstants
+  let some value := info.value? | return typeRefs
+  let ty ← Meta.whnf info.type
+  if !ty.isAppOf ``LegalModel then return value.getUsedConstants ++ typeRefs
+  if value.isAppOf ``LegalModel.Versioned.caseAt || value.constName?.isSome then
+    return value.getUsedConstants ++ typeRefs
+  let body ← Meta.whnf value
+  if body.isAppOf ``LegalModel.mk then
+    return body.getAppArgs.back!.getUsedConstants ++ typeRefs
+  -- A nonreducible model declaration is a root in its own right. Do not
+  -- manufacture judgment dependencies from an opaque interpretation body.
+  return typeRefs
+
 unsafe def discoverNormVerify : MetaM Unit := do
   let env ← getEnv
   for i in [:env.header.moduleNames.size] do
@@ -100,7 +117,7 @@ unsafe def discoverNormVerify : MetaM Unit := do
           ("paragraph", toJson p.paragraph), ("quotation", toJson source.quotation)])
       -- Only the actual normative model body/type supplies legal coverage.
       -- An auxiliary review descriptor may contain arbitrary test inputs.
-      let used := (info.value?.map (·.getUsedConstants) |>.getD #[]) ++ info.type.getUsedConstants
+      let used ← modelMeaningReferences info
       let mut modelRefs : Array Name := #[]
       let mut typeRefs : Array Name := #[]
       for ref in used do
@@ -145,7 +162,7 @@ unsafe def discoverNormVerify : MetaM Unit := do
         let ref := coveredRefs[ci]!
         ci := ci + 1
         if let some d := env.find? ref then
-          for r in d.value?.map (·.getUsedConstants) |>.getD #[] do
+          for r in ← modelMeaningReferences d do
             if modelTag.hasTag env r && !coveredRefs.contains r then
               if let some j := env.getModuleIdxFor? r then
                 if env.header.moduleNames[j]! == env.header.moduleNames[i]! then

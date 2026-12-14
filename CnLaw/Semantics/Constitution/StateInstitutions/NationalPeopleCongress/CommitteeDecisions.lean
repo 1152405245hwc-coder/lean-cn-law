@@ -42,26 +42,14 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
 /-! ## 第18、20、21项：特赦、总或局部动员、紧急状态 -/
 
 
-@[legal_source] def source2018Art67p1Item18 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.18"
-    "（十八）决定特赦；"
-
-@[legal_source] def source2018Art67p1Item20 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.20"
-    "（二十）决定全国总动员或者局部动员；"
-
-@[legal_source] def source2018Art67p1Item21 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.21"
-    "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"
-
 @[legal_model] def otherListedDecisionsModelBinding : LegalModel (OrgId → Decision → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art67p1Item18, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.18" "（十八）决定特赦；"), methods := [.literal]
      conclusion := "常委会决定特赦、总或局部动员，以及全国或个别省级地区进入紧急状态。"
      scopeNote := "仅核定抽象法定机关及明列地域，不能推定事实发生或具体决定已作出。"
-     supporting := [⟨source2018Art67p1Item20,.relatedProvision,"总动员或局部动员。"⟩,⟨source2018Art67p1Item21,.relatedProvision,"全国或个别省级紧急状态。"⟩] }, authority⟩
+     supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.20" "（二十）决定全国总动员或者局部动员；"),.relatedProvision,"总动员或局部动员。"⟩,⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.21" "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"),.relatedProvision,"全国或个别省级紧急状态。"⟩] }, authority⟩
 
 @[legal_model] def pardonDecisions : CnLaw.LegalModel (List Decision) :=
-  ⟨{ source := source2018Art67p1Item18, methods := [.literal]
+  ⟨{ source := otherListedDecisionsModelBinding.reading.source, methods := [.literal]
      conclusion := "第18项特赦决定。"
      scopeNote := "只作抽象法律权限识别。" }, [.specialPardon]⟩
 
@@ -73,7 +61,7 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
     complete := by decide }
 
 @[legal_model] def mobilizationDecisions : CnLaw.LegalModel (List Decision) :=
-  ⟨{ source := source2018Art67p1Item20, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.20" "（二十）决定全国总动员或者局部动员；"), methods := [.literal]
      conclusion := "第20项两类动员决定。"
      scopeNote := "只作抽象法定事项识别。" }, [.generalMobilization,.partialMobilization]⟩
 
@@ -85,7 +73,7 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
     complete := by decide }
 
 @[legal_model] def emergencyAreas : CnLaw.LegalModel (List Area) :=
-  ⟨{ source := source2018Art67p1Item21, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.21" "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"), methods := [.literal]
      conclusion := "第21项列全国或个别省级地区。"
      scopeNote := "不包括省级行政区内部分地区。" }, [.nationwide,.individualProvince,.individualAutonomousRegion,.individualMunicipality]⟩
 
@@ -97,7 +85,7 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
     complete := by decide }
 
 @[legal_model] def emergencyDecisions : CnLaw.LegalModel (List Decision) :=
-  ⟨{ source := source2018Art67p1Item21, methods := [.literal]
+  ⟨{ source := emergencyAreas.reading.source, methods := [.literal]
      conclusion := "该项决定事项附明列地域。"
      scopeNote := "不推定个案紧急状态。" }, (emergencyAreas.expected.map Decision.emergency)⟩
 
@@ -128,12 +116,9 @@ example : authority npcscOrgId (.emergency .subprovincial) .undetermined .undete
 
 /-! ## 第19项：战争状态宣布的法定决定权限 -/
 
-@[legal_source] def warDecisionSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.19"
-    "（十九）在全国人民代表大会闭会期间，如果遇到国家遭受武装侵犯或者必须履行国际间共同防止侵略的条约的情况，决定战争状态的宣布；"
 
 @[legal_model] def warDecisionBinding : LegalModel (OrgId → Decision → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := warDecisionSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.19" "（十九）在全国人民代表大会闭会期间，如果遇到国家遭受武装侵犯或者必须履行国际间共同防止侵略的条约的情况，决定战争状态的宣布；"), methods := [.literal]
      conclusion := "闭会且发生武装侵犯或必须履行国际共同防止侵略条约之一，方满足本项法定行权条件。"
      scopeNote := "仅法定决定权限及抽象外部事实；不是实际军事、外交措施判断。"
      externalFacts := ["全国人大闭会、武装侵犯事实或特定条约履行必要性。"] }, authority⟩
@@ -174,7 +159,7 @@ example : authority npcscOrgId .declarationOfWarState .established .undetermined
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
 
 @[legal_model] def committeeDecisionConcepts : CnLaw.LegalModel (Decision → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  CnLaw.LegalModel.mk { otherListedDecisionsModelBinding.reading with supporting := otherListedDecisionsModelBinding.reading.supporting ++ [⟨warDecisionSource,.relatedProvision,"战争状态宣布决定。"⟩] }
+  CnLaw.LegalModel.mk { otherListedDecisionsModelBinding.reading with supporting := otherListedDecisionsModelBinding.reading.supporting ++ [⟨warDecisionBinding.reading.source,.relatedProvision,"战争状态宣布决定。"⟩] }
     (fun
       | .specialPardon => [.decide,.pardon]
       | .generalMobilization => [.decide,.mobilize]

@@ -1633,6 +1633,7 @@ def deputiesRegressions (constitution : CnLawNormVerify.Snapshot)
 end CnLaw.Semantics.Constitution.LocalOrgans.DeputiesAndPowers
 end
 
+-- Reviewed witness citations are projected from bound models.
 section
 namespace CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation
 open CnLaw CnLaw.Organization
@@ -1714,13 +1715,13 @@ def ordinaryLocalLawBridgeModelBindingReview
     let [r] := rs.filter (fun r => r.quote == source.quotation) | none
     return r
   let combined (edit : Norm → Norm) (snapshot : CnLawNormVerify.Snapshot) : Option Bool := do
-    let c ← find cityLegislationScopeSource constitution
-    let p ← find provincialLegislationScopeSource constitution
-    let l ← find legislationCityCompetence snapshot
+    let c ← find (CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.cityLegislationScope.reading.source) constitution
+    let p ← find (CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.provincialLegislationScope.reading.source) constitution
+    let l ← find (CnLaw.LegalModel.supportingSource CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.ordinaryLocalLawBridgeModelBinding ⟨.registered "cn_02_035", "2023-03-13", ⟨81,0⟩, "1"⟩) snapshot
     let l := edit l
     let first ← compare .fileWithNationalSC p
     let second ← compare .provincialApprovalBeforeEffect c
-    guard (l.kind == .power && l.quote == legislationCityCompetence.quotation &&
+    guard (l.kind == .power && l.quote == (CnLaw.LegalModel.supportingSource CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.ordinaryLocalLawBridgeModelBinding ⟨.registered "cn_02_035", "2023-03-13", ⟨81,0⟩, "1"⟩).quotation &&
       l.who == "设区的市的人民代表大会及其常务委员会" &&
       l.what == "对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规" &&
       l.cond == ["根据本市的具体情况和实际需要","在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下"] &&
@@ -3191,12 +3192,12 @@ end
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
   (CnLawNormVerify.quotationRegressions
-    CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p1
+    (CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentOfficeBinding.reading.source)
     NormSemanticsPilot.constitution)
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
   (CnLawNormVerify.quotationRegressions
-    CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p2
+    (CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialOfficeBinding.reading.source)
     NormSemanticsPilot.constitution)
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
@@ -3221,7 +3222,7 @@ end
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)
   (CnLawNormVerify.unavailableExtractionRegressions
-    CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2004Art101p2
+    (CnLaw.Semantics.Constitution.LocalOrgans.Personnel.historicJudicialOfficeBinding.reading.source)
     NormSemanticsPilot.constitution)
 
 #guard (fun results : List Bool => !results.isEmpty && results.all id)

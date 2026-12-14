@@ -65,62 +65,26 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 /-! ## 第9项：闭会期间决定国务院有关人选 -/
 
 
-@[legal_source] def cabinetRouteSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.9"
-    "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"
-
 /-! ## 第10至13项：其他具体人事路线及历史版 -/
 
-
-@[legal_source] def source2018Art67p1Item10 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.10"
-    "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
-
-@[legal_source] def source2018Art67p1Item11 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.11"
-    "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"
-
-@[legal_source] def source2018Art67p1Item12 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.12"
-    "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"
-
-@[legal_source] def source2018Art67p1Item13 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.13"
-    "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"
-
-@[legal_source] def source2004Art67p1Item9 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.9"
-    "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"
-
-@[legal_source] def source2004Art67p1Item10 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.10"
-    "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
-
-@[legal_source] def source2004Art67p1Item11 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.11"
-    "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"
-
-@[legal_source] def source2004Art67p1Item12 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.12"
-    "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"
 
 /-- 同一组人事规则在两版中的完整法源；第9、10项保留，法院和检察院项号后移，监察路线新增。
 程序模型按实际版别绑定调用，不从另一机关权限推导本条权限。 -/
 @[legal_versioned_model] def appointmentRoutesModel :=
   CnLaw.LegalModel.Versioned.ofCases constitutionFamily routeFor [
-    ({ source := source2004Art67p1Item10, methods := [.literal,.historical]
+    ({ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.10" "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"), methods := [.literal,.historical]
        conclusion := "2004年第9、10项的提名路线及原第11、12项法院、检察院人事，未明列监察委员会路线。"
        scopeNote := "仅2004版明列范围；无历史结构化Norm时核对正文。"
-       supporting := [⟨source2004Art67p1Item9,.relatedProvision,"国务院有关人选。"⟩,
-         ⟨source2004Art67p1Item11,.relatedProvision,"法院人事。"⟩,
-         ⟨source2004Art67p1Item12,.relatedProvision,"检察机关人事。"⟩] }, false),
-    ({ source := source2018Art67p1Item10, methods := [.literal,.historical]
+       supporting := [⟨(constitutionFamily.source .amended2004 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"),.relatedProvision,"国务院有关人选。"⟩,
+         ⟨(constitutionFamily.source .amended2004 ⟨67,0⟩ "1.11" "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"),.relatedProvision,"法院人事。"⟩,
+         ⟨(constitutionFamily.source .amended2004 ⟨67,0⟩ "1.12" "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"),.relatedProvision,"检察机关人事。"⟩] }, false),
+    ({ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.10" "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"), methods := [.literal,.historical]
        conclusion := "2018年第9、10项闭会提名，第11、12、13项依提请任免；第13项另有省级检察长任免批准权。"
        scopeNote := "批准与直接任免不能混同。"
-       supporting := [⟨cabinetRouteSource,.relatedProvision,"国务院有关人选。"⟩,
-         ⟨source2018Art67p1Item11,.relatedProvision,"监察委员会人事。"⟩,
-         ⟨source2018Art67p1Item12,.relatedProvision,"法院人事。"⟩,
-         ⟨source2018Art67p1Item13,.relatedProvision,"检察机关及批准省级检察长。"⟩]
+       supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"),.relatedProvision,"国务院有关人选。"⟩,
+         ⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.11" "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"),.relatedProvision,"监察委员会人事。"⟩,
+         ⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.12" "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"),.relatedProvision,"法院人事。"⟩,
+         ⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.13" "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"),.relatedProvision,"检察机关及批准省级检察长。"⟩]
        externalFacts := ["提名、提请、待批准事项及需要闭会的具体路线。"] }, true)
   ] (projectionNames := ["historicAppointmentsBinding","remainingAppointmentRoutesModelBinding"])
 
@@ -147,7 +111,7 @@ route 给出版本化的法定行为、是否闭会及依据类型。若无路�
   LegalModel.mk historicAppointmentsBinding.reading (supported (CnLaw.Edition.select .amended2004))
 
 @[legal_model] def cabinetRouteBinding : LegalModel (Office → Option Route) :=
-  ⟨{ source := cabinetRouteSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"), methods := [.literal]
      conclusion := "闭会期间按国务院总理提名决定部长、委员会主任、审计长、秘书长人选。"
      scopeNote := "仅2018第9项列举的人选；共用route不把其他职务纳入本项。"
      externalFacts := ["闭会及本次人选的总理提名证据。"] }, (route (CnLaw.Edition.select .amended2018))⟩
@@ -181,7 +145,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     if r.item == i then some (office,r) else none)
 
 @[legal_model] def item2018_9Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := cabinetRouteSource, methods := [.literal,.historical]
+  ⟨{ source := cabinetRouteBinding.reading.source, methods := [.literal,.historical]
      conclusion := "2018版第9项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 9⟩
 
@@ -196,7 +160,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2018_10Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2018Art67p1Item10, methods := [.literal,.historical]
+  ⟨{ source := remainingAppointmentRoutesModelBinding.reading.source, methods := [.literal,.historical]
      conclusion := "2018版第10项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 10⟩
 
@@ -208,7 +172,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2018_11Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2018Art67p1Item11, methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.11" "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"), methods := [.literal,.historical]
      conclusion := "2018版第11项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 11⟩
 
@@ -221,7 +185,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2018_12Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2018Art67p1Item12, methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.12" "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"), methods := [.literal,.historical]
      conclusion := "2018版第12项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 12⟩
 
@@ -236,7 +200,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2018_13Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2018Art67p1Item13, methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.13" "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"), methods := [.literal,.historical]
      conclusion := "2018版第13项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 13⟩
 
@@ -252,7 +216,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2004_9Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2004Art67p1Item9, methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"), methods := [.literal,.historical]
      conclusion := "2004版第9项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 9⟩
 
@@ -267,7 +231,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2004_10Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2004Art67p1Item10, methods := [.literal,.historical]
+  ⟨{ source := historicAppointmentsBinding.reading.source, methods := [.literal,.historical]
      conclusion := "2004版第10项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 10⟩
 
@@ -279,7 +243,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2004_11Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2004Art67p1Item11, methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.11" "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"), methods := [.literal,.historical]
      conclusion := "2004版第11项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 11⟩
 
@@ -294,7 +258,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
     complete := by decide }
 
 @[legal_model] def item2004_12Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := source2004Art67p1Item12, methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.12" "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"), methods := [.literal,.historical]
      conclusion := "2004版第12项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 12⟩
 

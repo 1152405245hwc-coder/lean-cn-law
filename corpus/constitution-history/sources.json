@@ -81,7 +81,10 @@
     "source": "https://www.cac.gov.cn/2018-03/22/c_1122572643.htm",
     "html_sha256": "31dd420782b65b1a94411249f40dd2c91f6bfa82b3bc490b6e8c229d2b8ceffc",
     "body_selector": "#BodyLabel",
-    "body_sha256": "68431ae41b965d0f9c2c06588f0933873c91c6b7e8de1987f865a63485804cdb"
+    "body_sha256": "68431ae41b965d0f9c2c06588f0933873c91c6b7e8de1987f865a63485804cdb",
+    "law_id": "cn_01_001",
+    "edition": "2018-03-11",
+    "kind": "consolidated_edition"
   },
   {
     "file": "amendment-2018.txt",

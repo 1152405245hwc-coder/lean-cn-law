@@ -100,21 +100,12 @@ example : ¬ minorityRepresentationSupported (fun _ : _root_.Unit => .undetermin
   | .electSessionPresidium | .electSupervisionDirector => npcOrgId
 
 
-@[legal_source] def source2018Art61p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨61,0⟩ "1"
-    "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。"
-
-@[legal_source] def source2018Art61p2 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨61,0⟩ "2"
-    "全国人民代表大会举行会议的时候，选举主席团主持会议。"
-
-
 def institutionFunctionsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := (constitutionFamily.source .amended2018 ⟨59,0⟩ "2" "全国人民代表大会代表的选举由全国人民代表大会常务委员会主持。")
   methods := [.literal]
   conclusion := "常委会主持代表选举、召集全国人大会议；全国人大选举主席团和国家监察委员会主任。"
   scopeNote := "分别限于各条明列的行为和机关，不推定相同机关拥有其他职权。"
-  supporting := [⟨source2018Art61p1,.relatedProvision,"会议召集主体。"⟩, ⟨source2018Art61p2,.relatedProvision,"主席团选举。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1.7" "（七）选举国家监察委员会主任；"),.relatedProvision,"国家监察委员会主任选举。"⟩]
+  supporting := [⟨(constitutionFamily.source .amended2018 ⟨61,0⟩ "1" "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。"),.relatedProvision,"会议召集主体。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨61,0⟩ "2" "全国人民代表大会举行会议的时候，选举主席团主持会议。"),.relatedProvision,"主席团选举。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1.7" "（七）选举国家监察委员会主任；"),.relatedProvision,"国家监察委员会主任选举。"⟩]
 
 @[legal_model] def institutionFunctionsModelBinding :=
   CnLaw.LegalModel.mk institutionFunctionsReading (Function.holder)
@@ -197,12 +188,9 @@ def ordinaryElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sourc
 @[legal_model] def ordinaryElectionBinding : CnLaw.LegalModel (Ymd → Ymd → Option Bool) :=
   ⟨ordinaryElectionReading, ordinaryElectionTimely⟩
 
-@[legal_source] def source2018Art60p2 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨60,0⟩ "2"
-    "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。"
 
 def extensionVoteReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art60p2
+  source := (constitutionFamily.source .amended2018 ⟨60,0⟩ "2" "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。")
   methods := [.literal]
   conclusion := "非常情况导致选举不能进行、常委会全体成员三分之二以上通过时，才可推迟选举并延长届期。"
   scopeNote := "分母为全体组成人员，门槛包含恰好三分之二；不混入会议出席门槛。"
@@ -213,7 +201,7 @@ def extensionVoteReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceTe
   CnLaw.LegalModel.mk extensionVoteReading ((extensionVoteBound, mayExtendTerm))
 
 def electionAfterEmergencyReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art60p2
+  source := extensionVoteReading.source
   methods := [.literal]
   conclusion := "在非常情况结束后一年内必须完成下届代表选举。"
   scopeNote := "非常情况结束后至一年期限，非通常两个月截止日。"
@@ -246,7 +234,7 @@ example : mayExtendTerm npcscOrgId false 3 3 = false := by decide
   committeeDeemsNecessary = true ∨ (0 < total ∧ proposers ≤ total ∧ total ≤ 5 * proposers)
 
 def extraordinarySessionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art61p1
+  source := (constitutionFamily.source .amended2018 ⟨61,0⟩ "1" "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。")
   methods := [.literal]
   conclusion := "常委会认为必要或五分之一以上代表提议，任一路径均可触发临时召集。"
   scopeNote := "仅临时会议的召集依据。"
@@ -278,7 +266,7 @@ example : ¬ extraordinaryGround false 1 10 := by rw [proposalGround_iff]; decid
   elector == Function.electSessionPresidium.holder && inSession && electedForSession
 
 def presidiumReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art61p2
+  source := (constitutionFamily.source .amended2018 ⟨61,0⟩ "2" "全国人民代表大会举行会议的时候，选举主席团主持会议。")
   methods := [.literal]
   conclusion := "举行会议时，由全国人大选举主席团主持该次会议。"
   scopeNote := "该次全国人大会议，不能外推到其他会议。"

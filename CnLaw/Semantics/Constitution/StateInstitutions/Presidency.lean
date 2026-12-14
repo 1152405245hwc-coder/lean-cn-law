@@ -33,18 +33,15 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority CnLaw.Semantics.Co
   FactStatus.all [prcCitizen,voteRight,standRight,
     (age.map (fun a => FactStatus.ofBool (minimumAge.holds a))).getD .undetermined]
 
-@[legal_source] def eligibilityBindingSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨79,0⟩ "2"
-    "有选举权和被选举权的年满四十五周岁的中华人民共和国公民可以被选为中华人民共和国主席、副主席。"
 
 @[legal_model] def eligibilityBinding : CnLaw.LegalModel (Bound) :=
-  ⟨{ source := eligibilityBindingSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨79,0⟩ "2" "有选举权和被选举权的年满四十五周岁的中华人民共和国公民可以被选为中华人民共和国主席、副主席。"), methods := [.literal]
      conclusion := "年满四十五周岁，包含四十五周岁。"
      scopeNote := "仅年龄门槛，其他资格须独立判断。" },
    minimumAge⟩
 
 @[legal_model] def presidentEligibilityModelBinding : CnLaw.LegalModel (FactStatus → FactStatus → FactStatus → Option Nat → FactStatus) :=
-  ⟨{ source := eligibilityBindingSource, methods := [.literal]
+  ⟨{ source := eligibilityBinding.reading.source, methods := [.literal]
      conclusion := "中国公民、有选举权和被选举权、年满四十五周岁四项合取。"
      scopeNote := "实际公民身份、选举权、被选举权和年龄均须认定。" },
    candidate⟩
@@ -127,7 +124,7 @@ example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.const
 example : CnLaw.LegalModel.ReviewedProvisionChange.coherentGroup
     [termCeilingModel.case0,
       { (termCeilingModel.caseAt 2) with reading := { (termCeilingModel.caseAt 2).reading with
-        source := eligibilityBindingSource } }] [] = false := by decide
+        source := eligibilityBinding.reading.source } }] [] = false := by decide
 
 -- 同版重复输入不是授权选择其中之一，也不扩大受限版本范围。
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily

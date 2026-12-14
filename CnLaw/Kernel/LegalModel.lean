@@ -18,6 +18,17 @@ open LawSource
 def provision (m : LegalModel α) : Provision := m.reading.source.provision
 def quotation (m : LegalModel α) : String := m.reading.source.quotation
 def supporting (m : LegalModel α) : List SourceText := m.reading.supporting.map (·.source)
+/-- 核验可从模型取得唯一且精确的辅助法源，而不要求专题另声明裸法源。
+无对应端点或重复端点均不猜测。 -/
+def supportingSource? (m : LegalModel α) (location : Provision) : Option SourceText :=
+  match m.supporting.filter (·.provision == location) with
+  | [source] => some source
+  | _ => none
+
+def supportingSource (m : LegalModel α) (location : Provision)
+    (unique : (m.supportingSource? location).isSome = true := by decide) : SourceText :=
+  (m.supportingSource? location).get unique
+
 def readingCompleteness (m : LegalModel α) : Option Bool := some (m.reading.described && !m.quotation.trimAscii.isEmpty &&
     m.supporting.all (fun s => !s.quotation.trimAscii.isEmpty))
 

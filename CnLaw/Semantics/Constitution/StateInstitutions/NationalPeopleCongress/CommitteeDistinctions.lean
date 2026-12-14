@@ -56,12 +56,9 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 /-! ## 第14项：驻外全权代表任免 -/
 
-@[legal_source] def representativeBindingSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.14"
-    "（十四）决定驻外全权代表的任免；"
 
 @[legal_model] def representativeBinding : LegalModel (OrgId → Action → Subject → Evidence → FactStatus) :=
-  ⟨{ source := representativeBindingSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.14" "（十四）决定驻外全权代表的任免；"), methods := [.literal]
      conclusion := "决定驻外全权代表任免须核定全权代表身份。"
      scopeNote := "仅第14项，不能代替具体任命手续；共用模型的其他分支由其他条款支持。"
      externalFacts := ["具体驻外代表是否具备全权身份。"] }, authority⟩
@@ -72,23 +69,11 @@ example : authority npcscOrgId .decideRemoval .representativeAbroad {} = .undete
 /-! ## 第15至17项：批准废除、衔级制度及国家荣誉 -/
 
 
-@[legal_source] def source2018Art67p1Item15 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.15"
-    "（十五）决定同外国缔结的条约和重要协定的批准和废除；"
-
-@[legal_source] def source2018Art67p1Item16 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.16"
-    "（十六）规定军人和外交人员的衔级制度和其他专门衔级制度；"
-
-@[legal_source] def source2018Art67p1Item17 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.17"
-    "（十七）规定和决定授予国家的勋章和荣誉称号；"
-
 @[legal_model] def otherCommitteeDistinctionsModelBinding : LegalModel (OrgId → Action → Subject → Evidence → FactStatus) :=
-  ⟨{ source := source2018Art67p1Item15, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.15" "（十五）决定同外国缔结的条约和重要协定的批准和废除；"), methods := [.literal]
      conclusion := "第15项决定对外条约及重要协定的批准废除；第16项规定衔级制度；第17项规定和决定授予勋章和荣誉称号。"
      scopeNote := "三项明列动作与对象分别匹配；不把规定制度当具体授予。"
-     supporting := [⟨source2018Art67p1Item16,.relatedProvision,"衔级制度。"⟩,⟨source2018Art67p1Item17,.relatedProvision,"国家勋章、荣誉称号。"⟩]
+     supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.16" "（十六）规定军人和外交人员的衔级制度和其他专门衔级制度；"),.relatedProvision,"衔级制度。"⟩,⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.17" "（十七）规定和决定授予国家的勋章和荣誉称号；"),.relatedProvision,"国家勋章、荣誉称号。"⟩]
      externalFacts := ["协定的重要性、对外缔结、是否属专门衔级制度。"] }, authority⟩
 
 -- 仅有与外国缔结的事实，不足以证明协定属于第15项重要协定。
@@ -111,7 +96,7 @@ theorem actionUniverse_complete (a : Action) : a ∈ actionUniverse := by cases 
       (fun action => (action,subject)))
 
 @[legal_model] def representativePairs : CnLaw.LegalModel (List (Action × Subject)) :=
-  ⟨{ source := representativeBindingSource, methods := [.literal]
+  ⟨{ source := representativeBinding.reading.source, methods := [.literal]
      conclusion := "本项的明列行为及相对应的对象。"
      scopeNote := "仅在外部资格和性质事实已核实的抽象情境核对表示，不推定个案事实。" }, (authorizedPairs [.representativeAbroad])⟩
 
@@ -123,7 +108,7 @@ theorem actionUniverse_complete (a : Action) : a ∈ actionUniverse := by cases 
     complete := by decide }
 
 @[legal_model] def treatyPairs : CnLaw.LegalModel (List (Action × Subject)) :=
-  ⟨{ source := source2018Art67p1Item15, methods := [.literal]
+  ⟨{ source := otherCommitteeDistinctionsModelBinding.reading.source, methods := [.literal]
      conclusion := "本项的明列行为及相对应的对象。"
      scopeNote := "仅在外部资格和性质事实已核实的抽象情境核对表示，不推定个案事实。" }, (authorizedPairs [.treaty,.agreement])⟩
 
@@ -135,7 +120,7 @@ theorem actionUniverse_complete (a : Action) : a ∈ actionUniverse := by cases 
     complete := by decide }
 
 @[legal_model] def rankPairs : CnLaw.LegalModel (List (Action × Subject)) :=
-  ⟨{ source := source2018Art67p1Item16, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.16" "（十六）规定军人和外交人员的衔级制度和其他专门衔级制度；"), methods := [.literal]
      conclusion := "本项的明列行为及相对应的对象。"
      scopeNote := "仅在外部资格和性质事实已核实的抽象情境核对表示，不推定个案事实。" }, (authorizedPairs [.militaryRanks,.diplomaticRanks,.otherSpecialRanks])⟩
 
@@ -147,7 +132,7 @@ theorem actionUniverse_complete (a : Action) : a ∈ actionUniverse := by cases 
     complete := by decide }
 
 @[legal_model] def awardPairs : CnLaw.LegalModel (List (Action × Subject)) :=
-  ⟨{ source := source2018Art67p1Item17, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.17" "（十七）规定和决定授予国家的勋章和荣誉称号；"), methods := [.literal]
      conclusion := "本项的明列行为及相对应的对象。"
      scopeNote := "仅在外部资格和性质事实已核实的抽象情境核对表示，不推定个案事实。" }, (authorizedPairs [.nationalMedal,.nationalHonor])⟩
 
@@ -162,7 +147,7 @@ theorem actionUniverse_complete (a : Action) : a ∈ actionUniverse := by cases 
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
 
 @[legal_model] def committeeDistinctionConcepts : CnLaw.LegalModel (Action → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  CnLaw.LegalModel.mk { representativeBinding.reading with supporting := [⟨source2018Art67p1Item15,.relatedProvision,"批准与废除。"⟩,⟨source2018Art67p1Item16,.relatedProvision,"衔级制度。"⟩,⟨source2018Art67p1Item17,.relatedProvision,"规定与决定授予。"⟩] }
+  CnLaw.LegalModel.mk { representativeBinding.reading with supporting := [⟨otherCommitteeDistinctionsModelBinding.reading.source,.relatedProvision,"批准与废除。"⟩,⟨rankPairs.reading.source,.relatedProvision,"衔级制度。"⟩,⟨awardPairs.reading.source,.relatedProvision,"规定与决定授予。"⟩] }
     (fun
       | .decideAppointment => [.decide,.appoint]
       | .decideRemoval => [.decide,.remove]

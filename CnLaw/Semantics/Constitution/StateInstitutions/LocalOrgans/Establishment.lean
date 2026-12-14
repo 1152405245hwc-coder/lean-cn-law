@@ -65,20 +65,13 @@ open CnLaw.Organization
 第95条第三款指向第三章第五、六节基本原则；仅引用节号，不自动形成每一种自治机关权限。 -/
 @[legal_model] def autonomousPrincipleSections : List Nat := [5,6]
 
-@[legal_source] def source2018Art95p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨95,0⟩ "1"
-    "省、直辖市、县、市、市辖区、乡、民族乡、镇设立人民代表大会和人民政府。"
-
-@[legal_source] def source2018Art95p3 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨95,0⟩ "3"
-    "自治区、自治州、自治县设立自治机关。自治机关的组织和工作根据宪法第三章第五节、第六节规定的基本原则由法律规定。"
 
 def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art95p1
+  source := (constitutionFamily.source .amended2018 ⟨95,0⟩ "1" "省、直辖市、县、市、市辖区、乡、民族乡、镇设立人民代表大会和人民政府。")
   methods := [.literal,.systematic]
   conclusion := "第一款逐一确定设置人大和政府的单位；第三款另列自治机关。未列入本款不等于其他法源禁止设置。"
   scopeNote := "仅按两款明列单位及机关比较。"
-  supporting := [⟨source2018Art95p3,.relatedProvision,"自治机关的三个明列单位。"⟩]
+  supporting := [⟨(constitutionFamily.source .amended2018 ⟨95,0⟩ "3" "自治区、自治州、自治县设立自治机关。自治机关的组织和工作根据宪法第三章第五节、第六节规定的基本原则由法律规定。"),.relatedProvision,"自治机关的三个明列单位。"⟩]
   externalFacts := ["机关所属行政单位及其类别。"]
 
 /-- 从实际设立谓词计算完整单位—机关配对，不把自治机关与普通设置范围互换。 -/
@@ -86,7 +79,7 @@ def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
   units.flatMap (fun u => ([Organ.congress,.government,.autonomousOrgan,.standingCommittee].filter (requiredByArt95 u)).map (fun o => (u,o)))
 
 @[legal_model] def ordinaryEstablishmentPairs : CnLaw.LegalModel (List (Unit × Organ)) :=
-  ⟨{ source := source2018Art95p1, methods := [.literal]
+  ⟨{ source := localEstablishmentReading.source, methods := [.literal]
      conclusion := "普通行政单位设置人大和政府。"
      scopeNote := "仅本款所列单位与机关。" }, (establishmentPairs unitsInFirstParagraph)⟩
 
@@ -98,7 +91,7 @@ def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
     complete := by decide }
 
 @[legal_model] def autonomousEstablishmentPairs : CnLaw.LegalModel (List (Unit × Organ)) :=
-  ⟨{ source := source2018Art95p3, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨95,0⟩ "3" "自治区、自治州、自治县设立自治机关。自治机关的组织和工作根据宪法第三章第五节、第六节规定的基本原则由法律规定。"), methods := [.literal]
      conclusion := "自治地方设置自治机关。"
      scopeNote := "具体自治机关的法律性质及组成另查。" }, (establishmentPairs autonomousUnits)⟩
 
@@ -119,22 +112,19 @@ def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
 @[legal_model] def localEstablishmentModelBinding :=
   CnLaw.LegalModel.mk localEstablishmentReading ((requiredByArt95, unitsInFirstParagraph, autonomousUnits, unitFromText))
 
-@[legal_source] def source2018Art95p2 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨95,0⟩ "2"
-    "地方各级人民代表大会和地方各级人民政府的组织由法律规定。"
 
 def localOrganizationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art95p2
+  source := (constitutionFamily.source .amended2018 ⟨95,0⟩ "2" "地方各级人民代表大会和地方各级人民政府的组织由法律规定。")
   methods := [.literal,.systematic]
   conclusion := "地方人大和政府的组织由法律规定；自治机关的组织和工作均由法律规定并遵循两节原则。"
   scopeNote := "仅区分本条明示的组织、工作及所引宪法章节，不代替具体组织法。"
-  supporting := [⟨source2018Art95p3,.relatedProvision,"自治机关的工作及组织、第五六节引用。"⟩]
+  supporting := [⟨autonomousEstablishmentPairs.reading.source,.relatedProvision,"自治机关的工作及组织、第五六节引用。"⟩]
 
 @[legal_model] def localOrganizationModelBinding :=
   CnLaw.LegalModel.mk localOrganizationReading ((statutoryMatters, autonomousPrincipleSections))
 
 @[legal_model] def ordinaryStatutoryMatters : CnLaw.LegalModel (List (Organ × Matter)) :=
-  ⟨{ source := source2018Art95p2, methods := [.literal]
+  ⟨{ source := localOrganizationReading.source, methods := [.literal]
      conclusion := "地方人大和政府的组织由法律规定。"
      scopeNote := "不推定其他法律事项。" }, ([Organ.congress,.government].flatMap (fun o => (statutoryMatters o).map (fun m => (o,m))))⟩
 
@@ -146,7 +136,7 @@ def localOrganizationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sour
     complete := by decide }
 
 @[legal_model] def autonomousStatutoryMatters : CnLaw.LegalModel (List (Organ × Matter)) :=
-  ⟨{ source := source2018Art95p3, methods := [.literal]
+  ⟨{ source := autonomousEstablishmentPairs.reading.source, methods := [.literal]
      conclusion := "自治机关的组织和工作依法确定。"
      scopeNote := "不推定具体制度内容。" }, ((statutoryMatters .autonomousOrgan).map (fun m => (.autonomousOrgan,m)))⟩
 
@@ -158,7 +148,7 @@ def localOrganizationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sour
     complete := by decide }
 
 @[legal_model] def autonomousPrincipleSectionBinding : CnLaw.LegalModel (List Nat) :=
-  ⟨{ source := source2018Art95p3, methods := [.literal]
+  ⟨{ source := autonomousEstablishmentPairs.reading.source, methods := [.literal]
      conclusion := "引第三章第五、六节基本原则。"
      scopeNote := "仅表示所引节号，不推定权限。" }, autonomousPrincipleSections⟩
 
@@ -207,14 +197,11 @@ example : organOfLocalStatePower = .congress := rfl
   (FactStatus.ofBool (organ == .congress)).and
     ((level.map (fun l => FactStatus.ofBool (l != .belowCounty))).getD .undetermined)
 
-/-- 2018年宪法第96条第二款原文。声明不依赖抽取层。 -/
-@[legal_source] def standingCommitteeSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨96,0⟩ "2"
-    "县级以上的地方各级人民代表大会设立常务委员会。"
+/- 2018年宪法第96条第二款原文。声明不依赖抽取层。 -/
 
 /-- 文义：以上含本数；本条只规定设置要求，不证明机关已实际设立。 -/
 def standingCommitteeReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := standingCommitteeSource
+  source := (constitutionFamily.source .amended2018 ⟨96,0⟩ "2" "县级以上的地方各级人民代表大会设立常务委员会。")
   methods := [.literal]
   conclusion := "县级以上包含县级；地方人大属于该层级时适用设置常委会的要求。"
   scopeNote := "2018年宪法第96条第二款；地方人民代表大会，不扩及其他机关。"
@@ -237,7 +224,7 @@ attribute [legal_auxiliary "县级以下不在第96条县级以上的明列层�
     complete := by decide }
 
 @[legal_model] def standingCommitteeOrganBinding : CnLaw.LegalModel (List Organ) :=
-  ⟨{ source := standingCommitteeSource, methods := [.literal]
+  ⟨{ source := standingCommitteeReading.source, methods := [.literal]
      conclusion := "县级以上地方人大设置常委会。"
      scopeNote := "目标机关类别不证明已设立。" }, [.standingCommittee]⟩
 

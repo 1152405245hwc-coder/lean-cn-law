@@ -18,7 +18,7 @@ class ConformanceTest(unittest.TestCase):
     def setUpClass(cls):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes", "CnLaw.Kernel.DatedReference"], cwd=ROOT, check=True)
 
-    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None):
+    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / (MODULE.replace(".", "/") + ".lean")
@@ -57,7 +57,8 @@ class ConformanceTest(unittest.TestCase):
                               "import " + MODULE + "\n" +
                               "import CnLawNormVerify.Conformance\n" +
                               f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}' + (" true true" if strict_validity else " false false" if structures is not None else "")
-                              + (" " + structures if structures is not None else "") + "\n", encoding="utf-8")
+                              + (" " + structures if structures is not None else "")
+                              + (" " + complete_sources if complete_sources is not None else "") + "\n", encoding="utf-8")
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
                 ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"], cwd=ROOT, text=True).strip()
@@ -783,6 +784,80 @@ end ItemStructureFixture
                              structures=structures.replace('"pinned","pinned"', '"wrong","pinned"'))
         self.assertEqual(unknown.returncode, 0, unknown.stdout + unknown.stderr)
 
+    def test_complete_text_evidence_uses_pinned_raw_corpus_not_norm_excerpts(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from verification.check_semantics_conformance import complete_source_rows
+        registrations = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))
+        source = next(r for r in registrations["sources"] if r["law"] == "cn_01_001")
+        rows = complete_source_rows(source)
+        exact = [r for r in rows if '⟨67,0⟩, "1.9"' in r]
+        self.assertEqual(len(exact), 1)
+        self.assertIn("（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；", exact[0])
+        self.assertGreater(len(rows), 143)
+        missing = dict(source)
+        missing.pop("complete_text")
+        self.assertEqual(complete_source_rows(missing), [])
+        with self.assertRaisesRegex(ValueError, "registered law edition"):
+            complete_source_rows(dict(source, edition="2004-03-14"))
+
+    def test_standalone_source_must_be_complete_when_independently_known(self):
+        fixture = """
+namespace CompleteSourceFixture
+@[legal_source] def cited : LawSource.SourceText :=
+  ⟨⟨.registered "complete_fixture","v1",⟨1,0⟩,"1.2"⟩,"（二）完整示例；"⟩
+end CompleteSourceFixture
+"""
+        structures = """[⟨⟨"complete_fixture","v1"⟩,
+          { id := "complete_fixture", titleZh := "Fixture", titleEn := "Fixture",
+            level := .nationalLaw, enactedDate := "v1", effectiveDate := "e1",
+            chinaLawPath := "", expectedStartArticle := 1,
+            sections := [⟨"complete_fixture#1","complete_fixture",1,.inForce,
+              [("1",.inForce)],[],"",1,0,[[1,2]]⟩] },
+          "e1","pinned","pinned"⟩]"""
+        complete = """[⟨⟨⟨.registered "complete_fixture","v1",⟨1,0⟩,"1.2"⟩,
+                         "（二）完整示例；"⟩,["1"],[[1,2]]⟩]"""
+        kwargs = dict(strict_validity=True, structures=structures, complete_sources=complete)
+        good = self.audit(fixture, **kwargs)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        excerpt = fixture.replace("完整示例；", "完整示例")
+        bad = self.audit(excerpt, **kwargs)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("standalone legal_source must quote the complete", bad.stdout)
+        missing = self.audit(excerpt, strict_validity=True, structures=structures, complete_sources="[]")
+        self.assertEqual(missing.returncode, 0, missing.stdout + missing.stderr)
+        self.assertIn("completeness not verified", missing.stdout)
+        inline = """
+namespace CompleteSourceFixture
+@[legal_model] def cited : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.registered "complete_fixture","v1",⟨1,0⟩,"1.2"⟩,"（二）完整示例"⟩,
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture excerpt" },1⟩
+end CompleteSourceFixture
+"""
+        accepted = self.audit(inline, **kwargs)
+        self.assertEqual(accepted.returncode, 0, accepted.stdout + accepted.stderr)
+        self.assertIn("verified source excerpt", accepted.stdout)
+        wrong_inline = self.audit(inline.replace("完整示例", "错误示例"), **kwargs)
+        self.assertEqual(wrong_inline.returncode, 0, wrong_inline.stdout + wrong_inline.stderr)
+        self.assertIn("quotation differs", wrong_inline.stdout)
+
+    def test_source_projection_is_not_a_normative_model_dependency(self):
+        fixture = """
+namespace SourceCoverageFixture
+@[legal_model] def first : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture","v1",⟨1,0⟩,"1"⟩,"fixture"⟩,
+     methods := [.literal], conclusion := "first", scopeNote := "fixture" },1⟩
+@[legal_model] def second : LegalModel Nat :=
+  ⟨{ source := first.reading.source, methods := [.literal],
+     conclusion := "second", scopeNote := "only source reused" },2⟩
+end SourceCoverageFixture
+"""
+        result = self.audit(fixture, discover=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+        second = next(r for r in rows if r["declaration"] == "SourceCoverageFixture.second" and r.get("directModel"))
+        self.assertIn("SourceCoverageFixture.second", second["models"])
+        self.assertNotIn("SourceCoverageFixture.first", second["models"])
+
     def test_real_constitution_item_projection_does_not_use_rule_index(self):
         subprocess.run(["lake", "build", "CnLawNational.N.Constitution.S001",
                         "CnLawNational.S.Constitution.S001", "CnLawNormVerify.Adapter"], cwd=ROOT, check=True)
@@ -824,21 +899,21 @@ def structureEvidence : SourceStructure :=
 
     def test_cross_file_raw_source_is_rejected_but_bound_model_or_local_citation_is_not(self):
         fixture = """
-import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Establishment
+import CnLaw.Semantics.Administrative.CivilAirDefense.Liability
 namespace CrossSourceFixture
-open CnLaw.Semantics.Constitution.LocalOrgans
+open CnLaw.Semantics.CivilAirDefense
 @[legal_model] def bound : LegalModel Nat :=
-  ⟨{ source := standingCommitteeSource, methods := [.literal], conclusion := "fixture",
+  ⟨{ source := art22, methods := [.literal], conclusion := "fixture",
      scopeNote := "synthetic test; not a legal conclusion" }, 1⟩
 end CrossSourceFixture
 """.lstrip()
-        imports = ("CnLaw.Semantics.Constitution.Editions",
-                   "CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Establishment")
+        imports = ("CnLaw.Semantics.Administrative.CivilAirDefense.Liability",)
+        subprocess.run(["lake", "build", *imports], cwd=ROOT, check=True)
         bad = self.audit(fixture, strict_validity=True, extra_modules=imports)
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("cross-file legal_source reference", bad.stdout)
-        good = self.audit(fixture.replace("standingCommitteeSource",
-                                           "standingCommitteeScope.reading.source"), strict_validity=True, extra_modules=imports)
+        good = self.audit(fixture.replace("art22",
+                                           "construction.reading.source"), strict_validity=True, extra_modules=imports)
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
 
     def test_generated_edition_selection_only_exposes_actual_members(self):

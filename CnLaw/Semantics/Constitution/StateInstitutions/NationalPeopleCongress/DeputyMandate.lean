@@ -63,24 +63,17 @@ attribute [legal_auxiliary "并非第75条明列发言和表决的行为"] Condu
 @[legal_model] def dutyApplies (d : Duty) (deputy inOwnProductionWorkOrSocialActivity : FactStatus) :=
   if d == .assistImplementation then deputy.and inOwnProductionWorkOrSocialActivity else deputy
 
-@[legal_source] def source2018Art76p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨76,0⟩ "1"
-    "全国人民代表大会代表必须模范地遵守宪法和法律，保守国家秘密，并且在自己参加的生产、工作和社会活动中，协助宪法和法律的实施。"
-
-@[legal_source] def source2018Art76p2 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨76,0⟩ "2"
-    "全国人民代表大会代表应当同原选举单位和人民保持密切的联系，听取和反映人民的意见和要求，努力为人民服务。"
 
 @[legal_model] def deputyDutiesModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art76p1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨76,0⟩ "1" "全国人民代表大会代表必须模范地遵守宪法和法律，保守国家秘密，并且在自己参加的生产、工作和社会活动中，协助宪法和法律的实施。"), methods := [.literal]
       conclusion := "代表遵法保密、在自己的生产工作社会活动中协助实施，以及联系群众、听取反映意见和服务义务分列。"
       scopeNote := "活动范围限定协助实施一项；个案代表身份须核实。"
-      supporting := [⟨source2018Art76p2,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2018 ⟨76,0⟩ "2" "全国人民代表大会代表应当同原选举单位和人民保持密切的联系，听取和反映人民的意见和要求，努力为人民服务。"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((dutyApplies))
 
 @[legal_model] def deputyDutiesFirst : CnLaw.LegalModel (List Duty) :=
-  ⟨{ source := source2018Art76p1, methods := [.literal]
+  ⟨{ source := deputyDutiesModelBinding.reading.source, methods := [.literal]
      conclusion := "第76条第一款列遵法、保密、协助实施。"
      scopeNote := "协助实施的活动场合须另核。" }, [.observeConstitutionAndLaw,.preserveStateSecrets,.assistImplementation]⟩
 
@@ -92,7 +85,7 @@ attribute [legal_auxiliary "并非第75条明列发言和表决的行为"] Condu
     complete := by decide }
 
 @[legal_model] def deputyDutiesSecond : CnLaw.LegalModel (List Duty) :=
-  ⟨{ source := source2018Art76p2, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨76,0⟩ "2" "全国人民代表大会代表应当同原选举单位和人民保持密切的联系，听取和反映人民的意见和要求，努力为人民服务。"), methods := [.literal]
      conclusion := "第76条第二款列联系、听取反映和服务义务。"
      scopeNote := "针对代表身份及具体义务，不能移入第一款活动范围限制。" }, [.contactElectingUnit,.contactPeople,.hearViewsAndRequests,.conveyViewsAndRequests,.striveToServe]⟩
 

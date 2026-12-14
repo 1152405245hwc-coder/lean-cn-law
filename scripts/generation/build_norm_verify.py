@@ -31,6 +31,19 @@ def lean_name(value: str) -> str:
 def render_argument(argument: dict[str, str], output: Path) -> str:
     if set(argument) == {"declaration"}:
         return lean_name(argument["declaration"])
+    if set(argument) == {"model_source"}:
+        return f"({lean_name(argument['model_source'])}.reading.source)"
+    if set(argument) == {"supporting_model_source"}:
+        row = argument["supporting_model_source"]
+        if set(row) != {"model", "law", "edition", "article", "suffix", "path"}:
+            raise ValueError("Supporting source requires an exact registered position")
+        if (type(row["article"]) is not int or row["article"] < 0 or
+            type(row["suffix"]) is not int or row["suffix"] < 0 or
+            not all(isinstance(row[k], str) and row[k].strip() for k in ("law", "edition", "path"))):
+            raise ValueError("Invalid supporting model source")
+        lit = lambda key: json.dumps(row[key], ensure_ascii=False)
+        return (f"(CnLaw.LegalModel.supportingSource {lean_name(row['model'])} "
+                f"⟨.registered {lit('law')}, {lit('edition')}, ⟨{row['article']},{row['suffix']}⟩, {lit('path')}⟩)")
     if set(argument) == {"text"}:
         path = ROOT / argument["text"]
         if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():
@@ -73,6 +86,26 @@ def render_review_scope(body: str, parent_evidence: bool) -> str:
     for match in reversed(matches):
         body = body[:match.start()] + "lookupRecordedParent" + body[match.end():]
     return "-- Reviewed group explicitly compares parent records by exact item quotations.\n" + body
+
+
+def render_witness_sources(body: str, aliases: dict, output: Path) -> str:
+    """Read existing reviewer references from bound models, not raw source declarations."""
+    if not aliases:
+        return body
+    from semantic_mutation_check import mask_lean_source
+    masked = mask_lean_source(body)
+    replacements = []
+    for name, argument in aliases.items():
+        if not name.isidentifier() or set(argument) not in ({"model_source"}, {"supporting_model_source"}):
+            raise ValueError(f"Invalid bound source projection: {name}")
+        matches = list(re.finditer(r"(?<![\w.])" + re.escape(name) + r"(?![\w])", masked))
+        if not matches:
+            raise ValueError(f"Unused bound source projection: {name}")
+        term = render_argument(argument, output)
+        replacements.extend((m.start(),m.end(),term) for m in matches)
+    for start,end,term in sorted(replacements, reverse=True):
+        body = body[:start] + term + body[end:]
+    return "-- Reviewed witness citations are projected from bound models.\n" + body
 
 
 def regression_key(check: dict) -> tuple[str, tuple[str, ...]]:
@@ -449,6 +482,9 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
         parent_evidence = set(group.get("parent_evidence_witnesses", []))
         if not parent_evidence.issubset(group["witnesses"]):
             raise ValueError(f"Parent evidence must name an owned reviewed witness in {module}")
+        source_projections = group.get("witness_source_projections", {})
+        if not set(source_projections).issubset(group["witnesses"]):
+            raise ValueError(f"Source projections must name an owned reviewed witness in {module}")
         for name in group["witnesses"]:
             if name not in sections or name in used:
                 raise ValueError(f"Unknown or repeated witness: {name}")
@@ -458,6 +494,7 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
                 lambda m: render_argument({"text": str((WITNESSES.parent / m[1]).resolve().relative_to(ROOT))}, output),
                 sections[name],
             )
+            body = render_witness_sources(body, source_projections.get(name, {}), output)
             lines.extend(["", render_review_scope(body, name in parent_evidence)])
         for check in group["checks"] + discovered.get(module, []):
             function = lean_name(check["function"])

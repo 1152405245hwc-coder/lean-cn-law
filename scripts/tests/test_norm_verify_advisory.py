@@ -17,6 +17,21 @@ from norm_verify_advisory import anchor, parse_diagnostic_span
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_reviewed_source_projections_do_not_require_raw_source_declarations(self):
+        from generation.build_norm_verify import render_witness_sources, render_argument, OUTPUT
+        primary = {"model_source": "Fixture.binding"}
+        support = {"supporting_model_source": {"model": "Fixture.bridge", "law": "fixture",
+                    "edition": "v1", "article": 2, "suffix": 0, "path": "1.3"}}
+        body = 'def x := source.quotation\n-- source\ndef y := "source"\ndef z := companion\n'
+        rendered = render_witness_sources(body, {"source": primary, "companion": support}, OUTPUT)
+        self.assertIn("(Fixture.binding.reading.source).quotation", rendered)
+        self.assertIn("CnLaw.LegalModel.supportingSource Fixture.bridge", rendered)
+        self.assertIn("-- source", rendered)
+        self.assertIn('def y := "source"', rendered)
+        self.assertIn('"1.3"', render_argument(support, OUTPUT))
+        with self.assertRaisesRegex(ValueError, "Unused bound source projection"):
+            render_witness_sources(body, {"missing": primary}, OUTPUT)
+
     def test_reviewed_parent_scope_is_explicit_and_lexical(self):
         from generation.build_norm_verify import render_review_scope
         body = 'open NormSemanticsPilot (lookup)\n-- lookup\ndef x := lookup p snapshot\ndef y := xs.lookup key\ndef z := "lookup"\n'

@@ -43,25 +43,12 @@ open CnLaw CnLaw.TemporalValidity CnLaw.Semantics.OrganizationAuthority
                 ⟨[], [edition2018.position ⟨124,0⟩ [1]]⟩] }
 
 
-@[legal_source] def source2018Art124p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨124,0⟩ "1"
-    "中华人民共和国设立国家监察委员会和地方各级监察委员会。"
-
-
-@[legal_source] def source2004Art124p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨124,0⟩ "1"
-    "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
-
-@[legal_source] def source2018Amendment52 : CnLaw.LawSource.SourceText where
-  provision := ⟨.pending "constitution-amendment-2018" "中华人民共和国宪法修正案","2018-03-11",⟨52,0⟩,"1"⟩
-  quotation := "宪法第三章“国家机构”中增加一节，作为第七节“监察委员会”；增加五条，分别作为第一百二十三条至第一百二十七条。内容如下："
-
 @[legal_model] def supervisionEnactmentModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art124p1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨124,0⟩ "1" "中华人民共和国设立国家监察委员会和地方各级监察委员会。"), methods := [.literal]
       conclusion := "2018修正案增加监察委员会条文，原第124条法院条文移至第129条。"
       scopeNote := "只表示已核实修正动作和版本，不由机构设立推定具体权限。"
-      supporting := [⟨source2004Art124p1,.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨129,0⟩ "1" "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨source2018Amendment52,.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2004 ⟨124,0⟩ "1" "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨129,0⟩ "1" "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨({ provision := ⟨.pending "constitution-amendment-2018" "中华人民共和国宪法修正案","2018-03-11",⟨52,0⟩,"1"⟩, quotation := "宪法第三章“国家机构”中增加一节，作为第七节“监察委员会”；增加五条，分别作为第一百二十三条至第一百二十七条。内容如下：" } : CnLaw.LawSource.SourceText),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((amendment))
 
 /-- 本专题只选择经核对的2004、2018版，不扩展到未纳入本模型的其他历史正文。 -/
@@ -70,11 +57,11 @@ open CnLaw CnLaw.TemporalValidity CnLaw.Semantics.OrganizationAuthority
 
 @[legal_model] def supervisionVersionBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Amendment52, methods := [.historical,.literal]
+    { source := ({ provision := ⟨.pending "constitution-amendment-2018" "中华人民共和国宪法修正案","2018-03-11",⟨52,0⟩,"1"⟩, quotation := "宪法第三章“国家机构”中增加一节，作为第七节“监察委员会”；增加五条，分别作为第一百二十三条至第一百二十七条。内容如下：" } : CnLaw.LawSource.SourceText), methods := [.historical,.literal]
       conclusion := "据已核对的修正案通过施行日，在2004版与2018版之间选择适用版别。"
       scopeNote := "依既有版别元数据，只对本专题选入的两个版本及修正时间边界作判断。"
-      supporting := [⟨source2004Art124p1,.relatedProvision,"修正前法院条文。"⟩,
-        ⟨source2018Art124p1,.relatedProvision,"修正后新增监察条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2004 ⟨124,0⟩ "1" "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"),.relatedProvision,"修正前法院条文。"⟩,
+        ⟨supervisionEnactmentModelBinding.reading.source,.relatedProvision,"修正后新增监察条文。"⟩] }
     supervisionVersionAt
 
 /-- 修正案通过施行的日期边界：前一日选旧版，当日选新版。 -/
@@ -116,7 +103,7 @@ level 确定国家或地方层级，directorTerm、congressTerm 采用同一届�
 
 /-- 设立条文明列国家和地方监察委员会；层级映射不自行推出主任任职事实。 -/
 @[legal_model] def supervisionLevels : CnLaw.LegalModel (List Level) :=
-  ⟨{ source := source2018Art124p1, methods := [.literal]
+  ⟨{ source := supervisionEnactmentModelBinding.reading.source, methods := [.literal]
      conclusion := "宪法明列国家及地方各级监察委员会两类层级。"
      scopeNote := "地方层级内具体机关及主任身份仍需核定。" }, [.national,.local]⟩
 @[legal_model] def supervisionLevelMapping : CnLaw.LegalModel.EnumerationMapping supervisionLevels :=

@@ -194,8 +194,6 @@ def termReading (e : Edition) : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
   (CnLaw.LegalModel.ruleAtSupportedEdition
     CnLaw.Semantics.Constitution.constitutionFamily termScopeModel.rules e).reading
 
-@[legal_model] def termSource (e : Edition) : CnLaw.LawSource.SourceText := (termReading e).source
-
 /-- 各版只改变五年届期明列范围，不把选举办法当成届期依据。 -/
 @[legal_model] def fiveYearDistricts (e : Edition) : List District :=
   CnLaw.LegalModel.expectedAtSupportedEdition
@@ -226,7 +224,7 @@ example : currentTermScope.provision =
     complete := by decide }
 
 @[legal_model] def enactedThreeYearScope : CnLaw.LegalModel (List District) :=
-  ⟨{ (termReading (CnLaw.Edition.select .enacted1982)) with source := ⟨(termSource (CnLaw.Edition.select .enacted1982)).provision,
+  ⟨{ (termReading (CnLaw.Edition.select .enacted1982)) with source := ⟨(termReading (CnLaw.Edition.select .enacted1982)).source.provision,
        "县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会每届任期三年。"⟩ },
    (indirectDistricts ++ directDistricts).filter (fun district => termYears (CnLaw.Edition.select .enacted1982) district == 3)⟩
 
@@ -250,7 +248,7 @@ example : currentTermScope.provision =
     complete := by decide }
 
 @[legal_model] def amended1993ThreeYearScope : CnLaw.LegalModel (List District) :=
-  ⟨{ (termReading (CnLaw.Edition.select .amended1993)) with source := ⟨(termSource (CnLaw.Edition.select .amended1993)).provision,
+  ⟨{ (termReading (CnLaw.Edition.select .amended1993)) with source := ⟨(termReading (CnLaw.Edition.select .amended1993)).source.provision,
        "乡、民族乡、镇的人民代表大会每届任期三年。"⟩ },
    (indirectDistricts ++ directDistricts).filter (fun district => termYears (CnLaw.Edition.select .amended1993) district == 3)⟩
 
@@ -330,32 +328,21 @@ inRegion 表示行为涉及本行政区域，legalPower 表示对应行为具备
       (district.map (fun d => FactStatus.ofBool (d == .ethnicTownship))).getD .undetermined,
       legalPower,suitable]
 
-@[legal_source] def source2018Art99p1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨99,0⟩ "1"
-    "地方各级人民代表大会在本行政区域内，保证宪法、法律、行政法规的遵守和执行；依照法律规定的权限，通过和发布决议，审查和决定地方的经济建设、文化建设和公共事业建设的计划。"
-
-@[legal_source] def source2018Art99p2 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨99,0⟩ "2"
-    "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；有权改变或者撤销本级人民代表大会常务委员会不适当的决定。"
-
-@[legal_source] def source2018Art99p3 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨99,0⟩ "3"
-    "民族乡的人民代表大会可以依照法律规定的权限采取适合民族特点的具体措施。"
 
 def localPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := source2018Art99p1
+  source := (constitutionFamily.source .amended2018 ⟨99,0⟩ "1" "地方各级人民代表大会在本行政区域内，保证宪法、法律、行政法规的遵守和执行；依照法律规定的权限，通过和发布决议，审查和决定地方的经济建设、文化建设和公共事业建设的计划。")
   methods := [.literal,.systematic]
   conclusion := "三款分别限定本区域遵守执行、依法决定事项、县级以上审查批准及改变撤销本级常委会不适当决定、民族乡依法采取适合民族特点措施。"
   scopeNote := "第99条三个独立适用范围，不能把同级或地域限制任意扩张至别款。"
-  supporting := [⟨source2018Art99p2,.relatedProvision,"审查批准与同级常委会决定的监督条件。"⟩,
-    ⟨source2018Art99p3,.relatedProvision,"民族乡依法采取适合民族特点措施。"⟩]
+  supporting := [⟨(constitutionFamily.source .amended2018 ⟨99,0⟩ "2" "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；有权改变或者撤销本级人民代表大会常务委员会不适当的决定。"),.relatedProvision,"审查批准与同级常委会决定的监督条件。"⟩,
+    ⟨(constitutionFamily.source .amended2018 ⟨99,0⟩ "3" "民族乡的人民代表大会可以依照法律规定的权限采取适合民族特点的具体措施。"),.relatedProvision,"民族乡依法采取适合民族特点措施。"⟩]
   externalFacts := ["地域、层级、依法权限、决定是否同级及不适当、措施是否适合民族特点。"]
 
 @[legal_model] def localPowersModelBinding :=
   CnLaw.LegalModel.mk localPowersReading (competence)
 
 @[legal_model] def ordinaryLocalFunctions : CnLaw.LegalModel (List Function) :=
-  ⟨{ source := source2018Art99p1, methods := [.literal]
+  ⟨{ source := localPowersReading.source, methods := [.literal]
      conclusion := "本款保证遵守执行、通过发布决议及审查决定地方建设计划。"
      scopeNote := "各前提与对应行为独立核验。" }, [.ensureCompliance,.publishResolution,.passResolution,.reviewLocalPlan,.decideLocalPlan]⟩
 
@@ -367,7 +354,7 @@ def localPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText
     complete := by decide }
 
 @[legal_model] def countyPlusFunctions : CnLaw.LegalModel (List Function) :=
-  ⟨{ source := source2018Art99p2, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨99,0⟩ "2" "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；有权改变或者撤销本级人民代表大会常务委员会不适当的决定。"), methods := [.literal]
      conclusion := "县级以上审查批准计划、预算及执行报告，改变或撤销本级常委会不适当决定。"
      scopeNote := "地域、层级、同级及不适当事实按各项分别核定。" }, [.reviewDevelopmentPlan,.approveDevelopmentPlan,.reviewBudget,.approveBudget,.reviewExecutionReport,.approveExecutionReport,.alterCommitteeDecision,.revokeCommitteeDecision]⟩
 
@@ -379,7 +366,7 @@ def localPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText
     complete := by decide }
 
 @[legal_model] def ethnicTownshipFunctions : CnLaw.LegalModel (List Function) :=
-  ⟨{ source := source2018Art99p3, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨99,0⟩ "3" "民族乡的人民代表大会可以依照法律规定的权限采取适合民族特点的具体措施。"), methods := [.literal]
      conclusion := "民族乡人大可依法采取适合民族特点的具体措施。"
      scopeNote := "依法权限与具体措施的适合性另查。" }, [.ethnicMeasure]⟩
 

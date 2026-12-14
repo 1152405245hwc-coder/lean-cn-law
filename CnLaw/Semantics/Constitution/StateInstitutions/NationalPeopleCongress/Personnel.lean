@@ -75,8 +75,6 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
   power.nomination.elim .established assessment
 
 
-
-
 @[legal_model] def selectionRouteModelBinding :=
   CnLaw.LegalModel.mk
     { source := (constitutionFamily.source .amended2018 ⟨62,0⟩ "1.4" "（四）选举中华人民共和国主席、副主席；"), methods := [.literal]
@@ -108,28 +106,21 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
 /-- 第63条按所列 Office 给出全国人大罢免动作。本条未明定提名路线，不套用第62条决定人选的提名条件。 -/
 @[legal_model] def removal (office : Office) : Power := ⟨npcOrgId, .remove, office, none⟩
 
-@[legal_source] def source2018Art63p1Item1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨63,0⟩ "1.1"
-    "（一）中华人民共和国主席、副主席；"
-
 
 @[legal_model] def removalRouteModelBinding :=
   CnLaw.LegalModel.mk
-    { source := source2018Art63p1Item1, methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨63,0⟩ "1.1" "（一）中华人民共和国主席、副主席；"), methods := [.literal]
       conclusion := "全国人大有权罢免各项所列职务。"
       scopeNote := "本条未列提名条件，其他程序法源另查。"
       supporting := [⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1.2" "（二）国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1.3" "（三）中央军事委员会主席和中央军事委员会其他组成人员；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1.4" "（四）国家监察委员会主任；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1.5" "（五）最高人民法院院长；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨63,0⟩ "1.6" "（六）最高人民检察院检察长。"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((removal))
 
-@[legal_source] def source2018Art63Heading : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨63,0⟩ "1"
-    "全国人民代表大会有权罢免下列人员："
 
 /-- 第63条总句的罢免行为与各项对象共同作为解释依据，不把提名路线移入罢免。 -/
 @[legal_model] def removalPowers : CnLaw.LegalModel (List Power) :=
   ⟨{ removalRouteModelBinding.reading with
-      source := source2018Art63Heading
-      supporting := ⟨source2018Art63p1Item1,.relatedProvision,"首项明列职务。"⟩ :: removalRouteModelBinding.reading.supporting },
+      source := (constitutionFamily.source .amended2018 ⟨63,0⟩ "1" "全国人民代表大会有权罢免下列人员：")
+      supporting := ⟨removalRouteModelBinding.reading.source,.relatedProvision,"首项明列职务。"⟩ :: removalRouteModelBinding.reading.supporting },
    officeUniverse.map removal⟩
 
 @[legal_model] def removalPowerMapping : CnLaw.LegalModel.EnumerationMapping removalPowers :=
@@ -148,7 +139,7 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
 
 @[legal_model] def congressPersonnelActionConcepts : CnLaw.LegalModel (Action → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  CnLaw.LegalModel.mk { selectionRouteModelBinding.reading with supporting := selectionRouteModelBinding.reading.supporting ++ [⟨source2018Art63Heading,.relatedProvision,"罢免的共同动作。"⟩] }
+  CnLaw.LegalModel.mk { selectionRouteModelBinding.reading with supporting := selectionRouteModelBinding.reading.supporting ++ [⟨removalPowers.reading.source,.relatedProvision,"罢免的共同动作。"⟩] }
     (fun
       | .elect => [.elect]
       | .decideNominee => [.decide]

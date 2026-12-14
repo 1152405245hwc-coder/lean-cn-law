@@ -82,31 +82,24 @@ theorem stateLegislativePower_iff (actor : OrgId) :
   | .interpretStatute => some .statuteMeaning
   | _ => none
 
-@[legal_source] def source2018Art67p1Item1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.1"
-    "（一）解释宪法，监督宪法的实施；"
-
-@[legal_source] def source2018Art67p1Item4 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.4"
-    "（四）解释法律；"
 
 @[legal_model] def standingFunctionsModelBinding : LegalModel
     ((OrgId → StandingCommitteeFunction → Prop) × (StandingCommitteeFunction → Option InterpretiveAuthority.InterpretiveMatter)) :=
-  ⟨{ source := source2018Art67p1Item1, methods := [.literal,.systematic]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.1" "（一）解释宪法，监督宪法的实施；"), methods := [.literal,.systematic]
      conclusion := "常委会解释宪法、监督宪法实施以及解释法律；三项权力同属该机关，但解释对象与监督行为不同。"
      scopeNote := "第一项有两项职能，第四项法律解释单列；不自动认定具体解释文件有效。"
-     supporting := [⟨source2018Art67p1Item4,.relatedProvision,"解释法律的独立依据。"⟩] },
+     supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.4" "（四）解释法律；"),.relatedProvision,"解释法律的独立依据。"⟩] },
    (holdsArt67Function, StandingCommitteeFunction.interpretiveMatter)⟩
 
 @[legal_model] def standingItem1Binding : LegalModel (List StandingCommitteeFunction) :=
-  ⟨{ source := source2018Art67p1Item1, methods := [.literal]
+  ⟨{ source := standingFunctionsModelBinding.reading.source, methods := [.literal]
      conclusion := "第一项同时包括解释宪法和监督宪法实施，不能漏掉其一。"
      scopeNote := "本项所列二项职能，不包含第四项解释法律。" },
    ([.interpretConstitution,.superviseImplementation,.interpretStatute] : List StandingCommitteeFunction).filter
      (fun f => f.item == 1)⟩
 
 @[legal_model] def standingItem4Binding : LegalModel (List StandingCommitteeFunction) :=
-  ⟨{ source := source2018Art67p1Item4, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.4" "（四）解释法律；"), methods := [.literal]
      conclusion := "第四项单列解释法律；不与解释宪法或监督宪法实施混同。"
      scopeNote := "仅核对该项明列职能。" },
    ([.interpretConstitution,.superviseImplementation,.interpretStatute] : List StandingCommitteeFunction).filter

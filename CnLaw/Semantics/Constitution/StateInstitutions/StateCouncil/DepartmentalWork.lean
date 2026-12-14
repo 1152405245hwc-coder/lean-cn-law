@@ -36,12 +36,9 @@ body、head 与 meeting 必须匹配，实际事项还须为本部门重大问�
     | _, _ => false
   (FactStatus.ofBool (matchesBody && head == StateCouncil.responsibleOffice body)).and majorMatterOfDepartment
 
-@[legal_source] def departmentalHeadsBindingSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨90,0⟩ "1"
-    "国务院各部部长、各委员会主任负责本部门的工作；召集和主持部务会议或者委员会会议、委务会议，讨论决定本部门工作的重大问题。"
 
 @[legal_model] def departmentalHeadsBinding : CnLaw.LegalModel (List Personnel.Office) :=
-  ⟨{ source := departmentalHeadsBindingSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨90,0⟩ "1" "国务院各部部长、各委员会主任负责本部门的工作；召集和主持部务会议或者委员会会议、委务会议，讨论决定本部门工作的重大问题。"), methods := [.literal]
      conclusion := "各部部长与各委员会主任负责本部门工作。"
      scopeNote := "仅两类主管职务，不推定个案负责者。" },
    [StateCouncil.Body.ministry,.commission].map StateCouncil.responsibleOffice⟩
@@ -55,7 +52,7 @@ body、head 与 meeting 必须匹配，实际事项还须为本部门重大问�
 
 
 @[legal_model] def departmentMeetingsModelBinding : CnLaw.LegalModel (StateCouncil.Body → Personnel.Office → DepartmentMeeting → FactStatus → FactStatus) :=
-  ⟨{ source := departmentalHeadsBindingSource, methods := [.literal]
+  ⟨{ source := departmentalHeadsBinding.reading.source, methods := [.literal]
      conclusion := "部长或主任主持对应会议，讨论决定本部门工作重大问题。"
      scopeNote := "会议种类、负责人与本部门事项须分别对应。" },
    departmentMeeting⟩

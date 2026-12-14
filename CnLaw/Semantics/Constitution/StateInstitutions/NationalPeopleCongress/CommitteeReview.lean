@@ -66,31 +66,25 @@ conflict 逐项表示同一文件与适用上位法的抵触事实。由 foldl �
   (FactStatus.ofBool (actor == npcscOrgId)).and
     ((grounds issuer instrument).foldl (fun found k => found.or (conflict k)) .negated)
 
-@[legal_source] def councilRevocationSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.7"
-    "（七）撤销国务院制定的同宪法、法律相抵触的行政法规、决定和命令；"
 
 @[legal_model] def councilRevocationBinding : LegalModel (OrgId → Issuer → Instrument → (Kind → FactStatus) → FactStatus) :=
-  ⟨{ source := councilRevocationSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.7" "（七）撤销国务院制定的同宪法、法律相抵触的行政法规、决定和命令；"), methods := [.literal]
      conclusion := "国务院的行政法规、决定、命令同宪法或法律抵触时，属于本项撤销事由。"
      scopeNote := "仅国务院文种；不混入第八项地方性法规或决议。"
      externalFacts := ["同一文件及适用宪法、法律的抵触认定。"] }, revocation⟩
 
-@[legal_source] def provincialRevocationSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.8"
-    "（八）撤销省、自治区、直辖市国家权力机关制定的同宪法、法律和行政法规相抵触的地方性法规和决议；"
 
 @[legal_model] def provincialRevocationBinding : LegalModel (OrgId → Issuer → Instrument → (Kind → FactStatus) → FactStatus) :=
-  ⟨{ source := provincialRevocationSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.8" "（八）撤销省、自治区、直辖市国家权力机关制定的同宪法、法律和行政法规相抵触的地方性法规和决议；"), methods := [.literal]
      conclusion := "省级国家权力机关地方性法规、决议同宪法、法律或行政法规抵触时，属于本项撤销事由。"
      scopeNote := "仅省、自治区、直辖市国家权力机关及所列文种，任一抵触成立。"
      externalFacts := ["制定机关、文件性质及适用上位法抵触认定。"] }, revocation⟩
 
 @[legal_model] def revocationGroundsBinding : LegalModel (Issuer → Instrument → List Kind) :=
-  ⟨{ source := councilRevocationSource, methods := [.literal]
+  ⟨{ source := councilRevocationBinding.reading.source, methods := [.literal]
      conclusion := "两项具有不同制定机关、文种及可比较的上位法集合。"
      scopeNote := "类型表达两项文种的共同建模范围，不宣称每类文件在两项均适用。"
-     supporting := [⟨provincialRevocationSource,.relatedProvision,"省级国家权力机关文种及上位法。"⟩] }, grounds⟩
+     supporting := [⟨provincialRevocationBinding.reading.source,.relatedProvision,"省级国家权力机关文种及上位法。"⟩] }, grounds⟩
 
 /- other 表示已核实不属于第7或第8项的制定机关，不是明列主体。 -/
 attribute [legal_auxiliary "两项法定制定机关范围外的分类"] Issuer.other
