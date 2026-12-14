@@ -14,15 +14,15 @@ namespace CnLaw.Semantics.Economic.SeedLaw.Quality
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art48p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", ⟨48, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_031", "2022-03-01", 48, "1"⟩
   quotation := "禁止生产经营假、劣种子。农业农村、林业草原主管部门和有关部门依法打击生产经营假、劣种子的违法行为，保护农民合法权益，维护公平竞争的市场秩序。"
 
 @[legal_source] def art48p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", ⟨48, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_031", "2022-03-01", 48, "2"⟩
   quotation := "下列种子为假种子：（一）以非种子冒充种子或者以此种品种种子冒充其他品种种子的；（二）种子种类、品种与标签标注的内容不符或者没有标签的。"
 
 @[legal_source] def art48p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", ⟨48, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_05_031", "2022-03-01", 48, "3"⟩
   quotation := "下列种子为劣种子：（一）质量低于国家规定标准的；（二）质量低于标签标注指标的；（三）带有国家规定的检疫性有害生物的。"
 
 /-- 同一批次。各字段依次对应第2款两项中的四种情形和第3款三项。
@@ -126,11 +126,11 @@ theorem label_quality_only (q : FactStatus) :
   cases q <;> decide
 
 @[legal_source] def art74p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", ⟨74, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_031", "2022-03-01", 74, "1"⟩
   quotation := "违反本法第四十八条规定，生产经营假种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子，吊销种子生产经营许可证；违法生产经营的货值金额不足二万元的，并处二万元以上二十万元以下罚款；货值金额二万元以上的，并处货值金额十倍以上二十倍以下罚款。"
 
 @[legal_source] def art75p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_031", "2022-03-01", ⟨75, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_031", "2022-03-01", 75, "1"⟩
   quotation := "违反本法第四十八条规定，生产经营劣种子的，由县级以上人民政府农业农村、林业草原主管部门责令停止生产经营，没收违法所得和种子；违法生产经营的货值金额不足二万元的，并处一万元以上十万元以下罚款；货值金额二万元以上的，并处货值金额五倍以上十倍以下罚款；情节严重的，吊销种子生产经营许可证。"
 
 /-- 违法生产经营货值与闭区间端点均为整数分。先列假种子，再列劣种子。 -/
