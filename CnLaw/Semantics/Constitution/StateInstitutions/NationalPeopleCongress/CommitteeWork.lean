@@ -130,13 +130,13 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
   deriving DecidableEq, Repr
 
 /-- 第70条区分各版本明列委员会及因需要设立的其他委员会。后者需外部依据。 -/
-@[legal_model] def establish (edition : CommitteeLists.Edition) (actor : OrgId) (s : Specialty)
+private def establishFor (modern : Bool) (actor : OrgId) (s : Specialty)
     (needed : FactStatus) : FactStatus :=
   if actor != npcOrgId then .negated else
   match s with
   | .other => needed
-  | .law => .ofBool (edition == .amended2004)
-  | .constitutionAndLaw => .ofBool (edition == .amended2018)
+  | .law => .ofBool (!modern)
+  | .constitutionAndLaw => .ofBool (modern)
   | _ => .established
 
 /-- 第70条第1款常委会的领导关系以闭会为前提。 -/
@@ -147,23 +147,32 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
   CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨70,0⟩ "1"
     "全国人民代表大会设立民族委员会、宪法和法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
 
-@[legal_model] def specialCommitteeEstablishmentModelBinding :=
-  CnLaw.LegalModel.mk
-    { source := source2018Art70p1, methods := [.literal]
-      conclusion := "人大设立明列专门委员会；其他专门委员会取决于需要，闭会时受常委会领导。"
-      scopeNote := "委员会类型按版本区分；需要及闭会为事实。" }
-    (((establish, recessLeadership)))
-
 @[legal_source] def source2004Art70p1 : CnLaw.LawSource.SourceText :=
   CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨70,0⟩ "1"
     "全国人民代表大会设立民族委员会、法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
 
-@[legal_model] def historicSpecialCommitteeBinding :=
-  CnLaw.LegalModel.mk
-    { source := source2004Art70p1, methods := [.literal]
-      conclusion := "2004年本款明列法律委员会；其他委员会须有需要。"
-      scopeNote := "不把后版宪法和法律委员会名称反投历史版本。" }
-    ((establish .amended2004))
+/-- 两版共享设立判断，法律委员会和宪法和法律委员会的明列范围由真实版别绑定区分。 -/
+@[legal_versioned_model] def specialCommitteeModel :=
+  CnLaw.LegalModel.Versioned.ofCases constitutionFamily establishFor [
+    ({ source := source2004Art70p1, methods := [.literal,.historical]
+       conclusion := "2004年本款明列法律委员会；其他委员会须有需要。"
+       scopeNote := "不把后版宪法和法律委员会名称反投历史版本。" }, false),
+    ({ source := source2018Art70p1, methods := [.literal,.historical]
+       conclusion := "人大设立明列专门委员会；其他专门委员会取决于需要，闭会时受常委会领导。"
+       scopeNote := "委员会类型按版本区分；需要及闭会为事实。" }, true)
+  ] (projectionNames := ["historicSpecialCommitteeBinding","specialCommitteeEstablishmentModelBinding"])
+
+@[legal_auxiliary "输入版别由本组实际法源绑定自动派生"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition specialCommitteeModel.supported
+
+/-- 仅在本组已绑定版别下选择设立规则。 -/
+@[legal_model] def establish (edition : Edition) (actor : OrgId) (s : Specialty)
+    (needed : FactStatus) : FactStatus :=
+  specialCommitteeModel.expectedAt edition actor s needed
+
+/-- 闭会领导关系是独立程序条件，不由委员会列举的判断推出。 -/
+@[legal_model] def specialCommitteeLeadershipBinding :=
+  CnLaw.LegalModel.mk specialCommitteeEstablishmentModelBinding.reading recessLeadership
 
 /-- other 仅是条文明确的开放列举表示，须另查设立需要；不得从该构造子生成一个具体委员会。 -/
 @[legal_model] def specialtyTypes2018 : CnLaw.LegalModel (List Specialty) :=
