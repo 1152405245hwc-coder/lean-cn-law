@@ -15,7 +15,7 @@ namespace CnLaw.Semantics.Biosecurity
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art60p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_018", "2024-04-26", ⟨60, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_07_018", "2024-04-26", 60, "3"⟩
   quotation := "任何单位和个人未经批准，不得擅自引进、释放或者丢弃外来物种。"
 
 /-- 禁令同时约束单位和自然人。 -/
@@ -96,11 +96,11 @@ theorem excluded_iff (w : Actor) (a : Act) (x d p : FactStatus) :
   cases x <;> cases d <;> cases p <;> decide
 
 @[legal_source] def art81p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_018", "2024-04-26", ⟨81, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_018", "2024-04-26", 81, "1"⟩
   quotation := "违反本法规定，未经批准，擅自引进外来物种的，由县级以上人民政府有关部门根据职责分工，没收引进的外来物种，并处五万元以上二十五万元以下的罚款。"
 
 @[legal_source] def art81p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_018", "2024-04-26", ⟨81, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_018", "2024-04-26", 81, "2"⟩
   quotation := "违反本法规定，未经批准，擅自释放或者丢弃外来物种的，由县级以上人民政府有关部门根据职责分工，责令限期捕回、找回释放或者丢弃的外来物种，处一万元以上五万元以下的罚款。"
 
 /-- 对拟处罚金额的核对与两项措施分别输出。recovery 指责令限期捕回、找回，
