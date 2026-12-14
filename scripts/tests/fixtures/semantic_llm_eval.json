@@ -1,0 +1,66 @@
+{
+  "schema": "inverse-v1",
+  "model": "local-qwen",
+  "suite": "eval",
+  "rounds": 4,
+  "lean": "4.36.0",
+  "output_token_limit": 128,
+  "modules": {"injury": "13cc408fd590770decef313377854d11c0b9030ea19cbe5001144201d2883b15", "term": "90b4a0cdddd45a145992f5613007b6b1bedf17fe27980c9d0e027a54240f95a7", "consumer": "b8fe3eeddeb7bd85e2457fe13cf26147a267272e0a86b5d6b71d605e829a90bf", "reserve": "6f9283ef24281a9af74070ab8d4362804e6cb84710cd96c17048e91293aa23da", "arbitration": "7cc9886a122e9bae9559d5fdcc458ee5cf1a991b0dd08b8ed8212f62d094186a"},
+  "summary": {"tasks": 5, "attempts": 19, "first_pass": 0, "proved": 2, "repaired_after_refutation": 2, "inconclusive": 0, "exhausted": 3},
+  "cases": [
+    {
+      "case": "injury",
+      "status": "proved",
+      "samples": [[0, 20], [59, 20], [62, 18], [70, 10], [72, 8], [76, 5], [90, 5]],
+      "attempts": [
+        {"prompt_sha256": "586fee7d740f19ae99a0531663c9e81ee2ea6f8d2d9e66b0bad1cd190c86b518", "candidate": {"lower": 6, "upper": 12}, "status": "refuted", "feedback": {"x": 68, "f(x)": 12, "should_be_inside": true}, "certificate": "theorem discrepancy : personalInjuryYears 68 = 12 ∧ ¬ ((6 ≤ personalInjuryYears 68 ∧ personalInjuryYears 68 ≤ 12) ↔ (6 ≤ 68 ∧ 68 ≤ 12)) := by decide"},
+        {"prompt_sha256": "1c4b4c8fc0cfa74aecf334c15c90a4c022798487f90dde9873764ece444b3e80", "candidate": {"lower": 63, "upper": 75}, "status": "refuted", "feedback": {"x": 67, "f(x)": 13, "should_be_inside": false}, "certificate": "theorem discrepancy : personalInjuryYears 67 = 13 ∧ ¬ ((6 ≤ personalInjuryYears 67 ∧ personalInjuryYears 67 ≤ 12) ↔ (63 ≤ 67 ∧ 67 ≤ 75)) := by decide"},
+        {"prompt_sha256": "33ab75ae1bdbd2b9eae93fc6f878ead3c62738afc5b73fb9479e1aae2ae4f854", "candidate": {"lower": 68, "upper": 75}, "status": "refuted", "feedback": {"x": 75, "f(x)": 5, "should_be_inside": false}, "certificate": "theorem discrepancy : personalInjuryYears 75 = 5 ∧ ¬ ((6 ≤ personalInjuryYears 75 ∧ personalInjuryYears 75 ≤ 12) ↔ (68 ≤ 75 ∧ 75 ≤ 75)) := by decide"},
+        {"prompt_sha256": "b9c1341fb22963f6e202675a8164c7fbc6b4fbcb8c526764560bcc2de7343731", "candidate": {"lower": 68, "upper": 74}, "status": "proved", "lean": "import CnLaw.Semantics.CivilCommercial.Tort.PersonalInjuryYears\nopen CnLaw.Semantics.CivilProcedureAndCompensation\ntheorem inverse_injury (x : Nat) : (6 ≤ personalInjuryYears x ∧ personalInjuryYears x ≤ 12) ↔ (68 ≤ x ∧ x ≤ 74) := by\n  unfold personalInjuryYears\n  (repeat' split) <;> omega\n#print axioms inverse_injury\n", "audit": "'inverse_injury' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+      ]
+    },
+    {
+      "case": "term",
+      "status": "exhausted",
+      "samples": [[0, 240], [360, 240], [400, 240], [410, 240], [430, 300], [480, 300], [600, 300]],
+      "attempts": [
+        {"prompt_sha256": "e5edeafe2c0632d16d450bd2e205d7f3bee059bcba79bd0a0676d784bf552dd1", "candidate": {"lower": 430, "upper": 600}, "status": "refuted", "feedback": {"x": 420, "f(x)": 300, "should_be_inside": true}, "certificate": "theorem discrepancy : art69CapMonths 420 = 300 ∧ ¬ ((300 ≤ art69CapMonths 420 ∧ art69CapMonths 420 ≤ 300) ↔ (430 ≤ 420 ∧ 420 ≤ 600)) := by decide"},
+        {"prompt_sha256": "297acddee3069e95bc6f39338a898a34980c43cbf69e86eab3d9b38e0dd58346", "candidate": {"lower": 411, "upper": null}, "status": "refuted", "feedback": {"x": 419, "f(x)": 240, "should_be_inside": false}, "certificate": "theorem discrepancy : art69CapMonths 419 = 240 ∧ ¬ ((300 ≤ art69CapMonths 419 ∧ art69CapMonths 419 ≤ 300) ↔ (411 ≤ 419)) := by decide"},
+        {"prompt_sha256": "1044e63974289fd9ca90d818ad728c5665d501ec59060b2a92bbae2744d666ef", "candidate": {"lower": 420, "upper": 600}, "status": "refuted", "feedback": {"x": 601, "f(x)": 300, "should_be_inside": true}, "certificate": "theorem discrepancy : art69CapMonths 601 = 300 ∧ ¬ ((300 ≤ art69CapMonths 601 ∧ art69CapMonths 601 ≤ 300) ↔ (420 ≤ 601 ∧ 601 ≤ 600)) := by decide"},
+        {"prompt_sha256": "a09a4b306511de3f595ed9f5f363a58d8ea7f95c94aa40081b4cddb2c6bdc9e0", "candidate": {"lower": 420, "upper": 600}, "status": "duplicate", "feedback": {"x": 601, "f(x)": 300, "should_be_inside": true}}
+      ]
+    },
+    {
+      "case": "consumer",
+      "status": "proved",
+      "samples": [[0, 50000], [10000, 50000], [16000, 50000], [17000, 51000], [19000, 57000], [21000, 63000], [30000, 90000]],
+      "attempts": [
+        {"prompt_sha256": "7716f687e72915b543fac39672b7461e9fcc817ff68e09d5c508e30007f34e0c", "candidate": {"lower": 10000, "upper": 21000}, "status": "refuted", "feedback": {"x": 16666, "f(x)": 50000, "should_be_inside": false}, "certificate": "theorem discrepancy : additionalFen 16666 = 50000 ∧ ¬ ((50001 ≤ additionalFen 16666 ∧ additionalFen 16666 ≤ 60000) ↔ (10000 ≤ 16666 ∧ 16666 ≤ 21000)) := by decide"},
+        {"prompt_sha256": "308da77f618a9949f24bb18db50794a89fe61b7f16866150c42aae162122a777", "candidate": {"lower": 16667, "upper": 20999}, "status": "refuted", "feedback": {"x": 20001, "f(x)": 60003, "should_be_inside": false}, "certificate": "theorem discrepancy : additionalFen 20001 = 60003 ∧ ¬ ((50001 ≤ additionalFen 20001 ∧ additionalFen 20001 ≤ 60000) ↔ (16667 ≤ 20001 ∧ 20001 ≤ 20999)) := by decide"},
+        {"prompt_sha256": "aed71f0b19418a453870b5a18fae32cea90fb67cd14d2a7957e03458bf5b6174", "candidate": {"lower": 16667, "upper": 20000}, "status": "proved", "lean": "import CnLaw.Semantics.CivilCommercial.ConsumerProtection.Fraud\nopen CnLaw.Semantics.ConsumerFraud\ntheorem inverse_consumer (x : Nat) : (50001 ≤ additionalFen x ∧ additionalFen x ≤ 60000) ↔ (16667 ≤ x ∧ x ≤ 20000) := by\n  unfold additionalFen\n  (repeat' split) <;> omega\n#print axioms inverse_consumer\n", "audit": "'inverse_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]"}
+      ]
+    },
+    {
+      "case": "reserve",
+      "status": "exhausted",
+      "samples": [[0, 0], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1], [9, 1], [10, 1], [11, 2], [16, 2], [23, 3], [60, 6], [101, 11]],
+      "attempts": [
+        {"prompt_sha256": "5c6271e79384214cf2c72c571b25668bdf8f941199d9526f62da81657de76b81", "status": "invalid", "feedback": "invalid proposal, follow the schema exactly"},
+        {"prompt_sha256": "3ff4ccb62f5eb385dc6d509d3dce2b0758db062fcc91d24f4602787b36db4f94", "candidate": {"a": 1, "b": 1, "c": 2}, "status": "refuted", "feedback": {"x": 3, "f(x)": 1, "y": 2, "should_hold": false}, "certificate": "theorem discrepancy : tenPctCeilFen 3 = 1 ∧ ¬ ((2 ≤ tenPctCeilFen 3) ↔ (2 * 2 ≤ 1 * 3 + 1)) := by decide"},
+        {"prompt_sha256": "462f41f3de6188a280ce00749811570eda0085d7390b9eff0fe377a3e136e8d7", "status": "invalid", "feedback": "invalid proposal, follow the schema exactly"},
+        {"prompt_sha256": "8a3e69e38721db5b5c2214ceb933b58dcc65c2149b0fdc3a0afbd824b22e1b4d", "candidate": {"a": 10, "b": 0, "c": 1}, "status": "refuted", "feedback": {"x": 1, "f(x)": 1, "y": 10, "should_hold": false}, "certificate": "theorem discrepancy : tenPctCeilFen 1 = 1 ∧ ¬ ((10 ≤ tenPctCeilFen 1) ↔ (1 * 10 ≤ 10 * 1 + 0)) := by decide"}
+      ]
+    },
+    {
+      "case": "arbitration",
+      "status": "exhausted",
+      "samples": [[0, 0], [1, 12], [2, 24], [3, 36], [4, 48], [5, 60], [9, 108], [10, 120], [11, 132], [16, 192], [23, 276], [60, 720], [101, 1212]],
+      "attempts": [
+        {"prompt_sha256": "ca19ba2386f0a72e1e552ba468398d921b0f04b1f08bfbf3de13428fafd64955", "status": "invalid", "feedback": "invalid proposal, follow the schema exactly"},
+        {"prompt_sha256": "3856f216ccf1cd29940060451bd4a536557d8bd2403658df037b5ae56be98105", "status": "invalid", "feedback": "invalid proposal, follow the schema exactly"},
+        {"prompt_sha256": "7ff26f9cf76b1ae2cee43cd5ee7bec26829f1d498f38a6bc4d4cbf7ee3fe1831", "status": "invalid", "feedback": "invalid proposal, follow the schema exactly"},
+        {"prompt_sha256": "9569d512823afc59325edfb20e8900019c31b0bad4e81be7d63f29fe8a9fb45a", "status": "invalid", "feedback": "invalid proposal, follow the schema exactly"}
+      ]
+    }
+  ]
+}
