@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_06_024",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.application_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "29",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.before_anniversary"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.targeted_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "30",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.disguised_method"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.parties_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.conduct_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.oversight_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.assets_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.online_iff"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.platform_absent"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.website_optional"
+  },
+  {
+    "law_id": "cn_06_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.Charity.Fundraising",
+    "theorem": "CnLaw.Semantics.CharityFundraising.independent_partner"
+  }
+]

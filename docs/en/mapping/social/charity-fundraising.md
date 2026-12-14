@@ -1,0 +1,17 @@
+## Charity Law · Targeted fundraising and joint online public appeals
+
+The [amended statute](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=99528) (`cn_06_024`) was amended on 29 December 2023. The [amendment](https://mzt.hunan.gov.cn/mzt/xxgk/zcfg/gjjfg/202403/t20240311_33144798.html) took effect on 5 September 2024. The [Lean model](../../../../CnLaw/Semantics/Social/Charity/Fundraising.lean) uses the theorem prefix `CnLaw.Semantics.CharityFundraising`.
+
+| Provisions | Question tested | Public theorems |
+| --- | --- | --- |
+| Arts. 22(1) and 29(1) | Registration opens the window for targeted fundraising. A charity must have been lawfully registered for a full year to meet the time condition for applying to its registering civil affairs authority for public fundraising status. | `application_iff`, `before_anniversary` |
+| Arts. 29(2) and 30, referring to Art. 23(1) | Check registration, the defined audience and required explanations. Rule out both direct and disguised use of public fundraising methods. | `targeted_iff`, `disguised_method` |
+| Art. 26(1) | Check charitable purpose and both parties’ status. The qualified charity conducts the appeal. Its unqualified partner cannot do so independently. Check assessment, a lawful written agreement, partner details in the plan, guidance and supervision. | `parties_iff`, `conduct_iff`, `oversight_iff` |
+| Art. 26(2) | The charity manages and accounts for the assets and brings all receipts and payments into its account. Accounting alone is insufficient. | `assets_iff` |
+| Arts. 27(1) and 26 | A joint public appeal online also requires a platform designated by the State Council’s civil affairs department. The charity’s website is optional and cannot replace that platform. Using the platform cannot cure independent fundraising by the partner. | `online_iff`, `platform_absent`, `website_optional`, `independent_partner` |
+
+Count completed calendar anniversaries, starting at zero on registration and reaching one on the first anniversary. No fixed day count is assumed. If registration is confirmed but duration is unknown, the start condition for targeted fundraising holds while the application threshold is unresolved. Meeting that threshold never proves a certificate has been issued. Direct issuance under Article 22(2), application materials, review and actual issuance lie outside the test.
+
+Consider a fully explained appeal to members only. Even if direct use of public methods is ruled out, uncertainty about disguised use leaves the targeted check unresolved. The audience, disclosures including purpose and use, and public methods are open categories. Article 23(1) supplies the reference for Article 30. Classifying the conduct requires external findings.
+
+Each joint check concerns one campaign. Failure of a party condition only excludes this route. Even with a written agreement and a designated platform, the partner running its own appeal defeats the test. Where all else holds but inclusion of all flows in the charity’s account is unknown, the result remains open. The channels are checked over the same interval, with concurrent website use recorded separately. [Articles 17 and 18 of the implementing measures](https://www.gov.cn/gongbao/2024/issue_11646/material/gwygb202429.pdf#page=45) also address publication on official accounts and detailed assessment and agreement requirements. Those details, filings, platform operators’ duties, overall legality and penalties are outside this model.
