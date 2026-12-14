@@ -14,27 +14,27 @@ namespace CnLaw.Semantics.Energy
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art36p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_024", "2024-11-08", ⟨36, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_024", "2024-11-08", 36, "1"⟩
   quotation := "承担电力、燃气、热力等能源供应的企业，应当依照法律、法规和国家有关规定，保障营业区域内的能源用户获得安全、持续、可靠的能源供应服务，没有法定或者约定事由不得拒绝或者中断能源供应服务，不得擅自提高价格、违法收取费用、减少供应数量或者限制购买数量。"
 
 @[legal_source] def art36p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_024", "2024-11-08", ⟨36, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_024", "2024-11-08", 36, "2"⟩
   quotation := "前款规定的企业应当公示服务规范、收费标准和投诉渠道等，并为能源用户提供公共查询服务。"
 
 @[legal_source] def art43p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_024", "2024-11-08", ⟨43, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_024", "2024-11-08", 43, "2"⟩
   quotation := "能源输送管网设施运营企业应当完善公平接入和使用机制，按照规定公开能源输送管网设施接入和输送能力以及运行情况的信息，向符合条件的企业等经营主体公平、无歧视开放并提供能源输送服务。"
 
 @[legal_source] def art45p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_024", "2024-11-08", ⟨45, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_024", "2024-11-08", 45, "2"⟩
   quotation := "依法实行政府定价或者政府指导价的能源价格，定价权限和具体适用范围以中央和地方的定价目录为依据。制定、调整实行政府定价或者政府指导价的能源价格，应当遵守《中华人民共和国价格法》等法律、行政法规和国家有关规定。能源企业应当按照规定及时、真实、准确提供价格成本等相关数据。"
 
 @[legal_source] def art65p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_024", "2024-11-08", ⟨65, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_07_024", "2024-11-08", 65, "2"⟩
   quotation := "有关单位应当按照规定向能源主管部门和其他有关部门报送相关信息。"
 
 @[legal_source] def art72p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_024", "2024-11-08", ⟨72, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_024", "2024-11-08", 72, "1"⟩
   quotation := "违反本法规定，有下列情形之一的，由县级以上人民政府能源主管部门或者其他有关部门按照职责分工责令改正，给予警告或者通报批评；拒不改正的，处十万元以上二十万元以下的罚款：（一）承担电力、燃气、热力等能源供应的企业未公示服务规范、收费标准和投诉渠道等，或者未为能源用户提供公共查询服务；（二）能源输送管网设施运营企业未按照规定公开能源输送管网设施接入和输送能力以及运行情况信息；（三）能源企业未按照规定提供价格成本等相关数据；（四）有关单位未按照规定向能源主管部门或者其他有关部门报送相关信息。"
 
 /-- 第36条第2款。公示是否完整按适用范围核定，公共查询另查。 -/
