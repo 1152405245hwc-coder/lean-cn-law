@@ -66,12 +66,14 @@ def commencementRegressions (model : LegalModel CnLaw.TemporalValidity.Directive
   let wrongEdition := compare model {snapshot with edition := snapshot.edition ++ "-other"}
   let unsupported := compare model (mutate model snapshot (fun r => {r with scope := "未核对的局部范围"}))
   let contradictory := compare model (mutate model snapshot (fun r => {r with when := different}))
+  let missingDate := compare model (mutate model snapshot (fun r => {r with when := ""}))
   [baseline == ⟨some true, some true⟩,
    shifted == ⟨some true, some false⟩,
    wrongQuote == ⟨some false, some true⟩,
    noExtraction == ⟨none, none⟩,
    wrongEdition == ⟨none, none⟩,
    unsupported == ⟨some true, none⟩,
-   contradictory == ⟨some true, none⟩]
+   contradictory == ⟨some true, none⟩,
+   missingDate == ⟨some true, none⟩]
 
 end CnLawNormVerify.TemporalValidity
