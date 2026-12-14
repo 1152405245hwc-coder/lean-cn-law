@@ -1,27 +1,9 @@
 name: Sync Contributors Wall
 
 on:
-  push:
-    branches: [main]
-  # Observe PR verification requests from main. Never consume PR code or artifacts.
-  workflow_run:
-    workflows: ["Verify Lean 4 Formalization & Corpus Sync"]
-    types: [requested]
-  issues:
-    types: [opened]
-  issue_comment:
-    types: [created]
-  pull_request_review:
-    types: [submitted]
-  pull_request_review_comment:
-    types: [created]
-  discussion:
-    types: [created]
-  discussion_comment:
-    types: [created]
   schedule:
-    # Pick up contributions that arrived while a batch was being verified.
-    - cron: "17,47 * * * *"
+    # Batch all public contribution types, offset from the hourly status sync.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -37,19 +19,7 @@ jobs:
     concurrency:
       group: contributor-wall
       cancel-in-progress: false
-    # The scheduled API scan also covers PRs that have no CI run yet.
-    if: >-
-      github.actor != 'github-actions[bot]' &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request') &&
-      (github.event_name != 'push' || (
-        !contains(github.event.head_commit.message, '[skip ci]') &&
-        !startsWith(github.event.head_commit.message, 'chore(sync):') &&
-        !startsWith(github.event.head_commit.message, 'chore(contributors):')
-      )) &&
-      (github.event_name != 'pull_request_review' ||
-       github.event.pull_request.head.repo.full_name == github.repository) &&
-      (github.event_name != 'pull_request_review_comment' ||
-       github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main (trusted base)

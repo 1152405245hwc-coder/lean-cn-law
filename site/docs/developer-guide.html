@@ -91,6 +91,8 @@
 │   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
 │   ├── build_defect_ledger.py # 汇总七通道并构建去重双桶统一缺陷账本 results/unified_defects_ledger.json（含 --check / --check-topic）
 │   ├── build_site.py       # 合成双语研究报告、进度仪表盘、疑似漏洞复核中心与在线项目文档（含 --check / --check-topic）
+│   ├── build_review.py     # 生成在线及离线复核页、试点页
+│   ├── generation/site_output.py # 按需写入文件、生成 Pages 发布目录并检查本地链接
 │   ├── repo_rsi_digest.py  # Owner RSI 治理健康度摘要与高信噪比 Issue/PR 标签分流引擎
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
@@ -102,6 +104,7 @@
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
 ├── docs/                   # 中英双语研究文档、分片映射（mapping/）、专题笔记（topics/&lt;dept&gt;/）、开发者指南与维护者手册（含 docs/en/）
 ├── site/                   # 中英双语在线门户、assets/{app.js, contributors.json}、分期报告与科普页面
+├── build/site/             # 由 --output-dir 生成的 Pages 发布目录，Git 忽略
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
@@ -166,6 +169,11 @@ python scripts/verify_all.py --base &quot;&lt;base-ref&gt;&quot;</code></pre>
 <p>登记逐条语料时，将 <code>format</code> 设为 <code>per_article_dir</code>、<code>local_file</code> 设为目录路径，并在 <code>files_sha256</code> 对象中记录每个文件相对于该目录的路径（例如 <code>第001条.md</code>、<code>attachments/notice.pdf</code>）及整文件 SHA-256。骨架和引用原文仍从目录顶层的法条 Markdown 读取。版本级 <code>sha256</code> 对该对象的 UTF-8 字节计算，使用 <code>json.dumps(files_sha256, ensure_ascii=False, sort_keys=True, separators=(&quot;,&quot;, &quot;:&quot;))</code> 序列化且不添加末尾换行。任何文件缺失、新增或内容变化时，核验会给出仓库相对路径。</p>
 <p>单文件和逐条语料的 <code>local_file</code> 均使用仓库相对路径，<code>files_sha256</code> 中的成员路径以语料目录为基准。使用正斜杠分隔路径，省略 <code>.</code>、<code>..</code> 和盘符。语料入口、其仓库内的上级目录及逐条目录的成员不得使用符号链接或 Windows 重解析点。</p>
 <p>引用去重同时区分来源、目标、解析状态与错误诊断。同一端点的合法引用和非法引用分别保留，不同错误各有独立的机械发现 ID；同一诊断的重复引用仍合并。因此，调整两处引用的排列顺序不会把错误诊断隐藏在合法引用之后。</p>
+<h3>生成和检查静态站点</h3>
+<div class="table-scroll"><table><thead><tr><th>场景</th><th>在仓库根目录运行</th><th>检查或写入范围</th></tr></thead><tbody><tr><td>更新文档</td><td><code>python scripts/build_site.py --exclude-phase3</code></td><td>只刷新双语文档和跳转页，保留仪表盘、研究页、缺陷中心和复核页面</td></tr><tr><td>专题 PR</td><td><code>python scripts/build_site.py --check-topic --check-links --base &quot;$(git rev-parse origin/main)&quot;</code></td><td>只读核对文档和归档，按基线检查共享页面，在内存中检查本次渲染的完整站点</td></tr><tr><td>刷新共享页面</td><td><code>python scripts/build_site.py --tracked-only</code></td><td><code>sync-status.yml</code> 生成账本与注册表后运行，复核页面留到 <code>--check --check-links</code> 全量检查时渲染</td></tr><tr><td>发布预演</td><td><code>python scripts/build_site.py --check-links --output-dir build/site</code></td><td>在 <code>site/</code> 外的新目录或空目录生成并检查完整站点，用 <code>python -m http.server --directory build/site</code> 预览</td></tr></tbody></table></div>
+<p>共享样式、脚本和数据放在 <code>site/assets/</code>，图片放在 <code>site/figures/</code>。中文页面以 <code>site/</code> 为根目录，英文页面以 <code>site/en/</code> 为根目录。发布预演从工作区复制 Git 已跟踪的静态文件及冻结报告，再写入新渲染的页面，包括 <code>{,en/}review.html</code>、<code>{,en/}pilot.html</code> 和 <code>review-version.json</code>，保留 <code>site/</code> 原状。新增静态资源需先暂存才能进入预览。原地构建只写入内容变化的文件。</p>
+<p>链接检查覆盖 HTML 中的本地文件目标、贡献者和缺陷账本数据，以及四个复核页面的版本与模式。外部网址和页内锚点不在此项检查范围内。新增站点输入时，同步更新 <code>.github/workflows/pages.yml</code> 的推送路径和 <code>scripts/tests/test_site_build.py</code> 的回归用例。同步任务完成时若主分支仍停留在任务开始的提交，项目 Pages 跳过该次重复构建。手动触发会重新构建。只有部署任务有权发布已检查的产物。</p>
+<p>向 <code>main</code> 推送或在 <code>main</code> 上手动触发时，<code>.github/workflows/publish-community.yml</code> 会派发<a href="https://github.com/lean-cn-law/lean-cn-law.github.io/blob/main/.github/workflows/pages.yml" target="_blank" rel="noopener">组织官网发布流程</a>并回报结果。官网流程单独检出本仓库的 <code>main</code>，在已提交的 <code>site/</code> 上运行 <code>python scripts/build_review.py</code>。修改复核页时也要验证这个独立入口。四个页面及版本文件无需提交。使用 <code>python scripts/build_review.py --portable build/review</code> 可导出四个离线页面。</p>
 <h3>从固定镜像批量导入逐条语料</h3>
 <p>在已有项目检出中运行下列命令。镜像提供本地 Git 对象，稀疏检出也可用，只须本地已有指定提交和所选法规的对象。</p>
 <p>git clone https://github.com/lexifina/china-law.git /path/to/china-law<br>git -C /path/to/china-law checkout --detach 8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f<br>python scripts/fetch_corpus.py --mirror /path/to/china-law --only administrative_penalty_law legal_aid_law<br>python scripts/build_skeleton.py<br>python scripts/build_site.py<br>lake build<br>python scripts/verify.py</p>

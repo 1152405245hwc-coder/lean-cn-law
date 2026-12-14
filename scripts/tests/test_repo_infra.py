@@ -188,6 +188,8 @@ class RepoInfraTests(unittest.TestCase):
             "/docs/ROADMAP.md",
             "/docs/en/ROADMAP.md",
             "/.github/",
+            "/.github/workflows/",
+            "/.github/actions/",
         }
         self.assertTrue(
             owner_paths.issubset(allowed_owner_paths),
