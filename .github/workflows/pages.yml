@@ -6,14 +6,44 @@ on:
     paths:
       - "site/**"
       - "scripts/build_site.py"
+      - "scripts/generation/__init__.py"
+      - "scripts/generation/site_output.py"
       - "scripts/build_review.py"
+      - "scripts/practice_portal.py"
+      - "reports/practice-review/verdicts-726/verdicts.jsonl"
+      - "scripts/numeric_rule_trace.py"
+      - "scripts/build_national_skeleton.py"
+      - "scripts/dated_references.py"
+      - "scripts/norm_batch.py"
+      - "scripts/norm_sources.py"
+      - "scripts/build_skeleton.py"
+      - "scripts/citation_index.py"
+      - "scripts/civil_structure.py"
+      - "scripts/corpus_checksums.py"
+      - "scripts/pension_payment_schedule.py"
       - "scripts/build_defect_ledger.py"
+      - "scripts/law_departments.py"
+      - "scripts/national_batch_audit.py"
+      - "scripts/china_law_mirror.py"
+      - "scripts/parsers.py"
+      - "scripts/civil_sources.py"
+      - "scripts/civil_source_specs.json"
+      - "scripts/court_sources.py"
+      - "scripts/review_ledger.py"
+      - "scripts/semantic_coverage.py"
+      - "scripts/sync_registry.py"
+      - "scripts/topic_base.py"
+      - "corpus/manifest.json"
+      - "data/semantic_coverage/**"
       - "results/**"
+      - "reports/skeleton_audit.json"
+      - "reports/national_310_benchmarks.json"
       - "reports/national_300_*"
       - "reports/national_300_semantic_audit/**"
       - "CnLawNational/**"
-      - "CnLaw/Semantics/**"
-      - "CnLaw/Findings/**"
+      - "CnLaw/**"
+      - "CnLaw.lean"
+      - "Main.lean"
       - "docs/**"
       - "CONTRIBUTING.md"
       - "CONTRIBUTING_EN.md"
@@ -27,75 +57,58 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+  pages: read
 
 jobs:
+  build:
+    # Sync jobs may write back with [skip ci]. Compare their starting SHA with
+    # main at completion, even if another commit followed the write-back.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha != github.sha)
+    concurrency:
+      group: pages-build
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out current main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Build and check the complete site before upload
+        run: python3 scripts/build_site.py --check-links --output-dir build/site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v5
-        with:
-          ref: main
-          fetch-depth: 2
-
-      - name: Check whether Pages deployment is needed
-        id: check_deploy
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
-        run: |
-          if [ "$EVENT_NAME" != "workflow_run" ]; then
-            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          python3 - <<'PY'
-          import datetime, os, subprocess
-          started = os.environ.get("RUN_STARTED_AT", "")
-          run_ts = int(datetime.datetime.fromisoformat(started.replace("Z", "+00:00")).timestamp()) if started else 0
-          commit_ts = int(subprocess.check_output(["git", "log", "-1", "--format=%ct"], text=True).strip())
-          changed = subprocess.check_output(["git", "show", "--name-only", "--pretty=", "HEAD"], text=True).splitlines()
-          should = commit_ts >= run_ts and any(p.startswith("site/") for p in changed)
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-              fh.write(f"should_deploy={'true' if should else 'false'}\n")
-          print(f"workflow_run deploy check: commit_ts={commit_ts}, run_ts={run_ts}, should_deploy={should}")
-          PY
-
-      - name: Verify archives and refresh generated online pages
-        if: steps.check_deploy.outputs.should_deploy == 'true'
-        run: python3 scripts/build_site.py
-
-      - name: Stage GitHub Pages site
-        if: steps.check_deploy.outputs.should_deploy == 'true'
-        run: |
-          mkdir -p _site
-          cp -R site/. _site/
-          touch _site/.nojekyll
-
-      - name: Configure GitHub Pages
-        if: steps.check_deploy.outputs.should_deploy == 'true'
-        uses: actions/configure-pages@v6
-
-      - name: Upload Pages artifact
-        if: steps.check_deploy.outputs.should_deploy == 'true'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
       - name: Wait for artifact propagation
-        if: steps.check_deploy.outputs.should_deploy == 'true'
         run: sleep 3
 
       - name: Deploy to GitHub Pages
-        if: steps.check_deploy.outputs.should_deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v5

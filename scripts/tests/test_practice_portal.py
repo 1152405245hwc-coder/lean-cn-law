@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import practice_portal as portal
@@ -19,6 +20,35 @@ class PracticePortalTests(unittest.TestCase):
         self.assertIn('practice=failed"><strong>1</strong>', output)
         self.assertIn('practice=missing"><strong>1</strong>', output)
         self.assertIn('practice=insufficient"><strong>0</strong>', output)
+
+    def test_same_short_id_from_another_source_is_not_review_evidence(self):
+        ledger = {"items": [{"id": "audit:key", "primary_id": "key"}]}
+        records = {"key": {"id": "other:key", "slug": "failed"}}
+        self.assertEqual(portal.matched_verdicts(ledger, records), {})
+        self.assertIn("0 / 1", portal.summary(ledger, records, False))
+        records["key"]["id"] = "audit:key"
+        self.assertEqual(portal.matched_verdicts(ledger, records), records)
+        self.assertIn("does not establish intent", portal.summary(ledger, records, False))
+
+    def test_review_pages_filter_by_live_ledger_and_keep_pilot_blind(self):
+        import build_review
+
+        ledger = {"items": [{"id": "audit:key", "primary_id": "key"},
+                            {"id": "audit:valid", "primary_id": "valid"}]}
+        records = {"key": {"id": "other:key"}, "valid": {"id": "audit:valid"}}
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch("build_defect_ledger.build_ledger", return_value=ledger),
+              patch.object(build_review, "collect", return_value={"pilot": []}),
+              patch.object(portal, "read_verdicts", return_value=records)):
+            build_review.build(destination=Path(tmp))
+            for lang in ("", "en"):
+                for page in ("review.html", "pilot.html"):
+                    text = (Path(tmp) / lang / page).read_text(encoding="utf-8")
+                    payload = json.loads(text.split('id="review-data">')[1].split("</script>")[0])
+                    if page == "review.html":
+                        self.assertEqual(payload["verdicts"], {"valid": records["valid"]})
+                    else:
+                        self.assertNotIn("verdicts", payload)
 
     def test_report_and_invalid_rows(self):
         root = Path(__file__).resolve().parents[2]

@@ -1,0 +1,240 @@
+"""Offline regressions for documentation builds and the deployed Pages tree."""
+
+from contextlib import redirect_stderr, redirect_stdout
+from fnmatch import fnmatchcase
+import io
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import build_review
+import practice_portal
+import build_site
+import sync_registry
+from generation import site_output
+
+
+class BuildTests(unittest.TestCase):
+    def test_docs_only_and_check_never_refresh_deployment_bundles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "site/docs/old.html"
+            with (
+                patch.multiple(build_site, ROOT=root, SITE_DIR=root / "site", ARCHIVE_DIGESTS={},
+                               ZH_DOC_SPECS=[], EN_DOC_SPECS=[], REDIRECT_SPECS=[(target, "new.html", "新")]),
+                patch.object(build_review, "render_outputs") as review,
+                patch.object(build_site, "_load_dashboard_data") as dashboard,
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(build_site.main(["--exclude-phase3", "--check"]), 1)
+                self.assertFalse(target.parent.exists())
+                self.assertEqual(build_site.main(["--exclude-phase3"]), 0)
+                os.utime(target, (100, 100))
+                before = target.stat().st_mtime_ns
+                self.assertEqual(build_site.main(["--exclude-phase3"]), 0)
+                self.assertEqual(target.stat().st_mtime_ns, before)
+                target.write_bytes(target.read_bytes().replace(b"\n", b"\r\n"))
+                self.assertEqual(build_site.main(["--exclude-phase3", "--check"]), 1)
+                self.assertEqual(build_site.main(["--exclude-phase3"]), 0)
+                self.assertEqual(target.read_bytes(), build_site.render_redirect("new.html", "新").encode())
+                review.assert_not_called()
+                dashboard.assert_not_called()
+
+    def test_status_sync_refreshes_tracked_pages_and_checks_the_full_site_once(self):
+        workflow = (ROOT / ".github/workflows/sync-status.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"python3 scripts/build_site.py (.*)", workflow),
+                         ["--tracked-only", "--check --check-links"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site = root / "site"
+            site_output.write_if_changed(root / practice_portal.REPORT, "")
+            site_output.write_if_changed(root / "results/unified_defects_ledger.json", '{"items":[]}')
+            with (
+                patch.multiple(build_site, ROOT=root, SITE_DIR=site, EN_SITE_DIR=site / "en",
+                               ARCHIVE_DIGESTS={}, ZH_DOC_SPECS=[], EN_DOC_SPECS=[], REDIRECT_SPECS=[]),
+                patch.object(build_site, "_load_dashboard_data"),
+                patch.object(build_site, "render_phase3_research", return_value="research"),
+                patch.object(build_site, "render_dashboard_page", return_value="dashboard"),
+                patch.object(build_site, "render_defects_center_page", return_value="defects"),
+                patch.object(build_review, "render_outputs") as review,
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(build_site.main(["--tracked-only"]), 0)
+                review.assert_not_called()
+                self.assertEqual((site / "en/docs/dashboard.html").read_text(), "dashboard")
+                self.assertEqual((site / "assets/defects_ledger.json").read_text(), '{"items":[]}')
+                self.assertEqual(build_site.main(["--check"]), 0)
+                review.assert_called_once_with(root)
+
+    def test_partial_builds_cannot_stage_or_validate_an_incomplete_site(self):
+        for partial in ("--exclude-phase3", "--tracked-only"):
+            for option in (["--output-dir", "build/site"], ["--check-links"], ["--check-topic"]):
+                with self.subTest(partial=partial, option=option), redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit):
+                        build_site.main([partial, *option])
+
+    def test_scans_share_only_identical_sources_within_one_build(self):
+        scan = sync_registry.scan_public_theorems_in_source
+        source = "namespace A\ntheorem proof : True := trivial\nend A\n"
+        with patch.object(sync_registry, "strip_lean_comments_and_strings",
+                          wraps=sync_registry.strip_lean_comments_and_strings) as strip:
+            with self.assertRaisesRegex(ValueError, "aborted"), sync_registry.reuse_theorem_scans():
+                scan(source).clear()
+                self.assertEqual(scan(source), ["A.proof"])
+                self.assertEqual(strip.call_count, 1)
+                self.assertEqual(scan(source.replace("proof", "nextProof")), ["A.nextProof"])
+                lines = {}
+                scan(source, lines=lines)
+                self.assertEqual(lines, {"A.proof": 2})
+                raise ValueError("aborted")
+            scan(source)
+            self.assertEqual(strip.call_count, 4)
+
+    def test_cached_names_do_not_hide_multiline_comment_or_string_boundaries(self):
+        scan = sync_registry.scan_public_theorems_in_source
+        source = '/- note\nmore -/ theorem foo : True := trivial\ndef s := "a\nb"\n'
+        with sync_registry.reuse_theorem_scans():
+            self.assertEqual(scan(source), ["foo"])
+            continued = {}
+            self.assertEqual(scan(source, continued_lines=continued), ["foo"])
+            self.assertEqual(continued, {2: 7, 4: 2})
+            lines = {}
+            continued.clear()
+            scan(source, lines=lines, continued_lines=continued)
+            self.assertEqual(lines, {"foo": 2})
+            self.assertEqual(continued, {2: 7, 4: 2})
+
+    def test_standalone_review_build_writes_version_last_and_only_for_live_pages(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch("build_defect_ledger.build_ledger", return_value={"items": []}),
+            patch.object(practice_portal, "read_verdicts", return_value={}),
+            patch.object(build_review, "collect", side_effect=lambda _, **kwargs: {}),
+            patch.object(build_review, "render", return_value="<html></html>"),
+            patch.object(site_output, "write_if_changed") as write,
+        ):
+            root = Path(tmp)
+            build_review.build(root, check=True)
+            write.assert_not_called()
+            build_review.build(root)
+            pages = ["review.html", "pilot.html", "en/review.html", "en/pilot.html"]
+            written = [call.args[0] for call in write.call_args_list]
+            self.assertEqual(written[-1], root / "site/review-version.json")
+            self.assertCountEqual(written[:-1], [root / "site" / name for name in pages])
+            write.reset_mock()
+            build_review.build(root, destination=root / "portable")
+            self.assertCountEqual([call.args[0] for call in write.call_args_list],
+                                  [root / "portable" / name for name in pages])
+
+    def test_pages_watches_inputs_and_checks_before_upload(self):
+        workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
+        paths = re.findall(r'^      - "([^"]+)"$', workflow.split("  workflow_run:")[0], re.M)
+        for source in (
+            "scripts/build_site.py", "scripts/generation/site_output.py", "scripts/build_review.py",
+            "scripts/generation/__init__.py", "scripts/practice_portal.py", practice_portal.REPORT,
+            "scripts/numeric_rule_trace.py", "scripts/build_national_skeleton.py",
+            "scripts/dated_references.py", "scripts/norm_batch.py", "scripts/norm_sources.py",
+            "scripts/build_skeleton.py", "scripts/citation_index.py", "scripts/civil_structure.py",
+            "scripts/corpus_checksums.py", "scripts/pension_payment_schedule.py",
+            "scripts/build_defect_ledger.py", "scripts/sync_registry.py", "scripts/semantic_coverage.py",
+            "scripts/law_departments.py", "scripts/national_batch_audit.py", "scripts/topic_base.py",
+            "scripts/china_law_mirror.py", "scripts/parsers.py", "scripts/civil_sources.py",
+            "scripts/court_sources.py", "scripts/civil_source_specs.json",
+            "scripts/review_ledger.py", "reports/skeleton_audit.json", "reports/national_310_benchmarks.json",
+            "data/semantic_coverage/example.json", "corpus/manifest.json", "CnLaw/Kernel/Basic.lean",
+            "CnLaw.lean", "Main.lean", "CnLawNational/S/Index.lean", "docs/review/links/example.jsonl",
+            "site/assets/review.js", "results/unified_defects_ledger.json",
+        ):
+            self.assertTrue(any(fnmatchcase(source, p) for p in paths), source)
+        self.assertIn("github.event.workflow_run.head_sha != github.sha", workflow)
+        self.assertIn("persist-credentials: false", workflow)
+        build, deploy = workflow.split("\n  deploy:\n")
+        self.assertIn("scripts/build_site.py --check-links --output-dir build/site", build)
+        self.assertIn("path: build/site", build)
+        self.assertNotIn("touch site/", build)
+        self.assertNotIn(": write", build)
+        self.assertIn("needs: build", deploy)
+        self.assertIn("pages: write", deploy)
+        self.assertIn("id-token: write", deploy)
+        self.assertNotIn("actions/checkout", deploy)
+        order = ["configure-pages", "scripts/build_site.py --check-links", "upload-pages-artifact",
+                 "sleep 3", "deploy-pages"]
+        self.assertEqual(sorted(order, key=workflow.index), order)
+
+
+class SiteOutputTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.site = Path(directory.name)
+        self.revision = "a" * 64
+        self.overlay = {
+            self.site / "assets/contributors.json": '{"contributors":[]}',
+            self.site / "assets/defects_ledger.json": '{"items":[]}',
+            self.site / "review-version.json": json.dumps(self.revision),
+        }
+        for prefix in ("", "en"):
+            for name in ("review.html", "pilot.html"):
+                payload = json.dumps({"revision": self.revision, "practice": name == "pilot.html"})
+                self.overlay[self.site / prefix / name] = f'<script id="review-data">{payload}</script>'
+
+    def test_stage_uses_tracked_assets_and_fresh_pages_without_mutating_the_checkout(self):
+        root = self.site
+        site = root / "site"
+        out = root / "build/site"
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        site_output.write_if_changed(site / "index.html", "old")
+        site_output.write_if_changed(site / "assets/a b.js", "tracked")
+        subprocess.run(["git", "add", "--", "site/index.html", "site/assets/a b.js"], cwd=root, check=True)
+        site_output.write_if_changed(site / "assets/a b.js", "preview")
+        site_output.write_if_changed(site / "draft.html", "private")
+        rendered = {site / "index.html": "new", site / "en/review.html": "review"}
+        site_output.stage_site(site, out, rendered)
+        self.assertEqual((out / "index.html").read_text(), "new")
+        self.assertEqual((out / "assets/a b.js").read_text(), "preview")
+        self.assertEqual((out / "en/review.html").read_text(), "review")
+        self.assertTrue((out / ".nojekyll").is_file())
+        self.assertFalse((out / "draft.html").exists())
+        self.assertEqual((site / "index.html").read_text(), "old")
+        self.assertFalse((site / "en/review.html").exists())
+        self.assertFalse((site / ".nojekyll").exists())
+        for unsafe in (out, site, site / "nested"):
+            with self.assertRaises(ValueError):
+                site_output.stage_site(site, unsafe, rendered)
+
+    def test_overlay_and_written_files_resolve_the_same_local_links(self):
+        (self.site / "index.html").write_text(
+            '<a href="en/pilot.html?from=home#first">pilot</a><a href="/en/">English</a>'
+            '<img src="assets/a%20b.png"><a href="//example.org/">external</a>'
+            '<a href="https://example.org/">external</a><a href="#local">here</a>', encoding="utf-8")
+        self.overlay[self.site / "assets/a b.png"] = "image"
+        self.overlay[self.site / "en/index.html"] = '<div data-ledger-url="../assets/defects_ledger.json"></div>'
+        self.assertEqual(site_output.check_site(self.site, self.overlay), [])
+        self.assertFalse((self.site / "review.html").exists())
+        for path, text in self.overlay.items():
+            site_output.write_if_changed(path, text)
+        self.assertEqual(site_output.check_site(self.site), [])
+        (self.site / "assets/a b.png").unlink()
+        self.assertIn("index.html:1: missing local target assets/a%20b.png", site_output.check_site(self.site))
+
+    def test_rejects_missing_or_mismatched_review_and_dynamic_assets(self):
+        page = self.site / "en/pilot.html"
+        for value in ("", self.overlay[self.site / "review.html"], self.overlay[page].replace(self.revision, "b" * 64)):
+            with self.subTest(value=value):
+                errors = site_output.check_site(self.site, {**self.overlay, page: value})
+                self.assertTrue(any("en/pilot.html" in e for e in errors))
+        del self.overlay[page]
+        self.overlay[self.site / "assets/contributors.json"] = "{}"
+        self.overlay[self.site / "index.html"] = '<script src="missing.js"></script>'
+        errors = site_output.check_site(self.site, self.overlay)
+        for path in ("en/pilot.html", "assets/contributors.json", "missing.js"):
+            self.assertTrue(any(path in e for e in errors))

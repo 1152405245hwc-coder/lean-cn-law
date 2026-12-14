@@ -34,7 +34,7 @@
 
 ## 按 ID 回查
 
-以[原台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/ab259c0c72ffdefb4546f2917b85178ae2b45783/results/unified_defects_ledger.json)为准。合并前期 68 条重点记录、466 条分批复核和 192 条补查，按完整 ID 去重。沿用各批公开资料与检索边界，本轮定向回查重点原文、案例和数值。未穷尽未公开文书、商业库或后续程序。
+以[原台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/results/unified_defects_ledger.json)为准。合并前期 68 条重点记录、466 条分批复核和 192 条补查，按完整 ID 去重。沿用各批公开资料与检索边界，本轮定向回查重点原文、案例和数值。未穷尽未公开文书、商业库或后续程序。
 
 - `id` 为完整关联键，`primary_id` 为短编号，`number` 同时是本文件版本中 JSONL 的行号。跨版本关联用完整 ID。
 - `claim_tested` 记录原题主张或收窄后的检验问题。先读 `scope`、`reason` 和 `limits`，再看 `status` 与 `evidence_group`。

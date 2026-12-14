@@ -39,17 +39,23 @@ def read_verdicts(root):
     return records
 
 
-def summary(ledger, records, zh):
-    counts = Counter()
+def matched_verdicts(ledger, records):
+    """Expose a short lookup key only after checking the source-qualified ID."""
+    matches = {}
     for item in ledger["items"]:
         row = records.get(item["primary_id"])
         if row and row["id"] == item["id"]:
-            counts[row["slug"]] += 1
+            matches[item["primary_id"]] = row
+    return matches
+
+
+def summary(ledger, records, zh):
+    counts = Counter(row["slug"] for row in matched_verdicts(ledger, records).values())
     total = len(ledger["items"])
     paired = sum(counts.values())
     title = "实务判定" if zh else "Practice assessments"
     note = ("仅针对所查情形。利用失败不推定主观意图，已被封堵仅指该分支已有处理路径。AI 辅助整理，仍需独立法学复核。"
-            if zh else "Limited to the scenario tested. Unsuccessful use implies no intent. "
+            if zh else "Limited to the scenario tested. An unsuccessful outcome does not establish intent or lack of intent. "
             "A remedy may cover only one branch. AI-assisted findings need independent legal review.")
     links = [
         f'<a href="defects/index.html?practice={slug}"><strong>{counts[slug]}</strong>{label if zh else english}</a>'
