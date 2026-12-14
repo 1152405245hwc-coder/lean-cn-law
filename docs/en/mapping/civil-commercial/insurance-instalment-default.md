@@ -1,0 +1,13 @@
+## Reinstatement, termination and the cash value of personal insurance
+
+[PRC Insurance Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html), third amendment effective 24 April 2015, Articles 37 and 47. The [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Insurance/InstalmentDefault.lean) takes separate evidence at each stage. Unknown facts remain unresolved. Supply legally assessed day counts after applying the relevant start and extension rules. The final day remains within the period.
+
+| Provision and setting | Boundary proved | Witnesses |
+| --- | --- | --- |
+| Article 37(1), threshold for applying the rule | Reuse [the Article 36 implementation](../../../../CnLaw/Semantics/CivilCommercial/Insurance/CommercialInsurance.lean). Only confirmed suspension after the grace period opens the Article 37 analysis. A valid reduction in cover gives no Article 37 output | `entry_iff`, `reduction_not_suspension` |
+| Article 37(1), actual suspension under Article 36 | Reinstatement requires agreement and actual payment of arrears. At the second anniversary, agreement without payment triggers neither outcome. Absence of agreement then confers a right to terminate | `restoration_iff`, `power_iff`, `incompatible`, `agreement_without_payment`, `anniversary` |
+| Articles 37(2) and 47, contractual cash value outstanding | The insurer's unexercised power alone does not trigger this refund. For a policyholder's effective termination, the independent clock from receipt of notice permits day 30 and shows delay on day 31 | `unexercised`, `insurer_refund_iff`, `insurer_refund_after_suspension`, `holder_delay_iff`, `receipt_unknown`, `two_notices` |
+
+`afterArrears` calls the existing `arrearsEffect` on the result of `graceStatus` and an independently established route for the same policy. For this connection, use the upstream scope of instalment life insurance. Consult those inputs for the reason when the result is `none`. Neither missing evidence nor reduced cover is a finding of suspension.
+
+For `suspended`, determine agreement under applicable judicial findings and [Article 8 of Insurance Law Interpretation III](https://www.court.gov.cn/fabu/xiangqing/16100.html). Check the application, willingness to pay, substantial increase in risk, refusal and deemed consent separately. Lack of a signed agreement alone is inconclusive. Assess the same snapshot up to and including the second calendar anniversary. Later agreement, exercise deadlines and disputes remain outside scope. The two `refunds` queries are separate. The first leaves the insurer's refund deadline open. In the second, timely status does not eliminate the underlying duty.

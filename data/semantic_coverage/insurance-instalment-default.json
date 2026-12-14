@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.entry_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.reduction_not_suspension"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.restoration_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.power_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.incompatible"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.agreement_without_payment"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.anniversary"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.unexercised"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.insurer_refund_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "37",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.insurer_refund_after_suspension"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.holder_delay_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.receipt_unknown"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.InstalmentDefault",
+    "theorem": "CnLaw.Semantics.Insurance.InstalmentDefault.two_notices"
+  }
+]
