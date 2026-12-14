@@ -114,7 +114,7 @@ def institutionFunctionsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.S
   methods := [.literal]
   conclusion := "常委会主持代表选举、召集全国人大会议；全国人大选举主席团和国家监察委员会主任。"
   scopeNote := "分别限于各条明列的行为和机关，不推定相同机关拥有其他职权。"
-  supporting := [⟨source2018Art61p1,.relatedProvision,"会议召集主体。"⟩, ⟨source2018Art61p2,.relatedProvision,"主席团选举。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（七）选举国家监察委员会主任；"),.relatedProvision,"国家监察委员会主任选举。"⟩]
+  supporting := [⟨source2018Art61p1,.relatedProvision,"会议召集主体。"⟩, ⟨source2018Art61p2,.relatedProvision,"主席团选举。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1.7" "（七）选举国家监察委员会主任；"),.relatedProvision,"国家监察委员会主任选举。"⟩]
 
 @[legal_model] def institutionFunctionsModelBinding :=
   CnLaw.LegalModel.mk institutionFunctionsReading (Function.holder)

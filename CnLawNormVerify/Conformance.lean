@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLawNormVerify.Comparison
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Generated.EditionHistory
 import Lean
@@ -227,7 +228,15 @@ private def editionFamilyProblems (env : Environment) (families : Array FamilyOw
 private def hasRegisteredIdentity (laws : List LawIdentity) : Bool :=
   laws.any (fun law => match law with | .registered _ => true | .pending .. => false)
 
-unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) (strictValidity : Bool := false) : MetaM Unit := do
+private def itemPathMismatch (source : SourceText)
+    (structures : List NormSemanticsPilot.SourceStructure) : Option String := do
+  let path ← NormSemanticsPilot.expectedSingleItemPath? source structures
+  let expected := String.intercalate "." (path.map toString)
+  if source.provision.paragraph == expected then none
+  else some s!"printed item source must use verified structural path {expected}, not {source.provision.paragraph}"
+
+unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) (strictValidity : Bool := false)
+    (structures : List NormSemanticsPilot.SourceStructure := []) : MetaM Unit := do
   let env ← getEnv
   let mut errors : Array String := #[]
   let mut roots : Array Name := #[]
@@ -289,6 +298,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         (← Meta.mkAppM ``LegalModel.supporting #[mkConst decl])
       let complete ← Meta.evalExpr (Option Bool) (mkApp (mkConst ``Option [0]) (mkConst ``Bool))
         (← Meta.mkAppM ``LegalModel.readingCompleteness #[mkConst decl])
+      if modules.contains m then
+        for src in ⟨p,q⟩ :: support do
+          if let some message := itemPathMismatch src structures then
+            validityIncomplete := validityIncomplete.insert m
+              ((validityIncomplete.getD m #[]).push s!"{decl}: {message}")
       let related := p.law :: support.map (·.provision.law)
       for family in families do
         if modules.contains family.moduleName then
@@ -669,6 +683,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           errors := errors.push message
       if directType.isConstOf ``SourceText then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
+        if let some message := itemPathMismatch s structures then
+          let issue := s!"{n}: {message}"
+          strictErrors := strictErrors.push issue
+          errors := errors.push issue
         if s.provision.edition.trimAscii.isEmpty || !knownEdition s.provision || !familyEditionKnown families s.provision then
           let message := s!"{n}: missing or unregistered explicit edition"
           strictErrors := strictErrors.push message

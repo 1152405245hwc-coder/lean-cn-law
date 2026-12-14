@@ -17,6 +17,19 @@ from norm_verify_advisory import anchor, parse_diagnostic_span
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_reviewed_parent_scope_is_explicit_and_lexical(self):
+        from generation.build_norm_verify import render_review_scope
+        body = 'open NormSemanticsPilot (lookup)\n-- lookup\ndef x := lookup p snapshot\ndef y := xs.lookup key\ndef z := "lookup"\n'
+        self.assertEqual(render_review_scope(body, False), body)
+        rendered = render_review_scope(body, True)
+        self.assertIn("open NormSemanticsPilot (lookupRecordedParent)", rendered)
+        self.assertIn("def x := lookupRecordedParent p snapshot", rendered)
+        self.assertIn("-- lookup", rendered)
+        self.assertIn("def y := xs.lookup key", rendered)
+        self.assertIn('def z := "lookup"', rendered)
+        with self.assertRaisesRegex(ValueError, "does not call lookup"):
+            render_review_scope('-- lookup\ndef y := xs.lookup key\n', True)
+
     def test_negation_boundaries(self):
         cases = [
             ("不", "满十日", "lt", "ge"),

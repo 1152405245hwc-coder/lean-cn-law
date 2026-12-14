@@ -122,10 +122,10 @@ def oversightReadingFor (source : SourceText) (conclusion : String) :
 @[legal_versioned_model]
 def oversightModel :=
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (organs : List OversightTarget) => organs) [
-    .at .amended2004 ⟨67,0⟩ "1" "（六）监督国务院、中央军事委员会、最高人民法院和最高人民检察院的工作；"
+    .at .amended2004 ⟨67,0⟩ "1.6" "（六）监督国务院、中央军事委员会、最高人民法院和最高人民检察院的工作；"
       (fun source => oversightReadingFor source "常委会监督国务院、中央军委、最高法、最高检的工作。")
       [.stateCouncil,.militaryCommission,.supremeCourt,.supremeProcuratorate],
-    .at .amended2018 ⟨67,0⟩ "1" "（六）监督国务院、中央军事委员会、国家监察委员会、最高人民法院和最高人民检察院的工作；"
+    .at .amended2018 ⟨67,0⟩ "1.6" "（六）监督国务院、中央军事委员会、国家监察委员会、最高人民法院和最高人民检察院的工作；"
       (fun source => oversightReadingFor source "常委会监督国务院、中央军委、国家监察委、最高法、最高检的工作。")
       [.stateCouncil,.militaryCommission,.supervisionCommission,.supremeCourt,.supremeProcuratorate]
   ] (projectionNames := ["historicOversightBinding","oversightBinding"])

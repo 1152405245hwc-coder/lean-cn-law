@@ -58,6 +58,23 @@ def reviewed_sections() -> dict[str, str]:
     return sections
 
 
+def render_review_scope(body: str, parent_evidence: bool) -> str:
+    """Only explicitly reviewed multi-item witnesses use their recorded parent.
+    The lexical migration changes the generic unqualified lookup identifier,
+    never a quotation, comment, qualified List.lookup, or legal declaration.
+    """
+    if not parent_evidence:
+        return body
+    from semantic_mutation_check import mask_lean_source
+    masked = mask_lean_source(body)
+    matches = list(re.finditer(r"(?<![\w.])lookup(?![\w])", masked))
+    if not matches:
+        raise ValueError("Parent-evidence witness does not call lookup")
+    for match in reversed(matches):
+        body = body[:match.start()] + "lookupRecordedParent" + body[match.end():]
+    return "-- Reviewed group explicitly compares parent records by exact item quotations.\n" + body
+
+
 def regression_key(check: dict) -> tuple[str, tuple[str, ...]]:
     return (lean_name(check["function"]),
             tuple(json.dumps(a, sort_keys=True) for a in check["arguments"]))
@@ -429,6 +446,9 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
         lines.extend(["", "/-! 按法律归属生成的独立核验入口。 -/"])
         for source in owned:
             lines.extend(render_snapshot(source))
+        parent_evidence = set(group.get("parent_evidence_witnesses", []))
+        if not parent_evidence.issubset(group["witnesses"]):
+            raise ValueError(f"Parent evidence must name an owned reviewed witness in {module}")
         for name in group["witnesses"]:
             if name not in sections or name in used:
                 raise ValueError(f"Unknown or repeated witness: {name}")
@@ -438,7 +458,7 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
                 lambda m: render_argument({"text": str((WITNESSES.parent / m[1]).resolve().relative_to(ROOT))}, output),
                 sections[name],
             )
-            lines.extend(["", body])
+            lines.extend(["", render_review_scope(body, name in parent_evidence)])
         for check in group["checks"] + discovered.get(module, []):
             function = lean_name(check["function"])
             args = tuple(render_argument(a, output) for a in check["arguments"])

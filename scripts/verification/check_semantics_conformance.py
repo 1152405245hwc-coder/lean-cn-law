@@ -13,6 +13,22 @@ TRANSITION_MANIFEST = Path(__file__).resolve().with_name("semantics_conformance_
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
+def structural_snapshot_inputs() -> tuple[list[str], str]:
+    """Reuse independently reviewed snapshot metadata; import skeletons only."""
+    records = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))["sources"]
+    imports, values = set(), []
+    for source in records:
+        statute, fingerprint = source["statute"], source["fingerprint"]
+        for decl in (statute, fingerprint):
+            if not all(part.isidentifier() for part in decl.split(".")):
+                raise ValueError(f"Invalid structural source declaration: {decl}")
+            imports.add(decl.rsplit(".", 1)[0])
+        quote = lambda key: json.dumps(source[key], ensure_ascii=False)
+        values.append(f"⟨⟨{quote('law')}, {quote('edition')}⟩, {statute}, "
+                      f"{quote('effective')}, {fingerprint}, {quote('sha256')}⟩")
+    return sorted(imports), "[" + ", ".join(values) + "]"
+
+
 def _is_positive_int(value) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value > 0
 
@@ -216,7 +232,8 @@ def main(argv: list[str] | None = None):
     # import the pre-existing owner. The checked set remains the diff only.
     owners = edition_owner_candidates()
     changed_owners = changed_edition_candidates(modules, owners, args.base)
-    imports = sorted(set(modules) | owners | edition_reverse_dependents(changed_owners))
+    structural_imports, structures = structural_snapshot_inputs()
+    imports = sorted(set(modules) | owners | edition_reverse_dependents(changed_owners) | set(structural_imports))
     # Avoid exceeding Windows' command-line limit when a common owner changes.
     for offset in range(0, len(imports), 140):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports[offset:offset+140]],
@@ -226,7 +243,8 @@ def main(argv: list[str] | None = None):
         driver.write_text("".join(f"import {m}\n" for m in imports)
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
-                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else "") + "\n",
+                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else ' "." false false')
+                          + ' ' + structures + "\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(

@@ -422,6 +422,11 @@
       ],
       "sources": [
         "NormSemanticsPilot.constitution"
+      ],
+      "parent_evidence_witnesses": [
+        "CnLaw.Semantics.Constitution.CommitteePersonnel",
+        "CnLaw.Semantics.Constitution.CommitteeDecisions",
+        "CnLaw.Semantics.Constitution.CommitteeDistinctions"
       ]
     },
     {

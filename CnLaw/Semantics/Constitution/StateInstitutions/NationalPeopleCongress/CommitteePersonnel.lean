@@ -66,52 +66,52 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 
 @[legal_source] def cabinetRouteSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.9"
     "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"
 
 /-! ## 第10至13项：其他具体人事路线及历史版 -/
 
 
 @[legal_source] def source2018Art67p1Item10 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.10"
     "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
 
 @[legal_source] def source2018Art67p1Item11 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.11"
     "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"
 
 @[legal_source] def source2018Art67p1Item12 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.12"
     "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"
 
 @[legal_source] def source2018Art67p1Item13 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.13"
     "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"
 
 @[legal_source] def source2004Art67p1Item9 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.9"
     "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"
 
 @[legal_source] def source2004Art67p1Item10 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.10"
     "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
 
 @[legal_source] def source2004Art67p1Item11 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.11"
     "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"
 
 @[legal_source] def source2004Art67p1Item12 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2004 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2004 ⟨67,0⟩ "1.12"
     "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"
 
 /-- 同一组人事规则在两版中的完整法源；第9、10项保留，法院和检察院项号后移，监察路线新增。
 程序模型按实际版别绑定调用，不从另一机关权限推导本条权限。 -/
 @[legal_versioned_model] def appointmentRoutesModel :=
   CnLaw.LegalModel.Versioned.ofCases constitutionFamily routeFor [
-    ({ source := source2004Art67p1Item9, methods := [.literal,.historical]
+    ({ source := source2004Art67p1Item10, methods := [.literal,.historical]
        conclusion := "2004年第9、10项的提名路线及原第11、12项法院、检察院人事，未明列监察委员会路线。"
        scopeNote := "仅2004版明列范围；无历史结构化Norm时核对正文。"
-       supporting := [⟨source2004Art67p1Item10,.relatedProvision,"军委人事。"⟩,
+       supporting := [⟨source2004Art67p1Item9,.relatedProvision,"国务院有关人选。"⟩,
          ⟨source2004Art67p1Item11,.relatedProvision,"法院人事。"⟩,
          ⟨source2004Art67p1Item12,.relatedProvision,"检察机关人事。"⟩] }, false),
     ({ source := source2018Art67p1Item10, methods := [.literal,.historical]

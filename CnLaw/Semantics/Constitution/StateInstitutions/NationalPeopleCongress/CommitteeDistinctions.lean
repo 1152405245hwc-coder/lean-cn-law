@@ -57,7 +57,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 /-! ## 第14项：驻外全权代表任免 -/
 
 @[legal_source] def representativeBindingSource : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.14"
     "（十四）决定驻外全权代表的任免；"
 
 @[legal_model] def representativeBinding : LegalModel (OrgId → Action → Subject → Evidence → FactStatus) :=
@@ -73,15 +73,15 @@ example : authority npcscOrgId .decideRemoval .representativeAbroad {} = .undete
 
 
 @[legal_source] def source2018Art67p1Item15 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.15"
     "（十五）决定同外国缔结的条约和重要协定的批准和废除；"
 
 @[legal_source] def source2018Art67p1Item16 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.16"
     "（十六）规定军人和外交人员的衔级制度和其他专门衔级制度；"
 
 @[legal_source] def source2018Art67p1Item17 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.17"
     "（十七）规定和决定授予国家的勋章和荣誉称号；"
 
 @[legal_model] def otherCommitteeDistinctionsModelBinding : LegalModel (OrgId → Action → Subject → Evidence → FactStatus) :=

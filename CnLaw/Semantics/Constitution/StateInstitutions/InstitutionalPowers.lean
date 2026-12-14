@@ -83,11 +83,11 @@ theorem stateLegislativePower_iff (actor : OrgId) :
   | _ => none
 
 @[legal_source] def source2018Art67p1Item1 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.1"
     "（一）解释宪法，监督宪法的实施；"
 
 @[legal_source] def source2018Art67p1Item4 : CnLaw.LawSource.SourceText :=
-  constitutionFamily.source .amended2018 ⟨67,0⟩ "1"
+  constitutionFamily.source .amended2018 ⟨67,0⟩ "1.4"
     "（四）解释法律；"
 
 @[legal_model] def standingFunctionsModelBinding : LegalModel
@@ -172,7 +172,7 @@ theorem statutoryInterpretation_competent (a : InterpretiveAuthority.Interpretiv
 @[legal_model] def councilOtherPowerModelBinding : LegalModel
     ((List AuthorityGrant → List OrgRecord → String → AuthorityRequest → Option AuthorityDecision) ×
       (CaseApplicability → FactStatus) × (Option FactStatus → FactStatus)) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨89,0⟩ "1" "（十八）全国人民代表大会和全国人民代表大会常务委员会授予的其他职权。"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨89,0⟩ "1.18" "（十八）全国人民代表大会和全国人民代表大会常务委员会授予的其他职权。"), methods := [.literal]
      conclusion := "国务院其他职权须全国人大或常委会另行授予，不能由兜底自行取得。"
      scopeNote := "具名授权及范围、期限、地域等条件由原权力内核审查，不自动确认实际授权。"
      externalFacts := ["具体授权档案及外部事实依据。"] },

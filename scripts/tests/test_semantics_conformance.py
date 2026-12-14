@@ -18,7 +18,7 @@ class ConformanceTest(unittest.TestCase):
     def setUpClass(cls):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes", "CnLaw.Kernel.DatedReference"], cwd=ROOT, check=True)
 
-    def audit(self, body, discover=False, strict_validity=False, extra_modules=()):
+    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / (MODULE.replace(".", "/") + ".lean")
@@ -56,7 +56,8 @@ class ConformanceTest(unittest.TestCase):
                               "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n" if discover else
                               "import " + MODULE + "\n" +
                               "import CnLawNormVerify.Conformance\n" +
-                              f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}' + (" true true" if strict_validity else "") + "\n", encoding="utf-8")
+                              f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}' + (" true true" if strict_validity else " false false" if structures is not None else "")
+                              + (" " + structures if structures is not None else "") + "\n", encoding="utf-8")
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
                 ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"], cwd=ROOT, text=True).strip()
@@ -755,6 +756,71 @@ end EditionEvidenceFixture
         bad = self.audit(no_family, strict_validity=True)
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("direct Edition.Family must be marked", bad.stdout)
+
+    def test_printed_item_gate_requires_verified_deep_path(self):
+        fixture = """
+namespace ItemStructureFixture
+@[legal_source] def cited : LawSource.SourceText :=
+  ⟨⟨.registered "item_fixture","v1",⟨1,0⟩,"1.2"⟩,"（二）示例；"⟩
+end ItemStructureFixture
+"""
+        structures = """[⟨⟨"item_fixture","v1"⟩,
+          { id := "item_fixture", titleZh := "Fixture", titleEn := "Fixture",
+            level := .nationalLaw, enactedDate := "v1", effectiveDate := "e1",
+            chinaLawPath := "", expectedStartArticle := 1,
+            sections := [⟨"item_fixture#1","item_fixture",1,.inForce,
+              [("1",.inForce)],[],"",1,0,[[1,1],[1,2]]⟩] },
+          "e1","pinned","pinned"⟩]"""
+        good = self.audit(fixture, strict_validity=True, structures=structures)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        for wrong in ("1", "1.1"):
+            bad = self.audit(fixture.replace('"1.2"', json.dumps(wrong)),
+                             strict_validity=True, structures=structures)
+            self.assertNotEqual(bad.returncode, 0)
+            self.assertIn("verified structural path 1.2", bad.stdout)
+        # If the independent structure is missing, do not treat its absence as a mismatch.
+        unknown = self.audit(fixture.replace('"1.2"', '"1"'), strict_validity=True,
+                             structures=structures.replace('"pinned","pinned"', '"wrong","pinned"'))
+        self.assertEqual(unknown.returncode, 0, unknown.stdout + unknown.stderr)
+
+    def test_real_constitution_item_projection_does_not_use_rule_index(self):
+        subprocess.run(["lake", "build", "CnLawNational.N.Constitution.S001",
+                        "CnLawNational.S.Constitution.S001", "CnLawNormVerify.Adapter"], cwd=ROOT, check=True)
+        body = """
+import CnLawNational.N.Constitution.S001
+import CnLawNational.S.Constitution.S001
+import CnLawNormVerify.Adapter
+open CnLaw CnLawNormVerify NormSemanticsPilot
+def parent := (CnLawNational.N.Constitution.S001.items.find? (fun i =>
+  i.loc.sec.articleId == ⟨67,0⟩)).get!
+def snap : Snapshot := ⟨"cn_01_001","2018-03-11",[parent]⟩
+def source : LawSource.SourceText :=
+  ⟨⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1.9"⟩,
+    "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"⟩
+#guard (lookup source.provision snap).decode (fun rs => some (rs.map Norm.quote)) == some [source.quotation]
+#guard (lookup source.provision {snap with items := [{parent with rules := parent.rules.reverse}]}).decode
+  (fun rs => some (rs.map Norm.quote)) == some [source.quotation]
+#guard (lookup {source.provision with paragraph := "1.10"} snap).decode
+  (fun rs => some (rs.map Norm.quote)) != some [source.quotation]
+#guard lookup {source.provision with paragraph := "1.23"} snap == .missingPosition
+#guard lookup source.provision {snap with edition := "2004-03-14"} == .unavailableEdition
+#guard (match lookup source.provision snap with | .foundThroughParent "1" _ => true | _ => false)
+def structureEvidence : SourceStructure :=
+  ⟨⟨"cn_01_001","2018-03-11"⟩, CnLawNational.S.Constitution.S001.statute,
+    "2018-03-11", CnLawNational.S.Constitution.S001.sha256,
+    "0808e92a746bfe0dd73db6df0ad9bb691cd2fd31aea01d2a0c9f974dfda70edf"⟩
+#guard expectedSingleItemPath? source [structureEvidence] == some [1,9]
+#guard expectedSingleItemPath? {source with provision := {source.provision with paragraph := "1.10"}}
+  [structureEvidence] == some [1,9]
+#guard expectedSingleItemPath? source [{structureEvidence with actualDigest := "wrong"}] == none
+
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "ItemProjection.lean"
+            file.write_text(body, encoding="utf-8")
+            result = subprocess.run(["lake", "env", "lean", str(file)], cwd=ROOT,
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_cross_file_raw_source_is_rejected_but_bound_model_or_local_citation_is_not(self):
         fixture = """

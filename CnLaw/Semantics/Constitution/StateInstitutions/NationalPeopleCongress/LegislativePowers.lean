@@ -42,10 +42,10 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 @[legal_model] def legislativeFunctionsModelBinding :=
   CnLaw.LegalModel.mk
-    { source := (constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（一）修改宪法；"), methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 ⟨62,0⟩ "1.1" "（一）修改宪法；"), methods := [.literal]
       conclusion := "全国人大修改宪法、监督实施，并制定修改基本法律。"
       scopeNote := "基本法律性质和具体程序须另查。"
-      supporting := [⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（二）监督宪法的实施；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1" "（三）制定和修改刑事、民事、国家机构的和其他的基本法律；"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
+      supporting := [⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1.2" "（二）监督宪法的实施；"),.relatedProvision,"同一判断所涉独立条文。"⟩, ⟨(constitutionFamily.source .amended2018 ⟨62,0⟩ "1.3" "（三）制定和修改刑事、民事、国家机构的和其他的基本法律；"),.relatedProvision,"同一判断所涉独立条文。"⟩] }
     ((holder))
 
 @[legal_model] def legislativeFunctions : CnLaw.LegalModel (List Function) :=
