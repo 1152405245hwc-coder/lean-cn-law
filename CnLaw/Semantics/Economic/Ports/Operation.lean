@@ -15,11 +15,11 @@ namespace CnLaw.Semantics.Ports.Operation
 open CnLaw CnLaw.Organization
 
 @[legal_source] def permitText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨22, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_034", "2018-12-29", 22, "1"⟩
   quotation := "从事港口经营，应当向港口行政管理部门书面申请取得港口经营许可，并依法办理工商登记。"
 
 @[legal_source] def scopeText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨22, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_05_034", "2018-12-29", 22, "3"⟩
   quotation := "港口经营包括码头和其他港口设施的经营，港口旅客运输服务经营，在港区内从事货物的装卸、驳运、仓储的经营和港口拖轮经营等。"
 
 /-- 许可和兼营限制所指的业务类别。同一经营人可以涉及多类。 -/
@@ -75,11 +75,11 @@ theorem permitDue_iff (h s l o : FactStatus) :
   cases h <;> cases s <;> cases l <;> cases o <;> decide
 
 @[legal_source] def filingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨25, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_034", "2018-12-29", 25, "2"⟩
   quotation := "经营港口理货业务，应当按照规定报港口行政管理部门备案。"
 
 @[legal_source] def concurrentText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨25, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_05_034", "2018-12-29", 25, "3"⟩
   quotation := "港口理货业务经营人应当公正、准确地办理理货业务；不得兼营本法第二十二条第三款规定的货物装卸经营业务和仓储经营业务。"
 
 @[legal_model] def prohibitedBusinesses : LegalModel (List Business) :=
@@ -104,7 +104,7 @@ theorem permitDue_iff (h s l o : FactStatus) :
   (tally.and filed.not, tally.and (facts.foldr FactStatus.or .negated))
 
 @[legal_source] def sanctionText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_034", "2018-12-29", ⟨49, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_034", "2018-12-29", 49, "1"⟩
   quotation := "未依法取得港口经营许可证从事港口经营，或者港口理货业务经营人兼营货物装卸经营业务、仓储经营业务的，由港口行政管理部门责令停止违法经营，没收违法所得；违法所得十万元以上的，并处违法所得二倍以上五倍以下罚款；违法所得不足十万元的，处五万元以上二十万元以下罚款。"
 
 @[legal_model] def tallyModel : LegalModel
