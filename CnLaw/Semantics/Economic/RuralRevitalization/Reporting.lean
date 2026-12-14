@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.RuralRevitalization
 open CnLaw.Organization
 
 @[legal_source] def art70 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_060", "2021-04-29", ⟨70, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_060", "2021-04-29", 70, "1"⟩
   quotation := "县级以上各级人民政府应当向本级人民代表大会或者其常务委员会报告乡村振兴促进工作情况。乡镇人民政府应当向本级人民代表大会报告乡村振兴促进工作情况。"
 
 /-- 本法报告主体分组。县级计入第一组，乡镇单列。 -/
@@ -82,7 +82,7 @@ example :
     localReport.expected none .negated .established = .undetermined := by decide
 
 @[legal_source] def art71p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_060", "2021-04-29", ⟨71, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_060", "2021-04-29", 71, "1"⟩
   quotation := "地方各级人民政府应当每年向上一级人民政府报告乡村振兴促进工作情况。"
 
 /-- 同一地方政府某年度的报告记录。逐份核定受报者是否为直接上一级政府。
@@ -164,7 +164,7 @@ example :
     check ⟨[.negated], true⟩ = .negated ∧ check ⟨[.established], false⟩ = .established := by decide
 
 @[legal_source] def art71p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_060", "2021-04-29", ⟨71, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_060", "2021-04-29", 71, "2"⟩
   quotation := "县级以上人民政府定期对下一级人民政府乡村振兴促进工作情况开展监督检查。"
 
 /-- 判断某项检查是否符合本款主体、相邻层级和定期性要求。 -/
