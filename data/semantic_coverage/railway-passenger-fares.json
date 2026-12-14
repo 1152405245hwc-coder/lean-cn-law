@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_009",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.full_refund_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.rerouting_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.choice_pending"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.order_off_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.expired_ticket"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.no_refusal"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.proactive_payment"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.overrun_comparison"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.allocation_pending_iff"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.whole_excess"
+  },
+  {
+    "law_id": "cn_05_009",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.Railway.PassengerFares",
+    "theorem": "CnLaw.Semantics.Economic.Railway.PassengerFares.no_double_allocation"
+  }
+]
