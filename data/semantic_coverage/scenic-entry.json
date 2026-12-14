@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.hearing_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "43",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.proposal_pending"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.announcement_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.separate_duties"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.excess_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.choice_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.exact_and_next_fen"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "44",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.missing_prices"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.excess_criterion"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.missing_counts"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.warning_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.at_capacity"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.order_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.one_over"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "105",
+    "module": "CnLaw.Semantics.Economic.Tourism.ScenicEntry",
+    "theorem": "CnLaw.Semantics.ScenicEntry.missing_cap"
+  }
+]
