@@ -102,6 +102,47 @@ private structure FamilyOwner where
   keys : List String
   titlesPresent : Bool
 
+/-- Inspect an actual function input type, not a year string or supporting quote.
+A singleton explicit selection is single-version; only closed, identified scope
+lists are counted. Unknown dependent scopes are not guessed. -/
+private unsafe def crossVersionDomain (families : Array FamilyOwner)
+    (domain : Expr) (fuel : Nat := 12) : MetaM (Option Name) := do
+  if fuel == 0 then return none
+  if domain.isAppOf ``CnLaw.Edition.Selection then
+    let args := domain.getAppArgs
+    let some identity := args[0]?.bind Expr.constName? | return none
+    unless families.any (·.identityType == identity) do return none
+    let some versions := args[1]? | return none
+    if versions.hasFVar || versions.hasLooseBVars || versions.hasMVar then return none
+    let unique ← Meta.mkAppM ``List.eraseDups #[versions]
+    let count ← Meta.mkAppM ``List.length #[unique]
+    if (← Meta.evalExpr Nat (mkConst ``Nat) count) > 1 then return some identity
+    return none
+  if let some identity := domain.constName? then
+    if families.any (fun f => f.identityType == identity && f.keys.length > 1) then
+      return some identity
+  if let some expanded ← Meta.unfoldDefinition? domain then
+    return ← crossVersionDomain families expanded (fuel - 1)
+  return none
+
+/-- Follow function inputs, including functions stored in a product or model;
+an output-only edition lookup and provenance strings are not cross-version judgments. -/
+private unsafe def crossVersionInputs (families : Array FamilyOwner)
+    (type : Expr) : MetaM (List Name) := do
+  let type ← Meta.whnf type
+  match type with
+  | .forallE name domain body binder =>
+    let own ← crossVersionDomain families domain
+    let nested ← crossVersionInputs families domain
+    let later ← Meta.withLocalDecl name binder domain fun v =>
+      crossVersionInputs families (body.instantiate1 v)
+    return own.toList ++ nested ++ later
+  | _ =>
+    if type.isAppOf ``LegalModel || type.isAppOf ``Prod ||
+        type.isAppOf ``Option || type.isAppOf ``List then
+      return (← type.getAppArgs.toList.mapM (crossVersionInputs families)).flatten
+    return []
+
 /-- Detect literal legal identity reconstruction in the authored expression.
 Do not unfold the shared family constructor or infer legal identity from a date. -/
 private partial def literalSourceIdentities (e : Expr) : MetaM (List String) := do
@@ -536,6 +577,23 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let message := s!"{n}: direct Edition.Family must be marked legal_edition_family"
         strictErrors := strictErrors.push message
         errors := errors.push message
+      if model && !versionedModelTag.hasTag env n then
+        let inputs := (← crossVersionInputs families c.type).eraseDups
+        unless inputs.isEmpty do
+          let deps := dependencies env #[n]
+          for identity in inputs do
+            let mut bound := false
+            for dep in deps.toList do
+              if versionedModelTag.hasTag env dep then
+                if let some info := env.find? dep then
+                  let ty ← Meta.whnf info.type
+                  if ty.isAppOf ``LegalModel.Versioned &&
+                      ty.getAppArgs[0]?.bind Expr.constName? == some identity then
+                    bound := true
+            unless bound do
+              let message := s!"{n}: cross-version legal model input {identity} requires a legal_versioned_model binding"
+              strictErrors := strictErrors.push message
+              errors := errors.push message
       if directType.isAppOf ``LegalModel.Versioned then
         unless model && versionedModelTag.hasTag env n && !auxiliary do
           let message := s!"{n}: use legal_versioned_model for the complete versioned declaration"

@@ -719,6 +719,43 @@ open CnLaw ShortOwner
             self.assertEqual(edition_owner_candidates(root), {
                 "CnLaw.Semantics.Fixture.ShortDecision", "CnLaw.Semantics.Fixture.Editions"})
 
+    def test_cross_version_input_requires_unified_model_but_single_version_does_not(self):
+        setup = """
+namespace EditionInputFixture
+inductive V where | old | new deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"fixture_version_input", [(.old, ⟨⟨"fixture_version_input","v1"⟩,"Fixture"⟩),
+    (.new, ⟨⟨"fixture_version_input","v2"⟩,"Fixture"⟩)],
+    by decide, by decide, by decide, by decide⟩
+def describe (source : LawSource.SourceText) : Interpretation.Reading LawSource.SourceText :=
+  { source := source, methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }
+"""
+        plain = setup + """
+@[legal_auxiliary "finite input"] abbrev Scope := Edition.Selection [V.old,V.new]
+@[legal_model] def oldStyle : LegalModel (Scope → Nat) :=
+  ⟨describe (LawSource.SourceText.fromFamily family .old ⟨1,0⟩ "1" "fixture"),
+    fun e => if e.val == .old then 1 else 2⟩
+end EditionInputFixture
+"""
+        bad = self.audit(plain, strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("requires a legal_versioned_model binding", bad.stdout)
+        single = plain.replace("[V.old,V.new]", "[V.old]")
+        good = self.audit(single, strict_validity=True)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        unified = setup + """
+@[legal_versioned_model] def unified :=
+  LegalModel.Versioned.fromEditions family (fun (n : Nat) => n) [
+    .at .old ⟨1,0⟩ "1" "fixture" describe 1,
+    .at .new ⟨1,0⟩ "1" "fixture" describe 2]
+@[legal_auxiliary "actual modeled slice"] abbrev Scope := Edition.Selection unified.supported
+@[legal_model] def bound : LegalModel (Scope → Nat) :=
+  ⟨unified.case0.reading, fun e => unified.expectedAt e⟩
+end EditionInputFixture
+"""
+        good = self.audit(unified, strict_validity=True)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+
     def test_versioned_model_discovery_and_registered_split(self):
         # Real registered 2015 Art.3 -> 2023 Arts.3+4 endpoints; payload below
         # is synthetic and tests nested parameter branching, not legislation.
