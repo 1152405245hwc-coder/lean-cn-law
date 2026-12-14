@@ -137,6 +137,10 @@ class BuildTests(unittest.TestCase):
         for source in (
             "scripts/build_site.py", "scripts/generation/site_output.py", "scripts/build_review.py",
             "scripts/generation/__init__.py",
+            "scripts/numeric_rule_trace.py", "scripts/build_national_skeleton.py",
+            "scripts/dated_references.py", "scripts/norm_batch.py", "scripts/norm_sources.py",
+            "scripts/build_skeleton.py", "scripts/citation_index.py", "scripts/civil_structure.py",
+            "scripts/corpus_checksums.py", "scripts/pension_payment_schedule.py",
             "scripts/build_defect_ledger.py", "scripts/sync_registry.py", "scripts/semantic_coverage.py",
             "scripts/law_departments.py", "scripts/national_batch_audit.py", "scripts/topic_base.py",
             "scripts/china_law_mirror.py", "scripts/parsers.py", "scripts/civil_sources.py",

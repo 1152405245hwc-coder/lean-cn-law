@@ -32,8 +32,22 @@ class EntryTests(unittest.TestCase):
                 self.assertTrue((path.parent / link).exists(), (path.name, link))
 
     def test_roadmap_uses_open_tasks_only_and_resets_scope(self):
-        text = "#### M3.5（v1）\n- [x] **done**\n- [ ] **next** more\n## Later\n- [ ] another"
-        self.assertEqual(list(brief.milestones(text)), [{"milestone": "M3.5", "line": 3, "task": "next"}])
+        text = (
+            "#### M3.5（v1）\n- [x] **done**\n- [ ] **next** more\n"
+            "## Later\n- [ ] another\n"
+            "### 第四阶段快速落地与并行论文发表通道\n- [x] **shipped**\n- [ ] **paper** draft\n"
+            "### Stage IV Rapid Prototypes\n- [ ] **mcp** repo\n"
+            "### Stage IVX Invalid\n- [ ] **skip** wrong heading\n"
+            "## Closing\n- [ ] ignored"
+        )
+        self.assertEqual(
+            list(brief.milestones(text)),
+            [
+                {"milestone": "M3.5", "line": 3, "task": "next"},
+                {"milestone": "第四阶段", "line": 8, "task": "paper"},
+                {"milestone": "Stage IV", "line": 10, "task": "mcp"},
+            ],
+        )
 
     def test_reopening_claims_and_merged_evidence(self):
         def row(i, **opts):
