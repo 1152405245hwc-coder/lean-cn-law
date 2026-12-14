@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.Economic.CivilAviation.Objections
 open CnLaw Organization ComparisonConditions
 
 @[legal_source] def art142p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", ⟨142, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_024", "2026-07-01", 142, "2"⟩
   quotation := "托运行李或者货物发生损失的，旅客或者收货人应当在发现损失后向承运人提出异议。托运行李发生损失的，至迟应当自收到托运行李之日起七日内提出；货物发生损失的，至迟应当自收到货物之日起十四日内提出。托运行李或者货物发生延误的，至迟应当自托运行李或者货物交付旅客或者收货人处置之日起二十一日内提出。"
 
 /-- 逐项选择异议事由。延误一项同时涵盖托运行李和货物。 -/
@@ -89,7 +89,7 @@ theorem missing_clock (g : Ground) (found : FactStatus) :
   cases g <;> cases found <;> decide
 
 @[legal_source] def art148p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", ⟨148, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_024", "2026-07-01", 148, "1"⟩
   quotation := "依照本章规定提出的异议或者发出的指示，无论是向缔约承运人还是向实际承运人提出或者发出的，具有同等效力；但是，本法第一百二十三条规定的指示，仅在向缔约承运人发出时有效。"
 
 /-- 本章两种承运人身份须事先核定。 -/
@@ -128,7 +128,7 @@ theorem recipient_difference (special : FactStatus) :
   cases special <;> decide
 
 @[legal_source] def art142p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", ⟨142, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_05_024", "2026-07-01", 142, "3"⟩
   quotation := "任何异议均应当在前款规定的期间内以书面形式提出。"
 
 /-- 对向已核定承运人提出的一次异议，合并受领、时间、书面三项。 -/
@@ -150,7 +150,7 @@ theorem compliant_iff (c : Carrier) (g : Ground) (r d : Option Nat) (f w : FactS
   cases c <;> simp [compliant, recipient, FactStatus.and_eq_established_iff, FactStatus.not]
 
 @[legal_source] def art142p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_024", "2026-07-01", ⟨142, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_05_024", "2026-07-01", 142, "4"⟩
   quotation := "除承运人有欺诈行为外，旅客或者收货人未在本条第二款规定的期间内提出异议的，不能向承运人提出索赔诉讼。"
 
 /-- 期间届满后的整体判断。timely 为是否曾按期提出异议，fraud 为承运人有无欺诈。 -/
