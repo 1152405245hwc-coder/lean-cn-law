@@ -22,7 +22,7 @@ private theorem check_established (p : Prop) [Decidable p] :
 
 /-! ## 第79条 考生 -/
 @[legal_source] def candidateText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_024", "2021-04-30", ⟨79, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_024", "2021-04-30", 79, "1"⟩
   quotation := "考生在国家教育考试中有下列行为之一的，由组织考试的教育考试机构工作人员在考试现场采取必要措施予以制止并终止其继续参加考试；组织考试的教育考试机构可以取消其相关考试资格或者考试成绩；情节严重的，由教育行政部门责令停止参加相关国家教育考试一年以上三年以下；构成违反治安管理行为的，由公安机关依法给予治安管理处罚；构成犯罪的，依法追究刑事责任：（一）非法获取考试试题或者答案的；（二）携带或者使用考试作弊器材、资料的；（三）抄袭他人答案的；（四）让他人代替自己参加考试的；（五）其他以不正当手段获得考试成绩的作弊行为。"
 
 @[legal_model, legal_action] inductive CandidateAct where
@@ -109,7 +109,7 @@ example :
 
 /-! ## 第80条 扰乱考试秩序 -/
 @[legal_source] def orderText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_024", "2021-04-30", ⟨80, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_024", "2021-04-30", 80, "1"⟩
   quotation := "任何组织或者个人在国家教育考试中有下列行为之一，有违法所得的，由公安机关没收违法所得，并处违法所得一倍以上五倍以下罚款；情节严重的，处五日以上十五日以下拘留；构成犯罪的，依法追究刑事责任；属于国家机关工作人员的，还应当依法给予处分：（一）组织作弊的；（二）通过提供考试作弊器材等方式为作弊提供帮助或者便利的；（三）代替他人参加考试的；（四）在考试结束前泄露、传播考试试题或者答案的；（五）其他扰乱考试秩序的行为。"
 
 @[legal_model, legal_action] inductive OrderAct where
