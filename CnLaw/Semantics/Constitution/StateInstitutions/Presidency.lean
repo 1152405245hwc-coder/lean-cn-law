@@ -79,7 +79,7 @@ def termCeilingModel :=
 
 /-- 仅接收实际绑定且唯一的规则版本，范围由 Kernel 派生。 -/
 @[legal_auxiliary "从实际模型主法源派生版别输入范围"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev Edition := CnLaw.Edition.Selection
   (termCeilingModel.supported)
 
 /-- 仅对已绑定版本查询明示届数上限；内层 none 不表示未建模。 -/
@@ -324,7 +324,7 @@ example : candidate .established .established .established (some 45) = .establis
 example : candidate .established .negated .established (some 45) = .negated := by decide
 
 -- 2018版删除明示连续上限，不表示所有任职事实与程序已合法。
-example : consecutiveCeiling .amended2018 = none := by decide
+example : consecutiveCeiling (CnLaw.Edition.select .amended2018) = none := by decide
 
 /-! ## 共享动作概念的本条解释适配
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/

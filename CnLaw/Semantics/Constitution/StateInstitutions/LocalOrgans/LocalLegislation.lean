@@ -114,7 +114,7 @@ def localRegionModel :=
     ]
 
 @[legal_auxiliary "仅由当前规则组的实际版别绑定限定地域权限输入"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev Edition := CnLaw.Edition.Selection
   localRegionModel.supported
 
 @[legal_model] def expressRegions (edition : Edition) : List Region :=
@@ -235,14 +235,14 @@ example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.const
 /-! ### 模型回归 -/
 
 -- 2004年该条未明列设区的市权限，不能自动套用2018新增第二款。
-example : competence .amended2004 .dividedCity .congress (fun _ => .established) .established = .negated := by decide
+example : competence (CnLaw.Edition.select .amended2004) .dividedCity .congress (fun _ => .established) .established = .negated := by decide
 -- 2018年设区的市虽已纳入条文范围，但本省地方性法规的不抵触事实未经认定，结果仍待定。
-example : competence .amended2018 .dividedCity .congress
+example : competence (CnLaw.Edition.select .amended2018) .dividedCity .congress
   (fun s => if s == .provincialRegulation then .undetermined else .established) .established = .undetermined := by decide
 -- 已备案不等于省级常委会已经批准，批准未知就不能认定市级法规程序完成。
 example : proceduralCompliance .dividedCity .established .undetermined = .undetermined := by decide
 -- 主体和版本符合时仍缺依法权限，模型保持未定。
-example : competence .amended2018 .dividedCity .congress (fun _ => .established) .undetermined = .undetermined := by decide
+example : competence (CnLaw.Edition.select .amended2018) .dividedCity .congress (fun _ => .established) .undetermined = .undetermined := by decide
 
 /-! ## 第100条与2023年立法法：普通地方立法权限的配套解释 -/
 

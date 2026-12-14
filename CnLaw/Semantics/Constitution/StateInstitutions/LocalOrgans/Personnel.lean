@@ -122,7 +122,7 @@ def judicialOfficeModel :=
 
 /-- 只接收实际绑定的版别；历史说明本身不扩大范围。 -/
 @[legal_auxiliary "从职务范围的实际法律模型派生版本输入"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev Edition := CnLaw.Edition.Selection
   judicialOfficeModel.supported
 
 /-- 2004版没有本款明列的监察委员会主任；不由此判断其他法源或某一案件。 -/
@@ -204,10 +204,10 @@ theorem procuratorApproval_iff (a : Action) (e : ApprovalStage → FactStatus) :
       e .upperProcuratorSubmission = .established ∧ e .correspondingCommitteeApproval = .established := by
   simp [approvalEvidence, approvalStages, FactStatus.all, FactStatus.and_eq_established_iff]
 
-example : judicialAuthority .amended2018 .supervisionDirector .elect (some .county) .established .established = .established := by decide
-example : judicialAuthority .amended2004 .supervisionDirector .elect (some .county) .established .established = .negated := by decide
-example : judicialAuthority .amended2018 .courtPresident .remove (some .belowCounty) .established .established = .negated := by decide
-example : judicialAuthority .amended2018 .courtPresident .remove none .established .established = .undetermined := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2018) .supervisionDirector .elect (some .county) .established .established = .established := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2004) .supervisionDirector .elect (some .county) .established .established = .negated := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2018) .courtPresident .remove (some .belowCounty) .established .established = .negated := by decide
+example : judicialAuthority (CnLaw.Edition.select .amended2018) .courtPresident .remove none .established .established = .undetermined := by decide
 example : approvalEvidence .procuratorGeneral .remove (fun s => if s == .upperProcuratorSubmission then .established else .undetermined) = .undetermined := by decide
 
 
@@ -252,10 +252,10 @@ structure InstitutionalClassification where
 
 /-- 通过共用宪法版本记录按日选版；不补造未纳入本专题的历史版本。 -/
 @[legal_model] def judicialEditionAt (day : CnLaw.TemporalValidity.Day) : Option Edition :=
-  match CnLaw.Semantics.Constitution.editionInForceOn
+  match constitutionFamily.identityAt
       judicialOfficeModel.supported day with
-  | some .amended2004 => some .amended2004
-  | some .amended2018 => some .amended2018
+  | some .amended2004 => some (CnLaw.Edition.select .amended2004)
+  | some .amended2018 => some (CnLaw.Edition.select .amended2018)
   | _ => none
 
 /-- 对提出选举或罢免的人大与职务所属机关，解析同一日期的有效记录。

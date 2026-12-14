@@ -9,6 +9,10 @@ abbrev EndReason := TemporalValidity.EndReason
 /-- 限定规则已经核验的版本集合；不会创建新的法律版本身份。 -/
 abbrev Selection {α : Type} (editions : List α) := { e : α // e ∈ editions }
 
+/-- 统一构造已绑定版别输入；成员证明不可省略为运行时默认版本。 -/
+def select {α : Type} {editions : List α} (edition : α)
+    (h : edition ∈ editions := by decide) : Selection editions := ⟨edition, h⟩
+
 /-- 稳定法律版本引用：版别标识与施行日是不同概念。同一版本可有多个正文快照。 -/
 structure Reference where
   instrument : String
@@ -30,6 +34,20 @@ def resolveNamed (rows : List NamedReference) (title : String) (key : Option Str
   let [row] := rows.filter (fun r => r.title == title && r.reference.key == key) | none
   return row.reference
 
+structure Version where
+  instrument : String
+  corpusId : String
+  sha256 : String
+  firstDay : Day
+  ending : Option (Day × EndReason)
+  deriving Repr, DecidableEq
+
+/-- 固定文本证据的版别键独立于该文本的施行日。 -/
+structure PinnedVersion where
+  reference : Reference
+  text : Version
+  deriving DecidableEq, Repr
+
 /-- 同一法律的专题共享一种版别身份。列出的登记键只证明版本身份关联，
 不宣称该版正文或个案适用已核验；尚无键的历史身份可留在类型中。 -/
 structure Family (α : Type) where
@@ -39,6 +57,8 @@ structure Family (α : Type) where
   sameInstrument : registered.all (fun item => item.2.reference.instrument == instrument) = true
   uniqueKeys : (registered.map (fun item => item.2.reference.key)).Nodup
   uniqueValues : (registered.map Prod.fst).Nodup
+  /-- 固定正文与整法窗口独立于版别身份；未固定的版别不填写。 -/
+  pinnedVersions : List (α × PinnedVersion) := []
 
 /-- 已登记的版别键集合，用于核对专题的明确法源声明。 -/
 def Family.keys (family : Family α) : List String :=
@@ -54,14 +74,6 @@ def Family.reference? [DecidableEq α] (f : Family α) (value : α) : Option Ref
 /-- 同一登记对象给出版本名称；未登记别名或版别不猜测。 -/
 def Family.namedReferences (family : Family α) : List NamedReference :=
   family.registered.map Prod.snd
-
-structure Version where
-  instrument : String
-  corpusId : String
-  sha256 : String
-  firstDay : Day
-  ending : Option (Day × EndReason)
-  deriving Repr, DecidableEq
 
 /-- 组合已固定版本的摘要与条款地址；地址存在性仍须核验相应正文。 -/
 def Version.position (v : Version) (article : ArticleId) (path : StructuralPath) : TextPosition :=
@@ -82,7 +94,7 @@ def Version.stateAt (v : Version) (day : Day) : State :=
   | none => .inForce
 
 inductive Lookup where
-  | unknownInstrument | outsideRecordedPeriods | unique (v : Version) | conflictingVersions
+  | unknownInstrument | outsideRecordedPeriods | unique (v : Version) | conflictingVersions | incompleteEvidence
   deriving Repr, DecidableEq
 
 /-- Text in force on a date. Facts and any case-specific transitional rule are separate. -/
@@ -93,27 +105,38 @@ def lookup (versions : List Version) (instrument : String) (day : Day) : Lookup 
   | [] => if known.isEmpty then .unknownInstrument else .outsideRecordedPeriods
   | _ => .conflictingVersions
 
-/-- 只取专题明确列出的、身份已经登记且具备正文窗口的版本。
-复用全仓查表，不让每个专题重写日期分支。 -/
-def Family.scopedVersions [DecidableEq α] (family : Family α)
-    (pinned : α → Option Version) (editions : List α) : List Version :=
-  (family.registered.filter (fun item => editions.contains item.1)).filterMap
-    (fun item => pinned item.1)
+/-- 检查正文证据确实属于已登记的同法版别，并拒绝重复绑定。 -/
+def Family.pinnedEvidenceValid [DecidableEq α] (family : Family α) : Bool :=
+  decide ((family.pinnedVersions.map Prod.fst).Nodup) &&
+    family.pinnedVersions.all (fun (edition, evidence) =>
+      family.reference? edition == some evidence.reference &&
+        evidence.text.instrument == family.instrument)
 
-/-- 仅在已固定窗口中查询有效正文，未知窗口不证明法律无效。 -/
-def Family.textAt [DecidableEq α] (family : Family α) (pinned : α → Option Version)
+/-- 已登记身份不等于已有固定正文；重复或错法证据也不静默选一个。 -/
+def Family.pinnedText [DecidableEq α] (family : Family α) (edition : α) : Option Version := do
+  let reference ← family.reference? edition
+  let [row] := family.pinnedVersions.filter (fun item => item.1 == edition) | none
+  if row.2.reference == reference && row.2.text.instrument == family.instrument then some row.2.text else none
+
+/-- 只取专题明确列出的已固定正文，仍不决定个案适用。 -/
+def Family.scopedVersions [DecidableEq α] (family : Family α) (editions : List α) : List Version :=
+  editions.eraseDups.filterMap family.pinnedText
+
+/-- 选定的任一版缺固定窗口时报告证据不足；不能把缺失解释为未生效。 -/
+def Family.textAt [DecidableEq α] (family : Family α)
     (editions : List α) (day : Day) : Lookup :=
-  let windows := family.scopedVersions pinned editions
-  if windows.isEmpty then .outsideRecordedPeriods
-  else lookup windows family.instrument day
+  if editions.any (fun e => (family.pinnedText e).isNone) then .incompleteEvidence
+  else
+    let windows := family.scopedVersions editions
+    if windows.isEmpty then .outsideRecordedPeriods
+    else lookup windows family.instrument day
 
-/-- 唯一有效的正文再映回该专题的同一版别身份；冲突或未知不选版。 -/
-def Family.identityAt [DecidableEq α] (family : Family α) (pinned : α → Option Version)
+/-- 唯一有效正文再映回专题的同一版别身份；冲突或未知不选版。 -/
+def Family.identityAt [DecidableEq α] (family : Family α)
     (editions : List α) (day : Day) : Option α := do
-  let .unique version := family.textAt pinned editions day | none
-  let [item] := family.registered.filter (fun item =>
-    editions.contains item.1 && pinned item.1 == some version) | none
-  return item.1
+  let .unique version := family.textAt editions day | none
+  let [item] := editions.eraseDups.filter (fun e => family.pinnedText e == some version) | none
+  return item
 
 inductive EventKind where
   | enactment | amendment | codification | repeal | expiry

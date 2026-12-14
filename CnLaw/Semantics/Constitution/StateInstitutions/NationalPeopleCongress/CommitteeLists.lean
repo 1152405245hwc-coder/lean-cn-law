@@ -60,7 +60,7 @@ def incompatibilityModel :=
   ] (projectionNames := ["historicIncompatibilityBinding","incompatibilityBinding"])
 
 @[legal_auxiliary "兼职限制的输入由该项实际绑定派生，不引用其他权力的版别名单"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev Edition := CnLaw.Edition.Selection
   incompatibilityModel.supported
 
 def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading SourceText :=
@@ -93,7 +93,7 @@ def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading So
 
 @[legal_model] def incompatibilityConditionsModelBinding : CnLaw.LegalModel
     (Option OfficeClass → FactStatus → FactStatus → FactStatus) :=
-  ⟨incompatibilityReading .amended2018, expressIncompatibility .amended2018⟩
+  ⟨incompatibilityReading (CnLaw.Edition.select .amended2018), expressIncompatibility (CnLaw.Edition.select .amended2018)⟩
 
 
 @[legal_model] def historicIncompatibilityBindingMapping : CnLaw.LegalModel.EnumerationMapping historicIncompatibilityBinding :=
@@ -107,13 +107,13 @@ def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading So
 
 @[legal_model] def historicIncompatibilityConditionsModelBinding : CnLaw.LegalModel
     (Option OfficeClass → FactStatus → FactStatus → FactStatus) :=
-  ⟨incompatibilityReading .amended2004, expressIncompatibility .amended2004⟩
+  ⟨incompatibilityReading (CnLaw.Edition.select .amended2004), expressIncompatibility (CnLaw.Edition.select .amended2004)⟩
 
 /-! ### 模型回归 -/
 -- 2018版监察类别列入禁止范围，但实际兼任事实缺失，不能认定违反禁止。
-example : expressIncompatibility .amended2018 (some .supervision) .established .undetermined = .undetermined := by decide
+example : expressIncompatibility (CnLaw.Edition.select .amended2018) (some .supervision) .established .undetermined = .undetermined := by decide
 -- 2004版不含2018年新增监察机关类别，不能以新名单回溯。
-example : expressIncompatibility .amended2004 (some .supervision) .established .established = .negated := by decide
+example : expressIncompatibility (CnLaw.Edition.select .amended2004) (some .supervision) .established .established = .negated := by decide
 
 /-! ## 第67条第6项：明列受监督机关（各版共用模型） -/
 
@@ -141,7 +141,7 @@ def oversightModel :=
 
 /-- 此项独立派生版本输入；同机关的第65条兼职限制不能扩大本项范围。 -/
 @[legal_auxiliary "监督对象的版本输入仅由该项的实际模型绑定派生"]
-abbrev OversightEdition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev OversightEdition := CnLaw.Edition.Selection
   oversightModel.supported
 
 def oversightReading (edition : OversightEdition) : CnLaw.Interpretation.Reading SourceText :=
@@ -172,7 +172,7 @@ example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.consti
 
 
 @[legal_model] def oversightActorModelBinding : CnLaw.LegalModel (OrgId → OversightTarget → Bool) :=
-  ⟨oversightReading .amended2018, hasListedOversight .amended2018⟩
+  ⟨oversightReading (CnLaw.Edition.select .amended2018), hasListedOversight (CnLaw.Edition.select .amended2018)⟩
 
 
 @[legal_model] def historicOversightBindingMapping : CnLaw.LegalModel.EnumerationMapping historicOversightBinding :=
@@ -185,14 +185,14 @@ example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.consti
 
 
 @[legal_model] def historicOversightActorModelBinding : CnLaw.LegalModel (OrgId → OversightTarget → Bool) :=
-  ⟨oversightReading .amended2004, hasListedOversight .amended2004⟩
+  ⟨oversightReading (CnLaw.Edition.select .amended2004), hasListedOversight (CnLaw.Edition.select .amended2004)⟩
 
 /-! ### 模型回归 -/
 -- 2018版对应常委会监督国家监察委员会。
-example : hasListedOversight .amended2018 npcscOrgId .supervisionCommission = true := by decide
+example : hasListedOversight (CnLaw.Edition.select .amended2018) npcscOrgId .supervisionCommission = true := by decide
 -- 2004版在本项没有国家监察委员会，保持历史明列范围。
-example : hasListedOversight .amended2004 npcscOrgId .supervisionCommission = false := by decide
+example : hasListedOversight (CnLaw.Edition.select .amended2004) npcscOrgId .supervisionCommission = false := by decide
 -- 机关换成全国人大即不属于第67条第6项常委会的模型判断。
-example : hasListedOversight .amended2018 npcOrgId .supervisionCommission = false := by decide
+example : hasListedOversight (CnLaw.Edition.select .amended2018) npcOrgId .supervisionCommission = false := by decide
 
 end CnLaw.Semantics.Constitution.CommitteeLists

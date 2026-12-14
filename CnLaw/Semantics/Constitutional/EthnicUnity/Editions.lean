@@ -18,18 +18,8 @@ def ethnicUnityFamily : CnLaw.Edition.Family Edition :=
     nonempty := by decide
     sameInstrument := by decide
     uniqueKeys := by decide
-    uniqueValues := by decide }
-
-@[legal_auxiliary "专题限制已核对的版本"]
-abbrev ScopedEdition (editions : List Edition) := CnLaw.Edition.Selection editions
-
-@[legal_auxiliary "使用固定版本及整法施行窗口"]
-def Edition.pinnedText : Edition → Option CnLaw.Edition.Version
-  | .enacted2026 => some nationalVersion_cn_02_055
-
-@[legal_auxiliary "统一整法效力查表"]
-def textInForceOn (editions : List Edition) (day : CnLaw.Edition.Day) : CnLaw.Edition.Lookup :=
-  ethnicUnityFamily.textAt Edition.pinnedText editions day
+    uniqueValues := by decide
+    pinnedVersions := [(.enacted2026, ⟨edition_cn_02_055_2026_03_12, nationalVersion_cn_02_055⟩)] }
 
 /-- 第65条明确规定整法施行，原文及效力日期由固定版本登记提供。 -/
 @[legal_model, legal_validity_event]
@@ -41,7 +31,7 @@ def commencement : LegalModel CnLaw.TemporalValidity.Directive :=
       scopeNote := "整法文本效力，不确定个案适用或过渡规则。" }
     review_cn_02_055_2026_03_12_65_1 rfl
 
-example : textInForceOn [.enacted2026] 20260630 = .outsideRecordedPeriods := by decide
-example : textInForceOn [.enacted2026] 20260701 = .unique nationalVersion_cn_02_055 := by decide
+example : ethnicUnityFamily.textAt [.enacted2026] 20260630 = .outsideRecordedPeriods := by decide
+example : ethnicUnityFamily.textAt [.enacted2026] 20260701 = .unique nationalVersion_cn_02_055 := by decide
 
 end CnLaw.Semantics.Constitutional.EthnicUnity.Editions

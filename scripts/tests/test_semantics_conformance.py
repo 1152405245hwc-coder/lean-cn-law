@@ -542,7 +542,7 @@ inductive Version where | earlier | later deriving DecidableEq
 @[legal_edition_family]
 def family : Edition.Family Version :=
   ⟨"{law}", [(.earlier, ⟨⟨"{law}", "earlier"⟩, "Fixture law"⟩), (.later, ⟨⟨"{law}", "later"⟩, "Fixture law"⟩)],
-   by decide, by decide, by decide, by decide⟩
+   by decide, by decide, by decide, by decide, []⟩
 end {namespace}
 """.lstrip()
         def topic(module, namespace, law):
@@ -622,7 +622,7 @@ open CnLaw
 @[legal_edition_family]
 def otherFamily : Edition.Family Version :=
   ⟨"fixture_b", [(.earlier, ⟨⟨"fixture_b", "earlier"⟩, "Fixture law"⟩)],
-   by decide, by decide, by decide, by decide⟩
+   by decide, by decide, by decide, by decide, []⟩
 end FixtureOne
 """))]
         rejected = self.audit_edition_modules(same_type, [one], advisory=True)
@@ -659,7 +659,7 @@ inductive Version where | enacted deriving DecidableEq
 @[legal_edition_family]
 def family : Edition.Family Version :=
   ⟨"fixture_short", [(.enacted, ⟨⟨"fixture_short", "v1"⟩, "Short decision"⟩)],
-   by decide, by decide, by decide, by decide⟩
+   by decide, by decide, by decide, by decide, []⟩
 @[legal_model] def rule : LegalModel Nat :=
   ⟨{{ source := LawSource.SourceText.fromFamily family .enacted ⟨1,0⟩ "1" "fixture",
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }}, 1⟩
@@ -719,6 +719,35 @@ open CnLaw ShortOwner
             self.assertEqual(edition_owner_candidates(root), {
                 "CnLaw.Semantics.Fixture.ShortDecision", "CnLaw.Semantics.Fixture.Editions"})
 
+    def test_edition_identity_and_pinned_evidence_are_independently_checked(self):
+        fixture = """
+namespace EditionEvidenceFixture
+inductive V where | old | new deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  { instrument := "fixture_evidence"
+    registered := [(.old, ⟨⟨"fixture_evidence","v1"⟩,"Fixture"⟩),
+      (.new, ⟨⟨"fixture_evidence","v2"⟩,"Fixture"⟩)]
+    nonempty := by decide
+    sameInstrument := by decide
+    uniqueKeys := by decide
+    uniqueValues := by decide
+    pinnedVersions := [(.new, ⟨⟨"fixture_evidence","v2"⟩,
+      ⟨"fixture_evidence","pinned","digest",20260701,none⟩⟩)] }
+end EditionEvidenceFixture
+"""
+        # The identity type has no legal_auxiliary tag; it is discovered via its family.
+        good = self.audit(fixture, strict_validity=True)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        wrong_key = fixture.replace('(.new, ⟨⟨"fixture_evidence","v2"⟩,\n',
+                                    '(.new, ⟨⟨"fixture_evidence","v1"⟩,\n')
+        bad = self.audit(wrong_key, strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("pinned edition evidence", bad.stdout)
+        no_family = fixture.replace("@[legal_edition_family] ", "")
+        bad = self.audit(no_family, strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("direct Edition.Family must be marked", bad.stdout)
+
     def test_cross_version_input_requires_unified_model_but_single_version_does_not(self):
         setup = """
 namespace EditionInputFixture
@@ -726,7 +755,7 @@ inductive V where | old | new deriving DecidableEq
 @[legal_edition_family] def family : Edition.Family V :=
   ⟨"fixture_version_input", [(.old, ⟨⟨"fixture_version_input","v1"⟩,"Fixture"⟩),
     (.new, ⟨⟨"fixture_version_input","v2"⟩,"Fixture"⟩)],
-    by decide, by decide, by decide, by decide⟩
+    by decide, by decide, by decide, by decide, []⟩
 def describe (source : LawSource.SourceText) : Interpretation.Reading LawSource.SourceText :=
   { source := source, methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }
 """
@@ -773,7 +802,7 @@ inductive V where | old | new deriving DecidableEq
   ⟨editionRef_legislation_law.instrument,
    [(.old, ⟨editionRef_legislation_law_2015, "中华人民共和国立法法"⟩),
     (.new, ⟨editionRef_legislation_law, "中华人民共和国立法法"⟩)],
-   by decide, by decide, by decide, by decide⟩
+   by decide, by decide, by decide, by decide, []⟩
 @[legal_auxiliary "existing registered change reference"] abbrev split :=
   reviewedChange_legislation_law_2023_amendment_0
 @[legal_versioned_model] def unified :=
@@ -846,7 +875,7 @@ namespace SyntheticMerge
 inductive V where | enacted deriving DecidableEq
 @[legal_edition_family] def family : Edition.Family V :=
   ⟨"new_law", [(.enacted, ⟨⟨"new_law","v1"⟩,"Synthetic new law"⟩)],
-   by decide, by decide, by decide, by decide⟩
+   by decide, by decide, by decide, by decide, []⟩
 @[legal_auxiliary "synthetic fixture endpoints"] def oldA : LawSource.PositionedSource :=
   ⟨⟨"old_a","hash-a",⟨8,0⟩,[]⟩, ⟨⟨.registered "old_a","a1",⟨8,0⟩,"0"⟩,"old A"⟩⟩
 @[legal_auxiliary "synthetic fixture endpoints"] def oldB : LawSource.PositionedSource :=

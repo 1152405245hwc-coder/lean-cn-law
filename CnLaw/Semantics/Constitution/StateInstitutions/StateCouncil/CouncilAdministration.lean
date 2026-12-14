@@ -230,7 +230,7 @@ def regimeModel :=
   ] (projectionNames := ["originalRegimeBinding", "", "", "", "historicRegimeBinding", ""])
 
 @[legal_auxiliary "第16项自身的实际模型版别"]
-abbrev RegimeEdition := CnLaw.Semantics.Constitution.ScopedEdition regimeModel.supported
+abbrev RegimeEdition := CnLaw.Edition.Selection regimeModel.supported
 
 /-- 由该项实际绑定取得这一版的术语。 -/
 @[legal_model] def namedRegime (edition : RegimeEdition) : Regime :=
@@ -264,7 +264,7 @@ abbrev RegimeEdition := CnLaw.Semantics.Constitution.ScopedEdition regimeModel.s
     complete := by decide }
 
 @[legal_model] def currentRegimes : CnLaw.LegalModel (List Regime) :=
-  CnLaw.LegalModel.mk administrativeEmergencyModelBinding.reading [namedRegime .amended2018]
+  CnLaw.LegalModel.mk administrativeEmergencyModelBinding.reading [namedRegime (CnLaw.Edition.select .amended2018)]
 
 @[legal_model] def currentRegimeMapping : CnLaw.LegalModel.EnumerationMapping currentRegimes :=
   { entries := [("紧急状态",[.emergency])]

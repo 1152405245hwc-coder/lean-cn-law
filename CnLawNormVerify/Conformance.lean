@@ -253,6 +253,12 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let titles ← Meta.evalExpr (List CnLaw.Edition.NamedReference)
         (mkApp (mkConst ``List [0]) (mkConst ``CnLaw.Edition.NamedReference))
         (← Meta.mkAppM ``CnLaw.Edition.Family.namedReferences #[mkConst decl])
+      let evidence ← Meta.evalExpr Bool (mkConst ``Bool)
+        (← Meta.mkAppM ``CnLaw.Edition.Family.pinnedEvidenceValid #[mkConst decl])
+      unless evidence do
+        let message := s!"{decl}: pinned edition evidence must identify distinct registered editions of this instrument"
+        validityIncomplete := validityIncomplete.insert m
+          ((validityIncomplete.getD m #[]).push message)
       families := families.push ⟨m, decl, identity, instrument, keys,
         titles.all (fun n => !n.title.trimAscii.isEmpty)⟩
   for family in families do

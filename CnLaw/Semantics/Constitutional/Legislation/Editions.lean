@@ -19,27 +19,8 @@ def legislationFamily : CnLaw.Edition.Family Edition :=
     nonempty := by decide
     sameInstrument := by decide
     uniqueKeys := by decide
-    uniqueValues := by decide }
-
-/-- 各专题限定已有依据的版别集合，不另定义版本身份。 -/
-@[legal_auxiliary "专题已核对的版本集合"]
-abbrev ScopedEdition (editions : List Edition) := CnLaw.Edition.Selection editions
-
-/-- 已固定整法效力窗口及摘要；未知文本返回 none。 -/
-@[legal_auxiliary "从生成的版别证据查询整法窗口，不决定个案适用"]
-def Edition.pinnedText : Edition → Option CnLaw.Edition.Version
-  | .enacted2000 => none
-  | .amended2015 => some editionVersion_legislation_law_2015
-  | .amended2023 => some editionVersion_legislation_law
-
-/-- 公共选版入口；专题仍可明确限定已核对的版别集合。 -/
-@[legal_auxiliary "复用统一版别窗口查询，不决定个案适用"]
-def textInForceOn (editions : List Edition) (day : CnLaw.Edition.Day) : CnLaw.Edition.Lookup :=
-  legislationFamily.textAt Edition.pinnedText editions day
-
-@[legal_auxiliary "正文查表后回到同一统一版别身份"]
-def editionInForceOn (editions : List Edition) (day : CnLaw.Edition.Day) : Option Edition :=
-  legislationFamily.identityAt Edition.pinnedText editions day
+    uniqueValues := by decide
+    pinnedVersions := [(.amended2015, ⟨editionRef_legislation_law_2015, editionVersion_legislation_law_2015⟩), (.amended2023, ⟨editionRef_legislation_law, editionVersion_legislation_law⟩)] }
 
 -- 旧版标题的编辑性版别后缀保留在生成语料标签中，不把它自动当作另一正式法名。
 example : CnLaw.Edition.resolveNamed legislationFamily.namedReferences "中华人民共和国立法法"
@@ -49,11 +30,11 @@ example : CnLaw.Edition.resolveNamed legislationFamily.namedReferences editionLa
 
 -- 制定日期的身份已由现有语料的原制定日元数据核对；仍没有原版全文窗口。
 example : legislationFamily.reference? .enacted2000 = some originalEditionRef_legislation_law := by decide
-example : Edition.pinnedText .enacted2000 = none := rfl
-example : textInForceOn [.enacted2000] 20000701 = .outsideRecordedPeriods := by decide
+example : legislationFamily.pinnedText .enacted2000 = none := rfl
+example : legislationFamily.textAt [.enacted2000] 20000701 = .incompleteEvidence := by decide
 example :
-    textInForceOn [.amended2015, .amended2023] 20230314 = .unique editionVersion_legislation_law_2015 := by decide
+    legislationFamily.textAt [.amended2015, .amended2023] 20230314 = .unique editionVersion_legislation_law_2015 := by decide
 example :
-    textInForceOn [.amended2015, .amended2023] 20230315 = .unique editionVersion_legislation_law := by decide
+    legislationFamily.textAt [.amended2015, .amended2023] 20230315 = .unique editionVersion_legislation_law := by decide
 
 end CnLaw.Semantics.Constitutional.Legislation.Editions

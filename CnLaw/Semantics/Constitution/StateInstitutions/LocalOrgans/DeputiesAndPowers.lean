@@ -206,7 +206,7 @@ def termScopeModel :=
 
 /-- 根据上述实际规则绑定限定输入，不维护第二份版别名单。 -/
 @[legal_auxiliary "从各版实际模型主法源派生输入类型"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev Edition := CnLaw.Edition.Selection
   termScopeModel.supported
 
 /-- 版本选择已绑定模型的解释，同文版本仍各有定位。 -/
@@ -235,7 +235,7 @@ example : currentTermScope.provision =
 
 /-- 历史版本无结构化 Norm 时，仍保留类型化模型及各版原文绑定。 -/
 @[legal_model] def enactedTermBinding : CnLaw.LegalModel (District → Nat) :=
-  ⟨termReading .enacted1982, termYears .enacted1982⟩
+  ⟨termReading (CnLaw.Edition.select .enacted1982), termYears (CnLaw.Edition.select .enacted1982)⟩
 
 
 @[legal_model] def enactedTermScopeMapping : CnLaw.LegalModel.EnumerationMapping enactedTermScope :=
@@ -246,9 +246,9 @@ example : currentTermScope.provision =
     complete := by decide }
 
 @[legal_model] def enactedThreeYearScope : CnLaw.LegalModel (List District) :=
-  ⟨{ (termReading .enacted1982) with source := ⟨(termSource .enacted1982).provision,
+  ⟨{ (termReading (CnLaw.Edition.select .enacted1982)) with source := ⟨(termSource (CnLaw.Edition.select .enacted1982)).provision,
        "县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会每届任期三年。"⟩ },
-   (indirectDistricts ++ directDistricts).filter (fun district => termYears .enacted1982 district == 3)⟩
+   (indirectDistricts ++ directDistricts).filter (fun district => termYears (CnLaw.Edition.select .enacted1982) district == 3)⟩
 
 @[legal_model] def enactedThreeYearMapping : CnLaw.LegalModel.EnumerationMapping enactedThreeYearScope :=
   { entries := [("县",[.county]), ("不设区的市",[.undividedCity]), ("市辖区",[.municipalDistrict]), ("乡",[.township]), ("民族乡",[.ethnicTownship]), ("镇",[.town])]
@@ -260,7 +260,7 @@ example : currentTermScope.provision =
 
 
 @[legal_model] def amended1993TermBinding : CnLaw.LegalModel (District → Nat) :=
-  ⟨termReading .amended1993, termYears .amended1993⟩
+  ⟨termReading (CnLaw.Edition.select .amended1993), termYears (CnLaw.Edition.select .amended1993)⟩
 
 
 @[legal_model] def amended1993TermScopeMapping : CnLaw.LegalModel.EnumerationMapping amended1993TermScope :=
@@ -271,9 +271,9 @@ example : currentTermScope.provision =
     complete := by decide }
 
 @[legal_model] def amended1993ThreeYearScope : CnLaw.LegalModel (List District) :=
-  ⟨{ (termReading .amended1993) with source := ⟨(termSource .amended1993).provision,
+  ⟨{ (termReading (CnLaw.Edition.select .amended1993)) with source := ⟨(termSource (CnLaw.Edition.select .amended1993)).provision,
        "乡、民族乡、镇的人民代表大会每届任期三年。"⟩ },
-   (indirectDistricts ++ directDistricts).filter (fun district => termYears .amended1993 district == 3)⟩
+   (indirectDistricts ++ directDistricts).filter (fun district => termYears (CnLaw.Edition.select .amended1993) district == 3)⟩
 
 @[legal_model] def amended1993ThreeYearMapping : CnLaw.LegalModel.EnumerationMapping amended1993ThreeYearScope :=
   { entries := [("乡",[.township]), ("民族乡",[.ethnicTownship]), ("镇",[.town])]
@@ -285,7 +285,7 @@ example : currentTermScope.provision =
 
 
 @[legal_model] def amended2004TermBinding : CnLaw.LegalModel (District → Nat) :=
-  ⟨termReading .amended2004, termYears .amended2004⟩
+  ⟨termReading (CnLaw.Edition.select .amended2004), termYears (CnLaw.Edition.select .amended2004)⟩
 
 
 @[legal_model] def amended2004TermScopeMapping : CnLaw.LegalModel.EnumerationMapping amended2004TermScope :=
@@ -299,7 +299,7 @@ example : currentTermScope.provision =
 
 /-- 2018年各类地方人大届期均以同一法定值核验。 -/
 @[legal_model] def currentTermBinding : CnLaw.LegalModel (Nat) :=
-  ⟨termReading .amended2018, termYears .amended2018 .county⟩
+  ⟨termReading (CnLaw.Edition.select .amended2018), termYears (CnLaw.Edition.select .amended2018) .county⟩
 
 
 @[legal_model] def currentTermScopeMapping : CnLaw.LegalModel.EnumerationMapping currentTermScope :=
@@ -314,7 +314,7 @@ example : currentTermScope.provision =
 /-! ### 模型回归 -/
 
 -- 1982年县届期三年，不能将现行五年规则倒投旧版。
-example : termYears .enacted1982 .county = 3 := by decide
+example : termYears (CnLaw.Edition.select .enacted1982) .county = 3 := by decide
 
 -- 核验实际法源绑定和集中版别键，而不仅仅是底层 termYears 函数。
 -- 两个已登记的键互换仍可通过结构检查，因此此条款还须核对绑定所选分支。
@@ -331,9 +331,9 @@ example :
       amended2004TermBinding.expected .township, currentTermBinding.expected) =
       (3, 5, 5, 5) := by decide
 -- 1993修正后县届期五年，而非仍按1982年间接或直接选举推导。
-example : termYears .amended1993 .county = 5 := by decide
+example : termYears (CnLaw.Edition.select .amended1993) .county = 5 := by decide
 -- 2004统一五年后乡人大同样五年。
-example : termYears .amended2004 .township = 5 := by decide
+example : termYears (CnLaw.Edition.select .amended2004) .township = 5 := by decide
 
 /-! ## 第99条第一至三款：分别限定的地方人大职权（共用三态模型） -/
 

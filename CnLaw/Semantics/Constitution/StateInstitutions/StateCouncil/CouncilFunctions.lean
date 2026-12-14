@@ -307,7 +307,7 @@ def functionModels : List (Nat × CnLaw.LegalModel.Versioned CnLaw.Semantics.Con
   [(1,functionModel1), (2,functionModel2), (3,functionModel3), (4,functionModel4), (5,functionModel5), (6,functionModel6), (7,functionModel7), (8,functionModel8), (9,functionModel9), (10,functionModel10), (11,functionModel11), (12,functionModel12)]
 
 @[legal_auxiliary "版别范围由十二项实际模型派生"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+abbrev Edition := CnLaw.Edition.Selection
   (CnLaw.LegalModel.Versioned.supportedAcross constitutionFamily (functionModels.map Prod.snd))
 
 /-- 动作类型的有限索引，不直接赋予法律职权。 -/
@@ -385,7 +385,7 @@ def itemCandidate (action : Function) : Option Nat := do
 /-- 第89条第1项规定“根据宪法和法律”。具体行为的依据由调用方提供，机关职权归属不能单独证明个案合法。
 只有第一项的动作才参与相应依据事实核验；不由行政措施或行政法规名称推断其已取得宪法法律依据。 -/
 @[legal_model] def firstItemBasis (actor : OrgId) (action : Function) (basis : FactStatus) :=
-  (FactStatus.ofBool (item .amended2018 actor action == some 1)).and basis
+  (FactStatus.ofBool (item (CnLaw.Edition.select .amended2018) actor action == some 1)).and basis
 
 @[legal_model] def firstItemBasisBinding : LegalModel (OrgId → Function → FactStatus → FactStatus) :=
   ⟨{ source := functionBinding1.reading.source, methods := [.literal,.systematic]
@@ -424,7 +424,7 @@ example : firstItemBasis stateCouncilOrgId .makeAdministrativeRegulations .undet
   CnLaw.LegalModel.EnumerationMapping.rebind functionMapping2 rfl
 
 
-example : item .amended2018 stateCouncilOrgId (.submitBill stateCouncilOrgId) = none := by decide
+example : item (CnLaw.Edition.select .amended2018) stateCouncilOrgId (.submitBill stateCouncilOrgId) = none := by decide
 
 /-! ## 第89条第3项：部门职责与全国性行政工作 -/
 
@@ -519,8 +519,8 @@ example : item .amended2018 stateCouncilOrgId (.submitBill stateCouncilOrgId) = 
     complete := by decide }
 
 
-example : item .amended2004 stateCouncilOrgId .leadAndManageEcologicalCivilization = none := by decide
-example : item .amended2018 stateCouncilOrgId .leadAndManageEcologicalCivilization = some 6 := by decide
+example : item (CnLaw.Edition.select .amended2004) stateCouncilOrgId .leadAndManageEcologicalCivilization = none := by decide
+example : item (CnLaw.Edition.select .amended2018) stateCouncilOrgId .leadAndManageEcologicalCivilization = some 6 := by decide
 
 /-! ## 第89条第7项：教育等六方面 -/
 
@@ -570,7 +570,7 @@ example : item .amended2018 stateCouncilOrgId .leadAndManageEcologicalCivilizati
   ⟨{ source := functionBinding8.reading.source, methods := [.literal,.historical]
      conclusion := "明列的三类工作可以核对；其他工作包括未再明列的监察，须另有适用依据。"
      scopeNote := "2018版第八项，不能由等字作无范围的自授权。"
-     externalFacts := ["是否另有适用于该版本与具体事项的依据。"] }, eighthItemScope .amended2018⟩
+     externalFacts := ["是否另有适用于该版本与具体事项的依据。"] }, eighthItemScope (CnLaw.Edition.select .amended2018)⟩
 
 
 /-- 两个历史版本保留同一计算与各自第六、八项法源。 -/
@@ -580,7 +580,7 @@ example : item .amended2018 stateCouncilOrgId .leadAndManageEcologicalCivilizati
      conclusion := "1982版第六项未列生态文明，第八项明列监察；其他事项不能无证扩张。"
      scopeNote := "两处变动分别核对；其他十项也有各版正文的独立绑定和映射，历史 Norm 尚待接入。"
      supporting := [⟨historicalFunctions1982Item8.reading.source,.relatedProvision,"本版第八项。"⟩] },
-   (item .enacted1982, eighthItemScope .enacted1982)⟩
+   (item (CnLaw.Edition.select .enacted1982), eighthItemScope (CnLaw.Edition.select .enacted1982))⟩
 
 
 @[legal_model] def historicFunctions2004 : LegalModel
@@ -589,11 +589,11 @@ example : item .amended2018 stateCouncilOrgId .leadAndManageEcologicalCivilizati
      conclusion := "2004版第六项未列生态文明，第八项明列监察；其他事项不能无证扩张。"
      scopeNote := "两处变动分别核对，虽原文同1982版仍保留本版法源；其它十项也有各版绑定。"
      supporting := [⟨historicalFunctions2004Item8.reading.source,.relatedProvision,"本版第八项。"⟩] },
-   (item .amended2004, eighthItemScope .amended2004)⟩
+   (item (CnLaw.Edition.select .amended2004), eighthItemScope (CnLaw.Edition.select .amended2004))⟩
 
-example : item .amended2004 stateCouncilOrgId .leadManageSupervision = some 8 := by decide
-example : item .amended2018 stateCouncilOrgId .leadManageSupervision = none := by decide
-example : eighthItemScope .amended2018 .leadManageSupervision (fun _ _ => .undetermined) = .undetermined := by decide
+example : item (CnLaw.Edition.select .amended2004) stateCouncilOrgId .leadManageSupervision = some 8 := by decide
+example : item (CnLaw.Edition.select .amended2018) stateCouncilOrgId .leadManageSupervision = none := by decide
+example : eighthItemScope (CnLaw.Edition.select .amended2018) .leadManageSupervision (fun _ _ => .undetermined) = .undetermined := by decide
 
 
 @[legal_model] def historicalFunctions1982Item6Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions1982Item6 :=

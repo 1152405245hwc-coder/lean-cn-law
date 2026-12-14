@@ -163,7 +163,7 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
   ] (projectionNames := ["historicSpecialCommitteeBinding","specialCommitteeEstablishmentModelBinding"])
 
 @[legal_auxiliary "输入版别由本组实际法源绑定自动派生"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition specialCommitteeModel.supported
+abbrev Edition := CnLaw.Edition.Selection specialCommitteeModel.supported
 
 /-- 仅在本组已绑定版别下选择设立规则。 -/
 @[legal_model] def establish (edition : Edition) (actor : OrgId) (s : Specialty)
@@ -176,7 +176,7 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition specialCommitteeMod
 
 /-- other 仅是条文明确的开放列举表示，须另查设立需要；不得从该构造子生成一个具体委员会。 -/
 @[legal_model] def specialtyTypes2018 : CnLaw.LegalModel (List Specialty) :=
-  CnLaw.LegalModel.mk specialCommitteeEstablishmentModelBinding.reading (([.ethnic,.law,.constitutionAndLaw,.finance,.educationScienceCultureHealth,.foreignAffairs,.overseasChinese,.other] : List Specialty).filter (fun s => establish .amended2018 npcOrgId s .established == .established))
+  CnLaw.LegalModel.mk specialCommitteeEstablishmentModelBinding.reading (([.ethnic,.law,.constitutionAndLaw,.finance,.educationScienceCultureHealth,.foreignAffairs,.overseasChinese,.other] : List Specialty).filter (fun s => establish (CnLaw.Edition.select .amended2018) npcOrgId s .established == .established))
 
 @[legal_model] def specialtyMapping2018 : CnLaw.LegalModel.EnumerationMapping specialtyTypes2018 :=
   { entries := [("民族委员会",[.ethnic]), ("宪法和法律委员会",[.constitutionAndLaw]), ("财政经济委员会",[.finance]), ("教育科学文化卫生委员会",[.educationScienceCultureHealth]), ("外事委员会",[.foreignAffairs]), ("华侨委员会",[.overseasChinese]), ("其他需要设立的专门委员会",[.other])]
@@ -186,7 +186,7 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition specialCommitteeMod
     complete := by decide }
 
 @[legal_model] def specialtyTypes2004 : CnLaw.LegalModel (List Specialty) :=
-  CnLaw.LegalModel.mk historicSpecialCommitteeBinding.reading (([.ethnic,.law,.constitutionAndLaw,.finance,.educationScienceCultureHealth,.foreignAffairs,.overseasChinese,.other] : List Specialty).filter (fun s => establish .amended2004 npcOrgId s .established == .established))
+  CnLaw.LegalModel.mk historicSpecialCommitteeBinding.reading (([.ethnic,.law,.constitutionAndLaw,.finance,.educationScienceCultureHealth,.foreignAffairs,.overseasChinese,.other] : List Specialty).filter (fun s => establish (CnLaw.Edition.select .amended2004) npcOrgId s .established == .established))
 
 @[legal_model] def specialtyMapping2004 : CnLaw.LegalModel.EnumerationMapping specialtyTypes2004 :=
   { entries := [("民族委员会",[.ethnic]), ("法律委员会",[.law]), ("财政经济委员会",[.finance]), ("教育科学文化卫生委员会",[.educationScienceCultureHealth]), ("外事委员会",[.foreignAffairs]), ("华侨委员会",[.overseasChinese]), ("其他需要设立的专门委员会",[.other])]

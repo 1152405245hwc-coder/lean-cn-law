@@ -125,7 +125,7 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   ] (projectionNames := ["historicAppointmentsBinding","remainingAppointmentRoutesModelBinding"])
 
 @[legal_auxiliary "输入版别由本组实际法源绑定自动派生"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition appointmentRoutesModel.supported
+abbrev Edition := CnLaw.Edition.Selection appointmentRoutesModel.supported
 
 /-- 以本组实际登记的版别选择相应路线。 -/
 @[legal_model] def route (edition : Edition) : Office → Option Route :=
@@ -141,26 +141,26 @@ route 给出版本化的法定行为、是否闭会及依据类型。若无路�
 
 /-- 同一路线的程序判断在两版分别绑定，事实缺证不因版别选择而消失。 -/
 @[legal_model] def appointmentProcedure2018 :=
-  LegalModel.mk remainingAppointmentRoutesModelBinding.reading (supported .amended2018)
+  LegalModel.mk remainingAppointmentRoutesModelBinding.reading (supported (CnLaw.Edition.select .amended2018))
 
 @[legal_model] def appointmentProcedure2004 :=
-  LegalModel.mk historicAppointmentsBinding.reading (supported .amended2004)
+  LegalModel.mk historicAppointmentsBinding.reading (supported (CnLaw.Edition.select .amended2004))
 
 @[legal_model] def cabinetRouteBinding : LegalModel (Office → Option Route) :=
   ⟨{ source := cabinetRouteSource, methods := [.literal]
      conclusion := "闭会期间按国务院总理提名决定部长、委员会主任、审计长、秘书长人选。"
      scopeNote := "仅2018第9项列举的人选；共用route不把其他职务纳入本项。"
-     externalFacts := ["闭会及本次人选的总理提名证据。"] }, (route .amended2018)⟩
+     externalFacts := ["闭会及本次人选的总理提名证据。"] }, (route (CnLaw.Edition.select .amended2018))⟩
 
 -- 部长人选路线虽存在且闭会已核定，但总理提名缺证，结果待定。
-example : supported .amended2018 npcscOrgId (.cabinet .minister) .decideCandidate .established (fun _ => .undetermined) = some .undetermined := by decide
+example : supported (CnLaw.Edition.select .amended2018) npcscOrgId (.cabinet .minister) .decideCandidate .established (fun _ => .undetermined) = some .undetermined := by decide
 
 -- 旧版没有新增的监察委员会副主任任免路线。
-example : route .amended2004 .supervisionDeputy = none := by decide
+example : route (CnLaw.Edition.select .amended2004) .supervisionDeputy = none := by decide
 -- 2004版省级检察长批准任免位于第12项。
-example : (route .amended2004 .provincialProcuratorHead).map Route.item = some 12 := by decide
+example : (route (CnLaw.Edition.select .amended2004) .provincialProcuratorHead).map Route.item = some 12 := by decide
 -- 2018新增监察机关项后同一权限移至第13项，不由相同项号确定同一规则。
-example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 13 := by decide
+example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).map Route.item = some 13 := by decide
 
 /-! ## 完整人事路线逐版映射
 同一职务的决定、提名/提请、闭会限制和项号一起核验，不分别比较边缘集合。 -/
@@ -183,7 +183,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2018_9Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := cabinetRouteSource, methods := [.literal,.historical]
      conclusion := "2018版第9项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2018 9⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 9⟩
 
 @[legal_model] def item2018_9RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_9Routes :=
   { entries := [("部长",[(.cabinet .minister,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
@@ -198,7 +198,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2018_10Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2018Art67p1Item10, methods := [.literal,.historical]
      conclusion := "2018版第10项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2018 10⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 10⟩
 
 @[legal_model] def item2018_10RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_10Routes :=
   { entries := [("中央军事委员会其他组成人员",[(.militaryOtherMember,⟨10,.decideCandidate,.nomination .militaryChair,true⟩)])]
@@ -210,7 +210,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2018_11Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2018Art67p1Item11, methods := [.literal,.historical]
      conclusion := "2018版第11项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2018 11⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 11⟩
 
 @[legal_model] def item2018_11RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_11Routes :=
   { entries := [("国家监察委员会副主任",[(.supervisionDeputy,⟨11,.appointOrRemove,.submission .supervisionDirector,false⟩)]),
@@ -223,7 +223,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2018_12Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2018Art67p1Item12, methods := [.literal,.historical]
      conclusion := "2018版第12项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2018 12⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 12⟩
 
 @[legal_model] def item2018_12RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_12Routes :=
   { entries := [("最高人民法院副院长",[(.courtDeputy,⟨12,.appointOrRemove,.submission .courtPresident,false⟩)]),
@@ -238,7 +238,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2018_13Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2018Art67p1Item13, methods := [.literal,.historical]
      conclusion := "2018版第13项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2018 13⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 13⟩
 
 @[legal_model] def item2018_13RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_13Routes :=
   { entries := [("最高人民检察院副检察长",[(.procuratorDeputy,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
@@ -254,7 +254,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2004_9Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2004Art67p1Item9, methods := [.literal,.historical]
      conclusion := "2004版第9项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2004 9⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 9⟩
 
 @[legal_model] def item2004_9RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2004_9Routes :=
   { entries := [("部长",[(.cabinet .minister,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
@@ -269,7 +269,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2004_10Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2004Art67p1Item10, methods := [.literal,.historical]
      conclusion := "2004版第10项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2004 10⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 10⟩
 
 @[legal_model] def item2004_10RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2004_10Routes :=
   { entries := [("中央军事委员会其他组成人员",[(.militaryOtherMember,⟨10,.decideCandidate,.nomination .militaryChair,true⟩)])]
@@ -281,7 +281,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2004_11Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2004Art67p1Item11, methods := [.literal,.historical]
      conclusion := "2004版第11项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2004 11⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 11⟩
 
 @[legal_model] def item2004_11RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2004_11Routes :=
   { entries := [("最高人民法院副院长",[(.courtDeputy,⟨11,.appointOrRemove,.submission .courtPresident,false⟩)]),
@@ -296,7 +296,7 @@ example : (route .amended2018 .provincialProcuratorHead).map Route.item = some 1
 @[legal_model] def item2004_12Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := source2004Art67p1Item12, methods := [.literal,.historical]
      conclusion := "2004版第12项职务与相应人事路线。"
-     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem .amended2004 12⟩
+     scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 12⟩
 
 @[legal_model] def item2004_12RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2004_12Routes :=
   { entries := [("最高人民检察院副检察长",[(.procuratorDeputy,⟨12,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
