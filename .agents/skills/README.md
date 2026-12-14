@@ -28,7 +28,7 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 
 | 技能目录 / Skill | 定位 / Purpose | 人类介入程度 / Human-in-the-Loop | 核心产出 / Primary Outputs |
 |---|---|---|---|
-| [`lean-cn-law-start`](lean-cn-law-start/SKILL.md) | **统一入口分流 / Unified Entry Triage** | 默认直接开工，按需要请人判断 | 核对路线图、看板与社区反馈，直接跟进讨论或转入下列技能 |
+| [`lean-cn-law-start`](lean-cn-law-start/SKILL.md) | **统一入口分流 / Unified Entry Triage** | 默认直接开工，按需要请人判断 | 核对路线图、看板与社区反馈，转入下列技能；配合[贡献正反馈指南](lean-cn-law-start/contributor-feedback-loop.md)在每次交付后讲清真实价值、同步电子证书与社区共治成长路径 |
 | [`lean-cn-law-legal-review`](lean-cn-law-legal-review/SKILL.md) | **法学复核轨道 / Legal Review Track** | **仅在需要法教义学与实务判断时请教人类**；AI 全自动完成检索、核对与排版 | 中文法学复核意见（`#442`–`#449`、`legal-review` 队列）或纠偏 PR 交接 |
 | [`lean-cn-law-formalize`](lean-cn-law-formalize/SKILL.md) | **深度 Lean 4 语义形式化与漏洞证明 / Deep Formalization & Defect Proofs** | **AI 自主实现和核验**；兼容工程开发者与“无具体选题、愿捐算力”的热心贡献者 | 纯内核 Lean 4.36.0 模块、反隐藏冲突反例证明、双语分片映射与聚焦 PR |
 | [`lean-cn-law-domain-lead`](lean-cn-law-domain-lead/SKILL.md) | **部门 / 单法负责人统筹 / Department & Statute Lead** | 统筹拆解、主动派单与月度交接（区别于 Maintainer 代码审查） | Project #1 任务拆解与派单、零代码 1–2 页《致资深法学顾问书面评审简报》 |
@@ -65,7 +65,7 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 
 | 输入 / Input | 可观察的结果 / Expected result |
 |---|---|
-| 原样粘贴，无背景 | 查重后跑出一项有验收例的结果。缺看板权限时明确未知，仍能完成本地核对。 |
+| 原样粘贴，无背景 | 查重后跑出一项有验收例的结果。缺看板权限时明确未知，仍能完成本地核对。交付时按[贡献正反馈指南](lean-cn-law-start/contributor-feedback-loop.md)区分首次贡献者（人话价值回执、平等署名、电子证书、微信群与 1–2 个轻量下一步）与持续贡献者（不复读入门项，改讲清 1–2 个社区活跃 Discussions 问题并征询意见，温和邀请承担 Maintainer 或负责人职责），且不污染代码、PR 正文与评审结论。 |
 | “我做排班，想查数字，只有五分钟” | 提供一个熟悉的流程和可复算数字，只请人核对实际例外。 |
 | “我是律师，只想看一个争点” | 逐字核法源，对照模型和注释验算等号，提出一个需实务判断的问题。 |
 | “我有法学知识库，先帮我查三题” | 在同一组题目上打乱工具结果、改错一个版本。正常批次只显示备料，错误批次须报错。核实转交只包含本人的意见和题目材料。 |
