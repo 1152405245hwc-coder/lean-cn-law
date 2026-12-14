@@ -19,7 +19,7 @@ def complete_source_rows(source: dict) -> list[str]:
     text = source.get("complete_text")
     if text is None:
         return []
-    from parsers import article_parts, child_paths, ITEM_RE, parse_cn_numeral, parse_single_markdown
+    from parsers import lean_article_id, child_paths, ITEM_RE, parse_cn_numeral, parse_single_markdown
     manifest = (ROOT / text["manifest"]).resolve()
     file = (manifest.parent / text["file"]).resolve()
     if not (manifest.is_relative_to(ROOT / "corpus") and file.is_relative_to(ROOT / "corpus")):
@@ -36,13 +36,13 @@ def complete_source_rows(source: dict) -> list[str]:
     q = lambda x: json.dumps(x, ensure_ascii=False)
     result = []
     for article in articles:
-        base, suffix = article_parts(article.article_no)
+        article_id = lean_article_id(article.article_no)
         paragraphs = "[" + ", ".join(q(str(p.para_no)) for p in article.paragraphs) + "]"
         children = json.dumps(child_paths(article))
         def add(path: str, quote: str) -> None:
             if quote.strip():
                 result.append(f"⟨⟨⟨.registered {q(source['law'])}, {q(source['edition'])}, "
-                              f"⟨{base},{suffix}⟩, {q(path)}⟩, {q(quote)}⟩, {paragraphs}, {children}⟩")
+                              f"{article_id}, {q(path)}⟩, {q(quote)}⟩, {paragraphs}, {children}⟩")
         add("0", article.full_text)
         for para in article.paragraphs:
             add(str(para.para_no), "\n".join([para.text, *para.items]))

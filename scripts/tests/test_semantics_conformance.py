@@ -69,6 +69,43 @@ class ConformanceTest(unittest.TestCase):
             return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
                                   capture_output=True, text=True)
 
+    def test_article_identity_new_constructors_and_legacy_pair_gate(self):
+        good = """
+namespace ArticleIdentityFixture
+@[legal_auxiliary "unrelated data pair"] def pair : Nat × Nat := ⟨96, 0⟩
+@[legal_model] def ordinaryRule : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture", "v1", 96, "2"⟩, "ordinary"⟩,
+     methods := [.literal], conclusion := "ordinary", scopeNote := "fixture" }, 1⟩
+@[legal_model] def insertedRule : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture", "v1", .inserted 91 3, "1"⟩, "inserted"⟩,
+     methods := [.literal], conclusion := "inserted", scopeNote := "fixture" }, 2⟩
+@[legal_model] def dottedRule : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture", "v1", .dotted 91 "03", "1"⟩, "dotted"⟩,
+     methods := [.literal], conclusion := "dotted", scopeNote := "fixture" }, 3⟩
+end ArticleIdentityFixture
+"""
+        result = self.audit(good, strict_validity=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        records = self.audit(good, discover=True)
+        self.assertEqual(records.returncode, 0, records.stdout + records.stderr)
+        found = {r["declaration"].split(".")[-1]: (r["article"], r["suffix"])
+                 for r in (json.loads(line) for line in records.stdout.splitlines() if line.startswith("{"))
+                 if r.get("directModel")}
+        self.assertEqual(found, {"ordinaryRule": (96, 0), "insertedRule": (91, 3),
+                                 "dottedRule": ("91.03", 0)})
+        bad = self.audit(good.replace(' "v1", 96, "2"', ' "v1", ⟨96, 0⟩, "2"'),
+                         strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("ordinaryRule: use ArticleId.ordinary", bad.stdout)
+        bad_inserted = self.audit(good.replace(".inserted 91 3", "⟨91, 3⟩"),
+                                  strict_validity=True)
+        self.assertNotEqual(bad_inserted.returncode, 0)
+        self.assertIn("insertedRule: use ArticleId.ordinary", bad_inserted.stdout)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.audit(good.replace('.dotted 91 "03"', '.dotted 91 "3.1"'))
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.audit(good.replace(".inserted 91 3", ".inserted 91 0"))
+
     def test_shared_requires_classification_and_bound_models(self):
         result = self.audit('''
 namespace Probe
@@ -88,7 +125,7 @@ end Probe
 namespace Probe
 @[legal_auxiliary "pure arithmetic"] def helper (x : Nat) := x + 1
 @[legal_source] def pendingSource : LawSource.SourceText :=
-  ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+  ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "Synthetic text"⟩
 end Probe
 ''')
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -98,7 +135,7 @@ end Probe
 namespace Probe
 @[legal_model] def threshold : Nat := 3
 @[legal_model] def binding : LegalModel Nat :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "Synthetic text"⟩
      methods := [.literal]
      conclusion := "Synthetic threshold"
      scopeNote := "Synthetic scope" }, threshold⟩
@@ -115,7 +152,7 @@ end Probe
 namespace Probe
 @[legal_model] def listed : List Nat := [1, 2]
 @[legal_model] def binding : LegalModel (List Nat) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "one and two"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "one and two"⟩
      methods := [.literal]
      conclusion := "Two enumerated values"
      scopeNote := "Synthetic scope" }, listed⟩
@@ -158,11 +195,11 @@ namespace Probe
     def test_mapping_support_must_be_same_law_and_edition(self):
         body = """
 @[legal_model] def binding : LegalModel (List Nat) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "heading"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "heading"⟩
      methods := [.literal]
      conclusion := "The item is in a supporting paragraph"
      scopeNote := "Synthetic scope"
-     supporting := [⟨⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "2"⟩,
+     supporting := [⟨⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "2"⟩,
        "one"⟩, .relatedProvision, "item paragraph"⟩] }, [1]⟩
 @[legal_model] def mapping : LegalModel.EnumerationMapping binding :=
   { entries := [("one", [1])]
@@ -173,7 +210,7 @@ namespace Probe
 """
         good = self.audit(body)
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
-        bad = self.audit(body.replace('"2020-01-01", ⟨1,0⟩, "2"', '"2019-01-01", ⟨1,0⟩, "2"'))
+        bad = self.audit(body.replace('"2020-01-01", (.ordinary 1), "2"', '"2019-01-01", (.ordinary 1), "2"'))
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("canonical terms missing", bad.stdout)
 
@@ -183,7 +220,7 @@ namespace Probe
 @[legal_model, legal_non_action] inductive Office where | first | second | outside
   deriving DecidableEq
 @[legal_model] def binding : LegalModel (List Office) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "first and second"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "first and second"⟩
      methods := [.literal]
      conclusion := "Two enumerated offices"
      scopeNote := "Synthetic scope" }, [.first,.second]⟩
@@ -211,7 +248,7 @@ namespace Probe
         body = """
 @[legal_model, legal_action] inductive Verb where | decide | approve deriving DecidableEq
 @[legal_model] def binding : LegalModel (List Verb) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "decide and approve"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "decide and approve"⟩
      methods := [.literal], conclusion := "Two distinct actions", scopeNote := "Synthetic scope" }, [.decide,.approve]⟩
 @[legal_model] def mapping : LegalModel.EnumerationMapping binding :=
   { entries := [("decide", [.decide]), ("approve", [.approve])]
@@ -233,7 +270,7 @@ namespace Probe
         self.assertNotEqual(empty.returncode, 0)
         self.assertIn("unmapped shared action value", empty.stdout)
         wrong_law_adapter = adapter.replace("binding.reading,", """{ binding.reading with
-    source := ⟨⟨.pending "other" "Other law", "2030-01-01", ⟨2,0⟩, "1"⟩, "unrelated"⟩ },""")
+    source := ⟨⟨.pending "other" "Other law", "2030-01-01", (.ordinary 2), "1"⟩, "unrelated"⟩ },""")
         wrong_law = self.audit(body + wrong_law_adapter)
         self.assertNotEqual(wrong_law.returncode, 0)
         self.assertIn("lacks exact source", wrong_law.stdout)
@@ -256,7 +293,7 @@ namespace Probe
 @[legal_model, legal_non_action] inductive Seat where | chair | deputy deriving DecidableEq
 @[legal_model, legal_non_action] inductive Count where | one | several deriving DecidableEq
 @[legal_model] def binding : LegalModel (List (Seat × Count)) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "chair and deputies"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "chair and deputies"⟩
      methods := [.literal], conclusion := "paired values", scopeNote := "synthetic" }, [(.chair,.one),(.deputy,.several)]⟩
 @[legal_model] def mapping : LegalModel.EnumerationMapping binding :=
   { entries := [("chair", [(.chair,.one)]), ("deputies", [(.deputy,.several)])]
@@ -279,7 +316,7 @@ namespace Probe
 @[legal_model, legal_non_action] inductive Office where | appointed (level : Nat) | elected
   deriving DecidableEq
 @[legal_model] def binding : LegalModel (List Office) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "appointed and elected"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "appointed and elected"⟩
      methods := [.literal], conclusion := "two cases", scopeNote := "synthetic" }, [.appointed 1,.elected]⟩
 @[legal_model] def mapping : LegalModel.EnumerationMapping binding :=
   { entries := [("appointed", [.appointed 1]), ("elected", [.elected])]
@@ -299,7 +336,7 @@ namespace Probe
 @[legal_auxiliary "type alias"] abbrev Values := List Nat
 @[legal_auxiliary "model alias"] abbrev Model := LegalModel Values
 @[legal_model] def binding : Model :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "one"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "one"⟩
      methods := [.literal]
      conclusion := "One value"
      scopeNote := "Synthetic scope" }, [1]⟩
@@ -325,7 +362,7 @@ namespace Probe
     def test_review_projection_has_distinct_classification_and_still_bound(self):
         body = """
 @[legal_model] def binding : LegalModel (List Nat) :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "one"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "one"⟩
      methods := [.literal], conclusion := "one", scopeNote := "synthetic" }, [1]⟩
 @[legal_model] def mapping : LegalModel.EnumerationMapping binding :=
   { entries := [("one", [1])], termsPresent := by decide, distinctTerms := by decide
@@ -376,7 +413,7 @@ def projection : LegalModel.EnumerationProjection binding :=
 import CnLawNormVerify.Adapter
 open CnLaw CnLawNormVerify
 def model : LegalModel (List Nat) :=
-  ⟨{ source := ⟨⟨.registered "fixture", "2020-01-01", ⟨1,0⟩, "1"⟩, "one and two"⟩
+  ⟨{ source := ⟨⟨.registered "fixture", "2020-01-01", (.ordinary 1), "1"⟩, "one and two"⟩
      methods := [.literal], conclusion := "synthetic", scopeNote := "synthetic" }, [1,2]⟩
 def probeSec : Sec :=
   { id := "fixture1", lawId := "fixture", articleNo := 1, status := .inForce, subs := [("1",.inForce)] }
@@ -422,7 +459,7 @@ def pairProjection : LegalModel.EnumerationProjection pairModel :=
         model = self.audit("""
 @[legal_model] def threshold : Nat := 3
 @[legal_model] def binding : LegalModel Nat :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "Synthetic text"⟩
      methods := [.literal]
      conclusion := "Synthetic threshold"
      scopeNote := "Synthetic scope" }, threshold⟩
@@ -431,7 +468,7 @@ theorem boundProperty : threshold = 3 := rfl
         self.assertEqual(model.returncode, 0, model.stdout + model.stderr)
         source_only = self.audit("""
 @[legal_source] def source : LawSource.SourceText :=
-  ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "one"⟩
+  ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "one"⟩
 @[legal_model] def binding : LegalModel Nat :=
   ⟨{ source := source, methods := [.literal], conclusion := "one", scopeNote := "fixture" }, 1⟩
 theorem notModel : source.quotation = "one" := rfl
@@ -480,7 +517,7 @@ theorem notModel : source.quotation = "one" := rfl
         result = self.audit("""
 @[legal_model, legal_validity_event] def fakeDate : Nat := 123
 @[legal_model] def binding : LegalModel Nat :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", ⟨1,0⟩, "1"⟩, "ordinary"⟩
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture only", "2020-01-01", (.ordinary 1), "1"⟩, "ordinary"⟩
      methods := [.literal], conclusion := "ordinary", scopeNote := "fixture" }, fakeDate⟩
 """)
         self.assertNotEqual(result.returncode, 0)
@@ -497,7 +534,7 @@ theorem notModel : source.quotation = "one" := rfl
         self.assertIn("unclassified authored declaration", ordinary.stdout)
         missing = self.audit("""
 @[legal_source] def missingEdition : LawSource.SourceText :=
-  ⟨⟨.pending "fixture" "Fixture only", "", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+  ⟨⟨.pending "fixture" "Fixture only", "", (.ordinary 1), "1"⟩, "Synthetic text"⟩
 """, strict_validity=True)
         self.assertNotEqual(missing.returncode, 0)
         self.assertIn("independent edition/validity", missing.stdout)
@@ -520,7 +557,7 @@ def unclassified : LegalModel Nat :=
         self.assertIn("unclassified direct legal model", unclassified.stdout)
         conflicting = self.audit("""
 @[legal_model, legal_source] def missingEdition : LawSource.SourceText :=
-  ⟨⟨.pending "fixture" "Fixture only", "", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+  ⟨⟨.pending "fixture" "Fixture only", "", (.ordinary 1), "1"⟩, "Synthetic text"⟩
 """, strict_validity=True)
         self.assertNotEqual(conflicting.returncode, 0)
         self.assertIn("missing or unregistered explicit edition", conflicting.stdout)
@@ -586,7 +623,7 @@ abbrev Scoped := Edition.Selection [Version.earlier]
 @[legal_auxiliary "selected evidence"]
 def selected : Scoped := ⟨.earlier, by decide⟩
 @[legal_model] def rule : LegalModel Nat :=
-  ⟨{{ source := LawSource.SourceText.fromFamily family Version.earlier ⟨1,0⟩ "1" "fixture",
+  ⟨{{ source := LawSource.SourceText.fromFamily family Version.earlier (.ordinary 1) "1" "fixture",
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }},
    if selected.val = Version.earlier then 1 else 2⟩
 """.lstrip()
@@ -617,8 +654,8 @@ def selected : Scoped := ⟨.earlier, by decide⟩
         self.assertEqual(legacy.returncode, 0, legacy.stdout + legacy.stderr)
         raw_provision = list(source)
         raw_provision[2] = (t1, source[2][1].replace(
-            'LawSource.SourceText.fromFamily family Version.earlier ⟨1,0⟩ "1" "fixture"',
-            '⟨⟨.registered "fixture_a", "earlier", ⟨1,0⟩, "1"⟩, "fixture"⟩'))
+            'LawSource.SourceText.fromFamily family Version.earlier (.ordinary 1) "1" "fixture"',
+            '⟨⟨.registered "fixture_a", "earlier", (.ordinary 1), "1"⟩, "fixture"⟩'))
         rejected = self.audit_edition_modules(raw_provision, [t1], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("use the centralized edition family", rejected.stdout)
@@ -708,7 +745,7 @@ def family : Edition.Family Version :=
   ⟨"fixture_short", [(.enacted, ⟨⟨"fixture_short", "v1"⟩, "Short decision"⟩)],
    by decide, by decide, by decide, by decide, []⟩
 @[legal_model] def rule : LegalModel Nat :=
-  ⟨{{ source := LawSource.SourceText.fromFamily family .enacted ⟨1,0⟩ "1" "fixture",
+  ⟨{{ source := LawSource.SourceText.fromFamily family .enacted (.ordinary 1) "1" "fixture",
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }}, 1⟩
 end {namespace}
 """.lstrip()
@@ -744,7 +781,7 @@ open CnLaw ShortOwner
 @[legal_auxiliary "legacy slice"] abbrev Scoped := Edition.Selection [Version.enacted]
 @[legal_auxiliary "legacy selected input"] def selected : Scoped := ⟨.enacted, by decide⟩
 @[legal_model] def rule : LegalModel Nat :=
-  ⟨{{ source := LawSource.SourceText.inEdition ⟨"fixture_short", "v1"⟩ ⟨1,0⟩ "1" "fixture",
+  ⟨{{ source := LawSource.SourceText.inEdition ⟨"fixture_short", "v1"⟩ (.ordinary 1) "1" "fixture",
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }},
    if selected.val = Version.enacted then 1 else 2⟩
 """.lstrip()
@@ -799,7 +836,7 @@ end EditionEvidenceFixture
         fixture = """
 namespace ItemStructureFixture
 @[legal_source] def cited : LawSource.SourceText :=
-  ⟨⟨.registered "item_fixture","v1",⟨1,0⟩,"1.2"⟩,"（二）示例；"⟩
+  ⟨⟨.registered "item_fixture","v1",(.ordinary 1),"1.2"⟩,"（二）示例；"⟩
 end ItemStructureFixture
 """
         structures = """[⟨⟨"item_fixture","v1"⟩,
@@ -827,7 +864,7 @@ end ItemStructureFixture
         registrations = json.loads((ROOT / "scripts/norm_verify_registrations.json").read_text(encoding="utf-8"))
         source = next(r for r in registrations["sources"] if r["law"] == "cn_01_001")
         rows = complete_source_rows(source)
-        exact = [r for r in rows if '⟨67,0⟩, "1.9"' in r]
+        exact = [r for r in rows if '(.ordinary 67), "1.9"' in r]
         self.assertEqual(len(exact), 1)
         self.assertIn("（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；", exact[0])
         self.assertGreater(len(rows), 143)
@@ -841,7 +878,7 @@ end ItemStructureFixture
         fixture = """
 namespace CompleteSourceFixture
 @[legal_source] def cited : LawSource.SourceText :=
-  ⟨⟨.registered "complete_fixture","v1",⟨1,0⟩,"1.2"⟩,"（二）完整示例；"⟩
+  ⟨⟨.registered "complete_fixture","v1",(.ordinary 1),"1.2"⟩,"（二）完整示例；"⟩
 end CompleteSourceFixture
 """
         structures = """[⟨⟨"complete_fixture","v1"⟩,
@@ -851,7 +888,7 @@ end CompleteSourceFixture
             sections := [⟨"complete_fixture#1","complete_fixture",1,.inForce,
               [("1",.inForce)],[],"",1,0,[[1,2]]⟩] },
           "e1","pinned","pinned"⟩]"""
-        complete = """[⟨⟨⟨.registered "complete_fixture","v1",⟨1,0⟩,"1.2"⟩,
+        complete = """[⟨⟨⟨.registered "complete_fixture","v1",(.ordinary 1),"1.2"⟩,
                          "（二）完整示例；"⟩,["1"],[[1,2]]⟩]"""
         kwargs = dict(strict_validity=True, structures=structures, complete_sources=complete)
         good = self.audit(fixture, **kwargs)
@@ -866,7 +903,7 @@ end CompleteSourceFixture
         inline = """
 namespace CompleteSourceFixture
 @[legal_model] def cited : LegalModel Nat :=
-  ⟨{ source := ⟨⟨.registered "complete_fixture","v1",⟨1,0⟩,"1.2"⟩,"（二）完整示例"⟩,
+  ⟨{ source := ⟨⟨.registered "complete_fixture","v1",(.ordinary 1),"1.2"⟩,"（二）完整示例"⟩,
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture excerpt" },1⟩
 end CompleteSourceFixture
 """
@@ -881,7 +918,7 @@ end CompleteSourceFixture
         fixture = """
 namespace SourceCoverageFixture
 @[legal_model] def first : LegalModel Nat :=
-  ⟨{ source := ⟨⟨.pending "fixture" "Fixture","v1",⟨1,0⟩,"1"⟩,"fixture"⟩,
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture","v1",(.ordinary 1),"1"⟩,"fixture"⟩,
      methods := [.literal], conclusion := "first", scopeNote := "fixture" },1⟩
 @[legal_model] def second : LegalModel Nat :=
   ⟨{ source := first.reading.source, methods := [.literal],
@@ -903,15 +940,15 @@ inductive V where | old | new deriving DecidableEq
   ⟨"fixture", [(.old, ⟨⟨"fixture","v1"⟩,"Fixture"⟩),
     (.new, ⟨⟨"fixture","v2"⟩,"Fixture"⟩)], by decide, by decide, by decide, by decide, []⟩
 @[legal_model] def first : LegalModel Nat :=
-  ⟨{source := family.source .old ⟨1,0⟩ "1" "fixture",
+  ⟨{source := family.source .old (.ordinary 1) "1" "fixture",
      methods := [.literal], conclusion := "first", scopeNote := "fixture"},1⟩
 @[legal_model] def computed (n : Nat) : Nat := n + 1
 @[legal_versioned_model] def second :=
   LegalModel.Versioned.fromEditions family computed [
-    .at .old ⟨1,0⟩ "1" "fixture" (fun source => {
+    .at .old (.ordinary 1) "1" "fixture" (fun source => {
       source := source, methods := [.literal], conclusion := "second", scopeNote := "fixture",
       supporting := [⟨first.reading.source,.relatedProvision,"source only"⟩] }) 2,
-    .at .new ⟨1,0⟩ "1" "fixture" (fun source => {
+    .at .new (.ordinary 1) "1" "fixture" (fun source => {
       source := source, methods := [.literal], conclusion := "second", scopeNote := "fixture",
       supporting := [⟨first.reading.source,.historicalText,"source only"⟩] }) 3]
 end VersionSourceFixture
@@ -933,10 +970,10 @@ import CnLawNational.S.Constitution.S001
 import CnLawNormVerify.Adapter
 open CnLaw CnLawNormVerify NormSemanticsPilot
 def parent := (CnLawNational.N.Constitution.S001.items.find? (fun i =>
-  i.loc.sec.articleId == ⟨67,0⟩)).get!
+  i.loc.sec.articleId == (.ordinary 67))).get!
 def snap : Snapshot := ⟨"cn_01_001","2018-03-11",[parent]⟩
 def source : LawSource.SourceText :=
-  ⟨⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1.9"⟩,
+  ⟨⟨.registered "cn_01_001","2018-03-11",(.ordinary 67),"1.9"⟩,
     "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"⟩
 #guard (lookup source.provision snap).decode (fun rs => some (rs.map Norm.quote)) == some [source.quotation]
 #guard (lookup source.provision {snap with items := [{parent with rules := parent.rules.reverse}]}).decode
@@ -1019,7 +1056,7 @@ def describe (source : LawSource.SourceText) : Interpretation.Reading LawSource.
         plain = setup + """
 @[legal_auxiliary "finite input"] abbrev Scope := Edition.Selection [V.old,V.new]
 @[legal_model] def oldStyle : LegalModel (Scope → Nat) :=
-  ⟨describe (LawSource.SourceText.fromFamily family .old ⟨1,0⟩ "1" "fixture"),
+  ⟨describe (LawSource.SourceText.fromFamily family .old (.ordinary 1) "1" "fixture"),
     fun e => if e.val == .old then 1 else 2⟩
 end EditionInputFixture
 """
@@ -1032,8 +1069,8 @@ end EditionInputFixture
         unified = setup + """
 @[legal_versioned_model] def unified :=
   LegalModel.Versioned.fromEditions family (fun (n : Nat) => n) [
-    .at .old ⟨1,0⟩ "1" "fixture" describe 1,
-    .at .new ⟨1,0⟩ "1" "fixture" describe 2]
+    .at .old (.ordinary 1) "1" "fixture" describe 1,
+    .at .new (.ordinary 1) "1" "fixture" describe 2]
 @[legal_auxiliary "actual modeled slice"] abbrev Scope := Edition.Selection unified.supported
 @[legal_model] def bound : LegalModel (Scope → Nat) :=
   ⟨unified.case0.reading, fun e => unified.expectedAt e⟩
@@ -1134,12 +1171,12 @@ inductive V where | enacted deriving DecidableEq
   ⟨"new_law", [(.enacted, ⟨⟨"new_law","v1"⟩,"Synthetic new law"⟩)],
    by decide, by decide, by decide, by decide, []⟩
 @[legal_auxiliary "synthetic fixture endpoints"] def oldA : LawSource.PositionedSource :=
-  ⟨⟨"old_a","hash-a",⟨8,0⟩,[]⟩, ⟨⟨.registered "old_a","a1",⟨8,0⟩,"0"⟩,"old A"⟩⟩
+  ⟨⟨"old_a","hash-a",(.ordinary 8),[]⟩, ⟨⟨.registered "old_a","a1",(.ordinary 8),"0"⟩,"old A"⟩⟩
 @[legal_auxiliary "synthetic fixture endpoints"] def oldB : LawSource.PositionedSource :=
-  ⟨⟨"old_b","hash-b",⟨2,0⟩,[]⟩, ⟨⟨.registered "old_b","b1",⟨2,0⟩,"0"⟩,"old B"⟩⟩
+  ⟨⟨"old_b","hash-b",(.ordinary 2),[]⟩, ⟨⟨.registered "old_b","b1",(.ordinary 2),"0"⟩,"old B"⟩⟩
 @[legal_auxiliary "synthetic fixture endpoint"] def current : LawSource.PositionedSource :=
-  ⟨⟨"new_law","hash-c",⟨3,0⟩,[]⟩,
-    LawSource.SourceText.fromFamily family .enacted ⟨3,0⟩ "0" "new combined text"⟩
+  ⟨⟨"new_law","hash-c",(.ordinary 3),[]⟩,
+    LawSource.SourceText.fromFamily family .enacted (.ordinary 3) "0" "new combined text"⟩
 @[legal_auxiliary "synthetic many-to-one group"] def change : Edition.Change :=
   ⟨[oldA.position,oldB.position], [current.position]⟩
 @[legal_auxiliary "synthetic codification event"] def event : Edition.Event :=
@@ -1149,7 +1186,7 @@ inductive V where | enacted deriving DecidableEq
 @[legal_auxiliary "synthetic only, not registered evidence"] def group : LegalModel.ReviewedProvisionChange :=
   ⟨event, change, [oldA,oldB], [current], by decide, rfl, rfl, by decide, by decide⟩
 @[legal_auxiliary "synthetic earlier predecessor"] def predecessor : LawSource.PositionedSource :=
-  ⟨⟨"older","hash-d",⟨11,0⟩,[]⟩, ⟨⟨.registered "older","older-v",⟨11,0⟩,"0"⟩,"older"⟩⟩
+  ⟨⟨"older","hash-d",(.ordinary 11),[]⟩, ⟨⟨.registered "older","older-v",(.ordinary 11),"0"⟩,"older"⟩⟩
 @[legal_auxiliary "synthetic transfer between historical laws"] def upstreamChange : Edition.Change :=
   ⟨[predecessor.position], [oldA.position]⟩
 @[legal_auxiliary "synthetic upstream event"] def upstreamEvent : Edition.Event :=
@@ -1165,9 +1202,9 @@ inductive V where | enacted deriving DecidableEq
   ] (lineage := [upstream,group])
 example : merged.supported = [.enacted] := by decide
 example : merged.lineage.map (fun c => c.before.map (·.position.article)) =
-    [[⟨11,0⟩],[⟨8,0⟩,⟨2,0⟩]] := by decide
+    [[(.ordinary 11)],[(.ordinary 8),(.ordinary 2)]] := by decide
 example : merged.lineage.map (fun c => c.after.map (·.position.article)) =
-    [[⟨8,0⟩],[⟨3,0⟩]] := by decide
+    [[(.ordinary 8)],[(.ordinary 3)]] := by decide
 -- Same-address cases and actual lineage links form a connected group independently of order.
 example :
     let aSource := { oldA.source with provision := { oldA.source.provision with edition := "older-a" } }
@@ -1206,15 +1243,15 @@ end SyntheticMerge
 @[legal_auxiliary "fixture scope"] abbrev Scoped := Edition.Selection [LocalVersion.earlier]
 @[legal_auxiliary "fixture local selection"] def localSelection : Scoped := ⟨.earlier, by decide⟩
 @[legal_model] def law : LegalModel Nat :=
-  ⟨{ source := LawSource.SourceText.inEdition ⟨"fixture_a", "earlier"⟩ ⟨1,0⟩ "1" "fixture",
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"fixture_a", "earlier"⟩ (.ordinary 1) "1" "fixture",
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture" },
    if localSelection.val = LocalVersion.earlier then 1 else 2⟩
 """
         rejected = self.audit(body, strict_validity=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("lacks one centralized family", rejected.stdout)
-        provisional = self.audit(body.replace('LawSource.SourceText.inEdition ⟨"fixture_a", "earlier"⟩ ⟨1,0⟩ "1" "fixture"',
-           '⟨⟨.pending "fixture_a" "Fixture law", "earlier", ⟨1,0⟩, "1"⟩, "fixture"⟩'), strict_validity=True)
+        provisional = self.audit(body.replace('LawSource.SourceText.inEdition ⟨"fixture_a", "earlier"⟩ (.ordinary 1) "1" "fixture"',
+           '⟨⟨.pending "fixture_a" "Fixture law", "earlier", (.ordinary 1), "1"⟩, "fixture"⟩'), strict_validity=True)
         self.assertEqual(provisional.returncode, 0, provisional.stdout + provisional.stderr)
         self.assertIn("REVIEW pending law identity", provisional.stdout)
 
@@ -1241,14 +1278,14 @@ end SyntheticMerge
         self.assertIn("unregistered", wrong_version.stdout)
         pending = self.audit("""
 @[legal_model] def originalDateRetained : LegalModel Nat :=
-  ⟨{ source := LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨98,0⟩ "1" "本法自2008年1月1日起施行。",
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ (.ordinary 98) "1" "本法自2008年1月1日起施行。",
      methods := [.literal], conclusion := "historical date retained", scopeNote := "no version cutover inferred" }, 0⟩
 """, strict_validity=True)
         self.assertEqual(pending.returncode, 0, pending.stdout + pending.stderr)
         self.assertIn("fixed validity quotation has unresolved metadata", pending.stdout)
         ordinary = self.audit("""
 @[legal_model] def ordinary : LegalModel Nat :=
-  ⟨{ source := LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨19,0⟩ "1"
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ (.ordinary 19) "1"
        "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。",
      methods := [.literal], conclusion := "ordinary period", scopeNote := "not version commencement" }, 3⟩
 """, strict_validity=True)
@@ -1282,7 +1319,7 @@ def valid : LegalModel Edition.Change :=
     def test_incomplete_source(self):
         result = self.audit('''
 @[legal_source] def badSource : LawSource.SourceText :=
-  ⟨⟨.pending "fixture" "Fixture only", "", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+  ⟨⟨.pending "fixture" "Fixture only", "", (.ordinary 1), "1"⟩, "Synthetic text"⟩
 ''')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("incomplete source anchor", result.stdout)
