@@ -233,7 +233,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <tr>
     <td align="center" width="145">
       <a href="https://github.com/1152405245hwc-coder">
-        <img src="https://avatars.githubusercontent.com/u/279400421?u=2518cbb87eb769a6782fe9da77da2627a2cf2cb3&amp;v=4&amp;s=96" width="64" height="64" alt="1152405245hwc-coder" /><br />
+        <img src="https://avatars.githubusercontent.com/u/279400421?v=4&amp;s=96" width="64" height="64" alt="1152405245hwc-coder" /><br />
         <sub><b>@1152405245hwc-coder</b></sub>
       </a>
     </td>
