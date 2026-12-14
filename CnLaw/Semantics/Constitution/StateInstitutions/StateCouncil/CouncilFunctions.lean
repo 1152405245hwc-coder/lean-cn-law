@@ -764,10 +764,12 @@ def councilFunctionBinding (i : Nat) : Option (CnLaw.LegalModel (List Function))
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
 
 @[legal_model] def councilActionConcepts : CnLaw.LegalModel (Function → List CnLaw.Semantics.Shared.ActionVocabulary.Action) :=
-  CnLaw.LegalModel.mk { functionBinding1.reading with supporting := [⟨functionBinding2.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding3.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding4.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding5.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding6.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding7.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding8.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding9.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding10.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding11.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨functionBinding12.reading.source,.relatedProvision,"本版明列职能。"⟩, ⟨historicalFunctions2004Item8.reading.source,.historicalText,"2004版监察工作。"⟩,
-      ⟨historicalFunctions1982Item6.reading.source,.historicalText,"1982版经济、城乡建设职能的动作。"⟩,
-      ⟨historicalFunctions1982Item8.reading.source,.historicalText,"1982版民政、公安、司法行政和监察职能的动作。"⟩,
-      ⟨historicalFunctions2004Item6.reading.source,.historicalText,"2004版经济、城乡建设职能的动作。"⟩] }
+  CnLaw.LegalModel.mk { functionBinding1.reading with supporting :=
+    ((functionModels.flatMap (·.2.rules)).filter (fun m =>
+      m.reading.source != functionBinding1.reading.source)).map (fun m =>
+        ⟨m.reading.source,
+          if m.provision.edition == functionBinding1.provision.edition then .relatedProvision else .historicalText,
+          "已逐项逐版绑定的明列职能；共享动作解释，不扩大职权范围。任何历史正文不代替现行法源。 "⟩) }
     (fun
       | .prescribeMeasures => [.prescribe]
       | .makeAdministrativeRegulations => [.enact]

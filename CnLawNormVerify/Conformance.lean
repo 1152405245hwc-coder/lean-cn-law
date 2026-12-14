@@ -143,6 +143,27 @@ private unsafe def crossVersionInputs (families : Array FamilyOwner)
       return (← type.getAppArgs.toList.mapM (crossVersionInputs families)).flatten
     return []
 
+/-- A model's own value graph must use a versioned rule lookup. Merely
+mentioning a family, a supported input type or a fixed case is not dispatch. -/
+private def usesVersionedDispatch (env : Environment) (root : Name) : Bool := Id.run do
+  let dispatch := #[``LegalModel.Versioned.expectedAt, ``LegalModel.Versioned.expectedAt?,
+    ``LegalModel.Versioned.ruleAt?, ``LegalModel.expectedAtSupportedEdition,
+    ``LegalModel.ruleAtSupportedEdition, ``LegalModel.expectedAtEdition?, ``LegalModel.ruleAtEdition?]
+  let mut todo := #[root]
+  let mut seen : Std.HashSet Name := {}
+  let mut i := 0
+  while i < todo.size do
+    let n := todo[i]!
+    i := i + 1
+    if seen.contains n || !ordinary (moduleOf env n) then continue
+    seen := seen.insert n
+    if let some info := env.find? n then
+      if let some body := info.value? then
+        let refs := body.getUsedConstants
+        if dispatch.any refs.contains then return true
+        todo := todo ++ refs
+  return false
+
 /-- Detect literal legal identity reconstruction in the authored expression.
 Do not unfold the shared family constructor or infer legal identity from a date. -/
 private partial def literalSourceIdentities (e : Expr) : MetaM (List String) := do
@@ -590,7 +611,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
                   if ty.isAppOf ``LegalModel.Versioned &&
                       ty.getAppArgs[0]?.bind Expr.constName? == some identity then
                     bound := true
-            unless bound do
+            unless bound && usesVersionedDispatch env n do
               let message := s!"{n}: cross-version legal model input {identity} requires a legal_versioned_model binding"
               strictErrors := strictErrors.push message
               errors := errors.push message

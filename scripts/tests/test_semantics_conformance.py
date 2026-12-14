@@ -755,6 +755,11 @@ end EditionInputFixture
 """
         good = self.audit(unified, strict_validity=True)
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        bypass = unified.replace("fun e => unified.expectedAt e", "fun e => if e.val == .old then 1 else 2")
+        bad = self.audit(bypass, strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("requires a legal_versioned_model binding", bad.stdout)
+
 
     def test_versioned_model_discovery_and_registered_split(self):
         # Real registered 2015 Art.3 -> 2023 Arts.3+4 endpoints; payload below
