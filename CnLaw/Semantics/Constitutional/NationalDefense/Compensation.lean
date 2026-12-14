@@ -12,14 +12,14 @@ import CnLaw.Kernel.Organization
 
 namespace CnLaw.Semantics.NationalDefense
 open CnLaw CnLaw.Organization
-
-/-- 全国目录固定镜像的73条正文摘要。只记录本次核对的版别。 -/
+inductive DefenseEdition where | revised2020 deriving DecidableEq
 @[legal_auxiliary "固定镜像的版本元数据，供按日查找正文，不判定个案适用"]
-def edition2020 : Edition.Version :=
-  ⟨"cn_02_031", "法律/国防法",
-   "81ba8aa06fcfee0c4ac8cc2b8962c3a9f5de551e74d40f642209b883081533be",
-   20210101, none⟩
-
+def edition2020 : Edition.Version := ⟨"cn_02_031", "法律/国防法",
+  "81ba8aa06fcfee0c4ac8cc2b8962c3a9f5de551e74d40f642209b883081533be", 20210101, none⟩
+@[legal_edition_family] def defenseFamily : Edition.Family DefenseEdition :=
+  let ref : Edition.Reference := ⟨edition2020.instrument, "2020-12-26"⟩
+  ⟨edition2020.instrument, [(.revised2020, ⟨ref, "中华人民共和国国防法"⟩)], by decide,
+    by decide, by decide, by decide, [(.revised2020, ⟨ref, edition2020⟩)]⟩
 example : Edition.lookup [edition2020] "cn_02_031" 20201231 = .outsideRecordedPeriods := by decide
 example : Edition.lookup [edition2020] "cn_02_031" 20210101 = .unique edition2020 := by decide
 
@@ -37,7 +37,7 @@ private theorem or_iff (a b : FactStatus) :
   cases a <;> cases b <;> decide
 
 @[legal_source] def art51p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_031", "2020-12-26", ⟨51, 0⟩, "2"⟩
+  provision := .fromFamily defenseFamily .revised2020 51 "2"
   quotation := "县级以上人民政府对被征收、征用者因征收、征用所造成的直接经济损失，按照国家有关规定给予公平、合理的补偿。"
 
 /-- 人民政府的层级下限包含县级。 -/
@@ -122,7 +122,7 @@ example : duty.expected (some .belowCounty) (fun _ => .established)
     (fun _ => .established) .established = .negated := by decide
 
 @[legal_source] def art58p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_031", "2020-12-26", ⟨58, 0⟩, "2"⟩
+  provision := .fromFamily defenseFamily .revised2020 58 "2"
   quotation := "公民和组织因国防建设和军事活动在经济上受到直接损失的，可以依照国家有关规定获得补偿。"
 
 /-- 公民和组织分别可以成为受损主体。 -/
