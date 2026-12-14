@@ -10,8 +10,38 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ steps.changes.outputs.docs_only || 'false' }}
+    steps:
+      - uses: actions/checkout@v5
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          # Classification only needs the two trees and the base policy.
+          sparse-checkout: /scripts/verification/ci_scope.py
+          sparse-checkout-cone-mode: false
+
+      - name: Classify the merge with the base branch's rules
+        id: changes
+        run: |
+          # A new or modified classifier must never opt its own PR out of checks.
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && git show HEAD^1:scripts/verification/ci_scope.py > "$RUNNER_TEMP/ci_scope.py" 2>/dev/null; then
+            python3 -I "$RUNNER_TEMP/ci_scope.py" >> "$GITHUB_OUTPUT"
+          else
+            echo "Full verification for non-PR events or a base without a scope policy."
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
   verify-core:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -67,7 +97,19 @@ jobs:
       - name: Verify archives, isolated pages, local links, review bundles, Z3 witnesses and contributor wall
         run: python3 scripts/verify_all.py --stage checks --ci
 
+      - name: Check documentation, site and governance regressions
+        if: needs.scope.outputs.docs_only == 'true'
+        run: |
+          python3 -m unittest \
+            scripts/tests/test_ci_scope.py scripts/tests/test_edition_links.py \
+            scripts/tests/test_judicial_links.py scripts/tests/test_legislation_coverage.py \
+            scripts/tests/test_reader_navigation.py scripts/tests/test_repo_infra.py \
+            scripts/tests/test_review_ledger.py scripts/tests/test_review_pages.py \
+            scripts/tests/test_site_build.py scripts/tests/test_sync_contributors.py \
+            scripts/tests/test_triage_and_rsi.py scripts/tests/test_contribution_brief.py
+
       - name: Cache elan & pinned Lean toolchain
+        if: needs.scope.outputs.docs_only != 'true'
         id: cache-elan
         uses: actions/cache@v5
         with:
@@ -75,7 +117,7 @@ jobs:
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
 
       - name: Summarize changes to national law topics
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: needs.scope.outputs.docs_only != 'true' && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
         run: |
           base_sha=$(git rev-parse --verify HEAD^1)
           if ! git diff --quiet "$base_sha" HEAD -- CnLaw/Semantics CnLaw/Findings data/semantic_coverage; then
@@ -83,6 +125,7 @@ jobs:
           fi
 
       - name: Install elan and pinned Lean toolchain
+        if: needs.scope.outputs.docs_only != 'true'
         run: |
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -91,15 +134,18 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       - name: Verify isolated department builds
+        if: needs.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage departments
 
       - name: Compute stable Lake cache input key
+        if: needs.scope.outputs.docs_only != 'true'
         id: lake-key
         run: |
           key=$(python3 scripts/verification/lake_cache_key.py)
           printf 'key=%s\n' "$key" >> "$GITHUB_OUTPUT"
 
       - name: Cache Lake build artifacts
+        if: needs.scope.outputs.docs_only != 'true'
         uses: actions/cache@v5
         with:
           path: .lake/build
@@ -109,14 +155,17 @@ jobs:
             lake-${{ runner.os }}-
 
       - name: Run full formal verification and axiom audit
+        if: needs.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage core-proofs
 
       - name: Require new Semantics architecture on changed files
-        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+        if: needs.scope.outputs.docs_only != 'true' && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch')
         run: python3 scripts/check_semantics_conformance.py --base "$(git rev-parse HEAD^1)"
 
 
   verify-regressions:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -175,7 +224,8 @@ jobs:
         run: python3 scripts/verification/run_regressions.py --index "$SHARD" --count "$SHARD_COUNT"
 
   verify-advisory:
-    if: github.event_name == 'pull_request'
+    needs: scope
+    if: github.event_name == 'pull_request' && needs.scope.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -263,22 +313,30 @@ jobs:
             exit 1
           fi
 
-  # Retain the established required check and bot status; a failed, cancelled
-  # or skipped worker cannot become a successful aggregate check.
+  # Only a classified documentation PR can omit both Lean-dependent workers.
   verify:
     runs-on: ubuntu-latest
-    needs: [verify-core, verify-regressions, verify-advisory]
+    needs: [scope, verify-core, verify-regressions, verify-advisory]
     if: always()
     steps:
-      - name: Require proof, all regression shards and completed advisory workflow
+      - name: Require every check for the selected scope
         env:
+          SCOPE: ${{ needs.scope.result }}
+          DOCS_ONLY: ${{ needs.scope.outputs.docs_only }}
           CORE: ${{ needs.verify-core.result }}
           REGRESSIONS: ${{ needs.verify-regressions.result }}
           ADVISORY: ${{ needs.verify-advisory.result }}
           EVENT: ${{ github.event_name }}
         run: |
-          printf 'Formal verification: %s; all regression shards: %s; advisory job: %s\n' "$CORE" "$REGRESSIONS" "$ADVISORY"
-          if [ "$CORE" != success ] || [ "$REGRESSIONS" != success ]; then exit 1; fi
+          printf 'Docs only: %s; core: %s; regressions: %s; advisory: %s\n' "$DOCS_ONLY" "$CORE" "$REGRESSIONS" "$ADVISORY"
+          if [ "$SCOPE" != success ] || [ "$CORE" != success ]; then exit 1; fi
+          if [ "$DOCS_ONLY" = true ]; then
+            test "$EVENT" = pull_request
+            test "$REGRESSIONS" = skipped
+            test "$ADVISORY" = skipped
+            exit 0
+          fi
+          if [ "$REGRESSIONS" != success ]; then exit 1; fi
           case "$EVENT" in
             pull_request) test "$ADVISORY" = success ;;
             push|workflow_dispatch) test "$ADVISORY" = skipped ;;
@@ -286,25 +344,34 @@ jobs:
           esac
 
   verify-national:
+    needs: scope
     runs-on: ubuntu-latest
     steps:
+      - name: Record the documentation-only exemption for this required check
+        if: needs.scope.outputs.docs_only == 'true'
+        run: echo "Documentation only. No national Lean inputs changed." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Checkout repository
+        if: needs.scope.outputs.docs_only != 'true'
         uses: actions/checkout@v5
         with:
           persist-credentials: false
 
       - name: Set up Python
+        if: needs.scope.outputs.docs_only != 'true'
         uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Cache elan & pinned Lean toolchain
+        if: needs.scope.outputs.docs_only != 'true'
         uses: actions/cache@v5
         with:
           path: ~/.elan
           key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
 
       - name: Install elan and pinned Lean toolchain
+        if: needs.scope.outputs.docs_only != 'true'
         run: |
           if [ ! -x "$HOME/.elan/bin/elan" ]; then
             curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -313,6 +380,7 @@ jobs:
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
 
       - name: Cache National Lake build artifacts
+        if: needs.scope.outputs.docs_only != 'true'
         uses: actions/cache@v5
         with:
           path: .lake/build
@@ -321,6 +389,7 @@ jobs:
             lake-national-${{ runner.os }}-
 
       - name: Verify 300-statute CnLawNational library & axiom audit
+        if: needs.scope.outputs.docs_only != 'true'
         run: python3 scripts/verify_all.py --stage national
 
   report-sync-results:
