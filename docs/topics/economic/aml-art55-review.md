@@ -1,6 +1,6 @@
 ## 《反洗钱法》第55条：一千万元临界点的罚款下限跳升与区间重叠
 
-[经济法第 16 项](https://github.com/lean-cn-law/lean-cn-law/issues/445)（候选 `cc7d54b4d86e`）指出，《反洗钱法》第 55 条以涉及金额一千万元切换罚款口径。涉及金额 9,999,999 元时，罚款区间为 50 万元至 1,000 万元；达到 10,000,000 元时，下限为涉及金额的 20%，即 200 万元，上限为 2,000 万元。下限跳升 150 万元。涉及金额在 1,000 万元至 5,000 万元之间时，高档下限低于低档上限 1,000 万元，因此涉及金额较大的案件，法定可罚金额可能低于涉及金额较小的案件。数值与仓库既有定理 `aml_art55_cliff_and_overlap_witness`、`aml_art55_overlap_band` 一致。[法学复核意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7691801922) · [法源与适用边界](../../mapping/economic/aml-art55-review.md)
+[经济法第 16 项](https://github.com/lean-cn-law/lean-cn-law/issues/445)（候选 `cc7d54b4d86e`）指出，《反洗钱法》第 55 条以涉及金额一千万元切换罚款口径。涉及金额 9,999,999 元时，罚款区间为 50 万元至 1,000 万元；达到 10,000,000 元时，下限为涉及金额的 20%，即 200 万元，上限为 2,000 万元。下限跳升 150 万元。涉及金额在 1,000 万元至 5,000 万元之间（不含 5,000 万元）时，高档下限低于低档上限 1,000 万元，因此涉及金额较大的案件，法定可罚金额可能低于涉及金额较小的案件。数值与仓库既有定理 `aml_art55_cliff_and_overlap_witness`、`aml_art55_overlap_band` 一致。[法学复核意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7691801922) · [法源与适用边界](../../mapping/economic/aml-art55-review.md)
 
 ## 《反洗钱法》第55条临界点的法学复核要点
 
