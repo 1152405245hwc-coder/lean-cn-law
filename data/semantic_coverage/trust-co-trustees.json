@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.agency_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.authority_without_use"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.necessity_preserves_responsibility"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.membership_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.duplicate_is_not_two"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.two_members"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.assignment_pending"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.separate_not_agency"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.disagreement_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.unknown_terms"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.debt_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.declaration_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.separate_with_external_effect"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.declaration_pending"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.CoTrustees",
+    "theorem": "CnLaw.Semantics.Trust.CoTrustees.outsider_case"
+  }
+]
