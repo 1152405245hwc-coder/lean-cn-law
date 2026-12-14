@@ -114,10 +114,10 @@ private def routeFor (modern : Bool) : Office → Option Route
        supporting := [⟨source2004Art67p1Item10,.relatedProvision,"军委人事。"⟩,
          ⟨source2004Art67p1Item11,.relatedProvision,"法院人事。"⟩,
          ⟨source2004Art67p1Item12,.relatedProvision,"检察机关人事。"⟩] }, false),
-    ({ source := cabinetRouteSource, methods := [.literal,.historical]
+    ({ source := source2018Art67p1Item10, methods := [.literal,.historical]
        conclusion := "2018年第9、10项闭会提名，第11、12、13项依提请任免；第13项另有省级检察长任免批准权。"
        scopeNote := "批准与直接任免不能混同。"
-       supporting := [⟨source2018Art67p1Item10,.relatedProvision,"军委人事。"⟩,
+       supporting := [⟨cabinetRouteSource,.relatedProvision,"国务院有关人选。"⟩,
          ⟨source2018Art67p1Item11,.relatedProvision,"监察委员会人事。"⟩,
          ⟨source2018Art67p1Item12,.relatedProvision,"法院人事。"⟩,
          ⟨source2018Art67p1Item13,.relatedProvision,"检察机关及批准省级检察长。"⟩]
