@@ -113,14 +113,15 @@ _LEAN_KEYWORDS = frozenset(
 
 _LEAN_IDENT_PART = r"(?:«[^»\n]+»|[^\s:({\[⦃.]+)"
 _LEAN_IDENT_PATH = rf"{_LEAN_IDENT_PART}(?:\.{_LEAN_IDENT_PART})*"
+AUDIT_DIRECTIVE_RE = re.compile(rf"^\s*#print\s+axioms\s+({_LEAN_IDENT_PATH})\s*$")
 _LEAN_SCAN_RE = re.compile(
     r"(?:^|\n)[ \t]*(?:"
-    r"(?P<ns>namespace)[ \t]+(?P<ns_name>[^\s\n]+)"
-    r"|(?P<sec>section)(?:[ \t]+(?P<sec_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    rf"(?P<ns>namespace)[ \t]+(?P<ns_name>{_LEAN_IDENT_PATH})"
+    rf"|(?P<sec>section)(?:[ \t]+(?P<sec_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?P<mut>mutual)(?=[ \t]*(?:\n|$))"
-    r"|(?P<end>end)(?:[ \t]+(?P<end_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    rf"|(?P<end>end)(?:[ \t]+(?P<end_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin[ \t]+)*"
-    r"(?P<thm>(?:(?:@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
+    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
     rf"(?P<thm_name>{_LEAN_IDENT_PATH})"
     r")"
 )
@@ -341,6 +342,7 @@ def strip_lean_comments_and_strings(text: str) -> str:
             i += 2
             continue
         if ch == "/" and nxt == "-":
+            out.append(" ")  # A block comment separates adjacent Lean tokens.
             block_depth = 1
             i += 2
             continue
