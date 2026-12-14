@@ -455,6 +455,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Require CnLaw/AxiomAudit.lean on disk to match the auto-generated full manifest byte-for-byte.",
     )
+    parser.add_argument(
+        "--external-regressions",
+        action="store_true",
+        help="CI only: scripts/tests run on separate required regression workers.",
+    )
     args = parser.parse_args(argv)
 
     from test_article_order import lean_article_order_checks
@@ -467,7 +472,10 @@ def main(argv: list[str] | None = None) -> int:
     from income_tax_tables import verify_income_tax_tables
 
     verify_income_tax_tables(ROOT)
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
+    if not args.external_regressions:
+        run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
+    else:
+        print("scripts/tests delegated to required isolated CI regression workers.")
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])

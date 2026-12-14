@@ -22,3 +22,10 @@
 - `NationalTensionEvidence.lean`：读取张力候选对应的实际抽取规则并保留来源位置，不判定法律冲突。
 
 这些模块不被普通 `CnLawNormVerify.lean` 根入口导入；具体需要时才显式构建。
+
+### CI 回归并行
+
+本地 `python scripts/verify_all.py --no-base`（专题使用 `--base`）仍执行完整验证。
+CI 将 `scripts/tests` 的 unittest 发现结果按测试标识确定性分成三个互斥分片，每片独立 checkout、顺序运行，禁止共享可写 Lake 目录。无需手工维护测试名单；导入失败、重复标识、空分片、测试失败均返回非零。各分片输出慢测试耗时。
+
+`verify-core` 保留正式模型构建、全量公理审计、生成一致性和架构门禁，独立 NormVerify 仍按原有方式报告。原有必需检查 `verify` 只有核心任务与全部回归分片成功才通过；取消、跳过或失败不算成功。`verify-national` 与同步机器人的状态语义保持不变。
