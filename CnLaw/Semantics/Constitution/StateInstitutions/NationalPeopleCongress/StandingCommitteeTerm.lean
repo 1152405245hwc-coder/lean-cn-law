@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress
 
@@ -21,21 +22,21 @@ open CnLaw.LawSource (SourceText)
 
 /-! ## 第65条第二至五款：常委会组成人员的职务类别 -/
 
-@[legal_source] def committeeChairSource : SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"2"⟩
-  quotation := "委员长，"
+@[legal_source] def committeeChairSource : SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "2"
+    "委员长，"
 
-@[legal_source] def committeeViceChairSource : SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"3"⟩
-  quotation := "副委员长若干人，"
+@[legal_source] def committeeViceChairSource : SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "3"
+    "副委员长若干人，"
 
-@[legal_source] def committeeSecretarySource : SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"4"⟩
-  quotation := "秘书长，"
+@[legal_source] def committeeSecretarySource : SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "4"
+    "秘书长，"
 
-@[legal_source] def committeeMemberSource : SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"5"⟩
-  quotation := "委员若干人。"
+@[legal_source] def committeeMemberSource : SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "5"
+    "委员若干人。"
 
 def committeeOfficeReading : CnLaw.Interpretation.Reading SourceText where
   source := committeeChairSource
@@ -71,9 +72,9 @@ example : committeeOfficeTypeModel.expected.length = 4 := rfl
 
 /-! ## 第65条第六款：少数民族名额 -/
 
-@[legal_source] def source2018Art65p6 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"6"⟩
-  quotation := "全国人民代表大会常务委员会组成人员中，应当有适当名额的少数民族代表。"
+@[legal_source] def source2018Art65p6 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "6"
+    "全国人民代表大会常务委员会组成人员中，应当有适当名额的少数民族代表。"
 
 def committeeMinorityReading : CnLaw.Interpretation.Reading SourceText where
   source := source2018Art65p6
@@ -96,9 +97,9 @@ example : minorityAllocationCompliance .undetermined = .undetermined := by decid
 
 /-! ## 第65条第七款：选举及罢免常委会组成人员 -/
 
-@[legal_source] def source2018Art65p7 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"7"⟩
-  quotation := "全国人民代表大会选举并有权罢免全国人民代表大会常务委员会的组成人员。"
+@[legal_source] def source2018Art65p7 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "7"
+    "全国人民代表大会选举并有权罢免全国人民代表大会常务委员会的组成人员。"
 
 def committeeElectionReading : CnLaw.Interpretation.Reading SourceText where
   source := source2018Art65p7
@@ -124,9 +125,9 @@ example : electsOrMayRemoveMembers npcscOrgId npcscOrgId = false := by decide
 
 /-! ## 第66条第一款：届期与履职延续 -/
 
-@[legal_source] def source2018Art66p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨66,0⟩,"1"⟩
-  quotation := "全国人民代表大会常务委员会每届任期同全国人民代表大会每届任期相同，它行使职权到下届全国人民代表大会选出新的常务委员会为止。"
+@[legal_source] def source2018Art66p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨66,0⟩ "1"
+    "全国人民代表大会常务委员会每届任期同全国人民代表大会每届任期相同，它行使职权到下届全国人民代表大会选出新的常务委员会为止。"
 
 def committeeTermReading : CnLaw.Interpretation.Reading SourceText where
   source := source2018Art66p1
@@ -158,9 +159,9 @@ example : outgoingContinues .undetermined = .undetermined := by decide
 
 /-! ## 第66条第二款：委员长、副委员长不得连续任职超过两届 -/
 
-@[legal_source] def source2018Art66p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨66,0⟩,"2"⟩
-  quotation := "委员长、副委员长连续任职不得超过两届。"
+@[legal_source] def source2018Art66p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨66,0⟩ "2"
+    "委员长、副委员长连续任职不得超过两届。"
 
 def committeeTermLimitReading : CnLaw.Interpretation.Reading SourceText where
   source := source2018Art66p2

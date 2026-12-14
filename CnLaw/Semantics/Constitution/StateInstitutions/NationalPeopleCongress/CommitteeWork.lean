@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.StandingCommitteeTerm
@@ -31,9 +32,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
   | .preside | .convene => o == .chair
   | .assist => o == .viceChair || o == .secretaryGeneral
 
-@[legal_source] def source2018Art68p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨68,0⟩,"1"⟩
-  quotation := "全国人民代表大会常务委员会委员长主持全国人民代表大会常务委员会的工作，召集全国人民代表大会常务委员会会议。副委员长、秘书长协助委员长工作。"
+@[legal_source] def source2018Art68p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨68,0⟩ "1"
+    "全国人民代表大会常务委员会委员长主持全国人民代表大会常务委员会的工作，召集全国人民代表大会常务委员会会议。副委员长、秘书长协助委员长工作。"
 
 @[legal_model] def committeeOfficersModelBinding :=
   CnLaw.LegalModel.mk
@@ -62,9 +63,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 /-- 第68条第2款同时要求事务重要且属于日常工作，二者缺证不作成立判断。 -/
 @[legal_model] def chairMeetingWork (important daily : FactStatus) := important.and daily
 
-@[legal_source] def chairMeetingBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨68,0⟩,"2"⟩
-  quotation := "委员长、副委员长、秘书长组成委员长会议，处理全国人民代表大会常务委员会的重要日常工作。"
+@[legal_source] def chairMeetingBindingSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨68,0⟩ "2"
+    "委员长、副委员长、秘书长组成委员长会议，处理全国人民代表大会常务委员会的重要日常工作。"
 
 @[legal_model] def chairMeetingBinding :=
   CnLaw.LegalModel.mk
@@ -98,9 +99,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 @[legal_model] def owes (actor recipient : OrgId) (_ : Accountability) :=
   actor == npcscOrgId && recipient == npcOrgId
 
-@[legal_source] def source2018Art69p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨69,0⟩,"1"⟩
-  quotation := "全国人民代表大会常务委员会对全国人民代表大会负责并报告工作。"
+@[legal_source] def source2018Art69p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨69,0⟩ "1"
+    "全国人民代表大会常务委员会对全国人民代表大会负责并报告工作。"
 
 @[legal_model] def committeeAccountabilityModelBinding :=
   CnLaw.LegalModel.mk
@@ -142,9 +143,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
 @[legal_model] def recessLeadership (leader : OrgId) (recess : FactStatus) :=
   (FactStatus.ofBool (leader == npcscOrgId)).and recess
 
-@[legal_source] def source2018Art70p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨70,0⟩,"1"⟩
-  quotation := "全国人民代表大会设立民族委员会、宪法和法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
+@[legal_source] def source2018Art70p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨70,0⟩ "1"
+    "全国人民代表大会设立民族委员会、宪法和法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
 
 @[legal_model] def specialCommitteeEstablishmentModelBinding :=
   CnLaw.LegalModel.mk
@@ -153,9 +154,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority StandingCommitteeT
       scopeNote := "委员会类型按版本区分；需要及闭会为事实。" }
     (((establish, recessLeadership)))
 
-@[legal_source] def source2004Art70p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨70,0⟩,"1"⟩
-  quotation := "全国人民代表大会设立民族委员会、法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
+@[legal_source] def source2004Art70p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨70,0⟩ "1"
+    "全国人民代表大会设立民族委员会、法律委员会、财政经济委员会、教育科学文化卫生委员会、外事委员会、华侨委员会和其他需要设立的专门委员会。在全国人民代表大会闭会期间，各专门委员会受全国人民代表大会常务委员会的领导。"
 
 @[legal_model] def historicSpecialCommitteeBinding :=
   CnLaw.LegalModel.mk
@@ -197,9 +198,9 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
 @[legal_model] def committeeProposalTask (_ : ProposalTask) (related underLeadership : FactStatus) :=
   related.and underLeadership
 
-@[legal_source] def source2018Art70p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨70,0⟩,"2"⟩
-  quotation := "各专门委员会在全国人民代表大会和全国人民代表大会常务委员会领导下，研究、审议和拟订有关议案。"
+@[legal_source] def source2018Art70p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨70,0⟩ "2"
+    "各专门委员会在全国人民代表大会和全国人民代表大会常务委员会领导下，研究、审议和拟订有关议案。"
 
 @[legal_model] def committeeProposalModelBinding :=
   CnLaw.LegalModel.mk
@@ -230,9 +231,9 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
 @[legal_model] def inquiryResolution (actor : OrgId) (onThisCommissionReport corresponding : FactStatus) :=
   FactStatus.all [.ofBool (actor == npcOrgId || actor == npcscOrgId), onThisCommissionReport, corresponding]
 
-@[legal_source] def source2018Art71p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨71,0⟩,"1"⟩
-  quotation := "全国人民代表大会和全国人民代表大会常务委员会认为必要的时候，可以组织关于特定问题的调查委员会，并且根据调查委员会的报告，作出相应的决议。"
+@[legal_source] def source2018Art71p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨71,0⟩ "1"
+    "全国人民代表大会和全国人民代表大会常务委员会认为必要的时候，可以组织关于特定问题的调查委员会，并且根据调查委员会的报告，作出相应的决议。"
 
 @[legal_model] def inquiryModelBinding :=
   CnLaw.LegalModel.mk
@@ -250,9 +251,9 @@ related 和 underLeadership 只核实议案相关性及法定领导关系，不�
 @[legal_model] def owesMaterial (supplier : Supplier) (investigating related necessary forThisCommission : FactStatus) :=
   FactStatus.all [.ofBool (supplier != .other), investigating, related, necessary, forThisCommission]
 
-@[legal_source] def source2018Art71p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨71,0⟩,"2"⟩
-  quotation := "调查委员会进行调查的时候，一切有关的国家机关、社会团体和公民都有义务向它提供必要的材料。"
+@[legal_source] def source2018Art71p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨71,0⟩ "2"
+    "调查委员会进行调查的时候，一切有关的国家机关、社会团体和公民都有义务向它提供必要的材料。"
 
 @[legal_model] def inquiryMaterialsModelBinding :=
   CnLaw.LegalModel.mk

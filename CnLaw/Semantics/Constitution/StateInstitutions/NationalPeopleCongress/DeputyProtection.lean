@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
 
@@ -31,9 +32,9 @@ open CnLaw.Organization
   | .sitting => presidium.not
   | .recess => standingCommittee.not
 
-@[legal_source] def protectionSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨74,0⟩,"1"⟩
-  quotation := "全国人民代表大会代表，非经全国人民代表大会会议主席团许可，在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判。"
+@[legal_source] def protectionSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨74,0⟩ "1"
+    "全国人民代表大会代表，非经全国人民代表大会会议主席团许可，在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判。"
 
 @[legal_model] def protectionBinding :=
   CnLaw.LegalModel.mk

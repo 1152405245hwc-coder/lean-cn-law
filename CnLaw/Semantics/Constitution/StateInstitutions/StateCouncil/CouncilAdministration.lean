@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeDecisions
@@ -41,13 +42,13 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
     | .localAdministrativeOrgan => [Instrument.decision,.order].contains document
   (FactStatus.ofBool (actor == stateCouncilOrgId && listed)).and inappropriate
 
-@[legal_source] def source2018Art89p1Item13 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨89,0⟩,"1"⟩
-  quotation := "（十三）改变或者撤销各部、各委员会发布的不适当的命令、指示和规章；"
+@[legal_source] def source2018Art89p1Item13 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+    "（十三）改变或者撤销各部、各委员会发布的不适当的命令、指示和规章；"
 
-@[legal_source] def source2018Art89p1Item14 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨89,0⟩,"1"⟩
-  quotation := "（十四）改变或者撤销地方各级国家行政机关的不适当的决定和命令；"
+@[legal_source] def source2018Art89p1Item14 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+    "（十四）改变或者撤销地方各级国家行政机关的不适当的决定和命令；"
 
 @[legal_model] def administrativeReviewModelBinding : CnLaw.LegalModel (OrgId → ReviewAction → Issuer → Instrument → FactStatus → FactStatus) :=
   ⟨{ source := source2018Art89p1Item13, methods := [.literal]
@@ -131,9 +132,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   actor == stateCouncilOrgId && (action == .territorialDivision ||
     [Division.autonomousPrefecture,.county,.autonomousCounty,.city].contains unit)
 
-@[legal_source] def provincialDivisionBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨89,0⟩,"1"⟩
-  quotation := "（十五）批准省、自治区、直辖市的区域划分，批准自治州、县、自治县、市的建置和区域划分；"
+@[legal_source] def provincialDivisionBindingSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+    "（十五）批准省、自治区、直辖市的区域划分，批准自治州、县、自治县、市的建置和区域划分；"
 
 @[legal_model] def provincialDivisionBinding : CnLaw.LegalModel
     (List Division × (OrgId → Approval → Division → Bool)) :=
@@ -198,13 +199,13 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_source] abbrev source2018Art89p1Item16 : CnLaw.LawSource.SourceText :=
   CommitteeDecisions.subprovincialScopeSource
 
-@[legal_source] def source1982Art89p1Item16 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","1982-12-04",⟨89,0⟩,"1"⟩
-  quotation := "（十六）决定省、自治区、直辖市的范围内部分地区的戒严；"
+@[legal_source] def source1982Art89p1Item16 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .enacted1982 ⟨89,0⟩ "1"
+    "（十六）决定省、自治区、直辖市的范围内部分地区的戒严；"
 
-@[legal_source] def source2004Art89p1Item16 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨89,0⟩,"1"⟩
-  quotation := "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；"
+@[legal_source] def source2004Art89p1Item16 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨89,0⟩ "1"
+    "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；"
 
 @[legal_model] def administrativeEmergencyModelBinding : CnLaw.LegalModel ((CouncilFunctions.Edition → Regime) × (OrgId → Option CommitteeDecisions.Area → FactStatus → FactStatus)) :=
   ⟨{ source := source2018Art89p1Item16, methods := [.literal]
@@ -271,9 +272,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
     (applicableBasis : PersonnelAction → FactStatus) :=
   FactStatus.all [.ofBool (actor == stateCouncilOrgId),administrativePersonnel,applicableBasis action]
 
-@[legal_source] def source2018Art89p1Item17 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨89,0⟩,"1"⟩
-  quotation := "（十七）审定行政机构的编制，依照法律规定任免、培训、考核和奖惩行政人员；"
+@[legal_source] def source2018Art89p1Item17 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨89,0⟩ "1"
+    "（十七）审定行政机构的编制，依照法律规定任免、培训、考核和奖惩行政人员；"
 
 @[legal_model] def staffingAndPersonnelModelBinding : CnLaw.LegalModel ((OrgId → FactStatus → FactStatus) × (OrgId → PersonnelAction → FactStatus → (PersonnelAction → FactStatus) → FactStatus)) :=
   ⟨{ source := source2018Art89p1Item17, methods := [.literal]

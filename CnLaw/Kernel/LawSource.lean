@@ -29,6 +29,26 @@ def SourceText.inEdition (edition : CnLaw.Edition.Reference) (article : ArticleI
     (paragraph : String) (quotation : String) : SourceText :=
   ⟨⟨.registered edition.instrument, edition.key, article, paragraph⟩, quotation⟩
 
+/-- 从已登记家族及类型化版本取得条款定位；未登记版本不能构造此法源。 -/
+def Provision.fromFamily [DecidableEq α] (family : CnLaw.Edition.Family α)
+    (version : α) (article : ArticleId) (paragraph : String)
+    (registered : (family.reference? version).isSome = true := by decide) : Provision :=
+  let edition := (family.reference? version).get registered
+  ⟨.registered edition.instrument, edition.key, article, paragraph⟩
+
+/-- 作者直接引用统一的版本登记，无须重写法律编号或版别字符串。 -/
+def SourceText.fromFamily [DecidableEq α] (family : CnLaw.Edition.Family α)
+    (version : α) (article : ArticleId) (paragraph quotation : String)
+    (registered : (family.reference? version).isSome = true := by decide) : SourceText :=
+  ⟨Provision.fromFamily family version article paragraph registered, quotation⟩
+
+/-- 从实际适用法源派生已登记版别范围。历史解释依据不应混入适用法源列表。 -/
+def SourceText.boundEditions (family : CnLaw.Edition.Family α)
+    (sources : List SourceText) : List α :=
+  family.registered.filterMap (fun (version, named) =>
+    if sources.any (fun s => s.provision.law == .registered named.reference.instrument &&
+        s.provision.edition == named.reference.key) then some version else none)
+
 /-- 版本正文中的已固定定位和对应原文。版本键、语料快照及条内路径
 是不同信息；生成端核对快照后才可作为已登记的条文沿革证据。 -/
 structure PositionedSource where

@@ -36,13 +36,13 @@ open CnLaw CnLaw.Organization
   FactStatus.all [.ofBool (governmentOffices.contains office), .ofBool (governmentActions.contains action),
     localCongress, sameLevel]
 
-@[legal_source] def source2018Art101p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨101,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
+@[legal_source] def source2018Art101p1 : LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨101,0⟩ "1"
+    "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
 
-@[legal_source] def source2004Art101p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨101,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
+@[legal_source] def source2004Art101p1 : LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨101,0⟩ "1"
+    "地方各级人民代表大会分别选举并且有权罢免本级人民政府的省长和副省长、市长和副市长、县长和副县长、区长和副区长、乡长和副乡长、镇长和副镇长。"
 
 @[legal_model] def governmentOfficeBinding : LegalModel (List GovernmentOffice) :=
   ⟨{ source := source2018Art101p1, methods := [.literal]
@@ -94,9 +94,19 @@ theorem governmentAuthority_iff (o : GovernmentOffice) (a : Action) (c l : FactS
 
 /-! ## 第101条第二款：县级以上人大的人事职权及检察长批准程序 -/
 
-/-- 统一版别，仅接收本专题已核对的两个修正文本。 -/
-@[legal_auxiliary "使用统一宪法版本身份，限制在已核对的2004、2018版"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004,.amended2018]
+@[legal_source] def source2004Art101p2 : LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨101,0⟩ "2"
+    "县级以上的地方各级人民代表大会选举并且有权罢免本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
+
+@[legal_source] def source2018Art101p2 : LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨101,0⟩ "2"
+    "县级以上的地方各级人民代表大会选举并且有权罢免本级监察委员会主任、本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
+
+/-- 由本组实际适用法源派生版别范围，不再另写一个版本名单。 -/
+@[legal_auxiliary "由本组已绑定原文派生版本输入；不另建版本身份"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+  (CnLaw.LawSource.SourceText.boundEditions CnLaw.Semantics.Constitution.constitutionFamily
+    [source2004Art101p2, source2018Art101p2])
 
 @[legal_model, legal_non_action] inductive JudicialOffice where
   | supervisionDirector | courtPresident | procuratorGeneral
@@ -128,13 +138,7 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004,.amen
     (evidence : ApprovalStage → FactStatus) : FactStatus :=
   FactStatus.all ((approvalStages office action).map evidence)
 
-@[legal_source] def source2018Art101p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨101,0⟩,"2"⟩
-  quotation := "县级以上的地方各级人民代表大会选举并且有权罢免本级监察委员会主任、本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
 
-@[legal_source] def source2004Art101p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨101,0⟩,"2"⟩
-  quotation := "县级以上的地方各级人民代表大会选举并且有权罢免本级人民法院院长和本级人民检察院检察长。选出或者罢免人民检察院检察长，须报上级人民检察院检察长提请该级人民代表大会常务委员会批准。"
 
 @[legal_model] def judicialOfficeBinding : LegalModel (List JudicialOffice) :=
   ⟨{ source := source2018Art101p2, methods := [.literal,.historical]
@@ -243,7 +247,9 @@ structure InstitutionalClassification where
 
 /-- 通过共用宪法版本记录按日选版；不补造未纳入本专题的历史版本。 -/
 @[legal_model] def judicialEditionAt (day : CnLaw.TemporalValidity.Day) : Option Edition :=
-  match CnLaw.Semantics.Constitution.editionInForceOn [.amended2004, .amended2018] day with
+  match CnLaw.Semantics.Constitution.editionInForceOn
+      (CnLaw.LawSource.SourceText.boundEditions CnLaw.Semantics.Constitution.constitutionFamily
+        [source2004Art101p2, source2018Art101p2]) day with
   | some .amended2004 => some .amended2004
   | some .amended2018 => some .amended2018
   | _ => none

@@ -21,9 +21,27 @@ open CnLaw.LawSource (SourceText)
 
 /-! ## 共用类型 -/
 
-/-- 模型只选择2004及2018两个已锚定版本，不能拿旧版名称或现代类别自动推断未建模版本条文。 -/
-@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .amended2018]
+@[legal_source] def source2004Art65p8 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨65,0⟩ "8"
+    "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、审判机关和检察机关的职务。"
+
+@[legal_source] def incompatibilitySource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "8"
+    "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、监察机关、审判机关和检察机关的职务。"
+
+@[legal_source] def source2004Art67p1Item6 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨67,0⟩ "1"
+    "（六）监督国务院、中央军事委员会、最高人民法院和最高人民检察院的工作；"
+
+@[legal_source] def oversightSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨67,0⟩ "1"
+    "（六）监督国务院、中央军事委员会、国家监察委员会、最高人民法院和最高人民检察院的工作；"
+
+/-- 由本组实际适用法源派生版别范围，不再另写一个版本名单。 -/
+@[legal_auxiliary "由本组已绑定原文派生版本输入；不另建版本身份"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+  (CnLaw.LawSource.SourceText.boundEditions CnLaw.Semantics.Constitution.constitutionFamily
+    [source2004Art65p8, incompatibilitySource, source2004Art67p1Item6, oversightSource])
 
 /-- 第65条末款的机关职务类别；跨版全集包含后版新增监察机关，具体版别另行筛选。 -/
 @[legal_model, legal_non_action] inductive OfficeClass where
@@ -38,13 +56,7 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .ame
 /-! ## 第65条末款：常委会成员兼职限制（各版共用模型） -/
 
 
-@[legal_source] def source2004Art65p8 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨65,0⟩,"8"⟩
-  quotation := "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、审判机关和检察机关的职务。"
 
-@[legal_source] def incompatibilitySource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨65,0⟩,"8"⟩
-  quotation := "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、监察机关、审判机关和检察机关的职务。"
 
 def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading SourceText :=
   { source := match edition with
@@ -114,13 +126,7 @@ example : expressIncompatibility .amended2004 (some .supervision) .established .
 /-! ## 第67条第6项：明列受监督机关（各版共用模型） -/
 
 
-@[legal_source] def source2004Art67p1Item6 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨67,0⟩,"1"⟩
-  quotation := "（六）监督国务院、中央军事委员会、最高人民法院和最高人民检察院的工作；"
 
-@[legal_source] def oversightSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（六）监督国务院、中央军事委员会、国家监察委员会、最高人民法院和最高人民检察院的工作；"
 
 def oversightReading (edition : Edition) : CnLaw.Interpretation.Reading SourceText :=
   { source := match edition with

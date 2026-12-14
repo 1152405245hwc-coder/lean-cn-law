@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress
@@ -39,17 +40,17 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def holder (_ : Function) := orgIdOfBody .npc
 
 
-@[legal_source] def source2018Art62p1Item1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（一）修改宪法；"
+@[legal_source] def source2018Art62p1Item1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（一）修改宪法；"
 
-@[legal_source] def source2018Art62p1Item2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（二）监督宪法的实施；"
+@[legal_source] def source2018Art62p1Item2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（二）监督宪法的实施；"
 
-@[legal_source] def source2018Art62p1Item3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（三）制定和修改刑事、民事、国家机构的和其他的基本法律；"
+@[legal_source] def source2018Art62p1Item3 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（三）制定和修改刑事、民事、国家机构的和其他的基本法律；"
 
 @[legal_model] def legislativeFunctionsModelBinding :=
   CnLaw.LegalModel.mk
@@ -80,9 +81,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def amendmentProposal (committeeProposes : Bool) (deputies total : Nat) : Bool :=
   committeeProposes || (total > 0 && deputies ≤ total && 5 * deputies ≥ total)
 
-@[legal_source] def source2018Art64p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨64,0⟩,"1"⟩
-  quotation := "宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。"
+@[legal_source] def source2018Art64p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨64,0⟩ "1"
+    "宪法的修改，由全国人民代表大会常务委员会或者五分之一以上的全国人民代表大会代表提议，并由全国人民代表大会以全体代表的三分之二以上的多数通过。"
 
 @[legal_model] def amendmentProposalModelBinding :=
   CnLaw.LegalModel.mk
@@ -107,9 +108,9 @@ motion 决定严格或包含等号的门槛；actor 须为全国人大，yes 不
     | .constitutionalAmendment => 3 * yes ≥ 2 * total
     | .lawOrOtherBill => 2 * yes > total
 
-@[legal_source] def source2018Art64p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨64,0⟩,"2"⟩
-  quotation := "法律和其他议案由全国人民代表大会以全体代表的过半数通过。"
+@[legal_source] def source2018Art64p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨64,0⟩ "2"
+    "法律和其他议案由全国人民代表大会以全体代表的过半数通过。"
 
 @[legal_model] def adoptionVoteModelBinding :=
   CnLaw.LegalModel.mk

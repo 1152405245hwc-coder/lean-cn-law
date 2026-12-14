@@ -60,7 +60,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
 
 - **先查已有版本设施。** 复用 `CnLaw/Kernel/Edition.lean` 以及该法已有的 `Editions.lean`（若有）；具体法律统一维护版本身份。独立颁行、修正后的版别和仅有修正案的资料分别记账。一个版别构造子存在，不表示有完整正文、已固定摘要或已有真实 Norm；未取得证据时保留缺口，禁止套用现行版或伪造摘要。
 - **统一时间与文本身份。** `Edition.Version` 记录法律标识、正文 `corpusId`、已核实 `sha256`、`firstDay` 与可选 `ending`（终止日及理由）。从正式版本来源核对公布/通过日、施行日、废止或替代日，勿将三者混用；没有经核实正文不造 `Version`。按日调用 `Edition.lookup`；只有 `.unique v` 才能确定记录中的生效文本，`.unknownInstrument`、`.outsideRecordedPeriods`、`.conflictingVersions` 保持未决。选出版别不等同个案适用，溯及力和过渡条款单独绑定。
-- **专题共享模型，不复制版本类型。** 同一法律模式使用 `Edition.Selection [已核对的版别]`（具体法律可提供 `ScopedEdition` 别名）限定输入；公式、权限或条件模式不变时调用同一个函数，变化部分通过版别参数选择确有法源支持的值或分支。每个版别的 `LawSource.SourceText` / Reading / LegalModel 仍关联实际版别条款；同一条号跨版不代表同一内容，类型全集也不等于某版的法定范围。例如宪法第98条共用 `termYears` 与 `fiveYearDistricts`，各版 `termReading` 分别指向实际原文，1993版的五年范围变化不复制整个函数。
+- **专题共享模型，不复制版本类型。** 同一法律模式使用 由实际适用法源的 `SourceText.boundEditions` 派生的 `Edition.Selection`限定输入；公式、权限或条件模式不变时调用同一个函数，变化部分通过版别参数选择确有法源支持的值或分支。每个版别的 `LawSource.SourceText` / Reading / LegalModel 仍关联实际版别条款；同一条号跨版不代表同一内容，类型全集也不等于某版的法定范围。例如宪法第98条共用 `termYears` 与 `fiveYearDistricts`，各版 `termReading` 分别指向实际原文，1993版的五年范围变化不复制整个函数。
 - **沿革不靠条号猜测。** `Version.position` 使用固定正文摘要、条号及结构路径构造 `TextPosition`。通过 `Edition.Event` 记录制定、修正、法典化、废止或失效的依据、决定日及生效日，`Change.before/after` 表示明确证实的移位、合并、拆分、新增及删除。用 `successors?` / `origins?` 区分未登记（`none`）与经明确登记的空前身/后继（`some []`）。不要把没有记录的条文称为废止或新增。
 - **跨法整合与法典化。** 同一事件可关联来自不同法律、行政法规的多个旧条文；`oldEditions` 只记已明确终止的版别，仍有效但提供源条文的其他规范放 `sourceEditions`，新文本放 `newEditions`。援引、吸收、替代与废止效力是独立证据，不能由文字相似推导。
 - **验证有限必要的版本差异。** 有实质变动时优先验证适用边界（生效前日/当天、终止日）、旧版同号错引、实际新增或移位及缺少证据，而不是为每个版别重复已有通用负例。历史正文/修正案对照和真实历史 Norm 对照分别记账；版本身份或源引句一致不等于已审核模型解释。
@@ -127,9 +127,9 @@ end SourceBindingExample
 
 #### C.1 版本、效力规范和条文变迁
 
-- 普通实质模型通过各自法源引用已核对的版别；一部法律可用专题 `Editions.lean` 作为公共入口，跨法典化专题可以汇集多个法律的版别，但不得合并法律身份。优先使用生成的 `Edition.Reference` 和 `SourceText.inEdition`。不得将未确认的旧版默认为最新版，也不得把公布日当施行日。
+- 普通实质模型通过各自法源引用已核对的版别；一部法律可用专题 `Editions.lean` 作为公共入口，跨法典化专题可以汇集多个法律的版别，但不得合并法律身份。已有统一版别家族时使用内核 `SourceText.fromFamily family .edition article paragraph quotation`；直接构造定位时使用 `Provision.fromFamily`。不重复编写法律 ID 或版别键。未登记家族的明确版别引用才使用 `SourceText.inEdition`。不得将未确认的旧版默认为最新版，也不得把公布日当施行日。
 - 统一使用 `Kernel.TemporalValidity`、`Edition` 和 `CorpusPosition.resolveAt`；普通条款继承所属版别的效力，不为每个文件新建施行常量或选择器。具体明示施行、分批施行、废止、部分废止等规范通过 `@[legal_model, legal_validity_event]` 和 `LegalModel.validity reading <生成的登记对象> rfl` 关联。本接口从登记对象取实际效力值，不再接受作者另写一份日期判断。已登记且为单纯效力的法条使用其他模型类型、错版、缺属性、手写相同效力值但绕过登记入口均是增量门禁错误。尚未核对历史版别或新法源需显式登记/待核验；不要为没有效力内容的普通条文机械补标签。 门禁也从固定语料反向发现完整自指施行句且校验版别元数据；不凭作者引文或 Norm 单独判断。日期或作用域冲突、历史留存原施行日、复杂未支持表达应提示待核，不强行套用简单整法施行。
-- 多版法律在本法公共 `Editions` 模块声明唯一版别类型及 `@[legal_edition_family]` 的 `Edition.Family`。专题复用 `Edition.Selection` 或 `ScopedEdition` 限定已核对版别；不独立重复定义同法版本类型、键或文本效力窗口。 版本类型经该 Family 自动关联，不再同时标为辅助；技术性的查询和构造仍可分类为辅助。各模型仍明确法源键，缺失历史登记不得猜最新版。普通期限、合同生效和个案过渡适用不归版别身份；未分类旧选择器仅提示，新增/修改已确定的结构错误阻断。
+- 多版法律在本法公共 `Editions` 模块声明唯一版别类型及 `@[legal_edition_family]` 的 `Edition.Family`。专题用实际适用的原文经 `SourceText.boundEditions` 派生 `Edition.Selection`，不再维护独立版别名单；不独立重复定义同法版本类型、键或文本效力窗口。 版本类型经该 Family 自动关联，不再同时标为辅助；技术性的查询和构造仍可分类为辅助。各模型仍明确法源键，缺失历史登记不得猜最新版。普通期限、合同生效和个案过渡适用不归版别身份；未分类旧选择器仅提示，新增/修改已确定的结构错误阻断。
 - 公共 `Editions` 只维护整法版别、名称、统一效力窗口和专题选版；具体条文增删、拆分、解释及变迁模型放在对应专题，不集中修改 `Editions`。生成的 EditionHistory 复用已有事件登记并提供 `reviewedChangesFrom` / `reviewedChangesTo` 精确位置查询。`Family` 关联各版的名称及明确版本键；名称相同不能推出版本相同，缺键或未核对别名保持待定。
 - 具体过渡适用、起算事件、个案事实仍在本专题结合法源解释，不等同于文本效力。`Edition.Change.before/after` 是条文级多对多关系，各项为精确版别及结构位置；一次事件可包含多组变化。不能把条号相同当作继承，也不能将跨法供源当作废止。变迁关系须独立核对；尚未登记与明确添加/删除（空列表）区别保存。 使用 `@[legal_model, legal_provision_change]`、`LegalModel.provisionChange` 和由 `edition_events.json` 生成的确切变化组。选择主要端点索引，其余前后原文自动关联；不重复维护变化列表，不把沿革登记视为内容或效果等价。当前支持全文与款的原文绑定，较深路径待核。
 - `DatedReference` 的旧 Kernel 导入已标记 deprecated；新增/修改文件不得直接导入弃用模块或调用弃用声明。未修改旧文件仅迁移诊断。#2001 的旧架构过渡白名单只豁免原有诊断；新增效力/版别及弃用接口检查在增量 PR 中独立严格，库存盘点仍为建议性。CI 检查已编译依赖和独立登记对象，不按名字或“施行”字样猜测；尚未登记的效力锚和混合条文中的逐一法律判断仍需人工审阅，不能宣称可自动阻止所有任意 Lean 程序的逻辑绕过。

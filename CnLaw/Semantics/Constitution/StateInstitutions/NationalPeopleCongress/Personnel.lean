@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress
@@ -73,29 +74,29 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
 @[legal_model] def Power.nominationEvidence (power : Power) (assessment : Nominator → FactStatus) : FactStatus :=
   power.nomination.elim .established assessment
 
-@[legal_source] def source2018Art62p1Item4 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（四）选举中华人民共和国主席、副主席；"
+@[legal_source] def source2018Art62p1Item4 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（四）选举中华人民共和国主席、副主席；"
 
-@[legal_source] def source2018Art62p1Item5 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（五）根据中华人民共和国主席的提名，决定国务院总理的人选；根据国务院总理的提名，决定国务院副总理、国务委员、各部部长、各委员会主任、审计长、秘书长的人选；"
+@[legal_source] def source2018Art62p1Item5 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（五）根据中华人民共和国主席的提名，决定国务院总理的人选；根据国务院总理的提名，决定国务院副总理、国务委员、各部部长、各委员会主任、审计长、秘书长的人选；"
 
-@[legal_source] def source2018Art62p1Item6 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（六）选举中央军事委员会主席；根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
+@[legal_source] def source2018Art62p1Item6 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（六）选举中央军事委员会主席；根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"
 
-@[legal_source] def source2018Art62p1Item7 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（七）选举国家监察委员会主任；"
+@[legal_source] def source2018Art62p1Item7 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（七）选举国家监察委员会主任；"
 
-@[legal_source] def source2018Art62p1Item8 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（八）选举最高人民法院院长；"
+@[legal_source] def source2018Art62p1Item8 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（八）选举最高人民法院院长；"
 
-@[legal_source] def source2018Art62p1Item9 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（九）选举最高人民检察院检察长；"
+@[legal_source] def source2018Art62p1Item9 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（九）选举最高人民检察院检察长；"
 
 @[legal_model] def selectionRouteModelBinding :=
   CnLaw.LegalModel.mk
@@ -128,29 +129,29 @@ theorem officeUniverse_complete (office : Office) : office ∈ officeUniverse :=
 /-- 第63条按所列 Office 给出全国人大罢免动作。本条未明定提名路线，不套用第62条决定人选的提名条件。 -/
 @[legal_model] def removal (office : Office) : Power := ⟨npcOrgId, .remove, office, none⟩
 
-@[legal_source] def source2018Art63p1Item1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨63,0⟩,"1"⟩
-  quotation := "（一）中华人民共和国主席、副主席；"
+@[legal_source] def source2018Art63p1Item1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+    "（一）中华人民共和国主席、副主席；"
 
-@[legal_source] def source2018Art63p1Item2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨63,0⟩,"1"⟩
-  quotation := "（二）国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长；"
+@[legal_source] def source2018Art63p1Item2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+    "（二）国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长；"
 
-@[legal_source] def source2018Art63p1Item3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨63,0⟩,"1"⟩
-  quotation := "（三）中央军事委员会主席和中央军事委员会其他组成人员；"
+@[legal_source] def source2018Art63p1Item3 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+    "（三）中央军事委员会主席和中央军事委员会其他组成人员；"
 
-@[legal_source] def source2018Art63p1Item4 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨63,0⟩,"1"⟩
-  quotation := "（四）国家监察委员会主任；"
+@[legal_source] def source2018Art63p1Item4 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+    "（四）国家监察委员会主任；"
 
-@[legal_source] def source2018Art63p1Item5 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨63,0⟩,"1"⟩
-  quotation := "（五）最高人民法院院长；"
+@[legal_source] def source2018Art63p1Item5 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+    "（五）最高人民法院院长；"
 
-@[legal_source] def source2018Art63p1Item6 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨63,0⟩,"1"⟩
-  quotation := "（六）最高人民检察院检察长。"
+@[legal_source] def source2018Art63p1Item6 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨63,0⟩ "1"
+    "（六）最高人民检察院检察长。"
 
 @[legal_model] def removalRouteModelBinding :=
   CnLaw.LegalModel.mk

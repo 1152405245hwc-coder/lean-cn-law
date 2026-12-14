@@ -102,6 +102,34 @@ private structure FamilyOwner where
   keys : List String
   titlesPresent : Bool
 
+/-- Detect literal legal identity reconstruction in the authored expression.
+Do not unfold the shared family constructor or infer legal identity from a date. -/
+private partial def literalSourceIdentities (e : Expr) : MetaM (List String) := do
+  let literal (arg : Option Expr) : MetaM (List String) := do
+    let some arg := arg | return []
+    if arg.hasLooseBVars || arg.hasFVar then return []
+    match ← Meta.whnf arg with | .lit (.strVal law) => return [law] | _ => return []
+  let own ←
+    if e.isAppOf ``Provision.mk then
+      match e.getAppArgs[0]? with
+      | some law => if law.isAppOf ``LawIdentity.registered then literal law.getAppArgs[0]? else pure []
+      | none => pure []
+    else if e.isAppOf ``SourceText.inEdition then
+      match e.getAppArgs[0]? with
+      | some ref => if ref.isAppOf ``CnLaw.Edition.Reference.mk then literal ref.getAppArgs[0]? else pure []
+      | none => pure []
+    else pure []
+  let rest ← match e with
+    | .app f a => return (← literalSourceIdentities f) ++ (← literalSourceIdentities a)
+    | .lam _ t b _ | .forallE _ t b _ =>
+      return (← literalSourceIdentities t) ++ (← literalSourceIdentities b)
+    | .letE _ t v b _ =>
+      return (← literalSourceIdentities t) ++ (← literalSourceIdentities v) ++
+        (← literalSourceIdentities (b.instantiate1 v))
+    | .mdata _ b | .proj _ _ b => literalSourceIdentities b
+    | _ => pure []
+  return own ++ rest
+
 private def familyEditionKnown (families : Array FamilyOwner) (p : Provision) : Bool :=
   match p.law with
   | .pending .. => true
@@ -482,6 +510,17 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let editionFamily := editionFamilyTag.hasTag env n
       let editionIdentity := families.any (fun f => f.identityType == n && f.moduleName == m)
       let versionMetadata := editionFamily || editionIdentity
+      -- An already registered family is the source of identity, not repeated
+      -- literals in a topic. Inspect the authored body without unfolding helpers.
+      unless m.endsWith ".Editions" do
+        let literals ← match c.value? with
+          | some body => literalSourceIdentities body
+          | none => pure []
+        for law in literals.eraseDups do
+          if families.any (·.instrument == law) then
+            let message := s!"{n}: use the centralized edition family instead of a literal source identity ({law})"
+            strictErrors := strictErrors.push message
+            errors := errors.push message
       -- Check direct typed sources independently of old classification debt.
       let directType ← Meta.whnf c.type
       if directType.isAppOf ``CnLaw.Edition.Family && !editionFamilyTag.hasTag env n then

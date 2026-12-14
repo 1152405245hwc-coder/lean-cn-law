@@ -554,7 +554,7 @@ abbrev Scoped := Edition.Selection [Version.earlier]
 @[legal_auxiliary "selected evidence"]
 def selected : Scoped := ⟨.earlier, by decide⟩
 @[legal_model] def rule : LegalModel Nat :=
-  ⟨{{ source := LawSource.SourceText.inEdition ⟨"{law}", "earlier"⟩ ⟨1,0⟩ "1" "fixture",
+  ⟨{{ source := LawSource.SourceText.fromFamily family Version.earlier ⟨1,0⟩ "1" "fixture",
      methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }},
    if selected.val = Version.earlier then 1 else 2⟩
 """.lstrip()
@@ -570,6 +570,29 @@ def selected : Scoped := ⟨.earlier, by decide⟩
                   (t2, topic(one, "FixtureOne", "fixture_a").replace("Scoped", "ScopedOther").replace("selected", "selectedOther").replace("def rule", "def otherRule"))]
         good = self.audit_edition_modules(source, [one, two, t1, t2])
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        raw = list(source)
+        raw[2] = (t1, source[2][1].replace("SourceText.fromFamily family Version.earlier",
+            'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
+        rejected = self.audit_edition_modules(raw, [t1], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("use the centralized edition family", rejected.stdout)
+        raw_provision = list(source)
+        raw_provision[2] = (t1, source[2][1].replace(
+            'LawSource.SourceText.fromFamily family Version.earlier ⟨1,0⟩ "1" "fixture"',
+            '⟨⟨.registered "fixture_a", "earlier", ⟨1,0⟩, "1"⟩, "fixture"⟩'))
+        rejected = self.audit_edition_modules(raw_provision, [t1], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("use the centralized edition family", rejected.stdout)
+        alias = list(raw)
+        alias[2] = (t1, raw[2][1].replace('@[legal_model] def rule',
+            '@[legal_auxiliary "fixture alias"] def localLawId := "fixture_a"\n@[legal_model] def rule'
+        ).replace('⟨"fixture_a", "earlier"⟩', '⟨localLawId, "earlier"⟩'))
+        rejected = self.audit_edition_modules(alias, [t1], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("use the centralized edition family", rejected.stdout)
+        # The same legacy module is advisory when unchanged.
+        legacy = self.audit_edition_modules(raw, [one], advisory=True)
+        self.assertEqual(legacy.returncode, 0, legacy.stdout + legacy.stderr)
         duplicate = list(source)
         duplicate[1] = (two, central("FixtureTwo", "fixture_a"))
         # Both changed, and only the new owner changed against an older owner.
@@ -605,19 +628,23 @@ end FixtureOne
         rejected = self.audit_edition_modules(same_type, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("one owning Editions module", rejected.stdout)
-        removed = list(source)
+        removed = list(raw)
+        removed[3] = (t2, source[3][1].replace("SourceText.fromFamily family Version.earlier",
+            'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
         removed[0] = (one, central("FixtureOne", "fixture_a").replace(
             '(.earlier, ⟨⟨"fixture_a", "earlier"⟩, "Fixture law"⟩), ', ''))
         rejected = self.audit_edition_modules(removed, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("changed Editions owner removed or omitted a bound source edition", rejected.stdout)
         wrong_law = list(source)
-        wrong_law[2] = (t1, topic(one, "FixtureOne", "fixture_b"))
+        wrong_law[2] = (t1, source[2][1].replace("SourceText.fromFamily family Version.earlier",
+            'SourceText.inEdition ⟨"fixture_b", "earlier"⟩'))
         rejected = self.audit_edition_modules(wrong_law, [t1], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("lacks one centralized family for its bound legal source", rejected.stdout)
         wrong_edition = list(source)
-        wrong_edition[2] = (t1, topic(one, "FixtureOne", "fixture_a").replace('"earlier"⟩ ⟨1,0⟩', '"unknown"⟩ ⟨1,0⟩'))
+        wrong_edition[2] = (t1, source[2][1].replace("SourceText.fromFamily family Version.earlier",
+            'SourceText.inEdition ⟨"fixture_a", "unknown"⟩'))
         rejected = self.audit_edition_modules(wrong_edition, [t1], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("unregistered edition for known legal source family", rejected.stdout)

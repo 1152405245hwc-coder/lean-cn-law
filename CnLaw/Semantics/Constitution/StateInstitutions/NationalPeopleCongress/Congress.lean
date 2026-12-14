@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.TimePeriod
@@ -48,9 +49,9 @@ Group 由调用者表示需要考察的少数民族群体；全称要求每个�
 @[legal_model] def minorityRepresentationSupported {Group : Type} (assessment : Group → FactStatus) : Prop :=
   ∀ group, assessment group = .established
 
-@[legal_source] def source2018Art59p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"1"⟩
-  quotation := "全国人民代表大会由省、自治区、直辖市、特别行政区和军队选出的代表组成。各少数民族都应当有适当名额的代表。"
+@[legal_source] def source2018Art59p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨59,0⟩ "1"
+    "全国人民代表大会由省、自治区、直辖市、特别行政区和军队选出的代表组成。各少数民族都应当有适当名额的代表。"
 
 def electingUnitsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art59p1
@@ -70,9 +71,9 @@ def electingUnitsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceTe
 
 
 
-@[legal_source] def minorityRepresentationSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"1"⟩
-  quotation := "各少数民族都应当有适当名额的代表。"
+@[legal_source] def minorityRepresentationSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨59,0⟩ "1"
+    "各少数民族都应当有适当名额的代表。"
 
 @[legal_source] def electoralMinimumSource : CnLaw.LawSource.SourceText where
   provision := ⟨.registered "cn_02_002","2020-10-17",⟨18,0⟩,"1"⟩
@@ -110,21 +111,21 @@ example : ¬ minorityRepresentationSupported (fun _ : _root_.Unit => .undetermin
   | .presideDeputyElection | .conveneSession => npcscOrgId
   | .electSessionPresidium | .electSupervisionDirector => npcOrgId
 
-@[legal_source] def source2018Art59p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨59,0⟩,"2"⟩
-  quotation := "全国人民代表大会代表的选举由全国人民代表大会常务委员会主持。"
+@[legal_source] def source2018Art59p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨59,0⟩ "2"
+    "全国人民代表大会代表的选举由全国人民代表大会常务委员会主持。"
 
-@[legal_source] def source2018Art61p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨61,0⟩,"1"⟩
-  quotation := "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。"
+@[legal_source] def source2018Art61p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨61,0⟩ "1"
+    "全国人民代表大会会议每年举行一次，由全国人民代表大会常务委员会召集。如果全国人民代表大会常务委员会认为必要，或者有五分之一以上的全国人民代表大会代表提议，可以临时召集全国人民代表大会会议。"
 
-@[legal_source] def source2018Art61p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨61,0⟩,"2"⟩
-  quotation := "全国人民代表大会举行会议的时候，选举主席团主持会议。"
+@[legal_source] def source2018Art61p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨61,0⟩ "2"
+    "全国人民代表大会举行会议的时候，选举主席团主持会议。"
 
-@[legal_source] def source2018Art62p1Item7 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨62,0⟩,"1"⟩
-  quotation := "（七）选举国家监察委员会主任；"
+@[legal_source] def source2018Art62p1Item7 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨62,0⟩ "1"
+    "（七）选举国家监察委员会主任；"
 
 def institutionFunctionsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art59p2
@@ -161,9 +162,9 @@ example : Function.electSupervisionDirector.holder = npcOrgId := rfl
 /-- 第60条第一款的通常届期，以年计。第二款的非常情况延任见下文。 -/
 @[legal_model] def ordinaryTermYears : Nat := 5
 
-@[legal_source] def source2018Art60p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨60,0⟩,"1"⟩
-  quotation := "全国人民代表大会每届任期五年。"
+@[legal_source] def source2018Art60p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨60,0⟩ "1"
+    "全国人民代表大会每届任期五年。"
 
 def congressTermReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art60p1
@@ -206,9 +207,9 @@ ended 是非常情况结束日，elected 是选举完成日；排除结束当日
   guard elected.valid
   return ended.lt elected && elected.le deadline
 
-@[legal_source] def ordinaryElectionSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨60,0⟩,"2"⟩
-  quotation := "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。"
+@[legal_source] def ordinaryElectionSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨60,0⟩ "2"
+    "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。"
 
 def ordinaryElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := ordinaryElectionSource
@@ -221,9 +222,9 @@ def ordinaryElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sourc
 @[legal_model] def ordinaryElectionBinding : CnLaw.LegalModel (Ymd → Ymd → Option Bool) :=
   ⟨ordinaryElectionReading, ordinaryElectionTimely⟩
 
-@[legal_source] def source2018Art60p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨60,0⟩,"2"⟩
-  quotation := "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。"
+@[legal_source] def source2018Art60p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨60,0⟩ "2"
+    "全国人民代表大会任期届满的两个月以前，全国人民代表大会常务委员会必须完成下届全国人民代表大会代表的选举。如果遇到不能进行选举的非常情况，由全国人民代表大会常务委员会以全体组成人员的三分之二以上的多数通过，可以推迟选举，延长本届全国人民代表大会的任期。在非常情况结束后一年内，必须完成下届全国人民代表大会代表的选举。"
 
 def extensionVoteReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art60p2

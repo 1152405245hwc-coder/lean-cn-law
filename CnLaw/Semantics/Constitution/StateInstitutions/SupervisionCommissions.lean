@@ -43,17 +43,17 @@ open CnLaw CnLaw.TemporalValidity CnLaw.Semantics.OrganizationAuthority
                 ⟨[], [edition2018.position ⟨124,0⟩ [1]]⟩] }
 
 
-@[legal_source] def source2018Art124p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨124,0⟩,"1"⟩
-  quotation := "中华人民共和国设立国家监察委员会和地方各级监察委员会。"
+@[legal_source] def source2018Art124p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨124,0⟩ "1"
+    "中华人民共和国设立国家监察委员会和地方各级监察委员会。"
 
-@[legal_source] def source2018Art129p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨129,0⟩,"1"⟩
-  quotation := "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
+@[legal_source] def source2018Art129p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨129,0⟩ "1"
+    "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
 
-@[legal_source] def source2004Art124p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨124,0⟩,"1"⟩
-  quotation := "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
+@[legal_source] def source2004Art124p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨124,0⟩ "1"
+    "中华人民共和国设立最高人民法院、地方各级人民法院和军事法院等专门人民法院。"
 
 @[legal_source] def source2018Amendment52 : CnLaw.LawSource.SourceText where
   provision := ⟨.pending "constitution-amendment-2018" "中华人民共和国宪法修正案","2018-03-11",⟨52,0⟩,"1"⟩
@@ -109,9 +109,9 @@ level 确定国家或地方层级，directorTerm、congressTerm 采用同一届�
 @[legal_model] def directorTermWithinArt124 (level : Level) (directorTerm congressTerm consecutiveTerms : Nat) : Prop :=
   directorTerm = congressTerm ∧ (level = .national → consecutiveTerms ≤ 2)
 
-@[legal_source] def source2018Art124p6 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨124,0⟩,"6"⟩
-  quotation := "监察委员会主任每届任期同本级人民代表大会每届任期相同。国家监察委员会主任连续任职不得超过两届。"
+@[legal_source] def source2018Art124p6 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨124,0⟩ "6"
+    "监察委员会主任每届任期同本级人民代表大会每届任期相同。国家监察委员会主任连续任职不得超过两届。"
 
 @[legal_model] def supervisionDirectorTermModelBinding :=
   CnLaw.LegalModel.mk

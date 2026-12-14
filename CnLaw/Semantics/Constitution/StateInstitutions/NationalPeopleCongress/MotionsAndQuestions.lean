@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
 
@@ -33,9 +34,9 @@ withinCompetence 和 procedure 分别表示议案在该机关职权范围内及�
 @[legal_model] def mayPropose (capacity : Capacity) (body : OrgId) (withinCompetence procedure : FactStatus) :=
   FactStatus.all [.ofBool (capacity.body == body), withinCompetence, procedure]
 
-@[legal_source] def proposalBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨72,0⟩,"1"⟩
-  quotation := "全国人民代表大会代表和全国人民代表大会常务委员会组成人员，有权依照法律规定的程序分别提出属于全国人民代表大会和全国人民代表大会常务委员会职权范围内的议案。"
+@[legal_source] def proposalBindingSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨72,0⟩ "1"
+    "全国人民代表大会代表和全国人民代表大会常务委员会组成人员，有权依照法律规定的程序分别提出属于全国人民代表大会和全国人民代表大会常务委员会职权范围内的议案。"
 
 @[legal_model] def proposalBinding :=
   CnLaw.LegalModel.mk
@@ -76,9 +77,9 @@ attribute [legal_auxiliary "不属于本条明列受质询机关的比较标签"
 @[legal_model] def mustAnswer (queried respondent : OrgId) (addressed : FactStatus) :=
   (FactStatus.ofBool (queried == respondent)).and addressed
 
-@[legal_source] def source2018Art73p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨73,0⟩,"1"⟩
-  quotation := "全国人民代表大会代表在全国人民代表大会开会期间，全国人民代表大会常务委员会组成人员在常务委员会开会期间，有权依照法律规定的程序提出对国务院或者国务院各部、各委员会的质询案。受质询的机关必须负责答复。"
+@[legal_source] def source2018Art73p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨73,0⟩ "1"
+    "全国人民代表大会代表在全国人民代表大会开会期间，全国人民代表大会常务委员会组成人员在常务委员会开会期间，有权依照法律规定的程序提出对国务院或者国务院各部、各委员会的质询案。受质询的机关必须负责答复。"
 
 @[legal_model] def interpellationModelBinding :=
   CnLaw.LegalModel.mk

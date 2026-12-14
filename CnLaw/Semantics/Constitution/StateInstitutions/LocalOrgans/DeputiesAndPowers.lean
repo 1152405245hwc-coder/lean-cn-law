@@ -36,9 +36,30 @@ open CnLaw CnLaw.Organization
 /-- 代表名额及产生办法是法律规定的事项，不据此确定一地具体名额。 -/
 @[legal_model, legal_non_action] inductive ElectionMatter where | allocation | method deriving DecidableEq
 
-/-- 第98条各版届期的计算共用此版本参数，版本须由已核对法源确定。 -/
-@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.enacted1982, .amended1993, .amended2004, .amended2018]
+/-- 1982年制定文本第98条。 -/
+@[legal_source] def enactedTermSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .enacted1982 ⟨98,0⟩ "1"
+    "省、直辖市、设区的市的人民代表大会每届任期五年。县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会每届任期三年。"
+
+/-- 1993年修正案第11条给出的第98条新文；不是独立公布的全文。 -/
+@[legal_source] def amended1993TermSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended1993 ⟨98,0⟩ "1"
+    "省、直辖市、县、市、市辖区的人民代表大会每届任期五年。乡、民族乡、镇的人民代表大会每届任期三年。"
+
+/-- 2004年修正案第30条，另有该版正文。 -/
+@[legal_source] def amended2004TermSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨98,0⟩ "1"
+    "地方各级人民代表大会每届任期五年。"
+
+@[legal_source] def currentTermSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨98,0⟩ "1"
+    "地方各级人民代表大会每届任期五年。"
+
+/-- 由本组实际适用法源派生版别范围，不再另写一个版本名单。 -/
+@[legal_auxiliary "由本组已绑定原文派生版本输入；不另建版本身份"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+  (CnLaw.LawSource.SourceText.boundEditions CnLaw.Semantics.Constitution.constitutionFamily
+    [enactedTermSource, amended1993TermSource, amended2004TermSource, currentTermSource])
 
 /-- 第99条列举的地方人大职能；具体行权的地域、事实及依据分别作为条件。 -/
 @[legal_model, legal_action] inductive Function where
@@ -61,9 +82,9 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.enacted1982, .ame
 @[legal_model] def electionMethod (d : District) : Election :=
   if directDistricts.contains d then .direct else .lowerCongress
 
-@[legal_source] def indirectElectionScopeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨97,0⟩,"1"⟩
-  quotation := "省、直辖市、设区的市的人民代表大会代表由下一级的人民代表大会选举；"
+@[legal_source] def indirectElectionScopeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨97,0⟩ "1"
+    "省、直辖市、设区的市的人民代表大会代表由下一级的人民代表大会选举；"
 
 def indirectElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := indirectElectionScopeSource
@@ -83,9 +104,9 @@ def indirectElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sourc
 
 
 
-@[legal_source] def directElectionScopeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨97,0⟩,"1"⟩
-  quotation := "县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会代表由选民直接选举。"
+@[legal_source] def directElectionScopeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨97,0⟩ "1"
+    "县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会代表由选民直接选举。"
 
 def directElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := directElectionScopeSource
@@ -105,9 +126,9 @@ def directElectionReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceT
 
 
 
-@[legal_source] def source2018Art97p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨97,0⟩,"1"⟩
-  quotation := "省、直辖市、设区的市的人民代表大会代表由下一级的人民代表大会选举；县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会代表由选民直接选举。"
+@[legal_source] def source2018Art97p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨97,0⟩ "1"
+    "省、直辖市、设区的市的人民代表大会代表由下一级的人民代表大会选举；县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会代表由选民直接选举。"
 
 def electionMethodReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art97p1
@@ -145,9 +166,9 @@ example : electionMethod .undividedCity = .direct := by decide
 /-- 第97条第二款把名额和产生办法两个事项转交法律规定，类型列表不包含名额数字或选举程序细节。 -/
 @[legal_model] def statutoryElectionMatters : List ElectionMatter := [.allocation,.method]
 
-@[legal_source] def electionMattersScopeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨97,0⟩,"2"⟩
-  quotation := "地方各级人民代表大会代表名额和代表产生办法由法律规定。"
+@[legal_source] def electionMattersScopeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨97,0⟩ "2"
+    "地方各级人民代表大会代表名额和代表产生办法由法律规定。"
 
 def electionMattersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := electionMattersScopeSource
@@ -175,24 +196,23 @@ example : statutoryElectionMatters = [.allocation,.method] := by decide
 /-! ## 第98条：各版届期（共用计算、不共用版别法源） -/
 
 
-/-- 1982年制定文本第98条。 -/
-@[legal_source] def enactedTermSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","1982-12-04",⟨98,0⟩,"1"⟩
-  quotation := "省、直辖市、设区的市的人民代表大会每届任期五年。县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会每届任期三年。"
 
-/-- 1993年修正案第11条给出的第98条新文；不是独立公布的全文。 -/
-@[legal_source] def amended1993TermSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","1993-03-29",⟨98,0⟩,"1"⟩
-  quotation := "省、直辖市、县、市、市辖区的人民代表大会每届任期五年。乡、民族乡、镇的人民代表大会每届任期三年。"
 
-/-- 2004年修正案第30条，另有该版正文。 -/
-@[legal_source] def amended2004TermSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨98,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会每届任期五年。"
 
-@[legal_source] def currentTermSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨98,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会每届任期五年。"
+
+-- 输入范围由四份实际原文派生；缺少某份原文不会默认为现行版。
+example : CnLaw.LawSource.SourceText.boundEditions
+    CnLaw.Semantics.Constitution.constitutionFamily
+    [enactedTermSource, amended1993TermSource, amended2004TermSource, currentTermSource] =
+    [.enacted1982, .amended1993, .amended2004, .amended2018] := by decide
+
+example : CnLaw.LawSource.SourceText.boundEditions
+    CnLaw.Semantics.Constitution.constitutionFamily
+    [enactedTermSource, amended2004TermSource, currentTermSource] =
+    [.enacted1982, .amended2004, .amended2018] := by decide
+
+example : currentTermSource.provision =
+    ⟨.registered "cn_01_001", "2018-03-11", ⟨98,0⟩, "1"⟩ := by decide
 
 /-- 版本选择法源；相同条文的两个版本依然有各自的定位。 -/
 @[legal_model] def termSource : Edition → CnLaw.LawSource.SourceText
@@ -351,17 +371,17 @@ inRegion 表示行为涉及本行政区域，legalPower 表示对应行为具备
       (district.map (fun d => FactStatus.ofBool (d == .ethnicTownship))).getD .undetermined,
       legalPower,suitable]
 
-@[legal_source] def source2018Art99p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨99,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会在本行政区域内，保证宪法、法律、行政法规的遵守和执行；依照法律规定的权限，通过和发布决议，审查和决定地方的经济建设、文化建设和公共事业建设的计划。"
+@[legal_source] def source2018Art99p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨99,0⟩ "1"
+    "地方各级人民代表大会在本行政区域内，保证宪法、法律、行政法规的遵守和执行；依照法律规定的权限，通过和发布决议，审查和决定地方的经济建设、文化建设和公共事业建设的计划。"
 
-@[legal_source] def source2018Art99p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨99,0⟩,"2"⟩
-  quotation := "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；有权改变或者撤销本级人民代表大会常务委员会不适当的决定。"
+@[legal_source] def source2018Art99p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨99,0⟩ "2"
+    "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；有权改变或者撤销本级人民代表大会常务委员会不适当的决定。"
 
-@[legal_source] def source2018Art99p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨99,0⟩,"3"⟩
-  quotation := "民族乡的人民代表大会可以依照法律规定的权限采取适合民族特点的具体措施。"
+@[legal_source] def source2018Art99p3 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨99,0⟩ "3"
+    "民族乡的人民代表大会可以依照法律规定的权限采取适合民族特点的具体措施。"
 
 def localPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art99p1
@@ -413,9 +433,9 @@ def localPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText
 
 
 
-@[legal_source] def budgetScopeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨99,0⟩,"2"⟩
-  quotation := "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；"
+@[legal_source] def budgetScopeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨99,0⟩ "2"
+    "县级以上的地方各级人民代表大会审查和批准本行政区域内的国民经济和社会发展计划、预算以及它们的执行情况的报告；"
 
 def budgetReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := budgetScopeSource

@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.DeputiesAndPowers
@@ -20,9 +21,23 @@ import CnLaw.Semantics.Constitutional.Legislation.LocalLegislation
 namespace CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation
 
 open CnLaw CnLaw.Organization
-/-- 本专题核对2004及2018版第100条；其他版本不自动采用这两个文本。 -/
-@[legal_auxiliary "复用宪法统一版别身份，仅接收本专题有法源的两个版本"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .amended2018]
+@[legal_source] def source2004Art100p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨100,0⟩ "1"
+    "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。"
+
+@[legal_source] def provincialLegislationScopeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨100,0⟩ "1"
+    "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。"
+
+@[legal_source] def cityLegislationScopeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨100,0⟩ "2"
+    "设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以依照法律规定制定地方性法规，报本省、自治区人民代表大会常务委员会批准后施行。"
+
+/-- 由本组实际适用法源派生版别范围，不再另写一个版本名单。 -/
+@[legal_auxiliary "由本组已绑定原文派生版本输入；不另建版本身份"]
+abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
+  (CnLaw.LawSource.SourceText.boundEditions CnLaw.Semantics.Constitution.constitutionFamily
+    [source2004Art100p1, provincialLegislationScopeSource, cityLegislationScopeSource])
 
 /-! ## 共用类型（非独立法律判断） -/
 
@@ -72,9 +87,6 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.amended2004, .ame
   | .fileWithNationalSC => filedWithNationalSC
   | .provincialApprovalBeforeEffect => approvedByOwnProvincialSCBeforeEffect
 
-@[legal_source] def provincialLegislationScopeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨100,0⟩,"1"⟩
-  quotation := "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。"
 
 def provincialLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := provincialLegislationScopeSource
@@ -126,9 +138,6 @@ def provincialLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.
 
 
 
-@[legal_source] def cityLegislationScopeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨100,0⟩,"2"⟩
-  quotation := "设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以依照法律规定制定地方性法规，报本省、自治区人民代表大会常务委员会批准后施行。"
 
 def cityLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := cityLegislationScopeSource
@@ -179,9 +188,6 @@ def cityLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Source
 
 
 
-@[legal_source] def source2004Art100p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨100,0⟩,"1"⟩
-  quotation := "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。"
 
 def ordinaryLocalPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := provincialLegislationScopeSource

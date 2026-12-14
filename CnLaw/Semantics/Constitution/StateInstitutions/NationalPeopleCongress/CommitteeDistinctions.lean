@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
@@ -55,9 +56,9 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 /-! ## 第14项：驻外全权代表任免 -/
 
-@[legal_source] def representativeBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（十四）决定驻外全权代表的任免；"
+@[legal_source] def representativeBindingSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨67,0⟩ "1"
+    "（十四）决定驻外全权代表的任免；"
 
 @[legal_model] def representativeBinding : LegalModel (OrgId → Action → Subject → Evidence → FactStatus) :=
   ⟨{ source := representativeBindingSource, methods := [.literal]
@@ -71,17 +72,17 @@ example : authority npcscOrgId .decideRemoval .representativeAbroad {} = .undete
 /-! ## 第15至17项：批准废除、衔级制度及国家荣誉 -/
 
 
-@[legal_source] def source2018Art67p1Item15 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（十五）决定同外国缔结的条约和重要协定的批准和废除；"
+@[legal_source] def source2018Art67p1Item15 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨67,0⟩ "1"
+    "（十五）决定同外国缔结的条约和重要协定的批准和废除；"
 
-@[legal_source] def source2018Art67p1Item16 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（十六）规定军人和外交人员的衔级制度和其他专门衔级制度；"
+@[legal_source] def source2018Art67p1Item16 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨67,0⟩ "1"
+    "（十六）规定军人和外交人员的衔级制度和其他专门衔级制度；"
 
-@[legal_source] def source2018Art67p1Item17 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨67,0⟩,"1"⟩
-  quotation := "（十七）规定和决定授予国家的勋章和荣誉称号；"
+@[legal_source] def source2018Art67p1Item17 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨67,0⟩ "1"
+    "（十七）规定和决定授予国家的勋章和荣誉称号；"
 
 @[legal_model] def otherCommitteeDistinctionsModelBinding : LegalModel (OrgId → Action → Subject → Evidence → FactStatus) :=
   ⟨{ source := source2018Art67p1Item15, methods := [.literal]

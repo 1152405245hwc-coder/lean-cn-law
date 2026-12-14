@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.LegalModel.Attributes
 
@@ -64,13 +65,13 @@ open CnLaw.Organization
 第95条第三款指向第三章第五、六节基本原则；仅引用节号，不自动形成每一种自治机关权限。 -/
 @[legal_model] def autonomousPrincipleSections : List Nat := [5,6]
 
-@[legal_source] def source2018Art95p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨95,0⟩,"1"⟩
-  quotation := "省、直辖市、县、市、市辖区、乡、民族乡、镇设立人民代表大会和人民政府。"
+@[legal_source] def source2018Art95p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨95,0⟩ "1"
+    "省、直辖市、县、市、市辖区、乡、民族乡、镇设立人民代表大会和人民政府。"
 
-@[legal_source] def source2018Art95p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨95,0⟩,"3"⟩
-  quotation := "自治区、自治州、自治县设立自治机关。自治机关的组织和工作根据宪法第三章第五节、第六节规定的基本原则由法律规定。"
+@[legal_source] def source2018Art95p3 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨95,0⟩ "3"
+    "自治区、自治州、自治县设立自治机关。自治机关的组织和工作根据宪法第三章第五节、第六节规定的基本原则由法律规定。"
 
 def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art95p1
@@ -119,9 +120,9 @@ def localEstablishmentReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
 @[legal_model] def localEstablishmentModelBinding :=
   CnLaw.LegalModel.mk localEstablishmentReading ((requiredByArt95, unitsInFirstParagraph, autonomousUnits, unitFromText))
 
-@[legal_source] def source2018Art95p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨95,0⟩,"2"⟩
-  quotation := "地方各级人民代表大会和地方各级人民政府的组织由法律规定。"
+@[legal_source] def source2018Art95p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨95,0⟩ "2"
+    "地方各级人民代表大会和地方各级人民政府的组织由法律规定。"
 
 def localOrganizationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art95p2
@@ -185,9 +186,9 @@ example : statutoryMatters .autonomousOrgan = [.organization,.work] := by decide
 
 @[legal_model] def organOfLocalStatePower : Organ := .congress
 
-@[legal_source] def source2018Art96p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨96,0⟩,"1"⟩
-  quotation := "地方各级人民代表大会是地方国家权力机关。"
+@[legal_source] def source2018Art96p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨96,0⟩ "1"
+    "地方各级人民代表大会是地方国家权力机关。"
 
 def localStatePowerReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
   source := source2018Art96p1
@@ -212,9 +213,9 @@ example : organOfLocalStatePower = .congress := rfl
     ((level.map (fun l => FactStatus.ofBool (l != .belowCounty))).getD .undetermined)
 
 /-- 2018年宪法第96条第二款原文。声明不依赖抽取层。 -/
-@[legal_source] def standingCommitteeSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001", "2018-03-11", ⟨96,0⟩, "2"⟩
-  quotation := "县级以上的地方各级人民代表大会设立常务委员会。"
+@[legal_source] def standingCommitteeSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨96,0⟩ "2"
+    "县级以上的地方各级人民代表大会设立常务委员会。"
 
 /-- 文义：以上含本数；本条只规定设置要求，不证明机关已实际设立。 -/
 def standingCommitteeReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where

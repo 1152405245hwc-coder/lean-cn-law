@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.InstitutionalPowers
@@ -28,9 +29,9 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 @[legal_model] def meetingProtection (deputy atNpcMeeting : FactStatus) (act : Conduct) :=
   FactStatus.all [deputy, atNpcMeeting, .ofBool (act != .other)]
 
-@[legal_source] def speechVoteBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨75,0⟩,"1"⟩
-  quotation := "全国人民代表大会代表在全国人民代表大会各种会议上的发言和表决，不受法律追究。"
+@[legal_source] def speechVoteBindingSource : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨75,0⟩ "1"
+    "全国人民代表大会代表在全国人民代表大会各种会议上的发言和表决，不受法律追究。"
 
 @[legal_model] def speechVoteBinding :=
   CnLaw.LegalModel.mk
@@ -66,13 +67,13 @@ attribute [legal_auxiliary "并非第75条明列发言和表决的行为"] Condu
 @[legal_model] def dutyApplies (d : Duty) (deputy inOwnProductionWorkOrSocialActivity : FactStatus) :=
   if d == .assistImplementation then deputy.and inOwnProductionWorkOrSocialActivity else deputy
 
-@[legal_source] def source2018Art76p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨76,0⟩,"1"⟩
-  quotation := "全国人民代表大会代表必须模范地遵守宪法和法律，保守国家秘密，并且在自己参加的生产、工作和社会活动中，协助宪法和法律的实施。"
+@[legal_source] def source2018Art76p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨76,0⟩ "1"
+    "全国人民代表大会代表必须模范地遵守宪法和法律，保守国家秘密，并且在自己参加的生产、工作和社会活动中，协助宪法和法律的实施。"
 
-@[legal_source] def source2018Art76p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨76,0⟩,"2"⟩
-  quotation := "全国人民代表大会代表应当同原选举单位和人民保持密切的联系，听取和反映人民的意见和要求，努力为人民服务。"
+@[legal_source] def source2018Art76p2 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨76,0⟩ "2"
+    "全国人民代表大会代表应当同原选举单位和人民保持密切的联系，听取和反映人民的意见和要求，努力为人民服务。"
 
 @[legal_model] def deputyDutiesModelBinding :=
   CnLaw.LegalModel.mk
@@ -118,9 +119,9 @@ attribute [legal_auxiliary "并非第75条明列发言和表决的行为"] Condu
 @[legal_model] def mayRecall (isDeputy electedByThisUnit applicableProcedureSatisfied : FactStatus) :=
   (supervision isDeputy electedByThisUnit).and applicableProcedureSatisfied
 
-@[legal_source] def source2018Art77p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨77,0⟩,"1"⟩
-  quotation := "全国人民代表大会代表受原选举单位的监督。原选举单位有权依照法律规定的程序罢免本单位选出的代表。"
+@[legal_source] def source2018Art77p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨77,0⟩ "1"
+    "全国人民代表大会代表受原选举单位的监督。原选举单位有权依照法律规定的程序罢免本单位选出的代表。"
 
 @[legal_model] def deputySupervisionModelBinding :=
   CnLaw.LegalModel.mk
@@ -137,9 +138,9 @@ attribute [legal_auxiliary "并非第75条明列发言和表决的行为"] Condu
 @[legal_model] def statutoryBasis (organ : OrgId) (s : StatutorySubject) (applicableLaw : FactStatus) :=
   (FactStatus.ofBool ((organ == npcOrgId || organ == npcscOrgId) && s != .other)).and applicableLaw
 
-@[legal_source] def source2018Art78p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨78,0⟩,"1"⟩
-  quotation := "全国人民代表大会和全国人民代表大会常务委员会的组织和工作程序由法律规定。"
+@[legal_source] def source2018Art78p1 : CnLaw.LawSource.SourceText :=
+  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨78,0⟩ "1"
+    "全国人民代表大会和全国人民代表大会常务委员会的组织和工作程序由法律规定。"
 
 @[legal_model] def statutoryOrganizationModelBinding :=
   CnLaw.LegalModel.mk
