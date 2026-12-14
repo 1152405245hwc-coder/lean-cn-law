@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_018",
+    "article": "58",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.PublicOffering",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.PublicOffering.law58_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "59",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.PublicOffering",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.PublicOffering.safeguard_violation_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.PublicOffering",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.PublicOffering.liability_iff"
+  }
+]

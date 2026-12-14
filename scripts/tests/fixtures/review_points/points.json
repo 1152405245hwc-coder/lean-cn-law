@@ -1,0 +1,41 @@
+{
+  "schema": "review-points/1",
+  "id": "896a74238945",
+  "key": "0d1f30d6d0e6b1dbf5e8057a",
+  "edition": "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f",
+  "demo": true,
+  "points": [
+    {
+      "id": "one-year",
+      "prompt": "原题材料是否支持「按月模型足以确定满一年节点的具体日期」？",
+      "anchors": [
+        {
+          "field": "headline",
+          "start": 19,
+          "quote": "第14条满一年节点"
+        },
+        {
+          "field": "summary",
+          "start": 83,
+          "quote": "恰在2008年1月"
+        }
+      ]
+    },
+    {
+      "id": "double-wage",
+      "prompt": "原题材料是否支持「仅凭补签期限就能确定二倍工资的起算日」？",
+      "anchors": [
+        {
+          "field": "quote",
+          "start": 27,
+          "quote": "自本法施行之日起一个月内"
+        },
+        {
+          "field": "headline",
+          "start": 12,
+          "quote": "第82条窗口"
+        }
+      ]
+    }
+  ]
+}

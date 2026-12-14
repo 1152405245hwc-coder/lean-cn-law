@@ -11,7 +11,7 @@ import CnLawNational.S.CivilCommercial.S001
 /-! 按法律归属生成的独立核验入口。 -/
 
 def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
-  ⟨"cn_03_001", "2020-05-28", CnLawNational.N.CivilCommercial.S001.items⟩
+  { law := "cn_03_001", edition := "2020-05-28", items := CnLawNational.N.CivilCommercial.S001.items }
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.civilCode CnLawNational.S.CivilCommercial.S001.statute "2021-01-01"
 #guard CnLawNational.S.CivilCommercial.S001.sha256 == "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5"
 

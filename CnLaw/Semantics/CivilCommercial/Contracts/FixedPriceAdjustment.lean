@@ -44,7 +44,7 @@ def art9Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨9, 0⟩
+    article := .ordinary 9
     paragraph := "1"
   }
   quotation :=
@@ -56,7 +56,7 @@ def art23p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "1"
   }
   quotation :=
@@ -68,7 +68,7 @@ def art23p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "2"
   }
   quotation :=
@@ -80,7 +80,7 @@ def art23p3Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "3"
   }
   quotation :=
@@ -91,7 +91,7 @@ def art533p1Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨533, 0⟩
+    article := .ordinary 533
     paragraph := "1"
   }
   quotation :=
@@ -102,7 +102,7 @@ def art533p2Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨533, 0⟩
+    article := .ordinary 533
     paragraph := "2"
   }
   quotation :=
@@ -113,7 +113,7 @@ def art543Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨543, 0⟩
+    article := .ordinary 543
     paragraph := "1"
   }
   quotation :=
@@ -125,7 +125,7 @@ def interp1Art28Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨28, 0⟩
+    article := .ordinary 28
     paragraph := "1"
   }
   quotation :=

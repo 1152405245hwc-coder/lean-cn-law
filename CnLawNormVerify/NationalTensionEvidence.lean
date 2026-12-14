@@ -12,8 +12,7 @@ private def locationJson (loc : Loc) : Json :=
   let s := loc.sec
   Json.mkObj [
     ("law_id", toJson s.lawId), ("section_id", toJson s.id),
-    ("article", toJson (toString s.articleNo ++
-      if s.articleSuffix == 0 then "" else "_" ++ toString s.articleSuffix)),
+    ("article", toJson s.articleId.key),
     ("path", toJson loc.path), ("idx", toJson loc.idx),
     ("source_file", toJson s.sourceFile), ("line_no", toJson s.lineNo)]
 

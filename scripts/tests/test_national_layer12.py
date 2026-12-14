@@ -42,6 +42,21 @@ from verify_national import (  # noqa: E402
 
 
 class TestNationalLayer12(unittest.TestCase):
+    def test_nested_audit_name_is_a_regular_national_module(self) -> None:
+        import verify_national
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            audit = root / "CnLawNational/AxiomAudit.lean"
+            nested = root / "CnLawNational/N/Administrative/AxiomAudit.lean"
+            nested.parent.mkdir(parents=True)
+            audit.write_text("theorem rootOnly : True := True.intro\n", encoding="utf-8")
+            nested.write_text("theorem nestedProbe : True := True.intro\n", encoding="utf-8")
+            with mock.patch.object(verify_national, "ROOT", root):
+                self.assertEqual(verify_national.national_lean_modules(),
+                                 ["CnLawNational.N.Administrative.AxiomAudit"])
+                self.assertEqual(collect_declared_theorems(national_lean_files()), {"nestedProbe"})
+
     def test_skeleton_index_covers_all_300_live_statutes_and_effective_dates(self) -> None:
         idx_path = ROOT / "reports" / "national_300_skeleton_index.json"
         self.assertTrue(idx_path.is_file(), "Missing reports/national_300_skeleton_index.json")

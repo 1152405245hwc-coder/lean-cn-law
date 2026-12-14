@@ -44,7 +44,7 @@ def art11Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨11, 0⟩
+    article := .ordinary 11
     paragraph := "1"
   }
   quotation :=
@@ -56,7 +56,7 @@ def art23p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "1"
   }
   quotation := "本解释自2026年6月30日起施行。"
@@ -67,7 +67,7 @@ def art23p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "2"
   }
   quotation :=
@@ -79,7 +79,7 @@ def art23p3Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "3"
   }
   quotation :=
@@ -90,7 +90,7 @@ def art793p1Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨793, 0⟩
+    article := .ordinary 793
     paragraph := "1"
   }
   quotation :=
@@ -101,7 +101,7 @@ def art155Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨155, 0⟩
+    article := .ordinary 155
     paragraph := "1"
   }
   quotation :=
@@ -113,7 +113,7 @@ def interp1Art24p1Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律若干问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨24, 0⟩
+    article := .ordinary 24
     paragraph := "1"
   }
   quotation :=
@@ -125,7 +125,7 @@ def interp1Art24p2Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律若干问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨24, 0⟩
+    article := .ordinary 24
     paragraph := "2"
   }
   quotation :=

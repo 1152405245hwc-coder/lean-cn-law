@@ -40,7 +40,7 @@ def art13p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨13, 0⟩
+    article := .ordinary 13
     paragraph := "1"
   }
   quotation :=
@@ -52,7 +52,7 @@ def art13p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨13, 0⟩
+    article := .ordinary 13
     paragraph := "2"
   }
   quotation :=
@@ -64,7 +64,7 @@ def art13p3Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨13, 0⟩
+    article := .ordinary 13
     paragraph := "3"
   }
   quotation :=
@@ -76,7 +76,7 @@ def art23p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "1"
   }
   quotation := "本解释自2026年6月30日起施行。"
@@ -87,7 +87,7 @@ def art23p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "2"
   }
   quotation :=
@@ -99,7 +99,7 @@ def art23p3Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "3"
   }
   quotation :=
@@ -110,7 +110,7 @@ def art202Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨202, 0⟩
+    article := .ordinary 202
     paragraph := "1"
   }
   quotation :=
@@ -121,7 +121,7 @@ def art203p1Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨203, 0⟩
+    article := .ordinary 203
     paragraph := "1"
   }
   quotation :=
@@ -132,7 +132,7 @@ def art509p1Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨509, 0⟩
+    article := .ordinary 509
     paragraph := "1"
   }
   quotation :=
@@ -143,7 +143,7 @@ def art795Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨795, 0⟩
+    article := .ordinary 795
     paragraph := "1"
   }
   quotation :=
@@ -154,7 +154,7 @@ def art799p1Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨799, 0⟩
+    article := .ordinary 799
     paragraph := "1"
   }
   quotation :=
@@ -166,7 +166,7 @@ def interp1Art28Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨28, 0⟩
+    article := .ordinary 28
     paragraph := "1"
   }
   quotation :=
@@ -178,7 +178,7 @@ def interp1Art29Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨29, 0⟩
+    article := .ordinary 29
     paragraph := "1"
   }
   quotation :=
@@ -190,7 +190,7 @@ def interp1Art32p1Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨32, 0⟩
+    article := .ordinary 32
     paragraph := "1"
   }
   quotation :=
@@ -202,7 +202,7 @@ def interp1Art33Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨33, 0⟩
+    article := .ordinary 33
     paragraph := "1"
   }
   quotation :=
