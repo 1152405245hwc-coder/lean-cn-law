@@ -70,7 +70,7 @@ attribute [legal_auxiliary "容纳两款明列签署人以外的身份"] Signer.
   FactStatus.all [completed, byMinistry, .ofBool (listed p b a)]
 
 @[legal_source] def art7 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_020", "1990-12-28", ⟨7, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_02_020", "1990-12-28", 7, "4"⟩
   quotation := "双边条约和重要协定经批准后，由外交部办理与缔约另一方互换批准书的手续；多边条约和重要协定经批准后，由外交部办理向条约、协定的保存国或者国际组织交存批准书的手续。批准书由中华人民共和国主席签署，外交部长副署。"
 
 @[legal_model] def ratificationRules :=
@@ -83,7 +83,7 @@ attribute [legal_auxiliary "容纳两款明列签署人以外的身份"] Signer.
     (signature .ratification, listed .ratification, handling .ratification)
 
 @[legal_source] def art8 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_020", "1990-12-28", ⟨8, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_02_020", "1990-12-28", 8, "2"⟩
   quotation := "协定和其他具有条约性质的文件经核准后，属于双边的，由外交部办理与缔约另一方互换核准书或者以外交照会方式相互通知业已核准的手续；属于多边的，由外交部办理向有关保存国或者国际组织交存该核准书的手续。核准书由国务院总理签署，也可以由外交部长签署。"
 
 @[legal_model] def approvalRules :=
