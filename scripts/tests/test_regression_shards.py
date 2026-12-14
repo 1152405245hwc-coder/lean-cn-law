@@ -1,5 +1,7 @@
 """Exhaustive selection and required-check contract for parallel regression CI."""
 import importlib.util
+import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -40,12 +42,16 @@ class RegressionShardTests(unittest.TestCase):
         self.assertIn("REGRESSIONS: ${{ needs.verify-regressions.result }}", aggregate)
         gate = next(line.strip() for line in aggregate.splitlines()
                     if line.strip().startswith('test "$CORE"'))
+        self.assertEqual(gate, 'test "$CORE" = success && test "$REGRESSIONS" = success')
+        self.assertIn("needs: [verify, verify-national]", workflow)
+        shell = shutil.which("sh")
+        if not shell:
+            return  # CI is POSIX; retain the structural assertion on native Windows.
         for core in ("success", "failure", "cancelled", "skipped"):
             for regressions in ("success", "failure", "cancelled", "skipped"):
-                result = subprocess.run(["sh", "-c", gate],
-                    env={"CORE": core, "REGRESSIONS": regressions}, check=False)
+                result = subprocess.run([shell, "-c", gate],
+                    env={**os.environ, "CORE": core, "REGRESSIONS": regressions}, check=False)
                 self.assertEqual(result.returncode == 0, core == regressions == "success")
-        self.assertIn("needs: [verify, verify-national]", workflow)
 
 
 if __name__ == "__main__":
