@@ -1217,6 +1217,10 @@ def main() -> int:
         if row.get("authority_evidence")
     }
     authority_digests = {}
+    events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
+    change_endpoints = {pos[0] for event in events for change in event["changes"]
+                        for side in ("from", "to") for pos in change[side]}
+
 
     statutes: Dict[str, Dict[ArticleNumber, Article]] = {}
     parsed_articles: Dict[str, List[Article]] = {}
@@ -1245,7 +1249,7 @@ def main() -> int:
             arts = UNNUMBERED_PARSERS[corpus_format](c["id"], path, c["local_file"])
         elif corpus_format in ("single_md", "enumerated_md"):
             source_bytes = None
-            if c["id"] in PINNED_SPANS:
+            if c["id"] in PINNED_SPANS or c["id"] in change_endpoints:
                 source_bytes = read_verified_corpus(ROOT, c)[c["local_file"]]
             elif c["id"] in registered_authorities:
                 source_bytes = path.read_bytes()
@@ -1299,7 +1303,9 @@ def main() -> int:
     # Snapshot liveness is not the same thing as locating a historical reference.
     for c in archived:
         path, _ = inspect_corpus_paths(ROOT, c)
-        arts = parse_single_markdown(c["id"], path, c["local_file"])
+        verified = (read_verified_corpus(ROOT, c)[c["local_file"]]
+                    if c["id"] in change_endpoints else None)
+        arts = parse_single_markdown(c["id"], path, c["local_file"], source_bytes=verified)
         parsed_articles[c["id"]] = arts
     from dated_references import collect_repeal_rows, render_dated_references
 
@@ -1380,7 +1386,6 @@ def main() -> int:
     outputs[ROOT / "CnLaw" / "Generated" / "ValidityEvents.lean"] = render_validity_events(ROOT, editions, parsed_articles, historical_refs, authority_digests)
     from edition_history import render_history
 
-    events = json.loads((ROOT / "corpus" / "edition_events.json").read_text(encoding="utf-8"))
     outputs[ROOT / "CnLaw" / "Generated" / "EditionHistory.lean"] = render_history(
         editions, archived, parsed_articles, events, MODULE_NAMES
     )

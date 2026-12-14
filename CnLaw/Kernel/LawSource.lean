@@ -29,4 +29,16 @@ def SourceText.inEdition (edition : CnLaw.Edition.Reference) (article : ArticleI
     (paragraph : String) (quotation : String) : SourceText :=
   ⟨⟨.registered edition.instrument, edition.key, article, paragraph⟩, quotation⟩
 
+/-- 版本正文中的已固定定位和对应原文。版本键、语料快照及条内路径
+是不同信息；生成端核对快照后才可作为已登记的条文沿革证据。 -/
+structure PositionedSource where
+  position : TextPosition
+  source : SourceText
+
+/-- 检查条号和条内位置没有因绑定而改变。空路径表示全文，不是第一款。 -/
+def PositionedSource.addressMatches (s : PositionedSource) : Bool :=
+  s.source.provision.article == s.position.article &&
+  s.source.provision.paragraph == (if s.position.path.isEmpty then "0"
+    else String.intercalate "." (s.position.path.map toString))
+
 end CnLaw.LawSource

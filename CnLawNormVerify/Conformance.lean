@@ -1,6 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Shared.ActionVocabulary
-import CnLaw.Generated.ValidityEvents
+import CnLaw.Generated.EditionHistory
 import Lean
 
 open Lean CnLaw CnLaw.LawSource CnLaw.LegalModel
@@ -17,8 +17,12 @@ private def knownEdition (p : Provision) : Bool :=
   match p.law with
   | .pending _ _ => true
   | .registered id =>
-    let rows := CnLaw.Generated.ValidityEvents.knownEditions.filter (·.instrument == id)
-    rows.isEmpty || rows.any (·.key == p.edition)
+    let validity := CnLaw.Generated.ValidityEvents.knownEditions.filter (·.instrument == id)
+    let history := CnLaw.Generated.EditionHistory.reviewedChanges.flatMap (fun c =>
+      (c.before ++ c.after).map (·.source.provision))
+    let history := history.filter (·.law == p.law)
+    (validity.isEmpty && history.isEmpty) || validity.any (·.key == p.edition) ||
+      history.any (·.edition == p.edition)
 
 private def ordinary (m : String) : Bool := m.startsWith "CnLaw.Semantics."
 
@@ -373,6 +377,22 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         else pure false
         unless model && valid do
           let message := s!"{n}: legal_validity_event requires a directly marked LegalModel TemporalValidity.Directive"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+      -- A provision-change binding must use the actual checked event group.
+      -- It is independent of whole-law validity and old classification debt.
+      let isChange ← if directType.isAppOf ``LegalModel then do
+        let meaning ← Meta.whnf directType.getAppArgs[0]!
+        pure (meaning.isConstOf ``CnLaw.Edition.Change)
+      else pure false
+      let changeMarked := provisionChangeTag.hasTag env n
+      if isChange || changeMarked then
+        let body := c.value?.getD (mkConst ``True)
+        let registration := body.getAppArgs[0]?.bind Expr.constName?
+        let bound := body.isAppOf ``LegalModel.provisionChange &&
+          registration.any (fun d => moduleOf env d == "CnLaw.Generated.EditionHistory")
+        unless isChange && changeMarked && model && bound && roots.contains n do
+          let message := s!"{n}: provision change requires a complete marked LegalModel using the generated registered change"
           strictErrors := strictErrors.push message
           errors := errors.push message
       let result ← Meta.forallTelescope c.type fun _ t => Meta.whnf t

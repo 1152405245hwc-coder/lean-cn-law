@@ -173,6 +173,145 @@ def events : List Event := [
     oldEditions := ["shanghai_resident_pension_measures"], newEditions := [],
     changes := [] }]
 
+def reviewedChange_labor_contract_law_2012_amendment_0 : LegalModel.ReviewedProvisionChange :=
+  { event := events[0]'(by decide),
+    change := (events[0]'(by decide)).changes[0]'(by decide),
+    before := [⟨⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨57, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2007-06-29"⟩ ⟨57, 0⟩ "0" "劳务派遣单位应当依照公司法的有关规定设立，注册资本不得少于五十万元。"⟩],
+    after := [⟨⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨57, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨57, 0⟩ "0" "经营劳务派遣业务应当具备下列条件：\n（一）注册资本不得少于人民币二百万元；\n（二）有与开展业务相适应的固定的经营场所和设施；\n（三）有符合法律、行政法规规定的劳务派遣管理制度；\n（四）法律、行政法规规定的其他条件。\n经营劳务派遣业务，应当向劳动行政部门依法申请行政许可；经许可的，依法办理相应的公司登记。未经许可，任何单位和个人不得经营劳务派遣业务。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_labor_contract_law_2012_amendment_1 : LegalModel.ReviewedProvisionChange :=
+  { event := events[0]'(by decide),
+    change := (events[0]'(by decide)).changes[1]'(by decide),
+    before := [⟨⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨63, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2007-06-29"⟩ ⟨63, 0⟩ "0" "被派遣劳动者享有与用工单位的劳动者同工同酬的权利。用工单位无同类岗位劳动者的，参照用工单位所在地相同或者相近岗位劳动者的劳动报酬确定。"⟩],
+    after := [⟨⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨63, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨63, 0⟩ "0" "被派遣劳动者享有与用工单位的劳动者同工同酬的权利。用工单位应当按照同工同酬原则，对被派遣劳动者与本单位同类岗位的劳动者实行相同的劳动报酬分配办法。用工单位无同类岗位劳动者的，参照用工单位所在地相同或者相近岗位劳动者的劳动报酬确定。\n劳务派遣单位与被派遣劳动者订立的劳动合同和与用工单位订立的劳务派遣协议，载明或者约定的向被派遣劳动者支付的劳动报酬应当符合前款规定。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_labor_contract_law_2012_amendment_2 : LegalModel.ReviewedProvisionChange :=
+  { event := events[0]'(by decide),
+    change := (events[0]'(by decide)).changes[2]'(by decide),
+    before := [⟨⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨66, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2007-06-29"⟩ ⟨66, 0⟩ "0" "劳务派遣一般在临时性、辅助性或者替代性的工作岗位上实施。"⟩],
+    after := [⟨⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨66, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨66, 0⟩ "0" "劳动合同用工是我国的企业基本用工形式。劳务派遣用工是补充形式，只能在临时性、辅助性或者替代性的工作岗位上实施。\n前款规定的临时性工作岗位是指存续时间不超过六个月的岗位；辅助性工作岗位是指为主营业务岗位提供服务的非主营业务岗位；替代性工作岗位是指用工单位的劳动者因脱产学习、休假等原因无法工作的一定期间内，可以由其他劳动者替代工作的岗位。\n用工单位应当严格控制劳务派遣用工数量，不得超过其用工总量的一定比例，具体比例由国务院劳动行政部门规定。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_labor_contract_law_2012_amendment_3 : LegalModel.ReviewedProvisionChange :=
+  { event := events[0]'(by decide),
+    change := (events[0]'(by decide)).changes[3]'(by decide),
+    before := [⟨⟨"labor_contract_law_2007", "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0", ⟨92, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2007-06-29"⟩ ⟨92, 0⟩ "0" "劳务派遣单位违反本法规定的，由劳动行政部门和其他有关主管部门责令改正；情节严重的，以每人一千元以上五千元以下的标准处以罚款，并由工商行政管理部门吊销营业执照；给被派遣劳动者造成损害的，劳务派遣单位与用工单位承担连带赔偿责任。"⟩],
+    after := [⟨⟨"labor_contract_law", "cb6a849c083e0464424b755966ed0f9e1d1e2838b7a6a403de567d6987101428", ⟨92, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨92, 0⟩ "0" "违反本法规定，未经许可，擅自经营劳务派遣业务的，由劳动行政部门责令停止违法行为，没收违法所得，并处违法所得一倍以上五倍以下的罚款；没有违法所得的，可以处五万元以下的罚款。\n劳务派遣单位、用工单位违反本法有关劳务派遣规定的，由劳动行政部门责令限期改正；逾期不改正的，以每人五千元以上一万元以下的标准处以罚款，对劳务派遣单位，吊销其劳务派遣业务经营许可证。用工单位给被派遣劳动者造成损害的，劳务派遣单位与用工单位承担连带赔偿责任。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_0 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[0]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨3, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨3, 0⟩ "0" "立法应当遵循宪法的基本原则，以经济建设为中心，坚持社会主义道路、坚持人民民主专政、坚持中国共产党的领导、坚持马克思列宁主义毛泽东思想邓小平理论，坚持改革开放。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨3, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨3, 0⟩ "0" "立法应当坚持中国共产党的领导，坚持以马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观、习近平新时代中国特色社会主义思想为指导，推进中国特色社会主义法治体系建设，保障在法治轨道上全面建设社会主义现代化国家。"⟩, ⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨4, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨4, 0⟩ "0" "立法应当坚持以经济建设为中心，坚持改革开放，贯彻新发展理念，保障以中国式现代化全面推进中华民族伟大复兴。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_1 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[1]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨61, 0⟩ "0" "法律根据内容需要，可以分编、章、节、条、款、项、目。\n编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述。\n法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨65, 0⟩ "0" "法律根据内容需要，可以分编、章、节、条、款、项、目。\n编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述。\n法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期。\n全国人民代表大会常务委员会工作机构编制立法技术规范。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_2 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[2]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, [1]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨61, 0⟩ "1" "法律根据内容需要，可以分编、章、节、条、款、项、目。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [1]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨65, 0⟩ "1" "法律根据内容需要，可以分编、章、节、条、款、项、目。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_3 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[3]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, [2]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨61, 0⟩ "2" "编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [2]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨65, 0⟩ "2" "编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_4 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[4]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨61, 0⟩, [3]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨61, 0⟩ "3" "法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [3]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨65, 0⟩ "3" "法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_5 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[5]'(by decide),
+    before := [],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨65, 0⟩, [4]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨65, 0⟩ "4" "全国人民代表大会常务委员会工作机构编制立法技术规范。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_6 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[6]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "0" "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。\n设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、环境保护、历史文化保护等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。设区的市的地方性法规须报省、自治区的人民代表大会常务委员会批准后施行。省、自治区的人民代表大会常务委员会对报请批准的地方性法规，应当对其合法性进行审查，同宪法、法律、行政法规和本省、自治区的地方性法规不抵触的，应当在四个月内予以批准。\n省、自治区的人民代表大会常务委员会在对报请批准的设区的市的地方性法规进行审查时，发现其同本省、自治区的人民政府的规章相抵触的，应当作出处理决定。\n除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。\n自治州的人民代表大会及其常务委员会可以依照本条第二款规定行使设区的市制定地方性法规的职权。自治州开始制定地方性法规的具体步骤和时间，依照前款规定确定。\n省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市已经制定的地方性法规，涉及本条第二款规定事项范围以外的，继续有效。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨80, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨80, 0⟩ "0" "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。"⟩, ⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨81, 0⟩ "0" "设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。设区的市的地方性法规须报省、自治区的人民代表大会常务委员会批准后施行。省、自治区的人民代表大会常务委员会对报请批准的地方性法规，应当对其合法性进行审查，认为同宪法、法律、行政法规和本省、自治区的地方性法规不抵触的，应当在四个月内予以批准。\n省、自治区的人民代表大会常务委员会在对报请批准的设区的市的地方性法规进行审查时，发现其同本省、自治区的人民政府的规章相抵触的，应当作出处理决定。\n除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。\n自治州的人民代表大会及其常务委员会可以依照本条第一款规定行使设区的市制定地方性法规的职权。自治州开始制定地方性法规的具体步骤和时间，依照前款规定确定。\n省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市已经制定的地方性法规，涉及本条第一款规定事项范围以外的，继续有效。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_7 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[7]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [1]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "1" "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨80, 0⟩, []⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨80, 0⟩ "0" "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_8 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[8]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [2]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "2" "设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、环境保护、历史文化保护等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。设区的市的地方性法规须报省、自治区的人民代表大会常务委员会批准后施行。省、自治区的人民代表大会常务委员会对报请批准的地方性法规，应当对其合法性进行审查，同宪法、法律、行政法规和本省、自治区的地方性法规不抵触的，应当在四个月内予以批准。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [1]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨81, 0⟩ "1" "设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。设区的市的地方性法规须报省、自治区的人民代表大会常务委员会批准后施行。省、自治区的人民代表大会常务委员会对报请批准的地方性法规，应当对其合法性进行审查，认为同宪法、法律、行政法规和本省、自治区的地方性法规不抵触的，应当在四个月内予以批准。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_9 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[9]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [3]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "3" "省、自治区的人民代表大会常务委员会在对报请批准的设区的市的地方性法规进行审查时，发现其同本省、自治区的人民政府的规章相抵触的，应当作出处理决定。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [2]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨81, 0⟩ "2" "省、自治区的人民代表大会常务委员会在对报请批准的设区的市的地方性法规进行审查时，发现其同本省、自治区的人民政府的规章相抵触的，应当作出处理决定。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_10 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[10]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [4]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "4" "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [3]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨81, 0⟩ "3" "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_11 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[11]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [5]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "5" "自治州的人民代表大会及其常务委员会可以依照本条第二款规定行使设区的市制定地方性法规的职权。自治州开始制定地方性法规的具体步骤和时间，依照前款规定确定。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [4]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨81, 0⟩ "4" "自治州的人民代表大会及其常务委员会可以依照本条第一款规定行使设区的市制定地方性法规的职权。自治州开始制定地方性法规的具体步骤和时间，依照前款规定确定。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChange_legislation_law_2023_amendment_12 : LegalModel.ReviewedProvisionChange :=
+  { event := events[1]'(by decide),
+    change := (events[1]'(by decide)).changes[12]'(by decide),
+    before := [⟨⟨"legislation_law_2015", "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6", ⟨72, 0⟩, [6]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2015-03-15"⟩ ⟨72, 0⟩ "6" "省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市已经制定的地方性法规，涉及本条第二款规定事项范围以外的，继续有效。"⟩],
+    after := [⟨⟨"legislation_law", "06a35b0c02323123b49267574ecbd72ace1f99b8d6d6a98d4744f61f531717ce", ⟨81, 0⟩, [5]⟩, LawSource.SourceText.inEdition ⟨"legislation_law", "2023-03-13"⟩ ⟨81, 0⟩ "5" "省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市已经制定的地方性法规，涉及本条第一款规定事项范围以外的，继续有效。"⟩],
+    recorded := by decide, beforeMatches := by decide,
+    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }
+
+def reviewedChanges : List LegalModel.ReviewedProvisionChange :=
+  [reviewedChange_labor_contract_law_2012_amendment_0, reviewedChange_labor_contract_law_2012_amendment_1, reviewedChange_labor_contract_law_2012_amendment_2, reviewedChange_labor_contract_law_2012_amendment_3, reviewedChange_legislation_law_2023_amendment_0, reviewedChange_legislation_law_2023_amendment_1, reviewedChange_legislation_law_2023_amendment_2, reviewedChange_legislation_law_2023_amendment_3, reviewedChange_legislation_law_2023_amendment_4, reviewedChange_legislation_law_2023_amendment_5, reviewedChange_legislation_law_2023_amendment_6, reviewedChange_legislation_law_2023_amendment_7, reviewedChange_legislation_law_2023_amendment_8, reviewedChange_legislation_law_2023_amendment_9, reviewedChange_legislation_law_2023_amendment_10, reviewedChange_legislation_law_2023_amendment_11, reviewedChange_legislation_law_2023_amendment_12]
+
 def archivedStatutes : List Statute :=
   [CnLaw.Generated.LegislationLaw2015.statute, CnLaw.Generated.LaborContractLaw2007.statute]
 

@@ -46,6 +46,13 @@ initialize validityEventTag : TagAttribute ←
     unless (match info with | .defnInfo _ => true | _ => false) do
       throwError "@[legal_validity_event] requires a LegalModel definition: {decl}"
 
+/-- 特定条文变迁（而非整部法律的版别替代）使用已登记的前后定位。 -/
+initialize provisionChangeTag : TagAttribute ←
+  registerTagAttribute `legal_provision_change "标记法源与解释绑定的条文变迁模型" fun decl => do
+    let info ← getConstInfo decl
+    unless (match info with | .defnInfo _ => true | _ => false) do
+      throwError "@[legal_provision_change] requires a LegalModel definition: {decl}"
+
 /-- 标记由生成入口注入真实抽取的核验描述，不是法律模型或法律辅助判断。
 具体类型及其确切模型关联由架构核验验证。 -/
 initialize projectionTag : TagAttribute ←

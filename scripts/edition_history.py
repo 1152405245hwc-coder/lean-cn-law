@@ -1,6 +1,7 @@
 """Build edition windows and provision-to-provision changes from the checked corpus."""
 
 import json
+import re
 
 from dated_references import day_key, END_REASON_BY_EVENT
 from parsers import article_parts, child_paths
@@ -172,6 +173,66 @@ def validate_history(editions, archived, articles, events):
     _checked_history_rows(editions, archived, articles, events)
 
 
+def _render_reviewed_changes(editions, articles, events):
+    """Bind existing checked event groups to their actual source quotations.
+
+    Whole articles and paragraphs are supported. Deeper paths remain in the
+    original event registry but are not promoted to reviewed text anchors.
+    """
+    meta = {entry["id"]: entry for entry in editions}
+    inventory = {(corpus, *article_parts(a.article_no)): a
+                 for corpus, rows in articles.items() for a in rows}
+
+    def endpoint(position):
+        ident, base, suffix, path = position
+        entry = meta[ident]
+        edition = entry.get("amended_date") or entry.get("enacted_date")
+        article = inventory[(ident, base, suffix)]
+        if not edition or len(path) > 1:
+            return None
+        if path:
+            para = next(p for p in article.paragraphs if p.para_no == path[0])
+            quote = "\n".join([para.text, *para.items])
+        else:
+            quote = article.full_text
+        if not quote.strip():
+            return None
+        law = entry.get("historical_edition_of", ident)
+        ref = f"⟨{lean_string(law)}, {lean_string(edition)}⟩"
+        pos = f"⟨{lean_string(ident)}, {lean_string(entry['sha256'])}, ⟨{base}, {suffix}⟩, {path}⟩"
+        label = str(path[0]) if path else "0"
+        source = f"LawSource.SourceText.inEdition {ref} ⟨{base}, {suffix}⟩ {lean_string(label)} {lean_string(quote)}"
+        return f"⟨{pos}, {source}⟩"
+
+    rows = []
+    names = []
+    for ei, event in enumerate(events):
+        for ci, change in enumerate(event["changes"]):
+            before = [endpoint(p) for p in change["from"]]
+            after = [endpoint(p) for p in change["to"]]
+            if None in before or None in after:
+                continue
+            name = f"reviewedChange_{event['event_id']}_{ci}"
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+                if "«" in name or "»" in name or "\n" in name:
+                    raise ValueError(f"Invalid generated change name {name!r}")
+                name = f"«{name}»"
+            names.append(name)
+            rows.extend([
+                f"def {name} : LegalModel.ReviewedProvisionChange :=",
+                f"  {{ event := events[{ei}]'(by decide),",
+                f"    change := (events[{ei}]'(by decide)).changes[{ci}]'(by decide),",
+                f"    before := {lean_list(before)},",
+                f"    after := {lean_list(after)},",
+                "    recorded := by decide, beforeMatches := by decide,",
+                "    afterMatches := by decide, addressesMatch := by decide, hasEndpoint := by decide }",
+                "",
+            ])
+    rows.extend(["def reviewedChanges : List LegalModel.ReviewedProvisionChange :=",
+                 "  " + lean_list(names), ""])
+    return rows
+
+
 def render_history(editions, archived, articles, events, modules):
     version_rows, event_rows = _checked_history_rows(editions, archived, articles, events)
     imports = [f"import CnLaw.Generated.{modules[c['id']]}" for c in archived]
@@ -180,7 +241,8 @@ def render_history(editions, archived, articles, events, modules):
         "import CnLaw.Kernel.Edition", "import CnLaw.Generated.ValidityEvents", *imports, "", "namespace CnLaw.Generated.EditionHistory",
         "open CnLaw.Edition", "", "def versions : List Version := [",
         ",\n".join(version_rows) + "] ++ CnLaw.Generated.ValidityEvents.nationalVersions", "", "def events : List Event := [",
-        ",\n".join(event_rows) + "]", "", "def archivedStatutes : List Statute :=",
+        ",\n".join(event_rows) + "]", "", *_render_reviewed_changes(editions, articles, events),
+        "def archivedStatutes : List Statute :=",
         "  " + lean_list(f"CnLaw.Generated.{modules[c['id']]}.statute" for c in archived),
         "", "end CnLaw.Generated.EditionHistory", "",
     ])

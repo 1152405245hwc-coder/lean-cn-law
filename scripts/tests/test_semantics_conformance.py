@@ -497,6 +497,26 @@ def unclassified : LegalModel Nat :=
         self.assertNotEqual(conflicting.returncode, 0)
         self.assertIn("missing or unregistered explicit edition", conflicting.stdout)
 
+    def test_provision_change_requires_registered_binding(self):
+        generated = (ROOT / "CnLaw/Generated/EditionHistory.lean").read_text(encoding="utf-8")
+        name = re.search(r"^def (reviewedChange_[A-Za-z0-9_]+) : LegalModel.ReviewedProvisionChange", generated, re.M).group(1)
+        root = f"CnLaw.Generated.EditionHistory.{name}"
+        body = f"""
+import CnLaw.Generated.EditionHistory
+@[legal_model, legal_provision_change]
+def valid : LegalModel Edition.Change :=
+  LegalModel.provisionChange {root} ⟨1, by decide⟩ [.historical] "fixture" "fixture"
+""".lstrip()
+        good = self.audit(body, strict_validity=True)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        unmarked = self.audit(body.replace("legal_model, legal_provision_change", "legal_model"), strict_validity=True)
+        self.assertNotEqual(unmarked.returncode, 0)
+        self.assertIn("provision change requires", unmarked.stdout)
+        swapped = self.audit(body.replace(f"LegalModel.provisionChange {root} ⟨1, by decide⟩ [.historical] \"fixture\" \"fixture\"",
+            f"⟨(LegalModel.provisionChange {root} ⟨1, by decide⟩ [.historical] \"fixture\" \"fixture\").reading, ⟨{root}.change.after, {root}.change.before⟩⟩"), strict_validity=True)
+        self.assertNotEqual(swapped.returncode, 0)
+        self.assertIn("provision change requires", swapped.stdout)
+
     def test_incomplete_source(self):
         result = self.audit('''
 @[legal_source] def badSource : LawSource.SourceText :=

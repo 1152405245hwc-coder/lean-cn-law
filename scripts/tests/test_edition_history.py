@@ -57,6 +57,20 @@ class EditionHistoryTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 render(dict(event, source_editions=invalid))
 
+    def test_generated_change_uses_actual_quoted_versions_and_paths(self):
+        output = self.build(self.event)
+        self.assertIn("def reviewedChange_labor_contract_law_2012_amendment_0", output)
+        self.assertIn('SourceText.inEdition ⟨"labor_contract_law", "2007-06-29"⟩ ⟨57, 0⟩ "0"', output)
+        self.assertIn('SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨57, 0⟩ "0"', output)
+        self.assertIn("五十万元", output)
+        self.assertIn("二百万元", output)
+        # A structural path with a deeper item is preserved in the underlying
+        # event but cannot supply reviewed text via the article/paragraph adapter.
+        item = dict(self.event, changes=[{"from": [["labor_contract_law_2007", 57, 0, []]],
+                                         "to": [["labor_contract_law", 57, 0, [1, 1]]]}])
+        self.assertNotIn("def reviewedChange_labor_contract_law_2012_amendment_0", self.build(item))
+        self.assertIn("[1, 1]", self.build(item))
+
     def test_real_change_set_and_new_item_labels(self):
         old, new = (self.texts[r["id"]] for r in (self.old, self.current))
         self.assertEqual([article_parts(a.article_no) for a in old], [(i, 0) for i in range(1, 99)])

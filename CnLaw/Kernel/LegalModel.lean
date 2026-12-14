@@ -34,6 +34,35 @@ def validity (reading : CnLaw.Interpretation.Reading SourceText)
     LegalModel CnLaw.TemporalValidity.Directive :=
   ⟨reading, registered.expected⟩
 
+/-- 既有版别事件中的一组条文变迁与前后原文。前后各为列表；
+已登记的新增或删除可有单侧空表，未知变迁不构造本对象。 -/
+structure ReviewedProvisionChange where
+  event : CnLaw.Edition.Event
+  change : CnLaw.Edition.Change
+  before : List PositionedSource
+  after : List PositionedSource
+  recorded : change ∈ event.changes
+  beforeMatches : before.map PositionedSource.position = change.before
+  afterMatches : after.map PositionedSource.position = change.after
+  addressesMatch : (before ++ after).all PositionedSource.addressMatches = true
+  hasEndpoint : !(before ++ after).isEmpty = true
+
+/-- 每个变迁端点的原文都进入解释证据，而不是只写两个条号。
+这记录条文对应关系，不自动声称法律效果等价或修正适用于某个案件。 -/
+def provisionChange (registered : ReviewedProvisionChange)
+    (primary : Fin (registered.before ++ registered.after).length)
+    (methods : List CnLaw.Interpretation.Method) (conclusion scopeNote : String) :
+    LegalModel CnLaw.Edition.Change :=
+  ⟨{ source := ((registered.before ++ registered.after).get primary).source,
+      methods := methods,
+      conclusion := conclusion,
+      scopeNote := scopeNote,
+      supporting := registered.before.map (fun s =>
+        ⟨s.source, .historicalText, "登记的变迁前端点"⟩) ++
+        registered.after.map (fun s =>
+        ⟨s.source, .relatedProvision, "登记的变迁后端点"⟩) },
+    registered.change⟩
+
 /-- 明列模型的原文术语与类型化值精确对应。映射关联实际模型声明（包括版别），
 正面表内的每个词组非空、互不重复，且它们的值恰好覆盖模型明列集合。
 这不声称原文解释已经获得审定；同义词、未列项和开放列举须另有解释。 -/
