@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -216,6 +217,36 @@ def norm_data_module(meta: dict) -> str | None:
     return module if ROOT.joinpath(*module.split(".")).with_suffix(".lean").is_file() else None
 
 
+def national_validity_anchors() -> list[dict]:
+    catalogue = json.loads((ROOT / "corpus/catalog/sources.json").read_text(encoding="utf-8"))
+    return catalogue.get("commencement_provisions", [])
+
+
+def with_validity_snapshots(registrations: dict) -> dict:
+    """Derive additional reviewed snapshots from existing pinned national anchors."""
+    data = deepcopy(registrations)
+    groups = {g["module"]: g for g in data["groups"]}
+    index = {m["law_id"]: m for m in load_national_index()}
+    for anchor in national_validity_anchors():
+        meta = index[anchor["law_id"]]
+        owner = f"CnLaw.Generated.{meta['department_en']}.NormVerify"
+        norm = norm_data_module(meta)
+        if owner not in groups or norm is None:
+            continue
+        current = [s for s in data["sources"]
+                   if (s["law"], s["edition"]) == (anchor["law_id"], anchor["edition"])]
+        if current:
+            continue  # exact existing registration checked by normal resolution
+        name = f"CnLawNormVerify.TemporalValidity.snapshot_{anchor['law_id']}_{anchor['edition'].replace('-', '_')}"
+        data["sources"].append({"declaration": lean_name(name), "owner": owner,
+                                "law": anchor["law_id"], "edition": anchor["edition"],
+                                "effective": meta["effective_date"], "sha256": meta["sha256"],
+                                "items": norm + ".items", "statute": meta["module"] + ".statute",
+                                "fingerprint": meta["module"] + ".sha256"})
+        groups[owner]["sources"].append(name)
+    return data
+
+
 def registration_candidates(claim: dict, index: list[dict]) -> list[dict]:
     """Exact official-name candidates only. No ID/edition assignment and no semantic verdict."""
     if claim["registration"] != "pending" or not claim["title"].strip():
@@ -253,6 +284,7 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
                 raise ValueError(f"Duplicate or overlapping discovered binding: {b['declaration']}")
         seen.setdefault(key, []).append(models)
         resolved = []
+        matched_validity = False
         for claim in [b, *b.get("supporting", [])]:
             if claim["registration"] == "pending":
                 print_registration_candidates(claim, index, b["declaration"])
@@ -278,6 +310,19 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
             # sources have independent evidence checks; missing historical Norm
             # must not suppress a supported current-edition projection.
             if len(resolved) == 1:
+                if b.get("validityEvent") and any(
+                    a["effect_only"] and (a["law_id"], a["edition"], a["article"], str(a["paragraph"]), a["quotation"]) ==
+                    (b["law"], b["edition"], b["article"], b["paragraph"], b["quotation"])
+                    for a in national_validity_anchors()
+                ):
+                    owner_group = groups.get(owner)
+                    if owner_group and b["module"] in owner_group["imports"] and source["declaration"] in owner_group["sources"]:
+                        checks.setdefault(owner, []).append({
+                            "function": "CnLawNormVerify.TemporalValidity.commencementRegressions",
+                            "arguments": [{"declaration": lean_name(b["declaration"])},
+                                          {"declaration": source["declaration"]}]})
+                        matched_validity = True
+                        print(f"MATCHED [commencement projection] {b['declaration']} (only exact whole-instrument date)")
                 for projection in b.get("enumerationProjections", []):
                     owner_group = groups.get(owner)
                     if (not owner_group or b["module"] not in owner_group["imports"]
@@ -291,6 +336,8 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
                     checks.setdefault(owner, []).append(check)
                     print(f"MATCHED [enumeration projection] {projection} (primary anchor only)")
         else:
+            if matched_validity:
+                continue
             # The existing generated groups specify available snapshots. Choose a group that
             # already imports the model and every snapshot; never manufacture a cycle.
             source_names = list(dict.fromkeys(s["declaration"] for s in resolved))
@@ -314,6 +361,7 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
 
 
 def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path, str]:
+    registrations = with_validity_snapshots(registrations)
     sources = registered_sources(registrations)
     discovered = resolve_discovered(discover_bindings(registrations) if bindings is None else bindings, sources, registrations)
     require_reviewed_regressions(registrations, [c for checks in discovered.values() for c in checks])
@@ -335,6 +383,9 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             raise ValueError(f"Duplicate imports in {module}")
         owned = []
         extra_imports = ["CnLawNormVerify.Adapter"]
+        if any(c["function"] == "CnLawNormVerify.TemporalValidity.commencementRegressions"
+               for c in discovered.get(module, [])):
+            extra_imports.append("CnLawNormVerify.TemporalValidity")
         for name in group.get("sources", []):
             source = sources[name]
             if source["owner"] == module:
@@ -386,6 +437,7 @@ def main() -> None:
     if args.report:
         if args.check or args.prune:
             parser.error("--report cannot write or check generated files")
+        registrations = with_validity_snapshots(registrations)
         sources = registered_sources(registrations)
         resolve_discovered(discover_bindings(registrations, all_models=True), sources, registrations)
         return

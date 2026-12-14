@@ -11,7 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from build_norm_verify import (REGISTRATIONS, load_national_index, registered_sources,
-                               registration_candidates, resolve_discovered, render)
+                               registration_candidates, resolve_discovered, render, with_validity_snapshots, national_validity_anchors)
 from legal_numeric_parse import parse_at
 from norm_verify_advisory import anchor, parse_diagnostic_span
 
@@ -54,6 +54,17 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         owner["sources"].remove(source["declaration"])
         with self.assertRaisesRegex(ValueError, "Snapshot not registered by its owning module"):
             render(regs)
+
+    def test_validity_snapshot_comes_from_pinned_catalogue(self):
+        regs = json.loads(REGISTRATIONS.read_text(encoding="utf-8"))
+        anchor = national_validity_anchors()[0]
+        expanded = with_validity_snapshots(regs)
+        source = next(s for s in expanded["sources"] if s["law"] == anchor["law_id"])
+        self.assertEqual(source["edition"], anchor["edition"])
+        self.assertNotIn(source, regs["sources"])
+        self.assertIn(source["declaration"], registered_sources(expanded))
+        with patch("build_norm_verify.norm_data_module", return_value=None):
+            self.assertEqual(with_validity_snapshots(regs), regs)
 
     def test_unregistered_candidate_does_not_confirm_even_identical_key(self):
         regs = json.loads(REGISTRATIONS.read_text(encoding="utf-8"))

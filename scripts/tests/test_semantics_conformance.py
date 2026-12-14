@@ -497,6 +497,43 @@ def unclassified : LegalModel Nat :=
         self.assertNotEqual(conflicting.returncode, 0)
         self.assertIn("missing or unregistered explicit edition", conflicting.stdout)
 
+    def test_reverse_validity_discovery_from_fixed_source(self):
+        reg = "CnLaw.Generated.ValidityEvents.review_annual_leave_regulation_2007_12_14_10_1"
+        body = f"""
+@[legal_model] def hiddenEffect : LegalModel Nat :=
+  ⟨{{ source := {reg}.source, methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }}, 123⟩
+"""
+        bad = self.audit(body, strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("registered validity clause requires", bad.stdout)
+        bare = self.audit(body.replace("@[legal_model] ", ""), strict_validity=True)
+        self.assertNotEqual(bare.returncode, 0)
+        self.assertIn("unclassified direct legal model", bare.stdout)
+        good = self.audit(f"""
+@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive :=
+  LegalModel.validity {{ source := {reg}.source, methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }} {reg} rfl
+""")
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        wrong_version = self.audit(body.replace(f"{reg}.source",
+            f'{{ {reg}.source with provision := {{ {reg}.source.provision with edition := "2007-12-15" }} }}'))
+        self.assertNotEqual(wrong_version.returncode, 0)
+        self.assertIn("unregistered", wrong_version.stdout)
+        pending = self.audit("""
+@[legal_model] def originalDateRetained : LegalModel Nat :=
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨98,0⟩ "1" "本法自2008年1月1日起施行。",
+     methods := [.literal], conclusion := "historical date retained", scopeNote := "no version cutover inferred" }, 0⟩
+""", strict_validity=True)
+        self.assertEqual(pending.returncode, 0, pending.stdout + pending.stderr)
+        self.assertIn("fixed validity quotation has unresolved metadata", pending.stdout)
+        ordinary = self.audit("""
+@[legal_model] def ordinary : LegalModel Nat :=
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨19,0⟩ "1"
+       "劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。",
+     methods := [.literal], conclusion := "ordinary period", scopeNote := "not version commencement" }, 3⟩
+""", strict_validity=True)
+        self.assertEqual(ordinary.returncode, 0, ordinary.stdout + ordinary.stderr)
+        self.assertNotIn("registered validity clause", ordinary.stdout)
+
     def test_provision_change_requires_registered_binding(self):
         generated = (ROOT / "CnLaw/Generated/EditionHistory.lean").read_text(encoding="utf-8")
         name = re.search(r"^def (reviewedChange_[A-Za-z0-9_]+) : LegalModel.ReviewedProvisionChange", generated, re.M).group(1)

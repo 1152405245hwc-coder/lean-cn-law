@@ -1,6 +1,6 @@
 """Generate the reviewed effect anchors from existing corpus/catalog metadata.
 
-Registration is explicit, never discovered by scanning natural-language keywords.
+Explicitly reviewed effects and exact self-commencement sentences are separate evidence paths.
 Dates are read from the owning corpus/catalog, not authored a second time.
 """
 from datetime import date
@@ -9,10 +9,28 @@ import hashlib
 import json
 import re
 from dated_references import day_key, repeal_path, repeal_authority_evidence
-from parsers import article_parts, parse_article_identity
+from parsers import article_parts, parse_article_identity, parse_single_markdown
+from corpus_checksums import read_verified_corpus
 
 
-def render_validity_events(root, editions, parsed, historical_refs, authority_digests):
+# Exact, self-referential whole-instrument sentence. A keyword or date anywhere
+# else is not evidence of commencement. Compound and other forms remain review.
+SELF_COMMENCEMENT = re.compile(
+    r"本(?:法|条例|办法|规定|解释|规则|决定|细则)自([0-9]{4})年([0-9]{1,2})月([0-9]{1,2})日起施行。")
+
+
+def exact_commencement_date(quotation):
+    hit = SELF_COMMENCEMENT.fullmatch(quotation)
+    if hit is None:
+        return None
+    try:
+        return date(*map(int, hit.groups())).isoformat()
+    except ValueError:
+        return None
+
+
+def render_validity_events(root, editions, parsed, historical_refs, authority_digests, *, source_root=None):
+    source_root = root if source_root is None else source_root
     def lit(s):
         return json.dumps(s, ensure_ascii=False)
 
@@ -71,6 +89,48 @@ def render_validity_events(root, editions, parsed, historical_refs, authority_di
             base, suffix = article_parts(repeal['article'])
             effect = f'⟨.provision {lit(row["id"])} ⟨{base}, {suffix}⟩ {path}, {day_key(repeal["effective_date"])}, .ending .repealed⟩'
             add(*key, quote, rows[key][1] if key in rows else False, effect)
+
+    # Reverse discovery from fixed corpus paragraphs, not the author's quote.
+    # Reparse the exact verified bytes for any candidate. The original date can
+    # survive a later amendment; a catalogue disagreement remains unresolved.
+    unresolved = {}
+    automatic = {}
+    for entry in editions:
+        cid = entry["id"]
+        if cid not in parsed or entry.get("format", "single_md") != "single_md":
+            continue
+        if not any(exact_commencement_date(p.text) and not p.items
+                   for a in parsed[cid] for p in a.paragraphs):
+            continue
+        raw = read_verified_corpus(source_root, entry)[entry["local_file"]]
+        checked = parse_single_markdown(cid, source_root / entry["local_file"],
+                                        entry["local_file"], source_bytes=raw)
+        edition = entry.get("amended_date") or entry.get("enacted_date")
+        if not edition:
+            continue
+        identity = entry.get("historical_edition_of", cid)
+        for a in checked:
+            article, suffix = article_parts(a.article_no)
+            if article <= 0 or suffix != 0:
+                continue
+            for p in a.paragraphs:
+                date_in_text = exact_commencement_date(p.text)
+                if date_in_text is None or p.items:
+                    continue
+                key = (identity, edition, article, p.para_no)
+                if key in rows:
+                    continue  # explicit compound/other reviewed authority
+                if date_in_text != entry.get("effective_date"):
+                    unresolved[key] = (p.text, "exact clause and version commencement metadata disagree")
+                    continue
+                effect = f'⟨.corpus {lit(cid)}, {day_key(date_in_text)}, .commencement⟩'
+                automatic.setdefault(key, []).append((p.text, effect))
+    for key, claims in automatic.items():
+        if len(claims) != 1 or key in unresolved:
+            unresolved[key] = (claims[0][0], "multiple or conflicting fixed source snapshots")
+            continue
+        quotation, effect = claims[0]
+        add(*key, quotation, True, effect)
 
     catalog_dir = root / 'corpus/catalog'
     catalog = json.loads((catalog_dir / 'sources.json').read_text(encoding='utf-8'))
@@ -150,4 +210,10 @@ def render_validity_events(root, editions, parsed, historical_refs, authority_di
         lines.extend([f'def {name} : ReviewedValidity :=',
             f'  ⟨{source}, ⟨[{", ".join(effects)}]⟩, {str(only).lower()}⟩', ''])
     lines.extend(['def reviewed : List ReviewedValidity := [', ',\n'.join('  '+n for n in names), ']', ''])
+    lines.extend(['-- Fixed original text with unresolved commencement metadata; advisory only.',
+                  'def unresolved : List (SourceText × String) := ['])
+    for (cid, edition, article, para), (quote, reason) in sorted(unresolved.items()):
+        source = f'SourceText.inEdition ⟨{lit(cid)}, {lit(edition)}⟩ ⟨{article}, 0⟩ {lit(str(para))} {lit(quote)}'
+        lines.append(f'  ({source}, {lit(reason)}),')
+    lines.extend([']', ''])
     return '\n'.join(lines + ['end CnLaw.Generated.ValidityEvents', ''])

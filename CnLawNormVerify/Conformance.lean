@@ -24,6 +24,9 @@ private def knownEdition (p : Provision) : Bool :=
     (validity.isEmpty && history.isEmpty) || validity.any (·.key == p.edition) ||
       history.any (·.edition == p.edition)
 
+private def unresolvedValidity (p : Provision) : Option (SourceText × String) :=
+  CnLaw.Generated.ValidityEvents.unresolved.find? (fun row => row.1.provision == p)
+
 private def ordinary (m : String) : Bool := m.startsWith "CnLaw.Semantics."
 
 private def moduleOf (env : Environment) (n : Name) : String :=
@@ -131,8 +134,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       row.source.provision.law == p.law && row.source.provision.article == p.article &&
         row.source.provision.paragraph == p.paragraph)
     let exact := atPosition.filter (fun row => row.source.provision == p)
+    let pending := unresolvedValidity p
+    if let some (raw, reason) := pending then
+      IO.println s!"REVIEW {decl}: fixed validity quotation has unresolved metadata ({reason}); model quotation matches: {q == raw.quotation}"
     let err (message : String) := s!"{decl}: {message}"
-    if !atPosition.isEmpty && exact.isEmpty then
+    if !atPosition.isEmpty && exact.isEmpty && pending.isNone then
       validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push (err "unregistered validity edition at reviewed position"))
     else if let [row] := exact then
       if !isDirective || !marked then
@@ -363,7 +369,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let atPosition := reviewed.any (fun row =>
           row.source.provision.law == p.law && row.source.provision.article == p.article &&
             row.source.provision.paragraph == p.paragraph)
-        if atPosition || meaning.isConstOf ``CnLaw.TemporalValidity.Directive ||
+        if (atPosition && (unresolvedValidity p).isNone) || meaning.isConstOf ``CnLaw.TemporalValidity.Directive ||
             p.edition.trimAscii.isEmpty || !knownEdition p ||
             !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision) then
           let message := s!"{n}: unclassified direct legal model at reviewed validity position or with invalid edition"
