@@ -20,7 +20,7 @@ private theorem either_established (a b : FactStatus) :
   cases a <;> cases b <;> decide
 
 @[legal_source] def filingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_011", "2009-08-27", ⟨20, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_011", "2009-08-27", 20, "1"⟩
   quotation := "货主或者其代理人在动植物、动植物产品和其他检疫物出境前，向口岸动植物检疫机关报检。"
 
 /-- 本章报检对象按第20条第一款列为动植物、动植物产品和其他检疫物。 -/
@@ -97,7 +97,7 @@ theorem agent_timing (b : FactStatus) :
   cases b <;> decide
 
 @[legal_source] def isolationText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_011", "2009-08-27", ⟨20, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_05_011", "2009-08-27", 20, "2"⟩
   quotation := "出境前需经隔离检疫的动物，在口岸动植物检疫机关指定的隔离场所检疫。"
 
 @[legal_model] def designatedSiteRequired (animal needsIsolation : FactStatus) : FactStatus :=
@@ -118,7 +118,7 @@ theorem site_iff (a i : FactStatus) :
 /-! ## 第21条 分开记录准予、不准和验放凭据，避免从未获准反推明文禁止。 -/
 
 @[legal_source] def exitText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_011", "2009-08-27", ⟨21, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_011", "2009-08-27", 21, "1"⟩
   quotation := "输出动植物、动植物产品和其他检疫物，由口岸动植物检疫机关实施检疫，经检疫合格或者经除害处理合格的，准予出境；海关凭口岸动植物检疫机关签发的检疫证书或者在报关单上加盖的印章验放。检疫不合格又无有效方法作除害处理的，不准出境。"
 
 /-- 检疫合格与除害处理合格是准予出境的两种合格结果。 -/
@@ -226,7 +226,7 @@ example :
 /-! ## 第22条 有效期限与重新报检 -/
 
 @[legal_source] def refilingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_05_011", "2009-08-27", ⟨22, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_05_011", "2009-08-27", 22, "1"⟩
   quotation := "经检疫合格的动植物、动植物产品和其他检疫物，有下列情形之一的，货主或者其代理人应当重新报检：\n（一）更改输入国家或者地区，更改后的输入国家或者地区又有不同检疫要求的；\n（二）改换包装或者原未拼装后来拼装的；\n（三）超过检疫规定有效期限的。"
 
 @[legal_model] def expired (elapsed validity : Nat) : FactStatus :=
