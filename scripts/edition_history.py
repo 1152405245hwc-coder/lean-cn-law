@@ -154,6 +154,7 @@ def _checked_history_rows(editions, archived, articles, events):
         )
 
     version_rows = []
+    version_keys = []
     for key in sorted(meta):
         entry = meta[key]
         law = entry.get("historical_edition_of", key)
@@ -161,16 +162,52 @@ def _checked_history_rows(editions, archived, articles, events):
             raise ValueError(f"Unknown instrument for edition {key}: {law}")
         if key not in histories:
             continue
+        version_keys.append(key)
         version_rows.append(
             f"  ⟨{lean_string(law)}, {lean_string(key)}, {lean_string(entry['sha256'])}, "
             f"{starts[key]}, {old_ends.get(key, 'none')}⟩"
         )
-    return version_rows, event_rows
+    return version_rows, event_rows, version_keys
 
 
 def validate_history(editions, archived, articles, events):
     """Apply the generator's edition, event and provision integrity checks."""
     _checked_history_rows(editions, archived, articles, events)
+
+
+def edition_decl(prefix, key):
+    name = prefix + "_" + key
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+        return name
+    if "«" in name or "»" in name or "\n" in name:
+        raise ValueError(f"Invalid generated edition declaration {name!r}")
+    return f"«{name}»"
+
+
+def _render_edition_aliases(editions, events):
+    """Expose identities explicitly participating in checked edition events.
+    Existing corpus windows remain available for all registered corpora, but an
+    excerpt's corpus ID/title alone does not establish a legal-instrument name.
+    Source labels are retained verbatim, not promoted to formal name aliases.
+    """
+    meta = {r["id"]: r for r in editions}
+    participants = {key for event in events
+                    for field in ("old_editions", "new_editions", "source_editions")
+                    for key in event.get(field, [])}
+    rows = []
+    for key in sorted(participants):
+        entry = meta[key]
+        law = entry.get("historical_edition_of", key)
+        edition = entry.get("amended_date") or entry.get("enacted_date")
+        if not edition:
+            continue
+        ref = edition_decl("editionRef", key)
+        rows.append(f"def {ref} : Reference := ⟨{lean_string(law)}, {lean_string(edition)}⟩")
+        if entry.get("title_zh"):
+            label = edition_decl("editionLabel", key)
+            rows.append(f"def {label} : String := {lean_string(entry['title_zh'])}")
+        rows.append("")
+    return rows
 
 
 def _render_reviewed_changes(editions, articles, events):
@@ -197,8 +234,7 @@ def _render_reviewed_changes(editions, articles, events):
             quote = article.full_text
         if not quote.strip():
             return None
-        law = entry.get("historical_edition_of", ident)
-        ref = f"⟨{lean_string(law)}, {lean_string(edition)}⟩"
+        ref = edition_decl("editionRef", ident)
         pos = f"⟨{lean_string(ident)}, {lean_string(entry['sha256'])}, ⟨{base}, {suffix}⟩, {path}⟩"
         label = str(path[0]) if path else "0"
         source = f"LawSource.SourceText.inEdition {ref} ⟨{base}, {suffix}⟩ {lean_string(label)} {lean_string(quote)}"
@@ -229,19 +265,28 @@ def _render_reviewed_changes(editions, articles, events):
                 "",
             ])
     rows.extend(["def reviewedChanges : List LegalModel.ReviewedProvisionChange :=",
-                 "  " + lean_list(names), ""])
+                 "  " + lean_list(names), "",
+                 "def reviewedChangesFrom (source : TextPosition) : List LegalModel.ReviewedProvisionChange :=",
+                 "  reviewedChanges.filter (fun group => group.change.before.contains source)", "",
+                 "def reviewedChangesTo (target : TextPosition) : List LegalModel.ReviewedProvisionChange :=",
+                 "  reviewedChanges.filter (fun group => group.change.after.contains target)", ""])
     return rows
 
 
 def render_history(editions, archived, articles, events, modules):
-    version_rows, event_rows = _checked_history_rows(editions, archived, articles, events)
+    version_rows, event_rows, version_keys = _checked_history_rows(editions, archived, articles, events)
     imports = [f"import CnLaw.Generated.{modules[c['id']]}" for c in archived]
     return "\n".join([
         "-- Generated from corpus/manifest.json and corpus/edition_events.json.",
         "import CnLaw.Kernel.Edition", "import CnLaw.Generated.ValidityEvents", *imports, "", "namespace CnLaw.Generated.EditionHistory",
-        "open CnLaw.Edition", "", "def versions : List Version := [",
-        ",\n".join(version_rows) + "] ++ CnLaw.Generated.ValidityEvents.nationalVersions", "", "def events : List Event := [",
-        ",\n".join(event_rows) + "]", "", *_render_reviewed_changes(editions, articles, events),
+        "open CnLaw.Edition", "",
+        *(f"def {edition_decl('editionVersion', key)} : Version := {row.strip()}"
+          for key, row in zip(version_keys, version_rows)),
+        "", "def versions : List Version := [",
+        ",\n".join("  " + edition_decl("editionVersion", key) for key in version_keys)
+          + "] ++ CnLaw.Generated.ValidityEvents.nationalVersions", "", "def events : List Event := [",
+        ",\n".join(event_rows) + "]", "", *_render_edition_aliases(editions, events),
+        *_render_reviewed_changes(editions, articles, events),
         "def archivedStatutes : List Statute :=",
         "  " + lean_list(f"CnLaw.Generated.{modules[c['id']]}.statute" for c in archived),
         "", "end CnLaw.Generated.EditionHistory", "",

@@ -11,6 +11,15 @@ private def identityFields : LawIdentity → List (String × Json)
 unsafe def discoverNormVerify : MetaM Unit := do
   let env ← getEnv
   for i in [:env.header.moduleNames.size] do
+    for decl in editionFamilyTag.ext.getModuleEntries env i do
+      let names ← Meta.evalExpr (List CnLaw.Edition.NamedReference)
+        (mkApp (mkConst ``List [0]) (mkConst ``CnLaw.Edition.NamedReference))
+        (← Meta.mkAppM ``CnLaw.Edition.Family.namedReferences #[mkConst decl])
+      let rows := names.map (fun n => Json.mkObj [("law", toJson n.reference.instrument),
+        ("edition", toJson n.reference.key), ("title", toJson n.title)])
+      IO.println (Json.mkObj [("module", toJson env.header.moduleNames[i]!.toString),
+        ("declaration", toJson decl.toString), ("kind", toJson "edition_family"),
+        ("names", toJson rows)]).compress
     let mut directModels : Array Name := #[]
     let mut mappings : Array (Name × Name) := #[]
     let mut projections : Array (Name × Name) := #[]

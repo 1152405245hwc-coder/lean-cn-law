@@ -140,6 +140,11 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
     else:
         model_modules = sorted({lean_name(i) for group in registrations["groups"] for i in group["imports"]
                                 if i.startswith("CnLaw.Semantics.")})
+    # Edition owners are independent model metadata; discover them even
+    # when no article-specific review imports the common module yet.
+    model_modules = sorted(set(model_modules) | {
+        ".".join(p.relative_to(ROOT).with_suffix("").parts)
+        for p in (ROOT / "CnLaw/Semantics").rglob("Editions.lean")})
     subprocess.run(["lake", "build", "CnLawNormVerify.Discovery", *model_modules], cwd=ROOT, check=True)
     scanner = "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n"
     with tempfile.TemporaryDirectory() as tmp:
@@ -204,7 +209,7 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
     print(f"NormVerify discovery: {len(bindings)} binding(s), {len(declarations)} declared legal source(s) in "
           f"{len(marked)} module(s); {len(set(model_modules) - marked)} consulted model/import candidates unclassified "
           "(informational, not a coverage denominator).")
-    return bindings
+    return bindings + [r for r in records if r["kind"] == "edition_family"]
 
 
 def load_national_index() -> list[dict]:
@@ -275,6 +280,22 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
     reviewed = {regression_key(c) for c in json.loads(REQUIRED_REGRESSIONS.read_text(encoding="utf-8"))}
     seen: dict[tuple, list[set[str]]] = {}
     for b in bindings:
+        if b.get("kind") == "edition_family":
+            for name in b["names"]:
+                candidates = [s for s in sources.values()
+                              if (s["law"], s["edition"]) == (name["law"], name["edition"])]
+                if len(candidates) != 1:
+                    print(f"PENDING [edition name evidence] {b['declaration']} {name['edition']}: no unique reviewed national snapshot")
+                    continue
+                source = candidates[0]
+                checks.setdefault(source["owner"], []).append({
+                    "function": "CnLawNormVerify.editionNameRegressions",
+                    "arguments": [{"declaration": lean_name(b["declaration"])},
+                                  {"declaration": source["declaration"]},
+                                  {"declaration": source["statute"]}],
+                    "ownerImport": lean_name(b["module"])})
+                print(f"MATCHED [edition name evidence] {b['declaration']} {name['edition']} (identity only)")
+            continue
         # Distinct typed aspects of one rule may reuse the same model/reading;
         # an overlapping same-type comparison remains a duplicate diagnostic.
         key = tuple(b[k] for k in ("registration", "law", "title", "edition", "article", "suffix", "paragraph", "kind", "quotation")) + (b.get("meaningType"),)
@@ -316,11 +337,12 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
                     for a in national_validity_anchors()
                 ):
                     owner_group = groups.get(owner)
-                    if owner_group and b["module"] in owner_group["imports"] and source["declaration"] in owner_group["sources"]:
+                    if owner_group and source["declaration"] in owner_group["sources"]:
                         checks.setdefault(owner, []).append({
                             "function": "CnLawNormVerify.TemporalValidity.commencementRegressions",
                             "arguments": [{"declaration": lean_name(b["declaration"])},
-                                          {"declaration": source["declaration"]}]})
+                                          {"declaration": source["declaration"]}],
+                            "ownerImport": lean_name(b["module"])})
                         matched_validity = True
                         print(f"MATCHED [commencement projection] {b['declaration']} (only exact whole-instrument date)")
                 for projection in b.get("enumerationProjections", []):
@@ -383,6 +405,8 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             raise ValueError(f"Duplicate imports in {module}")
         owned = []
         extra_imports = ["CnLawNormVerify.Adapter"]
+        extra_imports.extend(c["ownerImport"] for c in discovered.get(module, [])
+                             if c.get("ownerImport"))
         if any(c["function"] == "CnLawNormVerify.TemporalValidity.commencementRegressions"
                for c in discovered.get(module, [])):
             extra_imports.append("CnLawNormVerify.TemporalValidity")

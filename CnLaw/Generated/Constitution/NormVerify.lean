@@ -30,6 +30,7 @@ import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Sta
 import CnLaw.Semantics.Constitution.StateInstitutions.SupervisionCommissions
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Personnel
 import CnLawNormVerify.Adapter
+import CnLaw.Semantics.Constitution.Editions
 import CnLawNational.N.Constitution.S001
 import CnLawNational.S.Constitution.S001
 
@@ -3400,3 +3401,9 @@ end
   (CnLaw.Semantics.Constitution.CouncilAdministration.provincialDivisionBindingReview
     CnLaw.Semantics.Constitution.CouncilAdministration.provincialDivisionBinding
     NormSemanticsPilot.constitution)
+
+#guard (fun results : List Bool => !results.isEmpty && results.all id)
+  (CnLawNormVerify.editionNameRegressions
+    CnLaw.Semantics.Constitution.constitutionFamily
+    NormSemanticsPilot.constitution
+    CnLawNational.S.Constitution.S001.statute)

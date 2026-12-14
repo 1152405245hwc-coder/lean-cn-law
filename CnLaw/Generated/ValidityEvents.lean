@@ -5,8 +5,10 @@ import CnLaw.Kernel.LegalModel
 namespace CnLaw.Generated.ValidityEvents
 open CnLaw.LawSource CnLaw.TemporalValidity CnLaw.LegalModel
 
+def nationalVersion_cn_02_055 : CnLaw.Edition.Version := ⟨"cn_02_055", "cn_02_055", "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd", 20260701, none⟩
+
 def nationalVersions : List CnLaw.Edition.Version := [
-  ⟨"cn_02_055", "cn_02_055", "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd", 20260701, none⟩
+  nationalVersion_cn_02_055
 ]
 
 -- Only the explicitly pinned national article fragments, not the whole statutes.
@@ -118,6 +120,8 @@ def knownEditions : List CnLaw.Edition.Reference := [
   edition_social_insurance_law_implementation_2011_06_29,
   edition_traffic_accident_interp2_2025_12_23
 ]
+
+def nationalName_cn_02_055 : CnLaw.Edition.NamedReference := ⟨edition_cn_02_055_2026_03_12, "中华人民共和国民族团结进步促进法"⟩
 
 def review_annual_leave_regulation_2007_12_14_10_1 : ReviewedValidity :=
   ⟨(SourceText.inEdition edition_annual_leave_regulation_2007_12_14 ⟨10, 0⟩ "1" "本条例自2008年1月1日起施行。"), ⟨[⟨.corpus "annual_leave_regulation", 20080101, .commencement⟩]⟩, true⟩

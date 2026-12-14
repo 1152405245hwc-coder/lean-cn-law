@@ -100,6 +100,7 @@ private structure FamilyOwner where
   identityType : Name
   instrument : String
   keys : List String
+  titlesPresent : Bool
 
 private def familyEditionKnown (families : Array FamilyOwner) (p : Provision) : Bool :=
   match p.law with
@@ -153,7 +154,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         (← Meta.mkAppM ``CnLaw.Edition.Family.instrument #[mkConst decl])
       let keys ← Meta.evalExpr (List String) (mkApp (mkConst ``List [0]) (mkConst ``String))
         (← Meta.mkAppM ``CnLaw.Edition.Family.keys #[mkConst decl])
-      families := families.push ⟨m, decl, identity, instrument, keys⟩
+      let titles ← Meta.evalExpr (List CnLaw.Edition.NamedReference)
+        (mkApp (mkConst ``List [0]) (mkConst ``CnLaw.Edition.NamedReference))
+        (← Meta.mkAppM ``CnLaw.Edition.Family.namedReferences #[mkConst decl])
+      families := families.push ⟨m, decl, identity, instrument, keys,
+        titles.all (fun n => !n.title.trimAscii.isEmpty)⟩
   for family in families do
     unless modules.contains family.moduleName do continue
     let duplicate := families.any (fun f =>
@@ -165,7 +170,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     unless family.moduleName.endsWith ".Editions" && namedIdentity &&
         moduleOf env family.identityType == family.moduleName &&
         !family.instrument.trimAscii.isEmpty &&
-        family.keys.all (fun k => !k.trimAscii.isEmpty) && !duplicate do
+        family.keys.all (fun k => !k.trimAscii.isEmpty) && family.titlesPresent && !duplicate do
       let message := s!"{family.declaration}: edition identity must have one owning Editions module for {family.instrument}"
       validityIncomplete := validityIncomplete.insert family.moduleName
         ((validityIncomplete.getD family.moduleName #[]).push message)
@@ -182,14 +187,26 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         (← Meta.mkAppM ``LegalModel.supporting #[mkConst decl])
       let complete ← Meta.evalExpr (Option Bool) (mkApp (mkConst ``Option [0]) (mkConst ``Bool))
         (← Meta.mkAppM ``LegalModel.readingCompleteness #[mkConst decl])
-      if modules.contains m then
-        let related := p.law :: support.map (·.provision.law)
+      let related := p.law :: support.map (·.provision.law)
+      for family in families do
+        if modules.contains family.moduleName then
+          for prov in p :: support.map (·.provision) do
+            if prov.law == .registered family.instrument && !family.keys.contains prov.edition then
+              validityIncomplete := validityIncomplete.insert family.moduleName
+                ((validityIncomplete.getD family.moduleName #[]).push
+                  s!"{decl}: changed Editions owner removed or omitted a bound source edition {prov.edition}")
+      if modules.contains m || (modules.any (·.endsWith ".Editions")) then
         for identity in editionFamilyProblems env families decl related do
+          let owner := moduleOf env identity
           let message := s!"{decl}: scoped edition {identity} lacks one centralized family for its bound legal source"
           if hasRegisteredIdentity related then
-            validityIncomplete := validityIncomplete.insert m
-              ((validityIncomplete.getD m #[]).push message)
-          else
+            if modules.contains m then
+              validityIncomplete := validityIncomplete.insert m
+                ((validityIncomplete.getD m #[]).push message)
+            else if modules.contains owner && owner.endsWith ".Editions" then
+              validityIncomplete := validityIncomplete.insert owner
+                ((validityIncomplete.getD owner #[]).push message)
+          else if modules.contains m then
             IO.println s!"REVIEW pending law identity: {message}"
       if modules.contains m && (p.edition.trimAscii.isEmpty || !knownEdition p || !familyEditionKnown families p || !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision && familyEditionKnown families s.provision)) then
         validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
@@ -462,6 +479,9 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let source := sourceTag.hasTag env n
       let auxiliary := (auxiliaryTag.getParam? env n).isSome
       let projection := projectionTag.hasTag env n
+      let editionFamily := editionFamilyTag.hasTag env n
+      let editionIdentity := families.any (fun f => f.identityType == n && f.moduleName == m)
+      let versionMetadata := editionFamily || editionIdentity
       -- Check direct typed sources independently of old classification debt.
       let directType ← Meta.whnf c.type
       if directType.isAppOf ``CnLaw.Edition.Family && !editionFamilyTag.hasTag env n then
@@ -516,6 +536,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       else pure false
       let changeMarked := provisionChangeTag.hasTag env n
       if isChange || changeMarked then
+        if m.endsWith ".Editions" then
+          let message := s!"{n}: provision change belongs in its topic, not the common Editions module"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
         let body := c.value?.getD (mkConst ``True)
         let registration := body.getAppArgs[0]?.bind Expr.constName?
         let bound := body.isAppOf ``LegalModel.provisionChange &&
@@ -541,7 +565,8 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               !(families.any (·.identityType == t)) then
             IO.println s!"REVIEW {n}: local finite selection result {t}; if it represents legal editions, associate a central family (not inferred)"
       let reading := result.isAppOf ``Interpretation.Reading
-      if (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
+      if (versionMetadata && (model || source || auxiliary || projection)) ||
+          (!model && (actionTypeTag.hasTag env n || nonActionTypeTag.hasTag env n || validityEventTag.hasTag env n)) ||
           (model && (source || auxiliary || projection)) || (source && (auxiliary || projection)) ||
           (auxiliary && (projection || reading || result.isAppOf ``LegalModel ||
             result.isAppOf ``LegalModel.EnumerationProjection || result.isConstOf ``SourceText)) then
@@ -569,6 +594,8 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
         unless validAnchor s.provision s.quotation && knownEdition s.provision do
           errors := errors.push s!"{n}: incomplete source anchor"
+      else if versionMetadata then
+        pure () -- family registration and its identity type are classified directly
       else if projection then
         pure () -- exact model association already checked, never a coverage root
       else if auxiliary then

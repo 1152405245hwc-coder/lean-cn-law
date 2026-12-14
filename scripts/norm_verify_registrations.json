@@ -445,7 +445,6 @@
     {
       "module": "CnLaw.Generated.Constitutional.NormVerify",
       "imports": [
-        "CnLaw.Semantics.Constitutional.EthnicUnity.Editions",
         "CnLaw.Semantics.Constitutional.Organization.Authority",
         "CnLaw.Semantics.Constitution.StateInstitutions.StateCouncil.DepartmentalWork",
         "CnLaw.Semantics.Constitution.StateInstitutions.StateCouncil.CouncilFunctions",

@@ -15,23 +15,45 @@ structure Reference where
   key : String
   deriving DecidableEq, Repr
 
+/-- 已核对的法律名称与稳定版别引用。名称不替代版别键，
+不同版本可以具有同一正式法律名称。 -/
+structure NamedReference where
+  reference : Reference
+  title : String
+  deriving DecidableEq, Repr
+
+/-- 仅在名称和独立给出的版别键唯一对应时返回已登记身份。
+不因名称唯一或相近而推定最新版本，也不自动承认别名。 -/
+def resolveNamed (rows : List NamedReference) (title : String) (key : Option String) :
+    Option Reference := do
+  let key ← key
+  let [row] := rows.filter (fun r => r.title == title && r.reference.key == key) | none
+  return row.reference
+
 /-- 同一法律的专题共享一种版别身份。列出的登记键只证明版本身份关联，
 不宣称该版正文或个案适用已核验；尚无键的历史身份可留在类型中。 -/
 structure Family (α : Type) where
   instrument : String
-  registered : List (α × Reference)
+  registered : List (α × NamedReference)
   nonempty : registered ≠ []
-  sameInstrument : registered.all (fun item => item.2.instrument == instrument) = true
-  uniqueKeys : (registered.map (fun item => item.2.key)).Nodup
+  sameInstrument : registered.all (fun item => item.2.reference.instrument == instrument) = true
+  uniqueKeys : (registered.map (fun item => item.2.reference.key)).Nodup
   uniqueValues : (registered.map Prod.fst).Nodup
 
 /-- 已登记的版别键集合，用于核对专题的明确法源声明。 -/
 def Family.keys (family : Family α) : List String :=
-  family.registered.map (fun item => item.2.key)
+  family.registered.map (fun item => item.2.reference.key)
 
 /-- 只查询已登记的关联；不把没有登记键的旧版当作最新版。 -/
-def Family.reference? [DecidableEq α] (f : Family α) (value : α) : Option Reference :=
+def Family.namedReference? [DecidableEq α] (f : Family α) (value : α) : Option NamedReference :=
   (f.registered.find? (fun item => item.1 == value)).map Prod.snd
+
+def Family.reference? [DecidableEq α] (f : Family α) (value : α) : Option Reference :=
+  (f.namedReference? value).map (·.reference)
+
+/-- 同一登记对象给出版本名称；未登记别名或版别不猜测。 -/
+def Family.namedReferences (family : Family α) : List NamedReference :=
+  family.registered.map Prod.snd
 
 structure Version where
   instrument : String
@@ -70,6 +92,28 @@ def lookup (versions : List Version) (instrument : String) (day : Day) : Lookup 
   | [v] => .unique v
   | [] => if known.isEmpty then .unknownInstrument else .outsideRecordedPeriods
   | _ => .conflictingVersions
+
+/-- 只取专题明确列出的、身份已经登记且具备正文窗口的版本。
+复用全仓查表，不让每个专题重写日期分支。 -/
+def Family.scopedVersions [DecidableEq α] (family : Family α)
+    (pinned : α → Option Version) (editions : List α) : List Version :=
+  (family.registered.filter (fun item => editions.contains item.1)).filterMap
+    (fun item => pinned item.1)
+
+/-- 仅在已固定窗口中查询有效正文，未知窗口不证明法律无效。 -/
+def Family.textAt [DecidableEq α] (family : Family α) (pinned : α → Option Version)
+    (editions : List α) (day : Day) : Lookup :=
+  let windows := family.scopedVersions pinned editions
+  if windows.isEmpty then .outsideRecordedPeriods
+  else lookup windows family.instrument day
+
+/-- 唯一有效的正文再映回该专题的同一版别身份；冲突或未知不选版。 -/
+def Family.identityAt [DecidableEq α] (family : Family α) (pinned : α → Option Version)
+    (editions : List α) (day : Day) : Option α := do
+  let .unique version := family.textAt pinned editions day | none
+  let [item] := family.registered.filter (fun item =>
+    editions.contains item.1 && pinned item.1 == some version) | none
+  return item.1
 
 inductive EventKind where
   | enactment | amendment | codification | repeal | expiry

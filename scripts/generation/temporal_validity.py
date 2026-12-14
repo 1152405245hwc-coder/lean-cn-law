@@ -183,7 +183,9 @@ def render_validity_events(root, editions, parsed, historical_refs, authority_di
     lines = ['-- Generated from existing manifest/catalog effect anchors; do not edit.',
         'import CnLaw.Kernel.Edition', 'import CnLaw.Kernel.LegalModel', '',
         'namespace CnLaw.Generated.ValidityEvents', 'open CnLaw.LawSource CnLaw.TemporalValidity CnLaw.LegalModel', '',
-        'def nationalVersions : List CnLaw.Edition.Version := [', ',\n'.join('  '+v for v in versions.values()), ']', '']
+        *(f"def nationalVersion_{cid} : CnLaw.Edition.Version := {v}" for cid, v in versions.items()),
+        '', 'def nationalVersions : List CnLaw.Edition.Version := [',
+        ',\n'.join('  nationalVersion_'+cid for cid in versions), ']', '']
     lines.extend(['-- Only the explicitly pinned national article fragments, not the whole statutes.',
                   'def checkedNationalFragments : List CnLaw.Statute := ['])
     for cid, (row, edition, articles) in fragments.items():
@@ -200,6 +202,10 @@ def render_validity_events(root, editions, parsed, historical_refs, authority_di
             refs[key] = ref
             lines.extend([f'def {ref} : CnLaw.Edition.Reference := ⟨{lit(cid)}, {lit(edition)}⟩', ''])
     lines.extend(['def knownEditions : List CnLaw.Edition.Reference := [', ',\n'.join('  '+r for r in refs.values()), ']', ''])
+    for cid, (row, edition, _) in fragments.items():
+        lines.extend([f'def nationalName_{cid} : CnLaw.Edition.NamedReference := '
+                      f'⟨{refs[(cid, edition)]}, {lit(row["title_zh"])}⟩', ''])
+
     names = []
     for (cid, edition, article, para), (quote, only, effects) in sorted(rows.items()):
         name = f'review_{cid}_{edition.replace("-", "_")}_{article}_{para}'

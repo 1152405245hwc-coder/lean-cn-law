@@ -11,7 +11,6 @@ import CnLaw.Kernel.Edition
 -/
 namespace CnLaw.Semantics.Constitution
 
-@[legal_auxiliary "统一宪法版别身份，不表示该版本各条的法律结论"]
 inductive Edition where
   | enacted1954 | enacted1975 | enacted1978 | amended1979 | amended1980
   | enacted1982 | amended1988 | amended1993 | amended1999 | amended2004 | amended2018
@@ -20,13 +19,13 @@ inductive Edition where
 /-- 本法唯一版别身份关联。当前模型所用的四个明确日期键可以引用；
 其他版别保留在类型中，未声明关联并不表示它们没有历史法律效力。
 完整正文见证和文本效力窗口仍由下方独立证据决定。 -/
-@[legal_auxiliary "统一宪法版别身份与已使用的法源键，不充当个案法律判断", legal_edition_family]
+@[legal_edition_family]
 def constitutionFamily : CnLaw.Edition.Family Edition :=
   { instrument := "cn_01_001"
-    registered := [(.enacted1982, ⟨"cn_01_001", "1982-12-04"⟩),
-      (.amended1993, ⟨"cn_01_001", "1993-03-29"⟩),
-      (.amended2004, ⟨"cn_01_001", "2004-03-14"⟩),
-      (.amended2018, ⟨"cn_01_001", "2018-03-11"⟩)]
+    registered := [(.enacted1982, ⟨⟨"cn_01_001", "1982-12-04"⟩, "中华人民共和国宪法"⟩),
+      (.amended1993, ⟨⟨"cn_01_001", "1993-03-29"⟩, "中华人民共和国宪法"⟩),
+      (.amended2004, ⟨⟨"cn_01_001", "2004-03-14"⟩, "中华人民共和国宪法"⟩),
+      (.amended2018, ⟨⟨"cn_01_001", "2018-03-11"⟩, "中华人民共和国宪法"⟩)]
     nonempty := by decide
     sameInstrument := by decide
     uniqueKeys := by decide
@@ -82,6 +81,22 @@ def Edition.pinnedText : Edition → Option CnLaw.Edition.Version
   | .amended2004 => some edition2004
   | .amended2018 => some edition2018
   | _ => none
+
+/-- 公共选版入口；专题仍可明确限定已核对的版别集合。 -/
+@[legal_auxiliary "复用统一版别窗口查询，不决定个案适用"]
+def textInForceOn (editions : List Edition) (day : CnLaw.Edition.Day) : CnLaw.Edition.Lookup :=
+  constitutionFamily.textAt Edition.pinnedText editions day
+
+@[legal_auxiliary "正文查表后回到同一统一版别身份"]
+def editionInForceOn (editions : List Edition) (day : CnLaw.Edition.Day) : Option Edition :=
+  constitutionFamily.identityAt Edition.pinnedText editions day
+
+-- 法名来自已核对的宪法文本；同名的2004年、2018年文本仍是不同版本。
+example : constitutionFamily.namedReference? .amended2018 =
+    some ⟨⟨"cn_01_001", "2018-03-11"⟩, "中华人民共和国宪法"⟩ := by decide
+example : CnLaw.Edition.resolveNamed constitutionFamily.namedReferences "中华人民共和国宪法" none = none := rfl
+example : CnLaw.Edition.resolveNamed constitutionFamily.namedReferences "中华人民共和国宪法"
+    (some "2004-03-14") = some ⟨"cn_01_001", "2004-03-14"⟩ := by decide
 
 example : Edition.pinnedText .enacted1982 = none := rfl
 example : Edition.pinnedText .amended1993 = none := rfl

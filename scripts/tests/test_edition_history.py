@@ -60,10 +60,15 @@ class EditionHistoryTests(unittest.TestCase):
     def test_generated_change_uses_actual_quoted_versions_and_paths(self):
         output = self.build(self.event)
         self.assertIn("def reviewedChange_labor_contract_law_2012_amendment_0", output)
-        self.assertIn('SourceText.inEdition ⟨"labor_contract_law", "2007-06-29"⟩ ⟨57, 0⟩ "0"', output)
-        self.assertIn('SourceText.inEdition ⟨"labor_contract_law", "2012-12-28"⟩ ⟨57, 0⟩ "0"', output)
+        self.assertIn('def editionRef_labor_contract_law_2007 : Reference := ⟨"labor_contract_law", "2007-06-29"⟩', output)
+        self.assertIn('SourceText.inEdition editionRef_labor_contract_law_2007 ⟨57, 0⟩ "0"', output)
+        self.assertIn('def editionRef_labor_contract_law : Reference := ⟨"labor_contract_law", "2012-12-28"⟩', output)
+        self.assertIn('SourceText.inEdition editionRef_labor_contract_law ⟨57, 0⟩ "0"', output)
         self.assertIn("五十万元", output)
         self.assertIn("二百万元", output)
+        self.assertIn('def editionLabel_labor_contract_law_2007 : String := "中华人民共和国劳动合同法"', output)
+        self.assertIn("def reviewedChangesFrom (source : TextPosition)", output)
+        self.assertIn("def reviewedChangesTo (target : TextPosition)", output)
         # A structural path with a deeper item is preserved in the underlying
         # event but cannot supply reviewed text via the article/paragraph adapter.
         item = dict(self.event, changes=[{"from": [["labor_contract_law_2007", 57, 0, []]],
@@ -256,7 +261,13 @@ class EditionHistoryTests(unittest.TestCase):
     @staticmethod
     def version_rows(rendered):
         block = rendered.split("def versions : List Version := [\n", 1)[1].split("] ++ CnLaw.Generated.ValidityEvents.nationalVersions\n\ndef events", 1)[0]
-        return [line for line in block.splitlines() if line.strip()]
+        definitions = {}
+        for line in rendered.splitlines():
+            if line.startswith("def ") and " : Version := " in line:
+                name, value = line[4:].split(" : Version := ", 1)
+                definitions[name] = value
+        return ["  " + definitions[line.strip().removesuffix(",")]
+                for line in block.splitlines() if line.strip()]
 
     def test_current_edition_without_event_has_commencement_and_digest(self):
         company = next(row for row in self.manifest["corpora"] if row["id"] == "company_law")

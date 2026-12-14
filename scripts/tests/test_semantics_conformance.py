@@ -538,11 +538,10 @@ def unclassified : LegalModel Nat :=
 import CnLaw.Kernel.LegalModel.Attributes
 open CnLaw
 namespace {namespace}
-@[legal_auxiliary "fixture version identity"]
 inductive Version where | earlier | later deriving DecidableEq
-@[legal_auxiliary "fixture version registry", legal_edition_family]
+@[legal_edition_family]
 def family : Edition.Family Version :=
-  ⟨"{law}", [(.earlier, ⟨"{law}", "earlier"⟩), (.later, ⟨"{law}", "later"⟩)],
+  ⟨"{law}", [(.earlier, ⟨⟨"{law}", "earlier"⟩, "Fixture law"⟩), (.later, ⟨⟨"{law}", "later"⟩, "Fixture law"⟩)],
    by decide, by decide, by decide, by decide⟩
 end {namespace}
 """.lstrip()
@@ -597,15 +596,21 @@ open CnLaw
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("one owning Editions module", rejected.stdout)
         same_type = [(one, central("FixtureOne", "fixture_a").replace("end FixtureOne", """
-@[legal_auxiliary "different law shares incorrect identity type", legal_edition_family]
+@[legal_edition_family]
 def otherFamily : Edition.Family Version :=
-  ⟨"fixture_b", [(.earlier, ⟨"fixture_b", "earlier"⟩)],
+  ⟨"fixture_b", [(.earlier, ⟨⟨"fixture_b", "earlier"⟩, "Fixture law"⟩)],
    by decide, by decide, by decide, by decide⟩
 end FixtureOne
 """))]
         rejected = self.audit_edition_modules(same_type, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("one owning Editions module", rejected.stdout)
+        removed = list(source)
+        removed[0] = (one, central("FixtureOne", "fixture_a").replace(
+            '(.earlier, ⟨⟨"fixture_a", "earlier"⟩, "Fixture law"⟩), ', ''))
+        rejected = self.audit_edition_modules(removed, [one], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("changed Editions owner removed or omitted a bound source edition", rejected.stdout)
         wrong_law = list(source)
         wrong_law[2] = (t1, topic(one, "FixtureOne", "fixture_b"))
         rejected = self.audit_edition_modules(wrong_law, [t1], advisory=True)
@@ -707,6 +712,10 @@ def valid : LegalModel Edition.Change :=
             f"⟨(LegalModel.provisionChange {root} ⟨1, by decide⟩ [.historical] \"fixture\" \"fixture\").reading, ⟨{root}.change.after, {root}.change.before⟩⟩"), strict_validity=True)
         self.assertNotEqual(swapped.returncode, 0)
         self.assertIn("provision change requires", swapped.stdout)
+        misplaced = "CnLaw.Semantics.EditionFixture.Misplaced.Editions"
+        rejected = self.audit_edition_modules([(misplaced, body.replace("import CnLaw.Generated.EditionHistory", "import CnLaw.Generated.EditionHistory\nimport CnLaw.Kernel.LegalModel.Attributes\nopen CnLaw", 1))], [misplaced], advisory=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("provision change belongs in its topic", rejected.stdout)
 
     def test_incomplete_source(self):
         result = self.audit('''

@@ -242,12 +242,10 @@ structure InstitutionalClassification where
   levelOf : TerritoryRecord → Option LocalOrgans.Level
 
 /-- 通过共用宪法版本记录按日选版；不补造未纳入本专题的历史版本。 -/
-@[legal_model] def judicialEditionAt (day : CnLaw.DatedReference.Day) : Option Edition :=
-  match CnLaw.Edition.lookup [CnLaw.Semantics.Constitution.edition2004,
-      CnLaw.Semantics.Constitution.edition2018] "cn_01_001" day with
-  | .unique v =>
-    if v == CnLaw.Semantics.Constitution.edition2004 then some .amended2004
-    else if v == CnLaw.Semantics.Constitution.edition2018 then some .amended2018 else none
+@[legal_model] def judicialEditionAt (day : CnLaw.TemporalValidity.Day) : Option Edition :=
+  match CnLaw.Semantics.Constitution.editionInForceOn [.amended2004, .amended2018] day with
+  | some .amended2004 => some .amended2004
+  | some .amended2018 => some .amended2018
   | _ => none
 
 /-- 对提出选举或罢免的人大与职务所属机关，解析同一日期的有效记录。
@@ -255,7 +253,7 @@ structure InstitutionalClassification where
 不认定真实人事行为或检察长追加批准已经完成。 -/
 @[legal_model] def judicialAuthorityFromOrganizations
     (classify : InstitutionalClassification) (orgs : List OrgRecord)
-    (territories : List TerritoryRecord) (day : CnLaw.DatedReference.Day)
+    (territories : List TerritoryRecord) (day : CnLaw.TemporalValidity.Day)
     (congress target : OrgId) (office : JudicialOffice) (action : Action) : FactStatus :=
   match judicialEditionAt day, resolveOrgAt orgs congress day, resolveOrgAt orgs target day with
   | some edition, .active actor, .active institution =>
@@ -287,7 +285,7 @@ structure InstitutionalClassification where
 forces equal jurisdiction identities, not simply a matching rank. -/
 theorem jurisdiction_eq_of_judicialAuthority_established
     {classify : InstitutionalClassification} {orgs : List OrgRecord}
-    {territories : List TerritoryRecord} {day : CnLaw.DatedReference.Day}
+    {territories : List TerritoryRecord} {day : CnLaw.TemporalValidity.Day}
     {congress target : OrgId} {edition : Edition} {office : JudicialOffice} {action : Action}
     {actor institution : OrgRecord} {actorArea institutionArea : TerritoryRecord}
     (hv : judicialEditionAt day = some edition)
@@ -425,7 +423,7 @@ example :
      let foreign := { commission with territory := ⟨"b"⟩ }
      let court := { commission with orgType := ⟨"fixture-court"⟩ }
      let unknown := { commission with orgType := ⟨"fixture-unknown"⟩ }
-     let check (orgs : List OrgRecord) (areas : List TerritoryRecord) (day : CnLaw.DatedReference.Day) :=
+     let check (orgs : List OrgRecord) (areas : List TerritoryRecord) (day : CnLaw.TemporalValidity.Day) :=
        judicialAuthorityFromOrganizations fixtureClassification orgs areas day
          congress.org commission.org .supervisionDirector .elect
      let results := [check [congress, commission] [a, b] 20180311 == .established,

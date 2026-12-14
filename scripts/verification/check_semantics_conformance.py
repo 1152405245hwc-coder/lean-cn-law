@@ -120,6 +120,29 @@ def scripts_lean_violations(base, root=ROOT, head="HEAD"):
     return violations
 
 
+def edition_reverse_dependents(changed: list[str], root=ROOT) -> set[str]:
+    """Import candidates only: the authoritative identity/key check is in Lean.
+
+    If an Editions owner changes, validate its contract against source bindings
+    in unchanged consumers without turning all of their old architecture debt
+    into a new required gate.
+    """
+    from semantic_mutation_check import discover_direct_importers
+    seen = set()
+    queue = [m.replace(".", "/") + ".lean" for m in changed if m.endswith(".Editions")]
+    same_topics = {p.relative_to(root).as_posix()
+                   for owner in queue
+                   for p in (root / owner).parent.rglob("*.lean")}
+    while queue:
+        path = queue.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        queue.extend(p for p in discover_direct_importers(path, root)
+                     if p.startswith("CnLaw/Semantics/") and p not in seen)
+    return {p.removesuffix(".lean").replace("/", ".") for p in seen | same_topics}
+
+
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -165,8 +188,11 @@ def main(argv: list[str] | None = None):
     # import the pre-existing owner. The checked set remains the diff only.
     owners = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
                     for p in (ROOT / "CnLaw/Semantics").rglob("Editions.lean"))
-    imports = sorted(set(modules) | set(owners))
-    subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports], cwd=ROOT, check=True)
+    imports = sorted(set(modules) | set(owners) | edition_reverse_dependents(modules))
+    # Avoid exceeding Windows' command-line limit when a common owner changes.
+    for offset in range(0, len(imports), 140):
+        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports[offset:offset+140]],
+                       cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         driver = Path(tmp) / "Audit.lean"
         driver.write_text("".join(f"import {m}\n" for m in imports)

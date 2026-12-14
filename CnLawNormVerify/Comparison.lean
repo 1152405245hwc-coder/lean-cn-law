@@ -58,4 +58,23 @@ end NormSemanticsPilot
 -- Public imports for law adapters. The historical pilot names remain usable.
 namespace CnLawNormVerify
 export NormSemanticsPilot (Snapshot Lookup lookup snapshotMatchesSource)
+/-- 名称和独立版别字段联合识别，不把名称本身当作版本。
+未知名称、缺版别或不唯一证据均待定。 -/
+def compareEditionName (expected : CnLaw.Edition.Reference)
+    (names : List CnLaw.Edition.NamedReference) (title : String) (key : Option String) : Option Bool :=
+  (CnLaw.Edition.resolveNamed names title key).map (fun actual => actual == expected)
+
+/-- 用真实全国快照的法律身份、独立版别键及骨架法名对照作者的版别名称映射。
+这不是抽取规则内容或个案适用的一致性结论。 -/
+def editionNameRegressions (family : CnLaw.Edition.Family α) (snapshot : Snapshot)
+    (statute : CnLaw.Statute) : List Bool :=
+  let expected : CnLaw.Edition.Reference := ⟨snapshot.law, snapshot.edition⟩
+  let names := family.namedReferences
+  let compare := compareEditionName expected names statute.titleZh
+  let alternate := names.find? (fun n =>
+    n.reference.key != snapshot.edition && n.title == statute.titleZh)
+  [statute.id == snapshot.law, compare (some snapshot.edition) == some true, compare none == none,
+    compareEditionName expected names (statute.titleZh ++ "（未核对称谓）") (some snapshot.edition) == none] ++
+    (alternate.map (fun n => [compare (some n.reference.key) == some false])).getD []
+
 end CnLawNormVerify

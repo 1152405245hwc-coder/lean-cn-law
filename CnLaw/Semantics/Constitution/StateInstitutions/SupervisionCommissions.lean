@@ -29,7 +29,7 @@ import CnLaw.Semantics.Constitutional.Organization.Authority
 -/
 namespace CnLaw.Semantics.Constitution.SupervisionCommissions
 
-open CnLaw CnLaw.DatedReference CnLaw.Semantics.OrganizationAuthority
+open CnLaw CnLaw.TemporalValidity CnLaw.Semantics.OrganizationAuthority
 
 /-! ## 第124条第1款：监察机关设立与旧法院条款移位 -/
 
@@ -69,7 +69,7 @@ open CnLaw CnLaw.DatedReference CnLaw.Semantics.OrganizationAuthority
 
 /-- 本专题只选择经核对的2004、2018版，不扩展到未纳入本模型的其他历史正文。 -/
 @[legal_model] def supervisionVersionAt (day : Day) : CnLaw.Edition.Lookup :=
-  CnLaw.Edition.lookup [edition2004, edition2018] "cn_01_001" day
+  CnLaw.Semantics.Constitution.textInForceOn [.amended2004, .amended2018] day
 
 @[legal_model] def supervisionVersionBinding :=
   CnLaw.LegalModel.mk
