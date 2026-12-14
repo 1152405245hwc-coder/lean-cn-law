@@ -47,9 +47,15 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
         else:
             raise ValueError(f"Unsupported corpus format for {law_id}: {corpus_format}")
 
+        repeals_by_article = defaultdict(list)
         repeals_by_paragraph = defaultdict(list)
         for rule in entry.get("repealed_paragraphs", []):
-            repeals_by_paragraph[rule["article"], rule["paragraph"]].append(rule)
+            # Empty paths cover the article; paragraph remains only the source anchor.
+            # Keep the indexes disjoint so the anchor receives the record only once.
+            if repeal_path(rule) == ():
+                repeals_by_article[rule["article"]].append(rule)
+            else:
+                repeals_by_paragraph[rule["article"], rule["paragraph"]].append(rule)
         for article in articles:
             for paragraph in article.paragraphs:
                 match = DEFINITION_LEAD.match(paragraph.text)
@@ -78,7 +84,10 @@ def definition_report(root: Path = ROOT) -> dict[str, Any]:
                     "quote": paragraph.text,
                     "items": paragraph.items,
                 }
-                rules = repeals_by_paragraph.get((article.article_no, paragraph.para_no))
+                rules = (
+                    repeals_by_article.get(article.article_no, [])
+                    + repeals_by_paragraph.get((article.article_no, paragraph.para_no), [])
+                )
                 if rules:
                     # Only a single whole-paragraph repeal fits the legacy field.
                     if len(rules) == 1 and repeal_path(rules[0]) == (paragraph.para_no,):

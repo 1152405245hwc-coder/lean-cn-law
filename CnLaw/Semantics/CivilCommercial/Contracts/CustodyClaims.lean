@@ -133,27 +133,27 @@ application 指第三人针对该保管物提出的扣押申请。
 -/
 
 @[legal_source] def source2020Art896p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨896, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 896, "1"⟩
   quotation := "第三人对保管物主张权利的，除依法对保管物采取保全或者执行措施外，保管人应当履行向寄存人返还保管物的义务。"
 
 @[legal_source] def source2020Art896p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨896, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 896, "2"⟩
   quotation := "第三人对保管人提起诉讼或者对保管物申请扣押的，保管人应当及时通知寄存人。"
 
 @[legal_source] def source2020Art899p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨899, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 899, "1"⟩
   quotation := "寄存人可以随时领取保管物。"
 
 @[legal_source] def source2020Art899p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨899, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 899, "2"⟩
   quotation := "当事人对保管期限没有约定或者约定不明确的，保管人可以随时请求寄存人领取保管物；约定保管期限的，保管人无特别事由，不得请求寄存人提前领取保管物。"
 
 @[legal_source] def source2020Art900p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨900, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 900, "1"⟩
   quotation := "保管期限届满或者寄存人提前领取保管物的，保管人应当将原物及其孳息归还寄存人。"
 
 @[legal_source] def source2020Art903p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨903, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 903, "1"⟩
   quotation := "寄存人未按照约定支付保管费或者其他费用的，保管人对保管物享有留置权，但是当事人另有约定的除外。"
 
 @[legal_model] def returnEffectModelBinding :

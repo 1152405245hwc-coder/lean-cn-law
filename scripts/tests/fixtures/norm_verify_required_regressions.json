@@ -665,7 +665,7 @@
     "function": "CnLawNormVerify.quotationRegressions",
     "arguments": [
       {
-        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p1"
+        "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentOfficeBinding"
       },
       {
         "declaration": "NormSemanticsPilot.constitution"
@@ -676,7 +676,7 @@
     "function": "CnLawNormVerify.quotationRegressions",
     "arguments": [
       {
-        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p2"
+        "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialOfficeBinding"
       },
       {
         "declaration": "NormSemanticsPilot.constitution"
@@ -731,7 +731,7 @@
     "function": "CnLawNormVerify.unavailableExtractionRegressions",
     "arguments": [
       {
-        "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2004Art101p2"
+        "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.historicJudicialOfficeBinding"
       },
       {
         "declaration": "NormSemanticsPilot.constitution"

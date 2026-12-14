@@ -153,15 +153,15 @@ The bindings carry the existing predicates, not a second implementation.
 -/
 
 @[legal_source] def sourceArt912 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨912, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 912, "1"⟩
   quotation := "保管人发现入库仓储物有变质或者其他损坏的，应当及时通知存货人或者仓单持有人。"
 
 @[legal_source] def sourceArt913 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨913, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 913, "1"⟩
   quotation := "保管人发现入库仓储物有变质或者其他损坏，危及其他仓储物的安全和正常保管的，应当催告存货人或者仓单持有人作出必要的处置。因情况紧急，保管人可以作出必要的处置；但是，事后应当将该情况及时通知存货人或者仓单持有人。"
 
 @[legal_source] def sourceArt917 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨917, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 917, "1"⟩
   quotation := "储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。"
 
 @[legal_model] def recipientBinding : CnLaw.LegalModel (List Recipient) :=

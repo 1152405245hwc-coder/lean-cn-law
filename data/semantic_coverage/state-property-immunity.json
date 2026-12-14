@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_02_052",
+    "article": "13",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.jurisdiction_alone"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "14",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.state_exception_iff"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "15",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.central_blocks_only_commercial"
+  },
+  {
+    "law_id": "cn_02_052",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.state_refer_iff"
+  },
+  {
+    "law_id": "cn_02_038",
+    "article": "1",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.bank_exception_iff"
+  },
+  {
+    "law_id": "cn_02_038",
+    "article": "2",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.central_property_iff"
+  },
+  {
+    "law_id": "cn_02_038",
+    "article": "3",
+    "module": "CnLaw.Semantics.Constitutional.Immunity.StateProperty",
+    "theorem": "CnLaw.Semantics.StateProperty.bank_refer_iff"
+  }
+]

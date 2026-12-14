@@ -171,7 +171,7 @@ the underlying legal predicates.
 
 /-- Article 917 is a single paragraph containing both sentences. -/
 @[legal_source] def source2020Art917 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨917, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 917, "1"⟩
   quotation := "储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。"
 
 @[legal_model] def periodModelBinding : CnLaw.LegalModel (Int → Int → Int → PeriodStatus) :=

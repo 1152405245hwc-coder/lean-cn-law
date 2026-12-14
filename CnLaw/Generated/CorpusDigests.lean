@@ -1,4 +1,5 @@
 -- Auto-generated from corpus/manifest.json by scripts/build_skeleton.py.
+import CnLaw.Generated.ValidityEvents
 namespace CnLaw.Generated
 
 def corpusDigest? : String → Option String
@@ -136,6 +137,6 @@ def corpusDigest? : String → Option String
   | "sme_payment_regulation" => some "b8caaa77c49423bc2de6bfa4e2972173f3532d12e465f87ce4da6059cde02b90"
   | "legislation_law_2015" => some "b4e5672d330f9003d22908e96210f7f4e3fd9e6428a7c30e7052040b0386f2d6"
   | "labor_contract_law_2007" => some "18dc985add806fafb1735bc636b449324ce06e6082fe3cf093f426e6096c97d0"
-  | _ => none
+  | id => (ValidityEvents.nationalVersions.find? (fun v => v.corpusId == id)).map (·.sha256)
 
 end CnLaw.Generated

@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_06_017",
+    "article": "53",
+    "module": "CnLaw.Semantics.Social.Science.Support",
+    "theorem": "CnLaw.Semantics.ScienceSupport.diversion_iff"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.Science.Support",
+    "theorem": "CnLaw.Semantics.ScienceSupport.ban_iff"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.Science.Support",
+    "theorem": "CnLaw.Semantics.ScienceSupport.venue_response_iff"
+  },
+  {
+    "law_id": "cn_06_017",
+    "article": "57",
+    "module": "CnLaw.Semantics.Social.Science.Support",
+    "theorem": "CnLaw.Semantics.ScienceSupport.award_iff"
+  }
+]

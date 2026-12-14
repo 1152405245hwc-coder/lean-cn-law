@@ -166,7 +166,7 @@ causation or actual recoverable losses.
 #### Source bindings and architecture migration
 
 Article 917 contains two sentences in one paragraph. `source2020Art917`
-uses `cn_03_001`, edition `2020-05-28`, article `⟨917, 0⟩`, and paragraph `"1"`,
+uses `cn_03_001`, edition `2020-05-28`, article `.ordinary 917`, and paragraph `"1"`,
 using the edition key from the fixed baseline NormVerify registration and
 the verbatim quotation verified against the official text and the contract-book
 corpus; the separate effective date is `2021-01-01`.

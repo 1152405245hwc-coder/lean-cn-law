@@ -178,19 +178,19 @@ The edition is the promulgated text, effective 2021-01-01. The quoted
 paragraphs are the official text; the evidence conventions are separate.
 -/
 @[legal_source] def source2020Art953 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨953, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 953, "1"⟩
   quotation := "行纪人占有委托物的，应当妥善保管委托物。"
 
 @[legal_source] def source2020Art954 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨954, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 954, "1"⟩
   quotation := "委托物交付给行纪人时有瑕疵或者容易腐烂、变质的，经委托人同意，行纪人可以处分该物；不能与委托人及时取得联系的，行纪人可以合理处分。"
 
 @[legal_source] def source2020Art922 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨922, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 922, "1"⟩
   quotation := "受托人应当按照委托人的指示处理委托事务。需要变更委托人指示的，应当经委托人同意；因情况紧急，难以和委托人取得联系的，受托人应当妥善处理委托事务，但是事后应当将该情况及时报告委托人。"
 
 @[legal_source] def source2020Art960 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_03_001", "2020-05-28", ⟨960, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 960, "1"⟩
   quotation := "本章没有规定的，参照适用委托合同的有关规定。"
 
 @[legal_model] def careDutyModelBinding : CnLaw.LegalModel (Finding → Finding) :=

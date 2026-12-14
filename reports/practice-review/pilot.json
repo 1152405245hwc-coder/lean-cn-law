@@ -1,0 +1,623 @@
+{
+  "date": "2026-12-14",
+  "snapshot": "4c38ce030d3256b344c68f841fa19bdc42c1f63b",
+  "stage": "公开资料初筛，未经独立法学复核",
+  "items": [
+    {
+      "sample": "劳1",
+      "id": "core_deep_audit:54190c21107c",
+      "title": "二次固定期满拒签",
+      "case_match": "直接",
+      "review": "裁判",
+      "observation": "最高法2024典型案例二。两次固定期限、无排除情形、劳动者要求续订，公交公司通知终止。仲裁驳回劳动者请求，法院判令订立无固定期限合同。",
+      "limits": "台账已知对照。拒签未获法院支持。仲裁理由未披露，不能推断双方采不同解释。",
+      "query": "最高法 张某 公交公司 无固定期限 案例",
+      "sources": [
+        {
+          "category": "官方案例或报道",
+          "url": "https://www.court.gov.cn/zixun/xiangqing/431252.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "sample": "劳2",
+      "id": "national_semantic_300:69c40fd583d9",
+      "title": "无证劳务派遣微利罚款",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "第92条按所得倍数或无所得定额上限分支。检得执法审核目录。",
+      "limits": "需同类行为、可核算所得、单列罚款及适用依据。未见利用临界点获益记录。",
+      "query": "非法经营劳务派遣 违法所得 罚款 第九十二条 行政处罚决定书 小额",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://jnhrss.jinan.gov.cn/col82022/art/2025/art_82022_4775663.html"
+        }
+      ]
+    },
+    {
+      "sample": "劳3",
+      "id": "national_semantic_300:896a74238945",
+      "title": "跨2008年未签合同",
+      "case_match": "直接",
+      "review": "裁判",
+      "observation": "（2022）沪0104民初17310号转载。2006年10月起劳动关系跨施行日，二倍工资因时效未获支持。法院另以假设说理指出即使未签，2009年1月起视为无固定期限。",
+      "limits": "不能将时效驳回算作规避成功。补查生效情况及同期未过时效案件。江苏法院网文章仅为作者分析。",
+      "query": "2008年以前入职 2008年2月1日 双倍工资 判决 未签 合同 法院",
+      "sources": [
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=5842017"
+        },
+        {
+          "category": "法院网作者文章",
+          "url": "https://www.jsfy.gov.cn/article/28468.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html"
+        }
+      ]
+    },
+    {
+      "sample": "劳4",
+      "id": "core_deep_audit:bd47a752954c",
+      "title": "代通知金与补偿工资基数",
+      "case_match": "直接",
+      "review": "裁判",
+      "observation": "（2022）京02民终12017号不支持按正常工作期间均薪主张，涉及待岗及最低工资。（2024）苏0583民初1784号参考12个月平均及未提前通知天数。均为转载。",
+      "limits": "基数问题直接出现。两案事实不同，不能认定同案异判。均未证明有意操控上月工资。核实后案是否上诉。",
+      "query": "代通知金 上月工资 低于 平均工资 判决 案例 法院",
+      "sources": [
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://search.laborinfocn.com/lawcases/case/334059"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=1699931"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.bypc.gov.cn/zfxxgk/bmdwxzjd/bmdw/qrsj/fdzdgknr/lzyj/zcfg/art/2023/art_607298794a0645aca448f4f6364f1887.html"
+        }
+      ]
+    },
+    {
+      "sample": "劳5",
+      "id": "ji_static_audit:bb24422822e9",
+      "title": "职业健康检查监管部门名称",
+      "case_match": "未命中",
+      "review": "分工",
+      "observation": "劳动争议解释二第17条使用旧称。国家卫健委说明原职业安全健康监督管理职责整合至卫健委。",
+      "limits": "复核台账将原部门统一替换为应急管理部门的映射。需按职责核定，技术修订不等同救济被阻断。",
+      "query": "职业健康检查 离岗 第十七条 继续履行 判决 监督管理部门 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/472691.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.nhc.gov.cn/fzs/c100047/202101/5dd2fefd34e74fa6b8ef0f621c7e1428.shtml"
+        }
+      ]
+    },
+    {
+      "sample": "劳6",
+      "id": "national_semantic_300:623195326e6d",
+      "title": "机关合同工工会交涉",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "工会法第3、23条对主体的列举不同。",
+      "limits": "需机关雇用合同制劳动者且因机关身份拒绝工会交涉的处理记录。",
+      "query": "机关 工会法 第二十三条 劳动合同制 交涉 工会 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.sdcourt.gov.cn/jningweisfy/385991/385992/8296810/index.html"
+        }
+      ]
+    },
+    {
+      "sample": "公1",
+      "id": "core_deep_audit:98879a7ec5f6",
+      "title": "失权减资表决分母",
+      "case_match": "未命中",
+      "review": "覆盖",
+      "observation": "2026年登记材料规范解读明确，失权减资扣除失权股权后计算剩余表决权。",
+      "limits": "台账已记载。限登记材料及相应表决场景，核对章程例外。不可延伸至全部公司决议。",
+      "query": "股东失权 减资 表决权 扣除 2026 登记 失权股权 材料规范",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://scjg.ezhou.gov.cn/xxgk/zc/zcjd/202605/t20260518_764814.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://njsj.nanjing.gov.cn/njszwfwglbgs/202606/t20260603_5851216.html"
+        }
+      ]
+    },
+    {
+      "sample": "公2",
+      "id": "national_semantic_300:172b0dcf4a85",
+      "title": "失权通知发出与收到",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "江苏法院网有失权争议，焦点在选择性失权和控制权。",
+      "limits": "未核到因发出和收到相隔导致30日异议期限争议的裁判。",
+      "query": "股东失权通知 发出 收到 三十日 异议 案件 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://www.jsfy.gov.cn/article/107601.html"
+        }
+      ]
+    },
+    {
+      "sample": "公3",
+      "id": "deep_semantics_exposed:552ed4a7a6d0",
+      "title": "偶数董事会平票",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "（2023）京03民终9938号转载涉及董事会是否实际完成表决。",
+      "limits": "未完成表决与全员投票恰好对半不同。需查章程和实际计票。",
+      "query": "董事会 表决 票数相同 董事长 两票 公司决议 不成立 案例 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=7138656"
+        }
+      ]
+    },
+    {
+      "sample": "公4",
+      "id": "national_semantic_300:01c74559f48c",
+      "title": "缓刑考验期内任职",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "最高检2022年浙江某县监督案例涉及缓刑及法定代表人登记。",
+      "limits": "旧法、登记资格和时间窗口不同。不能证明现行第178条下考验期内可任董事。",
+      "query": "缓刑期间 不得担任 法定代表人 公司法 178 登记 案例 董事",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://www.spp.gov.cn/spp/xsdfljd/202208/t20220824_573851.shtml"
+        }
+      ]
+    },
+    {
+      "sample": "公5",
+      "id": "national_semantic_300:7762c6e95365",
+      "title": "唯一股东失权",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "江苏法院网失权案例存在多名股东。",
+      "limits": "缺唯一股东丧失全部股权后无其他股东承接的条件。",
+      "query": "唯一股东 失权 一人公司 失权案 其他股东 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://www.jsfy.gov.cn/article/107601.html"
+        }
+      ]
+    },
+    {
+      "sample": "公6",
+      "id": "national_semantic_300:d859e68d4739",
+      "title": "不召开会议阻断回购",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "（2022）新2301民初2483号转载有长期未就分红开会主张，涉及有限责任公司和盈利证据。",
+      "limits": "不符合现行第161条非公开股份公司条件。需五年具备分配条件且程序障碍是决定性理由。",
+      "query": "未召开股东会 连续五年 股权回购 不分红 法院 支持 案号",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=6164419"
+        }
+      ]
+    },
+    {
+      "sample": "合1",
+      "id": "national_semantic_300:1300da42a1e1",
+      "title": "未到期债务抵充",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "上海海事法院2021年代理合同案适用指定抵充。",
+      "limits": "题设要求所有债务未到期且未指定，不能用于填补该分支。",
+      "query": "民法典 560 均未到期 债务 抵充 判决 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://www.hshfy.sh.cn/shfy/web/xxnr.jsp?pa=aaWQ9MjAyMDIwMzEmeGg9MSZsbWRtPWxtNTE5z&zd=xwzx"
+        }
+      ]
+    },
+    {
+      "sample": "合2",
+      "id": "national_semantic_300:8aec866968cd",
+      "title": "保理融资和报酬分配",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "第768条，多个保理人均未登记、未通知，融资与服务报酬并存。",
+      "limits": "需判决列明两类基数及分配理由。",
+      "query": "多重保理 服务报酬和融资款 比例 第768条 判决 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+        }
+      ]
+    },
+    {
+      "sample": "合3",
+      "id": "national_semantic_300:55a1044253f2",
+      "title": "多个保理人同时登记或通知",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "第768条，登记时间相同或无登记而通知同时到达。",
+      "limits": "同日不足以认定同时。需登记后台顺序或送达证据。",
+      "query": "多重保理 同时通知 同时登记 顺位 判决 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+        }
+      ]
+    },
+    {
+      "sample": "合4",
+      "id": "deep_semantics_exposed:d5f89a9ecf58",
+      "title": "抵押登记和质物交付同时",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "第415条按登记、交付时间顺序。",
+      "limits": "需同一标的且两时点确实不可排序，不能仅凭同日。",
+      "query": "抵押登记和质物交付 同时 同一时间 415 顺位 判决",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+        }
+      ]
+    },
+    {
+      "sample": "合5",
+      "id": "deep_semantics_exposed:001dde79a493",
+      "title": "未登记动产抵押与质权",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "第403、415条及担保制度解释第54条需区分相对人类型。",
+      "limits": "仍缺已交付质权与未登记抵押竞合、法院查明善恶意及顺位的同案材料。",
+      "query": "未登记动产抵押权 与质权 清偿顺序 案例 判决",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.court.gov.cn/zixun/xiangqing/282721.html"
+        }
+      ]
+    },
+    {
+      "sample": "合6",
+      "id": "deep_semantics_exposed:d7888027517c",
+      "title": "同一动产多个价款优先权",
+      "case_match": "未命中",
+      "review": "覆盖",
+      "observation": "担保制度解释第57条第3款按登记先后排序。第2款另规定其适用条件下与后设担保的关系。",
+      "limits": "台账已提示解释。本次仅判定多个价款优先权且登记先后可分。未覆盖同刻等扩展问题。",
+      "query": "多个价款优先权 第五十七条 登记时间 案例 价款抵押权",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.court.gov.cn/zixun/xiangqing/282721.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html"
+        }
+      ]
+    },
+    {
+      "sample": "消1",
+      "id": "national_semantic_300:b328e8d1e59d",
+      "title": "消保法微额所得罚款",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "上海杨浦公布个案援引消保法第56条及反不正当竞争法。",
+      "limits": "合并依据，未分列微额所得对应罚款，不能证明上限倒挂被利用。",
+      "query": "消费者权益保护法 第五十六条 违法所得1元 罚款 行政处罚 决定书",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://wenming.shpt.gov.cn/jjpt/20250522/960034.html"
+        }
+      ]
+    },
+    {
+      "sample": "消2",
+      "id": "admin_regs_z3:89edefdbaddc",
+      "title": "条例第50条第1款",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "上海浦东强制消费案按本款警告并罚没1974元。",
+      "limits": "罚没合计不足以确定所得和罚款各自金额。先排除特别法优先。",
+      "query": "消费者权益保护法实施条例 第五十条第一款 违法所得 罚款 典型案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://wenming.shpt.gov.cn/jjpt/20250522/960034.html"
+        }
+      ]
+    },
+    {
+      "sample": "消3",
+      "id": "admin_regs_z3:f0d429ebb141",
+      "title": "条例第50条第2款",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "上海静安预付式服务未签书面合同案按本款警告。",
+      "limits": "首次轻微并及时整改，未展示所得对罚款的影响。",
+      "query": "消费者权益保护法实施条例 第五十条第二款 罚款 违法所得 案例 商业短信",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://app.www.gov.cn/govdata/gov/202403/19/513111/article.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://wenming.shpt.gov.cn/jjpt/20250522/960034.html"
+        }
+      ]
+    },
+    {
+      "sample": "消4",
+      "id": "national_static_300:b0dd32a2c904",
+      "title": "消保法第32条机关旧称",
+      "case_match": "未命中",
+      "review": "承接",
+      "observation": "2018年机构改革方案和全国人大常委会职责调整决定提供承接依据。",
+      "limits": "旧称仍在。未见消费者因该旧称而无法获得保护的个案。具体地方分工另核。",
+      "query": "消保法 第三十二条 工商行政管理部门 市监局 职责 行政判决",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.pdsjjw.gov.cn/sitesources/kflzw/page_pc/lzyw/ywyl/article611044129c7849228051e9b4421c9a32.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_3fa8291d599c4e959c83947a9900c262.html"
+        }
+      ]
+    },
+    {
+      "sample": "消5",
+      "id": "national_static_300:4943a2396ab3",
+      "title": "消保法第56条机关旧称",
+      "case_match": "相近",
+      "review": "承接",
+      "observation": "上海杨浦市场监管局实际援引第56条作出处罚。另核机构改革职责承接依据。",
+      "limits": "证明新机关实际执法，未见当事人以旧称提出抗辩并成功。",
+      "query": "消费者权益保护法 第五十六条 市监局 职权 工商 行政判决 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.pdsjjw.gov.cn/sitesources/kflzw/page_pc/lzyw/ywyl/article611044129c7849228051e9b4421c9a32.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.mofcom.gov.cn/xxgcxjpxsdzgtsshzysx/zywj/art/2018/art_3fa8291d599c4e959c83947a9900c262.html"
+        },
+        {
+          "category": "官方案例或报道",
+          "url": "https://wenming.shpt.gov.cn/jjpt/20250522/960034.html"
+        }
+      ]
+    },
+    {
+      "sample": "消6",
+      "id": "national_semantic_300:aecd00f51c54",
+      "title": "食品添加剂进口中文标签",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "食品安全法第97条需区分食品添加剂、预包装食品，第94条另有一般义务。",
+      "limits": "未核实无中文标签食品添加剂因条文差异获准进口。需查海关处理决定和适用标准。",
+      "query": "进口食品添加剂 无中文标签 不准进口 海关 案例 退运",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.samr.gov.cn/spxts/gzdt/art/2023/art_a54cbedacfd44ff5bd2b40504ea98649.html"
+        }
+      ]
+    },
+    {
+      "sample": "诉1",
+      "id": "national_semantic_300:84a30619789e",
+      "title": "无近亲属或亲属无法代理",
+      "case_match": "直接",
+      "review": "覆盖",
+      "observation": "民诉法解释第350条明确无近亲属时可指定代理人并有组织兜底。（2023）沪0110民特713号转载，独生女申请，其他亲属联系困难，委员会代理，法院援引第350条。",
+      "limits": "无近亲属分支有规则。联系不上与不存在不同，个案支持实务可处理。唯一亲属为申请人、全体拒任仍需拆分。",
+      "query": "认定无民事行为能力 特别程序 无其他近亲属 代理人 指定 申请人 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6228.html"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=5788557"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html"
+        }
+      ]
+    },
+    {
+      "sample": "诉2",
+      "id": "national_semantic_300:18e8d539d02d",
+      "title": "行为能力程度变更",
+      "case_match": "相近",
+      "review": "待查",
+      "observation": "（2024）沪0115民特175号转载认定限制民事行为能力。",
+      "limits": "未见此前已有无行为能力判决。缺新旧判决如何衔接的事实。",
+      "query": "无民事行为能力 变更为限制民事行为能力 撤销原判决 法院 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=5257357"
+        }
+      ]
+    },
+    {
+      "sample": "诉3",
+      "id": "national_semantic_300:221b22b5e65b",
+      "title": "最高审级移送或指定管辖",
+      "case_match": "未命中",
+      "review": "待查",
+      "observation": "第37至39条一般规则。",
+      "limits": "需最高法院本身成为须报上级的法院。普通提级、下交或指定管辖均不足。",
+      "query": "最高人民法院 本院 下交 下级法院 管辖 第三十九条 民事 裁定 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html"
+        }
+      ]
+    },
+    {
+      "sample": "诉4",
+      "id": "national_semantic_300:d73bfd5204f3",
+      "title": "裁定上诉能否撤回",
+      "case_match": "直接",
+      "review": "裁判",
+      "observation": "（2018）粤民辖终29号，广东高院终审准许撤回管辖权异议上诉，援引当时第173、175条。另三份转载后续判决记载最高法及鄂湘准许撤回。",
+      "limits": "否定实践中一概无法撤回。旧法时点、现行第180条及解释第335条须分读，最迟节点仍需核查。依法撤回不计利用。",
+      "query": "管辖权异议 撤回上诉 裁定 第一百八十条 法院 裁定书",
+      "sources": [
+        {
+          "category": "法院原裁定",
+          "url": "https://www.gdcourts.gov.cn/caipanwenshuxuandeng/caipanwenshuxuandeng/content/mpost_1045821.html"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=5735689"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=9016839"
+        },
+        {
+          "category": "裁判转载，待核原件",
+          "url": "https://zh.wikisource.org/?curid=10359383"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6228.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html"
+        }
+      ]
+    },
+    {
+      "sample": "诉5",
+      "id": "ji_static_audit:1fe7ac419f35",
+      "title": "一般举证期限旧条号",
+      "case_match": "未命中",
+      "review": "映射",
+      "observation": "民事证据规定第52条援引旧第65条第2款，现行民诉法第68条第2款有对应延长期限规则。",
+      "limits": "保留引文问题，未查到当事人借旧号成功阻断延期。",
+      "query": "民事诉讼证据 第五十二条 延长举证期限 民事诉讼法 第六十八条 案例",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://www.court.gov.cn/zixun/xiangqing/212721.html"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html"
+        }
+      ]
+    },
+    {
+      "sample": "诉6",
+      "id": "ji_static_audit:17b70d3328d6",
+      "title": "知识产权举证旧条号",
+      "case_match": "未命中",
+      "review": "映射",
+      "observation": "知识产权民事诉讼证据规定第2条指向旧第65条第2款，现行第68条第2款涉及法院确定证据与期限。",
+      "limits": "核查条号映射。未见因旧引文导致免于举证的决定。",
+      "query": "知识产权民事诉讼证据 第六十五条第二款 提供证据 适用 案例 法院",
+      "sources": [
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipr.mofcom.gov.cn/law/detail.shtml?id=2109"
+        },
+        {
+          "category": "规范或主管部门资料",
+          "url": "https://ipc.court.gov.cn/zh-cn/news/view-6231.html"
+        }
+      ]
+    }
+  ]
+}

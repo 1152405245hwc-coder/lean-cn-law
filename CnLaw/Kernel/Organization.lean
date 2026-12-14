@@ -1,5 +1,5 @@
 import CnLaw.Kernel.Basic
-import CnLaw.Kernel.DatedReference
+import CnLaw.Kernel.TemporalValidity
 import CnLaw.Kernel.TextPosition
 
 /-!
@@ -22,9 +22,9 @@ This module provides law-agnostic kernel primitives for:
 5. Regional / temporary adjustment or suspension of statutory provisions (`TempAdjustment`),
    strictly matching target provision, matter, and schedule before consulting territory archives
    so unrelated territory conflicts never pollute unrelated queries, separating nationwide text
-   validity (`DatedReference.ValidityStatus`) from case applicability (`CaseApplicability`),
+   validity (`TemporalValidity.ValidityStatus`) from case applicability (`CaseApplicability`),
    and refusing to presume post-expiry continuation or restoration without an explicit decision;
-6. A verified bridge from organizational authority grants to `DatedReference.BoundaryException`
+6. A verified bridge from organizational authority grants to `TemporalValidity.BoundaryException`
    enforcing grant-ID, target-scope, exception-kind, matter, territory, delegation-chain,
    interval-containment, and actual query-date binding.
 
@@ -35,7 +35,7 @@ never hardcoded here.
 
 namespace CnLaw.Organization
 
-open CnLaw.DatedReference
+open CnLaw.TemporalValidity
 
 /-! ## 1. Three-Valued Epistemic Logic -/
 
@@ -77,6 +77,13 @@ def not : FactStatus → FactStatus
 def all : List FactStatus → FactStatus
   | [] => .established
   | x :: xs => and x (all xs)
+
+/-- An established conjunct supplies no additional factual evidence or restriction. -/
+theorem established_and (a : FactStatus) : and .established a = a := by
+  cases a <;> rfl
+
+theorem and_established (a : FactStatus) : and a .established = a := by
+  cases a <;> rfl
 
 theorem and_eq_established_iff (a b : FactStatus) :
     and a b = .established ↔ a = .established ∧ b = .established := by
@@ -513,6 +520,14 @@ structure OrgId where
 (defined by versioned semantic modules rather than a closed kernel enum). -/
 structure OrgType where
   key : String
+  deriving DecidableEq, Repr, Inhabited
+
+/-- An organization reference may identify an actual named institution or a
+statutory category. A category is never a concrete institutional identity. -/
+inductive OrgRef where
+  | organization (identity : OrgId)
+  | organizationType (category : OrgType)
+  | unidentified
   deriving DecidableEq, Repr, Inhabited
 
 /-- Lifecycle and institutional-reform events for an organization. -/
@@ -1050,7 +1065,7 @@ structure CaseContext where
   deriving DecidableEq, Repr
 
 /-- Applicability of a provision to a concrete case, strictly separated from nationwide
-text validity (`DatedReference.ValidityStatus`). -/
+text validity (`TemporalValidity.ValidityStatus`). -/
 inductive CaseApplicability where
   | textNotInForce (textStatus : ValidityStatus)
   | textValidityUnknown (reason : UnknownReason)
@@ -1343,9 +1358,9 @@ def evaluateProvisionApplicability (textAnswer : ValidityAnswer)
         evaluateAdjustmentApplicability textAnswer orgs adj cid art path ctx)
       combineApplicabilities results
 
-/-! ## 7. Verified Bridge to `DatedReference.BoundaryException` (Single-Date-Source Entrypoints) -/
+/-! ## 7. Verified Bridge to `TemporalValidity.BoundaryException` (Single-Date-Source Entrypoints) -/
 
-/-- A certificate linking a `DatedReference.BoundaryException` to a registered `grantId`
+/-- A certificate linking a `TemporalValidity.BoundaryException` to a registered `grantId`
 (uniquely resolved from the verified `grants` archive — never an inline caller-supplied grant)
 and an `AuthorityRequest`. -/
 structure BoundaryExceptionCert where
@@ -1404,7 +1419,7 @@ def verifyBoundaryExceptionAt (orgs : List OrgRecord)
 
 /-- Unified single-date-source provision validity resolver backed by organizational authority
 certificates: the SAME calendar day `d` drives BOTH `verifyBoundaryExceptionAt ... d` and
-`DatedReference.resolveProvisionWith ... d`, eliminating any possibility of date divergence
+`TemporalValidity.resolveProvisionWith ... d`, eliminating any possibility of date divergence
 between certificate verification and provision validity resolution. -/
 def resolveProvisionWithOrgCerts (orgs : List OrgRecord)
     (territories : List TerritoryRecord) (terrRels : List TerritoryRelation)

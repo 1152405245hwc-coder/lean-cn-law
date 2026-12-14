@@ -16,6 +16,8 @@ def pairingReason (result : Lookup) : String :=
   | .unreadPosition => "unreadPosition"
   | .found [] => "emptyRules"
   | .found (_ :: _) => "candidates"
+  | .foundThroughParent _ [] => "emptyParentRules"
+  | .foundThroughParent _ (_ :: _) => "parentItemCandidates"
 
 /-- Candidates exist exactly when lookup returned a nonempty rule list. -/
 theorem pairingReason_candidates_iff (result : Lookup) :
@@ -30,6 +32,7 @@ theorem pairingReason_candidates_iff (result : Lookup) :
   | ambiguousPosition => decide
   | unreadPosition => decide
   | found rules => cases rules <;> simp only [pairingReason] <;> decide
+  | foundThroughParent _ rules => cases rules <;> simp only [pairingReason] <;> decide
 
 /-- Empty rules are distinct from all lookup failures. -/
 theorem pairingReason_emptyRules_iff (result : Lookup) :
@@ -44,6 +47,7 @@ theorem pairingReason_emptyRules_iff (result : Lookup) :
   | ambiguousPosition => decide
   | unreadPosition => decide
   | found rules => cases rules <;> simp only [pairingReason] <;> decide
+  | foundThroughParent _ rules => cases rules <;> simp only [pairingReason] <;> decide
 
 /-- Equal diagnostic labels do not even imply equal candidate lists. -/
 theorem pairingReason_same_label_different_rules (r : Norm) :
@@ -87,7 +91,7 @@ private def pairingFixtureProvision : Provision :=
   ⟨.registered "pairing-fixture", "test-edition", ⟨1, 0⟩, "1"⟩
 
 private def pairingFixtureSnapshot (items : List Item) : Snapshot :=
-  ⟨"pairing-fixture", "test-edition", items⟩
+  { law := "pairing-fixture", edition := "test-edition", items := items }
 
 example : pairingReason (lookup pairingFixtureProvision
     (pairingFixtureSnapshot [pairingFixtureItem])) = "emptyRules" := by decide
