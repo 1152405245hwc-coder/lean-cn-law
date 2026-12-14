@@ -14,11 +14,11 @@ namespace CnLaw.Semantics.DevelopmentPlanning
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art2p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_056", "2026-03-12", ⟨2, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_02_056", "2026-03-12", 2, "2"⟩
   quotation := "本法所称国家发展规划，是指中华人民共和国国民经济和社会发展五年规划纲要，包括根据需要提出的远景目标。"
 
 @[legal_source] def art21p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_056", "2026-03-12", ⟨21, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_02_056", "2026-03-12", 21, "1"⟩
   quotation := "国家发展规划在实施过程中经评估需要进行调整的，由国务院提出调整方案，报党中央同意后，提请全国人民代表大会常务委员会审查和批准。"
 
 /-- 同一国家发展规划、同一调整方案的已核实事件。 -/
@@ -100,7 +100,7 @@ example :
     route.expected [need, proposal, submission, approval] false = .undetermined := by decide
 
 @[legal_source] def art20p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_056", "2026-03-12", ⟨20, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_02_056", "2026-03-12", 20, "2"⟩
   quotation := "国家发展规划公布后，未经法定程序，不得调整。"
 
 /-- 已公布规划的调整时点。只识别欠缺第21条第1款步骤的情形。 -/
@@ -133,7 +133,7 @@ theorem without_approval (xs : List Step) (h : approval ∉ xs) :
   simp [prohibition, missingProcedure, procedure, steps, absent, FactStatus.and, FactStatus.not]
 
 @[legal_source] def art21p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_056", "2026-03-12", ⟨21, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_02_056", "2026-03-12", 21, "2"⟩
   quotation := "经全国人民代表大会常务委员会审查和批准的国家发展规划调整方案应当及时公布，并向全国人民代表大会下次会议报告。"
 
 /-- 获批方案的两项后续要求。报告记录以批准后首次全国人大会议为1，
