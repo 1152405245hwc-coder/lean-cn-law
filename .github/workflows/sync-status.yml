@@ -128,7 +128,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(sync): refresh public progress ledger and generated registries [skip ci]"
 
-          git pull --rebase origin main
+          generated_base=$(git rev-parse HEAD^)
+          git fetch origin main
+          remote_main=$(git rev-parse FETCH_HEAD)
+          if [ "$remote_main" != "$generated_base" ]; then
+            echo "pushed_main=false" >> "$GITHUB_OUTPUT"
+            printf '\nRemote `main` changed since generation; publication is deferred to the next push or scheduled run for full regeneration and verification.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           if git push origin HEAD:main; then
             echo "pushed_main=true" >> "$GITHUB_OUTPUT"
             printf '\nCommitted and pushed refreshed dashboards/registries directly to `main`.\n' >> "$GITHUB_STEP_SUMMARY"
@@ -136,6 +143,12 @@ jobs:
           fi
 
           echo "pushed_main=false" >> "$GITHUB_OUTPUT"
+          git fetch origin main
+          remote_main=$(git rev-parse FETCH_HEAD)
+          if [ "$remote_main" != "$generated_base" ]; then
+            printf '\nRemote `main` changed since generation; publication is deferred to the next push or scheduled run for full regeneration and verification.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "Direct push to protected main was rejected; falling back to rolling sync PR."
           git commit --amend -m "chore(sync): refresh public progress ledger and generated registries"
           branch=bot/sync-status
