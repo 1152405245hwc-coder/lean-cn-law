@@ -439,24 +439,34 @@ theorem notModel : source.quotation = "one" := rfl
         text = (ROOT / "CnLaw/Generated/ValidityEvents.lean").read_text(encoding="utf-8")
         names = re.findall(r"^def (review_[A-Za-z0-9_]+) : ReviewedValidity :=", text, re.M)
         self.assertTrue(names)
+        # One isolated module per variant, rather than restarting Lean for each
+        # registered event. The individual declaration names in the diagnostics
+        # are checked below so a single rejection cannot hide missed events.
+        self.assertEqual(len(names), len(set(names)))
+        variants = {"good": [], "raw": [], "unmarked": [], "wrong_edition": []}
         for name in names:
             ref = "CnLaw.Generated.ValidityEvents." + name
+            decl = "bound_" + name
             reading = f'{{ source := {ref}.source, methods := [.literal], conclusion := "reviewed effect", scopeNote := "fixture" }}'
-            correct = f'@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive := LegalModel.validity {reading} {ref} rfl\n'
-            good = self.audit(correct)
-            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
-            # Same value, but independent hand-rolled model isn't the registered binding.
-            raw = f'@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive := ⟨{reading}, {ref}.expected⟩\n'
-            bad = self.audit(raw)
-            self.assertNotEqual(bad.returncode, 0)
-            self.assertIn("must use LegalModel.validity", bad.stdout)
-            bad = self.audit(correct.replace(", legal_validity_event", ""))
-            self.assertNotEqual(bad.returncode, 0)
-            self.assertIn("requires legal_validity_event", bad.stdout)
+            correct = f'@[legal_model, legal_validity_event] def {decl} : LegalModel TemporalValidity.Directive := LegalModel.validity {reading} {ref} rfl\n'
+            raw = f'@[legal_model, legal_validity_event] def {decl} : LegalModel TemporalValidity.Directive := ⟨{reading}, {ref}.expected⟩\n'
             wrong_edition = reading.replace(f"{ref}.source,", f'{{ {ref}.source with provision := {{ {ref}.source.provision with edition := "unregistered-edition" }} }},')
-            bad = self.audit(raw.replace(reading, wrong_edition))
-            self.assertNotEqual(bad.returncode, 0)
-            self.assertIn("unregistered validity edition", bad.stdout)
+            variants["good"].append(correct)
+            variants["raw"].append(raw)
+            variants["unmarked"].append(correct.replace(", legal_validity_event", ""))
+            variants["wrong_edition"].append(raw.replace(reading, wrong_edition))
+        good = self.audit("".join(variants["good"]))
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        for variant, diagnostic in (
+            ("raw", "validity model must use LegalModel.validity"),
+            ("unmarked", "registered validity clause requires legal_validity_event"),
+            ("wrong_edition", "unregistered validity edition"),
+        ):
+            result = self.audit("".join(variants[variant]))
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            for name in names:
+                with self.subTest(variant=variant, event=name):
+                    self.assertIn(f"bound_{name}: {diagnostic}", result.stdout)
 
     def test_validity_attribute_cannot_mark_unrelated_helper(self):
         result = self.audit("""
