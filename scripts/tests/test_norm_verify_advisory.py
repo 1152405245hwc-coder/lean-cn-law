@@ -17,6 +17,32 @@ from norm_verify_advisory import anchor, parse_diagnostic_span
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_repeated_excerpt_does_not_hide_gap_in_another_paragraph(self):
+        from generation.build_norm_verify import (
+            complete_article_errors, full_article_conclusion, text_mapping_inventory,
+        )
+        units = {"1": "机关决定，机关执行。", "2": "应当公开结果。"}
+        units["0"] = units["1"] + "\n" + units["2"]
+        records = [dict(path=i, quote=units[i], verified=False) for i in ("1", "2")]
+
+        def binding(path, quotation, term):
+            return dict(law="fixture", edition="v1", article=1, suffix=0,
+                        paragraph=path, quotation=quotation, module="Fixture.A",
+                        declaration=term, directModel=True, registration="registered",
+                        mappedText=[dict(terms=[term])])
+
+        bindings = [binding("1", units["1"], units["1"]), binding("2", units["2"], "应当")]
+        for repeated in (False, True):
+            with self.subTest(repeated=repeated):
+                extra = [binding("1", "机关", "机关")] if repeated else []
+                mappings = text_mapping_inventory(bindings + extra)
+                verdict = full_article_conclusion(units, mappings, records, [])
+                row = dict(verdict, law="fixture", edition="v1", article=1, suffix=0,
+                           owners=["Fixture.A"])
+                errors = complete_article_errors([], [row], {"Fixture.A"})
+                self.assertEqual(len(errors), 1)
+                self.assertEqual([gap["text"] for gap in errors[0]["sourceGaps"]], ["公开结果"])
+
     def test_mapped_text_coverage_uses_unique_offsets_and_union(self):
         from generation.build_norm_verify import mapped_text_coverage, missing_text_mapping_spans
         quote = "甲及乙；乙。"
