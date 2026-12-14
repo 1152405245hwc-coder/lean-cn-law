@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.expansion_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.no_expansion"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.doubled_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.missing_or_zero"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.no_malice_proof"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.double_conserves_base"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.knowledge_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.without_notice"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.late_only"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.order_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.order_independent_of_growth"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "84",
+    "module": "CnLaw.Semantics.Economic.ECommerce.PlatformIP",
+    "theorem": "CnLaw.Semantics.ECommerce.PlatformIP.order_without_expansion"
+  }
+]
