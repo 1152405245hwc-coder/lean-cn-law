@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.AntiOrganizedCrime
 open CnLaw Organization
 
 @[legal_source] def art27p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_08_003", "2021-12-24", ⟨27, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_08_003", "2021-12-24", 27, "2"⟩
   quotation := "公安机关核查黑社会性质组织犯罪线索，发现涉案财产有灭失、转移的紧急风险的，经设区的市级以上公安机关负责人批准，可以对有关涉案财产采取紧急止付或者临时冻结、临时扣押的紧急措施，期限不得超过四十八小时。期限届满或者适用紧急措施的情形消失的，应当立即解除紧急措施。"
 
 /-- 按原文顺序分别为紧急止付、临时冻结、临时扣押。 -/
@@ -126,7 +126,7 @@ example :
     releaseDue 60 60 .negated = .established := by decide
 
 @[legal_source] def art71 : LawSource.SourceText where
-  provision := ⟨.registered "cn_08_003", "2021-12-24", ⟨71, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_08_003", "2021-12-24", 71, "1"⟩
   quotation := "金融机构等相关单位未依照本法第二十七条规定协助公安机关采取紧急止付、临时冻结措施的，由公安机关责令改正；拒不改正的，由公安机关处五万元以上二十万元以下罚款，并对直接负责的主管人员和其他直接责任人员处五万元以下罚款；情节严重的，公安机关可以建议有关主管部门对直接负责的主管人员和其他直接责任人员依法给予处分。"
 
 @[legal_model] def assistance : LegalModel (List Measure) :=
