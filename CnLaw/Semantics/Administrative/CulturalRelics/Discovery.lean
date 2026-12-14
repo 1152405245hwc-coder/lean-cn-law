@@ -21,11 +21,11 @@ private def anyStatus {α : Type} (items : List α) (status : α → FactStatus)
 /-! ## 第46条 -/
 
 @[legal_source] def discoveryText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨46, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_004", "2025-03-01", 46, "1"⟩
   quotation := "在建设工程、农业生产等活动中，任何单位或者个人发现文物或者疑似文物的，应当保护现场，立即报告当地文物行政部门；文物行政部门应当在接到报告后二十四小时内赶赴现场，并在七日内提出处理意见。文物行政部门应当采取措施保护现场，必要时可以通知公安机关或者海上执法机关协助；发现重要文物的，应当立即上报国务院文物行政部门，国务院文物行政部门应当在接到报告后十五日内提出处理意见。"
 
 @[legal_source] def ownershipText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨46, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_004", "2025-03-01", 46, "2"⟩
   quotation := "依照前款规定发现的文物属于国家所有，任何单位或者个人不得哄抢、私分、藏匿。"
 
 /-- 文物、疑似文物任一类别均可触发保护和报告义务。 -/
@@ -96,7 +96,7 @@ example :
 /-! ## 第76条 -/
 
 @[legal_source] def sortingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨76, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_004", "2025-03-01", 76, "1"⟩
   quotation := "银行、冶炼厂、造纸厂以及废旧物资回收单位，应当与当地文物行政部门共同负责拣选掺杂在金银器和废旧物资中的文物。拣选文物除供银行研究所必需的历史货币可以由中国人民银行留用外，应当移交当地文物行政部门。移交拣选文物，应当给予合理补偿。"
 
 /-- 四类单位中任一身份即可满足共同拣选的单位身份条件。 -/
@@ -179,7 +179,7 @@ example :
 /-! ## 第91条 -/
 
 @[legal_source] def sanctionText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_004", "2025-03-01", ⟨91, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_004", "2025-03-01", 91, "1"⟩
   quotation := "有下列行为之一的，由县级以上人民政府文物行政部门会同公安机关、海上执法机关追缴文物，给予警告；情节严重的，对单位处十万元以上三百万元以下的罚款，对个人处五千元以上五万元以下的罚款：（一）发现文物隐匿不报或者拒不上交；（二）未按照规定移交拣选文物。"
 
 /-- 第一项的隐匿不报与拒不上交为两个选择分支，第二项独立成立。 -/
