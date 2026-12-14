@@ -15,7 +15,7 @@ namespace CnLaw.Semantics.Counterterrorism.AssetFreeze
 open CnLaw CnLaw.Organization CnLaw.Semantics.FixedFine
 
 @[legal_source] def art14 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_060", "2018-04-27", ⟨14, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_060", "2018-04-27", 14, "1"⟩
   quotation := "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织和人员的资金或者其他资产，应当立即予以冻结，并按照规定及时向国务院公安部门、国家安全部门和反洗钱行政主管部门报告。"
 
 /-- 金融机构、特定非金融机构各自负有义务。 -/
@@ -126,11 +126,11 @@ example : performance.expected .established
     (fun x => if x = .aml then .negated else .established) = .negated := by decide
 
 @[legal_source] def art15 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_060", "2018-04-27", ⟨15, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_060", "2018-04-27", 15, "2"⟩
   quotation := "国家反恐怖主义工作领导机构作出撤销认定的决定的，由国家反恐怖主义工作领导机构的办事机构予以公告；资金、资产已被冻结的，应当解除冻结。"
 
 @[legal_source] def art95 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_060", "2018-04-27", ⟨95, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_060", "2018-04-27", 95, "1"⟩
   quotation := "对依照本法规定查封、扣押、冻结、扣留、收缴的物品、资金等，经审查发现与恐怖主义无关的，应当及时解除有关措施，予以退还。"
 
 
@@ -156,7 +156,7 @@ example : release.expected .established .established .undetermined = .establishe
     release.expected .negated .established .established = .negated := by decide
 
 @[legal_source] def art83 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_060", "2018-04-27", ⟨83, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_060", "2018-04-27", 83, "1"⟩
   quotation := "金融机构和特定非金融机构对国家反恐怖主义工作领导机构的办事机构公告的恐怖活动组织及恐怖活动人员的资金或者其他资产，未立即予以冻结的，由公安机关处二十万元以上五十万元以下罚款，并对直接负责的董事、高级管理人员和其他直接责任人员处十万元以下罚款；情节严重的，处五十万元以上罚款，并对直接负责的董事、高级管理人员和其他直接责任人员，处十万元以上五十万元以下罚款，可以并处五日以上十五日以下拘留。"
 
 /-- 直接负责的董事、高级管理人员和其他直接责任人员均须单独核责。 -/
