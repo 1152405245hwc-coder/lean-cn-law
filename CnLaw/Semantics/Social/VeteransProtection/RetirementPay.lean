@@ -27,23 +27,23 @@ open CnLaw CnLaw.Organization CnLaw.TimePeriod
   monthly : FactStatus
 
 @[legal_source] def art21p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨21, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 21, "1"⟩
   quotation := "对退役的军官，国家采取退休、转业、逐月领取退役金、复员等方式妥善安置。"
 
 @[legal_source] def art21p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨21, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 21, "4"⟩
   quotation := "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。"
 
 @[legal_source] def art22p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨22, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 22, "1"⟩
   quotation := "对退役的军士，国家采取逐月领取退役金、自主就业、安排工作、退休、供养等方式妥善安置。"
 
 @[legal_source] def art22p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨22, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 22, "2"⟩
   quotation := "服现役满规定年限，以逐月领取退役金方式安置的，按照国家有关规定逐月领取退役金。"
 
 @[legal_source] def art24p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨24, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 24, "1"⟩
   quotation := "退休、转业、逐月领取退役金、复员、自主就业、安排工作、供养等安置方式的适用条件，按照相关法律法规执行。"
 
 
@@ -69,15 +69,15 @@ theorem monthly_iff (p : Placement) :
   cases p.officer <;> cases p.nco <;> simp [FactStatus.or]
 
 @[legal_source] def art22p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨22, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 22, "3"⟩
   quotation := "服现役不满规定年限，以自主就业方式安置的，领取一次性退役金。"
 
 @[legal_source] def art23p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨23, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 23, "1"⟩
   quotation := "对退役的义务兵，国家采取自主就业、安排工作、供养等方式妥善安置。"
 
 @[legal_source] def art23p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨23, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 23, "2"⟩
   quotation := "以自主就业方式安置的，领取一次性退役金。"
 
 
@@ -115,7 +115,7 @@ https://www.mva.gov.cn/sy/xx/bnxx/202408/t20240802_432456.html
 仅比较两版同时适用时各款的正面条件，不把一款未命中解释为禁止给付。 -/
 
 @[legal_source] def regulation21p1 : LawSource.SourceText where
-  provision := ⟨.pending "moj-1730" "退役军人安置条例", "2024-09-01", ⟨21, 0⟩, "1"⟩
+  provision := ⟨.pending "moj-1730" "退役军人安置条例", "2024-09-01", 21, "1"⟩
   quotation := "对自主就业的退役军士和义务兵，根据其服现役年限发放一次性退役金。"
 
 @[legal_model] def regulationBasis : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -134,7 +134,7 @@ theorem nco_scope_difference (short : FactStatus) :
   cases short <;> decide
 
 @[legal_source] def art27p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_026", "2021-01-01", ⟨27, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_026", "2021-01-01", 27, "1"⟩
   quotation := "以逐月领取退役金方式安置的退役军官和军士，被录用为公务员或者聘用为事业单位工作人员的，自被录用、聘用下月起停发退役金，其待遇按照公务员、事业单位工作人员管理相关法律法规执行。"
 
 
