@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.effective_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.objection_window_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.unknown_count"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.missing_count"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.notice_day_edges"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.ready_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.not_received"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.wait_for_unfinished"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.statement_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.books_balance"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.exclusive_residuals"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.refund_positive_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "51",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.payout_edges"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.shareLoss_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.no_shortfall_at_equality"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "54",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement",
+    "theorem": "CnLaw.Semantics.Partnership.ExitSettlement.loss_while_waiting"
+  }
+]
