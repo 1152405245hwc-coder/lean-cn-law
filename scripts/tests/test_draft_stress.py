@@ -4,6 +4,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import draft_stress as d
+import edition_links as ed
 from draft_schedule import analyze_schedule
 
 
@@ -43,6 +45,45 @@ class TextTests(unittest.TestCase):
         self.assertEqual([r["effect"] for r in actual["impacted"]], ["deletion_marker", "title_only", "deletion_marker"])
         self.assertEqual(actual["impacted"][-1]["source_type"], "internal")
 
+    def test_internal_chain_preserves_the_full_citation_and_target(self):
+        citation = "本法第一条第二款第（一）项、第三条之一以及第4条"
+        base = "第一条 甲。\n第三条之一 乙。\n第四条 丙。\n第五条 见" + citation + "。"
+        draft = base.replace("乙。", "丁。").replace("丙。", "（删去）")
+        hits = d.analyze("测试", base, draft, [])["impacted"]
+        self.assertEqual([(r["target_article"], r["effect"]) for r in hits],
+                         [("3-1", "edited"), ("4", "deletion_marker")])
+        for row in hits:
+            self.assertEqual((row["source_article"], row["source_type"], row["quote"]),
+                             ("5", "internal", citation))
+
+    def test_internal_range_uses_known_numbers_from_both_versions(self):
+        base = "第二条 首。\n第三条 旧。\n第十条 尾。\n第十一条 适用本条例第二条至第十条。"
+        draft = base.replace("第三条 旧。", "第二条之一 新。")
+        result = d.analyze("测试", base, draft, [])
+        self.assertEqual([(r["target_article"], r["effect"], r["basis"]) for r in result["impacted"]],
+                         [("2-1", "added", "range"), ("3", "missing", "range")])
+        rendered = d.report(dict(result, sha256={}, z3_version="test", claims=0))
+        self.assertEqual(rendered.count("区间候选"), 2)
+
+    def test_internal_ranges_do_not_infer_unstated_targets(self):
+        for text, expected in (
+            ("本法第三条", ["3"]),
+            ("本办法第十条至第一条", []),  # reversed
+            ("本办法第十条至第三条", ["3"]),
+            ("本规定第一条到第九条", ["9"]),  # unknown endpoint
+            ("本法第一条、三条", []),  # omitted 第
+            ("本法第一、三条", []),  # omitted 条
+            ("本法第一条至十条", []),
+            ("本法第一条、第三款、第四项", []),
+            ("本法第一条。《其他法》第三条", []),
+            ("本法第一条、本法第三条", ["3"]),
+            ("本法第一条、第三条至第十条", ["3"]),
+        ):
+            with self.subTest(text=text):
+                base = "第一条 首。\n第三条 旧。\n第十条 尾。\n第十一条 见" + text + "。"
+                hits = d.analyze("测试", base, base.replace("旧。", "新。"), [])["impacted"]
+                self.assertEqual([r["target_article"] for r in hits], expected)
+
     def test_real_historical_reference_keeps_printed_number(self):
         refs = d.external("《中华人民共和国民事诉讼法》")
         linked = [r for r in refs if r.get("printed_article") == "209" and r.get("aligned_article") == "220"]
@@ -51,6 +92,55 @@ class TextTests(unittest.TestCase):
         actual = d.analyze("测试", "第二百二十条 原文", "第二百二十条 新稿", linked)
         self.assertTrue(actual["impacted"])
         self.assertTrue(all(r["basis"] == "historical_text_match" for r in actual["impacted"]))
+
+    def test_real_351_reference_retains_both_locations_and_source(self):
+        with patch("draft_references.incoming", return_value=[]):
+            refs = d.external("民事诉讼法")
+        linked = [r for r in refs if r["source_article"].endswith("/第351条.md")
+                  and r["printed_article"] == "201"]
+        self.assertEqual(len(linked), 2)
+        self.assertEqual({(r["basis"], r["target_article"]) for r in linked},
+                         {("historical_number_only", "201"), ("historical_text_match", "205")})
+        sources = ed.jl.read_rows(ed.jl.SOURCES)
+        hit = next(h for h in ed.jl.read_rows(ed.jl.CITATIONS)
+                   if h.get("article") == 201 and h["target"] == "cn_09_003"
+                   and h["file"] == "第351条.md" and sources[h["source"]]["tip"])
+        expected = ed.jl.expand(hit, sources[hit["source"]])
+        for row in linked:
+            self.assertEqual((row["printed_article"], row["aligned_article"], row["edition_status"]),
+                             ("201", "205", "renumbered"))
+            for key, original in (("source_article", "source_path"), ("source_url", "url"),
+                                  ("source_line", "source_line"), ("quote", "quote"),
+                                  ("source_title", "source_title"), ("event_date", "event_date")):
+                self.assertEqual(row[key], expected[original])
+        # Synthetic draft bodies, with the real retained citation as the input evidence.
+        actual = d.analyze("测试", "第二百零五条 原文", "第二百零五条 新稿", linked)
+        self.assertEqual([(r["basis"], r["target_article"]) for r in actual["impacted"]],
+                         [("historical_text_match", "205")])
+        rendered = d.report(dict(actual, sha256={}, z3_version="not run", claims=0))
+        self.assertIn("原引第 201 条", rendered)
+        self.assertIn("→ 205", rendered)
+        self.assertIn(expected["url"], rendered)
+
+    def test_unaligned_references_do_not_suggest_a_location(self):
+        for title, outcome in (("刑事诉讼法", "no_window"), ("民事诉讼法", "text_changed")):
+            with self.subTest(outcome=outcome), patch("draft_references.incoming", return_value=[]):
+                refs = [r for r in d.external(title) if r["edition_status"] == outcome]
+                self.assertTrue(refs)
+                self.assertTrue(all(r["aligned_article"] is None and r["basis"] == "explicit"
+                                    and r["printed_article"] == r["target_article"] for r in refs))
+
+    def test_no_window_forgery_is_rejected_before_draft_display(self):
+        rows = ed.jl.read_rows(ed.OUT)
+        row = next(r for r in rows if r["law_id"] == "cn_09_001" and r["original"] == [149, 0]
+                   and r["outcome"] == "no_window")
+        row["current"] = [205, 0]
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "alignments.jsonl"
+            out.write_bytes(ed.jl.jsonl(rows).encode("utf-8"))
+            with patch.object(ed, "OUT", out), patch("draft_references.incoming", return_value=[]):
+                with self.assertRaisesRegex(ValueError, "no_window"):
+                    d.external("刑事诉讼法")
 
     def test_reject_truncated_compounds_and_expiry(self):
         for text in ("1年6个月以上", "不超过1年6个月", "不低于1元5分", "届满三日后", "期满两年",

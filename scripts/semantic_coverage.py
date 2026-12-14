@@ -18,16 +18,61 @@ SECTION = re.compile(
     r'^def s_\w+ : Sec := ⟨"(?P<law>cn_\d+_\d+)#(?:art(?P<number>\d+(?:_\d+)?)|body)", '
     r'"(?P=law)", \d+, \.inForce,', re.MULTILINE
 )
+_MODULE_NAME = r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*"
+_GENERATED_LINE = re.compile(
+    rf'^(?:import (?P<module>{_MODULE_NAME})|namespace {_MODULE_NAME}|'
+    rf'open {_MODULE_NAME}(?: {_MODULE_NAME})*|def s_\w+ : Sec := ⟨(?:'
+    r'(?<![\w#])"[^"\\\r\n]*(?:\\[^\r\n][^"\\\r\n]*)*"|'
+    r'[\w \t.,:()\[\]{}⟨⟩#])*⟩)[ \t]*(?:--[^\r\n]*)?\r?$',
+    re.MULTILINE,
+)
+_PREFIX_TRIVIA = re.compile(r"\s+|--[^\n]*|/-")
+_COMMENT_TOKEN = re.compile(r"/-|-/")
+_PART_SUFFIX = re.compile(r"\.Part(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2,})\Z")
+
+
+def _generated_lines(source: str):
+    """Stop at the first line outside the generator's restricted format."""
+    pos = 0
+    imports = True
+    while pos < len(source):
+        trivia = _PREFIX_TRIVIA.match(source, pos)
+        if trivia is not None:
+            pos = trivia.end()
+            if trivia[0] == "/-":
+                depth = 1
+                while depth:
+                    end = _COMMENT_TOKEN.search(source, pos)
+                    if end is None:
+                        return
+                    depth += 1 if end[0] == "/-" else -1
+                    pos = end.end()
+            continue
+        line = _GENERATED_LINE.match(source, pos)
+        if line is None or (line["module"] is not None and not imports):
+            return
+        if line["module"] is None:
+            imports = False
+        yield line
+        pos = line.end()
 
 
 def _live_articles(root: Path, statute: dict) -> set[str]:
     """Use actual live article IDs, including insertions, never 1..article_count."""
     module = root.joinpath(*statute["module"].split("."))
-    paths = [module.with_suffix(".lean"), *sorted(module.glob("Part*.lean"))]
+    lines = list(_generated_lines(module.with_suffix(".lean").read_text(encoding="utf-8")))
+    imports = {
+        line["module"] for line in lines
+        if line["module"] and line["module"].rsplit(".", 1)[0] == statute["module"]
+        and _PART_SUFFIX.search(line["module"])
+    }
+    for name in sorted(imports):
+        path = root.joinpath(*name.split(".")).with_suffix(".lean")
+        lines.extend(_generated_lines(path.read_text(encoding="utf-8")))
     return {
         match["number"] or "body"
-        for path in paths
-        for match in SECTION.finditer(path.read_text(encoding="utf-8"))
+        for line in lines
+        for match in SECTION.finditer(line[0])
         if match["law"] == statute["law_id"]
     }
 

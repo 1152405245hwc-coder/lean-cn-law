@@ -442,7 +442,7 @@ def render_outputs(root=ROOT, destination=None):
 
 
 def build(root=ROOT, destination=None, check=False):
-    from site_output import write_if_changed
+    from generation.site_output import write_if_changed
     from sync_registry import reuse_theorem_scans
 
     # The community website and portable exports run this entry point directly.

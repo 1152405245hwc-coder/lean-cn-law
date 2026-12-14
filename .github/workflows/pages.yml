@@ -6,9 +6,17 @@ on:
     paths:
       - "site/**"
       - "scripts/build_site.py"
-      - "scripts/site_output.py"
+      - "scripts/generation/__init__.py"
+      - "scripts/generation/site_output.py"
       - "scripts/build_review.py"
       - "scripts/build_defect_ledger.py"
+      - "scripts/law_departments.py"
+      - "scripts/national_batch_audit.py"
+      - "scripts/china_law_mirror.py"
+      - "scripts/parsers.py"
+      - "scripts/civil_sources.py"
+      - "scripts/civil_source_specs.json"
+      - "scripts/court_sources.py"
       - "scripts/review_ledger.py"
       - "scripts/semantic_coverage.py"
       - "scripts/sync_registry.py"
@@ -37,23 +45,19 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 jobs:
-  deploy:
+  build:
     # Sync jobs may write back with [skip ci]. Compare their starting SHA with
     # main at completion, even if another commit followed the write-back.
     if: >-
       github.event_name != 'workflow_run' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha != github.sha)
     concurrency:
-      group: pages
+      group: pages-build
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out current main
         uses: actions/checkout@v5
@@ -66,18 +70,32 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
       - name: Build and check the complete site before upload
-        run: |
-          python3 scripts/build_site.py --check-links
-          touch site/.nojekyll
+        run: python3 scripts/build_site.py --check-links --output-dir build/site
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: build/site
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for artifact propagation
+        run: sleep 3
 
       - name: Deploy to GitHub Pages
         id: deployment

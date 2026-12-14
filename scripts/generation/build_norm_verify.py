@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import json
 import os
 from pathlib import Path
@@ -30,11 +31,36 @@ def lean_name(value: str) -> str:
 def render_argument(argument: dict[str, str], output: Path) -> str:
     if set(argument) == {"declaration"}:
         return lean_name(argument["declaration"])
+    if set(argument) == {"model_source"}:
+        return f"({lean_name(argument['model_source'])}.reading.source)"
+    if set(argument) == {"supporting_model_source"}:
+        row = argument["supporting_model_source"]
+        if set(row) != {"model", "law", "edition", "article", "suffix", "path"}:
+            raise ValueError("Supporting source requires an exact registered position")
+        if (type(row["suffix"]) is not int or row["suffix"] < 0 or
+            not all(isinstance(row[k], str) and row[k].strip() for k in ("law", "edition", "path"))):
+            raise ValueError("Invalid supporting model source")
+        article = row["article"]
+        if type(article) is int and article >= 0:
+            if article == 0 and row["suffix"]:
+                raise ValueError("Unnumbered body cannot have an inserted suffix")
+            # Preserve existing generated output while old reviewed registrations migrate.
+            identity = f"⟨{article},{row['suffix']}⟩"
+        elif isinstance(article, str) and row["suffix"] == 0:
+            from parsers import DOTTED, lean_article_id, parse_article_identity
+            if not re.fullmatch(DOTTED, article):
+                raise ValueError("Invalid dotted article identity")
+            identity = lean_article_id(parse_article_identity(f"第{article}条"))
+        else:
+            raise ValueError("Invalid supporting model source article")
+        lit = lambda key: json.dumps(row[key], ensure_ascii=False)
+        return (f"(CnLaw.LegalModel.supportingSource {lean_name(row['model'])} "
+                f"⟨.registered {lit('law')}, {lit('edition')}, {identity}, {lit('path')}⟩)")
     if set(argument) == {"text"}:
         path = ROOT / argument["text"]
         if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():
             raise ValueError(f"Missing or invalid corpus source: {argument['text']}")
-        return f"(include_str {json.dumps(os.path.relpath(path, output.parent))})"
+        return f"(include_str {json.dumps(Path(os.path.relpath(path, output.parent)).as_posix())})"
     raise ValueError(f"Unsupported argument registration: {argument}")
 
 
@@ -55,6 +81,43 @@ def reviewed_sections() -> dict[str, str]:
     if remainder.strip():
         raise ValueError("Unregistered witness commands outside a reviewed section")
     return sections
+
+
+def render_review_scope(body: str, parent_evidence: bool) -> str:
+    """Only explicitly reviewed multi-item witnesses use their recorded parent.
+    The lexical migration changes the generic unqualified lookup identifier,
+    never a quotation, comment, qualified List.lookup, or legal declaration.
+    """
+    if not parent_evidence:
+        return body
+    from semantic_mutation_check import mask_lean_source
+    masked = mask_lean_source(body)
+    matches = list(re.finditer(r"(?<![\w.])lookup(?![\w])", masked))
+    if not matches:
+        raise ValueError("Parent-evidence witness does not call lookup")
+    for match in reversed(matches):
+        body = body[:match.start()] + "lookupRecordedParent" + body[match.end():]
+    return "-- Reviewed group explicitly compares parent records by exact item quotations.\n" + body
+
+
+def render_witness_sources(body: str, aliases: dict, output: Path) -> str:
+    """Read existing reviewer references from bound models, not raw source declarations."""
+    if not aliases:
+        return body
+    from semantic_mutation_check import mask_lean_source
+    masked = mask_lean_source(body)
+    replacements = []
+    for name, argument in aliases.items():
+        if not name.isidentifier() or set(argument) not in ({"model_source"}, {"supporting_model_source"}):
+            raise ValueError(f"Invalid bound source projection: {name}")
+        matches = list(re.finditer(r"(?<![\w.])" + re.escape(name) + r"(?![\w])", masked))
+        if not matches:
+            raise ValueError(f"Unused bound source projection: {name}")
+        term = render_argument(argument, output)
+        replacements.extend((m.start(),m.end(),term) for m in matches)
+    for start,end,term in sorted(replacements, reverse=True):
+        body = body[:start] + term + body[end:]
+    return "-- Reviewed witness citations are projected from bound models.\n" + body
 
 
 def regression_key(check: dict) -> tuple[str, tuple[str, ...]]:
@@ -139,6 +202,10 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
     else:
         model_modules = sorted({lean_name(i) for group in registrations["groups"] for i in group["imports"]
                                 if i.startswith("CnLaw.Semantics.")})
+    # Edition owners are independent model metadata; discover them even
+    # when no article-specific review imports the common module yet.
+    from verification.check_semantics_conformance import edition_owner_candidates
+    model_modules = sorted(set(model_modules) | edition_owner_candidates(ROOT))
     subprocess.run(["lake", "build", "CnLawNormVerify.Discovery", *model_modules], cwd=ROOT, check=True)
     scanner = "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n"
     with tempfile.TemporaryDirectory() as tmp:
@@ -147,6 +214,15 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
         result = subprocess.run(["lake", "env", "lean", str(driver)], cwd=ROOT, check=True,
                                 text=True, capture_output=True)
     records = [json.loads(line) for line in result.stdout.splitlines()]
+    for record in records:
+        if record["kind"] == "versioned_lineage":
+            changes = record["changes"]
+            if not changes:
+                print(f"PENDING [provision lineage] {record['declaration']}: no registered relation supplied (not a finding of no inheritance)")
+            for row in changes:
+                print(f"DECLARED [provision lineage] {record['declaration']}: {row['event']}, "
+                      f"{len(row['before'])} before / {len(row['after'])} after; "
+                      "exact registered endpoint evidence is checked by conformance")
     bindings = [r for r in records if r["kind"] in {"scope", "value"}]
     models = [r for r in records if r["kind"] == "model"]
     model_types = [r for r in records if r["kind"] == "model_type"]
@@ -203,7 +279,7 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
     print(f"NormVerify discovery: {len(bindings)} binding(s), {len(declarations)} declared legal source(s) in "
           f"{len(marked)} module(s); {len(set(model_modules) - marked)} consulted model/import candidates unclassified "
           "(informational, not a coverage denominator).")
-    return bindings
+    return bindings + [r for r in records if r["kind"] == "edition_family"]
 
 
 def load_national_index() -> list[dict]:
@@ -214,6 +290,36 @@ def norm_data_module(meta: dict) -> str | None:
     # The national S/N module hierarchy is defined by the existing skeleton compiler.
     module = meta["module"].replace("CnLawNational.S.", "CnLawNational.N.", 1)
     return module if ROOT.joinpath(*module.split(".")).with_suffix(".lean").is_file() else None
+
+
+def national_validity_anchors() -> list[dict]:
+    catalogue = json.loads((ROOT / "corpus/catalog/sources.json").read_text(encoding="utf-8"))
+    return catalogue.get("commencement_provisions", [])
+
+
+def with_validity_snapshots(registrations: dict) -> dict:
+    """Derive additional reviewed snapshots from existing pinned national anchors."""
+    data = deepcopy(registrations)
+    groups = {g["module"]: g for g in data["groups"]}
+    index = {m["law_id"]: m for m in load_national_index()}
+    for anchor in national_validity_anchors():
+        meta = index[anchor["law_id"]]
+        owner = f"CnLaw.Generated.{meta['department_en']}.NormVerify"
+        norm = norm_data_module(meta)
+        if owner not in groups or norm is None:
+            continue
+        current = [s for s in data["sources"]
+                   if (s["law"], s["edition"]) == (anchor["law_id"], anchor["edition"])]
+        if current:
+            continue  # exact existing registration checked by normal resolution
+        name = f"CnLawNormVerify.TemporalValidity.snapshot_{anchor['law_id']}_{anchor['edition'].replace('-', '_')}"
+        data["sources"].append({"declaration": lean_name(name), "owner": owner,
+                                "law": anchor["law_id"], "edition": anchor["edition"],
+                                "effective": meta["effective_date"], "sha256": meta["sha256"],
+                                "items": norm + ".items", "statute": meta["module"] + ".statute",
+                                "fingerprint": meta["module"] + ".sha256"})
+        groups[owner]["sources"].append(name)
+    return data
 
 
 def registration_candidates(claim: dict, index: list[dict]) -> list[dict]:
@@ -244,6 +350,22 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
     reviewed = {regression_key(c) for c in json.loads(REQUIRED_REGRESSIONS.read_text(encoding="utf-8"))}
     seen: dict[tuple, list[set[str]]] = {}
     for b in bindings:
+        if b.get("kind") == "edition_family":
+            for name in b["names"]:
+                candidates = [s for s in sources.values()
+                              if (s["law"], s["edition"]) == (name["law"], name["edition"])]
+                if len(candidates) != 1:
+                    print(f"PENDING [edition name evidence] {b['declaration']} {name['edition']}: no unique reviewed national snapshot")
+                    continue
+                source = candidates[0]
+                checks.setdefault(source["owner"], []).append({
+                    "function": "CnLawNormVerify.editionNameRegressions",
+                    "arguments": [{"declaration": lean_name(b["declaration"])},
+                                  {"declaration": source["declaration"]},
+                                  {"declaration": source["statute"]}],
+                    "ownerImport": lean_name(b["module"])})
+                print(f"MATCHED [edition name evidence] {b['declaration']} {name['edition']} (identity only)")
+            continue
         # Distinct typed aspects of one rule may reuse the same model/reading;
         # an overlapping same-type comparison remains a duplicate diagnostic.
         key = tuple(b[k] for k in ("registration", "law", "title", "edition", "article", "suffix", "paragraph", "kind", "quotation")) + (b.get("meaningType"),)
@@ -253,6 +375,7 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
                 raise ValueError(f"Duplicate or overlapping discovered binding: {b['declaration']}")
         seen.setdefault(key, []).append(models)
         resolved = []
+        matched_validity = False
         for claim in [b, *b.get("supporting", [])]:
             if claim["registration"] == "pending":
                 print_registration_candidates(claim, index, b["declaration"])
@@ -278,6 +401,20 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
             # sources have independent evidence checks; missing historical Norm
             # must not suppress a supported current-edition projection.
             if len(resolved) == 1:
+                if b.get("validityEvent") and any(
+                    a["effect_only"] and (a["law_id"], a["edition"], a["article"], str(a["paragraph"]), a["quotation"]) ==
+                    (b["law"], b["edition"], b["article"], b["paragraph"], b["quotation"])
+                    for a in national_validity_anchors()
+                ):
+                    owner_group = groups.get(owner)
+                    if owner_group and source["declaration"] in owner_group["sources"]:
+                        checks.setdefault(owner, []).append({
+                            "function": "CnLawNormVerify.TemporalValidity.commencementRegressions",
+                            "arguments": [{"declaration": lean_name(b["declaration"])},
+                                          {"declaration": source["declaration"]}],
+                            "ownerImport": lean_name(b["module"])})
+                        matched_validity = True
+                        print(f"MATCHED [commencement projection] {b['declaration']} (only exact whole-instrument date)")
                 for projection in b.get("enumerationProjections", []):
                     owner_group = groups.get(owner)
                     if (not owner_group or b["module"] not in owner_group["imports"]
@@ -291,6 +428,8 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
                     checks.setdefault(owner, []).append(check)
                     print(f"MATCHED [enumeration projection] {projection} (primary anchor only)")
         else:
+            if matched_validity:
+                continue
             # The existing generated groups specify available snapshots. Choose a group that
             # already imports the model and every snapshot; never manufacture a cycle.
             source_names = list(dict.fromkeys(s["declaration"] for s in resolved))
@@ -314,6 +453,7 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
 
 
 def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path, str]:
+    registrations = with_validity_snapshots(registrations)
     sources = registered_sources(registrations)
     discovered = resolve_discovered(discover_bindings(registrations) if bindings is None else bindings, sources, registrations)
     require_reviewed_regressions(registrations, [c for checks in discovered.values() for c in checks])
@@ -335,6 +475,11 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             raise ValueError(f"Duplicate imports in {module}")
         owned = []
         extra_imports = ["CnLawNormVerify.Adapter"]
+        extra_imports.extend(c["ownerImport"] for c in discovered.get(module, [])
+                             if c.get("ownerImport"))
+        if any(c["function"] == "CnLawNormVerify.TemporalValidity.commencementRegressions"
+               for c in discovered.get(module, [])):
+            extra_imports.append("CnLawNormVerify.TemporalValidity")
         for name in group.get("sources", []):
             source = sources[name]
             if source["owner"] == module:
@@ -346,6 +491,12 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
         lines.extend(["", "/-! 按法律归属生成的独立核验入口。 -/"])
         for source in owned:
             lines.extend(render_snapshot(source))
+        parent_evidence = set(group.get("parent_evidence_witnesses", []))
+        if not parent_evidence.issubset(group["witnesses"]):
+            raise ValueError(f"Parent evidence must name an owned reviewed witness in {module}")
+        source_projections = group.get("witness_source_projections", {})
+        if not set(source_projections).issubset(group["witnesses"]):
+            raise ValueError(f"Source projections must name an owned reviewed witness in {module}")
         for name in group["witnesses"]:
             if name not in sections or name in used:
                 raise ValueError(f"Unknown or repeated witness: {name}")
@@ -355,7 +506,8 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
                 lambda m: render_argument({"text": str((WITNESSES.parent / m[1]).resolve().relative_to(ROOT))}, output),
                 sections[name],
             )
-            lines.extend(["", body])
+            body = render_witness_sources(body, source_projections.get(name, {}), output)
+            lines.extend(["", render_review_scope(body, name in parent_evidence)])
         for check in group["checks"] + discovered.get(module, []):
             function = lean_name(check["function"])
             args = tuple(render_argument(a, output) for a in check["arguments"])
@@ -386,6 +538,7 @@ def main() -> None:
     if args.report:
         if args.check or args.prune:
             parser.error("--report cannot write or check generated files")
+        registrations = with_validity_snapshots(registrations)
         sources = registered_sources(registrations)
         resolve_discovered(discover_bindings(registrations, all_models=True), sources, registrations)
         return
@@ -404,7 +557,7 @@ def main() -> None:
                 raise SystemExit(f"Stale NormVerify module: {path.relative_to(ROOT)}")
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8")
+            path.write_text(content, encoding="utf-8", newline="\n")
         print(f"NormVerify {'matches' if args.check else 'written'}: {path.relative_to(ROOT)}")
 
 

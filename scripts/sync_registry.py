@@ -31,6 +31,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from law_departments import DEPARTMENT_NAMES
 from topic_base import TopicBaseError, read_base_file as _git_show_optional
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -45,16 +46,10 @@ MAPPING_SHARDS_START = "<!-- mapping-shards:start -->"
 MAPPING_SHARDS_END = "<!-- mapping-shards:end -->"
 SHARD_PART_RE = re.compile(r"^Part\d{3}\.lean$")
 
-SEMANTICS_DEPARTMENTS: tuple[str, ...] = (
-    "Administrative",
-    "CivilCommercial",
-    "Constitutional",
-    "Criminal",
-    "Economic",
-    "Procedural",
-    "Shared",
-    "Social",
-)
+# Single source of truth aligned with scripts/law_departments.py (official PRC taxonomy:
+# Constitution = 宪法 [01] and Constitutional = 宪法相关法 [02] are distinct statutory departments),
+# plus Shared for cross-department primitives.
+SEMANTICS_DEPARTMENTS: tuple[str, ...] = tuple(sorted(DEPARTMENT_NAMES | {"Shared"}))
 
 MAPPING_DEPARTMENTS: tuple[tuple[str, str, str], ...] = (
     ("constitutional", "宪法与宪法相关法", "Constitutional & Constitution-Related Law"),
@@ -120,14 +115,15 @@ _LEAN_KEYWORDS = frozenset(
 
 _LEAN_IDENT_PART = r"(?:«[^»\n]+»|[^\s:({\[⦃.]+)"
 _LEAN_IDENT_PATH = rf"{_LEAN_IDENT_PART}(?:\.{_LEAN_IDENT_PART})*"
+AUDIT_DIRECTIVE_RE = re.compile(rf"^\s*#print\s+axioms\s+({_LEAN_IDENT_PATH})\s*$")
 _LEAN_SCAN_RE = re.compile(
     r"(?:^|\n)[ \t]*(?:"
-    r"(?P<ns>namespace)[ \t]+(?P<ns_name>[^\s\n]+)"
-    r"|(?P<sec>section)(?:[ \t]+(?P<sec_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    rf"(?P<ns>namespace)[ \t]+(?P<ns_name>{_LEAN_IDENT_PATH})"
+    rf"|(?P<sec>section)(?:[ \t]+(?P<sec_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?P<mut>mutual)(?=[ \t]*(?:\n|$))"
-    r"|(?P<end>end)(?:[ \t]+(?P<end_name>[^\s\n]+))?(?=[ \t]*(?:\n|$))"
+    rf"|(?P<end>end)(?:[ \t]+(?P<end_name>{_LEAN_IDENT_PATH}))?(?=[ \t]*(?:\n|$))"
     r"|(?:(?:open|set_option|attribute|variable|universe)\b[^\n]*?\bin[ \t]+)*"
-    r"(?P<thm>(?:(?:@\[[^\]]*\]|private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
+    r"(?P<thm>(?:@\[[^\]]*\]\s*|(?:private|protected|noncomputable|unsafe|partial)\s+)*theorem)\s+"
     rf"(?P<thm_name>{_LEAN_IDENT_PATH})"
     r")"
 )
@@ -154,9 +150,9 @@ def discover_cnlaw_modules(root: Path = ROOT) -> list[str]:
     other: list[str] = []
 
     for path in sorted(cnlaw_dir.rglob("*.lean")):
-        if path.name == "AxiomAudit.lean" or is_advisory_norm_module(path):
+        if path == cnlaw_dir / "AxiomAudit.lean" or is_advisory_norm_module(path):
             continue
-        if SHARD_PART_RE.match(path.name):
+        if path.relative_to(cnlaw_dir).parts[0] == "Generated" and SHARD_PART_RE.match(path.name):
             continue
         rel = path.relative_to(root).with_suffix("")
         mod = ".".join(rel.parts)
@@ -202,18 +198,126 @@ def render_cnlaw_root(root: Path = ROOT) -> str:
     return "\n".join(imports + footer) + "\n"
 
 
-def strip_lean_comments_and_strings(text: str) -> str:
-    """Remove nested Lean block comments `/- ... -/`, `--` line comments, and string literals."""
+def validate_semantics_reachability(
+    root: Path = ROOT,
+    *,
+    check_on_disk: bool = False,
+) -> list[str]:
+    """Fail closed if any non-advisory CnLaw/Semantics/**/*.lean file is unmapped or omitted from CnLaw.lean.
+
+    Verifies:
+      1. Every `.lean` file under `CnLaw/Semantics/` lives inside a recognized top-level
+         department directory listed in `SEMANTICS_DEPARTMENTS` (synced with `scripts/law_departments.py`).
+      2. Every non-advisory `.lean` file under `CnLaw/Semantics/` is included in `discover_cnlaw_modules(root)`
+         and emitted as an `import` line by `render_cnlaw_root(root)`.
+      3. When `check_on_disk=True`, every such module is also imported by the on-disk `CnLaw.lean`.
+    """
+    semantics_dir = root / "CnLaw" / "Semantics"
+    if not semantics_dir.exists():
+        return []
+
+    allowed_depts = set(SEMANTICS_DEPARTMENTS)
+    invalid_paths: list[str] = []
+    expected_mods: list[str] = []
+    for path in sorted(semantics_dir.rglob("*.lean")):
+        rel_sem = path.relative_to(semantics_dir)
+        if len(rel_sem.parts) < 2:
+            invalid_paths.append(
+                f"{path.relative_to(root).as_posix()} (must reside under a SEMANTICS_DEPARTMENTS subdirectory)"
+            )
+            continue
+        dept = rel_sem.parts[0]
+        if dept not in allowed_depts:
+            invalid_paths.append(
+                f"{path.relative_to(root).as_posix()} (unknown semantics department {dept!r}; "
+                f"expected one of {', '.join(SEMANTICS_DEPARTMENTS)})"
+            )
+            continue
+        if is_advisory_norm_module(path):
+            continue
+        expected_mods.append(".".join(path.relative_to(root).with_suffix("").parts))
+
+    if invalid_paths:
+        raise ValueError(
+            "Invalid CnLaw/Semantics layout detected:\n  " + "\n  ".join(invalid_paths)
+        )
+
+    discovered = set(discover_cnlaw_modules(root))
+    missing_discovered = [m for m in expected_mods if m not in discovered]
+    if missing_discovered:
+        raise ValueError(
+            "Non-advisory CnLaw/Semantics modules omitted by discover_cnlaw_modules:\n  "
+            + "\n  ".join(missing_discovered)
+        )
+
+    rendered_imports = {
+        line[len("import "):].strip()
+        for line in render_cnlaw_root(root).splitlines()
+        if line.startswith("import ")
+    }
+    missing_rendered = [m for m in expected_mods if m not in rendered_imports]
+    if missing_rendered:
+        raise ValueError(
+            "Non-advisory CnLaw/Semantics modules missing from generated CnLaw.lean:\n  "
+            + "\n  ".join(missing_rendered)
+        )
+
+    if check_on_disk:
+        cnlaw_path = root / "CnLaw.lean"
+        if not cnlaw_path.exists():
+            raise FileNotFoundError("Missing generated target: CnLaw.lean")
+        cnlaw_text = cnlaw_path.read_text(encoding="utf-8")
+        # The generated header has one import per line. Stop before any commands.
+        on_disk_imports: set[str] = set()
+        for raw_line, clean_line in zip(
+            cnlaw_text.split("\n"),
+            strip_lean_comments_and_strings(cnlaw_text).split("\n"),
+        ):
+            parts = clean_line.split()
+            if not parts:
+                continue
+            if len(parts) != 2 or parts[0] != "import" or '"' in parts[1]:
+                break
+            module = parts[1]
+            if not raw_line.startswith(f"import {module}"):
+                break
+            on_disk_imports.add(module)
+        missing_on_disk = [m for m in expected_mods if m not in on_disk_imports]
+        if missing_on_disk:
+            raise ValueError(
+                "On-disk CnLaw.lean is missing non-advisory CnLaw/Semantics imports "
+                "(run `python scripts/sync_registry.py --sync-imports`):\n  "
+                + "\n  ".join(missing_on_disk)
+            )
+
+    return expected_mods
+
+
+def strip_lean_comments_and_strings(
+    text: str, *, continued_lines: dict[int, int | None] | None = None,
+) -> str:
+    """Strip comments and strings, optionally mapping continued lines to where source resumes.
+
+    Keys are 1-based lines that start inside a block comment or string. Values
+    are zero-based columns after its closing delimiter, or None if it stays open.
+    """
     out: list[str] = []
     n = len(text)
     i = 0
     block_depth = 0
     in_line_comment = False
     in_string = False
+    line_no = 1
+    line_start = 0
 
     while i < n:
         ch = text[i]
         nxt = text[i + 1] if i + 1 < n else ""
+        if continued_lines is not None and (ch == "\n" or (in_string and ch == "\\" and nxt == "\n")):
+            line_no += 1
+            line_start = i + (1 if ch == "\n" else 2)
+            if in_string or block_depth > 0:
+                continued_lines[line_no] = None
 
         if in_line_comment:
             if ch == "\n":
@@ -229,6 +333,8 @@ def strip_lean_comments_and_strings(text: str) -> str:
             elif ch == "-" and nxt == "/":
                 block_depth -= 1
                 i += 2
+                if block_depth == 0 and continued_lines is not None and continued_lines.get(line_no, 0) is None:
+                    continued_lines[line_no] = i - line_start
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -237,11 +343,15 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
         if in_string:
             if ch == "\\" and i + 1 < n:
+                if nxt == "\n":
+                    out.append("\n")
                 i += 2
             elif ch == '"':
                 in_string = False
                 out.append('"')
                 i += 1
+                if continued_lines is not None and continued_lines.get(line_no, 0) is None:
+                    continued_lines[line_no] = i - line_start
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -253,6 +363,7 @@ def strip_lean_comments_and_strings(text: str) -> str:
             i += 2
             continue
         if ch == "/" and nxt == "-":
+            out.append(" ")  # A block comment separates adjacent Lean tokens.
             block_depth = 1
             i += 2
             continue
@@ -315,12 +426,14 @@ def reuse_theorem_scans():
         _theorem_cache.reset(token)
 
 
-def scan_public_theorems_in_source(source: str, *, lines: dict[str, int] | None = None) -> list[str]:
+def scan_public_theorems_in_source(
+    source: str, *, lines: dict[str, int] | None = None, continued_lines: dict[int, int | None] | None = None,
+) -> list[str]:
     """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
-    cache = _theorem_cache.get() if lines is None else None
+    cache = _theorem_cache.get() if lines is None and continued_lines is None else None
     if cache is not None and source in cache:
         return list(cache[source])
-    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"))
+    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"), continued_lines=continued_lines)
     stack: list[tuple[str, list[str]]] = []
     ns_parts: list[str] = []
     out: list[str] = []
@@ -1366,6 +1479,7 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     each global generated file/block must either stay unchanged from base or match a complete fresh
     regeneration.
     """
+    validate_semantics_reachability(root)
     expected_imports = render_cnlaw_root(root)
     if render_cnlaw_root(root) != expected_imports:
         raise ValueError("Non-deterministic CnLaw.lean generation")
@@ -1436,6 +1550,7 @@ def run_sync(
 ) -> int:
     ok = True
     if sync_imports:
+        validate_semantics_reachability(root)
         ok &= sync_file(root / "CnLaw.lean", render_cnlaw_root(root), check=check)
 
     if sync_audit:
@@ -1470,10 +1585,25 @@ def main() -> int:
         action="store_true",
         help="Validate registries, AxiomAudit, mappings, and snapshots in isolation for topic PRs",
     )
+    parser.add_argument(
+        "--check-semantics-imports",
+        action="store_true",
+        help="Strictly verify every non-advisory CnLaw/Semantics/**/*.lean file is under a valid department and imported on disk in CnLaw.lean",
+    )
     parser.add_argument("--base", help="Base commit SHA for detecting partial edits to global generated blocks in PRs")
     args = parser.parse_args()
     if args.base is not None and (not args.check_topic or not re.fullmatch(r"[a-f0-9]{40}", args.base)):
         parser.error("--base requires --check-topic and a full commit SHA")
+    if args.check_semantics_imports:
+        if args.check_topic or args.all or args.sync_status or args.sync_imports or args.sync_audit or args.sync_mapping or args.check:
+            parser.error("--check-semantics-imports must be used alone")
+        try:
+            mods = validate_semantics_reachability(ROOT, check_on_disk=True)
+        except (FileNotFoundError, ValueError) as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"Verified all {len(mods)} non-advisory CnLaw/Semantics modules are mapped and imported in CnLaw.lean.")
+        return 0
     if args.check_topic:
         if args.all or args.sync_status or args.sync_imports or args.sync_audit or args.sync_mapping or args.check:
             parser.error("--check-topic must be used alone")

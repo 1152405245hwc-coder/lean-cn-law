@@ -25,6 +25,7 @@ STAGES = {
     ),
     "departments": (("check_department_builds.py",),),
     "core": (("verify.py",),),
+    "core-proofs": (("verify.py", "--external-regressions"),),
     "national": (("verify_national.py",),),
 }
 # Locally, the topic site check and verify.py check generated files on disk.

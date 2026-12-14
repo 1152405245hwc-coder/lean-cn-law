@@ -10,6 +10,8 @@ We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law stu
 
 You can also dictate a prompt to your assistant: “I work on employment disputes. Show me one case, the relevant provision, and one point for my judgment; then read back how my answer changes the outcome.” A collaborator can relay your approved summary and send back the public link and outcome (private exchanges do not automatically appear on the GitHub wall).
 
+You can ask your agent to [claim a case research task](docs/en/review/practice.md) and collect evidence for independent review.
+
 ### Submit a legal review
 
 Community legal review is **completely equal, with zero artificial rank tiers or titles**—every comment is evaluated strictly on statutory authority and doctrinal reasoning. All deduplicated findings and leads flow through the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) (live breakdown on the [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html)), grouped by review status:

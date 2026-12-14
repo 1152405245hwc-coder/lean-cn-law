@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,8 +18,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_review
 import build_site
-import site_output
 import sync_registry
+from generation import site_output
 
 
 class BuildTests(unittest.TestCase):
@@ -47,6 +48,38 @@ class BuildTests(unittest.TestCase):
                 review.assert_not_called()
                 dashboard.assert_not_called()
 
+    def test_status_sync_refreshes_tracked_pages_and_checks_the_full_site_once(self):
+        workflow = (ROOT / ".github/workflows/sync-status.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"python3 scripts/build_site.py (.*)", workflow),
+                         ["--tracked-only", "--check --check-links"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            site = root / "site"
+            site_output.write_if_changed(root / "results/unified_defects_ledger.json", '{"items":[]}')
+            with (
+                patch.multiple(build_site, ROOT=root, SITE_DIR=site, EN_SITE_DIR=site / "en",
+                               ARCHIVE_DIGESTS={}, ZH_DOC_SPECS=[], EN_DOC_SPECS=[], REDIRECT_SPECS=[]),
+                patch.object(build_site, "_load_dashboard_data"),
+                patch.object(build_site, "render_phase3_research", return_value="research"),
+                patch.object(build_site, "render_dashboard_page", return_value="dashboard"),
+                patch.object(build_site, "render_defects_center_page", return_value="defects"),
+                patch.object(build_review, "render_outputs") as review,
+                redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(build_site.main(["--tracked-only"]), 0)
+                review.assert_not_called()
+                self.assertEqual((site / "en/docs/dashboard.html").read_text(), "dashboard")
+                self.assertEqual((site / "assets/defects_ledger.json").read_text(), '{"items":[]}')
+                self.assertEqual(build_site.main(["--check"]), 0)
+                review.assert_called_once_with(root)
+
+    def test_partial_builds_cannot_stage_or_validate_an_incomplete_site(self):
+        for partial in ("--exclude-phase3", "--tracked-only"):
+            for option in (["--output-dir", "build/site"], ["--check-links"], ["--check-topic"]):
+                with self.subTest(partial=partial, option=option), redirect_stderr(io.StringIO()):
+                    with self.assertRaises(SystemExit):
+                        build_site.main([partial, *option])
+
     def test_scans_share_only_identical_sources_within_one_build(self):
         scan = sync_registry.scan_public_theorems_in_source
         source = "namespace A\ntheorem proof : True := trivial\nend A\n"
@@ -63,6 +96,20 @@ class BuildTests(unittest.TestCase):
                 raise ValueError("aborted")
             scan(source)
             self.assertEqual(strip.call_count, 4)
+
+    def test_cached_names_do_not_hide_multiline_comment_or_string_boundaries(self):
+        scan = sync_registry.scan_public_theorems_in_source
+        source = '/- note\nmore -/ theorem foo : True := trivial\ndef s := "a\nb"\n'
+        with sync_registry.reuse_theorem_scans():
+            self.assertEqual(scan(source), ["foo"])
+            continued = {}
+            self.assertEqual(scan(source, continued_lines=continued), ["foo"])
+            self.assertEqual(continued, {2: 7, 4: 2})
+            lines = {}
+            continued.clear()
+            scan(source, lines=lines, continued_lines=continued)
+            self.assertEqual(lines, {"foo": 2})
+            self.assertEqual(continued, {2: 7, 4: 2})
 
     def test_standalone_review_build_writes_version_last_and_only_for_live_pages(self):
         with (
@@ -88,8 +135,12 @@ class BuildTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         paths = re.findall(r'^      - "([^"]+)"$', workflow.split("  workflow_run:")[0], re.M)
         for source in (
-            "scripts/build_site.py", "scripts/site_output.py", "scripts/build_review.py",
+            "scripts/build_site.py", "scripts/generation/site_output.py", "scripts/build_review.py",
+            "scripts/generation/__init__.py",
             "scripts/build_defect_ledger.py", "scripts/sync_registry.py", "scripts/semantic_coverage.py",
+            "scripts/law_departments.py", "scripts/national_batch_audit.py", "scripts/topic_base.py",
+            "scripts/china_law_mirror.py", "scripts/parsers.py", "scripts/civil_sources.py",
+            "scripts/court_sources.py", "scripts/civil_source_specs.json",
             "scripts/review_ledger.py", "reports/skeleton_audit.json", "reports/national_310_benchmarks.json",
             "data/semantic_coverage/example.json", "corpus/manifest.json", "CnLaw/Kernel/Basic.lean",
             "CnLaw.lean", "Main.lean", "CnLawNational/S/Index.lean", "docs/review/links/example.jsonl",
@@ -98,7 +149,18 @@ class BuildTests(unittest.TestCase):
             self.assertTrue(any(fnmatchcase(source, p) for p in paths), source)
         self.assertIn("github.event.workflow_run.head_sha != github.sha", workflow)
         self.assertIn("persist-credentials: false", workflow)
-        self.assertLess(workflow.index("scripts/build_site.py --check-links"), workflow.index("upload-pages-artifact"))
+        build, deploy = workflow.split("\n  deploy:\n")
+        self.assertIn("scripts/build_site.py --check-links --output-dir build/site", build)
+        self.assertIn("path: build/site", build)
+        self.assertNotIn("touch site/", build)
+        self.assertNotIn(": write", build)
+        self.assertIn("needs: build", deploy)
+        self.assertIn("pages: write", deploy)
+        self.assertIn("id-token: write", deploy)
+        self.assertNotIn("actions/checkout", deploy)
+        order = ["configure-pages", "scripts/build_site.py --check-links", "upload-pages-artifact",
+                 "sleep 3", "deploy-pages"]
+        self.assertEqual(sorted(order, key=workflow.index), order)
 
 
 class SiteOutputTests(unittest.TestCase):
@@ -116,6 +178,30 @@ class SiteOutputTests(unittest.TestCase):
             for name in ("review.html", "pilot.html"):
                 payload = json.dumps({"revision": self.revision, "practice": name == "pilot.html"})
                 self.overlay[self.site / prefix / name] = f'<script id="review-data">{payload}</script>'
+
+    def test_stage_uses_tracked_assets_and_fresh_pages_without_mutating_the_checkout(self):
+        root = self.site
+        site = root / "site"
+        out = root / "build/site"
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        site_output.write_if_changed(site / "index.html", "old")
+        site_output.write_if_changed(site / "assets/a b.js", "tracked")
+        subprocess.run(["git", "add", "--", "site/index.html", "site/assets/a b.js"], cwd=root, check=True)
+        site_output.write_if_changed(site / "assets/a b.js", "preview")
+        site_output.write_if_changed(site / "draft.html", "private")
+        rendered = {site / "index.html": "new", site / "en/review.html": "review"}
+        site_output.stage_site(site, out, rendered)
+        self.assertEqual((out / "index.html").read_text(), "new")
+        self.assertEqual((out / "assets/a b.js").read_text(), "preview")
+        self.assertEqual((out / "en/review.html").read_text(), "review")
+        self.assertTrue((out / ".nojekyll").is_file())
+        self.assertFalse((out / "draft.html").exists())
+        self.assertEqual((site / "index.html").read_text(), "old")
+        self.assertFalse((site / "en/review.html").exists())
+        self.assertFalse((site / ".nojekyll").exists())
+        for unsafe in (out, site, site / "nested"):
+            with self.assertRaises(ValueError):
+                site_output.stage_site(site, unsafe, rendered)
 
     def test_overlay_and_written_files_resolve_the_same_local_links(self):
         (self.site / "index.html").write_text(

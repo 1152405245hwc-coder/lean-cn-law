@@ -36,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from site_output import check_site, write_if_changed  # noqa: E402
+from generation.site_output import check_site, stage_site, write_if_changed  # noqa: E402
 from topic_base import TopicBaseError, read_base_file  # noqa: E402
 
 SITE_DIR = ROOT / "site"
@@ -664,6 +664,7 @@ def render_shell(
             '<a href="../defects/index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
         brand_aria = "Back to LEAN-CHINA-LAW Portal"
     else:
@@ -689,6 +690,7 @@ def render_shell(
             '<a href="../defects/index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
         brand_aria = "返回 LEAN-CHINA-LAW 门户首页"
 
@@ -1830,6 +1832,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             '<a href="index.html">复核中心</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub 仓库</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
     else:
         title = "Defect Review Center"
@@ -1879,6 +1882,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
             '<a href="index.html">Defect Review</a>'
             '<a href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">GitHub</a>'
             '<a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>'
+            '<a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>'
         )
 
     review_callout = (
@@ -2105,6 +2109,14 @@ def main(argv: list[str] | None = None) -> int:
         help="Render only bilingual documentation and redirects, skipping shared and deployment-only pages",
     )
     parser.add_argument(
+        "--tracked-only", action="store_true",
+        help="Refresh tracked pages and the ledger without building deployment-only review bundles",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path,
+        help="Assemble a complete site in a new or empty directory outside site/ (Git checkout required)",
+    )
+    parser.add_argument(
         "--check-topic",
         action="store_true",
         help="Check archives and docs on disk, and render global and deployment-only pages in isolation",
@@ -2123,7 +2135,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--base requires --check-topic and a full commit SHA")
     if args.check_topic and (args.check or args.exclude_phase3):
         parser.error("--check-topic cannot be combined with --check or --exclude-phase3")
-    if args.check_links and args.exclude_phase3:
+    if args.tracked_only and (args.check_topic or args.exclude_phase3):
+        parser.error("--tracked-only cannot be combined with --check-topic or --exclude-phase3")
+    if args.output_dir and (args.check or args.check_topic or args.exclude_phase3 or args.tracked_only):
+        parser.error("--output-dir requires a complete site build")
+    if args.check_links and (args.exclude_phase3 or args.tracked_only):
         parser.error("--check-links requires a complete site render")
 
     archives_changed = []
@@ -2149,7 +2165,8 @@ def main(argv: list[str] | None = None) -> int:
 
         # The review queue, defect ledger and dashboard inspect many of the same modules.
         with sync_registry.reuse_theorem_scans():
-            review_outputs = list(build_review.render_outputs(ROOT))
+            if not args.tracked_only:
+                review_outputs = list(build_review.render_outputs(ROOT))
             dashboard_data = _load_dashboard_data(ROOT)
         volatile_outputs.extend(
             [
@@ -2162,7 +2179,7 @@ def main(argv: list[str] | None = None) -> int:
             ]
         )
         ledger_src = ROOT / "results" / "unified_defects_ledger.json"
-        if args.check_links and not ledger_src.is_file():
+        if (args.check_links or args.output_dir) and not ledger_src.is_file():
             print("Missing results/unified_defects_ledger.json", file=sys.stderr)
             return 1
         if ledger_src.is_file():
@@ -2197,6 +2214,13 @@ def main(argv: list[str] | None = None) -> int:
         if mismatches:
             print("Out-of-date generated site pages:", ", ".join(mismatches), file=sys.stderr)
             return 1
+    elif args.output_dir:
+        try:
+            stage_site(SITE_DIR, args.output_dir, dict(generated))
+        except (ValueError, OSError) as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"Staged site in {args.output_dir}.")
     else:
         changed = 0
         for path, rendered in generated:
@@ -2206,7 +2230,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Updated {changed} of {len(generated)} site files.")
 
     if args.check_links:
-        errors = check_site(SITE_DIR, dict(generated) if checking else None)
+        errors = check_site(args.output_dir or SITE_DIR, dict(generated) if checking else None)
         if errors:
             print(*errors, sep="\n", file=sys.stderr)
             return 1

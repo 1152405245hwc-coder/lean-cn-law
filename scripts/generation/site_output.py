@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import posixpath
 import re
+import shutil
+import subprocess
 from urllib.parse import unquote, urlsplit
 
 
@@ -15,6 +17,37 @@ def write_if_changed(path: Path, content: str) -> bool:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     return True
+
+
+def stage_site(site: Path, destination: Path, rendered: dict[Path, str]) -> None:
+    """Assemble a fresh Pages artifact without copying local drafts or stale generated files."""
+    destination = destination.resolve()
+    source_root = site.resolve()
+    if destination.is_relative_to(source_root):
+        raise ValueError("The output directory must be outside site/")
+    if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
+        raise ValueError(f"Choose a new or empty output directory: {destination}")
+
+    # Use the index for membership, but read the working copy for local previews.
+    try:
+        tracked = subprocess.check_output(["git", "ls-files", "-z", "--error-unmatch", "--", "."], cwd=site)
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("Staging requires a Git checkout with tracked site files") from exc
+    destination.mkdir(parents=True, exist_ok=True)
+    for name in tracked.decode("utf-8").split("\0"):
+        if not name:
+            continue
+        source = site / name
+        if source in rendered:
+            continue
+        if source.is_symlink() or not source.resolve().is_relative_to(source_root):
+            raise ValueError(f"Invalid static site input: {name}")
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    for path, content in rendered.items():
+        write_if_changed(destination / path.relative_to(site), content)
+    (destination / ".nojekyll").touch()
 
 
 class _Links(HTMLParser):

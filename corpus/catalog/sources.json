@@ -27,5 +27,19 @@
     "mirror_8cfb75c.json": "12b4ae382b24d7f09c4889fd4687358e0ae39c5ff8c99a95d52ed97112e75740",
     "npc_20260312.csv": "0de7b953ee3c5f127986395140e1bce8c9781e95e6b5d774b3d74c6f1267bc0a"
   },
-  "catalog_repeal_authority": "https://www.mee.gov.cn/ywgz/fgbz/fl/202603/t20260313_1146496.shtml"
+  "catalog_repeal_authority": "https://www.mee.gov.cn/ywgz/fgbz/fl/202603/t20260313_1146496.shtml",
+  "commencement_provisions": [
+    {
+      "law_id": "cn_02_055",
+      "edition": "2026-03-12",
+      "article": 65,
+      "paragraph": 1,
+      "quotation": "本法自2026年7月1日起施行。",
+      "official_source": "https://www.sdcourt.gov.cn/lyjnfy/396881/613978/44586168/index.html",
+      "mirror_blob": "dfa5ac94554ce799d1ea0f81c7b1d4ad81863e0d",
+      "effect_only": true,
+      "mirror_heading": "第六十五条",
+      "edition_evidence": "《中华人民共和国民族团结进步促进法》已由中华人民共和国第十四届全国人民代表大会第四次会议于2026年3月12日通过，现予公布，自2026年7月1日起施行。"
+    }
+  ]
 }

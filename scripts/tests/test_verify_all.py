@@ -52,7 +52,10 @@ class VerifyAllTests(unittest.TestCase):
         self.assertEqual(self.commands(), local[:2] + [
             ("scripts/build_skeleton.py",),
             ("scripts/build_site.py", "--exclude-phase3"),
-        ] + local[2:])
+        ] + local[2:-2] + [
+            ("scripts/verify.py", "--external-regressions"),
+            ("scripts/verify_national.py",),
+        ])
         self.git.assert_not_called()
 
     def test_local_base_is_explicit_and_forwarded_only_to_topic_checks(self) -> None:

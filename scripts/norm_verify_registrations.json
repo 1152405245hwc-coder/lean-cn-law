@@ -20,7 +20,11 @@
       "items": "CnLawNational.N.Constitution.S001.items",
       "statute": "CnLawNational.S.Constitution.S001.statute",
       "fingerprint": "CnLawNational.S.Constitution.S001.sha256",
-      "sha256": "0808e92a746bfe0dd73db6df0ad9bb691cd2fd31aea01d2a0c9f974dfda70edf"
+      "sha256": "0808e92a746bfe0dd73db6df0ad9bb691cd2fd31aea01d2a0c9f974dfda70edf",
+      "complete_text": {
+        "manifest": "corpus/constitution-history/sources.json",
+        "file": "edition-2018.txt"
+      }
     },
     {
       "declaration": "NormSemanticsPilot.organic",
@@ -321,7 +325,7 @@
           "function": "CnLawNormVerify.quotationRegressions",
           "arguments": [
             {
-              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p1"
+              "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.governmentOfficeBinding"
             },
             {
               "declaration": "NormSemanticsPilot.constitution"
@@ -332,7 +336,7 @@
           "function": "CnLawNormVerify.quotationRegressions",
           "arguments": [
             {
-              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2018Art101p2"
+              "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.judicialOfficeBinding"
             },
             {
               "declaration": "NormSemanticsPilot.constitution"
@@ -387,7 +391,7 @@
           "function": "CnLawNormVerify.unavailableExtractionRegressions",
           "arguments": [
             {
-              "declaration": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.source2004Art101p2"
+              "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.Personnel.historicJudicialOfficeBinding"
             },
             {
               "declaration": "NormSemanticsPilot.constitution"
@@ -422,7 +426,32 @@
       ],
       "sources": [
         "NormSemanticsPilot.constitution"
-      ]
+      ],
+      "parent_evidence_witnesses": [
+        "CnLaw.Semantics.Constitution.CommitteePersonnel",
+        "CnLaw.Semantics.Constitution.CommitteeDecisions",
+        "CnLaw.Semantics.Constitution.CommitteeDistinctions"
+      ],
+      "witness_source_projections": {
+        "CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation": {
+          "provincialLegislationScopeSource": {
+            "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.provincialLegislationScope"
+          },
+          "cityLegislationScopeSource": {
+            "model_source": "CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.cityLegislationScope"
+          },
+          "legislationCityCompetence": {
+            "supporting_model_source": {
+              "model": "CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation.ordinaryLocalLawBridgeModelBinding",
+              "law": "cn_02_035",
+              "edition": "2023-03-13",
+              "article": 81,
+              "suffix": 0,
+              "path": "1"
+            }
+          }
+        }
+      }
     },
     {
       "module": "CnLaw.Generated.CivilCommercial.NormVerify",

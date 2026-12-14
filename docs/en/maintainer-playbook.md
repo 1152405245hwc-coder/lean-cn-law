@@ -19,6 +19,10 @@ This playbook guides repository maintainers and AI coding agents through PR tria
 5. **External Fork PR CI Approval**
    - Pushes to external fork PR branches may pause GitHub Actions in `action_required`.
    - **Security rule**: Inspect the entire fork PR diff first (checking for workflow edits, malicious scripts, or unexpected changes) before approving via `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve`.
+6. **Governance Symmetry for High-Impact Infrastructure Changes (with Founder Exemption)**
+   - Any PR touching repository-wide CI/workflows (`.github/workflows/`), core validation gates (e.g., `scripts/verify*`, `scripts/check_*`, `scripts/sync_registry.py`), repository directory architecture, core `CnLaw/Kernel/`, or official Agent Skills (`.agents/skills/`) **must receive at least 1 independent non-author review (`VERDICT: CONVERGED`) before merge—zero-review self-merge by Maintainers or Owners is prohibited**.
+   - Every such PR must explicitly state its **in-flight PR impact** in the PR description; breaking validation gates or structural migrations must provide a bounded transition window or migration guidance so active community PRs are not abruptly stalled.
+   - **Explicit Founder Exemption**: Project Founder **`@YinkaiYu`** is explicitly exempted from the mandatory non-author review wait during emergency or founder-directed maintenance, while still documenting in-flight PR impact whenever relevant (see [`docs/decisions.md`](../decisions.md)).
 
 ### Read-only merge preview for parallel PRs
 
@@ -132,7 +136,9 @@ On success, standard output contains a UTF-8 JSON object with the review date, t
    - **Domain-matched routing & anti-flood `CODEOWNERS`**: [`.github/CODEOWNERS`](../../.github/CODEOWNERS) must never carry a `*` wildcard or attach Owners to routine semantic/doc paths (preventing review-notification floods). Owners remain solely on core constitutional and governance files (`AGENTS.md`, `GOVERNANCE.md`, `LICENSE`, `docs/decisions.md`, `docs/{,en/}ROADMAP.md`, `.github/`), while the 8 legal-department subtrees route only to opted-in departmental maintainers. Substantive doctrinal disputes route exclusively to legally trained maintainers and domain scholars; clean engineering and officially corroborated PRs passing 3-track audit may be merged directly by engineering maintainers.
 
 2. **High-Signal Triage Discipline**
-   - `.github/workflows/triage-and-label.yml` (using built-in `GITHUB_TOKEN` only, never checking out untrusted fork code) automatically applies `dept:*` and specialty track labels (`track:lean-engineering`, `track:legal-review`, `track:cross-disciplinary`) from Issue Form department selections and PR file paths.
+   - The labeling job in `.github/workflows/triage-and-label.yml` (using built-in `GITHUB_TOKEN` only, never checking out untrusted fork code) automatically applies `dept:*` and specialty track labels (`track:lean-engineering`, `track:legal-review`, `track:cross-disciplinary`) from Issue Form department selections and PR file paths.
+   - At 17 and 47 minutes past each hour (UTC), a separate job in the upstream workflow checks organization Project #1. It archives draft items, issues and PRs across all tracks only when their `Status` is `Done / 已完成`. Archived items retain their fields. After restoring one from the archive, change its status before the next run to keep it on the board.
+   - Preview with `python scripts/archive_project_done.py` using GitHub CLI with project read access. To enable archiving, maintainers set the dedicated repository Actions secret `PROJECT_ARCHIVE_TOKEN` with read and write access to organization projects. Removing the secret skips archiving while labeling continues.
    - Protect scarce human attention with strict label discipline:
      - **`needs-owner-decision`**: Reserved strictly for strategic direction, public defect reclassifications, stable interface/compatibility commitments, or release decisions requiring Owner sign-off.
      - **`needs-legal-review`**: Marks contested doctrinal issues and candidate defects requiring legal-domain judgment.

@@ -41,8 +41,9 @@ import pathlib
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from fractions import Fraction
-from typing import Any
+from typing import Any, get_args
 
 try:
     import z3  # type: ignore[import-untyped]
@@ -956,16 +957,24 @@ def load_index_map() -> dict[str, dict[str, Any]]:
     return {st["short_title"]: st for st in data["statutes"]}
 
 
+def _load_jsonl_objects(path: pathlib.Path) -> Iterator[tuple[int, dict[str, Any]]]:
+    """Read required JSONL input, allowing an existing empty file."""
+    with path.open(encoding="utf-8") as source:
+        for line_no, line in enumerate(source, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError as exc:
+                raise ValueError(f"{path.name}:{line_no}: {exc}") from exc
+            if not isinstance(row, dict):
+                raise ValueError(f"{path.name}:{line_no}: expected a JSON object")
+            yield line_no, row
+
+
 def load_semantic_audit_records() -> list[dict[str, Any]]:
     """Return survived semantic-audit records for defect-level overlap tracking."""
-    if not SEMANTIC_SURVIVED_PATH.is_file():
-        return []
-    return [
-        json.loads(line)
-        for line in SEMANTIC_SURVIVED_PATH.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-
+    return [row for _, row in _load_jsonl_objects(SEMANTIC_SURVIVED_PATH)]
 
 def is_covered_by_semantic_audit(
     *,
@@ -1010,28 +1019,27 @@ def load_catalog_stats() -> dict[str, Any]:
     num_rows = 0
     num_laws: set[str] = set()
     num_art_keys: set[tuple[str, str]] = set()
-    if NUMERIC_CATALOG_PATH.is_file():
-        for line in NUMERIC_CATALOG_PATH.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            num_rows += 1
-            num_laws.add(str(r.get("law_id", "")))
-            num_art_keys.add((str(r.get("law_id", "")), str(r.get("article", ""))))
+    for line_no, row in _load_jsonl_objects(NUMERIC_CATALOG_PATH):
+        law_id, article = row.get("law_id"), row.get("article")
+        if not isinstance(law_id, str) or not law_id or not isinstance(article, str) or not article:
+            raise ValueError(f"{NUMERIC_CATALOG_PATH.name}:{line_no}: expected law_id and article strings")
+        num_rows += 1
+        num_laws.add(law_id)
+        num_art_keys.add((law_id, article))
 
     tens_rows = 0
     tens_period_pairs = 0
-    if TENSION_CATALOG_PATH.is_file():
-        time_re = re.compile(rf"({CN_INT_N})(?:年|个月|个工作日|工作日|日|天)")
-        for line in TENSION_CATALOG_PATH.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            tens_rows += 1
-            qa = str(r.get("norm_a", {}).get("quote", ""))
-            qb = str(r.get("norm_b", {}).get("quote", ""))
-            if time_re.search(qa) and time_re.search(qb):
-                tens_period_pairs += 1
+    time_re = re.compile(rf"({CN_INT_N})(?:年|个月|个工作日|工作日|日|天)")
+    for line_no, row in _load_jsonl_objects(TENSION_CATALOG_PATH):
+        quotes = []
+        for field in ("norm_a", "norm_b"):
+            norm = row.get(field)
+            if not isinstance(norm, dict) or not isinstance(norm.get("quote"), str):
+                raise ValueError(f"{TENSION_CATALOG_PATH.name}:{line_no}: expected {field}.quote string")
+            quotes.append(norm["quote"])
+        tens_rows += 1
+        if all(time_re.search(quote) for quote in quotes):
+            tens_period_pairs += 1
 
     return {
         "numeric_catalog_rows": num_rows,
@@ -2394,6 +2402,147 @@ def _check_finding_integrity(summary: dict[str, Any], findings: list[dict[str, A
     return errors
 
 
+_WITNESS_FIELDS = {
+    "penalty-inversion": {
+        "subkind": str,
+        "base_x_fen": int,
+        "base_x_yuan": float,
+        "lighter_or_low_floor_fen": int,
+        "lighter_or_low_ceil_fen": int,
+        "heavier_or_high_floor_fen": Fraction,
+        "heavier_or_high_ceil_fen": Fraction,
+        "patch_monotone_verified": bool,
+        "complete_interval_inversion": bool,
+    },
+    "integer-unsat": {
+        "ratio_lo": Fraction,
+        "ratio_hi": Fraction,
+        "unsat_seats_n": list[int],
+        "smallest_solvable_n": int | None,
+        "smallest_solvable_excess_d": int | None,
+        "patch_all_sat_1_to_20": bool,
+    },
+    "boundary-overlap": {
+        "overlap_value": Fraction,
+        "unit": str,
+        "matched_tokens": list[str],
+        "branch_modalities": list[str],
+        "patch_disjoint_verified": bool,
+    },
+    "age-boundary-overlap": {
+        "overlap_age_years": int,
+        "eligibility_range": list[int],
+        "dismissal_threshold": int,
+        "patch_disjoint_verified": bool,
+    },
+    "deadline-unsat": {"cap_months": int, "lead_months": int, "unsat_months": list[int]},
+    "period-limitation-clash": {
+        "special_law_days": int,
+        "admin_reconsideration_law_days": int,
+        "min_conflict_day": int,
+        "max_conflict_day": int,
+        "conflict_window_days": int,
+    },
+    "deadline-ordering-gap": {
+        "clash_sat": bool,
+        "submit_days": int,
+        "objection_days": int,
+        "first_post_submit_objection_day": int,
+    },
+}
+
+
+def _witness_field_matches(value: Any, expected: Any) -> bool:
+    if expected is Fraction:
+        if not isinstance(value, str):
+            return False
+        try:
+            Fraction(value)
+        except (ValueError, ZeroDivisionError, OverflowError):
+            return False
+        return True
+    if expected in (list[int], list[str]):
+        return (
+            isinstance(value, list) and bool(value)
+            and all(_witness_field_matches(item, get_args(expected)[0]) for item in value)
+        )
+    if expected == int | None:
+        return value is None or type(value) is int
+    if expected is str:
+        return isinstance(value, str) and bool(value.strip())
+    if expected is float:
+        return type(value) in (float, int) and float("-inf") < value < float("inf")
+    return type(value) is expected
+
+
+def _check_witness(finding: dict[str, Any]) -> list[str]:
+    fid = finding.get("id")
+    try:
+        witness = json.loads(finding["z3_witness"])
+    except (KeyError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Invalid z3_witness JSON for {fid}: {exc}"]
+    if not isinstance(witness, dict):
+        return [f"Invalid z3_witness for {fid}: expected a JSON object"]
+
+    kind = finding.get("kind")
+    if kind == "boundary-gap":
+        if "uncovered_value" in witness:
+            fields = {
+                "uncovered_value": Fraction,
+                "matched_tokens": list[str],
+                "unit": str,
+                "patch_gap_free_verified": bool,
+            }
+        else:
+            fields = {"raised": int, "min_threshold": int, "matched_phrase": str}
+    else:
+        fields = _WITNESS_FIELDS.get(kind) if isinstance(kind, str) else None
+    if fields is None:
+        return [f"Invalid z3_witness kind for {fid}: {kind!r}"]
+    return [
+        f"Invalid z3_witness.{field} for {fid}: expected {expected.__name__ if isinstance(expected, type) else expected}"
+        for field, expected in fields.items()
+        if field not in witness or not _witness_field_matches(witness[field], expected)
+    ]
+
+
+def _check_input_statistics(summary: dict[str, Any]) -> list[str]:
+    """Recompute input counts from the committed index and catalogs."""
+    try:
+        statutes = json.loads(SKELETON_INDEX_PATH.read_text(encoding="utf-8"))["statutes"]
+        if not isinstance(statutes, list):
+            raise ValueError("statutes must be an array")
+        for record in statutes:
+            for field in ("article_count", "paragraph_count"):
+                if type(record[field]) is not int or record[field] < 0:
+                    raise ValueError(f"{field} must be a non-negative integer")
+        articles = sum(record["article_count"] for record in statutes)
+        paragraphs = sum(record["paragraph_count"] for record in statutes)
+    except (OSError, KeyError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Invalid Z3 sweep input {SKELETON_INDEX_PATH.name}: {exc}"]
+
+    try:
+        catalog = load_catalog_stats()
+        load_semantic_audit_records()
+    except (OSError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Invalid Z3 sweep input: {exc}"]
+
+    expected = {
+        "live_statutes_scanned": len(statutes),
+        "articles_scanned": articles,
+        "paragraphs_scanned": paragraphs,
+        "numeric_catalog_rows_ingested": catalog["numeric_catalog_rows"],
+        "numeric_catalog_laws": catalog["numeric_catalog_laws"],
+        "tension_candidates_screened": catalog["tension_candidates_rows"],
+        "tension_period_pairs_screened": catalog["tension_period_pairs_screened"],
+    }
+    return [
+        f"summary.{field} must equal {count} from committed inputs"
+        for field, count in expected.items()
+        if type(summary.get(field)) is not int or summary[field] != count
+    ]
+
+
 def check_committed_outputs() -> list[str]:
     """Validate committed JSON, CSV, and Markdown outputs without requiring the external mirror."""
     errors: list[str] = []
@@ -2468,10 +2617,7 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"Missing or too-short verbatim words for {fid}")
         if not str(f.get("official_url", "")).startswith(GITHUB_MIRROR_BLOB_BASE):
             errors.append(f"official_url not pinned to {PINNED_COMMIT} for {fid}")
-        try:
-            json.loads(f["z3_witness"])
-        except Exception as exc:  # noqa: BLE001
-            errors.append(f"Invalid z3_witness JSON for {fid}: {exc}")
+        errors.extend(_check_witness(f))
 
     # Verify all 4 classes present and benchmark recall == 100%
     if present_classes != valid_classes:
@@ -2500,6 +2646,7 @@ def check_committed_outputs() -> list[str]:
         if rep_bytes != expected_report:
             errors.append("national_300_z3_audit.md is out of sync with z3_findings.json")
 
+    errors.extend(_check_input_statistics(summary))
     return errors
 
 
@@ -2528,7 +2675,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.mirror or not args.mirror.is_dir():
         parser.error("--mirror <path-to-china-law> is required for --write and --check")
 
-    payload = run_national_z3_sweep(args.mirror)
+    try:
+        payload = run_national_z3_sweep(args.mirror)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     json_text = render_json_text(payload)
     csv_text = render_csv_text(payload["findings"])
     report_text = render_report_md(payload)

@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LawSource
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.TemporalValidity
 
 /-! 具体法律模型的解释关联。
 不加载全国抽取，也不判断解释的法律权威。 -/
@@ -17,8 +18,301 @@ open LawSource
 def provision (m : LegalModel α) : Provision := m.reading.source.provision
 def quotation (m : LegalModel α) : String := m.reading.source.quotation
 def supporting (m : LegalModel α) : List SourceText := m.reading.supporting.map (·.source)
+/-- 核验可从模型取得唯一且精确的辅助法源，而不要求专题另声明裸法源。
+无对应端点或重复端点均不猜测。 -/
+def supportingSource? (m : LegalModel α) (location : Provision) : Option SourceText :=
+  match m.supporting.filter (·.provision == location) with
+  | [source] => some source
+  | _ => none
+
+def supportingSource (m : LegalModel α) (location : Provision)
+    (unique : (m.supportingSource? location).isSome = true := by decide) : SourceText :=
+  (m.supportingSource? location).get unique
+
 def readingCompleteness (m : LegalModel α) : Option Bool := some (m.reading.described && !m.quotation.trimAscii.isEmpty &&
     m.supporting.all (fun s => !s.quotation.trimAscii.isEmpty))
+
+/-- 按统一版别身份查询这一组实际绑定的规则。只读取模型主法源，
+不把解释的历史背景、配套法或其他辅助引文当作适用版本；同版多条候选不自动择一。
+未建模、未登记和重复规则均不进入唯一结果；解释完整性及证据由既有独立检查处理。 -/
+def ruleAtEdition? [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) (edition : β) : Option (LegalModel α) := do
+  let ref ← family.reference? edition
+  let [rule] := rules.filter (fun model =>
+    model.provision.law == .registered ref.instrument &&
+      model.provision.edition == ref.key) | none
+  return rule
+
+/-- 从实际绑定且唯一的规则派生可调用版本；不要求作者重复写版本名单。 -/
+def supportedEditions [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) : List β :=
+  family.registered.filterMap (fun (edition, _) =>
+    if (ruleAtEdition? family rules edition).isSome then some edition else none)
+
+/-- 受限版别的成员证明同时保证存在唯一规则；无须提供默认模型值。 -/
+theorem supportedEdition_hasRule [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) (edition : β)
+    (member : edition ∈ supportedEditions family rules) :
+    (ruleAtEdition? family rules edition).isSome = true := by
+  unfold supportedEditions at member
+  obtain ⟨⟨version, named⟩, _, hit⟩ := List.mem_filterMap.mp member
+  by_cases existsRule : (ruleAtEdition? family rules version).isSome = true
+  · simp [existsRule] at hit
+    subst edition
+    exact existsRule
+  · simp [existsRule] at hit
+
+/-- 类型已限定实际绑定版别时，直接取得对应模型及其解释。 -/
+def ruleAtSupportedEdition [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α))
+    (edition : CnLaw.Edition.Selection (supportedEditions family rules)) : LegalModel α :=
+  (ruleAtEdition? family rules edition.val).get
+    (supportedEdition_hasRule family rules edition.val edition.property)
+
+/-- 已限定版别的模型值，不需要默认值。 -/
+def expectedAtSupportedEdition [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α))
+    (edition : CnLaw.Edition.Selection (supportedEditions family rules)) : α :=
+  (ruleAtSupportedEdition family rules edition).expected
+
+/-- 外层 none 表示未取得唯一绑定；内层模型本身的未知或不适用值保留原义。 -/
+def expectedAtEdition? [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) (edition : β) : Option α :=
+  (ruleAtEdition? family rules edition).map (·.expected)
+
+/-- 经登记的效力条款，一处来源可同时承载整体和局部效力事件。 -/
+structure ReviewedValidity where
+  source : SourceText
+  expected : CnLaw.TemporalValidity.Directive
+  effectOnly : Bool
+
+/-- 法源及解释与登记效力相连；实际值只从登记对象取得。
+作者不另行提供施行日期、效力窗口或重复比较函数。 -/
+def validity (reading : CnLaw.Interpretation.Reading SourceText)
+    (registered : ReviewedValidity) (_ : reading.source = registered.source) :
+    LegalModel CnLaw.TemporalValidity.Directive :=
+  ⟨reading, registered.expected⟩
+
+/-- 既有版别事件中的一组条文变迁与前后原文。前后各为列表；
+已登记的新增或删除可有单侧空表，未知变迁不构造本对象。 -/
+structure ReviewedProvisionChange where
+  event : CnLaw.Edition.Event
+  change : CnLaw.Edition.Change
+  before : List PositionedSource
+  after : List PositionedSource
+  recorded : change ∈ event.changes
+  beforeMatches : before.map PositionedSource.position = change.before
+  afterMatches : after.map PositionedSource.position = change.after
+  addressesMatch : (before ++ after).all PositionedSource.addressMatches = true
+  hasEndpoint : !(before ++ after).isEmpty = true
+
+/-- 每个变迁端点的原文都进入解释证据，而不是只写两个条号。
+这记录条文对应关系，不自动声称法律效果等价或修正适用于某个案件。 -/
+def provisionChange (registered : ReviewedProvisionChange)
+    (primary : Fin (registered.before ++ registered.after).length)
+    (methods : List CnLaw.Interpretation.Method) (conclusion scopeNote : String) :
+    LegalModel CnLaw.Edition.Change :=
+  ⟨{ source := ((registered.before ++ registered.after).get primary).source,
+      methods := methods,
+      conclusion := conclusion,
+      scopeNote := scopeNote,
+      supporting := registered.before.map (fun s =>
+        ⟨s.source, .historicalText, "登记的变迁前端点"⟩) ++
+        registered.after.map (fun s =>
+        ⟨s.source, .relatedProvision, "登记的变迁后端点"⟩) },
+    registered.change⟩
+
+/-- Compare the complete registered event, change group and pinned endpoint sources.
+Proof-irrelevant fields need not be compared. -/
+def ReviewedProvisionChange.sameRegistration (a b : ReviewedProvisionChange) : Bool :=
+  a.event == b.event && a.change == b.change &&
+    (a.before.map (fun p => (p.position,p.source))) ==
+      (b.before.map (fun p => (p.position,p.source))) &&
+    (a.after.map (fun p => (p.position,p.source))) ==
+      (b.after.map (fun p => (p.position,p.source)))
+
+/-- 验证登记沿革至少有一个精确端点属于该组实际规则的主法源，
+或主法源同版的组成条文；历史辅助材料不能独自建立此关系。
+跨法编纂的另一侧可以是外部法律，不会因此成为本组可调用版本。 -/
+private def sameSourcePosition (a b : SourceText) (exact : Bool) : Bool :=
+  if exact then a == b else a.provision == b.provision
+
+def ReviewedProvisionChange.touchesRules (change : ReviewedProvisionChange)
+    (rules : List (LegalModel α)) (exact : Bool := false) : Bool :=
+  (change.before ++ change.after).any fun endpoint =>
+    rules.any fun model =>
+      sameSourcePosition endpoint.source model.reading.source exact ||
+      model.reading.supporting.any fun s =>
+        s.role == .relatedProvision &&
+        s.source.provision.law == model.provision.law &&
+        s.source.provision.edition == model.provision.edition &&
+        sameSourcePosition endpoint.source s.source exact
+
+/-- Each recorded change is connected to the actual model by a chain of
+exact pinned endpoints. Intermediate or repealed editions need not have models.
+Unrelated change groups are not silently attached. -/
+private def ReviewedProvisionChange.endpoints (change : ReviewedProvisionChange) : List TextPosition :=
+  change.change.before ++ change.change.after
+
+private def ReviewedProvisionChange.reachable (seeds : List TextPosition)
+    (changes : List ReviewedProvisionChange) : List TextPosition :=
+  (List.range changes.length).foldl (fun known _ =>
+    (known ++ changes.flatMap (fun change =>
+      if change.endpoints.any known.contains then change.endpoints else [])).eraseDups) seeds.eraseDups
+
+def ReviewedProvisionChange.lineageConnected (rules : List (LegalModel α))
+    (changes : List ReviewedProvisionChange) (exact : Bool := false) : Bool :=
+  let seeds := (changes.filter (fun change => change.touchesRules rules exact)).flatMap (·.endpoints)
+  let reachable := ReviewedProvisionChange.reachable seeds changes
+  changes.all (fun change => change.endpoints.any reachable.contains)
+
+/-- Different printed addresses in one versioned problem need an explicit
+registered chain joining their exact primary sources. Same-address cases still
+require independent interpretation review; this is not a semantic equivalence test. -/
+def ReviewedProvisionChange.coherentGroup (rules : List (LegalModel α))
+    (changes : List ReviewedProvisionChange) (exact : Bool := false) : Bool :=
+  let sources := rules.map (·.reading.source)
+  let position (source : SourceText) := changes.flatMap (fun change =>
+    (change.before ++ change.after).filterMap (fun endpoint =>
+      if sameSourcePosition endpoint.source source exact then some endpoint.position else none))
+  let connected (a b : SourceText) :=
+    (a.provision.article == b.provision.article && a.provision.paragraph == b.provision.paragraph) ||
+    (position b).any (ReviewedProvisionChange.reachable (position a) changes).contains
+  let adjacent (i j : Nat) :=
+    match sources[i]?, sources[j]? with
+    | some a, some b => connected a b
+    | _, _ => false
+  let indices := List.range sources.length
+  let reached := indices.foldl (fun known _ =>
+    (known ++ indices.filter (fun i => known.any (adjacent i))).eraseDups) [0]
+  !sources.isEmpty && indices.all reached.contains
+
+/-- 一个版本化法律问题的统一模型。各规则通过主法源定位实际版本，
+同一问题不能为一个版本提供多个相互竞争的规则而不说明选择依据。 -/
+structure Versioned (β α : Type) [DecidableEq β] where
+  family : CnLaw.Edition.Family β
+  rules : List (LegalModel α)
+  registeredUnique : (supportedEditions family rules).length = rules.length
+  nonempty : rules.isEmpty = false
+  /-- 已登记的条文级对应。空列表只是未提供沿革，不证明未继承。 -/
+  lineage : List ReviewedProvisionChange
+  connectedLineage : ReviewedProvisionChange.lineageConnected rules lineage = true
+  coherentGroup : ReviewedProvisionChange.coherentGroup rules lineage = true
+  /-- Optional case names solely for existing public projections. New declarations use generated names. -/
+  projectionNames : List String
+  validProjectionNames : projectionNames.isEmpty = true ∨ projectionNames.length = rules.length
+
+/-- 各版只写自己的解释及变化参数；一个公共函数负责计算所有版本的实际模型。
+参数可为任意类型，包括包含多层条件、分支和共用规则的结构。 -/
+def Versioned.ofCases [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (evaluate : δ → α) (cases : List (Interpretation.Reading SourceText × δ))
+    (registeredUnique :
+      (supportedEditions family (cases.map fun (reading, inputs) => ⟨reading, evaluate inputs⟩)).length =
+        cases.length := by decide)
+    (nonempty : cases.isEmpty = false := by decide)
+    (lineage : List ReviewedProvisionChange := [])
+    (connectedLineage : ReviewedProvisionChange.lineageConnected
+      (cases.map fun (reading, inputs) => ⟨reading, evaluate inputs⟩) lineage = true := by decide)
+    (coherentGroup : ReviewedProvisionChange.coherentGroup
+      (cases.map fun (reading, inputs) => ⟨reading, evaluate inputs⟩) lineage = true := by decide)
+    (projectionNames : List String := [])
+    (validProjectionNames : projectionNames.isEmpty = true ∨ projectionNames.length = cases.length := by decide) :
+    Versioned β α :=
+  { family := family
+    rules := cases.map fun (reading, inputs) => ⟨reading, evaluate inputs⟩
+    registeredUnique := by simpa only [List.length_map] using registeredUnique
+    nonempty := by simpa only [List.isEmpty_map] using nonempty
+    lineage := lineage
+    connectedLineage := connectedLineage
+    coherentGroup := coherentGroup
+    projectionNames := projectionNames
+    validProjectionNames := by simpa only [List.length_map] using validProjectionNames }
+
+/-- 作者只填写版别构造子、条款定位和原文。家族由整个模型声明给定；
+解释函数接收内核构造的法源，不能另行改写主法源。 -/
+structure Versioned.EditionCase (family : CnLaw.Edition.Family β) (δ : Type)
+    [DecidableEq β] where
+  edition : β
+  article : ArticleId
+  paragraph : String
+  quotation : String
+  describe : SourceText → Interpretation.Reading SourceText
+  parameters : δ
+  registered : (family.reference? edition).isSome = true
+
+def Versioned.EditionCase.at [DecidableEq β] {family : CnLaw.Edition.Family β}
+    (edition : β) (article : ArticleId) (paragraph quotation : String)
+    (describe : SourceText → Interpretation.Reading SourceText) (parameters : δ)
+    (registered : (family.reference? edition).isSome = true := by decide) :
+    Versioned.EditionCase family δ :=
+  ⟨edition, article, paragraph, quotation, describe, parameters, registered⟩
+
+def Versioned.EditionCase.input [DecidableEq β] {family : CnLaw.Edition.Family β}
+    (c : Versioned.EditionCase family δ) : Interpretation.Reading SourceText × δ :=
+  let source := SourceText.fromFamily family c.edition c.article c.paragraph c.quotation c.registered
+  ({ c.describe source with source := source }, c.parameters)
+
+/-- 只声明一次家族；各版案例在同一模型内直接引用版别。 -/
+def Versioned.fromEditions [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (evaluate : δ → α) (cases : List (Versioned.EditionCase family δ))
+    (lineage : List ReviewedProvisionChange := [])
+    (registeredUnique :
+      (supportedEditions family ((cases.map Versioned.EditionCase.input).map fun (reading, inputs) =>
+        ⟨reading, evaluate inputs⟩)).length = (cases.map Versioned.EditionCase.input).length := by decide)
+    (nonempty : (cases.map Versioned.EditionCase.input).isEmpty = false := by decide)
+    (connectedLineage : ReviewedProvisionChange.lineageConnected
+      ((cases.map Versioned.EditionCase.input).map fun (reading, inputs) => ⟨reading, evaluate inputs⟩)
+      lineage = true := by decide)
+    (coherentGroup : ReviewedProvisionChange.coherentGroup
+      ((cases.map Versioned.EditionCase.input).map fun (reading, inputs) => ⟨reading, evaluate inputs⟩)
+      lineage = true := by decide)
+    (projectionNames : List String := [])
+    (validProjectionNames : projectionNames.isEmpty = true ∨
+      projectionNames.length = (cases.map Versioned.EditionCase.input).length := by decide) : Versioned β α :=
+  Versioned.ofCases family evaluate (cases.map Versioned.EditionCase.input)
+    registeredUnique nonempty lineage connectedLineage coherentGroup projectionNames validProjectionNames
+
+/-- 供核验自动投影的已登记规则；不生成其他法律判断。 -/
+def Versioned.caseAt [DecidableEq β] (v : Versioned β α) (i : Nat)
+    (h : i < v.rules.length := by decide) : LegalModel α := v.rules[i]
+
+/-- Native evidence check: compare full pinned source quotations as well as
+the typed position proofs. This is checked independently of the model value. -/
+def Versioned.exactLineageValid [DecidableEq β] (v : Versioned β α) : Bool :=
+  let endpoints := v.lineage.flatMap (fun change => change.before ++ change.after)
+  let agrees (source : SourceText) :=
+    let candidates := endpoints.filter (fun ep => ep.source.provision == source.provision)
+    candidates.isEmpty || candidates.any (fun ep => ep.source == source)
+  ReviewedProvisionChange.lineageConnected v.rules v.lineage true &&
+    ReviewedProvisionChange.coherentGroup v.rules v.lineage true &&
+    v.rules.all (fun model => agrees model.reading.source &&
+      model.reading.supporting.all (fun s =>
+        if s.role == .relatedProvision && s.source.provision.law == model.provision.law &&
+          s.source.provision.edition == model.provision.edition then agrees s.source else true))
+
+/-- Number of automatically exposed case bindings. -/
+def Versioned.ruleCount [DecidableEq β] (v : Versioned β α) : Nat := v.rules.length
+
+def Versioned.supported [DecidableEq β] (v : Versioned β α) : List β :=
+  supportedEditions v.family v.rules
+
+/-- 汇集同一法律家族中实际绑定的版别；不同问题仍保持独立规则，
+并且不接受同名版本构造子对应另一法源的模型。 -/
+def Versioned.supportedAcross [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (models : List (Versioned β α)) : List β :=
+  family.registered.filterMap fun (edition, named) =>
+    if models.any (fun m => m.family.reference? edition == some named.reference &&
+        (ruleAtEdition? m.family m.rules edition).isSome) then some edition else none
+
+def Versioned.ruleAt? [DecidableEq β] (v : Versioned β α) (edition : β) : Option (LegalModel α) :=
+  ruleAtEdition? v.family v.rules edition
+
+def Versioned.expectedAt? [DecidableEq β] (v : Versioned β α) (edition : β) : Option α :=
+  expectedAtEdition? v.family v.rules edition
+
+def Versioned.expectedAt [DecidableEq β] (v : Versioned β α)
+    (edition : CnLaw.Edition.Selection v.supported) : α :=
+  expectedAtSupportedEdition v.family v.rules edition
 
 /-- 明列模型的原文术语与类型化值精确对应。映射关联实际模型声明（包括版别），
 正面表内的每个词组非空、互不重复，且它们的值恰好覆盖模型明列集合。
@@ -29,6 +323,16 @@ structure EnumerationMapping (model : LegalModel (List α)) where
   distinctTerms : (entries.map Prod.fst).Nodup
   distinctValues : (entries.flatMap Prod.snd).Nodup
   complete : (entries.flatMap Prod.snd).Perm model.expected
+
+/-- 相同的解释集合可复用映射表；新版引句仍须独立核验词组是否存在。 -/
+def EnumerationMapping.rebind {model target : LegalModel (List α)}
+    (mapping : EnumerationMapping model) (sameValues : target.expected = model.expected) :
+    EnumerationMapping target :=
+  { entries := mapping.entries
+    termsPresent := mapping.termsPresent
+    distinctTerms := mapping.distinctTerms
+    distinctValues := mapping.distinctValues
+    complete := by simpa only [sameValues] using mapping.complete }
 
 /-- Canonical words must be readable in this exact source quotation, not
 invented from a different edition. Explicit supporting paragraphs of that same

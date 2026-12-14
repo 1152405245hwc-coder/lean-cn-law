@@ -15,6 +15,7 @@ import sys
 
 from build_national_skeleton import load_live_300_complete
 from china_law_mirror import PINNED_COMMIT, verify_pinned_mirror
+from numeric_rule_trace import read_sections
 from parsers import article_parts
 from verify import lean_cmd
 
@@ -40,7 +41,9 @@ def emit (tables : Array (List CnLaw.Item)) : IO Unit := do
       let rules := item.rules.map fun n =>
         Json.arr #[toJson (reprStr n.kind), toJson n.who, toJson n.cond, toJson n.exc,
                    toJson n.when, toJson n.amt, toJson n.quote]
-      IO.println (Json.arr #[toJson sec.lawId, toJson sec.articleNo, toJson sec.articleSuffix,
+      let some (base, suffix) := sec.articleId.numberedParts? |
+        throw (IO.userError "numeric element-reference dataset cannot represent a dotted article")
+      IO.println (Json.arr #[toJson sec.lawId, toJson base, toJson suffix,
                              toJson item.loc.path, toJson rules]).compress
 """
 
@@ -232,11 +235,22 @@ def load_reference(src: bytes, laws: dict) -> list:
     core = [r for r in rows if r["split"] == "core"]
     if len(core) != 1800 or len({location(r)[:2] for r in core}) != 1800:
         raise ValueError("expected 1800 distinct core articles")
+    sections_by_law = {}
     for row in rows:
-        law = laws[row["law_id"]]
-        if (law["effective_date"] != row["effective_date"] or law["title_zh"] != row["title"]
-                or not row["mirror_path"].startswith(law["mirror_path"] + "/")):
-            raise ValueError(f"edition drift at {location(row)}")
+        key = location(row)
+        law_id, article, para = key
+        law = laws.get(law_id)
+        if law is None:
+            raise ValueError(f"unknown reference law at {key}")
+        if law["effective_date"] != row["effective_date"] or law["title_zh"] != row["title"]:
+            raise ValueError(f"edition drift at {key}")
+        if law_id not in sections_by_law:
+            sections_by_law[law_id] = read_sections(ROOT, law)
+        section = sections_by_law[law_id].get(article.replace("-", "_"))
+        if section is None or para not in section[0]:
+            raise ValueError(f"unknown reference article or paragraph at {key}")
+        if row["mirror_path"] != section[1]:
+            raise ValueError(f"reference source path mismatch at {key}")
     return rows
 
 

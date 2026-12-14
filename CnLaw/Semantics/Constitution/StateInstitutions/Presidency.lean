@@ -33,82 +33,104 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority CnLaw.Semantics.Co
   FactStatus.all [prcCitizen,voteRight,standRight,
     (age.map (fun a => FactStatus.ofBool (minimumAge.holds a))).getD .undetermined]
 
-@[legal_source] def eligibilityBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨79,0⟩,"2"⟩
-  quotation := "有选举权和被选举权的年满四十五周岁的中华人民共和国公民可以被选为中华人民共和国主席、副主席。"
 
 @[legal_model] def eligibilityBinding : CnLaw.LegalModel (Bound) :=
-  ⟨{ source := eligibilityBindingSource, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨79,0⟩ "2" "有选举权和被选举权的年满四十五周岁的中华人民共和国公民可以被选为中华人民共和国主席、副主席。"), methods := [.literal]
      conclusion := "年满四十五周岁，包含四十五周岁。"
      scopeNote := "仅年龄门槛，其他资格须独立判断。" },
    minimumAge⟩
 
 @[legal_model] def presidentEligibilityModelBinding : CnLaw.LegalModel (FactStatus → FactStatus → FactStatus → Option Nat → FactStatus) :=
-  ⟨{ source := eligibilityBindingSource, methods := [.literal]
+  ⟨{ source := eligibilityBinding.reading.source, methods := [.literal]
      conclusion := "中国公民、有选举权和被选举权、年满四十五周岁四项合取。"
      scopeNote := "实际公民身份、选举权、被选举权和年龄均须认定。" },
    candidate⟩
 
 /-! ## 第79条第3款：各版届期及连任限制 -/
 
-/-- 这里只核对所引版本第79条第三款明定的连续任职届数；某版未列上限，仍须另查个案资格。 -/
-@[legal_auxiliary "复用统一宪法版别身份；不另定义版本或扩大本专题已核对范围"]
-abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition [.enacted1982, .amended2004, .amended2018]
+/-- 同一法律问题只登记一个模型。各版直接引用统一家族中的版别，
+构造主法源后以相同方式取明示上限；2018年不明列上限并非无条件连任。
+已绑定历史正文，但本条确切沿革组尚未登记，不从条号相同推定。 -/
+@[legal_versioned_model]
+def termCeilingModel :=
+  CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (ceiling : Option Nat) => ceiling) [
+    .at .enacted1982 ⟨79,0⟩ "3"
+      "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "1982年连续任职不得超过两届。"
+          scopeNote := "仅1982年正文上限。" }) (some 2),
+    .at .amended2004 ⟨79,0⟩ "3"
+      "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "2004年连续任职不得超过两届。"
+          scopeNote := "仅2004年正文上限。" }) (some 2),
+    .at .amended2018 ⟨79,0⟩ "3"
+      "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同。"
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "2018年本款未明列连续任职届数上限。"
+          scopeNote := "不等于无条件可以连任，也不删除每届任期。" }) none
+  ] (projectionNames := ["", "", "termCeilingBinding"])
 
-/-- 第79条第3款按版本查明示届数上限；2018年无此明示上限不代表个案无条件可以连任。 -/
-@[legal_model] def consecutiveCeiling : Edition → Option Nat
-  | ⟨.enacted1982, _⟩ | ⟨.amended2004, _⟩ => some 2
-  | ⟨.amended2018, _⟩ => none
+/-- 仅接收实际绑定且唯一的规则版本，范围由 Kernel 派生。 -/
+@[edition_selection]
+abbrev Edition := CnLaw.Edition.Selection
+  (termCeilingModel.supported)
 
-/-- 仅在所引版本明确上限时比较连续任职届数，缺少明示上限返回 none。 -/
+/-- 仅对已绑定版本查询明示届数上限；内层 none 不表示未建模。 -/
+@[legal_model] def consecutiveCeiling (e : Edition) : Option Nat :=
+  termCeilingModel.expectedAt e
+
+/-- 仅在所引版本明确上限时比较连续任职届数；无明示上限不推定个案有权连任。 -/
 @[legal_model] def satisfiesExpressCeiling (e : Edition) (terms : Nat) :=
   (consecutiveCeiling e).map (fun n => decide (terms ≤ n))
 
 /-- 复用届期相等的一般判断，由本条的解释关联确定适用机关。 -/
 @[legal_model] abbrev sameTerm := StandingCommitteeTerm.sameTerm
 
-@[legal_source] def termCeilingBindingSource : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨79,0⟩,"3"⟩
-  quotation := "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同。"
-
-@[legal_model] def termCeilingBinding : CnLaw.LegalModel (Option Nat) :=
-  ⟨{ source := termCeilingBindingSource, methods := [.literal]
-     conclusion := "2018年本款未明列连续任职届数上限。"
-     scopeNote := "不等于无条件可以连任，也不删除每届任期。" },
-   consecutiveCeiling .amended2018⟩
-
-@[legal_source] def source1982Art79p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","1982-12-04",⟨79,0⟩,"3"⟩
-  quotation := "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
-
-@[legal_source] def source2004Art79p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2004-03-14",⟨79,0⟩,"3"⟩
-  quotation := "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
-
 @[legal_model] def presidentTermLimitModelBinding : CnLaw.LegalModel (Edition → Nat → Option Bool) :=
-  ⟨{ source := termCeilingBindingSource, methods := [.literal]
+  ⟨{ source := (termCeilingModel.caseAt 2).reading.source, methods := [.literal]
      conclusion := "各版明示连续任职限制分别适用；2018年本款未明列上限。"
      scopeNote := "仅所列版本与条文，不判断实际任职资格。"
-     supporting := [⟨source1982Art79p3,.relatedProvision,"1982年明定两届。"⟩,⟨source2004Art79p3,.relatedProvision,"2004年保留两届。"⟩] },
+     supporting := [⟨termCeilingModel.case0.reading.source,.relatedProvision,"1982年明定两届。"⟩,⟨termCeilingModel.case1.reading.source,.relatedProvision,"2004年保留两届。"⟩] },
    satisfiesExpressCeiling⟩
 
 @[legal_model] def presidentialTermCorrespondenceModelBinding : CnLaw.LegalModel (Nat → Nat → Bool) :=
-  ⟨{ source := termCeilingBindingSource, methods := [.literal]
+  ⟨{ source := (termCeilingModel.caseAt 2).reading.source, methods := [.literal]
      conclusion := "主席和副主席的每届任期同全国人大每届任期相同。"
      scopeNote := "任期相等，不推定实际起止。" },
    sameTerm⟩
 
-@[legal_model] def originalPresidentTermBinding : CnLaw.LegalModel (Option Nat) :=
-  ⟨{ source := source1982Art79p3, methods := [.literal]
-     conclusion := "1982年连续任职不得超过两届。"
-     scopeNote := "仅1982年正文上限。" },
-   consecutiveCeiling .enacted1982⟩
+/-! ### 版别与规则绑定的边界回归 -/
 
-@[legal_model] def historicPresidentTermBinding : CnLaw.LegalModel (Option Nat) :=
-  ⟨{ source := source2004Art79p3, methods := [.literal]
-     conclusion := "2004年连续任职不得超过两届。"
-     scopeNote := "仅2004年正文上限。" },
-   consecutiveCeiling .amended2004⟩
+-- 现行版已有模型但明文没有上限；不得将未建模版本混为同一个结果。
+example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
+    termCeilingModel.rules .amended2018 = some none := by decide
+example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
+    termCeilingModel.rules .amended1993 = none := by decide
+example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
+    termCeilingModel.rules .amended2004 = some (some 2) := by decide
+
+-- 只保留现行规则，即便补上旧版历史引文，仍不能取得2004版模型。
+example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
+    [{ (termCeilingModel.caseAt 2) with reading := { (termCeilingModel.caseAt 2).reading with
+       supporting := [⟨termCeilingModel.case1.reading.source, .historicalText, "旧版说明"⟩] } }]
+    .amended2004 = none := by decide
+
+-- 同版真实的第79条第2款是选举资格，不是第3款的连任上限；
+-- 即便法律身份和版本没有变化，错换款号也不能成为这一规则组的案例。
+example : CnLaw.LegalModel.ReviewedProvisionChange.coherentGroup
+    [termCeilingModel.case0,
+      { (termCeilingModel.caseAt 2) with reading := { (termCeilingModel.caseAt 2).reading with
+        source := eligibilityBinding.reading.source } }] [] = false := by decide
+
+-- 同版重复输入不是授权选择其中之一，也不扩大受限版本范围。
+example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
+    (termCeilingModel.rules ++ [(termCeilingModel.caseAt 2)]) .amended2018 = none := by decide
+example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily
+    termCeilingModel.rules = [.enacted1982, .amended2004, .amended2018] := by decide
 
 /-! ## 第80条：根据有权机关决定实施明列行为 -/
 
@@ -129,12 +151,9 @@ applicableDecision 是针对实际决定机关、行为和对象的适用证据�
   (FactStatus.ofBool (office == .president && listed && (issuer == npcOrgId || issuer == npcscOrgId))).and
     (applicableDecision issuer act)
 
-@[legal_source] def source2018Art80p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨80,0⟩,"1"⟩
-  quotation := "中华人民共和国主席根据全国人民代表大会的决定和全国人民代表大会常务委员会的决定，公布法律，任免国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长，授予国家的勋章和荣誉称号，发布特赦令，宣布进入紧急状态，宣布战争状态，发布动员令。"
 
 @[legal_model] def presidentialActionsModelBinding : CnLaw.LegalModel (Personnel.Office → Act → OrgId → (OrgId → Act → FactStatus) → FactStatus) :=
-  ⟨{ source := source2018Art80p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨80,0⟩ "1" "中华人民共和国主席根据全国人民代表大会的决定和全国人民代表大会常务委员会的决定，公布法律，任免国务院总理、副总理、国务委员、各部部长、各委员会主任、审计长、秘书长，授予国家的勋章和荣誉称号，发布特赦令，宣布进入紧急状态，宣布战争状态，发布动员令。"), methods := [.literal]
      conclusion := "主席根据全国人大或常委会的适用决定实施明列行为。"
      scopeNote := "列出决定机关不等于两机关均有各项决定权；须核对具体事项。"
      externalFacts := ["针对行为及对象的适用决定。"] },
@@ -155,7 +174,6 @@ applicableDecision 是针对实际决定机关、行为和对象的适用证据�
     complete := by decide }
 
 
-
 /-! ## 第81条：对外职权及相应决定 -/
 
 /-- 区分代表国家、国事活动、接受使节和须常委会决定的代表、条约与重要协定事项。 -/
@@ -174,12 +192,9 @@ committeeDecision、plenipotentiary、concludedWithForeignState、important 分�
     | .ratifyTreaty | .abrogateTreaty => committeeDecision.and concludedWithForeignState
     | .ratifyAgreement | .abrogateAgreement => FactStatus.all [committeeDecision,concludedWithForeignState,important]
 
-@[legal_source] def source2018Art81p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨81,0⟩,"1"⟩
-  quotation := "中华人民共和国主席代表中华人民共和国，进行国事活动，接受外国使节；根据全国人民代表大会常务委员会的决定，派遣和召回驻外全权代表，批准和废除同外国缔结的条约和重要协定。"
 
 @[legal_model] def foreignPresidentialActionsModelBinding : CnLaw.LegalModel (Personnel.Office → ForeignAct → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art81p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨81,0⟩ "1" "中华人民共和国主席代表中华人民共和国，进行国事活动，接受外国使节；根据全国人民代表大会常务委员会的决定，派遣和召回驻外全权代表，批准和废除同外国缔结的条约和重要协定。"), methods := [.literal]
      conclusion := "代表、国事活动和接受使节与须常委会决定的派遣召回、条约协定事项分列。"
      scopeNote := "全权代表、外国缔约方、协定重要性和决定须针对具体对象认定。" },
    foreignPower⟩
@@ -195,18 +210,14 @@ committeeDecision、plenipotentiary、concludedWithForeignState、important 分�
     complete := by decide }
 
 
-
 /-! ## 第82条第1款：副主席协助 -/
 
 /-- 第82条区分协助主席工作与受委托代行主席的部分职权。 -/
 @[legal_model] def assistsPresident (helper recipient : Personnel.Office) := helper == .vicePresident && recipient == .president
 
-@[legal_source] def source2018Art82p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨82,0⟩,"1"⟩
-  quotation := "中华人民共和国副主席协助主席工作。"
 
 @[legal_model] def viceAssistanceModelBinding : CnLaw.LegalModel (Personnel.Office → Personnel.Office → Bool) :=
-  ⟨{ source := source2018Art82p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨82,0⟩ "1" "中华人民共和国副主席协助主席工作。"), methods := [.literal]
      conclusion := "副主席协助主席工作。"
      scopeNote := "协助并非自动代行职权。" },
    assistsPresident⟩
@@ -217,12 +228,9 @@ committeeDecision、plenipotentiary、concludedWithForeignState、important 分�
 @[legal_model] def entrustedExercise (office entrustingOffice : Personnel.Office) (entrusted withinPartialScope : FactStatus) :=
   FactStatus.all [.ofBool (office == .vicePresident && entrustingOffice == .president), entrusted, withinPartialScope]
 
-@[legal_source] def source2018Art82p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨82,0⟩,"2"⟩
-  quotation := "中华人民共和国副主席受主席的委托，可以代行主席的部分职权。"
 
 @[legal_model] def delegatedPresidentPowerModelBinding : CnLaw.LegalModel (Personnel.Office → Personnel.Office → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art82p2, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨82,0⟩ "2" "中华人民共和国副主席受主席的委托，可以代行主席的部分职权。"), methods := [.literal]
      conclusion := "副主席受主席委托可代行部分职权。"
      scopeNote := "委托及范围须另有证据。" },
    entrustedExercise⟩
@@ -234,12 +242,9 @@ successorElectedByNextNpcAndInOffice 表示继任者由下届人大选出并已�
 @[legal_model] def continuesUntilInauguration (successorElectedByNextNpcAndInOffice : FactStatus) :=
   successorElectedByNextNpcAndInOffice.not
 
-@[legal_source] def source2018Art83p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨83,0⟩,"1"⟩
-  quotation := "中华人民共和国主席、副主席行使职权到下届全国人民代表大会选出的主席、副主席就职为止。"
 
 @[legal_model] def presidentContinuanceModelBinding : CnLaw.LegalModel (FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art83p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨83,0⟩ "1" "中华人民共和国主席、副主席行使职权到下届全国人民代表大会选出的主席、副主席就职为止。"), methods := [.literal]
      conclusion := "下届人大选出的主席、副主席就职为继续行权终点。"
      scopeNote := "继任者选出且就职须核定。" },
    continuesUntilInauguration⟩
@@ -259,23 +264,12 @@ presidentVacant、viceVacant 分别描述两个职务是否缺位，electionPend
   | .electBoth => presidentVacant.and viceVacant
   | .chairActsTemporarily => FactStatus.all [presidentVacant,viceVacant,electionPending]
 
-@[legal_source] def source2018Art84p1 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨84,0⟩,"1"⟩
-  quotation := "中华人民共和国主席缺位的时候，由副主席继任主席的职位。"
-
-@[legal_source] def source2018Art84p2 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨84,0⟩,"2"⟩
-  quotation := "中华人民共和国副主席缺位的时候，由全国人民代表大会补选。"
-
-@[legal_source] def source2018Art84p3 : CnLaw.LawSource.SourceText where
-  provision := ⟨.registered "cn_01_001","2018-03-11",⟨84,0⟩,"3"⟩
-  quotation := "中华人民共和国主席、副主席都缺位的时候，由全国人民代表大会补选；在补选以前，由全国人民代表大会常务委员会委员长暂时代理主席职位。"
 
 @[legal_model] def presidentialVacancyModelBinding : CnLaw.LegalModel (VacancyStep → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := source2018Art84p1, methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 ⟨84,0⟩ "1" "中华人民共和国主席缺位的时候，由副主席继任主席的职位。"), methods := [.literal]
      conclusion := "区分主席缺位、副主席缺位与两者缺位时的继任、补选、暂时代理。"
      scopeNote := "具体缺位与补选是否已完成为外部事实。"
-     supporting := [⟨source2018Art84p2,.relatedProvision,"副主席缺位。"⟩,⟨source2018Art84p3,.relatedProvision,"两者均缺位及暂时代理。"⟩] },
+     supporting := [⟨(constitutionFamily.source .amended2018 ⟨84,0⟩ "2" "中华人民共和国副主席缺位的时候，由全国人民代表大会补选。"),.relatedProvision,"副主席缺位。"⟩,⟨(constitutionFamily.source .amended2018 ⟨84,0⟩ "3" "中华人民共和国主席、副主席都缺位的时候，由全国人民代表大会补选；在补选以前，由全国人民代表大会常务委员会委员长暂时代理主席职位。"),.relatedProvision,"两者均缺位及暂时代理。"⟩] },
    vacancyStep⟩
 
 @[legal_model] def vacancySteps : CnLaw.LegalModel (List VacancyStep) :=
@@ -289,7 +283,6 @@ presidentVacant、viceVacant 分别描述两个职务是否缺位，electionPend
     complete := by decide }
 
 
-
 /-! ## 模型回归 -/
 
 -- 四项资格皆已成立且年龄45足岁，包含法定边界。
@@ -299,7 +292,7 @@ example : candidate .established .established .established (some 45) = .establis
 example : candidate .established .negated .established (some 45) = .negated := by decide
 
 -- 2018版删除明示连续上限，不表示所有任职事实与程序已合法。
-example : consecutiveCeiling .amended2018 = none := by decide
+example : consecutiveCeiling (CnLaw.Edition.select .amended2018) = none := by decide
 
 /-! ## 共享动作概念的本条解释适配
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
