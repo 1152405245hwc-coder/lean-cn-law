@@ -1,0 +1,8 @@
+[
+  {
+    "law_id": "cn_04_044",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.Borrowing",
+    "theorem": "CnLaw.Semantics.RoadTrafficBorrowing.ordinary_lane_duty_when_usable"
+  }
+]
