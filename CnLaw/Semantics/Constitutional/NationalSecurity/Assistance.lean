@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.NationalSecurity
 open CnLaw.Organization
 
 @[legal_source] def art80p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_040", "2015-07-01", ⟨80, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_02_040", "2015-07-01", 80, "1"⟩
   quotation := "公民和组织支持、协助国家安全工作的行为受法律保护。"
 
 /-- 公民和组织分别属于行为保护的主体范围。 -/
@@ -56,7 +56,7 @@ theorem protected_iff (id : Actor → FactStatus) (c : FactStatus) :
   cases id .citizen <;> cases id .organization <;> simp [FactStatus.or]
 
 @[legal_source] def art80p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_040", "2015-07-01", ⟨80, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_02_040", "2015-07-01", 80, "2"⟩
   quotation := "因支持、协助国家安全工作，本人或者其近亲属的人身安全面临危险的，可以向公安机关、国家安全机关请求予以保护。公安机关、国家安全机关应当会同有关部门依法采取保护措施。"
 
 /-- 危险可及本人或其近亲属，二者不要求同时遇险。 -/
@@ -142,7 +142,7 @@ theorem targets_iff (s : FactStatus) :
   cases s <;> decide
 
 @[legal_source] def art81 : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_040", "2015-07-01", ⟨81, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_02_040", "2015-07-01", 81, "1"⟩
   quotation := "公民和组织因支持、协助国家安全工作导致财产损失的，按照国家有关规定给予补偿；造成人身伤害或者死亡的，按照国家有关规定给予抚恤优待。"
 
 /-- 财产损失与人身伤害、死亡分属两个给付分支。 -/
