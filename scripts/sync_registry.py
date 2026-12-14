@@ -21,6 +21,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import os
 import re
@@ -291,18 +293,31 @@ def validate_semantics_reachability(
     return expected_mods
 
 
-def strip_lean_comments_and_strings(text: str) -> str:
-    """Remove nested Lean block comments `/- ... -/`, `--` line comments, and string literals."""
+def strip_lean_comments_and_strings(
+    text: str, *, continued_lines: dict[int, int | None] | None = None,
+) -> str:
+    """Strip comments and strings, optionally mapping continued lines to where source resumes.
+
+    Keys are 1-based lines that start inside a block comment or string. Values
+    are zero-based columns after its closing delimiter, or None if it stays open.
+    """
     out: list[str] = []
     n = len(text)
     i = 0
     block_depth = 0
     in_line_comment = False
     in_string = False
+    line_no = 1
+    line_start = 0
 
     while i < n:
         ch = text[i]
         nxt = text[i + 1] if i + 1 < n else ""
+        if continued_lines is not None and (ch == "\n" or (in_string and ch == "\\" and nxt == "\n")):
+            line_no += 1
+            line_start = i + (1 if ch == "\n" else 2)
+            if in_string or block_depth > 0:
+                continued_lines[line_no] = None
 
         if in_line_comment:
             if ch == "\n":
@@ -318,6 +333,8 @@ def strip_lean_comments_and_strings(text: str) -> str:
             elif ch == "-" and nxt == "/":
                 block_depth -= 1
                 i += 2
+                if block_depth == 0 and continued_lines is not None and continued_lines.get(line_no, 0) is None:
+                    continued_lines[line_no] = i - line_start
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -326,11 +343,15 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
         if in_string:
             if ch == "\\" and i + 1 < n:
+                if nxt == "\n":
+                    out.append("\n")
                 i += 2
             elif ch == '"':
                 in_string = False
                 out.append('"')
                 i += 1
+                if continued_lines is not None and continued_lines.get(line_no, 0) is None:
+                    continued_lines[line_no] = i - line_start
             else:
                 if ch == "\n":
                     out.append("\n")
@@ -391,9 +412,28 @@ def _canonicalize_lean_name(parts: list[str]) -> str:
     return ".".join(_canonicalize_lean_part(p) for p in parts if p)
 
 
-def scan_public_theorems_in_source(source: str, *, lines: dict[str, int] | None = None) -> list[str]:
+# Several independent site renderers read the same sources. Keep their shared
+# results local to one build, including when a renderer raises an exception.
+_theorem_cache: ContextVar[dict[str, tuple[str, ...]] | None] = ContextVar("theorem_cache", default=None)
+
+
+@contextmanager
+def reuse_theorem_scans():
+    token = _theorem_cache.set({})
+    try:
+        yield
+    finally:
+        _theorem_cache.reset(token)
+
+
+def scan_public_theorems_in_source(
+    source: str, *, lines: dict[str, int] | None = None, continued_lines: dict[int, int | None] | None = None,
+) -> list[str]:
     """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
-    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"))
+    cache = _theorem_cache.get() if lines is None and continued_lines is None else None
+    if cache is not None and source in cache:
+        return list(cache[source])
+    cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"), continued_lines=continued_lines)
     stack: list[tuple[str, list[str]]] = []
     ns_parts: list[str] = []
     out: list[str] = []
@@ -446,6 +486,8 @@ def scan_public_theorems_in_source(source: str, *, lines: dict[str, int] | None 
             if lines is not None:
                 lines[name] = 1 + cleaned.count("\n", 0, m.start("thm_name"))
 
+    if cache is not None:
+        cache[source] = tuple(out)
     return out
 
 

@@ -4,7 +4,7 @@
 
 先看两条能检验程序是否走得通的材料。长治市文旅局实际按旅游法第99条处罚了未履行报告义务的旅行社。最高检公开记录显示，省监狱管理局作出了收监决定并已执行。两案均不足以证明当事人曾有意利用条文缺口。
 
-本组从 [#2071](https://github.com/lean-cn-law/lean-cn-law/pull/2071) 的待精读清单中取题。按短编号查找，题目和证明以原台账为准。检索全国公开网页，不限案件年份，优先政府部门、法院、检察院公开材料。另查地方实施办法、修法决定和申报口径。检索式记录案例和规范两个方向，同一问题可另按机关名、条号和文号追查。库内链接只用于定位版本，不能据文件日期推断施行日。
+本组从 [待精读清单](../screening-726/pending.jsonl)中取题。按短编号查找，题目和证明以原台账为准。检索全国公开网页，不限案件年份，优先政府部门、法院、检察院公开材料。另查地方实施办法、修法决定和申报口径。检索式记录案例和规范两个方向，同一问题可另按机关名、条号和文号追查。库内链接只用于定位版本，不能据文件日期推断施行日。
 
 未取得完整决定书时按公开通报或索引摘要注明可核范围。未经说明的后续复议、诉讼、生效和执行情况均未核实。其余题未核到事实与结果均匹配的利用案例。文中数字为题设复算或通报记录，未穷尽商业库和未公开文书。请独立法学复核者判断各条末尾的问题。本次不登记认领、投票或处置，不替代既有研究者的工作，不变更模型或台账。
 
@@ -132,7 +132,7 @@
 
 **请复核**　是否应先按行为日还原当时条文，再检验溯及效力？
 
-[沿革](https://tyjrt.jl.gov.cn/gk/zcfg2022/zh_415516/202207/t20220712_8508043.html) · [修改决定](https://zfgb.fujian.gov.cn//7308)
+[沿革](https://tyjrt.jl.gov.cn/gk/zcfg2022/zh_415516/202207/t20220712_8508043.html) · [修改决定](https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-2001-09-04.pdf#page=1)
 
 ## 《立法法》第110条、第113条 · `8fff04a70ce3`
 
@@ -164,7 +164,7 @@
 
 ## 《城市居民委员会组织法》第23条、第24条、第26条、第28条 · `940fa33b7e37`
 
-[原题](https://lean-cn-law.com/review.html#940fa33b7e37) · [讨论入口](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9F%8E%E5%B8%82%E5%B1%85%E6%B0%91%E5%A7%94%E5%91%98%E4%BC%9A%E7%BB%84%E7%BB%87%E6%B3%95/versions/2025-10-28.md#L159) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L362)
+[原题](https://lean-cn-law.com/review.html#940fa33b7e37) · [讨论入口](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9F%8E%E5%B8%82%E5%B1%85%E6%B0%91%E5%A7%94%E5%91%98%E4%BC%9A%E7%BB%84%E7%BB%87%E6%B3%95/versions/2025-10-28.md#L159) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L346)
 
 **待检验**　居委会全体职务终止便无人主持补选。
 

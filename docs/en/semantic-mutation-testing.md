@@ -16,7 +16,7 @@ To turn that insight into a repeatable engineering safeguard, the repository pro
    - `threshold_perturb`: perturbs statutory counts, durations, and monetary thresholds by `+1` / `-1`, shifts percentage/rate multipliers (such as `80%` or `3%`), and tests `0 → 1` on zero-value statutory guards (`gainFen = 0`).
    - `guard_branch_swap`: swaps boolean/propositional connectives (`&&`↔`||`, `∧`↔`∨`) and inverts balanced `if ... then ... else ...` branches.
    - `option_branch_omit`: degrades `some <expr>` returns to `none`, drops individual constructors from multi-branch or-patterns when a wildcard fallback exists (such as dropping one statutory applicant from an Article 110 list), and collapses pattern-match arms onto a closed fallback return value.
-3. **Zero in-place repository mutation & isolated downstream `.olean` checks**: The engine never edits files inside the repository. Every mutant compiles inside an ephemeral temporary directory via `lake env lean`. When `--check-downstream` is enabled, surviving mutants are compiled into a temporary `.olean` placed inside a read-only symlink mirror of `.lake/build/lib/lean` and passed via `LEAN_PATH` inside `lake env sh`, verifying all direct downstream importers without touching `.lake/build`.
+3. **Zero in-place repository mutation & isolated downstream `.olean` checks**: The engine never edits files inside the repository. Every mutant compiles inside an ephemeral temporary directory via `lake env lean`. When `--check-downstream` is enabled, surviving mutants are compiled into a temporary `.olean` placed inside a read-only symlink mirror of `.lake/build/lib/lean` and passed via `LEAN_PATH` inside `lake env sh`, verifying direct downstream importers included in the check plan (including generated `NormVerify` entry points that directly import the mutated module, excluding aggregate roots) without touching `.lake/build`. If the generator input `scripts/norm_verify_witnesses.lean` directly imports the mutated module, it is listed separately in `downstream_unchecked_sources` and is not compiled independently.
 4. **Honest 3-way classification (no inflated kill rates)**:
    - `KILLED`: the mutated `def` elaborates cleanly as a valid alternative legal rule, and existing theorems (locally or in direct downstream importers) reject it. Exact rejecting theorem names are recorded.
    - `SURVIVED`: the mutated model compiles cleanly alongside all checked local and downstream theorems—raising an explicit **weak theorem-coverage alert**.
@@ -49,6 +49,8 @@ Semantic mutation testing therefore pairs with the repository's complementary sa
 | **Independent doctrinal legal review** | Do formal premises match authoritative official text, interpretive splits, and legislative discretion boundaries? | [3-track audit & legal review](../../CONTRIBUTING_EN.md) |
 
 ## 4. Quick Start & Extending Operators
+
+To compare how local models and bisection use proved counterexamples to revise thresholds, replay the three runs in [Semantic agent runtime and held-out evaluation](semantic-agent-runtime.md).
 
 Run the following commands from the repository root:
 

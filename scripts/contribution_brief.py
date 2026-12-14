@@ -21,7 +21,7 @@ def milestones(text):
     section = None
     for line, raw in enumerate(text.splitlines(), 1):
         if raw.startswith("#"):
-            heading = re.match(r"^#### (M\d+\.\d+)", raw)
+            heading = re.match(r"^#### (M\d+\.\d+)", raw) or re.match(r"^### (第四阶段|Stage IV\b)", raw)
             section = heading[1] if heading else None
         if section and raw.startswith("- [ ] "):
             yield {"milestone": section, "line": line, "task": raw[6:].strip("*").split("**")[0]}
