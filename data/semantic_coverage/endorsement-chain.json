@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_03_009",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.name_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.own_name"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.other_name"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.conflicting_records"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.empty_not_proof"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.single_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.wrong_first"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.append_one_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.broken_prefix"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.mismatched_middle"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.self_fill_anywhere"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.wrong_last"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain",
+    "theorem": "CnLaw.Semantics.NegotiableInstruments.EndorsementChain.fill_between"
+  }
+]
