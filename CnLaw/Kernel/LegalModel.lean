@@ -51,12 +51,18 @@ theorem supportedEdition_hasRule [DecidableEq β] (family : CnLaw.Edition.Family
     exact existsRule
   · simp [existsRule] at hit
 
-/-- 类型已限定实际绑定版别时，直接取得对应模型，不把未知版别降格为某个值。 -/
+/-- 类型已限定实际绑定版别时，直接取得对应模型及其解释。 -/
+def ruleAtSupportedEdition [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α))
+    (edition : CnLaw.Edition.Selection (supportedEditions family rules)) : LegalModel α :=
+  (ruleAtEdition? family rules edition.val).get
+    (supportedEdition_hasRule family rules edition.val edition.property)
+
+/-- 已限定版别的模型值，不需要默认值。 -/
 def expectedAtSupportedEdition [DecidableEq β] (family : CnLaw.Edition.Family β)
     (rules : List (LegalModel α))
     (edition : CnLaw.Edition.Selection (supportedEditions family rules)) : α :=
-  ((ruleAtEdition? family rules edition.val).get
-    (supportedEdition_hasRule family rules edition.val edition.property)).expected
+  (ruleAtSupportedEdition family rules edition).expected
 
 /-- 外层 none 表示未取得唯一绑定；内层模型本身的未知或不适用值保留原义。 -/
 def expectedAtEdition? [DecidableEq β] (family : CnLaw.Edition.Family β)
