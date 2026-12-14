@@ -14,6 +14,18 @@ import check_semantics_conformance as conformance
 
 
 class SemanticsConformanceTransitionTests(unittest.TestCase):
+    def test_module_build_batches_preserve_all_imports_and_platform_budget(self):
+        modules = [f"CnLaw.Semantics.Economic.Fixture{i}" for i in range(900)]
+        self.assertEqual(conformance.module_build_batches(modules, platform="posix"), [modules])
+        windows = conformance.module_build_batches(modules, platform="nt")
+        self.assertEqual([m for batch in windows for m in batch], modules)
+        self.assertTrue(all(len(batch) <= 140 for batch in windows))
+        long_modules = [f"CnLaw.Semantics.{('X' * 300)}{i}" for i in range(500)]
+        posix = conformance.module_build_batches(long_modules, platform="posix")
+        self.assertGreater(len(posix), 1)
+        self.assertEqual([m for batch in posix for m in batch], long_modules)
+        self.assertTrue(all(sum(len(m.encode()) + 1 for m in batch) <= 60_000 for batch in posix))
+
     def _write_manifest(self, root: Path, payload: dict) -> Path:
         path = root / "transition.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

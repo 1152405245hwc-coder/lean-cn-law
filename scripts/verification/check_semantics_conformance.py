@@ -232,6 +232,27 @@ def edition_reverse_dependents(changed_owners: set[str], root=ROOT) -> set[str]:
     return {p.removesuffix(".lean").replace("/", ".") for p in seen | same_topics}
 
 
+def module_build_batches(imports, platform=None):
+    """Use a single Lake graph on POSIX when safely within the argument budget."""
+    if (os.name if platform is None else platform) == "nt":
+        return [imports[i:i + 140] for i in range(0, len(imports), 140)]
+    # Bound the direct subprocess argv (not a shell string). Keep space for
+    # the environment and fixed command, even on systems with lower ARG_MAX.
+    limit = 60_000
+    batches, batch = [], []
+    used = 0
+    for module in imports:
+        size = len(os.fsencode(module)) + 1
+        if batch and used + size > limit:
+            batches.append(batch)
+            batch, used = [], 0
+        batch.append(module)
+        used += size
+    if batch:
+        batches.append(batch)
+    return batches
+
+
 def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -279,9 +300,8 @@ def main(argv: list[str] | None = None):
     changed_owners = changed_edition_candidates(modules, owners, args.base)
     structural_imports, structures, complete_sources = structural_snapshot_inputs()
     imports = sorted(set(modules) | owners | edition_reverse_dependents(changed_owners) | set(structural_imports))
-    # Avoid exceeding Windows' command-line limit when a common owner changes.
-    for offset in range(0, len(imports), 140):
-        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports[offset:offset+140]],
+    for batch in module_build_batches(imports):
+        subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *batch],
                        cwd=ROOT, check=True)
     with tempfile.TemporaryDirectory() as tmp:
         driver = Path(tmp) / "Audit.lean"

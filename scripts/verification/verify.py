@@ -23,6 +23,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -35,7 +36,8 @@ def run_cmd(
     input_text: str | None = None,
     display_output: bool = True,
 ) -> str:
-    print(f"+ {' '.join(cmd)}")
+    print(f"+ {' '.join(cmd)}", flush=True)
+    started = time.monotonic()
     proc = subprocess.run(
         cmd,
         cwd=cwd,
@@ -46,8 +48,10 @@ def run_cmd(
         encoding="utf-8",
         errors="replace",
     )
+    elapsed = time.monotonic() - started
     if display_output or proc.returncode != 0:
         print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
+    print(f"Verification command: {elapsed:.3f}s (exit {proc.returncode})", flush=True)
     if proc.returncode != 0:
         raise RuntimeError(f"Command failed with exit code {proc.returncode}: {' '.join(cmd)}")
     return proc.stdout
