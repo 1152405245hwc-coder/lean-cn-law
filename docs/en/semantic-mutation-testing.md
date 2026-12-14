@@ -1,5 +1,7 @@
 # Semantic Proof Mutation Testing for Lean 4 Legal Models
 
+The [local theorem repair experiment](semantic-llm-repair.md) includes offline replay without a model.
+
 [Mutation engine](../../scripts/semantic_mutation_check.py) · [8-department benchmark report](../../reports/semantic_mutation_benchmark.md) · [Benchmark JSON](../../results/semantic_mutation/benchmark.json) · [Unit tests](../../scripts/tests/test_semantic_mutation_check.py) · [中文](../semantic-mutation-testing.md)
 
 In [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739), community contributor `@zaenzhang` raised a foundational question for legal formalization: **if a key statutory condition in a Lean 4 legal model is altered—even enough to change the final legal calculation—will the existing Lean proofs catch it?**
@@ -16,7 +18,7 @@ To turn that insight into a repeatable engineering safeguard, the repository pro
    - `threshold_perturb`: perturbs statutory counts, durations, and monetary thresholds by `+1` / `-1`, shifts percentage/rate multipliers (such as `80%` or `3%`), and tests `0 → 1` on zero-value statutory guards (`gainFen = 0`).
    - `guard_branch_swap`: swaps boolean/propositional connectives (`&&`↔`||`, `∧`↔`∨`) and inverts balanced `if ... then ... else ...` branches.
    - `option_branch_omit`: degrades `some <expr>` returns to `none`, drops individual constructors from multi-branch or-patterns when a wildcard fallback exists (such as dropping one statutory applicant from an Article 110 list), and collapses pattern-match arms onto a closed fallback return value.
-3. **Zero in-place repository mutation & isolated downstream `.olean` checks**: The engine never edits files inside the repository. Every mutant compiles inside an ephemeral temporary directory via `lake env lean`. When `--check-downstream` is enabled, surviving mutants are compiled into a temporary `.olean` placed inside a read-only symlink mirror of `.lake/build/lib/lean` and passed via `LEAN_PATH` inside `lake env sh`, verifying all direct downstream importers without touching `.lake/build`.
+3. **Zero in-place repository mutation & isolated downstream `.olean` checks**: The engine never edits files inside the repository. Every mutant compiles inside an ephemeral temporary directory via `lake env lean`. When `--check-downstream` is enabled, surviving mutants are compiled into a temporary `.olean` placed inside a read-only symlink mirror of `.lake/build/lib/lean` and passed via `LEAN_PATH` inside `lake env sh`, verifying direct downstream importers included in the check plan (including generated `NormVerify` entry points that directly import the mutated module, excluding aggregate roots) without touching `.lake/build`. If the generator input `scripts/norm_verify_witnesses.lean` directly imports the mutated module, it is listed separately in `downstream_unchecked_sources` and is not compiled independently.
 4. **Honest 3-way classification (no inflated kill rates)**:
    - `KILLED`: the mutated `def` elaborates cleanly as a valid alternative legal rule, and existing theorems (locally or in direct downstream importers) reject it. Exact rejecting theorem names are recorded.
    - `SURVIVED`: the mutated model compiles cleanly alongside all checked local and downstream theorems—raising an explicit **weak theorem-coverage alert**.
@@ -50,6 +52,8 @@ Semantic mutation testing therefore pairs with the repository's complementary sa
 
 ## 4. Quick Start & Extending Operators
 
+To compare how local models and bisection use proved counterexamples to revise thresholds, replay the three runs in [Semantic agent runtime and held-out evaluation](semantic-agent-runtime.md).
+
 Run the following commands from the repository root:
 
 ```sh
@@ -74,3 +78,28 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 ```
 
 Contributors are warmly invited to extend [`scripts/semantic_mutation_check.py`](../../scripts/semantic_mutation_check.py) with additional legal-domain mutation operators (such as `min`↔`max` floor/cap swaps, rounding-direction flips, calendar-day `±1` start-point shifts, and automated boundary-anchor suggestions for surviving mutants).
+
+## 5. What changed in the surviving mutants?
+
+Following [#1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739), the [replay tool](../../scripts/semantic_survivor_feedback.py) checks survivors against [fixed observations](../../scripts/semantic_survivor_cases.py). Run only in a trusted checkout. Build the imports first. No model key is required. The source modules and historical benchmark stay untouched.
+
+```sh
+lake build CnLaw.Semantics.Social.LaborContract.Basic CnLaw.Semantics.Constitutional.Legislation.RecordReview
+python scripts/semantic_survivor_feedback.py --list
+python scripts/semantic_survivor_feedback.py --case social-03 --case constitutional-03
+python scripts/semantic_survivor_feedback.py --jobs 4 > survivor-feedback.json
+```
+
+Replay checks the survivor set, verifies each selected module's SHA-256 and regenerates the edit fingerprint with the original engine. The original model must pass the fixed assertion. The mutant must pass the module's existing proofs, fail that same assertion and then prove a different output in Lean. Each run checks only the selected modules. It neither rebuilds downstream consumers nor replaces the eight-department benchmark.
+
+| Case | Control and observation |
+|---|---|
+| `social-03` | Both versions give 0 for a two-month fixed term. At exactly three months, changing `<` to `≤` drops the probation cap from 1 month to 0. |
+| `constitutional-03` | Dropping one applicant changes `requestBody .stateCouncil` from true to false. The result for `.otherStateOrgan` stays false. |
+| `economic-14` | Both validators reject 13 months. Direct calls return 480000 and 520000 fen. Both versions prove the same formula for every input satisfying `valid`. |
+| `social-24` | Both versions prove that the additional wage period equals `min (n - 1) 11` for every natural number `n`. Changing the comparison at one month preserves the result. |
+| `property-control` | Separate synthetic control excluded from benchmark totals. With notice on day 100, the edit changes `none` to `some 0` on day 159. Day 160 still yields `some 1` (fen). |
+
+**Replay snapshot (Lean 4.36.0, base `34657066`)**. Of 167 valid historical mutants, 32 survived. All 32 survived the existing module proofs again. Added assertions distinguished 31 outputs. The 30 `changed` cases cover 24 model computations, 3 input validators and 3 research proposals. One case was `outside_valid_only`. The remaining `equivalent` case has a universal proof. These regression checks target known edits. They do not estimate detection on unseen mutants, establish a statutory defect or constitute legal review.
+
+**Reading the feedback**. Version 1 JSON includes the separate control in `cases` when selected. Verify `source_sha256` and `fingerprint`, then inspect `input`, `expected`, `observed` and `control`. Use `assertion` to check the original behavior and `counterexample` to locate a difference. Totals cover only selected benchmark rows. Exit 0 means every selected case has a verdict. Exit 1 indicates an `inconclusive` row (see `stage` and `diagnostic`). Exit 2 indicates an argument, provenance or toolchain preflight error. A missing witness, timeout or compile error cannot prove equivalence. The tool identifies potential gaps in model constraints and never edits theorems.

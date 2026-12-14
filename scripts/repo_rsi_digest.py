@@ -81,11 +81,38 @@ CONSTITUTIONAL_PATHS: frozenset[str] = frozenset(
     }
 )
 
+# High-impact infrastructure paths governed by Governance Symmetry (#1999)
+# Kept separate from CONSTITUTIONAL_PATHS so routine infra PRs do not auto-spam
+# `needs-owner-decision` while remaining auditable for non-author convergence.
+HIGH_IMPACT_INFRA_EXACT: frozenset[str] = frozenset(
+    {
+        "scripts/sync_registry.py",
+    }
+)
+HIGH_IMPACT_INFRA_PREFIXES: tuple[str, ...] = (
+    ".github/workflows/",
+    "scripts/verify",
+    "scripts/check_",
+    "scripts/verification/",
+    "CnLaw/Kernel/",
+    ".agents/skills/",
+)
+
+
+def is_high_impact_infra_path(path: str) -> bool:
+    """Return True when path falls under #1999 Governance Symmetry scope."""
+    norm = _normalize_repo_path(path)
+    return norm in HIGH_IMPACT_INFRA_EXACT or any(
+        norm.startswith(prefix) for prefix in HIGH_IMPACT_INFRA_PREFIXES
+    )
+
+
 # Known global merge-conflict hotspot files tracked by RSI digest
 KNOWN_HOTSPOT_FILES: frozenset[str] = frozenset(
     {
         "CnLaw.lean",
         "CnLaw/AxiomAudit.lean",
+        "results/unified_defects_ledger.json",
         "docs/legal-mapping.md",
         "docs/en/legal-mapping.md",
         "docs/STATUS.md",
@@ -97,9 +124,14 @@ KNOWN_HOTSPOT_FILES: frozenset[str] = frozenset(
         "README_EN.md",
         "site/index.html",
         "site/en/index.html",
+        "site/docs/dashboard.html",
+        "site/en/docs/dashboard.html",
+        "site/defects/index.html",
+        "site/en/defects/index.html",
         "site/research/phase-3.html",
         "site/en/research/phase-3.html",
         "site/assets/contributors.json",
+        "site/assets/defects_ledger.json",
     }
 )
 

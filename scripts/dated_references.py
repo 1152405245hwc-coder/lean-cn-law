@@ -7,6 +7,7 @@ from parsers import CHAIN_TOKEN_RE, CLAUSE_GROUP_RE, article_parts, child_paths
 
 END_REASON_BY_EVENT = {
     "amendment": "superseded",
+    "codification": "repealed",
     "repeal": "repealed",
     "expiry": "expired",
 }
@@ -265,6 +266,8 @@ def collect_dated_reference_data(
         authority_first = day_key(all_by_id[authority]["effective_date"])
         if not first < change or authority_first > change:
             raise ValueError(f"Invalid commencement/repeal timeline for {row}")
+        if row.get("authority_evidence", {}).get("timing") == "simultaneous_commencement" and change != authority_first:
+            raise ValueError(f"Simultaneous repeal must coincide with the authority commencement: {row}")
         corpus_end = corpus_endings.get(law)
         if corpus_end is not None and change > corpus_end[0]:
             raise ValueError(f"Provision repeal date exceeds edition end for {row}")
@@ -313,10 +316,11 @@ def render_dated_references(
         return f'⟨{json.dumps(law, ensure_ascii=False)}, {base}, {suffix}, {para}⟩'
 
     lines = [
-        "import CnLaw.Kernel.DatedReference",
+        "import CnLaw.Kernel.TemporalValidity",
+        "import CnLaw.Generated.ValidityEvents",
         "",
         "-- Auto-generated from explicit corpus metadata, edition events, and partial-repeal records.",
-        "namespace CnLaw.DatedReference.Generated",
+        "namespace CnLaw.TemporalValidity.Generated",
         "def windows : List Window := [",
     ]
     for t, (start, end) in sorted(endpoints.items()):
@@ -335,5 +339,5 @@ def render_dated_references(
             path_expr = "[" + ", ".join(str(x) for x in path) + "]"
             scope_expr = f".provision {cid_lit} ⟨{base}, {suffix}⟩ {path_expr}"
         lines.append(f"  ⟨{scope_expr}, {start}, {_format_ending(ending)}⟩,")
-    lines += ["]", "", "end CnLaw.DatedReference.Generated", ""]
+    lines += ["] ++ CnLaw.Generated.ValidityEvents.nationalVersions.map CnLaw.Edition.Version.validityWindow", "", "end CnLaw.TemporalValidity.Generated", "", "namespace CnLaw.DatedReference.Generated", "export CnLaw.TemporalValidity.Generated (windows events provisionWindows)", "end CnLaw.DatedReference.Generated", ""]
     return "\n".join(lines)

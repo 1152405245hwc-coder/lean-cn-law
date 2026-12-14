@@ -251,6 +251,46 @@ theorem before_acceptance_cannot_activate (a d : Day) (h : d < a) (limit : Optio
     effectiveness ⟨some a, some d, order⟩ limit objection judgment = .prematureNotice := by
   simp [effectiveness, receiptOrder, h]
 
+/-- Within-day evidence alone cannot date a missing acceptance or receipt. -/
+theorem missing_notice_dates (a d : Option Day) (order : Sequence) :
+    receiptOrder ⟨none, d, order⟩ = .unknown ∧ receiptOrder ⟨a, none, order⟩ = .unknown := by
+  cases a <;> exact ⟨rfl, rfl⟩
+
+theorem missing_notice_dates_unresolved (a d : Option Day) (order : Sequence) (limit : Option Day)
+    (objection : Objection) (judgment : Option Judgment) :
+    effectiveness ⟨none, d, order⟩ limit objection judgment = .unresolved ∧
+    effectiveness ⟨a, none, order⟩ limit objection judgment = .unresolved := by
+  obtain ⟨ha, hd⟩ := missing_notice_dates a d order
+  simp [effectiveness, ha, hd]
+
+theorem unknown_same_day_order_unresolved (day : Day) (limit : Option Day)
+    (objection : Objection) (judgment : Option Judgment) :
+    effectiveness ⟨some day, some day, .unknown⟩ limit objection judgment = .unresolved := by
+  simp [effectiveness, receiptOrder]
+
+/-- Without a separately established final judgment, either unchecked record leaves the effect open. -/
+theorem unverified_objection_records_unresolved (r : NoticeReceipt) (afterAcceptance : receiptOrder r = .after)
+    (limit : Option Day) (ground : Option Ground) :
+    effectiveness r limit .unreviewed = .unresolved ∧
+    effectiveness r limit (.filingUnverified ground) = .unresolved := by
+  cases hd : r.received <;> simp [effectiveness, afterAcceptance, hd, reviewObjection]
+
+/-- Filing after the last day or after closing on that day still requires a finding on the excuse. -/
+theorem late_filing_without_verified_excuse (r : NoticeReceipt) (d last filed : Day)
+    (afterAcceptance : receiptOrder r = .after) (received : r.received = some d) (validLimit : d ≤ last)
+    (clock : Option Bool) (ground : Option Ground)
+    (late : last < filed ∨ (filed = last ∧ clock = some true)) :
+    effectiveness r (some last) (.filed filed clock none ground) = .unresolved := by
+  have expired : filingLate d last filed clock = some true := by
+    rcases late with later | ⟨dayEq, clockEq⟩
+    · have ordered := Int.lt_of_le_of_lt validLimit later
+      have offsets := (Int.toNat_lt_toNat (Int.sub_pos_of_lt ordered)).2 (Int.sub_lt_sub_right later d)
+      simp [filingLate, CivilTimeLimits.afterCutoff, Int.not_lt_of_ge (Int.le_of_lt ordered),
+        Int.not_lt_of_ge validLimit, Nat.ne_of_gt offsets, offsets]
+    · rw [dayEq, clockEq]
+      exact (filing_boundary d last validLimit (some true)).1
+  simp [effectiveness, afterAcceptance, received, reviewObjection, expired]
+
 theorem notice_acceptance_example :
     let check := fun a d order => examine ordinaryClaim .creditor none ⟨a, d, order⟩ none .noneAfterReview
     check (some 10) (some 9) .unknown = .prematureNotice ∧

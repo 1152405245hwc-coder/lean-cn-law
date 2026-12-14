@@ -116,14 +116,13 @@ facts have been established.
 `temporalApplicability` receives the verified date of
 acceptance by the people's court.
 
-Dates use valid Gregorian YYYYMMDD integer encodings
-for chronological comparison only.
+The model validates Gregorian dates before comparison. Missing or invalid dates leave the date condition undetermined.
 
 Filing, contract formation, assignment and judgment dates
 do not substitute for the court's acceptance date.
 
 The model does not convert months or calculate periods.
-Validity of the date encoding is an external input assumption.
+External evidence establishes the actual acceptance date. The model checks calendar validity.
 
 A negative applicability status under Article 23 is not a
 decision dismissing the substantive claim.
@@ -194,6 +193,7 @@ All named theorems use the namespace
 | `claimed_proceeds_preserved` | Preservation of both proceeds categories |
 | `other_factors_preserved` | Preservation of additional factors |
 | `review_scope_exact` | Actual temporal and claim-scope connection |
+| `invalid_acceptance_date` | Invalid calendar dates leave the date condition undetermined |
 | `acceptance_before_effective` | Exclusion of pre-effective acceptance |
 | `acceptance_on_or_after_effective` | Inclusive effective-date boundary |
 | `acceptance_unknown_preserved` | Unknown acceptance date remains unknown |
@@ -254,10 +254,4 @@ rule was identified in that collection.
 All model comparisons are synthetic and are not represented
 as actual judicial decisions.
 
-Proof source, successful compilation, axiom auditing,
-architecture conformance and independent legal review
-are distinct verification stages.
-
-This delivery does not claim completed Lean kernel
-verification, national extraction conformance or
-independent legal approval.
+The target module builds with Lean 4.36.0. Compilation alone does not establish agreement with the source text or independent legal approval.

@@ -299,17 +299,9 @@ The author checked the official provisions, publicly
 available interfaces at the pinned baseline, and bilingual
 semantic correspondence.
 
-The delivery environment lacks the full repository checkout
-and the Lean toolchain.
-
 An independent Python semantic mirror was executed for
 729 three-valued combinations and 36 scenario checks.
 These results do not establish Lean compilation, kernel
 verification or architecture conformance.
 
-The target build, public-theorem axiom audit, architecture
-gate, independent Norm agreement check and non-author
-review remain outstanding.
-
-No legal adoption or independent review convergence is
-claimed.
+The target module builds with Lean 4.36.0. Compilation alone does not establish agreement with the source text or independent legal approval.

@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **21 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **23 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 21 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 23 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -260,7 +260,7 @@
 | [13](05_economic.md?plain=1#L200) | `9a17b4d47b0e` | 反垄断法第56条、第62条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L345) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7646829102) 合并核对普通罚款上限，保留裁量边界 [PR #1330](https://github.com/lean-cn-law/lean-cn-law/pull/1330) |
 | [14](05_economic.md?plain=1#L212) | `7245bf6bdbe8` | 资源税法第3条、第4条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L302) |  |
 | [15](05_economic.md?plain=1#L224) | `3441d32ee8b9` | 防洪法第52条、第62条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L628) |  |
-| [16](05_economic.md?plain=1#L236) | `cc7d54b4d86e` | 反洗钱法第55条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L362) |  |
+| [16](05_economic.md?plain=1#L236) | `cc7d54b4d86e` | 反洗钱法第55条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L362) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7691801922) 核对一千万元临界点罚款下限跳升与区间重叠 [PR #2090](https://github.com/lean-cn-law/lean-cn-law/pull/2090) |
 | [17](05_economic.md?plain=1#L248) | `123443418d23` | 石油天然气管道保护法第40条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L81) |  |
 | [18](05_economic.md?plain=1#L260) | `1df958558227` | 广告法第61条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) |  |
 | [19](05_economic.md?plain=1#L272) | `32d43b807ea8` | 政府采购法第43条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L81) |  |
@@ -300,7 +300,7 @@
 | [53](05_economic.md?plain=1#L682) | `22653b4b0a82` | 关税法第14条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L581) |  |
 | [54](05_economic.md?plain=1#L694) | `52ff87e7a885` | 关税法第47条、第48条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L607) |  |
 | [55](05_economic.md?plain=1#L706) | `932d8f44bba4` | 农业技术推广法第28条、第38条 | 单列法学判断 |  |
-| [56](05_economic.md?plain=1#L718) | `8fc7c36fbc9a` | 数据安全法第45条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L494) |  |
+| [56](05_economic.md?plain=1#L718) | `8fc7c36fbc9a` | 数据安全法第45条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L494) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7692829878) 核对核心数据条款未单列人员罚款 |
 | [57](05_economic.md?plain=1#L730) | `b83c405950a1` | 电子商务法第42条、第43条 | 单列法学判断 |  |
 | [58](05_economic.md?plain=1#L742) | `6d571a55bf74` | 计量法第2条、第18条、第24条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L952) |  |
 | [59](05_economic.md?plain=1#L754) | `ebd9be5dfbbc` | 车辆购置税法第6条 | 单列法学判断 |  |

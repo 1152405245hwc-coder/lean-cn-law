@@ -28,6 +28,7 @@ inductive Method where
 
 /-- 解释所依托的法源或参考依据类别。 -/
 inductive AuthorityKind where
+  | statutoryText              -- 原始或配套成文规范；本身不等于有权解释文书
   | legislativeInterpretation  -- 全国人大常委会法律解释
   | judicialInterpretation     -- 最高法/最高检司法解释
   | adminRegulation            -- 国务院行政法规

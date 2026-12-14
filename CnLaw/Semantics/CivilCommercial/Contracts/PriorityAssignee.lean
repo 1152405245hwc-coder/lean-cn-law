@@ -1,3 +1,4 @@
+import CnLaw.Kernel.TimePeriod
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
@@ -42,7 +43,7 @@ def art19 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨19, 0⟩, "1"⟩
+      "2026-03-17", .ordinary 19, "1"⟩
   quotation :=
     "建设工程价款债权的受让人就建设工程折价或者拍卖的价款主张优先受偿的，人民法院应当综合建设工程是否竣工验收合格、工程价款是否结算、债权转让合同是否有效、受让人是否已经支付了合理转让款等因素作出裁判。"
 
@@ -51,7 +52,7 @@ def art23p1 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨23, 0⟩, "1"⟩
+      "2026-03-17", .ordinary 23, "1"⟩
   quotation :=
     "本解释自2026年6月30日起施行。"
 
@@ -60,7 +61,7 @@ def art23p2 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨23, 0⟩, "2"⟩
+      "2026-03-17", .ordinary 23, "2"⟩
   quotation :=
     "本解释施行后，人民法院新受理的一审建设工程施工合同纠纷案件，适用本解释。"
 
@@ -69,7 +70,7 @@ def art23p3 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨23, 0⟩, "3"⟩
+      "2026-03-17", .ordinary 23, "3"⟩
   quotation :=
     "本解释施行后，最高人民法院以前发布的司法解释与本解释不一致的，以本解释为准。"
 
@@ -77,7 +78,7 @@ def art23p3 : LawSource.SourceText where
 def civilArt807 : LawSource.SourceText where
   provision :=
     ⟨.registered "cn_03_001",
-      "2020-05-28", ⟨807, 0⟩, "1"⟩
+      "2020-05-28", .ordinary 807, "1"⟩
   quotation :=
     "发包人未按照约定支付价款的，承包人可以催告发包人在合理期限内支付价款。发包人逾期不支付的，除根据建设工程的性质不宜折价、拍卖外，承包人可以与发包人协议将该工程折价，也可以请求人民法院将该工程依法拍卖。建设工程的价款就该工程折价或者拍卖的价款优先受偿。"
 
@@ -86,7 +87,7 @@ def interp1Art35 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
-      "2020-12-25", ⟨35, 0⟩, "1"⟩
+      "2020-12-25", .ordinary 35, "1"⟩
   quotation :=
     "与发包人订立建设工程施工合同的承包人，依据民法典第八百零七条的规定请求其承建工程的价款就工程折价或者拍卖的价款优先受偿的，人民法院应予支持。"
 
@@ -95,7 +96,7 @@ def interp1Art38 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
-      "2020-12-25", ⟨38, 0⟩, "1"⟩
+      "2020-12-25", .ordinary 38, "1"⟩
   quotation :=
     "建设工程质量合格，承包人请求其承建工程的价款就工程折价或者拍卖的价款优先受偿的，人民法院应予支持。"
 
@@ -104,7 +105,7 @@ def interp1Art39 : LawSource.SourceText where
   provision :=
     ⟨.pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
-      "2020-12-25", ⟨39, 0⟩, "1"⟩
+      "2020-12-25", .ordinary 39, "1"⟩
   quotation :=
     "未竣工的建设工程质量合格，承包人请求其承建工程的价款就其承建工程部分折价或者拍卖的价款优先受偿的，人民法院应予支持。"
 
@@ -239,13 +240,13 @@ established：对应命题已获肯定认定；
 negated：对应命题已获否定认定；
 undetermined：材料不足、存在争议或尚未认定。
 
-acceptanceDate 使用已核实的 YYYYMMDD 日期编码，
+acceptanceDate 先验证公历日期，
 仅比较先后，不进行日历期限运算。
 none 表示日期未核实。
 -/
 @[legal_model]
 structure Input where
-  acceptanceDate : Option Nat
+  acceptanceDate : Option CnLaw.TimePeriod.Ymd
 
   newFirstInstance : FactStatus
   constructionContractDispute : FactStatus
@@ -296,7 +297,7 @@ def temporalApplicability (i : Input) : FactStatus :=
   let dateStatus :=
     match i.acceptanceDate with
     | none => FactStatus.undetermined
-    | some d => FactStatus.ofBool (decide (20260630 ≤ d))
+    | some d => if d.valid then FactStatus.ofBool (decide (20260630 ≤ d.toDay)) else .undetermined
   FactStatus.all [
     i.newFirstInstance,
     i.constructionContractDispute,
@@ -319,7 +320,7 @@ def temporalModel : LegalModel (Input → FactStatus) :=
     scopeNote :=
       "仅判断第23条适用边界，不推导旧案实体结果，也不单独认定其他规范冲突。"
     assumptions := [
-      "输入日期是已核实的有效公历受理日期，采用YYYYMMDD整数编码。"
+      "受理日期缺失或公历日期无效时，日期条件未确定。"
     ]
     externalFacts := [
       "是否属于新受理一审案件、是否属于建设工程施工合同纠纷、法院实际受理日期。"
@@ -460,27 +461,27 @@ theorem review_scope_exact (i : Input) :
 
 /-- 施行日前受理的案件不进入本解释的时际适用范围。 -/
 theorem acceptance_before_effective
-    (i : Input) (d : Nat)
-    (h : d < 20260630) :
+    (i : Input) (d : CnLaw.TimePeriod.Ymd) (hv : d.valid = true)
+    (h : d.toDay < 20260630) :
     temporalModel.expected
       { i with acceptanceDate := some d } = .negated := by
-  have hn : ¬ 20260630 ≤ d := Nat.not_le.mpr h
+  have hn : ¬ 20260630 ≤ d.toDay := Nat.not_le.mpr h
   cases h₁ : i.newFirstInstance <;>
     cases h₂ : i.constructionContractDispute <;>
     simp [temporalModel, temporalApplicability,
-      hn, h₁, h₂, FactStatus.ofBool,
+      hv, hn, h₁, h₂, FactStatus.ofBool,
       FactStatus.all, FactStatus.and]
 
 /-- 已核实的施行当日及以后受理日期满足日期边界。 -/
 theorem acceptance_on_or_after_effective
-    (i : Input) (d : Nat)
-    (hd : 20260630 ≤ d)
+    (i : Input) (d : CnLaw.TimePeriod.Ymd) (hv : d.valid = true)
+    (hd : 20260630 ≤ d.toDay)
     (hf : i.newFirstInstance = .established)
     (hc : i.constructionContractDispute = .established) :
     temporalModel.expected
       { i with acceptanceDate := some d } = .established := by
   simp [temporalModel, temporalApplicability,
-    hd, hf, hc, FactStatus.ofBool,
+    hv, hd, hf, hc, FactStatus.ofBool,
     FactStatus.all, FactStatus.and]
 
 /-- 日期未知而其余时际适用事实成立时，保留未知。 -/
@@ -492,6 +493,12 @@ theorem acceptance_unknown_preserved
       { i with acceptanceDate := none } = .undetermined := by
   simp [temporalModel, temporalApplicability,
     hf, hc, FactStatus.all, FactStatus.and]
+
+theorem invalid_acceptance_date (i : Input) (d : CnLaw.TimePeriod.Ymd)
+    (hv : d.valid = false) (hf : i.newFirstInstance = .established)
+    (hc : i.constructionContractDispute = .established) :
+    temporalModel.expected { i with acceptanceDate := some d } = .undetermined := by
+  simp [temporalModel, temporalApplicability, hv, hf, hc, FactStatus.all, FactStatus.and]
 
 /-- 不是新受理一审案件时，不适用本条过渡规则。 -/
 theorem not_new_first_instance
@@ -590,7 +597,7 @@ S1：同时提出折价价款与拍卖价款的优先受偿主张，
 -/
 example :
     let i : Input :=
-      ⟨some 20260630,
+      ⟨some ⟨2026, 6, 30⟩,
         .established, .established,
         .established, .established,
         .established, .established,
@@ -616,7 +623,7 @@ S1：折价和拍卖价款分别构成明列请求对象；
 -/
 example :
     let i : Input :=
-      ⟨some 20260630,
+      ⟨some ⟨2026, 6, 30⟩,
         .established, .established,
         .established, .established,
         .established, .negated,
@@ -647,19 +654,19 @@ example :
 -/
 example :
     let i : Input :=
-      ⟨some 20260630,
+      ⟨some ⟨2026, 6, 30⟩,
         .established, .established,
         .established, .established,
         .established, .negated,
         .established, .established,
         .established, .established, []⟩
     (reviewModel.expected {
-      i with acceptanceDate := some 20260629
+      i with acceptanceDate := some ⟨2026, 6, 29⟩
     }).comprehensiveReviewRequired = .negated ∧
     (reviewModel.expected i).comprehensiveReviewRequired =
       .established ∧
     (reviewModel.expected {
-      i with acceptanceDate := some 20260701
+      i with acceptanceDate := some ⟨2026, 7, 1⟩
     }).comprehensiveReviewRequired = .established ∧
     (reviewModel.expected {
       i with acceptanceDate := none
@@ -678,7 +685,7 @@ S2：单独改变合同效力和付款状态，
 -/
 example :
     let i : Input :=
-      ⟨some 20260630,
+      ⟨some ⟨2026, 6, 30⟩,
         .established, .established,
         .established, .established,
         .negated, .established,
@@ -723,7 +730,7 @@ example :
 -/
 example :
     let i : Input :=
-      ⟨some 20260630,
+      ⟨some ⟨2026, 6, 30⟩,
         .established, .established,
         .established, .established,
         .established, .negated,

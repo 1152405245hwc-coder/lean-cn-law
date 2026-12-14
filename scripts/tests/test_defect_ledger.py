@@ -136,6 +136,85 @@ class StaticProofTests(unittest.TestCase):
 
 
 class UnifiedDefectLedgerTests(unittest.TestCase):
+    def test_conflict_theorem_attribute_layout_preserves_candidate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            module = root / "CnLaw/Semantics/Economic/DemoLaw.lean"
+            module.parent.mkdir(parents=True)
+            name = "art12_penalty_inversion_witness"
+            for separator in ("\n", " ", ""):
+                with self.subTest(separator=separator):
+                    module.write_text(
+                        f"namespace Demo\n@[simp]{separator}theorem {name} : True := True.intro\nend Demo\n",
+                        encoding="utf-8",
+                    )
+                    rows = bdl.scan_deep_semantics_conflicts(root)
+                    self.assertEqual([row["lean_theorems"] for row in rows], [[f"Demo.{name}"]])
+
+    def test_conflict_theorem_documents_follow_public_declaration_positions(self):
+        prefix = 'def continued : String := "before' + "\\" + '\n    after"\n'
+        source = prefix + """namespace One
+/-! 第一节 -/ /-- 第一项核心缺陷定理。 -/ @[simp] theorem penalty_inversion_witness : True := True.intro
+/-- 私有观察，不作为立法缺陷入库。 -/
+@[simp] private theorem hidden_penalty_inversion : True := True.intro
+theorem afterPrivate : True := True.intro
+/-- 实现文档，旧规则会误挂在下一条定理上。 -/
+@[simp] def markedDef : Bool := true
+theorem afterDef : True := True.intro
+/-
+/-- 仅位于注释内的文档。 -/
+@[simp] theorem commented_penalty_inversion : True := True.intro
+-/ @[simp] theorem afterComment : True := True.intro
+def commentInString := "hello
+/- hello"
+/-- 多行字符串后的缺陷定理。 -/
+@[simp] theorem afterString_penalty_inversion : True := True.intro
+end One
+namespace Two
+/-! 第二节 -/
+/-- 第二项核心缺陷定理。 -/
+@[simp]
+theorem
+penalty_inversion_witness : True := True.intro
+end Two
+"""
+        self.assertEqual(
+            bdl._extract_theorem_blocks(source),
+            [
+                ("One.penalty_inversion_witness", "penalty_inversion_witness", "第一项核心缺陷定理。", "第一节"),
+                ("One.afterPrivate", "afterPrivate", "", "第一节"),
+                ("One.afterDef", "afterDef", "", "第一节"),
+                ("One.afterComment", "afterComment", "", "第一节"),
+                ("One.afterString_penalty_inversion", "afterString_penalty_inversion", "多行字符串后的缺陷定理。", "第一节"),
+                ("Two.penalty_inversion_witness", "penalty_inversion_witness", "第二项核心缺陷定理。", "第二节"),
+            ],
+        )
+
+    def test_trailing_block_comment_does_not_supply_theorem_docstring(self):
+        prefix = (
+            "namespace Demo\n"
+            "def unrelated : Nat := 0 /-\n"
+            "/-- 不作为立法缺陷入库。 -/\n"
+            "-/"
+        )
+        suffix = "\n@[simp] theorem art12_penalty_inversion_witness : True := True.intro\nend Demo\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            module = root / "CnLaw/Semantics/Economic/DemoLaw.lean"
+            module.parent.mkdir(parents=True)
+            for trailing, doc in (("", ""), (" /-- 真实说明。 -/", "真实说明。")):
+                with self.subTest(trailing=trailing):
+                    source = prefix + trailing + suffix
+                    module.write_text(source, encoding="utf-8")
+                    self.assertEqual(
+                        bdl._extract_theorem_blocks(source),
+                        [("Demo.art12_penalty_inversion_witness", "art12_penalty_inversion_witness", doc, "")],
+                    )
+                    rows = bdl.scan_deep_semantics_conflicts(root)
+                    self.assertEqual([row["lean_theorems"] for row in rows], [["Demo.art12_penalty_inversion_witness"]])
+                    if doc:
+                        self.assertEqual(rows[0]["summary_zh"], doc)
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.ledger = bdl.build_ledger(ROOT)
