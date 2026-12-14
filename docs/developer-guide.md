@@ -27,6 +27,8 @@ lean-cn-law/
 │   ├── build_skeleton.py   # 生成 Lean 骨架、分块引用证明（allRefsOk_append）、reports/ 与 results/（含 --check）
 │   ├── build_defect_ledger.py # 汇总七通道并构建去重双桶统一缺陷账本 results/unified_defects_ledger.json（含 --check / --check-topic）
 │   ├── build_site.py       # 合成双语研究报告、进度仪表盘、疑似漏洞复核中心与在线项目文档（含 --check / --check-topic）
+│   ├── build_review.py     # 生成在线及离线复核页、试点页
+│   ├── generation/site_output.py # 按需写入文件、生成 Pages 发布目录并检查本地链接
 │   ├── repo_rsi_digest.py  # Owner RSI 治理健康度摘要与高信噪比 Issue/PR 标签分流引擎
 │   ├── sync_contributors.py # 汇总提交、PR、Issue 及讨论与逐行审查评论的作者，刷新网站与双语 README 贡献者墙
 │   ├── test_labor_corpus.py # 官网抓取范围及局部废止回归测试
@@ -38,6 +40,7 @@ lean-cn-law/
 ├── results/                # 对齐 lexifina/lean-us-law SCHEMA.md 的结构化缺陷表（自动生成）
 ├── docs/                   # 中英双语研究文档、分片映射（mapping/）、专题笔记（topics/<dept>/）、开发者指南与维护者手册（含 docs/en/）
 ├── site/                   # 中英双语在线门户、assets/{app.js, contributors.json}、分期报告与科普页面
+├── build/site/             # 由 --output-dir 生成的 Pages 发布目录，Git 忽略
 ├── Main.lean               # 可执行审计入口（lake exe cnlaw-audit）
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # 官方规范性文本公有领域版权说明（著作权法第5条第1项）
@@ -175,6 +178,21 @@ python scripts/verify_all.py --base "<base-ref>"
 单文件和逐条语料的 `local_file` 均使用仓库相对路径，`files_sha256` 中的成员路径以语料目录为基准。使用正斜杠分隔路径，省略 `.`、`..` 和盘符。语料入口、其仓库内的上级目录及逐条目录的成员不得使用符号链接或 Windows 重解析点。
 
 引用去重同时区分来源、目标、解析状态与错误诊断。同一端点的合法引用和非法引用分别保留，不同错误各有独立的机械发现 ID；同一诊断的重复引用仍合并。因此，调整两处引用的排列顺序不会把错误诊断隐藏在合法引用之后。
+
+### 生成和检查静态站点
+
+| 场景 | 在仓库根目录运行 | 检查或写入范围 |
+| --- | --- | --- |
+| 更新文档 | `python scripts/build_site.py --exclude-phase3` | 只刷新双语文档和跳转页，保留仪表盘、研究页、缺陷中心和复核页面 |
+| 专题 PR | `python scripts/build_site.py --check-topic --check-links --base "$(git rev-parse origin/main)"` | 只读核对文档和归档，按基线检查共享页面，在内存中检查本次渲染的完整站点 |
+| 刷新共享页面 | `python scripts/build_site.py --tracked-only` | `sync-status.yml` 生成账本与注册表后运行，复核页面留到 `--check --check-links` 全量检查时渲染 |
+| 发布预演 | `python scripts/build_site.py --check-links --output-dir build/site` | 在 `site/` 外的新目录或空目录生成并检查完整站点，用 `python -m http.server --directory build/site` 预览 |
+
+共享样式、脚本和数据放在 `site/assets/`，图片放在 `site/figures/`。中文页面以 `site/` 为根目录，英文页面以 `site/en/` 为根目录。发布预演从工作区复制 Git 已跟踪的静态文件及冻结报告，再写入新渲染的页面，包括 `{,en/}review.html`、`{,en/}pilot.html` 和 `review-version.json`，保留 `site/` 原状。新增静态资源需先暂存才能进入预览。原地构建只写入内容变化的文件。
+
+链接检查覆盖 HTML 中的本地文件目标、贡献者和缺陷账本数据，以及四个复核页面的版本与模式。外部网址和页内锚点不在此项检查范围内。新增站点输入时，同步更新 `.github/workflows/pages.yml` 的推送路径和 `scripts/tests/test_site_build.py` 的回归用例。同步任务完成时若主分支仍停留在任务开始的提交，项目 Pages 跳过该次重复构建。手动触发会重新构建。只有部署任务有权发布已检查的产物。
+
+向 `main` 推送或在 `main` 上手动触发时，`.github/workflows/publish-community.yml` 会派发[组织官网发布流程](https://github.com/lean-cn-law/lean-cn-law.github.io/blob/main/.github/workflows/pages.yml)并回报结果。官网流程单独检出本仓库的 `main`，在已提交的 `site/` 上运行 `python scripts/build_review.py`。修改复核页时也要验证这个独立入口。四个页面及版本文件无需提交。使用 `python scripts/build_review.py --portable build/review` 可导出四个离线页面。
 
 ### 从固定镜像批量导入逐条语料
 

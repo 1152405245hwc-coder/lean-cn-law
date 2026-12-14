@@ -2,7 +2,7 @@
 
 2026-12-14 · laazy 整理，AI 参与 · [检索方法](../../../docs/review/practice.md) · [逐条检索式与完整 ID](queries.jsonl) · [台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/results/unified_defects_ledger.json)
 
-从 [#2071 的 466 条待核线索](https://github.com/lean-cn-law/lean-cn-law/pull/2071) 中按原台账顺序取题，跳过另册详述的编号。序号只在该快照内有效。原假设摘自台账，含待质疑的判断与模型预测，并非复核结论。按短编号查原题、法条及讨论。库内文本标注文件日期，不能据此推断施行日或个案适用版本。
+从 [初筛的 466 条待核线索](../screening-726/pending.jsonl) 中按原台账顺序取题，跳过另册详述的编号。序号只在该快照内有效。原假设摘自台账，含待质疑的判断与模型预测，并非复核结论。按短编号查原题、法条及讨论。库内文本标注文件日期，不能据此推断施行日或个案适用版本。
 
 **未命中 97 条** · **相近或排除 4 条** · **限定范围对照 1 条**。没有足以确认实际利用成功的材料。请独立法学复核者优先核对每条指出的事实差异、规范承接和适用条件，尤其是当时与现行规则是否导致不同结果。此处不登记认领、意见或处置。
 
@@ -64,7 +64,7 @@
 
 **未命中**　超额预选不能解决提名不足。缺军人代表大会补提名或延期记录。
 
-[原题](https://lean-cn-law.com/review.html#9a37cbf1e3f2) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2021-04-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%80%89%E4%B8%BE%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%8E%BF%E7%BA%A7%E4%BB%A5%E4%B8%8A%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E7%9A%84%E5%8A%9E%E6%B3%95/versions/2021-04-29.md#L131) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L566)
+[原题](https://lean-cn-law.com/review.html#9a37cbf1e3f2) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2021-04-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%80%89%E4%B8%BE%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%8E%BF%E7%BA%A7%E4%BB%A5%E4%B8%8A%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E7%9A%84%E5%8A%9E%E6%B3%95/versions/2021-04-29.md#L131) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L549)
 
 ## 20 · 《全国人民代表大会和地方各级人民代表大会选举法》第31条 · `3445ae7e141a`
 
@@ -96,7 +96,7 @@
 
 **未命中**　处分适当性是否已被正确适用法律吸收，决定维持和变更能否同时触发。查仅调整处分幅度的决定。
 
-[原题](https://lean-cn-law.com/review.html#274cc6000831) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2020-06-20](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E6%94%BF%E5%8A%A1%E5%A4%84%E5%88%86%E6%B3%95/versions/2020-06-20.md#L385) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L706)
+[原题](https://lean-cn-law.com/review.html#274cc6000831) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2020-06-20](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E8%81%8C%E4%BA%BA%E5%91%98%E6%94%BF%E5%8A%A1%E5%A4%84%E5%88%86%E6%B3%95/versions/2020-06-20.md#L385) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L699)
 
 ## 24 · 《国家赔偿法》第19条 · `255d19a53712`
 
@@ -144,7 +144,7 @@
 
 **未命中**　乡镇内部办事机构不当然是县级政府工作部门。关键是成立审批权限，而非机构名称。
 
-[原题](https://lean-cn-law.com/review.html#c4beb5e6e154) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2022-03-11](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E7%BB%84%E7%BB%87%E6%B3%95/versions/2022-03-11.md#L507) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L670)
+[原题](https://lean-cn-law.com/review.html#c4beb5e6e154) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2022-03-11](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C%E7%BB%84%E7%BB%87%E6%B3%95/versions/2022-03-11.md#L507) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L662)
 
 ## 33 · 《戒严法》第21条、第27条、第31条 · `0f594a205803`
 
@@ -168,7 +168,7 @@
 
 **未命中**　实施条例的一般上报要求仍须与最高层自办案件区分。缺本级直接建议的具体审批依据。
 
-[原题](https://lean-cn-law.com/review.html#b91653c2590a) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L231) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L150)
+[原题](https://lean-cn-law.com/review.html#b91653c2590a) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L231) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L130)
 
 ## 36 · 《监察法》第54条 · `e56f3c2d7c7b`
 
@@ -176,7 +176,7 @@
 
 **未命中**　必须是最高检自己办理而非指定下级办理。普通报批案例不能证明顶层机关有上级。
 
-[原题](https://lean-cn-law.com/review.html#e56f3c2d7c7b) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L331) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L171)
+[原题](https://lean-cn-law.com/review.html#e56f3c2d7c7b) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L331) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L161)
 
 ## 37 · 《监察法》第56条 · `abe203794f8d`
 
@@ -184,7 +184,7 @@
 
 **未命中**　区分复审和复核。国家监委直接处理后的内部再审查须有单独依据。
 
-[原题](https://lean-cn-law.com/review.html#abe203794f8d) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L341) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L150)
+[原题](https://lean-cn-law.com/review.html#abe203794f8d) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L341) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L139)
 
 ## 38 · 《监察法》第56条 · `f9f590b43edd`
 
@@ -200,7 +200,7 @@
 
 **未命中**　申诉人请求复查与监察对象复核是两条程序，不能从其中一条推定另一条可走通。
 
-[原题](https://lean-cn-law.com/review.html#3d0aa6fc8d9e) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L397) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L150)
+[原题](https://lean-cn-law.com/review.html#3d0aa6fc8d9e) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2024-12-25](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%9B%91%E5%AF%9F%E6%B3%95/versions/2024-12-25.md#L397) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Constitutional.lean#L121)
 
 ## 40 · 《立法法》第13条 · `10a7d6074c37`
 
@@ -208,7 +208,7 @@
 
 **未命中**　授权期仅三个月时，届满前六个月早于授权起点三个月。尚缺实际短期授权且无特别报告安排的决定。
 
-[原题](https://lean-cn-law.com/review.html#10a7d6074c37) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2023-03-13](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%AB%8B%E6%B3%95%E6%B3%95/versions/2023-03-13.md#L119) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalZ3Discoveries.lean#L456)
+[原题](https://lean-cn-law.com/review.html#10a7d6074c37) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/442) · [库内文本 2023-03-13](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%AB%8B%E6%B3%95%E6%B3%95/versions/2023-03-13.md#L119) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalZ3Discoveries.lean#L445)
 
 ## 41 · 《立法法》第81条 · `ff5c394ed65d`
 
@@ -352,7 +352,7 @@
 
 **未命中**　9名具完全行为能力成员即使全体同意也不足10人。需分别核直接受损成员起诉和代表组织起诉。
 
-[原题](https://lean-cn-law.com/review.html#ca75a9afa105) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2024-06-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95/versions/2024-06-28.md#L487) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L597)
+[原题](https://lean-cn-law.com/review.html#ca75a9afa105) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2024-06-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95/versions/2024-06-28.md#L487) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L590)
 
 ## 71 · 《农民专业合作社法》第41条、第44条 · `8c6028280338`
 
@@ -568,7 +568,7 @@
 
 **未命中**　固定事故原因和财产损害，单独改变生态损害是否可避免。与110号纯财产情形分别判断。
 
-[原题](https://lean-cn-law.com/review.html#4ec24114cbd0) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2025-10-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B5%B7%E5%95%86%E6%B3%95/versions/2025-10-28.md#L1171) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L210)
+[原题](https://lean-cn-law.com/review.html#4ec24114cbd0) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2025-10-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B5%B7%E5%95%86%E6%B3%95/versions/2025-10-28.md#L1171) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L198)
 
 ## 110 · 《海商法》第226条 · `c1a1cdebe6a9`
 
@@ -576,7 +576,7 @@
 
 **未命中**　与109号问题同源，限定仅有财产损害且主张法定免责事由，不能拿已发生生态损害的案子替代。
 
-[原题](https://lean-cn-law.com/review.html#c1a1cdebe6a9) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2025-10-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B5%B7%E5%95%86%E6%B3%95/versions/2025-10-28.md#L1171) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L210)
+[原题](https://lean-cn-law.com/review.html#c1a1cdebe6a9) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2025-10-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B5%B7%E5%95%86%E6%B3%95/versions/2025-10-28.md#L1171) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L191)
 
 ## 111 · 《海商法》第250条 · `e9fd2d7df140`
 
@@ -688,7 +688,7 @@
 
 **未命中**　文件从未披露时，须查终止公告、知悉内幕信息及实际交易日期。一般处罚通报不足以确定禁售终点。
 
-[原题](https://lean-cn-law.com/review.html#a4e3eeba51a7) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2019-12-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%B3%95/versions/2019-12-28.md#L297) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L71)
+[原题](https://lean-cn-law.com/review.html#a4e3eeba51a7) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [库内文本 2019-12-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%B3%95/versions/2019-12-28.md#L297) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L59)
 
 ## 129 · 《证券法》第103条、第124条 · `98354501bb3f`
 
@@ -784,7 +784,7 @@
 
 **未命中**　个人无所得、所得不能查清、尚未实际支付三种口径不同，须取得对接收单位的处罚决定。
 
-[原题](https://lean-cn-law.com/review.html#4aa2037341bc) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [库内文本 2018-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8A%A1%E5%91%98%E6%B3%95/versions/2018-12-29.md#L649) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Administrative.lean#L29)
+[原题](https://lean-cn-law.com/review.html#4aa2037341bc) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [库内文本 2018-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8A%A1%E5%91%98%E6%B3%95/versions/2018-12-29.md#L649) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Administrative.lean#L22)
 
 ## 144 · 《公证法》第18条、第24条 · `e04ac3256fb6`
 

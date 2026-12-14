@@ -27,6 +27,8 @@ lean-cn-law/
 │   ├── build_skeleton.py   # Generates Lean skeletons, chunked allRefsOk_append proofs, reports/, and results/
 │   ├── build_defect_ledger.py # Builds 7-channel deduplicated 2-bucket results/unified_defects_ledger.json (--check / --check-topic)
 │   ├── build_site.py       # Builds bilingual research reports, progress dashboard, defect review center & docs pages (--check / --check-topic)
+│   ├── build_review.py     # Generates review and pilot pages for the website and offline use
+│   ├── generation/site_output.py # Writes changed files, stages Pages and checks local links
 │   ├── repo_rsi_digest.py  # Owner RSI governance telemetry digest & high-signal Issue/PR label triage engine
 │   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
@@ -38,6 +40,7 @@ lean-cn-law/
 ├── results/                # Structured findings tables aligned with lexifina/lean-us-law SCHEMA.md
 ├── docs/                   # Bilingual research docs, sharded mappings (mapping/), topic notes (topics/<dept>/), developer guide, and maintainer playbook (including docs/en/)
 ├── site/                   # Bilingual online portal, assets/{app.js, contributors.json}, phase reports, and primer
+├── build/site/             # Ignored Pages artifact, created with --output-dir
 ├── Main.lean               # Executable audit summary entry point (lake exe cnlaw-audit)
 ├── LICENSE                 # Apache License 2.0
 ├── NOTICE                  # Public-domain notice for official PRC statutory texts (Copyright Law Art. 5(1))
@@ -175,6 +178,21 @@ For a per-article corpus, set `format` to `per_article_dir` and `local_file` to 
 Use a repository-relative `local_file` for both formats and paths relative to the corpus directory in `files_sha256`. Use forward slashes and omit `.`, `..`, and drive prefixes. Symbolic links and Windows reparse points are rejected at the corpus entry, in its parent directories inside the repository, and among per-article directory members.
 
 Citation deduplication distinguishes the source, target, resolution status and diagnostic. Valid and invalid references to the same endpoint are retained separately, and distinct errors receive distinct mechanical finding IDs. Repeated references with the same diagnostic still collapse, so reordering citations cannot hide an error behind a valid reference.
+
+### Build and check the static site
+
+| Task | Run from the repository root | Scope |
+| --- | --- | --- |
+| Update documentation | `python scripts/build_site.py --exclude-phase3` | Refresh bilingual docs and redirects only. Leave dashboards, research, defect centers and review pages untouched. |
+| Check a topic PR | `python scripts/build_site.py --check-topic --check-links --base "$(git rev-parse origin/main)"` | Check docs and archives, compare shared pages against the base, and validate the freshly rendered site in memory without writing files. |
+| Refresh shared pages | `python scripts/build_site.py --tracked-only` | Used by `sync-status.yml` after ledger and registry generation. Skip deployment bundles until the full `--check --check-links` pass. |
+| Rehearse deployment | `python scripts/build_site.py --check-links --output-dir build/site` | Stage and validate the complete artifact in a new or empty directory outside `site/`. Preview it with `python -m http.server --directory build/site`. |
+
+Keep shared styles, scripts and data in `site/assets/` and images in `site/figures/`. Chinese pages live at the root of `site/` and English pages under `site/en/`. The staging command copies working versions of Git-tracked static files and frozen reports, then writes freshly rendered pages, including `{,en/}review.html`, `{,en/}pilot.html` and `review-version.json`. It leaves `site/` untouched. Stage new static assets in Git to include them in the preview. In-place builds write only changed files.
+
+The link check covers local HTML targets, contributor and defect ledger data, and the revision and mode of all four review pages. External URLs and in-page fragments are outside its scope. Update the push paths in `.github/workflows/pages.yml` and the tests in `scripts/tests/test_site_build.py` when adding inputs. The project Pages workflow skips a repeat build when a sync run leaves `main` at its starting commit. Manual dispatch always rebuilds. Only the deploy job can publish the checked artifact.
+
+On a push to `main` or a manual run on `main`, `.github/workflows/publish-community.yml` dispatches the [organization website workflow](https://github.com/lean-cn-law/lean-cn-law.github.io/blob/main/.github/workflows/pages.yml) and reports its result. That workflow checks out this repository's `main` and runs `python scripts/build_review.py` against the committed `site/` tree. Verify this standalone command when changing the review pages. Keep the four generated pages and revision file out of commits. Use `python scripts/build_review.py --portable build/review` to export four offline pages.
 
 ### Import per-article corpora from the pinned mirror
 
