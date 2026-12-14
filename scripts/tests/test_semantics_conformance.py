@@ -564,7 +564,7 @@ def unclassified : LegalModel Nat :=
                                               capture_output=True, text=True))
             return results
 
-    def test_central_edition_family_and_duplicate_owners(self):
+    def edition_family_fixture(self):
         def central(namespace, law):
             return f"""
 import CnLaw.Kernel.LegalModel.Attributes
@@ -600,6 +600,10 @@ def selected : Scoped := ⟨.earlier, by decide⟩
                   (two, central("FixtureTwo", "fixture_b")),
                   (t1, topic(one, "FixtureOne", "fixture_a")),
                   (t2, topic(one, "FixtureOne", "fixture_a").replace("Scoped", "ScopedOther").replace("selected", "selectedOther").replace("def rule", "def otherRule"))]
+        return central, one, two, t1, t2, source
+
+    def test_central_edition_family_rejects_raw_references(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
         good = self.audit_edition_modules(source, [one, two, t1, t2])
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
         raw = list(source)
@@ -625,6 +629,9 @@ def selected : Scoped := ⟨.earlier, by decide⟩
         rejected = self.audit_edition_modules(alias, [t1], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("use the centralized edition family", rejected.stdout)
+
+    def test_duplicate_edition_family_owners_are_rejected(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
         duplicate = list(source)
         duplicate[1] = (two, central("FixtureTwo", "fixture_a"))
         # Both changed, and only the new owner changed against an older owner.
@@ -639,6 +646,9 @@ open CnLaw
         rejected = self.audit_edition_modules(raw_owner, [two], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("multiple edition owners for instrument fixture_a", rejected.stdout)
+
+    def test_malformed_edition_family_identity_is_rejected(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
         malformed = [(one, central("FixtureOne", "fixture_a").replace(
             "Edition.Family Version", "Edition.Family (Option Version)").replace(
             "(.earlier,", "(none,").replace("(.later,", "(some .later,"))]
@@ -659,6 +669,12 @@ end FixtureOne
         rejected = self.audit_edition_modules(same_type, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("one owning module", rejected.stdout)
+
+    def test_edition_family_scope_rejects_removed_and_wrong_editions(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
+        raw = list(source)
+        raw[2] = (t1, source[2][1].replace("SourceText.fromFamily family Version.earlier",
+            'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
         removed = list(raw)
         removed[3] = (t2, source[3][1].replace("SourceText.fromFamily family Version.earlier",
             'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
