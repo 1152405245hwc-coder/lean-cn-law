@@ -14,25 +14,25 @@ import CnLaw.Kernel.Organization
 
 namespace CnLaw.Semantics.SciTechProgress
 open CnLaw CnLaw.Organization
-
-/-- 仅固定本次核对的现行版。摘要按 statute_catalog 的逐条文件算法复算。 -/
-@[legal_auxiliary "镜像正文标识与施行窗口元数据，供 Edition.lookup 选版"]
-def edition2021 : Edition.Version :=
+inductive Revision where | v2021 deriving DecidableEq
+@[legal_auxiliary "镜像正文标识与施行窗口元数据，供 Edition.lookup 选版"] def edition2021 : Edition.Version :=
   ⟨"cn_04_019", "lexifina/china-law@8cfb75cf/法律/科学技术进步法",
-   "717351ab69114515625fd442fa41e585c9b13fc7603d4c2939feab3781841aa6",
-   20220101, none⟩
-
+   "717351ab69114515625fd442fa41e585c9b13fc7603d4c2939feab3781841aa6", 20220101, none⟩
+@[legal_edition_family] def family : Edition.Family Revision :=
+  let ref : Edition.Reference := ⟨edition2021.instrument, "2021-12-24"⟩
+  ⟨ref.instrument, [(.v2021, ⟨ref, "中华人民共和国科学技术进步法"⟩)], by decide, by decide,
+   by decide, by decide, [(.v2021, ⟨ref, edition2021⟩)]⟩
 example : Edition.lookup [edition2021] "cn_04_019" 20211231 = .outsideRecordedPeriods ∧
     Edition.lookup [edition2021] "cn_04_019" 20220101 = .unique edition2021 := by decide
 
 /-! ## 第32条：国家无偿实施 -/
 
 @[legal_source] def art32p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_019", "2021-12-24", ⟨32, 0⟩, "1"⟩
+  provision := .fromFamily family .v2021 32 "1"
   quotation := "利用财政性资金设立的科学技术计划项目所形成的科技成果，在不损害国家安全、国家利益和重大社会公共利益的前提下，授权项目承担者依法取得相关知识产权，项目承担者可以依法自行投资实施转化、向他人转让、联合他人共同实施转化、许可他人使用或者作价投资等。"
 
 @[legal_source] def art32p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_019", "2021-12-24", ⟨32, 0⟩, "2"⟩
+  provision := .fromFamily family .v2021 32 "2"
   quotation := "项目承担者应当依法实施前款规定的知识产权，同时采取保护措施，并就实施和保护情况向项目管理机构提交年度报告；在合理期限内没有实施且无正当理由的，国家可以无偿实施，也可以许可他人有偿实施或者无偿实施。"
 
 /-- 未实施须就合理期限整体核定。期限尚未查明时不能仅凭目前未实施认定。 -/
@@ -54,7 +54,7 @@ theorem inactivity_iff (c u j : FactStatus) :
   cases j <;> simp [inactivityModel, inactivity, FactStatus.and_eq_established_iff, FactStatus.not]
 
 @[legal_source] def art32p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_019", "2021-12-24", ⟨32, 0⟩, "3"⟩
+  provision := .fromFamily family .v2021 32 "3"
   quotation := "项目承担者依法取得的本条第一款规定的知识产权，为了国家安全、国家利益和重大社会公共利益的需要，国家可以无偿实施，也可以许可他人有偿实施或者无偿实施。"
 
 /-- 两款共同指向第一款客体。第三款另查项目承担者依法取得及法定需要。 -/
@@ -97,11 +97,11 @@ example :
 /-! ## 第34条：审批范围和批准机构 -/
 
 @[legal_source] def art34p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_019", "2021-12-24", ⟨34, 0⟩, "1"⟩
+  provision := .fromFamily family .v2021 34 "1"
   quotation := "国家鼓励利用财政性资金设立的科学技术计划项目所形成的知识产权首先在境内使用。"
 
 @[legal_source] def art34p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_019", "2021-12-24", ⟨34, 0⟩, "2"⟩
+  provision := .fromFamily family .v2021 34 "2"
   quotation := "前款规定的知识产权向境外的组织或者个人转让，或者许可境外的组织或者个人独占实施的，应当经项目管理机构批准；法律、行政法规对批准机构另有规定的，依照其规定。"
 
 /-- 境外相对方主体类型。 -/
