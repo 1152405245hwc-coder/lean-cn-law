@@ -21,6 +21,7 @@ REPORT = jl.ROOT / "reports/edition_links.md"
 
 
 LAYOUT = "2b03041460d20bbafdfcc1c49c8e31916047fcc1"
+MATCHED = ("same_number", "renumbered")
 
 
 def legacy_windows(mirror):
@@ -88,16 +89,23 @@ def body_fingerprint(text):
     return sha256(compact.encode()).hexdigest()
 
 
+def file_article(file):
+    if not isinstance(file, str):
+        return None
+    legacy = re.fullmatch(r"art-(\d+)(?:-(\d+))?\.md", file)
+    if legacy:
+        return int(legacy[1]), int(legacy[2] or 0)
+    if file.endswith(".md") and ARTICLE_LABEL_RE.fullmatch(file[:-3]):
+        return article_parts(parse_article_label(file[:-3]))
+    return None
+
+
 def tree(mirror, commit, path):
     files = {}
     for entry in jl.git(mirror, "ls-tree", "-z", f"{commit}:{path}").split("\0")[:-1]:
         header, file = entry.split("\t")
-        legacy = re.fullmatch(r"art-(\d+)(?:-(\d+))?\.md", file)
-        if legacy:
-            key = (int(legacy[1]), int(legacy[2] or 0))
-        elif file.endswith(".md") and ARTICLE_LABEL_RE.fullmatch(file[:-3]):
-            key = article_parts(parse_article_label(file[:-3]))
-        else:
+        key = file_article(file)
+        if key is None:
             continue
         if key in files or not header.startswith("100644 blob "):
             raise ValueError(f"invalid historical article: {commit}:{path}/{file}")
@@ -161,6 +169,52 @@ def align(mirror):
     return rows
 
 
+def validate_alignment(row, law):
+    """Check stored evidence relationships; only a mirror replay can verify the bodies."""
+    outcome = row["outcome"]
+    if outcome not in (*MATCHED, "no_window", "missing_text", "ambiguous", "text_changed"):
+        raise ValueError("unknown alignment outcome")
+    original, current = row["original"], row.get("current")
+    for key in (original, current) if outcome in MATCHED else (original,):
+        if (not isinstance(key, list) or len(key) != 2 or any(type(n) is not int for n in key)
+                or key[0] <= 0 or key[1] < 0):
+            raise ValueError("invalid alignment article")
+    if outcome == "no_window":
+        if any(row.get(k) is not None for k in
+               ("start", "stop", "commit", "old_path", "old_file", "body_sha256", "current", "new_file")):
+            raise ValueError("no_window citation has alignment evidence")
+        return
+
+    for key in ("start", "stop"):
+        day = row.get(key)
+        if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
+            raise ValueError("invalid historical window")
+    if row["start"] > row["stop"]:
+        raise ValueError("reversed historical window")
+    commit, path = row.get("commit"), row.get("old_path")
+    if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("invalid historical commit")
+    # Modern paths name the law; legacy single-folder mappings still need the mirror.
+    if (not isinstance(path, str) or not path or path in (".", "..") or
+            (path != law["mirror_path"] and not re.fullmatch(r"[^/\\]+", path))):
+        raise ValueError("invalid historical law path")
+    old_file, digest = row.get("old_file"), row.get("body_sha256")
+    if old_file is not None and file_article(old_file) != tuple(original):
+        raise ValueError("historical file/article mismatch")
+    if outcome == "missing_text":
+        if digest is not None:
+            raise ValueError("missing text has a fingerprint")
+    elif (old_file is None or not isinstance(digest, str) or
+          not re.fullmatch(r"[0-9a-f]{64}", digest)):
+        raise ValueError("missing or invalid historical text evidence")
+    if outcome in MATCHED:
+        if (file_article(row.get("new_file")) != tuple(current) or
+                (original == current) != (outcome == "same_number")):
+            raise ValueError("invalid match")
+    elif current is not None or row.get("new_file") is not None:
+        raise ValueError("unresolved citation has a target")
+
+
 def citation_map(rows, hits, sources):
     laws = {r["law_id"]: r for r in jl.laws()[1]}
     eligible = {i for i, h in enumerate(hits) if h["kind"] == "explicit" and "article" in h
@@ -170,6 +224,9 @@ def citation_map(rows, hits, sources):
     for row in rows:
         if not row["citations"]:
             raise ValueError("empty citation group")
+        if row["law_id"] not in laws:
+            raise ValueError("citation drift")
+        validate_alignment(row, laws[row["law_id"]])
         for i in row["citations"]:
             if type(i) is not int or i not in eligible or i in result:
                 raise ValueError("unexpected citation")
@@ -180,12 +237,6 @@ def citation_map(rows, hits, sources):
                 when = sources[hit["source"]]["event_date"]
                 if not row["start"] <= when <= row["stop"]:
                     raise ValueError("outside historical window")
-                if row["outcome"] in ("same_number", "renumbered"):
-                    if not row["current"] or not row["body_sha256"] or (
-                            (row["original"] == row["current"]) != (row["outcome"] == "same_number")):
-                        raise ValueError("invalid match")
-                elif row["current"] is not None or row["outcome"] not in ("missing_text", "ambiguous", "text_changed"):
-                    raise ValueError("unresolved citation has a target")
             result[i] = row
     if set(result) != eligible:
         raise ValueError("incomplete cross-edition audit")
@@ -205,9 +256,9 @@ def references_for(title: str) -> list[dict]:
         if hit["target"] != law or not source["tip"]:
             continue
         row = mapping.get(i, {})
-        current = row.get("current")
         target = None
-        if current:
+        if row.get("outcome") in MATCHED:
+            current = row["current"]
             target = str(current[0]) + (f"-{current[1]}" if current[1] else "")
         refs.append({**jl.expand(hit, source), "edition_status": row.get("outcome", "not_compared"),
                      "aligned_article": target})
