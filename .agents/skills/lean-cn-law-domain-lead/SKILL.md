@@ -34,7 +34,8 @@ description: "Department and single-statute lead coordination workflow for lean-
    - 在 Project #1 为每张卡片补全 `Department`、`Track`、`Skill Track`（`Legal Review` / `Lean Engineering` / `Cross-Disciplinary` / `Domain Lead`）与清晰的验收边界，并主动配置 `Assignees`（命令行参考 [`docs/developer-guide.md`](../../../docs/developer-guide.md)「GitHub Projects CLI」）。
 3. **周期跟进与防卡顿**：
    - 每周巡检本部门 `In Progress / 进行中` 卡片：对超过 7–14 天无提交或无评论的卡片，先礼貌询问进展，经贡献者确认无暇继续并获授权后释放 `Assignees` 回退为 `Todo / 待认领`，绝不强行接管仍在推进的 `Draft` PR；待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后更新为 `Done / 已完成`；
-   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性或路线方向的事项贴上 `needs-owner-decision`。
+   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性或路线方向的事项贴上 `needs-owner-decision`；
+   - **新人欢迎与分阶段正反馈接力**：当社区成员在本部门完成首次或持续认领、复核、PR 时，遵循 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 分阶段回应：对首次贡献者重点反馈实际价值并提示平等署名与 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 电子证书；对有经验的活跃伙伴则直接围绕部门未决 Discussions 议题征询意见，并温和鼓励其搭档分担单部法律/部门法统筹或加入 Maintainer 审查团队（此类欢迎与招新提示绝不写入 Lean 源码、PR 审查结论或第三节《致资深法学顾问书面评审简报》）。
 4. **月度轮换与无损交接**：
    - 负责人如需轮换或休假，由 AI 一键生成 1 页《部门月度交接备忘》（含：已完成专题与合并 PR、在审 PR 与阻塞点、待复核 Top 10 高优线索、下一月优先拆解清单），发至本部门 Discussion 或部门复核置顶回复完成平滑交接。
 

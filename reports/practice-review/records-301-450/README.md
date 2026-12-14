@@ -2,7 +2,7 @@
 
 2026-12-14 · laazy 整理，AI 参与 · [检索方法](../../../docs/review/practice.md) · [逐条检索式与完整 ID](queries.jsonl) · [台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/results/unified_defects_ledger.json)
 
-从 [#2071 的 466 条待核线索](https://github.com/lean-cn-law/lean-cn-law/pull/2071) 中按原台账顺序取题，跳过另册详述的编号。序号只在该快照内有效。原假设摘自台账，含待质疑的判断与模型预测，并非复核结论。按短编号查原题、法条及讨论。库内文本标注文件日期，不能据此推断施行日或个案适用版本。
+从 [初筛的 466 条待核线索](../screening-726/pending.jsonl) 中按原台账顺序取题，跳过另册详述的编号。序号只在该快照内有效。原假设摘自台账，含待质疑的判断与模型预测，并非复核结论。按短编号查原题、法条及讨论。库内文本标注文件日期，不能据此推断施行日或个案适用版本。
 
 **未命中 99 条** · **限定范围对照 2 条** · **相近或排除 1 条**。没有足以确认实际利用成功的材料。请独立法学复核者优先核对每条指出的事实差异、规范承接和适用条件，尤其是当时与现行规则是否导致不同结果。此处不登记认领、意见或处置。
 
@@ -32,7 +32,7 @@
 
 **未命中**　仅损坏母树未采到种子，须先确认种子价值是否唯一基数及是否另有林木损害责任。
 
-[原题](https://lean-cn-law.com/review.html#00f6a25c448c) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 2021-12-24](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A7%8D%E5%AD%90%E6%B3%95/versions/2021-12-24.md#L443) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L278)
+[原题](https://lean-cn-law.com/review.html#00f6a25c448c) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 2021-12-24](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A7%8D%E5%AD%90%E6%B3%95/versions/2021-12-24.md#L443) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L268)
 
 ## 305 · 《税收征收管理法》第28条 · `1197377b680f`
 
@@ -304,7 +304,7 @@
 
 **未命中**　区分撤销机关和重新批准主体。须查乡镇决算被撤销后是否直接交乡镇人大。
 
-[原题](https://lean-cn-law.com/review.html#8de5fb0184d4) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 2018-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%A2%84%E7%AE%97%E6%B3%95/versions/2018-12-29.md#L435) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L219)
+[原题](https://lean-cn-law.com/review.html#8de5fb0184d4) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 2018-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%A2%84%E7%AE%97%E6%B3%95/versions/2018-12-29.md#L435) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L210)
 
 ## 345 · 《危险化学品安全法》第71条 · `f6789060b5f0`
 
@@ -592,7 +592,7 @@
 
 **未命中**　按前三年平均产值10万元且无所得，可罚上限120万元。所得1元时可罚上限2元。须核同面积与同产值。
 
-[原题](https://lean-cn-law.com/review.html#a9c42e810ddf) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [库内文本 2021-04-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%8D%89%E5%8E%9F%E6%B3%95/versions/2021-04-29.md#L329) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Ecological.lean#L103)
+[原题](https://lean-cn-law.com/review.html#a9c42e810ddf) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [库内文本 2021-04-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%8D%89%E5%8E%9F%E6%B3%95/versions/2021-04-29.md#L329) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Ecological.lean#L88)
 
 ## 396 · 《野生动物保护法》第34条、第52条 · `90c2842c963d`
 
@@ -680,7 +680,7 @@
 
 **未命中**　无销售且达到严重危险时，销售金额与未售货值不能自行替换。核仅生产行为的罪名及罚金计算。
 
-[原题](https://lean-cn-law.com/review.html#50e12266ef65) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L843) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L100)
+[原题](https://lean-cn-law.com/review.html#50e12266ef65) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L843) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L89)
 
 ## 412 · 《刑法》第146条 · `4f682774e82d`
 
@@ -688,7 +688,7 @@
 
 **未命中**　第146条要求严重后果。未售库存本身不证明后果，须核已使用但未出售的因果事实。
 
-[原题](https://lean-cn-law.com/review.html#4f682774e82d) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L845) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L100)
+[原题](https://lean-cn-law.com/review.html#4f682774e82d) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L845) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L89)
 
 ## 413 · 《刑法》第147条、第148条 · `0f7be7afd802`
 
@@ -696,7 +696,7 @@
 
 **未命中**　第147条基本档可并处或单处罚金，重大损失档另论。需核零销售且造成生产损失。
 
-[原题](https://lean-cn-law.com/review.html#0f7be7afd802) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L847) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L100)
+[原题](https://lean-cn-law.com/review.html#0f7be7afd802) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L847) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L89)
 
 ## 414 · 《刑法》第147条、第148条 · `ce53c2e3f8c1`
 
@@ -704,7 +704,7 @@
 
 **未命中**　第148条要求严重后果，未销售不等于未交付。与413号不同，不应把两罪的罚金方式合并。
 
-[原题](https://lean-cn-law.com/review.html#ce53c2e3f8c1) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L847) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L100)
+[原题](https://lean-cn-law.com/review.html#ce53c2e3f8c1) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本 2023-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L847) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L89)
 
 ## 416 · 《刑法》第205条、第206条、第208条 · `91e1c5028ad1`
 
@@ -816,7 +816,7 @@
 
 **未命中**　报请复核与作出复核裁定不同。七日内报送不排斥十日内补交意见，须查提前裁定且拒收意见的情形。
 
-[原题](https://lean-cn-law.com/review.html#155f9f8588aa) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/449) · [库内文本 2000-12-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%BC%95%E6%B8%A1%E6%B3%95/versions/2000-12-28.md#L177) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L336) · [既有claim](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7640784090)
+[原题](https://lean-cn-law.com/review.html#155f9f8588aa) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/449) · [库内文本 2000-12-28](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%BC%95%E6%B8%A1%E6%B3%95/versions/2000-12-28.md#L177) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L327) · [既有claim](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7640784090)
 
 ## 448 · 《最高人民法院关于综合治理类司法建议工作若干问题的规定》附件1 · `8a38c258436b`
 

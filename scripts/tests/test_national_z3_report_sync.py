@@ -68,7 +68,7 @@ class ReportSyncTests(unittest.TestCase):
     def test_json_change_makes_report_stale_without_changing_csv(self) -> None:
         payload = json.loads(sweep.OUT_JSON.read_bytes())
         # Exercise report rendering without tripping source or distribution checks.
-        payload["summary"]["articles_scanned"] += 1
+        payload["summary"]["monotone_penalty_rules_verified_ok"] += 1
         sweep.OUT_JSON.write_bytes(json.dumps(payload).encode("utf-8"))
         self.assertEqual(sweep.check_committed_outputs(), [
             "national_300_z3_audit.md is out of sync with z3_findings.json",

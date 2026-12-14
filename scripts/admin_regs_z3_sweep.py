@@ -1998,7 +1998,7 @@ def _independent_replay_witness(f: dict[str, Any], errors: list[str]) -> None:
     """Independently verify exact integer/rational arithmetic of each finding's Z3 witness."""
     fid = f.get("id", "?")
     try:
-        w = json.loads(f["z3_witness"])
+        w = json.loads(f["z3_witness"], object_pairs_hook=z3s._unique_json_object)
     except Exception as exc:  # noqa: BLE001
         errors.append(f"Invalid z3_witness JSON for {fid}: {exc}")
         return
@@ -2092,6 +2092,47 @@ def _independent_replay_witness(f: dict[str, Any], errors: list[str]) -> None:
             errors.append(f"integer-unsat arithmetic mismatch for {fid}")
 
 
+def _check_finding_sources(findings: list[dict[str, Any]]) -> list[str]:
+    """Bind findings to live editions in the verified offline regulation lock."""
+    try:
+        lock = arc.verify_committed_artifacts(lock_path=arc.LOCK_PATH)
+        if lock["mirror"]["commit"] != PINNED_COMMIT or lock["as_of"] != AS_OF_DATE:
+            raise ValueError("admin source lock has a different pinned commit or as_of")
+        sources: dict[tuple[str, str], str] = {}
+        for regulation in lock["instruments"]:
+            if regulation["status"] != "in_force":
+                continue
+            title, effective, source = (
+                regulation["short_title"], regulation["effective"], regulation["path"]
+            )
+            if not all(isinstance(value, str) and value for value in (title, effective, source)):
+                raise ValueError("admin source lock requires short_title, effective and path")
+            key = (title, effective)
+            if key in sources:
+                raise ValueError(f"ambiguous admin source identity: {key!r}")
+            sources[key] = source
+    except (OSError, KeyError, TypeError, AttributeError, ValueError, RecursionError) as exc:
+        return [f"Cannot validate admin finding sources: {exc}"]
+
+    errors: list[str] = []
+    for finding in findings:
+        fid = finding.get("id")
+        key = (finding.get("reg_short_title"), finding.get("effective_date"))
+        source = sources.get(key) if all(isinstance(value, str) for value in key) else None
+        if source is None:
+            errors.append(f"Unknown in-force admin source edition for {fid}: {key!r}")
+            continue
+        if not z3s._citation_matches_edition(finding.get("citation_zh"), *key):
+            errors.append(f"citation_zh does not match source edition for {fid}")
+        provision_id = finding.get("provision_id")
+        prefix = f"/cn/admin_reg/{_reg_slug(source)}/"
+        if not isinstance(provision_id, str) or not provision_id.startswith(prefix):
+            errors.append(f"provision_id does not match source regulation for {fid}")
+        if not z3s._source_url_matches(finding.get("official_url"), source):
+            errors.append(f"official_url does not match pinned source {source!r} for {fid}")
+    return errors
+
+
 def check_committed_outputs() -> list[str]:
     """Validate committed JSON, CSV, Markdown report, and Lean theorem links offline."""
     errors: list[str] = []
@@ -2105,7 +2146,7 @@ def check_committed_outputs() -> list[str]:
     if raw_json.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw_json:
         return ["z3_findings.json must be UTF-8 (no BOM) with LF line endings"]
     try:
-        payload = json.loads(raw_json.decode("utf-8"))
+        payload = json.loads(raw_json.decode("utf-8"), object_pairs_hook=z3s._unique_json_object)
     except (ValueError, RecursionError) as exc:
         return [f"Invalid z3_findings.json: {exc}"]
     if not isinstance(payload, dict):
@@ -2117,6 +2158,7 @@ def check_committed_outputs() -> list[str]:
     if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
         return ["z3_findings.json findings must be an array of objects"]
 
+    errors.extend(_check_finding_sources(findings))
     for field, expected in (
         ("schema_version", SCHEMA_VERSION),
         ("as_of", AS_OF_DATE),
@@ -2136,6 +2178,8 @@ def check_committed_outputs() -> list[str]:
         errors.append(f"summary.distinct_regulations_with_findings must equal {distinct_regs}")
 
     for i, f in enumerate(findings):
+        if f.get("as_of") != summary.get("as_of"):
+            errors.append(f"findings[{i}].as_of must equal summary.as_of")
         for field in FINDING_DISTRIBUTIONS.values():
             if not isinstance(f.get(field), str):
                 errors.append(f"findings[{i}].{field} must be a string")
@@ -2193,8 +2237,6 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"Invalid taxonomy for {fid}: {f.get('taxonomy')!r}")
         if not f.get("words") or len(str(f["words"])) < 8:
             errors.append(f"Missing or too-short verbatim words for {fid}")
-        if not str(f.get("official_url", "")).startswith(GITHUB_MIRROR_BLOB_BASE):
-            errors.append(f"official_url not pinned to {PINNED_COMMIT} for {fid}")
         if re.search(r"全文第\d+款", str(f.get("citation_zh", ""))):
             errors.append(f"Fabricated unnumbered paragraph citation for {fid}: {f.get('citation_zh')!r}")
         # Do not dispatch a witness to an unrelated replay branch or treat an
