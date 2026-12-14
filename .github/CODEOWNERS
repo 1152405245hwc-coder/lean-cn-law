@@ -3,7 +3,7 @@
 #
 # Anti-flood & self-claim routing policy:
 # - No global `*` wildcard owner rule (prevents review-email floods on routine PRs).
-# - Repository Owners (@YinkaiYu) are pinged ONLY on the 6 constitutional/governance paths below.
+# - Repository Owners (@YinkaiYu) are pinged only for constitutional and governance files below.
 # - Department & subsystem leads can self-claim or rotate ownership anytime via
 #   GitHub Discussions (Announcements: Department Lead Claiming) and Org Project #1:
 #   https://github.com/orgs/lean-cn-law/projects/1
@@ -21,7 +21,8 @@
 /corpus/ @Penryn-wu @taohuang1998th-droid @Nimm0ny @ripple-zhu
 /reports/national_300_semantic_audit/ @Penryn-wu @taohuang1998th-droid @Nimm0ny @maix00 @ripple-zhu
 
-# Legal Semantics — all 8 PRC legal departments + shared primitives (domain maintainers only)
+# Legal Semantics — Constitution + all 8 PRC legal departments + shared primitives (domain maintainers only)
+/CnLaw/Semantics/Constitution/ @Penryn-wu @taohuang1998th-droid @Sierror0908 @ripple-zhu
 /CnLaw/Semantics/Constitutional/ @Penryn-wu @taohuang1998th-droid @Sierror0908 @ripple-zhu
 /CnLaw/Semantics/CivilCommercial/ @Penryn-wu @taohuang1998th-droid @weartem13 @tongkeliu @WenjieChenfromChina @ripple-zhu
 /CnLaw/Semantics/CivilCommercial/Bankruptcy/ @Penryn-wu @taohuang1998th-droid @weartem13 @ripple-zhu
@@ -47,3 +48,6 @@
 /docs/ROADMAP.md @YinkaiYu @taohuang1998th-droid @alexfanzong
 /docs/en/ROADMAP.md @YinkaiYu @taohuang1998th-droid @alexfanzong
 /.github/ @YinkaiYu @zaenzhang
+# Preserve both governance reviewers on the more specific Actions routes.
+/.github/workflows/ @YinkaiYu @zaenzhang @crazywoola
+/.github/actions/ @YinkaiYu @zaenzhang @crazywoola

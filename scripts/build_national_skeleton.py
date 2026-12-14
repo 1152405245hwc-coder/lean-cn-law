@@ -45,6 +45,7 @@ from parsers import (  # noqa: E402
     Article,
     Paragraph,
     article_parts,
+    lean_section_components,
     child_paths,
     detect_open_texture,
 )
@@ -206,12 +207,12 @@ end CnLawNational.S
 
 
 def sec_name_for(art_no: Any) -> str:
-    base, suffix = article_parts(art_no)
-    return f"s_{base}_{suffix}" if suffix else f"s_{base}"
+    _, _, component = lean_section_components(art_no)
+    return f"s_{component}"
 
 
 def format_sec_def(law_id: str, art: Article) -> str:
-    base, suffix = article_parts(art.article_no)
+    base, suffix, _ = lean_section_components(art.article_no)
     sname = sec_name_for(art.article_no)
     sec_id = f"{law_id}#body" if art.article_no == 0 else f"{law_id}#art{art.article_no}"
     subs_str = ", ".join(f'("{p.para_no}", .inForce)' for p in art.paragraphs)

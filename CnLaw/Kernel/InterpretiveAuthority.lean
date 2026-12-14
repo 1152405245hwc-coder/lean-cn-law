@@ -1,4 +1,5 @@
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.Organization
 
 /-! # CnLaw.Kernel.InterpretiveAuthority — 解释授权层（v3）
 
@@ -17,12 +18,8 @@ namespace CnLaw.InterpretiveAuthority
 
 open CnLaw.Interpretation
 
-/-- 解释主体层级（与 kind 正交） -/
-inductive IssuerTier where
-  | npcStanding | supremeCourt | supremeProcuratorate
-  | stateCouncilDept | ruleMaker
-  | localCourt | localProcuratorate | academic | privateParty
-  deriving DecidableEq, Repr, Inhabited
+/-- 解释主体复用通用组织身份或类别引用。 -/
+abbrev IssuerRef := CnLaw.Organization.OrgRef
 
 /-- 解释事项 -/
 inductive InterpretiveMatter where
@@ -62,7 +59,7 @@ structure ProcedureMarks where
   passedJudicialCommittee : Bool := false
   publishedAsOfficialGazette : Bool := false
   documentNumber : String := ""
-  documentNumberIssuer : Option IssuerTier := none
+  documentNumberIssuer : Option CnLaw.Organization.OrgId := none
   numberMatchesForm : Bool := false
   formIsRecognized : Bool := false
   deriving DecidableEq, Repr, Inhabited
@@ -95,7 +92,7 @@ structure PublicationRecord where
 /-- 解释授权证据：直接挂载 AuthorityBasis -/
 structure InterpretiveAuthorization where
   basis : AuthorityBasis
-  issuer : IssuerTier
+  issuer : IssuerRef
   matter : InterpretiveMatter
   procedure : ProcedureMarks
   publication : PublicationRecord
@@ -118,23 +115,22 @@ def carrierConsistent (a : InterpretiveAuthorization) : Finding :=
   | .guidingCase, .guidingPoint => .established
   | _, _ => .negated
 
-/-- 文号归属机关须与实际发布机关一致，且文号与 basis 登记一致（反例：最高法样本填最高检文号 → 被拦截） -/
+/-- 文号归属必须核对具体发布机关和登记文号。机关类别相同不能证明同一机关；
+缺少具体机关证据为待定，已识别的不同机关为否定。 -/
 def documentNumberConsistent (a : InterpretiveAuthorization) : Finding :=
-  if a.procedure.documentNumberIssuer != some a.issuer then .negated
-  else if a.procedure.documentNumber != a.basis.documentNumber then .negated
-  else if !a.procedure.numberMatchesForm then .negated
-  else .established
+  match a.issuer, a.procedure.documentNumberIssuer with
+  | .organization issuer, some numberedIssuer =>
+      if issuer != numberedIssuer then .negated
+      else if a.procedure.documentNumber != a.basis.documentNumber then .negated
+      else if !a.procedure.numberMatchesForm then .negated
+      else .established
+  | _, _ => .undetermined
 
-/-- 机关—事项权限 -/
-def competentOn (a : InterpretiveAuthorization) : Finding :=
-  match a.issuer, a.matter with
-  | .npcStanding, .statuteMeaning => .established
-  | .supremeCourt, .trialApplication => .established
-  | .supremeCourt, .guidingPoint => .established
-  | .supremeProcuratorate, .procuratorateApplication => .established
-  | .stateCouncilDept, .otherLawApplication => .established
-  | .ruleMaker, .ruleMeaning => .established
-  | _, _ => .negated
+/-- 机关—事项权限由适用的专题法源提供，内核不得预先列举机关或授予职权。 -/
+abbrev CompetencePolicy := IssuerRef → InterpretiveMatter → Finding
+
+def competentOn (policy : CompetencePolicy) (a : InterpretiveAuthorization) : Finding :=
+  policy a.issuer a.matter
 
 def evidenceComplete (a : InterpretiveAuthorization) : Bool :=
   a.issuerVerified == .established &&
@@ -180,14 +176,14 @@ def scopeCovered (a : InterpretiveAuthorization) : Finding :=
 
 /-! ## 主判定 -/
 
-def authorize (a : InterpretiveAuthorization) (day : Nat) : AuthorityFinding :=
+def authorize (policy : CompetencePolicy) (a : InterpretiveAuthorization) (day : Nat) : AuthorityFinding :=
   if !evidenceComplete a then .pendingVerification
   else
     match carrierConsistent a with
     | .negated => .unauthorized .carrierMismatch
     | .undetermined => .pendingVerification
     | .established =>
-        match competentOn a with
+        match competentOn policy a with
         | .negated => .unauthorized .incompetentIssuer
         | .undetermined => .pendingVerification
         | .established =>
@@ -221,8 +217,8 @@ def effectOf (a : InterpretiveAuthorization) (result : AuthorityFinding) : Bindi
       | .guidingPoint => .mandatoryReference
       | .otherLawApplication => .domainBinding
 
-def bindingForConclusion (a : InterpretiveAuthorization) (day : Nat) : Bool :=
-  match authorize a day with
+def bindingForConclusion (policy : CompetencePolicy) (a : InterpretiveAuthorization) (day : Nat) : Bool :=
+  match authorize policy a day with
   | .authorized | .authorizedPendingFiling =>
       match a.matter with
       | .statuteMeaning | .trialApplication | .procuratorateApplication | .ruleMeaning
@@ -237,63 +233,66 @@ structure AuthorizedCandidate (C : Type) where
   candidate : Candidate C
 
 /-- Bool 形式的授权准入：先校验核准依据绑定到被审查候选，再看授权结论。 -/
-def AuthorizedCandidate.authorizedForConclusion (ac : AuthorizedCandidate C) (day : Nat) : Bool :=
+def AuthorizedCandidate.authorizedForConclusion (ac : AuthorizedCandidate C) (policy : CompetencePolicy) (day : Nat) : Bool :=
   ac.candidate.basis == ac.authorization.basis &&
-  bindingForConclusion ac.authorization day
+  bindingForConclusion policy ac.authorization day
 
 def AuthorizedCandidate.eligibleAt {C : Type} (ac : AuthorizedCandidate C)
-    (day : Nat) (facts : C) : Prop :=
+    (policy : CompetencePolicy) (day : Nat) (facts : C) : Prop :=
   ac.candidate.basis = ac.authorization.basis ∧
   ac.candidate.eligibleAt day facts ∧
-  bindingForConclusion ac.authorization day = true
+  bindingForConclusion policy ac.authorization day = true
 
 /-- 与 ConclusionAt 同构的入口：只从授权准入的候选中取结论，
     下游不会从无权、无效或仅供参照的材料推出同等拘束力。 -/
-def AuthorizedConclusionAt {C : Type} (acs : List (AuthorizedCandidate C))
+def AuthorizedConclusionAt {C : Type} (policy : CompetencePolicy) (acs : List (AuthorizedCandidate C))
     (day : Nat) (facts : C) (outcome : Prop) : Prop :=
-  (∃ ac ∈ acs, ac.authorizedForConclusion day = true ∧ ac.candidate.eligibleAt day facts) ∧
-  (∀ ac ∈ acs, ac.authorizedForConclusion day = true → ac.candidate.eligibleAt day facts →
+  (∃ ac ∈ acs, ac.authorizedForConclusion policy day = true ∧ ac.candidate.eligibleAt day facts) ∧
+  (∀ ac ∈ acs, ac.authorizedForConclusion policy day = true → ac.candidate.eligibleAt day facts →
     (ac.candidate.holds facts ↔ outcome))
 
 /-! ## 关键性质 -/
 
-theorem local_court_never_authorized (a : InterpretiveAuthorization)
-    (m : InterpretiveMatter) (_h : a.issuer = .localCourt) :
-    competentOn { a with issuer := .localCourt, matter := m } = .negated := by
-  cases m <;> rfl
+/-- 未获得适用的权限证据，不能由机关名称自行推出授权。 -/
+theorem missing_competence_not_authorized (policy : CompetencePolicy)
+    (a : InterpretiveAuthorization) (day : Nat)
+    (hev : evidenceComplete a = true) (hc : carrierConsistent a = .established)
+    (h : competentOn policy a = .undetermined) :
+    authorize policy a day = .pendingVerification := by
+  simp [authorize, hev, hc, h]
 
-theorem draft_carrier_not_authorized (a : InterpretiveAuthorization) (day : Nat)
+theorem draft_carrier_not_authorized (policy : CompetencePolicy) (a : InterpretiveAuthorization) (day : Nat)
     (h : a.basis.kind = .counterfactualOrDraft) (hev : evidenceComplete a = true) :
-    authorize a day = .unauthorized .carrierMismatch := by
+    authorize policy a day = .unauthorized .carrierMismatch := by
   simp [authorize, h, carrierConsistent, hev]
 
-theorem wrong_document_number_not_authorized (a : InterpretiveAuthorization) (day : Nat)
-    (hc : carrierConsistent a = .established) (hcomp : competentOn a = .established)
+theorem wrong_document_number_not_authorized (policy : CompetencePolicy) (a : InterpretiveAuthorization) (day : Nat)
+    (hc : carrierConsistent a = .established) (hcomp : competentOn policy a = .established)
     (hproc : procedureOk a = true) (hev : evidenceComplete a = true)
     (hdoc : documentNumberConsistent a = .negated) :
-    authorize a day = .unauthorized .documentNumberMismatch := by
+    authorize policy a day = .unauthorized .documentNumberMismatch := by
   simp [authorize, hev, hc, hcomp, hproc, hdoc]
 
 theorem pending_filing_is_not_incompetent
     (a : InterpretiveAuthorization) (day : Nat)
     (hev : evidenceComplete a = true)
-    (hc : carrierConsistent a = .established) (hcomp : competentOn a = .established)
+    (hc : carrierConsistent a = .established) (hcomp : competentOn policy a = .established)
     (hproc : procedureOk a = true) (hdoc : documentNumberConsistent a = .established)
     (heff : a.publication.effectiveOn ≤ day)
     (hact : a.basis.activeOn day = true)
     (hscope : scopeCovered a = .established)
     (hf : filingStateAt a day = .withinWindowNoEvidence) :
-    authorize a day = .authorizedPendingFiling ∧
-    authorize a day ≠ .unauthorized .incompetentIssuer := by
+    authorize policy a day = .authorizedPendingFiling ∧
+    authorize policy a day ≠ .unauthorized .incompetentIssuer := by
   constructor
   · simp [authorize, hev, hc, hcomp, hproc, hdoc, heff, hact, hscope, hf]
   · have hnot : ¬ day < a.publication.effectiveOn := by omega
     simp [authorize, hev, hc, hcomp, hproc, hdoc, hnot, hact, hscope, hf]
 
-theorem pending_filing_keeps_binding_effect (a : InterpretiveAuthorization) (day : Nat)
-    (h : authorize a day = AuthorityFinding.authorizedPendingFiling)
+theorem pending_filing_keeps_binding_effect (policy : CompetencePolicy) (a : InterpretiveAuthorization) (day : Nat)
+    (h : authorize policy a day = AuthorityFinding.authorizedPendingFiling)
     (hm : a.matter = InterpretiveMatter.trialApplication) :
-    effectOf a (authorize a day) = BindingEffect.binding := by
+    effectOf a (authorize policy a day) = BindingEffect.binding := by
   rw [h]
   simp [effectOf, hm]
 
@@ -307,9 +306,9 @@ theorem unauthorized_has_no_binding (a : InterpretiveAuthorization) (reason : Un
   simp [effectOf]
 
 theorem eligible_requires_basis_binding {C : Type} (ac : AuthorizedCandidate C)
-    (day : Nat) (_facts : C)
+    (policy : CompetencePolicy) (day : Nat) (_facts : C)
     (h : ac.candidate.basis ≠ ac.authorization.basis) :
-    ¬ ac.authorizedForConclusion day = true := by
+    ¬ ac.authorizedForConclusion policy day = true := by
   intro hc
   unfold AuthorizedCandidate.authorizedForConclusion at hc
   simp [h] at hc

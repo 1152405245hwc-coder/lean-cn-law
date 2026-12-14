@@ -191,6 +191,13 @@ class GuidingCaseCalibrationTests(unittest.TestCase):
         "Prebuilt CnLaw .olean artifacts and Lean 4.36.0 runner required (covered by verify.py post-build step)",
     )
     def test_lean_calibration_files_compile_run_and_use_standard_axioms_only(self) -> None:
+        # A restored cache can contain oleans compiled against an old kernel
+        # import graph (e.g. a renamed compatibility module). Existence alone
+        # does not prove freshness. Let Lake validate the exact replay inputs
+        # before directly loading them, while retaining the post-build full audit.
+        modules = sorted({mod.removesuffix(".lean").replace("/", ".")
+                          for entry in self.replays for mod in entry["lean_semantics_modules"]})
+        verify.run_cmd(verify.lean_cmd("lake build " + " ".join(modules)), display_output=False)
         # 1. Confirm native replay declaration policy (`CnLawAudit.checkReplayDeclarations`) accepts all 3 files.
         literals = ", ".join(json.dumps(verify.lean_file_path(p), ensure_ascii=False) for p in CALIBRATION_FILES)
         query = (

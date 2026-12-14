@@ -295,19 +295,4 @@
 
 该参考检查不等同于 Lean 内核证明。
 
-当前交付环境没有 Lean/Lake，
-未完成目标编译、实际公理依赖审计、
-全仓结构核验及 Norm 发现器运行。
-
-待执行：
-
-- `lake build CnLaw.Semantics.CivilCommercial.Contracts.PrioritySubstitute`
-- 在仓库外临时 driver 导入本模块，
-  对全部公开定理执行 `#print axioms`。
-- `python3 scripts/check_semantics_conformance.py --base 1e9ac5401196910fbbfefbfcd7d756d805a5a406`
-- `python3 scripts/build_norm_verify.py --report`
-
-结构核验应在包含本专题变更的本地 HEAD 上执行。
-
-本交付不修改生成区、脚本或其他专题，
-不代表已经通过独立审查或达到合入条件。
+目标模块已用 Lean 4.36.0 编译通过。编译结果不能单独证明与法源一致或已获独立法学认可。

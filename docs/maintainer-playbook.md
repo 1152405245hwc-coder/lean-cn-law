@@ -19,6 +19,10 @@
 5. **外部 Fork PR 的 GitHub Actions 核准**
    - 当贡献者从外部 Fork 推送修改或维护者向可写 Fork 分支追加修订提交时，GitHub Actions 可能显示 `action_required` 待审批状态。
    - **安全铁律**：先完整审阅该 Fork PR 的代码差异（确认无恶意工作流、篡改脚本或越权行为），再通过 `gh api -X POST repos/lean-cn-law/lean-cn-law/actions/runs/<run_id>/approve` 放行执行，严禁盲目审批未读代码。
+6. **高影响仓库基建变更的治理对称原则（含发起人豁免）**
+   - 凡修改全仓级 CI 与工作流（`.github/workflows/`）、核心验证门禁脚本（如 `scripts/verify*`、`scripts/check_*`、`scripts/sync_registry.py`）、仓库目录架构、核心内核（`CnLaw/Kernel/`）或官方 Agent Skills（`.agents/skills/`）的 PR，**在合入前必须获得至少 1 名非作者独立审查者的复核确认（`VERDICT: CONVERGED`），禁止任何维护者或 Owner 零审查直接自合**。
+   - 此类 PR 须在描述中明确说明**对在途开放 PR 的影响范围**；若引入新的强制校验门禁或目录结构迁移，应提供过渡窗口或迁移指引，避免突然阻塞大批在途社区 PR。
+   - **发起人显式豁免**：项目发起人 **`@YinkaiYu`** 在紧急维护或发起人直接统筹的维护场景下不受“等待非作者复核”强制约束，但在变更影响在途 PR 时仍须写明影响说明（详见 [`docs/decisions.md`](decisions.md)）。
 
 ### 并行 PR 的只读合并预检
 
@@ -81,14 +85,15 @@ python scripts/preview_merge.py branch-a branch-b
    python scripts/verify_all.py --base "<base-ref>"
    ```
    主干无基线核验使用 `python scripts/verify_all.py --no-base`。CI 的 `verify` 和 `verify-national` 门禁调用同一入口的各阶段。PR 的比较基线取实际检出的合并提交的第一父提交 `HEAD^1`。
-6. **合入后线上巡检**：合入或推送至 `main` 后，必须跟踪确认三条线上工作流全部 `success`：
+   同一 PR 推送新提交时自动取消旧 CI。仅当合并结果的全部改动命中[文档白名单](../scripts/verification/ci_scope.py)，才跳过 Lean 工具链、编译、公理审计和依赖 Lean 的回归分片，保留 `verify` 与 `verify-national` 两个检查名。注册表、映射、账本、站点、Z3、贡献者名单和文档回归仍须通过。混合改动、无法识别的范围、主干推送和手动运行全部走完整核验。
+6. **合入后线上巡检**：合入或推送至 `main` 后，跟踪本次触发的工作流并确认结果：
    - `Verify Lean 4 Formalization & Corpus Sync`（`.github/workflows/ci.yml`）
-   - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）
+   - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）单独定时批量运行，可在 `main` 上手动触发。
    - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
    - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：
-   - `sync-status.yml`（`Sync Status & Generated Registries`）在每次合入 `main` 及 UTC 每小时第 17 分钟自动运行，也可手动触发。脚本依次运行 `python3 scripts/build_defect_ledger.py`、`python3 scripts/sync_registry.py --all` 与 `python3 scripts/build_site.py`，在严格白名单内（仅限 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md`、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`，绝不修改任何 Lean 证明源码或已冻结的一二期归档页）受控回写 `main`（带 `[skip ci]` 防循环）；若受保护分支策略拒绝直推，则自动维护单一滚动同步 PR（`bot/sync-status`）并附传补丁构件。当配置 `ORG_PAGES_DISPATCH_TOKEN` 时同步派发组织官网 `Publish community website` 工作流，否则由官网每 30 分钟定时任务自动发布。
+   - `sync-status.yml`（`Sync Status & Generated Registries`）在每次合入 `main` 及 UTC 每小时第 17 分钟自动运行，也可手动触发。脚本依次运行 `python3 scripts/build_defect_ledger.py`、`python3 scripts/sync_registry.py --all` 与 `python3 scripts/build_site.py --tracked-only`，在严格白名单内（仅限 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md`、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`，绝不修改任何 Lean 证明源码或已冻结的一二期归档页）受控回写 `main`（带 `[skip ci]` 防循环）；若受保护分支策略拒绝直推，则自动维护单一滚动同步 PR（`bot/sync-status`）并附传补丁构件。当配置 `ORG_PAGES_DISPATCH_TOKEN` 时同步派发组织官网 `Publish community website` 工作流，否则由官网每 30 分钟定时任务自动发布。
    - 在里程碑交付、公开发现勘误或阶段发布时，更新 [`docs/STATUS.md`](STATUS.md)（及英文版 [`docs/en/STATUS.md`](en/STATUS.md)）：锚定已通过核验的 `main` 提交，按该提交的语料清单、骨架统计与公理审计刷新数字，链接在审 Issue/PR，并勾选路线图中已验收的待办。
    - 阶段发版使用 GitHub Milestone 汇集验收项，在已核验提交上打语义化标签（`v0.x.0` 标记新法域/新能力增量，`v0.x.y` 标记勘误修复）；首个正式标签与兼容性承诺由人类维护者拍板。
 
@@ -115,7 +120,7 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 1. **平等署名**
    - [同步脚本](../scripts/sync_contributors.py)采集主干和全部 PR 提交中能识别的作者、共同作者与提交者，包括未合入 PR。Issue、PR、正式评审、提交评论、会话评论、逐行评论、Discussion 发帖、评论和回复都计入。公开 Project #1 的卡片创建者和草稿作者也计入。仅被指派不代表本人参与。
-   - 实时同步使用已登录 GitHub 凭据，看板仅匿名读取公开数据。看板不可用时保留历史署名，下一轮重试。没有直接触发同步的活动可在主干推送或每日运行时收录。离线 `--check` 核对双语 README 与[贡献者数据](../site/assets/contributors.json)是否一致。
+   - 每小时第 7 和第 37 分钟批量采集全部公开贡献，推送、评论和评审等活动留到下一批统一处理。同步使用已登录 GitHub 凭据，看板仅匿名读取公开数据。看板不可用时保留历史署名，下一轮重试。离线 `--check` 核对双语 README 与[贡献者数据](../site/assets/contributors.json)是否一致。
    - 站点页脚读取同一名单，过滤机器人和明确排除的账号，按用户名排序，每位展示一次。回归测试用 `python -m unittest discover -s scripts/tests -p test_sync_contributors.py`。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。

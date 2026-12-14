@@ -53,6 +53,15 @@ class HistoricalTexts(unittest.TestCase):
         for text in (old, later):
             self.assertIn(article(text, "五十九")[0], amendment)
 
+    def test_council_first_twelve_items_across_six_editions(self):
+        base = article(source("edition", 1982), "八十九")[1:13]
+        self.assertEqual(len(base), 12)
+        for year in (1988, 1993, 1999):
+            self.assertEqual(article(self.texts[year], "八十九")[1:13], base)
+        self.assertEqual(article(source("edition", 2004), "八十九")[1:13], base)
+        current = article(source("edition", 2018), "八十九")[1:13]
+        self.assertEqual([i for i, (a,b) in enumerate(zip(base,current,strict=True), 1) if a != b], [6,8])
+
     def test_later_independent_sources(self):
         consolidated = source("edition", 2004)
         self.assertEqual(article(self.texts[1988], "十")[3], article(consolidated, "十")[3])

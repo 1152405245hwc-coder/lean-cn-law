@@ -408,17 +408,4 @@ These checks do not establish Lean compilation,
 kernel proof validity, or full execution of the
 module's Lean scenarios.
 
-The current environment lacks the complete repository
-and the Lean/Lake toolchain.
-
-Outstanding verification:
-
-- Target-module build.
-- Axiom audit for all public theorems.
-- Incremental architectural conformance.
-- Independent Norm discovery and generation checks.
-- Full repository verification.
-- Independent non-author review.
-
-This is an author-side source candidate, not an
-independently converged or legally adopted result.
+The target module builds with Lean 4.36.0. Compilation alone does not establish agreement with the source text or independent legal approval.

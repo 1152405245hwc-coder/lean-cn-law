@@ -84,7 +84,7 @@ end InventoryOuter
         # Lake normally prepends the real package to an inherited LEAN_PATH.
         return verify.lean_cmd(
             "lake env env LEAN_PATH=" + shlex.quote(verify.lean_file_path(self.root) + ":" +
-                verify.lean_file_path(ROOT / ".lake/build/lib/lean")) + " lean --stdin"
+                verify.lean_file_path(ROOT / ".lake/build/lib/lean")) + " lean -Dlinter.deprecated.module=false --stdin"
         )
 
     def collect(self, modules=None, *, replays=None, output=None):
@@ -97,6 +97,30 @@ end InventoryOuter
             contextlib.redirect_stdout(io.StringIO() if output is None else output),
         ):
             return verify.collect_native_theorems(modules or [self.module], replays)
+
+    def test_export_outside_designated_compatibility_modules_is_rejected(self) -> None:
+        path = self.root / "UnexpectedExport.lean"
+        path.write_text("""
+namespace Original
+theorem visible : True := True.intro
+end Original
+namespace Alias
+export Original (visible)
+end Alias
+""", encoding="utf-8")
+        self.compile_source(path)
+        with self.assertRaisesRegex(RuntimeError, "Command failed"):
+            self.collect(["UnexpectedExport"])
+
+    def test_builtin_module_deprecation_preserves_theorem_inventory(self) -> None:
+        path = self.root / "DeprecatedFixture.lean"
+        path.write_text("""
+deprecated_module "Use the successor fixture" (since := "2026-12-14")
+theorem stillAudited : True := True.intro
+""", encoding="utf-8")
+        self.compile_source(path)
+        public, _, _ = self.collect(["DeprecatedFixture"])
+        self.assertEqual(public, ["stillAudited"])
 
     def test_scoped_recursion_depth_and_other_options_are_allowed(self) -> None:
         path = self.root / "ScopedOptions.lean"

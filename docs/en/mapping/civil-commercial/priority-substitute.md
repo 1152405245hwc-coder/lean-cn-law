@@ -350,21 +350,4 @@ date boundaries.
 These reference checks do not constitute Lean kernel
 verification.
 
-Lean and Lake were unavailable in the delivery environment.
-Target compilation, actual axiom auditing, repository-wide
-structural validation and Norm discovery remain unverified.
-
-Required follow-up commands:
-
-- `lake build CnLaw.Semantics.CivilCommercial.Contracts.PrioritySubstitute`
-- Import the module in a temporary external driver and
-  execute `#print axioms` for all public theorems.
-- `python3 scripts/check_semantics_conformance.py --base 1e9ac5401196910fbbfefbfcd7d756d805a5a406`
-- `python3 scripts/build_norm_verify.py --report`
-
-The structural check must run against a local HEAD
-containing the proposed changes.
-
-No generated file, script or unrelated module is modified.
-This delivery does not establish independent review
-approval or readiness for merge.
+The target module builds with Lean 4.36.0. Compilation alone does not establish agreement with the source text or independent legal approval.
