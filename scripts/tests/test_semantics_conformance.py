@@ -455,18 +455,22 @@ theorem notModel : source.quotation = "one" := rfl
             variants["raw"].append(raw)
             variants["unmarked"].append(correct.replace(", legal_validity_event", ""))
             variants["wrong_edition"].append(raw.replace(reading, wrong_edition))
-        good = self.audit("".join(variants["good"]))
-        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
-        for variant, diagnostic in (
-            ("raw", "validity model must use LegalModel.validity"),
-            ("unmarked", "registered validity clause requires legal_validity_event"),
-            ("wrong_edition", "unregistered validity edition"),
-        ):
-            result = self.audit("".join(variants[variant]))
-            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-            for name in names:
-                with self.subTest(variant=variant, event=name):
-                    self.assertIn(f"bound_{name}: {diagnostic}", result.stdout)
+        # Keep the Lean workload bounded as the registry grows; do not
+        # increase the proof budget or drop cases to accommodate more events.
+        for start in range(0, len(names), 64):
+            end = start + 64
+            good = self.audit("".join(variants["good"][start:end]))
+            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+            for variant, diagnostic in (
+                ("raw", "validity model must use LegalModel.validity"),
+                ("unmarked", "registered validity clause requires legal_validity_event"),
+                ("wrong_edition", "unregistered validity edition"),
+            ):
+                result = self.audit("".join(variants[variant][start:end]))
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                for name in names[start:end]:
+                    with self.subTest(variant=variant, event=name):
+                        self.assertIn(f"bound_{name}: {diagnostic}", result.stdout)
 
     def test_validity_attribute_cannot_mark_unrelated_helper(self):
         result = self.audit("""
