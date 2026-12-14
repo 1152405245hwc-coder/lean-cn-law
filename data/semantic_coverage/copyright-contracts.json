@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_004",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.licence_due_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.exception_pending"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.textbook_fee_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.textbook_no_licence_but_fee"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "25",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.textbook_other_exception"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.transfer_range_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "10",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.outside_index"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.writing_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.unknown_index"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.partial_transfer_edges"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.exercise_bar_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.consent_changes_result"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.writing_and_exercise"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.mandatory_standard_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts",
+    "theorem": "CnLaw.Semantics.CopyrightContracts.fee_unresolved"
+  }
+]
