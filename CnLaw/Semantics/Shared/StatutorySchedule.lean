@@ -166,7 +166,8 @@ theorem annualBonusSeparateSchedule_eq_incomeTax (bonusFen : Nat) :
   repeat' split <;> rfl
 
 /-- All six statutory boundary cliffs of annual one-time bonus separate taxation expressed
-directly via the kernel's `HasAdjacentCliff` predicate (at +1 fen across each cutoff). -/
+directly via the kernel's `HasAdjacentCliff` predicate (at +1 fen across each cutoff).
+(Bridge re-derivation of an already-registered `IncomeTax` finding; 不作为独立新条目入库。) -/
 theorem annualBonusSeparateSchedule_all_six_adjacent_cliffs :
     HasAdjacentCliff annualBonusSeparateSchedule.net 3_600_000 ∧
     HasAdjacentCliff annualBonusSeparateSchedule.net 14_400_000 ∧
@@ -227,7 +228,8 @@ theorem exportControlArt33_agrees_with_kernel (turnoverFen : Nat) :
 1. Fine band is non-empty for every turnover;
 2. Maximum fine is continuous across `50,000,000` fen (single-fen step `≤ 10`);
 3. Minimum fine jumps by `200,000,000` fen at `49,999,999 → 50,000,000`;
-4. Patched minimum fine is continuous across all `Nat` (single-fen step `≤ 5`). -/
+4. Patched minimum fine is continuous across all `Nat` (single-fen step `≤ 5`).
+(Bridge re-derivation of an already-registered `ExportControlFineJump` finding; 不作为独立新条目入库。) -/
 theorem exportControlArt33_properties_from_kernel (x : Nat) :
     exportControlArt33Fine.evalMin x ≤ exportControlArt33Fine.evalMax x ∧
     exportControlArt33Fine.evalMax x ≤ exportControlArt33Fine.evalMax (x + 1) ∧
@@ -273,7 +275,8 @@ theorem commercialBankArt73_agrees_with_kernel (gain : Nat) :
   by_cases h : gain < 5_000_000 <;> simp [h]
 
 /-- Exact ceiling-inversion band derived directly from `FixedToMultipleFine.evalMax_inversion_band_iff`,
-together with continuous floor monotonicity (`evalMin_step_bounded_of_continuous`). -/
+together with continuous floor monotonicity (`evalMin_step_bounded_of_continuous`).
+(Bridge re-derivation of an already-registered `CommercialBankFines` finding; 不作为独立新条目入库。) -/
 theorem commercialBankArt73_ceiling_inversion_and_floor_continuous {a b : Nat} (hab : a ≤ b) :
     (commercialBankArt73Fine.evalMax b < commercialBankArt73Fine.evalMax a ↔
       a < 5_000_000 ∧ 5_000_000 ≤ b ∧ b < 10_000_000) ∧
@@ -325,7 +328,8 @@ theorem laborArt47_agrees_with_kernel (t : Tenure) (wageFen localAvgWageFen : Na
 
 /-- Universal Art. 47(2) cliff at `3 * avg → 3 * avg + 1` (for all `avg > 0` and tenure `> 12`
 years) derived directly from `CoupledDualCap.evalCoupled_cliff_at_cap`, together with global
-monotonicity of both uncoupled and total-cap patches. -/
+monotonicity of both uncoupled and total-cap patches.
+(Bridge re-derivation of an already-registered `LaborContract` finding; 不作为独立新条目入库。) -/
 theorem laborArt47_cliff_and_patches_from_kernel
     (t : Tenure) (avg : Nat) (havg : 0 < avg) (ht : 25 ≤ countedHalfMonths t) :
     HasAdjacentCliff ((laborArt47DualCap avg).evalCoupled (countedHalfMonths t)) (3 * avg) ∧
@@ -406,7 +410,8 @@ theorem highwayArt74_agrees_with_kernel (gainFen : Nat) :
     simp [h, hnot]
 
 /-- Exact ceiling-inversion band `1 ≤ g ≤ 666_666` derived directly from
-`FixedToMultipleFine.evalMax_inversion_band_iff`, plus unique tier membership across all `Nat`. -/
+`FixedToMultipleFine.evalMax_inversion_band_iff`, plus unique tier membership across all `Nat`.
+(Bridge re-derivation of an already-registered `HighwayFine` finding; 不作为独立新条目入库。) -/
 theorem highwayArt74_inversion_and_partition_from_kernel (g : Nat) :
     (HighwayFine.ceilingFen g < HighwayFine.ceilingFen 0 ↔ 1 ≤ g ∧ g ≤ 666_666) ∧
     (highwayArt74Tiers.filter (fun t => t.contains g)).length = 1 := by
