@@ -41,7 +41,109 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                            owners=["Fixture.A"])
                 errors = complete_article_errors([], [row], {"Fixture.A"})
                 self.assertEqual(len(errors), 1)
-                self.assertEqual([gap["text"] for gap in errors[0]["sourceGaps"]], ["公开结果"])
+                self.assertEqual(errors[0]["reason"], "definite source mapping gap")
+                gap = dict(start=13, end=17, text="公开结果")
+                self.assertEqual(errors[0]["sourceGaps"], [gap])
+                self.assertEqual(verdict["unmappedSourceSpans"], [gap])
+                self.assertEqual((verdict["mapped"], verdict["extracted"]), (10, 0))
+                self.assertFalse(verdict["unresolvedMappingLocation"])
+                self.assertEqual(verdict["ambiguousSourceSpans"],
+                    [dict(start=0, end=2, text="机关"), dict(start=5, end=7, text="机关")]
+                    if repeated else [])
+
+    def test_repeated_mapping_candidates_are_local_and_never_credited(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        cases = [
+            ("甲甲甲。", "甲甲", [[0, 2]], [],
+             [dict(start=0, end=3, text="甲甲甲")], []),
+            ("甲乙甲乙丙。", "甲乙", [[0, 1]], [],
+             [dict(start=0, end=1, text="甲"), dict(start=2, end=3, text="甲")],
+             [dict(start=1, end=2, text="乙"), dict(start=3, end=5, text="乙丙")]),
+            # Both the quotation and the ambiguous term overlap themselves.
+            ("甲甲甲甲。", "甲甲甲", [], [dict(term="甲甲", starts=[0, 1])],
+             [dict(start=0, end=4, text="甲甲甲甲")], []),
+        ]
+        for quote, excerpt, spans, ambiguous, possible, gaps in cases:
+            for verified in (False, True):
+                with self.subTest(quote=quote, verified=verified):
+                    mapping = dict(key=["fixture", "v1", 1, 0, "1", excerpt],
+                                   spans=spans, ambiguous=ambiguous)
+                    result = full_article_conclusion({"0": quote, "1": quote}, [mapping],
+                        [dict(path="1", quote=quote, verified=verified)], [mapping])
+                    self.assertEqual(result["status"], "partial")
+                    self.assertEqual((result["mapped"], result["extracted"]), (0, 0))
+                    self.assertEqual(result["unmappedSourceSpans"],
+                                     [dict(start=0, end=len(quote)-1, text=quote[:-1])])
+                    self.assertEqual(result["ambiguousSourceSpans"], possible)
+                    self.assertFalse(result["unresolvedMappingLocation"])
+                    self.assertEqual(result["definiteOmissions"], [])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
+                               owners=["Fixture.A"])
+                    errors = complete_article_errors([], [row], {"Fixture.A"})
+                    if gaps:
+                        self.assertEqual(len(errors), 1)
+                        self.assertEqual(errors[0]["reason"], "definite source mapping gap")
+                        self.assertEqual(errors[0]["sourceGaps"], gaps)
+                    else:
+                        self.assertEqual(errors, [])
+
+    def test_repeated_units_do_not_hide_another_unit_gap(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        for prefix, possible in (
+            ("甲甲\n甲甲", [dict(start=0, end=2, text="甲甲"), dict(start=3, end=5, text="甲甲")]),
+            ("甲甲甲", [dict(start=0, end=3, text="甲甲甲")]),
+        ):
+            with self.subTest(prefix=prefix):
+                units = {"1": "甲甲", "2": "应当公开结果。"}
+                units["0"] = prefix + "\n" + units["2"]
+                mappings = [dict(key=["fixture", "v1", 1, 0, path, units[path]], spans=[[0, 2]])
+                            for path in ("1", "2")]
+                records = [dict(path=path, quote=units[path], verified=False) for path in ("1", "2")]
+                result = full_article_conclusion(units, mappings, records, [])
+                self.assertEqual((result["mapped"], result["extracted"]), (2, 0))
+                self.assertEqual(result["ambiguousSourceSpans"], possible)
+                self.assertFalse(result["unresolvedMappingLocation"])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
+                           owners=["Fixture.A"])
+                error, = complete_article_errors([], [row], {"Fixture.A"})
+                self.assertEqual(error["sourceGaps"],
+                                 [dict(start=len(prefix)+3, end=len(prefix)+7, text="公开结果")])
+
+    def test_unlocatable_mapping_stays_conservative_with_bounded_candidates(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = {"0": "甲甲甲。\n乙。", "1": "甲甲甲。", "2": "乙。", "3": "丙。"}
+        bounded = dict(key=["fixture", "v1", 1, 0, "1", "甲甲"], spans=[[0, 2]])
+        records = [dict(path=path, quote=units[path], verified=False) for path in ("1", "2")]
+        for path, quote in (("missing", "乙。"), ("1", "丙。"), ("3", "丙。")):
+            for ambiguous_only in (False, True):
+                with self.subTest(path=path, ambiguous_only=ambiguous_only):
+                    unknown = dict(key=["fixture", "v1", 1, 0, path, quote],
+                        spans=[] if ambiguous_only else [[0, len(quote)]],
+                        ambiguous=[dict(term=quote, starts=[0])] if ambiguous_only else [])
+                    result = full_article_conclusion(units, [bounded, unknown], records, [])
+                    self.assertTrue(result["unresolvedMappingLocation"])
+                    self.assertEqual(result["ambiguousSourceSpans"],
+                                     [dict(start=0, end=3, text="甲甲甲")])
+                    self.assertEqual((result["mapped"], result["extracted"]), (0, 0))
+                    self.assertEqual(result["definiteOmissions"], [])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0,
+                               owners=["Fixture.A"])
+                    self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+                    error, = complete_article_errors([dict(row, status="complete")], [row], {"Fixture.A"})
+                    self.assertEqual(error["reason"], "confirmed coverage regressed")
+
+    def test_repeated_excerpt_does_not_hide_wholly_unmapped_record(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        units = {"0": "甲甲甲。\n乙。", "1": "甲甲甲。", "2": "乙。"}
+        mappings = [dict(key=["fixture", "v1", 1, 0, "1", "甲甲"], spans=[[0, 2]])]
+        records = [dict(path=path, quote=units[path], verified=False) for path in ("1", "2")]
+        result = full_article_conclusion(units, mappings, records, [])
+        omission = dict(path="2", quote="乙。", reason="whole actual record lacks mapped material")
+        self.assertEqual(result["definiteOmissions"], [omission])
+        row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+        error, = complete_article_errors([], [row], {"Fixture.A"})
+        self.assertEqual(error["reason"], "definite omission")
+        self.assertEqual(error["omissions"], [omission])
 
     def test_mapped_text_coverage_uses_unique_offsets_and_union(self):
         from generation.build_norm_verify import mapped_text_coverage, missing_text_mapping_spans

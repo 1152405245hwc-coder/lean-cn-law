@@ -1221,6 +1221,22 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
             return set()
         start = whole.index(unit) + unit.index(quote)
         return {start+i for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
+
+    def candidate_positions(path, quote, spans):
+        # Bound uncertainty without crediting any candidate as mapped/extracted.
+        # Both the unit and its excerpt may have overlapping occurrences.
+        unit = units.get(path)
+        if not quote or not unit:
+            return set()
+        def starts(text, part):
+            start = text.find(part)
+            while start >= 0:
+                yield start
+                start = text.find(part, start+1)
+        offsets = {start+i for start in starts(unit,quote)
+                   for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
+        return {start+i for start in starts(whole,unit) for i in offsets}
+
     mapped = set()
     possible = set()
     unresolved_location = False
@@ -1229,10 +1245,13 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
         actual = positions(path,quote,row["spans"])
         mapped |= actual
         if row["spans"] and not actual:
-            unresolved_location = True
+            candidate = candidate_positions(path,quote,row["spans"])
+            possible |= candidate
+            if not candidate:
+                unresolved_location = True
         for item in row.get("ambiguous",[]):
             for start in item["starts"]:
-                candidate = positions(path,quote,[[start,start+len(item["term"])]])
+                candidate = candidate_positions(path,quote,[[start,start+len(item["term"])]])
                 possible |= candidate
                 if not candidate:
                     unresolved_location = True
@@ -1524,6 +1543,8 @@ def complete_article_errors(previous: list[dict], current: list[dict], affected:
         # extraction defect may explain absent structured evidence, but never
         # silently excuses unmapped source words. Ambiguous placement remains
         # a separate review finding, with no claim of complete coverage.
+        # Bounded candidates exclude only their own coordinates; the unresolved
+        # flag is reserved for placement that cannot even be bounded this way.
         if (row["status"] == "partial" and row.get("readableRecords")
                 and not row.get("unresolvedMappingLocation")):
             gaps = row.get("unmappedSourceSpans", [])
@@ -1531,14 +1552,7 @@ def complete_article_errors(previous: list[dict], current: list[dict], affected:
                          for i in range(span["start"], span["end"])}
             certain = []
             for span in gaps:
-                runs = []
-                for i in range(span["start"], span["end"]):
-                    if i in ambiguous:
-                        continue
-                    if runs and runs[-1][1] == i:
-                        runs[-1][1] += 1
-                    else:
-                        runs.append([i, i + 1])
+                runs = _text_runs(set(range(span["start"], span["end"])) - ambiguous)
                 certain.extend({"start": a, "end": b,
                                 "text": span["text"][a-span["start"]:b-span["start"]]}
                                for a, b in runs)
