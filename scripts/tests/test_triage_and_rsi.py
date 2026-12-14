@@ -35,17 +35,17 @@ class CodeownersPolicyTests(unittest.TestCase):
         self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", self.raw)
 
-    def test_no_global_wildcard_and_crazywoola_removed(self) -> None:
+    def test_no_global_wildcard_and_crazywoola_only_reviews_actions(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
         self.assertNotIn("*", patterns)
-        for pattern, owners in self.rules:
-            self.assertNotIn(
-                "@crazywoola",
-                owners,
-                f"@crazywoola must not be auto-pinged on {pattern}",
-            )
+        routes = {"/.github/workflows/", "/.github/actions/"}
+        self.assertEqual({p for p, owners in self.rules if "@crazywoola" in owners}, routes)
+        rules = dict(self.rules)
+        for route in routes:
+            self.assertGreater(patterns.index(route), patterns.index("/.github/"))
+            self.assertEqual(set(rules[route]), set(rules["/.github/"]) | {"@crazywoola"})
 
-    def test_owner_yinkaiyu_only_on_six_constitutional_paths(self) -> None:
+    def test_owner_yinkaiyu_only_on_governance_paths(self) -> None:
         expected = {
             "/AGENTS.md",
             "/GOVERNANCE.md",
@@ -54,6 +54,8 @@ class CodeownersPolicyTests(unittest.TestCase):
             "/docs/ROADMAP.md",
             "/docs/en/ROADMAP.md",
             "/.github/",
+            "/.github/workflows/",
+            "/.github/actions/",
         }
         actual = {pattern for pattern, owners in self.rules if "@YinkaiYu" in owners}
         self.assertEqual(actual, expected)

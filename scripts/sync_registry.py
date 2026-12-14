@@ -21,6 +21,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
+from contextvars import ContextVar
 import json
 import os
 import re
@@ -410,10 +412,27 @@ def _canonicalize_lean_name(parts: list[str]) -> str:
     return ".".join(_canonicalize_lean_part(p) for p in parts if p)
 
 
+# Several independent site renderers read the same sources. Keep their shared
+# results local to one build, including when a renderer raises an exception.
+_theorem_cache: ContextVar[dict[str, tuple[str, ...]] | None] = ContextVar("theorem_cache", default=None)
+
+
+@contextmanager
+def reuse_theorem_scans():
+    token = _theorem_cache.set({})
+    try:
+        yield
+    finally:
+        _theorem_cache.reset(token)
+
+
 def scan_public_theorems_in_source(
     source: str, *, lines: dict[str, int] | None = None, continued_lines: dict[int, int | None] | None = None,
 ) -> list[str]:
     """Extract canonical names of explicit non-private `theorem` declarations from Lean source."""
+    cache = _theorem_cache.get() if lines is None and continued_lines is None else None
+    if cache is not None and source in cache:
+        return list(cache[source])
     cleaned = strip_lean_comments_and_strings(source.replace("\r\n", "\n"), continued_lines=continued_lines)
     stack: list[tuple[str, list[str]]] = []
     ns_parts: list[str] = []
@@ -467,6 +486,8 @@ def scan_public_theorems_in_source(
             if lines is not None:
                 lines[name] = 1 + cleaned.count("\n", 0, m.start("thm_name"))
 
+    if cache is not None:
+        cache[source] = tuple(out)
     return out
 
 
