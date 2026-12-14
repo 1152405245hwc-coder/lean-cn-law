@@ -32,6 +32,15 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unused bound source projection"):
             render_witness_sources(body, {"missing": primary}, OUTPUT)
 
+    def test_dotted_supporting_source_preserves_full_identity(self):
+        from generation.build_norm_verify import render_argument, OUTPUT
+        row = {"model": "Fixture.bridge", "law": "fixture", "edition": "v1",
+               "article": "91.03", "suffix": 0, "path": "1"}
+        self.assertIn('(.dotted 91 "03")', render_argument({"supporting_model_source": row}, OUTPUT))
+        for malformed in (dict(row, suffix=3), dict(row, article="91.3.1"), dict(row, article="91.")):
+            with self.assertRaises(ValueError):
+                render_argument({"supporting_model_source": malformed}, OUTPUT)
+
     def test_reviewed_parent_scope_is_explicit_and_lexical(self):
         from generation.build_norm_verify import render_review_scope
         body = 'open NormSemanticsPilot (lookup)\n-- lookup\ndef x := lookup p snapshot\ndef y := xs.lookup key\ndef z := "lookup"\n'

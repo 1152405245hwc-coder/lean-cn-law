@@ -54,6 +54,26 @@ class NationalNormGapsTests(unittest.TestCase):
         self.law["items"].reverse()
         self.assertEqual(self.report(), result)
 
+    def test_dotted_sections_do_not_collide_with_inserted_or_ordinary(self):
+        self.index["statutes"][0].update(article_count=4, paragraph_count=4)
+        self.header.update(units=4, paragraphs=4, items=0, norms=0)
+        self.law.update(sections=[
+            dict(id="test#art91", article=91, suffix=0, paragraphs=["1"],
+                 source="fixture/91.md", line=1),
+            dict(id="test#art91_3", article=91, suffix=3, paragraphs=["1"],
+                 source="fixture/91_3.md", line=1),
+            dict(id="test#art91.03", article="91.03", suffix=0, paragraphs=["1"],
+                 source="fixture/91.03.md", line=1),
+            dict(id="test#art91.3", article="91.3", suffix=0, paragraphs=["1"],
+                 source="fixture/91.3.md", line=1),
+        ], items=[])
+        result = self.report()
+        self.assertEqual({g["section_id"] for g in result["gaps"]},
+                         {"test#art91", "test#art91_3", "test#art91.03", "test#art91.3"})
+        self.law["sections"][2]["suffix"] = 3
+        with self.assertRaisesRegex(ValueError, "Invalid article identity"):
+            self.report()
+
     def test_unnumbered_body_without_items_and_full_coverage(self):
         self.index["statutes"][0].update(article_count=1, paragraph_count=1, is_unnumbered_body=True)
         self.header.update(units=1, paragraphs=1, items=0, norms=0)

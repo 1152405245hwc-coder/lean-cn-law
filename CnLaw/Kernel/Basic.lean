@@ -94,27 +94,91 @@ def labelZh : OpenTextureTag → String
 
 end OpenTextureTag
 
-/-- 官方条号。普通条的后缀为 0，例如第十七条之一为 ⟨17, 1⟩。 -/
+/-- 点号后的字符是印刷编号，不是小数值。保留所有零。 -/
+def validArticleDigits (digits : String) : Bool :=
+  !digits.isEmpty && digits.toList.all Char.isDigit
+
+/-- 正式条号的互斥形态。普通条号没有增设号，点号也不是增设号。 -/
+inductive ArticleExtension where
+  | plain
+  | inserted (number : Nat) (positive : 0 < number)
+  | dotted (digits : String) (valid : validArticleDigits digits = true)
+  deriving DecidableEq, Repr, Inhabited
+
+namespace ArticleExtension
+
+/-- 仅供兼容既有语料的数字后缀：零解码为无后缀，而非「之零」。 -/
+def fromLegacy : Nat → ArticleExtension
+  | 0 => .plain
+  | n + 1 => .inserted (n + 1) (Nat.zero_lt_succ n)
+
+instance (n : Nat) : OfNat ArticleExtension n := ⟨fromLegacy n⟩
+instance : Coe Nat ArticleExtension := ⟨fromLegacy⟩
+
+end ArticleExtension
+
+/-- 唯一的版内条文身份。旧双字段构造暂可编译，以便存量迁移；
+作者应使用普通、增设、点号的显式构造入口。 -/
 structure ArticleId where
   base : Nat
-  suffix : Nat := 0
+  extension : ArticleExtension := .plain
   deriving DecidableEq, Repr, Inhabited
 
 namespace ArticleId
 
-def before (a b : ArticleId) : Bool :=
-  decide (a.base < b.base ∨ (a.base = b.base ∧ a.suffix < b.suffix))
+/-- 普通编号。 -/
+def ordinary (n : Nat) : ArticleId := ⟨n, .plain⟩
 
-/-- 下一条可以是本条的下一个增设号，也可以是下一基本条号。 -/
+/-- 无独立编号的正文（历史语料的 body 地址，不是第零条）。 -/
+def body : ArticleId := ordinary 0
+
+def inserted (n suffix : Nat) (positive : 0 < suffix := by decide) : ArticleId :=
+  ⟨n, .inserted suffix positive⟩
+
+def dotted (part : Nat) (digits : String) (valid : validArticleDigits digits = true := by decide) :
+    ArticleId := ⟨part, .dotted digits valid⟩
+
+instance (n : Nat) : OfNat ArticleId n := ⟨ordinary n⟩
+
+/-- 只在普通/增设体系内适配旧的数字接口；点号不可丢失而假冒普通条。 -/
+def numberedParts? (a : ArticleId) : Option (Nat × Nat) :=
+  match a.extension with
+  | .plain => some (a.base, 0)
+  | .inserted n _ => some (a.base, n)
+  | .dotted .. => none
+
+/-- 兼容旧外部键的显示，不用于比较或推定正文顺序。 -/
+def key (a : ArticleId) : String :=
+  match a.extension with
+  | .plain => toString a.base
+  | .inserted n _ => toString a.base ++ "_" ++ toString n
+  | .dotted digits _ => toString a.base ++ "." ++ digits
+
+/-- 仅普通/增设编号的数字顺序诊断；点号须用已核对的 ArticleSpan 顺序。 -/
+def before (a b : ArticleId) : Bool :=
+  match a.numberedParts?, b.numberedParts? with
+  | some (x, s), some (y, t) => decide (x < y ∨ (x = y ∧ s < t))
+  | _, _ => false
+
+/-- 仅普通/增设编号的连续性诊断。 -/
 def followedBy (a b : ArticleId) : Bool :=
-  decide ((b.base = a.base ∧ b.suffix = a.suffix + 1) ∨
-          (b.base = a.base + 1 ∧ b.suffix = 0))
+  match a.numberedParts?, b.numberedParts? with
+  | some (x, s), some (y, t) =>
+    decide ((y = x ∧ t = s + 1) ∨ (y = x + 1 ∧ t = 0))
+  | _, _ => false
 
 theorem followedBy_before {a b : ArticleId} (h : a.followedBy b = true) :
     a.before b = true := by
-  simp [followedBy] at h
-  simp [before]
-  omega
+  cases ha : a.numberedParts? with
+  | none => simp [followedBy, ha] at h
+  | some pairA =>
+    cases hb : b.numberedParts? with
+    | none => simp [followedBy, ha, hb] at h
+    | some pairB =>
+      rcases pairA with ⟨x, s⟩
+      rcases pairB with ⟨y, t⟩
+      simp [followedBy, before, ha, hb] at h ⊢
+      omega
 
 end ArticleId
 
@@ -135,7 +199,7 @@ structure Sec where
   openTexture : List OpenTextureTag := []
   sourceFile : String := ""
   lineNo : Nat := 0
-  articleSuffix : Nat := 0
+  articleSuffix : ArticleExtension := .plain
   /-- Printed paths below a paragraph, relative to this article. -/
   childPaths : List (List Nat) := []
   deriving DecidableEq, Repr, Inhabited

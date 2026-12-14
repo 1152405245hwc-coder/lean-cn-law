@@ -115,7 +115,8 @@ def datedTarget? (digestFor : String → Option String) (p : TextPosition) :
     | [] => some 0
     | [n + 1] => some (n + 1)
     | _ => none
-  return ⟨p.corpusId, p.article.base, p.article.suffix, paragraph⟩
+  let (base, suffix) ← p.article.numberedParts?
+  return ⟨p.corpusId, base, suffix, paragraph⟩
 
 theorem other_snapshot_not_resolved (digestFor : String → Option String) (p : TextPosition)
     (h : digestFor p.corpusId ≠ some p.sha256) : datedTarget? digestFor p = none := by
