@@ -15,7 +15,7 @@ namespace CnLaw.Semantics.YangtzeRiver.Tailings
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art26p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_019", "2020-12-26", ⟨26, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_07_019", "2020-12-26", 26, "3"⟩
   quotation := "禁止在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库；但是以提升安全、生态环境保护水平为目的的改建除外。"
 
 @[legal_model, legal_non_action] inductive Bank where
@@ -110,7 +110,7 @@ theorem pending_purpose (m i : FactStatus) :
   cases m <;> cases i <;> decide
 
 @[legal_source] def art88 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_019", "2020-12-26", ⟨88, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_019", "2020-12-26", 88, "1"⟩
   quotation := "违反本法规定，有下列行为之一的，由县级以上人民政府生态环境、自然资源等主管部门按照职责分工，责令停止违法行为，限期拆除并恢复原状，所需费用由违法者承担，没收违法所得，并处五十万元以上五百万元以下罚款，对直接负责的主管人员和其他直接责任人员处五万元以上十万元以下罚款；情节严重的，报经有批准权的人民政府批准，责令关闭：\n（一）在长江干支流岸线一公里范围内新建、扩建化工园区和化工项目的；\n（二）在长江干流岸线三公里范围内和重要支流岸线一公里范围内新建、改建、扩建尾矿库的；\n（三）违反生态环境准入清单的规定进行生产建设活动的。"
 
 /-- 同一违法行为下，违法者与一名已核定责任人员的两笔拟处罚款，单位为分。 -/
