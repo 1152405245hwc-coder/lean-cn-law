@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.BasicHealthcare
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art39p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_071", "2019-12-28", ⟨39, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_04_071", "2019-12-28", 39, "4"⟩
   quotation := "医疗卫生机构不得对外出租、承包医疗科室。非营利性医疗卫生机构不得向出资人、举办者分配或者变相分配收益。"
 
 /-- 两类科室行为各自足够，不要求主体非营利。 -/
@@ -74,7 +74,7 @@ theorem distribution_iff (n i o d v : FactStatus) :
   exact and_congr_right fun _ => and_congr (or_established i o) (or_established d v)
 
 @[legal_source] def art40p3 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_071", "2019-12-28", ⟨40, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_071", "2019-12-28", 40, "3"⟩
   quotation := "政府举办的医疗卫生机构不得与其他组织投资设立非独立法人资格的医疗卫生机构，不得与社会资本合作举办营利性医疗卫生机构。"
 
 /-- 保留两项禁令各自的成立状态，以便逐项对照罚则。 -/
@@ -96,7 +96,7 @@ theorem cooperation_iff (g j i p : FactStatus) :
   cases g <;> cases j <;> cases i <;> cases p <;> decide
 
 @[legal_source] def art100 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_071", "2019-12-28", ⟨100, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_071", "2019-12-28", 100, "1"⟩
   quotation := "违反本法规定，有下列行为之一的，由县级以上人民政府卫生健康主管部门责令改正，没收违法所得，并处违法所得二倍以上十倍以下的罚款，违法所得不足一万元的，按一万元计算；对直接负责的主管人员和其他直接责任人员依法给予处分：\n（一）政府举办的医疗卫生机构与其他组织投资设立非独立法人资格的医疗卫生机构；\n（二）医疗卫生机构对外出租、承包医疗科室；\n（三）非营利性医疗卫生机构向出资人、举办者分配或者变相分配收益。"
 
 /-- 第100条三项中的行为，主体和对象条件在下方分别核定。 -/
