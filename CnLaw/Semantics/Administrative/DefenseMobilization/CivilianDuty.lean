@@ -15,7 +15,7 @@ namespace CnLaw.Semantics.DefenseMobilization
 open CnLaw CnLaw.Organization CnLaw.Semantics.ComparisonConditions
 
 @[legal_source] def article58p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_055", "2026-08-28", ⟨58, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_055", "2026-08-28", 58, "1"⟩
   quotation := "十八周岁至六十周岁的男性公民和十八周岁至五十五周岁的女性公民，应当依法担负国防勤务；但有下列情形之一的，免予担负国防勤务：\n（一）在托育机构、幼儿园、儿童福利机构、养老机构、残疾人康复机构、救助管理机构等从事管理和服务工作的公民；\n（二）从事义务教育阶段学校教学、管理和服务工作的公民；\n（三）在孕产期或者哺乳期内的女性公民；\n（四）患病无法担负国防勤务的公民；\n（五）丧失劳动能力的公民；\n（六）在联合国等政府间国际组织任职，并且根据我国缔结或者参加的有关条约、协定免予担负国防勤务的公民；\n（七）其他经县级以上人民政府决定免予担负国防勤务的公民。"
 
 /-- 第一款两种公民类别。未知类别不默认适用较长区间。 -/
@@ -128,7 +128,7 @@ theorem international_iff (e : Evidence) :
   FactStatus.and_eq_established_iff _ _
 
 @[legal_source] def article58p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_055", "2026-08-28", ⟨58, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_055", "2026-08-28", 58, "2"⟩
   quotation := "有特殊专长的专业技术、专业技能人员担负特定的国防勤务，不受前款规定的年龄限制。"
 
 /-- 专业技术或专业技能人员具有特殊专长，且本次担负特定勤务，才可走第二款路径。 -/
@@ -180,7 +180,7 @@ theorem exemption_blocks (c a s t e) (g : Ground) (h : groundStatus e g = .estab
   cases (ordinary c a).or (s.and t) <;> rfl
 
 @[legal_source] def article57p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_055", "2026-08-28", ⟨57, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_055", "2026-08-28", 57, "1"⟩
   quotation := "国家决定实施国防动员后，县级以上人民政府根据国防动员实施的需要，可以动员符合本法规定条件的组织和公民担负国防勤务。"
 
 /-- 第57条公民路径。前三项依次为国家已决定实施、主体为县级以上人民政府、存在实施需要。 -/
