@@ -16,7 +16,7 @@ namespace CnLaw.Semantics.Administrative.CoastGuard.Expedited
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art31 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_073", "2021-02-01", ⟨31, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_073", "2021-02-01", 31, "1"⟩
   quotation := "海上行政案件有下列情形之一，不适用快速办理：\n（一）依法应当适用听证程序的；\n（二）可能作出十日以上行政拘留处罚的；\n（三）有重大社会影响的；\n（四）可能涉嫌犯罪的；\n（五）其他不宜快速办理的。"
 
 /-- 依次为法定听证、可能拘留达到门槛、重大社会影响、可能涉嫌犯罪和兜底事由。 -/
@@ -91,7 +91,7 @@ theorem detention_boundary (d : Option Nat) :
         FactStatus.ofBool, FactStatus.not, FactStatus.and]
 
 @[legal_source] def art30p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_073", "2021-02-01", ⟨30, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_073", "2021-02-01", 30, "1"⟩
   quotation := "对不适用当场处罚，但事实清楚，当事人自愿认错认罚，且对违法事实和法律适用没有异议的海上行政案件，海警机构征得当事人书面同意后，可以通过简化取证方式和审核审批等措施快速办理。"
 
 /-- 当场处罚的可适用性、事实清楚、自愿认错认罚、两类异议、书面同意各自核定。 -/
@@ -142,7 +142,7 @@ example :
     eligible.expected {c with legalObjection := .established} = .negated := by decide
 
 @[legal_source] def art30p4 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_073", "2021-02-01", ⟨30, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_04_073", "2021-02-01", 30, "4"⟩
   quotation := "对快速办理的海上行政案件，海警机构应当在当事人到案后四十八小时内作出处理决定。"
 
 /-- 已快速办理且已有处理决定的案件。输入为依法计入期间的秒数，未核定时不判断迟延。 -/
