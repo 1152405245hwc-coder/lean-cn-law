@@ -699,6 +699,52 @@ def _canonical_statute_title(title_zh: str) -> str:
     return _STATUTE_PART_SUFFIX_RE.sub("", title_zh.strip()).strip()
 
 
+def read_normverify_article_snapshot(root: Path) -> dict | None:
+    """Read only a generated whole-run result; incremental observations are not
+    a national progress snapshot. The revision makes old results explicit."""
+    path = root / "reports/norm_verify_article_conclusions.json"
+    if not path.exists():
+        return None
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if report.get("schema") != 1 or report.get("selection") != "discovered":
+        raise ValueError("Expected a full generated NormVerify article conclusion snapshot")
+    summary = report["summary"]
+    if not (0 <= summary["covered"] <= summary["total"] and
+            summary["observedConclusions"] == len(report["articles"])):
+        raise ValueError("Invalid NormVerify article conclusion totals")
+    return {**summary,"revision":report["revision"]}
+
+
+def normverify_article_rate(metrics: dict, lang: str) -> str:
+    result = metrics.get("normverify_article_coverage")
+    if not result or not result["total"]:
+        return "待核验" if lang == "zh" else "Pending"
+    return f"{100 * result['covered'] / result['total']:.2f}%"
+
+
+def normverify_article_progress(metrics: dict, lang: str) -> str:
+    """Use the same Markdown progress meter as the other README rows."""
+    result = metrics.get("normverify_article_coverage")
+    rate = normverify_article_rate(metrics, lang)
+    if not result or not result["total"]:
+        return f"**{rate}**"
+    ratio = result["covered"] / result["total"]
+    return f"`{render_progress_bar(ratio)}` **{rate}**"
+
+
+def normverify_article_detail(metrics: dict, lang: str) -> str:
+    result = metrics.get("normverify_article_coverage")
+    if not result:
+        return ("待首次完整核验；仅计原文映射与已选结构化投影完整覆盖的编号条文。" if lang == "zh" else
+                "Awaiting the first full run; count only numbered articles with complete text mapping and selected structured projections.")
+    n,t,rev,observed = (result[k] for k in ("covered","total","revision","observedConclusions"))
+    if lang == "zh":
+        return (f"上次机器核验快照 {rev[:8]}：**{n:,} / {t:,}** 条原文映射与已选结构化投影完整覆盖，"
+                f"已检查 {observed:,} 个条文/版别组；部分或证据不足不计，不代表全部法律判断已核验。")
+    return (f"Last machine verification snapshot {rev[:8]}: **{n:,} / {t:,}** numbered articles "
+            f"with complete text mapping and selected structured projections; {observed:,} article/edition groups examined; partial or uncertain excluded. This does not verify every legal judgment.")
+
+
 def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     """Read authoritative counts from manifest, audit reports, results, and Lean source tree."""
     manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
@@ -852,6 +898,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "semantic_300": sem,
         "national_skeleton": nat_skel,
         "semantic_coverage": coverage,
+        "normverify_article_coverage": read_normverify_article_snapshot(root),
         "national_norms": nat_norms,
         "national_norm_lean_files": nat_norm_lean_files,
         "national_audited_theorems": nat_audited_theorems,
@@ -1169,7 +1216,7 @@ def semantic_detail(p: dict[str, Any], *, lang: str, markdown: bool = False) -> 
 
 
 def render_readme_summary_zh(m: dict[str, Any]) -> str:
-    """Plain-language 3-row public progress ledger for README.md (zero internal jargon)."""
+    """Plain-language public progress ledger for README.md (zero internal jargon)."""
     p = _public_ledger_metrics(m)
 
     admin_suffix = (
@@ -1207,13 +1254,14 @@ def render_readme_summary_zh(m: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| **全国 {p['live_laws']} 部法律基础形式化** | {baseline_bar} | {baseline_detail} |",
         f"| **深度语义建模（Lean 4）** | {deep_bar} | {deep_detail} |",
+        f"| **NormVerify 条文覆盖率** | {normverify_article_progress(m,'zh')} | {normverify_article_detail(m,'zh')} |",
         f"| **法律漏洞发现与人工复核** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
 
 
 def render_readme_summary_en(m: dict[str, Any]) -> str:
-    """Plain-language 3-row public progress ledger for README_EN.md (zero internal jargon)."""
+    """Plain-language public progress ledger for README_EN.md (zero internal jargon)."""
     p = _public_ledger_metrics(m)
 
     admin_suffix = (
@@ -1252,13 +1300,14 @@ def render_readme_summary_en(m: dict[str, Any]) -> str:
         "|---|---|---|",
         f"| **{p['live_laws']} National Laws: Baseline Formalization** | {baseline_bar} | {baseline_detail} |",
         f"| **Topic-level Semantic Modeling (Lean 4)** | {deep_bar} | {deep_detail} |",
+        f"| **NormVerify Article Coverage** | {normverify_article_progress(m,'en')} | {normverify_article_detail(m,'en')} |",
         f"| **Defect Discovery & Human Legal Review** | {review_bar} | {review_detail} |",
     ]
     return "\n".join(rows)
 
 
 def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
-    """Render minimalist plain-language 3-row hairline progress ledger for site/index.html & site/en/index.html."""
+    """Render minimalist plain-language hairline progress ledger for site/index.html & site/en/index.html."""
     p = _public_ledger_metrics(m)
     deep_width = max(0.0, min(100.0, p["deep_nat_pct"]))
     review_width = max(3.0, min(100.0, p["review_pct"]))
@@ -1368,6 +1417,12 @@ def render_portal_progress_html(m: dict[str, Any], *, lang: str) -> str:
                 '<a href="defects/index.html">Defect Review Center →</a>',
             )
         )
+
+    snapshot = m.get("normverify_article_coverage")
+    width = 100 * snapshot["covered"] / snapshot["total"] if snapshot and snapshot["total"] else 0.0
+    rows.insert(2,("NormVerify 条文覆盖率" if lang == "zh" else "NormVerify Article Coverage",
+                   normverify_article_rate(m,lang),width,"is-teal",
+                   normverify_article_detail(m,lang).replace("**","")))
 
     out = ['      <div class="progress-ledger">']
     for label, pct_label, width_num, cls, detail in rows:

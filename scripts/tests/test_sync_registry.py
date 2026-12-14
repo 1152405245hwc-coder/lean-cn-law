@@ -402,6 +402,21 @@ end Outer
                     metrics = sync_registry.collect_live_metrics(root)
                     self.assertEqual(metrics["historical_refs"], count)
 
+    def test_normverify_readme_progress_bar_uses_verified_snapshot(self) -> None:
+        snapshot = {"covered": 51, "total": 23249, "observedConclusions": 96, "revision": "fixture1"}
+        metrics = sync_registry.collect_live_metrics(ROOT)
+        metrics["normverify_article_coverage"] = snapshot
+        for lang, render in (("zh", sync_registry.render_readme_summary_zh),
+                             ("en", sync_registry.render_readme_summary_en)):
+            row = next(line for line in render(metrics).splitlines() if "NormVerify" in line)
+            self.assertIn("`█░░░░░░░░░` **0.22%**", row)
+            self.assertIn("**51 / 23,249**", row)
+        for lang, pending in (("zh", "待核验"), ("en", "Pending")):
+            self.assertEqual(sync_registry.normverify_article_progress({}, lang), f"**{pending}**")
+            self.assertEqual(sync_registry.normverify_article_progress(
+                {"normverify_article_coverage": {"covered": 0, "total": 100}}, lang),
+                "`░░░░░░░░░░` **0.00%**")
+
     def test_live_repository_metrics_parse_cleanly(self) -> None:
         metrics = sync_registry.collect_live_metrics(ROOT)
         self.assertGreaterEqual(metrics["corpora_count"], 70)

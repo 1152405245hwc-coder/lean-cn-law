@@ -42,7 +42,7 @@ open CnLaw CnLaw.Organization
 
 
 def provincialLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := (constitutionFamily.source .amended2018 ⟨100,0⟩ "1" "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。")
+  source := (constitutionFamily.source .amended2018 (.ordinary 100) "1" "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。")
   methods := [.literal]
   conclusion := "省、直辖市人大及常委会在不抵触三类上位法的前提下可制定地方性法规，报全国人大常委会备案。"
   scopeNote := "宪法第100条第一款明示的主体，并非所有其他法源的主体名录。"
@@ -53,14 +53,10 @@ def provincialLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.
   ⟨provincialLegislationReading, [.province,.municipality]⟩
 
 @[legal_model] def provincialRegionMapping : CnLaw.LegalModel.EnumerationMapping provincialLegislationScope :=
-  { entries := [("省",[.province]), ("直辖市",[.municipality])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("省",[.province]), ("直辖市",[.municipality])] }
 
 def cityLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := (constitutionFamily.source .amended2018 ⟨100,0⟩ "2" "设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以依照法律规定制定地方性法规，报本省、自治区人民代表大会常务委员会批准后施行。")
+  source := (constitutionFamily.source .amended2018 (.ordinary 100) "2" "设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以依照法律规定制定地方性法规，报本省、自治区人民代表大会常务委员会批准后施行。")
   methods := [.literal]
   conclusion := "设区市人大及常委会依法制定地方性法规，须不抵触四类上位法，并经本省、自治区常委会批准后施行。"
   scopeNote := "宪法第100条第二款，不将备案等同于批准。"
@@ -70,14 +66,10 @@ def cityLegislationReading : CnLaw.Interpretation.Reading CnLaw.LawSource.Source
   ⟨cityLegislationReading, [.dividedCity]⟩
 
 @[legal_model] def cityRegionMapping : CnLaw.LegalModel.EnumerationMapping cityLegislationScope :=
-  { entries := [("设区的市",[.dividedCity])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("设区的市",[.dividedCity])] }
 
 def historicLocalRegionsReading : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText where
-  source := (constitutionFamily.source .amended2004 ⟨100,0⟩ "1" "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。")
+  source := (constitutionFamily.source .amended2004 (.ordinary 100) "1" "省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案。")
   methods := [.literal,.historical]
   conclusion := "2004年宪法第100条仅明列省、直辖市人大及常委会；现行第二款系后来增列。"
   scopeNote := "2004年宪法条文的明列范围，不推定设区市在其他法源下无任何权限。"
@@ -114,7 +106,7 @@ abbrev Edition := CnLaw.Edition.Selection
 
 -- 现行两款绑定的历史辅助材料不能使未提供的旧版规则自动可用。
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    [localRegionModel.case1] .amended2004 = none := by decide
+    [localRegionModel.ruleAt (CnLaw.Edition.select .amended2018)] .amended2004 = none := by decide
 
 /-- 依第100条列明的主体范围确定机关类别，不判断具体人员或措施。 -/
 @[legal_model] def expressBodies : List Body := [.congress,.standingCommittee]
@@ -148,73 +140,45 @@ example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.const
   CnLaw.LegalModel.mk provincialLegislationReading expressBodies
 
 @[legal_model] def provincialBodyMapping : CnLaw.LegalModel.EnumerationMapping provincialBodies :=
-  { entries := [("人民代表大会",[.congress]), ("它们的常务委员会",[.standingCommittee])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("人民代表大会",[.congress]), ("它们的常务委员会",[.standingCommittee])] }
 
 @[legal_model] def provincialHigherSources : CnLaw.LegalModel (List HigherSource) :=
   CnLaw.LegalModel.mk provincialLegislationReading (superiorSources .province)
 
 @[legal_model] def provincialHigherSourceMapping : CnLaw.LegalModel.EnumerationMapping provincialHigherSources :=
-  { entries := [("宪法",[.constitution]), ("法律",[.statute]), ("行政法规",[.administrativeRegulation])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("宪法",[.constitution]), ("法律",[.statute]), ("行政法规",[.administrativeRegulation])] }
 
 @[legal_model] def provincialProcedures : CnLaw.LegalModel (List Procedure) :=
   CnLaw.LegalModel.mk provincialLegislationReading [requiredProcedure .province]
 
 @[legal_model] def provincialProcedureMapping : CnLaw.LegalModel.EnumerationMapping provincialProcedures :=
-  { entries := [("报全国人民代表大会常务委员会备案",[.fileWithNationalSC])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("报全国人民代表大会常务委员会备案",[.fileWithNationalSC])] }
 
 
 @[legal_model] def cityBodies : CnLaw.LegalModel (List Body) :=
   CnLaw.LegalModel.mk cityLegislationReading expressBodies
 
 @[legal_model] def cityBodyMapping : CnLaw.LegalModel.EnumerationMapping cityBodies :=
-  { entries := [("人民代表大会",[.congress]), ("它们的常务委员会",[.standingCommittee])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("人民代表大会",[.congress]), ("它们的常务委员会",[.standingCommittee])] }
 
 @[legal_model] def cityHigherSources : CnLaw.LegalModel (List HigherSource) :=
   CnLaw.LegalModel.mk cityLegislationReading (superiorSources .dividedCity)
 
 @[legal_model] def cityHigherSourceMapping : CnLaw.LegalModel.EnumerationMapping cityHigherSources :=
-  { entries := [("宪法",[.constitution]), ("法律",[.statute]), ("行政法规",[.administrativeRegulation]), ("本省、自治区的地方性法规",[.provincialRegulation])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("宪法",[.constitution]), ("法律",[.statute]), ("行政法规",[.administrativeRegulation]), ("本省、自治区的地方性法规",[.provincialRegulation])] }
 
 @[legal_model] def cityProcedures : CnLaw.LegalModel (List Procedure) :=
   CnLaw.LegalModel.mk cityLegislationReading [requiredProcedure .dividedCity]
 
 @[legal_model] def cityProcedureMapping : CnLaw.LegalModel.EnumerationMapping cityProcedures :=
-  { entries := [("报本省、自治区人民代表大会常务委员会批准后施行",[.provincialApprovalBeforeEffect])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("报本省、自治区人民代表大会常务委员会批准后施行",[.provincialApprovalBeforeEffect])] }
 
 
 @[legal_model] def ordinaryLocalPowersModelBinding :=
   CnLaw.LegalModel.mk ordinaryLocalPowersReading ((competence, expressRegions, expressBodies, superiorSources, requiredProcedure, proceduralCompliance))
 
 @[legal_model] def historicRegionMapping : CnLaw.LegalModel.EnumerationMapping historicLocalRegionsBinding :=
-  { entries := [("省",[.province]), ("直辖市",[.municipality])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("省",[.province]), ("直辖市",[.municipality])] }
 
 
 /-! ### 模型回归 -/
@@ -246,13 +210,13 @@ def ordinaryLocalLawBridgeReading : CnLaw.Interpretation.Reading CnLaw.LawSource
   conclusion := "普通地方立法权限还取决于立法法明示的实际需要、事项范围、启动权限、法定保留及三类立法路径；不得仅据宪法机关名称推出权限。"
   scopeNote := "2023年立法法规范与2018年宪法的省、直辖市、设区市普通立法权限交集；此处仅处理已核定布尔前提，不判断自治州独立授权、批准、生效或个案事实。"
   supporting := [⟨provincialLegislationReading.source,.relatedProvision,"宪法第100条第一款的制定权。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨11,0⟩,"1"⟩, quotation := "下列事项只能制定法律：" } : CnLaw.LawSource.SourceText),.companionNorm,"立法保留规则；具体事项的归类另行核定，不凭标题判定。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨80,0⟩,"1"⟩, quotation := "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。" } : CnLaw.LawSource.SourceText),.companionNorm,"第80条实际需要与不抵触条件。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨81,0⟩,"1"⟩, quotation := "设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。" } : CnLaw.LawSource.SourceText),.companionNorm,"第81条第一款事项范围、另有规定及抵触条件。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨81,0⟩,"3"⟩, quotation := "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。" } : CnLaw.LawSource.SourceText),.companionNorm,"第81条第三款启动步骤与时间。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"1"⟩, quotation := "地方性法规可以就下列事项作出规定：（一）为执行法律、行政法规的规定，需要根据本行政区域的实际情况作具体规定的事项；（二）属于地方性事务需要制定地方性法规的事项。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第一款实施上位法及地方事务路径。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"2"⟩, quotation := "除本法第十一条规定的事项外，其他事项国家尚未制定法律或者行政法规的，省、自治区、直辖市和设区的市、自治州根据本地方的具体情况和实际需要，可以先制定地方性法规。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第二款先行立法及法定保留例外。"⟩,
-    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",⟨82,0⟩,"3"⟩, quotation := "设区的市、自治州根据本条第一款、第二款制定地方性法规，限于本法第八十一条第一款规定的事项。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第三款再次限定设区市事项范围。"⟩]
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 11),"1"⟩, quotation := "下列事项只能制定法律：" } : CnLaw.LawSource.SourceText),.companionNorm,"立法保留规则；具体事项的归类另行核定，不凭标题判定。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 80),"1"⟩, quotation := "省、自治区、直辖市的人民代表大会及其常务委员会根据本行政区域的具体情况和实际需要，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规。" } : CnLaw.LawSource.SourceText),.companionNorm,"第80条实际需要与不抵触条件。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 81),"1"⟩, quotation := "设区的市的人民代表大会及其常务委员会根据本市的具体情况和实际需要，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以对城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项制定地方性法规，法律对设区的市制定地方性法规的事项另有规定的，从其规定。" } : CnLaw.LawSource.SourceText),.companionNorm,"第81条第一款事项范围、另有规定及抵触条件。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 81),"3"⟩, quotation := "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市开始制定地方性法规的具体步骤和时间，由省、自治区的人民代表大会常务委员会综合考虑本省、自治区所辖的设区的市的人口数量、地域面积、经济社会发展情况以及立法需求、立法能力等因素确定，并报全国人民代表大会常务委员会和国务院备案。" } : CnLaw.LawSource.SourceText),.companionNorm,"第81条第三款启动步骤与时间。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 82),"1"⟩, quotation := "地方性法规可以就下列事项作出规定：（一）为执行法律、行政法规的规定，需要根据本行政区域的实际情况作具体规定的事项；（二）属于地方性事务需要制定地方性法规的事项。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第一款实施上位法及地方事务路径。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 82),"2"⟩, quotation := "除本法第十一条规定的事项外，其他事项国家尚未制定法律或者行政法规的，省、自治区、直辖市和设区的市、自治州根据本地方的具体情况和实际需要，可以先制定地方性法规。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第二款先行立法及法定保留例外。"⟩,
+    ⟨({ provision := ⟨.registered "cn_02_035","2023-03-13",(.ordinary 82),"3"⟩, quotation := "设区的市、自治州根据本条第一款、第二款制定地方性法规，限于本法第八十一条第一款规定的事项。" } : CnLaw.LawSource.SourceText),.companionNorm,"第82条第三款再次限定设区市事项范围。"⟩]
   assumptions := ["布尔输入均是外部已经核定的前提；未核定不能直接选择布尔值，本绑定不代替三态宪法权限判断。"]
   externalFacts := ["实际需要、兼容性、事项分类、特别法适用及启动依据、国家规范是否已经制定。"]
 
@@ -276,5 +240,47 @@ example (facts : Legislation.LocalLegislation.LocalFacts) :
       | .fileWithNationalSC => [.file]
       | .provincialApprovalBeforeEffect => [.approve])
 
+
+/-! ## 第100条两款：机关、上位法条件、制定事项和程序的共同对照 -/
+open CnLaw.LegalModel
+
+/-- 两款分别由统一地域规则、主体名单、上位法清单及程序派生。
+条件的「不同……相抵触」是明文不抵触前提，不自动建立任何具体兼容事实。 -/
+@[legal_model] def provincialLegislationComparison :
+    CnLaw.LegalModel (List (Region × List Body × List HigherSource × Procedure)) :=
+  ⟨provincialLegislationReading,
+    (expressRegions (CnLaw.Edition.select .amended2018)).filter (· != .dividedCity) |>.map
+      (fun r => (r,expressBodies,superiorSources r,requiredProcedure r))⟩
+
+@[legal_model] def provincialLegislationComparisonMapping : EnumerationMapping provincialLegislationComparison :=
+  { entries := [("省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以制定地方性法规，报全国人民代表大会常务委员会备案",
+    [(.province,[.congress,.standingCommittee],[.constitution,.statute,.administrativeRegulation],.fileWithNationalSC),
+     (.municipality,[.congress,.standingCommittee],[.constitution,.statute,.administrativeRegulation],.fileWithNationalSC)])]
+    termsPresent := by simp }
+
+@[norm_projection] def provincialLegislationComparisonProjection : EnumerationProjection provincialLegislationComparison :=
+  { relation := .permission,actor := "省、直辖市的人民代表大会和它们的常务委员会"
+    prerequisites := ["在不同宪法、法律、行政法规相抵触的前提下"]
+    decode := fun text => provincialLegislationComparisonMapping.decode
+      ("省、直辖市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规相抵触的前提下，可以" ++ text)
+    auditModelOmissions := true }
+
+@[legal_model] def cityLegislationComparison :
+    CnLaw.LegalModel (List (Region × List Body × List HigherSource × Procedure)) :=
+  ⟨cityLegislationReading,
+    (expressRegions (CnLaw.Edition.select .amended2018)).filter (· == .dividedCity) |>.map
+      (fun r => (r,expressBodies,superiorSources r,requiredProcedure r))⟩
+
+@[legal_model] def cityLegislationComparisonMapping : EnumerationMapping cityLegislationComparison :=
+  { entries := [("设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以依照法律规定制定地方性法规，报本省、自治区人民代表大会常务委员会批准后施行",
+    [(.dividedCity,[.congress,.standingCommittee],[.constitution,.statute,.administrativeRegulation,.provincialRegulation],.provincialApprovalBeforeEffect)])]
+    termsPresent := by simp }
+
+@[norm_projection] def cityLegislationComparisonProjection : EnumerationProjection cityLegislationComparison :=
+  { relation := .permission,actor := "设区的市的人民代表大会和它们的常务委员会"
+    prerequisites := ["在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下"]
+    decode := fun text => cityLegislationComparisonMapping.decode
+      ("设区的市的人民代表大会和它们的常务委员会，在不同宪法、法律、行政法规和本省、自治区的地方性法规相抵触的前提下，可以" ++ text)
+    auditModelOmissions := true }
 
 end CnLaw.Semantics.Constitution.LocalOrgans.LocalLegislation

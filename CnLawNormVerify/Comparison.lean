@@ -10,6 +10,11 @@ structure Snapshot where
   law : String
   edition : String
   items : List Item
+  /-- Reviewed identity links only; edition and original national item identities remain unchanged. -/
+  lawAliases : List String := []
+
+def Snapshot.acceptsLaw (s : Snapshot) (law : String) : Bool :=
+  law == s.law || s.lawAliases.contains law
 
 /-- 对照快照的来源校验：骨架的法律标识、施行日及抽取记录的定位须匹配。
 通过日由审核登记另行提供，不从施行日反推。空快照不得通过。 -/
@@ -136,12 +141,12 @@ def lookup (p : Provision) (s : Snapshot) : Lookup :=
   match p.law with
   | .pending .. => .unregisteredLaw
   | .registered law =>
-    if law != s.law || p.edition != s.edition then .unavailableEdition
+    if !s.acceptsLaw law || p.edition != s.edition then .unavailableEdition
     else
       match s.items.filter (fun i =>
-        i.loc.valid && i.loc.sec.lawId == law &&
+        i.loc.valid && i.loc.sec.lawId == s.law &&
         i.loc.sec.articleId == p.article && i.loc.path == p.paragraph) with
-      | [] => if p.paragraph.toList.any (· == '.') then numberedChildLookup p law s else .missingPosition
+      | [] => if p.paragraph.toList.any (· == '.') then numberedChildLookup p s.law s else .missingPosition
       | [i] => if i.read then .found i.rules else .unreadPosition
       | _ => .ambiguousPosition
 
@@ -156,13 +161,19 @@ example :
       status := .inForce
       subs := [("1", .inForce)] }
     let rule : Norm := { kind := .other, who := "", what := "synthetic", quote := "synthetic" }
-    let snapshot : Snapshot := ⟨"fixture", "v1", [⟨⟨sec, "1", some 0⟩, [rule], true⟩]⟩
+    let snapshot : Snapshot := { law := "fixture", edition := "v1", items := [⟨⟨sec, "1", some 0⟩, [rule], true⟩] }
     let p : Provision := ⟨.registered "fixture", "v1", .dotted 91 "03", "1"⟩
     lookup p snapshot = .found [rule] ∧
       lookup { p with article := .ordinary 91 } snapshot = .missingPosition ∧
       lookup { p with article := .inserted 91 3 } snapshot = .missingPosition ∧
       lookup { p with article := .dotted 91 "3" } snapshot = .missingPosition ∧
-      lookup { p with edition := "v0" } snapshot = .unavailableEdition := by decide
+      lookup { p with edition := "v0" } snapshot = .unavailableEdition ∧
+      lookup { p with law := .registered "reviewed-alias" }
+        { snapshot with lawAliases := ["reviewed-alias"] } = .found [rule] ∧
+      lookup { p with law := .registered "reviewed-alias", edition := "v0" }
+        { snapshot with lawAliases := ["reviewed-alias"] } = .unavailableEdition ∧
+      lookup { p with law := .registered "unrelated" }
+        { snapshot with lawAliases := ["reviewed-alias"] } = .unavailableEdition := by decide
 
 /-- 历史的成组核验先取已登记的父款，再由见证按各项完整引句筛选。
 此入口不返回某个子项的语义一致结论；新的单项核验必须使用精确 lookup。
@@ -201,12 +212,12 @@ def compareEditionName (expected : CnLaw.Edition.Reference)
 这不是抽取规则内容或个案适用的一致性结论。 -/
 def editionNameRegressions (family : CnLaw.Edition.Family α) (snapshot : Snapshot)
     (statute : CnLaw.Statute) : List Bool :=
-  let expected : CnLaw.Edition.Reference := ⟨snapshot.law, snapshot.edition⟩
+  let expected : CnLaw.Edition.Reference := ⟨family.instrument, snapshot.edition⟩
   let names := family.namedReferences
   let compare := compareEditionName expected names statute.titleZh
   let alternate := names.find? (fun n =>
     n.reference.key != snapshot.edition && n.title == statute.titleZh)
-  [statute.id == snapshot.law, compare (some snapshot.edition) == some true, compare none == none,
+  [statute.id == snapshot.law, snapshot.acceptsLaw family.instrument, compare (some snapshot.edition) == some true, compare none == none,
     compareEditionName expected names (statute.titleZh ++ "（未核对称谓）") (some snapshot.edition) == none] ++
     (alternate.map (fun n => [compare (some n.reference.key) == some false])).getD []
 

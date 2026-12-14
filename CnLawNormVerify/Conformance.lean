@@ -29,6 +29,38 @@ private def knownEdition (p : Provision) : Bool :=
 private def unresolvedValidity (p : Provision) : Option (SourceText × String) :=
   CnLaw.Generated.ValidityEvents.unresolved.find? (fun row => row.1.provision == p)
 
+/-- Detect only repeated cases of the authored fromEditions call. Compiled
+rules alone lose the distinction between one retained case and many single
+cases; inspecting the typed case list preserves it without parsing source
+text. Different interpretation functions may be intentionally distinct. -/
+private def redundantVersionCases (body : Expr) : MetaM (Array (Nat × Nat × Bool)) := do
+  unless body.isAppOf ``LegalModel.Versioned.fromEditions do return #[]
+  let some inputs := body.getAppArgs[6]? | return #[]
+  let mut rest := inputs
+  let mut cases : Array Expr := #[]
+  repeat
+    let row ← Meta.whnf rest
+    if row.isAppOf ``List.nil then break
+    unless row.isAppOf ``List.cons do return #[]
+    let args := row.getAppArgs
+    cases := cases.push args[1]!
+    rest := args[2]!
+  let mut result := #[]
+  let sameField (field : Name) (a b : Expr) : MetaM Bool := do
+    let x ← Meta.mkAppM field #[a]
+    let y ← Meta.mkAppM field #[b]
+    Meta.withTransparency .all (Meta.isDefEq x y)
+  for i in [:cases.size] do
+    for j in [i+1:cases.size] do
+      let a := cases[i]!
+      let b := cases[j]!
+      if (← sameField ``LegalModel.Versioned.EditionCase.article a b) &&
+          (← sameField ``LegalModel.Versioned.EditionCase.paragraph a b) &&
+          (← sameField ``LegalModel.Versioned.EditionCase.quotation a b) &&
+          (← sameField ``LegalModel.Versioned.EditionCase.parameters a b) then
+        result := result.push (i,j,← sameField ``LegalModel.Versioned.EditionCase.describe a b)
+  return result
+
 private def ordinary (m : String) : Bool := m.startsWith "CnLaw.Semantics."
 
 private def moduleOf (env : Environment) (n : Name) : String :=
@@ -99,6 +131,46 @@ private partial def listConstructorValues (e : Expr) : MetaM (List (Name × Expr
   let args := e.getAppArgs
   return (← valueConstructorNames args[1]!) ++ (← listConstructorValues args[2]!)
 
+/-- Follow genuine typed identity projections to their raw canonical definition.
+Do not identify independent raw keys just because their evaluated strings agree. -/
+private partial def organizationOrigins (kind n : Name) (visited : List Name := []) :
+    MetaM (List Name) := do
+  if visited.contains n then return []
+  let env ← getEnv
+  let some info := env.find? n | return []
+  let refs ← modelMeaningReferences info
+  let ctor := if kind == ``CnLaw.Organization.OrgId then ``CnLaw.Organization.OrgId.mk
+    else ``CnLaw.Organization.OrgType.mk
+  let mut result := if refs.contains ctor then [n] else []
+  for d in refs.toList.eraseDups do
+    if let some c := env.find? d then
+      let ty ← Meta.whnf c.type
+      let related ← if ty.isAppOf ``LegalModel then
+          pure ((← Meta.whnf ty.getAppArgs[0]!).isConstOf kind)
+        else pure (ty.isConstOf kind)
+      if related then
+        result := result ++ (← organizationOrigins kind d (n :: visited))
+  return result.eraseDups
+
+/-- Read explicit source mapping entries from the compiled declaration.
+The audit does not scan legal strings or infer roles from constructor names. -/
+private partial def enumerationEntries (e : Expr) : MetaM (List (Expr × Expr)) := do
+  let e ← Meta.whnf e
+  if e.isAppOf ``List.nil then return []
+  unless e.isAppOf ``List.cons do throwError "cannot reduce source mapping entries"
+  let args := e.getAppArgs
+  let pair ← Meta.whnf args[1]!
+  unless pair.isAppOf ``Prod.mk do throwError "cannot reduce mapping entry"
+  let fields := pair.getAppArgs
+  return (fields[2]!,fields[3]!) :: (← enumerationEntries args[2]!)
+
+private partial def listValues (e : Expr) : MetaM (List Expr) := do
+  let e ← Meta.whnf e
+  if e.isAppOf ``List.nil then return []
+  unless e.isAppOf ``List.cons do throwError "cannot reduce mapped organization values"
+  let fields := e.getAppArgs
+  return fields[1]! :: (← listValues fields[2]!)
+
 /-- Inspect the actual type arguments of the common scoped edition mechanism.
 A type name, a year in a constructor name, or a date constant alone is not a
 legal-version identity. -/
@@ -166,7 +238,7 @@ private unsafe def crossVersionInputs (families : Array FamilyOwner)
 /-- A model's own value graph must use a versioned rule lookup. Merely
 mentioning a family, a supported input type or a fixed case is not dispatch. -/
 private def usesVersionedDispatch (env : Environment) (root : Name) : Bool := Id.run do
-  let dispatch := #[``LegalModel.Versioned.expectedAt, ``LegalModel.Versioned.expectedAt?,
+  let dispatch := #[``LegalModel.Versioned.expectedAt, ``LegalModel.Versioned.expectedAt?, ``LegalModel.Versioned.ruleAt,
     ``LegalModel.Versioned.ruleAt?, ``LegalModel.expectedAtSupportedEdition,
     ``LegalModel.ruleAtSupportedEdition, ``LegalModel.expectedAtEdition?, ``LegalModel.ruleAtEdition?]
   let mut todo := #[root]
@@ -256,12 +328,14 @@ private def itemPathMismatch (source : SourceText)
 
 unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (advisory : Bool := false) (strictValidity : Bool := false)
     (structures : List NormSemanticsPilot.SourceStructure := [])
-    (completeSources : List NormSemanticsPilot.CompleteSourceEvidence := []) : MetaM Unit := do
+    (completeSources : List NormSemanticsPilot.CompleteSourceEvidence := [])
+    (newGateAdvisory : Bool := false) : MetaM Unit := do
   let env ← getEnv
   let mut errors : Array String := #[]
   let mut roots : Array Name := #[]
   let mut incomplete : Std.HashMap String (Array String) := {}
   let mut validityIncomplete : Std.HashMap String (Array String) := {}
+  let mut newOrganizationIssues : Std.HashMap String (Array String) := {}
   let mut strictErrors : Array String := #[]
   let mut families : Array FamilyOwner := #[]
   for i in [:env.header.moduleNames.size] do
@@ -508,6 +582,25 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     if !ordinary m then continue
     for decl in projectionTag.ext.getModuleEntries env i do
       let ty ← Meta.whnf (← getConstInfo decl).type
+      if ty.isConstOf ``LegalModel.HistoricalQuotationProjection then
+        if modules.contains m then
+          let declared ← Meta.evalExpr (List SourceText)
+            (mkApp (mkConst ``List [0]) (mkConst ``SourceText))
+            (← Meta.mkAppM ``LegalModel.HistoricalQuotationProjection.sources #[mkConst decl])
+          let mut bound : List SourceText := []
+          for n in roots do
+            if moduleOf env n == m && (← Meta.whnf (← getConstInfo n).type).isAppOf ``LegalModel then
+              let p ← Meta.evalExpr Provision (mkConst ``Provision)
+                (← Meta.mkAppM ``LegalModel.provision #[mkConst n])
+              let q ← Meta.evalExpr String (mkConst ``String)
+                (← Meta.mkAppM ``LegalModel.quotation #[mkConst n])
+              let s ← Meta.evalExpr (List SourceText) (mkApp (mkConst ``List [0]) (mkConst ``SourceText))
+                (← Meta.mkAppM ``LegalModel.supporting #[mkConst n])
+              bound := ⟨p,q⟩ :: s ++ bound
+          unless !declared.isEmpty && declared.all bound.contains do
+            incomplete := incomplete.insert m ((incomplete.getD m #[]).push
+              s!"{decl}: historical projection must use exact sources of complete local models")
+        continue
       unless ty.isAppOf ``LegalModel.EnumerationProjection do
         if modules.contains m then
           incomplete := incomplete.insert m ((incomplete.getD m #[]).push
@@ -521,12 +614,139 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       if modules.contains m then
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push
           s!"{decl}: review projection must name a complete model in the same topic")
+  -- Identity maps are proof-indexed by the exact bound organization model;
+  -- a second spelling, an unbound ID, or a raw literal in a consumer is not a
+  -- substitute for importing the owning definition. Identity is not authorization.
+  let mut organizationModels : Std.HashSet Name := {}
+  let mut organizationDefinitions : Std.HashSet Name := {}
+  let mut organizationKeys : Std.HashMap (Name × String) (Name × Name) := {}
+  let mut organizationNames : Std.HashMap String (Array (CnLaw.Organization.OrgRef × Name)) := {}
+  let mut distinctions : List (CnLaw.Organization.OrgId × CnLaw.Organization.OrgId) := []
+  let mut organizationUses : Std.HashMap Name (Array Name) := {}
+  for i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]!.toString
+    if !ordinary m then continue
+    for decl in organizationDistinctionTag.ext.getModuleEntries env i do
+      let ty ← Meta.whnf (← getConstInfo decl).type
+      if let some target := ty.getAppArgs.back?.bind Expr.constName? then
+        if roots.contains target && moduleOf env target == m then
+          let pair ← Meta.evalExpr (CnLaw.Organization.OrgId × CnLaw.Organization.OrgId)
+            (mkApp2 (mkConst ``Prod [0,0]) (mkConst ``CnLaw.Organization.OrgId) (mkConst ``CnLaw.Organization.OrgId))
+            (← Meta.mkAppM ``LegalModel.expected #[mkConst target])
+          distinctions := pair :: distinctions
+          roots := roots.push decl
+          continue
+      if modules.contains m then
+        newOrganizationIssues := newOrganizationIssues.insert m ((newOrganizationIssues.getD m #[]).push
+          s!"{decl}: organization distinction requires a complete source-bound identity distinction")
+    for decl in organizationUseTag.ext.getModuleEntries env i do
+      let ty ← Meta.whnf (← getConstInfo decl).type
+      if let some mapping := ty.getAppArgs.back?.bind Expr.constName? then
+        if roots.contains mapping && moduleOf env mapping == m then
+          organizationUses := organizationUses.insert mapping ((organizationUses.getD mapping #[]).push decl)
+          roots := roots.push decl
+          continue
+      if modules.contains m then
+        newOrganizationIssues := newOrganizationIssues.insert m ((newOrganizationIssues.getD m #[]).push
+          s!"{decl}: organization use must reference a complete local EnumerationMapping")
+  for i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]!.toString
+    if !ordinary m then continue
+    for decl in organizationTag.ext.getModuleEntries env i do
+      let mappingType ← Meta.whnf (← getConstInfo decl).type
+      let target := mappingType.getAppArgs.back?.bind Expr.constName?
+      let category := mappingType.getAppArgs[0]?.bind Expr.constName?
+      if let some n := target then
+        if let some kind := category then
+          if roots.contains n && moduleOf env n == m &&
+             (kind == ``CnLaw.Organization.OrgId || kind == ``CnLaw.Organization.OrgType) then
+            let termsPresent ← Meta.evalExpr Bool (mkConst ``Bool)
+              (← Meta.mkAppM ``CnLaw.Organization.IdentityNames.sourceTermsPresent #[mkConst decl])
+            if termsPresent then
+              let expected ← Meta.mkAppM ``LegalModel.expected #[mkConst n]
+              let key ← Meta.evalExpr String (mkConst ``String)
+                (← Meta.mkAppM (if kind == ``CnLaw.Organization.OrgId then
+                  ``CnLaw.Organization.OrgId.key else ``CnLaw.Organization.OrgType.key) #[expected])
+              let defs ← organizationOrigins kind n
+              let owner := defs.head?.getD n
+              let previous := organizationKeys.get? (kind,key)
+              let conflict := previous.any (fun entry => entry.1 != owner)
+              if conflict then
+                if let some (otherOwner, otherMapping) := previous then
+                  let otherModule := moduleOf env otherMapping
+                  let message := s!"{decl}: duplicate organization key {key} with {otherMapping}; reuse {otherOwner}"
+                  for affected in [m, otherModule].eraseDups do
+                    if modules.contains affected then
+                      newOrganizationIssues := newOrganizationIssues.insert affected
+                        ((newOrganizationIssues.getD affected #[]).push message)
+              if !key.isEmpty && defs.length == 1 && !conflict then
+                organizationKeys := organizationKeys.insert (kind,key) (owner,decl)
+                organizationModels := organizationModels.insert n
+                organizationDefinitions := organizationDefinitions.insert owner
+                let names ← Meta.evalExpr (List String)
+                  (mkApp (mkConst ``List [0]) (mkConst ``String))
+                  (← Meta.mkAppM ``CnLaw.Organization.IdentityNames.names #[mkConst decl])
+                let ref : CnLaw.Organization.OrgRef :=
+                  if kind == ``CnLaw.Organization.OrgId then .organization ⟨key⟩ else .organizationType ⟨key⟩
+                for name in names do
+                  let previousNames := organizationNames.getD name #[]
+                  if let .organization current := ref then
+                    for (prior, oldDecl) in previousNames do
+                      if let .organization other := prior then
+                        if other != current && !distinctions.contains (other,current) && !distinctions.contains (current,other) then
+                          let message := s!"{decl}: registered organization name {name} already identifies {oldDecl}; reuse the definition or bind distinct identity evidence"
+                          for affected in [m, moduleOf env oldDecl].eraseDups do
+                            if modules.contains affected then
+                              newOrganizationIssues := newOrganizationIssues.insert affected
+                                ((newOrganizationIssues.getD affected #[]).push message)
+                  organizationNames := organizationNames.insert name (previousNames.push (ref,decl))
+                roots := roots.push decl
+                continue
+      if modules.contains m then
+        newOrganizationIssues := newOrganizationIssues.insert m ((newOrganizationIssues.getD m #[]).push
+          s!"{decl}: organization mapping requires one source-bound identity and nonconflicting canonical name evidence")
+  -- When a reviewed mapping explicitly uses the exact registered organization
+  -- label, its typed meaning must reference the defined organ/category. A local
+  -- enum is permitted, but it must project to the common organization reference.
+  -- Other words are not guessed to be legal organization names.
+  for i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]!.toString
+    unless modules.contains m do continue
+    for decl in modelTag.ext.getModuleEntries env i do
+      let ty ← Meta.whnf (← getConstInfo decl).type
+      unless ty.isAppOf ``LegalModel.EnumerationMapping do continue
+      unless roots.contains decl do continue
+      let entries ← enumerationEntries (← Meta.mkAppM ``LegalModel.EnumerationMapping.entries #[mkConst decl])
+      for (term, values) in entries do
+        let name ← Meta.evalExpr String (mkConst ``String) term
+        let known := (organizationNames.getD name #[]).map Prod.fst
+        if known.isEmpty then continue
+        let α ← Meta.whnf ty.getAppArgs[0]!
+        for value in ← listValues values do
+          let resolved ← if α.isConstOf ``CnLaw.Organization.OrgId then do
+              pure (some (.organization (← Meta.evalExpr CnLaw.Organization.OrgId (mkConst ``CnLaw.Organization.OrgId) value)))
+            else if α.isConstOf ``CnLaw.Organization.OrgType then do
+              pure (some (.organizationType (← Meta.evalExpr CnLaw.Organization.OrgType (mkConst ``CnLaw.Organization.OrgType) value)))
+            else if α.isConstOf ``CnLaw.Organization.OrgRef then do
+              pure (some (← Meta.evalExpr CnLaw.Organization.OrgRef (mkConst ``CnLaw.Organization.OrgRef) value))
+            else if let #[adapter] := organizationUses.getD decl #[] then
+              let ref ← Meta.mkAppM ``CnLaw.Organization.OrganizationReferences.referent #[mkConst adapter, value]
+              Meta.evalExpr (Option CnLaw.Organization.OrgRef)
+                (mkApp (mkConst ``Option [0]) (mkConst ``CnLaw.Organization.OrgRef)) ref
+            else pure none
+          if !(resolved.any known.contains) then
+            newOrganizationIssues := newOrganizationIssues.insert m ((newOrganizationIssues.getD m #[]).push
+              s!"{decl}: mapped organization name {name} requires a source-bound legal_organization_use reference to the registered definition")
   for decl in roots do
     let c ← getConstInfo decl
     let m := moduleOf env decl
     let modelType ← Meta.whnf c.type
     if modules.contains m && modelType.isAppOf ``LegalModel then
       let meaningType ← Meta.whnf modelType.getAppArgs[0]!
+      if (meaningType.isConstOf ``CnLaw.Organization.OrgId ||
+          meaningType.isConstOf ``CnLaw.Organization.OrgType) && !organizationModels.contains decl then
+        newOrganizationIssues := newOrganizationIssues.insert m ((newOrganizationIssues.getD m #[]).push
+          s!"{decl}: missing source-bound legal_organization name mapping")
       if meaningType.isAppOf ``List && !mapped.contains decl then
         incomplete := incomplete.insert m ((incomplete.getD m #[]).push s!"{decl}: missing complete EnumerationMapping")
   let covered := dependencies env roots
@@ -567,6 +787,12 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     let independent := validityIncomplete.getD m #[]
     strictErrors := strictErrors ++ independent
     errors := errors ++ independent
+    let orgIssues := newOrganizationIssues.getD m #[]
+    if newGateAdvisory then
+      for issue in orgIssues do IO.println s!"REVIEW transition #2074: {issue}"
+    else
+      strictErrors := strictErrors ++ orgIssues
+      errors := errors ++ orgIssues
     -- Follow the actual per-module import DAG, not the union across unrelated
     -- modules in a full inventory.
     let mut imports := env.header.moduleNames.filter (fun n => n.toString == m)
@@ -621,6 +847,27 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
           strictErrors := strictErrors.push message
           errors := errors.push message
 
+      let orgRaw := refs.contains ``CnLaw.Organization.OrgId.mk ||
+        refs.contains ``CnLaw.Organization.OrgType.mk
+      if orgRaw && !organizationDefinitions.contains n && !organizationModels.contains n then
+        let message := s!"{n}: raw organization identity/category construction requires its source-bound legal_organization owner"
+        if newGateAdvisory then IO.println s!"REVIEW transition #2074: {message}"
+        else
+          errors := errors.push message
+          strictErrors := strictErrors.push message
+      for dep in refs do
+        if dep != n && ordinary (moduleOf env dep) then
+          if let some info := env.find? dep then
+            if (info.type.isConstOf ``CnLaw.Organization.OrgId || info.type.isConstOf ``CnLaw.Organization.OrgType) &&
+                !organizationDefinitions.contains dep then
+              let kind := info.type.constName?.getD ``CnLaw.Organization.OrgId
+              let origins ← organizationOrigins kind dep
+              unless match origins with | [owner] => organizationDefinitions.contains owner | _ => false do
+                let message := s!"{n}: organization reference {dep} lacks a source-bound legal_organization owner"
+                if newGateAdvisory then IO.println s!"REVIEW transition #2074: {message}"
+                else
+                  errors := errors.push message
+                  strictErrors := strictErrors.push message
       -- Public proof statements must depend on an actual bound legal model;
       -- proof-body references alone do not justify a new normative assertion.
       if let .thmInfo _ := c then
@@ -679,6 +926,16 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               strictErrors := strictErrors.push message
               errors := errors.push message
       if directType.isAppOf ``LegalModel.Versioned then
+        if let some body := c.value? then
+          for (firstCase,secondCase,sameReading) in ← redundantVersionCases body do
+            if sameReading then
+              let message := s!"{n}: versioned cases {firstCase+1} and {secondCase+1} duplicate the same source, parameters and reading; use one retained case"
+              if newGateAdvisory then IO.println s!"REVIEW transition #2074: {message}"
+              else
+                errors := errors.push message
+                strictErrors := strictErrors.push message
+            else
+              IO.println s!"REVIEW {n}: versioned cases {firstCase+1} and {secondCase+1} have equal text and parameters but different readings; check whether separate cases are justified"
         unless model && versionedModelTag.hasTag env n && !auxiliary do
           let message := s!"{n}: use legal_versioned_model for the complete versioned declaration"
           strictErrors := strictErrors.push message
@@ -692,6 +949,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let count ← Meta.evalExpr Nat (mkConst ``Nat)
           (← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[mkConst n])
         let mut exposed : List Nat := []
+        let mut exposedCases : Array Name := #[]
         for (caseName, caseInfo) in byModule.getD m #[] do
           if modelTag.hasTag env caseName then
             if let some body := caseInfo.value? then
@@ -701,10 +959,30 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
                   if let some index := args[4]? then
                     let i ← Meta.evalExpr Nat (mkConst ``Nat) index
                     exposed := i :: exposed
+                    exposedCases := exposedCases.push caseName
         if exposed.length != count || !(List.range count).all exposed.contains then
           let message := s!"{n}: every versioned model case requires one automatically discoverable direct projection"
           strictErrors := strictErrors.push message
           errors := errors.push message
+        -- Once an author registers a shared terminology mapping, each case
+        -- must actually have a mapping. A changed source/meaning is not
+        -- silently omitted; the author supplies a separate template.
+        if (byModule.getD m #[]).any (fun (decl,_) =>
+            versionedMappingTag.getParam? env decl == some n) then
+          for caseName in exposedCases do
+            let mut hasMapping := false
+            for (candidate,info) in byModule.getD m #[] do
+              if modelTag.hasTag env candidate then
+                let ty ← Meta.whnf info.type
+                if ty.isAppOf ``LegalModel.EnumerationMapping &&
+                    ty.getAppArgs.back?.bind Expr.constName? == some caseName then
+                  hasMapping := true
+            unless hasMapping do
+              let message := s!"{n}: versioned mapping is missing for changed or unmatched case {caseName}; declare a source-specific mapping"
+              if newGateAdvisory then IO.println s!"REVIEW transition #2074: {message}"
+              else
+                errors := errors.push message
+                strictErrors := strictErrors.push message
         let lineage ← Meta.evalExpr (List ReviewedProvisionChange)
           (mkApp (mkConst ``List [0]) (mkConst ``ReviewedProvisionChange))
           (← Meta.mkAppM ``LegalModel.Versioned.lineage #[mkConst n])

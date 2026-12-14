@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel
 import CnLaw.Kernel.TemporalValidity
+import CnLaw.Kernel.OrganizationIdentity
 import Lean
 
 /-! 模型作者声明的法源绑定属性。仅标记已有类型化绑定，不加载抽取数据。 -/
@@ -24,6 +25,28 @@ initialize modelTag : TagAttribute ←
     let info ← getConstInfo decl
     unless (match info with | .defnInfo _ | .inductInfo _ => true | _ => false) do
       throwError "@[legal_model] requires a model definition or inductive model type: {decl}"
+
+/-- 机关身份或类别的法源名称映射。发现器加载所有标记的候选，
+实际归属与引用由编译后的类型和模型判断核对。 -/
+initialize organizationTag : TagAttribute ←
+  registerTagAttribute `legal_organization "标记具体机关或机关类别的名称映射" fun decl => do
+    let info ← getConstInfo decl
+    unless info.type.isAppOf ``CnLaw.Organization.IdentityNames do
+      throwError "@[legal_organization] requires an IdentityNames declaration: {decl}"
+
+/-- 有限法律角色的机关引用投影；与既有原文列举映射绑定。 -/
+initialize organizationUseTag : TagAttribute ←
+  registerTagAttribute `legal_organization_use "标记原文映射对共同机关定义的复用" fun decl => do
+    let info ← getConstInfo decl
+    unless info.type.isAppOf ``CnLaw.Organization.OrganizationReferences do
+      throwError "@[legal_organization_use] requires OrganizationReferences: {decl}"
+
+/-- 只在确有独立法源区别两个同名实体时登记。 -/
+initialize organizationDistinctionTag : TagAttribute ←
+  registerTagAttribute `legal_organization_distinction "标记同名不同机关的法源区别" fun decl => do
+    let info ← getConstInfo decl
+    unless info.type.isAppOf ``CnLaw.Organization.IdentityDistinction do
+      throwError "@[legal_organization_distinction] requires IdentityDistinction: {decl}"
 
 /-- 作者声明明列归纳类型是法律行为类别，用于共享动作适配核验。 -/
 initialize actionTypeTag : TagAttribute ←
@@ -107,6 +130,27 @@ initialize projectionTag : TagAttribute ←
     unless (match info with | .defnInfo _ => true | _ => false) do
       throwError "@[norm_projection] requires a review descriptor definition: {decl}"
 
+/-- 申请暂缓独立规范对照，不修改法律模型或法源。
+仅有标记不产生豁免；核验入口须独立确认维护者已批准这个确切声明及修订。 -/
+syntax (name := norm_verify_defer) "norm_verify_defer " str : attr
+
+initialize normVerificationDeferralTag : ParametricAttribute String ←
+  registerParametricAttribute {
+    name := `norm_verify_defer
+    descr := "申请暂缓特定法律模型的 NormVerify 检查（不代表批准）"
+    getParam := fun decl stx => do
+      let info ← getConstInfo decl
+      unless (match info with | .defnInfo _ => info.type.isAppOf ``CnLaw.LegalModel | _ => false) do
+        throwError "@[norm_verify_defer] requires a direct LegalModel definition: {decl}"
+      match stx with
+      | `(attr| norm_verify_defer $reason:str) =>
+        let explanation := reason.getString
+        if explanation.trimAscii.isEmpty then
+          throwError "@[norm_verify_defer] requires a nonempty reason: {decl}"
+        return explanation
+      | _ => throwError "expected @[norm_verify_defer \"reason\"]"
+  }
+
 /-- 明确分类不承载具体法律判断的辅助定义，并保留人工可审阅的理由。
 不能用此标记将实质法律模型排除在法源及解释关联之外。 -/
 syntax (name := legal_auxiliary) "legal_auxiliary " str : attr
@@ -128,6 +172,33 @@ initialize auxiliaryTag : ParametricAttribute String ←
       | _ => throwError "expected @[legal_auxiliary \"reason\"]"
   }
 
+/-- 内部案例名由同一个版本化模型生成策略确定，作者无需维护索引。 -/
+private def versionedCaseNames (decl : Name) : AttrM (Array Name) := do
+  let count ← (do
+    let expr ← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[mkConst decl]
+    let reduced ← Meta.whnf expr
+    match reduced with
+    | .lit (.natVal n) => pure n
+    | _ => throwError "cannot reduce version case count {reduced}"
+    : MetaM Nat).run'
+  let labels ← (do
+    let expr ← Meta.mkAppM ``LegalModel.Versioned.projectionNames #[mkConst decl]
+    let mut labels : Array String := #[]
+    let mut rest := expr
+    for _ in [:count] do
+      rest ← Meta.whnf rest
+      if rest.isAppOf ``List.nil then break
+      unless rest.isAppOf ``List.cons do throwError "cannot reduce version case names"
+      let label ← Meta.withTransparency .all (Meta.whnf rest.getAppArgs[1]!)
+      let .lit (.strVal value) := label | throwError "case name must be a literal string"
+      labels := labels.push value
+      rest := rest.getAppArgs[2]!
+    pure labels
+    : MetaM (Array String)).run'
+  return (Array.range count).map fun i =>
+    let label := labels[i]?.getD ""
+    if label.isEmpty then decl.str s!"case{i}" else decl.getPrefix.str label
+
 /-- 将标准 Lean 版本化模型声明标记为实质模型，并产生可核验的具名案例投影。
 投影均为安全定义，不生成法律规则、定理或公理；不依赖全国抽取。 -/
 initialize versionedModelTag : TagAttribute ←
@@ -136,31 +207,10 @@ initialize versionedModelTag : TagAttribute ←
     let info ← getConstInfo decl
     unless info.type.isAppOf ``LegalModel.Versioned do
       throwError "@[legal_versioned_model] requires a Versioned definition: {decl}"
-    let count ← (do
-      let expr ← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[mkConst decl]
-      let reduced ← Meta.whnf expr
-      match reduced with
-      | .lit (.natVal n) => pure n
-      | _ => throwError "cannot reduce version case count {reduced}"
-      : MetaM Nat).run'
-    let labels ← (do
-      let expr ← Meta.mkAppM ``LegalModel.Versioned.projectionNames #[mkConst decl]
-      let mut labels : Array String := #[]
-      let mut rest := expr
-      for _ in [:count] do
-        rest ← Meta.whnf rest
-        if rest.isAppOf ``List.nil then break
-        unless rest.isAppOf ``List.cons do throwError "cannot reduce version case names"
-        let label := rest.getAppArgs[1]!
-        let .lit (.strVal value) := label | throwError "case name must be a literal string"
-        labels := labels.push value
-        rest := rest.getAppArgs[2]!
-      pure labels
-      : MetaM (Array String)).run'
+    let cases ← versionedCaseNames decl
     modelTag.setTag decl
-    for i in [:count] do
-      let label := labels[i]?.getD ""
-      let caseName := if label.isEmpty then decl.str s!"case{i}" else decl.getPrefix.str label
+    for i in [:cases.size] do
+      let caseName := cases[i]!
       let (type,value) ← (do
         let fn ← Meta.mkAppM ``LegalModel.Versioned.caseAt #[mkConst decl, mkNatLit i]
         let .forallE _ goal _ _ ← Meta.whnf (← Meta.inferType fn)
@@ -175,5 +225,103 @@ initialize versionedModelTag : TagAttribute ←
       addDecl declaration
       compileDecl declaration
       modelTag.setTag caseName
+
+/-- 映射模板只自动复用给同一法律、精确同文且模型值定义等价的案例。
+作者只声明版本化模型和一次术语映射；变更文本或模型值须另行声明。
+若模板附带 OrganizationReferences，则同步复用其类别引用。 -/
+syntax (name := legal_versioned_mapping) "legal_versioned_mapping " ident : attr
+
+private def versionedMappingTarget (decl : Name) : AttrM (Name × Option Name) := do
+  let info ← getConstInfo decl
+  if info.type.isAppOf ``LegalModel.EnumerationMapping then return (decl,none)
+  if info.type.isAppOf ``CnLaw.Organization.OrganizationReferences then
+    let some mapping := info.type.getAppArgs.back?.bind Expr.constName? |
+      throwError "versioned organization mapping requires a named enumeration mapping"
+    return (mapping,some decl)
+  throwError "legal_versioned_mapping requires EnumerationMapping or OrganizationReferences: {decl}"
+
+private def deriveVersionedMappings (decl group : Name) : AttrM Unit := do
+  unless versionedModelTag.hasTag (← getEnv) group do
+    throwError "legal_versioned_mapping requires a marked versioned model: {group}"
+  unless ((← getEnv).getModuleIdxFor? group).isNone do
+    throwError "declare shared mapping with its versioned model, not in an importing module: {group}"
+  let (seed,refs) ← versionedMappingTarget decl
+  let mappingInfo ← getConstInfo seed
+  let some seedModel := mappingInfo.type.getAppArgs.back?.bind Expr.constName? |
+    throwError "versioned mapping requires a named seed model: {seed}"
+  let α := mappingInfo.type.getAppArgs[0]!
+  let mut matched := false
+  for caseName in ← versionedCaseNames group do
+    let candidate ← (do
+      let target := mkConst caseName
+      let original := mkConst seedModel
+      let same (field : Name) := do
+        let a ← Meta.mkAppM field #[target]
+        let b ← Meta.mkAppM field #[original]
+        Meta.withTransparency .all (Meta.isDefEq a b)
+      let targetProvision ← Meta.mkAppM ``LegalModel.provision #[target]
+      let originalProvision ← Meta.mkAppM ``LegalModel.provision #[original]
+      let a ← Meta.mkAppM ``CnLaw.LawSource.Provision.law #[targetProvision]
+      let b ← Meta.mkAppM ``CnLaw.LawSource.Provision.law #[originalProvision]
+      unless ← Meta.withTransparency .all (Meta.isDefEq a b) do return none
+      unless ← same ``LegalModel.quotation do return none
+      unless ← same ``LegalModel.expected do return none
+      let expected ← Meta.mkAppM ``LegalModel.expected #[original]
+      let proof ← Meta.mkEqRefl expected
+      let value ← Meta.mkAppOptM ``LegalModel.EnumerationMapping.rebind
+        #[some α,some original,some target,some (mkConst seed),some proof]
+      return some ((← Meta.inferType value),value)
+      : MetaM (Option (Expr × Expr))).run'
+    if let some (type,value) := candidate then
+      matched := true
+      if caseName == seedModel then continue
+      let name := caseName.str "sharedMapping"
+      if (← getEnv).contains name then
+        let previous ← getConstInfo name
+        let same ← (do
+          let a ← Meta.mkAppM ``LegalModel.EnumerationMapping.entries #[mkConst name]
+          let b ← Meta.mkAppM ``LegalModel.EnumerationMapping.entries #[mkConst seed]
+          Meta.withTransparency .all (Meta.isDefEq a b) : MetaM Bool).run'
+        unless same do throwError "incompatible shared mappings for version case {caseName}; supply a distinct audited model"
+        unless previous.type.isAppOf ``LegalModel.EnumerationMapping do
+          throwError "reserved shared mapping name {name}"
+      else
+        let declaration : Declaration := .defnDecl {
+          name, levelParams := mappingInfo.levelParams, type, value,
+          hints := .regular 0, safety := .safe }
+        addDecl declaration
+        compileDecl declaration
+        modelTag.setTag name
+      if let some ref := refs then
+        let refName := name.str "organizationRefs"
+        let (refType,refValue) ← (do
+          let referent ← Meta.mkAppM ``CnLaw.Organization.OrganizationReferences.referent #[mkConst ref]
+          let value ← Meta.mkAppOptM ``CnLaw.Organization.OrganizationReferences.mk
+            #[some α,some (mkConst caseName),some (mkConst name),some referent]
+          pure ((← Meta.inferType value),value) : MetaM (Expr × Expr)).run'
+        if (← getEnv).contains refName then
+          throwError "duplicate shared organization reference for {caseName}"
+        let declaration : Declaration := .defnDecl {
+          name := refName, levelParams := mappingInfo.levelParams, type := refType, value := refValue,
+          hints := .regular 0, safety := .safe }
+        addDecl declaration
+        compileDecl declaration
+        modelTag.setTag refName
+        organizationUseTag.setTag refName
+  unless matched do throwError "no exact same-text, same-value version matched mapping {seed}"
+
+initialize versionedMappingTag : ParametricAttribute Name ←
+  registerParametricAttribute {
+    name := `legal_versioned_mapping
+    descr := "同文同义的版本化模型自动复用术语与机关引用映射"
+    applicationTime := .afterCompilation
+    getParam := fun decl stx => do
+      match stx with
+      | `(attr| legal_versioned_mapping $group:ident) =>
+        let name ← resolveGlobalConstNoOverload group
+        deriveVersionedMappings decl name
+        pure name
+      | _ => throwError "expected @[legal_versioned_mapping versionedModel]"
+  }
 
 end CnLaw.LegalModel

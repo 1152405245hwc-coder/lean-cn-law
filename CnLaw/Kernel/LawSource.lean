@@ -29,6 +29,17 @@ def SourceText.inEdition (edition : CnLaw.Edition.Reference) (article : ArticleI
     (paragraph : String) (quotation : String) : SourceText :=
   ⟨⟨.registered edition.instrument, edition.key, article, paragraph⟩, quotation⟩
 
+/-- 同一法源版别中的另一条、款或项。只复用法律及版别身份，不证明
+新的位置、引文或解释正确；由独立法源核验检查这些字段。 -/
+def SourceText.atPosition (source : SourceText) (article : ArticleId)
+    (paragraph quotation : String) : SourceText :=
+  ⟨{ source.provision with article := article, paragraph := paragraph },quotation⟩
+
+example (source : SourceText) (article : ArticleId) (paragraph quote : String) :
+    (source.atPosition article paragraph quote).provision.law = source.provision.law ∧
+    (source.atPosition article paragraph quote).provision.edition = source.provision.edition := by
+  constructor <;> rfl
+
 /-- 从已登记家族及类型化版本取得条款定位；未登记版本不能构造此法源。 -/
 def Provision.fromFamily [DecidableEq α] (family : CnLaw.Edition.Family α)
     (version : α) (article : ArticleId) (paragraph : String)

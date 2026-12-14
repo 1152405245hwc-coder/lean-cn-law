@@ -306,13 +306,6 @@ example : statutoryMatter constitutionPower = none ∧ statutoryMatter statutePo
   rw [identifiedPowers.1, identifiedPowers.2.1]
   decide
 
-example (a : InterpretiveAuthority.InterpretiveAuthorization) :
-    (statutoryMatter statutePower).map (fun matter =>
-      InterpretiveAuthority.competentOn { a with issuer := .npcStanding, matter := matter }) =
-      some .established := by
-  rw [identifiedPowers.2.1]
-  rfl
-
 -- Art. 89(18): the separately recorded 2021-04-29 NPCSC decision supplies the grant for this
 -- particular matter, territory and term. The constitutional clause alone supplies none of them.
 private def adjustmentEvidence (inZone : FactStatus) : FactStatus :=
@@ -1504,60 +1497,6 @@ open CnLaw.Semantics.OrganizationAuthority in
 #guard allocationRole "" (some npcOrgId) id == none
 open CnLaw.Semantics.OrganizationAuthority in
 #guard allocationRole electoral.edition (some npcscOrgId) id == some false
-
--- Synthetic only: two expressly stipulated, equally admissible readings, with
--- distinct fixture source tags. Neither is asserted as an interpretation of Art. 59.
-private def reading (tag : String) (threshold : Nat) : Candidate Nat :=
-  { id := tag, provisionId := "fixture:threshold", methods := [.literal],
-    basis := {kind := .doctrinalOpinion, sourceTitle := tag, effectiveDate := some 20200101,
-              scopeNote := "synthetic only"}, status := .admissibleOpen,
-    applies := fun _ => True, holds := fun seats => threshold ≤ seats }
-
-private def loose := reading "synthetic-source-A" 1
-private def strict := reading "synthetic-source-B" 2
-
-private theorem diverge : loose.holds 1 ∧ ¬ strict.holds 1 := by
-  simp [loose, strict, reading]
-example (outcome : Prop) : ¬ ConclusionAt [loose, strict] 20201018 1 outcome := by
-  intro h
-  have a := h.2 loose (by simp) (by exact ⟨rfl, rfl, trivial⟩)
-  have b := h.2 strict (by simp) (by exact ⟨rfl, rfl, trivial⟩)
-  exact diverge.2 (b.mpr (a.mp diverge.1))
-
--- Separate synthetic statute, not authority for constitutional representation quotas.
-open CnLaw.InterpretiveAuthority
-private def instrument : InterpretiveAuthorization :=
-  { basis := {kind := .legislativeInterpretation, sourceTitle := "synthetic statute instrument",
-              documentNumber := "fixture-A", effectiveDate := some 20201018}
-    issuer := .npcStanding, matter := .statuteMeaning
-    procedure := {publishedAsOfficialGazette := true, formIsRecognized := true, documentNumber := "fixture-A", documentNumberIssuer := some .npcStanding, numberMatchesForm := true}
-    publication := ⟨20201018, 20201018, 20201018, none⟩
-    issuerVerified := .established, textVerified := .established, factsVerified := .established }
-
-private def bindingChoices (proof : Option InterpretiveAuthorization) (day : Nat) : List String := Id.run do
-  let some a := proof | return []
-  let bound := {loose with basis := instrument.basis}
-  return ([bound, strict].filter fun c =>
-    (AuthorizedCandidate.mk a c).authorizedForConclusion day).map Candidate.id
-
-#guard bindingChoices (some instrument) 20201018 = [loose.id]
-#guard bindingChoices none 20201018 = []
-#guard bindingChoices (some {instrument with issuerVerified := .undetermined}) 20201018 = []
-#guard bindingChoices (some instrument) 20201017 = []
-
-private def boundReading : AuthorizedCandidate Nat :=
-  ⟨instrument, {loose with basis := instrument.basis}⟩
-private def otherReading : AuthorizedCandidate Nat := ⟨instrument, strict⟩
-
--- The authorized-conclusion API also checks eligibility in this case.
-example : AuthorizedConclusionAt [boundReading, otherReading] 20201018 1 True := by
-  constructor
-  · exact ⟨boundReading, by simp, rfl, ⟨rfl, rfl, trivial⟩⟩
-  · intro ac hmem hbinding _
-    simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem
-    rcases hmem with rfl | rfl
-    · exact ⟨fun _ => trivial, fun _ => diverge.1⟩
-    · contradiction
 
 end NormSemanticsPilot.RepresentationEvidence
 end

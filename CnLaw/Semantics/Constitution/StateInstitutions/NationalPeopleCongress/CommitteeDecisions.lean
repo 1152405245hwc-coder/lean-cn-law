@@ -43,10 +43,12 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
 
 
 @[legal_model] def otherListedDecisionsModelBinding : LegalModel (OrgId → Decision → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.18" "（十八）决定特赦；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.18" "（十八）决定特赦；"), methods := [.literal]
      conclusion := "常委会决定特赦、总或局部动员，以及全国或个别省级地区进入紧急状态。"
      scopeNote := "仅核定抽象法定机关及明列地域，不能推定事实发生或具体决定已作出。"
-     supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.20" "（二十）决定全国总动员或者局部动员；"),.relatedProvision,"总动员或局部动员。"⟩,⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.21" "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"),.relatedProvision,"全国或个别省级紧急状态。"⟩] }, authority⟩
+     supporting := [⟨(constitutionFamily.source .amended2018 (.ordinary 67) "1.20" "（二十）决定全国总动员或者局部动员；"),.relatedProvision,"总动员或局部动员。"⟩,⟨(constitutionFamily.source .amended2018 (.ordinary 67) "1.21" "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"),.relatedProvision,"全国或个别省级紧急状态。"⟩] }, (fun actor decision recess armed treaty =>
+      if decision == .declarationOfWarState then .undetermined
+      else authority actor decision recess armed treaty)⟩
 
 @[legal_model] def pardonDecisions : CnLaw.LegalModel (List Decision) :=
   ⟨{ source := otherListedDecisionsModelBinding.reading.source, methods := [.literal]
@@ -54,35 +56,23 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
      scopeNote := "只作抽象法律权限识别。" }, [.specialPardon]⟩
 
 @[legal_model] def pardonDecisionMapping : CnLaw.LegalModel.EnumerationMapping pardonDecisions :=
-  { entries := [("特赦",[.specialPardon])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("决定特赦",[.specialPardon])] }
 
 @[legal_model] def mobilizationDecisions : CnLaw.LegalModel (List Decision) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.20" "（二十）决定全国总动员或者局部动员；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.20" "（二十）决定全国总动员或者局部动员；"), methods := [.literal]
      conclusion := "第20项两类动员决定。"
      scopeNote := "只作抽象法定事项识别。" }, [.generalMobilization,.partialMobilization]⟩
 
 @[legal_model] def mobilizationDecisionMapping : CnLaw.LegalModel.EnumerationMapping mobilizationDecisions :=
-  { entries := [("全国总动员",[.generalMobilization]), ("局部动员",[.partialMobilization])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("决定全国总动员",[.generalMobilization]), ("或者局部动员",[.partialMobilization])] }
 
 @[legal_model] def emergencyAreas : CnLaw.LegalModel (List Area) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.21" "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.21" "（二十一）决定全国或者个别省、自治区、直辖市进入紧急状态；"), methods := [.literal]
      conclusion := "第21项列全国或个别省级地区。"
      scopeNote := "不包括省级行政区内部分地区。" }, [.nationwide,.individualProvince,.individualAutonomousRegion,.individualMunicipality]⟩
 
 @[legal_model] def emergencyAreaMapping : CnLaw.LegalModel.EnumerationMapping emergencyAreas :=
-  { entries := [("全国",[.nationwide]), ("个别省、自治区、直辖市",[.individualProvince,.individualAutonomousRegion,.individualMunicipality])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("全国",[.nationwide]), ("个别省、自治区、直辖市",[.individualProvince,.individualAutonomousRegion,.individualMunicipality])] }
 
 @[legal_model] def emergencyDecisions : CnLaw.LegalModel (List Decision) :=
   ⟨{ source := emergencyAreas.reading.source, methods := [.literal]
@@ -90,25 +80,17 @@ actor 必须为常委会。战争状态分支额外要求闭会与两个法定�
      scopeNote := "不推定个案紧急状态。" }, (emergencyAreas.expected.map Decision.emergency)⟩
 
 @[legal_model] def emergencyDecisionMapping : CnLaw.LegalModel.EnumerationMapping emergencyDecisions :=
-  { entries := [("全国",[.emergency .nationwide]), ("个别省、自治区、直辖市",[.emergency .individualProvince,.emergency .individualAutonomousRegion,.emergency .individualMunicipality])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("决定全国",[.emergency .nationwide]), ("或者个别省、自治区、直辖市进入紧急状态",[.emergency .individualProvince,.emergency .individualAutonomousRegion,.emergency .individualMunicipality])] }
 
 /-- 地域类型另含第89条国务院权限所用的部分地区，不能当作第67条明列。 -/
 
 @[legal_model] def subprovincialAreas : CnLaw.LegalModel (List Area) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨89,0⟩ "1.16" "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 89) "1.16" "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；"), methods := [.literal]
      conclusion := "第89条另列省级行政单位范围内部分地区。"
      scopeNote := "仅为地域类别比较，国务院具体授权及条件由相应专题另行核验。" }, [.subprovincial]⟩
 
 @[legal_model] def subprovincialAreaMapping : CnLaw.LegalModel.EnumerationMapping subprovincialAreas :=
-  { entries := [("省、自治区、直辖市的范围内部分地区",[.subprovincial])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("省、自治区、直辖市的范围内部分地区",[.subprovincial])] }
 
 
 -- 省级区域内部分地区不属第21项常委会的明列紧急状态地域，区别于国务院第89条。
@@ -118,24 +100,29 @@ example : authority npcscOrgId (.emergency .subprovincial) .undetermined .undete
 
 
 @[legal_model] def warDecisionBinding : LegalModel (OrgId → Decision → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.19" "（十九）在全国人民代表大会闭会期间，如果遇到国家遭受武装侵犯或者必须履行国际间共同防止侵略的条约的情况，决定战争状态的宣布；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.19" "（十九）在全国人民代表大会闭会期间，如果遇到国家遭受武装侵犯或者必须履行国际间共同防止侵略的条约的情况，决定战争状态的宣布；"), methods := [.literal]
      conclusion := "闭会且发生武装侵犯或必须履行国际共同防止侵略条约之一，方满足本项法定行权条件。"
      scopeNote := "仅法定决定权限及抽象外部事实；不是实际军事、外交措施判断。"
-     externalFacts := ["全国人大闭会、武装侵犯事实或特定条约履行必要性。"] }, authority⟩
+     externalFacts := ["全国人大闭会、武装侵犯事实或特定条约履行必要性。"] },
+    (fun actor decision recess armed treaty =>
+      if decision == .declarationOfWarState then authority actor decision recess armed treaty else .undetermined)⟩
 
 @[legal_model] def warDecisions : CnLaw.LegalModel (List Decision) :=
   CnLaw.LegalModel.mk warDecisionBinding.reading [.declarationOfWarState]
 
 @[legal_model] def warDecisionMapping : CnLaw.LegalModel.EnumerationMapping warDecisions :=
-  { entries := [("决定战争状态的宣布",[.declarationOfWarState])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("在全国人民代表大会闭会期间，如果遇到国家遭受武装侵犯或者必须履行国际间共同防止侵略的条约的情况，决定战争状态的宣布",[.declarationOfWarState])]
+    termsPresent := by simp }
 
 
 -- 即使闭会已成立，两个法定事由之一尚未核定、另一已否定，不能推导战争状态宣布条件成立。
 example : authority npcscOrgId .declarationOfWarState .established .undetermined .negated = .undetermined := by decide
+
+/-- 每个绑定只在其实际法源范围内回答。无该项依据的其他事项保持待定，
+不从战争状态条款推出特赦权限，也不从其他列举推出战争状态权限。 -/
+example :
+    warDecisionBinding.expected npcscOrgId .specialPardon .established .established .established = .undetermined ∧
+    otherListedDecisionsModelBinding.expected npcscOrgId .declarationOfWarState .established .established .established = .undetermined := by decide
 
 /-! ## 第22项：其他授予职权 -/
 
@@ -150,10 +137,53 @@ example : authority npcscOrgId .declarationOfWarState .established .undetermined
 
 
 @[legal_model] def otherPowerBinding : LegalModel (List AuthorityGrant → List OrgRecord → String → AuthorityRequest → Option AuthorityDecision) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.22" "（二十二）全国人民代表大会授予的其他职权。"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.22" "（二十二）全国人民代表大会授予的其他职权。"), methods := [.literal]
      conclusion := "其他职权须全国人大另行授权，常委会不能由兜底条款自行取得未授权事项。"
      scopeNote := "仅真实匹配授权决定且符合适用范围时进入原权限内核，不自动确认个案授权。"
      externalFacts := ["授权档案真实性、日期、事项、地域与条件。"] }, assessOtherPower⟩
+
+/-- 第67条第22项须有全国人大实际另授职权，独立核验授予人。 -/
+@[legal_model] def committeeOtherGrantor : LegalModel (List OrgId) :=
+  ⟨otherPowerBinding.reading,[npcOrgId]⟩
+
+@[legal_model] def committeeOtherGrantorMapping : LegalModel.EnumerationMapping committeeOtherGrantor :=
+  { entries := [("全国人民代表大会授予的其他职权",[npcOrgId])] }
+
+@[norm_projection] def committeeOtherGrantorProjection : LegalModel.EnumerationProjection committeeOtherGrantor :=
+  { relation := .authority, actor := "全国人民代表大会常务委员会"
+    prerequisites := [], decode := committeeOtherGrantorMapping.decode }
+
+/-! ## 第18—21项的实际记录逐项投影 -/
+@[norm_projection] def pardonDecisionProjection : LegalModel.EnumerationProjection pardonDecisions :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := [],decode := pardonDecisionMapping.decode }
+
+@[norm_projection] def mobilizationDecisionProjection : LegalModel.EnumerationProjection mobilizationDecisions :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := []
+    decode := fun text => do
+      let [first,second] := text.splitOn "或者" | none
+      let a ← mobilizationDecisionMapping.decode first
+      return a ++ (← mobilizationDecisionMapping.decode ("或者" ++ second))
+    auditModelOmissions := true }
+
+@[norm_projection] def emergencyDecisionProjection : LegalModel.EnumerationProjection emergencyDecisions :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := []
+    decode := fun text => do
+      let [first,second] := text.splitOn "或者" | none
+      let a ← emergencyDecisionMapping.decode first
+      return a ++ (← emergencyDecisionMapping.decode ("或者" ++ second))
+    auditModelOmissions := true }
+
+/-- 闭会与武装侵犯或条约必要履行两者择一共同限制本项；与其他项条件分开。 -/
+@[norm_projection] def warDecisionProjection : LegalModel.EnumerationProjection warDecisions :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会"
+    prerequisites := ["在全国人民代表大会闭会期间","国家遭受武装侵犯或者必须履行国际间共同防止侵略的条约"]
+    decode := warDecisionMapping.decode }
+
+/-- 全三态事实组合保留本项的合取／析取结构，不假定事实已发生。 -/
+example (recess armed treaty : FactStatus) :
+    authority npcscOrgId .declarationOfWarState recess armed treaty =
+      recess.and (armed.or treaty) := by
+  cases recess <;> cases armed <;> cases treaty <;> decide
 
 /-! ## 共享动作概念的本条解释适配
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/

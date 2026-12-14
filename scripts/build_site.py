@@ -1303,6 +1303,10 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     review_center = "复核中心" if zh else "Review center"
     review_rows.append((total, ls["confirmed_total"], ls["candidate_to_review_total"],
                         ls["candidate_with_lean_proof"], f'<a href="../defects/index.html">{review_center} →</a>'))
+    from sync_registry import normverify_article_detail
+    normverify_article_html = ("<p><strong>NormVerify " +
+        ("条文覆盖率" if zh else "article coverage") + "</strong> · " +
+        html.escape(normverify_article_detail(m,"zh" if zh else "en").replace("**","")) + "</p>")
     coverage_table = dashboard_table(
         ("法律部门", "基础覆盖 / 总数", "条文", "规则", "已登记专题的法律", "待登记的法律") if zh else
         ("Field of law", "Baseline / total", "Articles", "Rules", "Laws with topics", "Laws unregistered"),
@@ -1499,6 +1503,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           下表按<a href="{GITHUB_BLOB}/reports/national_300_skeleton_index.json" target="_blank" rel="noopener">全国法律目录</a>分部门统计。选题时请先查看已有模型和进行中的工作。有些标为“待登记”的法律可能已有证明，欢迎补充登记。
         </p>
+        {normverify_article_html}
         {coverage_table}
         {review_table}
         <p><strong>国务院行政法规</strong>　已检查 {admin_regs_n} / {admin_regs_n} 部，共 {admin_arts_n:,} 条，其中 {m['distinct_admin_reg_count']} 部收录在精证语料库。静态检查发现 {admin_faults_n} 处线索，其中 {admin_proved_n} 项已附证明。<a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></p>
@@ -1721,6 +1726,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           The table groups laws by field using the <a href="{GITHUB_BLOB}/reports/national_300_skeleton_index.json" target="_blank" rel="noopener">national statute index</a>. Before choosing a topic, check existing models and work in progress. Some unregistered laws may already have proofs you can help document.
         </p>
+        {normverify_article_html}
         {coverage_table}
         {review_table}
         <p><strong>State Council regulations</strong> · {admin_regs_n} / {admin_regs_n} regulations screened ({admin_arts_n:,} articles), {m['distinct_admin_reg_count']} listed in the core corpus. Static checks flagged {admin_faults_n} leads, including {admin_proved_n} with proofs. <a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></p>
