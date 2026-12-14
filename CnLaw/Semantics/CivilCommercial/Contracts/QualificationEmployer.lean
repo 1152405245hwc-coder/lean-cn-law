@@ -38,7 +38,7 @@ def art4p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨4, 0⟩
+    article := .ordinary 4
     paragraph := "1"
   }
   quotation :=
@@ -50,7 +50,7 @@ def art4p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨4, 0⟩
+    article := .ordinary 4
     paragraph := "2"
   }
   quotation :=
@@ -62,7 +62,7 @@ def art23p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "1"
   }
   quotation := "本解释自2026年6月30日起施行。"
@@ -73,7 +73,7 @@ def art23p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "2"
   }
   quotation :=
@@ -85,7 +85,7 @@ def art23p3Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "3"
   }
   quotation :=
@@ -96,7 +96,7 @@ def art465p2Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨465, 0⟩
+    article := .ordinary 465
     paragraph := "2"
   }
   quotation :=
@@ -107,7 +107,7 @@ def art793p1Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨793, 0⟩
+    article := .ordinary 793
     paragraph := "1"
   }
   quotation :=
@@ -119,7 +119,7 @@ def interp1Art1p1Source : SourceText where
     law := .pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）"
     edition := "2020-12-25"
-    article := ⟨1, 0⟩
+    article := .ordinary 1
     paragraph := "1"
   }
   quotation :=
@@ -372,7 +372,7 @@ def factorEvidence (f : CaseFacts) :
 @[legal_model]
 def applicable (f : CaseFacts) : TimeOutcome Bool :=
   match f.acceptedOn with
-  | none => .unknown .unverifiedFact
+  | none => if f.newConstructionFirstInstance = some false then .determined false else .unknown .unverifiedFact
   | some d =>
     if !d.valid then
       .unknown .invalidDate
@@ -700,7 +700,8 @@ theorem unknown_instance_status (f : CaseFacts) (d : Ymd)
 
 theorem missing_acceptance_date (f : CaseFacts)
     (hd : f.acceptedOn = none) :
-    temporalBinding.expected f = .unknown .unverifiedFact := by
+    temporalBinding.expected f =
+      (if f.newConstructionFirstInstance = some false then .determined false else .unknown .unverifiedFact) := by
   simp [temporalBinding, applicable, hd]
 
 theorem invalid_acceptance_date (f : CaseFacts) (d : Ymd)

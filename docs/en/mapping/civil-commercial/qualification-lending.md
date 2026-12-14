@@ -149,7 +149,8 @@ Calendar validity is checked using the shared `TimePeriod.Ymd` type.
 | Newly accepted first-instance case, 2026-06-29 | Outside this interpretation |
 | Newly accepted first-instance case, 2026-06-30 | Applicable |
 | Newly accepted first-instance case, 2026-07-01 | Applicable |
-| Unknown acceptance date | Missing evidence |
+| Unknown acceptance date, qualifying case type ruled out | Outside scope |
+| Unknown acceptance date, qualifying case type not ruled out | Missing evidence |
 | 2026-06-31 | Invalid date |
 | Year zero | Invalid date |
 | Relevant case scope affirmatively refuted | Outside this interpretation |
@@ -194,3 +195,5 @@ priority, or allocate the specific burdens of proof.
 Formal verification concerns the stated model under explicit inputs.
 It does not replace legal review, evidentiary assessment
 or adjudication of individual disputes.
+
+Within scope, an unverified lending route cannot override a refuted claim, fee agreement or quality condition. See `art3_refuted_with_unknown_lending`.

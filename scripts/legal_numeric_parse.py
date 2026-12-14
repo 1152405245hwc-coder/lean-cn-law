@@ -126,6 +126,90 @@ def parse_cn_number(text: str) -> Fraction | None:
     value = grouped(s, ("亿", "万"))
     return Fraction(value) if value is not None else None
 
+# Class C candidate values only. Keep the original parser, comparison words and
+# penalty patterns unchanged. Consume malformed numeric runs as candidates;
+# normalization rejects them instead of allowing a search to restart at a tail.
+_C1_GROUPED_INT = r"[0-9]{1,3}(?:,[0-9]{3})+"
+_C1_GROUPED = rf"{_C1_GROUPED_INT}(?:[.．][0-9]+)?"
+_C1_LEGACY = CN_N.replace(r"\.", "[.．]")
+# Numeric-looking characters below are not necessarily supported numerals.
+_C1_NUMERALS = r"一二三四五六七八九十百千万亿两零〇壹贰叁肆伍陆柒捌玖拾佰仟萬億貳兩廿卅卌\d"
+_C1_OTHER = r".．+＋\-－−/／eE％_·"
+_C1_CHARS = _C1_NUMERALS + _C1_OTHER
+_C1_SEP = r", \t\u00a0\u202f"
+# 点/點 belong to a numeric run only after a numeral, not at its start.
+# Keep malformed point sequences in the run so normalization rejects them.
+_C1_PART = rf"(?:[{_C1_OTHER}]*[{_C1_NUMERALS}][{_C1_CHARS}点點]*|[{_C1_OTHER}]+)"
+_C1_BARE_RUN = rf"{_C1_PART}(?:[{_C1_SEP}]+{_C1_PART})*"
+# A Chinese comma between Arabic digits can be an unsupported grouping mark.
+# Require a Chinese comma in the second alternative to avoid overlapping runs.
+_C1_RUN = rf"{_C1_PART}(?:(?:[{_C1_SEP}]+|(?<=\d)[{_C1_SEP}]*，[{_C1_SEP}，]*(?=\d)){_C1_PART})*"
+_C1_START = rf"(?<![{_C1_CHARS}])(?<![{_C1_NUMERALS}][点點])(?<!分之)(?<![{_C1_CHARS}],)"
+
+
+def comparison_value_pattern(units: str) -> str:
+    """Class C value shape; exactly five captures, all from original text."""
+    number = rf"(?:{_C1_GROUPED}|{_C1_LEGACY}|{_C1_RUN})"
+    bare = rf"(?:{_C1_GROUPED}|{_C1_LEGACY}|{_C1_BARE_RUN})"
+    integer = rf"(?:{_C1_GROUPED_INT}|{CN_INT_N}|{_C1_BARE_RUN})"
+    # Bare percentages/fractions need a right boundary even in prefix forms.
+    # A Chinese clause comma followed by an explicit new unit/suffix bound
+    # separates that bound, rather than extending a preceding percentage.
+    neighbor = rf"，[{_C1_SEP}]*(?:{number})(?:{units})(?:以上|以下|以内)"
+    end = (rf"(?![{_C1_CHARS}点點]|%|元|分之|[{_C1_SEP}]+\d|"
+           rf"[{_C1_SEP}]+[点點][{_C1_SEP}点點]*[{_C1_CHARS}]|"
+           rf"(?<=\d)(?!{neighbor})，[{_C1_SEP}，]*\d)")
+    return (
+        rf"{_C1_START}(?:百分之({bare}){end}|"
+        rf"({integer})分之({integer}){end}|({number})({units}))"
+    )
+
+
+def parse_comparison_number(
+    match: re.Match[str], group: int, *, integer_only: bool = False
+) -> Fraction | None:
+    """Normalize only validated Class C numerals, without rewriting the source."""
+    text = match.group(group)
+    if match.start() == match.start(group):
+        # A suffix search can start after arbitrary grouping whitespace/commas
+        # when an earlier candidate was blocked (e.g. 百分之1, 500元以上).
+        # Inspect the original string, not a cropped or normalized substring.
+        start = pos = match.start()
+        while pos and match.string[pos - 1] in ", \t\u00a0\u202f":
+            pos -= 1
+        if pos and match.string[pos - 1] in "点點":
+            # A blocked run can restart after repeated points or separators.
+            # Reject its tail only when the preceding run actually has a
+            # numeral; prose such as a noun ending in 点/點 is not a number.
+            point_start = pos
+            while point_start and match.string[point_start - 1] in "点點, \t\u00a0\u202f":
+                point_start -= 1
+            while pos and re.fullmatch(rf"[{_C1_CHARS}{_C1_SEP}点點]", match.string[pos - 1]):
+                pos -= 1
+            if re.search(rf"[{_C1_NUMERALS}]", match.string[pos:start]):
+                return None
+            # A leading point without a numeral is also malformed at the
+            # start of a clause or in an explicit comparison/ratio context.
+            # Reuse the comparison vocabulary; do not enumerate prose nouns.
+            before = match.string[:point_start]
+            if (not before or not before[-1].isalpha() or before.endswith("分之")
+                    or any(re.search(pat, before) for pat, _ in comparison_patterns(r"\Z"))):
+                return None
+        elif pos < start and pos and re.fullmatch(rf"[{_C1_CHARS}]", match.string[pos - 1]):
+            return None
+    grouped = _C1_GROUPED_INT if integer_only else _C1_GROUPED
+    legacy = CN_INT_N if integer_only else _C1_LEGACY
+    if re.fullmatch(grouped, text):
+        text = text.replace(",", "")
+    elif not re.fullmatch(legacy, text):
+        return None
+    try:
+        return parse_cn_number(text.replace("．", "."))
+    except (ValueError, OverflowError):
+        # Includes Python's integer-string length limit on oversized input.
+        return None
+
+
 def comparison_patterns(val_re: str) -> tuple[tuple[str, str], ...]:
     """Pair the existing scanner's boundary vocabulary with a caller's value shape."""
     # Scanners run each pattern independently. Match 未超过 as a whole and

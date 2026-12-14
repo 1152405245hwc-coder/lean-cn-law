@@ -1,5 +1,6 @@
 import Lean
 import CnLawNational
+import CnLawNormVerify.Discovery
 
 /-!
 Project the compiled per-law lists, including their shards. The Python driver
@@ -17,8 +18,8 @@ def positions (law : Statute) (items : List Item) : IO Unit := do
       throw <| IO.userError s!"{law.id}: foreign or duplicate section {sec.id}"
     byId := byId.insert sec.id sec
     sections := sections.push <| Json.mkObj [
-      ("id", toJson sec.id), ("article", toJson sec.articleNo),
-      ("suffix", toJson sec.articleSuffix), ("paragraphs", toJson (sec.subs.map Prod.fst)),
+      ("id", toJson sec.id), ("article", articleJson sec.articleId),
+      ("suffix", articleSuffixJson sec.articleId), ("paragraphs", toJson (sec.subs.map Prod.fst)),
       ("source", toJson sec.sourceFile), ("line", toJson sec.lineNo)]
   let mut locations := #[]
   for item in items do

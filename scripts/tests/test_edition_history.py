@@ -57,6 +57,38 @@ class EditionHistoryTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 render(dict(event, source_editions=invalid))
 
+    def test_generated_change_uses_actual_quoted_versions_and_paths(self):
+        output = self.build(self.event)
+        self.assertIn("def reviewedChange_labor_contract_law_2012_amendment_0", output)
+        self.assertIn('def editionRef_labor_contract_law_2007 : Reference := ⟨"labor_contract_law", "2007-06-29"⟩', output)
+        self.assertIn('SourceText.inEdition editionRef_labor_contract_law_2007 ⟨57, 0⟩ "0"', output)
+        self.assertIn('def editionRef_labor_contract_law : Reference := ⟨"labor_contract_law", "2012-12-28"⟩', output)
+        self.assertIn('SourceText.inEdition editionRef_labor_contract_law ⟨57, 0⟩ "0"', output)
+        self.assertIn("五十万元", output)
+        self.assertIn("二百万元", output)
+        self.assertIn('def editionLabel_labor_contract_law_2007 : String := "中华人民共和国劳动合同法"', output)
+        self.assertIn("def reviewedChangesFrom (source : TextPosition)", output)
+        self.assertIn("def reviewedChangesTo (target : TextPosition)", output)
+        # A structural path with a deeper item is preserved in the underlying
+        # event but cannot supply reviewed text via the article/paragraph adapter.
+        item = dict(self.event, changes=[{"from": [["labor_contract_law_2007", 57, 0, []]],
+                                         "to": [["labor_contract_law", 57, 0, [1, 1]]]}])
+        self.assertNotIn("def reviewedChange_labor_contract_law_2012_amendment_0", self.build(item))
+        self.assertIn("[1, 1]", self.build(item))
+
+    def test_original_identity_without_original_window(self):
+        editions = [r for r in self.manifest["corpora"] + self.manifest["historical_editions"]
+                    if r["id"] in {"legislation_law", "legislation_law_2015"}]
+        texts = {r["id"]: parse_single_markdown(r["id"], ROOT / r["local_file"], r["local_file"])
+                 for r in editions}
+        event = next(e for e in json.loads((ROOT / "corpus/edition_events.json").read_text(encoding="utf-8"))
+                     if e["event_id"] == "legislation_law_2023_amendment")
+        rendered = render_history(editions, [r for r in editions if r.get("historical_edition_of")],
+                                  texts, [event], MODULE_NAMES)
+        self.assertIn('originalEditionRef_legislation_law : Reference := ⟨"legislation_law", "2000-03-15"⟩', rendered)
+        self.assertNotIn("editionVersion_legislation_law_2000", rendered)
+        self.assertIn('editionLabel_legislation_law_2015 : String := "中华人民共和国立法法（2015年修正）"', rendered)
+
     def test_real_change_set_and_new_item_labels(self):
         old, new = (self.texts[r["id"]] for r in (self.old, self.current))
         self.assertEqual([article_parts(a.article_no) for a in old], [(i, 0) for i in range(1, 99)])
@@ -241,8 +273,14 @@ class EditionHistoryTests(unittest.TestCase):
 
     @staticmethod
     def version_rows(rendered):
-        block = rendered.split("def versions : List Version := [\n", 1)[1].split("]\n\ndef events", 1)[0]
-        return [line for line in block.splitlines() if line.strip()]
+        block = rendered.split("def versions : List Version := [\n", 1)[1].split("] ++ CnLaw.Generated.ValidityEvents.nationalVersions\n\ndef events", 1)[0]
+        definitions = {}
+        for line in rendered.splitlines():
+            if line.startswith("def ") and " : Version := " in line:
+                name, value = line[4:].split(" : Version := ", 1)
+                definitions[name] = value
+        return ["  " + definitions[line.strip().removesuffix(",")]
+                for line in block.splitlines() if line.strip()]
 
     def test_current_edition_without_event_has_commencement_and_digest(self):
         company = next(row for row in self.manifest["corpora"] if row["id"] == "company_law")

@@ -1,5 +1,7 @@
 # Lean 4 法律语义证明变异测试指南（Semantic Proof Mutation Testing）
 
+配套实验[用 Lean 反例修正本地模型提出的定理](semantic-llm-repair.md)支持无需模型的离线复验。
+
 [变异测试引擎](../scripts/semantic_mutation_check.py) · [8 大法律部门实测报告](../reports/semantic_mutation_benchmark.md) · [机器基准数据](../results/semantic_mutation/benchmark.json) · [单元测试](../scripts/tests/test_semantic_mutation_check.py) · [English](en/semantic-mutation-testing.md)
 
 在 [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739) 中，社区贡献者 `@zaenzhang` 提出了一个直击法律形式化验证核心的问题：**当法律语义模型中的关键条件被错误改写、甚至已经改变最终法律计算结果时，现有的 Lean 4 定理能否及时发现？**
@@ -16,7 +18,7 @@
    - `threshold_perturb`（法定阈值扰动）：对法定天数、月数、金额门槛施加 `+1`/`-1` 偏移，对比例/税率/加罚系数（如 `80%`、`3%`）施加比例偏移，并对 `gainFen = 0` 等零值守卫测试 `0 → 1`。
    - `guard_branch_swap`（守卫与分支互换）：互换布尔/命题连接词 `&&`↔`||`、`∧`↔`∨`，并对配平的 `if ... then ... else ...` 条件表达式互换真假分支。
    - `option_branch_omit`（返回值与枚举分支省略）：将 `some <expr>` 退化为 `none`、在带兜底分支的或模式（如 `| .stateCouncil | .militaryCommission | ... => true`）中逐个删除单一法定主体或文书类型，或将模式匹配臂塌缩至默认返回值。
-3. **零污染临时目录编译与下游 `.olean` 覆盖检验**：引擎从不在仓库内原地修改任何文件。所有变异源码均写入系统临时目录编译；开启 `--check-downstream` 时，引擎仅在临时目录构造只读符号链接镜像覆盖单个变异模块的 `.olean`，再通过 `LEAN_PATH` 隔离复编所有直接下游模块，完全不触动仓库的 `.lake/build`。
+3. **零污染临时目录编译与下游 `.olean` 覆盖检验**：引擎从不在仓库内原地修改任何文件。所有变异源码均写入系统临时目录编译；开启 `--check-downstream` 时，引擎仅在临时目录构造只读符号链接镜像覆盖单个变异模块的 `.olean`，再通过 `LEAN_PATH` 隔离复编纳入检查计划的直接下游模块（包括直接导入被变异模块的生成 `NormVerify` 入口，不计聚合根），完全不触动仓库的 `.lake/build`。生成器输入 `scripts/norm_verify_witnesses.lean` 若直接导入被变异模块，仅在 `downstream_unchecked_sources` 中单列，不独立编译。
 4. **诚实的三分法分类（杜绝虚增击杀率）**：
    - `KILLED`：变异后的模型作为替代法律规则通过自身类型与终止性检查，随后被本模块定理（`local`）或直接下游模块定理（`downstream`）拒绝，并记录精确的拦截定理名。
    - `SURVIVED`：变异后的模型在原模块及全部已检查下游模块中编译通过——发出**弱证明覆盖预警**，提示需要补充独立边界锚定理。
@@ -50,6 +52,8 @@
 
 ## 四、快速上手与扩展新算子
 
+要比较本地模型和二分法如何利用已证反例修正阈值，可按[语义 Agent 运行时与留出评测](semantic-agent-runtime.md)离线复验三组轨迹。
+
 在仓库根目录执行以下命令，即可离线核验基准一致性、对任意单个模块跑变异测试，或复现完整 8 部门基准：
 
 ```sh
@@ -74,3 +78,28 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 ```
 
 欢迎社区协作者在 [`scripts/semantic_mutation_check.py`](../scripts/semantic_mutation_check.py) 基础上继续扩展更多法律领域算子（例如 `min`↔`max` 封顶/保底互换、除数/取整方向切换、日期起算点 `±1` 偏移，以及针对幸存变异的自动边界锚定理补全）。
+
+## 五、存活变异改变了什么
+
+针对 [#1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739) 的追问，[回放工具](../scripts/semantic_survivor_feedback.py)用[固定观察条件](../scripts/semantic_survivor_cases.py)逐个核对存活变异。只在可信检出中运行。先构建导入依赖，再按需运行。无需模型密钥，不写入原模块或历史基准。
+
+```sh
+lake build CnLaw.Semantics.Social.LaborContract.Basic CnLaw.Semantics.Constitutional.Legislation.RecordReview
+python scripts/semantic_survivor_feedback.py --list
+python scripts/semantic_survivor_feedback.py --case social-03 --case constitutional-03
+python scripts/semantic_survivor_feedback.py --jobs 4 > survivor-feedback.json
+```
+
+回放先校验基准中的存活集合，再用选中模块的 SHA-256 和原引擎重建的变异指纹定位编辑。原模型须通过固定断言。变体须先通过模块原有证明，再被同一断言拒绝，最后由 Lean 正面证出不同的输出。每次只重编当前模块，不重跑下游或替换八部门基准。数值与主体例子如下。
+
+| 样本 | 对照和结果 |
+|---|---|
+| `social-03` | 固定期限 2 个月时两版均输出 0。恰满 3 个月时，将 `<` 改成 `≤` 使试用期上限从 1 个月变为 0。 |
+| `constitutional-03` | 删除主体枚举的一项后，`requestBody .stateCouncil` 从真变假，`.otherStateOrgan` 仍为假。 |
+| `economic-14` | 13 个月输入被两版校验器拒绝。直接调用金额函数得到 480000 分与 520000 分。两版均证明，所有通过 `valid` 的输入满足同一金额公式。 |
+| `social-24` | 对任意自然数 `n`，两版双倍工资差额月数均等于 `min (n - 1) 11`。在 1 个月处改变比较符不改变结果。 |
+| `property-control` | 单列的合成对照，未计入基准。第 100 日通知，第 159 日把未产生金额的 `none` 改成 `some 0`，第 160 日仍为 `some 1`（分）。 |
+
+**回放快照（Lean 4.36.0，基线 `34657066`）**。历史基准 167 个有效变异中有 32 个存活。这 32 个在模块内全部复现，新增断言检出 31 个输出差异。其中 `changed` 30 个（24 个模型计算、3 个输入校验、3 个研究性修法方案），`outside_valid_only` 1 个。另 1 个 `equivalent` 有全称证明。这些是针对已知变异设计的回归条件，不能外推未知样本检出率，也不代表法律存在缺陷或已获法学复核。
+
+**消费反馈**。JSON 版本 1 的 `cases` 包含基准项和单列对照。按 `source_sha256` 与 `fingerprint` 复核来源，查看 `input`、`expected`、`observed` 和 `control`。用 `assertion` 复查原行为，用 `counterexample` 定位变化。聚合只统计选中的基准项。退出码 0 表示所选案例均有结论，1 表示存在 `inconclusive`（查 `stage`、`diagnostic`），2 表示参数、来源或工具链预检失败。未找到反例、超时或编译失败都不能证明等价。反馈用于定位待补的模型约束，不自动修改定理。

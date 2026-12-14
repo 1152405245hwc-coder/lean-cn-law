@@ -207,7 +207,8 @@ shared Gregorian calendar functions
 | Newly accepted first-instance case on 2026-06-30 | Applicable |
 | Newly accepted first-instance case on 2026-07-01 | Applicable |
 | Established non-first-instance status after commencement | Outside scope |
-| Unknown acceptance date | Undetermined |
+| Unknown acceptance date, qualifying case type ruled out | Outside scope |
+| Unknown acceptance date, qualifying case type not ruled out | Undetermined |
 | Invalid date such as 2026-06-31 | Undetermined: invalid date |
 | Unknown first-instance status | Undetermined |
 

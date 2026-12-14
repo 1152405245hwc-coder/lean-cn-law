@@ -41,7 +41,7 @@ def art5Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨5, 0⟩
+    article := .ordinary 5
     paragraph := "1"
   }
   quotation :=
@@ -53,7 +53,7 @@ def art23p1Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "1"
   }
   quotation := "本解释自2026年6月30日起施行。"
@@ -64,7 +64,7 @@ def art23p2Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "2"
   }
   quotation :=
@@ -76,7 +76,7 @@ def art23p3Source : SourceText where
     law := .pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）"
     edition := "2026-03-17"
-    article := ⟨23, 0⟩
+    article := .ordinary 23
     paragraph := "3"
   }
   quotation :=
@@ -87,7 +87,7 @@ def art172Source : SourceText where
   provision := {
     law := .registered "cn_03_001"
     edition := "2020-05-28"
-    article := ⟨172, 0⟩
+    article := .ordinary 172
     paragraph := "1"
   }
   quotation :=
@@ -99,7 +99,7 @@ def generalArt28p1Source : SourceText where
     law := .pending "civil_code_general_interp"
       "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释"
     edition := "2021-12-30"
-    article := ⟨28, 0⟩
+    article := .ordinary 28
     paragraph := "1"
   }
   quotation :=
@@ -111,7 +111,7 @@ def generalArt28p2Source : SourceText where
     law := .pending "civil_code_general_interp"
       "最高人民法院关于适用《中华人民共和国民法典》总则编若干问题的解释"
     edition := "2021-12-30"
-    article := ⟨28, 0⟩
+    article := .ordinary 28
     paragraph := "2"
   }
   quotation :=

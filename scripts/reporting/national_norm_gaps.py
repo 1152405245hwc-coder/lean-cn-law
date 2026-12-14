@@ -61,11 +61,27 @@ def query_compiled(statutes: list[dict]) -> tuple[dict, list[dict]]:
     return header, laws
 
 
+def article_order(row: dict) -> tuple[int, int, str]:
+    # The mixed representation is used only for report sorting, never for
+    # adjacency; dotted identifiers remain strings and retain leading zeros.
+    article, suffix = row["article"], row["suffix"]
+    if type(article) is int and article >= 0 and type(suffix) is int and suffix >= 0:
+        return article, suffix, ""
+    if isinstance(article, str) and type(suffix) is int and suffix == 0:
+        from parsers import DOTTED
+        if re.fullmatch(DOTTED, article):
+            base, digits = article.split(".")
+            return int(base), 0, digits
+    raise ValueError(f"Invalid article identity: {article!r}, {suffix!r}")
+
+
 def check_section(law: dict, sec: dict) -> None:
-    base, suffix = sec["article"], sec["suffix"]
+    base, suffix, dot = article_order(sec)
     key = f"art{base}" if base else "body"
     if suffix:
         key += f"_{suffix}"
+    if dot:
+        key += f".{dot}"
     if (
         sec["id"] != f"{law['law_id']}#{key}"
         or (base == 0) != law["is_unnumbered_body"]
@@ -148,7 +164,7 @@ def report(index: dict, header: dict, laws: list[dict]) -> dict:
     if totals["statutes"] != header["compiled_statutes"]:
         raise ValueError("S and N index statute counts differ")
     totals["missing_paragraphs"] = len(gaps)
-    gaps.sort(key=lambda g: (g["law_id"], g["article"], g["suffix"], g["paragraph"]))
+    gaps.sort(key=lambda g: (g["law_id"], *article_order(g), g["paragraph"]))
     return dict(pinned_mirror_commit=header["pinned_mirror_commit"], as_of_date=header["as_of_date"],
                 totals=totals, gaps=gaps)
 

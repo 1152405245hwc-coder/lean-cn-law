@@ -19,12 +19,13 @@ STAGES = {
         ("build_site.py", "--exclude-phase3"),
     ),
     "checks": (
-        ("build_site.py", "--check-topic"),
+        ("build_site.py", "--check-topic", "--check-links"),
         ("search_boundaries.py", "--check"),
         ("sync_contributors.py", "--check"),
     ),
     "departments": (("check_department_builds.py",),),
     "core": (("verify.py",),),
+    "core-proofs": (("verify.py", "--external-regressions"),),
     "national": (("verify_national.py",),),
 }
 # Locally, the topic site check and verify.py check generated files on disk.

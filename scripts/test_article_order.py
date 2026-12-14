@@ -5,7 +5,7 @@ import unicodedata
 import unittest
 
 from citation_index import ARTICLE_KEY_RE, query, render_citation_index
-from parsers import (ArticleId, ArticleMap, Coverage, article_label, article_parts,
+from parsers import (ArticleId, ArticleMap, Coverage, article_label, article_parts, lean_article_id,
                      extract_refs_for_corpus, parse_article_label, parse_single_markdown)
 
 
@@ -135,19 +135,41 @@ class ArticleOrderTests(unittest.TestCase):
 def lean_article_order_checks():
     """Compare the kernel against the importer's results, including negative cases."""
     def key(n):
-        if isinstance(n, ArticleId) and n.dot:
-            return f'(.dotted {n.base} "{n.dot}")'
-        base, suffix = article_parts(n)
-        return f"(.numbered ⟨{base}, {suffix}⟩)"
+        return lean_article_id(n)
 
-    lines = ["import CnLaw.Kernel.Index", "import CnLaw.Kernel.Edition", "open CnLaw"]
+    lines = ["import CnLaw.Kernel.Index", "import CnLaw.Kernel.LawSource", "open CnLaw"]
+    # Cross the actual importer -> skeleton formatter -> unified article
+    # identity -> law source/position boundary on the official R4 headings.
+    # The sample is not a full corpus or a verified normative snapshot.
+    from build_national_skeleton import format_sec_def
+    for row in parse(R4, HEADINGS, CHECKED).values():
+        lines.append(format_sec_def("ccar-r4-heading-fixture", row))
+    lines.append("""
+example : s_91_dot_3.articleId = ArticleId.dotted 91 "3" := by decide
+example : s_91_dot_3.articleId ≠ ArticleId.inserted 91 3 := by decide
+example : s_91_dot_3.articleId ≠ ArticleId.dotted 91 "03" := by decide
+example : ArticleId.key (.dotted 91 "400") = "91.400" := by decide
+example : (⟨91, 0⟩ : ArticleId) = ArticleId.ordinary 91 := by decide
+example : (⟨91, 3⟩ : ArticleId) = ArticleId.inserted 91 3 := by decide
+example : (96 : ArticleId) = ArticleId.ordinary 96 := rfl
+example : ArticleId.body = (⟨0, 0⟩ : ArticleId) := by decide
+example : ArticleId.followedBy (.dotted 91 "1") (.dotted 91 "3") = false := by decide
+example :
+    let source : LawSource.SourceText :=
+      ⟨⟨.pending "CCAR-91-R4" "一般运行和飞行规则", "2022-07-01",
+         .dotted 91 "3", "0"⟩, "第91.3条"⟩
+    let p : TextPosition := ⟨"ccar-r4-heading-fixture", "test-digest", s_91_dot_3.articleId, []⟩
+    (LawSource.PositionedSource.mk p source).addressMatches = true ∧
+      p.datedTarget? (fun _ => some "test-digest") = none ∧
+      (LawSource.PositionedSource.mk { p with article := .inserted 91 3 } source).addressMatches = false := by decide
+""")
     # Two observation days only. The start of this sample is not an enactment date.
     for name, span in AMENDMENT.items():
         rows = ", ".join(f"({key(n)}, .unknown)" for n in span)
         ident = "beforeChange" if name == BEFORE else "afterChange"
         lines.append(f'def {ident} : ArticleSpan := ⟨"{name}", "selection", [{rows}]⟩')
     lines.append("""
-def selectedOn (day : Edition.Day) (id : ArticleKey) : Option Status :=
+def selectedOn (day : Edition.Day) (id : ArticleId) : Option Status :=
   let samples : List Edition.Version := [
     ⟨"CCAR-91", beforeChange.corpus, "", 20181231, some (20190101, .superseded)⟩,
     ⟨"CCAR-91", afterChange.corpus, "", 20190101, none⟩]

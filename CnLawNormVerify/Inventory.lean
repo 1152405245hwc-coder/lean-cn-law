@@ -51,14 +51,24 @@ private def parseCheckedFile (env : Environment) (path : System.FilePath) :
   return (source, commands)
 
 /-- The supported command subset contains no user-defined command elaborators. -/
-private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attributeMetadata : Bool := false) :
+private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attributeMetadata : Bool := false)
+    (compatibilityMetadata : Bool := false) :
     Except String (Array (Nat × Nat)) := do
   let kind := cmd.getKind
   if attributeMetadata && kind == ``Parser.Command.initialize then return #[]
+  -- Lean's built-in module deprecation records metadata only; unlike an
+  -- arbitrary command elaborator it cannot introduce a theorem.
+  if kind == ``Parser.Command.deprecated_module then return #[]
+  -- These two compatibility modules export aliases of canonical declarations,
+  -- not new constants/proofs. Keeping actual Lean aliases also preserves the
+  -- downstream simplifier's original names rather than inserting reducible wrappers.
+  if compatibilityMetadata && kind == ``Parser.Command.export then return #[]
   -- The designated metadata module may declare the argument grammar of its
-  -- auxiliary classification attribute, not new theorem/command elaborators.
+  -- auxiliary classification, versioned-mapping and deferral request attributes, not new
+  -- theorem/command elaborators.
   if attributeMetadata && kind == ``Parser.Command.syntax &&
-      cmd[5][0][3].getId == `legal_auxiliary && cmd[9].getId == `attr then return #[]
+      #[`legal_auxiliary, `legal_versioned_mapping, `norm_verify_defer].contains cmd[5][0][3].getId &&
+      cmd[9].getId == `attr then return #[]
   if kind == ``Parser.Command.declaration then
     let decl := cmd[1]
     if decl.isOfKind ``Parser.Command.theorem then
@@ -73,10 +83,10 @@ private partial def theoremSpans (cmd : Syntax) (replay : Bool := false) (attrib
     return #[]
   if kind == ``Parser.Command.mutual then
     let mut result := #[]
-    for child in cmd[1].getArgs do result := result ++ (← theoremSpans child replay attributeMetadata)
+    for child in cmd[1].getArgs do result := result ++ (← theoremSpans child replay attributeMetadata compatibilityMetadata)
     return result
   if kind == ``Parser.Command.in then
-    return (← theoremSpans cmd[0] replay attributeMetadata) ++ (← theoremSpans cmd[2] replay attributeMetadata)
+    return (← theoremSpans cmd[0] replay attributeMetadata compatibilityMetadata) ++ (← theoremSpans cmd[2] replay attributeMetadata compatibilityMetadata)
   if replay && #[``Parser.Command.eval, ``Parser.Command.evalBang, ``Parser.Command.check,
       ``Parser.Command.guardCmd].contains kind then
     return #[]
@@ -128,7 +138,9 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     sources := sources.insert mod source
     let mut spans := #[]
     for cmd in commands do
-      match theoremSpans cmd (attributeMetadata := mod == `CnLaw.Kernel.LegalModel.Attributes) with
+      match theoremSpans cmd (attributeMetadata := mod == `CnLaw.Kernel.LegalModel.Attributes)
+        (compatibilityMetadata := mod == `CnLaw.Kernel.TemporalValidity ||
+          mod == `CnLaw.Generated.DatedReferenceData) with
       | .error message => throwError "{mod}: {message}"
       | .ok found => spans := spans ++ found
     expectedSpans := expectedSpans.insert mod spans

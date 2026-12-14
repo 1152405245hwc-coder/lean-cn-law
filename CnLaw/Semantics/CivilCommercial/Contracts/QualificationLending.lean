@@ -29,7 +29,7 @@ def art3p1 : SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨3, 0⟩, "1"⟩
+      "2026-03-17", .ordinary 3, "1"⟩
   quotation :=
     "建筑施工企业出借资质或者以其他方式允许他人以本企业名义承揽工程，人民法院应当认定出借资质、允许使用本企业名义的合同无效。建筑施工企业主张约定的资质借用费、使用费的，人民法院不予支持。"
 
@@ -38,7 +38,7 @@ def art3p2 : SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨3, 0⟩, "2"⟩
+      "2026-03-17", .ordinary 3, "2"⟩
   quotation :=
     "建设工程质量合格，借用资质的单位或者个人参照其与建筑施工企业就支付工程款项的约定请求建筑施工企业支付折价补偿款的，人民法院依法予以支持。"
 
@@ -47,7 +47,7 @@ def art23p1 : SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨23, 0⟩, "1"⟩
+      "2026-03-17", .ordinary 23, "1"⟩
   quotation := "本解释自2026年6月30日起施行。"
 
 @[legal_source]
@@ -55,7 +55,7 @@ def art23p2 : SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨23, 0⟩, "2"⟩
+      "2026-03-17", .ordinary 23, "2"⟩
   quotation :=
     "本解释施行后，人民法院新受理的一审建设工程施工合同纠纷案件，适用本解释。"
 
@@ -64,28 +64,28 @@ def art23p3 : SourceText where
   provision :=
     ⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-      "2026-03-17", ⟨23, 0⟩, "3"⟩
+      "2026-03-17", .ordinary 23, "3"⟩
   quotation :=
     "本解释施行后，最高人民法院以前发布的司法解释与本解释不一致的，以本解释为准。"
 
 @[legal_source]
 def civilCode153p1 : SourceText where
   provision :=
-    ⟨.registered "cn_03_001", "2020-05-28", ⟨153, 0⟩, "1"⟩
+    ⟨.registered "cn_03_001", "2020-05-28", .ordinary 153, "1"⟩
   quotation :=
     "违反法律、行政法规的强制性规定的民事法律行为无效。但是，该强制性规定不导致该民事法律行为无效的除外。"
 
 @[legal_source]
 def civilCode157p1 : SourceText where
   provision :=
-    ⟨.registered "cn_03_001", "2020-05-28", ⟨157, 0⟩, "1"⟩
+    ⟨.registered "cn_03_001", "2020-05-28", .ordinary 157, "1"⟩
   quotation :=
     "民事法律行为无效、被撤销或者确定不发生效力后，行为人因该行为取得的财产，应当予以返还；不能返还或者没有必要返还的，应当折价补偿。有过错的一方应当赔偿对方由此所受到的损失；各方都有过错的，应当各自承担相应的责任。法律另有规定的，依照其规定。"
 
 @[legal_source]
 def civilCode793p1 : SourceText where
   provision :=
-    ⟨.registered "cn_03_001", "2020-05-28", ⟨793, 0⟩, "1"⟩
+    ⟨.registered "cn_03_001", "2020-05-28", .ordinary 793, "1"⟩
   quotation :=
     "建设工程施工合同无效，但是建设工程经验收合格的，可以参照合同关于工程价款的约定折价补偿承包人。"
 
@@ -93,7 +93,7 @@ def civilCode793p1 : SourceText where
 def buildingLaw26p2 : SourceText where
   provision :=
     ⟨.registered "cn_05_029",
-      "2019-04-23", ⟨26, 0⟩, "2"⟩
+      "2019-04-23", .ordinary 26, "2"⟩
   quotation :=
     "禁止建筑施工企业超越本企业资质等级许可的业务范围或者以任何形式用其他建筑施工企业的名义承揽工程。禁止建筑施工企业以任何形式允许其他单位或者个人使用本企业的资质证书、营业执照，以本企业的名义承揽工程。"
 
@@ -102,7 +102,7 @@ def interp1Art1p1 : SourceText where
   provision :=
     ⟨.pending "construction_contract_interp1"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（一）",
-      "2020-12-25", ⟨1, 0⟩, "1"⟩
+      "2020-12-25", .ordinary 1, "1"⟩
   quotation :=
     "（二）没有资质的实际施工人借用有资质的建筑施工企业名义的；"
 
@@ -281,7 +281,7 @@ structure CompensationAssessment where
 @[legal_model]
 def applicability (f : Facts) : TimeOutcome Bool :=
   match f.received with
-  | none => .unknown .unverifiedFact
+  | none => if f.firstInstanceConstructionCase = .refuted then .determined false else .unknown .unverifiedFact
   | some d =>
     if d.valid = false then
       .unknown .invalidDate
@@ -331,14 +331,16 @@ def requireFact (e : Epistemic) (answer : Result) : Result :=
   match e with
   | .confirmed => answer
   | .refuted => .conditionRefuted
-  | .unverified => .missingEvidence
+  | .unverified => match answer with
+    | .conditionRefuted | .notClaimed => answer
+    | _ => .missingEvidence
 
 @[legal_model]
 def requireClaim (e : Epistemic) (answer : Result) : Result :=
   match e with
   | .confirmed => answer
   | .refuted => .notClaimed
-  | .unverified => .missingEvidence
+  | .unverified => if answer = .conditionRefuted then .conditionRefuted else .missingEvidence
 
 @[legal_model]
 def contractResult (f : Facts) : Result :=
@@ -448,7 +450,8 @@ theorem art23_on_or_after_effective
 
 theorem art23_missing_date
     (f : Facts) (hd : f.received = none) :
-    applicabilityBinding.expected f = .unknown .unverifiedFact := by
+    applicabilityBinding.expected f =
+      (if f.firstInstanceConstructionCase = .refuted then .determined false else .unknown .unverifiedFact) := by
   simp [applicabilityBinding, applicability, hd]
 
 theorem art23_invalid_date
@@ -615,7 +618,8 @@ theorem art3p2_quality_unverified
     (hq : f.quality = .unverified) :
     compensationBinding.expected f kind =
       ⟨.missingEvidence, .missingEvidence⟩ := by
-  simp [compensationBinding, compensationResult, compensationRoute,
+  cases hp : f.paymentAgreement <;>
+   simp [hp, compensationBinding, compensationResult, compensationRoute,
     specificCompensation, withScope, hs, requireFact, requireClaim,
     hl, hc, hq]
 
@@ -630,6 +634,21 @@ theorem art3p2_quality_refuted
   simp [compensationBinding, compensationResult, compensationRoute,
     specificCompensation, withScope, hs, requireFact, requireClaim,
     hl, hc, hq]
+
+theorem art3_refuted_with_unknown_lending
+    (f : Facts) (k : FeeKind) (b : BorrowerKind)
+    (hs : applicabilityBinding.expected f = .determined true)
+    (hl : lendingStatus f = .unverified) :
+    (f.feeClaim k = .refuted → feeBinding.expected f k = .notClaimed) ∧
+    (f.feeClaim k = .confirmed → f.feeAgreed k = .refuted →
+      feeBinding.expected f k = .conditionRefuted) ∧
+    (f.compensationClaim b = .refuted → compensationBinding.expected f b =
+      ⟨.notClaimed, .notClaimed⟩) ∧
+    (f.compensationClaim b = .confirmed → f.quality = .refuted →
+      compensationBinding.expected f b = ⟨.conditionRefuted, .conditionRefuted⟩) := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;>
+    simp_all [feeBinding, feeResult, compensationBinding, compensationResult,
+      compensationRoute, specificCompensation, withScope, requireFact, requireClaim]
 
 theorem art3p2_route_independent_of_fee_claims
     (f : Facts) (kind : BorrowerKind)

@@ -14,6 +14,18 @@ import check_semantics_conformance as conformance
 
 
 class SemanticsConformanceTransitionTests(unittest.TestCase):
+    def test_module_build_batches_preserve_all_imports_and_platform_budget(self):
+        modules = [f"CnLaw.Semantics.Economic.Fixture{i}" for i in range(900)]
+        self.assertEqual(conformance.module_build_batches(modules, platform="posix"), [modules])
+        windows = conformance.module_build_batches(modules, platform="nt")
+        self.assertEqual([m for batch in windows for m in batch], modules)
+        self.assertTrue(all(len(batch) <= 140 for batch in windows))
+        long_modules = [f"CnLaw.Semantics.{('X' * 300)}{i}" for i in range(500)]
+        posix = conformance.module_build_batches(long_modules, platform="posix")
+        self.assertGreater(len(posix), 1)
+        self.assertEqual([m for batch in posix for m in batch], long_modules)
+        self.assertTrue(all(sum(len(m.encode()) + 1 for m in batch) <= 60_000 for batch in posix))
+
     def _write_manifest(self, root: Path, payload: dict) -> Path:
         path = root / "transition.json"
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -72,6 +84,52 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
                 conformance.is_grandfathered_pr(1868, today=date(2026, 12, 14), manifest_path=manifest),
                 (False, None),
             )
+
+    def test_new_normverify_transition_only_allows_frozen_topic_scope(self) -> None:
+        file = "CnLaw/Semantics/Demo.lean"
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = self._write_manifest(Path(tmp), {
+                "expires_on": "2026-12-28",
+                "excluded_negative_controls": [1856, 2074],
+                "grandfathered_prs": [123],
+                "semantics_paths": {"123": [file]},
+            })
+            def decision(number, paths, today=date(2026, 12, 14)):
+                return conformance.new_gate_transition(number, set(paths), today=today, manifest_path=manifest)
+            self.assertEqual(decision(123, [file, "CnLaw/Generated/Demo.lean"]), (True, "2026-12-28"))
+            for number, paths in (
+                (124, [file]), (None, [file]), (2074, [file]), (1856, [file]),
+                (123, ["README.md"]), (123, [file, "CnLaw/Semantics/New.lean"]),
+                (123, [file, "scripts/check_semantics_conformance.py"]),
+                (123, [file, "CnLaw/Kernel/Organization.lean"]),
+                (123, [file, ".github/workflows/ci.yml"]),
+            ):
+                self.assertEqual(decision(number, paths), (False, None))
+            self.assertEqual(decision(123, [file], date(2026, 12, 29)), (False, None))
+
+    def test_excluded_pr_does_not_probe_git_diff(self) -> None:
+        # The actual #2074 Actions event is present even while unit tests run.
+        # Neither this PR nor an unlisted PR should run a transitional scope probe.
+        with patch.object(conformance.subprocess, "check_output", side_effect=AssertionError("unexpected diff")):
+            self.assertEqual(conformance.new_gate_transition_for_base("HEAD~1", 2074), (False, None))
+            self.assertEqual(conformance.new_gate_transition_for_base("HEAD~1", 999999), (False, None))
+
+    def test_new_normverify_transition_cli_emits_checked_output(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "output"
+            summary = Path(tmp) / "summary"
+            with patch.dict(conformance.os.environ, {"GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(summary)}), \
+                 patch.object(conformance, "detect_pr_number", return_value=123), \
+                 patch.object(conformance, "new_gate_transition_for_base", return_value=(True, "2026-12-28")):
+                self.assertEqual(conformance.main(["--new-gate-transition-base", "base"]), 0)
+            self.assertEqual(out.read_text(), "advisory=true\n")
+            self.assertIn("旧门禁仍严格执行", summary.read_text())
+            out.unlink()
+            with patch.dict(conformance.os.environ, {"GITHUB_OUTPUT": str(out)}), \
+                 patch.object(conformance, "detect_pr_number", return_value=None), \
+                 patch.object(conformance, "new_gate_transition_for_base", return_value=(False, None)):
+                self.assertEqual(conformance.main(["--new-gate-transition-base", "base"]), 0)
+            self.assertEqual(out.read_text(), "advisory=false\n")
 
     def test_overlap_between_grandfathered_and_excluded_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -173,6 +231,9 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             captured_drivers: list[str] = []
 
             def fake_run(cmd, **kwargs):
+                if cmd[:2] == ["git", "show"]:
+                    # Demo is a new module absent from the baseline.
+                    return subprocess.CompletedProcess(cmd, 128, stdout=b"")
                 if cmd[:3] == ["lake", "env", "lean"]:
                     captured_drivers.append(Path(cmd[3]).read_text(encoding="utf-8"))
                     if kwargs.get("stdout") == subprocess.PIPE:
@@ -193,7 +254,7 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
                 patch.object(conformance, "scripts_lean_violations", return_value=[]),
                 patch.object(conformance, "changed_modules", return_value=["CnLaw.Semantics.Demo"]),
                 patch.object(conformance.subprocess, "run", side_effect=fake_run),
-                patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": str(summary_file)}, clear=False),
+                patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": str(summary_file), "GITHUB_EVENT_NAME": ""}, clear=False),
                 patch.object(sys, "stdout", buf),
             ):
                 rc_grandfathered = conformance.main([
@@ -210,7 +271,7 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             self.assertEqual(rc_grandfathered, 0)
             self.assertEqual(rc_strict, 0)
             self.assertEqual(len(captured_drivers), 2)
-            self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true', captured_drivers[0])
+            self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true true', captured_drivers[0])
             self.assertNotIn('"." true', captured_drivers[1])
             self.assertIn("::warning::Pre-#1864 grandfathered PR #1868: 2 Semantics conformance", buf.getvalue())
             self.assertIn("PR #1868", summary_file.read_text(encoding="utf-8"))
@@ -227,6 +288,9 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             )
 
             def fake_run(cmd, **kwargs):
+                if cmd[:2] == ["git", "show"]:
+                    # Demo is a new module absent from the baseline.
+                    return subprocess.CompletedProcess(cmd, 128, stdout=b"")
                 if cmd[:3] == ["lake", "env", "lean"]:
                     return subprocess.CompletedProcess(cmd, 1, stdout="fatal type error\n")
                 return subprocess.CompletedProcess(cmd, 0)
@@ -236,6 +300,7 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
                 patch.object(conformance, "scripts_lean_violations", return_value=[]),
                 patch.object(conformance, "changed_modules", return_value=["CnLaw.Semantics.Demo"]),
                 patch.object(conformance.subprocess, "run", side_effect=fake_run),
+                patch.dict("os.environ", {"GITHUB_EVENT_NAME": ""}, clear=False),
                 patch.object(sys, "stdout", buf),
                 self.assertRaises(subprocess.CalledProcessError),
             ):

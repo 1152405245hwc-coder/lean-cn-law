@@ -113,6 +113,28 @@ def article_parts(number: ArticleNumber) -> tuple[int, int]:
     return number, 0
 
 
+def lean_article_id(number: ArticleNumber) -> str:
+    """Emit the unified typed article identity without legacy sentinel syntax."""
+    if isinstance(number, ArticleId) and number.dot:
+        return f'(.dotted {number.base} "{number.dot}")'
+    base, suffix = article_parts(number)
+    if base == 0:
+        return "ArticleId.body"
+    return f"(.inserted {base} {suffix})" if suffix else f"(.ordinary {base})"
+
+
+def lean_section_components(number: ArticleNumber) -> tuple[int, str, str]:
+    """Compatibility Sec fields and a collision-free Lean identifier component.
+
+    Old numbered skeletons retain their exact generated spelling; a dotted
+    article uses a typed extension, never the legacy numeric suffix.
+    """
+    if isinstance(number, ArticleId) and number.dot:
+        return number.base, f'(.dotted "{number.dot}" (by decide))', f"{number.base}_dot_{number.dot}"
+    base, suffix = article_parts(number)
+    return base, str(suffix), f"{base}_{suffix}" if suffix else str(base)
+
+
 def article_sort_key(number: ArticleNumber) -> tuple[int, int, str]:
     """Stable report ordering only. Never infer adjacency from this key."""
     if isinstance(number, ArticleId):

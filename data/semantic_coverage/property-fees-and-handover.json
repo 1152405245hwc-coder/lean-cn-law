@@ -1,0 +1,20 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "944",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection",
+    "theorem": "CnLaw.Semantics.PropertyFeeCollection.escalation_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "946",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt",
+    "theorem": "CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art946_termination_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "949",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.CoOwnerTerminatePropertyMgmt",
+    "theorem": "CnLaw.Semantics.CoOwnerTerminatePropertyMgmt.art949_breach_bars_post_termination_fee"
+  }
+]
