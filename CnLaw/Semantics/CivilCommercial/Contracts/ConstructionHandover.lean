@@ -35,47 +35,47 @@ open CnLaw.Semantics.Shared.ActionVocabulary
 def art15p1Source : SourceText :=
   ⟨⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-    "2026-03-17", ⟨15, 0⟩, "1"⟩,
+    "2026-03-17", .ordinary 15, "1"⟩,
     "建设工程施工合同解除后，发包人请求承包人移交施工现场、施工资料等的，人民法院依法予以支持。"⟩
 
 @[legal_source]
 def art15p2Source : SourceText :=
   ⟨⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-    "2026-03-17", ⟨15, 0⟩, "2"⟩,
+    "2026-03-17", .ordinary 15, "2"⟩,
     "承包人退场前，当事人申请证据保全的，人民法院应当依照民事诉讼法第八十四条的规定处理。"⟩
 
 @[legal_source]
 def art23p1Source : SourceText :=
   ⟨⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-    "2026-03-17", ⟨23, 0⟩, "1"⟩,
+    "2026-03-17", .ordinary 23, "1"⟩,
     "本解释自2026年6月30日起施行。"⟩
 
 @[legal_source]
 def art23p2Source : SourceText :=
   ⟨⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-    "2026-03-17", ⟨23, 0⟩, "2"⟩,
+    "2026-03-17", .ordinary 23, "2"⟩,
     "本解释施行后，人民法院新受理的一审建设工程施工合同纠纷案件，适用本解释。"⟩
 
 @[legal_source]
 def art23p3Source : SourceText :=
   ⟨⟨.pending "construction_contract_interp2"
       "最高人民法院关于审理建设工程施工合同纠纷案件适用法律问题的解释（二）",
-    "2026-03-17", ⟨23, 0⟩, "3"⟩,
+    "2026-03-17", .ordinary 23, "3"⟩,
     "本解释施行后，最高人民法院以前发布的司法解释与本解释不一致的，以本解释为准。"⟩
 
 @[legal_source]
 def civilCode566p1Source : SourceText :=
   ⟨⟨.registered "cn_03_001",
-    "2020-05-28", ⟨566, 0⟩, "1"⟩,
+    "2020-05-28", .ordinary 566, "1"⟩,
     "合同解除后，尚未履行的，终止履行；已经履行的，根据履行情况和合同性质，当事人可以请求恢复原状或者采取其他补救措施，并有权请求赔偿损失。"⟩
 
 @[legal_source]
 def civilCode567Source : SourceText :=
   ⟨⟨.registered "cn_03_001",
-    "2020-05-28", ⟨567, 0⟩, "1"⟩,
+    "2020-05-28", .ordinary 567, "1"⟩,
     "合同的权利义务关系终止，不影响合同中结算和清理条款的效力。"⟩
 
 /--
@@ -86,19 +86,19 @@ def civilCode567Source : SourceText :=
 @[legal_source]
 def civilProcedure84p1Source : SourceText :=
   ⟨⟨.registered "cn_09_003",
-    "2024-01-01", ⟨84, 0⟩, "1"⟩,
+    "2024-01-01", .ordinary 84, "1"⟩,
     "在证据可能灭失或者以后难以取得的情况下，当事人可以在诉讼过程中向人民法院申请保全证据，人民法院也可以主动采取保全措施。"⟩
 
 @[legal_source]
 def civilProcedure84p2Source : SourceText :=
   ⟨⟨.registered "cn_09_003",
-    "2024-01-01", ⟨84, 0⟩, "2"⟩,
+    "2024-01-01", .ordinary 84, "2"⟩,
     "因情况紧急，在证据可能灭失或者以后难以取得的情况下，利害关系人可以在提起诉讼或者申请仲裁前向证据所在地、被申请人住所地或者对案件有管辖权的人民法院申请保全证据。"⟩
 
 @[legal_source]
 def civilProcedure84p3Source : SourceText :=
   ⟨⟨.registered "cn_09_003",
-    "2024-01-01", ⟨84, 0⟩, "3"⟩,
+    "2024-01-01", .ordinary 84, "3"⟩,
     "证据保全的其他程序，参照适用本法第九章保全的有关规定。"⟩
 
 /-! ## 二、第二十三条：解释的时间及案件范围 -/

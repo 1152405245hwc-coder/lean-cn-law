@@ -88,7 +88,7 @@ class TopicBaseValidationTests(unittest.TestCase):
                     EN_SITE_DIR=self.root / "site/en", ARCHIVE_DIGESTS={},
                     ZH_DOC_SPECS=[], EN_DOC_SPECS=[], REDIRECT_SPECS=[],
                 ))
-                stack.enter_context(patch.object(build_review, "build"))
+                stack.enter_context(patch.object(build_review, "render_outputs", return_value=[]))
                 stack.enter_context(patch.object(build_site, "_load_dashboard_data"))
                 stack.enter_context(patch.object(build_site, "render_phase3_research",
                                                 side_effect=lambda lang: f"<html>fresh {lang}</html>\n"))

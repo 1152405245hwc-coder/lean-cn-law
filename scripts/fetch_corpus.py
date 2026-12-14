@@ -46,6 +46,7 @@ class RepealAuthorityEvidence:
     paragraph: int
     sentence: str
     source_sha256: str
+    timing: str | None = None
 
 
 @dataclass(frozen=True)
@@ -1619,6 +1620,7 @@ SPECS: List[CorpusSpec] = [
                     sentence="《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》"
                              "（法释〔2020〕26号）第三十二条第一款同时废止。",
                     source_sha256="4ccd4c85abdb96c41183004340b8fae6e4ccf683e21a5b96d09c7263df6b2540",
+                    timing="simultaneous_commencement",
                 ),
             ),
         ),
