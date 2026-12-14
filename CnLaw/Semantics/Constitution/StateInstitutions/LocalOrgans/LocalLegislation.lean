@@ -104,29 +104,27 @@ def ordinaryLocalPowersReading : CnLaw.Interpretation.Reading CnLaw.LawSource.So
     ⟨source2004Art100p1,.historicalText,"2004年文本未明列设区市；不据此否定其他法源的权限。"⟩]
   externalFacts := ["适用版本、机关与地域、各上位法抵触认定、设区市法定权限、实际备案或批准。"]
 
-/-- 将同条不同款的已绑定范围组合，仍保留省级与市级两个分量及各自映射。 -/
-@[legal_model] def currentLocalRegionsBinding : CnLaw.LegalModel (List Region × List Region) :=
-  ⟨ordinaryLocalPowersReading, (provincialLegislationScope.expected, cityLegislationScope.expected)⟩
-
-/-- 2004版只明列省、直辖市，市级分量不由该版第100条成立。 -/
-@[legal_model] def historicLocalRegionParts : CnLaw.LegalModel (List Region × List Region) :=
-  ⟨historicLocalRegionsBinding.reading, (historicLocalRegionsBinding.expected, [])⟩
-
-@[legal_auxiliary "聚合第100条各版实际绑定的地域范围"]
-def localRegionRules := [historicLocalRegionParts, currentLocalRegionsBinding]
+/-- 同一判定中分别保留省级与市级两个分量、各自原文映射；不复制权限计算。 -/
+@[legal_versioned_model]
+def localRegionModel :=
+  CnLaw.LegalModel.Versioned.ofCases constitutionFamily
+    (fun (parts : List Region × List Region) => parts) [
+      (historicLocalRegionsBinding.reading, (historicLocalRegionsBinding.expected, [])),
+      (ordinaryLocalPowersReading, (provincialLegislationScope.expected, cityLegislationScope.expected))
+    ]
 
 @[legal_auxiliary "仅由当前规则组的实际版别绑定限定地域权限输入"]
 abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
-  (CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily localRegionRules)
+  localRegionModel.supported
 
 @[legal_model] def expressRegions (edition : Edition) : List Region :=
   let parts := CnLaw.LegalModel.expectedAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily localRegionRules edition
+    CnLaw.Semantics.Constitution.constitutionFamily localRegionModel.rules edition
   parts.1 ++ parts.2
 
 -- 现行两款绑定的历史辅助材料不能使未提供的旧版规则自动可用。
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    [currentLocalRegionsBinding] .amended2004 = none := by decide
+    [localRegionModel.case1] .amended2004 = none := by decide
 
 /-- 依第100条列明的主体范围确定机关类别，不判断具体人员或措施。 -/
 @[legal_model] def expressBodies : List Body := [.congress,.standingCommittee]

@@ -21,21 +21,9 @@ open CnLaw.LawSource (SourceText)
 
 /-! ## 共用类型 -/
 
-@[legal_source] def source2004Art65p8 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨65,0⟩ "8"
-    "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、审判机关和检察机关的职务。"
 
-@[legal_source] def incompatibilitySource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨65,0⟩ "8"
-    "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、监察机关、审判机关和检察机关的职务。"
 
-@[legal_source] def source2004Art67p1Item6 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨67,0⟩ "1"
-    "（六）监督国务院、中央军事委员会、最高人民法院和最高人民检察院的工作；"
 
-@[legal_source] def oversightSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨67,0⟩ "1"
-    "（六）监督国务院、中央军事委员会、国家监察委员会、最高人民法院和最高人民检察院的工作；"
 
 /-- 第65条末款的机关职务类别；跨版全集包含后版新增监察机关，具体版别另行筛选。 -/
 @[legal_model, legal_non_action] inductive OfficeClass where
@@ -60,29 +48,29 @@ def incompatibilityReadingFor (source : SourceText) (conclusion : String) :
     assumptions := ["OfficeClass 表示2004和2018所列机关类别的并集；构造子存在不代表某版已明列。"]
     externalFacts := ["同一人在同一期间的常委会成员身份、实际任职及机关类别。"] }
 
-@[legal_model] def historicIncompatibilityBinding : CnLaw.LegalModel (List OfficeClass) :=
-  ⟨incompatibilityReadingFor source2004Art65p8 "常委会组成人员不得担任行政、审判、检察机关职务。",
-   [.administration, .adjudication, .prosecution]⟩
-
-@[legal_model] def incompatibilityBinding : CnLaw.LegalModel (List OfficeClass) :=
-  ⟨incompatibilityReadingFor incompatibilitySource "常委会组成人员不得担任行政、监察、审判、检察机关职务。",
-   [.administration, .supervision, .adjudication, .prosecution]⟩
-
-@[legal_auxiliary "聚合第65条末款各版实际绑定的兼职限制"]
-def incompatibilityRules := [historicIncompatibilityBinding, incompatibilityBinding]
+@[legal_versioned_model]
+def incompatibilityModel :=
+  CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (offices : List OfficeClass) => offices) [
+    .at .amended2004 ⟨65,0⟩ "8" "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、审判机关和检察机关的职务。"
+      (fun source => incompatibilityReadingFor source "常委会组成人员不得担任行政、审判、检察机关职务。")
+      [.administration,.adjudication,.prosecution],
+    .at .amended2018 ⟨65,0⟩ "8" "全国人民代表大会常务委员会的组成人员不得担任国家行政机关、监察机关、审判机关和检察机关的职务。"
+      (fun source => incompatibilityReadingFor source "常委会组成人员不得担任行政、监察、审判、检察机关职务。")
+      [.administration,.supervision,.adjudication,.prosecution]
+  ] (projectionNames := ["historicIncompatibilityBinding","incompatibilityBinding"])
 
 @[legal_auxiliary "兼职限制的输入由该项实际绑定派生，不引用其他权力的版别名单"]
 abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
-  (CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily incompatibilityRules)
+  incompatibilityModel.supported
 
 def incompatibilityReading (edition : Edition) : CnLaw.Interpretation.Reading SourceText :=
   (CnLaw.LegalModel.ruleAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily incompatibilityRules edition).reading
+    CnLaw.Semantics.Constitution.constitutionFamily incompatibilityModel.rules edition).reading
 
 /-- 按实际绑定版本给出兼职禁止的完整明列范围。 -/
 @[legal_model] def incompatibleOffices (edition : Edition) : List OfficeClass :=
   CnLaw.LegalModel.expectedAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily incompatibilityRules edition
+    CnLaw.Semantics.Constitution.constitutionFamily incompatibilityModel.rules edition
 
 /-- 常委会成员身份和在相应机关任职须属于同一人在同一时间的事实；此处仅核验第65条明文规定的兼职限制。
 检查常委会成员实际兼任某机关职务的前提，并按版本确认类别是否明列禁止。未知职务或事实不能自动形成违法判断。 -/
@@ -140,30 +128,30 @@ def oversightReadingFor (source : SourceText) (conclusion : String) :
     assumptions := ["OversightTarget 表示两版具体受监督机关的并集，不等同于第65条的机关类别。"]
     externalFacts := ["实际行为机关及受监督机关身份。"] }
 
-@[legal_model] def historicOversightBinding : CnLaw.LegalModel (List OversightTarget) :=
-  ⟨oversightReadingFor source2004Art67p1Item6 "常委会监督国务院、中央军委、最高法、最高检的工作。",
-   [.stateCouncil, .militaryCommission, .supremeCourt, .supremeProcuratorate]⟩
-
-@[legal_model] def oversightBinding : CnLaw.LegalModel (List OversightTarget) :=
-  ⟨oversightReadingFor oversightSource "常委会监督国务院、中央军委、国家监察委、最高法、最高检的工作。",
-   [.stateCouncil, .militaryCommission, .supervisionCommission, .supremeCourt, .supremeProcuratorate]⟩
-
-@[legal_auxiliary "聚合第67条第6项各版实际绑定的监督范围"]
-def oversightRules := [historicOversightBinding, oversightBinding]
+@[legal_versioned_model]
+def oversightModel :=
+  CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (organs : List OversightTarget) => organs) [
+    .at .amended2004 ⟨67,0⟩ "1" "（六）监督国务院、中央军事委员会、最高人民法院和最高人民检察院的工作；"
+      (fun source => oversightReadingFor source "常委会监督国务院、中央军委、最高法、最高检的工作。")
+      [.stateCouncil,.militaryCommission,.supremeCourt,.supremeProcuratorate],
+    .at .amended2018 ⟨67,0⟩ "1" "（六）监督国务院、中央军事委员会、国家监察委员会、最高人民法院和最高人民检察院的工作；"
+      (fun source => oversightReadingFor source "常委会监督国务院、中央军委、国家监察委、最高法、最高检的工作。")
+      [.stateCouncil,.militaryCommission,.supervisionCommission,.supremeCourt,.supremeProcuratorate]
+  ] (projectionNames := ["historicOversightBinding","oversightBinding"])
 
 /-- 此项独立派生版本输入；同机关的第65条兼职限制不能扩大本项范围。 -/
 @[legal_auxiliary "监督对象的版本输入仅由该项的实际模型绑定派生"]
 abbrev OversightEdition := CnLaw.Semantics.Constitution.ScopedEdition
-  (CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily oversightRules)
+  oversightModel.supported
 
 def oversightReading (edition : OversightEdition) : CnLaw.Interpretation.Reading SourceText :=
   (CnLaw.LegalModel.ruleAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily oversightRules edition).reading
+    CnLaw.Semantics.Constitution.constitutionFamily oversightModel.rules edition).reading
 
 /-- 按实际绑定版本给出监督机关明列名单，不是所有依法可受监督组织的全集。 -/
 @[legal_model] def oversightTargets (edition : OversightEdition) : List OversightTarget :=
   CnLaw.LegalModel.expectedAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily oversightRules edition
+    CnLaw.Semantics.Constitution.constitutionFamily oversightModel.rules edition
 
 -- 第65条仍有2004版绑定，并不证明这一项缺失的2004版监督规则存在。
 example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily

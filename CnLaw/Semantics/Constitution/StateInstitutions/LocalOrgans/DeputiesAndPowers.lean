@@ -170,24 +170,9 @@ example : statutoryElectionMatters = [.allocation,.method] := by decide
 
 /-! ## 第98条：各版届期（共用计算、不共用版别法源） -/
 
-/-- 1982年制定文本第98条。 -/
-@[legal_source] def enactedTermSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .enacted1982 ⟨98,0⟩ "1"
-    "省、直辖市、设区的市的人民代表大会每届任期五年。县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会每届任期三年。"
 
-/-- 1993年修正案第11条给出的第98条新文；不是独立公布的全文。 -/
-@[legal_source] def amended1993TermSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended1993 ⟨98,0⟩ "1"
-    "省、直辖市、县、市、市辖区的人民代表大会每届任期五年。乡、民族乡、镇的人民代表大会每届任期三年。"
 
-/-- 2004年修正案第30条，另有该版正文。 -/
-@[legal_source] def amended2004TermSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨98,0⟩ "1"
-    "地方各级人民代表大会每届任期五年。"
 
-@[legal_source] def currentTermSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨98,0⟩ "1"
-    "地方各级人民代表大会每届任期五年。"
 
 /-- 同一届期规则的解释模板；原文及结论随各版实际绑定。 -/
 def termReadingFor (source : CnLaw.LawSource.SourceText) (conclusion : String) :
@@ -198,43 +183,43 @@ def termReadingFor (source : CnLaw.LawSource.SourceText) (conclusion : String) :
     assumptions := ["1993年的市用现有两类市表示；2004和2018均在已建模的九类地方层级内核验。"]
     externalFacts := ["所适用的宪法版本和该人大实际行政层级。"] }
 
-/-- 各版五年届期的具体明列规则。 -/
-@[legal_model] def enactedTermScope : CnLaw.LegalModel (List District) :=
-  ⟨termReadingFor enactedTermSource "省、直辖市、设区的市五年；其余明列地方人大三年。",
-   [.province,.municipality,.dividedCity]⟩
-
-@[legal_model] def amended1993TermScope : CnLaw.LegalModel (List District) :=
-  ⟨termReadingFor amended1993TermSource "省、直辖市、县、市、市辖区五年；乡、民族乡、镇三年。",
-   [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict]⟩
-
-@[legal_model] def amended2004TermScope : CnLaw.LegalModel (List District) :=
-  ⟨termReadingFor amended2004TermSource "地方各级人民代表大会每届任期均为五年。",
-   [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict,.township,.ethnicTownship,.town]⟩
-
-/-- 2018版保留2004版的五年范围，但各自绑定原文。 -/
-@[legal_model] def currentTermScope : CnLaw.LegalModel (List District) :=
-  ⟨termReadingFor currentTermSource "地方各级人民代表大会每届任期均为五年。",
-   amended2004TermScope.expected⟩
-
-@[legal_auxiliary "聚合第98条实际版别规则，供共用届期计算"]
-def termScopeRules := [enactedTermScope, amended1993TermScope, amended2004TermScope, currentTermScope]
+/-- 四版的五年届期范围共用后续计算。2004、2018同文同规则，
+但各自有独立法源与解释；1993年的“市”仍沿用明确说明的类型化读法。 -/
+@[legal_versioned_model]
+def termScopeModel :=
+  let allDistricts : List District :=
+    [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict,.township,.ethnicTownship,.town]
+  CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (districts : List District) => districts) [
+    .at .enacted1982 ⟨98,0⟩ "1" "省、直辖市、设区的市的人民代表大会每届任期五年。县、不设区的市、市辖区、乡、民族乡、镇的人民代表大会每届任期三年。"
+      (fun source => termReadingFor source "省、直辖市、设区的市五年；其余明列地方人大三年。")
+      [.province,.municipality,.dividedCity],
+    -- 1993年修正案第11条的新文；并非独立公布的完整文本。
+    .at .amended1993 ⟨98,0⟩ "1" "省、直辖市、县、市、市辖区的人民代表大会每届任期五年。乡、民族乡、镇的人民代表大会每届任期三年。"
+      (fun source => termReadingFor source "省、直辖市、县、市、市辖区五年；乡、民族乡、镇三年。")
+      [.province,.municipality,.dividedCity,.county,.undividedCity,.municipalDistrict],
+    -- 2004年修正案第30条；另有2004版正文。
+    .at .amended2004 ⟨98,0⟩ "1" "地方各级人民代表大会每届任期五年。"
+      (fun source => termReadingFor source "地方各级人民代表大会每届任期均为五年。") allDistricts,
+    .at .amended2018 ⟨98,0⟩ "1" "地方各级人民代表大会每届任期五年。"
+      (fun source => termReadingFor source "地方各级人民代表大会每届任期均为五年。") allDistricts
+  ] (projectionNames := ["enactedTermScope","amended1993TermScope","amended2004TermScope","currentTermScope"])
 
 /-- 根据上述实际规则绑定限定输入，不维护第二份版别名单。 -/
 @[legal_auxiliary "从各版实际模型主法源派生输入类型"]
 abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
-  (CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily termScopeRules)
+  termScopeModel.supported
 
 /-- 版本选择已绑定模型的解释，同文版本仍各有定位。 -/
 def termReading (e : Edition) : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText :=
   (CnLaw.LegalModel.ruleAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily termScopeRules e).reading
+    CnLaw.Semantics.Constitution.constitutionFamily termScopeModel.rules e).reading
 
 @[legal_model] def termSource (e : Edition) : CnLaw.LawSource.SourceText := (termReading e).source
 
 /-- 各版只改变五年届期明列范围，不把选举办法当成届期依据。 -/
 @[legal_model] def fiveYearDistricts (e : Edition) : List District :=
   CnLaw.LegalModel.expectedAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily termScopeRules e
+    CnLaw.Semantics.Constitution.constitutionFamily termScopeModel.rules e
 
 /-- 共有届期计算，版本仅提供适用范围。 -/
 @[legal_model] def termYears (e : Edition) (d : District) : Nat :=
@@ -242,10 +227,10 @@ def termReading (e : Edition) : CnLaw.Interpretation.Reading CnLaw.LawSource.Sou
 
 -- 缺少具体规则，不因相邻版本或历史原文存在而恢复该版模型。
 example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily
-    termScopeRules = [.enacted1982, .amended1993, .amended2004, .amended2018] := by decide
+    termScopeModel.rules = [.enacted1982, .amended1993, .amended2004, .amended2018] := by decide
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
     [enactedTermScope, amended2004TermScope, currentTermScope] .amended1993 = none := by decide
-example : currentTermSource.provision =
+example : currentTermScope.provision =
     ⟨.registered "cn_01_001", "2018-03-11", ⟨98,0⟩, "1"⟩ := by decide
 
 /-- 历史版本无结构化 Norm 时，仍保留类型化模型及各版原文绑定。 -/

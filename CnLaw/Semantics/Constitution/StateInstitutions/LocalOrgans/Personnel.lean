@@ -106,30 +106,29 @@ theorem governmentAuthority_iff (o : GovernmentOffice) (a : Action) (c l : FactS
   | supervisionDirector | courtPresident | procuratorGeneral
   deriving DecidableEq, Repr
 
-@[legal_model] def judicialOfficeBinding : LegalModel (List JudicialOffice) :=
-  ⟨{ source := source2018Art101p2, methods := [.literal,.historical]
-     conclusion := "县级以上的本级人大选举及罢免三类明列职务；2004版仅两类。"
-     scopeNote := "明列权限，具体层级及身份须核定；不从未列出推导一般禁止。"
-     supporting := [⟨source2004Art101p2,.relatedProvision,"旧版对照，2018年新增监察委员会主任。"⟩] },
-   [.supervisionDirector,.courtPresident,.procuratorGeneral]⟩
-
-@[legal_model] def historicJudicialOfficeBinding : LegalModel (List JudicialOffice) :=
-  ⟨{ source := source2004Art101p2, methods := [.literal]
-     conclusion := "本版明列法院院长及检察院检察长两类。"
-     scopeNote := "限2004修正文本，历史结构化抽取未核验。" }, [.courtPresident,.procuratorGeneral]⟩
-
-@[legal_auxiliary "聚合各版已绑定的第101条第二款职务范围"]
-def judicialOfficeRules := [historicJudicialOfficeBinding, judicialOfficeBinding]
+/-- 同一选择、罢免范围问题：两版仅人事名单发生变化。共同职权计算复用本绑定。 -/
+@[legal_versioned_model]
+def judicialOfficeModel :=
+  LegalModel.Versioned.ofCases constitutionFamily (fun (offices : List JudicialOffice) => offices) [
+    ({ source := source2004Art101p2, methods := [.literal]
+       conclusion := "本版明列法院院长及检察院检察长两类。"
+       scopeNote := "限2004修正文本，历史结构化抽取未核验。" }, [.courtPresident,.procuratorGeneral]),
+    ({ source := source2018Art101p2, methods := [.literal,.historical]
+       conclusion := "县级以上的本级人大选举及罢免三类明列职务；2004版仅两类。"
+       scopeNote := "明列权限，具体层级及身份须核定；不从未列出推导一般禁止。"
+       supporting := [⟨source2004Art101p2,.relatedProvision,"旧版对照，2018年新增监察委员会主任。"⟩] },
+     [.supervisionDirector,.courtPresident,.procuratorGeneral])
+  ] (projectionNames := ["historicJudicialOfficeBinding","judicialOfficeBinding"])
 
 /-- 只接收实际绑定的版别；历史说明本身不扩大范围。 -/
 @[legal_auxiliary "从职务范围的实际法律模型派生版本输入"]
 abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
-  (LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily judicialOfficeRules)
+  judicialOfficeModel.supported
 
 /-- 2004版没有本款明列的监察委员会主任；不由此判断其他法源或某一案件。 -/
 @[legal_model] def judicialOffices (e : Edition) : List JudicialOffice :=
   LegalModel.expectedAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily judicialOfficeRules e
+    CnLaw.Semantics.Constitution.constitutionFamily judicialOfficeModel.rules e
 
 -- 现行规则中的旧版辅助引文不能代替旧版实际绑定。
 example : LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
@@ -254,7 +253,7 @@ structure InstitutionalClassification where
 /-- 通过共用宪法版本记录按日选版；不补造未纳入本专题的历史版本。 -/
 @[legal_model] def judicialEditionAt (day : CnLaw.TemporalValidity.Day) : Option Edition :=
   match CnLaw.Semantics.Constitution.editionInForceOn
-      (LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily judicialOfficeRules) day with
+      judicialOfficeModel.supported day with
   | some .amended2004 => some .amended2004
   | some .amended2018 => some .amended2018
   | _ => none
