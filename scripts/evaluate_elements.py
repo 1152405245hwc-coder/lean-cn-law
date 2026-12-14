@@ -41,7 +41,9 @@ def emit (tables : Array (List CnLaw.Item)) : IO Unit := do
       let rules := item.rules.map fun n =>
         Json.arr #[toJson (reprStr n.kind), toJson n.who, toJson n.cond, toJson n.exc,
                    toJson n.when, toJson n.amt, toJson n.quote]
-      IO.println (Json.arr #[toJson sec.lawId, toJson sec.articleNo, toJson sec.articleSuffix,
+      let some (base, suffix) := sec.articleId.numberedParts? |
+        throw (IO.userError "numeric element-reference dataset cannot represent a dotted article")
+      IO.println (Json.arr #[toJson sec.lawId, toJson base, toJson suffix,
                              toJson item.loc.path, toJson rules]).compress
 """
 
