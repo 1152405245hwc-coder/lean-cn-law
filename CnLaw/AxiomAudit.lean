@@ -121,33 +121,6 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Sec.hasPath_take
 #print axioms CnLaw.Sec.live_has
 #print axioms CnLaw.nth_mem
--- CnLaw.Kernel.DatedReference
-#print axioms CnLaw.DatedReference.ProvisionWindow.not_inForce_cases
-#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_before_begins
-#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_ended
-#print axioms CnLaw.DatedReference.ProvisionWindow.statusAt_inForce_iff
-#print axioms CnLaw.DatedReference.ValidityScope.covers_same_specificity_eq
-#print axioms CnLaw.DatedReference.ValidityScope.covers_specificity_le
-#print axioms CnLaw.DatedReference.ValidityScope.isExact_covers
-#print axioms CnLaw.DatedReference.ValidityScope.isExact_specificity
-#print axioms CnLaw.DatedReference.exactEndExcluded
-#print axioms CnLaw.DatedReference.intervalsCoverRange_sound
-#print axioms CnLaw.DatedReference.pathPrefix_length_le
-#print axioms CnLaw.DatedReference.pathPrefix_refl
-#print axioms CnLaw.DatedReference.pathPrefix_same_length_eq
-#print axioms CnLaw.DatedReference.resolveProvisionWith_authorized_child_inForce
-#print axioms CnLaw.DatedReference.resolveProvisionWith_determined_sound
-#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_ancestors_authorized
-#print axioms CnLaw.DatedReference.resolveProvisionWith_inForce_unique_ancestor_authorized
-#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_early_child_start
-#print axioms CnLaw.DatedReference.resolveProvision_conflict_of_late_child_end
-#print axioms CnLaw.DatedReference.resolveProvision_determined_sound
-#print axioms CnLaw.DatedReference.resolveProvision_direct_overrides_corpus
-#print axioms CnLaw.DatedReference.resolveProvision_inForce_all_ancestors_inForce
-#print axioms CnLaw.DatedReference.resolveProvision_inherits_corpus_end
-#print axioms CnLaw.DatedReference.resolveProvision_sibling_isolation
-#print axioms CnLaw.DatedReference.resolveProvision_unknown_iff_no_match
-#print axioms CnLaw.DatedReference.unique_sound
 -- CnLaw.Kernel.Edition
 #print axioms CnLaw.Edition.end_date_excluded
 #print axioms CnLaw.Edition.origins?_agrees
@@ -189,6 +162,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
 #print axioms CnLaw.InterpretiveAuthority.wrong_document_number_not_authorized
+-- CnLaw.Kernel.LegalModel
+#print axioms CnLaw.LegalModel.supportedEdition_hasRule
 -- CnLaw.Kernel.Norm
 #print axioms CnLaw.Coverage.complete_of_readComplete
 #print axioms CnLaw.Coverage.exists_read_of_readComplete
@@ -265,6 +240,33 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.TimePeriod.combineDayClass_idem
 #print axioms CnLaw.TimePeriod.combineDayClass_unknown_left
 #print axioms CnLaw.TimePeriod.combineDayClass_unknown_right
+-- CnLaw.Kernel.TemporalValidity
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.not_inForce_cases
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.statusAt_before_begins
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.statusAt_ended
+#print axioms CnLaw.TemporalValidity.ProvisionWindow.statusAt_inForce_iff
+#print axioms CnLaw.TemporalValidity.ValidityScope.covers_same_specificity_eq
+#print axioms CnLaw.TemporalValidity.ValidityScope.covers_specificity_le
+#print axioms CnLaw.TemporalValidity.ValidityScope.isExact_covers
+#print axioms CnLaw.TemporalValidity.ValidityScope.isExact_specificity
+#print axioms CnLaw.TemporalValidity.exactEndExcluded
+#print axioms CnLaw.TemporalValidity.intervalsCoverRange_sound
+#print axioms CnLaw.TemporalValidity.pathPrefix_length_le
+#print axioms CnLaw.TemporalValidity.pathPrefix_refl
+#print axioms CnLaw.TemporalValidity.pathPrefix_same_length_eq
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_authorized_child_inForce
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_determined_sound
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_inForce_ancestors_authorized
+#print axioms CnLaw.TemporalValidity.resolveProvisionWith_inForce_unique_ancestor_authorized
+#print axioms CnLaw.TemporalValidity.resolveProvision_conflict_of_early_child_start
+#print axioms CnLaw.TemporalValidity.resolveProvision_conflict_of_late_child_end
+#print axioms CnLaw.TemporalValidity.resolveProvision_determined_sound
+#print axioms CnLaw.TemporalValidity.resolveProvision_direct_overrides_corpus
+#print axioms CnLaw.TemporalValidity.resolveProvision_inForce_all_ancestors_inForce
+#print axioms CnLaw.TemporalValidity.resolveProvision_inherits_corpus_end
+#print axioms CnLaw.TemporalValidity.resolveProvision_sibling_isolation
+#print axioms CnLaw.TemporalValidity.resolveProvision_unknown_iff_no_match
+#print axioms CnLaw.TemporalValidity.unique_sound
 -- CnLaw.Kernel.TextPosition
 #print axioms CnLaw.PinnedRef.validIn_sound
 #print axioms CnLaw.TextPosition.ofLoc_hasPath

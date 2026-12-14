@@ -13,6 +13,7 @@ import CnLaw.Kernel.Norm
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.RulePair
 import CnLaw.Kernel.StatutoryHolidayCalendar
+import CnLaw.Kernel.TemporalValidity
 import CnLaw.Kernel.TextPosition
 import CnLaw.Kernel.ThresholdChange
 import CnLaw.Kernel.TimePeriod
@@ -160,6 +161,7 @@ import CnLaw.Generated.Social.WorkInjuryRegulationArticle64
 import CnLaw.Generated.Social.WorkInjuryRegulationArticles26To28
 import CnLaw.Generated.Social.WorkInjuryRegulationArticles39To41
 import CnLaw.Generated.Social.WorkTimeWageConversion2025
+import CnLaw.Generated.ValidityEvents
 import CnLaw.Semantics.Administrative.ActiveOfficers.Recusal
 import CnLaw.Semantics.Administrative.AdministrativePenalty.AdministrativePenaltyJurisdiction
 import CnLaw.Semantics.Administrative.AdministrativePenalty.AdministrativePenaltyMonitoring
@@ -603,13 +605,17 @@ import CnLaw.Semantics.Constitutional.ConsularPrivileges.Jurisdiction
 import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity
 import CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval
 import CnLaw.Semantics.Constitutional.Election.SingleSeat
+import CnLaw.Semantics.Constitutional.EthnicUnity.Editions
 import CnLaw.Semantics.Constitutional.HeroesMartyrs.OnlineProtection
 import CnLaw.Semantics.Constitutional.Immunity.StateProperty
 import CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations
 import CnLaw.Semantics.Constitutional.Legislation.Authority
 import CnLaw.Semantics.Constitutional.Legislation.CommitteeBills
 import CnLaw.Semantics.Constitutional.Legislation.Conflict
+import CnLaw.Semantics.Constitutional.Legislation.Editions
 import CnLaw.Semantics.Constitutional.Legislation.Foundations
+import CnLaw.Semantics.Constitutional.Legislation.LegislativePrinciples
+import CnLaw.Semantics.Constitutional.Legislation.LegislativeTechnicalStandards
 import CnLaw.Semantics.Constitutional.Legislation.LegislativeWork
 import CnLaw.Semantics.Constitutional.Legislation.LocalLegislation
 import CnLaw.Semantics.Constitutional.Legislation.NpcBills
@@ -887,9 +893,11 @@ import CnLaw.Semantics.Social.LaborContract.DelayedRetirementTermination
 import CnLaw.Semantics.Social.LaborContract.DispatchContract
 import CnLaw.Semantics.Social.LaborContract.DispatchDiagnosis
 import CnLaw.Semantics.Social.LaborContract.DispatchInsurance
+import CnLaw.Semantics.Social.LaborContract.DispatchLicensing
 import CnLaw.Semantics.Social.LaborContract.DispatchMonthlyPay
 import CnLaw.Semantics.Social.LaborContract.DispatchRatio
 import CnLaw.Semantics.Social.LaborContract.EconomicLayoff
+import CnLaw.Semantics.Social.LaborContract.Editions
 import CnLaw.Semantics.Social.LaborContract.ExitHealthCheck
 import CnLaw.Semantics.Social.LaborContract.FirstHireDoubleWage
 import CnLaw.Semantics.Social.LaborContract.ForeignWorkerRecognition
