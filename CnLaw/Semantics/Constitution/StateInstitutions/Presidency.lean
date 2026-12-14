@@ -51,50 +51,40 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority CnLaw.Semantics.Co
 
 /-! ## 第79条第3款：各版届期及连任限制 -/
 
-@[legal_source] def source1982Art79p3 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .enacted1982 ⟨79,0⟩ "3"
-    "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
-
-@[legal_source] def source2004Art79p3 : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨79,0⟩ "3"
-    "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
-
-@[legal_source] def termCeilingBindingSource : CnLaw.LawSource.SourceText :=
-  CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2018 ⟨79,0⟩ "3"
-    "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同。"
-
-@[legal_model] def originalPresidentTermBinding : CnLaw.LegalModel (Option Nat) :=
-  ⟨{ source := source1982Art79p3, methods := [.literal]
-     conclusion := "1982年连续任职不得超过两届。"
-     scopeNote := "仅1982年正文上限。" },
-   some 2⟩
-
-@[legal_model] def historicPresidentTermBinding : CnLaw.LegalModel (Option Nat) :=
-  ⟨{ source := source2004Art79p3, methods := [.literal]
-     conclusion := "2004年连续任职不得超过两届。"
-     scopeNote := "仅2004年正文上限。" },
-   some 2⟩
-
-@[legal_model] def termCeilingBinding : CnLaw.LegalModel (Option Nat) :=
-  ⟨{ source := termCeilingBindingSource, methods := [.literal]
-     conclusion := "2018年本款未明列连续任职届数上限。"
-     scopeNote := "不等于无条件可以连任，也不删除每届任期。" },
-   none⟩
-
-/-- 各版已绑定的实际规则。未绑定的版本不在模型范围内，不能落入现行分支。 -/
-@[legal_auxiliary "聚合已绑定的第79条第3款规则，不另行登记版别"]
-def termCeilingRules : List (CnLaw.LegalModel (Option Nat)) :=
-  [originalPresidentTermBinding, historicPresidentTermBinding, termCeilingBinding]
+/-- 同一法律问题只登记一个模型。各版直接引用统一家族中的版别，
+构造主法源后以相同方式取明示上限；2018年不明列上限并非无条件连任。
+已绑定历史正文，但本条确切沿革组尚未登记，不从条号相同推定。 -/
+@[legal_versioned_model]
+def termCeilingModel :=
+  CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (ceiling : Option Nat) => ceiling) [
+    .at .enacted1982 ⟨79,0⟩ "3"
+      "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "1982年连续任职不得超过两届。"
+          scopeNote := "仅1982年正文上限。" }) (some 2),
+    .at .amended2004 ⟨79,0⟩ "3"
+      "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同，连续任职不得超过两届。"
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "2004年连续任职不得超过两届。"
+          scopeNote := "仅2004年正文上限。" }) (some 2),
+    .at .amended2018 ⟨79,0⟩ "3"
+      "中华人民共和国主席、副主席每届任期同全国人民代表大会每届任期相同。"
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "2018年本款未明列连续任职届数上限。"
+          scopeNote := "不等于无条件可以连任，也不删除每届任期。" }) none
+  ] (projectionNames := ["", "", "termCeilingBinding"])
 
 /-- 仅接收实际绑定且唯一的规则版本，范围由 Kernel 派生。 -/
 @[legal_auxiliary "从实际模型主法源派生版别输入范围"]
 abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
-  (CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily termCeilingRules)
+  (termCeilingModel.supported)
 
 /-- 仅对已绑定版本查询明示届数上限；内层 none 不表示未建模。 -/
 @[legal_model] def consecutiveCeiling (e : Edition) : Option Nat :=
-  CnLaw.LegalModel.expectedAtSupportedEdition
-    CnLaw.Semantics.Constitution.constitutionFamily termCeilingRules e
+  termCeilingModel.expectedAt e
 
 /-- 仅在所引版本明确上限时比较连续任职届数；无明示上限不推定个案有权连任。 -/
 @[legal_model] def satisfiesExpressCeiling (e : Edition) (terms : Nat) :=
@@ -104,14 +94,14 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
 @[legal_model] abbrev sameTerm := StandingCommitteeTerm.sameTerm
 
 @[legal_model] def presidentTermLimitModelBinding : CnLaw.LegalModel (Edition → Nat → Option Bool) :=
-  ⟨{ source := termCeilingBindingSource, methods := [.literal]
+  ⟨{ source := (termCeilingModel.caseAt 2).reading.source, methods := [.literal]
      conclusion := "各版明示连续任职限制分别适用；2018年本款未明列上限。"
      scopeNote := "仅所列版本与条文，不判断实际任职资格。"
-     supporting := [⟨source1982Art79p3,.relatedProvision,"1982年明定两届。"⟩,⟨source2004Art79p3,.relatedProvision,"2004年保留两届。"⟩] },
+     supporting := [⟨termCeilingModel.case0.reading.source,.relatedProvision,"1982年明定两届。"⟩,⟨termCeilingModel.case1.reading.source,.relatedProvision,"2004年保留两届。"⟩] },
    satisfiesExpressCeiling⟩
 
 @[legal_model] def presidentialTermCorrespondenceModelBinding : CnLaw.LegalModel (Nat → Nat → Bool) :=
-  ⟨{ source := termCeilingBindingSource, methods := [.literal]
+  ⟨{ source := (termCeilingModel.caseAt 2).reading.source, methods := [.literal]
      conclusion := "主席和副主席的每届任期同全国人大每届任期相同。"
      scopeNote := "任期相等，不推定实际起止。" },
    sameTerm⟩
@@ -120,23 +110,30 @@ abbrev Edition := CnLaw.Semantics.Constitution.ScopedEdition
 
 -- 现行版已有模型但明文没有上限；不得将未建模版本混为同一个结果。
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    termCeilingRules .amended2018 = some none := by decide
+    termCeilingModel.rules .amended2018 = some none := by decide
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    termCeilingRules .amended1993 = none := by decide
+    termCeilingModel.rules .amended1993 = none := by decide
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    termCeilingRules .amended2004 = some (some 2) := by decide
+    termCeilingModel.rules .amended2004 = some (some 2) := by decide
 
 -- 只保留现行规则，即便补上旧版历史引文，仍不能取得2004版模型。
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    [{ termCeilingBinding with reading := { termCeilingBinding.reading with
-       supporting := [⟨source2004Art79p3, .historicalText, "旧版说明"⟩] } }]
+    [{ (termCeilingModel.caseAt 2) with reading := { (termCeilingModel.caseAt 2).reading with
+       supporting := [⟨termCeilingModel.case1.reading.source, .historicalText, "旧版说明"⟩] } }]
     .amended2004 = none := by decide
+
+-- 同版真实的第79条第2款是选举资格，不是第3款的连任上限；
+-- 即便法律身份和版本没有变化，错换款号也不能成为这一规则组的案例。
+example : CnLaw.LegalModel.ReviewedProvisionChange.coherentGroup
+    [termCeilingModel.case0,
+      { (termCeilingModel.caseAt 2) with reading := { (termCeilingModel.caseAt 2).reading with
+        source := eligibilityBindingSource } }] [] = false := by decide
 
 -- 同版重复输入不是授权选择其中之一，也不扩大受限版本范围。
 example : CnLaw.LegalModel.expectedAtEdition? CnLaw.Semantics.Constitution.constitutionFamily
-    (termCeilingRules ++ [termCeilingBinding]) .amended2018 = none := by decide
+    (termCeilingModel.rules ++ [(termCeilingModel.caseAt 2)]) .amended2018 = none := by decide
 example : CnLaw.LegalModel.supportedEditions CnLaw.Semantics.Constitution.constitutionFamily
-    termCeilingRules = [.enacted1982, .amended2004, .amended2018] := by decide
+    termCeilingModel.rules = [.enacted1982, .amended2004, .amended2018] := by decide
 
 /-! ## 第80条：根据有权机关决定实施明列行为 -/
 

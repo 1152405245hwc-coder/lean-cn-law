@@ -614,6 +614,8 @@ check_card
 
 同一规范文件的版别身份类型只声明一次，并以 `@[legal_edition_family]` 标记 `Edition.Family`。简短规范可在同一 Semantics 文件登记并直接引用；多专题共同使用时提取共享 `Editions.lean`。关联已有明确键，不补造未知历史版别。专题使用内核 `SourceText.fromFamily family .edition article paragraph quotation`（定位可用 `Provision.fromFamily`），从各版实际 `LegalModel` 绑定经 `LegalModel.supportedEditions` 派生 `Edition.Selection`，不手写第二份名单。历史背景和辅助引文不算支持版本；`expectedAtEdition?` 区分无唯一绑定和模型本身返回空值。已登记家族的法律编号和版别键不在专题重复构造，门禁检查已编译的直接字面构造；构造整法版别记录或身份键也在 `Editions` 完成。门禁加载所有可能的版别所有者（含同文件中的属性登记），不只本 PR 导入的模块，检查编译后的声明和类型依赖、唯一法律身份、法源版别键；仅新增/修改文件阻断。另行提供的个案适用、合同生效及普通期限不作为整法版本选择。该属性及其关联的版本类型直接构成版别登记分类，不另标辅助；纯查询和受限输入构造等才是辅助。改变公共版别表时，还反查旧专题的已绑定版别键是否被移除，但不将旧专题其他架构债务转为本次门禁。对未绑定的旧手写类型，有限选择器只能提示，不能仅凭类型名或数字确定其代表哪部法律。
 
+同一法律问题的版本化模型用 `@[legal_versioned_model] def name := LegalModel.Versioned.fromEditions family evaluate [.at .edition article paragraph quotation describe parameters, ...]` 一次声明；Lean 属性自动产生各版直接模型投影，核验分别发现原文和解释。共享函数可以按多层参数分叉，未绑定版本不得落入默认当前规则。附加 `(lineage := [reviewedChange ...])` 同时引用已登记条文级前后关系。登记可包含跨法、已废止文本、前后多端点；不将相同条号或历史引文当作已证继承，也不据沿革直接推定法律效果同一。
+
 公共 `Editions` 入口只保存整法版别身份、名称映射、已核对的正文/效力窗口和专题选版工具；施行规则作为整法效力明确来源可以关联在这里。具体条文增删、拆分、合并及修正解释应放到该条文的专题模型，不往公共入口反复写条文变化。`Generated.EditionHistory` 从既有版本和事件登记生成版本引用、窗口、语料原始标题及已核对的变迁对象；`reviewedChangesFrom` / `reviewedChangesTo` 按固定位置返回关联组。`Family` 的名称与版别键共同定位，同一正式法名可以用于多个版本；缺版别或别名未核对均不得猜测。独立核验根据真实快照的法名和已登记版别对照，不把名称一致当作条文内容一致。
 
 具体条文沿革通过 `@[legal_model, legal_provision_change]` 与 `LegalModel.provisionChange` 关联已有 `edition_events.json` 的变化组。主要端点索引指定解释的核心原文；生成器固定前后各端点版本、条号、路径、摘要及正文，自动进入解释。已知新增/删除可有空侧，未知变迁没有核对对象。当前支持全文与款，较深路径保留结构沿革、原文待核。例如立法法2015年第3条对应2023年第3、4条，劳动合同法2007/2012年第57条同号修正；不推定法律效果等价。

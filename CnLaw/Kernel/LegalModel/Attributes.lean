@@ -1,6 +1,6 @@
 import CnLaw.Kernel.LegalModel
 import CnLaw.Kernel.TemporalValidity
-import Lean.Attributes
+import Lean
 
 /-! 模型作者声明的法源绑定属性。仅标记已有类型化绑定，不加载抽取数据。 -/
 namespace CnLaw.LawSource
@@ -46,7 +46,7 @@ initialize validityEventTag : TagAttribute ←
     unless (match info with | .defnInfo _ => true | _ => false) do
       throwError "@[legal_validity_event] requires a LegalModel definition: {decl}"
 
-/-- 标记一部法律在 Editions 模块中的统一版别身份关联。 -/
+/-- 标记一部规范文件的唯一版别身份关联；既可在共享 Editions，也可在同一专题文件。 -/
 initialize editionFamilyTag : TagAttribute ←
   registerTagAttribute `legal_edition_family "标记统一法律版别身份" fun decl => do
     let info ← getConstInfo decl
@@ -88,5 +88,53 @@ initialize auxiliaryTag : ParametricAttribute String ←
         return explanation
       | _ => throwError "expected @[legal_auxiliary \"reason\"]"
   }
+
+/-- 将标准 Lean 版本化模型声明标记为实质模型，并产生可核验的具名案例投影。
+投影均为安全定义，不生成法律规则、定理或公理；不依赖全国抽取。 -/
+initialize versionedModelTag : TagAttribute ←
+  registerTagAttribute `legal_versioned_model "标记统一版本化法律模型"
+    (applicationTime := .afterCompilation) fun decl => do
+    let info ← getConstInfo decl
+    unless info.type.isAppOf ``LegalModel.Versioned do
+      throwError "@[legal_versioned_model] requires a Versioned definition: {decl}"
+    let count ← (do
+      let expr ← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[mkConst decl]
+      let reduced ← Meta.whnf expr
+      match reduced with
+      | .lit (.natVal n) => pure n
+      | _ => throwError "cannot reduce version case count {reduced}"
+      : MetaM Nat).run'
+    let labels ← (do
+      let expr ← Meta.mkAppM ``LegalModel.Versioned.projectionNames #[mkConst decl]
+      let mut labels : Array String := #[]
+      let mut rest := expr
+      for _ in [:count] do
+        rest ← Meta.whnf rest
+        if rest.isAppOf ``List.nil then break
+        unless rest.isAppOf ``List.cons do throwError "cannot reduce version case names"
+        let label := rest.getAppArgs[1]!
+        let .lit (.strVal value) := label | throwError "case name must be a literal string"
+        labels := labels.push value
+        rest := rest.getAppArgs[2]!
+      pure labels
+      : MetaM (Array String)).run'
+    modelTag.setTag decl
+    for i in [:count] do
+      let label := labels[i]?.getD ""
+      let caseName := if label.isEmpty then decl.str s!"case{i}" else decl.getPrefix.str label
+      let (type,value) ← (do
+        let fn ← Meta.mkAppM ``LegalModel.Versioned.caseAt #[mkConst decl, mkNatLit i]
+        let .forallE _ goal _ _ ← Meta.whnf (← Meta.inferType fn)
+          | throwError "missing version case membership proof"
+        let proof ← Meta.mkDecideProof goal
+        let value := mkApp fn proof
+        pure ((← Meta.inferType value),value)
+        : MetaM (Expr × Expr)).run'
+      let declaration : Declaration := .defnDecl {
+        name := caseName, levelParams := info.levelParams, type, value,
+        hints := .regular 0, safety := .safe }
+      addDecl declaration
+      compileDecl declaration
+      modelTag.setTag caseName
 
 end CnLaw.LegalModel

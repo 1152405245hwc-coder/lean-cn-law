@@ -536,6 +536,43 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
         let message := s!"{n}: direct Edition.Family must be marked legal_edition_family"
         strictErrors := strictErrors.push message
         errors := errors.push message
+      if directType.isAppOf ``LegalModel.Versioned then
+        unless model && versionedModelTag.hasTag env n && !auxiliary do
+          let message := s!"{n}: use legal_versioned_model for the complete versioned declaration"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let evidence ← Meta.evalExpr Bool (mkConst ``Bool)
+          (← Meta.mkAppM ``LegalModel.Versioned.exactLineageValid #[mkConst n])
+        unless evidence do
+          let message := s!"{n}: versioned model lineage does not connect exact primary/related source quotations"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let count ← Meta.evalExpr Nat (mkConst ``Nat)
+          (← Meta.mkAppM ``LegalModel.Versioned.ruleCount #[mkConst n])
+        let mut exposed : List Nat := []
+        for (caseName, caseInfo) in byModule.getD m #[] do
+          if modelTag.hasTag env caseName then
+            if let some body := caseInfo.value? then
+              if body.isAppOf ``LegalModel.Versioned.caseAt then
+                let args := body.getAppArgs
+                if args[3]?.bind Expr.constName? == some n then
+                  if let some index := args[4]? then
+                    let i ← Meta.evalExpr Nat (mkConst ``Nat) index
+                    exposed := i :: exposed
+        if exposed.length != count || !(List.range count).all exposed.contains then
+          let message := s!"{n}: every versioned model case requires one automatically discoverable direct projection"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
+        let lineage ← Meta.evalExpr (List ReviewedProvisionChange)
+          (mkApp (mkConst ``List [0]) (mkConst ``ReviewedProvisionChange))
+          (← Meta.mkAppM ``LegalModel.Versioned.lineage #[mkConst n])
+        -- A typed change proves well-formed endpoints, but only independently
+        -- registered exact evidence is accepted as confirmed provision lineage.
+        if !lineage.all (fun row =>
+            CnLaw.Generated.EditionHistory.reviewedChanges.any row.sameRegistration) then
+          let message := s!"{n}: versioned model lineage requires registered exact provision change evidence"
+          strictErrors := strictErrors.push message
+          errors := errors.push message
       if directType.isConstOf ``SourceText then
         let s ← Meta.evalExpr SourceText (mkConst ``SourceText) (mkConst n)
         if s.provision.edition.trimAscii.isEmpty || !knownEdition s.provision || !familyEditionKnown families s.provision then

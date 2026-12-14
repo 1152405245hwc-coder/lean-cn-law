@@ -29,6 +29,22 @@ unsafe def discoverNormVerify : MetaM Unit := do
       if ty.isAppOf ``LegalModel then
         directModels := directModels.push decl
         continue
+      if ty.isAppOf ``LegalModel.Versioned then
+        let lineage ← Meta.evalExpr (List ReviewedProvisionChange)
+          (mkApp (mkConst ``List [0]) (mkConst ``ReviewedProvisionChange))
+          (← Meta.mkAppM ``LegalModel.Versioned.lineage #[mkConst decl])
+        let endpoint := fun (p : PositionedSource) =>
+          Json.mkObj (identityFields p.source.provision.law ++ [
+            ("edition", toJson p.source.provision.edition),
+            ("corpus", toJson p.position.corpusId), ("sha256", toJson p.position.sha256),
+            ("article", toJson p.position.article.base), ("suffix", toJson p.position.article.suffix),
+            ("path", toJson p.position.path), ("quotation", toJson p.source.quotation)])
+        let changes := lineage.map fun change => Json.mkObj [
+          ("event", toJson change.event.id), ("before", toJson (change.before.map endpoint)),
+          ("after", toJson (change.after.map endpoint))]
+        IO.println (Json.mkObj [("module", toJson env.header.moduleNames[i]!.toString),
+          ("declaration", toJson decl.toString), ("kind", toJson "versioned_lineage"),
+          ("changes", toJson changes)]).compress
       if ty.isAppOf ``LegalModel.EnumerationMapping then
         if let some target := ty.getAppArgs.back?.bind Expr.constName? then
           mappings := mappings.push (target, decl)

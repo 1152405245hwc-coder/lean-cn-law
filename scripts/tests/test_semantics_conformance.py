@@ -719,6 +719,143 @@ open CnLaw ShortOwner
             self.assertEqual(edition_owner_candidates(root), {
                 "CnLaw.Semantics.Fixture.ShortDecision", "CnLaw.Semantics.Fixture.Editions"})
 
+    def test_versioned_model_discovery_and_registered_split(self):
+        # Real registered 2015 Art.3 -> 2023 Arts.3+4 endpoints; payload below
+        # is synthetic and tests nested parameter branching, not legislation.
+        body = """
+import CnLaw.Generated.EditionHistory
+namespace VersionedProbe
+open CnLaw.Generated.EditionHistory
+inductive V where | old | new deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨editionRef_legislation_law.instrument,
+   [(.old, ⟨editionRef_legislation_law_2015, "中华人民共和国立法法"⟩),
+    (.new, ⟨editionRef_legislation_law, "中华人民共和国立法法"⟩)],
+   by decide, by decide, by decide, by decide⟩
+@[legal_auxiliary "existing registered change reference"] abbrev split :=
+  reviewedChange_legislation_law_2023_amendment_0
+@[legal_versioned_model] def unified :=
+  LegalModel.Versioned.ofCases family
+    (fun (params : Bool × Nat) (scope : Bool) (n : Nat) =>
+      if scope then if params.1 then some (decide (n ≥ params.2))
+        else some (decide (n > params.2)) else none) [
+      ({ source := (split.before[0]'(by decide)).source
+         methods := [.literal], conclusion := "synthetic payload", scopeNote := "fixture only" }, (true,2)),
+      ({ source := (split.after[1]'(by decide)).source
+         methods := [.literal], conclusion := "synthetic payload", scopeNote := "fixture only" }, (false,2))
+    ] (lineage := [split])
+example : unified.case0.expected true 2 = some true := by decide
+example : unified.case1.expected true 2 = some false := by decide
+example : unified.case1.expected false 2 = none := by decide
+example : unified.supported = [.old,.new] := by decide
+end VersionedProbe
+""".lstrip()
+        good = self.audit(body, strict_validity=True)
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        discovered = self.audit(body, discover=True)
+        self.assertEqual(discovered.returncode, 0, discovered.stdout + discovered.stderr)
+        rows = [json.loads(line) for line in discovered.stdout.splitlines() if line.startswith("{")]
+        cases = [r for r in rows if r.get("declaration") in {
+            "VersionedProbe.unified.case0", "VersionedProbe.unified.case1"} and r.get("kind") == "value"]
+        self.assertEqual({r["edition"] for r in cases}, {"2015-03-15", "2023-03-13"})
+        relation = next(r for r in rows if r.get("kind") == "versioned_lineage"
+                        and r["declaration"] == "VersionedProbe.unified")
+        self.assertEqual(len(relation["changes"]), 1)
+        self.assertEqual(len(relation["changes"][0]["before"]), 1)
+        self.assertEqual([p["article"] for p in relation["changes"][0]["after"]], [3,4])
+        # A handwritten ordinary tag must not silently omit generated case projections.
+        partial = body.replace("@[legal_versioned_model]", "@[legal_model]")
+        partial = partial.replace("example : unified.case0.expected",
+            "@[legal_model] def projection := unified.caseAt 0\nexample : projection.expected")
+        partial = "\n".join(line for line in partial.splitlines()
+                            if not line.startswith("example : unified.case1."))
+        rejected = self.audit(partial, strict_validity=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("every versioned model case requires one", rejected.stdout)
+        # The declared Article 3 -> 4 move needs the actual registered edge.
+        with self.assertRaises(subprocess.CalledProcessError) as absent:
+            self.audit(body.replace("(lineage := [split])", "(lineage := [])"))
+        self.assertIn("decide", absent.exception.stdout)
+        wrong_quote = body.replace("(split.after[1]'(by decide)).source",
+            "{ (split.after[1]'(by decide)).source with quotation := \"wrong quote\" }")
+        rejected = self.audit(wrong_quote, strict_validity=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("does not connect exact primary/related source quotations", rejected.stdout)
+        same_position_wrong_quote = wrong_quote.replace("split.after[1]", "split.after[0]")
+        rejected = self.audit(same_position_wrong_quote, strict_validity=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("does not connect exact primary/related source quotations", rejected.stdout)
+        # Change the actual case input: a duplicate version must not elaborate.
+        with self.assertRaises(subprocess.CalledProcessError) as duplicate:
+            self.audit(body.replace("(split.after[1]'(by decide)).source",
+                                    "(split.before[0]'(by decide)).source"))
+        self.assertIn("decide", duplicate.exception.stdout)
+        # This authentic but unrelated change cannot be attached to the model.
+        with self.assertRaises(subprocess.CalledProcessError) as unrelated:
+            self.audit(body.replace("(lineage := [split])",
+                  "(lineage := [reviewedChange_labor_contract_law_2012_amendment_0])"))
+        self.assertIn("decide", unrelated.exception.stdout)
+
+    def test_versioned_lineage_cross_law_merge_is_not_current_rule_or_registered_evidence(self):
+        # Synthetic cross-law merge, including a transfer of article number.
+        # Both historical origins are represented without becoming active cases.
+        body = """
+namespace SyntheticMerge
+inductive V where | enacted deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"new_law", [(.enacted, ⟨⟨"new_law","v1"⟩,"Synthetic new law"⟩)],
+   by decide, by decide, by decide, by decide⟩
+@[legal_auxiliary "synthetic fixture endpoints"] def oldA : LawSource.PositionedSource :=
+  ⟨⟨"old_a","hash-a",⟨8,0⟩,[]⟩, ⟨⟨.registered "old_a","a1",⟨8,0⟩,"0"⟩,"old A"⟩⟩
+@[legal_auxiliary "synthetic fixture endpoints"] def oldB : LawSource.PositionedSource :=
+  ⟨⟨"old_b","hash-b",⟨2,0⟩,[]⟩, ⟨⟨.registered "old_b","b1",⟨2,0⟩,"0"⟩,"old B"⟩⟩
+@[legal_auxiliary "synthetic fixture endpoint"] def current : LawSource.PositionedSource :=
+  ⟨⟨"new_law","hash-c",⟨3,0⟩,[]⟩,
+    LawSource.SourceText.fromFamily family .enacted ⟨3,0⟩ "0" "new combined text"⟩
+@[legal_auxiliary "synthetic many-to-one group"] def change : Edition.Change :=
+  ⟨[oldA.position,oldB.position], [current.position]⟩
+@[legal_auxiliary "synthetic codification event"] def event : Edition.Event :=
+  { id := "synthetic-merge", kind := .codification, decided := 20200101, effective := 20210101,
+    source := "synthetic only", oldEditions := ["old_a","old_b"], newEditions := ["new_law"],
+    changes := [change] }
+@[legal_auxiliary "synthetic only, not registered evidence"] def group : LegalModel.ReviewedProvisionChange :=
+  ⟨event, change, [oldA,oldB], [current], by decide, rfl, rfl, by decide, by decide⟩
+@[legal_auxiliary "synthetic earlier predecessor"] def predecessor : LawSource.PositionedSource :=
+  ⟨⟨"older","hash-d",⟨11,0⟩,[]⟩, ⟨⟨.registered "older","older-v",⟨11,0⟩,"0"⟩,"older"⟩⟩
+@[legal_auxiliary "synthetic transfer between historical laws"] def upstreamChange : Edition.Change :=
+  ⟨[predecessor.position], [oldA.position]⟩
+@[legal_auxiliary "synthetic upstream event"] def upstreamEvent : Edition.Event :=
+  { id := "synthetic-upstream", kind := .codification, decided := 20100101, effective := 20110101,
+    source := "synthetic only", oldEditions := ["older"], newEditions := ["old_a"],
+    changes := [upstreamChange] }
+@[legal_auxiliary "synthetic upstream change group"] def upstream : LegalModel.ReviewedProvisionChange :=
+  ⟨upstreamEvent, upstreamChange, [predecessor], [oldA], by decide, rfl, rfl, by decide, by decide⟩
+@[legal_versioned_model] def merged :=
+  LegalModel.Versioned.ofCases family (fun n : Nat => n) [
+    ({ source := current.source, methods := [.literal]
+       conclusion := "synthetic", scopeNote := "fixture only" }, 1)
+  ] (lineage := [upstream,group])
+example : merged.supported = [.enacted] := by decide
+example : merged.lineage.map (fun c => c.before.map (·.position.article)) =
+    [[⟨11,0⟩],[⟨8,0⟩,⟨2,0⟩]] := by decide
+example : merged.lineage.map (fun c => c.after.map (·.position.article)) =
+    [[⟨8,0⟩],[⟨3,0⟩]] := by decide
+-- Same-address cases and actual lineage links form a connected group independently of order.
+example :
+    let aSource := { oldA.source with provision := { oldA.source.provision with edition := "older-a" } }
+    let a : LegalModel Unit := ⟨{ source := aSource, methods := [.literal], conclusion := "synthetic", scopeNote := "fixture" }, ()⟩
+    let b : LegalModel Unit := ⟨{ a.reading with source := oldA.source }, ()⟩
+    let c : LegalModel Unit := ⟨{ a.reading with source := current.source }, ()⟩
+    LegalModel.ReviewedProvisionChange.coherentGroup [a,b,c] [group] true = true ∧
+      LegalModel.ReviewedProvisionChange.coherentGroup [c,a,b] [group] true = true := by decide
+end SyntheticMerge
+""".lstrip()
+        # Well-formed shape compiles, but fake lineage is not a confirmed registry entry.
+        rejected = self.audit(body, strict_validity=True)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("versioned model lineage requires registered exact provision change evidence",
+                      rejected.stdout)
+
     def test_direct_edition_metadata_requires_owner_not_ordinary_dates(self):
         direct = self.audit("""
 @[legal_auxiliary "fixture"] def localVersion : Edition.Version :=

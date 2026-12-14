@@ -152,6 +152,15 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
         result = subprocess.run(["lake", "env", "lean", str(driver)], cwd=ROOT, check=True,
                                 text=True, capture_output=True)
     records = [json.loads(line) for line in result.stdout.splitlines()]
+    for record in records:
+        if record["kind"] == "versioned_lineage":
+            changes = record["changes"]
+            if not changes:
+                print(f"PENDING [provision lineage] {record['declaration']}: no registered relation supplied (not a finding of no inheritance)")
+            for row in changes:
+                print(f"DECLARED [provision lineage] {record['declaration']}: {row['event']}, "
+                      f"{len(row['before'])} before / {len(row['after'])} after; "
+                      "exact registered endpoint evidence is checked by conformance")
     bindings = [r for r in records if r["kind"] in {"scope", "value"}]
     models = [r for r in records if r["kind"] == "model"]
     model_types = [r for r in records if r["kind"] == "model_type"]
