@@ -2476,7 +2476,7 @@ html[lang="en"] .doc-item-title {
 
 .defects-filters {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.4fr) auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, 1.4fr) auto;
   gap: 14px 16px;
   align-items: end;
   padding: 0 0 22px;
@@ -2821,3 +2821,45 @@ html[lang="en"] .doc-item-title {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Practice evidence is separate from the legal review bucket. */
+.practice-overview {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-strong);
+}
+.practice-overview h3 { margin: 0 0 16px; }
+.practice-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 45%), 1fr));
+  gap: 12px;
+}
+.practice-counts a {
+  padding: 10px 12px;
+  border-left: 2px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-body);
+  font-size: 14px;
+}
+.practice-counts a:hover, .practice-counts a:focus-visible { border-color: var(--accent); }
+.practice-counts strong {
+  display: block;
+  font: 600 26px/1.4 var(--font-mono);
+  color: var(--accent);
+}
+.practice-overview p, .practice-note, .practice-detail small {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+.practice-detail {
+  margin: 16px 0;
+  padding: 10px 16px;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent);
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+.practice-detail summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.practice-detail small { display: block; margin-top: 10px; }
+.practice-detail h4, .practice-detail p { margin: 4px 0 12px; }
+.practice-detail a { display: inline-block; margin: 4px 18px 4px 0; color: var(--accent); }

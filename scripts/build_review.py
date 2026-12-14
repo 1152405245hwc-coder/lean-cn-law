@@ -389,6 +389,9 @@ def render(root, data, lang, pilot, portable=False):
         footer = re.sub(r'href="([^"]+)"', online, footer)
     payload = dict(data)
     payload["practice"] = pilot
+    if not pilot:
+        from practice_portal import read_verdicts
+        payload["verdicts"] = read_verdicts(root)
     center = "defects/index.html"
     payload["reviewCenter"] = ("https://lean-cn-law.com/" + ("en/" if en else "") + center
                                if portable else center)
@@ -396,6 +399,11 @@ def render(root, data, lang, pilot, portable=False):
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     styles, scripts = "", ""
     for sheet, script in (("style", "app"), ("review", "review")):
+        if script == "review" and not pilot:
+            if portable:
+                scripts += "<script>" + read(site / "assets/practice.js") + "</script>\n"
+            else:
+                scripts += f'<script src="{prefix}assets/practice.js"></script>\n'
         if portable:
             css = read(site / f"assets/{sheet}.css")
             for name in ("neuvillette-silhouette-light.png", "neuvillette-silhouette-dark.png"):

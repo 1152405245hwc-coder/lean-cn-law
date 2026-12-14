@@ -103,6 +103,14 @@
           </select>
         </div>
         <div class="defects-field">
+          <label for="filterPractice">实务判定 · AI 辅助</label>
+          <select id="filterPractice" class="defects-select">
+            <option value="all">全部判定</option>
+            <option value="exploited">已被利用</option><option value="failed">利用失败</option><option value="closed">已被封堵</option><option value="false-positive">模型误报</option><option value="risk">风险仍存</option><option value="insufficient">证据不足</option>
+            <option value="missing">暂无记录</option>
+          </select>
+        </div>
+        <div class="defects-field">
           <label for="filterSearch">关键词检索</label>
           <input id="filterSearch" class="defects-search" type="search" placeholder="搜法律名称、条号、关键词或定理…" autocomplete="off">
         </div>
@@ -145,6 +153,7 @@
   </footer>
 
   <script src="../assets/app.js?v=20261210a"></script>
-  <script src="../assets/defects.js?v=20261213a"></script>
+  <script src="../assets/practice.js"></script>
+  <script src="../assets/defects.js?v=20261214"></script>
 </body>
 </html>

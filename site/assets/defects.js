@@ -14,7 +14,16 @@
     constructiveLeave: isEn ? "Constructive Leave" : "立法有意留白"
   };
 
+  var practice = document.getElementById("filterPractice");
+  var records = null;
+
+  function verdict(item) {
+    var row = records && records[item.primary_id];
+    return row && row.id === item.id ? row : null;
+  }
+
   var state = {
+    practice: "all",
     data: null,
     bucket: "all",
     department: "all",
@@ -44,6 +53,8 @@
       if (p === "proved" || p === "doctrinal" || p === "all") state.proof = p;
       var c = params.get("channel");
       if (c) state.channel = c;
+      var assessment = params.get("practice");
+      if (practice && Array.from(practice.options).some(opt => opt.value === assessment)) state.practice = assessment;
       var q = params.get("q");
       if (q) state.query = q;
     } catch (e) {}
@@ -56,6 +67,7 @@
       if (state.department !== "all") params.set("dept", state.department);
       if (state.proof !== "all") params.set("proof", state.proof);
       if (state.channel !== "all") params.set("channel", state.channel);
+      if (state.practice !== "all") params.set("practice", state.practice);
       if (state.query.trim()) params.set("q", state.query.trim());
       var qs = params.toString();
       var nextUrl = window.location.pathname + (qs ? "?" + qs : "");
@@ -83,6 +95,8 @@
       if (state.proof === "proved" && !item.has_lean_proof) return false;
       if (state.proof === "doctrinal" && item.has_lean_proof) return false;
       if (state.channel !== "all" && (item.source_channels || []).indexOf(state.channel) === -1) return false;
+      var row = verdict(item);
+      if (state.practice !== "all" && (row ? row.slug : "missing") !== state.practice) return false;
       if (q) {
         var hay = [
           item.citation_zh,
@@ -96,6 +110,7 @@
           item.quote,
           item.lean_file,
           item.primary_id,
+          row && [row.claim_tested, row.scope, row.reason, row.limits].join(" "),
           (item.lean_theorems || []).join(" ")
         ].join(" ").toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -210,6 +225,7 @@
       "  " + secondaryZh +
       "  " + counterHtml +
       "  " + theoremsHtml +
+      (records ? window.practiceDetails(verdict(item), false) : "") +
       '  <div class="defect-actions">' +
       '    <a class="defect-review-btn" href="' + esc(item.review_url) + '" target="_blank" rel="noopener">' + esc(primaryBtnLabel) + "</a>" +
       "    " + formLinkHtml +
@@ -333,6 +349,7 @@
   }
 
   function syncControlsFromState() {
+    if (practice) practice.value = state.practice;
     Array.prototype.forEach.call(document.querySelectorAll(".defects-tab"), function (tab) {
       var isAct = tab.getAttribute("data-bucket") === state.bucket;
       tab.classList.toggle("is-active", isAct);
@@ -383,6 +400,11 @@
   }
 
   function bindEvents() {
+    if (practice) practice.addEventListener("change", function () {
+      state.practice = practice.value;
+      state.page = 1;
+      renderList();
+    });
     Array.prototype.forEach.call(document.querySelectorAll(".defects-tab"), function (tab) {
       tab.addEventListener("click", function () {
         state.bucket = tab.getAttribute("data-bucket") || "all";
@@ -440,6 +462,7 @@
         state.proof = "all";
         state.channel = "all";
         state.query = "";
+        state.practice = "all";
         state.page = 1;
         syncControlsFromState();
         renderList();
@@ -450,12 +473,21 @@
   readQueryParams();
   bindEvents();
 
-  fetch(ledgerUrl)
-    .then(function (resp) {
+  function load(url) {
+    return fetch(url).then(function (resp) {
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       return resp.json();
-    })
-    .then(function (data) {
+    });
+  }
+
+  Promise.all([load(ledgerUrl), load(ledgerUrl.replace(/[^/]+$/, "practice.json")).catch(() => null)])
+    .then(function ([data, assessments]) {
+      records = assessments;
+      if (!records && practice) {
+        practice.disabled = true;
+        practice.options[0].textContent = isEn ? "Assessments unavailable" : "实务材料加载失败";
+        state.practice = "all";
+      }
       state.data = data;
       populateDropdowns(data);
       syncControlsFromState();

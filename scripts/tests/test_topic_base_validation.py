@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_defect_ledger
 import build_review
 import build_site
+import practice_portal
 import sync_registry
 
 
@@ -31,6 +32,8 @@ class TopicBaseValidationTests(unittest.TestCase):
         self.git("init", "--quiet", "--object-format=sha1")
         for rel in ("corpus/manifest.json", "reports/skeleton_audit.json", "results/summary.json"):
             self.write(rel, "{}\n")
+        self.write(practice_portal.REPORT, "")
+        self.write("site/assets/practice.json", "{}\n")
         for rel, start, end in (
             (SNAPSHOT, sync_registry.STATUS_START, sync_registry.STATUS_END),
             ("docs/en/STATUS.md", sync_registry.STATUS_START, sync_registry.STATUS_END),
