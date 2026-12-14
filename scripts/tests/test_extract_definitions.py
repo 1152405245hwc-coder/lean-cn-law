@@ -38,6 +38,32 @@ class DefinitionReportTests(unittest.TestCase):
             source = (ROOT / row["source_file"]).read_text(encoding="utf-8").splitlines()
             self.assertTrue(source[row["line"] - 1].endswith(row["quote"].splitlines()[0]), row["provision"])
 
+    def test_article_repeal_follows_scope_not_anchor_paragraph(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            corpus = root / "corpus"
+            corpus.mkdir()
+            (corpus / "sample.md").write_text(
+                "第一条 适用范围。\n\n本法所称甲，是指对象甲。\n\n本法所称乙，是指对象乙。\n\n"
+                "第二条 本法所称丙，是指对象丙。\n", encoding="utf-8",
+            )
+            entry = {
+                "id": "sample", "local_file": "corpus/sample.md", "title_zh": "测试用条文",
+                "norm_level": "nationalLaw", "amended_date": "2026-01-01",
+                "effective_date": "2026-03-01", "source_url": "https://example.invalid/test",
+            }
+            rule = dict(article=1, paragraph=1, path=[], effective_date="2026-09-01",
+                        authority_id="notice", authority_article=3)
+            for anchor in (1, 2):
+                with self.subTest(anchor=anchor):
+                    repeal = dict(rule, paragraph=anchor)
+                    manifest = {"corpora": [dict(entry, repealed_paragraphs=[repeal])]}
+                    (corpus / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+                    rows = definition_report(root)["definitions"]
+                    self.assertEqual([r["term"] for r in rows], ["甲", "乙", "丙"])
+                    self.assertEqual([r.get("repeals", []) for r in rows], [[repeal], [repeal], []])
+                    self.assertTrue(all("repeal" not in r for r in rows))
+
     def test_repeals_keep_full_scope_and_evidence_in_path_order(self) -> None:
         paragraph = {
             "article": 1, "paragraph": 1, "effective_date": "2026-09-01",
@@ -80,6 +106,71 @@ class DefinitionReportTests(unittest.TestCase):
                     self.assertEqual(report(rules[::-1]), result)
             for rule in (paragraph, dict(paragraph, path=[1])):
                 self.assertEqual(report([rule])["definitions"], [dict(plain, repeal=rule), other])
+
+            article = dict(paragraph, path=[], authority_article=1, authority_evidence={
+                "paragraph": 3, "sentence": "测试整条依据。", "source_sha256": "b" * 64,
+            })
+            another_article = dict(article, paragraph=2, authority_article=2)
+            explicit_paragraph = dict(paragraph, paragraph=2, path=[2], authority_article=6)
+            mixed = [article, another_article, paragraph, first, another_basis, second, explicit_paragraph]
+            expected = [
+                dict(plain, repeals=[article, another_article, paragraph, first, another_basis, second]),
+                dict(other, repeals=[article, another_article, explicit_paragraph]),
+            ]
+            result = report(mixed)
+            self.assertEqual(result["definitions"], expected)
+            for rules in (mixed[::-1], mixed[3:] + mixed[:3]):
+                with self.subTest(mixed=rules):
+                    self.assertEqual(report(rules), result)
+
+    def test_article_repeals_keep_full_article_and_corpus_identity(self) -> None:
+        sections = [
+            ("第一条", "本法所称对象，是指甲。\n\n本法所称对象，是指乙。"),
+            ("第一条之一", "本法所称对象，是指插条甲。"),
+            ("第一条之二", "本法所称对象，是指插条乙。"),
+            ("第二条", "本法所称对象，是指丙。"),
+        ]
+        repeal = dict(article=1, paragraph=1, path=[], effective_date="2026-09-01",
+                      authority_id="notice", authority_article=3)
+        expected = {
+            "current#art1p1": [repeal], "current#art1p2": [repeal],
+            "current#art1_1p1": [], "current#art1_2p1": [], "current#art2p1": [],
+            "other_version#art1p1": [], "other_version#art1p2": [],
+            "other_version#art1_1p1": [], "other_version#art1_2p1": [], "other_version#art2p1": [],
+        }
+        for corpus_format in ("single_md", "per_article_dir"):
+            with self.subTest(format=corpus_format), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                corpus = root / "corpus"
+                corpus.mkdir()
+                entries = []
+                for law_id, version in (("current", "2026-01-01"), ("other_version", "2025-01-01")):
+                    if corpus_format == "single_md":
+                        local_file = f"corpus/{law_id}.md"
+                        (root / local_file).write_text(
+                            "\n\n".join(f"{label} {body}" for label, body in sections) + "\n",
+                            encoding="utf-8",
+                        )
+                    else:
+                        local_file = f"corpus/{law_id}"
+                        (root / local_file).mkdir()
+                        for label, body in sections:
+                            (root / local_file / f"{label}.md").write_text(
+                                f"{label}\n\n{body}\n", encoding="utf-8",
+                            )
+                    entries.append({
+                        "id": law_id, "local_file": local_file, "format": corpus_format,
+                        "title_zh": "同名测试条文", "norm_level": "nationalLaw",
+                        "amended_date": version, "effective_date": "2026-03-01",
+                        "source_url": "https://example.invalid/test",
+                        "repealed_paragraphs": [repeal] if law_id == "current" else [],
+                    })
+                for corpora in (entries, entries[::-1]):
+                    (corpus / "manifest.json").write_text(json.dumps({"corpora": corpora}), encoding="utf-8")
+                    rows = definition_report(root)["definitions"]
+                    self.assertEqual(len(rows), len(expected))
+                    self.assertEqual({row["provision"]: row.get("repeals", []) for row in rows}, expected)
+                    self.assertTrue(all("repeal" not in row for row in rows))
 
     def test_historical_entries_and_mentions_stay_out_of_cross_corpus_groups(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

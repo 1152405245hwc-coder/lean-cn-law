@@ -35,7 +35,7 @@ class VerifyAllTests(unittest.TestCase):
         self.assertEqual(local, [
             ("scripts/sync_registry.py", "--check-topic"),
             ("scripts/build_defect_ledger.py", "--check-topic"),
-            ("scripts/build_site.py", "--check-topic"),
+            ("scripts/build_site.py", "--check-topic", "--check-links"),
             ("scripts/search_boundaries.py", "--check"),
             ("scripts/sync_contributors.py", "--check"),
             ("scripts/check_department_builds.py",),
@@ -69,7 +69,7 @@ class VerifyAllTests(unittest.TestCase):
                          ["scripts/sync_registry.py", "scripts/build_defect_ledger.py", "scripts/build_site.py"])
         for cmd in self.commands():
             if "--check-topic" in cmd:
-                self.assertEqual(cmd[2:], ("--base", "a" * 40))
+                self.assertEqual(cmd[-2:], ("--base", "a" * 40))
         self.run.reset_mock()
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as missing:
             verify_all.main([])
@@ -87,8 +87,9 @@ class VerifyAllTests(unittest.TestCase):
             for n in (2, 1, 2, 1)
         ])
         self.assertEqual(self.commands()[:3], [
-            (f"scripts/{script}", "--check-topic", "--base", "a" * 40)
-            for script in ("sync_registry.py", "build_defect_ledger.py", "build_site.py")
+            ("scripts/sync_registry.py", "--check-topic", "--base", "a" * 40),
+            ("scripts/build_defect_ledger.py", "--check-topic", "--base", "a" * 40),
+            ("scripts/build_site.py", "--check-topic", "--check-links", "--base", "a" * 40),
         ])
 
     def test_dispatched_wall_check_uses_single_parent(self) -> None:

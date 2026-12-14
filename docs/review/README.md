@@ -52,6 +52,37 @@ python scripts/review_exchange.py import build/questions.jsonl build/results.jso
 
 3. **第二条命令核对后生成本地备料。** 替换工具名与日期，每次使用新输出文件。允许乱序，重复、漏题、错题、材料或状态变化会报错。重新取题后只重查变动项，按同批编号配齐。单题备料上限 10,000 个 UTF-16 单元，整份文件上限 5 MB。脚本检查题目和格式，法源真伪与适用性仍需逐项核实。工具意见只进入 `preparation`，不会勾选答案、生成署名或更新台账。
 
+### 一道题有多个争点时，如何分别核对？
+
+[English](../en/review/points.md)
+
+第 97 条演示题把两个问题放在了一起。按月模型能否确定满一年节点的具体日期？补签期限能否确定二倍工资的起算日？复核者可以只答其中一个，另一项保持未答。整题判断不会拆成两份争点意见。
+
+在仓库根目录运行以下离线示例。清单标明演示用途，意见均为模拟记录，不能当作模型实测、律师意见或法律结论。
+
+```sh
+python scripts/review_points.py scripts/tests/fixtures/review_points/points.json scripts/tests/fixtures/review_points/records.jsonl --allow-demo
+```
+
+[争点清单](../../scripts/tests/fixtures/review_points/points.json)包含两个争点。[记录](../../scripts/tests/fixtures/review_points/records.jsonl)包含三条模型记录和两条人工修订，共四条修订链。其中一名模拟复核者对同一争点改判一次。两个争点都有记录，只有一个收到人工判断。校验结果只报告覆盖和修订数量，不计票、不写入台账。整题的五字段 `results.jsonl` 和试点页面保持原有用法。
+
+**准备自己的争点清单**　由出题方从当前可领取的题包复制 `id`、`key` 和 `edition`，使用 `review-points/1`，将 `demo` 设为 `false`。一份清单只对应一题，交接时由接收方保管可信版本。每个争点填写题内唯一的 `id`、问题 `prompt` 和至少一处 `anchors` 选区。争点沿用原题的选项，提问时要明确选项针对的命题。例如「原文不支持」只针对该争点中待核对的说法。
+
+- `field` 取原题的 `quote`、`headline`、`example`、`summary` 或 `objection`。从该字段第 0 个 Unicode 码点起计，`start` 指向原样截取的 `quote` 首字。浏览器中可用 `Array.from(text)` 按码点定位。题面、算例和异议各自保留来源，选区匹配只能证明题内定位正确。双侧对照题可用 `sides[0].quote` 和 `sides[1].quote` 分别定位第一侧和第二侧的引文，偏移从各自的引文开头计算。即使两侧文字相同，也要按侧标明。外部法条须另行核对。
+- 每个争点的 `point_key` 是完整争点对象经 `build_review.canonical` 序列化后的 UTF-8 SHA-256。可用以下命令列出各争点的键。改写问题或移动选区后，需要重新核对相应记录。题包换版时重新导出核对，勿仅替换旧记录的键。原题已不可领取时，校验器会拒绝该清单，历史演示请在对应提交上复现。
+
+```sh
+python scripts/review_points.py scripts/tests/fixtures/review_points/points.json --list-keys --allow-demo
+```
+
+**提交给校验器的记录**　使用 UTF-8 JSONL，每行一条 `review-point-record/1`，字段以样例为准。复制清单的题号、题版、语料版本和演示标志，填入 `point_id` 和 `point_key`。争点 ID 与参与者代号 `actor` 使用 1 至 64 个 ASCII 字母、数字、点、下划线或连字符，以字母或数字开头。
+
+- `kind` 区分 `model` 与 `human`。仅模型记录附带 `model`、`snapshot`（未知填 `null`）和 `prompt_version`。参与者与模型信息均为自报，摘要不验证身份、独立性或来源真伪。
+- `assessment` 从原题 `choices` 取值，`reason` 写可公开的依据、反例、异议或待补材料，`sources` 列出可核对的出处。缺少依据时选 `unknown`，允许空列表。不得填写私密案情、凭据或未公开推理过程。
+- `round` 为正整数。同一争点、身份类别、参与者和轮次内，`revision` 按文件顺序从 1 连续递增，不同修订链可交错。保留历次修订，不覆盖原行。
+
+校验自己的文件时去掉 `--allow-demo`。即使带此参数，清单与记录的演示标志也须一致。出现错版、错引、重复或跳号时命令以非零状态退出，按提示核对清单或记录行后重试。
+
 ---
 
 ### 哪些变化需要重新核对？

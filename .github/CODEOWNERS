@@ -3,7 +3,7 @@
 #
 # Anti-flood & self-claim routing policy:
 # - No global `*` wildcard owner rule (prevents review-email floods on routine PRs).
-# - Repository Owners (@YinkaiYu) are pinged ONLY on the 6 constitutional/governance paths below.
+# - Repository Owners (@YinkaiYu) are pinged only for constitutional and governance files below.
 # - Department & subsystem leads can self-claim or rotate ownership anytime via
 #   GitHub Discussions (Announcements: Department Lead Claiming) and Org Project #1:
 #   https://github.com/orgs/lean-cn-law/projects/1
@@ -48,3 +48,6 @@
 /docs/ROADMAP.md @YinkaiYu @taohuang1998th-droid @alexfanzong
 /docs/en/ROADMAP.md @YinkaiYu @taohuang1998th-droid @alexfanzong
 /.github/ @YinkaiYu @zaenzhang
+# Preserve both governance reviewers on the more specific Actions routes.
+/.github/workflows/ @YinkaiYu @zaenzhang @crazywoola
+/.github/actions/ @YinkaiYu @zaenzhang @crazywoola
