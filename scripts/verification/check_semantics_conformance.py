@@ -120,7 +120,35 @@ def scripts_lean_violations(base, root=ROOT, head="HEAD"):
     return violations
 
 
-def edition_reverse_dependents(changed: list[str], root=ROOT) -> set[str]:
+def edition_owner_candidates(root=ROOT) -> set[str]:
+    """Find import candidates, not owners. Lean checks actual compiled attributes.
+
+    Keep dedicated Editions modules visible for older direct metadata. An explicit
+    family attribute in an ordinary single-file topic must also be visible even
+    if a new duplicate owner deliberately does not import it.
+    """
+    return {".".join(p.relative_to(root).with_suffix("").parts)
+            for p in (root / "CnLaw/Semantics").rglob("*.lean")
+            if p.name == "Editions.lean" or
+            "legal_edition_family" in p.read_text(encoding="utf-8")}
+
+
+def changed_edition_candidates(changed: list[str], candidates: set[str],
+                               base: str | None, root=ROOT) -> set[str]:
+    """Also inspect previous text so deleting a family marker cannot hide its consumers."""
+    result = set(changed) & candidates
+    if base is not None:
+        for module in set(changed) - result:
+            path = module.replace(".", "/") + ".lean"
+            previous = subprocess.run(["git", "show", f"{base}:{path}"], cwd=root,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      check=False)
+            if previous.returncode == 0 and b"legal_edition_family" in previous.stdout:
+                result.add(module)
+    return result
+
+
+def edition_reverse_dependents(changed_owners: set[str], root=ROOT) -> set[str]:
     """Import candidates only: the authoritative identity/key check is in Lean.
 
     If an Editions owner changes, validate its contract against source bindings
@@ -129,9 +157,9 @@ def edition_reverse_dependents(changed: list[str], root=ROOT) -> set[str]:
     """
     from semantic_mutation_check import discover_direct_importers
     seen = set()
-    queue = [m.replace(".", "/") + ".lean" for m in changed if m.endswith(".Editions")]
+    queue = [m.replace(".", "/") + ".lean" for m in changed_owners]
     same_topics = {p.relative_to(root).as_posix()
-                   for owner in queue
+                   for owner in queue if Path(owner).name == "Editions.lean"
                    for p in (root / owner).parent.rglob("*.lean")}
     while queue:
         path = queue.pop()
@@ -186,9 +214,9 @@ def main(argv: list[str] | None = None):
         raise ValueError("Unsupported module name in Semantics change")
     # Central owners must be visible even if a parallel definition does not
     # import the pre-existing owner. The checked set remains the diff only.
-    owners = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts)
-                    for p in (ROOT / "CnLaw/Semantics").rglob("Editions.lean"))
-    imports = sorted(set(modules) | set(owners) | edition_reverse_dependents(modules))
+    owners = edition_owner_candidates()
+    changed_owners = changed_edition_candidates(modules, owners, args.base)
+    imports = sorted(set(modules) | owners | edition_reverse_dependents(changed_owners))
     # Avoid exceeding Windows' command-line limit when a common owner changes.
     for offset in range(0, len(imports), 140):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *imports[offset:offset+140]],

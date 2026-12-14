@@ -142,9 +142,8 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
                                 if i.startswith("CnLaw.Semantics.")})
     # Edition owners are independent model metadata; discover them even
     # when no article-specific review imports the common module yet.
-    model_modules = sorted(set(model_modules) | {
-        ".".join(p.relative_to(ROOT).with_suffix("").parts)
-        for p in (ROOT / "CnLaw/Semantics").rglob("Editions.lean")})
+    from verification.check_semantics_conformance import edition_owner_candidates
+    model_modules = sorted(set(model_modules) | edition_owner_candidates(ROOT))
     subprocess.run(["lake", "build", "CnLawNormVerify.Discovery", *model_modules], cwd=ROOT, check=True)
     scanner = "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n"
     with tempfile.TemporaryDirectory() as tmp:

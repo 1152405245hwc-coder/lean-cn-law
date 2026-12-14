@@ -158,8 +158,7 @@ private def editionFamilyProblems (env : Environment) (families : Array FamilyOw
         if ordinary (moduleOf env t) then used := used.insert t
   return used.toList.filter (fun identity =>
     match (families.filter (·.identityType == identity)).toList with
-    | [f] => !(f.moduleName.endsWith ".Editions" &&
-        (families.filter (·.instrument == f.instrument)).size == 1 &&
+    | [f] => !((families.filter (·.instrument == f.instrument)).size == 1 &&
         related.contains (.registered f.instrument))
     | _ => true)
 
@@ -202,11 +201,11 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     let namedIdentity := match env.find? family.identityType with
       | some (.inductInfo _) => true
       | _ => false
-    unless family.moduleName.endsWith ".Editions" && namedIdentity &&
+    unless namedIdentity &&
         moduleOf env family.identityType == family.moduleName &&
         !family.instrument.trimAscii.isEmpty &&
         family.keys.all (fun k => !k.trimAscii.isEmpty) && family.titlesPresent && !duplicate do
-      let message := s!"{family.declaration}: edition identity must have one owning Editions module for {family.instrument}"
+      let message := s!"{family.declaration}: edition identity must have one owning module for {family.instrument}"
       validityIncomplete := validityIncomplete.insert family.moduleName
         ((validityIncomplete.getD family.moduleName #[]).push message)
   for i in [:env.header.moduleNames.size] do
@@ -230,19 +229,18 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
               validityIncomplete := validityIncomplete.insert family.moduleName
                 ((validityIncomplete.getD family.moduleName #[]).push
                   s!"{decl}: changed Editions owner removed or omitted a bound source edition {prov.edition}")
-      if modules.contains m || (modules.any (·.endsWith ".Editions")) then
-        for identity in editionFamilyProblems env families decl related do
-          let owner := moduleOf env identity
-          let message := s!"{decl}: scoped edition {identity} lacks one centralized family for its bound legal source"
-          if hasRegisteredIdentity related then
-            if modules.contains m then
-              validityIncomplete := validityIncomplete.insert m
-                ((validityIncomplete.getD m #[]).push message)
-            else if modules.contains owner && owner.endsWith ".Editions" then
-              validityIncomplete := validityIncomplete.insert owner
-                ((validityIncomplete.getD owner #[]).push message)
-          else if modules.contains m then
-            IO.println s!"REVIEW pending law identity: {message}"
+      for identity in editionFamilyProblems env families decl related do
+        let owner := moduleOf env identity
+        let message := s!"{decl}: scoped edition {identity} lacks one centralized family for its bound legal source"
+        if hasRegisteredIdentity related then
+          if modules.contains m then
+            validityIncomplete := validityIncomplete.insert m
+              ((validityIncomplete.getD m #[]).push message)
+          else if modules.contains owner then
+            validityIncomplete := validityIncomplete.insert owner
+              ((validityIncomplete.getD owner #[]).push message)
+        else if modules.contains m then
+          IO.println s!"REVIEW pending law identity: {message}"
       if modules.contains m && (p.edition.trimAscii.isEmpty || !knownEdition p || !familyEditionKnown families p || !support.all (fun s => !s.provision.edition.trimAscii.isEmpty && knownEdition s.provision && familyEditionKnown families s.provision)) then
         validityIncomplete := validityIncomplete.insert m ((validityIncomplete.getD m #[]).push
           s!"{decl}: unregistered edition for known legal source family")
@@ -429,7 +427,7 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
     let m := moduleOf env n
     if modules.contains m then
       byModule := byModule.insert m ((byModule.getD m #[]).push (n, c))
-    if ordinary m && m.endsWith ".Editions" then
+    if ordinary m then
       if let some body := c.value? then
         -- A mere alias of an imported version is not a second owner. A direct
         -- constructor has an independently maintained instrument identity.
@@ -519,12 +517,16 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       let versionMetadata := editionFamily || editionIdentity
       -- An already registered family is the source of identity, not repeated
       -- literals in a topic. Inspect the authored body without unfolding helpers.
-      unless m.endsWith ".Editions" do
+      let owningModule := families.any (fun f => f.moduleName == m)
+      let isDirectMetadata := c.type.isConstOf ``CnLaw.Edition.Reference ||
+        c.type.isConstOf ``CnLaw.Edition.Version
+      unless editionFamily do
         let literals ← match c.value? with
           | some body => literalSourceIdentities body
           | none => pure []
         for law in literals.eraseDups do
-          if families.any (·.instrument == law) then
+          if families.any (·.instrument == law) &&
+              !(isDirectMetadata && families.any (fun f => f.instrument == law && f.moduleName == m)) then
             let message := s!"{n}: use the centralized edition family instead of a literal source identity ({law})"
             strictErrors := strictErrors.push message
             errors := errors.push message
@@ -599,10 +601,10 @@ unsafe def auditSemantics (modules : List String) (sourceRoot : String := ".") (
       -- supplied version in calendar/transition rules is not restricted.
       let resultRefs := result.getUsedConstants
       let bodyRefs := c.value?.map (·.getUsedConstants) |>.getD #[]
-      if !m.endsWith ".Editions" &&
+      if !(owningModule || m.endsWith ".Editions") &&
           ((resultRefs.contains ``CnLaw.Edition.Version && bodyRefs.contains ``CnLaw.Edition.Version.mk) ||
            (resultRefs.contains ``CnLaw.Edition.Reference && bodyRefs.contains ``CnLaw.Edition.Reference.mk)) then
-        let message := s!"{n}: construct edition identities or windows in the owning Editions module"
+        let message := s!"{n}: construct edition identities or windows in the owning module"
         strictErrors := strictErrors.push message
         errors := errors.push message
       if result.isAppOf ``Option then

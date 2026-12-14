@@ -599,7 +599,7 @@ def selected : Scoped := ⟨.earlier, by decide⟩
         for changed in ([one, two], [two]):
             rejected = self.audit_edition_modules(duplicate, changed, advisory=True)
             self.assertNotEqual(rejected.returncode, 0)
-            self.assertIn("one owning Editions module", rejected.stdout)
+            self.assertIn("one owning module", rejected.stdout)
         raw_owner = [(one, central("FixtureOne", "fixture_a")),
                      (two, """import CnLaw.Kernel.LegalModel.Attributes
 open CnLaw
@@ -617,7 +617,7 @@ open CnLaw
         blank_key = [(one, central("FixtureOne", "fixture_a").replace('"fixture_a", "earlier"', '"fixture_a", ""'))]
         rejected = self.audit_edition_modules(blank_key, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
-        self.assertIn("one owning Editions module", rejected.stdout)
+        self.assertIn("one owning module", rejected.stdout)
         same_type = [(one, central("FixtureOne", "fixture_a").replace("end FixtureOne", """
 @[legal_edition_family]
 def otherFamily : Edition.Family Version :=
@@ -627,7 +627,7 @@ end FixtureOne
 """))]
         rejected = self.audit_edition_modules(same_type, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
-        self.assertIn("one owning Editions module", rejected.stdout)
+        self.assertIn("one owning module", rejected.stdout)
         removed = list(raw)
         removed[3] = (t2, source[3][1].replace("SourceText.fromFamily family Version.earlier",
             'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
@@ -648,6 +648,76 @@ end FixtureOne
         rejected = self.audit_edition_modules(wrong_edition, [t1], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("unregistered edition for known legal source family", rejected.stdout)
+
+    def test_inline_edition_owner_with_model_and_duplicate(self):
+        def standalone(namespace):
+            return f"""
+import CnLaw.Kernel.LegalModel.Attributes
+open CnLaw
+namespace {namespace}
+inductive Version where | enacted deriving DecidableEq
+@[legal_edition_family]
+def family : Edition.Family Version :=
+  ⟨"fixture_short", [(.enacted, ⟨⟨"fixture_short", "v1"⟩, "Short decision"⟩)],
+   by decide, by decide, by decide, by decide⟩
+@[legal_model] def rule : LegalModel Nat :=
+  ⟨{{ source := LawSource.SourceText.fromFamily family .enacted ⟨1,0⟩ "1" "fixture",
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }}, 1⟩
+end {namespace}
+""".lstrip()
+        first = "CnLaw.Semantics.EditionFixture.ShortDecision"
+        second = "CnLaw.Semantics.EditionFixture.AnotherTopic"
+        good = self.audit_edition_modules([(first, standalone("ShortLaw"))], [first])
+        self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+        bad = self.audit_edition_modules([
+            (first, standalone("ShortLaw")), (second, standalone("DuplicatedLaw"))],
+            [second], advisory=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("one owning module", bad.stdout)
+        raw = standalone("ShortLaw").replace(
+            "SourceText.fromFamily family .enacted", 'SourceText.inEdition ⟨"fixture_short", "v1"⟩')
+        bad = self.audit_edition_modules([(first, raw)], [first], advisory=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("use the centralized edition family", bad.stdout)
+
+    def test_removed_inline_family_still_checks_unchanged_consumer(self):
+        owner = "CnLaw.Semantics.EditionFixture.ShortOwner"
+        topic = "CnLaw.Semantics.EditionFixture.OldConsumer"
+        # The old consumer can still compile after the tagged family is removed;
+        # the retained version type by itself no longer establishes legal identity.
+        removed = """
+import CnLaw.Kernel.LegalModel.Attributes
+namespace ShortOwner
+inductive Version where | enacted deriving DecidableEq
+end ShortOwner
+""".lstrip()
+        consumer = f"""
+import {owner}
+open CnLaw ShortOwner
+@[legal_auxiliary "legacy slice"] abbrev Scoped := Edition.Selection [Version.enacted]
+@[legal_auxiliary "legacy selected input"] def selected : Scoped := ⟨.enacted, by decide⟩
+@[legal_model] def rule : LegalModel Nat :=
+  ⟨{{ source := LawSource.SourceText.inEdition ⟨"fixture_short", "v1"⟩ ⟨1,0⟩ "1" "fixture",
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }},
+   if selected.val = Version.enacted then 1 else 2⟩
+""".lstrip()
+        bad = self.audit_edition_modules([(owner, removed), (topic, consumer)], [owner], advisory=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("lacks one centralized family for its bound legal source", bad.stdout)
+
+    def test_edition_owner_candidate_discovery_by_attribute_not_filename(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from verification.check_semantics_conformance import edition_owner_candidates
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "CnLaw/Semantics/Fixture"
+            directory.mkdir(parents=True)
+            (directory / "ShortDecision.lean").write_text(
+                "@[legal_edition_family] def family := fixture", encoding="utf-8")
+            (directory / "Editions.lean").write_text("-- legacy metadata", encoding="utf-8")
+            (directory / "Ordinary.lean").write_text("def ordinary := 3", encoding="utf-8")
+            self.assertEqual(edition_owner_candidates(root), {
+                "CnLaw.Semantics.Fixture.ShortDecision", "CnLaw.Semantics.Fixture.Editions"})
 
     def test_direct_edition_metadata_requires_owner_not_ordinary_dates(self):
         direct = self.audit("""
