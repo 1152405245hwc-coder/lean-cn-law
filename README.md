@@ -271,7 +271,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
     </td>
     <td align="center" width="145">
       <a href="https://github.com/Charlie-Wang-03">
-        <img src="https://avatars.githubusercontent.com/u/133667618?u=52bb57b14a64b19c05622e05374d37b04d231ab5&amp;v=4&amp;s=96" width="64" height="64" alt="Charlie-Wang-03" /><br />
+        <img src="https://avatars.githubusercontent.com/u/133667618?v=4&amp;s=96" width="64" height="64" alt="Charlie-Wang-03" /><br />
         <sub><b>@Charlie-Wang-03</b></sub>
       </a>
     </td>
