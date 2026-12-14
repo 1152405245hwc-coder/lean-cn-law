@@ -2,7 +2,6 @@ import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.CommitteeDecisions
-import CnLaw.Semantics.Constitution.StateInstitutions.StateCouncil.CouncilFunctions
 
 /-!
 # 国务院的审查、区划、局部紧急状态与行政人事（第89条第13—17项）
@@ -183,11 +182,6 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 
 @[legal_model, legal_non_action] inductive Regime where | martialLaw | emergency deriving DecidableEq
 
-/-- 第89条第16项版本术语：1982年戒严，2004及2018年紧急状态。 -/
-@[legal_model] def namedRegime : CouncilFunctions.Edition → Regime
-  | ⟨.enacted1982, _⟩ => .martialLaw
-  | ⟨.amended2004, _⟩ | ⟨.amended2018, _⟩ => .emergency
-
 /-- 第16项（2004、2018文本）。地域须经核定为省、自治区、直辖市范围内的部分地区；
 适用法律依据另查。1982年的戒严条文仅在 namedRegime 中作历史定位。
 第16项依法决定省级行政单位范围内部分地区进入紧急状态，实际地域和适用法律须外部提供；不是认定紧急状态已经发生。 -/
@@ -207,24 +201,47 @@ open CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
   CnLaw.LawSource.SourceText.fromFamily CnLaw.Semantics.Constitution.constitutionFamily .amended2004 ⟨89,0⟩ "1"
     "（十六）依照法律规定决定省、自治区、直辖市的范围内部分地区进入紧急状态；"
 
-@[legal_model] def administrativeEmergencyModelBinding : CnLaw.LegalModel ((CouncilFunctions.Edition → Regime) × (OrgId → Option CommitteeDecisions.Area → FactStatus → FactStatus)) :=
+/-- 第16项名称沿革独立派生已建模版别，不再依赖第1—12项的版别范围。
+1988、1993、1999年按核对修正案重建的第89条第16项仍与1982年原文相同；
+2004和2018采用紧急状态用语。没有据历史名称判断具体行权。 -/
+@[legal_versioned_model]
+def regimeModel :=
+  let oldText := source1982Art89p1Item16.quotation
+  let oldReading := fun source : CnLaw.LawSource.SourceText =>
+    ({ source := source, methods := [.literal]
+       conclusion := "本项使用戒严。"
+       scopeNote := "仅早期用语，不推定后来的行权条件。" } : CnLaw.Interpretation.Reading CnLaw.LawSource.SourceText)
+  CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (name : Regime) => name) [
+    .at .enacted1982 ⟨89,0⟩ "1" oldText
+      (fun source => { (oldReading source) with conclusion := "1982年本项使用戒严。" }) .martialLaw,
+    .at .amended1988 ⟨89,0⟩ "1" oldText oldReading .martialLaw,
+    .at .amended1993 ⟨89,0⟩ "1" oldText oldReading .martialLaw,
+    .at .amended1999 ⟨89,0⟩ "1" oldText oldReading .martialLaw,
+    .at .amended2004 ⟨89,0⟩ "1" source2004Art89p1Item16.quotation
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "2004年本项改为依法决定进入紧急状态。"
+          scopeNote := "名称沿革，具体适用须按本版法律。" }) .emergency,
+    .at .amended2018 ⟨89,0⟩ "1" source2018Art89p1Item16.quotation
+      (fun source =>
+        { source := source, methods := [.literal]
+          conclusion := "2018年本项使用紧急状态。"
+          scopeNote := "仅本项明列用语，具体适用须另核。" }) .emergency
+  ] (projectionNames := ["originalRegimeBinding", "", "", "", "historicRegimeBinding", ""])
+
+@[legal_auxiliary "第16项自身的实际模型版别"]
+abbrev RegimeEdition := CnLaw.Semantics.Constitution.ScopedEdition regimeModel.supported
+
+/-- 由该项实际绑定取得这一版的术语。 -/
+@[legal_model] def namedRegime (edition : RegimeEdition) : Regime :=
+  regimeModel.expectedAt edition
+
+@[legal_model] def administrativeEmergencyModelBinding : CnLaw.LegalModel ((RegimeEdition → Regime) × (OrgId → Option CommitteeDecisions.Area → FactStatus → FactStatus)) :=
   ⟨{ source := source2018Art89p1Item16, methods := [.literal]
      conclusion := "现行条文规定国务院依法决定省级行政区范围内部分地区的紧急状态。"
      scopeNote := "地域和适用法律须核实；早期戒严仅保留名称沿革。"
      supporting := [⟨source1982Art89p1Item16,.relatedProvision,"1982年戒严表述。"⟩,⟨source2004Art89p1Item16,.relatedProvision,"2004年紧急状态表述。"⟩] },
    (namedRegime, emergency)⟩
-
-@[legal_model] def originalRegimeBinding : CnLaw.LegalModel (Regime) :=
-  ⟨{ source := source1982Art89p1Item16, methods := [.literal]
-     conclusion := "1982年本项使用戒严。"
-     scopeNote := "仅早期用语，不推定后来的行权条件。" },
-   namedRegime .enacted1982⟩
-
-@[legal_model] def historicRegimeBinding : CnLaw.LegalModel (Regime) :=
-  ⟨{ source := source2004Art89p1Item16, methods := [.literal]
-     conclusion := "2004年本项改为依法决定进入紧急状态。"
-     scopeNote := "名称沿革，具体适用须按本版法律。" },
-   namedRegime .amended2004⟩
 
 @[legal_model] def originalRegimes : CnLaw.LegalModel (List Regime) :=
   CnLaw.LegalModel.mk originalRegimeBinding.reading [originalRegimeBinding.expected]

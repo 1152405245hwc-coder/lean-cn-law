@@ -285,6 +285,14 @@ def Versioned.ruleCount [DecidableEq β] (v : Versioned β α) : Nat := v.rules.
 def Versioned.supported [DecidableEq β] (v : Versioned β α) : List β :=
   supportedEditions v.family v.rules
 
+/-- 汇集同一法律家族中实际绑定的版别；不同问题仍保持独立规则，
+并且不接受同名版本构造子对应另一法源的模型。 -/
+def Versioned.supportedAcross [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (models : List (Versioned β α)) : List β :=
+  family.registered.filterMap fun (edition, named) =>
+    if models.any (fun m => m.family.reference? edition == some named.reference &&
+        (ruleAtEdition? m.family m.rules edition).isSome) then some edition else none
+
 def Versioned.ruleAt? [DecidableEq β] (v : Versioned β α) (edition : β) : Option (LegalModel α) :=
   ruleAtEdition? v.family v.rules edition
 
@@ -304,6 +312,16 @@ structure EnumerationMapping (model : LegalModel (List α)) where
   distinctTerms : (entries.map Prod.fst).Nodup
   distinctValues : (entries.flatMap Prod.snd).Nodup
   complete : (entries.flatMap Prod.snd).Perm model.expected
+
+/-- 相同的解释集合可复用映射表；新版引句仍须独立核验词组是否存在。 -/
+def EnumerationMapping.rebind {model target : LegalModel (List α)}
+    (mapping : EnumerationMapping model) (sameValues : target.expected = model.expected) :
+    EnumerationMapping target :=
+  { entries := mapping.entries
+    termsPresent := mapping.termsPresent
+    distinctTerms := mapping.distinctTerms
+    distinctValues := mapping.distinctValues
+    complete := by simpa only [sameValues] using mapping.complete }
 
 /-- Canonical words must be readable in this exact source quotation, not
 invented from a different edition. Explicit supporting paragraphs of that same
