@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_019",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.statutory_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.form_matters"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "13",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.agreed_use_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.equivalence_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.statutory_suffices"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "14",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.agreement_and_pending_basis"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.gaps_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "15",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.possible_loss_notice_only"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.gap_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.missing_information"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.signer_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.unrelated_loss"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.provider_iff"
+  },
+  {
+    "law_id": "cn_03_019",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.ElectronicSignature.Reliability",
+    "theorem": "CnLaw.Semantics.ElectronicSignature.Reliability.proof_changes_result"
+  }
+]
