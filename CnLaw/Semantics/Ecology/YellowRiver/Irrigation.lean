@@ -13,7 +13,7 @@ namespace CnLaw.Semantics.YellowRiver.Irrigation
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art55p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_022", "2022-10-30", ⟨55, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_022", "2022-10-30", 55, "1"⟩
   quotation := "黄河流域县级以上地方人民政府应当组织发展高效节水农业，加强农业节水设施和农业用水计量设施建设，选育推广低耗水、高耐旱农作物，降低农业耗水量。禁止取用深层地下水用于农业灌溉。"
 
 /-- 三个事实分别为黄河流域内、实际取用深层地下水、该水用于农业灌溉。 -/
@@ -34,7 +34,7 @@ theorem ban_iff (b d i : FactStatus) :
   cases b <;> cases d <;> cases i <;> decide
 
 @[legal_source] def art116 : LawSource.SourceText where
-  provision := ⟨.registered "cn_07_022", "2022-10-30", ⟨116, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_07_022", "2022-10-30", 116, "1"⟩
   quotation := "违反本法规定，黄河流域农业灌溉取用深层地下水的，由县级以上地方人民政府水行政主管部门或者黄河流域管理机构及其所属管理机构责令限期整改，可以处十万元以下罚款；情节严重的，处十万元以上五十万元以下罚款，吊销取水许可证。"
 
 /-- 本条列举的执法机关类别。 -/
