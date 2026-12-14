@@ -42,7 +42,7 @@ def SourceText.fromFamily [DecidableEq α] (family : CnLaw.Edition.Family α)
     (registered : (family.reference? version).isSome = true := by decide) : SourceText :=
   ⟨Provision.fromFamily family version article paragraph registered, quotation⟩
 
-/-- 从实际适用法源派生已登记版别范围。历史解释依据不应混入适用法源列表。 -/
+/-- 从指定法源列表取得已登记版别身份。只证明法源定位；实际模型支持范围使用 LegalModel.supportedEditions。 -/
 def SourceText.boundEditions (family : CnLaw.Edition.Family α)
     (sources : List SourceText) : List α :=
   family.registered.filterMap (fun (version, named) =>

@@ -21,6 +21,48 @@ def supporting (m : LegalModel α) : List SourceText := m.reading.supporting.map
 def readingCompleteness (m : LegalModel α) : Option Bool := some (m.reading.described && !m.quotation.trimAscii.isEmpty &&
     m.supporting.all (fun s => !s.quotation.trimAscii.isEmpty))
 
+/-- 按统一版别身份查询这一组实际绑定的规则。只读取模型主法源，
+不把解释的历史背景、配套法或其他辅助引文当作适用版本；同版多条候选不自动择一。
+未建模、未登记和重复规则均不进入唯一结果；解释完整性及证据由既有独立检查处理。 -/
+def ruleAtEdition? [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) (edition : β) : Option (LegalModel α) := do
+  let ref ← family.reference? edition
+  let [rule] := rules.filter (fun model =>
+    model.provision.law == .registered ref.instrument &&
+      model.provision.edition == ref.key) | none
+  return rule
+
+/-- 从实际绑定且唯一的规则派生可调用版本；不要求作者重复写版本名单。 -/
+def supportedEditions [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) : List β :=
+  family.registered.filterMap (fun (edition, _) =>
+    if (ruleAtEdition? family rules edition).isSome then some edition else none)
+
+/-- 受限版别的成员证明同时保证存在唯一规则；无须提供默认模型值。 -/
+theorem supportedEdition_hasRule [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) (edition : β)
+    (member : edition ∈ supportedEditions family rules) :
+    (ruleAtEdition? family rules edition).isSome = true := by
+  unfold supportedEditions at member
+  obtain ⟨⟨version, named⟩, _, hit⟩ := List.mem_filterMap.mp member
+  by_cases existsRule : (ruleAtEdition? family rules version).isSome = true
+  · simp [existsRule] at hit
+    subst edition
+    exact existsRule
+  · simp [existsRule] at hit
+
+/-- 类型已限定实际绑定版别时，直接取得对应模型，不把未知版别降格为某个值。 -/
+def expectedAtSupportedEdition [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α))
+    (edition : CnLaw.Edition.Selection (supportedEditions family rules)) : α :=
+  ((ruleAtEdition? family rules edition.val).get
+    (supportedEdition_hasRule family rules edition.val edition.property)).expected
+
+/-- 外层 none 表示未取得唯一绑定；内层模型本身的未知或不适用值保留原义。 -/
+def expectedAtEdition? [DecidableEq β] (family : CnLaw.Edition.Family β)
+    (rules : List (LegalModel α)) (edition : β) : Option α :=
+  (ruleAtEdition? family rules edition).map (·.expected)
+
 /-- 经登记的效力条款，一处来源可同时承载整体和局部效力事件。 -/
 structure ReviewedValidity where
   source : SourceText
