@@ -13,11 +13,11 @@ namespace CnLaw.Semantics.HazardousChemicals
 open CnLaw CnLaw.Organization
 
 @[legal_source] def art48p1 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_030", "2026-05-01", ⟨48, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_06_030", "2026-05-01", 48, "1"⟩
   quotation := "使用国家规定种类的危险化学品从事生产并且使用量达到规定数量的化工企业（属于危险化学品生产企业的除外，下同），应当依照本法的规定取得危险化学品安全使用许可证。"
 
 @[legal_source] def art48p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_030", "2026-05-01", ⟨48, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_030", "2026-05-01", 48, "2"⟩
   quotation := "前款规定的危险化学品种类及其使用量的数量标准，由国务院应急管理部门会同公安、农业农村部门确定并公布。"
 
 /-- 同一使用行为。数量对依次为实际使用量和规定数量，按同一期间、单位精确整数化。
@@ -80,7 +80,7 @@ example :
     check 9 = .negated ∧ check 10 = .established ∧ check 11 = .established := by decide
 
 @[legal_source] def art100p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_06_030", "2026-05-01", ⟨100, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_06_030", "2026-05-01", 100, "2"⟩
   quotation := "违反本法规定，化工企业未取得危险化学品安全使用许可证，使用危险化学品从事生产的，由应急管理部门责令限期改正，处十万元以上五十万元以下的罚款；逾期不改正的，责令停产整顿。"
 
 /-- 应急管理部门各项法定处置的触发状态及拟罚金额（分）是否落在本款法定幅度内。 -/
