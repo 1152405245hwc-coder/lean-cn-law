@@ -162,13 +162,12 @@ def main(argv: list[str] | None = None):
     if any(not all(part.isidentifier() for part in m.split(".")) for m in modules):
         raise ValueError("Unsupported module name in Semantics change")
     subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", *modules], cwd=ROOT, check=True)
-    advisory = args.inventory or advisory_transition
     with tempfile.TemporaryDirectory() as tmp:
         driver = Path(tmp) / "Audit.lean"
         driver.write_text("".join(f"import {m}\n" for m in modules)
                           + "import CnLawNormVerify.Conformance\n"
                           + "\n#eval auditSemantics [" + ", ".join(f'"{m}"' for m in modules) + "]"
-                          + (' "." true' if advisory else "") + "\n",
+                          + (' "." true true' if advisory_transition else ' "." true false' if args.inventory else "") + "\n",
                           encoding="utf-8")
         if advisory_transition:
             proc = subprocess.run(

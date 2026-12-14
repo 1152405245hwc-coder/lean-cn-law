@@ -210,7 +210,7 @@ class SemanticsConformanceTransitionTests(unittest.TestCase):
             self.assertEqual(rc_grandfathered, 0)
             self.assertEqual(rc_strict, 0)
             self.assertEqual(len(captured_drivers), 2)
-            self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true', captured_drivers[0])
+            self.assertIn('#eval auditSemantics ["CnLaw.Semantics.Demo"] "." true true', captured_drivers[0])
             self.assertNotIn('"." true', captured_drivers[1])
             self.assertIn("::warning::Pre-#1864 grandfathered PR #1868: 2 Semantics conformance", buf.getvalue())
             self.assertIn("PR #1868", summary_file.read_text(encoding="utf-8"))

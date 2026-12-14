@@ -18,7 +18,7 @@ class ConformanceTest(unittest.TestCase):
     def setUpClass(cls):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes", "CnLaw.Kernel.DatedReference"], cwd=ROOT, check=True)
 
-    def audit(self, body, discover=False):
+    def audit(self, body, discover=False, strict_validity=False):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / (MODULE.replace(".", "/") + ".lean")
@@ -48,7 +48,7 @@ class ConformanceTest(unittest.TestCase):
                               "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n" if discover else
                               "import " + MODULE + "\n" +
                               "import CnLawNormVerify.Conformance\n" +
-                              f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}\n', encoding="utf-8")
+                              f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}' + (" true true" if strict_validity else "") + "\n", encoding="utf-8")
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
                 ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"], cwd=ROOT, text=True).strip()
@@ -462,6 +462,40 @@ theorem notModel : source.quotation = "one" := rfl
         result = self.audit('import CnLaw.Kernel.DatedReference\n@[legal_auxiliary "fixture"] def old := 1')
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("direct import of deprecated module", result.stdout)
+
+    def test_old_advisory_window_does_not_waive_independent_validity_gate(self):
+        ordinary = self.audit("def ordinaryOldHelper : Nat := 1", strict_validity=True)
+        self.assertEqual(ordinary.returncode, 0, ordinary.stdout + ordinary.stderr)
+        self.assertIn("unclassified authored declaration", ordinary.stdout)
+        missing = self.audit("""
+@[legal_source] def missingEdition : LawSource.SourceText :=
+  ⟨⟨.pending "fixture" "Fixture only", "", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+""", strict_validity=True)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("independent edition/validity", missing.stdout)
+        old_import = self.audit('import CnLaw.Kernel.DatedReference\n@[legal_auxiliary "fixture"] def old := 1', strict_validity=True)
+        self.assertNotEqual(old_import.returncode, 0)
+        self.assertIn("direct import of deprecated module", old_import.stdout)
+        generated = (ROOT / "CnLaw/Generated/ValidityEvents.lean").read_text(encoding="utf-8")
+        name = re.search(r"^def (review_[A-Za-z0-9_]+) : ReviewedValidity :=", generated, re.M).group(1)
+        bad = self.audit(f"""
+@[legal_model] def incomplete : LegalModel Nat :=
+  ⟨{{ source := CnLaw.Generated.ValidityEvents.{name}.source, methods := [.literal], conclusion := "", scopeNote := "fixture" }}, 123⟩
+""", strict_validity=True)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("validity model has incomplete interpretation/source", bad.stdout)
+        unclassified = self.audit(f"""
+def unclassified : LegalModel Nat :=
+  ⟨{{ source := CnLaw.Generated.ValidityEvents.{name}.source, methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }}, 123⟩
+""", strict_validity=True)
+        self.assertNotEqual(unclassified.returncode, 0)
+        self.assertIn("unclassified direct legal model", unclassified.stdout)
+        conflicting = self.audit("""
+@[legal_model, legal_source] def missingEdition : LawSource.SourceText :=
+  ⟨⟨.pending "fixture" "Fixture only", "", ⟨1,0⟩, "1"⟩, "Synthetic text"⟩
+""", strict_validity=True)
+        self.assertNotEqual(conflicting.returncode, 0)
+        self.assertIn("missing or unregistered explicit edition", conflicting.stdout)
 
     def test_incomplete_source(self):
         result = self.audit('''
