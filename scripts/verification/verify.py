@@ -23,6 +23,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -35,7 +36,8 @@ def run_cmd(
     input_text: str | None = None,
     display_output: bool = True,
 ) -> str:
-    print(f"+ {' '.join(cmd)}")
+    print(f"+ {' '.join(cmd)}", flush=True)
+    started = time.monotonic()
     proc = subprocess.run(
         cmd,
         cwd=cwd,
@@ -46,8 +48,10 @@ def run_cmd(
         encoding="utf-8",
         errors="replace",
     )
+    elapsed = time.monotonic() - started
     if display_output or proc.returncode != 0:
         print(proc.stdout, end="" if proc.stdout.endswith("\n") else "\n")
+    print(f"Verification command: {elapsed:.3f}s (exit {proc.returncode})", flush=True)
     if proc.returncode != 0:
         raise RuntimeError(f"Command failed with exit code {proc.returncode}: {' '.join(cmd)}")
     return proc.stdout
@@ -455,6 +459,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Require CnLaw/AxiomAudit.lean on disk to match the auto-generated full manifest byte-for-byte.",
     )
+    parser.add_argument(
+        "--external-regressions",
+        action="store_true",
+        help="CI only: scripts/tests run on separate required regression workers.",
+    )
     args = parser.parse_args(argv)
 
     from test_article_order import lean_article_order_checks
@@ -467,7 +476,10 @@ def main(argv: list[str] | None = None) -> int:
     from income_tax_tables import verify_income_tax_tables
 
     verify_income_tax_tables(ROOT)
-    run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
+    if not args.external_regressions:
+        run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
+    else:
+        print("scripts/tests delegated to required isolated CI regression workers.")
     run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])

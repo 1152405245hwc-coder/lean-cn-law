@@ -17,6 +17,11 @@ class ConformanceTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         subprocess.run(["lake", "build", "CnLawNormVerify.Conformance", "CnLawNormVerify.Discovery", "CnLawNormVerify.Adapter", "CnLaw.Kernel.LegalModel.Attributes", "CnLaw.Kernel.DatedReference"], cwd=ROOT, check=True)
+        # The search path belongs to the same pinned workspace throughout the
+        # class; each fixture still has its own isolated prefix.
+        cls.lean_path = subprocess.check_output(
+            ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"],
+            cwd=ROOT, text=True).strip()
 
     def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None):
         with tempfile.TemporaryDirectory() as tmp:
@@ -60,8 +65,7 @@ class ConformanceTest(unittest.TestCase):
                               + (" " + structures if structures is not None else "")
                               + (" " + complete_sources if complete_sources is not None else "") + "\n", encoding="utf-8")
             env = os.environ.copy()
-            env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
-                ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"], cwd=ROOT, text=True).strip()
+            env["LEAN_PATH"] = tmp + os.pathsep + self.lean_path
             return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
                                   capture_output=True, text=True)
 
@@ -439,24 +443,38 @@ theorem notModel : source.quotation = "one" := rfl
         text = (ROOT / "CnLaw/Generated/ValidityEvents.lean").read_text(encoding="utf-8")
         names = re.findall(r"^def (review_[A-Za-z0-9_]+) : ReviewedValidity :=", text, re.M)
         self.assertTrue(names)
+        # One isolated module per variant, rather than restarting Lean for each
+        # registered event. The individual declaration names in the diagnostics
+        # are checked below so a single rejection cannot hide missed events.
+        self.assertEqual(len(names), len(set(names)))
+        variants = {"good": [], "raw": [], "unmarked": [], "wrong_edition": []}
         for name in names:
             ref = "CnLaw.Generated.ValidityEvents." + name
+            decl = "bound_" + name
             reading = f'{{ source := {ref}.source, methods := [.literal], conclusion := "reviewed effect", scopeNote := "fixture" }}'
-            correct = f'@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive := LegalModel.validity {reading} {ref} rfl\n'
-            good = self.audit(correct)
-            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
-            # Same value, but independent hand-rolled model isn't the registered binding.
-            raw = f'@[legal_model, legal_validity_event] def bound : LegalModel TemporalValidity.Directive := ⟨{reading}, {ref}.expected⟩\n'
-            bad = self.audit(raw)
-            self.assertNotEqual(bad.returncode, 0)
-            self.assertIn("must use LegalModel.validity", bad.stdout)
-            bad = self.audit(correct.replace(", legal_validity_event", ""))
-            self.assertNotEqual(bad.returncode, 0)
-            self.assertIn("requires legal_validity_event", bad.stdout)
+            correct = f'@[legal_model, legal_validity_event] def {decl} : LegalModel TemporalValidity.Directive := LegalModel.validity {reading} {ref} rfl\n'
+            raw = f'@[legal_model, legal_validity_event] def {decl} : LegalModel TemporalValidity.Directive := ⟨{reading}, {ref}.expected⟩\n'
             wrong_edition = reading.replace(f"{ref}.source,", f'{{ {ref}.source with provision := {{ {ref}.source.provision with edition := "unregistered-edition" }} }},')
-            bad = self.audit(raw.replace(reading, wrong_edition))
-            self.assertNotEqual(bad.returncode, 0)
-            self.assertIn("unregistered validity edition", bad.stdout)
+            variants["good"].append(correct)
+            variants["raw"].append(raw)
+            variants["unmarked"].append(correct.replace(", legal_validity_event", ""))
+            variants["wrong_edition"].append(raw.replace(reading, wrong_edition))
+        # Keep the Lean workload bounded as the registry grows; do not
+        # increase the proof budget or drop cases to accommodate more events.
+        for start in range(0, len(names), 64):
+            end = start + 64
+            good = self.audit("".join(variants["good"][start:end]))
+            self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
+            for variant, diagnostic in (
+                ("raw", "validity model must use LegalModel.validity"),
+                ("unmarked", "registered validity clause requires legal_validity_event"),
+                ("wrong_edition", "unregistered validity edition"),
+            ):
+                result = self.audit("".join(variants[variant][start:end]))
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                for name in names[start:end]:
+                    with self.subTest(variant=variant, event=name):
+                        self.assertIn(f"bound_{name}: {diagnostic}", result.stdout)
 
     def test_validity_attribute_cannot_mark_unrelated_helper(self):
         result = self.audit("""
@@ -508,8 +526,11 @@ def unclassified : LegalModel Nat :=
         self.assertIn("missing or unregistered explicit edition", conflicting.stdout)
 
     def audit_edition_modules(self, sources, changed, advisory=False):
-        """Compile multiple independent fixture modules, with central owners
-        imported into the audit even when changed topics omit their imports."""
+        return self.audit_edition_cases(sources, [(changed, advisory)])[0]
+
+    def audit_edition_cases(self, sources, cases):
+        """Compile identical fixture sources once, then audit each change set
+        in a separate fresh Lean process. Never reuse compiled mutated sources."""
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "CnLaw").mkdir()
@@ -524,9 +545,7 @@ def unclassified : LegalModel Nat :=
             dest.parent.mkdir(parents=True)
             shutil.copy2(ROOT / ".lake/build/lib/lean/CnLaw/Semantics/Shared/ActionVocabulary.olean", dest)
             env = os.environ.copy()
-            env["LEAN_PATH"] = tmp + os.pathsep + subprocess.check_output(
-                ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"],
-                cwd=ROOT, text=True).strip()
+            env["LEAN_PATH"] = tmp + os.pathsep + self.lean_path
             for module, body in sources:
                 path = root.joinpath(*module.split(".")).with_suffix(".lean")
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -534,15 +553,18 @@ def unclassified : LegalModel Nat :=
                 compiled = subprocess.run(["lean", "--root=" + tmp, "-o", str(path.with_suffix(".olean")), str(path)],
                                           cwd=ROOT, env=env, capture_output=True, text=True)
                 self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
-            driver = root / "Audit.lean"
-            driver.write_text("".join(f"import {name}\n" for name, _ in sources) +
-                "import CnLawNormVerify.Conformance\n" +
-                f"#eval auditSemantics {json.dumps(changed)} {json.dumps(root.as_posix())}" +
-                (" true true" if advisory else "") + "\n", encoding="utf-8")
-            return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
-                                  capture_output=True, text=True)
+            results = []
+            for index, (changed, advisory) in enumerate(cases):
+                driver = root / f"Audit{index}.lean"
+                driver.write_text("".join(f"import {name}\n" for name, _ in sources) +
+                    "import CnLawNormVerify.Conformance\n" +
+                    f"#eval auditSemantics {json.dumps(changed)} {json.dumps(root.as_posix())}" +
+                    (" true true" if advisory else "") + "\n", encoding="utf-8")
+                results.append(subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
+                                              capture_output=True, text=True))
+            return results
 
-    def test_central_edition_family_and_duplicate_owners(self):
+    def edition_family_fixture(self):
         def central(namespace, law):
             return f"""
 import CnLaw.Kernel.LegalModel.Attributes
@@ -578,14 +600,21 @@ def selected : Scoped := ⟨.earlier, by decide⟩
                   (two, central("FixtureTwo", "fixture_b")),
                   (t1, topic(one, "FixtureOne", "fixture_a")),
                   (t2, topic(one, "FixtureOne", "fixture_a").replace("Scoped", "ScopedOther").replace("selected", "selectedOther").replace("def rule", "def otherRule"))]
+        return central, one, two, t1, t2, source
+
+    def test_central_edition_family_rejects_raw_references(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
         good = self.audit_edition_modules(source, [one, two, t1, t2])
         self.assertEqual(good.returncode, 0, good.stdout + good.stderr)
         raw = list(source)
         raw[2] = (t1, source[2][1].replace("SourceText.fromFamily family Version.earlier",
             'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
-        rejected = self.audit_edition_modules(raw, [t1], advisory=True)
+        rejected, legacy = self.audit_edition_cases(raw, [([t1], True), ([one], True)])
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("use the centralized edition family", rejected.stdout)
+        # The same legacy module is advisory when unchanged, as checked in
+        # a separate Lean audit of the identical compiled fixture.
+        self.assertEqual(legacy.returncode, 0, legacy.stdout + legacy.stderr)
         raw_provision = list(source)
         raw_provision[2] = (t1, source[2][1].replace(
             'LawSource.SourceText.fromFamily family Version.earlier ⟨1,0⟩ "1" "fixture"',
@@ -600,14 +629,13 @@ def selected : Scoped := ⟨.earlier, by decide⟩
         rejected = self.audit_edition_modules(alias, [t1], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("use the centralized edition family", rejected.stdout)
-        # The same legacy module is advisory when unchanged.
-        legacy = self.audit_edition_modules(raw, [one], advisory=True)
-        self.assertEqual(legacy.returncode, 0, legacy.stdout + legacy.stderr)
+
+    def test_duplicate_edition_family_owners_are_rejected(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
         duplicate = list(source)
         duplicate[1] = (two, central("FixtureTwo", "fixture_a"))
         # Both changed, and only the new owner changed against an older owner.
-        for changed in ([one, two], [two]):
-            rejected = self.audit_edition_modules(duplicate, changed, advisory=True)
+        for rejected in self.audit_edition_cases(duplicate, [([one, two], True), ([two], True)]):
             self.assertNotEqual(rejected.returncode, 0)
             self.assertIn("one owning module", rejected.stdout)
         raw_owner = [(one, central("FixtureOne", "fixture_a")),
@@ -618,6 +646,9 @@ open CnLaw
         rejected = self.audit_edition_modules(raw_owner, [two], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("multiple edition owners for instrument fixture_a", rejected.stdout)
+
+    def test_malformed_edition_family_identity_is_rejected(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
         malformed = [(one, central("FixtureOne", "fixture_a").replace(
             "Edition.Family Version", "Edition.Family (Option Version)").replace(
             "(.earlier,", "(none,").replace("(.later,", "(some .later,"))]
@@ -638,6 +669,12 @@ end FixtureOne
         rejected = self.audit_edition_modules(same_type, [one], advisory=True)
         self.assertNotEqual(rejected.returncode, 0)
         self.assertIn("one owning module", rejected.stdout)
+
+    def test_edition_family_scope_rejects_removed_and_wrong_editions(self):
+        central, one, two, t1, t2, source = self.edition_family_fixture()
+        raw = list(source)
+        raw[2] = (t1, source[2][1].replace("SourceText.fromFamily family Version.earlier",
+            'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
         removed = list(raw)
         removed[3] = (t2, source[3][1].replace("SourceText.fromFamily family Version.earlier",
             'SourceText.inEdition ⟨"fixture_a", "earlier"⟩'))
