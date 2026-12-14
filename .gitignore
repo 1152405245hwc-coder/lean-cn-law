@@ -14,7 +14,7 @@ local_refs/
 # Local read-only mirrors & batch pipeline caches (e.g. pinned lexifina/china-law)
 .cache/
 
-# Rebuilt from audit inputs on every site build
+# Rebuilt from audit inputs on full site builds
 /site/review-version.json
 /site/review.html
 /site/pilot.html

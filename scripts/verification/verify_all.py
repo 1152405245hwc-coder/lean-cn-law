@@ -19,7 +19,7 @@ STAGES = {
         ("build_site.py", "--exclude-phase3"),
     ),
     "checks": (
-        ("build_site.py", "--check-topic"),
+        ("build_site.py", "--check-topic", "--check-links"),
         ("search_boundaries.py", "--check"),
         ("sync_contributors.py", "--check"),
     ),

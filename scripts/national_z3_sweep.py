@@ -41,8 +41,10 @@ import pathlib
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterator
 from fractions import Fraction
-from typing import Any
+from typing import Any, get_args
+from urllib.parse import unquote, urlsplit
 
 try:
     import z3  # type: ignore[import-untyped]
@@ -52,6 +54,7 @@ except ImportError:  # pragma: no cover - guarded for environments without z3
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import numeric_rule_trace as trace  # noqa: E402
 from legal_numeric_parse import (  # noqa: E402
     CN_DIG,
     CN_INT_N,
@@ -60,6 +63,7 @@ from legal_numeric_parse import (  # noqa: E402
     comparison_patterns,
     parse_cn_number,
 )
+from parsers import ARTICLE_LABEL, NUMERAL, parse_article_label, parse_cn_numeral  # noqa: E402
 
 
 PINNED_COMMIT = "8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f"
@@ -956,16 +960,24 @@ def load_index_map() -> dict[str, dict[str, Any]]:
     return {st["short_title"]: st for st in data["statutes"]}
 
 
+def _load_jsonl_objects(path: pathlib.Path) -> Iterator[tuple[int, dict[str, Any]]]:
+    """Read required JSONL input, allowing an existing empty file."""
+    with path.open(encoding="utf-8") as source:
+        for line_no, line in enumerate(source, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError as exc:
+                raise ValueError(f"{path.name}:{line_no}: {exc}") from exc
+            if not isinstance(row, dict):
+                raise ValueError(f"{path.name}:{line_no}: expected a JSON object")
+            yield line_no, row
+
+
 def load_semantic_audit_records() -> list[dict[str, Any]]:
     """Return survived semantic-audit records for defect-level overlap tracking."""
-    if not SEMANTIC_SURVIVED_PATH.is_file():
-        return []
-    return [
-        json.loads(line)
-        for line in SEMANTIC_SURVIVED_PATH.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
-
+    return [row for _, row in _load_jsonl_objects(SEMANTIC_SURVIVED_PATH)]
 
 def is_covered_by_semantic_audit(
     *,
@@ -1010,28 +1022,27 @@ def load_catalog_stats() -> dict[str, Any]:
     num_rows = 0
     num_laws: set[str] = set()
     num_art_keys: set[tuple[str, str]] = set()
-    if NUMERIC_CATALOG_PATH.is_file():
-        for line in NUMERIC_CATALOG_PATH.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            num_rows += 1
-            num_laws.add(str(r.get("law_id", "")))
-            num_art_keys.add((str(r.get("law_id", "")), str(r.get("article", ""))))
+    for line_no, row in _load_jsonl_objects(NUMERIC_CATALOG_PATH):
+        law_id, article = row.get("law_id"), row.get("article")
+        if not isinstance(law_id, str) or not law_id or not isinstance(article, str) or not article:
+            raise ValueError(f"{NUMERIC_CATALOG_PATH.name}:{line_no}: expected law_id and article strings")
+        num_rows += 1
+        num_laws.add(law_id)
+        num_art_keys.add((law_id, article))
 
     tens_rows = 0
     tens_period_pairs = 0
-    if TENSION_CATALOG_PATH.is_file():
-        time_re = re.compile(rf"({CN_INT_N})(?:年|个月|个工作日|工作日|日|天)")
-        for line in TENSION_CATALOG_PATH.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            tens_rows += 1
-            qa = str(r.get("norm_a", {}).get("quote", ""))
-            qb = str(r.get("norm_b", {}).get("quote", ""))
-            if time_re.search(qa) and time_re.search(qb):
-                tens_period_pairs += 1
+    time_re = re.compile(rf"({CN_INT_N})(?:年|个月|个工作日|工作日|日|天)")
+    for line_no, row in _load_jsonl_objects(TENSION_CATALOG_PATH):
+        quotes = []
+        for field in ("norm_a", "norm_b"):
+            norm = row.get(field)
+            if not isinstance(norm, dict) or not isinstance(norm.get("quote"), str):
+                raise ValueError(f"{TENSION_CATALOG_PATH.name}:{line_no}: expected {field}.quote string")
+            quotes.append(norm["quote"])
+        tens_rows += 1
+        if all(time_re.search(quote) for quote in quotes):
+            tens_period_pairs += 1
 
     return {
         "numeric_catalog_rows": num_rows,
@@ -2273,6 +2284,132 @@ def render_report_md(payload: dict[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+_URL_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
+
+
+def _source_url_matches(official_url: Any, mirror_path: str) -> bool:
+    """Match the recorded file or regulation directory, ignoring line fragments."""
+    prefix = GITHUB_MIRROR_BLOB_BASE + "/"
+    if not isinstance(official_url, str) or not official_url.startswith(prefix):
+        return False
+    if _URL_CONTROL.search(official_url):
+        return False
+    try:
+        url = urlsplit(official_url)
+        path = unquote(url.path[len(urlsplit(prefix).path):], errors="strict")
+    except ValueError:
+        return False
+    if url.query or _URL_CONTROL.search(path):
+        return False
+    for candidate in (path, mirror_path):
+        if not isinstance(candidate, str) or "\\" in candidate:
+            return False
+        if any(part in ("", ".", "..") for part in candidate.split("/")):
+            return False
+    if mirror_path.endswith(".md"):
+        return path == mirror_path
+    return path.startswith(mirror_path + "/")
+
+
+def _citation_matches_edition(citation: Any, title: str, effective: str) -> bool:
+    """Only the first citation identifies the source of a cross-law finding."""
+    return isinstance(citation, str) and citation.startswith(f"《{title}》（{effective}）")
+
+
+def _citation_matches_location(citation: str, article: str, paragraph: str | None) -> bool:
+    """Match the first location after its checked edition prefix, without inferring a paragraph."""
+    location = re.fullmatch(
+        rf"({ARTICLE_LABEL}|第[1-9][0-9]*_[1-9][0-9]*条|第0条|全文)"
+        rf"(?:第({NUMERAL})(?:\([1-9][0-9]*\))?款)?(?:〔[^〕]*〕)?",
+        citation.split(" × ", 1)[0],
+    )
+    if location is None:
+        return False
+    label = location[1]
+    try:
+        if label in ("全文", "第0条"):
+            cited_article = "0"
+        elif "_" in label:
+            # The sweep prints str(ArticleId), e.g. 第133_1条.
+            cited_article = label[1:-1]
+        else:
+            cited_article = str(parse_article_label(label))
+        # Class A prints p(item) as 第2(3)款; the item is not a paragraph number.
+        return cited_article == article and (
+            location[2] is None or str(parse_cn_numeral(location[2])) == paragraph
+        )
+    except ValueError:
+        return False
+
+
+def _check_finding_sources(findings: list[dict[str, Any]]) -> list[str]:
+    """Resolve each national provision to the file recorded in its Lean Sec."""
+    try:
+        index = json.loads(
+            SKELETON_INDEX_PATH.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object
+        )
+        if index["pinned_mirror_commit"] != PINNED_COMMIT or index["as_of_date"] != AS_OF_DATE:
+            raise ValueError("national source index has a different pinned commit or as_of_date")
+        sources: dict[str, dict[str, Any]] = {}
+        for statute in index["statutes"]:
+            for field in ("law_id", "mirror_path", "short_title", "effective_date"):
+                if not isinstance(statute[field], str) or not statute[field].strip():
+                    raise ValueError(f"national source index requires non-empty {field}")
+            law_id = statute["law_id"]
+            if law_id in sources:
+                raise ValueError(f"ambiguous national source identity: {law_id}")
+            sources[law_id] = statute
+        # Read each cited statute once, including any sharded sections.
+        cited = {f["law_id"] for f in findings if isinstance(f.get("law_id"), str)}
+        sections = {
+            law_id: trace.read_sections(ROOT, statute)
+            for law_id, statute in sources.items() if law_id in cited
+        }
+    except (OSError, KeyError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Cannot validate national finding sources: {exc}"]
+
+    errors: list[str] = []
+    for finding in findings:
+        fid, law_id = finding.get("id"), finding.get("law_id")
+        statute = sources.get(law_id) if isinstance(law_id, str) else None
+        if statute is None:
+            errors.append(f"Unknown national source law_id for {fid}: {law_id!r}")
+            continue
+        matches_edition = _citation_matches_edition(
+            finding.get("citation_zh"), statute["short_title"], statute["effective_date"]
+        )
+        if not matches_edition:
+            errors.append(f"citation_zh does not match source edition for {fid}")
+        provision_id = finding.get("provision_id")
+        provision = re.fullmatch(
+            r"/cn/law/([^/]+)/art([0-9_]+)(?:/p([1-9][0-9]*))?",
+            provision_id if isinstance(provision_id, str) else "",
+        )
+        if not provision or provision[1] != law_id or provision[2] not in sections[law_id]:
+            errors.append(f"provision_id does not match source article for {fid}")
+            continue
+        paragraphs, source, _ = sections[law_id][provision[2]]
+        if provision[3] is not None and provision[3] not in map(str, paragraphs):
+            errors.append(f"provision_id does not match source paragraph for {fid}")
+        prefix = f"《{statute['short_title']}》（{statute['effective_date']}）"
+        if matches_edition and not _citation_matches_location(
+            finding["citation_zh"][len(prefix):], provision[2], provision[3]
+        ):
+            errors.append(f"citation_zh does not match provision_id for {fid}")
+        if not _source_url_matches(finding.get("official_url"), source):
+            errors.append(f"official_url does not match pinned source {source!r} for {fid}")
+    return errors
+
+
 def _check_benchmark_recall(
     summary: dict[str, Any], findings: list[dict[str, Any]], errors: list[str]
 ) -> None:
@@ -2366,6 +2503,13 @@ def _check_finding_integrity(summary: dict[str, Any], findings: list[dict[str, A
     # Validate the fields used as distribution keys and the CSV boolean projection.
     finding_errors: list[str] = []
     for i, finding in enumerate(findings):
+        # Decode embedded JSON before any witness interpretation.
+        try:
+            json.loads(finding["z3_witness"], object_pairs_hook=_unique_json_object)
+        except (KeyError, TypeError, ValueError, RecursionError) as exc:
+            finding_errors.append(f"Invalid z3_witness JSON for {finding.get('id')}: {exc}")
+        if finding.get("as_of") != summary.get("as_of"):
+            finding_errors.append(f"findings[{i}].as_of must equal summary.as_of")
         for field in FINDING_DISTRIBUTIONS.values():
             if not isinstance(finding.get(field), str):
                 finding_errors.append(f"findings[{i}].{field} must be a string")
@@ -2394,6 +2538,147 @@ def _check_finding_integrity(summary: dict[str, Any], findings: list[dict[str, A
     return errors
 
 
+_WITNESS_FIELDS = {
+    "penalty-inversion": {
+        "subkind": str,
+        "base_x_fen": int,
+        "base_x_yuan": float,
+        "lighter_or_low_floor_fen": int,
+        "lighter_or_low_ceil_fen": int,
+        "heavier_or_high_floor_fen": Fraction,
+        "heavier_or_high_ceil_fen": Fraction,
+        "patch_monotone_verified": bool,
+        "complete_interval_inversion": bool,
+    },
+    "integer-unsat": {
+        "ratio_lo": Fraction,
+        "ratio_hi": Fraction,
+        "unsat_seats_n": list[int],
+        "smallest_solvable_n": int | None,
+        "smallest_solvable_excess_d": int | None,
+        "patch_all_sat_1_to_20": bool,
+    },
+    "boundary-overlap": {
+        "overlap_value": Fraction,
+        "unit": str,
+        "matched_tokens": list[str],
+        "branch_modalities": list[str],
+        "patch_disjoint_verified": bool,
+    },
+    "age-boundary-overlap": {
+        "overlap_age_years": int,
+        "eligibility_range": list[int],
+        "dismissal_threshold": int,
+        "patch_disjoint_verified": bool,
+    },
+    "deadline-unsat": {"cap_months": int, "lead_months": int, "unsat_months": list[int]},
+    "period-limitation-clash": {
+        "special_law_days": int,
+        "admin_reconsideration_law_days": int,
+        "min_conflict_day": int,
+        "max_conflict_day": int,
+        "conflict_window_days": int,
+    },
+    "deadline-ordering-gap": {
+        "clash_sat": bool,
+        "submit_days": int,
+        "objection_days": int,
+        "first_post_submit_objection_day": int,
+    },
+}
+
+
+def _witness_field_matches(value: Any, expected: Any) -> bool:
+    if expected is Fraction:
+        if not isinstance(value, str):
+            return False
+        try:
+            Fraction(value)
+        except (ValueError, ZeroDivisionError, OverflowError):
+            return False
+        return True
+    if expected in (list[int], list[str]):
+        return (
+            isinstance(value, list) and bool(value)
+            and all(_witness_field_matches(item, get_args(expected)[0]) for item in value)
+        )
+    if expected == int | None:
+        return value is None or type(value) is int
+    if expected is str:
+        return isinstance(value, str) and bool(value.strip())
+    if expected is float:
+        return type(value) in (float, int) and float("-inf") < value < float("inf")
+    return type(value) is expected
+
+
+def _check_witness(finding: dict[str, Any]) -> list[str]:
+    fid = finding.get("id")
+    try:
+        witness = json.loads(finding["z3_witness"])
+    except (KeyError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Invalid z3_witness JSON for {fid}: {exc}"]
+    if not isinstance(witness, dict):
+        return [f"Invalid z3_witness for {fid}: expected a JSON object"]
+
+    kind = finding.get("kind")
+    if kind == "boundary-gap":
+        if "uncovered_value" in witness:
+            fields = {
+                "uncovered_value": Fraction,
+                "matched_tokens": list[str],
+                "unit": str,
+                "patch_gap_free_verified": bool,
+            }
+        else:
+            fields = {"raised": int, "min_threshold": int, "matched_phrase": str}
+    else:
+        fields = _WITNESS_FIELDS.get(kind) if isinstance(kind, str) else None
+    if fields is None:
+        return [f"Invalid z3_witness kind for {fid}: {kind!r}"]
+    return [
+        f"Invalid z3_witness.{field} for {fid}: expected {expected.__name__ if isinstance(expected, type) else expected}"
+        for field, expected in fields.items()
+        if field not in witness or not _witness_field_matches(witness[field], expected)
+    ]
+
+
+def _check_input_statistics(summary: dict[str, Any]) -> list[str]:
+    """Recompute input counts from the committed index and catalogs."""
+    try:
+        statutes = json.loads(SKELETON_INDEX_PATH.read_text(encoding="utf-8"))["statutes"]
+        if not isinstance(statutes, list):
+            raise ValueError("statutes must be an array")
+        for record in statutes:
+            for field in ("article_count", "paragraph_count"):
+                if type(record[field]) is not int or record[field] < 0:
+                    raise ValueError(f"{field} must be a non-negative integer")
+        articles = sum(record["article_count"] for record in statutes)
+        paragraphs = sum(record["paragraph_count"] for record in statutes)
+    except (OSError, KeyError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Invalid Z3 sweep input {SKELETON_INDEX_PATH.name}: {exc}"]
+
+    try:
+        catalog = load_catalog_stats()
+        load_semantic_audit_records()
+    except (OSError, TypeError, ValueError, RecursionError) as exc:
+        return [f"Invalid Z3 sweep input: {exc}"]
+
+    expected = {
+        "live_statutes_scanned": len(statutes),
+        "articles_scanned": articles,
+        "paragraphs_scanned": paragraphs,
+        "numeric_catalog_rows_ingested": catalog["numeric_catalog_rows"],
+        "numeric_catalog_laws": catalog["numeric_catalog_laws"],
+        "tension_candidates_screened": catalog["tension_candidates_rows"],
+        "tension_period_pairs_screened": catalog["tension_period_pairs_screened"],
+    }
+    return [
+        f"summary.{field} must equal {count} from committed inputs"
+        for field, count in expected.items()
+        if type(summary.get(field)) is not int or summary[field] != count
+    ]
+
+
 def check_committed_outputs() -> list[str]:
     """Validate committed JSON, CSV, and Markdown outputs without requiring the external mirror."""
     errors: list[str] = []
@@ -2407,7 +2692,7 @@ def check_committed_outputs() -> list[str]:
     if raw_json.startswith(b"\xef\xbb\xbf") or b"\r\n" in raw_json:
         return ["z3_findings.json must be UTF-8 (no BOM) with LF line endings"]
     try:
-        payload = json.loads(raw_json.decode("utf-8"))
+        payload = json.loads(raw_json.decode("utf-8"), object_pairs_hook=_unique_json_object)
     except (ValueError, RecursionError) as exc:
         return [f"Invalid z3_findings.json: {exc}"]
     if not isinstance(payload, dict):
@@ -2419,6 +2704,7 @@ def check_committed_outputs() -> list[str]:
     if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
         return ["z3_findings.json findings must be an array of objects"]
 
+    errors.extend(_check_finding_sources(findings))
     if summary.get("live_statutes_scanned") != 300:
         errors.append(f"Expected 300 live statutes scanned, got {summary.get('live_statutes_scanned')}")
     integrity_errors = _check_finding_integrity(summary, findings)
@@ -2466,12 +2752,7 @@ def check_committed_outputs() -> list[str]:
             errors.append(f"Invalid taxonomy for {fid}: {taxonomy!r}")
         if not f.get("words") or len(str(f["words"])) < 8:
             errors.append(f"Missing or too-short verbatim words for {fid}")
-        if not str(f.get("official_url", "")).startswith(GITHUB_MIRROR_BLOB_BASE):
-            errors.append(f"official_url not pinned to {PINNED_COMMIT} for {fid}")
-        try:
-            json.loads(f["z3_witness"])
-        except Exception as exc:  # noqa: BLE001
-            errors.append(f"Invalid z3_witness JSON for {fid}: {exc}")
+        errors.extend(_check_witness(f))
 
     # Verify all 4 classes present and benchmark recall == 100%
     if present_classes != valid_classes:
@@ -2500,6 +2781,7 @@ def check_committed_outputs() -> list[str]:
         if rep_bytes != expected_report:
             errors.append("national_300_z3_audit.md is out of sync with z3_findings.json")
 
+    errors.extend(_check_input_statistics(summary))
     return errors
 
 
@@ -2528,7 +2810,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.mirror or not args.mirror.is_dir():
         parser.error("--mirror <path-to-china-law> is required for --write and --check")
 
-    payload = run_national_z3_sweep(args.mirror)
+    try:
+        payload = run_national_z3_sweep(args.mirror)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
     json_text = render_json_text(payload)
     csv_text = render_csv_text(payload["findings"])
     report_text = render_report_md(payload)
