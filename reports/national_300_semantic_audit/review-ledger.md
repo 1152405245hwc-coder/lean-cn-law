@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **23 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **29 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 23 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 29 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -72,14 +72,14 @@
 | [1](03_civil_commercial.md?plain=1#L38) | `8674cd574d94` | 商业银行法第73条、第79条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L120) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7640618736) 两条涉及同一门槛，合并核数 [PR #472](https://github.com/lean-cn-law/lean-cn-law/pull/472) |
 | [2](03_civil_commercial.md?plain=1#L50) | `e9b92f1eaad2` | 海商法第57条、第58条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L159) |  |
 | [3](03_civil_commercial.md?plain=1#L62) | `8916b4aad393` | 票据法第107条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L754) |  |
-| [4](03_civil_commercial.md?plain=1#L74) | `98354501bb3f` | 证券法第103条、第124条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L325) |  |
-| [5](03_civil_commercial.md?plain=1#L86) | `454e82e54474` | 证券法第210条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L27) |  |
+| [4](03_civil_commercial.md?plain=1#L74) | `98354501bb3f` | 证券法第103条、第124条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L325) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7704782205) 核对证券法第103、124条援引公司法第146条的条号滞后 |
+| [5](03_civil_commercial.md?plain=1#L86) | `454e82e54474` | 证券法第210条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L27) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7704787209) 核对证券法第210条小额违法所得罚款上限差距 |
 | [6](03_civil_commercial.md?plain=1#L98) | `b328e8d1e59d` | 消费者权益保护法第56条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L347) |  |
-| [7](03_civil_commercial.md?plain=1#L110) | `84c069e2e307` | 保险法第159条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L172) |  |
+| [7](03_civil_commercial.md?plain=1#L110) | `84c069e2e307` | 保险法第159条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L172) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7704786858) 核对保险法第159条五万元临界点罚款上限下降 |
 | [8](03_civil_commercial.md?plain=1#L122) | `5656a4ef844e` | 公司法第252条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L233) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015698) 建议合并已有登记，核实罚款区间 |
 | [9](03_civil_commercial.md?plain=1#L134) | `b6eddccdca4c` | 公司法第265条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L376) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7642728683) 持股恰为一半时需对照两种解释 |
 | [10](03_civil_commercial.md?plain=1#L146) | `1be9cf187352` | 证券投资基金法第52条、第58条、第60条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L291) |  |
-| [11](03_civil_commercial.md?plain=1#L158) | `46d599163928` | 证券法第181条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L276) |  |
+| [11](03_civil_commercial.md?plain=1#L158) | `46d599163928` | 证券法第181条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L276) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7704787629) 核对证券法第181条已发行情形缺少最低罚款兜底 |
 | [12](03_civil_commercial.md?plain=1#L170) | `b8a6905e8415` | 拍卖法第64条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L436) |  |
 | [13](03_civil_commercial.md?plain=1#L182) | `b70f215efcf9` | 商业银行法第79条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L120) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7640618736) 两条涉及同一门槛，合并核数 [PR #472](https://github.com/lean-cn-law/lean-cn-law/pull/472) |
 | [14](03_civil_commercial.md?plain=1#L194) | `c1a1cdebe6a9` | 海商法第226条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L191) |  |
@@ -138,7 +138,7 @@
 | [67](03_civil_commercial.md?plain=1#L832) | `6ea6be239030` | 海商法第261条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L277) |  |
 | [68](03_civil_commercial.md?plain=1#L844) | `5c3c72a129e1` | 企业破产法第75条、第95条、第96条 | 单列法学判断 |  |
 | [69](03_civil_commercial.md?plain=1#L856) | `f7cb471dd706` | 海商法第276条、第282条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L287) |  |
-| [70](03_civil_commercial.md?plain=1#L868) | `09e7fbb90618` | 保险法第82条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L771) |  |
+| [70](03_civil_commercial.md?plain=1#L868) | `09e7fbb90618` | 保险法第82条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L771) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7704787989) 核对保险法第82条援引公司法第146条的条号滞后 |
 | [71](03_civil_commercial.md?plain=1#L880) | `915d9dd095ef` | 合伙企业法第86条、第90条 | 单列法学判断 |  |
 | [72](03_civil_commercial.md?plain=1#L892) | `74dbe717045e` | 招标投标法第48条、第58条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L673) |  |
 | [73](03_civil_commercial.md?plain=1#L904) | `2d50eac17d94` | 期货和衍生品法第73条 | 单列法学判断 |  |
@@ -287,7 +287,7 @@
 | [40](05_economic.md?plain=1#L524) | `00f6a25c448c` | 种子法第82条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) |  |
 | [41](05_economic.md?plain=1#L536) | `06c70ef3a5cc` | 进出口商品检验法第34条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) |  |
 | [42](05_economic.md?plain=1#L548) | `f64e0492f5a9` | 广告法第43条、第62条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L803) |  |
-| [43](05_economic.md?plain=1#L562) | `8b4ef95d901f` | 数据安全法第43条、第49条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L821) |  |
+| [43](05_economic.md?plain=1#L562) | `8b4ef95d901f` | 数据安全法第43条、第49条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L821) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7704788387) 核对数据安全法第43条授权组织责任衔接 |
 | [44](05_economic.md?plain=1#L574) | `de8d508b92f1` | 石油天然气管道保护法第42条、第50条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L841) |  |
 | [45](05_economic.md?plain=1#L586) | `eeaa46514371` | 种子法第30条、第32条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L858) |  |
 | [46](05_economic.md?plain=1#L598) | `134d2534e76e` | 畜牧法第16条、第24条、第31条、第32条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L872) |  |
