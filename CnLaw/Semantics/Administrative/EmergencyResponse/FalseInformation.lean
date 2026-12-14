@@ -13,19 +13,19 @@ import CnLaw.Kernel.Organization
 
 namespace CnLaw.Semantics.EmergencyResponse
 open CnLaw CnLaw.Organization
-
-/-- 全国目录固定镜像的正文标识，仅记录本次核对的版别。 -/
-@[legal_auxiliary "固定镜像版本元数据，不判断个案时际适用"]
-def revision2024 : Edition.Version :=
+@[legal_auxiliary "固定镜像版本元数据，不判断个案时际适用"] def revision2024 : Edition.Version :=
   ⟨"cn_04_049", "法律/突发事件应对法",
-   "6144f1630e0c5567955ad01cd95c9ae1e5be9ee4e192b72b915a3ea58eb8d8a8",
-   20241101, none⟩
-
+   "6144f1630e0c5567955ad01cd95c9ae1e5be9ee4e192b72b915a3ea58eb8d8a8", 20241101, none⟩
+inductive LawEdition where | revised2024 deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family LawEdition :=
+  ⟨"cn_04_049", [(.revised2024, ⟨⟨"cn_04_049", "2024-11-01"⟩, "中华人民共和国突发事件应对法"⟩)],
+   by decide, by decide, by decide, by decide,
+   [(.revised2024, ⟨⟨"cn_04_049", "2024-11-01"⟩, revision2024⟩)]⟩
 example : Edition.lookup [revision2024] "cn_04_049" 20241031 = .outsideRecordedPeriods ∧
     Edition.lookup [revision2024] "cn_04_049" 20241101 = .unique revision2024 := by decide
 
 @[legal_source] def art7p2 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_049", "2024-11-01", ⟨7, 0⟩, "2"⟩
+  provision := .fromFamily family .revised2024 7 "2"
   quotation := "任何单位和个人不得编造、故意传播有关突发事件的虚假信息。有关人民政府和部门发现影响或者可能影响社会稳定、扰乱社会和经济管理秩序的虚假或者不完整信息的，应当及时发布准确的信息予以澄清。"
 
 /-- 第一项为单位，第二项为个人；均指行为主体，不是澄清义务主体。 -/
@@ -83,7 +83,7 @@ theorem ban_iff (c : Conduct) :
   simp only [prohibited, FactStatus.and_eq_established_iff, or_established]
 
 @[legal_source] def art97 : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_049", "2024-11-01", ⟨97, 0⟩, "1"⟩
+  provision := .fromFamily family .revised2024 97 "1"
   quotation := "违反本法规定，编造并传播有关突发事件的虚假信息，或者明知是有关突发事件的虚假信息而进行传播的，责令改正，给予警告；造成严重后果的，依法暂停其业务活动或者吊销其许可证件；负有直接责任的人员是公职人员的，还应当依法给予处分。"
 
 /-- 责令改正与警告共同触发。违法性由外部依法核定，可传入第7条的判断。 -/
