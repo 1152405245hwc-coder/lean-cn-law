@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.PublicHealthEmergency.Reporting
 open CnLaw CnLaw.Organization
 
 @[legal_source] def testingSource : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_081", "2025-09-12", ⟨30, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_081", "2025-09-12", 30, "3"⟩
   quotation := "检验检测机构发现突发公共卫生事件报告规范规定应当报告的有关情形，以及发现发生或者可能发生突发公共卫生事件时，应当于两小时内向所在地疾病预防控制机构报告。"
 
 /-- 检验检测机构身份、发现规范要求报告的情形、发现事件已发生或可能发生。 -/
@@ -66,7 +66,7 @@ example : testingDuty.expected .established .established .negated = .established
     testingReport.expected .negated (some 0) = .negated := by decide
 
 @[legal_source] def unitSource : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_081", "2025-09-12", ⟨30, 0⟩, "4"⟩
+  provision := ⟨.registered "cn_04_081", "2025-09-12", 30, "4"⟩
   quotation := "有关单位发现本单位发生或者可能发生突发公共卫生事件时，应当立即采取措施防止危害扩大，并立即向所在地疾病预防控制机构和有关行业主管部门报告。"
 
 /-- 第30条第4款的两个报告对象，不能用一般报告对象名单替换。 -/
@@ -106,7 +106,7 @@ theorem unitResponse_iff (m : FactStatus) (sent : UnitRecipient → FactStatus) 
   simp [unitResponse, unitRecipients, FactStatus.all, FactStatus.and_eq_established_iff]
 
 @[legal_source] def generalSource : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_081", "2025-09-12", ⟨31, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_081", "2025-09-12", 31, "1"⟩
   quotation := "任何单位和个人发现发生或者可能发生突发公共卫生事件时，应当立即通过热线电话等渠道向所在地人民政府、有关主管部门或者疾病预防控制机构报告。"
 
 /-- 已核定主体为单位或个人，输入发现已发生、可能发生的事实。 -/
@@ -172,7 +172,7 @@ theorem cdcOnly (measures : FactStatus) :
   cases measures <;> decide
 
 @[legal_source] def exclusionSource : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_081", "2025-09-12", ⟨32, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_081", "2025-09-12", 32, "1"⟩
   quotation := "对单位和个人的报告，经调查不属于突发公共卫生事件的，报告的单位和个人不承担法律责任。"
 
 /-- 是否可援引本条对该报告免责。调查排除是一项完整事实，调查未结为未定。 -/
