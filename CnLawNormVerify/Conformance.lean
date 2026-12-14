@@ -108,7 +108,16 @@ private partial def literalSourceIdentities (e : Expr) : MetaM (List String) := 
   let literal (arg : Option Expr) : MetaM (List String) := do
     let some arg := arg | return []
     if arg.hasLooseBVars || arg.hasFVar then return []
-    match ← Meta.whnf arg with | .lit (.strVal law) => return [law] | _ => return []
+    -- Preserve literal syntax before reduction: whnf can expand String literals.
+    let rec resolve (arg : Expr) (fuel : Nat) : MetaM (List String) := do
+      match arg, fuel with
+      | .lit (.strVal law), _ => return [law]
+      | .const n _, fuel + 1 =>
+        match (← getEnv).find? n with
+        | some (.defnInfo info) => resolve info.value fuel
+        | _ => return []
+      | _, _ => return []
+    resolve arg 8
   let own ←
     if e.isAppOf ``Provision.mk then
       match e.getAppArgs[0]? with
