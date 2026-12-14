@@ -14,7 +14,7 @@ namespace CnLaw.Semantics.Administrative.UrbanRealEstate.Presale
 open CnLaw CnLaw.Organization
 
 @[legal_source] def conditionsText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", ⟨45, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_021", "2020-01-01", 45, "1"⟩
   quotation := "商品房预售，应当符合下列条件：\n（一）已交付全部土地使用权出让金，取得土地使用权证书；\n（二）持有建设工程规划许可证；\n（三）按提供预售的商品房计算，投入开发建设的资金达到工程建设总投资的百分之二十五以上，并已经确定施工进度和竣工交付日期；\n（四）向县级以上人民政府房产管理部门办理预售登记，取得商品房预售许可证明。"
 
 /-- 第三项。两数须按同一预售范围核定。分母为零时比例无定义。 -/
@@ -108,11 +108,11 @@ theorem eligible_iff (f : Facts) :
 /-! ## 合同备案与款项用途，按各自义务已发生的场景核对。 -/
 
 @[legal_source] def filingText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", ⟨45, 0⟩, "2"⟩
+  provision := ⟨.registered "cn_04_021", "2020-01-01", 45, "2"⟩
   quotation := "商品房预售人应当按照国家有关规定将预售合同报县级以上人民政府房产管理部门和土地管理部门登记备案。"
 
 @[legal_source] def proceedsText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", ⟨45, 0⟩, "3"⟩
+  provision := ⟨.registered "cn_04_021", "2020-01-01", 45, "3"⟩
   quotation := "商品房预售所得款项，必须用于有关的工程建设。"
 
 /-- 分别返回合同备案、所得款项用途的核对结果。 -/
@@ -150,7 +150,7 @@ theorem filing_iff (h l u : FactStatus) :
 /-! ## 第68条仅转致第45条第1款。 -/
 
 @[legal_source] def liabilityText : LawSource.SourceText where
-  provision := ⟨.registered "cn_04_021", "2020-01-01", ⟨68, 0⟩, "1"⟩
+  provision := ⟨.registered "cn_04_021", "2020-01-01", 68, "1"⟩
   quotation := "违反本法第四十五条第一款的规定预售商品房的，由县级以上人民政府房产管理部门责令停止预售活动，没收违法所得，可以并处罚款。"
 
 /-- 各字段表示相应义务或裁量权限的触发状态，均由县级以上人民政府房产管理部门行使。 -/
