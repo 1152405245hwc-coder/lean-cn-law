@@ -21,17 +21,22 @@ class SummaryIntegrityTests(unittest.TestCase):
         self.summary = self.payload["summary"]
         self.findings = self.payload["findings"]
         directory = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        for field in ("OUT_JSON", "OUT_CSV"):
+        self.directory = directory
+        for field in ("OUT_JSON", "OUT_CSV", "OUT_REPORT"):
             committed = getattr(sweep, field)
             path = directory / committed.name
             path.write_bytes(committed.read_bytes())
             self.enterContext(patch.object(sweep, field, path))
 
-    def check_modified_artifacts(self, *diagnostics: str) -> None:
+    def check_modified_artifacts(self, *diagnostics: str, sync_report: bool = False) -> None:
         sweep.OUT_JSON.write_bytes(sweep.render_json_text(self.payload).encode("utf-8"))
         sweep.OUT_CSV.write_bytes(sweep.render_csv_text(self.findings).encode("utf-8"))
+        if sync_report:
+            sweep.OUT_REPORT.write_bytes(sweep.render_report_md(self.payload).encode("utf-8"))
         errors = sweep.check_committed_outputs()
         self.assertNotIn("z3_findings.csv is out of sync with z3_findings.json", errors)
+        if sync_report:
+            self.assertNotIn("national_300_z3_audit.md is out of sync with z3_findings.json", errors)
         for diagnostic in diagnostics:
             self.assertTrue(any(diagnostic in error for error in errors), errors)
 
@@ -100,3 +105,41 @@ class SummaryIntegrityTests(unittest.TestCase):
                 "citation_zh": citation + citation_suffix,
             }):
                 self.check_modified_artifacts("benchmark_recall", "provision_id", "citation_zh")
+
+    def test_invalid_nonbenchmark_witnesses_are_rejected_after_rerender(self) -> None:
+        finding = next(f for f in self.findings if f["id"] == "5ae7d687730c")
+        witness = json.loads(finding["z3_witness"])
+        for value in (None, {}, [], {**witness, "base_x_fen": True},
+                      {**witness, "heavier_or_high_ceil_fen": "1/0"}):
+            with self.subTest(value=value), patch.dict(finding, {"z3_witness": json.dumps(value)}):
+                self.check_modified_artifacts("z3_witness", sync_report=True)
+
+    def test_input_statistics_drift_after_rerender(self) -> None:
+        fields = (
+            "live_statutes_scanned", "articles_scanned", "paragraphs_scanned",
+            "numeric_catalog_rows_ingested", "numeric_catalog_laws",
+            "tension_candidates_screened", "tension_period_pairs_screened",
+        )
+        for field in fields:
+            with self.subTest(field=field), patch.dict(self.summary, {field: 1}):
+                self.check_modified_artifacts(f"summary.{field}", sync_report=True)
+
+    def test_missing_inputs_are_errors(self) -> None:
+        for field in ("NUMERIC_CATALOG_PATH", "TENSION_CATALOG_PATH", "SEMANTIC_SURVIVED_PATH"):
+            missing = self.directory / getattr(sweep, field).name
+            with self.subTest(field=field), patch.object(sweep, field, missing):
+                self.check_modified_artifacts("Invalid Z3 sweep input", missing.name, sync_report=True)
+
+    def test_existing_empty_jsonl_inputs_are_distinct_from_missing(self) -> None:
+        empty = self.directory / "empty.jsonl"
+        empty.write_bytes(b"")
+        with patch.multiple(sweep, NUMERIC_CATALOG_PATH=empty, TENSION_CATALOG_PATH=empty,
+                            SEMANTIC_SURVIVED_PATH=empty):
+            self.assertEqual(sweep.load_semantic_audit_records(), [])
+            stats = sweep.load_catalog_stats()
+            self.assertEqual(stats["numeric_catalog_rows"], 0)
+            self.assertEqual(stats["tension_candidates_rows"], 0)
+            self.check_modified_artifacts(
+                "summary.numeric_catalog_rows_ingested", "summary.tension_candidates_screened",
+                sync_report=True,
+            )

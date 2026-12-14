@@ -1,6 +1,6 @@
 # 从实务回查法条模型 · 11 条相近案例与反向检验
 
-2026-12-14 · laazy 整理，AI 参与 · [检索方法](../../../docs/review/practice.md) · [逐题检索式](queries.jsonl) · [筛选范围](https://github.com/lean-cn-law/lean-cn-law/pull/2071)
+2026-12-14 · laazy 整理，AI 参与 · [检索方法](../../../docs/review/practice.md) · [逐题检索式](queries.jsonl) · [筛选范围](../screening-726/README.md)
 
 最值得对读的是湖南和四川两份处罚决定。两地都按证券法第210条处理同类行为，湖南案没有违法所得，四川案有违法所得。两份决定能检验分支选择，但没有控制其他量罚因素。
 
@@ -146,9 +146,9 @@
 
 [南华县决定](https://www.ynnh.gov.cn/info/13573/339437.htm)
 
-## 《刑法》第37条 · `7787f7ed5987`
+## 《刑法》第37条之一（台账原标第37条） · `7787f7ed5987`
 
-[原题](https://lean-cn-law.com/review.html#7787f7ed5987) · [讨论入口](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L299) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L40)
+[原题](https://lean-cn-law.com/review.html#7787f7ed5987) · [讨论入口](https://github.com/lean-cn-law/lean-cn-law/issues/448) · [库内文本](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E5%88%91%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E6%B3%95/versions/2023-12-29.md#L301) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L40)
 
 **待检验**　缓刑考验期满能否直接视为第37条之一的职业禁止起算日？
 

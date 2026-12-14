@@ -36,6 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from generation.site_output import check_site, stage_site, write_if_changed  # noqa: E402
 from topic_base import TopicBaseError, read_base_file  # noqa: E402
 
 SITE_DIR = ROOT / "site"
@@ -274,7 +275,7 @@ def rewrite_href(href: str, src_path: Path, lang: str, in_research_page: bool = 
             return doc_map[clean] + (frag if "#" not in doc_map[clean] else "")
 
     resolved = (src_path.parent / clean).resolve()
-    if resolved in {(ROOT / "CONTRIBUTING.md").resolve(), (ROOT / "CONTRIBUTING_EN.md").resolve()}:
+    if resolved in {ROOT / "CONTRIBUTING.md", ROOT / "CONTRIBUTING_EN.md"}:
         return ("../docs/contributing.html" if in_research_page else "contributing.html") + frag
 
     # Resolve paths inside site/ relative to the output page directory
@@ -2105,12 +2106,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--exclude-phase3",
         action="store_true",
-        help="Skip shared Phase-3 and dashboard pages during topic regeneration",
+        help="Render only bilingual documentation and redirects, skipping shared and deployment-only pages",
+    )
+    parser.add_argument(
+        "--tracked-only", action="store_true",
+        help="Refresh tracked pages and the ledger without building deployment-only review bundles",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path,
+        help="Assemble a complete site in a new or empty directory outside site/ (Git checkout required)",
     )
     parser.add_argument(
         "--check-topic",
         action="store_true",
-        help="Check frozen archives, non-Phase-3 doc pages on disk, and Phase-3 research pages in isolation",
+        help="Check archives and docs on disk, and render global and deployment-only pages in isolation",
+    )
+    parser.add_argument(
+        "--check-links", action="store_true",
+        help="Check local page and asset targets and the four live review pages",
     )
     parser.add_argument(
         "--base",
@@ -2122,6 +2135,12 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--base requires --check-topic and a full commit SHA")
     if args.check_topic and (args.check or args.exclude_phase3):
         parser.error("--check-topic cannot be combined with --check or --exclude-phase3")
+    if args.tracked_only and (args.check_topic or args.exclude_phase3):
+        parser.error("--tracked-only cannot be combined with --check-topic or --exclude-phase3")
+    if args.output_dir and (args.check or args.check_topic or args.exclude_phase3 or args.tracked_only):
+        parser.error("--output-dir requires a complete site build")
+    if args.check_links and (args.exclude_phase3 or args.tracked_only):
+        parser.error("--check-links requires a complete site render")
 
     archives_changed = []
     for rel, expected in ARCHIVE_DIGESTS.items():
@@ -2132,22 +2151,6 @@ def main(argv: list[str] | None = None) -> int:
         print("Published archives differ from v0.2.0:", ", ".join(archives_changed), file=sys.stderr)
         return 1
 
-    for d in [
-        SITE_DIR / "docs",
-        SITE_DIR / "defects",
-        SITE_DIR / "research",
-        SITE_DIR / "reports",
-        SITE_DIR / "assets",
-        EN_SITE_DIR / "docs",
-        EN_SITE_DIR / "defects",
-        EN_SITE_DIR / "research",
-    ]:
-        d.mkdir(parents=True, exist_ok=True)
-
-    # The review pages bundle live indexes and are built on deployment, not committed.
-    import build_review
-    build_review.build(ROOT, check=args.check or args.check_topic)
-
     outputs: list[tuple[Path, str]] = []
     for spec in ZH_DOC_SPECS + EN_DOC_SPECS:
         outputs.append((spec["out"], render_doc_page(spec)))
@@ -2155,8 +2158,16 @@ def main(argv: list[str] | None = None) -> int:
         outputs.append((out_path, render_redirect(target, label)))
 
     volatile_outputs: list[tuple[Path, str]] = []
+    review_outputs: list[tuple[Path, str]] = []
     if not args.exclude_phase3:
-        dashboard_data = _load_dashboard_data(ROOT)
+        import build_review
+        import sync_registry
+
+        # The review queue, defect ledger and dashboard inspect many of the same modules.
+        with sync_registry.reuse_theorem_scans():
+            if not args.tracked_only:
+                review_outputs = list(build_review.render_outputs(ROOT))
+            dashboard_data = _load_dashboard_data(ROOT)
         volatile_outputs.extend(
             [
                 (SITE_DIR / "research" / "phase-3.html", render_phase3_research("zh")),
@@ -2168,6 +2179,9 @@ def main(argv: list[str] | None = None) -> int:
             ]
         )
         ledger_src = ROOT / "results" / "unified_defects_ledger.json"
+        if (args.check_links or args.output_dir) and not ledger_src.is_file():
+            print("Missing results/unified_defects_ledger.json", file=sys.stderr)
+            return 1
         if ledger_src.is_file():
             volatile_outputs.append(
                 (
@@ -2176,45 +2190,58 @@ def main(argv: list[str] | None = None) -> int:
                 )
             )
 
+    # Topic PRs may carry the base version of volatile files. Review bundles
+    # are deployment-only; neither check mode requires them in the checkout.
     if args.check_topic:
         isolated_targets = [
-            (out_path, out_path.relative_to(ROOT).as_posix(), rendered)
-            for out_path, rendered in volatile_outputs
+            (path, path.relative_to(ROOT).as_posix(), text) for path, text in volatile_outputs
         ]
-        isolated_errors = check_isolated_pages(ROOT, isolated_targets, args.base)
-        if isolated_errors:
-            for err in isolated_errors:
-                print(err, file=sys.stderr)
+        errors = check_isolated_pages(ROOT, isolated_targets, args.base)
+        if errors:
+            print(*errors, sep="\n", file=sys.stderr)
             return 1
+
+    tracked = volatile_outputs + outputs
+    generated = tracked + review_outputs
+    checking = args.check or args.check_topic
+    if checking:
+        required = outputs if args.check_topic else tracked
         mismatches = [
-            str(out_path.relative_to(ROOT))
-            for out_path, rendered in outputs
-            if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered
+            str(path.relative_to(ROOT))
+            for path, rendered in required
+            if not path.is_file() or path.read_bytes() != rendered.encode("utf-8")
         ]
-        if mismatches:
-            print("Out-of-date generated doc pages:", ", ".join(mismatches), file=sys.stderr)
-            return 1
-        print(
-            f"Topic bilingual site check passed ({len(outputs)} doc/redirect pages synced; "
-            f"{len(isolated_targets)} volatile global pages verified in isolation)."
-        )
-        return 0
-
-    all_outputs = volatile_outputs + outputs
-    mismatches: list[str] = []
-    for out_path, rendered in all_outputs:
-        if args.check:
-            if not out_path.exists() or out_path.read_text(encoding="utf-8") != rendered:
-                mismatches.append(str(out_path.relative_to(ROOT)))
-        else:
-            out_path.write_text(rendered, encoding="utf-8", newline="\n")
-            print(f"Wrote {out_path.relative_to(ROOT)}")
-
-    if args.check:
         if mismatches:
             print("Out-of-date generated site pages:", ", ".join(mismatches), file=sys.stderr)
             return 1
-        print(f"Bilingual site sync check passed ({len(all_outputs)} generated pages up to date).")
+    elif args.output_dir:
+        try:
+            stage_site(SITE_DIR, args.output_dir, dict(generated))
+        except (ValueError, OSError) as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"Staged site in {args.output_dir}.")
+    else:
+        changed = 0
+        for path, rendered in generated:
+            if write_if_changed(path, rendered):
+                changed += 1
+                print(f"Wrote {path.relative_to(ROOT)}")
+        print(f"Updated {changed} of {len(generated)} site files.")
+
+    if args.check_links:
+        errors = check_site(args.output_dir or SITE_DIR, dict(generated) if checking else None)
+        if errors:
+            print(*errors, sep="\n", file=sys.stderr)
+            return 1
+        print("Local links and bilingual review bundles verified.")
+    if args.check_topic:
+        print(
+            f"Topic bilingual site check passed ({len(outputs)} doc/redirect pages synced; "
+            f"{len(volatile_outputs)} volatile global pages verified in isolation)."
+        )
+    elif args.check:
+        print(f"Bilingual site sync check passed ({len(tracked)} generated pages up to date).")
     return 0
 
 
