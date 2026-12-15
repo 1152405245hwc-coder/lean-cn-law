@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_055",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.ordinary_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.missing_age"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.international_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.duty_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.special_route_iff"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.exemption_blocks"
+  },
+  {
+    "law_id": "cn_04_055",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty",
+    "theorem": "CnLaw.Semantics.DefenseMobilization.mayMobilize_iff"
+  }
+]
