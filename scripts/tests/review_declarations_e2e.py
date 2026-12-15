@@ -1,4 +1,7 @@
-"""Explicit Lean integration tests. Run python scripts/tests/review_declarations_e2e.py."""
+"""Explicit Lean tests, including cold and changed modules outside CnLaw.lean.
+
+Run python scripts/tests/review_declarations_e2e.py. No caller prebuild is needed.
+"""
 
 import shutil
 import sys
@@ -35,6 +38,44 @@ class CompiledDeclarations(unittest.TestCase):
     def collect(self, source, *roots):
         self.module.write_text(source, encoding="utf-8", newline="\n")
         return review_declarations.collect(list(roots))
+
+    def test_model_module_outside_umbrella_is_built_and_refreshed(self):
+        root = self.module.parent
+        path = root / "CnLaw/Semantics/Extra.lean"
+        path.parent.mkdir(parents=True)
+        source = "def extra : Nat := 7\ntheorem extra_ok : extra = extra := rfl\n"
+        path.write_text(source, encoding="utf-8")
+        self.module.write_text("", encoding="utf-8")
+        name = "CnLaw.Semantics.Extra"
+        self.assertEqual(review_declarations.collect(["extra_ok"]), {})
+        self.assertFalse((root / ".lake/build/lib/lean/CnLaw/Semantics/Extra.olean").exists())
+        graph = review_declarations.collect(["extra_ok"], modules=[name])
+        self.assertEqual(graph["extra_ok"]["deps"], ["extra"])
+        self.assertEqual(review_declarations.collect([], modules=[name], anchors=["extra"]),
+                         {"extra": graph["extra"]})
+        with self.assertRaises(RuntimeError):
+            review_declarations.collect(["extra"], modules=[name], anchors=["extra"])
+        with self.assertRaises(RuntimeError):
+            review_declarations.collect(["extra_ok"], modules=["CnLaw.Semantics.Unknown"])
+        # Snapshot is another direct caller. Rebuild the edited module rather
+        # than reading the .olean produced by the preceding collect call.
+        path.write_text(source.replace(":= 7", ":= 8"), encoding="utf-8")
+        data = {"edition": "fixture", "groups": [[dict(
+            id="outside", edition="fixture", aliases=[], other=[], title="Synthetic module",
+            theorems=["extra_ok"], evidence=dict(files=[], sources=[["fixture", "outside"]],
+                                                theorems=["extra_ok"]))]]}
+        current = review_impact.snapshot(data, "after", lean=True, modules=[name], anchors=["extra"])
+        changed = current["declarations"]
+        self.assertEqual(graph["extra_ok"], changed["extra_ok"])
+        self.assertNotEqual(graph["extra"]["value"], changed["extra"]["value"])
+        self.assertEqual(review_impact.declaration_changes(graph, changed)[1]["extra_ok"],
+                         ["extra_ok", "extra"])
+        self.assertEqual(review_declarations.collect(["extra_ok"], modules=[name]), changed)
+        # A broken edit must fail even though a usable old .olean still exists.
+        path.write_text(source.replace(":= 7", ':= "not a Nat"'), encoding="utf-8")
+        with self.assertRaisesRegex(RuntimeError, "Lean declaration extraction failed") as failure:
+            review_declarations.collect(["extra_ok"], modules=[name])
+        self.assertIn("Extra.lean", str(failure.exception))
 
     def test_art97_compiles_with_changed_premise_or_window(self):
         source = (ROOT / "CnLaw/Findings/NationalAudit/Social.lean").read_text(encoding="utf-8")

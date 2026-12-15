@@ -28,15 +28,22 @@ private def projectDecl (env : Environment) (n : Name) : IO Bool := do
     | throw <| IO.userError s!"unresolved declaration: {n}"
   return (`CnLaw).isPrefixOf env.header.moduleNames[idx.toNat]!
 
-def main : IO Unit := do
+def main (modules : List String) : IO Unit := do
   let input ← (← IO.getStdin).readToEnd
-  let requested ← IO.ofExcept (Json.parse input >>= fromJson? (α := List String))
+  let (requested, definitions) ← IO.ofExcept
+    (Json.parse input >>= fromJson? (α := List String × List String))
   let roots := Std.HashSet.ofList requested
+  let anchors := Std.HashSet.ofList definitions
   initSearchPath (← findSysroot)
-  let env ← importModules #[{module := `CnLaw}] {}
+  -- Discovered models can live outside the current CnLaw umbrella.
+  let imports := modules.toArray.map fun name => ({module := name.toName} : Import)
+  let env ← importModules (#[{module := `CnLaw}] ++ imports) {}
   let mut todo := #[]
   for (n, ci) in env.constants do
-    if ci.isTheorem && !isPrivateName n && roots.contains n.toString then
+    -- Include binding definitions even when no review question reaches them.
+    -- Never treat a non-theorem supplied as a question root as resolved.
+    if !isPrivateName n && ((ci.isTheorem && roots.contains n.toString) ||
+        (!anchors.isEmpty && anchors.contains n.toString)) then
       if ← projectDecl env n then todo := todo.push n
   let mut seen : NameSet := {}
   let mut rows := #[]

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shlex
 import subprocess
 import sys
 import unittest
@@ -26,11 +27,46 @@ class DeclarationTests(unittest.TestCase):
             "type": hashlib.sha256(b"prop").hexdigest(), "value": None, "deps": ["a", "z"],
         })
         self.assertEqual(data["z"]["value"], hashlib.sha256(b"z").hexdigest())
-        self.assertEqual(json.loads(run.call_args.kwargs["input"]), ["t", unknown])
+        self.assertEqual(json.loads(run.call_args.kwargs["input"]), [["t", unknown], []])
         self.assertNotIn(unknown, " ".join(run.call_args.args[0]))
+        self.assertIn("lake build CnLaw </dev/null >&2 &&", run.call_args.args[0][-1])
+
+    def test_custom_modules_are_built_before_extraction(self, run):
+        run.return_value = subprocess.CompletedProcess([], 0, stdout="[]")
+        modules = ["CnLaw.Semantics.Z", "CnLaw.Semantics.A", "CnLaw.Semantics.Z"]
+        for theorems, anchors in ((["t"], []), ([], ["model"])):
+            with self.subTest(theorems=theorems, anchors=anchors), \
+                 patch.object(review_declarations, "lean_cmd", side_effect=lambda command: ["runner", command]):
+                review_declarations.collect(theorems, modules=modules, anchors=anchors)
+                build, extract = run.call_args.args[0][-1].split(" && ")
+                self.assertEqual(shlex.split(build), [
+                    "lake", "build", "CnLaw", "CnLaw.Semantics.A", "CnLaw.Semantics.Z", "</dev/null", ">&2",
+                ])
+                self.assertEqual(shlex.split(extract), [
+                    "lake", "env", "lean", "--run", review_declarations.EXTRACTOR,
+                    "CnLaw.Semantics.A", "CnLaw.Semantics.Z",
+                ])
+                self.assertEqual(json.loads(run.call_args.kwargs["input"]), [theorems, anchors])
+
+    def test_invalid_module_is_rejected_before_subprocess(self, run):
+        for name in ("CnLaw.Other", "CnLaw.Semantics.", "CnLaw.Semantics.Bad-Name",
+                     "CnLaw.Semantics.Extra; echo bad", "CnLaw.Semantics.Extra\n"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "invalid model module"):
+                review_declarations.collect(["t"], modules=[name])
+        run.assert_not_called()
+
+    def test_failed_custom_build_keeps_diagnostics_and_rejects_output(self, run):
+        rows = [{"name": "t", "type": "old prop", "value": None, "deps": []}]
+        run.return_value = subprocess.CompletedProcess(
+            [], 1, stdout=json.dumps(rows), stderr="CnLaw/Semantics/Extra.lean: build failed\n")
+        with self.assertRaises(RuntimeError) as failure:
+            review_declarations.collect(["t"], modules=["CnLaw.Semantics.Extra"])
+        self.assertIn("CnLaw/Semantics/Extra.lean: build failed", str(failure.exception))
+        self.assertIn("old prop", str(failure.exception))
 
     def test_no_roots(self, run):
         self.assertEqual(review_declarations.collect([]), {})
+        self.assertEqual(review_declarations.collect([], modules=["CnLaw.Semantics.Extra"]), {})
         run.assert_not_called()
 
     def test_duplicate_fields_do_not_mask_dependencies(self, run):
