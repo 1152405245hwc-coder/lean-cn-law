@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.eligible_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.trade_unsettled"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.cap_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.last_extra"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.pass_iff"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.over_cap"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.impossible_votes"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.quorum_short"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.half_fails"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.special_implies_ordinary"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.unknown_charter"
+  },
+  {
+    "law_id": "cn_03_021",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting",
+    "theorem": "CnLaw.Semantics.Cooperative.MemberVoting.charter_floor"
+  }
+]
