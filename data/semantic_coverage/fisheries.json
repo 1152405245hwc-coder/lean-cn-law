@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_07_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Fishery.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Fishery.edges1"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Fishery.edges2"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Fishery.common_positive_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "44",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.closure_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.gear_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.mesh_boundary"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.juvenile_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "45",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.juvenile_equal"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.confiscation_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.outside_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.aggravated_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.fine_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "78",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.unresolved_band"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.referral_iff"
+  },
+  {
+    "law_id": "cn_07_004",
+    "article": "84",
+    "module": "CnLaw.Semantics.Ecology.Fisheries.Catch",
+    "theorem": "CnLaw.Semantics.Fisheries.noPenalty_pending"
+  }
+]
