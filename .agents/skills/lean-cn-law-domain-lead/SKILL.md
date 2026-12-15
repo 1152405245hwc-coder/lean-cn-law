@@ -13,11 +13,11 @@ description: "Department and single-statute lead coordination workflow for lean-
 
 | 维度 | 部门 / 单法负责人（Domain Lead） | 维护者（Maintainer） |
 |---|---|---|
-| **核心职责** | 本部门路线拆解、选题排期、在 Project #1 主动派单与跟进、跟踪法学复核共识、组织月度轮换交接、编制资深法学顾问书面评审简报 | 对 Ready PR 执行独立三维代码/内核/忠实度审查、核准外部 Fork CI、执行合并与版本维护 |
+| **核心职责** | 本部门路线拆解、选题排期、在 Project #1 主动派单与跟进、跟踪法学复核共识、组织月度轮换交接、编制资深法学顾问书面评审简报 | 主动对其他社区贡献者的 Ready PR 执行独立三维审查、核准外部 Fork CI、推动合并与版本维护，并在 Discussions 提出洞见、引领方向与调度社区贡献热情 |
 | **所需门槛** | 熟悉对应部门法体系或具备项目推进能力，**不需要会写 Lean 4，也不需要仓库 merge 权限** | 熟悉仓库审查规范与 CI 门禁（使用 `lean-cn-law-pr-review`） |
 | **核心工作台** | [Project #1 认领看板](https://github.com/orgs/lean-cn-law/projects/1)、部门复核 Issue（`#442`–`#449`）与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) | Pull Requests、CI 检查与 `.github/CODEOWNERS` |
 
-> 负责人身份属于公共志愿统筹分工，而非社区等级头衔；所有贡献者一律平等。
+> 本项目扁平平等：负责人、Maintainer 与 GitHub Owner 在社区治理与方向主导上处于同等地位（请把负责人与 Maintainer 视同项目共同 Owner），分工仅代表公共志愿协作侧重而非等级头衔；所有贡献者一律平等。
 
 ## 二、工作流 A：本部门盘点、拆解与 Project #1 主动派单
 
@@ -34,8 +34,8 @@ description: "Department and single-statute lead coordination workflow for lean-
    - 在 Project #1 为每张卡片补全 `Department`、`Track`、`Skill Track`（`Legal Review` / `Lean Engineering` / `Cross-Disciplinary` / `Domain Lead`）与清晰的验收边界，并主动配置 `Assignees`（命令行参考 [`docs/developer-guide.md`](../../../docs/developer-guide.md)「GitHub Projects CLI」）。
 3. **周期跟进与防卡顿**：
    - 每周巡检本部门 `In Progress / 进行中` 卡片：对超过 7–14 天无提交或无评论的卡片，先礼貌询问进展，经贡献者确认无暇继续并获授权后释放 `Assignees` 回退为 `Todo / 待认领`，绝不强行接管仍在推进的 `Draft` PR；待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后更新为 `Done / 已完成`；
-   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性或路线方向的事项贴上 `needs-owner-decision`；
-   - **新人欢迎与分阶段正反馈接力**：当社区成员在本部门完成首次或持续认领、复核、PR 时，遵循 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 分阶段回应：对首次贡献者重点反馈实际价值并提示平等署名与 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 电子证书；对有经验的活跃伙伴则直接围绕部门未决 Discussions 议题征询意见，并温和鼓励其搭档分担单部法律/部门法统筹或加入 Maintainer 审查团队（此类欢迎与招新提示绝不写入 Lean 源码、PR 审查结论或第三节《致资深法学顾问书面评审简报》）。
+   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性、跨部门路线方向或需维护者团队共同裁断的重大事项贴上 `needs-owner-decision`（兼容既有标签名，由全体 Maintainer 与负责人共同决策，而非单点丢给某一位 Owner）；
+   - **新人欢迎、分阶段正反馈与共治领航**：当社区成员在本部门完成首次或持续认领、复核、PR 时，遵循 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 分阶段回应：对首次贡献者重点反馈实际价值，提示平等署名、顺手为 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮 Star（如尚未点过）、申领 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 电子证书并加入社区微信群 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/) 与 Discussions 多多交流；对有经验的活跃伙伴则直接围绕部门未决 Discussions 议题征询洞见，并温和鼓励其搭档分担单部法律/部门法统筹或加入 Maintainer 审查团队；对负责人与 Maintainer，按扁平平等共治原则提醒将其视同共同 Owner——不仅积极审查并合入**其他贡献者**的部门 PR（不止推进自己的改动），也可随时用 [`lean-cn-law-governance-rsi`](../lean-cn-law-governance-rsi/SKILL.md) 推进本域递归自我改进、在共识范围内拍板重要方向决策并提炼记入 [`docs/decisions.md`](../../../docs/decisions.md)，系统性调度本部门开发者的贡献热情（此类欢迎、Star 与招新提示绝不写入 Lean 源码、PR 审查结论或第三节《致资深法学顾问书面评审简报》）。
 4. **月度轮换与无损交接**：
    - 负责人如需轮换或休假，由 AI 一键生成 1 页《部门月度交接备忘》（含：已完成专题与合并 PR、在审 PR 与阻塞点、待复核 Top 10 高优线索、下一月优先拆解清单），发至本部门 Discussion 或部门复核置顶回复完成平滑交接。
 

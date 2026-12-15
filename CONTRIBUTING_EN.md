@@ -1,6 +1,6 @@
 # Contributing to LEAN-CHINA-LAW
 
-We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law students, tax and HR practitioners, Lean 4 and software engineers, and public readers. Every contribution counts equally on the [contributor wall](README_EN.md#contributors)—a single comment, Discussion reply, public task card, commit, or code review from your GitHub account qualifies (deduplicated alphabetically by handle; see [sync rules](docs/en/maintainer-playbook.md)). After completing a substantive contribution, you may also email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) to request an official electronic certificate (please include your contribution link or GitHub handle and **specify the exact name you want printed on the certificate**—real name, bilingual name, or handle).
+We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law students, tax and HR practitioners, Lean 4 and software engineers, and public readers. Every contribution counts equally on the [contributor wall](README_EN.md#contributors)—a single comment, Discussion reply, public task card, commit, or code review from your GitHub account qualifies (deduplicated alphabetically by handle; see [sync rules](docs/en/maintainer-playbook.md)). After completing a substantive contribution, you may also email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) to request an official electronic certificate (please include your contribution link or GitHub handle and **specify the exact name you want printed on the certificate**—real name, bilingual name, or handle). If you have not starred the repository yet, consider starring [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) and joining the [community WeChat group](https://lean-cn-law.com/wechat/) or [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) to stay connected.
 
 ---
 
@@ -121,3 +121,13 @@ python scripts/check_department_builds.py
 ```
 
 Still run the full local check sequence above before submitting.
+
+---
+
+## 4. After Your Contribution: Star the Repo, Join the Community & Grow With Us
+
+Every doctrinal review, discussion reply, or pull request moves this public-interest infrastructure forward. After contributing, we invite you to stay involved:
+
+1. **Star the repository (if you haven't yet)**: If you have not yet starred [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law), clicking ★ at the top right of the repository page helps more legal scholars, practitioners, lawmakers, and engineers discover and join this open-source effort.
+2. **Join the community and keep the conversation going**: Join the **Lean CN Law Community WeChat Group** via the live portal at [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/), and drop into [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) anytime to share doctrinal observations, engineering ideas, or dissenting views—every participant helps shape where this project goes next.
+3. **Claim an electronic certificate & step into deeper stewardship**: Email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) with your contribution link or GitHub handle and your preferred display name to receive an official electronic certificate. When you want to help guide the project further, try reviewing Ready PRs with [`lean-cn-law-pr-review`](.agents/skills/lean-cn-law-pr-review/SKILL.md) to grow into a **Maintainer** (see the [Maintainer Playbook](docs/en/maintainer-playbook.md) for active stewardship guidance), or raise your hand in [Discussion #1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) / email [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) to coordinate a statute, legal department, engineering subsystem, or community track.

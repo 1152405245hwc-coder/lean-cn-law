@@ -1,6 +1,28 @@
 # 维护者手册
 
-本手册面向仓库维护者与 AI 协作代理，规范 PR 分流、独立审查、人类决策沉淀、本地核验与版本发布。仓库最高原则见 [`AGENTS.md`](../AGENTS.md)，开发架构见 [`docs/developer-guide.md`](developer-guide.md)，当前进度见 [`docs/STATUS.md`](STATUS.md)。
+本手册面向仓库维护者与 AI 协作代理，规范维护者主动领航、PR 分流、独立审查、人类决策沉淀、本地核验与版本发布。仓库最高原则见 [`AGENTS.md`](../AGENTS.md)，开发架构见 [`docs/developer-guide.md`](developer-guide.md)，当前进度见 [`docs/STATUS.md`](STATUS.md)。
+
+## 零、扁平平等共治与维护者主动领航：Maintainer 与负责人即共同 Owner
+
+本项目高度扁平，所有贡献者一律平等。**每一位社区 Maintainer 以及部门法、单部法律、技术、社区等各类负责人，在项目治理、方向引领与决策拍板上都与 GitHub Owner 处于同等地位——请直接把自己当作仓库的共同 Owner**，不要把本应由维护者团队共同推进的审查、治理和决策事务全部往某一位特定 Owner 身上推。维护者不只是被动的“代码合规质检员”，更是开源社区的共同舵手与引擎：
+
+1. **主动审查与合并其他社区贡献者的 PR**（而不仅仅是只审、只推自己的 PR）
+   - Maintain / Merge 权限不是荣誉徽章，更不是“只推进自己改动”的私人通道，而是为整个社区疏通合并队列、守护他人贡献热情的公共杠杆。
+   - 建议养成定期巡检开放 PR 队列的习惯——在仓库根目录运行 `python scripts/repo_rsi_digest.py --hours 168` 即可一眼查看久等独立审查、待放行外部 Fork CI 或已绿灯待合入的 Ready PR。**优先审查、反馈并合入其他社区开发者提交的 PR**（尤其关照首次贡献者、跨界伙伴与久候反馈的高价值专题 PR），绝不陷入“只顾写自己代码、只盯自己 PR、把别人的热情晾在队列里”的局部视角。
+   - 在主动提速的同时严守底线：尊重 `Draft` PR、外部 Fork 先完整审阅差异再放行 CI、高影响基建变更走非作者对称审查；遇到实质法学口径分歧或超出自身专业域的 PR，及时打上 `needs-legal-review` 或转交对应领域维护者，确保每份社区贡献都有清晰回应与着落。
+2. **平等行使治理与决策权：运行 RSI 自进化、提出洞见并沉淀决策到 `docs/decisions.md`**
+   - 每一位 Maintainer、负责人及其协作 AI Agent 都可以直接运行 [`.agents/skills/lean-cn-law-governance-rsi/SKILL.md`](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md) 开展全仓递归自我改进（RSI），定位重复瓶颈并落地结构性修复。
+   - 请积极在 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)、[演进路线图](ROADMAP.md) 与 [Project #1 认领看板](https://github.com/orgs/lean-cn-law/projects/1) 中大胆提出自己的法学、架构或协作洞见，并在专长与同行共识范围内**自主拍板重要决策**，无需事事等待某一位特定 Owner 审批。
+   - 凡由任意 Maintainer 或负责人确立、具有长期约束力的重大决定，均应一视同仁地**提炼写入 [`docs/decisions.md`](decisions.md)**（并定期清理已过时或冗余的旧条目），确保决策日志反映全体维护者的集体智慧，而不是只记录某一个人的历史流水账；同时及时校准偏航，确保社区始终锚定 [`AGENTS.md`](../AGENTS.md) 使命与 [`docs/ROADMAP.md`](ROADMAP.md) 高价值靶点。
+3. **系统性地最大程度调度其他社区开发者的贡献热情，加快推进路线图**
+   - 一位优秀维护者最大的杠杆，不只在于自己亲手写了多少行代码，更在于**把全社区分散的贡献热情充分调度与放大**：
+     - **清晰拆解与引路**：把宏大路线图拆解成边界清晰、顺手可接的任务卡（`good-first-review` / `Statute Batch`），帮初来乍到的开发者与法律人迅速找到最匹配专长的切入口；
+     - **主动排障与结对**：及时帮卡在 CI 报错、冲突 rebase、门禁迁移或缺少法学搭档的贡献者疏通阻塞，撮合法律人与开发者结对协作；
+     - **有温度的具体认可**：在审查与对话中对扎实工作给予有据可依的具体肯定（对话式正反馈策略见[贡献正反馈指南](../.agents/skills/lean-cn-law-start/contributor-feedback-loop.md)），引导贡献者加入社区交流、持续深耕并逐步成长为下一批独立审查者与领域负责人，形成高速推进路线图的正循环。
+4. **不默认熟悉 GitHub 开源协作：让 AI 副驾驶承接操作门槛**
+   - 许多优秀的法学研究者、律师与行业专家维护者并不常做开源软件维护——**完全不需要先精通 Git 或 GitHub 命令行**。审阅 PR 时可直接让 AI 助手执行 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)，先将 Lean 4 代码差异自动转译为平实中文的《法条—前提—结论对照表》；涉及 Approve、Squash Merge 合并、外部 Fork CI 放行、打标签、运行 RSI 或更新 `docs/decisions.md` 时，均可让助手用直白中文说明网页点击位置，或准备好命令与文案经本人确认后代为执行。
+
+---
 
 ## 一、PR 接收与分流规范
 
@@ -61,10 +83,10 @@ python scripts/preview_merge.py branch-a branch-b
 
 ## 三、人类维护者决策机制与开源生态对标
 
-1. **哪些问题必须请示人类维护者**
-   - 凡涉及**项目方向与覆盖范围调整、公开发现的法学定性（如撤销或降级一条已登记漏洞）、稳定数据接口或外部兼容性承诺、正式发版标签或论文投稿计划**的取舍，AI 代理与协作者不得擅自拍板，必须在对应 Issue 或 PR 中向人类维护者提问。
-   - 提问须简明高效：用一句话说清待决事项，列出可行选项、推荐方案及其对贡献者或读者的影响；等待答复期间可先推进互不阻塞的工作。
-   - **决策沉淀**：人类维护者拍板后，立即将日期、决定内容、核心理由、适用范围与讨论出处写入 [`docs/decisions.md`](decisions.md)，并同步更新受影响的指南。常规工程实现细节按既有决策自主推进即可。
+1. **人类维护者与负责人平等共决机制**
+   - 凡涉及**项目方向与覆盖范围调整、架构与验证门禁演进、公开发现的法学定性（如撤销或降级一条已登记漏洞）、稳定数据接口或外部兼容性承诺、正式发版标签或论文投稿计划**的取舍，AI 代理不得擅自拍板，应交由相关领域的**人类 Maintainer 与负责人平等拍板或通过 PR/Discussion 形成共识**——绝不要把这些问题统一推给某一位特定 Owner 处理。
+   - 提议须简明高效：用一句话说清待决事项，列出可行选项、推荐方案及其对贡献者或读者的影响；等待共识期间可先推进互不阻塞的工作。
+   - **决策提炼、中文单语定位与去冗沉淀**：[`docs/decisions.md`](decisions.md) 主要面向 **AI Agent 与社区维护者/负责人**，统一用**精炼中文单语**记录，无需中英双写（面向外部人类读者的 `README`、官网与研究/公众报告才保持中英双语）。任何一位人类维护者或负责人拍板（或同行共识合入）形成长期约束力决定后，应及时将**日期、主导/共识维护者、精炼决定内容、核心理由、适用范围与讨论/PR 出处**写入 [`docs/decisions.md`](decisions.md)，并同步更新受影响的指南；同时定期清理或合并已被取代的冗余旧条目，确保所有维护者的重要决策都被平等、精炼地记录下来。常规工程实现细节按既有决策自主推进即可。
 2. **对标 `lexifina/lean-us-law` 与优秀开源实践**
    - 本项目自发起起即对标 [`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)，并在语料版本上保持与 [`lexifina/china-law`](https://github.com/lexifina/china-law) 兼容。遇到法条建模、历史版本索引、跨法引用、缺陷数据结构（如 `results/SCHEMA.md`）或大规模 PR 治理难题时，优先调研 `lean-us-law` 及其他优秀开源形式化/计算法学项目的成熟方案。
    - 借鉴外部方案时，在提案中链接对应仓库具体提交下的文件，说明中国法或本库数据的差异，并以小样例验证可行性——同时为后续与 Lexifina 等社区的数据互通和生态对接预留清晰接口。
@@ -132,7 +154,7 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 
 1. **明确区分部门 / 单法负责人（Domain Lead）与维护者（Maintainer）**
    - **部门 / 单法负责人（Domain Lead）**：负责某一法律部门或重点单行法的专题规划、按章/按专题任务拆解、在 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 主动派单（配置 `Assignees` / `Department` / `Track` / `Skill Track`）与周期跟进、月度轮换交接，以及使用 [`.agents/skills/lean-cn-law-domain-lead/SKILL.md`](../.agents/skills/lean-cn-law-domain-lead/SKILL.md) 将本部门最具价值的社区初筛成果提炼为 **1–2 页零代码《致资深法学顾问书面评审简报》**。该角色**不要求会写 Lean 4 或拥有仓库合入权限**。
-   - **维护者（Maintainer）**：负责对 Ready PR 执行三维独立只读审查（[`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)）、审阅并核准外部 Fork CI、维护 CI 门禁与合入发版。
+   - **维护者（Maintainer）**：在扁平共治体系中与各类负责人、Owner 处于同等地位——不仅负责对 Ready PR 执行三维独立只读审查（[`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)）、审阅并核准外部 Fork CI、维护 CI 门禁与合入发版，更应按第零节主动把权限用起来——积极审查与合并**其他社区贡献者**的 PR（而非只顾自己的 PR）、自主运行 RSI 治理并拍板重要决策、把自身与同行维护者的关键决策提炼沉淀进 [`docs/decisions.md`](decisions.md)、在 Discussions 中大胆提出洞见与引领社区方向，系统性地最大程度调度其他社区开发者的贡献热情，加快推进路线图并确保项目锚定正确方向。
    - **按专业背景移交审查与 `CODEOWNERS` 反邮件轰炸原则**：[`.github/CODEOWNERS`](../.github/CODEOWNERS) 严禁设置 `*` 通配符或将仓库 Owner 挂到日常语义/文档路径以免造成邮件轰炸；Owner 仅保留在核心宪法与治理路径（`AGENTS.md`、`GOVERNANCE.md`、`LICENSE`、`docs/decisions.md`、`docs/{,en/}ROADMAP.md`、`.github/`），八大法律部门子树仅路由给主动认领的对应部门维护者。涉及实质法学口径分歧、疑难案例裁断或公开定性变更的 PR 与 Issue，仅移交给具备法学专业背景的维护者与领域专家；纯工程基建与条文清晰且通过三维审查的 PR 由工程维护者直接验证并合入。
 
 2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
@@ -140,14 +162,14 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
    - 同一工作流在上游每小时第 17、47 分钟（UTC）另行检查组织看板 Project #1。归档作业只按 `Status` 选择 `Done / 已完成`，覆盖所有赛道的草稿卡、Issue 和 PR。归档保留字段，可从看板归档页恢复。恢复后若需留在看板上，请在下一轮前更改状态。
    - 启用前用有看板读取权限的 GitHub CLI 运行 `python scripts/archive_project_done.py` 预览。维护者在仓库 Actions secrets 中配置专用的 `PROJECT_ARCHIVE_TOKEN`，授予该组织 Projects 读写权限。未配置时跳过归档。停用时移除该密钥，不影响打标。
    - 严守三类高信噪比人工标签边界：
-     - **`needs-owner-decision`**：**仅**用于需人类 Owner 拍板的战略方向、公开定性调整、架构/接口兼容性或发布取舍，防止日常琐事淹没 Owner 决策队列；
+     - **`needs-owner-decision`**：（兼容既有自动化脚本保留的原标签名）**仅**用于需**全体 Maintainer 与负责人共同拍板**的战略方向、跨模块架构、公开定性调整、接口兼容性或发布取舍，由相关维护者与负责人直接达成共识并写入 [`docs/decisions.md`](decisions.md)，而非把事项单点丢给某一位特定 Owner；
      - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
      - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
 
-3. **递归自我改进（RSI）周期治理闭环**
-   - 依照[治理技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)运行 `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`。下轮同一命令、同一时间窗，输出参数换成 `--baseline build/first.json --json-out build/second.json`。本地按日期分开保存。只有原始输入快照用 `--input-json`。
+3. **维护者与负责人递归自我改进（RSI）治理闭环**
+   - 任何一位 Maintainer、负责人及其协作 Agent 均可依照[共治与 RSI 技能](../.agents/skills/lean-cn-law-governance-rsi/SKILL.md)运行 `python scripts/repo_rsi_digest.py --hours 168 --json-out build/first.json`。下轮同一命令、同一时间窗，输出参数换成 `--baseline build/first.json --json-out build/second.json`。本地按日期分开保存。只有原始输入快照用 `--input-json`。
    - 对新增、两次均在、离开队列的编号查原帖和实际提交。离队也可能是换标签、转 Draft。用 `python scripts/contribution_brief.py --live` 和 `python scripts/review_ledger.py --pending` 追查社区反馈。
-   - 修正重复出现的瓶颈，复测上轮用例及新样本，在原卡或 PR 留下结果与下轮检查条件。确需人类决定时最多列三项，拍板后按惯例写入[决策记录](decisions.md)。
+   - 修正重复出现的瓶颈，复测上轮用例及新样本，在原卡或 PR 留下结果与下轮检查条件；同步巡检并提炼各位 Maintainer 的重要决策记入[决策记录](decisions.md)（并清理冗余旧条目）。确需跨组维护者协同拍板时最多列三项清晰取舍。
 
 4. **公众报告与在线配图审美标准（严格对齐原站点书卷风格）**：
    - **视觉克制**：沿用 `Noto Serif SC` + `Cormorant Garamond` 书卷排版，禁止堆砌 AIGC 式大字宣传卡片；图表严禁把标题画进图片内部（标题置于正文 `<figcaption>`），严禁在图片或正文中塞入大段小字说明书（参考 [`site/figures/labor-severance-cliff.svg`](../site/figures/labor-severance-cliff.svg)）。

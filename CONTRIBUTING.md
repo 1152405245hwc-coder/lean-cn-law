@@ -1,6 +1,6 @@
 # 参与贡献指南（Contributing to LEAN-CHINA-LAW）
 
-欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号留一条评论、回复一则讨论、创建公开任务卡、提交代码或参与评审，都同等计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。完成有效贡献后，也可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（来信请附上贡献链接或 GitHub 账号，并**写明希望印在证书上的署名**——真实姓名、中英文名或常用网名均可）。
+欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号留一条评论、回复一则讨论、创建公开任务卡、提交代码或参与评审，都同等计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。完成有效贡献后，也可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（来信请附上贡献链接或 GitHub 账号，并**写明希望印在证书上的署名**——真实姓名、中英文名或常用网名均可）；如果还没给仓库点过 Star，也欢迎顺手为 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮一颗 ★ 并加入[社区微信群](https://lean-cn-law.com/wechat/)或 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 与大家多多交流。
 
 ---
 
@@ -121,3 +121,13 @@ python scripts/check_department_builds.py
 ```
 
 提交前仍须完整通过上述全部核验命令。
+
+---
+
+## 四、完成贡献之后：点亮 Star、加入社区交流与持续共治
+
+每一次复核、讨论回复或 PR 都是推动这项公益基础设施向前一步的真实力量。完成参与之后，欢迎继续与社区同行：
+
+1. **顺手点亮仓库 Star**（如果还没点过）：若您还没有给 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点过 Star，欢迎顺手在仓库页面右上角点亮一颗 ★——每一颗 Star 都能让更多法学研究者、实务律师、立法关注者与开发者看见并加入这项纯公益开源事业。
+2. **加入社区多多交流**：欢迎通过实时更新的入口 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/) 加入 **Lean CN Law 社区微信群**，也欢迎常来 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 与各地法律人、学者和开发者切磋法理、分享实务观察与工程想法（项目的方向与规则由所有参与者共同决定，随时欢迎提出建议或不同看法）。
+3. **申领电子证书与承担更多角色**：完成有效贡献后，可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（附贡献链接或 GitHub 账号，并写明希望印在证书上的署名）；如愿意持续深耕，欢迎随时借助 [`lean-cn-law-pr-review`](.agents/skills/lean-cn-law-pr-review/SKILL.md) 参与独立 PR 审查成长为 **Maintainer**（维护者主动领航与评审实操见[维护者手册](docs/maintainer-playbook.md)），或在 [社区分工讨论 #1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) 举手、致信 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任单部法律、部门法、技术或社区负责人。
