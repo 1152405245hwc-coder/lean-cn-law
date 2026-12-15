@@ -230,6 +230,31 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Kernel.RulePair
 #print axioms CnLaw.RulePair.blocked_has_no_effect
 #print axioms CnLaw.RulePair.conflict_iff
+-- CnLaw.Kernel.Schedule
+#print axioms CnLaw.Schedule.CoupledDualCap.evalCoupled_cliff_at_cap
+#print axioms CnLaw.Schedule.CoupledDualCap.evalCoupled_monotone_of_factor_le
+#print axioms CnLaw.Schedule.CoupledDualCap.evalTotalCap_monotone_and_bounded
+#print axioms CnLaw.Schedule.CoupledDualCap.evalUncoupled_monotone_base
+#print axioms CnLaw.Schedule.CoupledDualCap.evalUncoupled_monotone_factor
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMax_inversion_band_iff
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMax_monotone_iff
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMax_step_bounded_of_continuous
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMin_inversion_band_iff
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMin_jump_at_cutoff
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMin_monotone_iff
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalMin_step_bounded_of_continuous
+#print axioms CnLaw.Schedule.FixedToMultipleFine.evalRange_nonempty
+#print axioms CnLaw.Schedule.HasAdjacentCliff.toHasCliff
+#print axioms CnLaw.Schedule.ProgressiveSchedule.marginalSum_le_self
+#print axioms CnLaw.Schedule.ProgressiveSchedule.marginalSum_monotone
+#print axioms CnLaw.Schedule.ProgressiveSchedule.netAfterMarginal_monotone
+#print axioms CnLaw.Schedule.ProgressiveSchedule.netAfterQuick_monotone
+#print axioms CnLaw.Schedule.ProgressiveSchedule.quickEval_eq_marginalSum
+#print axioms CnLaw.Schedule.closed_closed_boundary_overlap
+#print axioms CnLaw.Schedule.complementary_tiers_unique_match
+#print axioms CnLaw.Schedule.net_adjacent_cliff_of_tax_jump
+#print axioms CnLaw.Schedule.open_open_boundary_gap
+#print axioms CnLaw.Schedule.quick_underdeducted_boundary_cliff
 -- CnLaw.Kernel.StatutoryHolidayCalendar
 #print axioms CnLaw.TimePeriod.AnnualHolidayEntry.classify_uncovered
 #print axioms CnLaw.TimePeriod.AnnualHolidayEntry.wellFormed_covered_determined
@@ -4914,6 +4939,58 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PrivateLendingRates.art31_benchmark_date_divergence_when_lpr_changes
 #print axioms CnLaw.Semantics.PrivateLendingRates.private_lending_rates_integrated_concrete
 #print axioms CnLaw.Semantics.PrivateLendingRates.sources_exist
+-- CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding
+#print axioms CnLaw.Semantics.PropertyBinding.art939_binding_iff
+#print axioms CnLaw.Semantics.PropertyBinding.art939_missing_lawful_conclusion
+#print axioms CnLaw.Semantics.PropertyBinding.art939_not_effective
+#print axioms CnLaw.Semantics.PropertyBinding.art939_personal_signature_irrelevant
+#print axioms CnLaw.Semantics.PropertyBinding.art940_after_expiry
+#print axioms CnLaw.Semantics.PropertyBinding.art940_earlyTermination_iff
+#print axioms CnLaw.Semantics.PropertyBinding.art940_exact_expiry
+#print axioms CnLaw.Semantics.PropertyBinding.art940_expiry_normalization_difference
+#print axioms CnLaw.Semantics.PropertyBinding.art940_known_timing_iff
+#print axioms CnLaw.Semantics.PropertyBinding.art940_missing_effect
+#print axioms CnLaw.Semantics.PropertyBinding.art940_missing_expiry
+#print axioms CnLaw.Semantics.PropertyBinding.art940_not_effective
+#print axioms CnLaw.Semantics.PropertyBinding.art940_reversed_timing
+#print axioms CnLaw.Semantics.PropertyBinding.s1_committee_counterexamples
+#print axioms CnLaw.Semantics.PropertyBinding.s1_developer_counterexamples
+#print axioms CnLaw.Semantics.PropertyBinding.s2_effect_counterexamples
+#print axioms CnLaw.Semantics.PropertyBinding.s2_evidence_counterexamples
+#print axioms CnLaw.Semantics.PropertyBinding.s2_subject_counterexamples
+-- CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation
+#print axioms CnLaw.Semantics.PropertyDelegation.art941_bound_rule_statement
+#print axioms CnLaw.Semantics.PropertyDelegation.art941_bound_slices
+#print axioms CnLaw.Semantics.PropertyDelegation.art941_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art941_rules
+#print axioms CnLaw.Semantics.PropertyDelegation.art941_split_preserves_responsibility
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_bound_rule_statement
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_domain_legacy_coverage
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_domain_response_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_domain_response_iff
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_domain_response_preserved
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_domain_selection_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_individual
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_response_boundary
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_response_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_response_slice
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_rules
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_safety
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_safety_slice
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_service_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art942_service_slice
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_bound_rule_statement
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_channel_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_channel_slice
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_independent_channel_case
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_information
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_information_cases
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_information_slice
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_recipient_boundary
+#print axioms CnLaw.Semantics.PropertyDelegation.art943_rules
+#print axioms CnLaw.Semantics.PropertyDelegation.both_yes_iff
+#print axioms CnLaw.Semantics.PropertyDelegation.checkWhen_boundary
+#print axioms CnLaw.Semantics.PropertyDelegation.checkWhen_met_iff
 -- CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection
 #print axioms CnLaw.Semantics.PropertyFeeCollection.cutoff_never_authorized
 #print axioms CnLaw.Semantics.PropertyFeeCollection.escalation_iff
@@ -4923,6 +5000,44 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PropertyFeeCollection.sole_ground_iff
 #print axioms CnLaw.Semantics.PropertyFeeCollection.unknown_arrears
 #print axioms CnLaw.Semantics.PropertyFeeCollection.unpaid_timeline
+-- CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_agreed_notice_actual_days
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_agreed_period
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_art948_independence
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_candidates_not_current
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_endpoint_disagreement
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_endpoint_interpretation_difference
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_inconsistent_endpoint
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_parallel_duties
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_period_input_projection
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_s1
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_strict_outside_zero
+#print axioms CnLaw.Semantics.PropertyRenewal.art947_unknown_period
+#print axioms CnLaw.Semantics.PropertyRenewal.art948_missing_renewal_decision
+#print axioms CnLaw.Semantics.PropertyRenewal.art948_missing_replacement_decision
+#print axioms CnLaw.Semantics.PropertyRenewal.art948_prior_refusal_not_automatic_bar
+#print axioms CnLaw.Semantics.PropertyRenewal.art948_right_notice_separation
+#print axioms CnLaw.Semantics.PropertyRenewal.art948_s2
+#print axioms CnLaw.Semantics.PropertyRenewal.notice_missing_date
+#print axioms CnLaw.Semantics.PropertyRenewal.notice_period_boundary
+-- CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition
+#print axioms CnLaw.Semantics.PropertyTransition.art950_abnormal_examples
+#print axioms CnLaw.Semantics.PropertyTransition.art950_amount_examples
+#print axioms CnLaw.Semantics.PropertyTransition.art950_amount_preserved
+#print axioms CnLaw.Semantics.PropertyTransition.art950_breach_blocks_fee
+#print axioms CnLaw.Semantics.PropertyTransition.art950_duty_iff
+#print axioms CnLaw.Semantics.PropertyTransition.art950_duty_independent
+#print axioms CnLaw.Semantics.PropertyTransition.art950_fee_iff
+#print axioms CnLaw.Semantics.PropertyTransition.art950_ineligible_amount
+#print axioms CnLaw.Semantics.PropertyTransition.art950_invalid_slice
+#print axioms CnLaw.Semantics.PropertyTransition.art950_no_service_blocks_fee
+#print axioms CnLaw.Semantics.PropertyTransition.art950_no_termination
+#print axioms CnLaw.Semantics.PropertyTransition.art950_pending_handover_examples
+#print axioms CnLaw.Semantics.PropertyTransition.art950_single_change_examples
+#print axioms CnLaw.Semantics.PropertyTransition.art950_takeover_boundary
+#print axioms CnLaw.Semantics.PropertyTransition.art950_takeover_kinds_equivalent
+#print axioms CnLaw.Semantics.PropertyTransition.art950_temporal_examples
+#print axioms CnLaw.Semantics.PropertyTransition.art950_window_iff
 -- CnLaw.Semantics.CivilCommercial.Contracts.QualificationAgency
 #print axioms CnLaw.Semantics.QualificationAgency.appearance_refuted
 #print axioms CnLaw.Semantics.QualificationAgency.art172_independent_of_acceptance
@@ -6625,6 +6740,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.InsuranceSubrogation.positive_iff
 #print axioms CnLaw.Semantics.InsuranceSubrogation.protected_claims
 #print axioms CnLaw.Semantics.InsuranceSubrogation.waiver_iff
+-- CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.bar_iff
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.defence_needs_duty
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.different_causes
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.either_notice_blocks
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.failure_iff
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.general_defence_iff
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.missing_cause
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.no_receipt
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.notice_due_iff
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.receipt_clock
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.refund_balance
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.succession_despite_exception
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.transfer_defence_iff
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.unproved_increase
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.unproved_notice_failure
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.unrelated_accident
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.voyage_boundary
+#print axioms CnLaw.Semantics.Insurance.TransferRisk.voyage_change
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright
 #print axioms CnLaw.Semantics.AudiovisualCopyright.agreement_and_separate
 #print axioms CnLaw.Semantics.AudiovisualCopyright.negated_iff
@@ -8980,6 +9114,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TerritorialSea.Passage.specialBreach_exit
 #print axioms CnLaw.Semantics.TerritorialSea.Passage.specialBreach_iff
 #print axioms CnLaw.Semantics.TerritorialSea.Passage.specialDuty_iff
+-- CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments
+#print axioms CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.approval_handling_iff
+#print axioms CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.approval_signature_iff
+#print axioms CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.countersignature_boundary
+#print axioms CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.pending_iff
+#print axioms CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.ratification_handling_iff
+#print axioms CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.ratification_signature_iff
 
 -- === CnLaw.Semantics.Criminal ===
 -- CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency
@@ -12048,6 +12189,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.StatutoryAllocation.ofSuccessionFrac_zero
 #print axioms CnLaw.Semantics.StatutoryAllocation.statutory_allocation_concrete_regression
 #print axioms CnLaw.Semantics.StatutoryAllocation.toSuccessionFrac_ofSuccessionFrac
+-- CnLaw.Semantics.Shared.StatutorySchedule
+#print axioms CnLaw.Semantics.StatutorySchedule.annualBonusSeparateSchedule_all_six_adjacent_cliffs
+#print axioms CnLaw.Semantics.StatutorySchedule.annualBonusSeparateSchedule_eq_incomeTax
+#print axioms CnLaw.Semantics.StatutorySchedule.commercialBankArt73_agrees_with_kernel
+#print axioms CnLaw.Semantics.StatutorySchedule.commercialBankArt73_ceiling_inversion_and_floor_continuous
+#print axioms CnLaw.Semantics.StatutorySchedule.comprehensiveTaxSchedule_derived_quick_rows
+#print axioms CnLaw.Semantics.StatutorySchedule.comprehensiveTaxSchedule_marginalSum_eq_incomeTax
+#print axioms CnLaw.Semantics.StatutorySchedule.comprehensiveTaxSchedule_net_monotone
+#print axioms CnLaw.Semantics.StatutorySchedule.comprehensiveTaxSchedule_quickEval_eq_incomeTax
+#print axioms CnLaw.Semantics.StatutorySchedule.comprehensiveTaxSchedule_wellFormed
+#print axioms CnLaw.Semantics.StatutorySchedule.exportControlArt33_agrees_with_kernel
+#print axioms CnLaw.Semantics.StatutorySchedule.exportControlArt33_properties_from_kernel
+#print axioms CnLaw.Semantics.StatutorySchedule.highwayArt74_agrees_with_kernel
+#print axioms CnLaw.Semantics.StatutorySchedule.highwayArt74_inversion_and_partition_from_kernel
+#print axioms CnLaw.Semantics.StatutorySchedule.laborArt47_agrees_with_kernel
+#print axioms CnLaw.Semantics.StatutorySchedule.laborArt47_cliff_and_patches_from_kernel
 -- CnLaw.Semantics.Shared.StatutoryTimePeriodBridge
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.addMonthsClamped_six_months_ordinal_bounds
 #print axioms CnLaw.Semantics.StatutoryTimePeriodBridge.addMonthsClamped_three_months_ordinal_bounds
@@ -13832,6 +13989,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PensionVerification.stop_iff
 #print axioms CnLaw.Semantics.PensionVerification.stop_pending_iff
 #print axioms CnLaw.Semantics.PensionVerification.suspicion_pending
+-- CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.arrears_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.continuation_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.no_settlement
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.nonImpairment_iff
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.outside_scope
+#print axioms CnLaw.Semantics.ReturnedOverseasChinese.personal_effects_iff
 -- CnLaw.Semantics.Social.Science.Support
 #print axioms CnLaw.Semantics.ScienceSupport.amount_gap
 #print axioms CnLaw.Semantics.ScienceSupport.award_iff

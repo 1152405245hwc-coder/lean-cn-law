@@ -15,6 +15,7 @@ import CnLaw.Kernel.OfficeHolding
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.OrganizationIdentity
 import CnLaw.Kernel.RulePair
+import CnLaw.Kernel.Schedule
 import CnLaw.Kernel.StatutoryHolidayCalendar
 import CnLaw.Kernel.TemporalValidity
 import CnLaw.Kernel.TextPosition
@@ -415,7 +416,11 @@ import CnLaw.Semantics.CivilCommercial.Contracts.PriorityDueDate
 import CnLaw.Semantics.CivilCommercial.Contracts.PrioritySubstitute
 import CnLaw.Semantics.CivilCommercial.Contracts.PrivateLending
 import CnLaw.Semantics.CivilCommercial.Contracts.PrivateLendingRates
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation
 import CnLaw.Semantics.CivilCommercial.Contracts.PropertyFeeCollection
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal
+import CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition
 import CnLaw.Semantics.CivilCommercial.Contracts.QualificationAgency
 import CnLaw.Semantics.CivilCommercial.Contracts.QualificationEmployer
 import CnLaw.Semantics.CivilCommercial.Contracts.QualificationLending
@@ -515,6 +520,7 @@ import CnLaw.Semantics.CivilCommercial.Insurance.InsuranceNotice
 import CnLaw.Semantics.CivilCommercial.Insurance.LiabilityInsurance
 import CnLaw.Semantics.CivilCommercial.Insurance.MitigationExpense
 import CnLaw.Semantics.CivilCommercial.Insurance.Subrogation
+import CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightContracts
 import CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm
@@ -722,6 +728,7 @@ import CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 import CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationProperty
 import CnLaw.Semantics.Constitutional.StateHonors.Revocation
 import CnLaw.Semantics.Constitutional.TerritorialSea.Passage
+import CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments
 import CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency
 import CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
@@ -969,6 +976,7 @@ import CnLaw.Semantics.Shared.PublicAffairs
 import CnLaw.Semantics.Shared.QuantityCriteria
 import CnLaw.Semantics.Shared.Relations
 import CnLaw.Semantics.Shared.StatutoryAllocation
+import CnLaw.Semantics.Shared.StatutorySchedule
 import CnLaw.Semantics.Shared.StatutoryTimePeriodBridge
 import CnLaw.Semantics.Shared.StatutoryVoting
 import CnLaw.Semantics.Social.CareAndAccess.Care
@@ -1119,6 +1127,7 @@ import CnLaw.Semantics.Social.Pension.ShanghaiTownPensionTransfer
 import CnLaw.Semantics.Social.Pension.ShanghaiTransitionalPension
 import CnLaw.Semantics.Social.Pension.SystemTransition
 import CnLaw.Semantics.Social.Pension.Verification
+import CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement
 import CnLaw.Semantics.Social.Science.Support
 import CnLaw.Semantics.Social.SocialInsurance.Arrears
 import CnLaw.Semantics.Social.SocialInsurance.Assessment

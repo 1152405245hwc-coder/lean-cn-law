@@ -6110,6 +6110,37 @@ All facts concern the same foreign vessel and voyage. Unknown facts remain disti
 
 ---
 
+## Treaty procedure · Signing and handling instruments of ratification and approval
+
+[PRC Law on the Procedure for the Conclusion of Treaties](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/200403/t20040304_9276665.shtml) (adopted, promulgated and effective 28 December 1990, `cn_02_020`).
+Module `CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments`.
+
+Given the applicable paragraph, check a proposed signature and an external procedure separately. The caller verifies the signer's identity, bilateral or multilateral character, instrument and recipient.
+`handling` requires completed ratification or approval, action by the Ministry of Foreign Affairs and a listed method.
+`signature` checks signing and countersigning. Neither result alone establishes entry into force.
+
+| Provision | Instrument and procedure | Public theorems |
+|---|---|---|
+| Art. 7(4) | After ratification of treaties and important agreements, exchange instruments with the other party for bilateral instruments or deposit with the depositary State or international organization for multilateral ones. The President signs and the Foreign Minister countersigns. | `ratification_handling_iff`, `ratification_signature_iff`, `countersignature_boundary` |
+| Art. 8(2) | After approval of agreements and other instruments of a treaty nature, exchange instruments or mutually notify approval by diplomatic notes in bilateral cases. Deposit with the relevant depositary State or international organization in multilateral cases. Either the Premier or the Foreign Minister may sign. | `approval_handling_iff`, `approval_signature_iff` |
+| Both | Unknown completion or ministry involvement remains pending if other conditions hold. The Foreign Minister can sign an instrument of approval alone but cannot replace the President for ratification. One outgoing note does not establish mutual notification. | `pending_iff` |
+
+Two anonymous `example` blocks check diplomatic notes and signer roles only against these lists. Separate checks are needed for Article 10 notification and entry into force, and for domestic notices, declarations and deadlines under Articles 28–29 of the [Measures for the Administration of the Conclusion of Treaties](https://xzfg.moj.gov.cn/law/download?LawID=1477&type=pdf) (State Council Order 756, effective 1 January 2023).
+The Lean quotation for Article 8(2) follows the Ministry of Foreign Affairs text, “交存该核准书”. The national mirror (`lexifina/china-law@8cfb75cf`, `法律/缔结条约程序法/第008条.md`) and the repository’s Norm item `i_16` in `N.Constitutional.S020` both read “交存核准书”, omitting the character “该”. Independent Norm comparison and legal review remain pending.
+
+### Earlier findings registered here
+
+All entries below come from `CnLaw.Findings.NationalAudit.Constitutional` in [PR #1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716).
+Each theorem has one primary article in the registry. The table gives the wider references. Both `patched` results concern hypothetical amendments. The three leads remain under review.
+
+| Lead and related articles | Original theorems |
+|---|---|
+| `bd55854f9038` Arts. 2, 5, 6, 8, negotiation, signature and representation for other instruments | `treaty_art5_art6_omits_other_treaty_nature_requiring_art8` |
+| `26817f14d20f` Arts. 2, 8, 9, filing or registration of other instruments | `treaty_art9_omits_other_treaty_nature_instrument`, `treaty_art9_patched_covers_other_treaty_nature` |
+| `46e71bf5dfa6` Arts. 3, 7, 11, 12, 19, decision makers for accession and acceptance | `treaty_art12_bypasses_npcsc_for_important_multilateral`, `treaty_art12_patched_matches_art11` |
+
+---
+
 ## Enterprise Bankruptcy Law, Article 123 — assets discovered after closure
 
 The [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) was adopted on 27 August 2006 and took effect on 1 June 2007. Under Article 123(1), closure must be under Article 43(4) or Article 120 (no assets for distribution or completion of final distribution). For a single batch of distinct assets discovered on the same day within two years of closure, sum the amounts in fen. Include assets established as recoverable under Articles 31, 32, 33 or 36 and other assets of the bankrupt due for distribution. Exclude prior deposits under Articles 117–119. Classification and valuation are external facts. An empty or zero eligible pool falls outside this monetary model.
@@ -12222,6 +12253,28 @@ For `suspended`, determine agreement under applicable judicial findings and [Art
 
 ---
 
+## Notice, termination and accident causation after a transfer of insured property
+
+[Insurance Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html), third amendment effective 24 April 2015, Articles 49, 50 and 52. The [Lean model](../../CnLaw/Semantics/CivilCommercial/Insurance/TransferRisk.lean) examines one property policy, one change in risk and the relevant insured event. Sending notice, receipt and the insurer's response are separate events.
+
+| Provision and case | Result | Evidence |
+| --- | --- | --- |
+| 49(1)–(2), cargo insurance or different notice terms | The transferee still succeeds to rights and obligations. Either exception removes this statutory notice duty. Otherwise transfer triggers the duty even without a material increase in risk | `succession_despite_exception`, `notice_due_iff` |
+| 49(2), (4), only the transferee gives timely notice | Timely notice by either party defeats this defence. Failure by both must be established | `failure_iff`, `either_notice_blocks`, `unproved_notice_failure` |
+| 49(4), the duty went unfulfilled | Transfer must cause a material increase in risk and that increase must cause the event. An unresolved link leaves the defence unresolved if all other elements hold | `transfer_defence_iff`, `missing_cause` |
+| 49(3), 50, voyage cover on a means of transport has begun | Given both contractual powers and a material increase caused by transfer, the insurer can raise the premium through day 30 after receipt, then the window closes. Termination remains barred. Non-receipt differs from missing timing evidence | `bar_iff`, `receipt_clock`, `no_receipt`, `voyage_boundary` |
+| 49(3), 52(1), effective termination by the insurer | Refund to the policyholder equals the positive balance of collected over earned premium in fen. No positive balance remains when the latter covers the former | `refund_balance` |
+| 52(1), material increase during the contract term | The insured must give timely notice under the contract. The insurer's contractual powers are separate and voyage cover remains subject to Article 50. Uncertain materiality cannot establish either power | `voyage_change`, `unproved_increase` |
+| 52(2), risk increase possibly unrelated to transfer | Failure to notify and causation of the insured event are both required. An unrelated event defeats this ground. Article 49 separately requires transfer to have caused the increase | `general_defence_iff`, `defence_needs_duty`, `unrelated_accident`, `different_causes` |
+
+### Inputs and limits
+
+- Check transfer, materiality and timely dispatch under Articles 1, 4 and 5 of [SPC Interpretation IV](https://cicc.court.gov.cn/html/1/218/62/84/12841.html). Assess the circumstances together. An increase within coverage foreseen or foreseeable by the insurer at inception does not qualify. Pending reply does not erase timely notice. Delivery, registration, validity and final relief need separate review.
+- Article 49(3) requires receipt of the notice referred to in paragraph 2. If special arrangements make its status uncertain, preserve that uncertainty. Under the ordinary rules in [Civil Code](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html) Articles 200–204 and 1259, count from the following day and include the final day through its cutoff. Supply a legally adjusted count after any holiday extension, cutoff and special rules, or `none` if unresolved. Article 52 does not import this 30-day window.
+- Calculate the refund only after effective termination by the insurer. The earned premium runs from commencement of cover through termination under the contract. Exercise of the power and arrears remain outside the calculation. Each defence concerns its own paragraph. Where the provisions overlap, keep both results for a separate assessment of priority and ultimate liability.
+
+---
+
 ## Joint copyright and the use of a separable contribution
 
 [JointWork.lean](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean) follows all three paragraphs of [Copyright Law](https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html) Article 14 (2020 amendment, effective 1 June 2021, national index `S004.s_14`) and compares [Implementing Regulations](https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999) Article 9 (2013 revision, effective 1 March 2013). It assumes established facts of collaboration and no other change in ownership.
@@ -15311,6 +15364,1795 @@ This module formalizes Articles 24–31 of the Supreme People's Court *Provision
 - **Hidden usury at 0% nominal interest**: On a RMB 100,000 note with 1-year LPR at 3.45% (4x LPR = 13.80%, or `1380 bps`), even a paper rate of 0% becomes hidden usury if the lender pre-deducts RMB 15,000 (disbursing RMB 85,000 while demanding RMB 100,000 back—an effective annual cost of ~17.65%, strictly above 13.80%). Pre-deducting RMB 10,000 (disbursing RMB 90,000, ~11.11%) stays below the 13.80% ceiling.
 - **Variable-rate rollovers and anti-splitting invariance**: On RMB 100,000 over two equal periods with agreed rates `[12.00%, 18.00%]`, paragraph 1 trims the second period to 13.80%, yielding RMB 127,456.00—still below paragraph 2's two-period simple-interest cap of RMB 127,600.00, so it survives intact. With `[15.00%, 18.00%]` (both periods capped at 13.80%), compound growth hits RMB 129,504.40 and is strictly clipped back to RMB 127,600.00. Claiming 9% overdue interest + 4% liquidated damages + 3% fees (16% total) produces the exact same 13.80% protected ceiling (2.20% disallowed) as claiming 16% overdue interest alone.
 - **Transitional benchmark divergence and scope**: For pre-20 August 2020 contracts sued after that date, Article 31(2) measures the post-cutoff period against filing-time LPR (e.g., 3.45% -> 13.80%) rather than Article 25's formation-time LPR (e.g., 3.85% -> 15.40%). This transitional design choice (`constructiveLeave`) is modeled explicitly without hiding the divergence. Irregular period lengths, professional-lender invalidation, and partial-repayment allocation remain outside scope.
+
+---
+
+## Civil Code Articles 939–940: Binding Effect and Early Termination of Preliminary Property Service Contracts
+
+### 1. Module and legal sources
+
+- Module: `CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding`
+- Namespace: `CnLaw.Semantics.PropertyBinding`
+- Law ID: `cn_03_001`
+- Covered articles: 939, 940
+- Legal review: pending
+
+#### Official legal sources
+
+1. Civil Code of the People's Republic of China.
+   Adopted on 28 May 2020, effective from 1 January 2021.
+   Published on the Supreme People's Court website on 1 June 2020:
+   https://www.court.gov.cn/zixun/xiangqing/233181.html
+
+   Articles 939 and 940 are the direct normative sources.
+   Articles 937, 938, 490 and 502 provide related context on
+   service-provider status, contract form, formation and effectiveness.
+   Articles 946–950 are adjacent provisions, not coverage entries
+   of this module.
+
+2. Supreme People's Court Interpretation on Several Issues
+   Concerning the Specific Application of Law in the Trial
+   of Property Service Dispute Cases, Fa Shi [2009] No. 8,
+   effective from 1 October 2009:
+   https://www.court.gov.cn/zixun/xiangqing/67.html
+
+   Former Article 1 addressed the binding effect of property
+   service contracts on owners. It is historical context only.
+
+3. Supreme People's Court Decision Amending Twenty-seven
+   Civil Judicial Interpretations, Fa Shi [2020] No. 17,
+   adopted on 23 December 2020 and effective from 1 January 2021:
+   https://www.court.gov.cn/zixun/xiangqing/282621.html
+
+   Section XIV deleted former Article 1 and several other
+   provisions of the property service interpretation and
+   amended its title.
+
+   The deleted provision is not treated as an independent
+   current legal basis for post-2020 cases.
+   Renumbered Article 1 must not be confused with former Article 1.
+
+The following descriptions are semantic summaries rather than
+substitutes for the authoritative Chinese statutory text.
+
+### 2. S1: Article 939 — Lawful conclusion and party qualification
+
+#### Neutral review question
+
+Which established facts are sufficient for a property service
+contract concluded by a developer or an owners' committee
+to bind owners under Article 939?
+
+Should an owner's failure to sign personally be distinguished
+from a failure to conclude the contract lawfully?
+
+#### Normative conditions
+
+Article 939 identifies two alternative routes:
+
+1. A preliminary property service contract lawfully concluded
+   between a developer and a property service provider.
+2. A property service contract concluded by an owners' committee
+   with a provider lawfully selected by the owners' assembly.
+
+These routes are alternatives rather than cumulative requirements.
+
+The model separately records contractual effectiveness and
+the status of the affected person as an owner when evaluating
+actual binding effect at the relevant time.
+
+Personal signature by each owner is not a necessary condition
+of either statutory route.
+
+#### Executable model
+
+`BindingFacts` records the contracting party, contract category,
+lawful conclusion, lawful selection, effectiveness, owner status
+and personal signature.
+
+- `preliminaryRoute`: developer route.
+- `selectedRoute`: owners' committee route.
+- `route939`: disjunction of the two statutory routes.
+- `binding939`: binding effect with effectiveness and owner status.
+
+Evidence is represented using three values:
+
+| Value | Meaning |
+| --- | --- |
+| `yes` | Conditions of this rule are established |
+| `no` | An established fact blocks this rule |
+| `unknown` | Satisfaction of this rule remains unresolved |
+
+A negative result does not establish general contractual
+invalidity or exclude other legal grounds for a claim.
+
+#### Minimal counterexamples
+
+Starting from a qualifying developer-route case:
+
+| Single changed fact | Expected result |
+| --- | --- |
+| Baseline; owner did not sign personally | yes |
+| Unlawful conclusion | no |
+| Missing evidence of lawful conclusion | unknown |
+| Provider qualification fails | no |
+| Contract is not preliminary | no |
+| Contracting party changed to other | no |
+| Contracting party unidentified | unknown |
+
+Starting from a qualifying committee-route case:
+
+| Single changed fact | Expected result |
+| --- | --- |
+| Baseline; owner did not sign personally | yes |
+| Lawful selection condition fails | no |
+| Selection evidence missing | unknown |
+| Contract not effective | no |
+| Effectiveness unresolved | unknown |
+| Affected person is not an owner | no |
+| Owner status unresolved | unknown |
+| Contracting party changed to owners | no |
+
+The last row merely falls outside the two routes enumerated
+in Article 939. It does not establish the invalidity of
+contracts otherwise lawfully concluded by owners.
+
+#### Universal theorems and counterexamples
+
+All theorems below are in `CnLaw.Semantics.PropertyBinding`.
+
+| Theorem | Verification target |
+| --- | --- |
+| `art939_binding_iff` | Both statutory routes, lawful conclusion, selection, effectiveness and owner status |
+| `art939_personal_signature_irrelevant` | Independence from personal signature |
+| `art939_missing_lawful_conclusion` | Missing lawful-conclusion evidence cannot establish binding effect |
+| `art939_not_effective` | An ineffective contract does not establish actual binding effect |
+| `s1_developer_counterexamples` | Single-variable developer-route counterexamples |
+| `s1_committee_counterexamples` | Single-variable committee-route counterexamples |
+
+#### Alternative reasonable interpretations and review questions
+
+Article 939 primarily concerns the extension of contractual
+binding effect to owners.
+
+Whether a formed contract has already become effective may
+depend on general contract rules, conditions or time clauses.
+
+Accordingly, `route939` and `binding939` are separate functions.
+Qualification under an enumerated route is not equated with
+actual effectiveness at every point in time.
+
+Legal review remains necessary for:
+
+- Qualification of particular property service providers.
+- Evidence of lawful selection and lawful conclusion.
+- Binding effect under legal grounds outside Article 939.
+- Formation, effectiveness and other possible legal impediments.
+
+A negative input does not automatically invalidate the contract.
+
+Voting headcounts, exclusive-area ratios and selection procedures
+are not computed.
+
+No legislative defect is established.
+
+### 3. S2: Article 940 — Early termination of a preliminary contract
+
+#### Neutral review question
+
+Suppose an owners' committee or owners conclude a contract with
+a new property service provider before expiry of the preliminary
+property service contract.
+
+Does Article 940 produce early termination if the new contract
+has not yet become effective, becomes effective exactly at expiry,
+or becomes effective after expiry?
+
+#### Normative conditions
+
+Article 940 concerns the effectiveness of the new property
+service contract, not merely its signature.
+
+The model separately verifies:
+
+1. A preliminary property service contract lawfully concluded
+   by the developer, with effectiveness before replacement.
+2. An owners' committee or owners as the contracting party
+   on the owners' side.
+3. Qualification of the counterparty as the new property
+   service provider.
+4. Lawful formation and effectiveness of the new contract.
+5. Effectiveness strictly before the agreed expiry time.
+
+Formation, effectiveness and authority are externally
+established legal facts.
+
+Physical signature is not imposed as an exclusive means
+of lawful contract formation.
+
+The owners category does not confer automatic authority
+on every individual owner to represent all owners.
+
+#### Time and evidence model
+
+`Event.at t` records an established actual legal event,
+not a future scheduled event.
+
+`Event.notOccurred` records established non-occurrence.
+`Event.unknown` records unresolved evidence.
+
+Expiry is represented by `Option Nat`.
+A missing expiry time is not converted into zero.
+
+All times use a common exact ordered scale.
+Calendar labels, period computation and applicable cutoff times
+must first be normalized through external factual and legal findings.
+
+For ordinary chronological records:
+
+    formation time ≤ effective time < agreed expiry time
+
+is the timing condition for early termination under Article 940.
+
+If effectiveness is recorded before formation, or effectiveness
+is recorded despite established non-formation, the result remains
+unknown pending review of retrospective effect, alternative
+formation mechanisms or inconsistent evidence.
+
+#### Minimal counterexamples
+
+Assume formation at 10 and expiry at 20,
+with all other qualifying conditions established.
+
+| Single changed fact | Expected result |
+| --- | --- |
+| Effective at 19 | yes |
+| Effective at 20 | no |
+| Effective at 21 | no |
+| Not yet effective | no |
+| Effectiveness evidence missing | unknown |
+| Effective at 9, before formation | unknown |
+| Formation evidence missing | unknown |
+| Established non-formation with recorded effectiveness | unknown |
+| Expiry evidence missing | unknown |
+| New contracting party changed to owners | yes |
+| New contracting party changed to other | no |
+| New contracting party unidentified | unknown |
+| New provider qualification fails | no |
+| New provider qualification unresolved | unknown |
+| Prior lawful-conclusion condition fails | no |
+| Prior lawful-conclusion evidence missing | unknown |
+
+A negative result excludes only the early-termination route
+under Article 940. It does not establish that the preliminary
+contract necessarily remains effective.
+
+#### Universal theorems and counterexamples
+
+All theorems below are in `CnLaw.Semantics.PropertyBinding`.
+
+| Theorem | Verification target |
+| --- | --- |
+| `art940_earlyTermination_iff` | Prior contract, parties and timing conditions |
+| `art940_known_timing_iff` | Formation, effectiveness and strict expiry boundary |
+| `art940_not_effective` | Non-effectiveness blocks the timing condition |
+| `art940_missing_effect` | Missing effectiveness evidence |
+| `art940_missing_expiry` | Missing expiry evidence |
+| `art940_reversed_timing` | Reversed chronological records remain unresolved |
+| `art940_exact_expiry` | Effectiveness exactly at expiry is not early termination |
+| `art940_after_expiry` | Post-expiry effectiveness is not early termination |
+| `art940_expiry_normalization_difference` | Different normalized expiry times may change the result |
+| `s2_subject_counterexamples` | Party qualification and prior lawful-conclusion counterexamples |
+| `s2_effect_counterexamples` | Single-variable effectiveness counterexamples |
+| `s2_evidence_counterexamples` | Formation, expiry and inconsistent-evidence counterexamples |
+
+#### Alternative reasonable interpretations and review questions
+
+Two distinct situations must be distinguished:
+
+- The established effective time equals the established
+  actual expiry time.
+- Both contracts use the same calendar label, but their actual
+  effective and expiry times may differ.
+
+For the first situation, the model uses a strict comparison
+because Article 940 concerns effectiveness before expiry.
+
+For the second situation, competing factual or contractual
+interpretations may result in different normalized times:
+
+- With actual expiry at d, effectiveness at d is not early.
+- With actual expiry at d+1, effectiveness at d is early.
+
+`art940_expiry_normalization_difference` compares these inputs.
+It does not select the correct contractual interpretation.
+
+Retrospective effectiveness, alternative formation mechanisms
+and satisfaction of actual effectiveness conditions remain
+subject to evidence and legal review.
+
+No legislative defect, fee entitlement, compensation liability
+or handover consequence is inferred from this timing comparison.
+
+### 4. Adjacent modules and scope isolation
+
+The following existing module was inspected at the fixed baseline:
+
+`CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean`
+
+It covers Articles 946 and 949.
+
+This module adds coverage only for Articles 939 and 940.
+It does not modify that module or duplicate its coverage.
+
+Renewal and indefinite contracts under Articles 947–948,
+handover under Article 949, and continuing service and fees
+under Article 950 remain outside this module.
+
+No global imports, generated mappings, generated axiom audits
+or review ledgers are modified.
+
+
+### 5. #1864 source, reading and actual model associations
+
+This architecture revision is limited to this module and its bilingual mapping fragments from PR #1830 head
+`2dd960b3096f739f3bc180291f53ff777b5148c8`, using the conformance interface at main
+`b87ece69ba37b53ddc4fd0ae3b78a38a76542f92`. The original theorem names, propositions, proofs,
+model functions and S1/S2 boundaries are unchanged. The associations below explain the author's reading;
+they do not establish legal adoption.
+
+#### Editions and legal sources
+
+Civil Code anchors use `registered "cn_03_001"`, edition `2020-05-28`, effective `2021-01-01`;
+the edition date is distinct from the effective date. `source939` and `source940` identify paragraph 1 of Articles
+939 and 940 respectively and record the official text verbatim. `source937p2`, `source465p2`, `source490p2`
+and `source502p1` identify the related provisions on provider scope, the statutory exception to privity,
+formation through accepted performance of principal obligations notwithstanding the lack of written form,
+and the distinction between formation and effectiveness. They are supporting provisions, not additional coverage entries.
+
+`historicalPropertyArticle1` identifies former Article 1 of Fa Shi [2009] No. 8, adopted on 2009-04-20
+and effective from 2009-10-01. It uses the pending key `property_service_disputes_2009` and the full official title,
+not an invented registered law identifier. Section XIV, item 3 of Fa Shi [2020] No. 17 deleted the former Article 1
+with effect from 2021-01-01. It is included only with the `historicalText` role for Article 939;
+neither former Article 1 nor renumbered Article 1 is used as a current adjudicative basis for this model.
+See the official links in section 1. Historical national-corpus registration, edition matching and case-specific
+transitional applicability remain to be verified.
+
+#### Actual judgments and expressly enumerated parties
+
+All declarations below are in `CnLaw.Semantics.PropertyBinding`.
+`LegalModel.expected` contains the original executable judgments and typed lists of parties,
+not parallel functions that independently assert the expected outcome.
+
+| Scenario | Source binding | Actual judgment or representation |
+| --- | --- | --- |
+| S1 | `signer939Model`, `signer939Mapping` | Developer `Signer.developer`; owners' committee `Signer.committee` |
+| S1 | `route939ModelBinding` | `preliminaryRoute`, `selectedRoute`, `route939`, `roleEvidence` |
+| S1 | `binding939ModelBinding` | `binding939`, `BindingFacts`; `art939_binding_iff` and related propositions |
+| S2 | `replacementSigner940Model`, `replacementSigner940Mapping` | Owners' committee `Signer.committee`; owners `Signer.owners` |
+| S2 | `timing940ModelBinding` | `replacementSigner`, `timing940`, `Event`; `art940_known_timing_iff`, `art940_expiry_normalization_difference` and related propositions |
+| S2 | `earlyTermination940ModelBinding` | `earlyTermination940`, `TransitionFacts`; `art940_earlyTermination_iff` and related propositions |
+
+Each `EnumerationMapping` targets its own actual article-specific `LegalModel (List Signer)` and maps the
+express statutory terms individually. Its proof fields check nonemptiness, distinctness and complete coverage.
+New anonymous universal comparisons relate the two lists to the original `route939` (with the other conditions
+established) and `replacementSigner`, respectively. The Article 940 developer is a party to the original preliminary
+contract, not part of the list of new-contract parties. The two Article 939 routes retain their different conditions.
+
+`Signer` represents parties, not actions; `Evidence` represents evidence states; and `Event` represents evidence
+of event occurrence and timing. All three are classified `legal_non_action`, so no action adapter is required.
+Only the non-statutory constructors (the three evidence states, three event record forms, `Signer.other`, and
+`Signer.unknown`) receive reasons for being outside the statutory enumeration; none of the three expressly named
+parties is auxiliary. Provider qualification remains external evidence in the original model: no separate Article 937
+qualification test or fictitious party mapping is introduced. Pure three-valued operations and their algebraic lemmas,
+and the three fixed test inputs, are auxiliary; substantive judgments and record types retain source associations.
+
+#### Regression cases and preserved interpretive difference
+
+New `example`s execute the actual bound functions directly without replacing the original theorems:
+
+| Input comparison (other conditions established) | Original rule expectation |
+| --- | --- |
+| Article 939 preliminary contract effective / not effective / effectiveness unresolved | yes / no / unknown |
+| Article 940 prior preliminary contract effective / not effective / effectiveness unresolved | yes / no / unknown |
+| New contract formed and effective at 19; prior contract expires at 20 | yes |
+| Formed but not yet effective | no |
+| Effective exactly at actual expiry 20 | no |
+| Effectiveness evidence missing | unknown |
+
+The original `art940_expiry_normalization_difference` is also reused through `timing940ModelBinding.expected.2`:
+for the same actual effective time d, actual expiry at d versus d+1 yields no versus yes. Both sides of the original
+interpretive comparison are preserved; the model does not resolve the contract's calendar label. The unresolved
+retrospective-effect or conflicting-evidence branch of `art940_reversed_timing` is unchanged. The same calendar
+day is not necessarily the same exact instant; no calendar conversion or voting procedure is introduced.
+These comparisons and all original proofs require kernel and conformance verification in the actual candidate revision.
+Structural acceptance is not legal review, edition alignment or agreement with extracted Norms. A pending historical
+source identity must not be automatically treated as an established registration.
+
+---
+
+## Property service delegation, performance and disclosure (Civil Code Articles 941–943)
+
+- Module: `CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation`
+- Namespace: `CnLaw.Semantics.PropertyDelegation`
+- Law ID: `cn_03_001`
+
+### 1. Legal sources and versions
+
+1. Civil Code of the People's Republic of China, Articles 941–943.
+   Adopted on 2020-05-28 and effective from 2021-01-01.
+   [Official text published by the Supreme People's Court](https://www.court.gov.cn/zixun/xiangqing/233181.html),
+   published on 2020-06-01.
+
+2. Supreme People's Court decision amending 27 civil judicial
+   interpretations, Fa Shi [2020] No. 17.
+   Adopted on 2020-12-23, promulgated on 2020-12-29,
+   and effective from 2021-01-01.
+   [Official amendment](https://www.court.gov.cn/zixun/xiangqing/282621.html).
+
+3. Part XIV of the amendment concerns the judicial interpretation
+   on property service disputes. Former Article 2, concerning
+   the validity of total delegation contracts, and former Article 3,
+   concerning property service performance and contractual liability,
+   were deleted. They are not treated as independently operative
+   judicial interpretation provisions after the amendment.
+
+4. [Original 2009 judicial interpretation](https://www.court.gov.cn/zixun/xiangqing/67.html),
+   consulted for historical comparison only.
+
+This module is a semantic abstraction rather than a verbatim
+reproduction or authoritative translation of the legislation.
+Temporal applicability to pre-Code facts is outside its scope.
+
+### 2. Evidence and interpretation principles
+
+`Fact` distinguishes three evidentiary findings:
+
+| State | Meaning |
+| --- | --- |
+| `yes` | An affirmative finding has been established |
+| `no` | A negative finding has been established |
+| `unknown` | Evidence or legal assessment remains unresolved |
+
+Conjunction gives priority to established negative findings.
+If no negative finding exists but some conditions remain unresolved,
+the combined finding is unknown.
+
+`DutyCheck` distinguishes satisfied, unsatisfied, undetermined
+and not triggered.
+
+A duty that is not triggered must not be described as performed.
+Missing evidence does not establish breach.
+
+All input fields represent externally established factual
+or legal assessments. The model does not replace evidentiary
+evaluation, allocation of burdens of proof or judicial discretion.
+
+### 3. S1: Specialized and total delegation (Article 941)
+
+#### S1.1 Responsibility for a particular delegated service
+
+Article 941 paragraph 1 concerns a particular delegated matter.
+
+The model separately examines:
+
+- Whether the matter is a partial specialized service within
+  the property service area.
+- Whether its recipient is a professional service organization
+  or another third party.
+- Whether the original provider consequently retains
+  responsibility to owners for that matter.
+
+Both professional organizations and other third parties
+fall within the statutory responsibility pathway.
+
+Delegation of actual work does not by itself discharge the
+original provider's corresponding responsibility to owners.
+
+A negative `responsibilityToOwners` result concerns this paragraph
+only. Other contractual or tort grounds remain possible.
+
+**Neutral review question:**
+
+Does the specialized nature of delegated work establish
+that the original provider has ceased to be responsible to owners?
+
+**Counterexamples and boundaries:**
+
+| Specialized matter | Recipient | Article 941(1) finding |
+| --- | --- | --- |
+| Yes | Professional organization | Affirmative |
+| Yes | Other third party | Affirmative |
+| Yes | Not a third party | Negative |
+| No | Professional organization | Negative |
+| Unknown | Professional organization | Unknown |
+| Yes | Unknown | Unknown |
+
+Professional status is not the exclusive recipient category.
+The third and fourth rows each change one relevant condition.
+The final two rows preserve unresolved evidence.
+
+**Other reasonable interpretations and review issues:**
+
+The scope of specialized services, applicable qualifications
+and third-party status depend on actual work, contractual
+arrangements and applicable sector-specific requirements.
+
+Retention of responsibility does not establish unconditional
+legality of every outsourcing arrangement.
+
+No joint and several liability is inferred.
+
+Theorems: `art941_rules`, `art941_cases`.
+
+#### S1.2 Total delegation and split total delegation
+
+Article 941 paragraph 2 prohibits two arrangement-wide forms:
+
+- Delegation to third parties of all services which the provider
+  is obliged to provide.
+- Division of all such services followed by separate delegation
+  to third parties.
+
+The comparison concerns the provider's complete service obligations,
+not the number or labels of outsourcing contracts.
+
+**Neutral review question:**
+
+If each outsourcing contract appears to concern only a specialized
+service but together the contracts cover all required services,
+must the arrangement still be examined under Article 941(2)?
+
+**Counterexamples and boundaries:**
+
+| Overall arrangement | Prohibition finding |
+| --- | --- |
+| Established not to constitute total delegation | Negative |
+| Total delegation | Affirmative |
+| Split total delegation | Affirmative |
+| Overall scope unresolved | Unknown |
+
+A particular delegated service within a prohibited split-total
+arrangement may still satisfy paragraph 1's responsibility conditions.
+The arrangement-wide prohibition does not erase that responsibility.
+
+**Other reasonable interpretations and review issues:**
+
+Where nominal management remains with the provider but actual
+work is outsourced, contractual allocation and actual performance
+may require separate examination.
+
+Where substantive management duties are retained, classification
+depends on the actual scope of the provider's obligations.
+
+No outsourcing percentage or contract-count threshold is imposed.
+Contract invalidity is not directly inferred.
+
+Theorems: `art941_rules`,
+`art941_split_preserves_responsibility`, `art941_cases`.
+
+### 4. S2a: Property maintenance and reasonable safety measures (Article 942(1))
+
+The model separately examines eight obligation categories:
+
+1. Repair of common property.
+2. Upkeep.
+3. Cleaning.
+4. Greening.
+5. Operation and management of common property.
+6. Maintenance of basic order.
+7. Reasonable measures protecting personal safety.
+8. Reasonable measures protecting property safety.
+
+Each assessment considers the agreement, property use
+and applicable legal requirements.
+
+If a particular service category requires no work for the property
+concerned, appropriate treatment of that obligation must be
+externally established. Missing work records alone do not prove
+insufficient performance.
+
+Safety measures are evaluated independently of actual accidents.
+
+**Neutral review question:**
+
+Where other property services are adequately performed,
+must reasonable personal and property safety measures
+still be examined independently?
+
+**Counterexamples and boundaries:**
+
+- All eight conditions satisfied: affirmative combined finding.
+- Only repair insufficient: negative combined finding.
+- Only personal safety measures insufficient: negative combined finding.
+- Only property safety measures insufficient: negative safety finding.
+- Only personal safety evidence unresolved: unknown safety finding.
+- Only basic-order evidence unresolved: unknown combined finding.
+
+**Other reasonable interpretations and review issues:**
+
+Reasonable measures may vary with foreseeable risks,
+contractual terms, property use, actual control and
+professional standards.
+
+An accident alone does not establish inadequate measures.
+Absence of accidents alone does not establish adequate measures.
+
+No damages, tort causation, guaranteed safety outcome
+or joint and several liability are determined.
+
+Theorems: `art942_safety`, `art942_rules`,
+`art942_service_cases`.
+
+### 5. S2b: Response to unlawful conduct (Article 942(2))
+
+Trigger conditions:
+
+- Conduct occurs within the property service area.
+- Conduct violates relevant laws or regulations.
+
+Public security, environmental protection and fire safety
+are statutory examples, not an exhaustive enumeration.
+
+When triggered, three duties are examined independently:
+
+- Taking timely and reasonable measures to stop the conduct.
+- Reporting to the competent administrative authority.
+- Assisting the handling of the matter.
+
+One action does not substitute for the others.
+Timing, feasibility and appropriateness are externally assessed.
+
+**Neutral review question:**
+
+If reasonable measures to stop unlawful conduct have already
+been taken, must reporting and assistance still be examined?
+
+**Single-variable counterexamples:**
+
+| In area | Unlawful | Stopping | Report | Assist | Overall |
+| --- | --- | --- | --- | --- | --- |
+| Yes | Yes | Yes | Yes | Yes | Met |
+| Yes | Yes | No | Yes | Yes | Unmet |
+| Yes | Yes | Yes | No | Yes | Unmet |
+| Yes | Yes | Yes | Yes | No | Unmet |
+| No | Yes | Yes | Yes | Yes | Not triggered |
+| Yes | No | Yes | Yes | Yes | Not triggered |
+| Yes | Unknown | Yes | Yes | Yes | Undetermined |
+| Yes | Yes | Yes | Yes | Unknown | Undetermined |
+
+Reporting may independently be adequate where stopping is inadequate.
+Stopping may independently be adequate where reporting is inadequate.
+
+**Other reasonable interpretations and review issues:**
+
+Reasonable stopping measures need not guarantee actual cessation.
+Competent authority, reporting time, existing administrative handling
+and practical feasibility may affect the assessment.
+
+Immediate cessation or objective impossibility of a particular
+measure requires legal assessment in context, rather than an
+automatic model-generated exemption.
+
+The provision does not confer administrative coercive
+or penalty powers upon property service providers.
+
+Theorems: `art942_individual`, `art942_rules`,
+`art942_response_boundary`, `art942_response_cases`.
+
+### 6. S2c: Disclosure and reporting (Article 943)
+
+#### Information content
+
+Ten information conditions are distinguished:
+
+1. Service items.
+2. Responsible personnel.
+3. Quality requirements.
+4. Fee items.
+5. Fee standards.
+6. Performance.
+7. Use of maintenance funds.
+8. Operation of owners' common property.
+9. Revenue from owners' common property.
+10. Other legally applicable information.
+
+The final condition preserves the open-ended statutory list.
+The existence of further applicable information obligations
+is externally assessed.
+
+#### Three independent channels
+
+| Channel | Assessment conditions |
+| --- | --- |
+| Disclosure to owners | Periodicity, reasonable method, information |
+| Report to owners' assembly | Recipient obligation, periodicity, information |
+| Report to owners' committee | Recipient obligation, periodicity, information |
+
+Each channel uses evidence of information actually supplied
+through that channel.
+
+Complete disclosure to owners does not establish complete
+organizational reporting. Reporting to one organization does
+not establish reporting to the other.
+
+**Neutral review question:**
+
+If fee standards have been disclosed but common-property revenue
+has not, or if the owners' assembly has received a report but
+the owners' committee has not, is full Article 943 performance
+established?
+
+**Counterexamples and boundaries:**
+
+| Single changed condition | Corresponding finding |
+| --- | --- |
+| All information complete | Affirmative |
+| Only fee items incomplete | Negative |
+| Only fee standards incomplete | Negative |
+| Only common-property revenue incomplete | Negative |
+| Only maintenance-fund information unresolved | Unknown |
+| Other applicable information unresolved | Unknown |
+| Only disclosure periodicity insufficient | Negative |
+| Only disclosure method unreasonable | Negative |
+| Only disclosure method unresolved | Unknown |
+| Only organizational reporting periodicity insufficient | Unmet |
+| Only organizational reporting periodicity unresolved | Undetermined |
+| Only organizational reporting revenue information incomplete | Unmet |
+| Recipient obligation unresolved | Undetermined |
+| Recipient obligation established not to be triggered | Not triggered |
+
+**Other reasonable interpretations and review issues:**
+
+- Disclosure intervals depend on applicable requirements
+  and contractual arrangements. No universal monthly,
+  quarterly or annual interval is imposed.
+- Online or offline disclosure methods require assessment
+  of owners' practical access to information.
+- Where the owners' assembly or committee has not been formed,
+  substitute reporting channels, deferred performance and
+  other applicable requirements may require legal review.
+- Nonexistence alone is not converted into
+  `recipientRequired = no`. An unresolved legal assessment
+  remains `unknown`.
+
+No right to withhold fees, fee-reduction ratio, termination right
+or damages amount is directly inferred from Article 943.
+
+Theorems: `art943_information`, `art943_rules`,
+`art943_recipient_boundary`, `art943_information_cases`,
+`art943_channel_cases`.
+
+### 7. Complete theorem mapping
+
+All names below have the prefix
+`CnLaw.Semantics.PropertyDelegation.`.
+
+| Theorem | Verified proposition represented |
+| --- | --- |
+| `both_yes_iff` | Affirmative conditions for three-valued conjunction |
+| `checkWhen_met_iff` | Necessary and sufficient conditions for conditional satisfaction |
+| `checkWhen_boundary` | Universal non-trigger and unresolved-trigger boundaries |
+| `art941_rules` | Specialized responsibility and arrangement-wide prohibition |
+| `art941_split_preserves_responsibility` | Split total delegation preserves the particular responsibility |
+| `art941_cases` | Delegation, recipient and missing-evidence cases |
+| `art942_safety` | Personal and property safety measures |
+| `art942_individual` | Independent stopping, reporting and assistance duties |
+| `art942_rules` | Universal rules for both paragraphs of Article 942 |
+| `art942_response_boundary` | Universal outside-area and non-violation boundaries |
+| `art942_service_cases` | Single-variable maintenance and safety counterexamples |
+| `art942_response_cases` | Single-variable unlawful-conduct response counterexamples |
+| `art943_information` | Completeness of listed and other applicable information |
+| `art943_rules` | Separate owner disclosure, assembly reporting and committee reporting |
+| `art943_recipient_boundary` | Unresolved and non-triggered recipient boundaries |
+| `art943_information_cases` | Inadequate and unresolved information cases |
+| `art943_channel_cases` | Disclosure and reporting performance counterexamples |
+
+Coverage registration uses `art941_rules`, `art942_rules`
+and `art943_rules`, one representative theorem per article.
+
+### 8. #1864 source, reading and actual model associations
+
+This architecture revision follows public head `2dd960b3096f739f3bc180291f53ff777b5148c8`
+and the verification interfaces at `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92`.
+All original theorems, counterexamples, unresolved-evidence branches and
+alternative interpretations above are retained without changing their premises,
+conclusions or calculations.
+
+- `source941First` / `source941Second`, `source942First` / `source942Second`,
+  `source943` (the sole paragraph of Article 943), and `source285First` all use
+  `cn_03_001` with edition key `2020-05-28`; the effective date remains
+  `2021-01-01`. These dates are distinct: `NormSemanticsPilot.civilCode` and
+  the immediately following effective-date check in
+  `CnLaw/Generated/CivilCommercial/NormVerify.lean` at fixed main
+  `b87ece69ba37b53ddc4fd0ae3b78a38a76542f92` confirm them separately.
+  All six quotations were checked paragraph by paragraph against the official
+  Civil Code text linked above. `source285First` is contextual support for Article 943:
+  Article 285(1) separately requires acceptance of owner supervision and timely
+  replies to inquiries. This topic does not adjudicate that separate reply duty,
+  equate supervision with completed disclosure/reporting, or substitute supervision
+  of a delegate for Article 941 responsibility to owners.
+- `reading941First`, `reading941Second`, `reading942First`, `reading942Second`
+  and `reading943` record literal and systematic interpretation, scope,
+  modeling assumptions and external findings. The two paragraphs of Articles
+  941 and 942 are related provisions, not substitute conditions.
+  Part XIV, item 3 of Fa Shi [2020] No. 17 expressly deletes former Articles 2
+  and 3, among others. The decision remains historical amendment context as
+  explained above; no invented pending identifier or operative provision is introduced.
+- `specialResponsibilityModel`, `thirdPartyModel`, `totalProhibitionModel`,
+  `servicePerformanceModel`, `safetyMeasuresModel`, `violationTriggerModel`,
+  `violationResponseModel`, `informationCompletenessModel`, `ownerDisclosureModel`
+  and `organizationReportModel` use the actual original functions as `expected`,
+  thereby associating their input structures, intermediate judgments and original
+  theorem propositions. `art941RuleStatementModel`, `art942RuleStatementModel`
+  and `art943RuleStatementModel` carry the complete original universal representative
+  propositions, proved by reusing the original proofs in `art941_bound_rule_statement`,
+  `art942_bound_rule_statement` and `art943_bound_rule_statement` respectively.
+
+| Express statutory enumeration | Actual model and its `EnumerationMapping` (suffix `Mapping`) | Role |
+| --- | --- | --- |
+| 941(1) Professional service organization and other third party | `delegationRecipients` | Non-action (recipient) |
+| 941(2) Total and split total delegation | `prohibitedArrangements` | Action |
+| 942(1) Repair, upkeep, cleaning, greening, operation/management, basic-order maintenance and reasonable protective measures | `serviceActions` | Action |
+| 942(1) Personal and property safety interests | `safetyInterests` | Non-action (protected interest) |
+| 942(2) Public security, environmental protection, fire safety | `listedViolationDomains` | Non-action (open examples of domains) |
+| 942(2) Stopping, reporting and assistance | `responseActions` | Action |
+| 943 Listed information (operation and revenue phrase maps to two fields) | `listedInformation` | Non-action (information object) |
+| 943 Owners, owners' assembly and owners' committee | `disclosureChannels` | Non-action (recipient) |
+| 943 Disclosure and reporting | `disclosureActions` | Action |
+
+Each of the nine mappings refers to its exact actual list model, with canonical
+terms from the same edition and paragraph. `Recipient.notThirdParty`,
+`Recipient.unknown`, `OverallArrangement.notTotalDelegation` and
+`OverallArrangement.unknown` are negative or unresolved evidence contrasts,
+not invented statutory items. Other applicable information remains represented
+by `otherApplicableInformation`; violation domains remain open, and the new
+list does not restrict `coveredViolation` to three domains. `Fact`, `DutyCheck`,
+generic conjunction and conditional evaluation, their purely logical theorems,
+and synthetic all-affirmative fixtures are non-normative auxiliaries; actual
+legal judgments are associated with models.
+
+`arrangementActionAdapter`, `serviceActionAdapter`, `responseActionAdapter` and
+`disclosureActionAdapter` are source-bound shared action adapters. The shared
+vocabulary is an abstract conceptual layer: repair, upkeep, cleaning and greening
+remain distinct topic duties even when abstracted to management, and split total
+transfer records division and assignment concepts. The abstract lists do not
+establish authorization, synonym substitution, execution order or legal effects.
+
+Additional regression and evidence-bridge theorems:
+
+| Theorem (same namespace as above) | Review subject |
+| --- | --- |
+| `art941_bound_slices` | Both listed third-party recipients and prohibited arrangements enter the original judgments |
+| `art942_service_slice` | Universal: conjunction of evidence for seven actions equals the original eight-condition performance check |
+| `art942_safety_slice` | Universal: the two protected interests correspond to the original reasonable-measures check |
+| `art942_response_slice` | Universal: the listed response conjunction and independent checks equal the original functions |
+| `art943_information_slice` | Universal: listed information plus the open residual equals the original ten-condition completeness check |
+| `art943_channel_slice` | Universal: each channel's action and assessment correspond to the original disclosure and reporting functions |
+| `art943_independent_channel_case` | Adequate disclosure and assembly reporting do not cure deficient or unresolved committee reporting |
+
+All original alternative readings and open review issues remain: nominal versus
+substantive management, reasonable measures versus accident outcomes, actual
+cessation versus reasonable action, method and interval of reporting, and
+substitute channels for unformed organizations require external assessment.
+Structural conformance is not adoption of a legal interpretation.
+
+
+### v3 supplement: Connecting the express domains in Article 942(2) to actual violation findings
+
+`listedViolationDomains` and its existing `listedViolationDomainsMapping` retain
+only the express terms for public security, environmental protection and fire
+safety. Neither the open-ended wording nor any other domain is invented as a
+listed item. The new `ViolationDomainFindings` records external findings of
+actual violations for the same conduct in each listed domain and in
+`otherApplicable` (other unlawful conduct covered by applicable law).
+All four findings concern actual legal violations, not domain membership or an
+administrative penalty label. Fire-safety-related conduct, for example, is not
+necessarily unlawful. A negative finding must be externally established;
+unassessed matters are unknown, and the residual must not default to negative.
+The applicable legal scope of other domains remains an external assessment.
+
+Actual evaluation chain: `listedViolationDomains.expected` is mapped through
+`domainViolationFinding` to the respective external findings, then supplemented
+by `otherApplicable`. `domainCoveredViolation` evaluates their three-valued
+existential combination: any affirmative finding suffices, all negative
+findings are required for a negative result, and otherwise the result is unknown.
+`violationEvidenceForDomains` replaces only the original `coveredViolation`
+field with that combined finding, preserving location, timely and reasonable
+stopping, competent administrative reporting and assistance findings.
+`violationResponseForDomains` then actually invokes the original
+`violationResponse`, rather than merely returning a domain list.
+The old aggregate input is neither an extra prerequisite nor an override of the
+new findings. The original five-field interface, theorems, conditions and legal
+effects remain unchanged. The converted evidence can also be supplied to each
+of the three original independent response checks.
+`domainViolationFindingModel`, `domainCoveredViolationModel`,
+`violationEvidenceForDomainsModel` and `violationResponseForDomainsModel`
+bind the actual functions to the same versioned source and `reading942Second`.
+
+Neutral review question: Does classification as fire-safety-related conduct
+alone trigger the three response duties without an established violation?
+Where other covered unlawful conduct is established but none of the three
+listed domains yields a violation, can the express list alone exclude the
+response duties? Disputed domain classification and applicability of relevant
+laws or regulations remain matters for external assessment.
+
+The following contrasts assume conduct in the service area and adequate
+performance of all three response duties, except where noted:
+
+| Public security violation | Environmental violation | Fire safety violation | Other applicable violation | Change or result |
+| --- | --- | --- | --- | --- |
+| No | No | No | No | Not triggered (domain membership is not a violation) |
+| Yes | No | No | No | Met |
+| No | Yes | No | No | Met |
+| No | No | Yes | No | Met |
+| No | No | No | Yes | Met; residual finding independently triggers the duties |
+| Unknown | No | No | No | Undetermined |
+| No | Unknown | No | No | Undetermined |
+| No | No | Unknown | No | Undetermined |
+| No | No | No | Unknown | Undetermined |
+| Yes | Unknown | No | No | Met; uncertainty elsewhere does not erase an affirmative finding |
+| Unknown | Unknown | Unknown | Yes | Met |
+| No | No | No | Yes | Only location changed to no: not triggered; to unknown: undetermined |
+| No | No | No | Yes | Only stopping, reporting or assistance changed to no: unmet; assistance to unknown: undetermined |
+
+New theorems (same namespace): `art942_domain_response_iff` (universal actual
+response conditions), `art942_domain_response_preserved` (equal aggregates
+preserve all four response outcomes), `art942_domain_legacy_coverage` (each
+original input has a representable combination; an existential logical witness,
+not a finding of actual domain facts), `art942_domain_selection_cases`
+(selection of distinct external findings by typed domain), and
+`art942_domain_response_cases` (the contrasts above).
+All prior disagreements and review boundaries remain; no coercive administrative
+power, damages, joint liability or new exemption condition is inferred.
+
+---
+
+## Civil Code Articles 947–948: Property Service Renewal and Indefinite Continuation
+
+### 1. Module and legal sources
+
+- Module: `CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal`
+- Namespace: `CnLaw.Semantics.PropertyRenewal`
+- Law ID: `cn_03_001`
+- Articles: 947 and 948.
+- Source verification date: 2026-12-13.
+
+The Civil Code of the People's Republic of China was adopted
+on 2020-05-28 and entered into force on 2021-01-01.
+
+Official Chinese text:
+https://www.court.gov.cn/zixun/xiangqing/233181.html
+
+Related judicial interpretation:
+
+Supreme People's Court Interpretation on Issues Concerning
+the Application of Law in the Trial of Property Service Disputes,
+adopted on 2009-04-20 and revised on 2020-12-23.
+
+The relevant amendments entered into force on 2021-01-01.
+
+Amending instrument: Fa Shi [2020] No. 17.
+
+Supreme People's Court amendment decision:
+https://www.court.gov.cn/zixun/xiangqing/282621.html
+
+Revised text published by the Shanghai housing administration:
+https://962121.fgj.sh.gov.cn/wyweb/web/UploadFiles/pdf/230317155537793.pdf
+
+Original 2009 version, for historical comparison only:
+https://www.court.gov.cn/zixun/xiangqing/67.html
+
+Articles 1–5 of the revised interpretation do not directly supplement
+the 90-day and 60-day notice requirements or determine when termination
+takes effect following insufficient notice under Articles 947–948.
+
+Article 3 concerns the return of prepaid property service fees
+for periods in which services were not provided after termination
+of contractual rights and obligations.
+
+Those subsequent legal consequences are outside this module.
+
+Deleted provisions of the original 2009 interpretation must not
+be applied directly as current rules.
+
+#### Source–reading–actual model associations (#1864)
+
+`sourceArt947p1`, `sourceArt947p2`, `sourceArt948p1`, and `sourceArt948p2`
+record the four verbatim paragraphs under `cn_03_001`, edition `2020-05-28`
+(effective 2021-01-01), with article and paragraph identifiers, retaining the
+previously cited quotations. The current attachments do not contain the fixed-main
+source corpus; exact source and actual Norm association have not been reverified.
+Each `LegalModel.reading` is a source-bound
+`Interpretation.Reading`, not a finding of adoption or authority.
+
+| Provision | Typed binding and actual judgment |
+|---|---|
+| 947(1) | `renewalBinding`: `renewalDuty`, `renewalCompleted` |
+| 947(2) | `refusalDaysBinding`, `refusalBinding`: period, refusal duty, notice core and strict reading |
+| 947(2) | `strictNoticeCandidateBinding`, `endpointNoticeCandidateBinding`: original common domain, candidates and endpoint judgment |
+| 948(1) | `continuationBinding`: `indefiniteContinuation` |
+| 948(2) | `terminationBinding`: `terminationRight`, `terminationNotice` |
+
+`expiryPhaseBinding` / `expiryPhaseMapping` map the express before-expiry and
+post-expiry conditions. Exact expiry and unknown chronology remain boundary
+and evidence states rather than fabricated statutory list items.
+`refusalPeriodBinding` / `refusalPeriodMapping` map the ninety-day default and
+contractual exception to the two categories of `NoticePeriodBasis`; the words
+for an alternative agreement do not decode to zero, thirty, or any other
+specific number of days. The original inductive `NoticePeriod`, its constructors
+`statutory`, `agreed (days : Nat)`, and `unknown`, and its deriving clauses remain
+unchanged, retaining pattern matching, `cases`, and the `NoticePeriod.rec`
+interface. `NoticePeriod.basis` projects the default and any applicable agreement
+onto `some .statutory` and `some .agreed`, respectively; unknown evidence projects
+to `none` rather than a third statutory item. The actual `refusalDays` selects the
+period through this projection and retrieves agreed days from the original
+constructor. Universal anonymous equalities express agreement with the original
+pattern match and recursor, subject to Lean compilation.
+
+**Representative input projections for the original constructors (#1864):**
+`NoticePeriod` remains a substantive non-action model. The additional
+`refusalPeriodInputBinding` / `refusalPeriodInputMapping` use pairs of a
+representative original input and its `Option NoticePeriodBasis` projection:
+the ninety-day term maps to `(.statutory, some .statutory)` and the contractual
+exception maps to `(.agreed 30, some .agreed)`. Thirty days comes from the
+original `thirtyDayNotice` / `.agreed 30` regression witness, not a statutory,
+presumed, or default value. The generic decoder of this table returns
+representative witness pairs only, not a case-specific notice period.
+`refusalPeriodMapping` remains the statutory category decoder; neither
+`refusalDays` nor the actual notice judgment consumes the representative
+sample or its decoded result. `unknown` remains missing evidence and is not
+included in either enumeration mapping.
+
+The universal theorem `art947_period_input_projection` proves that every
+agreed day count projects to the same category as the representative, that
+the representative slice projects onto exactly the original statutory
+categories, and that the bound calculation retains the actual input days.
+`art947_agreed_notice_actual_days` proves that the actual notice core uses
+those days for every case and every agreed day count. A kernel equality locks
+the two representative pairs and canonical source terms. An added regression
+checks the same category but distinct calculation results for 0/30/31 days,
+notice results `yes/yes/no` at a 30-day lead, and preservation of `unknown`
+for missing evidence. The original universal theorems, interface, and
+interpretation divergence remain unchanged.
+
+The supplied `CnLawNormVerify/Conformance.lean` recursively visits constructor
+fields, including products, in `valueConstructorNames`. The representative
+slice therefore contains the original `NoticePeriod.statutory` and
+`NoticePeriod.agreed` constructor heads, addressing the previous two
+missing-mapping diagnostics structurally. This static analysis is not an
+actual gate run; neither the checker nor the classification of those two
+substantive constructors is changed.
+
+`refusalRecipientBinding` / `refusalRecipientMapping` map owners and the owners'
+committee as recipient classes, not actions. The original combined evidence
+field `ownersOrCommittee` remains available; `refusalRecipientEvidence` and
+`refusalNoticeForRecipients` additionally evaluate the same notice judgment
+from separate recipient evidence using three-valued disjunction.
+
+`selectionActionBinding` / `selectionActionMapping` map renewal and appointment
+of a different provider as `legal_action` values. `selectionSharedActionBinding`
+relates both to the shared `appoint` concept without merging the local decision
+categories. `selectionEvidence` reads their independent original fields.
+`indefiniteContinuation` consumes this very enumeration, with an anonymous
+universal equality retaining the original conjunctive judgment.
+
+The two original `unverified` candidates, their common domain and theorem
+statements remain unchanged. An additional anonymous regression compares an
+applicable zero-day agreement before expiry (one day in advance), exactly at
+expiry (zero), and after expiry (minus one), with other conditions established:
+the strict reading yields `yes/no/no` and the endpoint reading `yes/yes/no`.
+The original inconsistent-record counterexamples remain; validity of a
+zero-day clause is still externally determined.
+
+This is a structural adaptation with limited additional regression examples,
+not an expansion into Articles 946, 949 or 950 or a change to candidate status,
+generated files or the ledger. The local attachments include only this topic
+and part of the architecture checker source; compilation, actual Norm edition
+association and repository-wide conformance are not thereby established.
+
+### 2. Common evidence model
+
+`Evidence` distinguishes three states:
+
+| Value | Meaning |
+|---|---|
+| `yes` | The relevant fact or condition is established |
+| `no` | The relevant fact or condition is disproved |
+| `unknown` | Evidence or legal determination is insufficient |
+
+Conjunction follows three-valued logic:
+
+- An established negative necessary condition produces `no`.
+- All established positive conditions produce `yes`.
+- Otherwise, unresolved evidence produces `unknown`.
+
+A negative result concerns the particular statutory pathway.
+It is not a general finding of contractual invalidity, breach,
+or absence of another legal entitlement.
+
+`Phase` distinguishes before expiry, exactly at expiry,
+after expiry, and an unknown temporal relation.
+
+Temporal relations are determined by the actual expiry point.
+The same calendar date does not necessarily mean the same instant.
+
+Notice intervals use exact signed integer day counts (`Int`).
+Negative values represent reversed chronology.
+Missing date evidence is represented by `none`.
+
+Commencement of periods, service of notices, holiday adjustments,
+and other applicable time-computation rules are externally determined.
+
+The model assumes facts falling within the applicable temporal scope
+of the Civil Code. It does not adjudicate retroactivity.
+
+### 3. S1: Article 947 — Renewal decisions and refusal notices
+
+#### 3.1 Statutory semantics
+
+Paragraph 1 concerns renewal with the original property service
+provider before expiry following a lawful collective renewal
+decision by the owners before expiry.
+
+Paragraph 2 concerns notice where the provider refuses renewal
+before expiry:
+
+- The default advance notice period is 90 days.
+- Notice must be written.
+- The recipient must be the owners or the owners' committee.
+- An independently applicable alternative contractual notice
+  period replaces the statutory default.
+
+The two paragraphs are modeled separately.
+
+A renewal decision is not equivalent to an executed renewal contract.
+A provider's refusal does not establish that the owners made
+no renewal decision.
+
+#### 3.2 Executable rules
+
+| Function | Subject |
+|---|---|
+| `renewalDuty` | Lawful collective renewal decision before expiry |
+| `renewalCompleted` | Renewal duty and timely actual renewal |
+| `refusalDuty` | Provider's refusal before expiry |
+| `refusalDays` | Default or applicable agreed notice period |
+| `refusalNoticeCore` | Written form, recipient, and minimum period |
+| `refusalNotice` | Strict before-expiry interpretation |
+| `refusalNoticeAlternative` | Alternative agreed-period endpoint interpretation |
+
+`NoticePeriod.statutory` means that applicability of the statutory
+default has been established, not that contractual documents are absent.
+
+`NoticePeriod.agreed n` represents an independently established
+applicable contractual period.
+
+It does not prove that the contractual clause is necessarily valid.
+
+`NoticePeriod.unknown` preserves unresolved contractual evidence
+or uncertainty concerning applicability.
+
+Validity of the collective decision and the identity of the original
+provider are determined externally.
+
+#### 3.3 Universal theorems
+
+`CnLaw.Semantics.PropertyRenewal.art947_s1`
+
+For arbitrary renewal and refusal cases, this theorem characterizes:
+
+1. The renewal duty.
+2. The renewal duty together with timely performance.
+3. The refusal notice duty.
+4. Satisfaction of all notice conditions under the strict reading.
+
+Agreed-period theorem:
+
+`CnLaw.Semantics.PropertyRenewal.art947_agreed_period`
+
+For every applicable agreed natural-number period and every integer
+advance notice interval, compliance is tested against that agreement,
+without imposing a mandatory 90-day minimum.
+
+Missing-period theorem:
+
+`CnLaw.Semantics.PropertyRenewal.art947_unknown_period`
+
+#### 3.4 Single-variable counterexamples
+
+All other relevant conditions remain satisfied.
+
+| Single changed fact | Original result | Changed result |
+|---|---|---|
+| Lawful renewal decision becomes disproved | Duty established | Not established |
+| Decision before expiry becomes exactly at expiry | Established | Not established |
+| Actual renewal with original provider becomes disproved | Timely renewal established | Not established |
+| Renewal takes place exactly at expiry | Established | Not established |
+| Default notice interval changes from 90 to 89 days | Satisfied | Not satisfied |
+| Default notice interval changes from 90 to 91 days | Satisfied | Satisfied |
+| Written notice becomes non-written | Satisfied | Not satisfied |
+| Recipient becomes improper | Satisfied | Not satisfied |
+| Refusal before expiry becomes exactly at expiry | Duty triggered | Paragraph premise not met |
+| With 30 days' notice, default becomes applicable agreed 30 days | Not satisfied | Satisfied |
+| With 30 days' notice, agreed 30 becomes agreed 31 days | Satisfied | Not satisfied |
+| With 90 days' notice, default becomes applicable agreed 120 days | Satisfied | Not satisfied |
+
+Regression witnesses use single-field record updates in
+`RenewalCase` and `RefusalCase`.
+
+Missing dates, recipient evidence, or agreed-period evidence
+produce `unknown` when all remaining conditions are established.
+
+#### 3.5 Neutral legal-review questions
+
+S1-Q1:
+
+Where the owners lawfully decide to renew but the original provider
+has already expressed refusal, how should the renewal requirement
+in paragraph 1 interact with the notice duty in paragraph 2?
+
+Possible readings include:
+
+- Paragraph 1 principally addresses the owners' renewal obligations.
+- The renewal arrangement should be understood together with
+  contractual mutual assent.
+- Refusal notice obligations may interact with precontractual
+  or contractual liability rules.
+
+The model records both statutory tracks independently.
+
+It neither imposes compulsory contracting nor assumes that
+a compliant refusal notice necessarily extinguishes the
+normative requirement of paragraph 1.
+
+Associated theorem:
+
+`CnLaw.Semantics.PropertyRenewal.art947_parallel_duties`
+
+S1-Q2:
+
+If a zero-day contractual notice period is legally applicable,
+does written notice exactly at expiry satisfy paragraph 2?
+
+Candidate interpretations:
+
+- Strict reading: the agreement changes the number of advance days,
+  but notice must still precede expiry.
+- Endpoint reading: an applicable agreement may permit notice
+  exactly at expiry.
+
+Concrete counterexample:
+
+The provider refuses before expiry, sends written notice
+to a proper recipient, has an applicable zero-day agreed period,
+and gives notice exactly at expiry.
+
+The strict reading returns `no`.
+The endpoint reading returns `yes`.
+
+Associated divergence theorem:
+
+`CnLaw.Semantics.PropertyRenewal.art947_endpoint_interpretation_difference`
+
+In `CnLaw.Kernel.Interpretation`, `strictNoticeCandidate` and
+`endpointNoticeCandidate` share `agreedNoticeDomain`. This comparison
+covers established refusal before expiry with an applicable agreed
+notice period. Both candidates ask only whether notice satisfies
+Article 947 paragraph 2. `art947_endpoint_disagreement` reuses the
+preceding theorem and the same `zeroDayEndpoint` facts to prove
+`DisagreeOn`. Both candidates have status `unverified`.
+`art947_candidates_not_current` proves that neither enters the
+current rule set.
+
+The validity of the zero-day clause is not determined.
+The comparison is conditional and does not assert that
+zero-day agreements are necessarily enforceable.
+
+`noticePhase` and `noticeLeadDays` must describe the same notice and
+expiry instant. Review missing or conflicting evidence first. Record an
+unresolved phase as `unknown` and an unresolved lead as `none`.
+Only an applicable zero-day agreement with zero actual lead allows
+notice at expiry under the alternative. All other inputs follow the
+strict reading (`art947_strict_outside_zero`).
+`art947_inconsistent_endpoint` tests notice at expiry paired with a
+90-day lead under the statutory rule, 15 days under a 15-day agreement,
+or one day under a zero-day agreement. Each raw record returns `no`.
+The records fail the check and the facts still require review.
+
+S1-Q3:
+
+Does late or formally defective refusal notice affect the refusal
+itself, the time of termination, or only associated liability?
+
+The model selects none of these legal consequences.
+
+Failure to satisfy the notice conditions does not automatically
+establish renewal of the original contract.
+
+These are open legal-review questions, not established
+legislative defects.
+
+### 4. S2: Article 948 — Indefinite continuation and termination notice
+
+#### 4.1 Statutory semantics
+
+Paragraph 1 requires separate examination of the following facts:
+
+- The original property service term has expired.
+- The owners have made no lawful renewal decision.
+- The owners have made no lawful replacement-provider decision.
+- The original provider continues to provide property services.
+
+When the conditions are established, the original contract
+continues in force with an indefinite service term.
+
+Paragraph 2 allows either contracting party to terminate an
+indefinite property service contract, subject to written notice
+to the other party at least 60 days in advance.
+
+Paragraph 2 does not contain the same express alternative-period
+exception as Article 947 paragraph 2.
+
+This module checks the statutory 60-day textual benchmark
+without determining the validity of different contractual periods.
+
+#### 4.2 Executable rules
+
+| Function | Subject |
+|---|---|
+| `indefiniteContinuation` | Formation of indefinite contractual continuation |
+| `terminationRight` | Termination entitlement of a contracting party |
+| `terminationNotice` | Entitlement and 60-day written-notice conditions |
+
+`lawfulRenewalDecision` and `lawfulReplacementDecision`
+independently represent the existence of the two kinds
+of lawful decision.
+
+Missing decision documents do not establish that no lawful
+decision was made.
+
+`continuedService` represents actual continued service
+by the original provider.
+
+Mere continued occupation of the property management area
+does not substitute for actual service.
+
+`indefiniteAtExercise` independently records the contractual
+status when termination is exercised.
+
+Historical formation of indefinite continuation does not imply
+that the contract necessarily retains that status forever.
+
+Subsequent contractual arrangements, termination, or other
+legal facts may change that status and are externally determined.
+
+The interval in `terminationNotice` refers to the proposed
+termination point, avoiding a circular assumption that the
+actual legally effective termination date is already established.
+
+#### 4.3 Universal theorems
+
+`CnLaw.Semantics.PropertyRenewal.art948_s2`
+
+For arbitrary continuation and termination cases,
+this theorem characterizes:
+
+1. Formation of indefinite continuation.
+2. The termination entitlement of a contracting party.
+3. The entitlement together with satisfaction of the 60-day
+   written-notice conditions.
+
+Missing-evidence theorems:
+
+- `CnLaw.Semantics.PropertyRenewal.art948_missing_renewal_decision`
+- `CnLaw.Semantics.PropertyRenewal.art948_missing_replacement_decision`
+
+They separately establish that insufficient evidence of either
+decision does not become an established absence of that decision.
+
+#### 4.4 Single-variable counterexamples
+
+All other relevant conditions remain satisfied.
+
+| Single changed fact | Original result | Changed result |
+|---|---|---|
+| After expiry becomes exactly at expiry | Continuation established | Not established |
+| No lawful renewal decision becomes lawful renewal decision | Established | Not established |
+| No lawful replacement decision becomes lawful replacement decision | Established | Not established |
+| Continued service becomes no continued service | Established | Not established |
+| Continued service becomes unknown | Established | Unknown |
+| Absence of renewal decision becomes unknown | Established | Unknown |
+| Absence of replacement decision becomes unknown | Established | Unknown |
+| Notice interval changes from 60 to 59 days | Notice satisfied | Not satisfied |
+| Notice interval changes from 60 to 61 days | Satisfied | Satisfied |
+| Written notice becomes non-written | Satisfied | Not satisfied |
+| Counterparty is no longer notified | Satisfied | Not satisfied |
+| Actor becomes a non-contracting party | Right established | Not established |
+| Indefinite status at exercise becomes disproved | Notice satisfied | Not satisfied |
+| Indefinite status at exercise becomes unknown | Satisfied | Unknown |
+
+#### 4.5 Neutral legal-review questions
+
+S2-Q1:
+
+Where the provider gave compliant refusal notice under Article 947,
+but the owners made no lawful renewal or replacement decision
+and the provider continued service after expiry, how should
+Article 948 continuation be distinguished from other
+continued-service arrangements?
+
+Possible readings include:
+
+- Apply the express factual conditions of Article 948.
+- Determine contractual status in light of earlier refusal
+  and subsequent conduct.
+- Distinguish contractual continuation from transitional service
+  after termination under other applicable legal provisions.
+
+The model does not add earlier refusal notice as an extra
+statutory exclusion under Article 948.
+
+Associated theorem:
+
+`CnLaw.Semantics.PropertyRenewal.art948_prior_refusal_not_automatic_bar`
+
+This theorem establishes coexistence of two modeled pathways,
+not that every actual post-refusal service arrangement
+necessarily constitutes indefinite continuation.
+
+S2-Q2:
+
+Where a party gives only 59 days' advance notice, what is
+the effect of insufficient notice on legal termination?
+
+Possible readings include:
+
+- Postpone termination until the notice period expires.
+- Recognize an effect of the termination declaration while
+  separately assessing liability for insufficient notice.
+- Determine the result through agreement and other
+  applicable legal provisions.
+
+The model separately returns an established termination right
+and an unsatisfied notice condition.
+
+It does not select one of these legal consequences.
+
+Associated theorem:
+
+`CnLaw.Semantics.PropertyRenewal.art948_right_notice_separation`
+
+S2-Q3:
+
+Can the 60-day period in Article 948 be varied by agreement?
+
+Article 947 expressly provides an alternative-period exception,
+whereas Article 948 does not contain equivalent language.
+
+Different readings may rely on contractual freedom or on
+the protective purpose of property service continuity
+and advance notice requirements.
+
+The model implements only the express Article 948 benchmark.
+It does not infer that alternative agreements are necessarily
+invalid merely because equivalent exception language is absent.
+
+### 5. Common boundaries and independence
+
+| Theorem | Meaning |
+|---|---|
+| `notice_period_boundary` | For every integer threshold, one day below fails, equality and one day above satisfy |
+| `notice_missing_date` | Missing interval evidence produces unknown |
+| `art947_art948_independence` | Defective refusal notice alone does not establish indefinite continuation |
+| `art948_prior_refusal_not_automatic_bar` | Earlier compliant refusal is not an express standalone exclusion in Article 948 |
+
+Common namespace:
+
+`CnLaw.Semantics.PropertyRenewal`
+
+Excluded subjects:
+
+- Article 946: dismissal by owners and compensation.
+- Article 949: withdrawal, handover, and associated liability.
+- Article 950: continued service before takeover and fee claims.
+- Property service fee rates, damages, or liability percentages.
+- Voting procedures and validity of collective owners' decisions.
+- Validity of zero-day notice clauses or other contract terms.
+- Actual termination dates resulting from defective notice.
+
+---
+
+## Civil Code Article 950: Transitional Property Services
+
+### 1. Legal sources and versions
+
+- Civil Code of the People's Republic of China, Article 950.
+- Adopted on 2020-05-28; effective from 2021-01-01.
+- Official text published on the Supreme People's Court
+  website on 2020-06-01:
+  https://www.court.gov.cn/zixun/xiangqing/233181.html
+- Related provisions: Articles 944, 946, 948 and 949.
+- Source verification date: 2026-12-13.
+
+Article 950 establishes the former provider's continuing
+service duty and the normative basis for claiming fees
+during the period between contract termination and
+actual takeover by a qualifying successor.
+
+Related judicial interpretation: Interpretation of the
+Supreme People's Court on Issues Concerning the Application
+of Law in the Trial of Property Service Disputes,
+Articles 2 and 3, as amended under Fa Shi [2020] No. 17.
+The amendment decision was adopted on 2020-12-23 and dated
+2020-12-29 (posted on the Supreme People's Court website on 2020-12-31).
+The revised version is effective from 2021-01-01.
+
+Official amendment decision, Part XIV:
+https://www.court.gov.cn/zixun/xiangqing/282621.html
+
+Amended Article 2 addresses unlawful charging and refunds.
+Article 3 addresses refunds of prepaid fees for periods
+during which services have not been provided.
+
+Article 10 of the original 2009 interpretation was deleted
+and is not treated as an independent current provision.
+
+Practical corroboration: Typical Case No. 3 concerning
+property service contract disputes, published by the
+Supreme People's Court on 2025-12-08, addresses refusal
+to vacate, obstruction of handover, and denial of
+post-termination property service fees.
+
+https://www.court.gov.cn/zixun/xiangqing/483521.html
+
+The typical case is corroborative judicial practice,
+not an additional generally binding rule or interpretation.
+
+### 2. Module and inputs
+
+Module:
+`CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition`
+
+Namespace:
+`CnLaw.Semantics.PropertyTransition`
+
+| Input | Meaning |
+| --- | --- |
+| `termination` | Established effective termination instant |
+| `Takeover.pending` | Established absence of qualifying actual takeover |
+| `Takeover.newProvider` | Actual takeover by a new provider selected by owners or the owners' assembly |
+| `Takeover.selfManaged` | Actual takeover by owners who decided on self-management |
+| `actualService` | Established compensable actual services for the claimed period |
+| `breach949` | Externally established Article 949 bar applicable to this claim |
+| `assessedFeeFen` | Externally assessed amount for the relevant period, in fen |
+
+`termination = none` means no effective termination,
+not insufficient evidence.
+
+`pending` means no actual takeover has occurred,
+not uncertainty about the takeover facts.
+Selection, signing and preparations do not automatically
+constitute actual takeover.
+
+`actualService` and `breach949` represent established
+facts and legal assessments. Insufficient evidence must
+not automatically be converted to false or true.
+Unresolved termination, takeover, service or bar facts require review
+before evaluation; neither established non-termination, pending takeover
+nor a Boolean value may stand for unknown evidence. This module does not
+return a three-valued evidentiary judgment. An unassessed amount may still
+be represented by the existing `assessedFeeFen = none`.
+
+### 3. Formalization
+
+Let T be the effective termination instant and H the
+qualifying actual takeover instant.
+
+The continuing service duty applies when T ≤ t < H.
+Where takeover remains pending, no takeover upper bound
+has yet been established.
+
+Time values represent ordered effective instants rather
+than calendar-day billing rules. T is the earliest instant
+at which the contract has already terminated.
+Including T does not authorize pre-termination fees
+or fees for an entire calendar day. Excluding H and later instants
+does not itself determine whole-day billing on the day of takeover.
+
+For a nonempty half-open claimed interval [a,b):
+
+1. a < b;
+2. T ≤ a;
+3. b ≤ H if actual takeover has occurred;
+4. compensable actual services exist for that interval;
+5. no Article 949 bar applies to the claim.
+
+An interval may end at H because H itself is excluded.
+
+A whole interval crossing termination or takeover fails
+this module's eligibility test. This does not deny
+potential claims for qualifying subperiods, which must
+be separately identified and assessed.
+
+Nonperformance and the statutory fee bar are evaluated
+independently. The Article 949 fee bar does not by itself
+extinguish the Article 950 continuing service duty.
+
+### 3a. Versioned sources and actual model associations
+
+`art950Source`, `art948ContinuationSource`, `art949HandoverSource`,
+and `art949BarSource` locate Civil Code Article 950 paragraph 1,
+Article 948 paragraph 1, and Article 949 paragraphs 1 and 2, respectively.
+The national registered identity is `cn_03_001`; the edition key
+`2020-05-28` denotes adoption; commencement is `2021-01-01`.
+This matches `NormSemanticsPilot.civilCode` and its commencement check in
+`CnLaw/Generated/CivilCommercial/NormVerify.lean` at the fixed main
+`b87ece69ba37b53ddc4fd0ae3b78a38a76542f92`.
+
+`feeDefenseSource` and `prepaidRefundSource` locate Article 2 paragraph 1
+and Article 3 paragraph 1 of the property service disputes interpretation,
+revision date 2020-12-23 and commencement date 2021-01-01.
+`property_service_interp` is the actual corpus key in `corpus/manifest.json`;
+`LawIdentity.pending` does not assert an established national registry ID.
+The quotations are checked against the official amendment decision above
+and `corpus/property_service_interp.md`. Fa Shi [2020] No. 17 identifies
+the amendment decision, not an invented number for the interpretation.
+Part XIV, items 5, 6 and 8 of the amendment decision revise former Articles
+5 and 9 and reorder the provisions. The anchors use the resulting Article 2
+paragraph 1 and Article 3 paragraph 1, not the former article numbers.
+
+| Actual `LegalModel` | `expected` and actual dependencies | Reading and scope |
+| --- | --- | --- |
+| `takeoverModel` | `[Takeover.newProvider 0, Takeover.selfManaged 0]` | Article 950's enumerated successors; the zero payload is a representative constructor value, not a statutory or factual instant |
+| `dutyModel` | `dutyAt`, depending on `afterTermination`, `beforeTakeover`, `TransitionCase` and `Takeover` | `transitionReading`: duty after effective termination and before actual takeover; Article 948 continuing contracts are a related boundary |
+| `windowModel` | `periodWithin`, depending on `afterTermination` and `endsByTakeover` | Same reading, nonempty half-open claim slices and splitting at boundaries |
+| `feeModel` | `feeEligible`, depending on `periodWithin`, service and bar inputs | `feeReading`: Articles 950 and both paragraphs of 949; interpretation Article 2 paragraph 1 and Article 3 support the reading without replacing independent defenses and refund assessment |
+| `amountModel` | `claimAmountFen`, depending on `feeEligible` | Same reading, preserving externally assessed integer fen without calculating a rate |
+
+`takeoverMapping : LegalModel.EnumerationMapping takeoverModel` maps the
+enumerated Article 950 phrases separately:
+
+| Exact statutory phrase | Actual model value |
+| --- | --- |
+| 业主或者业主大会选聘的新物业服务人 | `[Takeover.newProvider 0]` |
+| 决定自行管理的业主 | `[Takeover.selfManaged 0]` |
+
+The mapping checks nonempty phrases, distinct phrases and values, and
+exact coverage of the modeled slice. The architecture auditor computes
+whether the terms occur in the actual source quotation.
+`Takeover` represents successor roles and factual states (`legal_non_action`),
+not a list of legal authority or procedural actions. `pending` is not a third
+statutory successor; it is classified only as a non-enumerated state constructor.
+Its temporal effect remains in the bound rules. `sample` is synthetic input
+only. Neither auxiliary classification exempts substantive judgments or theorems.
+The other substantive types, rules and intermediate functions are bound
+through the actual `expected` dependencies above. The original theorem
+statements below refer directly to the bound model definitions, not merely
+in their proof bodies.
+
+### 4. Theorem mapping
+
+All theorems use namespace
+`CnLaw.Semantics.PropertyTransition`.
+
+| Theorem | Provision | Verified proposition |
+| --- | --- | --- |
+| `art950_duty_iff` | 950 | Termination and takeover conditions for the continuing duty |
+| `art950_window_iff` | 950 | Boundaries of a nonempty claimed interval |
+| `art950_fee_iff` | 950, 949 | Joint conditions of interval, actual service and absence of the bar |
+| `art950_no_termination` | 950, 948 | No transitional rule without effective termination |
+| `art950_takeover_boundary` | 950 | Duty ends at actual takeover by either qualifying successor |
+| `art950_takeover_kinds_equivalent` | 950 | Both takeover categories have identical temporal effects at the same instant |
+| `art950_invalid_slice` | 950 | Empty and reversed intervals are ineligible |
+| `art950_breach_blocks_fee` | 950, 949 | The statutory bar independently excludes transitional fees |
+| `art950_no_service_blocks_fee` | 950 | Absence of compensable actual service prevents eligibility |
+| `art950_duty_independent` | 950, 949 | Duty is independent of performance and the fee bar |
+| `art950_amount_preserved` | 950 | An eligible claim preserves the externally assessed amount |
+| `art950_ineligible_amount` | 950 | Ineligible claims produce no claimable amount |
+| `art950_temporal_examples` | 950 | Termination, takeover, crossing intervals and successor examples |
+| `art950_single_change_examples` | 950, 949 | Single changes in breach or performance alter fee eligibility |
+| `art950_abnormal_examples` | 950 | Empty, reversed, absent transition and unterminated cases |
+| `art950_amount_examples` | 950 | Unknown and zero amounts distinguished from eligibility |
+| `art950_pending_handover_examples` | 950, 949 | With takeover pending and services continuing, changing only the established handover bar excludes fees without extinguishing the duty |
+
+### 5. Counterexamples and interpretive boundaries
+
+Normal scenario: effective termination at instant 10,
+actual takeover at instant 20, actual services performed,
+and no applicable statutory bar. The interval [10,20)
+qualifies under this model.
+
+Changing only `breach949` to true preserves the duty
+but excludes the fee claim.
+
+Changing only `actualService` to false preserves the duty
+but excludes a fee claim based solely on that duty.
+
+The new `art950_pending_handover_examples` compares the same terminated
+contract, pending takeover and actual services, changing only the Article 949
+bar (for example, established refusal to hand over). The claim for [20,21)
+changes from 12345 fen to ineligible while the duty at instant 21 remains.
+Pending takeover does not itself establish refusal, and the example does not
+eliminate the independent unlawful-charging defense under interpretation
+Article 2, which requires separate assessment.
+
+The takeover instant and subsequent instants are outside
+the Article 950 continuing duty.
+Selection alone does not establish actual takeover.
+
+Whether an Article 949 breach exists, whether the exit
+period is reasonable, delays attributable to owners,
+and partial or staged takeover require external assessment.
+They are not inferred mechanically from elapsed time.
+
+Whether a later breach bars fees for previously compliant
+service periods, and how partial performance affects
+amounts, remain matters for independent legal review.
+
+The module does not finally resolve contract-wide versus
+period-specific forfeiture. The applicable scope of the
+bar is supplied through external assessment.
+
+`actualService` does not require mechanically perfect
+performance of every service. Partial performance,
+quality defects and fee adjustments require separate
+assessment.
+
+### 6. Integration with the existing module
+
+`CoOwnerTerminatePropertyMgmt` already addresses
+Articles 946 and 949.
+
+This module accepts effective termination and the
+Article 949 finding without reproducing rules governing
+dismissal procedures, notice periods, exit and handover
+obligations, or damages.
+
+A positive result from the existing
+`postTerminationFeeAllowedFen` function is not sufficient
+to establish an Article 950 claim. Actual takeover timing
+and services during the corresponding interval must also
+be evaluated.
+
+Other lawful grounds of termination are supported.
+Article 946 dismissal is not the exclusive entry condition.
+
+The continuing contract governed by Article 948 is
+outside this module. This module does not determine
+whether a contract has become indefinite under Article 948.
+The Article 948 paragraph 1 anchor here and the renewal module
+`PropertyRenewal` (Articles 947–948) concern the same Civil Code version:
+`2020-05-28`, effective `2021-01-01`. The original head's
+`indefiniteContinuation`, `art948_s2` and
+`art948_missing_renewal_decision` state the continuation conditions and
+the missing-evidence boundary. Insufficient evidence of a renewal decision
+is not established absence of such a decision, and does not establish
+effective termination. This module neither replaces that assessment nor
+automatically derives the effective termination instant from its result.
+
+No existing module is modified.
+Article 949 is not registered again.
+
+### 7. Amounts and coverage registration
+
+Amounts are nonnegative integers in fen.
+No fee rate, daily fee, proportional allocation or damages
+calculation is performed.
+
+`none` indicates that no amount is returned.
+Consult `feeEligible` to distinguish ineligibility
+from an amount that has not yet been assessed.
+
+`some 0` represents an externally assessed zero amount.
+It is not a missing value and creates no positive
+monetary claim.
+
+Only Article 950 is registered for this module.
+The representative theorem is `art950_fee_iff`.
+
+Articles 944, 946, 948 and 949 and judicial interpretation
+provisions are not registered by this module.
 
 ---
 
@@ -21672,6 +23514,24 @@ In `CnLaw.Semantics.NssfConcentration`, `before_iff`, `invalid_iff` and `assesse
 
 ---
 
+## Protection of returned overseas Chinese and their relatives — benefits after settlement abroad
+
+The [PRC Law on the Protection of the Rights and Interests of Returned Overseas Chinese and Their Relatives](https://www.gjxfj.gov.cn/gjxfj/xxgk/fgwj/flfg/webinfo/2016/03/1460585589853219.htm) (`cn_06_003`) took effect on 1991-01-01. The model uses the second amendment of 2009-08-27. Both paragraphs of Article 20 and Article 28 match `lexifina/china-law@8cfb75cf` including punctuation.
+Module `CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement`, namespace `CnLaw.Semantics.ReturnedOverseasChinese`.
+
+| Provision | Rule and limits | Public theorems |
+| --- | --- | --- |
+| Art. 20(1), final clause | No organization or individual may impair the lawful interests of a returned overseas Chinese person or a qualifying relative who settles abroad with approval. Applying or travelling alone does not establish settlement. | `nonImpairment_iff`, `no_settlement` |
+| Art. 20(2) | For covered employees who settle abroad after special retirement (离休), retirement (退休) or withdrawal from service (退职), test continuation of each existing special retirement payment, retirement payment, withdrawal payment or pension separately. | `continuation_iff` |
+| Art. 28 | Stopping, withholding, appropriating or diverting a covered payment triggers an order by the relevant unit or competent authority to pay arrears, together with compensation according to law. | `arrears_iff`, `outside_scope` |
+| Art. 28 | Administrative discipline applies to directly responsible supervisors and other directly responsible personnel. Criminal liability requires a crime. | `personal_effects_iff` |
+
+Anonymous examples check missing approval and pension evidence for a retired relative, all three evidence states for diversion of a withdrawal payment, and the following synthetic case. A returned overseas Chinese special retiree settles abroad. The payment is withheld, the supervisor is directly responsible and no crime occurred. Arrears, compensation and discipline follow. If only direct responsibility becomes uncertain, discipline remains unresolved while monetary remedies stand. Ruling out the sole act of withholding removes all three triggers. Diversion alone also triggers monetary remedies for a covered withdrawal payment.
+
+Article 23(1) of the [Implementing Measures, State Council Order No. 410](https://xzfg.moj.gov.cn/law/download?LawID=89&t=1781839280328&type=pdf), effective 2004-07-01, addresses retirement or special retirement under national rules, approval to settle abroad, pension collection by proxy and proof of life. The model tests only express statutory conditions. Missing approval evidence can leave Article 20(1) unresolved while paragraph 2 is assessed separately. This does not establish actual eligibility to collect without approval. Review is needed on withdrawal from service and collection procedures. Status, existing entitlement, conduct and criminal elements require external findings. The model determines neither amounts nor a legislative defect.
+
+---
+
 ## Enterprise annual leave: current and following years
 
 Under Articles 3–4 of State Council Order 514 (effective 2008-01-01) and Articles 7–8 of Ministry of Human Resources and Social Security Order 1 (effective 2008-09-18), `AnnualLeaveExclusion.nextGround` tests only Article 4 items 2–5. Sick leave thresholds are 2, 3 and 4 months at 1, 10 and 20 years of service respectively. Compare each cumulative count at leave-taking and year-end. Eligibility is established, the service band and pay treatment stay fixed, and neither proration nor the status of partial leave is decided.
@@ -22493,6 +24353,32 @@ In December 2026, the deterministic Z3 `4.15.4` numeric and boundary solver (`sc
 | *Anti-Monopoly Law* (2022) Art. 56(1), Art. 58, Art. 62 (with Art. 63 multipliers) | Art. 58 anticompetitive merger (10% turnover, no zero-turnover floor) caps below harmless mergers (RMB 5M) across `[0, 50M)` regardless of Art. 63 2×–5× multipliers; Art. 56(1) and Art. 62 invert across `(0, 50M)`, `(0, 30M)`, and `(0, 500M)`; a uniform RMB 5M floor is proved monotone. | `antimonopoly_art58_harmful_below_harmless_witness`, `antimonopoly_art58_inversion_band_and_art63`, `antimonopoly_art56_zero_and_unimplemented_witness`, `antimonopoly_art62_obstruction_inversion_witness`, `antimonopoly_art62_inversion_band`, `antimonopoly_patched_monotone` |
 | *Company Law* (2023) Art. 265(2) & *Public Cultural Services Guarantee Law* (2016) Art. 62(1) | Art. 265(2) uses strict `>` and `<` around 50%, creating an exact-50% controlling-shareholder vacuum (`≤` restores exact partition); Art. 62(1) uses inclusive `≥ 5,000` (mandatory 2×–5×) and `≤ 5,000` (permissive `≤ 10,000`), colliding at RMB 5,000 (changing the low tier to `< 5,000` restores disjointness and monotonicity). | `company_art265_exact_fifty_percent_gap`, `company_art265_patched_partition`, `publicCulture_art62_boundary_overlap_at_5000`, `publicCulture_art62_patched_disjoint_and_monotone` |
 | *Notarization Law* (2017) Arts. 18 × 24, *Legislation Law* (2023) Art. 13, and *Administrative Reconsideration Law* (2023) Art. 20 × 4 legacy laws (incl. 5 [Z3-Exclusive] clauses) | Proves age-65 eligibility/dismissal overlap, unsat 6-month pre-expiry reporting for `1–5`-month authorizations, and direct 45-day conflict (`days 16–60`) between Art. 20's 60-day floor and six legacy 15-day clauses (*Tobacco Monopoly Law* Art. 41, *Entry-Exit Animal & Plant Quarantine Law* Art. 44, *Certified Public Accountants Law* (2014 mirror) Arts. 11/13/41, and *Mine Safety Law* Art. 45), with conflict-free patches. | `notary_art18_art24_age_65_overlap`, `notary_art18_art24_patched_disjoint_and_exhaustive`, `legislation_art13_short_auth_report_unsat`, `legislation_art13_patched_always_solvable`, `reconsideration_15day_clashes_with_art20`, `reconsideration_patched_consistent` |
+
+---
+
+## Law-Agnostic Piecewise Schedule & Cliff-Verification Kernel (`CnLaw/Kernel/Schedule.lean`) and Cross-Department Bridge (`CnLaw/Semantics/Shared/StatutorySchedule.lean`)
+
+Expanding the repository's law-agnostic mathematical kernel suite alongside [`CnLaw/Kernel/TimePeriod.lean`](../../CnLaw/Kernel/TimePeriod.lean) (#1311), [`CnLaw/Kernel/Allocation.lean`](../../CnLaw/Kernel/Allocation.lean) (#1322), and [`CnLaw/Kernel/VotingThreshold.lean`](../../CnLaw/Kernel/VotingThreshold.lean) (#1782), [`CnLaw/Kernel/Schedule.lean`](../../CnLaw/Kernel/Schedule.lean) provides exact-integer pure-Lean-4.36.0 primitives for progressive marginal rate tables, arbitrary quick-deduction schedules, two-regime fixed-to-multiple fine bands, threshold-coupled dual caps, and interval tier partitions, bridged to five verified statutory models across three legal departments in [`CnLaw/Semantics/Shared/StatutorySchedule.lean`](../../CnLaw/Semantics/Shared/StatutorySchedule.lean) **without modifying any existing public signatures** and with full strict `@[legal_model]` / `ArticleId` / `laborContractFamily` conformance. All proofs compile in pure Lean 4.36.0 with zero `sorry`, zero custom axioms, and zero `set_option maxRecDepth`.
+
+### 1. Law-Agnostic Kernel Primitives (`CnLaw.Schedule`)
+
+| Kernel Component | Core Abstractions & Invariants | Public Theorems (`CnLaw.Schedule.*`) |
+|---|---|---|
+| **Arbitrary-Length Progressive Marginal Brackets & Quick-Deduction Equivalence** | `ProgressiveSchedule` models arbitrary-length ordered progressive rate tables with positive common denominator `den` and derives full statutory quick-deduction rows (`deriveQuickRows`); proves universally by structural induction that quick-deduction evaluation equals marginal slice summation under exact boundary divisibility, tax/fee is globally monotone, and net take-home `x - tax x` is **globally cliff-free** whenever all marginal rates are `≤ 100%`. | `ProgressiveSchedule.quickEval_eq_marginalSum`, `ProgressiveSchedule.marginalSum_monotone`, `ProgressiveSchedule.marginalSum_le_self`, `ProgressiveSchedule.netAfterMarginal_monotone`, `ProgressiveSchedule.netAfterQuick_monotone` |
+| **Arbitrary Quick-Deduction Schedules & Under-Deduction Cliff Criteria** | `QuickSchedule` evaluates arbitrary quick-deduction tables (including mismatched deductions such as annual bonus separate taxation); `HasCliff` / `HasAdjacentCliff` formalize downward cliffs, with universal sufficient theorems proving a strict adjacent-unit net drop at `u → u + 1` whenever tax does not exceed gross on either side and either the boundary tax jump strictly exceeds `1` unit (`tax u + 1 < tax (u + 1)`), or—given positive denominator `d > 0`, non-decreasing rates `r1 ≤ r2`, exact boundary divisibility `d ∣ u * r1`, and `q1 ≤ (u * r1) / d`—the quick-deduction step falls strictly more than `1` unit short of the continuous bracket jump (`q2 + 1 < q1 + (u * (r2 - r1)) / d`). | `HasAdjacentCliff.toHasCliff`, `net_adjacent_cliff_of_tax_jump`, `quick_underdeducted_boundary_cliff` |
+| **Two-Regime Fixed-to-Multiple Fine Schedules** | `FixedToMultipleFine` captures statutory "below `T`: fixed `[F_min, F_max]`; at/above `T`: `[m_min·x/D, m_max·x/D]`" penalties (inclusive or strict cutoff); proves exact `↔` monotonicity criteria, exact inversion-band characterizations, boundary jump magnitudes, and bounded single-step growth under continuous stitching (`F = m·cutoff`). | `FixedToMultipleFine.evalRange_nonempty`, `FixedToMultipleFine.evalMin_monotone_iff`, `FixedToMultipleFine.evalMax_monotone_iff`, `FixedToMultipleFine.evalMax_inversion_band_iff`, `FixedToMultipleFine.evalMin_inversion_band_iff`, `FixedToMultipleFine.evalMin_jump_at_cutoff`, `FixedToMultipleFine.evalMin_step_bounded_of_continuous`, `FixedToMultipleFine.evalMax_step_bounded_of_continuous` |
+| **Threshold-Coupled Dual-Cap Schedules** | `CoupledDualCap` models coupled double caps where crossing `baseCap` simultaneously truncates `factor` to `factorCap`; proves universal adjacent cliff occurrence at `baseCap → baseCap + 1` whenever `scaleDen > 0`, `factor > factorCap`, and the pre-rounding drop is at least the denominator (`(factor - factorCap) * baseCap ≥ scaleDen`), together with global two-variable monotonicity of both uncoupled-cap (`evalUncoupled`) and continuous total-cap (`evalTotalCap`) patches. | `CoupledDualCap.evalCoupled_monotone_of_factor_le`, `CoupledDualCap.evalCoupled_cliff_at_cap`, `CoupledDualCap.evalUncoupled_monotone_base`, `CoupledDualCap.evalUncoupled_monotone_factor`, `CoupledDualCap.evalTotalCap_monotone_and_bounded` |
+| **Interval Tier Partitions (Vacuum & Overlap Checks)** | `IntervalTier` and `isComplementaryPartitionFrom` distinguish open/closed bounds; proves open-open boundaries leave an exact vacuum, closed-closed boundaries create an exact overlap, and complementary partitions match every `x : Nat` uniquely. | `open_open_boundary_gap`, `closed_closed_boundary_overlap`, `complementary_tiers_unique_match` |
+
+### 2. Cross-Department Semantic Bridge (`CnLaw.Semantics.StatutorySchedule`)
+
+| Department & Statutory Authority | Bridged Module & Verified Scope | Public Declarations & Theorems (`CnLaw.Semantics.StatutorySchedule.*`) |
+|---|---|---|
+| **Economic Law**: *PRC Individual Income Tax Law* (2018-08-31 Amend., eff. 2019-01-01) Art. 3(1)(1) & Schedule 1; `财税〔2018〕164号` (extended by MOF/STA Announcement 2023 No. 30 through 2027-12-31) | Bridges `IncomeTax`: automatically derives all 7 statutory quick-deduction constants (`[0, 252_000, ..., 18_192_000]` fen), proves universal equivalence with `comprehensiveTaxQuickFen` and `comprehensiveTaxBracketSumFen`, derives global zero-cliff net monotonicity directly from the kernel, and bridges `bonusSeparateTaxFen` to prove all 6 adjacent-fen cliffs (`3.6万 / 14.4万 / 30万 / 42万 / 66万 / 96万`). | `comprehensiveTaxSchedule`, `comprehensiveTaxSchedule_wellFormed`, `comprehensiveTaxSchedule_derived_quick_rows`, `comprehensiveTaxSchedule_quickEval_eq_incomeTax`, `comprehensiveTaxSchedule_marginalSum_eq_incomeTax`, `comprehensiveTaxSchedule_net_monotone`, `annualBonusSeparateSchedule`, `annualBonusSeparateSchedule_eq_incomeTax`, `annualBonusSeparateSchedule_all_six_adjacent_cliffs` |
+| **Economic Law**: *PRC Export Control Law* (enacted 2020-10-17, eff. 2020-12-01) Art. 33(1) | Bridges `ExportControlFineJump`: proves verbatim universal equivalence for `minFineFen`, `maxFineFen`, and the floor-only patch `exportControlArt33PatchedMinFine` (`patchedMinFineFen`); derives from kernel theorems that `maxFine` is continuous at 500,000 yuan (step `≤ 10`), `minFine` jumps by 2,000,000 yuan (`200,000,000` fen) at `49,999,999 → 50,000,000`, and the 100,000-yuan floor-only patch is globally continuous (step `≤ 5`) while never exceeding the unchanged statutory ceiling `exportControlArt33Fine.evalMax`. | `exportControlArt33Fine`, `exportControlArt33PatchedMinFine`, `exportControlArt33_agrees_with_kernel`, `exportControlArt33_properties_from_kernel` |
+| **Economic Law**: *PRC Commercial Bank Law* (2015-08-29 Amend., eff. 2015-10-01) Art. 73(2) (and identical Art. 79 band) | Bridges `CommercialBankFines`: proves verbatim universal equality with `CommercialBankFines.fineRange`, deriving continuous floor monotonicity and the exact ceiling-inversion band `a < 5,000,000 ≤ b < 10,000,000` directly from `evalMax_inversion_band_iff`. | `commercialBankArt73Fine`, `commercialBankArt73_agrees_with_kernel`, `commercialBankArt73_ceiling_inversion_and_floor_continuous` |
+| **Social Law**: *PRC Labor Contract Law* (2012-12-28 Amend., eff. 2013-07-01) Art. 47(1)–(2) | Bridges `LaborContract` via centralized `laborContractFamily`: proves verbatim universal equivalence for `severanceFen`, `severancePatchedFen`, and `severancePatchedTotalCapFen`, deriving the universal cliff at `3 * avg → 3 * avg + 1` (for all `avg > 0`, tenure `> 12` years) and global monotonicity of both patches directly from `CoupledDualCap`. | `laborArt47DualCap`, `laborArt47_agrees_with_kernel`, `laborArt47_cliff_and_patches_from_kernel` |
+| **Administrative Law**: *PRC Highway Law* (2017-11-04 Amend., eff. 2017-11-05) Art. 74(1) | Bridges `HighwayFine`: proves verbatim universal equality with `HighwayFine.ceilingFen`, derives the exact ceiling-inversion band `1 ≤ g ≤ 666,666` via `evalMax_inversion_band_iff`, and certifies complementary unique tier coverage via `highwayArt74Tiers` + `EnumerationMapping`. | `highwayArt74Fine`, `highwayArt74Tiers`, `highwayArt74_agrees_with_kernel`, `highwayArt74_inversion_and_partition_from_kernel` |
 
 ---
 

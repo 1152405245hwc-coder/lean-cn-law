@@ -3408,6 +3408,15 @@
 <p><strong>复核范围。</strong> 需外核证书、特别预防措施、用途及因果关系。未判断具体通过是否无害，不将<a href="https://www.js.msa.gov.cn/art/2021/9/9/art_842_842.html" target="_blank" rel="noopener">《海上交通安全法》2021 年修订第五十四条</a>的进出报告等同于持证或批准。待独立 Norm 对照及法学复核。</p>
 <p><strong>第十四条第二、三款补登记。</strong> <a href="https://github.com/lean-cn-law/lean-cn-law/pull/1716" target="_blank" rel="noopener">全国审计 PR #1716</a>（<code>6a27ed37a8e2</code>），模块及命名空间 <code>CnLaw.Findings.NationalAudit.Constitutional</code>。<br><code>territorialSea_art14_boat_only_bypasses_art13_restriction</code> 仅展示小艇在毗连区、母船不在时的字面触发差异，未证明完整紧追权成立。<br><code>territorialSea_art14_patched_closes_boat_gap</code> 是候选补丁证明，不能作为现行法结论。第三款限制是否及于该情形仍待复核。</p>
 <hr>
+<h3>缔结条约程序法 · 批准书与核准书的签署及对外手续</h3>
+<p><a href="https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/200403/t20040304_9276665.shtml" target="_blank" rel="noopener">《中华人民共和国缔结条约程序法》</a>（1990年12月28日通过、公布并施行，<code>cn_02_020</code>）。<br>模块 <code>CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments</code>。</p>
+<p>在已选定适用款次的前提下，分别核对一份文书的签署和一次拟办手续。签署人、双多边属性、文书与对象的对应关系由外部核定。<br><code>handling</code> 要求相应批准或核准已完成、由外交部办理且方式在该款列举内。<br><code>signature</code> 单独核对签署及副署。任一核对通过均不能独立证明条约生效。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>文书与对外手续</th><th>公开定理</th></tr></thead><tbody><tr><td>第七条第四款</td><td>条约和重要协定经批准后，双边与另一方互换批准书，多边向保存国或国际组织交存。主席签署且外交部长副署。</td><td><code>ratification_handling_iff</code>、<code>ratification_signature_iff</code>、<code>countersignature_boundary</code></td></tr><tr><td>第八条第二款</td><td>协定和其他具有条约性质的文件经核准后，双边可互换核准书或以外交照会相互通知业已核准，多边向有关保存国或国际组织交存。总理或外交部长可签署核准书。</td><td><code>approval_handling_iff</code>、<code>approval_signature_iff</code></td></tr><tr><td>两款对照</td><td>其他要素相符而完成状态或办理机关待核时保留待定。外交部长可单独签署核准书，不能代替主席签署批准书。单方发照会不足以成立相互通知。</td><td><code>pending_iff</code></td></tr></tbody></table></div>
+<p>两组匿名 <code>example</code> 分别核对照会方式和签署身份，仅检验上述列举。第十条的通知、生效条件及<a href="https://xzfg.moj.gov.cn/law/download?LawID=1477&amp;amp;type=pdf" target="_blank" rel="noopener">《缔结条约管理办法》</a>（国务院令第756号，2023年1月1日起施行）第二十八、二十九条的国内通知、声明及期限另行核对。<br>第八条第二款的 Lean 引文采用外交部文本“交存该核准书”。全国镜像（<code>lexifina/china-law@8cfb75cf</code>，<code>法律/缔结条约程序法/第008条.md</code>）与仓内 Norm（<code>N.Constitutional.S020</code> 的 <code>i_16</code>）均作“交存核准书”，少一个“该”字。独立 Norm 对照与法学复核尚待完成。</p>
+<h4>补登记原有研究</h4>
+<p>以下均来自 <a href="https://github.com/lean-cn-law/lean-cn-law/pull/1716" target="_blank" rel="noopener">PR #1716</a> 的 <code>CnLaw.Findings.NationalAudit.Constitutional</code>。<br>登记每条定理只取一个主条号，完整关联见下表。含 <code>patched</code> 的两项是假设修补，三项原有线索仍待复核。</p>
+<div class="table-scroll"><table><thead><tr><th>线索与关联条款</th><th>原定理</th></tr></thead><tbody><tr><td><code>bd55854f9038</code> 第2、5、6、8条，其他文件的谈判签署与委派</td><td><code>treaty_art5_art6_omits_other_treaty_nature_requiring_art8</code></td></tr><tr><td><code>26817f14d20f</code> 第2、8、9条，其他文件的备案或登记</td><td><code>treaty_art9_omits_other_treaty_nature_instrument</code>、<code>treaty_art9_patched_covers_other_treaty_nature</code></td></tr><tr><td><code>46e71bf5dfa6</code> 第3、7、11、12、19条，加入与接受的决定机关差异</td><td><code>treaty_art12_bypasses_npcsc_for_important_multilateral</code>、<code>treaty_art12_patched_matches_art11</code></td></tr></tbody></table></div>
+<hr>
 <h3>企业破产法第 123 条：终结后发现财产的追加分配</h3>
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html" target="_blank" rel="noopener">《中华人民共和国企业破产法》</a> 2006 年 8 月 27 日通过，2007 年 6 月 1 日施行。第 123 条第 1 款限于依第 43 条第 4 款或第 120 条（无财产可供分配或最后分配完结）终结。对二年内同日发现的一批不重复财产，以分合计依第 31、32、33、36 条应当追回的财产和破产人应当供分配的其他财产。第 117 至 119 条原提存额不计入。归类与估值由外部核定。空清单或合格总额为零超出本货币模型范围。</p>
 <p><code>qualifies</code> 单独核验发现条件，不依赖请求或费用。<code>assess</code> 选取债权人自发现起至终结满二年当日向人民法院请求的情形。期内发现、期后请求留待复核，未请求与请求早于发现分别返回。按公历日比较，周年无对应日取当月末日，限无需顺延、同日先后已经核定且末日行为未过截止时点的情形。</p>
@@ -4913,6 +4922,12 @@
 <p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html" target="_blank" rel="noopener">《中华人民共和国保险法》第二十一条</a>（2015 年 4 月 24 日第三次修正，限该版本适用的事故）规定，投保人、被保险人或者受益人知道保险事故发生后负及时通知义务。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Insurance/InsuranceNotice.lean" target="_blank" rel="noopener">InsuranceNotice</a> 只处理其他给付条件已满足的事故。及时性、过错、多人之间的归责、因果关系和另途知情均须事先查明，待查时不能把未知填作否定。模型不设固定报案时限。</p>
 <p><code>Notice.late</code> 包括知情后未通知。<code>Impact.difficulty</code> 表示迟延导致事故性质、原因、损失程度等难以确定，参数只计最终因此无法确定的部分，可以为零。按分将索赔额分成已确定、其他原因无法确定和迟延导致无法确定三项，不重复计算。<code>positive_iff</code> 和 <code>qualifying_exact</code> 证明，只有故意或重大过失迟报、保险人没有通过其他途径及时知道也不应当及时知道事故发生，且第三项为正时，本条免责上限才为正，此时恰等于第三项。<code>protected_remainder</code> 保护前两项免受本条扣减，<code>full_iff</code> 刻画正额索赔全部落入免责范围的条件。</p>
 <hr>
+<h3>保险标的转让后，谁通知、何时可解除、何种事故可免责？</h3>
+<p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html" target="_blank" rel="noopener">《中华人民共和国保险法》</a>（2015 年 4 月 24 日第三次修正并施行）第 49、50、52 条。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Insurance/TransferRisk.lean" target="_blank" rel="noopener">Lean 模型</a>以同一财产保险合同、一次危险变化和相关保险事故为单位。转让通知、保险人收悉及事后答复要分开核对。</p>
+<div class="table-scroll"><table><thead><tr><th>条款与场景</th><th>核验结论</th><th>证据</th></tr></thead><tbody><tr><td>第 49 条第 1、2 款，货运险或另有通知约定</td><td>转让后仍承继权利义务，排除本款原通知义务。其他合同的转让通知无需先证明显著增险</td><td><code>succession_despite_exception</code>、<code>notice_due_iff</code></td></tr><tr><td>第 49 条第 2、4 款，仅受让人依法及时通知</td><td>两人任一履行即可阻断该项免责。缺两人均未履行的证据，不能肯定免责</td><td><code>failure_iff</code>、<code>either_notice_blocks</code>、<code>unproved_notice_failure</code></td></tr><tr><td>第 49 条第 4 款，双方未履行通知义务</td><td>还须转让导致危险显著增加，该增加又导致保险事故。任一因果关系待定且其他要件满足时，免责待定</td><td><code>transfer_defence_iff</code>、<code>missing_cause</code></td></tr><tr><td>第 49 条第 3 款、第 50 条，运输工具航程保险责任已开始</td><td>即使合同允许两项措施且转让导致危险显著增加，收到通知后计至第 30 日仍可按约加费，第 31 日超期。解除受限。未收悉与计时未定分开处理</td><td><code>bar_iff</code>、<code>receipt_clock</code>、<code>no_receipt</code>、<code>voyage_boundary</code></td></tr><tr><td>第 49 条第 3 款、第 52 条第 1 款，保险人依法解除</td><td>退投保人的保费余额等于实收减按约应收的正部，单位为分，应收不低于实收时余额为零</td><td><code>refund_balance</code></td></tr><tr><td>第 52 条第 1 款，合同有效期内危险显著增加</td><td>被保险人按约及时通知。保险人按约加费和解除分别检查，航程险的解除仍受第 50 条限制。显著性待核时两项权利都不能确认</td><td><code>voyage_change</code>、<code>unproved_increase</code></td></tr><tr><td>第 52 条第 2 款，增险未必源于转让</td><td>须未履行前款义务且因增险出险。事故无关即排除该事由。即使本款要件齐全，仍须独立审查第 49 条的转让因果关系</td><td><code>general_defence_iff</code>、<code>defence_needs_duty</code>、<code>unrelated_accident</code>、<code>different_causes</code></td></tr></tbody></table></div>
+<h4>适用前提</h4>
+<ul><li>依<a href="https://cicc.court.gov.cn/html/1/218/62/84/12841.html" target="_blank" rel="noopener">保险法司法解释（四）</a>第 1、4、5 条另核转让效力、显著性和及时发出通知。综合考察危险变化，订约时保险人已预见或应预见的承保范围内风险不直接填为显著增加。保险人尚未答复不抹去及时通知。交付、登记、合同效力及诉请支持另查。</li><li>第 49 条第 3 款的收悉须针对第二款所指通知。另有安排时该通知能否启动期间须先查，未决留待定。适用<a href="https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html" target="_blank" rel="noopener">《民法典》</a>第 200 至 204、1259 条通常计日规则时，收悉次日起算，最后一日截止前在期内。输入已核定起算、法定休假日顺延、截止时点及特别规则后的计日，不能核定用 <code>none</code>。第 52 条不直接套用这三十日。</li><li>退费另以保险人实际有效解除为前提。应收部分按约自保险责任开始算至解除日止，模型不认定行权事实，不核算欠费。免责判断只针对该款。若两条同时涉及同一事故，保留各自结果，适用关系及最终赔付另审。</li></ul>
+<hr>
 <h3>合作作品的整体行权与可分割部分</h3>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/IntellectualProperty/JointWork.lean" target="_blank" rel="noopener">JointWork.lean</a> 对应<a href="https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html" target="_blank" rel="noopener">《著作权法》</a>第14条三款（2020年修正，2021年6月1日起施行，全国骨架 <code>S004.s_14</code>），并对读<a href="https://ipr.mofcom.gov.cn/law/detail.shtml?id=1999" target="_blank" rel="noopener">《著作权法实施条例》</a>第9条（2013年修订，同年3月1日起施行）。适用现行法律，合作创作事实已查明，且无其他权属变动。</p>
 <ul><li><code>coauthor_iff</code> 要求本人参与创作且另有至少一名合作者。对整体行权，<code>agreement</code> 处理协商一致，<code>cannot_block_iff</code> 刻画协商不成时的不得阻止规则。正当理由待核与确认无正当理由分开处理。<code>share_iff</code> 核对该路径下正数所得（分）应合理分配给全体合作作者，不推算各人份额。</li><li><code>text_difference</code> 对照不可分割作品的僵局条文。条例只列转让，现行法律另列专有许可和出质。该比较不参与行权计算，三种除外均不直接判定行为效力。</li><li><code>separate_iff</code> 独立核验第3款。作品可分割使用、属于本人所创作的部分且不侵犯整体著作权时，本款允许单独行权。是否侵犯整体著作权由外部认定。</li></ul>
@@ -5646,6 +5661,411 @@
 <div class="table-scroll"><table><thead><tr><th>法条联动</th><th>填补的主法空白或深层算术边界</th><th>核心定理</th></tr></thead><tbody><tr><td>解释第 25 条 ↔ 民法典第 680 条第 1 款</td><td>填补民法典第 680 条第 1 款“不得违反国家有关规定”未写明具体上限的空白（未给上限时主法返回 <code>none</code>），注入“合同成立时一年期 LPR 四倍”后闭合合规判定、受保护年息拆分守恒与 1 基点精准悬崖</td><td><code>art25_fills_civil_code_art680_cap_gap</code>、<code>art25_exact_one_bps_ceiling_cliff</code>、<code>art25_interest_numerator_split_conserved</code>、<code>art25_protected_interest_monotone</code></td></tr><tr><td>解释第 26 条 ↔ 民法典第 670 条</td><td>预扣利息（“砍头息”）同时核减计息本金与年息分子且总和守恒；更证成即便表面约定“0% 无息借款”，只要预扣额满足 <code>(face - pre) * (4 * lprBps) &lt; pre * 10_000</code>，单年期隐性成本即严格突破 4 倍 LPR 上限</td><td><code>art26_principal_and_interest_reduction_conserved</code>、<code>art26_zero_nominal_interest_can_be_hidden_usury</code>、<code>art26_invalid_prededuction_fail_closed</code></td></tr><tr><td>解释第 27 条</td><td>将复利滚算从固定利率推广至任意变利率列表 <code>List Nat</code>（各结算期等长、利率可逐期变化），证明其与定利率模型完全一致、逐期单调、恒受第 2 款全程单利封顶，且期数 <code>≥ 2</code> 且各期达 4 倍 LPR 正上限时必然触发二次截断</td><td><code>art27_variable_matches_uniform</code>、<code>art27_variable_monotone_in_rates</code>、<code>art27_variable_overall_cap_always_holds</code>、<code>art27_variable_single_period_unclipped</code>、<code>art27_variable_maxed_periods_strictly_clipped</code></td></tr><tr><td>解释第 28–29、31 条</td><td>证成第 29 条防拆单不变性（总费率相同时无论如何拆分为逾期利息、违约金或服务费，受保护上限恒等）与触顶零增量；同时显性暴露第 25 条“合同成立时 LPR”与第 31 条第 2 款“起诉时 LPR”在 LPR 变动时的基准分歧</td><td><code>art29_combined_claim_split_conserved</code>、<code>art29_splitting_cannot_evade_cap</code>、<code>art29_saturated_overdue_zero_extra_for_penalties</code>、<code>art31_benchmark_date_divergence_when_lpr_changes</code>、<code>private_lending_rates_integrated_concrete</code></td></tr></tbody></table></div>
 <p><strong>典型算例与规范边界说明</strong>：</p>
 <ul><li><strong>零名义利率下的隐性高利</strong>：以借据面额 100,000 元、合同成立时一年期 LPR 3.45%（4 倍上限 13.80%，即 <code>1380 bps</code>）为例，即便借据写明“年利率 0%”，若出借人预扣 15,000 元（实付 85,000 元）却要求到期归还 100,000 元，实际年化资金成本约 17.65%，严格突破 13.80% 保护上限；若仅预扣 10,000 元（实付 90,000 元，约 11.11%），则未突破上限。</li><li><strong>变利率两期滚算与防拆单合算</strong>：100,000 元本金按两期变利率 <code>[12.00%, 18.00%]</code> 滚算时，第二期先被第 27 条第 1 款截断至 13.80%，两期复利总额 127,456.00 元仍低于第 2 款全程 13.80% 单利上限 127,600.00 元而完整保留；若两期为 <code>[15.00%, 18.00%]</code>（两期均触顶 13.80%），则复利总额 129,504.40 元必然被第 2 款二次截断至 127,600.00 元。逾期后同时主张 9% 逾期利率、4% 违约金与 3% 服务费（合计 16%），与单一主张 16% 逾期利率相同，均被第 29 条封顶于 13.80%（削减 2.20%）。</li><li><strong>跨期过渡基准日张力与建模边界</strong>：2020年8月20日前成立的借款合同在之后起诉时，第 31 条第 2 款对后段利息采用“起诉时”4 倍 LPR（如 3.45% 对应 13.80%），而第 25 条常态规则采用“合同成立时”4 倍 LPR（如 3.85% 对应 15.40%）。模型诚实揭示该跨期基准差异（属过渡期制度设计 <code>constructiveLeave</code> / 适用口径边界），不覆盖不规则变长计息期间、职业放贷人认定或借款合同无效等外部事实裁量。</li></ul>
+<hr>
+<h3>民法典第939–940条：物业服务合同约束力与前期合同提前终止</h3>
+<h4>一、模块与法源</h4>
+<ul><li>模块：<code>CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding</code></li><li>命名空间：<code>CnLaw.Semantics.PropertyBinding</code></li><li>法律编号：<code>cn_03_001</code></li><li>覆盖条款：939、940</li><li>法学复核状态：待复核</li></ul>
+<h4>官方规范依据</h4>
+<ol><li>《中华人民共和国民法典》，2020年5月28日通过，<br>2021年1月1日起施行。<br>最高人民法院网站2020年6月1日发布：<br>https://www.court.gov.cn/zixun/xiangqing/233181.html<br>直接依据为第939、940条。<br>第937、938、490、502条作为主体范围、合同形式、<br>合同成立与生效的相关规范背景。<br>第946–950条仅作为相邻制度边界，不在本模块登记。</li></ol>
+<ol><li>《最高人民法院关于审理物业服务纠纷案件具体应用法律<br>若干问题的解释》，法释〔2009〕8号，<br>2009年10月1日起施行：<br>https://www.court.gov.cn/zixun/xiangqing/67.html<br>原第1条涉及物业服务合同对业主的约束力。<br>该条仅作为历史规范背景。</li></ol>
+<ol><li>《最高人民法院关于修改〈最高人民法院关于在民事审判<br>工作中适用〈中华人民共和国工会法〉若干问题的解释〉<br>等二十七件民事类司法解释的决定》，法释〔2020〕17号，<br>2020年12月23日通过，2021年1月1日起施行：<br>https://www.court.gov.cn/zixun/xiangqing/282621.html<br>第十四部分删除原物业服务纠纷司法解释第1条等条款，<br>并修改司法解释名称。<br>不将已删除的原第1条作为2021年后案件的独立现行依据，<br>不将修订后重新编号的第1条误认为原第1条。</li></ol>
+<p>以下规则均为法条语义摘要，不是重新编写的法定原文。</p>
+<h4>二、S1：第939条 — 依法订约及主体资格</h4>
+<h4>中性审查问题</h4>
+<p>建设单位或者业主委员会订立物业服务合同后，<br>哪些已经查明的事实足以依据第939条认定合同对业主<br>具有法律约束力？未亲自签署合同与未依法订约，<br>是否应当作不同处理？</p>
+<h4>规范条件</h4>
+<p>本条分别规定两类路径：</p>
+<ol><li>建设单位依法与物业服务人订立前期物业服务合同。</li><li>业主委员会与业主大会依法选聘的物业服务人订立合同。</li></ol>
+<p>两类路径分别成立，不要求同时满足。</p>
+<p>模型另行记录合同生效及被主张约束力者的业主身份，<br>用于判断相关时点是否具有现实合同约束力。</p>
+<p>业主是否亲自签署合同不是上述两类路径的必要条件。</p>
+<h4>可执行模型</h4>
+<p><code>BindingFacts</code> 保存主体、合同类别、依法订约、<br>依法选聘、合同效力、业主身份及个人签署情况。</p>
+<ul><li><code>preliminaryRoute</code>：建设单位路径。</li><li><code>selectedRoute</code>：业主委员会路径。</li><li><code>route939</code>：第939条两类订约路径的析取。</li><li><code>binding939</code>：结合合同效力和业主身份核验约束力。</li></ul>
+<p>证据采用三值：</p>
+<div class="table-scroll"><table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td><code>yes</code></td><td>已满足本规则条件</td></tr><tr><td><code>no</code></td><td>已知存在阻断本规则的条件</td></tr><tr><td><code>unknown</code></td><td>尚不能确定本规则是否满足</td></tr></tbody></table></div>
+<p><code>no</code> 不表示合同当然无效，也不排除其他请求权基础。</p>
+<h4>最小反例</h4>
+<p>以建设单位路径的全部必要条件满足为基准：</p>
+<div class="table-scroll"><table><thead><tr><th>单独改变的事实</th><th>预期</th></tr></thead><tbody><tr><td>无改变，业主本人未签字</td><td>yes</td></tr><tr><td>依法订约改为否</td><td>no</td></tr><tr><td>依法订约证据缺失</td><td>unknown</td></tr><tr><td>物业服务人资格改为否</td><td>no</td></tr><tr><td>不属于前期物业服务合同</td><td>no</td></tr><tr><td>订约主体改为其他主体</td><td>no</td></tr><tr><td>订约主体身份不明</td><td>unknown</td></tr></tbody></table></div>
+<p>以业主委员会路径满足为另一基准：</p>
+<div class="table-scroll"><table><thead><tr><th>单独改变的事实</th><th>预期</th></tr></thead><tbody><tr><td>无改变，业主本人未签字</td><td>yes</td></tr><tr><td>依法选聘改为否</td><td>no</td></tr><tr><td>依法选聘证据缺失</td><td>unknown</td></tr><tr><td>合同尚未生效</td><td>no</td></tr><tr><td>合同效力不明</td><td>unknown</td></tr><tr><td>对象不是业主</td><td>no</td></tr><tr><td>对象的业主身份不明</td><td>unknown</td></tr><tr><td>订约主体改为业主一侧</td><td>no</td></tr></tbody></table></div>
+<p>最后一项仅表示不落入第939条列举的两类路径，<br>不能据此推导业主依法另行订约的合同无效。</p>
+<h4>全称定理与反例证明</h4>
+<p>以下定理均位于 <code>CnLaw.Semantics.PropertyBinding</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>定理</th><th>核验内容</th></tr></thead><tbody><tr><td><code>art939_binding_iff</code></td><td>两类主体、依法订约、依法选聘、合同效力及业主身份的充要条件</td></tr><tr><td><code>art939_personal_signature_irrelevant</code></td><td>个人签署事实不改变第939条路径判断</td></tr><tr><td><code>art939_missing_lawful_conclusion</code></td><td>依法订约证据缺失不能证成约束力</td></tr><tr><td><code>art939_not_effective</code></td><td>尚未生效时不输出现实约束力成立</td></tr><tr><td><code>s1_developer_counterexamples</code></td><td>建设单位路径的单变量反例</td></tr><tr><td><code>s1_committee_counterexamples</code></td><td>业委会路径的单变量反例</td></tr></tbody></table></div>
+<h4>其他合理解释及待复核事项</h4>
+<p>第939条主要解决合同约束力扩及业主的问题。<br>依法成立的合同是否已经生效，还可能受合同编通则、<br>附条件、附期限等规范影响。</p>
+<p>因此，本模块分别提供 <code>route939</code> 与 <code>binding939</code>，<br>避免把法定主体路径资格等同于任意时点的现实效力。</p>
+<p>需要法学复核：</p>
+<ul><li>如何认定具体物业服务人的主体资格。</li><li>依法选聘与依法订约认定所需的证据。</li><li>非第939条列举路径能否依据其他法律规范产生约束力。</li><li>合同成立、生效及可能的其他法律效力障碍。</li></ul>
+<p>不因本模块某一字段为否而直接宣告合同无效。<br>不判断表决人数、专有部分面积比例及选聘程序。</p>
+<p>目前未证成立法缺陷。</p>
+<h4>三、S2：第940条 — 前期物业服务合同提前终止</h4>
+<h4>中性审查问题</h4>
+<p>在前期物业服务合同约定期限届满之前，<br>业主委员会或者业主已经与新物业服务人订约，<br>但新合同尚未生效、恰逢届满生效或者届满后生效时，<br>是否均构成第940条意义上的提前终止？</p>
+<h4>规范条件</h4>
+<p>第940条关注新物业服务合同的生效时间，<br>而不是仅关注签署时间。</p>
+<p>本模型分别核验：</p>
+<ol><li>原合同属于建设单位依法订立的前期物业服务合同，<br>并具有被替代前的合同效力。</li><li>新合同业主一侧的订约主体为业主委员会或者业主。</li><li>对方具有新物业服务人的身份。</li><li>新合同已经依法成立并生效。</li><li>生效时间严格早于原合同约定的服务期限届满时间。</li></ol>
+<p>第4项中的订约成立、生效事实均由外部法律认定提供。<br>不将实际签署作为排除其他法定合同成立方式的绝对条件。</p>
+<p>第940条中的业主一侧订约主体，<br>不意味着任一业主均当然具有代表全体业主订约的权力。</p>
+<h4>时间与证据模型</h4>
+<p><code>Event.at t</code> 表示已经确认的实际法律事件时点，<br>而不是尚未实现的预定日期。</p>
+<p><code>Event.notOccurred</code> 表示已经确认事件尚未发生。<br><code>Event.unknown</code> 表示证据尚不能确定。</p>
+<p>约定届满时点由 <code>Option Nat</code> 表示，<br><code>none</code> 不填充为零。</p>
+<p>使用统一精确时间尺度。合同日期、期间计算、<br>当日截止时间及其他时间规范应先由外部事实认定转换。</p>
+<p>正常时间顺序下：</p>
+<p>成立时点 ≤ 生效时点 &lt; 约定届满时点</p>
+<p>属于第940条的提前终止时间条件。</p>
+<p>若生效记录早于成立记录，或者未成立却已有生效记录，<br>输出 unknown，保留追溯效力、其他成立方式或证据冲突复核。</p>
+<h4>最小反例</h4>
+<p>设原合同约定届满时点为20，<br>新合同成立时点为10，其他主体及法律条件均满足。</p>
+<div class="table-scroll"><table><thead><tr><th>单独改变的事实</th><th>预期</th></tr></thead><tbody><tr><td>生效时点19</td><td>yes</td></tr><tr><td>生效时点20</td><td>no</td></tr><tr><td>生效时点21</td><td>no</td></tr><tr><td>尚未生效</td><td>no</td></tr><tr><td>生效证据缺失</td><td>unknown</td></tr><tr><td>生效时点9，早于成立</td><td>unknown</td></tr><tr><td>新合同成立证据缺失</td><td>unknown</td></tr><tr><td>已确认未成立但有生效记录</td><td>unknown</td></tr><tr><td>原合同届满时点缺失</td><td>unknown</td></tr><tr><td>新订约主体改为业主一侧</td><td>yes</td></tr><tr><td>新订约主体改为其他主体</td><td>no</td></tr><tr><td>新订约主体身份不明</td><td>unknown</td></tr><tr><td>新物业服务人身份不成立</td><td>no</td></tr><tr><td>新物业服务人身份不明</td><td>unknown</td></tr><tr><td>原合同依法订约条件不满足</td><td>no</td></tr><tr><td>原合同依法订约证据缺失</td><td>unknown</td></tr></tbody></table></div>
+<p>以上 no 仅否定第940条提前终止路径，<br>不认定原合同必然继续有效。</p>
+<h4>全称定理与反例证明</h4>
+<p>以下定理均位于 <code>CnLaw.Semantics.PropertyBinding</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>定理</th><th>核验内容</th></tr></thead><tbody><tr><td><code>art940_earlyTermination_iff</code></td><td>提前终止的主体、旧合同及时间条件</td></tr><tr><td><code>art940_known_timing_iff</code></td><td>已知时点下成立、生效与严格届满边界</td></tr><tr><td><code>art940_not_effective</code></td><td>尚未生效不满足时间条件</td></tr><tr><td><code>art940_missing_effect</code></td><td>缺少生效证据</td></tr><tr><td><code>art940_missing_expiry</code></td><td>缺少原合同届满时点</td></tr><tr><td><code>art940_reversed_timing</code></td><td>时间记录逆序保留复核</td></tr><tr><td><code>art940_exact_expiry</code></td><td>恰逢届满不属于提前终止</td></tr><tr><td><code>art940_after_expiry</code></td><td>届满后生效不属于提前终止</td></tr><tr><td><code>art940_expiry_normalization_difference</code></td><td>日期标签规范化差异可能改变判断</td></tr><tr><td><code>s2_subject_counterexamples</code></td><td>主体及原合同依法订约反例</td></tr><tr><td><code>s2_effect_counterexamples</code></td><td>生效事件单变量反例</td></tr><tr><td><code>s2_evidence_counterexamples</code></td><td>成立、届满证据及记录冲突反例</td></tr></tbody></table></div>
+<h4>其他合理解释及待复核事项</h4>
+<p>应当区分两个不同的问题：</p>
+<ul><li>已查明的新合同生效时点恰好等于真实届满时点。</li><li>两份合同记载同一个日期，但其具体生效与届满时点不同。</li></ul>
+<p>对于第一个问题，本模型按第940条“届满前”的时间边界<br>采用严格比较，不把届满时点纳入提前终止。</p>
+<p>对于第二个问题，可能存在不同的合同解释或期间认定：</p>
+<ul><li>若真实届满时点为 d，在 d 生效不属于提前终止。</li><li>若真实届满时点为 d+1，在 d 生效满足时间条件。</li></ul>
+<p><code>art940_expiry_normalization_difference</code> 对照核验两种输入，<br>不自行确定其中哪一种合同解释正确。</p>
+<p>追溯生效、其他成立方式以及实际生效条件是否满足，<br>均应由法学复核和案件证据认定。</p>
+<p>本模块不据此认定法律漏洞，也不推定合同终止后<br>当然发生某一物业费、赔偿或交接法律后果。</p>
+<h4>四、相邻模块及范围隔离</h4>
+<p>固定基线已读取：<br><code>CnLaw/Semantics/CivilCommercial/Contracts/CoOwnerTerminatePropertyMgmt.lean</code>。</p>
+<p>该模块覆盖第946、949条。</p>
+<p>本模块仅新增第939、940条的规则核验，<br>不修改既有模块，不重复登记第946、949条。</p>
+<p>第947、948条的续聘、不定期合同，<br>第949、950条的退出移交、继续服务及物业费，<br>均属于本模块之外的法律判断。</p>
+<p>不修改全局导入、全局映射、生成审计文件或复核账本。</p>
+<h4>五、#1864 法源—解释—实际模型关联</h4>
+<p>本次返修仅基于 PR #1830 原头 <code>2dd960b3096f739f3bc180291f53ff777b5148c8</code> 的本模块和双语分片，<br>按 main <code>b87ece69ba37b53ddc4fd0ae3b78a38a76542f92</code> 的结构核验接口增加关联。<br>原有定理的名称、命题、证明、原模型函数及 S1/S2 边界不变；以下是作者的解释溯源，不是法律采纳结论。</p>
+<h4>版别与法源</h4>
+<p>民法典统一使用 <code>registered &quot;cn_03_001&quot;</code>、版别 <code>2020-05-28</code>，生效日为 <code>2021-01-01</code>，<br>不混用版别日和施行日。<code>source939</code> 和 <code>source940</code> 分别定位第939、940条第1款，逐字记录上述官方原文。<br><code>source937p2</code>、<code>source465p2</code>、<code>source490p2</code>、<code>source502p1</code> 分别对应主体范围、合同相对性的法定例外、<br>未采用书面形式但主要义务已履行并获接受的合同成立路径、成立与生效的区分，均为相关条款而非新增覆盖条款。</p>
+<p><code>historicalPropertyArticle1</code> 定位法释〔2009〕8号原第1条，2009-04-20通过、2009-10-01施行；<br>其身份用待登记键 <code>property_service_disputes_2009</code> 及官方完整法名表示，不虚构已登记法律编号。<br>原第1条依据法释〔2020〕17号第十四部分第3项自2021-01-01删除，<br>仅以 <code>historicalText</code> 角色作为第939条的历史对照，不将现行解释第1条或旧文本作为本模型的现行裁判依据。<br>官方来源同第一节；历史来源的国家库版本匹配及个案过渡适用仍待核验。</p>
+<h4>实际模型与明列主体</h4>
+<p>以下声明均位于 <code>CnLaw.Semantics.PropertyBinding</code>。<br><code>LegalModel.expected</code> 保存原来的可执行判断及类型化主体名单，不另造与原规则平行的期望函数。</p>
+<div class="table-scroll"><table><thead><tr><th>场景</th><th>法源绑定</th><th>实际判断/表示</th></tr></thead><tbody><tr><td>S1</td><td><code>signer939Model</code>、<code>signer939Mapping</code></td><td>建设单位 <code>Signer.developer</code>；业主委员会 <code>Signer.committee</code></td></tr><tr><td>S1</td><td><code>route939ModelBinding</code></td><td><code>preliminaryRoute</code>、<code>selectedRoute</code>、<code>route939</code>、<code>roleEvidence</code></td></tr><tr><td>S1</td><td><code>binding939ModelBinding</code></td><td><code>binding939</code>、<code>BindingFacts</code>；命题 <code>art939_binding_iff</code> 等</td></tr><tr><td>S2</td><td><code>replacementSigner940Model</code>、<code>replacementSigner940Mapping</code></td><td>业主委员会 <code>Signer.committee</code>；业主 <code>Signer.owners</code></td></tr><tr><td>S2</td><td><code>timing940ModelBinding</code></td><td><code>replacementSigner</code>、<code>timing940</code>、<code>Event</code>；命题 <code>art940_known_timing_iff</code>、<code>art940_expiry_normalization_difference</code> 等</td></tr><tr><td>S2</td><td><code>earlyTermination940ModelBinding</code></td><td><code>earlyTermination940</code>、<code>TransitionFacts</code>；命题 <code>art940_earlyTermination_iff</code> 等</td></tr></tbody></table></div>
+<p>两份 <code>EnumerationMapping</code> 各自指向本条实际 <code>LegalModel (List Signer)</code>，按原文逐项建立对应；<br>具备非空、不重复、完整覆盖的证明字段。新增匿名全称对照分别检验两个名单与原 <code>route939</code>（其他条件满足）<br>及 <code>replacementSigner</code> 的一致性。第940条建设单位是原前期合同的主体，不进入新合同主体名单；<br>第939条的两种路径也不互换前期合同与依法选聘的条件。</p>
+<p><code>Signer</code> 是主体类别而非动作；<code>Evidence</code> 是证据状态，<code>Event</code> 是事件发生及其时点的证据表示，均标记 <code>legal_non_action</code>，<br>不需要动作适配器。<code>Evidence</code> 的三种状态、<code>Event</code> 的三种记录形式、<code>Signer.other</code>、<code>Signer.unknown</code> 并非法定明列项，<br>仅就这些构造子记录非明列理由；不把明列的建设单位、业主委员会、业主标为辅助。物业服务人资格在原模型中仍是外部证据，<br>不另造第937条的资格判定或把证据值冒充主体枚举。纯三值运算及其代数引理、三个固定测试输入为辅助；其余实质判断和记录类型均保留法源绑定。</p>
+<h4>回归与分歧保留</h4>
+<p>新增 <code>example</code> 直接执行绑定的实际函数（不是替代原定理）：</p>
+<div class="table-scroll"><table><thead><tr><th>对照输入（其余条件满足）</th><th>原规则预期</th></tr></thead><tbody><tr><td>第939条前期合同有效 / 未生效 / 效力缺证</td><td>yes / no / unknown</td></tr><tr><td>第940条原前期合同有效 / 未生效 / 效力缺证</td><td>yes / no / unknown</td></tr><tr><td>新合同成立时点即生效时点19，原合同届满20</td><td>yes</td></tr><tr><td>仅成立、尚未生效</td><td>no</td></tr><tr><td>生效恰逢真实届满时点20</td><td>no</td></tr><tr><td>生效证据缺失</td><td>unknown</td></tr></tbody></table></div>
+<p>另以 <code>timing940ModelBinding.expected.2</code> 重用原 <code>art940_expiry_normalization_difference</code>：<br>同一真实生效时点 d，实际届满 d 与 d+1 分别给出 no 与 yes，保留原分歧的两端，不选定合同日期标签解释。<br>原 <code>art940_reversed_timing</code> 的追溯效力或证据冲突待核分支也不改变。<br>同一日历日不必然代表同一精确时点；本模型不新增日历换算或选聘表决程序。<br>这些对照和全部原证明须在实际候选版本用 Lean 内核和结构核验器验收；<br>结构通过不等于法学复核、版别对齐或抽取 Norm 一致。旧解释的待登记身份不得自动转为已确认法源。</p>
+<hr>
+<h3>物业服务委托、履行与信息公开（民法典第941—943条）</h3>
+<ul><li>模块：<code>CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation</code></li><li>命名空间：<code>CnLaw.Semantics.PropertyDelegation</code></li><li>法律标识：<code>cn_03_001</code></li></ul>
+<h4>一、法源与版本</h4>
+<ol><li>《中华人民共和国民法典》第941—943条。<br>2020年5月28日通过，2021年1月1日起施行。<br><a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">最高人民法院公布文本</a>，<br>网页发布日期2020年6月1日。</li></ol>
+<ol><li>《最高人民法院关于修改〈最高人民法院关于在民事审判工作中适用<br>〈中华人民共和国工会法〉若干问题的解释〉等二十七件民事类<br>司法解释的决定》，法释〔2020〕17号。<br>2020年12月23日通过，2020年12月29日公布，<br>2021年1月1日起施行。<br><a href="https://www.court.gov.cn/zixun/xiangqing/282621.html" target="_blank" rel="noopener">最高人民法院官方文本</a>。</li></ol>
+<ol><li>修正决定第十四部分涉及物业服务纠纷司法解释。<br>原司法解释第2条关于全部委托合同的效力规定、<br>原第3条关于物业服务履行及违约责任的规定均已删除。<br>不将其直接作为2021年以后独立有效的司法解释条款。</li></ol>
+<ol><li><a href="https://www.court.gov.cn/zixun/xiangqing/67.html" target="_blank" rel="noopener">2009年物业服务纠纷司法解释原始文本</a><br>仅用于历史版本对照，不据此直接推导本模块的现行法结论。</li></ol>
+<p>本模块为上述法源的语义抽象，不是法条逐字转载，<br>亦不处理民法典施行前事实的时间效力问题。</p>
+<h4>二、证据状态与解释原则</h4>
+<p><code>Fact</code> 区分：</p>
+<div class="table-scroll"><table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td><code>yes</code></td><td>对应事实或评价条件已经得到肯定认定</td></tr><tr><td><code>no</code></td><td>对应事实或评价条件已经得到否定认定</td></tr><tr><td><code>unknown</code></td><td>证据不足或者法律评价尚未确定</td></tr></tbody></table></div>
+<p>合取采用明确否定优先规则：存在已经确定的不满足条件，<br>整体不能获得肯定结果；没有明确否定但存在未知条件时，<br>整体仍为未知。</p>
+<p><code>DutyCheck</code> 区分已满足、未满足、待认定、不触发四种结果。<br>不触发不等于履行完毕，证据缺失不等于违约成立。</p>
+<p>全部字段均为外部事实认定或法律评价结果。<br>不以形式化程序替代举证责任分配、证据审查或者司法裁量。</p>
+<h4>三、S1：专项委托与全部转委托（第941条）</h4>
+<h4>S1.1 特定专项事项的对业主责任</h4>
+<p>第941条第1款的核验对象为具体委托事项。</p>
+<p>模型分别核验：</p>
+<ul><li>是否属于物业服务区域内的部分专项服务事项；</li><li>接受委托者是否为专业性服务组织或者其他第三人；</li><li>原物业服务人是否因此仍承担对业主的责任。</li></ul>
+<p>专业性服务组织与其他第三人均进入条文规定的责任路径。<br>不因第三人承担具体履行工作而免除物业服务人的相应责任。</p>
+<p><code>responsibilityToOwners</code> 的否定结果仅表示本款责任路径<br>未被肯定，不排除其他合同责任或者侵权责任。</p>
+<p><strong>中性审查问题：</strong></p>
+<p>某项工作属于专业服务，是否意味着原物业服务人<br>已经退出其对业主的履行责任关系？</p>
+<p><strong>反例及边界：</strong></p>
+<div class="table-scroll"><table><thead><tr><th>专项事项</th><th>接受委托者</th><th>第941条第1款结果</th></tr></thead><tbody><tr><td>是</td><td>专业性服务组织</td><td>肯定</td></tr><tr><td>是</td><td>其他第三人</td><td>肯定</td></tr><tr><td>是</td><td>非第三人</td><td>否定</td></tr><tr><td>否</td><td>专业性服务组织</td><td>否定</td></tr><tr><td>未知</td><td>专业性服务组织</td><td>未知</td></tr><tr><td>是</td><td>未知</td><td>未知</td></tr></tbody></table></div>
+<p>第二行说明专业性不是第三人责任路径的唯一条件。<br>第三、四行分别改变一个事实条件。<br>第五、六行保留证据不足边界。</p>
+<p><strong>其他合理解释与待复核事项：</strong></p>
+<p>专项服务范围、专业资质要求及第三人身份应结合实际工作、<br>合同安排和相关行业规范认定。第941条的责任保留<br>不能解释为对所有外包行为的无条件合法性确认。</p>
+<p>不推定物业服务人与第三人承担连带责任。</p>
+<p>对应定理：<code>art941_rules</code>、<code>art941_cases</code>。</p>
+<h4>S1.2 全部委托与拆分全部委托</h4>
+<p>第941条第2款禁止两种整体安排：</p>
+<ul><li>将应当提供的全部物业服务转委托给第三人；</li><li>将全部物业服务拆分后分别转委托给第三人。</li></ul>
+<p>以物业服务人应承担的完整服务范围为比较对象，<br>而不是以外包合同数量或者某一专项服务的名称为依据。</p>
+<p><strong>中性审查问题：</strong></p>
+<p>若各份外包合同单独看来均只涉及专项服务，<br>但合计覆盖全部应提供的物业服务，<br>是否仍需独立核验第941条第2款？</p>
+<p><strong>反例及边界：</strong></p>
+<div class="table-scroll"><table><thead><tr><th>整体委托安排</th><th>禁止性判断</th></tr></thead><tbody><tr><td>已认定不属于全部转委托</td><td>否定</td></tr><tr><td>全部转委托</td><td>肯定</td></tr><tr><td>拆分全部转委托</td><td>肯定</td></tr><tr><td>整体范围未查明</td><td>未知</td></tr></tbody></table></div>
+<p>在拆分全部委托的安排中，特定专项委托仍可满足<br>第1款的责任条件。禁止性判断不会覆盖该责任判断。</p>
+<p><strong>其他合理解释与待复核事项：</strong></p>
+<p>对于保留名义管理但实际工作全部交由第三人的安排，<br>可分别考察合同约定的职责分配与实际履行情况。<br>对于保留实质管理职责的安排，是否构成全部转委托，<br>仍须根据具体服务范围认定。</p>
+<p>本模型不设定外包比例阈值，不以合同份数代替实质判断，<br>不直接判定转委托合同无效。</p>
+<p>对应定理：<code>art941_rules</code>、<br><code>art941_split_preserves_responsibility</code>、<code>art941_cases</code>。</p>
+<h4>四、S2a：物业维护及合理安全措施（第942条第1款）</h4>
+<p>分别核验：</p>
+<ol><li>共有部分维修；</li><li>养护；</li><li>清洁；</li><li>绿化；</li><li>共有部分经营管理；</li><li>基本秩序维护；</li><li>保护业主人身安全的合理措施；</li><li>保护业主财产安全的合理措施。</li></ol>
+<p>前述评价均结合合同约定、物业使用性质及适用规范。</p>
+<p>如具体物业不需要某类工作，应由外部法律评价确认该项<br>义务已经得到适当处理，不因缺少对应施工或者服务记录<br>自动判定履行不足。</p>
+<p>安全措施核验独立于事故是否实际发生。</p>
+<p><strong>中性审查问题：</strong></p>
+<p>其他物业服务均已适当履行时，<br>是否仍应独立审查人身安全和财产安全保护措施的合理性？</p>
+<p><strong>反例及边界：</strong></p>
+<ul><li>全部八项均满足：整体核验为肯定。</li><li>仅维修不满足：整体核验为否定。</li><li>仅人身安全措施不满足：整体核验为否定。</li><li>仅财产安全措施不满足：安全措施核验为否定。</li><li>仅人身安全措施证据未知：安全措施核验为未知。</li><li>仅基本秩序证据未知：整体核验为未知。</li></ul>
+<p><strong>其他合理解释与待复核事项：</strong></p>
+<p>合理措施可因风险可预见性、合同内容、物业性质、<br>服务人实际控制能力和专业标准而不同。</p>
+<p>事故发生不能单独证明违反合理安全措施义务；<br>没有发生事故也不能单独证明已经履行该义务。</p>
+<p>不计算赔偿，不判断侵权因果关系，不设结果保证责任，<br>不推定物业服务人承担连带责任。</p>
+<p>对应定理：<code>art942_safety</code>、<code>art942_rules</code>、<br><code>art942_service_cases</code>。</p>
+<h4>五、S2b：违法行为的处置（第942条第2款）</h4>
+<p>触发条件：</p>
+<ul><li>行为发生于物业服务区域内；</li><li>属于违反有关法律法规的行为。</li></ul>
+<p>治安、环保、消防为条文列举的领域，<br>不将其处理为封闭的三项枚举。</p>
+<p>触发后分别核验：</p>
+<ul><li>是否及时采取合理措施制止；</li><li>是否向有关行政主管部门报告；</li><li>是否协助处理。</li></ul>
+<p>三项义务不能互相替代。<br>各项行为的具体时机、可行性及适当性由外部认定。</p>
+<p><strong>中性审查问题：</strong></p>
+<p>物业服务人已采取合理措施制止违法行为，<br>是否仍需审查报告及协助处理义务？</p>
+<p><strong>单变量反例：</strong></p>
+<div class="table-scroll"><table><thead><tr><th>区域内</th><th>违法</th><th>制止</th><th>报告</th><th>协助</th><th>整体结果</th></tr></thead><tbody><tr><td>是</td><td>是</td><td>是</td><td>是</td><td>是</td><td>已满足</td></tr><tr><td>是</td><td>是</td><td>否</td><td>是</td><td>是</td><td>未满足</td></tr><tr><td>是</td><td>是</td><td>是</td><td>否</td><td>是</td><td>未满足</td></tr><tr><td>是</td><td>是</td><td>是</td><td>是</td><td>否</td><td>未满足</td></tr><tr><td>否</td><td>是</td><td>是</td><td>是</td><td>是</td><td>不触发</td></tr><tr><td>是</td><td>否</td><td>是</td><td>是</td><td>是</td><td>不触发</td></tr><tr><td>是</td><td>未知</td><td>是</td><td>是</td><td>是</td><td>待认定</td></tr><tr><td>是</td><td>是</td><td>是</td><td>是</td><td>未知</td><td>待认定</td></tr></tbody></table></div>
+<p>制止不足时，报告行为仍可能独立满足；<br>报告不足时，制止行为仍可能独立满足。</p>
+<p><strong>其他合理解释与待复核事项：</strong></p>
+<p>合理制止不必然意味着实际消除违法状态。<br>报告部门的确定、报告时机、是否已经存在行政处置，<br>以及协助处理的现实可行性，均可能影响具体履行评价。</p>
+<p>对于已经即时停止的行为或者客观无法采取某项措施的情形，<br>应结合条文目的及适用规范评价，不在模型内预设自动免责。</p>
+<p>本条不授予物业服务人行政强制或者处罚权限。</p>
+<p>对应定理：<code>art942_individual</code>、<code>art942_rules</code>、<br><code>art942_response_boundary</code>、<code>art942_response_cases</code>。</p>
+<h4>六、S2c：公开与报告（第943条）</h4>
+<h4>信息内容</h4>
+<p>将法定内容分解为十项证据条件：</p>
+<ol><li>服务事项；</li><li>负责人员；</li><li>质量要求；</li><li>收费项目；</li><li>收费标准；</li><li>履行情况；</li><li>维修资金使用情况；</li><li>业主共有部分经营情况；</li><li>业主共有部分收益情况；</li><li>其他依法应纳入的信息。</li></ol>
+<p>第10项保留条文开放性，不将列举内容视为穷尽。<br>是否存在其他依法应公开、报告的信息须由外部认定。</p>
+<h4>三个独立渠道</h4>
+<div class="table-scroll"><table><thead><tr><th>渠道</th><th>核验条件</th></tr></thead><tbody><tr><td>向业主公开</td><td>定期性、方式合理性、信息内容</td></tr><tr><td>向业主大会报告</td><td>接收主体义务认定、定期性、信息内容</td></tr><tr><td>向业主委员会报告</td><td>接收主体义务认定、定期性、信息内容</td></tr></tbody></table></div>
+<p>各渠道分别使用其实际提供的信息证据。</p>
+<p>向业主公开的信息完整，不自动证明组织报告内容完整；<br>向其中一个组织报告，不自动证明已向另一个组织报告。</p>
+<p><strong>中性审查问题：</strong></p>
+<p>收费标准已经公开，但共有部分收益尚未公开，<br>或者业主大会已经收到报告而业主委员会尚未收到报告，<br>是否足以认定第943条全部义务已经履行？</p>
+<p><strong>反例及边界：</strong></p>
+<div class="table-scroll"><table><thead><tr><th>单项变化</th><th>对应核验结果</th></tr></thead><tbody><tr><td>全部信息均完整</td><td>肯定</td></tr><tr><td>仅收费项目不完整</td><td>否定</td></tr><tr><td>仅收费标准不完整</td><td>否定</td></tr><tr><td>仅共有部分收益不完整</td><td>否定</td></tr><tr><td>仅维修资金信息未知</td><td>未知</td></tr><tr><td>其他依法应提供的信息尚未认定</td><td>未知</td></tr><tr><td>仅公开定期性不足</td><td>否定</td></tr><tr><td>仅公开方式不合理</td><td>否定</td></tr><tr><td>仅公开方式证据未知</td><td>未知</td></tr><tr><td>仅组织报告定期性不足</td><td>未满足</td></tr><tr><td>仅组织报告定期性未知</td><td>待认定</td></tr><tr><td>仅组织报告收益信息不完整</td><td>未满足</td></tr><tr><td>组织接收义务未知</td><td>待认定</td></tr><tr><td>已依法认定该接收义务不触发</td><td>不触发</td></tr></tbody></table></div>
+<p><strong>其他合理解释与待复核事项：</strong></p>
+<ul><li>公开的具体周期应结合适用规范及合同确定，<br>不预设每月、每季度或每年的统一期限。</li><li>线上或者线下公开能否满足合理方式要求，<br>应结合业主实际获取信息的条件判断。</li><li>业主大会或业主委员会尚未成立时，<br>应审查是否存在替代性报告渠道、延期履行<br>或其他适用规范。</li><li>组织尚未成立本身不自动转换为 <code>recipientRequired = no</code>。<br>尚未形成法律评价时，应使用 <code>unknown</code>。</li></ul>
+<p>不以第943条直接推导物业费拒付权、费用减免比例、<br>合同解除权或者损害赔偿数额。</p>
+<p>对应定理：<code>art943_information</code>、<code>art943_rules</code>、<br><code>art943_recipient_boundary</code>、<code>art943_information_cases</code>、<br><code>art943_channel_cases</code>。</p>
+<h4>七、完整定理映射</h4>
+<p>下列名称均以 <code>CnLaw.Semantics.PropertyDelegation.</code> 为前缀。</p>
+<div class="table-scroll"><table><thead><tr><th>定理</th><th>核验内容</th></tr></thead><tbody><tr><td><code>both_yes_iff</code></td><td>三值合取的肯定条件</td></tr><tr><td><code>checkWhen_met_iff</code></td><td>条件义务满足的充要条件</td></tr><tr><td><code>checkWhen_boundary</code></td><td>不触发与触发证据未知的全称边界</td></tr><tr><td><code>art941_rules</code></td><td>专项责任与整体禁止的双向全称规则</td></tr><tr><td><code>art941_split_preserves_responsibility</code></td><td>拆分全部委托不消除专项责任</td></tr><tr><td><code>art941_cases</code></td><td>委托类型、第三人类型及证据缺失反例</td></tr><tr><td><code>art942_safety</code></td><td>人身、财产合理安全措施</td></tr><tr><td><code>art942_individual</code></td><td>制止、报告、协助独立核验</td></tr><tr><td><code>art942_rules</code></td><td>第942条两款的全称规则</td></tr><tr><td><code>art942_response_boundary</code></td><td>区域外或无违法行为的全称边界</td></tr><tr><td><code>art942_service_cases</code></td><td>物业维护与安全措施单变量反例</td></tr><tr><td><code>art942_response_cases</code></td><td>违法行为处置单变量反例</td></tr><tr><td><code>art943_information</code></td><td>全部列举及其他适用信息的完整性</td></tr><tr><td><code>art943_rules</code></td><td>公开、业主大会报告、业委会报告分别核验</td></tr><tr><td><code>art943_recipient_boundary</code></td><td>接收主体义务未知或不触发的全称边界</td></tr><tr><td><code>art943_information_cases</code></td><td>信息缺失与明确不足反例</td></tr><tr><td><code>art943_channel_cases</code></td><td>公开及报告渠道履行反例</td></tr></tbody></table></div>
+<p>覆盖登记分别采用 <code>art941_rules</code>、<code>art942_rules</code>、<br><code>art943_rules</code>，每条法律条文登记一个代表定理。</p>
+<h4>八、#1864 法源—解释—实际模型关联</h4>
+<p>本次架构返修以公开头 <code>2dd960b3096f739f3bc180291f53ff777b5148c8</code><br>及 <code>b87ece69ba37b53ddc4fd0ae3b78a38a76542f92</code> 的核验接口为依据。<br>保留上述全部原定理、反例、证据不足分支与其他合理解释；不变更其前提、结论或计算式。</p>
+<ul><li><code>source941First</code> / <code>source941Second</code>、<code>source942First</code> / <code>source942Second</code>、<br><code>source943</code>（第943条唯一一款）及 <code>source285First</code> 均使用 <code>cn_03_001</code>、<br>版别键 <code>2020-05-28</code>，施行日仍为 <code>2021-01-01</code>。两者不得混用：固定 main<br><code>b87ece69ba37b53ddc4fd0ae3b78a38a76542f92</code> 的<br><code>CnLaw/Generated/CivilCommercial/NormVerify.lean</code> 中 <code>NormSemanticsPilot.civilCode</code><br>及紧随其后的施行日校验分别确认这两个日期。六处引文逐款核对上述民法典官方正文。<br><code>source285First</code> 仅作为第943条解释的体系关联法源：第285条第1款另有<br>接受业主监督及及时答复询问的规定。本卡不另行裁判该答复义务，<br>不将接受监督等同于公开报告已经履行，也不以监督外包者替代第941条的对业主责任。</li><li><code>reading941First</code>、<code>reading941Second</code>、<code>reading942First</code>、<code>reading942Second</code>、<br><code>reading943</code> 明列文义及体系解释、适用边界、建模约定与外部事实。<br>第941、942条两款互为关联法源但不是相互替代条件。<br>法释〔2020〕17号第十四部分第3项明确删除原解释第2、3条等条文；<br>该决定仍仅作上述历史修正说明，不虚构待登记编号或现行条款。</li><li><code>specialResponsibilityModel</code>、<code>thirdPartyModel</code>、<code>totalProhibitionModel</code>，<br><code>servicePerformanceModel</code>、<code>safetyMeasuresModel</code>、<code>violationTriggerModel</code>、<br><code>violationResponseModel</code>、<code>informationCompletenessModel</code>、<code>ownerDisclosureModel</code>、<br><code>organizationReportModel</code> 的 <code>expected</code> 直接使用原实际函数，<br>从而关联其输入结构、中间判断及原定理命题。<br><code>art941RuleStatementModel</code>、<code>art942RuleStatementModel</code>、<code>art943RuleStatementModel</code><br>直接保存原代表定理的完整全称命题，分别由 <code>art941_bound_rule_statement</code>、<br><code>art942_bound_rule_statement</code>、<code>art943_bound_rule_statement</code> 复用原证明。</li></ul>
+<div class="table-scroll"><table><thead><tr><th>法定明列对象</th><th>实际模型及 <code>EnumerationMapping</code>（后缀 <code>Mapping</code>）</th><th>表示角色</th></tr></thead><tbody><tr><td>941(1) 专业性服务组织、其他第三人</td><td><code>delegationRecipients</code></td><td>非动作（接收主体）</td></tr><tr><td>941(2) 全部转委托、支解后分别转委托</td><td><code>prohibitedArrangements</code></td><td>动作</td></tr><tr><td>942(1) 维修、养护、清洁、绿化、经营管理、维护基本秩序、合理保护措施</td><td><code>serviceActions</code></td><td>动作</td></tr><tr><td>942(1) 人身、财产</td><td><code>safetyInterests</code></td><td>非动作（保护对象）</td></tr><tr><td>942(2) 治安、环保、消防</td><td><code>listedViolationDomains</code></td><td>非动作（开放列举的领域）</td></tr><tr><td>942(2) 制止、报告、协助处理</td><td><code>responseActions</code></td><td>动作</td></tr><tr><td>943 明列信息（经营与收益一词组对应两字段）</td><td><code>listedInformation</code></td><td>非动作（信息对象）</td></tr><tr><td>943 业主、业主大会、业主委员会</td><td><code>disclosureChannels</code></td><td>非动作（信息接收主体）</td></tr><tr><td>943 公开、报告</td><td><code>disclosureActions</code></td><td>动作</td></tr></tbody></table></div>
+<p>以上九组映射均绑定各自真实列表模型；词组按同版同款正文匹配。<br><code>Recipient.notThirdParty</code> / <code>Recipient.unknown</code> 与<br><code>OverallArrangement.notTotalDelegation</code> / <code>OverallArrangement.unknown</code><br>仅是反面或未知证据分支，不冒充法定明列词项。<br>其他适用信息仍由 <code>otherApplicableInformation</code> 保留，违法领域仍是开放列举，<br>不得用新列表将 <code>coveredViolation</code> 限制为三类。<code>Fact</code>、<code>DutyCheck</code>、<br>通用合取和条件评估及其纯逻辑定理、全肯定合成测试夹具仅属非法律辅助；<br>其余实际法律判断均关联模型。</p>
+<p><code>arrangementActionAdapter</code>、<code>serviceActionAdapter</code>、<code>responseActionAdapter</code>、<br><code>disclosureActionAdapter</code> 是与原文绑定的共享动作适配。共享词汇只表达抽象概念，<br>例如维修、养护、清洁、绿化属于不同的专题义务但都可抽象为管理，<br>拆分转委托对应拆分和委托概念；不能从抽象列表推导授权、同义替代、执行顺序或法律效果。</p>
+<p>新增回归与证据桥接定理：</p>
+<div class="table-scroll"><table><thead><tr><th>定理（同上命名空间）</th><th>审查内容</th></tr></thead><tbody><tr><td><code>art941_bound_slices</code></td><td>两类第三人和两种禁止安排的明列值进入原判断</td></tr><tr><td><code>art942_service_slice</code></td><td>全称：七类动作的实际证据合取等于原八项履行核验</td></tr><tr><td><code>art942_safety_slice</code></td><td>全称：人身、财产两保护对象对应原合理措施核验</td></tr><tr><td><code>art942_response_slice</code></td><td>全称：明列处置的合取和三个独立判断等于原函数</td></tr><tr><td><code>art943_information_slice</code></td><td>全称：明列信息加开放项等于原十项完整性核验</td></tr><tr><td><code>art943_channel_slice</code></td><td>全称：各渠道的动作及评价分别对应原公开与报告函数</td></tr><tr><td><code>art943_independent_channel_case</code></td><td>公开及大会报告充分不能补足业委会报告不足或未知</td></tr></tbody></table></div>
+<p>原有分歧及待复核事项继续适用：名义管理与实质职责、合理措施与事故结果、<br>实际制止与合理措施、报告方式与周期、组织未成立的替代渠道均需外部认定；<br>结构符合性不代表法律解释获采纳。</p>
+<h4>v3 补充：第942条第2款明列领域与实际违法认定的桥接</h4>
+<p><code>listedViolationDomains</code> 与原 <code>listedViolationDomainsMapping</code> 仍只列出原文<br>“治安”“环保”“消防”，不把“等”或其他领域伪造为明列词项。<br>新增 <code>ViolationDomainFindings</code> 记录同一待核验行为在三个明列领域的外部<br>违法认定以及 <code>otherApplicable</code>（其他依法适用的违法行为认定）。<br>四项均为违法认定，不是领域归属或是否存在行政处罚的标签；某行为属于消防<br>等领域，不等于已经违反相关法律法规。<code>no</code> 须有外部否定认定，未核验为 <code>unknown</code>，<br>不得默认其他领域为 <code>no</code>。其他领域的法律适用范围仍须在外部确定。</p>
+<p>实际求值链：<code>listedViolationDomains.expected</code> 经 <code>domainViolationFinding</code> 读取<br>各类型化领域的外部认定，加上开放项 <code>otherApplicable</code>，由 <code>domainCoveredViolation</code><br>作三值存在性汇总。有任一肯定即为肯定；全部否定才为否定；其余为未知。<br><code>violationEvidenceForDomains</code> 只将汇总结果写入原 <code>coveredViolation</code> 字段；<br>保留区域内、及时合理制止、行政主管部门报告、协助处理四项证据不变。<br><code>violationResponseForDomains</code> 随后实际调用原 <code>violationResponse</code>，不是只输出领域列表。<br>传入的旧汇总字段不作为第二个前提或覆盖新认定的依据；原五字段接口、原定理、<br>原条件和原法律效果均保留。调用者亦可对转换后的证据分别执行原三个独立处置判断。<br><code>domainViolationFindingModel</code>、<code>domainCoveredViolationModel</code>、<br><code>violationEvidenceForDomainsModel</code>、<code>violationResponseForDomainsModel</code><br>均使用第942条第2款原版别法源和解释 <code>reading942Second</code>，绑定实际函数。</p>
+<p>中性审查问题：若行为涉及消防，但没有确立违法事实，能否仅凭领域归属触发<br>三项处置义务？若已认定存在其他依法适用的违法行为，三项明列领域均不成立，<br>能否仅凭它不在明列领域中排除处置义务？领域与相关法律法规适用的争议仍须外部认定。</p>
+<p>以下对照均以区域内、三项处置充分为基准，另有标注的除外：</p>
+<div class="table-scroll"><table><thead><tr><th>治安违法</th><th>环保违法</th><th>消防违法</th><th>其他适用违法</th><th>变化或结果</th></tr></thead><tbody><tr><td>否</td><td>否</td><td>否</td><td>否</td><td>不触发（领域归属不等于违法）</td></tr><tr><td>是</td><td>否</td><td>否</td><td>否</td><td>已满足</td></tr><tr><td>否</td><td>是</td><td>否</td><td>否</td><td>已满足</td></tr><tr><td>否</td><td>否</td><td>是</td><td>否</td><td>已满足</td></tr><tr><td>否</td><td>否</td><td>否</td><td>是</td><td>已满足，开放项独立触发</td></tr><tr><td>未知</td><td>否</td><td>否</td><td>否</td><td>待认定</td></tr><tr><td>否</td><td>未知</td><td>否</td><td>否</td><td>待认定</td></tr><tr><td>否</td><td>否</td><td>未知</td><td>否</td><td>待认定</td></tr><tr><td>否</td><td>否</td><td>否</td><td>未知</td><td>待认定</td></tr><tr><td>是</td><td>未知</td><td>否</td><td>否</td><td>已满足，其他领域未知不消除肯定认定</td></tr><tr><td>未知</td><td>未知</td><td>未知</td><td>是</td><td>已满足</td></tr><tr><td>否</td><td>否</td><td>否</td><td>是</td><td>仅区域改为否：不触发；改为未知：待认定</td></tr><tr><td>否</td><td>否</td><td>否</td><td>是</td><td>仅制止、报告或协助任一改为否：未满足；协助改为未知：待认定</td></tr></tbody></table></div>
+<p>新增定理（同上命名空间）：<code>art942_domain_response_iff</code>（全称实际处置条件）、<br><code>art942_domain_response_preserved</code>（汇总相同时保持全部四种处置结果）、<br><code>art942_domain_legacy_coverage</code>（每一原输入仍存在可表示的领域认定组合，<br>仅为逻辑见证，不据此推定实际领域事实）、<code>art942_domain_selection_cases</code><br>（同一组不同外部认定按领域选择）及 <code>art942_domain_response_cases</code>（上述反例）。<br>原有分歧及待复核事项保持，不推定行政强制权限、损害、连带责任或新增免责条件。</p>
+<hr>
+<h3>民法典第947—948条：物业服务合同续聘、拒续与不定期继续</h3>
+<h4>一、模块与法源</h4>
+<ul><li>模块：<code>CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal</code></li><li>命名空间：<code>CnLaw.Semantics.PropertyRenewal</code></li><li>法律编号：<code>cn_03_001</code></li><li>对应条文：第947条、第948条。</li><li>核对日期：2026-12-13。</li></ul>
+<p>《中华人民共和国民法典》于2020年5月28日通过，<br>自2021年1月1日起施行。</p>
+<p>官方原文：<br>https://www.court.gov.cn/zixun/xiangqing/233181.html</p>
+<p>配套司法解释：</p>
+<p>《最高人民法院关于审理物业服务纠纷案件适用法律若干问题的解释》，<br>2009年4月20日通过，2020年12月23日修正，<br>相关修正自2021年1月1日起施行。</p>
+<p>修正依据：法释〔2020〕17号。</p>
+<p>最高人民法院修改决定：<br>https://www.court.gov.cn/zixun/xiangqing/282621.html</p>
+<p>上海市房屋管理部门公布的修正后文本：<br>https://962121.fgj.sh.gov.cn/wyweb/web/UploadFiles/pdf/230317155537793.pdf</p>
+<p>2009年原始版本，仅供历史比较：<br>https://www.court.gov.cn/zixun/xiangqing/67.html</p>
+<p>修正后解释第1—5条未直接补充第947、948条的<br>90日、60日通知期限及通知不足时的解除生效规则。</p>
+<p>其中第3条处理合同权利义务终止后未提供服务期间的<br>预收物业费返还问题，属于后续法律效果，不在本模块计算。</p>
+<p>不得将2009年原解释中已删除的条款直接作为现行规则使用。</p>
+<h4>法源—解释—实际模型关联（#1864）</h4>
+<p>按 <code>cn_03_001</code>、版别 <code>2020-05-28</code>（2021-01-01施行）、条号及款号，<br><code>sourceArt947p1</code>、<code>sourceArt947p2</code>、<code>sourceArt948p1</code>、<code>sourceArt948p2</code><br>分别保存上轮已引用的四款原文。本次附件未含固定 main 的法源语料，<br>未重新核验真实 Norm 关联或逐字来源。<code>LegalModel.reading</code> 为带法源的<br><code>Interpretation.Reading</code>；解释说明不是采纳或权威认定。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>类型化绑定及实际判断</th></tr></thead><tbody><tr><td>947(1)</td><td><code>renewalBinding</code>：<code>renewalDuty</code>、<code>renewalCompleted</code></td></tr><tr><td>947(2)</td><td><code>refusalDaysBinding</code>、<code>refusalBinding</code>：期间、拒续义务、书面通知核心条件和严格读法</td></tr><tr><td>947(2)</td><td><code>strictNoticeCandidateBinding</code>、<code>endpointNoticeCandidateBinding</code>：原共同适用域、原候选及端点判断</td></tr><tr><td>948(1)</td><td><code>continuationBinding</code>：<code>indefiniteContinuation</code></td></tr><tr><td>948(2)</td><td><code>terminationBinding</code>：<code>terminationRight</code>、<code>terminationNotice</code></td></tr></tbody></table></div>
+<p>明列映射：<code>expiryPhaseBinding</code> / <code>expiryPhaseMapping</code> 对应“届满前”“届满后”；<br>恰逢届满和未知是保留的边界及证据状态，不伪作原文明列项。<br><code>refusalPeriodBinding</code> / <code>refusalPeriodMapping</code> 对应“九十日”及<br>“合同对通知期限另有约定”。映射只解码 <code>NoticePeriodBasis</code> 两类，<br>不会将另约词组解码成零日、30日或任何具体日数。<br><code>NoticePeriod</code> 原归纳声明、三个原构造器 <code>statutory</code>、<code>agreed (days : Nat)</code>、<br><code>unknown</code> 及派生实例保留，原模式匹配、<code>cases</code> 和 <code>NoticePeriod.rec</code> 接口不改。<br><code>NoticePeriod.basis</code> 将默认与任意适用另约分别投影为 <code>some .statutory</code>、<br><code>some .agreed</code>，将未知投影为 <code>none</code>，不把缺证解释为第三个法定明列词。<br>实际 <code>refusalDays</code> 通过该投影选择期间，另约日数从原构造器取出；全称匿名等式<br>分别以原模式匹配及原 <code>rec</code> 刻画新旧计算相同（待 Lean 编译验证）。</p>
+<p><strong>原构造器代表输入投影（#1864）：</strong> 保留实质非动作类型 <code>NoticePeriod</code>，<br>新增 <code>refusalPeriodInputBinding</code> / <code>refusalPeriodInputMapping</code>，其值为<br>“原构造器代表输入 × <code>Option NoticePeriodBasis</code> 类别投影”：<br>“九十日”对应 <code>(.statutory, some .statutory)</code>，<br>“合同对通知期限另有约定”对应 <code>(.agreed 30, some .agreed)</code>。<br>30日来自原 <code>thirtyDayNotice</code> 与 <code>.agreed 30</code> 回归，不是法定、推定或默认值。<br>该表的通用解码仅返回带类别的代表见证对，不是案件期间解码器；<br>法定词项的类别解码仍由 <code>refusalPeriodMapping</code> 提供，实际 <code>refusalDays</code> 和通知判断<br>均不读取代表样本或其解码结果。<code>unknown</code> 仍仅表示缺证，不进入任何明列映射。</p>
+<p>全称定理 <code>art947_period_input_projection</code> 证明任意另约日数与原代表输入<br>投影至同一类别、代表表投影恰覆盖原法定类别，且绑定的实际计算保留输入日数。<br><code>art947_agreed_notice_actual_days</code> 进一步对任意案件及任意另约日数证明实际<br>通知核心判断使用该日数。新增内核等式锁定两个代表对和原文词项；新增回归<br>同时检查0/30/31日同类别但计算值不同、提前30日时通知结果分别为<br><code>yes/yes/no</code>，以及缺证保持 <code>unknown</code>。原全称定理、原接口及解释分歧均不改变。</p>
+<p>附件检查器 <code>CnLawNormVerify/Conformance.lean</code> 的 <code>valueConstructorNames</code><br>递归检查乘积等构造器字段，故代表表直接包含原 <code>NoticePeriod.statutory</code>、<br><code>NoticePeriod.agreed</code> 构造器头，针对上一版两条缺映射诊断提供结构性修复。<br>该静态分析不替代正式门禁执行；不修改检查器、不将两个实质构造器标为辅助。</p>
+<p><code>refusalRecipientBinding</code> / <code>refusalRecipientMapping</code> 对应“业主”“业主委员会”，<br>为通知对象而非动作。原 <code>ownersOrCommittee</code> 仍为合并事实输入，<br><code>refusalRecipientEvidence</code>、<code>refusalNoticeForRecipients</code> 提供按两个对象分别输入的<br>三值析取及实际通知判断，不要求同时通知。</p>
+<p><code>selectionActionBinding</code> / <code>selectionActionMapping</code> 对应“续聘”“另聘物业服务人”，<br>明确为 <code>legal_action</code>，由 <code>selectionSharedActionBinding</code> 将两个本地行为映射到<br>共享 <code>appoint</code> 概念。共享概念不合并两种决定；<code>selectionEvidence</code> 各读原字段，<br><code>indefiniteContinuation</code> 对同一明列范围计算，并以全称匿名等式保留原合取判断。</p>
+<p>既有两个 <code>unverified</code> 候选、其共同适用域及命题不变。另有匿名回归在适用零日约定<br>且其他条件成立时，对比届满前（提前1日）、恰逢届满（0日）、届满后（-1日）：<br>严格读法分别为 <code>yes/no/no</code>，端点读法为 <code>yes/yes/no</code>。<br>原冲突记录反例不删减，零日约定的效力仍需外部认定。</p>
+<p>此为结构适配及新增有限回归；不涉及第946、949、950条的新增模型，<br>不更改候选状态、生成区或账本。本地附件仅包含本专题及部分架构核验源码，<br>不能据此宣称编译、真实 Norm 版别关联或全仓架构核验已通过。</p>
+<h4>二、共同证据模型</h4>
+<p><code>Evidence</code> 区分：</p>
+<div class="table-scroll"><table><thead><tr><th>值</th><th>含义</th></tr></thead><tbody><tr><td><code>yes</code></td><td>相应事实或条件已经成立</td></tr><tr><td><code>no</code></td><td>相应事实或条件已经被否定</td></tr><tr><td><code>unknown</code></td><td>证据不足或尚未完成法律认定</td></tr></tbody></table></div>
+<p>合取采用三值逻辑：</p>
+<ul><li>任一必要条件确定不成立，合取为 <code>no</code>。</li><li>全部必要条件成立，合取为 <code>yes</code>。</li><li>没有确定否定条件，但至少一项未知，合取为 <code>unknown</code>。</li></ul>
+<p>这里的 <code>no</code> 表示特定法条路径的条件不成立，<br>不等于整个合同无效、当事人必然违约或者没有其他请求权。</p>
+<p><code>Phase</code> 区分届满前、恰逢届满、届满后以及时间证据不足。</p>
+<p>时间关系依据实际届满时点认定，不将同一个自然日<br>机械等同于同一个时间点。</p>
+<p>通知提前期间采用精确整数日数 <code>Int</code>。<br>负值表示时间顺序反向，缺少日期为 <code>none</code>。</p>
+<p>期间起算、送达、节假日处理等具体事实和法律认定由外部提供，<br>本模块不替代民法典期间计算规则。</p>
+<p>模型针对已经进入民法典适用范围的物业服务合同事实，<br>不单独裁判法律时间效力和溯及适用。</p>
+<h4>三、S1：第947条——续聘决定与拒续通知</h4>
+<h4>1. 条文语义</h4>
+<p>第一款处理业主在物业服务期限届满前依法共同决定续聘后，<br>与原物业服务人在届满前续订合同的要求。</p>
+<p>第二款处理物业服务人届满前不同意续聘时的通知义务：</p>
+<ul><li>默认提前通知期间为90日；</li><li>通知须采用书面形式；</li><li>通知对象为业主或者业主委员会；</li><li>合同对通知期间存在适用的其他约定时，依该约定核验期间。</li></ul>
+<p>两款分别建模，不把业主续聘决定等同于合同已经续订，<br>也不把物业服务人拒续等同于业主续聘决定不存在。</p>
+<h4>2. 可执行规则</h4>
+<div class="table-scroll"><table><thead><tr><th>函数</th><th>核验事项</th></tr></thead><tbody><tr><td><code>renewalDuty</code></td><td>届满前依法共同决定续聘</td></tr><tr><td><code>renewalCompleted</code></td><td>续聘义务与届满前实际续订</td></tr><tr><td><code>refusalDuty</code></td><td>届满前物业服务人不同意续聘</td></tr><tr><td><code>refusalDays</code></td><td>90日默认期限或适用的另约期限</td></tr><tr><td><code>refusalNoticeCore</code></td><td>书面形式、对象与提前期间</td></tr><tr><td><code>refusalNotice</code></td><td>包含届满前要求的严格解释</td></tr><tr><td><code>refusalNoticeAlternative</code></td><td>另约期限届满端点的候选解释</td></tr></tbody></table></div>
+<p><code>NoticePeriod.statutory</code> 表示已经确认适用法定默认期间，<br>而非没有找到合同材料。</p>
+<p><code>NoticePeriod.agreed n</code> 表示另约期间已经独立认定为适用。<br>它不证明相关合同条款必然有效。</p>
+<p><code>NoticePeriod.unknown</code> 保留合同约定及适用性证据不足。</p>
+<p>依法共同决定的效力以及原物业服务人的身份，<br>均由外部事实认定提供。</p>
+<h4>3. 全称定理</h4>
+<p><code>CnLaw.Semantics.PropertyRenewal.art947_s1</code></p>
+<p>对任意续聘事实和拒续事实，分别刻画：</p>
+<ol><li>续聘义务成立条件；</li><li>续聘义务与按期续订共同成立的条件；</li><li>拒续通知义务成立条件；</li><li>严格解释下通知条件全部满足的充要条件。</li></ol>
+<p>另约期间全称定理：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal.art947_agreed_period</code></p>
+<p>任意已认定适用的另约自然数日数及整数提前期间，<br>均按该约定期间进行比较，不强制保留90日下限。</p>
+<p>证据缺失全称定理：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal.art947_unknown_period</code></p>
+<h4>4. 单变量反例</h4>
+<p>以其他条件全部满足为基础：</p>
+<div class="table-scroll"><table><thead><tr><th>唯一改变的事实</th><th>原结果</th><th>改变后</th></tr></thead><tbody><tr><td>依法续聘决定由成立改为不成立</td><td>续聘义务成立</td><td>不成立</td></tr><tr><td>决定时点由届满前改为恰逢届满</td><td>成立</td><td>不成立</td></tr><tr><td>与原物业实际续订由成立改为不成立</td><td>按期续订成立</td><td>不成立</td></tr><tr><td>续订时点改为恰逢届满</td><td>成立</td><td>不成立</td></tr><tr><td>默认提前90日改为89日</td><td>通知满足</td><td>不满足</td></tr><tr><td>默认提前90日改为91日</td><td>满足</td><td>满足</td></tr><tr><td>书面通知改为非书面</td><td>满足</td><td>不满足</td></tr><tr><td>通知对象改为不符合法条</td><td>满足</td><td>不满足</td></tr><tr><td>拒续时点改为恰逢届满</td><td>通知义务触发</td><td>本款前提不成立</td></tr><tr><td>提前30日，法定期间改为有效另约30日</td><td>不满足</td><td>满足</td></tr><tr><td>提前30日，另约30日改为31日</td><td>满足</td><td>不满足</td></tr><tr><td>提前90日，法定期间改为有效另约120日</td><td>满足</td><td>不满足</td></tr></tbody></table></div>
+<p>证明及回归使用 <code>RenewalCase</code>、<code>RefusalCase</code><br>的单字段记录更新。</p>
+<p>日期、通知对象、另约期间等证据缺失时，<br>在其他条件成立的情况下保留 <code>unknown</code>。</p>
+<h4>5. 中性法学复核问题</h4>
+<p>S1-Q1：</p>
+<p>业主依法共同决定续聘，但原物业服务人已经表示不同意续聘时，<br>第947条第一款的续订要求与第二款的通知义务如何衔接？</p>
+<p>可能的解释包括：</p>
+<ul><li>第一款主要规定业主方面的续订要求；</li><li>结合合同合意原则理解双方的续订安排；</li><li>结合拒续通知义务，进一步审查缔约或违约责任。</li></ul>
+<p>本模块分别记录两款规范条件，不认定强制缔约，<br>不认定拒续通知合规当然消灭第一款的规范要求。</p>
+<p>对应定理：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal.art947_parallel_duties</code></p>
+<p>S1-Q2：</p>
+<p>如果另约通知期间为零日且该约定依法适用，<br>恰逢届满的书面通知是否满足第947条第二款？</p>
+<p>候选解释：</p>
+<ul><li>严格解释：另约仅改变提前日数，通知仍须发生在届满前；</li><li>端点解释：适用的另约可以允许通知恰逢届满。</li></ul>
+<p>具体反例：</p>
+<p>物业服务人已于届满前拒续，书面通知对象正确，<br>有效另约期间为零日，实际通知恰逢届满。</p>
+<p>严格解释返回 <code>no</code>，端点解释返回 <code>yes</code>。</p>
+<p>对应分歧定理：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal.art947_endpoint_interpretation_difference</code></p>
+<p>在 <code>CnLaw.Kernel.Interpretation</code> 中，<code>strictNoticeCandidate</code><br>与 <code>endpointNoticeCandidate</code> 共用 <code>agreedNoticeDomain</code>。<br>比较范围为已确认届满前拒续且另约通知期间依法适用的情形。<br>两个候选只判断拒续通知是否已满足第947条第二款。<br><code>art947_endpoint_disagreement</code> 复用上述定理与同一事实<br><code>zeroDayEndpoint</code>，以 <code>DisagreeOn</code> 证明两种解释得出不同结果。<br><code>art947_candidates_not_current</code> 证明两个标记为 <code>unverified</code><br>的候选均未进入现行规则集。</p>
+<p>零日期限约定的效力未经本模块判断。<br>以上为有条件的解释对照，不主张零日约定一定有效。</p>
+<p><code>noticePhase</code> 与 <code>noticeLeadDays</code> 必须取自同一次通知和同一届满时点。<br>证据缺失或相互冲突时，应先复核，未能确认的时点和提前日数<br>分别记为 <code>unknown</code> 和 <code>none</code>。只有适用另约零日且实际提前零日，<br>候选解释才允许恰逢届满的通知。其余输入沿用严格解释<br>（<code>art947_strict_outside_zero</code>）。<br><code>art947_inconsistent_endpoint</code> 以恰逢届满却记录提前90日（法定）、<br>15日（另约15日）或1日（另约零日）为反例。直接代入均返回<br><code>no</code>，仅说明这些记录无法通过核验，事实仍待查明。</p>
+<p>S1-Q3：</p>
+<p>拒续通知迟延或者形式不符合要求，<br>究竟影响拒续效果、合同终止时点，还是仅产生相应责任？</p>
+<p>本模块不选择上述法律效果，也不从通知不满足<br>直接推出合同自动续订。</p>
+<p>上述问题保留待法学复核，不登记为已经确认的立法缺陷。</p>
+<h4>四、S2：第948条——不定期继续与解除通知</h4>
+<h4>1. 条文语义</h4>
+<p>第一款要求分别核验：</p>
+<ul><li>原物业服务期限已经届满；</li><li>业主没有依法作出续聘决定；</li><li>业主没有依法作出另聘物业服务人的决定；</li><li>原物业服务人继续提供物业服务。</li></ul>
+<p>上述条件成立时，原物业服务合同继续有效，<br>服务期限转为不定期。</p>
+<p>第二款允许当事人随时解除不定期物业服务合同，<br>同时规定提前60日书面通知对方的要求。</p>
+<p>第948条第二款没有第947条第二款同样的另约期限例外文字。</p>
+<p>本模块核验60日法定文本基准，<br>不据此直接裁判不同通知约定的效力。</p>
+<h4>2. 可执行规则</h4>
+<div class="table-scroll"><table><thead><tr><th>函数</th><th>核验事项</th></tr></thead><tbody><tr><td><code>indefiniteContinuation</code></td><td>原合同不定期继续的成立条件</td></tr><tr><td><code>terminationRight</code></td><td>不定期合同当事人的解除权条件</td></tr><tr><td><code>terminationNotice</code></td><td>解除权及60日书面通知条件</td></tr></tbody></table></div>
+<p><code>lawfulRenewalDecision</code> 与 <code>lawfulReplacementDecision</code><br>分别记录两类依法决定是否存在。</p>
+<p>未找到决定材料不等于已证明没有依法作出决定。</p>
+<p><code>continuedService</code> 表示原物业服务人的实际继续服务，<br>不能仅以继续占有物业管理区域替代。</p>
+<p><code>indefiniteAtExercise</code> 独立记录解除权行使时的合同状态。</p>
+<p>第一款曾经成立不代表合同此后永远保持不定期状态。<br>新的合同安排、解除或其他法律事实可以改变合同状态，<br>由外部认定提供。</p>
+<p><code>terminationNotice</code> 中的提前日数以拟解除时点为参照，<br>不循环地将实际合法解除时点作为已经确定的前提。</p>
+<h4>3. 全称定理</h4>
+<p><code>CnLaw.Semantics.PropertyRenewal.art948_s2</code></p>
+<p>对任意继续服务事实及解除通知事实，刻画：</p>
+<ol><li>原合同不定期继续成立的充要条件；</li><li>不定期合同当事人解除权成立的充要条件；</li><li>解除权与60日书面通知条件共同成立的充要条件。</li></ol>
+<p>证据缺失全称定理：</p>
+<ul><li><code>CnLaw.Semantics.PropertyRenewal.art948_missing_renewal_decision</code></li><li><code>CnLaw.Semantics.PropertyRenewal.art948_missing_replacement_decision</code></li></ul>
+<p>分别证明两类决定的证据不足不会被转换为已证实不存在决定。</p>
+<h4>4. 单变量反例</h4>
+<p>以其他条件全部满足为基础：</p>
+<div class="table-scroll"><table><thead><tr><th>唯一改变的事实</th><th>原结果</th><th>改变后</th></tr></thead><tbody><tr><td>届满后改为恰逢届满</td><td>不定期继续成立</td><td>不成立</td></tr><tr><td>已证实无续聘决定改为存在依法续聘决定</td><td>成立</td><td>不成立</td></tr><tr><td>已证实无另聘决定改为存在依法另聘决定</td><td>成立</td><td>不成立</td></tr><tr><td>实际继续服务改为未继续服务</td><td>成立</td><td>不成立</td></tr><tr><td>实际继续服务改为证据不足</td><td>成立</td><td>未知</td></tr><tr><td>无续聘决定改为证据不足</td><td>成立</td><td>未知</td></tr><tr><td>无另聘决定改为证据不足</td><td>成立</td><td>未知</td></tr><tr><td>提前60日改为59日</td><td>解除通知满足</td><td>不满足</td></tr><tr><td>提前60日改为61日</td><td>满足</td><td>满足</td></tr><tr><td>书面通知改为非书面</td><td>满足</td><td>不满足</td></tr><tr><td>通知对方改为未通知对方</td><td>满足</td><td>不满足</td></tr><tr><td>行使主体改为非合同当事人</td><td>解除权成立</td><td>不成立</td></tr><tr><td>行使时不定期状态改为不成立</td><td>解除通知满足</td><td>不满足</td></tr><tr><td>行使时不定期状态改为未知</td><td>满足</td><td>未知</td></tr></tbody></table></div>
+<h4>5. 中性法学复核问题</h4>
+<p>S2-Q1：</p>
+<p>物业服务人已经依第947条合规拒续，<br>但届满后业主没有依法决定续聘或另聘，<br>原物业服务人仍然继续提供服务时，<br>应如何区分第948条的不定期继续与其他继续服务安排？</p>
+<p>可能的解释包括：</p>
+<ul><li>依第948条列明的事实条件判断法定继续；</li><li>结合此前拒续意思表示及后续行为，认定合同状态；</li><li>根据其他法律依据区分合同继续与终止后的过渡服务。</li></ul>
+<p>本模块不将此前拒续通知擅自增加为第948条的排除条件。</p>
+<p>对应定理：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal.art948_prior_refusal_not_automatic_bar</code></p>
+<p>该定理只证明两个模型路径可以同时满足，<br>不证明任何具体拒续后的服务行为必然构成不定期继续。</p>
+<p>S2-Q2：</p>
+<p>不定期合同一方仅提前59日通知解除时，<br>不足60日的通知究竟如何影响解除法律效果？</p>
+<p>可能的解释包括：</p>
+<ul><li>解除生效时点顺延至通知期间届满；</li><li>解除意思表示产生相应效果，但另行承担通知不足的责任；</li><li>结合双方合意及其他适用规范判断。</li></ul>
+<p>本模块分别输出解除权成立及通知条件不满足，<br>不预设上述法律效果。</p>
+<p>对应定理：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal.art948_right_notice_separation</code></p>
+<p>S2-Q3：</p>
+<p>第948条的60日通知期间能否通过当事人约定调整？</p>
+<p>第947条明文规定另约例外，第948条没有相同文字。</p>
+<p>可能存在以合同自由理解另约空间，<br>或者以物业服务秩序及通知保护目的限制另约的不同解释。</p>
+<p>本模块仅实现第948条的明确文本基准，<br>不从缺少例外文字直接推出另约必然无效。</p>
+<h4>五、共同边界及跨场景独立性</h4>
+<div class="table-scroll"><table><thead><tr><th>定理</th><th>含义</th></tr></thead><tbody><tr><td><code>notice_period_boundary</code></td><td>任意整数门槛下，少一日不满足、等值及多一日满足</td></tr><tr><td><code>notice_missing_date</code></td><td>缺少提前期间证据时返回未知</td></tr><tr><td><code>art947_art948_independence</code></td><td>拒续通知不满足不能单独推出不定期继续</td></tr><tr><td><code>art948_prior_refusal_not_automatic_bar</code></td><td>此前合规拒续不是第948条明文列举的独立排除条件</td></tr></tbody></table></div>
+<p>统一命名空间：</p>
+<p><code>CnLaw.Semantics.PropertyRenewal</code></p>
+<p>不包含以下事项：</p>
+<ul><li>第946条业主解聘物业服务人及损失赔偿；</li><li>第949条合同终止后的退出、移交及相应责任；</li><li>第950条接管前继续服务及物业费请求；</li><li>物业费费率、赔偿数额或责任比例；</li><li>业主共同决定的具体表决程序与效力认定；</li><li>零日通知约定或其他合同条款的效力裁判；</li><li>迟延通知导致的实际合同解除日期。</li></ul>
+<hr>
+<h3>民法典第950条：物业服务合同终止后的过渡服务</h3>
+<h4>一、法源及版本</h4>
+<ul><li>《中华人民共和国民法典》第950条。</li><li>2020年5月28日通过，2021年1月1日起施行。</li><li>最高人民法院官方网站公布文本，2020年6月1日：<br>https://www.court.gov.cn/zixun/xiangqing/233181.html</li><li>关联条款：第944条、第946条、第948条、第949条。</li><li>法源核对日期：2026年12月13日。</li></ul>
+<p>第950条规定合同终止后至适格主体实际接管前，<br>原物业服务人负有继续处理物业服务事项的义务，<br>并具有请求该过渡期间物业费的规范依据。</p>
+<p>关联司法解释：《最高人民法院关于审理物业服务纠纷<br>案件适用法律若干问题的解释》第2条、第3条，<br>依据法释〔2020〕17号修正，2020年12月23日通过修改决定，<br>公布落款为2020年12月29日（最高人民法院网站2020年12月31日发布），<br>修正版自2021年1月1日起施行。</p>
+<p>官方修正决定第十四部分：<br>https://www.court.gov.cn/zixun/xiangqing/282621.html</p>
+<p>修正后第2条涉及违规收费及退还，第3条涉及终止后<br>尚未提供服务期间的预收物业费返还。</p>
+<p>2009年原解释第10条已被删除，不作为现行独立规范引用。</p>
+<p>实务佐证：最高人民法院2025年12月8日发布的<br>物业服务合同纠纷典型案例三，涉及拒不退场、<br>妨碍交接与终止后物业费请求不获支持。</p>
+<p>https://www.court.gov.cn/zixun/xiangqing/483521.html</p>
+<p>典型案例属于实务佐证，不作为新增普遍规范或司法解释。</p>
+<h4>二、模块及输入</h4>
+<p>模块：<br><code>CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition</code></p>
+<p>命名空间：<br><code>CnLaw.Semantics.PropertyTransition</code></p>
+<div class="table-scroll"><table><thead><tr><th>输入</th><th>含义</th></tr></thead><tbody><tr><td><code>termination</code></td><td>已认定的合同有效终止时点</td></tr><tr><td><code>Takeover.pending</code></td><td>已认定尚未发生适格接管</td></tr><tr><td><code>Takeover.newProvider</code></td><td>业主或业主大会选聘的新物业服务人实际接管</td></tr><tr><td><code>Takeover.selfManaged</code></td><td>决定自行管理的业主实际接管</td></tr><tr><td><code>actualService</code></td><td>所主张期间存在经认定可计费的实际服务</td></tr><tr><td><code>breach949</code></td><td>经外部认定适用于该请求的第949条违约阻却</td></tr><tr><td><code>assessedFeeFen</code></td><td>外部核定的对应期间金额，单位为分</td></tr></tbody></table></div>
+<p><code>termination = none</code> 表示未发生有效终止，而不是证据不足。</p>
+<p><code>pending</code> 表示尚未实际接管，不表示接管事实不明。<br>选聘、签约、进场准备不自动等同实际接管。</p>
+<p><code>actualService</code> 与 <code>breach949</code> 为已认定事实及法律评价，<br>不得将证据不足直接转换为 false 或 true。<br>有效终止、接管、实际服务及阻却事实不明时，应先复核，<br>不得以未终止、尚未接管或任一布尔值替代未知；本模块不输出三值证据判断。<br>金额尚未核定仍可按既有 <code>assessedFeeFen = none</code> 表示。</p>
+<h4>三、形式化口径</h4>
+<p>设有效终止时点为 T，适格实际接管时点为 H。</p>
+<p>过渡服务义务适用范围为 T ≤ t &lt; H。<br>尚未接管时不存在已知的接管上界。</p>
+<p>这里使用有序有效时点而非自然日计费规则。<br>T 表示合同已经终止的最早有效状态。<br>因此包含 T 不等于主张终止前服务或者整日费用；<br>排除 H 及之后的时点，不自行裁定接管当日的整日计费。</p>
+<p>物业费请求对应非空半开区间 [a,b)，要求：</p>
+<ol><li>a &lt; b；</li><li>T ≤ a；</li><li>已接管时 b ≤ H；</li><li>对应期间存在可计费的实际服务；</li><li>不存在适用于该请求的第949条违约阻却。</li></ol>
+<p>区间结束于接管时点可以成立，因为该区间不包含 H。<br>跨越终止或接管时点的整段请求不通过本模块核验，<br>但不否认合法子期间的请求，应重新拆分并核定。</p>
+<p>未履行与违约阻却分别核验。<br>第949条收费阻却不当然消灭第950条过渡服务义务。</p>
+<h4>三之一、版本化法源与实际模型绑定</h4>
+<p><code>art950Source</code>、<code>art948ContinuationSource</code>、<code>art949HandoverSource</code>、<br><code>art949BarSource</code> 分别锚定民法典第950条第1款、第948条第1款、<br>第949条第1、2款；全国登记身份为 <code>cn_03_001</code>，版别键为<br><code>2020-05-28</code>（通过日），施行日为 <code>2021-01-01</code>。<br>与固定 main <code>b87ece69ba37b53ddc4fd0ae3b78a38a76542f92</code> 的<br><code>CnLaw/Generated/CivilCommercial/NormVerify.lean</code> 中<br><code>NormSemanticsPilot.civilCode</code> 及其施行日核验一致。</p>
+<p><code>feeDefenseSource</code>、<code>prepaidRefundSource</code> 锚定物业服务纠纷司法解释<br>第2条第1款、第3条第1款，版本日期2020-12-23，施行日2021-01-01。<br><code>property_service_interp</code> 是 <code>corpus/manifest.json</code> 中的真实语料键；<br>这里采用 <code>LawIdentity.pending</code>，不冒称已经取得全国登记编号。<br>原文依上述官方修正决定和 <code>corpus/property_service_interp.md</code> 核对。<br>修改决定第十四部分第5、6、8项分别对应原第5条、原第9条的修订及<br>条文顺序调整；本处采用调整后的第2条第1款、第3条第1款，不用旧条号。<br>法释〔2020〕17号是修改决定的文号，不另造解释编号。</p>
+<div class="table-scroll"><table><thead><tr><th>实际 <code>LegalModel</code></th><th><code>expected</code> 及实际依赖</th><th>解释及适用边界</th></tr></thead><tbody><tr><td><code>takeoverModel</code></td><td><code>[Takeover.newProvider 0, Takeover.selfManaged 0]</code></td><td>第950条明列接管主体；载荷0仅为构造子代表值，不是法定或事实时点</td></tr><tr><td><code>dutyModel</code></td><td><code>dutyAt</code>、实际依赖 <code>afterTermination</code>、<code>beforeTakeover</code>、<code>TransitionCase</code>、<code>Takeover</code></td><td><code>transitionReading</code>：有效终止至实际接管前的义务，第948条继续有效情形为关联边界</td></tr><tr><td><code>windowModel</code></td><td><code>periodWithin</code>、实际依赖 <code>afterTermination</code>、<code>endsByTakeover</code></td><td>同一解释下的非空半开请求区间及拆分边界</td></tr><tr><td><code>feeModel</code></td><td><code>feeEligible</code>、实际依赖 <code>periodWithin</code> 及服务、阻却输入</td><td><code>feeReading</code>：第950条、第949条两款；司法解释第2条第1款及第3条为配套解释，不代替独立抗辩和退费判断</td></tr><tr><td><code>amountModel</code></td><td><code>claimAmountFen</code>、实际依赖 <code>feeEligible</code></td><td>同一解释下仅传递外部核定整数分，不推算费率</td></tr></tbody></table></div>
+<p><code>takeoverMapping : LegalModel.EnumerationMapping takeoverModel</code> 逐项核对：</p>
+<div class="table-scroll"><table><thead><tr><th>第950条明列原文词组</th><th>实际模型值</th></tr></thead><tbody><tr><td>业主或者业主大会选聘的新物业服务人</td><td><code>[Takeover.newProvider 0]</code></td></tr><tr><td>决定自行管理的业主</td><td><code>[Takeover.selfManaged 0]</code></td></tr></tbody></table></div>
+<p>明列映射检查非空词组、词组及值不重复、值与该模型切片恰好覆盖；<br>原文包含性由架构核验器对实际映射及其法源计算。<br><code>Takeover</code> 是接管主体及状态的非动作表示（<code>legal_non_action</code>），<br>而非权限或程序动作清单。<code>pending</code> 不是第三类法定接管主体，<br>仅作为非明列状态构造子说明；其实际时间效果仍由绑定规则核验。<br><code>sample</code> 只是合成输入。两处辅助分类不排除任何实质判断或定理。<br>其余实质类型、规则、中间函数均通过上述实际 <code>expected</code> 依赖绑定；<br>下表原定理的命题直接引用这些模型定义，而不只在证明体中引用。</p>
+<h4>四、逐项定理映射</h4>
+<p>下列定理均位于 <code>CnLaw.Semantics.PropertyTransition</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>定理</th><th>条款</th><th>核验内容</th></tr></thead><tbody><tr><td><code>art950_duty_iff</code></td><td>950</td><td>继续服务义务的终止及接管时间条件</td></tr><tr><td><code>art950_window_iff</code></td><td>950</td><td>非空请求期间的起止边界</td></tr><tr><td><code>art950_fee_iff</code></td><td>950、949</td><td>期间、实际服务及违约阻却的联合条件</td></tr><tr><td><code>art950_no_termination</code></td><td>950、948</td><td>未有效终止不进入本条过渡规则</td></tr><tr><td><code>art950_takeover_boundary</code></td><td>950</td><td>两类主体实际接管时点均终止过渡义务</td></tr><tr><td><code>art950_takeover_kinds_equivalent</code></td><td>950</td><td>同时点的两类接管具有相同时间效果</td></tr><tr><td><code>art950_invalid_slice</code></td><td>950</td><td>零长度及倒置请求期间不成立</td></tr><tr><td><code>art950_breach_blocks_fee</code></td><td>950、949</td><td>违约阻却独立排除过渡物业费请求</td></tr><tr><td><code>art950_no_service_blocks_fee</code></td><td>950</td><td>无可计费实际服务时不准入</td></tr><tr><td><code>art950_duty_independent</code></td><td>950、949</td><td>义务不因实际履行或收费阻却变化而消失</td></tr><tr><td><code>art950_amount_preserved</code></td><td>950</td><td>合格请求原样传递外部核定金额</td></tr><tr><td><code>art950_ineligible_amount</code></td><td>950</td><td>不合格请求不输出可请求金额</td></tr><tr><td><code>art950_temporal_examples</code></td><td>950</td><td>终止、接管两侧、跨界及接管主体算例</td></tr><tr><td><code>art950_single_change_examples</code></td><td>950、949</td><td>仅改变违约或履行事实即改变收费资格</td></tr><tr><td><code>art950_abnormal_examples</code></td><td>950</td><td>空区间、倒置、无过渡区间及未终止反例</td></tr><tr><td><code>art950_amount_examples</code></td><td>950</td><td>未核定金额、零金额与请求资格分离</td></tr><tr><td><code>art950_pending_handover_examples</code></td><td>950、949</td><td>尚未接管且仍服务时，仅改变已认定移交违约阻却即排除物业费，但不消灭义务</td></tr></tbody></table></div>
+<h4>五、反例及解释边界</h4>
+<p>正常场景：第10时点有效终止，第20时点接管，<br>实际履行且无违约阻却，[10,20)通过资格核验。</p>
+<p>仅改变 <code>breach949</code> 为 true：<br>过渡服务义务仍存在，但物业费请求被阻却。</p>
+<p>仅改变 <code>actualService</code> 为 false：<br>过渡服务义务仍存在，但不能仅凭义务存在取得费用。</p>
+<p>新增 <code>art950_pending_handover_examples</code>：同一已终止、尚未接管、<br>仍实际服务的场景，仅改变第949条阻却认定（例如已认定拒绝移交），<br>[20,21) 的费用由可请求12345分变为不可请求，21时点义务仍存在。<br>该反例不以尚未接管自动认定拒绝移交，也不消灭司法解释第2条<br>独立的违规收费抗辩；后者须另行核验。</p>
+<p>接管时点本身及以后不适用本条过渡服务义务。<br>尚未接管时不以选聘决定推定已经接管。</p>
+<p>第949条违约是否成立、退出期限是否合理、<br>业主原因造成的交接延迟、部分或分阶段交接，<br>均须外部认定，不由时间比较自动推出。</p>
+<p>对于迟延发生的违约是否阻却此前合法服务期间的费用，<br>以及部分履行如何影响金额，保留独立法学复核。<br>本模块不在合同整体阻却与分期间阻却之间作最终裁断，<br>而由外部认定该阻却是否适用于当前请求。</p>
+<p><code>actualService</code> 不要求机械意义上的全部服务完美履行。<br>部分履行、质量瑕疵、费用调整应另行认定。</p>
+<h4>六、与既有模块的衔接</h4>
+<p><code>CoOwnerTerminatePropertyMgmt</code> 已负责第946条、第949条。</p>
+<p>本模块接受有效终止事实与第949条违约认定，<br>不重复核验解聘程序、通知期限、退出移交义务或损失赔偿。</p>
+<p>既有 <code>postTerminationFeeAllowedFen</code> 的通过结果<br>不能单独证明第950条请求成立，仍须核验<br>实际接管时间及对应期间的服务事实。</p>
+<p>本模块亦适用于其他合法终止原因，<br>不将第946条共同决定解聘作为唯一入口。</p>
+<p>第948条所规定合同继续有效的情形不属于本模块。<br>本模块不判定合同是否依据第948条转为不定期。<br>本模块第948条第1款锚点与续聘项 <code>PropertyRenewal</code>（第947、948条）<br>采用同一民法典版本：<code>2020-05-28</code>，施行日 <code>2021-01-01</code>。<br>原头中的 <code>indefiniteContinuation</code>、<code>art948_s2</code> 和<br><code>art948_missing_renewal_decision</code> 分别说明继续有效的条件及缺证边界；<br>续聘决定证据不足不是已认定没有续聘决定，也不能据此推定有效终止。<br>本模块不代替该项判断或从其结果自动推导有效终止时点。</p>
+<p>不修改既有模块，不重复登记第949条。</p>
+<h4>七、金额及覆盖登记</h4>
+<p>金额采用自然数表示的非负整数分。<br>不计算费率、日均费用、比例折算或赔偿金额。</p>
+<p><code>none</code> 表示未输出金额；须结合 <code>feeEligible</code><br>区分资格不成立与金额尚未核定。</p>
+<p><code>some 0</code> 表示外部核定金额为零，<br>不等于金额缺失，也不产生正金额付款请求。</p>
+<p>本专题仅登记第950条，代表定理为 <code>art950_fee_iff</code>。<br>不登记第944、946、948、949条或司法解释条款。</p>
 <hr>
 <h3>人身安全保护令代申请与发令</h3>
 <p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/topics/civil-commercial/protection-order.md" target="_blank" rel="noopener">专题说明</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Family/ProtectionOrder.lean" target="_blank" rel="noopener">Lean 模型</a></p>
@@ -7418,6 +7838,12 @@
 <p><code>transfer</code> 证明从四项均通过的状态出发，任意其他组合不变、调拨量不超过转出持仓时，结果只取决于接收后是否超过 5%。<code>two_portfolios</code> 证明两个组合均达标时汇总必在发行上限内，触顶时两者必等量。三个组合各持 5、5、1 份、发行 100 份时，逐项达标仍合计超限。这体现不同约束的作用，不构成立法瑕疵认定。</p>
 <p><code>CnLaw.Semantics.NssfConcentration</code> 中的 <code>before_iff</code>、<code>invalid_iff</code>、<code>assessed_iff</code> 分别刻画三类返回值，<code>all_checks_iff</code> 给出四项均通过的充要条件。</p>
 <hr>
+<h3>归侨侨眷权益保护法：出境定居后的待遇与责任</h3>
+<p><a href="https://www.gjxfj.gov.cn/gjxfj/xxgk/fgwj/flfg/webinfo/2016/03/1460585589853219.htm" target="_blank" rel="noopener">《中华人民共和国归侨侨眷权益保护法》</a>（<code>cn_06_003</code>）自 1991-01-01 施行，采用 2009-08-27 第二次修正文本。所引第 20 条两款及第 28 条与 <code>lexifina/china-law@8cfb75cf</code> 逐字含标点一致。<br>模块 <code>CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement</code>，命名空间 <code>CnLaw.Semantics.ReturnedOverseasChinese</code>。</p>
+<div class="table-scroll"><table><thead><tr><th>条款</th><th>判断与边界</th><th>公开定理</th></tr></thead><tbody><tr><td>第 20 条第 1 款后句</td><td>归侨或侨眷经批准出境定居，任何组织或个人不得损害其合法权益。仅申请或仅出境不能代替定居。</td><td><code>nonImpairment_iff</code>、<code>no_settlement</code></td></tr><tr><td>第 20 条第 2 款</td><td>离休、退休、退职的归侨或侨眷职工出境定居，逐笔判断既有离休金、退休金、退职金、养老金照发。</td><td><code>continuation_iff</code></td></tr><tr><td>第 28 条</td><td>对应照发款项停发、扣发、侵占或挪用，有关单位或者有关主管部门应当责令补发，并依法给予赔偿。</td><td><code>arrears_iff</code>、<code>outside_scope</code></td></tr><tr><td>第 28 条</td><td>直接负责的主管人员和其他直接责任人员依法受行政处分，构成犯罪另依法追刑。</td><td><code>personal_effects_iff</code></td></tr></tbody></table></div>
+<p>匿名回归分别核对退休侨眷的批准与养老金资格缺证、退职金挪用的三种证据状态，以及以下合成对照。离休归侨出境定居，离休金被扣发，主管人员直接负责，未构成犯罪。补发赔偿和处分成立，追刑不成立。仅将直接责任改为未查明，处分待定，补发赔偿不变。若排除唯一的扣发行为，三项均不触发。退职金仅被挪用也触发补发赔偿。</p>
+<p><a href="https://xzfg.moj.gov.cn/law/download?LawID=89&amp;amp;t=1781839280328&amp;amp;type=pdf" target="_blank" rel="noopener">国务院令第 410 号实施办法</a>（2004-07-01 施行）第 23 条第 1 款另述按国家规定退休（离休）、获准出境定居、养老金代领及生存证明。模型只核验主法明示条件，批准未查明时第 1 款后句可待定，第 2 款按自身条件判断。不能据此认定未经批准仍可实际领取。待复核配套规则与退职人员的衔接及具体领取手续。身份、原待遇资格、行为性质和犯罪构成均须外部核定，不推断欠款金额、赔偿数额或立法缺陷。</p>
+<hr>
 <h3>企业职工年休假：当年与下一年的排除事由</h3>
 <p>《职工带薪年休假条例》（国务院令第514号，2008-01-01 施行）第三、四条与《企业职工带薪年休假实施办法》（人社部令第1号，2008-09-18 施行）第七、八条：<code>AnnualLeaveExclusion.nextGround</code> 仅检查第四条第二至五项。累计工龄满 1、10、20 年分别进入病假累计 2、3、4 个月档。以已享受时和年末累计值逐项判断新达标，限资格已核定、档位和工资认定不变的全年标准，不处理折算或部分休假定性。</p>
 <hr>
@@ -7715,6 +8141,13 @@
 <h3>全国 300 部现行法律 M3.4 Z3 数值与边界求解的 10 大新证成专题</h3>
 <p>2026 年 12 月面向全国 300 部现行有效法律（23,258 条/正文单元、37,894 款，锁定 <code>lexifina/china-law@8cfb75cfc5</code>，结合 Layer-2 导出的 6,937 条数值/罚则规则与 2,079 组张力候选）运行确定性 Z3 <code>4.15.4</code> 数值与边界自动求解引擎，以 <strong>5/5（100.0%）</strong> 基准召回率复现既有数值缺陷并检出 <strong>36 项</strong>高置信问题（含 6 项此前双推理模型扫雷漏检的【Z3 独家】新发现）。对其中的 <strong>10 大全新非重复专题（覆盖 22 处具体条款，零重合于 <code>NationalSweepDiscoveries.lean</code> 的 10 项基准）</strong> 建立纯 Lean 4.36.0 模型、反例见证、全称倒挂/无解/冲突区间刻画与单调/无冲突修法补丁证明（共 <strong>38 条</strong>公开定理，全部纳入 <code>CnLaw/AxiomAudit.lean</code> 纯内核公理审计）。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalZ3Discoveries.lean" target="_blank" rel="noopener">Lean 模型</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_z3_audit.md" target="_blank" rel="noopener">全网 Z3 求解报告</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/results/national_300_z3/z3_findings.json" target="_blank" rel="noopener">机读发现表</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/scripts/national_z3_sweep.py" target="_blank" rel="noopener">求解引擎</a></p>
 <div class="table-scroll"><table><thead><tr><th>涉及法律与条款</th><th>问题类型与核验内容</th><th>Lean 公开定理（<code>CnLaw.Semantics.NationalZ3Discoveries.*</code>）</th></tr></thead><tbody><tr><td>【Z3 独家】《地方各级人民代表大会和地方各级人民政府组织法》（2022 修正）第 27 条第 1 款 × 第 29 条第 3 款</td><td>常务委员会委员差额比例 <code>[1/10, 1/5]</code>（第 29 条第 3 款另行选举强制适用且无小名额例外）在应选 <code>1–4</code> 名时自然数域严格无解；全称刻画可解当且仅当 <code>seats ≥ 5</code>，补齐 1–4 人差额 1 人补丁后恒有解。</td><td><code>localOrg_art27_art29_small_seats_unsat</code>、<code>localOrg_art27_art29_solvable_iff</code>、<code>localOrg_art27_art29_patched_always_solvable</code></td></tr><tr><td>《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》（2021 修正）第 19 条第 2 款</td><td>军人代表大会换届选举差额比例 <code>[1/5, 1/2]</code> 在应选 1 名代表时自然数域严格无解（第 30 条第 2 款仅修补“另行选举”）；对照应选 2 名唯一解 <code>3</code>，补齐单名额 2 名候选人补丁后恒有解。</td><td><code>plaElection_art19_one_seat_unsat</code>、<code>plaElection_art19_two_seats_unique</code>、<code>plaElection_art19_patched_always_solvable</code></td></tr><tr><td>《商业银行法》（2015 修正）第 73 条第 2 款、第 79 条第 1 款</td><td>违法所得 49,999 元罚款上限 50 万元，刚满 50,000 元按 5 倍上限反腰斩至 25 万元（<code>[5 万元, 10 万元)</code> 全区间倒挂）；分界调至 10 万元与低档上限对齐 25 万元两套补丁均全称单调不降。</td><td><code>commercialBank_art73_art79_ceiling_inversion_witness</code>、<code>commercialBank_art73_art79_inversion_band</code>、<code>commercialBank_art73_art79_patchA_monotone</code>、<code>commercialBank_art73_art79_patchB_monotone</code></td></tr><tr><td>《矿产资源法》（2024 修订，2025-07-01 施行）第 67 条第 1 款</td><td>采矿权人无证开采市场价值 99,999 元罚款上限 50 万元，刚满 100,000 元按 3 倍反降至 30 万元（<code>[10 万元, 50/3 万元)</code> 全区间倒挂）；取 <code>max 50万元 (3v)</code> 补丁全称单调不降。</td><td><code>mineral_art67_ceiling_inversion_witness</code>、<code>mineral_art67_inversion_band</code>、<code>mineral_art67_patched_monotone</code></td></tr><tr><td>《野生动物保护法》（2022 修订，2023-05-01 施行）第 55 条第 1 款</td><td>非法交易服务违法所得 4,999 元上限 10 万元，刚满 5,000 元按 10 倍上限反腰斩至 5 万元（<code>[5,000 元, 10,000 元)</code> 全区间倒挂）；分界调至 10,000 元补丁全称单调不降。</td><td><code>wildlife_art55_ceiling_inversion_witness</code>、<code>wildlife_art55_inversion_band</code>、<code>wildlife_art55_patched_monotone</code></td></tr><tr><td>《公司法》（2023 修订，2024-07-01 施行）第 252 条</td><td>虚假出资/未按期出资“情节严重”（5%–15%）相对一般情形（5 万–20 万元）在 <code>&lt; 400/3 万元</code> 上限倒挂、<code>&lt; 100 万元</code> 下限倒挂、<code>&lt; 100/3 万元</code> 出现加重档上限低于轻档下限的全区间倒挂；增设一般档保底补丁后全称保序。</td><td><code>company_art252_complete_interval_inversion_witness</code>、<code>company_art252_inversion_bands</code>、<code>company_art252_patched_order_preserving</code></td></tr><tr><td>《证券法》（2019 修订，2020-03-01 施行）第 181 条第 1 款</td><td>欺诈发行“已经发行证券”（募资 10%–100%）相对“尚未发行证券”（200 万–2,000 万元）在 <code>&lt; 2,000 万元</code> 双倒挂、<code>&lt; 200 万元</code> 全区间倒挂（对照同条第 2 款已有 2,000 万元兜底）；对齐第 2 款补齐保底后全称单调保序。</td><td><code>securities_art181_complete_interval_inversion_witness</code>、<code>securities_art181_inversion_bands</code>、<code>securities_art181_patched_monotone</code></td></tr><tr><td>《反垄断法》（2022 修正）第 56 条第 1 款、第 58 条、第 62 条（兼验第 63 条加重倍数）</td><td>第 58 条有害集中（10% 销售额、无零销售额兜底）在 <code>[0, 5,000 万元)</code> 反低于无害集中 500 万元上限（且第 63 条 2–5 倍加重不改变倒挂方向）；第 56 条第 1 款与第 62 条分别在 <code>(0, 5,000 万)</code> / <code>(0, 3,000 万)</code> / <code>(0, 5 亿)</code> 全区间倒挂；统一增设 500 万元兜底后全称单调不降。</td><td><code>antimonopoly_art58_harmful_below_harmless_witness</code>、<code>antimonopoly_art58_inversion_band_and_art63</code>、<code>antimonopoly_art56_zero_and_unimplemented_witness</code>、<code>antimonopoly_art62_obstruction_inversion_witness</code>、<code>antimonopoly_art62_inversion_band</code>、<code>antimonopoly_patched_monotone</code></td></tr><tr><td>《公司法》（2023 修订）第 265 条第（二）项 &amp; 《公共文化服务保障法》（2016）第 62 条第 1 款</td><td>前者对 50% 出资/持股同时使用严格“超过”与“低于”致 50% 控股股东定义真空（改为“不超过”后严格互斥完备）；后者在 5,000 元处同时命中“五千元以上”（必处 2–5 倍）与“五千元以下”（可处 1 万元以下）致边界冲突重叠（低档改为“不足五千元”后互斥且上限单调）。</td><td><code>company_art265_exact_fifty_percent_gap</code>、<code>company_art265_patched_partition</code>、<code>publicCulture_art62_boundary_overlap_at_5000</code>、<code>publicCulture_art62_patched_disjoint_and_monotone</code></td></tr><tr><td>《公证法》（2017 修正）第 18×24 条、《立法法》（2023 修正）第 13 条、《行政复议法》（2023 修订）第 20 条 × 四部旧法（含 5 处【Z3 独家】）</td><td>分别证明 65 周岁任职资格与免职边界重叠、授权期限 <code>1–5</code> 个月时届满前 6 个月报告无自然数解，以及《烟草专卖法》第 41 条、《进出境动植物检疫法》第 44 条、《注册会计师法》（2014 固定镜像）第 11/13/41 条与《矿山安全法》第 45 条共 6 处 15 日旧法复议期在第 16–60 日与《行政复议法》60 日底线直接冲突；配套补丁全称无冲突。</td><td><code>notary_art18_art24_age_65_overlap</code>、<code>notary_art18_art24_patched_disjoint_and_exhaustive</code>、<code>legislation_art13_short_auth_report_unsat</code>、<code>legislation_art13_patched_always_solvable</code>、<code>reconsideration_15day_clashes_with_art20</code>、<code>reconsideration_patched_consistent</code></td></tr></tbody></table></div>
+<hr>
+<h3>通用分段分档、速算扣除与断崖核验内核（<code>CnLaw/Kernel/Schedule.lean</code>）及跨三部门五专题桥接（<code>CnLaw/Semantics/Shared/StatutorySchedule.lean</code>）</h3>
+<p>与时间期间内核 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/TimePeriod.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/TimePeriod.lean</code></a>（#1311）、精确有理数比例清偿内核 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/Allocation.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/Allocation.lean</code></a>（#1322）及法定人数与多数表决内核 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/VotingThreshold.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/VotingThreshold.lean</code></a>（#1782）并列，本专题落地第四块法域无关数学内核 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/Schedule.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/Schedule.lean</code></a> 与跨三部门语义桥接 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Shared/StatutorySchedule.lean" target="_blank" rel="noopener"><code>CnLaw/Semantics/Shared/StatutorySchedule.lean</code></a>（<strong>零修改既有模块公开签名</strong>，且完整遵循最新 <code>@[legal_model]</code> / <code>ArticleId</code> / <code>laborContractFamily</code> 严格架构门禁），全部定理均为纯 Lean 4.36.0 内核证明，零 <code>sorry</code>、零自定义公理、零全局 <code>maxRecDepth</code>。</p>
+<h4>一、法域无关内核原语（<code>CnLaw.Schedule</code>）</h4>
+<div class="table-scroll"><table><thead><tr><th>内核能力</th><th>核心抽象与不变量</th><th>Lean 公开定理（<code>CnLaw.Schedule.*</code>）</th></tr></thead><tbody><tr><td><strong>任意长度超额累进分档与速算扣除等价</strong></td><td><code>ProgressiveSchedule</code> 以通用分母 <code>den &gt; 0</code> 与任意长度有序分档表 <code>steps</code> 表达超额累进税率/费率；自动推导速算扣除表 <code>deriveQuickRows</code>；对任意合法分档表通过结构归纳全称证成：速算扣除法与逐级分段累加法严格等价、应纳税/费额全局单调不减，且凡各档边际税率 <code>≤ 100%</code>，税后净得全局单调不减（<strong>零断崖定理</strong>）。</td><td><code>ProgressiveSchedule.quickEval_eq_marginalSum</code>、<code>ProgressiveSchedule.marginalSum_monotone</code>、<code>ProgressiveSchedule.marginalSum_le_self</code>、<code>ProgressiveSchedule.netAfterMarginal_monotone</code>、<code>ProgressiveSchedule.netAfterQuick_monotone</code></td></tr><tr><td><strong>任意速算扣除表与减除不足断崖定理</strong></td><td><code>QuickSchedule</code> 表达自定义速算扣除分档表（如月度速算扣除错配的年终奖单独计税）；<code>HasCliff</code> / <code>HasAdjacentCliff</code> 刻画倒挂断崖；全称证成：在两侧税额均不超毛收入前提下，跨档税额跃升严格超 1 单位（<code>tax u + 1 &lt; tax (u + 1)</code>），或在正分母 <code>d &gt; 0</code>、税率不降 <code>r1 ≤ r2</code>、边界整除 <code>d ∣ u * r1</code>、下档扣除不超税额（<code>q1 ≤ (u * r1) / d</code>）且速算扣除增量较连续跃升量 <code>(u * (r2 - r1)) / d</code> 严格少扣超过 1 单位（<code>q2 + 1 &lt; q1 + (u * (r2 - r1)) / d</code>）时，临界点 <code>u → u + 1</code> 必然发生净得倒挂断崖。</td><td><code>HasAdjacentCliff.toHasCliff</code>、<code>net_adjacent_cliff_of_tax_jump</code>、<code>quick_underdeducted_boundary_cliff</code></td></tr><tr><td><strong>定额档 → 倍数档两段罚则核验</strong></td><td><code>FixedToMultipleFine</code> 统一刻画“不足/不超过 <code>T</code> 处 <code>[F_min, F_max]</code>，以上/超过 <code>T</code> 处 <code>[m_min·x/D, m_max·x/D]</code>”两段式罚则；全称给出下限/上限单调性的充要条件（<code>↔</code>）、精确倒挂区间刻画、端点跳变幅值，以及满足连续衔接条件（<code>F = m·cutoff</code>）时单步增量有界的无断崖补丁定理。</td><td><code>FixedToMultipleFine.evalRange_nonempty</code>、<code>FixedToMultipleFine.evalMin_monotone_iff</code>、<code>FixedToMultipleFine.evalMax_monotone_iff</code>、<code>FixedToMultipleFine.evalMax_inversion_band_iff</code>、<code>FixedToMultipleFine.evalMin_inversion_band_iff</code>、<code>FixedToMultipleFine.evalMin_jump_at_cutoff</code>、<code>FixedToMultipleFine.evalMin_step_bounded_of_continuous</code>、<code>FixedToMultipleFine.evalMax_step_bounded_of_continuous</code></td></tr><tr><td><strong>阈值耦合双封顶触发器</strong></td><td><code>CoupledDualCap</code> 刻画“跨越单一基数阈值时同时截断基数与乘数/年限”的耦合双封顶结构；全称证成：在正分母 <code>scaleDen &gt; 0</code>、乘数超限 <code>factor &gt; factorCap</code> 且取整前降幅不小于分母（<code>(factor - factorCap) * baseCap ≥ scaleDen</code>）前提下，跨越临界点 <code>baseCap → baseCap + 1</code> 必然触发骤降断崖；并证成解除耦合（<code>evalUncoupled</code>）与连续总额封顶（<code>evalTotalCap</code>）两类补丁对双变量的全局单调性。</td><td><code>CoupledDualCap.evalCoupled_monotone_of_factor_le</code>、<code>CoupledDualCap.evalCoupled_cliff_at_cap</code>、<code>CoupledDualCap.evalUncoupled_monotone_base</code>、<code>CoupledDualCap.evalUncoupled_monotone_factor</code>、<code>CoupledDualCap.evalTotalCap_monotone_and_bounded</code></td></tr><tr><td><strong>区间分档真空与重叠机械判定</strong></td><td><code>IntervalTier</code> 与 <code>isComplementaryPartitionFrom</code> 显式区分开闭端点（“以上/以下/超过/不满”）；全称证成开-开端点必留临界真空、闭-闭端点必致临界重叠，以及互补分档链覆盖全非负整数域且每点唯一命中一档。</td><td><code>open_open_boundary_gap</code>、<code>closed_closed_boundary_overlap</code>、<code>complementary_tiers_unique_match</code></td></tr></tbody></table></div>
+<h4>二、跨三大部门五专题语义桥接（<code>CnLaw.Semantics.StatutorySchedule</code>）</h4>
+<div class="table-scroll"><table><thead><tr><th>部门法与规范依据</th><th>对接既有模块与核验结论</th><th>Lean 公开声明与定理（<code>CnLaw.Semantics.StatutorySchedule.*</code>）</th></tr></thead><tbody><tr><td><strong>经济法</strong>：《中华人民共和国个人所得税法》（2018-08-31 修正，2019-01-01 施行）第 3 条第 1 款第（一）项及税率表一；财税〔2018〕164号（2023年第30号公告延续至 2027-12-31）</td><td>对接 <code>IncomeTax</code>：自动推导 7 档法定速算扣除数 <code>[0, 252_000, ..., 18_192_000]</code> 分；全称证成 <code>comprehensiveTaxSchedule</code> 与 <code>comprehensiveTaxQuickFen</code> / <code>comprehensiveTaxBracketSumFen</code> 恒等并直接由内核导出综合所得零断崖净得单调性；桥接 <code>annualBonusSeparateSchedule</code> 与 <code>bonusSeparateTaxFen</code>，通过 <code>HasAdjacentCliff</code> 证成全部 6 个临界点（3.6万/14.4万/30万/42万/66万/96万元）单分净得断崖。</td><td><code>comprehensiveTaxSchedule</code>、<code>comprehensiveTaxSchedule_wellFormed</code>、<code>comprehensiveTaxSchedule_derived_quick_rows</code>、<code>comprehensiveTaxSchedule_quickEval_eq_incomeTax</code>、<code>comprehensiveTaxSchedule_marginalSum_eq_incomeTax</code>、<code>comprehensiveTaxSchedule_net_monotone</code>、<code>annualBonusSeparateSchedule</code>、<code>annualBonusSeparateSchedule_eq_incomeTax</code>、<code>annualBonusSeparateSchedule_all_six_adjacent_cliffs</code></td></tr><tr><td><strong>经济法</strong>：《中华人民共和国出口管制法》（2020-10-17 通过，2020-12-01 施行）第 33 条第 1 款</td><td>对接 <code>ExportControlFineJump</code>：全称证成 <code>exportControlArt33Fine</code> 及仅调下限的连续阈值补丁函数 <code>exportControlArt33PatchedMinFine</code> 与原模型恒等；由内核一步导出罚款上限在 50 万元端点连续（单步 <code>≤ 10</code>）、罚款下限在 <code>49,999,999 → 50,000,000</code> 分骤跳 <code>200,000,000</code> 分（200 万元），以及 10 万元下限补丁全局连续（单步 <code>≤ 5</code>）且恒不高于原法定罚款上限（原 50 万元上限规则保持不变）。</td><td><code>exportControlArt33Fine</code>、<code>exportControlArt33PatchedMinFine</code>、<code>exportControlArt33_agrees_with_kernel</code>、<code>exportControlArt33_properties_from_kernel</code></td></tr><tr><td><strong>经济法</strong>：《中华人民共和国商业银行法》（2015-08-29 修正，2015-10-01 施行）第 73 条第 2 款（及第 79 条相同幅度）</td><td>对接 <code>CommercialBankFines</code>：全称证成 <code>commercialBankArt73Fine.evalRange</code> 与 <code>CommercialBankFines.fineRange</code> 恒等；直接由内核充要定理导出罚款下限全局单调连续与罚款上限精确倒挂区间 <code>a &lt; 5,000,000 ≤ b &lt; 10,000,000</code>。</td><td><code>commercialBankArt73Fine</code>、<code>commercialBankArt73_agrees_with_kernel</code>、<code>commercialBankArt73_ceiling_inversion_and_floor_continuous</code></td></tr><tr><td><strong>社会法</strong>：《中华人民共和国劳动合同法》（2012-12-28 修正，2013-07-01 施行）第 47 条第 1–2 款</td><td>通过统一版别家族 <code>laborContractFamily</code> 对接 <code>LaborContract</code>：全称证成 <code>laborArt47DualCap</code> 的耦合、去耦合与总额封顶三模型与 <code>severanceFen</code> / <code>severancePatchedFen</code> / <code>severancePatchedTotalCapFen</code> 恒等，并由内核定理直接导出任意社平工资与超 12 年工龄在 <code>3 * avg → 3 * avg + 1</code> 的必发断崖及两类补丁单调性。</td><td><code>laborArt47DualCap</code>、<code>laborArt47_agrees_with_kernel</code>、<code>laborArt47_cliff_and_patches_from_kernel</code></td></tr><tr><td><strong>行政法</strong>：《中华人民共和国公路法》（2017-11-04 修正，2017-11-05 施行）第 74 条第 1 款</td><td>对接 <code>HighwayFine</code>：全称证成 <code>highwayArt74Fine.evalMax</code> 与 <code>HighwayFine.ceilingFen</code> 恒等，由内核精确充要定理导出上限倒挂区间 <code>1 ≤ g ≤ 666,666</code>，并通过 <code>highwayArt74Tiers</code> 与 <code>EnumerationMapping</code> 证成两档区间互补唯一划分。</td><td><code>highwayArt74Fine</code>、<code>highwayArt74Tiers</code>、<code>highwayArt74_agrees_with_kernel</code>、<code>highwayArt74_inversion_and_partition_from_kernel</code></td></tr></tbody></table></div>
 <hr>
 <h3>通用多年度法定节假日历组合钩子（<code>CnLaw/Kernel/StatutoryHolidayCalendar.lean</code>）与国务院办公厅 2024–2025 公有领域通知实例化（<code>CnLaw/Examples/PrcStateCouncilHolidays2024To2025.lean</code>）</h3>
 <p>在 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/TimePeriod.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/TimePeriod.lean</code></a>（#1311）的单区间 <code>RangeSchedule</code> 之上，本专题新增法域无关的多年度节假日历组合内核 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Kernel/StatutoryHolidayCalendar.lean" target="_blank" rel="noopener"><code>CnLaw/Kernel/StatutoryHolidayCalendar.lean</code></a>，并提供严格依据中国政府网国务院办公厅公开通知（《中华人民共和国著作权法》第五条公有领域官方文件，未复制任何未声明许可的第三方数据仓库）转录的 2024–2025 多年度示例 <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Examples/PrcStateCouncilHolidays2024To2025.lean" target="_blank" rel="noopener"><code>CnLaw/Examples/PrcStateCouncilHolidays2024To2025.lean</code></a>。全部定理均以纯 Lean 4.36.0 内核证成，零 <code>sorry</code>、零 <code>native_decide</code>、零自定义公理、零全局 <code>maxRecDepth</code>。</p>
