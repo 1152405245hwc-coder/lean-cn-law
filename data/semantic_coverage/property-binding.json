@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "939",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding",
+    "theorem": "CnLaw.Semantics.PropertyBinding.art939_binding_iff"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "940",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding",
+    "theorem": "CnLaw.Semantics.PropertyBinding.art940_earlyTermination_iff"
+  }
+]

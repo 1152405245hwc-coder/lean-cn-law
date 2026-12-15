@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 726,
+    "total_deduplicated": 727,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 710,
-    "candidate_with_lean_proof": 500,
+    "candidate_to_review_total": 711,
+    "candidate_with_lean_proof": 501,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 516,
+    "total_with_lean_proof": 517,
     "review_progress_pct": 2.2,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 37,
+      "deep_semantics_exposed": 38,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 800,
+    "raw_total_before_dedup": 801,
     "deduplicated_merged_count": 74,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 31,
+      "deep_semantics_exposed": 32,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 37,
-    "deep_semantics_exposed_new_unique": 10
+    "deep_semantics_exposed_scanned": 38,
+    "deep_semantics_exposed_new_unique": 11
   },
   "by_department": [
     {
@@ -83,10 +83,10 @@
       "slug": "civil-commercial",
       "issue_number": 443,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
-      "total": 177,
+      "total": 178,
       "confirmed": 11,
-      "candidate_to_review": 166,
-      "candidate_with_lean_proof": 97,
+      "candidate_to_review": 167,
+      "candidate_with_lean_proof": 98,
       "candidate_doctrinal_only": 69
     },
     {
@@ -4995,6 +4995,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%91%E6%B3%95%E5%85%B8%E3%80%8B%E7%AC%AC768%E6%9D%A1%20%288aec866968cd%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/CivilCommercial.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:719e0f88ce5e",
+      "primary_id": "719e0f88ce5e",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "民法典",
+      "articles": [
+        947
+      ],
+      "citation_zh": "《民法典》第947条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "procedure_or_limitation_clash",
+      "topic_label_zh": "程序期限或救济衔接冲突",
+      "topic_label_en": "Procedural / Limitation Clash",
+      "priority": "high",
+      "title_zh": "第947条第二款待复核的解释分歧：物业服务人已于届满前表示不续聘，另约零日且该约定适用时，恰逢届满时点的书面通知是否及时？ Explicit divergence bet…",
+      "summary_zh": "第947条第二款待复核的解释分歧：物业服务人已于届满前表示不续聘，另约零日且该约定适用时，恰逢届满时点的书面通知是否及时？ Explicit divergence between strict-before-expiry and agreed-period endpoint readings. Applicability of the zero-day agreement remains external.",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Contracts/PropertyRenewal.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Contracts/PropertyRenewal.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.PropertyRenewal.art947_endpoint_interpretation_difference"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "719e0f88ce5e"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B0%91%E6%B3%95%E5%85%B8%E3%80%8B%E7%AC%AC947%E6%9D%A1%20%28719e0f88ce5e%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Contracts/PropertyRenewal.lean"
     },
     {
       "id": "national_semantic_300:b250192e1269",

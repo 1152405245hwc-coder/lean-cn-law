@@ -1,0 +1,14 @@
+[
+  {
+    "law_id": "cn_03_001",
+    "article": "947",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal",
+    "theorem": "CnLaw.Semantics.PropertyRenewal.art947_s1"
+  },
+  {
+    "law_id": "cn_03_001",
+    "article": "948",
+    "module": "CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal",
+    "theorem": "CnLaw.Semantics.PropertyRenewal.art948_s2"
+  }
+]
