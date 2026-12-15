@@ -1,0 +1,104 @@
+[
+  {
+    "law_id": "cn_03_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.ordinary_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.known_violation"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.unresolved_legality"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.mismatch_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.independent_assurance"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.default_return_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.governing_basis"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.no_quality_failure"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.seventh_day"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.after_deadline"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.rescission_fork"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.extension_matters"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.cutoff_matters"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.invalid_dates"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.unproved_terms"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.cost_iff"
+  },
+  {
+    "law_id": "cn_03_006",
+    "article": "24",
+    "module": "CnLaw.Semantics.CivilCommercial.ConsumerProtection.QualityRemedies",
+    "theorem": "CnLaw.Semantics.ConsumerProtection.QualityRemedies.eligibility_alone"
+  }
+]
