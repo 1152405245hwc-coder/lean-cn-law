@@ -156,6 +156,7 @@ MODULE_NAMES: Dict[str, str] = {
     "work_injury_regulation_article_17": "WorkInjuryRegulationArticle17",
     "public_institution_personnel_interp": "PublicInstitutionPersonnelInterp",
     "beneficial_ownership_measures": "BeneficialOwnershipMeasures",
+    "public_fund_operation_measures": "PublicFundOperationMeasures",
 }
 
 MODULE_NAMES.update(civil_modules())
