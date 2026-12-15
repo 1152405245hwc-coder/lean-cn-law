@@ -1,0 +1,26 @@
+[
+  {
+    "law_id": "cn_04_051",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Definitions",
+    "theorem": "CnLaw.Semantics.DrugControlDefinitions.drugStatus_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Definitions",
+    "theorem": "CnLaw.Semantics.DrugControlDefinitions.permissions2p2_iff"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Definitions",
+    "theorem": "CnLaw.Semantics.DrugControlDefinitions.permissions2p2_uniform"
+  },
+  {
+    "law_id": "cn_04_051",
+    "article": "2",
+    "module": "CnLaw.Semantics.Administrative.DrugControl.Definitions",
+    "theorem": "CnLaw.Semantics.DrugControlDefinitions.scopeCandidates_disagree_and_pending"
+  }
+]
