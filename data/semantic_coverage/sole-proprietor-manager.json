@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_014",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.writing_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.authority_unverified"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.shield_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "19",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.good_faith_pending"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.conflict_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.permissions_independent"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.unresolved_consent"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "20",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.opposite_outcomes"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.damages_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.causation_unresolved"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.no_damage"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.dual_effect"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.external_and_internal"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "38",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.ManagerAuthority",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.ManagerAuthority.violation_alone_insufficient"
+  }
+]
