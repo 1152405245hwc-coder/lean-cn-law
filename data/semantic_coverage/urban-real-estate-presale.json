@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_04_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.investment_iff"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.investment_shortfall_iff"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.investment_unknown_iff"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.one_fen_over_budget"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.eligible_iff"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "45",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.filing_iff"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.enforcement_iff"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.no_presale"
+  },
+  {
+    "law_id": "cn_04_021",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale",
+    "theorem": "CnLaw.Semantics.Administrative.UrbanRealEstate.Presale.separate_duties"
+  }
+]
