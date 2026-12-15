@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.seat_limits"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.substitution"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.two_labor_seats"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.formation_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.no_written_recognition"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "67",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.missing_roster"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.information_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.unknown_remit"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.request_right"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.exercised_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.request_not_presumed"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.on_time_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.late_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.invalid_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "68",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee",
+    "theorem": "CnLaw.Semantics.Bankruptcy.CreditorsCommittee.last_day"
+  }
+]
