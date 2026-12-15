@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_06_003",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.nonImpairment_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.continuation_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "20",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.no_settlement"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.arrears_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.personal_effects_iff"
+  },
+  {
+    "law_id": "cn_06_003",
+    "article": "28",
+    "module": "CnLaw.Semantics.Social.ReturnedOverseasChinese.Settlement",
+    "theorem": "CnLaw.Semantics.ReturnedOverseasChinese.outside_scope"
+  }
+]
