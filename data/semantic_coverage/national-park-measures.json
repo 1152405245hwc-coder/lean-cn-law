@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_07_026",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.procedure_iff"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "30",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.protection_without_procedure"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.orders_iff"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.correction_pending_iff"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.damage_alone_insufficient"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.optional_iff"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.core_iff"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.general_iff"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.uncertainty_spec"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.damage_with_zone_pending"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.no_omission_after_damage"
+  },
+  {
+    "law_id": "cn_07_026",
+    "article": "58",
+    "module": "CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures",
+    "theorem": "CnLaw.Semantics.NationalPark.ProtectiveMeasures.shared_boundary"
+  }
+]
