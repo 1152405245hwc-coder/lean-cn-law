@@ -1,0 +1,17 @@
+## Creditors’ committee composition, supervision and court decisions
+
+[Enterprise Bankruptcy Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007, `cn_03_020`), Article 67 and Article 68 paragraphs 2–3. Module `CnLaw.Semantics.CivilCommercial.Bankruptcy.CreditorsCommittee`, namespace `CnLaw.Semantics.Bankruptcy.CreditorsCommittee`.
+
+| Provision | Scenario and boundary | Proofs |
+| --- | --- | --- |
+| Art. 67(1) | One to eight creditor representatives plus one employee or trade union representative of the debtor. The nine-member ceiling includes that seat. Eight plus one passes. Nine plus one or one employee and one union seat fails. | `seat_limits`, `substitution`, `two_labor_seats` |
+| Art. 67(1)–(2) | The creditors’ meeting may establish a committee. Check its decision, election, seats and written judicial recognition of all members separately. Oral recognition alone fails even for a pending roster. A missing roster leaves an otherwise supported case undetermined. | `formation_iff`, `no_written_recognition`, `missing_roster` |
+| Art. 68(2) | While performing its duties the committee may seek explanations or relevant documents from the administrator or relevant debtor personnel on matters within its remit. Identifying the administrator cannot resolve uncertainty about that remit. | `information_iff`, `unknown_remit` |
+| Art. 68(3) | For a supervisory matter establish unlawful refusal separately. A right to ask the court for a decision does not prove the committee made the request. | `request_right`, `exercised_iff`, `request_not_presumed` |
+| Arts. 68(3), 4 | From day index 10 a decision on day 16 is one day late with no adjustment and timely with a lawful one-day shift. Reversed dates or an unknown adjustment return `none`. | `on_time_iff`, `late_iff`, `invalid_iff`, `last_day` |
+
+Classify a verified complete roster by seats, counting each person once despite overlapping identities. The conjunction in Article 67 requires creditor representation. The model leaves the effects of irregular formation on past acts open. Supervision separately assumes a committee lawfully exercising its functions. Both paragraphs test the same duty, scope and addressee for a single matter. Unlawful refusal may take other forms than withholding documents and need not follow a prior document demand.
+
+Article 68(1) covers supervision of property management, disposal and distribution, proposals to convene a creditors’ meeting and other delegated powers. Articles 13–14 of [SPC Bankruptcy Provisions III](https://www.court.gov.cn/zixun/xiangqing/148662.html) address specific delegation and committee decisions. Blanket delegation of all powers is excluded. Check authorization, a majority of all members and minutes separately. Seat composition alone cannot validate a resolution.
+
+Timing presupposes a triggered duty, an actual court decision and application of [Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) Article 85(2)–(3) (2023 amendment effective 1 January 2024). Count consecutive days excluding the start day and including day five. A statutory holiday at expiry shifts the deadline to the first following day. Intervening holidays are not all excluded. Establish the trigger and calendar externally. The model neither starts the period automatically on refusal nor determines substantive consequences of delay.
