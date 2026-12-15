@@ -1,0 +1,12 @@
+## Why might settlement have to wait after expulsion takes effect?
+
+[PRC Partnership Enterprise Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_28f19c7b1d204e69a131292d0b793078.html), revised 27 August 2006 and effective 1 June 2007, Articles 49, 51 and 54. The [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Partnership/ExitSettlement.lean) covers ordinary general partnerships. Each test addresses one statutory route. Unverified facts remain open.
+
+| Provision | Assessment | Proofs |
+| --- | --- | --- |
+| Article 49(2)–(3) | Separately verify the grounds, unanimous consent of the other partners and adoption of the resolution under paragraph 1. With regular written notice, receipt makes expulsion effective. The window for an objecting partner to sue remains open on assessed day 30 and closes on day 31. Known receipt with an unknown date leaves the clock unresolved | `effective_iff`, `objection_window_iff`, `notice_day_edges`, `unknown_count`, `missing_count` |
+| Article 51, both paragraphs | Wait for all matters unfinished at exit to conclude. The valuation still refers to the financial position at exit. No amount is returned in the model before notice arrives or while settlement must wait | `ready_iff`, `not_received`, `wait_for_unfinished`, `statement_iff` |
+| Article 51(1) | Supply the assessed returnable share and damages owed to the enterprise in fen. The deduction is their minimum. For a share worth 100 and damages of 99, 100 and 101, the balances are respectively 1 refundable, both zero and 1 in excess damages | `books_balance`, `exclusive_residuals`, `refund_positive_iff`, `payout_edges` |
+| Article 54 | Compare enterprise assets and liabilities at exit. Equality misses the trigger. A one-fen shortfall suffices. The trigger can be checked during a settlement delay if both figures are established | `shareLoss_iff`, `no_shortfall_at_equality`, `loss_while_waiting` |
+
+Supply counts adjusted for the applicable start date and extensions. Other service methods, litigation outcomes and defects in the resolution require separate assessment. In `statement`, `none` covers delay and insufficient evidence. Check `ready` before drawing either conclusion. The assessed share must account for the impact of unfinished business and may differ from the contribution. Form of return, recovery of excess damages, Article 33 allocation ratios and Article 53 external debts remain outside scope.
