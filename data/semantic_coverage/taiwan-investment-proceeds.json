@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_05_018",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.disposition_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.unlisted_right"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "5",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.independent_paths"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.investment_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.residual_and_returns"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "6",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.industrial_property"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.remittance_iff"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.pending_return"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.liquidation_boundary"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.remittance_without_returns"
+  },
+  {
+    "law_id": "cn_05_018",
+    "article": "10",
+    "module": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds",
+    "theorem": "CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.reinvestment_without_remittance"
+  }
+]
