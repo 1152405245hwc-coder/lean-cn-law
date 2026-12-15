@@ -2831,6 +2831,26 @@
       "lines": 161,
       "department": "Economic",
       "document_number": "中华人民共和国国务院令第802号"
+    },
+    {
+      "id": "network_data_security_regulation",
+      "department": "Economic",
+      "local_file": "corpus/network_data_security_regulation.md",
+      "lawrefbook_path": "",
+      "china_law_path": "行政法规/网络数据安全管理条例",
+      "source_url": "https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d",
+      "title_zh": "网络数据安全管理条例",
+      "title_en": "Regulations on Network Data Security Management",
+      "norm_level": "adminRegulation",
+      "enacted_date": "2024-09-24",
+      "amended_date": "2024-09-24",
+      "effective_date": "2025-01-01",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "6ad4c1309f8b533e5c3d26162293d71ca84bdcecabd22080360afcb3bf43b300",
+      "bytes": 29610,
+      "lines": 325,
+      "document_number": "中华人民共和国国务院令第790号"
     }
   ],
   "historical_editions": [

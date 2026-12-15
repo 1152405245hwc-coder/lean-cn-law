@@ -581,6 +581,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.migrant_worker_wage_payment_regulation_numbering_ok
 #print axioms CnLaw.Generated.mineral_resources_interp_increasing_ok
 #print axioms CnLaw.Generated.mineral_resources_interp_numbering_ok
+#print axioms CnLaw.Generated.network_data_security_regulation_increasing_ok
+#print axioms CnLaw.Generated.network_data_security_regulation_numbering_ok
 #print axioms CnLaw.Generated.occupational_annuity_measures_increasing_ok
 #print axioms CnLaw.Generated.occupational_annuity_measures_numbering_ok
 #print axioms CnLaw.Generated.older_unemployed_pension_notice_increasing_ok
