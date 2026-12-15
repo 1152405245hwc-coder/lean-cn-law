@@ -936,104 +936,192 @@ html[lang="en"] .nav-tools .theme-toggle {
   }
 }
 
-/* Two-Column Hairline Document Directory (No Cards) */
-.doc-directory {
+/* The home page offers direct reading paths. Full catalogues live on their own pages. */
+.reader-home .portal-hero {
+  padding: 44px 0;
+  border-bottom: none;
+}
+
+.reader-home .portal-hero h1 {
+  text-wrap: balance;
+}
+
+.reader-home .portal-hero h1:lang(zh) {
+  font-size: clamp(26px, 3.25vw, 38px);
+  text-wrap: wrap;
+}
+
+.reader-home .hero-art img {
+  max-width: 290px;
+  border-radius: 50%;
+}
+
+.reader-home .action-primary {
+  border-radius: 28px;
+  background: var(--accent);
+  color: var(--bg-surface);
+}
+
+.reader-home .action-primary:hover {
+  background: var(--accent-hover);
+}
+
+.reading-paths,
+.reading-guide dl,
+.reader-resources {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 56px;
-  row-gap: 0;
-  border-top: 1px solid var(--border);
+  gap: 24px;
 }
 
-.doc-item {
-  display: block;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--border);
+.reader-home [id] {
+  scroll-margin-top: 96px;
+}
+
+.reading-paths section {
+  padding: clamp(20px, 2.6vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg-surface);
+}
+
+.reading-paths .section-header {
+  margin: 0;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.reading-paths p,
+.reader-resources p {
+  color: var(--ink-muted);
+  margin: 6px 0 20px;
+  font-size: 16px;
+}
+
+.reading-paths ul,
+.reader-resources ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.reading-paths a,
+.reader-resources a,
+.reader-home .portal-actions,
+.reading-stats summary,
+:is(.defects-summary-strip, .more-filters) summary {
+  font: 500 15px/1.55 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--accent);
   text-decoration: none;
-  color: inherit;
-  transition: border-color 0.25s var(--ease-silk);
 }
 
-.doc-item:hover {
-  border-bottom-color: var(--accent);
+.reading-paths a:hover,
+.reader-resources a:hover,
+.reading-stats summary:hover,
+:is(.defects-summary-strip, .more-filters) summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.doc-item-title {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0 0 8px;
+.reading-paths li a {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
-  transition: color 0.25s var(--ease-silk);
+  align-items: center;
+  border-top: 1px solid var(--border);
+  color: var(--ink-body);
+  gap: 16px;
+  padding: 14px 0;
 }
 
-.doc-item:hover .doc-item-title {
+.reading-paths li a::after {
+  content: "→";
   color: var(--accent);
 }
 
-.doc-item-desc {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.78;
-  color: var(--ink-muted);
+.reading-paths li:last-child a {
+  padding-bottom: 4px;
 }
 
-/* Community WeChat Group Callout */
-.community-wechat {
-  margin-top: 44px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
+.reading-guide,
+.reader-resources {
+  margin-top: 48px;
 }
 
-.community-wechat-copy {
-  max-width: 600px;
+.reading-guide > p {
+  margin: 12px 0 20px;
 }
 
-.community-wechat-title {
-  font-family: var(--font-serif);
-  font-size: 20px;
-  font-weight: 600;
+.reading-guide dl {
+  margin: 0 0 24px;
+}
+
+.reading-guide dl div {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+}
+
+.reading-guide dl div + div {
+  border-color: var(--accent-cyan);
+}
+
+.reading-guide dt {
   color: var(--ink);
-  margin: 0 0 10px;
+  font-weight: 600;
 }
 
-.community-wechat-desc {
-  margin: 0 0 8px;
-  font-size: 15.5px;
-  line-height: 1.78;
+.reading-guide dd {
+  margin: 4px 0 0;
   color: var(--ink-muted);
+  font-size: 16px;
 }
 
-.community-wechat-note {
-  margin: 0;
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  opacity: 0.85;
+.reading-stats,
+.reader-resources {
+  border-top: 1px solid var(--border);
 }
 
-.community-wechat-qr {
-  flex: 0 0 auto;
-  width: 176px;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #ffffff;
-  padding: 6px;
+.reading-stats summary,
+:is(.defects-summary-strip, .more-filters) summary {
+  cursor: pointer;
+  padding-block: 13px;
 }
 
-@media (max-width: 680px) {
-  .community-wechat {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
+.reader-resources {
+  margin-top: 0;
+  padding-top: 36px;
+}
+
+.reader-resources ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 6px;
+}
+
+.reader-resources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 18px;
+}
+
+@media (max-width: 768px) {
+  .reader-home .portal-hero {
+    padding: 36px 0 28px;
+  }
+
+  .reader-home .hero-art {
+    display: none;
+  }
+
+  .reading-paths,
+  .reading-guide dl,
+  .reader-resources {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .reading-guide {
+    margin-top: 32px;
   }
 }
 
@@ -2132,14 +2220,6 @@ html[lang="en"] .nav-tools .theme-toggle {
     display: none;
   }
 
-  .doc-directory {
-    grid-template-columns: 1fr;
-  }
-
-  .doc-item {
-    padding: 20px 0;
-  }
-
   .article-shell {
     padding: 28px max(18px, env(safe-area-inset-left)) 64px max(18px, env(safe-area-inset-right));
   }
@@ -2225,6 +2305,11 @@ html[lang="en"] .nav-tools .theme-toggle {
 }
 
 @media (max-width: 460px) {
+  .reader-home .portal-hero h1:lang(zh) {
+    /* Break after 形式化建模, keeping 与立法验证 together. */
+    max-width: 11em;
+  }
+
   html[lang="en"] .nav-tools .theme-toggle {
     min-width: 68px;
     padding-inline: 2px;
@@ -2262,8 +2347,7 @@ html[lang="en"] h1,
 html[lang="en"] h2,
 html[lang="en"] h3,
 html[lang="en"] .section-title,
-html[lang="en"] .entry-title,
-html[lang="en"] .doc-item-title {
+html[lang="en"] .entry-title {
   font-family: "Cormorant Garamond", "Georgia", "Noto Serif SC", serif;
   letter-spacing: 0.005em;
 }
@@ -2515,10 +2599,8 @@ html[lang="en"] .doc-item-title {
   padding: 52px 28px 96px;
 }
 
-.defects-header {
-  padding-bottom: 28px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--border);
+#defectsFiltersAnchor {
+  scroll-margin-top: 88px;
 }
 
 .defects-header h1 {
@@ -2539,7 +2621,6 @@ html[lang="en"] .doc-item-title {
 }
 
 .defects-summary-strip {
-  padding: 18px 0 4px;
   border-top: 1px solid var(--border);
 }
 
@@ -2587,11 +2668,18 @@ html[lang="en"] .doc-item-title {
 
 .defects-filters {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(180px, 1.4fr) auto;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
   gap: 14px 16px;
   align-items: end;
-  padding: 0 0 22px;
-  border-bottom: 1.5px solid var(--ink);
+}
+
+.more-filters {
+  border-bottom: 1px solid var(--border);
+}
+
+.more-filters .defects-filters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-bottom: 16px;
 }
 
 .defects-field {
@@ -2609,12 +2697,12 @@ html[lang="en"] .doc-item-title {
 .defects-select,
 .defects-search {
   width: 100%;
-  height: 40px;
+  height: 44px;
   padding: 0 12px;
   background: var(--bg-surface);
   color: var(--ink);
   border: 1px solid var(--border-strong);
-  border-radius: 3px;
+  border-radius: 10px;
   font-family: var(--font-serif);
   font-size: 14.5px;
   line-height: 1.4;
@@ -2628,12 +2716,12 @@ html[lang="en"] .doc-item-title {
 }
 
 .defects-reset {
-  height: 40px;
+  height: 44px;
   padding: 0 14px;
   background: transparent;
   color: var(--ink-muted);
   border: 1px solid var(--border);
-  border-radius: 3px;
+  border-radius: 10px;
   font-family: var(--font-serif);
   font-size: 14px;
   cursor: pointer;
@@ -2665,6 +2753,7 @@ html[lang="en"] .doc-item-title {
 .defect-row {
   padding: 26px 0;
   border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
 }
 
 .defect-meta {
@@ -2691,8 +2780,8 @@ html[lang="en"] .doc-item-title {
 
 .defect-badge.is-confirmed { color: var(--crimson); }
 .defect-badge.is-candidate { color: var(--accent); }
-.defect-badge.is-proved { color: var(--teal); }
-.defect-badge.is-doctrinal { color: var(--gold); }
+.defect-badge.is-proved { color: var(--accent); }
+.defect-badge.is-doctrinal { color: var(--ink-muted); }
 
 .defect-badge a {
   color: inherit;
@@ -2743,19 +2832,20 @@ html[lang="en"] .doc-item-title {
   color: var(--ink-muted);
 }
 
-.defect-theorems {
+.defect-evidence {
   margin: 10px 0 14px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink-muted);
 }
 
-.defect-theorems summary {
+.defect-evidence summary {
   cursor: pointer;
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 500;
+  padding-block: 8px;
 }
 
-.defect-theorems ul {
+.defect-evidence ul {
   margin: 8px 0 0;
   padding-left: 20px;
   font-family: var(--font-mono);
@@ -2902,9 +2992,6 @@ html[lang="en"] .doc-item-title {
   .dashboard-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .defects-filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 640px) {
@@ -2919,7 +3006,20 @@ html[lang="en"] .doc-item-title {
     font-size: 24px;
   }
   .defects-filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .defects-filters .defects-field:first-child {
+    grid-column: 1 / -1;
+  }
+  .more-filters .defects-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .defects-tabs {
+    gap: 0 14px;
+  }
+  .defects-tab {
+    font-size: 14px;
+    gap: 4px;
   }
   .defect-title {
     font-size: 17.5px;

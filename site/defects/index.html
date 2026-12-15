@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>疑似漏洞复核中心 — LEAN-CHINA-LAW</title>
   <meta name="author" content="余荫铠 (Yin-Kai Yu)">
-  <meta name="description" content="LEAN-CHINA-LAW 统一双桶疑似漏洞复核中心：按已人工复核实锤与机器筛出待人工复核、八大法律部门、Lean 4 数学证明状态与关键词实时筛选，零代码直达法学复核。">
+  <meta name="description" content="按关键词或法律领域查找问题，对照条文、算例和人工复核意见。">
   <link rel="canonical" href="https://lean-cn-law.com/defects/index.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,82 +49,88 @@
   <main class="defects-shell" id="defectsApp" data-ledger-url="../assets/defects_ledger.json">
     <header class="defects-header">
       <h1>疑似漏洞复核中心</h1>
-      <p class="defects-lead">这里汇聚全仓七个检出通道精确去重后的全部法律漏洞与疑似线索，严格划分为<strong>已人工复核实锤</strong>与<strong>机器筛出待人工复核</strong>两个公开桶。您无需懂代码——任选一条您熟悉的部门法条文，核对官方原文与实务司法解释后点击「去复核这条漏洞」，即可在 GitHub 用自然语言留下专业法学评议。</p>
-      <div class="defects-summary-strip">
+      <p class="defects-lead">试试搜索“工资”或“继承”。<strong>待复核</strong>的是机器筛出的线索，即使有数学证明，仍需人来核对法条。<strong>已复核</strong>的条目会说明判断结果，也可能是法律有意留下的选择空间。</p>
+      <details class="defects-summary-strip">
+        <summary>查看复核进度和分类统计</summary>
         <div class="progress-ledger-row" style="border-bottom:none;padding:6px 0 0">
-          <div class="progress-ledger-label">人工法学复核进度</div>
+          <div class="progress-ledger-label">人工复核进度</div>
           <div class="progress-ledger-body">
             <div class="progress-ledger-meter">
               <div class="progress-ledger-track" aria-hidden="true"><span class="progress-ledger-fill is-crimson" style="width:3.0%"></span></div>
               <span class="progress-ledger-pct">2.2% (16 / 726)</span>
             </div>
-            <p class="progress-ledger-detail">已人工复核实锤 <strong>16 项</strong>（立法技术瑕疵 4 · 待补解释空白 7 · 有意留白 5） · 机器筛出待人工复核 <strong>710 项</strong>（其中 <strong>500 项</strong>已附 Lean 4 数学证明，<strong>210 项</strong>纯法理/机械待核）——<a href="../docs/dashboard.html">查看完整进度仪表盘 →</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md">语义候选复核记录 ↗</a></p>
+            <p class="progress-ledger-detail">已复核 <strong>16 项</strong>（立法技术瑕疵 4 · 需要进一步解释 7 · 有意留白 5）。待复核 <strong>710 项</strong>，其中 500 项已附数学证明，210 项未附证明。<a href="../docs/dashboard.html">查看完整进度 →</a> · <a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/reports/national_300_semantic_audit/review-ledger.md">查看复核记录 ↗</a></p>
           </div>
         </div>
-      </div>
+      </details>
     </header>
 
-    <div class="review-callout"><span class="review-callout-copy"><strong>想先试手？</strong>无需通读整张清单，可按常见法学问题浏览，或直接进入三题一轮的轻量复核。</span><span class="review-callout-links"><a href="../pilot.html">按问题「抽三题试试」→</a><a href="../review.html">按问题浏览全部任务 →</a></span></div>
-    <section id="defectsFiltersAnchor" aria-label="Filter defects">
-      <div class="defects-tabs" role="tablist">
-        <button class="defects-tab is-active" type="button" role="tab" aria-selected="true" data-bucket="all">
-          <span>全部条目</span>
+    <div class="review-callout"><span class="review-callout-copy"><strong>想帮忙核对？</strong>可以先试三道题，也可以自己选问题。</span><span class="review-callout-links"><a href="../pilot.html">试三道题 →</a><a href="../review.html">自己选问题 →</a></span></div>
+    <section id="defectsFiltersAnchor" aria-label="筛选问题">
+      <div class="defects-tabs" role="group" aria-label="复核状态">
+        <button class="defects-tab is-active" type="button" aria-pressed="true" data-bucket="all">
+          <span>全部</span>
           <span class="defects-tab-count" id="tabCountAll">726</span>
         </button>
-        <button class="defects-tab" type="button" role="tab" aria-selected="false" data-bucket="confirmed">
-          <span>已人工复核实锤</span>
+        <button class="defects-tab" type="button" aria-pressed="false" data-bucket="confirmed">
+          <span>已复核</span>
           <span class="defects-tab-count" id="tabCountConfirmed">16</span>
         </button>
-        <button class="defects-tab" type="button" role="tab" aria-selected="false" data-bucket="candidate_to_review">
-          <span>机器筛出待人工复核</span>
+        <button class="defects-tab" type="button" aria-pressed="false" data-bucket="candidate_to_review">
+          <span>待复核</span>
           <span class="defects-tab-count" id="tabCountCandidate">710</span>
         </button>
       </div>
 
       <div class="defects-filters">
         <div class="defects-field">
-          <label for="filterDept">法律部门</label>
+          <label for="filterSearch">搜索问题</label>
+          <input id="filterSearch" class="defects-search" type="search" placeholder="输入关键词、法律名称或条号" autocomplete="off">
+        </div>
+        <div class="defects-field">
+          <label for="filterDept">法律领域</label>
           <select id="filterDept" class="defects-select">
-            <option value="all">全部法律部门</option>
+            <option value="all">全部领域</option>
           </select>
-        </div>
-        <div class="defects-field">
-          <label for="filterProof">Lean 4 证明状态</label>
-          <select id="filterProof" class="defects-select">
-            <option value="all">全部状态</option>
-            <option value="proved">已附 Lean 4 数学证明</option>
-            <option value="doctrinal">纯法理/机械待核</option>
-          </select>
-        </div>
-        <div class="defects-field">
-          <label for="filterChannel">检出通道</label>
-          <select id="filterChannel" class="defects-select">
-            <option value="all">全部检出通道</option>
-          </select>
-        </div>
-        <div class="defects-field">
-          <label for="filterPractice">实务判定 · AI 辅助</label>
-          <select id="filterPractice" class="defects-select">
-            <option value="all">全部判定</option>
-            <option value="exploited">已被利用</option><option value="failed">利用失败</option><option value="closed">已被封堵</option><option value="false-positive">模型误报</option><option value="risk">风险仍存</option><option value="insufficient">证据不足</option>
-            <option value="missing">暂无记录</option>
-          </select>
-        </div>
-        <div class="defects-field">
-          <label for="filterSearch">关键词检索</label>
-          <input id="filterSearch" class="defects-search" type="search" placeholder="搜法律名称、条号、关键词或定理…" autocomplete="off">
         </div>
         <button id="filterReset" class="defects-reset" type="button">重置筛选</button>
       </div>
+      <details class="more-filters" id="moreFilters">
+        <summary>更多筛选条件<span id="activeFilters"></span></summary>
+        <div class="defects-filters">
+          <div class="defects-field">
+            <label for="filterProof">数学证明</label>
+            <select id="filterProof" class="defects-select">
+              <option value="all">不限</option>
+              <option value="proved">已附 Lean 证明</option>
+              <option value="doctrinal">未附 Lean 证明</option>
+            </select>
+          </div>
+          <div class="defects-field">
+            <label for="filterChannel">线索来源</label>
+            <select id="filterChannel" class="defects-select">
+              <option value="all">全部来源</option>
+            </select>
+          </div>
+          <div class="defects-field">
+            <label for="filterPractice">实务判定 · AI 辅助</label>
+            <select id="filterPractice" class="defects-select">
+              <option value="all">全部判定</option>
+              <option value="exploited">已被利用</option><option value="failed">利用失败</option><option value="closed">已被封堵</option><option value="false-positive">模型误报</option><option value="risk">风险仍存</option><option value="insufficient">证据不足</option>
+              <option value="missing">暂无记录</option>
+            </select>
+          </div>
+        </div>
+      </details>
 
       <div class="defects-status-bar">
-        <span id="defectsStatusText">正在加载统一缺陷账本…</span>
+        <span id="defectsStatusText">正在加载条目…</span>
         <span><a class="defect-secondary-link" href="../assets/defects_ledger.json" target="_blank" rel="noopener">JSON</a></span>
       </div>
     </section>
 
     <section class="defects-list" id="defectsList" aria-live="polite">
-      <p class="defects-empty">正在加载统一缺陷账本…</p>
+      <p class="defects-empty">正在加载条目…</p>
     </section>
 
     <nav class="defects-pagination" id="defectsPagination" aria-label="Pagination"></nav>

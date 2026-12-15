@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_review
+import build_site
 
 SITE = Path(__file__).resolve().parents[2] / "site"
 ORDER = ["index.html", "docs/about-lean.html", "public/index.html", "research/index.html",
@@ -52,6 +53,17 @@ class Links(HTMLParser):
 
 
 class ReaderNavigationTests(unittest.TestCase):
+    def test_rendered_dashboard_progress(self):
+        # The shared dashboard snapshots may stay at the base revision until the next sync.
+        data = build_site._load_dashboard_data()
+        for lang in ("zh", "en"):
+            page = build_site.render_dashboard_page(lang, data=data)
+            overview = page.split('<section id="overview">')[1].split("</section>")[0]
+            facts, details = overview.split('<details class="reading-stats">')
+            self.assertIn('class="dashboard-facts"', facts)
+            self.assertIn('class="progress-ledger"', details)
+            self.assertIn('href="../defects/index.html?bucket=candidate_to_review"', page)
+
     def test_dashboard_comparisons_and_mobile_labels(self):
         for root in (SITE, SITE / "en"):
             page = (root / "docs/dashboard.html").read_text(encoding="utf-8")
@@ -187,9 +199,28 @@ class ReaderNavigationTests(unittest.TestCase):
             title = ("中国法律体系形式化建模与立法验证" if root == SITE else
                      "Formal Modeling and Legislative Verification of Chinese Law")
             self.assertIn(f"<h1>{title}</h1>", hero)
-            self.assertIn('class="action-primary" href="docs/about-lean.html"', hero)
-            self.assertLess(hero.index("public/phase-2.html"), hero.index("docs/dashboard.html"))
-            self.assertLess(hero.index("docs/dashboard.html"), hero.index("defects/index.html"))
+            self.assertIn('class="action-primary" href="public/phase-1.html#tax"', hero)
+            self.assertIn('href="docs/about-lean.html"', hero)
+            self.assertIn('<span class="hero-art-seal">谕示裁定枢机</span>', hero)
+            self.assertEqual(hero.count("<a "), 2)
+            main = home.split("<main", 1)[1].split("</main>", 1)[0]
+            for target in ("docs/about-lean.html", "public/index.html", "research/index.html",
+                           "docs/dashboard.html", "defects/index.html", "docs/contributing.html"):
+                self.assertEqual(main.count(f'href="{target}"'), 1, target)
+            stats = main.split('<details class="reading-stats">')[1].split("</details>")[0]
+            self.assertIn("<!-- portal-progress:start -->", stats)
+            self.assertIn("<!-- portal-progress:end -->", stats)
+            self.assertNotIn('class="entry-list"', main)
+
+            center = (root / "defects/index.html").read_text(encoding="utf-8")
+            filters = center.split('id="defectsFiltersAnchor"')[1].split("</section>")[0]
+            basic, advanced = filters.split('id="moreFilters"')
+            for control in ("filterSearch", "filterDept", "filterReset"):
+                self.assertIn(f'id="{control}"', basic)
+            for control in ("filterProof", "filterChannel", "filterPractice"):
+                self.assertIn(f'id="{control}"', advanced)
+            for bucket in ("all", "confirmed", "candidate_to_review"):
+                self.assertIn(f'data-bucket="{bucket}"', basic)
             guide = (root / "docs/contributing.html").read_text(encoding="utf-8")
             for template in ("defect_lead", "legal_review", "statute_track"):
                 self.assertIn(f"issues/new?template={template}.yml", guide)
