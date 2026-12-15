@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **88 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **91 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 88 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 91 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -262,7 +262,7 @@
 | [15](05_economic.md?plain=1#L224) | `3441d32ee8b9` | 防洪法第52条、第62条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L628) |  |
 | [16](05_economic.md?plain=1#L236) | `cc7d54b4d86e` | 反洗钱法第55条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L362) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7691801922) 核对一千万元临界点罚款下限跳升与区间重叠 [PR #2090](https://github.com/lean-cn-law/lean-cn-law/pull/2090) |
 | [17](05_economic.md?plain=1#L248) | `123443418d23` | 石油天然气管道保护法第40条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L81) |  |
-| [18](05_economic.md?plain=1#L260) | `1df958558227` | 广告法第61条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) |  |
+| [18](05_economic.md?plain=1#L260) | `1df958558227` | 广告法第61条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7721658264) 核对广告法第61条的复核意见 |
 | [19](05_economic.md?plain=1#L272) | `32d43b807ea8` | 政府采购法第43条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L81) |  |
 | [20](05_economic.md?plain=1#L284) | `120d84ea6217` | 产品质量法第50条、第60条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L647) |  |
 | [21](05_economic.md?plain=1#L296) | `41117a17e884` | 出口管制法第34条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L395) |  |
@@ -273,7 +273,7 @@
 | [26](05_economic.md?plain=1#L356) | `778ff2744eae` | 资源税法第6条、第16条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L343) |  |
 | [27](05_economic.md?plain=1#L368) | `b4926de37cc4` | 铁路法第60条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L144) |  |
 | [28](05_economic.md?plain=1#L380) | `d08145e9f20a` | 防洪法第33条、第58条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L684) |  |
-| [29](05_economic.md?plain=1#L392) | `1c1ad68bea5a` | 广告法第34条、第60条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L703) |  |
+| [29](05_economic.md?plain=1#L392) | `1c1ad68bea5a` | 广告法第34条、第60条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L703) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7721618088) 核对广告法第34条、第60条的复核意见 |
 | [30](05_economic.md?plain=1#L404) | `eb6e04731a45` | 产品质量法第61条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) |  |
 | [31](05_economic.md?plain=1#L416) | `8cda65e506bd` | 公路法第78条、第85条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L721) |  |
 | [32](05_economic.md?plain=1#L428) | `f8b67c24690c` | 反垄断法第57条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7646829102) 合并核对普通罚款上限，保留裁量边界 [PR #1330](https://github.com/lean-cn-law/lean-cn-law/pull/1330) |
@@ -435,7 +435,7 @@
 | [9](09_procedural.md?plain=1#L116) | `d9ca212f5fb6` | 刑事诉讼法第193条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L435) |  |
 | [10](09_procedural.md?plain=1#L128) | `433a7671df60` | 刑事诉讼法第268条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L453) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7721540441) 核对刑事诉讼法第268条的复核意见 |
 | [11](09_procedural.md?plain=1#L140) | `d40462c4ba6f` | 农村土地承包经营纠纷调解仲裁法第24条、第25条、第31条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L475) |  |
-| [12](09_procedural.md?plain=1#L152) | `f837eb852b3b` | 国际刑事司法协助法第63条、第64条 | 单列法学判断 |  |
+| [12](09_procedural.md?plain=1#L152) | `f837eb852b3b` | 国际刑事司法协助法第63条、第64条 | 单列法学判断 | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7721642330) 核对国际刑事司法协助法第63条、第64条的复核意见 |
 | [13](09_procedural.md?plain=1#L164) | `18e8d539d02d` | 民事诉讼法第201条 | 单列法学判断 |  |
 | [14](09_procedural.md?plain=1#L176) | `7f8ca615efe8` | 农村土地承包经营纠纷调解仲裁法第34条、第35条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L507) |  |
 | [15](09_procedural.md?plain=1#L188) | `bfccd5746243` | 刑事诉讼法第236条、第237条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L532) |  |
