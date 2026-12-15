@@ -5,11 +5,83 @@
 {"issue": 443, "comment": 7644016287, "ids": ["9f722164421b"], "kind": "objection", "note": "建议收窄处罚后果的表述，并核对修法历史"}
 {"issue": 443, "comment": 7646185233, "ids": ["23513c342968"], "kind": "opinion", "note": "模型作者自查，建议分解释处理", "pr": 25}
 {"issue": 443, "comment": 7647739333, "ids": ["7530a1da3564"], "kind": "opinion", "note": "区分异议登记失效与实体救济，仅复核失效后果", "pr": 1346}
+{"issue": 443, "comment": 7704782205, "ids": ["98354501bb3f"], "kind": "opinion", "note": "核对证券法第103、124条援引公司法第146条的条号滞后"}
+{"issue": 443, "comment": 7704786858, "ids": ["84c069e2e307"], "kind": "opinion", "note": "核对保险法第159条五万元临界点罚款上限下降"}
+{"issue": 443, "comment": 7704787209, "ids": ["454e82e54474"], "kind": "opinion", "note": "核对证券法第210条小额违法所得罚款上限差距"}
+{"issue": 443, "comment": 7704787629, "ids": ["46d599163928"], "kind": "opinion", "note": "核对证券法第181条已发行情形缺少最低罚款兜底"}
+{"issue": 443, "comment": 7704787989, "ids": ["09e7fbb90618"], "kind": "opinion", "note": "核对保险法第82条援引公司法第146条的条号滞后"}
 {"issue": 444, "comment": 7642898609, "ids": ["a3a0a0d1bd55", "5b2a714e0a57"], "kind": "claim", "note": "同条两项合并核查", "pr": 1640}
 {"issue": 445, "comment": 7640619502, "ids": ["c87d7f2efd25"], "kind": "claim", "note": "区分罚款上限和实际处罚", "pr": 476}
 {"issue": 445, "comment": 7646829102, "ids": ["d7c918ee5f92", "9a17b4d47b0e", "f8b67c24690c", "d5beb5c8f8df", "4bb2d92ecda2"], "kind": "claim", "note": "合并核对普通罚款上限，保留裁量边界", "pr": 1330}
 {"issue": 445, "comment": 7691801922, "ids": ["cc7d54b4d86e"], "kind": "opinion", "note": "核对一千万元临界点罚款下限跳升与区间重叠", "pr": 2090}
 {"issue": 445, "comment": 7692829878, "ids": ["8fc7c36fbc9a"], "kind": "opinion", "note": "核对核心数据条款未单列人员罚款"}
+{"issue": 445, "comment": 7704788387, "ids": ["8b4ef95d901f"], "kind": "opinion", "note": "核对数据安全法第43条授权组织责任衔接"}
 {"issue": 447, "comment": 7643297765, "ids": ["62a8ac03d6cb", "66ed81d6359b", "32ce65cc0f13"], "kind": "claim", "note": "复核罚款上限与适用条件", "pr": 1642}
 {"issue": 449, "comment": 7640784090, "ids": ["155f9f8588aa"], "kind": "claim", "note": "复核程序期限和意见接收", "pr": 498}
 {"issue": 449, "comment": 7641111684, "ids": ["9d9183316d87"], "kind": "claim", "note": "核对主体资格和结论排除条件", "pr": 530}
+{"issue": 443, "comment": 7719938037, "ids": ["40e3970903e9"], "kind": "opinion", "note": "核对证券投资基金法第119条两款比例罚启动线不同"}
+{"issue": 443, "comment": 7719938245, "ids": ["a4e3eeba51a7"], "kind": "opinion", "note": "核对证券法第42条文件未公开时禁售终点缺失"}
+{"issue": 445, "comment": 7719938476, "ids": ["4f55cd5c2a78"], "kind": "opinion", "note": "核对数据安全法第45、48条人员罚款加重档下限低于一般档上限"}
+{"issue": 443, "comment": 7720127121, "ids": ["684da268f1b4"], "kind": "opinion", "note": "核对基金法第81条清算组组成与第88条无托管人约定的衔接"}
+{"issue": 443, "comment": 7720127372, "ids": ["f9e641bd76d4"], "kind": "opinion", "note": "核对证券法第24条已上市非欺诈注册瑕疵的处理空白"}
+{"issue": 445, "comment": 7720127629, "ids": ["38897ec85b40"], "kind": "opinion", "note": "核对电子商务法第31条未成交信息保存期限起算点"}
+{"issue": 444, "comment": 7720302174, "ids": ["20fdd3ed6e50"], "kind": "opinion", "note": "核对突发事件应对法第85条个人信息销毁与第94条材料归档的衔接"}
+{"issue": 448, "comment": 7720302431, "ids": ["9ad71f0b593d"], "kind": "opinion", "note": "核对反电信网络诈骗法第25条第二款第四项支付结算监测义务主体"}
+{"issue": 443, "comment": 7720302649, "ids": ["ab21828de6de"], "kind": "opinion", "note": "核对电子签名法第12条无主营业地时经常居住地标准对法人的适用"}
+{"issue": 445, "comment": 7720467756, "ids": ["b83c405950a1"], "kind": "opinion", "note": "区分电子商务法第43条反通知无法转送与起诉未通知平台两种情形"}
+{"issue": 443, "comment": 7720467962, "ids": ["2d50eac17d94"], "kind": "opinion", "note": "核对期货和衍生品法第73条调查后无需整改时的解除规则"}
+{"issue": 445, "comment": 7720468197, "ids": ["865cdca3599f"], "kind": "opinion", "note": "核对电子商务法第47条仍列举已废止的民法总则和合同法"}
+{"issue": 445, "comment": 7720652287, "ids": ["f35fd5ededa0"], "kind": "opinion", "note": "核对广告法第44条第二款正常使用网络义务与第62条第二款罚则范围"}
+{"issue": 443, "comment": 7720652529, "ids": ["790864937e9e"], "kind": "opinion", "note": "核对期货和衍生品法第60条第四项本法规定的条件的指向"}
+{"issue": 443, "comment": 7720652780, "ids": ["a0d3c83bf761"], "kind": "opinion", "note": "核对期货和衍生品法第134条第三款转致处罚对无许可证主体的适用"}
+{"issue": 445, "comment": 7720918144, "ids": ["b8ba41077980"], "kind": "opinion", "note": "核对反不正当竞争法第24条处罚对象限于有关单位与自然人经营者本人行贿的衔接"}
+{"issue": 445, "comment": 7720939445, "ids": ["c0aab60a596f"], "kind": "opinion", "note": "核对税收征收管理法第50条仍引用已废止合同法代位权撤销权规定"}
+{"issue": 448, "comment": 7720982571, "ids": ["91e1c5028ad1"], "kind": "opinion", "note": "核对刑法第208条与第206条第一档法定最高刑差异及入罪标准"}
+{"issue": 445, "comment": 7720987878, "ids": ["532aaf0e8b05"], "kind": "opinion", "note": "核对个人所得税法税率表一注2对非居民个人前四项所得的税率规定"}
+{"issue": 443, "comment": 7720988612, "ids": ["2097f847b6ca"], "kind": "opinion", "note": "核对保险法第51条保险人解除后已收保险费结算规则未写明"}
+{"issue": 448, "comment": 7721027972, "ids": ["9ccf6616b9fc"], "kind": "opinion", "note": "核对刑法第165条第二款以损失入罪而依照按获利划分档次的第一款处罚"}
+{"issue": 443, "comment": 7721028978, "ids": ["eb224ccede3e"], "kind": "opinion", "note": "核对信托法第46条受益权放弃归属与第43条受托人不得为唯一受益人的衔接"}
+{"issue": 445, "comment": 7721030628, "ids": ["ad494fb3174a"], "kind": "opinion", "note": "核对个人所得税法第12条经营所得汇算期限与第13条境外所得申报期限的衔接"}
+{"issue": 443, "comment": 7721067860, "ids": ["218aea2c57c7"], "kind": "opinion", "note": "核对票据法第8条只记载一种金额形式时的效力后果未写明"}
+{"issue": 444, "comment": 7721074448, "ids": ["e685af22ae03"], "kind": "opinion", "note": "核对反食品浪费法第22条第三款停止传输义务与第30条传播罚则的衔接"}
+{"issue": 448, "comment": 7721075585, "ids": ["4dd33cb53ecf"], "kind": "opinion", "note": "核对反有组织犯罪法第37条未写明恶势力组织首要分子与第36条的衔接"}
+{"issue": 443, "comment": 7721117922, "ids": ["8916b4aad393"], "kind": "opinion", "note": "核对票据法第107条仍引用已废止民法通则的期间计算规定"}
+{"issue": 444, "comment": 7721119967, "ids": ["9fa704318b40"], "kind": "opinion", "note": "核对档案法第48条第六项至第十项对非公职人员缺少处分以外处罚的衔接"}
+{"issue": 448, "comment": 7721122473, "ids": ["2d48274d2758"], "kind": "opinion", "note": "核对反间谍法第62条有违法事实但不属没收销毁对象的财物解除返还未写明"}
+{"issue": 443, "comment": 7721164410, "ids": ["89b85b0bb3f4"], "kind": "opinion", "note": "核对保险法第37条已达成复效协议但未补交保险费时的处理"}
+{"issue": 445, "comment": 7721166225, "ids": ["10b73ace02eb"], "kind": "opinion", "note": "核对反垄断法第61条纠正主体为上级机关时国务院自身行为的处理"}
+{"issue": 448, "comment": 7721167303, "ids": ["7787f7ed5987"], "kind": "opinion", "note": "核对刑法第37条之一职业禁止对缓刑考验期满情形的起算日"}
+{"issue": 445, "comment": 7721206807, "ids": ["f64e0492f5a9"], "kind": "opinion", "note": "核对广告法第43条义务主体与第62条第一款罚款对象限于广告主的范围差异"}
+{"issue": 443, "comment": 7721206907, "ids": ["c0892530751c"], "kind": "opinion", "note": "核对票据法第40条未按期提示承兑失权与第61条付款人逃匿可追索的衔接"}
+{"issue": 446, "comment": 7721216257, "ids": ["e861aa7bfbed"], "kind": "opinion", "note": "核对军人保险法第43、45条保密与泄密责任对随军未就业军人配偶信息的覆盖"}
+{"issue": 445, "comment": 7721249827, "ids": ["7c1ad14fd364"], "kind": "opinion", "note": "核对税收征收管理法第82条与第90条的衔接"}
+{"issue": 443, "comment": 7721264315, "ids": ["b328e8d1e59d"], "kind": "opinion", "note": "核对消费者权益保护法第56条的复核意见"}
+{"issue": 449, "comment": 7721274452, "ids": ["553477f0ff3f"], "kind": "opinion", "note": "核对刑事诉讼法第96条的复核意见"}
+{"issue": 444, "comment": 7721296494, "ids": ["fac2affc1bde"], "kind": "opinion", "note": "核对档案法第30条的复核意见"}
+{"issue": 443, "comment": 7721307152, "ids": ["b8a6905e8415"], "kind": "opinion", "note": "核对拍卖法第64条的复核意见"}
+{"issue": 449, "comment": 7721328395, "ids": ["42227cad1e53"], "kind": "opinion", "note": "核对刑事诉讼法第160条身份不明时侦查羁押期限起算与第156条的衔接"}
+{"issue": 445, "comment": 7721336332, "ids": ["52ff87e7a885"], "kind": "opinion", "note": "核对关税法第47条走私追征不受期限限制与第48条监管货物三年期限的衔接"}
+{"issue": 445, "comment": 7721376558, "ids": ["fdfab4223b8e"], "kind": "opinion", "note": "核对契税法第4条未直接写明作价投资偿还债务等方式的计税依据"}
+{"issue": 448, "comment": 7721378766, "ids": ["0f7be7afd802", "ce53c2e3f8c1", "50e12266ef65", "4f682774e82d"], "kind": "opinion", "note": "四项合并复核，核对刑法第145条至第148条只生产未销售时按销售金额计算罚金的基数"}
+{"issue": 443, "comment": 7721384152, "ids": ["e9b92f1eaad2"], "kind": "opinion", "note": "核对海商法第58条迟延交付限额与第57条复合损害限额的倒挂"}
+{"issue": 445, "comment": 7721417261, "ids": ["1197377b680f"], "kind": "opinion", "note": "核对税收征收管理法第28条第二款农业税核定规定已失效"}
+{"issue": 448, "comment": 7721430700, "ids": ["2804e7d853c8"], "kind": "opinion", "note": "核对刑法第333条的复核意见"}
+{"issue": 443, "comment": 7721438575, "ids": ["427da2cbf41c"], "kind": "opinion", "note": "核对拍卖法第63条的复核意见"}
+{"issue": 445, "comment": 7721457202, "ids": ["4a761ad1a6e2"], "kind": "opinion", "note": "核对耕地占用税法第7条、第8条的复核意见"}
+{"issue": 449, "comment": 7721485232, "ids": ["65103d053b8a"], "kind": "opinion", "note": "核对刑事诉讼法第172条、第175条的复核意见"}
+{"issue": 445, "comment": 7721497588, "ids": ["ebd9be5dfbbc"], "kind": "opinion", "note": "核对车辆购置税法第6条的复核意见"}
+{"issue": 445, "comment": 7721539463, "ids": ["925b97031013"], "kind": "opinion", "note": "核对耕地占用税法第2条、第10条的复核意见"}
+{"issue": 449, "comment": 7721540441, "ids": ["433a7671df60"], "kind": "opinion", "note": "核对刑事诉讼法第268条的复核意见"}
+{"issue": 443, "comment": 7721550071, "ids": ["edf019f848e9"], "kind": "opinion", "note": "核对企业破产法第117条的复核意见"}
+{"issue": 445, "comment": 7721578505, "ids": ["8d0b8baea9d7"], "kind": "opinion", "note": "核对广告法第36条的复核意见"}
+{"issue": 449, "comment": 7721590831, "ids": ["5630da78d752"], "kind": "opinion", "note": "核对刑事诉讼法第117条的复核意见"}
+{"issue": 445, "comment": 7721618088, "ids": ["1c1ad68bea5a"], "kind": "opinion", "note": "核对广告法第34条、第60条的复核意见"}
+{"issue": 449, "comment": 7721642330, "ids": ["f837eb852b3b"], "kind": "opinion", "note": "核对国际刑事司法协助法第63条、第64条的复核意见"}
+{"issue": 445, "comment": 7721658264, "ids": ["1df958558227"], "kind": "opinion", "note": "核对广告法第61条的复核意见"}
+{"issue": 449, "comment": 7721693515, "ids": ["12bed7eb0cfe"], "kind": "opinion", "note": "核对引渡法第14、18、28至31条的复核意见"}
+{"issue": 444, "comment": 7721698307, "ids": ["29b0ea92be2d"], "kind": "opinion", "note": "核对保守国家秘密法第58条的复核意见"}
+{"issue": 445, "comment": 7721738651, "ids": ["1d1e97e613a9", "c0eae12ab5d6"], "kind": "opinion", "note": "两项合并复核，核对价格法第43条、第40条的复核意见"}
+{"issue": 446, "comment": 7721744009, "ids": ["569fad88239f", "14ab1fc4f0e8"], "kind": "opinion", "note": "两项合并复核，核对境外非政府组织境内活动管理法第31条的复核意见"}
+{"issue": 445, "comment": 7721777566, "ids": ["73ea4303e49f"], "kind": "opinion", "note": "核对广告法第53条的复核意见"}
+{"issue": 446, "comment": 7721794545, "ids": ["720893a206ab"], "kind": "opinion", "note": "核对境外非政府组织境内活动管理法第17条的复核意见"}
+{"issue": 445, "comment": 7721818992, "ids": ["22653b4b0a82"], "kind": "opinion", "note": "核对关税法第14条的复核意见"}
