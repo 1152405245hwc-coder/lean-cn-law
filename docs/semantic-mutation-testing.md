@@ -74,6 +74,8 @@ python scripts/semantic_counterexample_agent.py --extra --jobs 4 > extra.json
 - **复核**。先看 JSON 的 `input`、`expected`、`observed` 和 `counterexample`，再对照 `attempts` 中被拒绝的命题、`theorem` 和 `refutation`。仅 `strengthened` 可导出。`--emit-lean` 重新运行、按模块和证明正文去重，并在原模块导入环境中验证整份输出。采纳前须独立对照法源，包括固定条件和适用域。研究性修法模型的回归结果只涉及该方案。
 - **边界**。`rejected_input` 仅说明该反例被两版校验器拒绝。`witness_only` 仅有反例，`no_witness` 只说明搜索未找到差异，`existing_rejection` 表示原有证明已拦截。退出码 0 表示搜索正常结束，1 表示存在 `inconclusive`，2 表示参数、预检或导出失败。
 
+对带输入校验器的切片，先在两版上比较整组校验结果，有分歧就停止。合法差异点优先。对选中见证在两版分别证明其有效性或无效性，并在泛化定理及其反驳中保留有效域前提。
+
 基线 `e5283db6` 的 32 个历史存活变异中，30 个生成双向证明，去重后 26 条定理。`economic-14` 的差异输入被拒绝，`social-24` 未找到反例，未据此推断等价。`--extra` 单独检查相同声明中未进入历史基准的编辑。两组共享输入设计，不能据此估算未知模型的检出率。
 
 ## 四、快速上手与扩展新算子

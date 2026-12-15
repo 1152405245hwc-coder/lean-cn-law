@@ -74,6 +74,8 @@ For `social-03`, the agent varies the fixed term and finds a change from 1 to 0 
 - **Review**. Inspect `input`, `expected`, `observed` and `counterexample` in the JSON. Compare rejected claims in `attempts` with `theorem` and `refutation`. Only `strengthened` rows qualify for export. The `--emit-lean` option reruns the search, deduplicates by module and proof body, and verifies the whole file against the original imports. Independently check the statutory basis, fixed inputs and domain before adoption. Results for research proposals apply only to those proposals.
 - **Limits**. Both validators reject a `rejected_input` witness. A `witness_only` row has a certified difference but no verified generalization. A `no_witness` row exhausts the search. An `existing_rejection` indicates an existing proof caught the edit. Exit 0 means normal completion, 1 indicates an `inconclusive` result, and 2 indicates an argument, preflight or export failure.
 
+For guarded slices the search compares both validation vectors and stops on disagreement. Valid differences take priority. The selected input must be certified as valid or invalid in both versions. Generalizations and their refutations retain the validity premise.
+
 At `e5283db6`, 30 of 32 historical survivors yielded both proofs, giving 26 distinct theorems. The `economic-14` input failed validation. The agent found no witness for `social-24` and made no equivalence claim. The separate `--extra` run covers edits to the same declarations excluded from the historical benchmark. Both cohorts share the input design and cannot estimate detection on unseen models.
 
 ## 4. Quick Start & Extending Operators

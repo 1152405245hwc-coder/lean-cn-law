@@ -134,6 +134,7 @@ def feedback_bounds(log: str, witness: int) -> list[str]:
 def rules(group: Slice, xs: list[str], ys: list[str], i: int):
     """Try a total law first. On proof failure infer supported adjacent regions."""
     axis = group.axis
+    domain = [group.valid.replace("$", "x") + " = true"] if group.valid else []
     if axis != "Nat":
         branches = " ".join(f"| {x} => {y}" for x, y in zip(xs, ys))
         guard = ""
@@ -145,19 +146,20 @@ def rules(group: Slice, xs: list[str], ys: list[str], i: int):
             args += " (by intro m; simp)"
             tactic = "intro x h; cases x <;> first | decide | exact (h _ rfl).elim"
         body = fact(group, "x", f"(match x with {branches})")
-        yield Rule(f"∀ x : {axis}, {guard}{body}", tactic, args)
+        yield Rule(f"∀ x : {axis}, {guard}" + " → ".join([*domain, body]),
+                   tactic, args + " (by decide)" * len(domain))
         return
 
     name = group.template.split()[0]
     defs = name + (", " + group.unfold if group.unfold else "")
     proof = f"simp [{defs}] <;> (repeat' split) <;> omega"
-    diagnostic = yield Rule("∀ x : Nat, " + fact(group, "x", ys[i]), "intro x; " + proof, xs[i])
-
-    def region(rhs, bounds):
+    def region(rhs, bounds, prefix=""):
+        bounds = domain + bounds
         goal = " → ".join([*bounds, fact(group, "x", rhs)])
-        return Rule("∀ x : Nat, " + goal, "intro x; " + "intro; " * len(bounds) + proof,
+        return Rule("∀ x : Nat, " + goal, "intro x; " + "intro; " * len(bounds) + prefix + proof,
                     xs[i] + " (by decide)" * len(bounds))
 
+    diagnostic = yield region(ys[i], [])
     hints = feedback_bounds(diagnostic or "", int(xs[i]))
     if hints:
         yield region(ys[i], hints)
@@ -165,8 +167,7 @@ def rules(group: Slice, xs: list[str], ys: list[str], i: int):
     # the claim by x = witness would just repackage a point observation.
     if group.result == "Bool" and ys.count(ys[i]) == 1:
         op = "=" if ys[i] == "true" else "≠"
-        goal = fact(group, "x", f"decide (x {op} {xs[i]})")
-        yield Rule("∀ x : Nat, " + goal, "intro x; apply Bool.eq_iff_iff.mpr; " + proof, xs[i])
+        yield region(f"decide (x {op} {xs[i]})", [], "apply Bool.eq_iff_iff.mpr; ")
     if group.result == "Nat" and "100" in xs:
         rate = int(ys[xs.index("100")])
         if 0 < rate < 100 and all(int(y) == int(x) * rate // 100 for x, y in zip(xs, ys)):
@@ -217,7 +218,7 @@ def certify(source: str, claims: dict[str, str]) -> tuple[bool, str]:
     block = "\n".join(f"theorem {k} : {v}\n#print axioms {k}" for k, v in claims.items())
     rc, log = lean(source + "\n" + block + "\n")
     if rc:
-        if rc != 1 or not log.startswith("<stdin>:") or "error:" not in log:
+        if rc != 1 or not re.search(r"(?m)^<stdin>:\d+:\d+: error:", log):
             raise RuntimeError(f"Lean verification failed ({rc}): {log[:300]}")
         return False, log[:1200]
     verify_axiom_output_allowlist(log, set(claims))
@@ -236,7 +237,9 @@ def solve(task: Task) -> dict:
 
     groups = slices(e.decl_name)
     definition = engine.mask_lean_source("\n".join(source.splitlines()[e.decl_start_line - 1:e.decl_end_line]))
-    search = query(groups, definition)
+    validators = {j: Slice(g.valid, g.axis, "Bool") for j, g in enumerate(groups) if g.valid}
+    probes = [*groups, *validators.values()]
+    search = query(probes, definition)
     suffix = f"\nopen {task.namespace}\n"
     matrices = []
     for stage, text in (("original", source), ("mutant", mutant)):
@@ -249,19 +252,24 @@ def solve(task: Task) -> dict:
                 if result == "KILLED" and killed:
                     return dict(row, status="existing_rejection", rejected_by=killed)
             return stop(stage, log)
-        matrices.append(observations(log, groups, definition))
+        matrices.append(observations(log, probes, definition))
 
     original, changed = matrices
+    if original[len(groups):] != changed[len(groups):]:
+        return stop("validator", "Input domain changed between models")
+    validity = dict(zip(validators, original[len(groups):]))
+    original, changed = original[:len(groups)], changed[:len(groups)]
     row["tested"] = sum(map(len, original))
     # Prefer a witness on a non-singleton plateau if one exists.
-    def isolated(pair):
+    def priority(pair):
         j, i = pair
         ys = original[j]
-        return groups[j].axis == "Nat" and not any(
+        isolated = groups[j].axis == "Nat" and not any(
             0 <= k < len(ys) and ys[k] == ys[i] for k in (i - 1, i + 1))
+        return (j in validity and validity[j][i] == "false", isolated)
 
     diff = min(((j, i) for j, (a, b) in enumerate(zip(original, changed))
-                for i, (u, v) in enumerate(zip(a, b)) if u != v), key=isolated, default=None)
+                for i, (u, v) in enumerate(zip(a, b)) if u != v), key=priority, default=None)
     if diff is None:
         return stop("search", "Bounded search exhausted. Equivalence unknown.", "no_witness")
 
@@ -276,16 +284,13 @@ def solve(task: Task) -> dict:
     if group.valid:
         valid = group.valid.replace("$", x)
         row["validator"] = valid
-        ok, log = certify(source + suffix, {"agentValid": f"{valid} = true := by decide"})
-        if not ok:
-            rejected = {"agentInvalid": f"{valid} = false := by decide"}
-            for text in (source, mutant):
-                ok, log = certify(text + suffix, rejected)
-                if not ok:
-                    return stop("validator", log)
-            row["domain"] = "rejected_input"
-        else:
-            row["domain"] = "accepted_input"
+        bit = validity[j][i]
+        label = "agentValid" if bit == "true" else "agentInvalid"
+        for text in (source, mutant):
+            ok, log = certify(text + suffix, {label: f"{valid} = {bit} := by decide"})
+            if not ok:
+                return stop("validator", log)
+        row["domain"] = "accepted_input" if bit == "true" else "rejected_input"
 
     ok, log = certify(source + suffix, {"agentOriginal": proof})
     if not ok:

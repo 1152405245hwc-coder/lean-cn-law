@@ -79,12 +79,41 @@ class SearchTests(unittest.TestCase):
         self.assertNotIn("theorem", result)
 
     def test_rejected_inputs_are_quarantined(self):
+        invalid = "\n" + json.dumps([0] * len(points("Nat", "57")))
         with patch.object(agent, "slices", return_value=[replace(GROUP, valid="allowed $")]):
-            result = self.run_steps((0, vector()), (0, vector(True)), (1, "<stdin>:7:1: error: false"),
+            result = self.run_steps((0, vector() + invalid), (0, vector(True) + invalid),
                                     audit("agentInvalid"), audit("agentInvalid"),
                                     audit("agentOriginal"), audit("agentDifference"))
         self.assertEqual(result["status"], "rejected_input")
         self.assertNotIn("theorem", result)
+
+    def test_warning_before_error_allows_repair(self):
+        failure = (1, "lake info\n<stdin>:2:4: warning: unused\n<stdin>:8:2: error: failed")
+        row = self.run_steps((0, vector()), (0, vector(True)), audit("agentOriginal"),
+                             audit("agentDifference"), failure,
+                             audit("regression_" + self.task.edit.fingerprint), audit("agentRefutation"))
+        self.assertEqual(row["status"], "strengthened")
+        with patch.object(agent, "lean", return_value=(1, "<stdin>:2:4: warning: error: bad")):
+            with self.assertRaises(RuntimeError):
+                agent.certify("", {})
+
+    @unittest.skipUnless(shutil.which("lake"), "Lean toolchain required")
+    def test_valid_difference_wins_and_guards_generalization(self):
+        groups = [replace(GROUP, valid="decide ($ < 10)"), replace(GROUP, valid="decide ($ ≤ 60)")]
+        with patch.object(agent, "slices", return_value=groups):
+            row = agent.run(self.task)
+        self.assertEqual(row["status"], "strengthened", row)
+        self.assertEqual(row["domain"], "accepted_input")
+        for key in ("theorem", "refutation"):
+            self.assertIn("decide (x ≤ 60) = true →", row[key])
+
+    def test_enum_and_nat_rules_require_validity(self):
+        group = Slice("value $", "Bool", valid="allowed $")
+        rule = next(agent.rules(group, ["false", "true"], ["0", "1"], 1))
+        self.assertIn("allowed x = true →", rule.statement)
+        self.assertEqual(rule.arguments, "(true : Bool) (by decide)")
+        for rule in agent.rules(replace(GROUP, valid="allowed $"), ["0", "1", "2"], ["0", "1", "1"], 1):
+            self.assertIn("allowed x = true →", rule.statement)
 
     def test_strict_observations(self):
         for payload in ("", "[0]", vector() + "warning", vector().replace("0", "false", 1),
