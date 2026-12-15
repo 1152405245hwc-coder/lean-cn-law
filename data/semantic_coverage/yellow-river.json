@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YellowRiver.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YellowRiver.edges1"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YellowRiver.edges2"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "111",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.YellowRiver.common_positive_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "55",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.ban_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.bands_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.pending_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.orders_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.omission_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.proposed_iff"
+  },
+  {
+    "law_id": "cn_07_022",
+    "article": "116",
+    "module": "CnLaw.Semantics.Ecology.YellowRiver.Irrigation",
+    "theorem": "CnLaw.Semantics.YellowRiver.Irrigation.shared_endpoint"
+  }
+]
