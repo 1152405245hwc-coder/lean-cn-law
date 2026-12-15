@@ -1,7 +1,9 @@
 """Check bilingual reader navigation with and without JavaScript."""
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
+import json
+import re
 import shutil
 import subprocess
 import sys
@@ -189,10 +191,98 @@ class ReaderNavigationTests(unittest.TestCase):
                                     check=True, capture_output=True, timeout=45)
             self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
+    def test_agent_prompt_copy_button(self):
+        pages = [(SITE, "复制一行提示词给 Agent", ""),
+                 (SITE / "en", "Copy one-line prompt for an agent", " ")]
+        for root, label, sep in pages:
+            page = (root / "docs/contributing.html").read_text(encoding="utf-8")
+            block = '<div class="prompt-copy">' + page.split('<div class="prompt-copy">', 1)[1].split("</div></div>", 1)[0] + "</div></div>"
+            code = unescape(block.split("<pre><code>", 1)[1].split("</code></pre>", 1)[0])
+            copied = unescape(block.split('data-copy-line="', 1)[1].split('"', 1)[0])
+            self.assertEqual(copied, sep.join(line.strip() for line in code.splitlines()))
+            self.assertNotIn("\n", copied)
+            self.assertIn(f">{label}</button>", block)
+            self.assertIn('class="prompt-copy-status" role="status" aria-live="polite"', block)
+
+    def test_agent_prompt_copy_button_in_browser(self):
+        browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
+        if not browser:
+            self.skipTest("Chrome or Chromium not on PATH")
+        css = (SITE / "assets/style.css").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        targets = [(SITE / "docs" / "contributing.html", "fenced"),
+                   (SITE / "index.html", "card"), (SITE / "en" / "index.html", "card")]
+        for page, shape in targets:
+            with self.subTest(page=page.relative_to(SITE).as_posix()):
+                source = page.read_text(encoding="utf-8")
+                if shape == "fenced":
+                    block = ('<div class="prompt-copy">'
+                             + source.split('<div class="prompt-copy">', 1)[1].split("</div></div>", 1)[0]
+                             + "</div></div>")
+                else:
+                    block = re.search(r'<div class="prompt-copy join-prompt">.*?</div>\s*</div>',
+                                      source, re.S).group(0)
+                copied = unescape(block.split('data-copy-line="', 1)[1].split('"', 1)[0])
+                is_en = page.parent.name == "en"
+                probe = """
+                window.addEventListener("load", async () => {
+                  try {
+                    const btn = document.querySelector(".prompt-copy-btn");
+                    const status = document.querySelector(".prompt-copy-status");
+                    if (!btn || !status) throw Error("missing controls");
+                    const emptyStyle = getComputedStyle(status);
+                    if (emptyStyle.display === "none" || emptyStyle.visibility === "hidden"
+                        || status.getClientRects().length === 0)
+                      throw Error("live region removed from the a11y tree");
+                    btn.click();
+                    await new Promise(r => setTimeout(r, 0));
+                    if (window.copied !== window.expected || window.copied.includes("\\n"))
+                      throw Error("copied text");
+                    if (!status.textContent.includes(window.okWord)) throw Error("no copy feedback");
+                    window.reject = true;
+                    btn.click();
+                    await new Promise(r => setTimeout(r, 0));
+                    const box = document.querySelector(".prompt-copy-manual");
+                    if (!box) throw Error("no manual fallback");
+                    const style = getComputedStyle(box);
+                    const rect = box.getBoundingClientRect();
+                    if (box.hidden || style.display === "none" || style.visibility === "hidden"
+                        || rect.height < 8 || rect.width < 8)
+                      throw Error("manual fallback not rendered");
+                    if (box.value !== window.expected) throw Error("manual fallback text");
+                    if (!status.textContent.includes(window.fbWord)) throw Error("no fallback notice");
+                    document.body.textContent = "passed";
+                  } catch (error) { document.body.textContent = error.message; }
+                });
+                """
+                fixture = (
+                    f'<!doctype html><html lang="{("en" if is_en else "zh-CN")}">'
+                    f'<base href="{page.as_uri()}">'
+                    f"<style>{css}</style>{block}<script>"
+                    'window.expected = document.querySelector(".prompt-copy-btn").getAttribute("data-copy-line");'
+                    "window.copied = null; window.reject = false;"
+                    f"window.okWord = {json.dumps('Copied' if is_en else '已复制')}; "
+                    f"window.fbWord = {json.dumps('copy the full text' if is_en else '手动复制')}; "
+                    "Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {"
+                    "  writeText(text) { window.copied = text;"
+                    " return window.reject ? Promise.reject(Error('denied')) : Promise.resolve(); }"
+                    "} });"
+                    f"</script><script>{js}</script></html>"
+                )
+                with tempfile.TemporaryDirectory() as tmp:
+                    path = Path(tmp, "prompt-copy.html")
+                    path.write_text('<!doctype html><meta charset="utf-8">' + fixture
+                                    + f"<script>{probe}</script>", encoding="utf-8")
+                    result = subprocess.run([browser, "--headless", "--disable-background-networking",
+                                             f"--user-data-dir={tmp}/profile",
+                                             "--virtual-time-budget=1000", "--dump-dom", path.as_uri()],
+                                            check=True, capture_output=True, timeout=45)
+                    self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
+
     def test_home_and_participation_guide(self):
         for root in (SITE, SITE / "en"):
             home = (root / "index.html").read_text(encoding="utf-8")
-            sections = ["public-reports", "research-reports", "progress", "project"]
+            sections = ["public-reports", "research-reports", "progress", "join", "project"]
             positions = [home.index(f'id="{s}"') for s in sections]
             self.assertEqual(positions, sorted(positions))
             hero = home.split('<section class="portal-hero">')[1].split("</section>")[0]
@@ -204,13 +294,23 @@ class ReaderNavigationTests(unittest.TestCase):
             self.assertIn('<span class="hero-art-seal">谕示裁定枢机</span>', hero)
             self.assertEqual(hero.count("<a "), 2)
             main = home.split("<main", 1)[1].split("</main>", 1)[0]
-            for target in ("docs/about-lean.html", "public/index.html", "research/index.html",
-                           "docs/dashboard.html", "defects/index.html", "docs/contributing.html"):
-                self.assertEqual(main.count(f'href="{target}"'), 1, target)
+            for target, count in {"docs/about-lean.html": 1, "public/index.html": 1, "research/index.html": 1,
+                                  "docs/dashboard.html": 1, "defects/index.html": 1,
+                                  "docs/contributing.html": 1}.items():
+                self.assertEqual(main.count(f'href="{target}"'), count, target)
+            self.assertEqual(main.count('href="defects/index.html?bucket=candidate_to_review"'), 1)
             stats = main.split('<details class="reading-stats">')[1].split("</details>")[0]
             self.assertIn("<!-- portal-progress:start -->", stats)
             self.assertIn("<!-- portal-progress:end -->", stats)
             self.assertNotIn('class="entry-list"', main)
+            join = main.split('id="join"', 1)[1].split('id="project"', 1)[0]
+            for target in ("defects/index.html?bucket=candidate_to_review", "review.html",
+                           "pilot.html", "docs/contributing.html"):
+                self.assertIn(f'href="{target}"', join)
+            self.assertEqual(join.count('data-copy-line="'), 1)
+            prompt_visible = "<pre>" in join
+            self.assertTrue(prompt_visible or "<noscript>" in join,
+                            "no fallback path for readers without JavaScript")
 
             center = (root / "defects/index.html").read_text(encoding="utf-8")
             filters = center.split('id="defectsFiltersAnchor"')[1].split("</section>")[0]
@@ -222,6 +322,12 @@ class ReaderNavigationTests(unittest.TestCase):
             for bucket in ("all", "confirmed", "candidate_to_review"):
                 self.assertIn(f'data-bucket="{bucket}"', basic)
             guide = (root / "docs/contributing.html").read_text(encoding="utf-8")
+            self.assertEqual(join.split('data-copy-line="', 1)[1].split('"', 1)[0],
+                             guide.split('data-copy-line="', 1)[1].split('"', 1)[0])
+            if not prompt_visible:
+                # The card itself renders no prompt text, so the no-JS reader can only be served here.
+                self.assertIn("<noscript>", join)
+                self.assertIn("<pre><code>", guide)
             for template in ("defect_lead", "legal_review", "statute_track"):
                 self.assertIn(f"issues/new?template={template}.yml", guide)
             self.assertIn(".agents/skills/lean-cn-law-start/SKILL.md", guide)
