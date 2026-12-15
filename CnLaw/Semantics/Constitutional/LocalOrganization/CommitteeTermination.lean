@@ -393,8 +393,11 @@ theorem committee_candidates_disagree_iff :
       literalTerminationCandidate.holds sessionBoundTerminationCandidate.holds ↔
       ∃ s : ExpiryScenario,
         s.nextFirstSessionHeld = .established ∧
-        s.newCommitteeCreated ≠ .established) := by
-  refine ⟨rfl, rfl, ?_⟩
+        s.newCommitteeCreated ≠ .established) ∧
+    literalDutiesTerminate
+      { nextFirstSessionHeld := .established, newCommitteeCreated := .negated } =
+      .negated := by
+  refine ⟨rfl, rfl, ?_, by decide⟩
   constructor
   · rintro ⟨s, hd, hdiff⟩
     rcases hdiff with ⟨h1, h2⟩ | ⟨h1, h2⟩
