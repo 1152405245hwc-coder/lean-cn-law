@@ -1,0 +1,122 @@
+[
+  {
+    "law_id": "cn_03_014",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.dissolution_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.death_alone"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.independent_cause"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.extinction_iff"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.demand_preserves"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.still_open"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.due_is_not_dissolved"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.evidence_gap"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.request_needs_clock"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.leap_demand"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.independent_bans"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.payment_ends_second_only"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.uncertain_payment"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.ban_without_recovery"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.outside_recovery_period"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.before_completion"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.actor_unverified"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.acts_independent"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.fifteen_days"
+  },
+  {
+    "law_id": "cn_03_014",
+    "article": "32",
+    "module": "CnLaw.Semantics.CivilCommercial.SoleProprietorship.Dissolution",
+    "theorem": "CnLaw.Semantics.SoleProprietorship.Dissolution.unknown_calendar"
+  }
+]
