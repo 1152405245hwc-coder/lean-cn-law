@@ -176,13 +176,18 @@ import CnLaw.Semantics.Administrative.AdministrativePenalty.Hearing
 import CnLaw.Semantics.Administrative.AdministrativePenalty.LateSurcharge
 import CnLaw.Semantics.Administrative.AdministrativePenalty.Limitation
 import CnLaw.Semantics.Administrative.AdministrativePenalty.OnSiteFine
+import CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines
 import CnLaw.Semantics.Administrative.BloodDonation.Trading
 import CnLaw.Semantics.Administrative.CivilAirDefense.Liability
 import CnLaw.Semantics.Administrative.Cryptography.AdditionalFines
+import CnLaw.Semantics.Administrative.CulturalRelics.Discovery
 import CnLaw.Semantics.Administrative.CustomsRank.Adjustment
+import CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty
 import CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority
 import CnLaw.Semantics.Administrative.DrugControl.Release
 import CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
+import CnLaw.Semantics.Administrative.Education.Examinations
+import CnLaw.Semantics.Administrative.EmergencyResponse.FalseInformation
 import CnLaw.Semantics.Administrative.Enforcement.EmergencyCoercion
 import CnLaw.Semantics.Administrative.Enforcement.SubstitutePerformance
 import CnLaw.Semantics.Administrative.Enforcement.Suspension
@@ -199,9 +204,11 @@ import CnLaw.Semantics.Administrative.FixedFines.WaterOutlet
 import CnLaw.Semantics.Administrative.FoodWaste.Enforcement
 import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.Carrier
 import CnLaw.Semantics.Administrative.Highway.HighwayFine
+import CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 import CnLaw.Semantics.Administrative.Licensing.Intake
 import CnLaw.Semantics.Administrative.Licensing.LicenseRevocation
 import CnLaw.Semantics.Administrative.Licensing.LicenseWithdrawal
+import CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage
 import CnLaw.Semantics.Administrative.MentalHealth.Treatment
 import CnLaw.Semantics.Administrative.Meteorology.Media
 import CnLaw.Semantics.Administrative.Notarization.Issuance
@@ -210,6 +217,7 @@ import CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss
 import CnLaw.Semantics.Administrative.PoliceRank.Adjustment
 import CnLaw.Semantics.Administrative.PopulationFamilyPlanning.Sanctions
 import CnLaw.Semantics.Administrative.Prison.Leave
+import CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Absence
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Assessment
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.CombinedDiscipline
@@ -228,6 +236,9 @@ import CnLaw.Semantics.Administrative.Reconsideration.Hearing
 import CnLaw.Semantics.Administrative.Reconsideration.ReconsiderationAgreement
 import CnLaw.Semantics.Administrative.Reconsideration.ReconsiderationEnforcement
 import CnLaw.Semantics.Administrative.Reconsideration.ReconsiderationSummary
+import CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP
+import CnLaw.Semantics.Administrative.Sports.Events
+import CnLaw.Semantics.Administrative.UrbanRealEstate.Presale
 import CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration
 import CnLaw.Semantics.CivilCommercial.Bankruptcy.AdditionalDistribution
@@ -1062,6 +1073,7 @@ import CnLaw.Semantics.Social.TradeUnions.Transfer
 import CnLaw.Semantics.Social.UnemploymentInsurance.BenefitDuration
 import CnLaw.Semantics.Social.UnemploymentInsurance.ContributionRetention
 import CnLaw.Semantics.Social.UnemploymentInsurance.MedicalInsurance
+import CnLaw.Semantics.Social.VeteransProtection.RetirementPay
 import CnLaw.Semantics.Social.WagePayment.AccountClosure
 import CnLaw.Semantics.Social.WagePayment.BankGuarantee
 import CnLaw.Semantics.Social.WagePayment.BeijingPartialHoliday
