@@ -1,0 +1,92 @@
+[
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.generic_independent"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.nonuse_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.filing_too_early"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.with_just_cause"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.unresolved_nonuse"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.just_cause_pending"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.unchallenged_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.pending_challenge"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.terminated_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.on_announcement"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "55",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.unpublished_vs_unknown"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.before_announcement"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.outside_scope"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.return_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "47",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation",
+    "theorem": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.fairness_independent"
+  }
+]
