@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_005",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.application_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.decision_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.temporary_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.report_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.revoke_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.domesticFine_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.MaritimeTraffic.PortPassage",
+    "theorem": "CnLaw.Semantics.MaritimeTraffic.PortPassage.fine_pending_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.VesselClearance.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.VesselClearance.edges1"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.VesselClearance.edges2"
+  },
+  {
+    "law_id": "cn_04_005",
+    "article": "104",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.VesselClearance.common_positive_iff"
+  }
+]
