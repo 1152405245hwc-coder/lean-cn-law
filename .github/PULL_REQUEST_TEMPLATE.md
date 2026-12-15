@@ -1,6 +1,6 @@
 ## 变更摘要 / Summary
-请简要说明本 PR 的目标、涉及的法规章节或基建范围，以及对应的 [GitHub Projects 看板](https://github.com/orgs/lean-cn-law/projects/1) 或关联 Issue（如有）。
-Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibration, or tooling update) and link the tracking Project item or Issue if applicable.
+请简要说明本 PR 的目标、关联来源（[Project #1 看板](https://github.com/orgs/lean-cn-law/projects/1) / Issue / Discussion）及可核验的验收边界；若触及高影响基建路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整），请一并写明**对在途开放 PR 的影响评估**与过渡/迁移说明。
+Briefly state the goal, linked source (Project #1 / Issue / Discussion), and falsifiable acceptance boundary. If touching high-impact infrastructure paths (`.github/workflows/`, `scripts/verify*`, `scripts/check_*`, `scripts/verification/`, `scripts/sync_registry.py`, `CnLaw/Kernel/`, `.agents/skills/`, or layout), include an **in-flight PR impact assessment** and transition/migration plan.
 
 <!-- 仅法律专题保留此段，其他 PR 可删除至下一节。For other PRs, remove this block up to PR Category. -->
 ### 全国法律专题审查导航 / National Statute Review Guide
@@ -62,13 +62,7 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 
 ---
 
-## 独立三维审查 / Independent 3-Track Audit
-> 由未参与撰写的独立审查者只读审查实际 HEAD，在此处或 PR 评论中记录 SHA 和三轨结果（`PASS` 或 `BLOCK`），修订后复核新的 HEAD 并更新记录。按 [维护者手册](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/maintainer-playbook.md) 将最终占位值替换为 `CONVERGED`（实质问题均已解决）或 `CHANGES_REQUIRED`（仍有实质问题）。
+## 独立审查入口 / Independent Review
+> 本 PR 转为 `Ready for review` 后，由未参与撰写的独立审查者按 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) 与 [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md) 在 GitHub PR Review 中提交 `Independent PR Audit`（`Intent` / `System` / `Safety` + 按 diff 命中的专项 + 适用时的 `High-Impact`）。作者无需在 PR 正文预填审查结论。
 >
-> An independent reviewer who did not author the changes reviews the actual HEAD read-only, records its SHA and each track result (`PASS` or `BLOCK`) here or in a PR comment, and rechecks the new HEAD and updates the record after revisions. Follow the [maintainer playbook](https://github.com/lean-cn-law/lean-cn-law/blob/main/docs/en/maintainer-playbook.md) and replace the final placeholder with `CONVERGED` if all substantive issues are resolved or `CHANGES_REQUIRED` if any remain.
-
-- **Reviewed Commit SHA**: `<!-- fill reviewed HEAD SHA -->`
-- **Track 1 — Statutory Fidelity & Doctrinal Honesty**: `PENDING`
-- **Track 2 — Pure-Kernel & Engineering Purity**: `PENDING`
-- **Track 3 — Bilingual Editorial & UX Hygiene**: `PENDING`
-- **Final Verdict**: `VERDICT: PENDING`
+> Once marked `Ready for review`, an independent non-author reviewer submits an `Independent PR Audit` review comment following [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) and [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md). Authors should not pre-fill audit verdicts in the PR body.

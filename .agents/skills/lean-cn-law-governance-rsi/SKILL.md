@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-governance-rsi
-description: "Flat maintainer and lead governance and recursive self-improvement (RSI) for lean-cn-law. Treats every Maintainer and Domain/Tech/Community Lead as an equal co-owner: audit queues, trace community feedback, remove recurring bottlenecks, make binding decisions, and curate concise maintainer decisions in docs/decisions.md."
+description: "维护者与负责人平等共治及全仓递归自我改进（RSI巡检、排查 PR 积压与协作瓶颈、追踪社区反馈与过渡窗口、拍板重要决策并提炼清理 docs/decisions.md）。Flat maintainer & lead governance and recursive self-improvement for lean-cn-law."
 ---
 
 # 维护者与负责人共治及递归自我改进 / Maintainer & Lead Governance & RSI

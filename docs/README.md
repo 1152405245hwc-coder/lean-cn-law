@@ -19,10 +19,10 @@
 | 文档 | 定位 |
 |---|---|
 | [`CONTRIBUTING.md`](../CONTRIBUTING.md) | **3 分钟零代码律师/法学生参与指南（Human-in-the-Loop）**、社区协作规范与 Lean 4 / Python PR 核验流程 |
-| [`.agents/skills/README.md`](../.agents/skills/README.md) | **官方 6 模块 Agent Skills 套件与三句话入口**：覆盖统一分流、法学复核、高自治 Lean 4 建模、部门/单法负责人统筹、三维 PR 审查与 RSI 治理 |
+| [`.agents/skills/README.md`](../.agents/skills/README.md) | **官方 Agent Skills 套件与三句话入口**：覆盖统一分流、法学复核、高自治 Lean 4 建模、部门/单法负责人统筹、渐进式独立 PR 审查、RSI 治理与读者意识清晰写作 |
 | [`docs/architecture.md`](architecture.md) | 形式化内核、按部门分层目录（`CnLaw/Semantics/<Dept>/`）与多解释/权限/时空效力架构总览 |
 | [`docs/developer-guide.md`](developer-guide.md) | 环境配置、全量校验流水线、分片构建、离线引用反查与新增法规操作指南 |
-| [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者实操手册：扁平平等共治、PR 分流、三向独立审查、Fork CI 核准、CODEOWNERS 分工、维护者与负责人 RSI 治理（[`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py)）与发版规范 |
+| [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者概览手册：扁平平等共治、PR 分流、渐进式独立审查入口、Fork CI 核准、CODEOWNERS 分工、维护者与负责人 RSI 治理（[`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py)）与发版规范 |
 | [`docs/external-identifiers.md`](external-identifiers.md) | 跨法域法条标识（`/cn/...`）与 `lexifina/awesome-formal-law` 互操作字段说明 |
 
 ## 三、演进路线图、实时进度与交互式复核中心（动态更新）

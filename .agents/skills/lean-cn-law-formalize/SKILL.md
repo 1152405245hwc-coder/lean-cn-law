@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-formalize
-description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked batch, implement and verify Lean models, counterexamples, calibration, tooling or regression tests. Works with no contributor prerequisites."
+description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构门禁、NormVerify 对照、脚本与回归测试开发。Use when implementing Lean models, counterexamples, calibration, scripts, CI tooling, or regression tests in lean-cn-law."
 ---
 
 # 按路线图自主推进一个专题
@@ -87,7 +87,7 @@ description: "Autonomous roadmap delivery for lean-cn-law. Choose an unblocked b
   - `site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`
   - 已冻结的一、二期研究与公众报告归档 HTML，以及无关的 `site/public/` 图文报告。
 
-## 四、本地全量核验与内置三维自审
+## 四、本地全量核验与提交前自检
 
 ### 1. 文件卫生与统一核验入口
 - 全量新增与修改文件必须为 **UTF-8（无 BOM）+ LF（`\n`）换行**。
@@ -107,14 +107,10 @@ python scripts/check_semantics_conformance.py --base "<base-ref>"
 - **NormVerify 区分「重新生成」与「只读校验」**（详见 [`semantics-architecture-ref.md`](semantics-architecture-ref.md#f-存量迁移及提交验收)）：① **所有新增/修改的语义模型**在变更进入本地 `HEAD` 后，均须运行只读校验 `python scripts/build_norm_verify.py --check`、`--required-base "<base-ref>"`、`--require-complete-base "<base-ref>"` 与 `python scripts/norm_verify_advisory.py`；② 当修改 `@[norm_projection]`、NormVerify 登记、**已纳入生成基线的词义映射**或其他生成输入时（或当 `--check` 报告生成物过期时），核查原因后先执行 `python scripts/build_norm_verify.py` 重新生成并运行 `lake build CnLaw.Generated.NormVerify CnLawNormVerify`，再重跑只读校验。
 - 新模块快速单文件预检可先执行 `lake env lean <path/to/Module.lean>` 与独立 `#print axioms` 检查；环境不全时如实记录已过与未跑项。
 
-### 2. 提交 PR 前内置三维自审清单
-在创建 PR（或将 `Draft` 转为 `Ready for review`）前，按 [`.github/PULL_REQUEST_TEMPLATE.md`](../../../.github/PULL_REQUEST_TEMPLATE.md) 逐项自查并在 PR 正文简洁汇报：
-- **维度一（法条忠实 + 反隐藏 + 术语相对性）**：逐字对照原文与生效日期；未用人工前置条件隐藏真实冲突；同名异义术语已限定法律作用域；已列明核查过的配套司法解释/规章与来源日期；全国法律专题按模板填写 `### 全国法律专题审查导航` 并满足 Option A 实质门槛；零商业书原文。
-- **维度二（纯内核 + 隔离 + 架构门禁 + 对称治理）**：零 `sorry`/`admit`/`native_decide`/自定义公理/顶层 `maxRecDepth`；无空真与假定理；通过 `verify_all.py --base` 与 `check_semantics_conformance.py --base`；未手改全局热点文件。若 PR 改动高影响基建路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/sync_registry.py`、目录结构、`CnLaw/Kernel/`、`.agents/skills/`），按 [`docs/decisions.md`](../../../docs/decisions.md) 对称治理要求，必须在 PR 正文附上**在途开放 PR 影响评估**（破坏性门禁或目录调整须附过渡窗口或迁移方案）。
-- **维度三（双语映射 + 看板关联）**：`docs/mapping/` 与 `docs/en/mapping/` 成对同步、算例数字完全一致、链接无断裂；在 PR 正文贴回 Project #1 卡片链接并在建 PR 后按需同步草稿卡状态。
+### 2. 提交 PR 前内置自检（对齐独立审查焦点）
+在创建 PR（或转为 `Ready for review`）前，按 [`.github/PULL_REQUEST_TEMPLATE.md`](../../../.github/PULL_REQUEST_TEMPLATE.md) 与将命中的专项清单做简洁自检，不在 PR 正文预填独立审查结论：
+- **核心三底线（Intent / System / Safety）**：写明源需求（Issue/Discussion/卡片）与可证伪验收边界；反查受影响的文档、Skills、测试与解析器消费者保持同步；零版权书原文、零敏感信息、不手改全局热点与冻结归档。
+- **按改动命中的专项自查**：涉法条与 Lean 建模时自查原文忠实、反隐藏冲突、术语相对性、纯内核零 `sorry`/自定义公理、`verify_all.py --base` 与提交后的 `check_semantics_conformance.py --base`、深度语义覆盖实质门槛（拒绝单句定额罚款等浅层存根）与双语映射成对同步；涉高影响基建路径时在 PR 正文写明**在途开放 PR 影响评估**与过渡方案（对照 [`../lean-cn-law-pr-review/high-impact.md`](../lean-cn-law-pr-review/high-impact.md)）。
 
-### 3. 交付后的分阶段贡献价值回执（面向对话中的贡献者本人）
-PR 提交或本地核验交付完成后，**不要只输出文件路径、定理数量和终端日志就收尾**。请严格按[`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md)按贡献者经验分阶段交付清晰的「贡献价值回执」：
-- **首次贡献者 / 贴提示词起步的新伙伴**：用平实语言把刚刚写出的 Lean 定理、反例或工具修复翻译成现实法律与公共基础设施价值，真诚肯定其算力与时间投入，重点说明首页**平等贡献者名单**署名、顺手为 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮 Star（如尚未点过，不强求且绝不越权代点）、[`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) **电子证书**申领、加入社区微信群 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/) 与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 多多交流，并给 1–2 个轻量顺路下一步；
-- **持续 / 有经验的开发者**：不再重复播报电子证书与入群入门项（不确定是否已点 Star 或入群时仅可在自然节点轻提一句，绝不反复催促），转而点出本次工作的系统杠杆，主动挑出 1–2 个与本次建模或工程直接相关的社区活跃 [Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 真实未决问题讲清背景并诚恳征询其洞见与意见，同时温和鼓励其参与 **Maintainer** 独立审查或致信 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任**单部法律 / 部门法 / 技术 / 社区负责人**；
-- **社区 Maintainer 与负责人**：本项目扁平平等，Maintainer 与各类负责人即仓库的共同 Owner。当具备维护者或负责人身份的伙伴刚推完自己的 PR 时，主动提醒别把权限只用来推自己的改动——顺手用 `python scripts/repo_rsi_digest.py --hours 168` 提示 1–2 个**其他社区开发者**在排队的 Ready PR，鼓励其用 [`lean-cn-law-pr-review`](../lean-cn-law-pr-review/SKILL.md) 主动审查、放行 Fork CI 或推动合入（而非只推自己的、不审别人的）；同时提醒对方及其协作 Agent 拥有同等权限运行 [`lean-cn-law-governance-rsi`](../lean-cn-law-governance-rsi/SKILL.md) 做递归自我改进、在共识范围内拍板重要架构决策并提炼记入 [`docs/decisions.md`](../../../docs/decisions.md)（不要全推给某一位特定 Owner），把一线开发洞见带到 Discussions 引领方向、系统性调度其他社区开发者的贡献热情一起加快推进路线图（AI 随时提供中文 GitHub 操作指引或经确认代劳；全部回执只发给用户本人，不写入代码注释、PR 正文或 PR 差异）。
+### 3. 交付后贡献价值回执（按需加载）
+PR 提交或本地核验交付完成后，仅面向对话中的贡献者本人按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 对应阶段交付简洁价值回执（绝不写入代码注释、Commit、PR 正文或评审差异）。

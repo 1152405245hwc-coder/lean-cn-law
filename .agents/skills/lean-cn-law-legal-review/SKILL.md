@@ -1,6 +1,6 @@
 ---
 name: lean-cn-law-legal-review
-description: "法学复核与误报纠偏。适用于法学生、教师、律师和实务人员口述意见，或用法学 AI、MCP、知识库批量核查。Verify sources and model assumptions, ask for human judgment and trace it to a reviewed correction."
+description: "法学复核、误报纠偏、争点核查与实务案例检验。适用于法学生、教师、律师、实务人员或维护者核对条文与模型前提、口述意见，或用法学 AI / MCP / 知识库批量核查。Verify statutory sources and model assumptions, ask for human legal judgment, and trace it to a reviewed correction."
 ---
 
 # `lean-cn-law-legal-review` — 法学复核与实务把关轨道 / Legal Review Track
@@ -73,8 +73,5 @@ description: "法学复核与误报纠偏。适用于法学生、教师、律师
 - **存在多种解释、裁量空间或欠缺材料**，保留分歧及各自成立的条件。注明什么证据会改变判断，保留异议原帖。
 - 修正既有反例时，须按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 同时重跑原反例与一个本应适用该条的正面场景，并在勘误中写清“哪个前提改变了结论”；涉及已公开登记缺陷的定性变更时，提请标记 `needs-owner-decision`（兼容既有标签名，面向全体 Maintainer 与法学负责人共同拍板），由具备法学背景的维护者与负责人达成共识拍板后提炼写入 [`docs/decisions.md`](../../../docs/decisions.md)。
 
-### 复核交付后的分阶段专业致谢与共治邀请
-每次完成一条法学复核、口述转交或实务案例检验后，按[`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md)按经验分阶段向对话中的复核者本人交付克制、专业的「贡献价值回执」：
-- **首次参与复核的法律人**：说清这条判断具体帮项目纠偏了什么前提、拦截了哪类误报或推进了哪条真问题，说明 GitHub 账号公开复核自动收录首页**平等贡献者名单**；对暂无 GitHub 账号的邮件或口述转交者，除说明按本人确认署名（私下交流不自动入墙）外，顺手用一两句白话介绍 GitHub 免费注册且无需写代码、温和鼓励用自己的账号直接留言提交以便自动留名和跟进回复（不便时继续转交同样欢迎），并温和邀请如还没给仓库点过 Star 可顺手在 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮一颗 ★（不强求、不代点）、致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 领取**官方电子证书**以及加入社区微信群 [`https://lean-cn-law.com/wechat/`](https://lean-cn-law.com/wechat/) 与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 多多交流，顺手提供 1–2 条同部门顺路线索；
-- **持续参与复核的资深伙伴**：不再重复播报电子证书与入群入门项（不确定是否已点 Star 或入群时仅在自然节点轻提一句，绝不催促），转而挑出 1–2 个社区正在热议的法学复核流程或建模口径未决 [Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)（把核心分歧讲清楚）直接请教对方洞见与判断，并温和邀请其在愿意深耕时通过 [#1735](https://github.com/lean-cn-law/lean-cn-law/discussions/1735) 或 [`join@lean-cn-law.com`](mailto:join@lean-cn-law.com) 担任**单部法律负责人或部门法负责人**，或加入 **Maintainer** 审查团队；
-- **法学背景 Maintainer 与部门/单法负责人**：本项目扁平平等，法学 Maintainer 与负责人同样是项目的共同 Owner——不仅关注自己负责或参与的条目，也可定期调用 [`lean-cn-law-pr-review`](../lean-cn-law-pr-review/SKILL.md) 审查并推动合入**其他社区贡献者**提交的 Ready PR（由 AI 自动把 Lean 差异转译为中文《法条—前提—结论对照表》并协助处理 GitHub 操作，无需懂编程），同时直接与同行维护者拍板重要法学口径决策并提炼写入 [`docs/decisions.md`](../../../docs/decisions.md)、按需运行 [`lean-cn-law-governance-rsi`](../lean-cn-law-governance-rsi/SKILL.md) 优化复核流程（绝不把法学治理决策往某一位特定 Owner 身上推），在 Discussions 中提出法教义学洞见、引领社区方向并调度更多法律人与开发者协同推进路线图（全部回执不施压，不写入公开复核正文或 PR 正文）。
+### 复核交付后的分阶段致谢与共治引导（按需加载）
+完成一条法学复核、口述转交或实务案例检验后，仅面向对话中的复核者本人按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 对应阶段交付克制、专业的价值回执（绝不写入公开复核正文、代码或 PR 正文）。

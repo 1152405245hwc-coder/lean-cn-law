@@ -5,6 +5,15 @@
 
 ---
 
+## 2026-12-16 · 渐进式独立 PR 审查架构、RSI 解析兼容与文档/Skills 零重复分工
+
+- **主导/共识**：跨模型架构评审与维护共识（Gemini 4 Neon × GPT-6.3 Astra，取代 2026-12-11 固定三轨审查条款）
+- **决定**：
+  1. **渐进式按需 PR 审查**：废除固定三轨全量核查，升级为 **`Core（Intent / System / Safety）+ 5 个正交按需专项（S 法律语义 / K Lean 内核 / E 工程数据与 CI / W 对外出版与双语 / G 治理与 Agent 协作）+ 独立 High-Impact 附加治理 + 可选 Micro-RSI`**。审查入口（`.agents/skills/lean-cn-law-pr-review/SKILL.md`）保持短小，**只打开本次 diff 实际命中的专项清单**，避免无关长文稀释 Agent 注意力；`Intent` 须核验可证伪验收条件，`System` 强制核查“仓内耦合模块及文档/Skill 同步、关联 Issue/PR/Discussion/Project 社区对象联动、多仓库兼容适配”三层对齐，证据不足时使用 `UNVERIFIED`（阻止收敛且不可被他人 PASS 覆盖）。
+  2. **机器解析协议同步升级（兼容历史三轨）**：同步升级 `scripts/repo_rsi_digest.py` 以严格解析 `Independent PR Audit`（`Scope` 严格匹配、`High-Impact` 外层联动 `is_high_impact_infra_path()` 并在文件抓取截断时保留 `High-impact audit unknown` 状态），同时向后兼容历史三轨评论（`Independent 3-Track Audit`）并修复历史格式中额外可见阻塞行被误判收敛的缺陷；移除 `.github/PULL_REQUEST_TEMPLATE.md` 中作者代填的审查结论占位块。
+  3. **文档与 Skills 四层零重复分工（SSOT）与读者意识**：`AGENTS.md`/`GOVERNANCE.md` 只承载恒久准则（含第四条第 4 项“读者意识与上下文工程”）与紧凑任务路由表；代码/测试承载可执行门禁；`docs/` 承载架构参考与人类概览（精简双语 `maintainer-playbook.md` 第二节，不再与 Skill 重复抄写审查清单）；`.agents/skills/` 承载 Agent 执行流程并按需拆分子文档（`contributor-feedback-loop.md` 集中维护正反馈细则，其他技能仅留单行触发指针），同时新增 `lean-cn-law-clear-writing` 技能统一规范面向首次人类读者、GitHub 协作文本、人机对话与首次进仓 Agent 的高可读性写作。
+- **理由 / 适用范围**：适应高并发、细分工仓库现状，防止“改文档被迫审法条、改协议漏改解析器”的系统割裂，并严格控制 Agent 上下文负载。适用于 `.agents/skills/`、`scripts/repo_rsi_digest.py`、`.github/PULL_REQUEST_TEMPLATE.md`、`AGENTS.md`、`GOVERNANCE.md` 与 `docs/{,en/}maintainer-playbook.md`。
+
 ## 2026-12-16 · 扁平平等共治原则（Maintainer 与负责人即共同 Owner）与内部决策日志单语定位
 
 - **主导/共识**：社区共治共识（[PR #2290](https://github.com/lean-cn-law/lean-cn-law/pull/2290)）
@@ -100,7 +109,7 @@
 
 - **主导/共识**：项目启动期核心维护与社区法学复核共识（含 `@Penryn-wu` 等复核建议）
 - **决定**：
-  1. **单审三维独立审查**：实质性 PR 统一由一名非作者独立只读审查者同步覆盖“法条忠实度 + 形式化工程严谨性 + 立法技术与双语表达”三维，收敛至 `VERDICT: CONVERGED` 后合入。
+  1. **单审三维独立审查**（已由 2026-12-16 渐进式独立 PR 审查取代）：项目启动期确立由一名非作者独立只读审查者同步覆盖“法条忠实度 + 形式化工程严谨性 + 立法技术与双语表达”三维，收敛至 `VERDICT: CONVERGED` 后合入。
   2. **法学复核勘误原则与多解释语义内核**：模型反例须注明条文版本、解释与事实前提；若司法解释、行政规范性文件或登记规范（如国市监注发〔2026〕5号）已回应或存在多重合法解释，须使用 `CnLaw/Kernel/Interpretation.lean` 并列建模，并将未证实无条件缺陷的条目（如《公司法》`98879a7ec5f6`、劳动合同续订旧口径、破产普通欠薪 `5a5903d5a125`）移出已确认缺陷统计、保留对照定理并写明勘误出处。
   3. **第三阶段四层批量流水线与分步收录**：第三阶段升级为“语料镜像—确定性骨架—带三道防幻觉门禁的 `Norm` IR 与 Z3 搜索—漏斗式精证与案例校准”四层流水线；部门规章与地方规则允许“先收语料核结构、再补实质语义证明”两步并行推进（首批试点如《受益所有人信息管理办法》及 `#223`/`#230` 线索）。
   4. **历史归档不可篡改（`v0.1` / `v0.2.0` 冻结）**：封存第一、二期公开与研究报告归档 HTML，后续增量统一写入分片目录与 `<!-- phase:v0.3 -->` 分区。
