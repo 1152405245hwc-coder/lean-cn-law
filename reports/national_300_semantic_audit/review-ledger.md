@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **41 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **44 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 41 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 44 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -109,7 +109,7 @@
 | [38](03_civil_commercial.md?plain=1#L484) | `ef6b4677ad17` | 公司法第139条、第153条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L413) |  |
 | [39](03_civil_commercial.md?plain=1#L496) | `33e333df86a5` | 农村集体经济组织法第22条、第26条、第28条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L636) |  |
 | [40](03_civil_commercial.md?plain=1#L508) | `2668da0ee101` | 合伙企业法第29条、第30条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L652) |  |
-| [41](03_civil_commercial.md?plain=1#L520) | `790864937e9e` | 期货和衍生品法第60条 | 单列法学判断 |  |
+| [41](03_civil_commercial.md?plain=1#L520) | `790864937e9e` | 期货和衍生品法第60条 | 单列法学判断 | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7720652529) 核对期货和衍生品法第60条第四项本法规定的条件的指向 |
 | [42](03_civil_commercial.md?plain=1#L532) | `9761e68739d0` | 民法典第49条、第51条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L525) |  |
 | [43](03_civil_commercial.md?plain=1#L544) | `a75d8abe7b76` | 民法典第315条、第318条 | 单列法学判断 |  |
 | [44](03_civil_commercial.md?plain=1#L556) | `b250192e1269` | 民法典第1079条、第1081条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L566) |  |
@@ -118,7 +118,7 @@
 | [47](03_civil_commercial.md?plain=1#L592) | `684da268f1b4` | 证券投资基金法第81条、第88条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L140) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7720127121) 核对基金法第81条清算组组成与第88条无托管人约定的衔接 |
 | [48](03_civil_commercial.md?plain=1#L604) | `49423889989a` | 个人独资企业法第27条 | 单列法学判断 |  |
 | [49](03_civil_commercial.md?plain=1#L616) | `ce9a3f595323` | 农村集体经济组织法第22条、第27条、第29条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L615) |  |
-| [50](03_civil_commercial.md?plain=1#L628) | `a0d3c83bf761` | 期货和衍生品法第134条 | 单列法学判断 |  |
+| [50](03_civil_commercial.md?plain=1#L628) | `a0d3c83bf761` | 期货和衍生品法第134条 | 单列法学判断 | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7720652780) 核对期货和衍生品法第134条第三款转致处罚对无许可证主体的适用 |
 | [51](03_civil_commercial.md?plain=1#L640) | `edf019f848e9` | 企业破产法第117条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L346) |  |
 | [52](03_civil_commercial.md?plain=1#L652) | `0626dec49189` | 保险法第37条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L684) |  |
 | [53](03_civil_commercial.md?plain=1#L664) | `ce2e28a1bd49` | 信托法第38条、第40条、第49条、第52条 | 单列法学判断 |  |
@@ -292,7 +292,7 @@
 | [45](05_economic.md?plain=1#L586) | `eeaa46514371` | 种子法第30条、第32条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L858) |  |
 | [46](05_economic.md?plain=1#L598) | `134d2534e76e` | 畜牧法第16条、第24条、第31条、第32条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L872) |  |
 | [47](05_economic.md?plain=1#L610) | `d5beb5c8f8df` | 反垄断法第58条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L321) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7646829102) 合并核对普通罚款上限，保留裁量边界 [PR #1330](https://github.com/lean-cn-law/lean-cn-law/pull/1330) |
-| [48](05_economic.md?plain=1#L622) | `f35fd5ededa0` | 广告法第44条、第62条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L892) |  |
+| [48](05_economic.md?plain=1#L622) | `f35fd5ededa0` | 广告法第44条、第62条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L892) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7720652287) 核对广告法第44条第二款正常使用网络义务与第62条第二款罚则范围 |
 | [49](05_economic.md?plain=1#L634) | `48d1e3341f2f` | 注册会计师法第21条 | 单列法学判断 |  |
 | [50](05_economic.md?plain=1#L646) | `f80dc056ef68` | 建筑法第69条、第72条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L912) |  |
 | [51](05_economic.md?plain=1#L658) | `b8ba41077980` | 反不正当竞争法第24条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L932) |  |
