@@ -17,34 +17,56 @@ import national_z3_sweep as national  # noqa: E402
 import numeric_rule_trace as trace  # noqa: E402
 
 
+ADMIN_SCAN_FIELDS = (
+    ("live_admin_regs_scanned", "live_admin_regs_scanned"),
+    ("articles_scanned", "total_articles_scanned"),
+    ("paragraphs_scanned", "total_paragraphs_scanned"),
+    ("unnumbered_admin_regs_scanned", "unnumbered_admin_regs_scanned"),
+    ("unnumbered_lines_scanned", "unnumbered_text_lines_scanned"),
+)
+
+
 class SweepSourceTests(unittest.TestCase):
     @contextlib.contextmanager
     def copied_outputs(self, sweep):
         with contextlib.ExitStack() as stack:
             root = Path(stack.enter_context(tempfile.TemporaryDirectory()))
-            for name in ("OUT_JSON", "OUT_CSV", "OUT_REPORT"):
+            names = ("OUT_JSON", "OUT_CSV", "OUT_REPORT")
+            if sweep is admin:
+                names += ("BATCH_SUMMARY_PATH",)
+            for name in names:
                 original = getattr(sweep, name)
                 target = root / original.name
                 target.write_bytes(original.read_bytes())
                 stack.enter_context(patch.object(sweep, name, target))
             yield sweep.OUT_JSON.read_text(encoding="utf-8")
 
-    def check_cli(self, sweep, expected, diagnostic=""):
+    def check_cli(self, sweep, expected, diagnostic="", mode="--check-committed"):
         paths = (sweep.OUT_JSON, sweep.OUT_CSV, sweep.OUT_REPORT)
-        before = [(p.read_bytes(), p.stat().st_mtime_ns) for p in paths]
+        if sweep is admin:
+            paths += (sweep.BATCH_SUMMARY_PATH,)
+
+        def snapshots():
+            return [
+                (p.read_bytes() if p.is_file() else None, p.stat().st_mtime_ns)
+                if p.exists() else None for p in paths
+            ]
+
+        before = snapshots()
         diagnostics = io.StringIO()
         with contextlib.redirect_stderr(diagnostics), contextlib.redirect_stdout(diagnostics):
-            status = sweep.main(["--check-committed"])
+            status = sweep.main([mode])
         output = diagnostics.getvalue()
         self.assertEqual(status, expected, output)
         if diagnostic:
             self.assertIn(diagnostic, output)
             self.assertNotIn("out of sync", output)
             self.assertNotIn("does not match integer counts", output)
-        self.assertEqual([(p.read_bytes(), p.stat().st_mtime_ns) for p in paths], before)
+        self.assertEqual(snapshots(), before)
+        return output
 
     @staticmethod
-    def write_payload(sweep, payload):
+    def write_payload(sweep, payload, *, allow_unrenderable=False):
         rows = payload["findings"]
         if sweep is admin:
             payload["summary"]["distinct_regulations_with_findings"] = len(
@@ -52,7 +74,179 @@ class SweepSourceTests(unittest.TestCase):
             )
         sweep.OUT_JSON.write_bytes(sweep.render_json_text(payload).encode())
         sweep.OUT_CSV.write_bytes(sweep.render_csv_text(rows).encode())
-        sweep.OUT_REPORT.write_bytes(sweep.render_report_md(payload).encode())
+        try:
+            report = sweep.render_report_md(payload)
+        except (KeyError, TypeError, ValueError):
+            # Missing or wrongly typed summary fields need not be renderable;
+            # the CLI must still report their validation errors without raising.
+            if not allow_unrenderable:
+                raise
+        else:
+            sweep.OUT_REPORT.write_bytes(report.encode())
+
+    def test_admin_scan_counts_must_match_batch_summary(self):
+        with self.copied_outputs(admin) as raw:
+            self.check_cli(admin, 0)
+            for field in ("articles_scanned", "paragraphs_scanned",
+                          "unnumbered_admin_regs_scanned", "unnumbered_lines_scanned"):
+                with self.subTest(field=field):
+                    payload = json.loads(raw)
+                    payload["summary"][field] += 1
+                    # A report rendered from the same wrong input still agrees.
+                    self.write_payload(admin, payload)
+                    self.check_cli(admin, 1, field)
+
+    def test_admin_batch_count_drift_and_live_count_are_rejected(self):
+        with self.copied_outputs(admin) as raw:
+            batch_raw = admin.BATCH_SUMMARY_PATH.read_bytes()
+            for field, batch_field in ADMIN_SCAN_FIELDS:
+                with self.subTest(field=field):
+                    batch = json.loads(batch_raw)
+                    batch[batch_field] += 1
+                    admin.BATCH_SUMMARY_PATH.write_text(json.dumps(batch), encoding="utf-8")
+                    output = self.check_cli(admin, 1, f"summary.{field}")
+                    self.assertIn(f"{admin.BATCH_SUMMARY_PATH}.{batch_field}", output)
+            admin.BATCH_SUMMARY_PATH.write_bytes(batch_raw)
+            payload = json.loads(raw)
+            payload["summary"]["live_admin_regs_scanned"] += 1
+            self.write_payload(admin, payload)
+            self.check_cli(admin, 1, "summary.live_admin_regs_scanned")
+
+    def test_admin_scan_counts_require_nonnegative_integers_on_both_sides(self):
+        with self.copied_outputs(admin) as raw:
+            batch_raw = admin.BATCH_SUMMARY_PATH.read_bytes()
+            for field, batch_field in ADMIN_SCAN_FIELDS:
+                count = json.loads(raw)["summary"][field]
+                cases = (
+                    ("missing", None), ("null", None), ("true", True), ("false", False),
+                    ("equal_float", float(count)), ("string", str(count)), ("list", []),
+                    ("object", {}), ("negative", -1), ("nan", float("nan")),
+                    ("infinity", float("inf")),
+                )
+                for side in ("z3", "batch"):
+                    for case, value in cases:
+                        with self.subTest(field=field, side=side, case=case):
+                            payload, batch = json.loads(raw), json.loads(batch_raw)
+                            target, key = (payload["summary"], field) if side == "z3" else (batch, batch_field)
+                            if case == "missing":
+                                del target[key]
+                            else:
+                                target[key] = value
+                            admin.BATCH_SUMMARY_PATH.write_text(json.dumps(batch), encoding="utf-8")
+                            diagnostic = (
+                                f"summary.{field}" if side == "z3"
+                                else f"{admin.BATCH_SUMMARY_PATH}.{batch_field}"
+                            ) + " must be a non-negative integer"
+                            errors = admin._check_input_statistics(payload["summary"])
+                            self.assertTrue(any(diagnostic in error for error in errors), errors)
+                            # Exercise every field's missing/equality-sensitive types through
+                            # the CLI, plus all remaining bad types on one representative field.
+                            if case in ("missing", "true", "equal_float") or field == "articles_scanned":
+                                self.write_payload(admin, payload, allow_unrenderable=True)
+                                self.check_cli(admin, 1, diagnostic)
+
+    def test_admin_batch_summary_requires_current_edition(self):
+        with self.copied_outputs(admin) as raw:
+            batch_raw = admin.BATCH_SUMMARY_PATH.read_bytes()
+            for field, wrong in (("as_of", "1900-01-01"), ("pinned_mirror_commit", "0" * 40)):
+                for side in ("batch", "z3", "both"):
+                    cases = (("drift", wrong),) if side == "both" else (
+                        ("missing", None), ("null", None), ("bool", True),
+                        ("list", []), ("object", {}), ("drift", wrong),
+                    )
+                    for case, value in cases:
+                        with self.subTest(field=field, side=side, case=case):
+                            payload, batch = json.loads(raw), json.loads(batch_raw)
+                            targets = [batch] if side == "batch" else [payload["summary"]]
+                            if side == "both":
+                                targets.append(batch)
+                            for target in targets:
+                                if case == "missing":
+                                    del target[field]
+                                else:
+                                    target[field] = value
+                            if field == "as_of" and side != "batch":
+                                for finding in payload["findings"]:
+                                    finding["as_of"] = value
+                            admin.BATCH_SUMMARY_PATH.write_text(json.dumps(batch), encoding="utf-8")
+                            self.write_payload(admin, payload, allow_unrenderable=True)
+                            diagnostic = f"{admin.BATCH_SUMMARY_PATH}.{field}" if side == "batch" else f"summary.{field}"
+                            self.check_cli(admin, 1, diagnostic)
+
+    def test_admin_batch_summary_unreadable_input_is_reported(self):
+        with self.copied_outputs(admin):
+            path = admin.BATCH_SUMMARY_PATH
+            original = path.read_bytes()
+            path.unlink()
+            self.check_cli(admin, 1, str(path))
+            path.mkdir()
+            self.check_cli(admin, 1, str(path))
+            path.rmdir()
+            path.write_bytes(original)
+            read_text = Path.read_text
+
+            def unavailable(source, *args, **kwargs):
+                if source == path:
+                    raise PermissionError("simulated batch summary read failure")
+                return read_text(source, *args, **kwargs)
+
+            with patch.object(Path, "read_text", autospec=True, side_effect=unavailable):
+                self.check_cli(admin, 1, "simulated batch summary read failure")
+
+    def test_admin_batch_summary_invalid_json_is_reported(self):
+        with self.copied_outputs(admin):
+            for raw in (b"", b"{", b"\xff", b"\xef\xbb\xbf{}", b"null", b"[]",
+                        b"true", b"0", b'"summary"', b'[' * 1200 + b'0' + b']' * 1200):
+                with self.subTest(raw=raw[:32]):
+                    admin.BATCH_SUMMARY_PATH.write_bytes(raw)
+                    self.check_cli(admin, 1, "Invalid admin-reg batch summary")
+
+    def test_admin_batch_summary_duplicate_keys_in_both_orders(self):
+        with self.copied_outputs(admin):
+            raw = admin.BATCH_SUMMARY_PATH.read_text(encoding="utf-8")
+            batch = json.loads(raw)
+            fields = ("as_of", "pinned_mirror_commit", *(key for _, key in ADMIN_SCAN_FIELDS))
+            for field in fields:
+                marker = json.dumps(field) + ": " + json.dumps(batch[field])
+                self.assertEqual(raw.count(marker), 1)
+                for first, last in ((None, batch[field]), (batch[field], None)):
+                    with self.subTest(field=field, first=first):
+                        duplicate = ", ".join(
+                            f"{json.dumps(field)}: {json.dumps(value)}" for value in (first, last)
+                        )
+                        changed = raw.replace(marker, duplicate, 1)
+                        self.assertEqual(json.loads(changed)[field], last)
+                        admin.BATCH_SUMMARY_PATH.write_text(changed, encoding="utf-8")
+                        self.check_cli(admin, 1, f"duplicate JSON key {field!r}")
+            marker = '"in_force": ' + str(batch["lock_status_counts"]["in_force"])
+            for duplicate in (marker + ', "in_force": null', '"in_force": null, ' + marker):
+                admin.BATCH_SUMMARY_PATH.write_text(raw.replace(marker, duplicate, 1), encoding="utf-8")
+                self.check_cli(admin, 1, "duplicate JSON key 'in_force'")
+
+    def test_admin_matching_synthetic_counts_are_not_hardcoded(self):
+        with self.copied_outputs(admin) as raw:
+            batch_raw = admin.BATCH_SUMMARY_PATH.read_bytes()
+            # These are synthetic inputs, not evidence of a newly rescanned corpus.
+            for counts in ((0, 0, 0, 0), (1, 2, 1, 3)):
+                with self.subTest(counts=counts):
+                    payload, batch = json.loads(raw), json.loads(batch_raw)
+                    for (field, batch_field), value in zip(ADMIN_SCAN_FIELDS[1:], counts):
+                        payload["summary"][field] = batch[batch_field] = value
+                    admin.BATCH_SUMMARY_PATH.write_text(json.dumps(batch), encoding="utf-8")
+                    self.write_payload(admin, payload)
+                    self.check_cli(admin, 0)
+
+    def test_admin_scan_count_check_does_not_run_solver_or_mirror(self):
+        with self.copied_outputs(admin), contextlib.ExitStack() as stack:
+            for owner, name in (
+                (national, "require_z3"), (admin, "run_admin_regs_z3_sweep"),
+                (admin, "load_active_admin_regs"), (admin.arba, "audit_admin_regs"),
+                (admin.arba, "load_admin_regs_and_upper_laws"),
+                (admin.arba, "verify_committed_artifacts"),
+            ):
+                stack.enter_context(patch.object(owner, name, side_effect=AssertionError("offline scan call")))
+            for mode in ("--check-committed", "--check"):
+                self.check_cli(admin, 0, mode=mode)
 
     def test_committed_sources(self):
         for sweep in (national, admin):
