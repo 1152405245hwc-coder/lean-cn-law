@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_review
+import practice_portal
 import build_site
 import sync_registry
 from generation import site_output
@@ -55,6 +56,7 @@ class BuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             site = root / "site"
+            site_output.write_if_changed(root / practice_portal.REPORT, "")
             site_output.write_if_changed(root / "results/unified_defects_ledger.json", '{"items":[]}')
             with (
                 patch.multiple(build_site, ROOT=root, SITE_DIR=site, EN_SITE_DIR=site / "en",
@@ -114,7 +116,9 @@ class BuildTests(unittest.TestCase):
     def test_standalone_review_build_writes_version_last_and_only_for_live_pages(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
-            patch.object(build_review, "collect", side_effect=lambda _: {}),
+            patch("build_defect_ledger.build_ledger", return_value={"items": []}),
+            patch.object(practice_portal, "read_verdicts", return_value={}),
+            patch.object(build_review, "collect", side_effect=lambda _, **kwargs: {}),
             patch.object(build_review, "render", return_value="<html></html>"),
             patch.object(site_output, "write_if_changed") as write,
         ):
@@ -136,7 +140,7 @@ class BuildTests(unittest.TestCase):
         paths = re.findall(r'^      - "([^"]+)"$', workflow.split("  workflow_run:")[0], re.M)
         for source in (
             "scripts/build_site.py", "scripts/generation/site_output.py", "scripts/build_review.py",
-            "scripts/generation/__init__.py",
+            "scripts/generation/__init__.py", "scripts/practice_portal.py", practice_portal.REPORT,
             "scripts/numeric_rule_trace.py", "scripts/build_national_skeleton.py",
             "scripts/dated_references.py", "scripts/norm_batch.py", "scripts/norm_sources.py",
             "scripts/build_skeleton.py", "scripts/citation_index.py", "scripts/civil_structure.py",

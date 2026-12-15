@@ -72,21 +72,21 @@ open CnLaw CnLaw.Organization CnLaw.Semantics.OrganizationAuthority
 程序模型按实际版别绑定调用，不从另一机关权限推导本条权限。 -/
 @[legal_versioned_model] def appointmentRoutesModel :=
   CnLaw.LegalModel.Versioned.ofCases constitutionFamily routeFor [
-    ({ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.10" "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"), methods := [.literal,.historical]
+    ({ source := (constitutionFamily.source .amended2004 (.ordinary 67) "1.10" "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"), methods := [.literal,.historical]
        conclusion := "2004年第9、10项的提名路线及原第11、12项法院、检察院人事，未明列监察委员会路线。"
        scopeNote := "仅2004版明列范围；无历史结构化Norm时核对正文。"
-       supporting := [⟨(constitutionFamily.source .amended2004 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"),.relatedProvision,"国务院有关人选。"⟩,
-         ⟨(constitutionFamily.source .amended2004 ⟨67,0⟩ "1.11" "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"),.relatedProvision,"法院人事。"⟩,
-         ⟨(constitutionFamily.source .amended2004 ⟨67,0⟩ "1.12" "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"),.relatedProvision,"检察机关人事。"⟩] }, false),
-    ({ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.10" "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"), methods := [.literal,.historical]
+       supporting := [⟨(constitutionFamily.source .amended2004 (.ordinary 67) "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"),.relatedProvision,"国务院有关人选。"⟩,
+         ⟨(constitutionFamily.source .amended2004 (.ordinary 67) "1.11" "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"),.relatedProvision,"法院人事。"⟩,
+         ⟨(constitutionFamily.source .amended2004 (.ordinary 67) "1.12" "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"),.relatedProvision,"检察机关人事。"⟩] }, false),
+    ({ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.10" "（十）在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选；"), methods := [.literal,.historical]
        conclusion := "2018年第9、10项闭会提名，第11、12、13项依提请任免；第13项另有省级检察长任免批准权。"
        scopeNote := "批准与直接任免不能混同。"
-       supporting := [⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"),.relatedProvision,"国务院有关人选。"⟩,
-         ⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.11" "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"),.relatedProvision,"监察委员会人事。"⟩,
-         ⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.12" "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"),.relatedProvision,"法院人事。"⟩,
-         ⟨(constitutionFamily.source .amended2018 ⟨67,0⟩ "1.13" "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"),.relatedProvision,"检察机关及批准省级检察长。"⟩]
+       supporting := [⟨(constitutionFamily.source .amended2018 (.ordinary 67) "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"),.relatedProvision,"国务院有关人选。"⟩,
+         ⟨(constitutionFamily.source .amended2018 (.ordinary 67) "1.11" "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"),.relatedProvision,"监察委员会人事。"⟩,
+         ⟨(constitutionFamily.source .amended2018 (.ordinary 67) "1.12" "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"),.relatedProvision,"法院人事。"⟩,
+         ⟨(constitutionFamily.source .amended2018 (.ordinary 67) "1.13" "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"),.relatedProvision,"检察机关及批准省级检察长。"⟩]
        externalFacts := ["提名、提请、待批准事项及需要闭会的具体路线。"] }, true)
-  ] (projectionNames := ["historicAppointmentsBinding","remainingAppointmentRoutesModelBinding"])
+  ] (namedProjections := [(.amended2004,"historicAppointmentsBinding"),(.amended2018,"remainingAppointmentRoutesModelBinding")])
 
 @[edition_selection]
 abbrev Edition := CnLaw.Edition.Selection appointmentRoutesModel.supported
@@ -111,10 +111,20 @@ route 给出版本化的法定行为、是否闭会及依据类型。若无路�
   LegalModel.mk historicAppointmentsBinding.reading (supported (CnLaw.Edition.select .amended2004))
 
 @[legal_model] def cabinetRouteBinding : LegalModel (Office → Option Route) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"), methods := [.literal]
      conclusion := "闭会期间按国务院总理提名决定部长、委员会主任、审计长、秘书长人选。"
      scopeNote := "仅2018第9项列举的人选；共用route不把其他职务纳入本项。"
-     externalFacts := ["闭会及本次人选的总理提名证据。"] }, (route (CnLaw.Edition.select .amended2018))⟩
+     externalFacts := ["闭会及本次人选的总理提名证据。"] },
+    (fun office => do
+      let found ← route (CnLaw.Edition.select .amended2018) office
+      if found.item == 9 then some found else none)⟩
+
+/-- 第9项绑定不冒充第10项军委或第12项法院的人事依据；
+四项明列内阁职务仍保留同一提名和闭会路线。 -/
+example :
+    cabinetRouteBinding.expected .militaryOtherMember = none ∧
+    cabinetRouteBinding.expected .judge = none ∧
+    (cabinetRouteBinding.expected (.cabinet .minister)).map Route.item = some 9 := by decide
 
 -- 部长人选路线虽存在且闭会已核定，但总理提名缺证，结果待定。
 example : supported (CnLaw.Edition.select .amended2018) npcscOrgId (.cabinet .minister) .decideCandidate .established (fun _ => .undetermined) = some .undetermined := by decide
@@ -150,14 +160,8 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 9⟩
 
 @[legal_model] def item2018_9RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_9Routes :=
-  { entries := [("部长",[(.cabinet .minister,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
-      ("委员会主任",[(.cabinet .commissionDirector,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
-      ("审计长",[(.cabinet .auditorGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
-      ("秘书长",[(.cabinet .secretaryGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选",[(.cabinet .minister,⟨9,.decideCandidate,.nomination .premier,true⟩),(.cabinet .commissionDirector,⟨9,.decideCandidate,.nomination .premier,true⟩),(.cabinet .auditorGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩),(.cabinet .secretaryGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩)])]
+    termsPresent := by simp }
 
 @[legal_model] def item2018_10Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := remainingAppointmentRoutesModelBinding.reading.source, methods := [.literal,.historical]
@@ -165,58 +169,38 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 10⟩
 
 @[legal_model] def item2018_10RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_10Routes :=
-  { entries := [("中央军事委员会其他组成人员",[(.militaryOtherMember,⟨10,.decideCandidate,.nomination .militaryChair,true⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("在全国人民代表大会闭会期间，根据中央军事委员会主席的提名，决定中央军事委员会其他组成人员的人选",[(.militaryOtherMember,⟨10,.decideCandidate,.nomination .militaryChair,true⟩)])]
+    termsPresent := by simp }
 
 @[legal_model] def item2018_11Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.11" "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"), methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.11" "（十一）根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员；"), methods := [.literal,.historical]
      conclusion := "2018版第11项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 11⟩
 
 @[legal_model] def item2018_11RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_11Routes :=
-  { entries := [("国家监察委员会副主任",[(.supervisionDeputy,⟨11,.appointOrRemove,.submission .supervisionDirector,false⟩)]),
-      ("委员",[(.supervisionMember,⟨11,.appointOrRemove,.submission .supervisionDirector,false⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("根据国家监察委员会主任的提请，任免国家监察委员会副主任、委员",[(.supervisionDeputy,⟨11,.appointOrRemove,.submission .supervisionDirector,false⟩),(.supervisionMember,⟨11,.appointOrRemove,.submission .supervisionDirector,false⟩)])]
+    termsPresent := by simp }
 
 @[legal_model] def item2018_12Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.12" "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"), methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.12" "（十二）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"), methods := [.literal,.historical]
      conclusion := "2018版第12项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 12⟩
 
 @[legal_model] def item2018_12RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_12Routes :=
-  { entries := [("最高人民法院副院长",[(.courtDeputy,⟨12,.appointOrRemove,.submission .courtPresident,false⟩)]),
-      ("审判员",[(.judge,⟨12,.appointOrRemove,.submission .courtPresident,false⟩)]),
-      ("审判委员会委员",[(.judicialCommittee,⟨12,.appointOrRemove,.submission .courtPresident,false⟩)]),
-      ("军事法院院长",[(.militaryCourtHead,⟨12,.appointOrRemove,.submission .courtPresident,false⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长",[(.courtDeputy,⟨12,.appointOrRemove,.submission .courtPresident,false⟩),(.judge,⟨12,.appointOrRemove,.submission .courtPresident,false⟩),(.judicialCommittee,⟨12,.appointOrRemove,.submission .courtPresident,false⟩),(.militaryCourtHead,⟨12,.appointOrRemove,.submission .courtPresident,false⟩)])]
+    termsPresent := by simp }
 
 @[legal_model] def item2018_13Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.13" "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"), methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2018 (.ordinary 67) "1.13" "（十三）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"), methods := [.literal,.historical]
      conclusion := "2018版第13项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2018) 13⟩
 
 @[legal_model] def item2018_13RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2018_13Routes :=
-  { entries := [("最高人民检察院副检察长",[(.procuratorDeputy,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
-      ("检察员",[(.procurator,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
-      ("检察委员会委员",[(.procuratorialCommittee,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
-      ("军事检察院检察长",[(.militaryProcuratorHead,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
-      ("省、自治区、直辖市的人民检察院检察长",[(.provincialProcuratorHead,⟨13,.approveAppointmentOrRemoval,.provincialAppointmentOrRemoval,false⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免",[(.procuratorDeputy,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩),(.procurator,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩),(.procuratorialCommittee,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩),(.militaryProcuratorHead,⟨13,.appointOrRemove,.submission .procuratorGeneral,false⟩),(.provincialProcuratorHead,⟨13,.approveAppointmentOrRemoval,.provincialAppointmentOrRemoval,false⟩)])]
+    termsPresent := by simp }
 
 @[legal_model] def item2004_9Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"), methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2004 (.ordinary 67) "1.9" "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"), methods := [.literal,.historical]
      conclusion := "2004版第9项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 9⟩
 
@@ -224,11 +208,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
   { entries := [("部长",[(.cabinet .minister,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
       ("委员会主任",[(.cabinet .commissionDirector,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
       ("审计长",[(.cabinet .auditorGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩)]),
-      ("秘书长",[(.cabinet .secretaryGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+      ("秘书长",[(.cabinet .secretaryGeneral,⟨9,.decideCandidate,.nomination .premier,true⟩)])] }
 
 @[legal_model] def item2004_10Routes : CnLaw.LegalModel (List (Office × Route)) :=
   ⟨{ source := historicAppointmentsBinding.reading.source, methods := [.literal,.historical]
@@ -236,14 +216,10 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 10⟩
 
 @[legal_model] def item2004_10RoutesMapping : CnLaw.LegalModel.EnumerationMapping item2004_10Routes :=
-  { entries := [("中央军事委员会其他组成人员",[(.militaryOtherMember,⟨10,.decideCandidate,.nomination .militaryChair,true⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("中央军事委员会其他组成人员",[(.militaryOtherMember,⟨10,.decideCandidate,.nomination .militaryChair,true⟩)])] }
 
 @[legal_model] def item2004_11Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.11" "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"), methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2004 (.ordinary 67) "1.11" "（十一）根据最高人民法院院长的提请，任免最高人民法院副院长、审判员、审判委员会委员和军事法院院长；"), methods := [.literal,.historical]
      conclusion := "2004版第11项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 11⟩
 
@@ -251,14 +227,10 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
   { entries := [("最高人民法院副院长",[(.courtDeputy,⟨11,.appointOrRemove,.submission .courtPresident,false⟩)]),
       ("审判员",[(.judge,⟨11,.appointOrRemove,.submission .courtPresident,false⟩)]),
       ("审判委员会委员",[(.judicialCommittee,⟨11,.appointOrRemove,.submission .courtPresident,false⟩)]),
-      ("军事法院院长",[(.militaryCourtHead,⟨11,.appointOrRemove,.submission .courtPresident,false⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+      ("军事法院院长",[(.militaryCourtHead,⟨11,.appointOrRemove,.submission .courtPresident,false⟩)])] }
 
 @[legal_model] def item2004_12Routes : CnLaw.LegalModel (List (Office × Route)) :=
-  ⟨{ source := (constitutionFamily.source .amended2004 ⟨67,0⟩ "1.12" "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"), methods := [.literal,.historical]
+  ⟨{ source := (constitutionFamily.source .amended2004 (.ordinary 67) "1.12" "（十二）根据最高人民检察院检察长的提请，任免最高人民检察院副检察长、检察员、检察委员会委员和军事检察院检察长，并且批准省、自治区、直辖市的人民检察院检察长的任免；"), methods := [.literal,.historical]
      conclusion := "2004版第12项职务与相应人事路线。"
      scopeNote := "明确动作、提名或提请依据及闭会条件，不推定个案事实。" }, routesAtItem (CnLaw.Edition.select .amended2004) 12⟩
 
@@ -267,11 +239,7 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
       ("检察员",[(.procurator,⟨12,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
       ("检察委员会委员",[(.procuratorialCommittee,⟨12,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
       ("军事检察院检察长",[(.militaryProcuratorHead,⟨12,.appointOrRemove,.submission .procuratorGeneral,false⟩)]),
-      ("省、自治区、直辖市的人民检察院检察长",[(.provincialProcuratorHead,⟨12,.approveAppointmentOrRemoval,.provincialAppointmentOrRemoval,false⟩)])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+      ("省、自治区、直辖市的人民检察院检察长",[(.provincialProcuratorHead,⟨12,.approveAppointmentOrRemoval,.provincialAppointmentOrRemoval,false⟩)])] }
 
 /-! ## 共享动作概念的本条解释适配
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
@@ -288,4 +256,33 @@ example : (route (CnLaw.Edition.select .amended2018) .provincialProcuratorHead).
       | .approveAppointmentOrRemoval => [.approve,.appoint,.remove])
 
 
+/-- 第9项的主体、完整职位路线、提名及第9、10项共同的闭会条件。
+实际人事事实仍由 supported 的三态证据入口判断。 -/
+@[norm_projection] def item2018_9RoutesProjection : CnLaw.LegalModel.EnumerationProjection item2018_9Routes :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := ["在全国人民代表大会闭会期间"]
+    decode := item2018_9RoutesMapping.decode,auditModelOmissions := true }
+
+/-- 第10项的主体、完整职位路线、提名及第9、10项共同的闭会条件。
+实际人事事实仍由 supported 的三态证据入口判断。 -/
+@[norm_projection] def item2018_10RoutesProjection : CnLaw.LegalModel.EnumerationProjection item2018_10Routes :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := ["在全国人民代表大会闭会期间"]
+    decode := item2018_10RoutesMapping.decode,auditModelOmissions := true }
+
+/-- 第11项的主体、完整职位路线及提请依据；本项不附加第9、10项的闭会条件。
+实际人事事实仍由 supported 的三态证据入口判断。 -/
+@[norm_projection] def item2018_11RoutesProjection : CnLaw.LegalModel.EnumerationProjection item2018_11Routes :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := []
+    decode := item2018_11RoutesMapping.decode,auditModelOmissions := true }
+
+/-- 第12项的主体、完整职位路线及提请依据；本项不附加第9、10项的闭会条件。
+实际人事事实仍由 supported 的三态证据入口判断。 -/
+@[norm_projection] def item2018_12RoutesProjection : CnLaw.LegalModel.EnumerationProjection item2018_12Routes :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := []
+    decode := item2018_12RoutesMapping.decode,auditModelOmissions := true }
+
+/-- 第13项的主体、完整职位路线及提请依据；本项不附加第9、10项的闭会条件。
+实际人事事实仍由 supported 的三态证据入口判断。 -/
+@[norm_projection] def item2018_13RoutesProjection : CnLaw.LegalModel.EnumerationProjection item2018_13Routes :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := []
+    decode := item2018_13RoutesMapping.decode,auditModelOmissions := true }
 end CnLaw.Semantics.Constitution.CommitteePersonnel

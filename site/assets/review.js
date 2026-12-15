@@ -171,6 +171,7 @@
         return '<details class="rv-entry" id="r-'+esc(r.id)+'"><summary><span><strong>'+esc(r.title)+'</strong>'+
           '<span class="rv-desc">'+esc(title(r))+'</span></span><span class="rv-label">'+esc(label)+'</span></summary>'+
           '<div class="rv-content">'+(r.date?'<p>'+t("所列版本施行日　","Listed edition effective ")+esc(r.date)+'</p>':"")+detail(r)+
+          (data.verdicts && data.verdicts[r.id] ? window.practiceDetails(data.verdicts[r.id], true) : "")+
           '<div class="rv-links">'+(pending(r)?'<a class="action-primary" href="pilot.html#'+esc(r.id)+'">'+
           t("进入核对","Review this item")+' →</a>':"")+feedback(r)+'</div></div></details>';
       }).join("") || '<p>'+t("当前筛选条件下暂无待核对的问题，可点「重置筛选」或切换其他状态查看。","No matching questions under the current filters—reset filters or switch status to view more.")+'</p>';

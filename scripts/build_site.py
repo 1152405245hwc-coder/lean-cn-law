@@ -1303,6 +1303,10 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     review_center = "复核中心" if zh else "Review center"
     review_rows.append((total, ls["confirmed_total"], ls["candidate_to_review_total"],
                         ls["candidate_with_lean_proof"], f'<a href="../defects/index.html">{review_center} →</a>'))
+    from sync_registry import normverify_article_detail
+    normverify_article_html = ("<p><strong>NormVerify " +
+        ("条文覆盖率" if zh else "article coverage") + "</strong> · " +
+        html.escape(normverify_article_detail(m,"zh" if zh else "en").replace("**","")) + "</p>")
     coverage_table = dashboard_table(
         ("法律部门", "基础覆盖 / 总数", "条文", "规则", "已登记专题的法律", "待登记的法律") if zh else
         ("Field of law", "Baseline / total", "Articles", "Rules", "Laws with topics", "Laws unregistered"),
@@ -1499,6 +1503,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           下表按<a href="{GITHUB_BLOB}/reports/national_300_skeleton_index.json" target="_blank" rel="noopener">全国法律目录</a>分部门统计。选题时请先查看已有模型和进行中的工作。有些标为“待登记”的法律可能已有证明，欢迎补充登记。
         </p>
+        {normverify_article_html}
         {coverage_table}
         {review_table}
         <p><strong>国务院行政法规</strong>　已检查 {admin_regs_n} / {admin_regs_n} 部，共 {admin_arts_n:,} 条，其中 {m['distinct_admin_reg_count']} 部收录在精证语料库。静态检查发现 {admin_faults_n} 处线索，其中 {admin_proved_n} 项已附证明。<a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">查看 M3.2 统计 ↗</a></p>
@@ -1721,6 +1726,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
         <p>
           The table groups laws by field using the <a href="{GITHUB_BLOB}/reports/national_300_skeleton_index.json" target="_blank" rel="noopener">national statute index</a>. Before choosing a topic, check existing models and work in progress. Some unregistered laws may already have proofs you can help document.
         </p>
+        {normverify_article_html}
         {coverage_table}
         {review_table}
         <p><strong>State Council regulations</strong> · {admin_regs_n} / {admin_regs_n} regulations screened ({admin_arts_n:,} articles), {m['distinct_admin_reg_count']} listed in the core corpus. Static checks flagged {admin_faults_n} leads, including {admin_proved_n} with proofs. <a href="{GITHUB_BLOB}/results/admin_regs/summary.json" target="_blank" rel="noopener">M3.2 summary ↗</a></p>
@@ -1776,6 +1782,12 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
     is_en = not zh
     asset_root = "../../" if is_en else "../"
     html_lang = "en" if is_en else "zh-CN"
+    from practice_portal import LABELS
+
+    practice_options = "".join(
+        f'<option value="{slug}">{label if zh else english}</option>'
+        for label, (slug, english) in LABELS.items()
+    )
     canonical_rel = "en/defects/index.html" if is_en else "defects/index.html"
     lang_switch_href = "../../defects/index.html" if is_en else "../en/defects/index.html"
 
@@ -1991,6 +2003,14 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
           </select>
         </div>
         <div class="defects-field">
+          <label for="filterPractice">{"实务判定 · AI 辅助" if zh else "Practice · AI-assisted"}</label>
+          <select id="filterPractice" class="defects-select">
+            <option value="all">{"全部判定" if zh else "All assessments"}</option>
+            {practice_options}
+            <option value="missing">{"暂无记录" if zh else "No record"}</option>
+          </select>
+        </div>
+        <div class="defects-field">
           <label for="filterSearch">{lbl_search}</label>
           <input id="filterSearch" class="defects-search" type="search" placeholder="{html.escape(ph_search, quote=True)}" autocomplete="off">
         </div>
@@ -2026,7 +2046,8 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
   </footer>
 
   <script src="{asset_root}assets/app.js?v=20261210a"></script>
-  <script src="{asset_root}assets/defects.js?v=20261213a"></script>
+  <script src="{asset_root}assets/practice.js"></script>
+  <script src="{asset_root}assets/defects.js?v=20261214"></script>
 </body>
 </html>
 """
@@ -2162,6 +2183,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.exclude_phase3:
         import build_review
         import sync_registry
+        from practice_portal import read_verdicts
+
+        verdicts = json.dumps(read_verdicts(ROOT), ensure_ascii=False, indent=2)
+        outputs.append((SITE_DIR / "assets" / "practice.json", verdicts + "\n"))
 
         # The review queue, defect ledger and dashboard inspect many of the same modules.
         with sync_registry.reuse_theorem_scans():

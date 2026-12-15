@@ -78,6 +78,13 @@ def all : List FactStatus → FactStatus
   | [] => .established
   | x :: xs => and x (all xs)
 
+/-- An established conjunct supplies no additional factual evidence or restriction. -/
+theorem established_and (a : FactStatus) : and .established a = a := by
+  cases a <;> rfl
+
+theorem and_established (a : FactStatus) : and a .established = a := by
+  cases a <;> rfl
+
 theorem and_eq_established_iff (a b : FactStatus) :
     and a b = .established ↔ a = .established ∧ b = .established := by
   cases a <;> cases b <;> decide
@@ -513,6 +520,14 @@ structure OrgId where
 (defined by versioned semantic modules rather than a closed kernel enum). -/
 structure OrgType where
   key : String
+  deriving DecidableEq, Repr, Inhabited
+
+/-- An organization reference may identify an actual named institution or a
+statutory category. A category is never a concrete institutional identity. -/
+inductive OrgRef where
+  | organization (identity : OrgId)
+  | organizationType (category : OrgType)
+  | unidentified
   deriving DecidableEq, Repr, Inhabited
 
 /-- Lifecycle and institutional-reform events for an organization. -/

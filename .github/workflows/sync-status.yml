@@ -40,6 +40,35 @@ jobs:
         with:
           python-version: "3.12"
 
+      # A normal PR or main-push status refresh only reads the last real result.
+      # Scheduled/manual runs refresh the snapshot only when relevant inputs changed.
+      - name: Check NormVerify article result cache
+        id: norm-article-cache
+        if: github.event_name != 'push'
+        run: |
+          if python3 scripts/build_norm_verify.py --conclusions-fresh reports/norm_verify_article_conclusions.json; then
+            echo "refresh=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "refresh=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache Lean toolchain for periodic NormVerify article coverage
+        if: steps.norm-article-cache.outputs.refresh == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
+
+      - name: Refresh actual NormVerify article conclusions
+        if: steps.norm-article-cache.outputs.refresh == 'true'
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain | tr -d '\r\n')"
+          python3 scripts/build_norm_verify.py --report --conclusions-output reports/norm_verify_article_conclusions.json
+
       - name: Regenerate registries, AxiomAudit, sharded mappings, Phase-3 pages, and dashboards
         run: |
           printf 'Source `%s` · %s UTC\n' "$(git rev-parse HEAD)" "$(date -u '+%F %T')" >> "$GITHUB_STEP_SUMMARY"
@@ -64,6 +93,7 @@ jobs:
               "docs/en/STATUS.md",
               "README.md",
               "README_EN.md",
+              "reports/norm_verify_article_conclusions.json",
               "site/docs/dashboard.html",
               "site/en/docs/dashboard.html",
               "site/defects/index.html",
@@ -107,6 +137,10 @@ jobs:
             site/en/index.html \
             site/research/phase-3.html \
             site/en/research/phase-3.html
+
+          if [ -f reports/norm_verify_article_conclusions.json ]; then
+            git add -- reports/norm_verify_article_conclusions.json
+          fi
 
           patch="$RUNNER_TEMP/status-sync.patch"
           git diff --cached --binary > "$patch"

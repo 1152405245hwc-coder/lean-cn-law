@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+from functools import lru_cache
 from copy import deepcopy
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -29,6 +32,19 @@ def lean_name(value: str) -> str:
 
 
 def render_argument(argument: dict[str, str], output: Path) -> str:
+    if set(argument) == {"historical_witness"}:
+        row = argument["historical_witness"]
+        if set(row) != {"projection", "index", "heading"} or type(row["index"]) is not int or row["index"] < 0:
+            raise ValueError("Invalid historical witness locator")
+        return (f"(CnLaw.LegalModel.HistoricalQuotationProjection.witnessAt? {lean_name(row['projection'])} "
+                f"{row['index']} {json.dumps(row['heading'], ensure_ascii=False)})")
+    if set(argument) == {"historical_extent"}:
+        value = argument["historical_extent"]
+        if value not in {"exactParagraph", "uniqueExcerpt"}:
+            raise ValueError("Invalid historical quotation extent")
+        return "." + value
+    if set(argument) == {"historical_text"}:
+        return json.dumps(argument["historical_text"], ensure_ascii=False)
     if set(argument) == {"declaration"}:
         return lean_name(argument["declaration"])
     if set(argument) == {"model_source"}:
@@ -180,19 +196,22 @@ def registered_sources(registrations: dict) -> dict[str, dict]:
             visit(other, ancestors | {module})
     for module in groups:
         visit(module, set())
-    return sources
+    return attach_reviewed_law_aliases(sources)
 
 
 def render_snapshot(source: dict) -> list[str]:
     name = source["declaration"]
     law, edition, effective, digest = (json.dumps(source[k], ensure_ascii=False) for k in ("law", "edition", "effective", "sha256"))
-    return ["", f"def {name} : CnLawNormVerify.Snapshot :=",
-            f"  ⟨{law}, {edition}, {source['items']}⟩",
+    value = (f"  {{ law := {law}, edition := {edition}, items := {source['items']}, "
+             f"lawAliases := {json.dumps(source.get('law_aliases', []), ensure_ascii=False)} }}"
+             if source.get("law_aliases") else f"  {{ law := {law}, edition := {edition}, items := {source['items']} }}")
+    return ["", f"def {name} : CnLawNormVerify.Snapshot :=", value,
             f"#guard CnLawNormVerify.snapshotMatchesSource {name} {source['statute']} {effective}",
             f"#guard {source['fingerprint']} == {digest}"]
 
 
-def discover_bindings(registrations: dict, all_models: bool = False) -> list[dict]:
+def discover_bindings(registrations: dict, all_models: bool = False,
+                      extra_modules: list[str] | None = None) -> list[dict]:
     """Read attributes from compiled model environments, never from source tokens."""
     if all_models:
         # Reuse the repository's ordinary-model inventory, including new files not yet
@@ -204,8 +223,15 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
                                 if i.startswith("CnLaw.Semantics.")})
     # Edition owners are independent model metadata; discover them even
     # when no article-specific review imports the common module yet.
-    from verification.check_semantics_conformance import edition_owner_candidates
-    model_modules = sorted(set(model_modules) | edition_owner_candidates(ROOT))
+    from verification.check_semantics_conformance import edition_owner_candidates, organization_owner_candidates
+    # Explicit projection metadata is an import hint only. Discovery reads the
+    # compiled attribute and source binding, so authors do not edit a manual
+    # imports list when introducing a new reviewed aspect.
+    projection_candidates = {".".join(p.relative_to(ROOT).with_suffix("").parts)
+                             for p in (ROOT / "CnLaw/Semantics").rglob("*.lean")
+                             if "norm_projection" in p.read_text(encoding="utf-8")}
+    model_modules = sorted(set(model_modules) | edition_owner_candidates(ROOT) | organization_owner_candidates(ROOT)
+                           | projection_candidates | set(extra_modules or []))
     subprocess.run(["lake", "build", "CnLawNormVerify.Discovery", *model_modules], cwd=ROOT, check=True)
     scanner = "import CnLawNormVerify.Discovery\n#eval discoverNormVerify\n"
     with tempfile.TemporaryDirectory() as tmp:
@@ -279,11 +305,63 @@ def discover_bindings(registrations: dict, all_models: bool = False) -> list[dic
     print(f"NormVerify discovery: {len(bindings)} binding(s), {len(declarations)} declared legal source(s) in "
           f"{len(marked)} module(s); {len(set(model_modules) - marked)} consulted model/import candidates unclassified "
           "(informational, not a coverage denominator).")
-    return bindings + [r for r in records if r["kind"] == "edition_family"]
+    return bindings + [r for r in records if r["kind"] in {"edition_family", "historical_projection"}]
 
 
 def load_national_index() -> list[dict]:
     return json.loads((ROOT / "reports/national_300_skeleton_index.json").read_text(encoding="utf-8"))["statutes"]
+
+
+def attach_reviewed_law_aliases(sources: dict[str, dict], *, corpora=None, index=None,
+                               links=None, root=None) -> dict[str, dict]:
+    """Explicit identity links, with independent edition/date/digest checks.
+
+    This does not assert equal bodies or infer links from a similar title.
+    Preserve native snapshot identities; aliases are query identities only.
+    """
+    root = ROOT if root is None else Path(root)
+    if corpora is None:
+        corpora = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))["corpora"]
+    if links is None:
+        links = json.loads((root / "corpus/catalog/sources.json").read_text(encoding="utf-8")).get("law_identity_links", [])
+    index = load_national_index() if index is None else index
+    result = {name: {**row, "law_aliases": []} for name, row in sources.items()}
+    proposals = {}
+    for link in links:
+        if not link.get("source") or not link.get("corpus_id") or not link.get("national_law_id"):
+            raise ValueError("Incomplete reviewed law identity link")
+        if any(row["law_id"] == link["corpus_id"] and
+               row["law_id"] != link["national_law_id"] for row in index):
+            raise ValueError("Reviewed corpus alias collides with a different registered law")
+        texts = [row for row in corpora if row["id"] == link["corpus_id"]]
+        national = [row for row in index if row["law_id"] == link["national_law_id"]]
+        if len(texts) != 1 or len(national) != 1:
+            continue
+        text, meta = texts[0], national[0]
+        edition = text.get("amended_date") or text.get("enacted_date")
+        effective = text.get("effective_date")
+        if (not edition or not effective or effective != meta.get("effective_date") or
+                text.get("title_zh") != meta.get("title_zh")):
+            continue
+        path = (root / text["local_file"]).resolve()
+        if not path.is_relative_to((root / "corpus").resolve()) or not path.is_file():
+            raise ValueError("Invalid corpus path for reviewed law identity")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != text.get("sha256"):
+            raise ValueError("Changed corpus digest for reviewed law identity")
+        for name, source in result.items():
+            if ((source["law"], source["edition"], source["effective"], source["sha256"]) ==
+                    (meta["law_id"], edition, effective, meta["sha256"])):
+                proposals.setdefault((text["id"], edition), set()).add((name,text["sha256"]))
+    for (alias, _), candidates in proposals.items():
+        if len(candidates) == 1:
+            name, _ = next(iter(candidates))
+            if alias != result[name]["law"]:
+                result[name]["law_aliases"].append(alias)
+    return result
+
+
+def source_matches(source: dict, law: str, edition: str) -> bool:
+    return source["edition"] == edition and law in [source["law"], *source.get("law_aliases", [])]
 
 
 def norm_data_module(meta: dict) -> str | None:
@@ -342,6 +420,329 @@ def print_registration_candidates(claim: dict, index: list[dict], declaration: s
               f"effective={candidate['effective']}; Norm module={candidate['norm_module'] or 'not present'}; edition and paragraph not confirmed")
 
 
+@lru_cache(maxsize=None)
+def historical_text(law: str, edition: str) -> tuple[str, str] | None:
+    """Resolve only independently registered pinned historical files or explicit
+    corpus reconstruction evidence; never infer an edition from effective date."""
+    rows = []
+    for manifest in sorted((ROOT / "corpus").rglob("sources.json")):
+        raw = json.loads(manifest.read_text(encoding="utf-8"))
+        if not isinstance(raw, list):
+            continue
+        for row in raw:
+            if isinstance(row, dict) and (row.get("law_id"), row.get("edition")) == (law, edition):
+                rows.append((manifest, row))
+    official = [(m, r) for m, r in rows if r.get("kind") == "consolidated_edition"]
+    reconstructed = [(m, r) for m, r in rows if r.get("kind") == "amendment_decision" and r.get("reconstruction")]
+    selected = official or reconstructed
+    if len(selected) != 1:
+        return None
+    manifest, row = selected[0]
+    path = (manifest.parent / row["file"]).resolve()
+    if not path.is_relative_to(manifest.parent.resolve()) or not path.is_file():
+        raise ValueError(f"Invalid historical source: {path}")
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != row["body_sha256"]:
+        raise ValueError(f"Historical source digest mismatch: {path}")
+    if official:
+        return data.decode("utf-8"), "fixed official text"
+    reconstruction = row["reconstruction"]
+    if (set(reconstruction) != {"program", "year"} or type(reconstruction["year"]) is not int or
+            Path(reconstruction["program"]).name != reconstruction["program"]):
+        raise ValueError(f"Invalid reconstruction registration: {manifest}")
+    program = (manifest.parent / reconstruction["program"]).resolve()
+    if not program.is_relative_to(manifest.parent.resolve()) or program.suffix != ".py" or not program.is_file():
+        raise ValueError(f"Invalid reconstruction program: {program}")
+    text = subprocess.check_output([sys.executable, str(program), "--year", str(reconstruction["year"])],
+                                   cwd=manifest.parent, text=True, encoding="utf-8")
+    return text, "amendment-derived reconstruction"
+
+
+def historical_article(text: str, article: int) -> tuple[str, str]:
+    """Printed ordinary article boundary and exact heading. Never invent a
+    historical item/paragraph based on current numbering."""
+    from parsers import parse_cn_numeral
+    headings = list(re.finditer(r"^(第([〇零一二三四五六七八九十百千]+)条)[ \t\u00a0\u3000]*", text, re.MULTILINE))
+    matches = [i for i, heading in enumerate(headings) if parse_cn_numeral(heading[2]) == article]
+    if len(matches) != 1:
+        raise ValueError(f"Historical article {article} not uniquely located")
+    i = matches[0]
+    end = headings[i + 1].start() if i + 1 < len(headings) else len(text)
+    segment = text[headings[i].start():end]
+    # Exclude intervening chapter/section headings, not content of the article.
+    boundary = re.search(r"\n第[〇零一二三四五六七八九十百千]+[章节][ \t\u00a0\u3000]", segment)
+    if boundary:
+        segment = segment[:boundary.start()]
+    return headings[i][0], segment.rstrip("\n")
+
+
+def historical_quote_extent(claim: dict, heading: str, article: str) -> str:
+    """Exact locator and extent; excerpts stay separately named in generated checks."""
+    from parsers import ITEM_RE, parse_cn_numeral
+    lines = article.splitlines()
+    path = claim["paragraph"].split(".")
+    actual = None
+    if len(path) == 1 and path[0].isdigit() and int(path[0]) > 0:
+        n = int(path[0])
+        if n <= len(lines):
+            actual = lines[n-1][len(heading):] if n == 1 else lines[n-1]
+    elif len(path) == 2 and path[0] == "1" and path[1].isdigit():
+        found = []
+        for line in lines:
+            match = ITEM_RE.match(line)
+            if match and parse_cn_numeral(match.group(1) or match.group(2)) == int(path[1]):
+                found.append(line)
+        if len(found) == 1:
+            actual = found[0]
+    quote = claim["quotation"]
+    if actual == quote:
+        return "exactParagraph"
+    starts = [i for i in range(len(actual or "")) if actual.startswith(quote, i)] if quote else []
+    if len(starts) == 1:
+        return "uniqueExcerpt"
+    raise ValueError("Historical quotation is missing or ambiguous at the registered location")
+
+
+TEXT_MAPPING_INVENTORY_PREFIX = "-- @norm-verify-text-mapping "
+
+
+def _text_runs(positions):
+    result = []
+    for i in sorted(positions):
+        if result and result[-1][1] == i:
+            result[-1][1] += 1
+        else:
+            result.append([i,i+1])
+    return result
+
+
+def mapped_text_coverage(quotation: str, terms: list[str]) -> dict:
+    """Only literal, uniquely located terms from compiled semantic mappings.
+    Use Unicode character offsets. Nested short terms are disambiguated by independently located longer terms;
+    remaining repeated occurrences are not all credited, overlapping spans are counted once, and no punctuation/keywords are guessed."""
+    covered = set()
+    ambiguous = []
+    outside = []
+    # Match the longest independently registered expression first. A shorter
+    # expression occurring inside an already located longer term does not
+    # create a second occurrence of the shorter legal object; uncovered
+    # independent sites are considered separately.
+    anchors = []
+    for term in sorted(set(terms),key=lambda value:(-len(value),value)):
+        if not term:
+            continue
+        starts = []
+        start = quotation.find(term)
+        while start >= 0:
+            starts.append(start)
+            start = quotation.find(term,start+1)
+        if not starts:
+            outside.append(term)
+            continue
+        independent = [i for i in starts if not any(a <= i and i+len(term) <= b and
+                       b-a > len(term) for a,b in anchors)]
+        if not independent:
+            # Every occurrence is already within a longer confirmed term.
+            continue
+        if len(independent) == 1:
+            i = independent[0]
+            covered.update(range(i,i+len(term)))
+            anchors.append((i,i+len(term)))
+        else:
+            ambiguous.append({"term":term,"starts":independent})
+    outside.sort()
+    spans = _text_runs(covered)
+    gaps = [{"start":a,"end":b,"text":quotation[a:b]}
+            for a,b in _text_runs(set(range(len(quotation))) - covered)]
+    return {"covered":len(covered),"total":len(quotation),"spans":spans,
+            "gaps":gaps,"ambiguous":ambiguous,"outsidePrimaryQuote":outside}
+
+
+# Boundary tokens are generic typography, not legal semantics. A comma or
+# conjunction can split an actor list, a condition, or a distinct obligation.
+# They contribute diagnostic boundaries but never independently prove omission.
+HARD_CLAUSE_BOUNDARIES = re.compile(r"[；;。！？!?\n]+")
+SOFT_CLAUSE_BOUNDARIES = re.compile(r"[，,、：:]|并且|或者|以及|但是|除外|并|且|或|及|但|等")
+
+
+def clause_mapping_coverage(quotation: str, coverage: dict) -> dict:
+    covered = {i for a,b in coverage["spans"] for i in range(a,b)}
+    uncertain = {i for row in coverage["ambiguous"] for a in row["starts"]
+                 for i in range(a,a+len(row["term"]))}
+    def parts(boundaries):
+        start = 0
+        for match in boundaries.finditer(quotation):
+            yield start, match.start()
+            start = match.end()
+        yield start, len(quotation)
+    def rows(boundaries):
+        result = []
+        for a,b in parts(boundaries):
+            material = {i for i in range(a,b) if quotation[i].isalnum()}
+            if not material:
+                continue
+            result.append({"start":a,"end":b,"text":quotation[a:b],
+                           "mapped":len(material & covered),
+                           "total":len(material),"ambiguous":bool(material & uncertain)})
+        return result
+    hard = rows(HARD_CLAUSE_BOUNDARIES)
+    soft = rows(re.compile(HARD_CLAUSE_BOUNDARIES.pattern + "|" + SOFT_CLAUSE_BOUNDARIES.pattern))
+    # A wholly unmapped, unambiguous sentence/semicolon unit next to an
+    # actually mapped unit is strong evidence of partial lexical coverage.
+    omitted = [r for r in hard if not r["mapped"] and not r["ambiguous"]]
+    return {"clauses":hard,"subclauses":soft,
+            "unmappedClauses":omitted if any(r["mapped"] for r in hard) else []}
+
+
+def newly_unmapped_clauses(previous: list[dict], current: list[dict],
+                           affected: set[str]) -> list[dict]:
+    old = {tuple(row["key"]):{(r["start"],r["end"])
+                            for r in row.get("unmappedClauses",[])}
+           for row in previous}
+    result = []
+    for row in current:
+        if not (set(row["owners"]) & affected):
+            continue
+        for r in row["unmappedClauses"]:
+            if (r["start"],r["end"]) not in old.get(tuple(row["key"]),set()):
+                result.append({"key":row["key"][:-1],**r})
+    return result
+
+
+def text_mapping_inventory(bindings: list[dict], include_terms: bool = False) -> list[dict]:
+    groups = {}
+    for b in bindings:
+        if not b.get("directModel") or b["registration"] != "registered":
+            continue
+        key = tuple(b[k] for k in ("law","edition","article","suffix","paragraph","quotation"))
+        group = groups.setdefault(key, {"owners":set(),"terms":[],"models":[]})
+        group["owners"].add(b["module"])
+        group["models"].append(b["declaration"])
+        for mapping in b.get("mappedText", []):
+            group["terms"].extend(mapping["terms"])
+    # A paragraph model may bind the full text while other models bind exact
+    # smaller records in that same paragraph. Merge only their independently
+    # mapped coordinates when the smaller quote has one exact location.
+    # Repeated excerpts and different law/version/paragraph anchors never
+    # supply coverage to a parent. Keep both rows for regression diagnostics.
+    by_anchor = {}
+    raw = {}
+    for key, group in groups.items():
+        raw[key] = mapped_text_coverage(key[-1], group["terms"])
+        by_anchor.setdefault(key[:-1], []).append(key)
+    result = []
+    for key, group in groups.items():
+        quotation = key[-1]
+        coverage = dict(raw[key])
+        positions = {i for a,b in coverage["spans"] for i in range(a,b)}
+        ambiguous = list(coverage["ambiguous"])
+        owners, models = set(group["owners"]), set(group["models"])
+        for child in by_anchor[key[:-1]]:
+            excerpt = child[-1]
+            if len(excerpt) >= len(quotation) or not excerpt:
+                continue
+            offset = quotation.find(excerpt)
+            if offset < 0 or quotation.find(excerpt, offset+1) >= 0:
+                continue
+            nested = raw[child]
+            if nested["spans"] or nested["ambiguous"]:
+                owners.update(groups[child]["owners"])
+                models.update(groups[child]["models"])
+            positions.update(offset+i for a,b in nested["spans"] for i in range(a,b))
+            ambiguous.extend({"term":row["term"],"starts":[offset+i for i in row["starts"]]}
+                             for row in nested["ambiguous"])
+        coverage.update(covered=len(positions), spans=_text_runs(positions),
+                        gaps=[{"start":a,"end":b,"text":quotation[a:b]}
+                              for a,b in _text_runs(set(range(len(quotation))) - positions)],
+                        ambiguous=ambiguous)
+        row = {"key":list(key),"owners":sorted(owners),
+               "models":sorted(models),**coverage,**clause_mapping_coverage(quotation,coverage)}
+        if include_terms:
+            # Preserve only this bound quotation's actual registered mapping terms;
+            # child excerpts are independently examined with their own anchors.
+            row["mappedTerms"] = sorted(set(group["terms"]))
+        result.append(row)
+    return result
+
+
+def missing_text_mapping_spans(previous: list[dict], current: list[dict],
+                               affected: set[str]) -> list[dict]:
+    def coordinates(row):
+        return {i for a,b in row["spans"] for i in range(a,b)}
+    current_by_key = {tuple(row["key"]):coordinates(row) for row in current}
+    result = []
+    for row in previous:
+        if not (set(row["owners"]) & affected):
+            continue
+        lost = coordinates(row) - current_by_key.get(tuple(row["key"]), set())
+        if lost:
+            result.append({"key":row["key"][:-1],"lost":[{"offset":i,"char":row["key"][-1][i]}
+                                                          for i in sorted(lost)]})
+    return result
+
+
+def report_text_mappings(bindings: list[dict], changed: set[str], revision: str = "") -> None:
+    for row in text_mapping_inventory(bindings):
+        if not (set(row["owners"]) & changed):
+            continue
+        print(f"TEXT COVERAGE {row['key'][:-1]} mapped={row['covered']}/{row['total']} "
+              f"gaps={len(row['gaps'])}; unmapped clauses={len(row['unmappedClauses'])}; ambiguous={len(row['ambiguous'])}; "
+              f"mapped terms outside primary={len(row['outsidePrimaryQuote'])} (not a legal completeness verdict)")
+        if row["gaps"] or row["ambiguous"]:
+            evidence = {"source":row["key"][:-1],"quotation":row["key"][-1],
+                "models":row["models"],"gaps":row["gaps"],
+                "ambiguous":row["ambiguous"],"outsidePrimaryQuote":row["outsidePrimaryQuote"],
+                "clauses":row["clauses"],"subclauses":row["subclauses"],"unmappedClauses":row["unmappedClauses"]}
+            law,edition,article,suffix,paragraph,_ = row["key"]
+            finding_id = "text-mapping-coverage:" + hashlib.sha256(
+                json.dumps(row["key"],ensure_ascii=False).encode()).hexdigest()
+            target = {"provision":{"law":{"registered":law},"edition":edition,
+                                   "article":{"base":article,"extension":suffix},"paragraph":paragraph},
+                      "revision":revision,
+                      "subject":{"verificationFinding":{"findingId":finding_id,
+                                                        "relatedReadingId":None}}}
+            print("TEXT REVIEW " + json.dumps({"reviewTarget":target,**evidence},ensure_ascii=False))
+
+
+PROJECTION_INVENTORY_PREFIX = "-- @norm-verify-typed-projection "
+
+
+def projection_identity(binding: dict, aspect: str) -> list:
+    # The exact source and typed aspect survive declaration renames or relocation.
+    return [binding[k] for k in ("law", "edition", "article", "suffix", "paragraph",
+                                 "quotation", "meaningType")] + [aspect]
+
+
+def projection_inventory(check: dict) -> dict | None:
+    if "projectionKey" not in check:
+        return None
+    return {"owner": check["ownerImport"], "key": check["projectionKey"]}
+
+
+def missing_projection_inventory(previous: list[dict], current: list[dict],
+                                 affected: set[str]) -> list[str]:
+    def key(row):
+        return json.dumps(row["key"], ensure_ascii=False, separators=(",", ":"))
+    affected_keys = {key(row) for row in previous if row["owner"] in affected}
+    old = Counter(key(row) for row in previous if key(row) in affected_keys)
+    retained = Counter(key(row) for row in current)
+    return sorted((old - retained).elements())
+
+
+def baseline_projection_inventory(base: str, prefix: str = PROJECTION_INVENTORY_PREFIX) -> list[dict]:
+    files = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "-z", base, "--",
+                                     "CnLaw/Generated"], cwd=ROOT).decode().split("\0")
+    result = []
+    for path in files:
+        if not path.endswith("/NormVerify.lean"):
+            continue
+        raw = subprocess.check_output(["git", "show", f"{base}:{path}"], cwd=ROOT, text=True)
+        for line in raw.splitlines():
+            if line.startswith(prefix):
+                result.append(json.loads(line[len(prefix):]))
+    return result
+
+
 def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrations: dict) -> dict[str, list[dict]]:
     """Select the existing reviewed snapshot using generated national metadata and exact version."""
     index = load_national_index()
@@ -350,10 +751,32 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
     reviewed = {regression_key(c) for c in json.loads(REQUIRED_REGRESSIONS.read_text(encoding="utf-8"))}
     seen: dict[tuple, list[set[str]]] = {}
     for b in bindings:
+        if b.get("kind") == "historical_projection":
+            for i, claim in enumerate(b["sources"]):
+                if (claim["registration"] != "registered" or type(claim["article"]) is not int
+                        or claim["article"] <= 0 or claim["suffix"] != 0):
+                    print(f"PENDING [historical locator] {b['declaration']} index={i} (not an extracted Norm verdict)")
+                    continue
+                evidence = historical_text(claim["law"], claim["edition"])
+                owners = {row["owner"] for row in sources.values() if row["law"] == claim["law"]}
+                if evidence is None or len(owners) != 1:
+                    print(f"PENDING [historical text evidence] {b['declaration']} {claim['edition']} (no independently registered text or owner)")
+                    continue
+                text, provenance = evidence
+                heading, article = historical_article(text, claim["article"])
+                owner = next(iter(owners))
+                checks.setdefault(owner, []).append({
+                    "function": "CnLawNormVerify.optionalHistoricalQuotationRegressions",
+                    "arguments": [{"historical_witness": {"projection": lean_name(b["declaration"]), "index": i, "heading": heading}},
+                                  {"historical_text": article},
+                                  {"historical_extent": historical_quote_extent(claim, heading, article)}],
+                    "ownerImport": lean_name(b["module"])})
+                print(f"MATCHED [historical text: {provenance}] {b['declaration']} {claim['edition']} {claim['article']}.{claim['paragraph']} (not a Norm comparison)")
+            continue
         if b.get("kind") == "edition_family":
             for name in b["names"]:
                 candidates = [s for s in sources.values()
-                              if (s["law"], s["edition"]) == (name["law"], name["edition"])]
+                              if source_matches(s, name["law"], name["edition"])]
                 if len(candidates) != 1:
                     print(f"PENDING [edition name evidence] {b['declaration']} {name['edition']}: no unique reviewed national snapshot")
                     continue
@@ -386,8 +809,8 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
             if len(metadata) == 1 and norm_data_module(metadata[0]) is None:
                 print(f"PENDING [Norm unavailable] {b['declaration']}: registered source has no national Norm module")
                 break
-            candidates = [s for s in sources.values() if (s["law"], s["edition"]) == (claim["law"], claim["edition"])]
-            metadata = [s for s in index if s["law_id"] == claim["law"]]
+            candidates = [s for s in sources.values() if source_matches(s, claim["law"], claim["edition"])]
+            metadata = [s for s in index if len(candidates) == 1 and s["law_id"] == candidates[0]["law"]]
             if len(candidates) != 1 or len(metadata) != 1:
                 print(f"PENDING [source/version] {b['declaration']}: no unique reviewed snapshot for {claim['law']} {claim['edition']} (no semantic verdict)")
                 break
@@ -415,16 +838,30 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
                             "ownerImport": lean_name(b["module"])})
                         matched_validity = True
                         print(f"MATCHED [commencement projection] {b['declaration']} (only exact whole-instrument date)")
+                for mapping in b.get("organizationActorProjections", []):
+                    owner_group = groups.get(owner)
+                    if not owner_group or source["declaration"] not in owner_group.get("sources", []):
+                        print(f"PENDING [organization actor projection ownership] {mapping}")
+                        continue
+                    checks.setdefault(owner, []).append({
+                        "function": "CnLawNormVerify.organizationActorRegressions",
+                        "arguments": [{"declaration": lean_name(b["declaration"])},
+                                      {"declaration": lean_name(mapping)},
+                                      {"declaration": source["declaration"]}],
+                        "ownerImport": lean_name(b["module"]),
+                        "projectionKey": projection_identity(b, "subject")})
+                    print(f"MATCHED [organization actor projection] {mapping} (subject identity only)")
                 for projection in b.get("enumerationProjections", []):
                     owner_group = groups.get(owner)
-                    if (not owner_group or b["module"] not in owner_group["imports"]
-                            or source["declaration"] not in owner_group.get("sources", [])):
+                    if (not owner_group or source["declaration"] not in owner_group.get("sources", [])):
                         print(f"PENDING [projection ownership] {projection}")
                         continue
                     check = {"function": "CnLawNormVerify.enumerationProjectionRegressions",
                              "arguments": [{"declaration": lean_name(b["declaration"])},
                                            {"declaration": lean_name(projection)},
-                                           {"declaration": source["declaration"]}]}
+                                           {"declaration": source["declaration"]}],
+                             "ownerImport": lean_name(b["module"]),
+                             "projectionKey": projection_identity(b, "enumeration")}
                     checks.setdefault(owner, []).append(check)
                     print(f"MATCHED [enumeration projection] {projection} (primary anchor only)")
         else:
@@ -455,7 +892,16 @@ def resolve_discovered(bindings: list[dict], sources: dict[str, dict], registrat
 def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path, str]:
     registrations = with_validity_snapshots(registrations)
     sources = registered_sources(registrations)
-    discovered = resolve_discovered(discover_bindings(registrations) if bindings is None else bindings, sources, registrations)
+    bindings = discover_bindings(registrations) if bindings is None else bindings
+    discovered = resolve_discovered(bindings, sources, registrations)
+    mapped_by_owner = {}
+    for row in text_mapping_inventory(bindings):
+        # Only previously reviewed exact snapshots form a blocking baseline.
+        candidates = [source for source in sources.values()
+                      if (source["law"],source["edition"]) == tuple(row["key"][:2])]
+        if row["spans"] and len(candidates) == 1:
+            mapped_by_owner.setdefault(candidates[0]["owner"], []).append(
+                {k:row[k] for k in ("key","owners","spans","unmappedClauses")})
     require_reviewed_regressions(registrations, [c for checks in discovered.values() for c in checks])
     sections = reviewed_sections()
     used = set()
@@ -491,6 +937,9 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
         lines.extend(["", "/-! 按法律归属生成的独立核验入口。 -/"])
         for source in owned:
             lines.extend(render_snapshot(source))
+        for row in mapped_by_owner.get(module, []):
+            lines.extend(["", TEXT_MAPPING_INVENTORY_PREFIX +
+                          json.dumps(row,ensure_ascii=False,separators=(",",":"))])
         parent_evidence = set(group.get("parent_evidence_witnesses", []))
         if not parent_evidence.issubset(group["witnesses"]):
             raise ValueError(f"Parent evidence must name an owned reviewed witness in {module}")
@@ -515,6 +964,10 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             if not args or key in seen_checks:
                 raise ValueError(f"Missing arguments or repeated regression: {function}")
             seen_checks.add(key)
+            inventory = projection_inventory(check)
+            if inventory is not None:
+                lines.extend(["", PROJECTION_INVENTORY_PREFIX + json.dumps(inventory, ensure_ascii=False,
+                                                                             separators=(",", ":"))])
             lines.extend(["", "#guard (fun results : List Bool => !results.isEmpty && results.all id)",
                           f"  ({function}", *[f"    {a}" for a in args[:-1]], f"    {args[-1]})"])
         output_files[output] = "\n".join(lines) + "\n"
@@ -525,22 +978,694 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
     return output_files
 
 
+# Explicit typed projections with a resolved, reviewed snapshot. This is not a
+# list of statutes, semantic declarations or presumed legal interpretations.
+REQUIRED_PROJECTION_FUNCTIONS = {
+    "CnLawNormVerify.enumerationProjectionRegressions",
+    "CnLawNormVerify.organizationActorRegressions",
+}
+
+
+def select_required_projections(discovered: dict[str, list[dict]], changed: set[str]) -> list[dict]:
+    """Changed Semantic modules only. Unknown/missing snapshots never enter
+    discovered checks; historical quotes, standalone reviewed legal judgments
+    and unconfirmed candidates remain advisory."""
+    return [check for checks in discovered.values() for check in checks
+            if check["function"] in REQUIRED_PROJECTION_FUNCTIONS
+            and check.get("ownerImport") in changed]
+
+
+def render_required_projections(checks: list[dict], sources: dict[str, dict]) -> str:
+    """Assemble a temporary small Lean driver using exact registered snapshots.
+    Never import the full advisory leaves or duplicate their law-specific body."""
+    imports = ["CnLawNormVerify.Adapter"]
+    snapshots = {}
+    for check in checks:
+        if check["function"] not in REQUIRED_PROJECTION_FUNCTIONS:
+            raise ValueError("Non-deterministic projection cannot enter required driver")
+        imports.append(lean_name(check["ownerImport"]))
+        source = sources[check["arguments"][-1]["declaration"]]
+        snapshots[source["declaration"]] = source
+        imports.extend(source[key].rsplit(".", 1)[0] for key in ("items", "statute", "fingerprint"))
+    lines = [f"import {lean_name(module)}" for module in dict.fromkeys(imports)]
+    for source in snapshots.values():
+        lines.extend(render_snapshot(source))
+    for check in checks:
+        args = [render_argument(argument, OUTPUT) for argument in check["arguments"]]
+        lines.extend(["", "#guard (fun results : List Bool => !results.isEmpty && results.all id)",
+                      f"  ({lean_name(check['function'])}", *[f"    {arg}" for arg in args[:-1]],
+                      f"    {args[-1]})"])
+    return "\n".join(lines) + "\n"
+
+
+def verify_required_projections(registrations: dict, base: str) -> None:
+    from verification.check_semantics_conformance import changed_modules
+
+    modules = changed_modules(base)
+    changed_paths = set(subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", base, "HEAD"], cwd=ROOT).decode().split("\0"))
+    affected = {p[:-5].replace("/", ".") for p in changed_paths
+                if p.startswith("CnLaw/Semantics/") and p.endswith(".lean")}
+    verifier_changed = bool(changed_paths & {
+        "CnLawNormVerify/Adapter.lean", "CnLawNormVerify/Discovery.lean",
+        "CnLaw/Kernel/OrganizationIdentity.lean", "CnLaw/Kernel/LegalModel.lean",
+        "scripts/generation/build_norm_verify.py", "scripts/norm_verify_registrations.json",
+        "scripts/verification/normverify_deferrals.py", "scripts/verification/normverify_deferrals.json"})
+    previous = baseline_projection_inventory(base)
+    previous_text = baseline_projection_inventory(base, TEXT_MAPPING_INVENTORY_PREFIX)
+    if verifier_changed:
+        affected |= {row["owner"] for row in previous}
+        affected |= {owner for row in previous_text for owner in row["owners"]}
+    if not modules and not affected and not verifier_changed:
+        print("Required NormVerify: no changed projection owners or verifier infrastructure (skipped)")
+        return
+    registrations = with_validity_snapshots(registrations)
+    sources = registered_sources(registrations)
+    bindings = discover_bindings(registrations, extra_modules=modules)
+    discovered = resolve_discovered(bindings, sources, registrations)
+    current_text = [row for row in text_mapping_inventory(bindings)
+                    if sum((source["law"],source["edition"]) == tuple(row["key"][:2])
+                           for source in sources.values()) == 1]
+    # The initial rollout has no baseline; report its existing debt first.
+    # Thereafter, newly omitted hard clauses in changed owners block.
+    omitted = newly_unmapped_clauses(previous_text,current_text,affected) if previous_text else []
+    if omitted:
+        for row in omitted:
+            print("ERROR [unmapped source clause] " + json.dumps(row,ensure_ascii=False))
+        raise SystemExit("New wholly unmapped source clauses require modeling or explicit review")
+    lost_text = missing_text_mapping_spans(previous_text,current_text,affected)
+    if lost_text:
+        for row in lost_text:
+            print("ERROR [lost mapped source span] " + json.dumps(row,ensure_ascii=False))
+        raise SystemExit("Previously mapped source text disappeared without equivalent mapped coverage")
+    current = [row for checks in discovered.values() for check in checks
+               if (row := projection_inventory(check)) is not None]
+    missing = missing_projection_inventory(previous, current, affected)
+    if missing:
+        for key in missing:
+            print(f"ERROR [retired typed projection]: {key}")
+        raise SystemExit("Previously reviewed typed projection disappeared; preserve it or explicitly review its replacement")
+    if verifier_changed:
+        affected |= {row["owner"] for row in current}
+    from verification.normverify_deferrals import approved_deferrals, select_non_deferred
+    approved = approved_deferrals(bindings, sources, ROOT, base, affected)
+    required = select_non_deferred(select_required_projections(discovered, affected), approved)
+    if not required:
+        print("Required NormVerify: no resolved explicit typed projections; missing review remains advisory")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        driver = Path(tmp) / "RequiredNormProjections.lean"
+        driver.write_text(render_required_projections(required, sources), encoding="utf-8")
+        source_modules = {sources[c["arguments"][-1]["declaration"]][key].rsplit(".", 1)[0]
+                          for c in required for key in ("items", "statute", "fingerprint")}
+        subprocess.run(["lake", "build", "CnLawNormVerify.Adapter", *sorted(source_modules)],
+                       cwd=ROOT, check=True)
+        subprocess.run(["lake", "env", "lean", str(driver)], cwd=ROOT, check=True)
+    print(f"Required NormVerify: {len(required)} resolved typed projection(s) passed "
+          f"for {len(modules)} changed module(s); not a whole-article legal verdict")
+
+
+def render_article_coverage(bindings: list[dict], discovered: dict[str, list[dict]],
+                            sources: dict[str, dict], changed: set[str], revision: str = "") -> tuple[str, list[str], int]:
+    """Actual extracted-record coverage, not official-text completeness or a
+    verdict on legal interpretation. Primary direct models alone select articles;
+    supporting sources are not silently promoted to separately modeled articles."""
+    def article_key(b):
+        return (b["law"], b["edition"], b["article"], b["suffix"])
+
+    models = [b for b in bindings if b.get("directModel") and b["registration"] == "registered"]
+    touched = {article_key(b) for b in models if b["module"] in changed}
+    by_identity = {}
+    for source in sources.values():
+        by_identity.setdefault((source["law"], source["edition"]), []).append(source)
+    projections = {}
+    for checks in discovered.values():
+        for c in checks:
+            if c["function"] in REQUIRED_PROJECTION_FUNCTIONS:
+                projections.setdefault(c["arguments"][0]["declaration"], []).append(c)
+    imports = ["CnLawNormVerify.Adapter"]
+    snapshots = {}
+    report = []
+    count = 0
+    for key in sorted(touched, key=str):
+        law, edition, _, _ = key
+        candidates = by_identity.get((law, edition), [])
+        if len(candidates) != 1:
+            print(f"PENDING [article coverage] {key}: no unique reviewed snapshot")
+            continue
+        source = candidates[0]
+        name = source["declaration"]
+        snapshots[name] = source
+        imports.extend(source[k].rsplit(".", 1)[0] for k in ("items", "statute", "fingerprint"))
+        rows = [b for b in models if article_key(b) == key]
+        claims = []
+        verified_bindings = []
+        verified_introductions = []
+        diagnoses = []
+        for b in rows:
+            model = lean_name(b["declaration"])
+            imports.append(lean_name(b["module"]))
+            claims.append(f"(CnLawNormVerify.quotationEvidence ({model}.reading.source) {name})")
+            for check in projections.get(model, []):
+                if check["arguments"][-1]["declaration"] != name:
+                    continue
+                function = ("enumerationEvidence" if check["function"].endswith("enumerationProjectionRegressions")
+                            else "subjectEvidence")
+                prop = lean_name(check["arguments"][1]["declaration"])
+                claim = f"(CnLawNormVerify.{function} {model} {prop} {name})"
+                claims.append(claim)
+                if function == "enumerationEvidence":
+                    intro = f"(CnLawNormVerify.introductionVerified {model} {prop} {name})"
+                    verified_introductions.append(f'({json.dumps(model)}, {intro})')
+                    verified_bindings.append(f'({json.dumps(model)}, !{claim}.isEmpty || {intro})')
+                else:
+                    verified_bindings.append(f'({json.dumps(model)}, !{claim}.isEmpty)')
+                diagnosis = "enumerationDiagnosis" if function == "enumerationEvidence" else "subjectDiagnosis"
+                diagnoses.append((diagnosis, model, prop))
+        count += 1
+        title = json.dumps(f"COVERAGE [actual records] {key}: ", ensure_ascii=False)
+        expr = f'CnLawNormVerify.articleRecordCoverage {name} ({lean_name(rows[0]["declaration"])}.provision.article)'
+        report.extend(["", "#eval do", f"  let rows := {expr}",
+                       "    (" + " ++\n     ".join(claims) + ")",
+                       f"  IO.println ({title} ++ CnLawNormVerify.recordCoverageSummary rows)",
+                       "  IO.println (reprStr rows)",
+                       f'  let key := {json.dumps(json.dumps(list(key),ensure_ascii=False),ensure_ascii=False)}',
+                       '  let records := rows.map fun (row : CnLawNormVerify.RecordCoverageRow) =>',
+                       f'    let actual := row.structuredEvidence? {name} ({lean_name(rows[0]["declaration"])}.provision.article)',
+                       '    let fields := match actual with | none => Lean.Json.null | some r => Lean.Json.mkObj [',
+                       '      ("kind",Lean.toJson (reprStr r.kind)),("who",Lean.toJson r.who),("what",Lean.toJson r.what),',
+                       '      ("cond",Lean.toJson r.cond),("exc",Lean.toJson r.exc),("when",Lean.toJson r.when),',
+                       '      ("amt",Lean.toJson r.amt),("scope",Lean.toJson r.scope),("refs",Lean.toJson (r.refs.map reprStr))]',
+                       '    Lean.Json.mkObj [("path",Lean.toJson row.path),("quote",Lean.toJson row.quote),',
+                       '      ("verified",Lean.toJson (row.coverage == CnLawNormVerify.RecordCoverage.enumerationProjection)),("structured",fields)]',
+                       f'  let verifiedModels : List (String × Bool) := [{", ".join(verified_bindings)}]',
+                       f'  let verifiedIntroductions : List (String × Bool) := [{", ".join(verified_introductions)}]',
+                       '  IO.println ("ARTICLE RECORD RESULT " ++ (Lean.Json.mkObj [',
+                       '    ("key",Lean.Json.parse key |>.toOption.getD Lean.Json.null),',
+                       '    ("records",Lean.toJson records),("verifiedModels",Lean.toJson verifiedModels), ("verifiedIntroductions",Lean.toJson verifiedIntroductions)]).compress)'])
+        if revision:
+            encoded_revision = json.dumps(revision, ensure_ascii=False)
+            report.extend([f"  let targets := rows.filterMap (fun row => CnLawNormVerify.RecordCoverageRow.reviewTarget? row {name}",
+                           f"    ({lean_name(rows[0]['declaration'])}.provision.article) {encoded_revision})",
+                           '  unless targets.isEmpty do IO.println ("REVIEW TARGETS " ++ reprStr targets)'])
+            for diagnosis, model, prop in diagnoses:
+                reading_id = json.dumps(model, ensure_ascii=False)
+                projection_id = json.dumps(prop, ensure_ascii=False)
+                report.extend([f"  if let some target := (CnLawNormVerify.{diagnosis} {model} {prop} {name}).reviewTarget?",
+                               f"      {model}.provision {reading_id} {projection_id} {encoded_revision} then",
+                               '    IO.println ("REVIEW PROJECTION " ++ reprStr target)'])
+    modules = list(dict.fromkeys(imports))
+    lines = [f"import {lean_name(m)}" for m in modules]
+    for source in snapshots.values():
+        lines.extend(render_snapshot(source))
+    return "\n".join(lines + report) + "\n", modules, count
+
+
+def full_article_conclusion(units: dict[str,str], mappings: list[dict], records: list[dict],
+                            verified_mappings: list[dict], verified_introductions: list[dict] | None = None) -> dict:
+    """Conservative exact lower bound. Punctuation alone needs no model;
+    connective words remain material. A quote or enumeration pass alone
+    is never full coverage. Unknown or repeated source locations do not count."""
+    if not units or "0" not in units:
+        return {"status":"sourceUnavailable","material":0,"mapped":0,"extracted":0,
+                "readableRecords":bool(records and all(r["quote"] for r in records))}
+    whole = units["0"]
+    material = {i for i,c in enumerate(whole) if not c.isspace() and c not in "，。；：、！？（）,.!?;:"}
+    # The printed ordinal is an address, not a legal word. Only remove a
+    # prefix recognized by the pinned parser as that exact numbered child,
+    # with a unique location in the article; never strip numbers in sentences.
+    from parsers import ITEM_RE, parse_cn_numeral
+    for path, unit in units.items():
+        if "." not in path:
+            continue
+        label = ITEM_RE.match(unit)
+        if (label and str(parse_cn_numeral(label.group(1) or label.group(2))) == path.rsplit(".",1)[-1]
+                and unit in whole and whole.find(unit) == whole.rfind(unit)):
+            start = whole.index(unit)
+            material.difference_update(range(start,start+label.end()))
+
+    def positions(path, quote, spans, verified_layout=False):
+        unit = units.get(path)
+        if (verified_layout and quote and unit and "\n" in unit and
+                unit.replace("\n", "") == quote and unit in whole and
+                whole.find(unit) == whole.rfind(unit)):
+            # A successful typed projection already verified its explicitly
+            # declared printed-line joining. Preserve original source offsets;
+            # no words, spaces or punctuation are normalized here.
+            original = [i for i, char in enumerate(unit) if char != "\n"]
+            start = whole.index(unit)
+            return {start + original[i] for a,b in spans for i in range(a,b)
+                    if 0 <= i < len(original)}
+        if (not quote or not unit or quote not in unit or unit.find(quote) != unit.rfind(quote)
+                or unit not in whole or whole.find(unit) != whole.rfind(unit)):
+            return set()
+        start = whole.index(unit) + unit.index(quote)
+        return {start+i for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
+    mapped = set()
+    possible = set()
+    unresolved_location = False
+    for row in mappings:
+        path, quote = row["key"][4],row["key"][-1]
+        actual = positions(path,quote,row["spans"])
+        mapped |= actual
+        if row["spans"] and not actual:
+            unresolved_location = True
+        for item in row.get("ambiguous",[]):
+            for start in item["starts"]:
+                candidate = positions(path,quote,[[start,start+len(item["term"])]])
+                possible |= candidate
+                if not candidate:
+                    unresolved_location = True
+    extracted = set()
+    definite = []
+    for record in records:
+        located = positions(record["path"],record["quote"],[[0,len(record["quote"])]],
+                            verified_layout=record["verified"])
+        if record["verified"]:
+            extracted |= located
+        # Uniquely located actual record with no mapped material at all
+        # is a definite model-coverage gap, unless unresolved mapping
+        # placement might account for it. Partial or ambiguous spans alone
+        # are review candidates, not automatic legal disagreement.
+        substantial = located & material
+        if (substantial and not record["verified"] and not unresolved_location
+                and not (substantial & (mapped | possible))):
+            definite.append({"path":record["path"],"quote":record["quote"],
+                             "reason":"whole actual record lacks mapped material"})
+    checked_mapping_positions = set()
+    for row in verified_mappings:
+        checked_mapping_positions |= positions(row["key"][4],row["key"][-1],row["spans"])
+    extracted &= checked_mapping_positions
+    # A verified introduction establishes only the common actor/relation of the
+    # listed children, not the children's detailed semantics. Credit it only
+    # when its exact source is the entire prefix before the first pinned item
+    # and each actual child record independently passed its own projection.
+    if records and all(r["verified"] for r in records):
+        for row in verified_introductions or []:
+            path, quote = row["key"][4],row["key"][-1]
+            parent = units.get(path)
+            children = [text for child,text in units.items() if child.startswith(path+".")]
+            if (not parent or not children or not quote.endswith("：") or
+                    not parent.startswith(quote+"\n") or not any(parent[len(quote)+1:].startswith(c) for c in children)):
+                continue
+            intro_positions = positions(path,quote,row["spans"])
+            extracted |= intro_positions & checked_mapping_positions
+    complete = bool(material and records and all(r["verified"] for r in records)
+                    and material <= mapped and material <= extracted)
+    def gaps(positions):
+        runs = []
+        for i in sorted(positions):
+            if runs and runs[-1][1] == i:
+                runs[-1][1] += 1
+            else:
+                runs.append([i,i+1])
+        return [{"start":a,"end":b,"text":whole[a:b]} for a,b in runs]
+    # A mapped term with a unique pinned position and an actual quotation, but
+    # no typed corroboration, is not automatically a Norm defect. Expose the
+    # actual structured fields independently to reviewers. Exact term absence
+    # distinguishes a possible extraction omission from a comparison gap;
+    # paraphrase or segmentation may still explain it.
+    extraction_reviews = []
+    mapped_terms_present_unchecked = 0
+    seen_terms = set()
+    def material_text(value):
+        return "".join(c for c in value if not c.isspace() and c not in "，。；：、！？（）,.!?;:")
+    for mapping in mappings:
+        path, quote = mapping["key"][4], mapping["key"][-1]
+        for term in mapping.get("mappedTerms", []):
+            offset = quote.find(term)
+            if not term or offset < 0 or offset != quote.rfind(term):
+                continue
+            pos = positions(path, quote, [[offset, offset+len(term)]]) & material
+            if not pos or not pos <= (mapped-extracted) or pos & possible:
+                continue
+            candidates = [r for r in records if isinstance(r.get("structured"), dict)
+                          and pos <= positions(r["path"],r["quote"],[[0,len(r["quote"])]])]
+            if len(candidates) != 1:
+                continue
+            record = candidates[0]
+            identity = (record["path"],min(pos),max(pos),term)
+            if identity in seen_terms:
+                continue
+            seen_terms.add(identity)
+            fields = record["structured"]
+            values = [part for name,value in fields.items() if name != "kind"
+                      for part in (value if isinstance(value,list) else [value])
+                      if isinstance(part,str)]
+            target = material_text(term)
+            if not target:
+                continue
+            present = any(target in material_text(value) for value in values)
+            if present:
+                # The exact expression is already present: this is a projection
+                # coverage gap, not an extraction-omission candidate. The existing
+                # unverifiedSourceSpans retain its coordinates without reprinting
+                # the same record's full fields for each term.
+                mapped_terms_present_unchecked += 1
+                continue
+            extraction_reviews.append({"path":record["path"],"sourceTerm":term,"start":min(pos),"end":max(pos)+1,
+                "quote":record["quote"],"structuredFields":fields,
+                "category":"normExtractionOmissionCandidate","status":"requiresIndependentReview"})
+    return {"status":"complete" if complete else "partial",
+            "material":len(material),"mapped":len(material & mapped),
+            "extracted":len(material & extracted),
+            "readableRecords":bool(records and all(r["quote"] for r in records)),
+            "unmappedSourceSpans":gaps(material-mapped),
+            "ambiguousSourceSpans":gaps(material & possible),
+            "unresolvedMappingLocation":unresolved_location,
+            "definiteOmissions":definite,
+            "unverifiedSourceSpans":gaps(material-extracted),
+            "normExtractionReview":extraction_reviews,
+            "mappedTermsPresentButUnchecked":mapped_terms_present_unchecked,
+            "uncheckedRecords":[{"path":r["path"],"quote":r["quote"]}
+                                for r in records if not r["verified"]]}
+
+
+def independently_pinned_units(source: dict, article: int, suffix: int, parsed_articles=None) -> dict[str,str]:
+    from verification.check_semantics_conformance import complete_source_articles
+    from parsers import ArticleId, article_parts, ITEM_RE, parse_cn_numeral
+    if type(article) is not int or type(suffix) is not int:
+        return {}  # exact dotted/unnumbered identities remain pending in this coverage pilot
+    selected = [a for a in (complete_source_articles(source) if parsed_articles is None else parsed_articles)
+                if not (isinstance(a.article_no, ArticleId) and a.article_no.dot)
+                and article_parts(a.article_no) == (article,suffix)]
+    if len(selected) != 1 or selected[0].reserved:
+        return {}
+    a = selected[0]
+    # Fixed historical raw texts sometimes print the next section heading
+    # immediately after the last paragraph. The generic parser retains it as
+    # a paragraph; it is a document division, not the article's legal content.
+    # Only remove trailing standalone headings with no sentence punctuation;
+    # do not discard internal references or normative sentences.
+    paragraphs = list(a.paragraphs)
+    while paragraphs and not paragraphs[-1].items and re.fullmatch(
+            r"第[〇零一二三四五六七八九十百千]+[章节][ \t\u00a0\u3000]+[^。！？；\n]+",
+            paragraphs[-1].text):
+        paragraphs.pop()
+    units = {"0":"\n".join(part for p in paragraphs for part in [p.text,*p.items])}
+    for p in paragraphs:
+        units[str(p.para_no)] = "\n".join([p.text,*p.items])
+        for item in p.items:
+            label = ITEM_RE.match(item)
+            if label:
+                n = parse_cn_numeral(label.group(1) or label.group(2))
+                units[f"{p.para_no}.{n}"] = item
+    return units
+
+
+def conclusions_input_fingerprint(root=ROOT) -> str:
+    """Hash the tracked effective input tree, excluding generated status pages
+    and the result itself. Any relevant code/source change invalidates the cache."""
+    paths = ["CnLaw", "CnLaw.lean", "CnLawNormVerify", "CnLawNormVerify.lean",
+             "CnLawNational", "CnLawNational.lean", "corpus", "scripts",
+             "lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json",
+             "reports/national_300_skeleton_index.json"]
+    tree = subprocess.check_output(["git","ls-tree","-rz","HEAD","--",*paths],cwd=root)
+    return hashlib.sha256(tree).hexdigest()
+
+
+def conclusions_fresh(path: Path, root=ROOT) -> bool:
+    if not path.is_file():
+        return False
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return (report.get("schema") == 1 and report.get("selection") == "discovered"
+            and report.get("inputFingerprint") == conclusions_input_fingerprint(root))
+
+
+def summarize_article_conclusions(conclusions: list[dict], catalog: list[dict], root=ROOT) -> dict:
+    """Count only exact, current, numbered articles from the same national
+    catalog. Never count historical editions, partial or undiscovered articles."""
+    from semantic_coverage import _live_articles
+    current = {row["law_id"]:row for row in catalog}
+    live = {law:_live_articles(root,row)-{"body"} for law,row in current.items()}
+    passed = set()
+    for row in conclusions:
+        law = row["law"]
+        meta = current.get(law)
+        if not meta or row["status"] != "complete" or not row.get("currentSnapshot"):
+            continue
+        if row["snapshotSha256"] != meta["sha256"] or type(row["article"]) is not int:
+            continue
+        article = str(row["article"]) + ("_"+str(row["suffix"]) if row["suffix"] else "")
+        if article in live[law]:
+            passed.add((law,article))
+    return {"covered":len(passed),"total":sum(map(len,live.values())),
+            "observedConclusions":len(conclusions)}
+
+
+def report_article_coverage(bindings, discovered, sources, base, conclusions_output=None, selected_modules=None, approved=None):
+    from verification.check_semantics_conformance import changed_modules
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    changed = (set(selected_modules) if selected_modules is not None else
+               set(changed_modules(base)) if base else {b["module"] for b in bindings})
+    from verification.normverify_deferrals import approved_deferrals, scoped_deferral_verdict
+    if approved is None:
+        approved = approved_deferrals(bindings, sources, ROOT, base or "HEAD")
+    driver, modules, count = render_article_coverage(bindings, discovered, sources, changed, revision)
+    if not count:
+        print("COVERAGE: no uniquely reviewed snapshots for changed primary articles")
+        if conclusions_output:
+            Path(conclusions_output).write_text(json.dumps({"schema":1,"revision":revision,
+                "inputFingerprint":conclusions_input_fingerprint(),
+                "selection":"incremental" if base else "discovered","articles":[],
+                "summary":summarize_article_conclusions([],load_national_index())},
+                ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "ArticleRecordCoverage.lean"
+        path.write_text(driver, encoding="utf-8")
+        subprocess.run(["lake", "build", *modules], cwd=ROOT, check=True)
+        result = subprocess.run(["lake", "env", "lean", str(path)], cwd=ROOT,
+                                check=False, text=True, capture_output=True)
+        print(result.stdout, end="")
+        if result.returncode:
+            print(result.stderr, file=sys.stderr)
+            result.check_returncode()
+    mappings = text_mapping_inventory(bindings, include_terms=True)
+    conclusions = []
+    from verification.check_semantics_conformance import complete_source_articles
+    pinned_articles = {}  # independently check each source digest once per report
+    catalog = load_national_index()
+    national = {meta["law_id"]:meta for meta in catalog}
+    for line in result.stdout.splitlines():
+        if not line.startswith("ARTICLE RECORD RESULT "):
+            continue
+        row = json.loads(line.removeprefix("ARTICLE RECORD RESULT "))
+        key = row["key"]
+        source = next(s for s in sources.values() if (s["law"],s["edition"]) == tuple(key[:2]))
+        identity = (source["law"],source["edition"])
+        if identity not in pinned_articles:
+            pinned_articles[identity] = complete_source_articles(source)
+        units = independently_pinned_units(source,key[2],key[3],pinned_articles[identity])
+        # Only actual successful, typed projection evidence credits a
+        # mapping. A model whose only witness is a quotation cannot turn
+        # missing structured content into an "extracted" coverage pass.
+        by_model = {}
+        for model,passed in row["verifiedModels"]:
+            by_model.setdefault(model,[]).append(passed)
+        verified = {model for model,passes in by_model.items() if passes and all(passes)}
+        verified_mappings = text_mapping_inventory([b for b in bindings if b.get("declaration") in verified])
+        introductions = {model for model,passed in row.get("verifiedIntroductions",[]) if passed and model in verified}
+        intro_mappings = text_mapping_inventory([b for b in bindings if b.get("declaration") in introductions])
+        verdict = full_article_conclusion(units,[r for r in mappings if r["key"][:4] == key],row["records"],
+                                          [r for r in verified_mappings if r["key"][:4] == key],
+                                          [r for r in intro_mappings if r["key"][:4] == key])
+        for finding in verdict.get("normExtractionReview", []):
+            if finding["category"] != "normExtractionOmissionCandidate":
+                continue
+            finding_id = "norm-extraction-review:" + hashlib.sha256(
+                json.dumps([key,finding["path"],finding["sourceTerm"]],ensure_ascii=False).encode()).hexdigest()
+            target = {"provision":{"law":{"registered":key[0]},"edition":key[1],
+                "article":{"base":key[2],"extension":key[3]},"paragraph":finding["path"]},
+                "revision":revision,"subject":{"verificationFinding":{"findingId":finding_id,"relatedReadingId":None}}}
+            print("REVIEW NORM EXTRACTION " + json.dumps({"reviewTarget":target,**finding},ensure_ascii=False))
+        verdict = scoped_deferral_verdict(verdict, units, [
+            (binding, approval) for binding, approval in approved.values()
+            if [binding[k] for k in ("law","edition","article","suffix")] == key])
+        meta = national.get(key[0])
+        current = bool(meta and source["sha256"] == meta["sha256"] and
+                       source["statute"] == meta["module"] + ".statute" and
+                       source["effective"] == meta["effective_date"])
+        conclusions.append({"law":key[0],"edition":key[1],"article":key[2],"suffix":key[3],
+                            "snapshotSha256":source["sha256"],"currentSnapshot":current,
+                            "owners":sorted({b["module"] for b in bindings if b.get("directModel") and
+                                [b["law"],b["edition"],b["article"],b["suffix"]] == key}),
+                            **verdict})
+    if len(conclusions) != count:
+        raise ValueError("Incomplete machine conclusion output")
+    if conclusions_output:
+        Path(conclusions_output).write_text(json.dumps({"schema":1,"revision":revision,"inputFingerprint":conclusions_input_fingerprint(),
+            "selection":"incremental" if base else "discovered","articles":conclusions,
+            "summary":summarize_article_conclusions(conclusions,catalog)},
+            ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(f"COVERAGE: {count} primary article/version group(s); records without projections remain visible; no full-text completeness verdict unless explicitly concluded")
+
+
+def complete_article_errors(previous: list[dict], current: list[dict], affected: set[str],
+                            modified: set[str] | None = None) -> list[dict]:
+    """Block definite incomplete new/modified articles with independent source
+    and readable extraction. Existing confirmed articles cannot silently regress,
+    including deletion or loss of source. Unknown evidence is separately reported."""
+    def key(row):
+        return tuple(row[k] for k in ("law","edition","article","suffix"))
+    by_key = {key(row):row for row in current}
+    failures = {}
+    modified = affected if modified is None else modified
+    for row in current:
+        if not (set(row.get("owners",[])) & modified):
+            continue
+        omissions = [o for o in row.get("definiteOmissions", []) if o not in row.get("deferredOmissions", [])]
+        if row["status"] == "partial" and row.get("readableRecords") and omissions:
+            failures[key(row)] = {"key":key(row),"reason":"definite omission",
+                                  "mapped":row["mapped"],"material":row["material"],
+                                  "extracted":row["extracted"],"omissions":omissions}
+        # Once a pinned source span is uniquely located, even a partial
+        # sentence's missing substantive mapping is a model omission. A Norm
+        # extraction defect may explain absent structured evidence, but never
+        # silently excuses unmapped source words. Ambiguous placement remains
+        # a separate review finding, with no claim of complete coverage.
+        if (row["status"] == "partial" and row.get("readableRecords")
+                and not row.get("unresolvedMappingLocation")):
+            gaps = row.get("unmappedSourceSpans", [])
+            ambiguous = {i for span in row.get("ambiguousSourceSpans", [])
+                         for i in range(span["start"], span["end"])}
+            certain = []
+            for span in gaps:
+                runs = []
+                for i in range(span["start"], span["end"]):
+                    if i in ambiguous:
+                        continue
+                    if runs and runs[-1][1] == i:
+                        runs[-1][1] += 1
+                    else:
+                        runs.append([i, i + 1])
+                certain.extend({"start": a, "end": b,
+                                "text": span["text"][a-span["start"]:b-span["start"]]}
+                               for a, b in runs)
+            if certain and key(row) not in failures:
+                failures[key(row)] = {"key": key(row), "reason": "definite source mapping gap",
+                                      "mapped": row["mapped"], "material": row["material"],
+                                      "extracted": row["extracted"], "sourceGaps": certain}
+    for row in previous:
+        if (row.get("status") == "complete" or row.get("preDeferralStatus") == "complete") and set(row.get("owners",[])) & affected:
+            if (by_key.get(key(row),{}).get("status") != "complete"
+                    and not by_key.get(key(row),{}).get("deferralCoversRegression")):
+                failures[key(row)] = {"key":key(row),"reason":"confirmed coverage regressed"}
+    return list(failures.values())
+
+
+def verify_complete_articles(registrations: dict, base: str) -> None:
+    from verification.check_semantics_conformance import changed_modules
+    changed = set(changed_modules(base))
+    paths = subprocess.check_output(["git","diff","--name-only","--no-renames","-z",base,"HEAD"],
+                                    cwd=ROOT).decode().split("\0")
+    modified = changed | {p[:-5].replace("/",".") for p in paths
+                          if p.startswith("CnLaw/Semantics/") and p.endswith(".lean")}
+    baseline = subprocess.run(["git","show",f"{base}:reports/norm_verify_article_conclusions.json"],
+                              cwd=ROOT,text=True,capture_output=True,check=False)
+    previous = json.loads(baseline.stdout)["articles"] if baseline.returncode == 0 else []
+    affected = set(modified)
+    # A verifier/core/source change can invalidate previous confirmed
+    # conclusions even if the legal model files are untouched. Recheck their
+    # owners, but do not make unrelated old partial articles newly required.
+    if any(p.startswith(("CnLaw/Kernel/","CnLawNormVerify/","CnLawNational/","corpus/")) or
+           p in {"scripts/generation/build_norm_verify.py","scripts/verification/check_semantics_conformance.py",
+                 "scripts/norm_verify_registrations.json","reports/national_300_skeleton_index.json",
+                 "scripts/verification/normverify_deferrals.py","scripts/verification/normverify_deferrals.json"}
+           for p in paths):
+        affected |= {owner for row in previous if row["status"] == "complete"
+                     for owner in row.get("owners",[])}
+    if not affected:
+        print("Required article coverage: no changed or previously confirmed affected owners (skipped)")
+        return
+    modules = {m for m in affected if ROOT.joinpath(*m.split(".")).with_suffix(".lean").is_file()}
+    registrations = with_validity_snapshots(registrations)
+    sources = registered_sources(registrations)
+    bindings = discover_bindings(registrations,extra_modules=sorted(modules))
+    discovered = resolve_discovered(bindings,sources,registrations)
+    from verification.normverify_deferrals import approved_deferrals
+    approved = approved_deferrals(bindings, sources, ROOT, base, affected)
+    with tempfile.TemporaryDirectory() as tmp:
+        output = Path(tmp)/"ArticleConclusions.json"
+        report_article_coverage(bindings,discovered,sources,base,output,selected_modules=modules,approved=approved)
+        current = json.loads(output.read_text(encoding="utf-8"))["articles"]
+    for row in current:
+        if row["status"] != "complete" and not row.get("definiteOmissions"):
+            print("PENDING [full article coverage: unresolved or partial mapping] " +
+                  json.dumps({k:row[k] for k in ("law","edition","article","suffix")},ensure_ascii=False))
+    failures = complete_article_errors(previous,current,affected,modified)
+    for row in failures:
+        print("ERROR [required complete article coverage] " + json.dumps(row,ensure_ascii=False))
+    if failures:
+        raise SystemExit(f"Required complete article coverage: {len(failures)} definite gaps/regressions")
+    print(f"Required complete article coverage: {len(current)} examined article/version groups; no definite gaps")
+
+
+def verify_deferral_requests(registrations: dict, base: str) -> None:
+    """Transition PRs still require independent approval for new explicit requests."""
+    from verification.check_semantics_conformance import changed_modules
+    from verification.normverify_deferrals import approved_deferrals
+    modules = changed_modules(base)
+    if not modules:
+        return
+    registrations = with_validity_snapshots(registrations)
+    bindings = discover_bindings(registrations, extra_modules=modules)
+    approved_deferrals(bindings, registered_sources(registrations), ROOT, base, set(modules))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check generated files without writing")
+    parser.add_argument("--deferrals-base", help="enforce explicit deferral approval on transition PRs")
+    parser.add_argument("--required-base", help="require resolved typed projections of changed Semantics modules only")
+    parser.add_argument("--require-complete-base", help="require complete article coverage when source and readable Norm are available")
+    parser.add_argument("--coverage-base", help="with --report, list actual extracted-record coverage for changed primary articles")
+    parser.add_argument("--conclusions-fresh", help="check existing full conclusion artifact input fingerprint without compiling Lean")
+    parser.add_argument("--conclusions-output", help="with --report, write machine-derived conservative article conclusions")
     parser.add_argument("--report", action="store_true", help="advisory-only discovery across ordinary Semantics; do not generate files")
     parser.add_argument("--prune", action="store_true", help="remove obsolete files owned by this generator")
 
     args = parser.parse_args()
+    if args.conclusions_fresh:
+        if any((args.report,args.check,args.prune,args.deferrals_base,args.required_base,args.require_complete_base,args.coverage_base,args.conclusions_output)):
+            parser.error("--conclusions-fresh is a standalone metadata check")
+        raise SystemExit(0 if conclusions_fresh(Path(args.conclusions_fresh)) else 1)
+    if args.conclusions_output and not args.report:
+        parser.error("--conclusions-output requires --report")
+    if args.coverage_base and not args.report:
+        parser.error("--coverage-base requires --report")
     if args.check and args.prune:
         parser.error("--check and --prune are mutually exclusive")
     registrations = json.loads(REGISTRATIONS.read_text(encoding="utf-8"))
+    if args.deferrals_base:
+        if any((args.report,args.check,args.prune,args.required_base,args.require_complete_base)):
+            parser.error("--deferrals-base is a separate verification mode")
+        verify_deferral_requests(registrations,args.deferrals_base)
+        return
+    if args.require_complete_base:
+        if args.report or args.check or args.prune or args.required_base:
+            parser.error("--require-complete-base is a separate verification mode")
+        verify_complete_articles(registrations,args.require_complete_base)
+        return
+    if args.required_base:
+        if args.report or args.check or args.prune:
+            parser.error("--required-base is a separate verification mode")
+        verify_required_projections(registrations, args.required_base)
+        return
     if args.report:
         if args.check or args.prune:
             parser.error("--report cannot write or check generated files")
         registrations = with_validity_snapshots(registrations)
         sources = registered_sources(registrations)
-        resolve_discovered(discover_bindings(registrations, all_models=True), sources, registrations)
+        bindings = discover_bindings(registrations, all_models=not bool(args.conclusions_output))
+        discovered = resolve_discovered(bindings, sources, registrations)
+        if args.coverage_base:
+            from verification.check_semantics_conformance import changed_modules
+            report_text_mappings(bindings,set(changed_modules(args.coverage_base)),
+                                 subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip())
+            report_article_coverage(bindings, discovered, sources, args.coverage_base,args.conclusions_output)
+        elif args.conclusions_output:
+            report_article_coverage(bindings,discovered,sources,None,args.conclusions_output)
         return
     outputs = render(registrations)
     for path in (ROOT / "CnLaw/Generated").rglob("*.lean"):

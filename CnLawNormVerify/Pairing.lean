@@ -91,7 +91,7 @@ private def pairingFixtureProvision : Provision :=
   ⟨.registered "pairing-fixture", "test-edition", ⟨1, 0⟩, "1"⟩
 
 private def pairingFixtureSnapshot (items : List Item) : Snapshot :=
-  ⟨"pairing-fixture", "test-edition", items⟩
+  { law := "pairing-fixture", edition := "test-edition", items := items }
 
 example : pairingReason (lookup pairingFixtureProvision
     (pairingFixtureSnapshot [pairingFixtureItem])) = "emptyRules" := by decide

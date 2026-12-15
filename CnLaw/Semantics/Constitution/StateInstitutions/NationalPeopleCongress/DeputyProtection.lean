@@ -35,7 +35,7 @@ open CnLaw.Organization
 
 @[legal_model] def protectionBinding :=
   CnLaw.LegalModel.mk
-    { source := (constitutionFamily.source .amended2018 ⟨74,0⟩ "1" "全国人民代表大会代表，非经全国人民代表大会会议主席团许可，在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判。"), methods := [.literal]
+    { source := (constitutionFamily.source .amended2018 74 "1" "全国人民代表大会代表，非经全国人民代表大会会议主席团许可，在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判。"), methods := [.literal]
       conclusion := "人大开会期间须主席团许可，闭会期间须常委会许可，否则代表不受逮捕或刑事审判。"
       scopeNote := "许可须针对该代表及措施；未知许可不作否定认定。" }
     ((protectionApplies))
@@ -46,10 +46,42 @@ open CnLaw.Organization
   CnLaw.LegalModel.mk protectionBinding.reading [.sitting,.recess]
 
 @[legal_model] def sessionMapping : CnLaw.LegalModel.EnumerationMapping sessionBinding :=
-  { entries := [("全国人民代表大会会议主席团",[.sitting]), ("在全国人民代表大会闭会期间",[.recess])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("全国人民代表大会代表，非经全国人民代表大会会议主席团许可",[.sitting]), ("在全国人民代表大会闭会期间非经全国人民代表大会常务委员会许可，不受逮捕或者刑事审判",[.recess])]
+    termsPresent := by simp
+    distinctTerms := by simp }
+
+/-- 本条的两类措施；不把“刑事审判”泛化到全部诉讼行为。
+本条保护的解除本身不证明措施符合其他法定程序。 -/
+@[legal_model, legal_non_action] inductive Measure where
+  | arrest | criminalTrial deriving DecidableEq, Repr
+
+@[legal_model] def protectedMeasures : CnLaw.LegalModel (List Measure) :=
+  ⟨protectionBinding.reading,[.arrest,.criminalTrial]⟩
+
+@[legal_model] def protectedMeasureMapping : CnLaw.LegalModel.EnumerationMapping protectedMeasures :=
+  { entries := [("逮捕",[.arrest]),("刑事审判",[.criminalTrial])] }
+
+/-- 两类措施均受相同会期及适格许可路径约束。
+这里只评价本条保障，不认定实际代表身份或其他刑事程序合法性。 -/
+@[legal_model] def measureProtection (measure : Measure) (session : Session)
+    (presidium standingCommittee : FactStatus) : FactStatus :=
+  if protectedMeasures.expected.contains measure then protectionApplies session presidium standingCommittee else .undetermined
+
+@[legal_model] def measureProtectionBinding :
+    CnLaw.LegalModel (Measure → Session → FactStatus → FactStatus → FactStatus) :=
+  ⟨protectionBinding.reading,measureProtection⟩
+
+/-- 已获本次适格许可时本条“不受措施”保障不适用；许可缺证保持待定。
+两种会期、两类措施及全部三态许可组合逐一核验。 -/
+example (measure : Measure) (presidium committee : FactStatus) :
+    measureProtection measure .sitting presidium committee = presidium.not ∧
+    measureProtection measure .recess presidium committee = committee.not := by
+  cases measure <;> cases presidium <;> cases committee <;> decide
+
+/-! 当前实际抽取以“经许可”作为豁免记录的正条件，原文则为“非经许可”
+不受逮捕或刑事审判。仅有相同引句不能消除这一极性区别。
+本模型保持否定许可规则，结构化对照仍待抽取侧独立复核。 -/
+@[norm_projection] def protectionQuotation : CnLaw.LegalModel.HistoricalQuotationProjection :=
+  CnLaw.LegalModel.HistoricalQuotationProjection.ofModels [protectedMeasures]
 
 end CnLaw.Semantics.Constitution.DeputyProtection
