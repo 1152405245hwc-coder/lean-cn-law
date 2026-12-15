@@ -1,0 +1,16 @@
+---
+
+## Expedited handling of maritime administrative cases under the Coast Guard Law
+
+[Coast Guard Law of the PRC and Presidential Order No. 71](https://www.mfa.gov.cn/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/hyfxzhxfl/202303/P020230313590000926661.pdf) (adopted and promulgated on 2021-01-22, effective 2021-02-01 under Art. 84, `cn_04_073`). The wording and punctuation quoted from Art. 30(1), (4) and Art. 31 match the article files in `lexifina/china-law@8cfb75cf`. New module: `CnLaw.Semantics.Administrative.CoastGuard.Expedited`.
+
+| Provision | Assessment for a single maritime administrative case | Public theorems |
+| --- | --- | --- |
+| Arts. 30(1), 31 | The coast guard may choose expedited handling only where on-the-spot punishment is inapplicable, the facts are clear, the party voluntarily admits wrongdoing and accepts punishment, disputes neither the facts nor the application of law, has given written consent and all five bars are ruled out. | `eligible_iff` |
+| Art. 31(i)–(v) | A mandatory hearing, possible administrative detention of at least ten days, major social impact, possible criminal involvement or other unsuitability independently bars expedited handling even when other grounds remain unknown. | `any_bar_blocks` |
+| Art. 31(ii) | With the other four grounds ruled out, a maximum possible detention of 9 days clears this check, while 10 days blocks it. Zero denotes no possibility of detention. An unknown maximum remains unresolved. The eventual sanction cannot replace the prospective assessment. | `detention_boundary` |
+| Art. 30(4) | For decisions actually made under the expedited procedure, count legally chargeable seconds from the party’s arrival to the decision. 172799 and 172800 are within the limit, 172801 exceeds it. Missing duration leaves timeliness unresolved. | `late_iff`, `timing_unknown_iff` |
+
+**Related rules and review questions.** See Arts. 181, 184–186, 190–191 and 280 of the [Coast Guard Administrative Enforcement Procedure Rules](https://www.ccg.gov.cn/2024/xxgk_0515/P020240524367656949098.pdf), effective 2024-06-15 under Art. 281. Non-use of on-the-spot punishment does not establish inapplicability. Admission and acceptance cannot replace written consent. Review the possible detention ceiling and residual ground in each case. Check the initial hour, transit by sea and holiday extensions under Art. 26. The model compares an assessed duration with 48 hours and does not derive a deadline from raw timestamps. Art. 30(2)–(3), notice, signature and conversion to ordinary proceedings are outside scope. No new conflict established. Independent legal review remains pending.
+
+**Backfill.** [PR #1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716), `CnLaw.Findings.NationalAudit.Administrative`, gives the China Coast Guard no superior coast guard agency in a simplified four-level model. Art. 43’s `coastGuard_art43_national_apex_approval_empty` concerns only the designated-residence surveillance branch requiring superior approval. Art. 76’s `coastGuard_art76_national_reconsideration_empty` concerns only reconsideration by a superior agency. Review leads `69c52abac8a7` and `3d791888713d` leave other grounds for execution, reconsideration jurisdiction and judicial remedies open.

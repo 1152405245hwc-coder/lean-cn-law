@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_073",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Expedited",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Expedited.eligible_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Expedited",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Expedited.late_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Expedited",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Expedited.timing_unknown_iff"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Expedited",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Expedited.any_bar_blocks"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.CoastGuard.Expedited",
+    "theorem": "CnLaw.Semantics.Administrative.CoastGuard.Expedited.detention_boundary"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "43",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.coastGuard_art43_national_apex_approval_empty"
+  },
+  {
+    "law_id": "cn_04_073",
+    "article": "76",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.coastGuard_art76_national_reconsideration_empty"
+  }
+]
