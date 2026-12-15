@@ -406,9 +406,11 @@ end Outer
         snapshot = {"covered": 51, "total": 23249, "observedConclusions": 96, "revision": "fixture1"}
         metrics = sync_registry.collect_live_metrics(ROOT)
         metrics["normverify_article_coverage"] = snapshot
-        for lang, render in (("zh", sync_registry.render_readme_summary_zh),
-                             ("en", sync_registry.render_readme_summary_en)):
-            row = next(line for line in render(metrics).splitlines() if "NormVerify" in line)
+        for lang, label, render in (
+            ("zh", "逐条机器对齐核验", sync_registry.render_readme_summary_zh),
+            ("en", "Article-Level Machine Verification", sync_registry.render_readme_summary_en),
+        ):
+            row = next(line for line in render(metrics).splitlines() if label in line)
             self.assertIn("`█░░░░░░░░░` **0.22%**", row)
             self.assertIn("**51 / 23,249**", row)
         for lang, pending in (("zh", "待核验"), ("en", "Pending")):
@@ -440,24 +442,26 @@ end Outer
 
         # Public README and portal ledgers use plain language for general readers (zero internal jargon).
         self.assertIn("全国 300 部法律基础形式化", zh_block)
-        self.assertIn("深度语义建模（Lean 4）", zh_block)
-        self.assertIn("法律漏洞发现与人工复核", zh_block)
+        self.assertIn("专题深度建模（Lean 4）", zh_block)
+        self.assertIn("逐条机器对齐核验", zh_block)
+        self.assertIn("疑似漏洞发现与人工复核", zh_block)
         self.assertIn("至少一个专题", zh_block)
-        self.assertIn("详细进度仪表盘", zh_block)
-        self.assertIn("疑似漏洞复核中心", zh_block)
+        self.assertIn("详细进度仪表盘", zh_portal)
+        self.assertIn("疑似漏洞复核中心", zh_portal)
         self.assertIn("300 National Laws: Baseline Formalization", en_block)
-        self.assertIn("Topic-level Semantic Modeling (Lean 4)", en_block)
+        self.assertIn("Topic-Level Modeling (Lean 4)", en_block)
+        self.assertIn("Article-Level Machine Verification", en_block)
         self.assertIn("Defect Discovery & Human Legal Review", en_block)
         self.assertIn("at least one topic", en_block)
-        self.assertIn("Progress Dashboard", en_block)
-        self.assertIn("Defect Review Center", en_block)
+        self.assertIn("Progress Dashboard", en_portal)
+        self.assertIn("Defect Review Center", en_portal)
 
         for zh_pub in (zh_block, zh_portal):
-            for jargon in ("语料", "模块", "核心定理", "公开定理", "结构定理", "路径定理", "定理", "sorry", "Hohfeldian", "Layer-1", "Layer-2"):
+            for jargon in ("语料", "模块", "核心定理", "公开定理", "结构定理", "路径定理", "定理", "sorry", "Hohfeldian", "Layer-1", "Layer-2", "NormVerify", "每次合并自动同步", "结构化投影", "Z3 数值全扫"):
                 self.assertNotIn(jargon, zh_pub)
         for en_pub in (en_block, en_portal):
             en_lower = en_pub.lower()
-            for jargon in ("corpus", "module", "theorem", "sorry", "hohfeldian", "layer-1", "layer-2"):
+            for jargon in ("corpus", "module", "theorem", "sorry", "hohfeldian", "layer-1", "layer-2", "normverify", "auto-synced on merge", "structured projections"):
                 self.assertNotIn(jargon, en_lower)
 
         self.assertIsNotNone(metrics["national_z3"])
@@ -466,10 +470,10 @@ end Outer
         self.assertIsNotNone(metrics["admin_regs"])
         self.assertIsNotNone(metrics["defect_ledger"])
         dl_summary = metrics["defect_ledger"]["summary"]
-        self.assertIn(f"已人工复核实锤 **{dl_summary['confirmed_total']} 项**", zh_block)
-        self.assertIn(f"机器筛出待人工复核 **{dl_summary['candidate_to_review_total']} 项**", zh_block)
-        self.assertIn(f"已人工复核实锤 {dl_summary['confirmed_total']} 项", zh_portal)
-        self.assertIn(f"**{dl_summary['confirmed_total']}** confirmed by human review", en_block)
+        self.assertIn(f"已人工复核确认 **{dl_summary['confirmed_total']} 项**", zh_block)
+        self.assertIn(f"机器筛出待复核 **{dl_summary['candidate_to_review_total']} 项**", zh_block)
+        self.assertIn(f"已人工复核确认 {dl_summary['confirmed_total']} 项", zh_portal)
+        self.assertIn(f"**{dl_summary['confirmed_total']}** confirmed by legal review", en_block)
         self.assertIn(f"{dl_summary['candidate_to_review_total']} machine-screened", en_portal)
 
         norms_str = f"{metrics['national_norms']['totals']['norms_compiled']:,}"
@@ -512,15 +516,15 @@ end Outer
 
         no_ledger = dict(base, defect_ledger=None)
         self.assertNotIn("统一双桶缺陷账本", sync_registry.render_status_table_zh(no_ledger))
-        self.assertIn("已人工复核实锤", sync_registry.render_readme_summary_zh(no_ledger))
-        self.assertIn("confirmed by human review", sync_registry.render_readme_summary_en(no_ledger))
+        self.assertIn("已人工复核确认", sync_registry.render_readme_summary_zh(no_ledger))
+        self.assertIn("confirmed by legal review", sync_registry.render_readme_summary_en(no_ledger))
 
         no_norms = dict(base, national_norms=None)
         zh_no_norms = sync_registry.render_readme_summary_zh(no_norms)
         en_no_norms = sync_registry.render_readme_summary_en(no_norms)
         self.assertIn("**100%**", zh_no_norms)
         self.assertIn("baseline formalization and health checks", en_no_norms)
-        self.assertNotIn("逐字核验规则", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
+        self.assertNotIn("条规则", sync_registry.render_portal_progress_html(no_norms, lang="zh"))
 
 
 class SemanticsReachabilityGuardTests(unittest.TestCase):
