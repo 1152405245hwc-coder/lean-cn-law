@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_04_025",
+    "article": "90",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.insurance_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "106",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.requirements_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "106",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.timely_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "102",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.suspension_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.violation_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.no_violation_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.fine_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "113",
+    "module": "CnLaw.Semantics.Administrative.Sports.Events",
+    "theorem": "CnLaw.Semantics.Sports.Events.additional_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "97",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.sports_art97_art98_vacated_award_still_barred_literally"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.SportsClosure.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_025",
+    "article": "116",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.SportsClosure.edges1"
+  }
+]

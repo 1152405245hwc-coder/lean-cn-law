@@ -1,0 +1,22 @@
+---
+
+## Sports Law · Event insurance, licensing, suspension and organizer liability
+
+[Sports Law of the PRC](https://www.sport.gov.cn/n10503/c24405484/content.html), revised June 24, 2022, effective January 1, 2023 (`cn_04_025`). Module `CnLaw.Semantics.Administrative.Sports.Events`, theorem prefix `CnLaw.Semantics.Sports.Events`. Each query concerns one event organizer. Facts may be established, negated or undetermined.
+
+The three conditions in Art. 106(1) and five grounds in Art. 113 are mapped by `requirementsMapping` and `groundsMapping`. The rules use conjunction and disjunction respectively. Five anonymous examples cover consultation, review deadlines, late suspension, licensing and sanctions.
+
+| Provision | Rule and boundaries | Theorems |
+| --- | --- | --- |
+| Art. 90(2)–(3) | Large events require consultation with participants about sports accident insurance. High-risk events require coverage. Where both apply, consultation alone leaves the coverage duty unmet. | `insurance_iff` |
+| Art. 106(1), (3) | Within the licensing catalogue, organizers must meet the staffing, venue/equipment/facilities and safeguard requirements and apply to the local sports authority at county level or above. Filing does not establish approval. Paragraph 3 supplies scope only. | `requirements_iff` |
+| Art. 106(2) | The authority must inspect on site and decide whether to approve within 30 days of receipt. Both actions are complete and their legal day counts supplied externally. Same-day completion counts as 0. Counts of 29 and 30 pass, either at 31 fails. No calendar conversion or inference about late decisions. | `timely_iff` |
+| Arts. 102(4), 113 item 2 | An emergency that makes the event unfit to proceed requires timely suspension. The government at county level or above must order suspension while the event remains unsuspended. A late stop removes the current need for an order but can still trigger liability. | `suspension_iff` |
+| Art. 113 items 1–5 | Holding a high-risk event without the required license, late or omitted suspension in the above circumstances, inadequate safety, misconduct under item 4 involving sports ethics and event rules, or deficient safeguards independently trigger a correction order and fine by the local sports authority at county level or above. Unknown license status neither proves a violation nor blocks other established grounds. | `violation_iff`, `no_violation_iff` |
+| Art. 113 consequences | Ordinary fine of 5,000,000–50,000,000 fen inclusive. One fen outside either endpoint fails, 0 means omission and 1 fen falls short. Confiscate unlawful proceeds if present. Serious cases also require a 1–3 year organizing ban. Whole-month proposals of 12 and 36 pass, 11 and 37 fail. No aggregation of fines. | `fine_iff`, `additional_iff` |
+
+Review against the [Measures for the Administration of Sports Events](https://www.sport.gov.cn/n315/n20001395/c25071703/content.html) (effective January 1, 2023), Arts. 13–15 and 55, and the [first catalogue implementation notice](https://www.sport.gov.cn/hgzx/n15154/c25264250/part/25264341.pdf#page=6). Check catalogue conditions and exclusions for events hosted or run by sports authorities, their public institutions or single-sport associations. Licensing scope does not automatically determine insurance duties. Delegated enforcement under Art. 55, cross-region applications, timeliness, severity and the observation time for late suspension require factual or legal review.
+
+**Prior proofs registered here.** Art. 97(2) uses [#1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716), `CnLaw.Findings.NationalAudit.Administrative.sports_art97_art98_vacated_award_still_barred_literally`. Vacatur under Art. 98 supplies the scenario. The proof compares a literal bar with a proposed amendment and leaves actual remedies open for review (`3633d3080395`). Art. 116(1) uses [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771), `admissible_iff` and `edges1` under `CnLaw.Semantics.FixedFine.SportsClosure`, for the RMB 100,000–500,000 fine when an unlicensed high-risk sports business misses its closure deadline.
+
+**Text comparison.** All 7 new quotations match lexifina/china-law@8cfb75cf after removing layout line breaks. In the related Art. 98(1) introductory sentence the General Administration of Sport prints “申请撤销裁决：” (full-width colon), the mirror “申请撤销裁决:” (ASCII colon). No previous proof changed and no new defect is asserted.
