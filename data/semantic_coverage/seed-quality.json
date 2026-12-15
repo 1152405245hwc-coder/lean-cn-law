@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_031",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.fake_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.inferior_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "48",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.label_quality_only"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.fixed_bands"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.multiple_bands"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.ordered_monotone"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.common_fine_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.revocation_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.fines_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.no_range_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.SeedLaw.Quality",
+    "theorem": "CnLaw.Semantics.Economic.SeedLaw.Quality.no_activity"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SeedTesting.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SeedTesting.edges1"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SeedTesting.edges2"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "71",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.SeedTesting.common_positive_iff"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "82",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.seedLaw_art82_zero_seed_value_collapses"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "22",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.seedLaw_art21_art22_registered_defect_no_sale_ban"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "32",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.seedLaw_art30_art32_compulsory_license_blocked"
+  },
+  {
+    "law_id": "cn_05_031",
+    "article": "40",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.seedLaw_art37_art40_exempt_farmer_label_impossibility"
+  }
+]
