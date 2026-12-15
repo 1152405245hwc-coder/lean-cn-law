@@ -1,0 +1,18 @@
+---
+
+## Counterterrorism Law · Freezing and releasing listed assets, and penalties
+
+The [official text published by MIIT](https://www.miit.gov.cn/jgsj/zfs/fl/art/2022/art_2c79fa5f17834377afffd4cc359392bf.html) (`cn_04_060`) was adopted on 27 December 2015 and took effect on 1 January 2016. This topic uses only the [amendment effective on its promulgation date, 27 April 2018](https://renda.bjtzh.gov.cn/renda/zlk/flfg/2026052215393447568/index.shtml). The relevant paragraphs of Articles 7, 14, 15, 31, 83 and 95 match `lexifina/china-law@8cfb75cf` including punctuation. The distinct wording “组织和人员” in Article 14 and “组织及恐怖活动人员” in Article 83 is preserved.
+
+Module `CnLaw.Semantics.Administrative.Counterterrorism.AssetFreeze`, theorem prefix `CnLaw.Semantics.Counterterrorism.AssetFreeze`. Assess the same institution, listing and asset at performance and later review separately. Unverified facts remain open.
+
+| Article | What changes the result | Theorems |
+| --- | --- | --- |
+| 14 | Financial institutions and designated non-financial institutions must immediately freeze funds or other assets belonging to an organization or person announced by the office of the national counterterrorism leading body. Timely reporting as prescribed must reach all three State Council authorities for public security, state security and anti-money laundering. Missing any one leaves performance incomplete. | `duties_iff`, `performance_iff` |
+| 15(2), 95 | For assets frozen under this Law, either revocation by the national leading body or a review finding no connection to terrorism requires release. Without revocation, an unknown review result remains open. The revocation announcement, promptness of release and return under Article 95 are outside the common release test. | `release_iff`, `review_without_revocation` |
+| 83 | Failure to freeze immediately triggers this test. A reporting omission alone is insufficient. Public security authorities fine the institution and each responsible director, senior manager or other directly liable person. Ordinary cases require CNY 200,000–500,000 and up to CNY 100,000 respectively, without detention under this article. Serious cases require at least CNY 500,000 and CNY 100,000–500,000 respectively, with optional detention for 5–15 days. | `breach_iff`, `ordinary_iff`, `serious_iff` |
+| 83 across tiers | Only CNY 500,000 and CNY 100,000 without detention fit both tiers. With severity unknown, adding 5 days leaves the result open and adding 4 fails both tests. | `shared_package_iff`, `pending_grade_iff` |
+
+Both fines are mandatory. Zero represents omission and one fen is the smallest positive computational unit. Endpoints are inclusive. Article 83 sets no institutional ceiling in serious cases. Zero days differs from omitting detention. Shared endpoints cannot establish severity. Timing, qualification, ownership and responsibility require external findings. Later release alone establishes no prior violation. Article 93, general mitigation, other freezes and cross-statute rules need separate review. Reviewers should check the timing of revocation versus publication and the positive personal fine convention.
+
+**Backfill** · [PR #1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716) proved `CnLaw.Findings.NationalAudit.Administrative.counterTerror_art7_art31_county_office_absent_gap` (`1799f24893d6`), registered once under Article 31. The model permits an absent county body under Article 7(2), leaving no same-level filing recipient under Article 31. Actual need and alternative filing arrangements remain open in the existing review queue.
