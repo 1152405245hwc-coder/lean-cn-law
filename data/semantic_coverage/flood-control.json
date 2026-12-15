@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_028",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.mayDeclare_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "41",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.actor_difference"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.clearance_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "42",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.disposal_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.mobilization_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.declaration_not_entry"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "45",
+    "module": "CnLaw.Semantics.Economic.FloodControl.Emergency",
+    "theorem": "CnLaw.Semantics.FloodControl.Emergency.aftercare_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.FloodRemedy.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "57",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.FloodRemedy.edges1"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "62",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.flood_art52_art62_private_actor_sanction_gap"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "58",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.flood_art33_art58_omits_plan_content_and_flat_roof"
+  },
+  {
+    "law_id": "cn_05_028",
+    "article": "57",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.flood_art53_art57_severe_yet_remediable_overlap"
+  }
+]
