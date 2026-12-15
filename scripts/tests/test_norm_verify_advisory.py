@@ -24,16 +24,64 @@ def parsed_article_units(body):
     return independently_pinned_units({}, 1, 0, parsed_articles=articles)
 
 
-def article_mappings(units, terms):
+def excerpt_mappings(excerpts):
     from generation.build_norm_verify import text_mapping_inventory
     return text_mapping_inventory([
         dict(law="fixture", edition="v1", article=1, suffix=0, paragraph=path,
-             quotation=units[path], module="Fixture.A", declaration="Fixture.rule_"+path.replace(".", "_"),
-             directModel=True, registration="registered", mappedText=[dict(terms=[term])])
-        for path, term in terms.items()])
+             quotation=quote, module="Fixture.A", declaration=f"Fixture.rule_{i}",
+             directModel=True, registration="registered", mappedText=[dict(terms=words)])
+        for i, (path, quote, words) in enumerate(excerpts)])
+
+
+def article_mappings(units, terms):
+    return excerpt_mappings((path, units[path], [term]) for path, term in terms.items())
 
 
 class NormVerifyAdvisoryTest(unittest.TestCase):
+    def test_repeated_excerpt_cannot_gain_coverage_from_two_longer_quotes(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        unit = "甲机关；乙机关。"
+        units = parsed_article_units("第一条 "+unit+"\n"+unit)
+        for left, right, expected in (("甲", "乙", 8), ("甲机关", "乙", 10), ("甲机关", "乙机关", 12)):
+            with self.subTest(left=left, right=right):
+                excerpts = [("1", "甲机关；", [left]), ("1", "乙机关。", [right]),
+                            ("1", "机关", ["机关"]), ("2", unit, [unit])]
+                mappings = excerpt_mappings(excerpts)
+                records = [dict(path=p, quote=q, verified=True) for p, q, _ in excerpts]
+                result = full_article_conclusion(units, mappings, records, mappings)
+                self.assertEqual((result["mapped"], result["extracted"]), (expected, expected))
+                self.assertEqual(result["status"], "complete" if expected == 12 else "partial")
+                self.assertEqual(result["ambiguousSourceSpans"],
+                                 [dict(start=1, end=3, text="机关"), dict(start=5, end=7, text="机关")])
+                row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                self.assertEqual(complete_article_errors([], [row], {"Fixture.A"}), [])
+
+    def test_subitem_addresses_excluded_but_body_numbers_remain_material(self):
+        from generation.build_norm_verify import complete_article_errors, full_article_conclusion
+        for label in ("1.", "1．", "1、", "（1）"):
+            for quantity in ("", "1份"):
+                with self.subTest(label=label, quantity=quantity):
+                    item = f"（一）公开：\n{label}核对{quantity}。"
+                    units = parsed_article_units(f"第一条 甲：\n{item}\n乙：\n{item}")
+                    mappings = excerpt_mappings([("1", units["1"], ["甲"]), ("2", units["2"], ["乙"]),
+                                                 ("1.1", item, ["公开", "核对"]), ("2.1", item, ["公开", "核对"])])
+                    records = [dict(path=p, quote=item, verified=True) for p in ("1.1", "2.1")]
+                    result = full_article_conclusion(units, mappings, records, mappings[2:])
+                    row = dict(result, law="fixture", edition="v1", article=1, suffix=0, owners=["Fixture.A"])
+                    errors = complete_article_errors([], [row], {"Fixture.A"})
+                    if quantity:
+                        error, = errors
+                        self.assertEqual([g["text"] for g in error["sourceGaps"]], ["1份", "1份"])
+                    else:
+                        self.assertEqual(errors, [])
+                        self.assertEqual(result["material"], 10)
+
+    def test_duplicate_subitem_numbers_are_not_trusted_addresses(self):
+        from generation.build_norm_verify import full_article_conclusion
+        units = parsed_article_units("第一条 甲：\n（一）公开：\n1.核对。\n1.报送。")
+        result = full_article_conclusion(units, [], [], [])
+        self.assertEqual(result["material"], 9)
+
     def test_repeated_numbered_items_use_structural_offsets(self):
         from generation.build_norm_verify import complete_article_errors, full_article_conclusion
         for second in ("公开", "报送"):
@@ -108,7 +156,7 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
                 records = [dict(path=p, quote=units[p].replace("\n", "") if joined else units[p],
                                 verified=True) for p in ("1.1", "1.2", "2.1", "2.2")]
                 result = full_article_conclusion(units, mappings, records, verified)
-                self.assertEqual((result["material"], result["mapped"], result["extracted"]), (16, 16, 14))
+                self.assertEqual((result["material"], result["mapped"], result["extracted"]), (14, 14, 12))
                 self.assertEqual(result["status"], "partial")
                 self.assertEqual(result["unmappedSourceSpans"], [])
                 self.assertEqual(result["ambiguousSourceSpans"], [])

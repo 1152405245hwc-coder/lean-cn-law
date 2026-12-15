@@ -657,6 +657,9 @@ def text_mapping_inventory(bindings: list[dict], include_terms: bool = False) ->
                         ambiguous=ambiguous)
         row = {"key":list(key),"owners":sorted(owners),
                "models":sorted(models),**coverage,**clause_mapping_coverage(quotation,coverage)}
+        # Clause diagnostics may inherit a nested excerpt. For article coverage
+        # that excerpt has its own row and must locate itself in the pinned unit.
+        row["directCoverage"] = {k: raw[key][k] for k in ("spans", "ambiguous")}
         if include_terms:
             # Preserve only this bound quotation's actual registered mapping terms;
             # child excerpts are independently examined with their own anchors.
@@ -1181,6 +1184,23 @@ def render_article_coverage(bindings: list[dict], discovered: dict[str, list[dic
     return "\n".join(lines + report) + "\n", modules, count
 
 
+def _subitem_prefixes(item: str):
+    """Return unambiguous printed subitem addresses within a pinned item."""
+    from parsers import SUBITEM_RE
+    labels = []
+    cursor = 0
+    for line in item.split("\n"):
+        if cursor and (label := SUBITEM_RE.match(line)):
+            # Match parsers.child_paths, including mixed forms of the same number.
+            number = int(re.search(r"\d+", label[0])[0])
+            labels.append((number, cursor, cursor + label.end()))
+        cursor += len(line) + 1
+    counts = Counter(number for number, _, _ in labels)
+    for number, start, end in labels:
+        if number > 0 and counts[number] == 1:
+            yield start, end
+
+
 def full_article_conclusion(units: dict[str,str], mappings: list[dict], records: list[dict],
                             verified_mappings: list[dict], verified_introductions: list[dict] | None = None) -> dict:
     """Conservative exact lower bound. Punctuation alone needs no model;
@@ -1219,9 +1239,11 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
                 child = f"{path}.{number}"
                 if number and counts[number] == 1 and units.get(child) == unit[start:end]:
                     unit_offsets[child] = offset+start
-                    # Strip only this trusted child's printed address. Numerals
-                    # in its body, or in an unlocated child, remain material.
+                    # Only this trusted item and its printed subitem addresses
+                    # are eligible. Numerals in the body remain material.
                     material.difference_update(range(offset+start,offset+start+prefix))
+                    for a, b in _subitem_prefixes(units[child]):
+                        material.difference_update(range(offset+start+a, offset+start+b))
             offset += len(unit)+1
 
     def positions(path, quote, spans, verified_layout=False):
@@ -1256,11 +1278,14 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
         return {offset+start+i for start in starts(unit,quote)
                 for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
 
+    def direct_mappings(rows):
+        for row in rows:
+            yield row["key"][4], row["key"][-1], row.get("directCoverage", row)
+
     mapped = set()
     possible = set()
     unresolved_location = False
-    for row in mappings:
-        path, quote = row["key"][4],row["key"][-1]
+    for path, quote, row in direct_mappings(mappings):
         actual = positions(path,quote,row["spans"])
         mapped |= actual
         if row["spans"] and not actual:
@@ -1291,16 +1316,15 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
             definite.append({"path":record["path"],"quote":record["quote"],
                              "reason":"whole actual record lacks mapped material"})
     checked_mapping_positions = set()
-    for row in verified_mappings:
-        checked_mapping_positions |= positions(row["key"][4],row["key"][-1],row["spans"])
+    for path, quote, row in direct_mappings(verified_mappings):
+        checked_mapping_positions |= positions(path,quote,row["spans"])
     extracted &= checked_mapping_positions
     # A verified introduction establishes only the common actor/relation of the
     # listed children, not the children's detailed semantics. Credit it only
     # when its exact source is the entire prefix before the first pinned item
     # and each actual child record independently passed its own projection.
     if records and all(r["verified"] for r in records):
-        for row in verified_introductions or []:
-            path, quote = row["key"][4],row["key"][-1]
+        for path, quote, row in direct_mappings(verified_introductions or []):
             parent = units.get(path)
             children = [text for child,text in units.items() if child.startswith(path+".")]
             if (not parent or not children or not quote.endswith("：") or
