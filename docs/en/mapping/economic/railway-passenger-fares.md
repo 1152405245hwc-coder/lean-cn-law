@@ -1,0 +1,17 @@
+---
+
+## Railway Law · Refunds, replacement trains, ticketless travel and overcharges
+
+The [PRC Railway Law](https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml) (`cn_05_009`) is read as of the [second amendment](https://source.nra.gov.cn/jglz/apjc/zcfg/202106/t20210624_198499.shtml), effective 2015-04-24. The [Railway Passenger Transport Rules](https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html) (Ministry of Transport Order No. 37 of 2022, effective 2023-01-01, pending key `mot-railway-passenger-2022`) supply a separate comparison.
+Module and namespace are `CnLaw.Semantics.Economic.Railway.PassengerFares`. Each inquiry concerns a domestic railway journey. Amounts are in fen.
+
+| Provision | Scope and test cases | Public theorems |
+| --- | --- | --- |
+| Art. 12, second sentence | When the enterprise is responsible for the passenger's inability to travel on the booked date and train, it must follow the passenger's choice. Returning 99 of 100 falls short of a full refund. A replacement train must reach the same destination station. An unknown choice leaves performance open even when the duty is clear. | `full_refund_iff`, `rerouting_iff`, `choice_pending` |
+| Art. 14 | Ticketless travel or use of an expired ticket calls for collection of the fare and application of the surcharge rules. The enterprise may order the passenger off for refusal to pay. A confirmed expired ticket suffices for collection while refusal can remain unresolved. | `order_off_iff`, `expired_ticket`, `no_refusal` |
+| Art. 14 and Rules Art. 27(1), items 1 and 2 | A ticketless passenger who volunteers to pay and has not ridden past the destination still owes the fare. These two items supply no surcharge ground in that case. Staying on at the destination requires onward travel and lack of consent under item 2. An overrun alone does not resolve ticket expiry. | `proactive_payment`, `overrun_comparison`. The rules-only theorem `regulation_iff` receives no national statute credit. |
+| Art. 69, first sentence | Assume a charge in violation of the Act. With 100 due, receipts of 99 or 100 yield no surplus. Of 101, return 1 to the payer or remit it to the treasury if return is impossible. An unresolved impossibility leaves a positive surplus unallocated. | `allocation_pending_iff`, `whole_excess`, `no_double_allocation` |
+
+Article 12 covers the specified carrier-caused inability to travel. Its second result requires both applicability and performance, so a negative result alone cannot establish breach. Rules Article 31 also addresses natural disasters, seats and price differences. Article 69 here covers one indivisible fare surplus. A pending refund alone cannot establish impossibility. The payer may differ from the passenger. Criminal liability is outside scope.
+
+Rules Articles 16, 26, 27 and 29 address lost real-name tickets, fare collection, surcharges and refusal of carriage. Check ticketless status, exemptions, loss and other surcharge grounds separately. Article 27 allows a 50% surcharge on the supplementary fare for the distance already travelled where the enterprise has not consented and the relevant ground holds. How this discretion interacts with the Act's direction to surcharge under applicable rules requires review. The model leaves amounts open and distinguishes refusal of carriage from an order to leave the train. The existing `PassengerTicket` topic covers [Civil Code](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html) Article 815.
