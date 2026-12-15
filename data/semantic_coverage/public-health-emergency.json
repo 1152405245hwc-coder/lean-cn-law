@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_04_081",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.testingDuty_iff"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.testingReport_iff"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.missingTime"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "30",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.unitResponse_iff"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.concurrentTriggers"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.generalReport_iff"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "31",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.cdcOnly"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "32",
+    "module": "CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting",
+    "theorem": "CnLaw.Semantics.PublicHealthEmergency.Reporting.protection_iff"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.EmergencyReport.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_081",
+    "article": "58",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.EmergencyReport.edges1"
+  }
+]
