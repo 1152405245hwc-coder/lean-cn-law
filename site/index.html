@@ -46,8 +46,7 @@
     </div>
   </header>
 
-  <main class="portal-shell">
-    <!-- Asymmetric Editorial Hero -->
+  <main class="portal-shell reader-home">
     <section class="portal-hero">
       <div>
         <h1>中国法律体系形式化建模与立法验证</h1>
@@ -55,10 +54,8 @@
           LEAN-CHINA-LAW 是<strong>中国首个面向成文法体系的开源 Lean 4 形式化与机器验证项目</strong>。我们逐字对照国家法律法规数据库现行文本，借助交互式定理证明器检验法律条文中的计算公式、先后顺位与逻辑衔接，在法律适用和修订之前发现隐蔽的计算断崖与规则盲区，并对修法方案进行严密的前置验证。
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="docs/about-lean.html">认识 Lean →</a>
-          <a class="action-secondary" href="public/phase-2.html">第二期公众报告</a>
-          <a class="action-secondary" href="docs/dashboard.html">详细进度仪表盘</a>
-          <a class="action-secondary" href="defects/index.html">疑似漏洞复核中心</a>
+          <a class="action-primary" href="public/phase-1.html#tax">看年终奖算例 →</a>
+          <a class="action-secondary" href="docs/about-lean.html">Lean 是什么？</a>
         </div>
       </div>
 
@@ -71,90 +68,48 @@
       </figure>
     </section>
 
-    <!-- Series 1: Public Reports -->
-    <section class="portal-section" id="public-reports">
-      <div class="section-header">
-        <h2 class="section-title">公众报告</h2>
-      </div>
-      <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
-        面向最广泛的普通读者，以直观的图表与日常生活算例讲解我们在现行法律中发现的边界断崖、逻辑冲突与修法思路，无需具备法学或计算机背景。
-      </p>
+    <div class="reading-paths">
+      <section id="public-reports">
+        <div class="section-header">
+          <h2 class="section-title">公众报告</h2>
+          <a href="public/index.html" aria-label="查看全部公众报告">查看全部 →</a>
+        </div>
+        <p>从生活中的问题入手，跟着图表一步步算。</p>
+        <ul>
+          <li><a href="public/phase-1.html#labor">合同期限会怎样影响试用期？</a></li>
+          <li><a href="public/phase-1.html#succession">多名继承人怎样分配遗产？</a></li>
+          <li><a href="public/phase-2.html#logic-gaps">持股正好一半，算控股股东吗？</a></li>
+        </ul>
+      </section>
+      <section id="research-reports">
+        <div class="section-header">
+          <h2 class="section-title">研究报告</h2>
+          <a href="research/index.html" aria-label="查看全部研究报告">查看全部 →</a>
+        </div>
+        <p>对照原文和证明，了解每个结论的适用条件。</p>
+        <ul>
+          <li><a href="research/phase-3.html#findings">跟进最新发现和复核意见</a></li>
+          <li><a href="research/phase-3.html#mapping">查找一条法律对应的数学证明</a></li>
+          <li><a href="research/phase-3.html#amendments">比较修改规则前后的结果</a></li>
+        </ul>
+      </section>
+    </div>
 
-      <div class="entry-list">
-        <a class="entry-row" href="public/phase-2.html">
-          <div class="entry-meta">第二期 / 2026年12月</div>
-          <div>
-            <h3 class="entry-title">给全国三百部现行法律做一次“数学体检”：跨法错位、定义真空与罚则倒挂</h3>
-            <p class="entry-summary">
-              精选全部经 Lean 4 证明器严格证成的典型发现：从破产表决分子分母错位（“150% 通过率”）与新破产法草案压力测试，到公司法持股 50% 股东“无解真空”、保险法多赚 1 元反少罚 5 万、国家赔偿法 4 处刑诉条号集体顺移、选举法单名额无自然数解。
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row" href="public/phase-1.html">
-          <div class="entry-meta">第一期 / 2026年12月</div>
-          <div>
-            <h3 class="entry-title">当数学证明走进成文法：三部民生法律的边界检视</h3>
-            <p class="entry-summary">
-              从一个“月薪多赚 1 元、经济补偿反降 24 万元”的真实法条临界点切入，结合《劳动合同法》《个人所得税法》与《民法典》继承编中的日常算例、定制插画与对比图表，清晰呈现哪些规则在所有情形下都严密无误，哪些边界会让人无意间蒙受损失。
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Series 2: Research Reports -->
-    <section class="portal-section" id="research-reports">
-      <div class="section-header">
-        <h2 class="section-title">研究报告</h2>
-      </div>
-      <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
-        面向法学研究者、立法与司法实务界及财税人力专业人士，完整呈现逐条结构核验统计、全部 Lean 4 定理证明、修法与司法解释建议草案对照表、政策权衡及法条声明双向映射。
-      </p>
-
-      <div class="entry-list">
-        <a class="entry-row" href="research/phase-1.html">
-          <div class="entry-meta">第一期 / 2026年12月</div>
-          <div>
-            <h3 class="entry-title">劳动合同法、个人所得税法与民法典继承编的形式化验证与立法建议</h3>
-            <p class="entry-summary">
-              覆盖 6 部官方文本（284 条、410 款、199 项、85 条开放纹理条款、90 处体内交叉引用），完整收录 11 项经 Lean 4.36.0 严格证明的重点发现（5 项立法技术瑕疵、3 项解释与细则空白、3 项制度不对称设计）、全部修法建议草案、单调性补丁证明及 91 条公开定理的法条映射索引。
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row" href="research/phase-2.html">
-          <div class="entry-meta">第二期 / v0.2</div>
-          <div>
-            <h3 class="entry-title">民法典全编、商事与刑法总则专题及司法解释核验</h3>
-            <p class="entry-summary">
-              全文核验《民法典》七编及附则的 1,260 条编号与跨编引用，按案型检验出资催缴、股份回购、破产重整、刑责年龄与追诉等规则。报告列有法条、证明和可复现的 Z3 边界搜索算例。
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row" href="research/phase-3.html">
-          <div class="entry-meta">第三期 / 进行中</div>
-          <div>
-            <h3 class="entry-title">第三期研究报告</h3>
-            <p class="entry-summary">
-              跟踪批量语料核验、法学复核与 Lean 证明。
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Live Progress Ledger -->
-    <section class="portal-section" id="progress">
-      <div class="section-header">
-        <h2 class="section-title">覆盖与复核进度</h2>
-      </div>
+    <section class="reading-guide" id="progress">
+      <h2 class="section-title">怎样看懂核验结果？</h2>
+      <p>假设报名要求是“至少 3 年经验”。如果程序把条件写成“超过 3 年”，正好有 3 年经验的人就会被漏掉。</p>
+      <dl>
+        <div>
+          <dt>数学证明</dt>
+          <dd>检查在给定条件下，结论能否成立。比如上面两种写法，在刚好 3 年时会给出不同结果。</dd>
+        </div>
+        <div>
+          <dt>人工复核</dt>
+          <dd>读者对照法条原文、相关解释和实际案例，判断差异来自模型、条文本身，还是法律有意留出的判断空间。</dd>
+        </div>
+      </dl>
+      <details class="reading-stats">
+        <summary>查看核验范围、复核进度和实务记录</summary>
 <!-- portal-progress:start -->
       <div class="progress-ledger">
         <div class="progress-ledger-row">
@@ -208,95 +163,24 @@
           <a href="defects/index.html?practice=insufficient"><strong>529</strong>证据不足</a></div>
         <p>仅针对所查情形。利用失败不推定主观意图，已被封堵仅指该分支已有处理路径。AI 辅助整理，仍需独立法学复核。</p></section>
 <!-- portal-progress:end -->
+      </details>
     </section>
 
-    <!-- Cross-Phase Project Resources (Zero Overlap) -->
-    <section class="portal-section" id="project">
-      <div class="section-header">
-        <h2 class="section-title">项目演进与协作</h2>
+    <section class="reader-resources" id="project">
+      <div id="community">
+        <h2 class="section-title">有想核对的问题？</h2>
+        <p>分享一个具体情形，告诉我们哪一步算出的结果和你的预期不同。无需编程。</p>
+        <a href="docs/contributing.html">提交问题或参与共建 →</a>
+        <a href="wechat/index.html">加入微信群 →</a>
       </div>
-
-      <div class="doc-directory">
-        <a class="doc-item" href="docs/about-lean.html">
-          <h3 class="doc-item-title">
-            <span>认识 Lean：原理、架构与前景</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">零基础读懂 Lean 4 定理证明器、法律形式化的边界纪律、LEAN-CHINA-LAW 四层系统架构，以及大模型 × Lean 的历史前景。</p>
-        </a>
-
-        <a class="doc-item" href="docs/roadmap.html">
-          <h3 class="doc-item-title">
-            <span>演进路线图</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">第一、二阶段已完成；第三阶段全面推进 300 部全国性法律批量体检、司法解释深度形式化、案例反演校准与地方规章专题对照（M3.1–M3.6）。</p>
-        </a>
-
-        <a class="doc-item" href="docs/dashboard.html">
-          <h3 class="doc-item-title">
-            <span>详细进度仪表盘</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">按八大法律部门查看基础形式化与逐条深度建模的进度、去重后的问题数量及 Lean 4 公理审计结果。</p>
-        </a>
-
-        <a class="doc-item" href="defects/index.html">
-          <h3 class="doc-item-title">
-            <span>疑似漏洞复核中心</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">按法律部门、复核进度、证明状态或关键词筛选问题，查阅依据并提交法学复核意见。</p>
-        </a>
-
-        <a class="doc-item" href="docs/audit-log.html">
-          <h3 class="doc-item-title">
-            <span>多轮独立复核与收敛记录</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">公开发布前围绕法条原文忠实度、数学工程严谨性与立法技术规范开展的四轮独立核验与修订明细。</p>
-        </a>
-
-        <a class="doc-item" href="docs/contributing.html">
-          <h3 class="doc-item-title">
-            <span>参与共建与线索提交</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">提交疑似法条漏洞或生活算例、反馈法学复核意见、提名下一部法规，或借助 AI 助手与 Lean 4 参与贡献。</p>
-        </a>
-
-        <a class="doc-item" href="docs/developer-guide.html">
-          <h3 class="doc-item-title">
-            <span>架构与开发者指南</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">查阅目录结构、Lean 4.36.0 环境配置、全量自动化校验流水线、单部法规 5 步指南与第三阶段批量流水线开发约束。</p>
-        </a>
-
-        <a class="doc-item" href="docs/maintainer-playbook.html">
-          <h3 class="doc-item-title">
-            <span>维护者手册与审查规范</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">面向维护者与 AI Agent 的 PR 分流规则、独立审查与项目决策、Fork CI 核准与贡献者墙治理清单。</p>
-        </a>
-
-        <a class="doc-item" href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">
-          <h3 class="doc-item-title">
-            <span>GitHub 开源仓库与 Lean 4 源码</span>
-            <span aria-hidden="true">↗</span>
-          </h3>
-          <p class="doc-item-desc">查阅官方逐字语料库、Lean 4.36.0 全部形式化证明代码、结构化缺陷数据表与自动化验证流水线。</p>
-        </a>
-      </div>
-
-      <div class="community-wechat" id="community">
-        <div class="community-wechat-copy">
-          <h3 class="community-wechat-title">加入 Lean CN Law 社区微信群</h3>
-          <p class="community-wechat-desc">当前社区贡献十分活跃，维护团队诚邀<strong>法学研究者、实务律师、立法/司法工作者与开源维护者</strong>扫码入群，共同参与法条忠实性复核、PR 评审与第三阶段批量流水线共建。</p>
-          <p class="community-wechat-note">二维码 7 天内有效；如已过期，欢迎在 <a href="https://github.com/lean-cn-law/lean-cn-law/issues" target="_blank" rel="noopener">GitHub Issues</a> 留言提醒刷新；公众交流与法学复核请致信 <a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>，机构/科研合作与企业赞助请联系 <a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>。</p>
-        </div>
-        <img class="community-wechat-qr" src="assets/wechat-group-qr.png" width="176" height="176" alt="Lean CN Law 社区微信群二维码" loading="lazy">
+      <div>
+        <h2 class="section-title">项目资料</h2>
+        <ul>
+          <li><a href="docs/roadmap.html">演进路线</a></li>
+          <li><a href="docs/audit-log.html">历次审查记录</a></li>
+          <li><a href="docs/developer-guide.html">开发者指南</a></li>
+          <li><a href="docs/maintainer-playbook.html">维护者手册</a></li>
+        </ul>
       </div>
     </section>
   </main>

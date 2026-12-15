@@ -46,8 +46,7 @@
     </div>
   </header>
 
-  <main class="portal-shell">
-    <!-- Asymmetric Editorial Hero -->
+  <main class="portal-shell reader-home">
     <section class="portal-hero">
       <div>
         <h1>Formal Modeling and Legislative Verification of Chinese Law</h1>
@@ -55,10 +54,8 @@
           LEAN-CHINA-LAW is <strong>China's first open-source initiative to formalize statutory law in Lean 4 with machine-checked verification</strong>. Working verbatim from authoritative texts in the National Laws and Regulations Database, we apply interactive theorem proving to audit statutory formulas, priority orders, and logical transitions—surfacing hidden arithmetic cliffs and drafting blind spots before statutes are applied or revised, and rigorously testing proposed amendments in advance.
         </p>
         <div class="portal-actions">
-          <a class="action-primary" href="docs/about-lean.html">About Lean →</a>
-          <a class="action-secondary" href="public/phase-2.html">Phase 2 Public Report</a>
-          <a class="action-secondary" href="docs/dashboard.html">Progress Dashboard</a>
-          <a class="action-secondary" href="defects/index.html">Defect Review Center</a>
+          <a class="action-primary" href="public/phase-1.html#tax">See the bonus example →</a>
+          <a class="action-secondary" href="docs/about-lean.html">What is Lean?</a>
         </div>
       </div>
 
@@ -71,90 +68,48 @@
       </figure>
     </section>
 
-    <!-- Series 1: Public Reports -->
-    <section class="portal-section" id="public-reports">
-      <div class="section-header">
-        <h2 class="section-title">Public Reports</h2>
-      </div>
-      <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
-        Written for a broad general readership, presenting statutory boundary cliffs, logical blind spots, and legislative repair ideas through intuitive charts and concrete examples—with no legal or computer-science background required.
-      </p>
+    <div class="reading-paths">
+      <section id="public-reports">
+        <div class="section-header">
+          <h2 class="section-title">Public reports</h2>
+          <a href="public/index.html" aria-label="View all public reports">View all →</a>
+        </div>
+        <p>Follow a worked example with charts and everyday situations.</p>
+        <ul>
+          <li><a href="public/phase-1.html#labor">How does contract length affect probation?</a></li>
+          <li><a href="public/phase-1.html#succession">How do several heirs share an estate?</a></li>
+          <li><a href="public/phase-2.html#logic-gaps">Does owning exactly half a company give you control?</a></li>
+        </ul>
+      </section>
+      <section id="research-reports">
+        <div class="section-header">
+          <h2 class="section-title">Research reports</h2>
+          <a href="research/index.html" aria-label="View all research reports">View all →</a>
+        </div>
+        <p>Compare the law, the assumptions and the proofs behind each finding.</p>
+        <ul>
+          <li><a href="research/phase-3.html#findings">Read the latest findings and reviews</a></li>
+          <li><a href="research/phase-3.html#mapping">Match a provision to its proof</a></li>
+          <li><a href="research/phase-3.html#amendments">Compare proposed changes with the current rules</a></li>
+        </ul>
+      </section>
+    </div>
 
-      <div class="entry-list">
-        <a class="entry-row" href="public/phase-2.html">
-          <div class="entry-meta">Phase 2 / Dec 2026</div>
-          <div>
-            <h3 class="entry-title">A Mathematical Health Check Across All 300 Active PRC National Statutes</h3>
-            <p class="entry-summary">
-              Highlights purely Lean-4-proved discoveries across PRC statutory law: the bankruptcy voting mismatch ("150% approval") and 2026 draft stress test, the Company Law 50% shareholding vacuum, the Insurance Law RMB 50,000 fine inversion, four shifted Criminal Procedure citations in the State Compensation Law, and the unsolvable single-seat Election Law ratio.
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row" href="public/phase-1.html">
-          <div class="entry-meta">Phase 1 / Dec 2026</div>
-          <div>
-            <h3 class="entry-title">When Mathematical Proof Enters Statutory Law: Boundary Audits of Three Everyday PRC Statutes</h3>
-            <p class="entry-summary">
-              Beginning with a real statutory threshold where earning 1 RMB more in monthly pay cuts lawful severance by 240,000 RMB, this report pairs everyday calculations, custom editorial plates, and comparative charts across the Labor Contract Law, the Individual Income Tax Law, and the Succession Book of the Civil Code—showing which rules hold rigorously across every case and which boundaries quietly penalize ordinary people.
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Series 2: Research Reports -->
-    <section class="portal-section" id="research-reports">
-      <div class="section-header">
-        <h2 class="section-title">Research Reports</h2>
-      </div>
-      <p style="margin: -18px 0 28px; color: var(--ink-muted); max-width: 700px;">
-        Written for legal scholars, legislative drafters, judges, and tax and employment practitioners, detailing article-by-article structural audits, complete Lean 4 proofs, side-by-side amendment and judicial-interpretation drafts, policy trade-offs, and bidirectional statute-to-theorem mappings.
-      </p>
-
-      <div class="entry-list">
-        <a class="entry-row" href="research/phase-1.html">
-          <div class="entry-meta">Phase 1 / Dec 2026</div>
-          <div>
-            <h3 class="entry-title">Formal Verification and Legislative Proposals for the Labor Contract Law, Individual Income Tax Law, and Civil Code Succession Book</h3>
-            <p class="entry-summary">
-              Covers 6 authoritative texts (284 articles, 410 paragraphs, 199 items, 85 open-textured provisions, and 90 internal cross-references), documenting all 11 key findings rigorously proved in Lean 4.36.0 (5 legislative-drafting defects, 3 interpretive and implementing gaps, and 3 intentional institutional asymmetries), complete draft amendments, monotonicity patch proofs, and a full statutory mapping index of 91 public theorems.
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row" href="research/phase-2.html">
-          <div class="entry-meta">Phase 2 / v0.2</div>
-          <div>
-            <h3 class="entry-title">The Civil Code, Commercial and Criminal Law, and Judicial Interpretations</h3>
-            <p class="entry-summary">
-              The report verifies numbering and cross-book references for all 1,260 Civil Code articles. Models cover capital calls, share repurchases, reorganization, age of criminal responsibility and prosecution periods. Each topic links to statutory sources and proofs, alongside reproducible Z3 boundary examples.
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-
-        <a class="entry-row" href="research/phase-3.html">
-          <div class="entry-meta">Phase 3 / In progress</div>
-          <div>
-            <h3 class="entry-title">Phase-3 Research Report</h3>
-            <p class="entry-summary">
-              Follow batch corpus checks, legal review, and Lean proofs.
-            </p>
-          </div>
-          <div class="entry-arrow" aria-hidden="true">→</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Live Progress Ledger -->
-    <section class="portal-section" id="progress">
-      <div class="section-header">
-        <h2 class="section-title">Coverage &amp; Review Progress</h2>
-      </div>
+    <section class="reading-guide" id="progress">
+      <h2 class="section-title">What do the results mean?</h2>
+      <p>Imagine a job requires “at least three years of experience”. A program that checks for “more than three years” would exclude someone with exactly three.</p>
+      <dl>
+        <div>
+          <dt>Mathematical proof</dt>
+          <dd>A proof checks what follows from the stated assumptions. Here the two rules give different answers at exactly three years.</dd>
+        </div>
+        <div>
+          <dt>Human review</dt>
+          <dd>Reviewers check the text, interpretations and real cases. A difference could come from the model, the wording of the law or a deliberate choice to leave room for judgment.</dd>
+        </div>
+      </dl>
+      <details class="reading-stats">
+        <summary>Explore coverage, review progress and case evidence</summary>
 <!-- portal-progress:start -->
       <div class="progress-ledger">
         <div class="progress-ledger-row">
@@ -208,95 +163,24 @@
           <a href="defects/index.html?practice=insufficient"><strong>529</strong>Insufficient evidence</a></div>
         <p>Limited to the scenario tested. An unsuccessful outcome does not establish intent or lack of intent. A remedy may cover only one branch. AI-assisted findings need independent legal review.</p></section>
 <!-- portal-progress:end -->
+      </details>
     </section>
 
-    <!-- Cross-Phase Project Resources (Zero Overlap) -->
-    <section class="portal-section" id="project">
-      <div class="section-header">
-        <h2 class="section-title">Project &amp; Collaboration</h2>
+    <section class="reader-resources" id="project">
+      <div id="community">
+        <h2 class="section-title">Have a question to check?</h2>
+        <p>Share an example and tell us where the result differs from what you expected. No coding required.</p>
+        <a href="docs/contributing.html">Share an example or contribute →</a>
+        <a href="../wechat/index.html">Join WeChat (Chinese) →</a>
       </div>
-
-      <div class="doc-directory">
-        <a class="doc-item" href="docs/about-lean.html">
-          <h3 class="doc-item-title">
-            <span>About Lean: Principles, Architecture &amp; Vision</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">A zero-prerequisite guide to Lean 4 theorem proving, legal formalization boundaries, our four-layer architecture, and the LLM + Lean horizon.</p>
-        </a>
-
-        <a class="doc-item" href="docs/roadmap.html">
-          <h3 class="doc-item-title">
-            <span>Roadmap</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Stages I and II are complete; Stage III advances 300-statute national diagnostics, deep judicial-interpretation modeling, case-law calibration, and cross-province rule comparisons (M3.1–M3.6).</p>
-        </a>
-
-        <a class="doc-item" href="docs/dashboard.html">
-          <h3 class="doc-item-title">
-            <span>Progress Dashboard</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Compare baseline and detailed modeling across eight fields of law, review distinct findings and check Lean 4 axiom audits.</p>
-        </a>
-
-        <a class="doc-item" href="defects/index.html">
-          <h3 class="doc-item-title">
-            <span>Defect Review Center</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Filter by field of law, review status, proof availability or keyword, examine the evidence and submit a legal review.</p>
-        </a>
-
-        <a class="doc-item" href="docs/audit-log.html">
-          <h3 class="doc-item-title">
-            <span>Multi-Round Audit Log</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Full record of four independent pre-publication review and revision rounds verifying verbatim statutory fidelity, mathematical and engineering rigor, and legislative-drafting standards.</p>
-        </a>
-
-        <a class="doc-item" href="docs/contributing.html">
-          <h3 class="doc-item-title">
-            <span>Contributing &amp; Leads</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Submit suspected statutory edge cases or everyday calculations, share legal review feedback, nominate the next statute, or contribute directly with Lean 4 and AI workflows.</p>
-        </a>
-
-        <a class="doc-item" href="docs/developer-guide.html">
-          <h3 class="doc-item-title">
-            <span>Architecture &amp; Developer Guide</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Repository layout, pinned Lean 4.36.0 setup, end-to-end verification pipeline, the 5-step statute recipe, and Stage III batch-pipeline engineering rules.</p>
-        </a>
-
-        <a class="doc-item" href="docs/maintainer-playbook.html">
-          <h3 class="doc-item-title">
-            <span>Maintainer Playbook &amp; Audit Protocol</span>
-            <span aria-hidden="true">→</span>
-          </h3>
-          <p class="doc-item-desc">Operating rules for maintainers and AI coding agents: PR triage, independent review and project decisions, fork CI approval, and contributor-wall automation.</p>
-        </a>
-
-        <a class="doc-item" href="https://github.com/lean-cn-law/lean-cn-law" target="_blank" rel="noopener">
-          <h3 class="doc-item-title">
-            <span>GitHub Repository &amp; Lean 4 Source</span>
-            <span aria-hidden="true">↗</span>
-          </h3>
-          <p class="doc-item-desc">Inspect the verbatim official corpus, complete Lean 4.36.0 formal proofs, structured findings dataset, and automated verification pipeline.</p>
-        </a>
-      </div>
-
-      <div class="community-wechat" id="community">
-        <div class="community-wechat-copy">
-          <h3 class="community-wechat-title">Join the Lean CN Law Community WeChat Group</h3>
-          <p class="community-wechat-desc">Community contributions are growing rapidly. We warmly welcome <strong>legal scholars, practitioners, lawmakers, and open-source maintainers</strong> to scan and join doctrinal reviews, PR audits, and Stage III pipeline engineering.</p>
-          <p class="community-wechat-note">WeChat group QR codes expire after 7 days; if expired, please leave a note in <a href="https://github.com/lean-cn-law/lean-cn-law/issues" target="_blank" rel="noopener">GitHub Issues</a>. For general inquiries and doctrinal review, email <a href="mailto:hello@lean-cn-law.com">hello@lean-cn-law.com</a>; for institutional/academic partnerships and corporate sponsorship, email <a href="mailto:partners@lean-cn-law.com">partners@lean-cn-law.com</a>.</p>
-        </div>
-        <img class="community-wechat-qr" src="../assets/wechat-group-qr.png" width="176" height="176" alt="Lean CN Law Community WeChat Group QR Code" loading="lazy">
+      <div>
+        <h2 class="section-title">Project resources</h2>
+        <ul>
+          <li><a href="docs/roadmap.html">Roadmap</a></li>
+          <li><a href="docs/audit-log.html">Audit history</a></li>
+          <li><a href="docs/developer-guide.html">Developer guide</a></li>
+          <li><a href="docs/maintainer-playbook.html">Maintainer guide</a></li>
+        </ul>
       </div>
     </section>
   </main>

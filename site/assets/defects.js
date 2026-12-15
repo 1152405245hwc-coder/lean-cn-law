@@ -123,13 +123,13 @@
     var isConfirmed = item.review_bucket === "confirmed";
     var bucketBadge = isConfirmed
       ? '<span class="defect-badge is-confirmed">' +
-        (isEn ? "Confirmed" : "已人工复核实锤") +
+        (isEn ? "Reviewed" : "已复核") +
         (item.taxonomy && TAXONOMY_LABELS[item.taxonomy]
           ? " · " + esc(TAXONOMY_LABELS[item.taxonomy])
           : "") +
         "</span>"
       : '<span class="defect-badge is-candidate">' +
-        (isEn ? "Candidate Awaiting Review" : "机器筛出待人工复核") +
+        (isEn ? "Awaiting review" : "待复核") +
         "</span>";
 
     var proofBadge = "";
@@ -146,10 +146,15 @@
     } else {
       proofBadge =
         '<span class="defect-badge is-doctrinal">' +
-        (isEn ? "Doctrinal Review Only" : "纯法理待核") +
+        (isEn ? "No Lean proof attached" : "未附 Lean 证明") +
         "</span>";
     }
 
+    // Some ledger titles are just the first sentence or a clipped copy of the summary.
+    var titleIsExcerpt = item.summary_zh.startsWith(item.title_zh.replace(/…$/, ""));
+    var heading = titleIsExcerpt ? item.citation_zh : item.title_zh;
+    var citation = titleIsExcerpt ? "" :
+      '<span class="defect-citation">' + esc(item.citation_zh) + '</span>';
     var channelsStr = (item.source_channels || []).map(channelLabel).join(" · ");
     var quoteHtml = item.quote
       ? '<blockquote class="defect-quote">' + esc(item.quote) + "</blockquote>"
@@ -163,7 +168,7 @@
 
     var counterHtml = item.counterexample_zh
       ? '<div class="defect-counterexample"><strong>' +
-        (isEn ? "Counterexample / Witness: " : "触发算例与反例：") +
+        (isEn ? "Example " : "算例　") +
         "</strong>" +
         esc(item.counterexample_zh) +
         "</div>"
@@ -177,18 +182,14 @@
         })
         .join("");
       theoremsHtml =
-        '<details class="defect-theorems"><summary>' +
-        (isEn
-          ? "Inspect Lean 4 module & theorems (" + esc(item.lean_file) + ")"
-          : "展开查看 Lean 4 证明模块与定理（" + esc(item.lean_file) + "）") +
-        "</summary><ul>" +
+        '<p><code>' + esc(item.lean_file) + '</code></p><ul>' +
         thmLis +
-        "</ul></details>";
+        "</ul>";
     }
 
     var primaryBtnLabel = isConfirmed
-      ? (isEn ? "Challenge or Calibrate This Finding →" : "对抗复核这条结论 →")
-      : (isEn ? "Review This Candidate →" : "去复核这条漏洞 →");
+      ? (isEn ? "Comment on this finding →" : "补充或质疑这条结论 →")
+      : (isEn ? "Review this question →" : "核对这条线索 →");
 
     var formLinkHtml = !isConfirmed && item.review_form_url
       ? '<a class="defect-secondary-link" href="' +
@@ -209,22 +210,21 @@
     return (
       '<article class="defect-row">' +
       '  <div class="defect-meta">' +
-      '    <span class="defect-citation">' + esc(item.citation_zh) + "</span>" +
-      '    <span class="defect-sep" aria-hidden="true">·</span>' +
+      citation +
       "    <span>" + esc(deptLabel(item)) + "</span>" +
       '    <span class="defect-sep" aria-hidden="true">·</span>' +
       "    " + bucketBadge +
       '    <span class="defect-sep" aria-hidden="true">·</span>' +
       "    " + proofBadge +
-      '    <span class="defect-sep" aria-hidden="true">·</span>' +
-      "    <span>" + esc(channelsStr) + "</span>" +
       "  </div>" +
-      '  <h2 class="defect-title">' + esc(item.title_zh) + "</h2>" +
-      "  " + quoteHtml +
+      '  <h2 class="defect-title" lang="zh">' + esc(heading) + "</h2>" +
       '  <p class="defect-summary">' + esc(summaryText) + "</p>" +
       "  " + secondaryZh +
       "  " + counterHtml +
-      "  " + theoremsHtml +
+      '<details class="defect-evidence"><summary>' +
+      (isEn ? "View sources and evidence" : "查看线索来源和核对材料") +
+      "</summary><p>" + esc(channelsStr) + "</p>" +
+      quoteHtml + theoremsHtml + "</details>" +
       (records ? window.practiceDetails(verdict(item), false) : "") +
       '  <div class="defect-actions">' +
       '    <a class="defect-review-btn" href="' + esc(item.review_url) + '" target="_blank" rel="noopener">' + esc(primaryBtnLabel) + "</a>" +
@@ -313,7 +313,15 @@
     });
   }
 
+  function advancedFilterCount() {
+    return [state.proof, state.channel, state.practice].filter(value => value !== "all").length;
+  }
+
   function renderList() {
+    const count = advancedFilterCount();
+    const badge = document.getElementById("activeFilters");
+    if (badge) badge.textContent = count ? " (" + count + ")" : "";
+
     var filtered = filterItems();
     var totalItems = filtered.length;
     var totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
@@ -353,7 +361,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".defects-tab"), function (tab) {
       var isAct = tab.getAttribute("data-bucket") === state.bucket;
       tab.classList.toggle("is-active", isAct);
-      tab.setAttribute("aria-selected", isAct ? "true" : "false");
+      tab.setAttribute("aria-pressed", isAct ? "true" : "false");
     });
     var deptSel = document.getElementById("filterDept");
     if (deptSel) deptSel.value = state.department;
@@ -490,6 +498,8 @@
       }
       state.data = data;
       populateDropdowns(data);
+      const more = document.getElementById("moreFilters");
+      if (more && advancedFilterCount()) more.open = true;
       syncControlsFromState();
       renderList();
     })
