@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_04_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.discovery_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "46",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.timely_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.jointSorting_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "76",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.disposition_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.consequences_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.sorting_fine_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.lawful_retention_excludes_item_two"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.CulturalRelics.Discovery",
+    "theorem": "CnLaw.Semantics.CulturalRelics.Discovery.fine_bridge"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "90",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.culturalRelics_art70_art90_establish_sanction_gap"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "93",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.culturalRelics_art74_art93_purchase_record_gap"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.RelicTransfer.admissible_iff"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.RelicTransfer.edges1"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.RelicTransfer.edges2"
+  },
+  {
+    "law_id": "cn_04_004",
+    "article": "91",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Administrative",
+    "theorem": "CnLaw.Semantics.FixedFine.RelicTransfer.common_positive_iff"
+  }
+]

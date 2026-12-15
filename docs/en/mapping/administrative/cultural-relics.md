@@ -1,0 +1,19 @@
+---
+
+## Cultural Relics Protection Law · Discovery, transfer and recovery
+
+[Text published by the Ministry of Culture and Tourism](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/fl/202503/t20250311_958788.html) (`cn_04_004`, second revision on 8 November 2024, effective 1 March 2025). The wording and punctuation of all eight articles below match `lexifina/china-law@8cfb75cf`.
+Module `CnLaw.Semantics.Administrative.CulturalRelics.Discovery`, theorem prefix `CnLaw.Semantics.CulturalRelics.Discovery`. Facts may be established, negated or undetermined.
+`reportObjectsMapping`, `sortingPartiesMapping` and `violationsMapping` link the objects of reporting (Art. 46), parties responsible for sorting (Art. 76) and violation branches (Art. 91) to the text. `violationActions` identifies only the underlying acts of reporting and handing over. The local model distinguishes concealment without reporting, refusal to surrender and breach of transfer duties. Anonymous `example` checks cover deadlines, retention, suspicion and severity.
+
+| Provision | Rule and boundaries | Theorems |
+| --- | --- | --- |
+| Art. 46 ¶¶1–2 | During construction, farming or similar activities, even a suspected relic triggers duties for any finder to protect the site and immediately report to the local relics authority. If relic status is unknown, State ownership and the prohibitions on looting, private division and concealment remain undetermined under this article. | `discovery_iff` |
+| Art. 46 ¶1 | After receiving the report, the local authority has 86,400 seconds to proceed to the site and 7 days to propose measures. For important relics the State Council's relics authority has 15 days from its own receipt to propose measures. Tests include each endpoint and 1 second or day on either side. | `timely_iff` |
+| Art. 76 | Banks, smelters, paper mills and scrap recyclers jointly sort relics mixed with gold and silver articles and scrap materials with the local authority. The model exempts historical currency necessary for bank research from transfer when lawfully retained by the People's Bank of China. Transfer entails reasonable compensation. | `jointSorting_iff`, `disposition_iff` |
+| Art. 91 items 1–2 | Concealing a discovered relic without reporting it, refusing surrender or breaching the transfer requirement for sorted relics triggers recovery and a warning. Lawful retention excludes item 2. A fine requires serious circumstances. A warning can be established while severity remains unknown. | `consequences_iff`, `sorting_fine_iff`, `lawful_retention_excludes_item_two`, `fine_bridge` |
+| Art. 91 (backfill) | Individuals 500,000–5,000,000 fen and entities 10,000,000–300,000,000 fen, inclusive and disjoint. Zero denotes omission. Moving 1 fen outside either endpoint fails. | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771), `CnLaw.Semantics.FixedFine.RelicTransfer` names `admissible_iff`, `edges1`, `edges2`, `common_positive_iff` |
+| Arts. 70, 71 and 90 (backfill) | Establishing a firm in the other sector versus operating across sectors. Registered under Art. 90. | [#1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716), `culturalRelics_art70_art90_establish_sanction_gap` |
+| Arts. 74 and 93 item 9 (backfill) | Purchase records versus the express references to sales and auctions. Registered under Art. 93. | [#1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716), `culturalRelics_art74_art93_purchase_record_gap` |
+
+Query each time limit separately using established whole seconds or legally counted days. Computing start dates, extensions and immediacy is outside scope. Review is pending on the exercise of retention under Art. 76 and whether discovery qualifies refusal in Art. 91 item 1. Non-transfer alone cannot establish breach. Art. 95 personnel liability is outside scope. Existing leads `175a9fddfda9` and `c699079bf8c2` concern express lists only and do not establish immunity.
