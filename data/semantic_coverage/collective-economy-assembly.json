@@ -1,0 +1,146 @@
+[
+  {
+    "law_id": "cn_03_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.recallCouncil_is_assemblyPower"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "26",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.partyStudy_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.notice_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.presence_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.twoThirdsRequired_le_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.decisionPasses_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.annualMeeting_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.literalRecall_requires_council"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.literalRecall_established_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.literalRecall_positive_control"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.candidate_outcomes_differ"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "27",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.no_verified_conclusion"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.representativeCount_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.apportionment_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.representativeCompetence_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.representativeTermYears_eq"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.representativeCandidate_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "28",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.representativeDecisionModel_iff"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.councilSize_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "29",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.legalRepresentative_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "30",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.councilDuty_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "31",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.councilMeeting_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "57",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.revocation_boundary"
+  },
+  {
+    "law_id": "cn_03_024",
+    "article": "61",
+    "module": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MemberAssembly",
+    "theorem": "CnLaw.Semantics.CivilCommercial.CollectiveEconomy.art61_boundary"
+  }
+]
