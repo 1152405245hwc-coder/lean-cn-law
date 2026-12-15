@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.formalities_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.one_party_only"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.together_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.similar_goods_same_mark"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.distinct_owner"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.refusal_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.complete_but_refused"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.acquisition_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.approval_alone"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.notice_day"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.labelling_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.opposition_iff"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.unrecorded_pending"
+  },
+  {
+    "law_id": "cn_03_002",
+    "article": "43",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkTransactions",
+    "theorem": "CnLaw.Semantics.TrademarkTransactions.independent_checks"
+  }
+]
