@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_08_003",
+    "article": "37",
+    "module": "CnLaw.Findings.NationalAudit.CriminalProcedural",
+    "theorem": "CnLaw.Findings.NationalAudit.CriminalProcedural.antiOrganizedCrime_art36_art37_evil_force_ringleader_omitted"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.permission_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.release_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "27",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.pending_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "71",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.scope_difference"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "71",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.correction_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "71",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.fine_iff"
+  },
+  {
+    "law_id": "cn_08_003",
+    "article": "71",
+    "module": "CnLaw.Semantics.Criminal.AntiOrganizedCrime.Emergency",
+    "theorem": "CnLaw.Semantics.AntiOrganizedCrime.refusal_pending"
+  }
+]
