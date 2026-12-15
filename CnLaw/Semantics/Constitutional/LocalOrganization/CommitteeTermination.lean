@@ -1,6 +1,7 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Interpretation
 import CnLaw.Kernel.Organization
+import CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans
 
 /-!
 # 《地方各级人民代表大会和地方各级人民政府组织法》第33、34、38条：专门委员会任期终止衔接
@@ -24,27 +25,33 @@ import CnLaw.Kernel.Organization
 
 namespace CnLaw.Semantics.LocalOrganization.CommitteeTermination
 
-open CnLaw CnLaw.Organization
+open CnLaw CnLaw.Organization CnLaw.Semantics.LocalOrganization
 
+@[legal_auxiliary "纯三值逻辑辅助，不构成独立法律判断"]
 private theorem or_eq_established_iff (a b : FactStatus) :
     a.or b = .established ↔ a = .established ∨ b = .established := by
   cases a <;> cases b <;> decide
 
+@[legal_auxiliary "纯三值逻辑辅助，不构成独立法律判断"]
 private theorem not_eq_established_iff (a : FactStatus) :
     a.not = .established ↔ a = .negated := by
   cases a <;> decide
 
+@[legal_auxiliary "纯三值逻辑辅助，不构成独立法律判断"]
 private theorem and_negated_right (a : FactStatus) : a.and .negated = .negated := by
   cases a <;> rfl
 
+@[legal_auxiliary "纯三值逻辑辅助，不构成独立法律判断"]
 private theorem and_negated_left (a : FactStatus) : FactStatus.negated.and a = .negated := by
   cases a <;> rfl
 
+@[legal_auxiliary "纯三值逻辑辅助，不构成独立法律判断"]
 private theorem all2_eq_established_iff (a b : FactStatus) :
     FactStatus.all [a, b] = .established ↔
       a = .established ∧ b = .established := by
   simp [FactStatus.all, FactStatus.and_eq_established_iff]
 
+@[legal_auxiliary "纯三值逻辑辅助，不构成独立法律判断"]
 private theorem all4_eq_established_iff (a b c d : FactStatus) :
     FactStatus.all [a, b, c, d] = .established ↔
       a = .established ∧ b = .established ∧ c = .established ∧ d = .established := by
@@ -52,9 +59,8 @@ private theorem all4_eq_established_iff (a b c d : FactStatus) :
 
 /-! ## 第9条：地方各级人民代表大会每届任期 -/
 
-@[legal_source] def art9Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_001", "2022-03-11", 9, "1"⟩
-  quotation := "地方各级人民代表大会每届任期五年。"
+@[legal_source] def art9Source : LawSource.SourceText :=
+  localOrganizationFamily.source .amended2022 9 "1" "地方各级人民代表大会每届任期五年。"
 
 /-- 每届任期五年；单一年度口径，可换算为六十个日历月。 -/
 @[legal_model] def termYears : Nat := 5
@@ -73,13 +79,11 @@ theorem termYears_spec : termYears = 5 ∧ termYears * 12 = 60 := by
 
 /-! ## 第33条：专门委员会的授权设立与领导关系 -/
 
-@[legal_source] def art33p1Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_001", "2022-03-11", 33, "1"⟩
-  quotation := "省、自治区、直辖市、自治州、设区的市的人民代表大会根据需要，可以设法制委员会、财政经济委员会、教育科学文化卫生委员会、环境与资源保护委员会、社会建设委员会和其他需要设立的专门委员会；县、自治县、不设区的市、市辖区的人民代表大会根据需要，可以设法制委员会、财政经济委员会等专门委员会。"
+@[legal_source] def art33p1Source : LawSource.SourceText :=
+  localOrganizationFamily.source .amended2022 33 "1" "省、自治区、直辖市、自治州、设区的市的人民代表大会根据需要，可以设法制委员会、财政经济委员会、教育科学文化卫生委员会、环境与资源保护委员会、社会建设委员会和其他需要设立的专门委员会；县、自治县、不设区的市、市辖区的人民代表大会根据需要，可以设法制委员会、财政经济委员会等专门委员会。"
 
-@[legal_source] def art33p2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_001", "2022-03-11", 33, "2"⟩
-  quotation := "各专门委员会受本级人民代表大会领导；在大会闭会期间，受本级人民代表大会常务委员会领导。"
+@[legal_source] def art33p2Source : LawSource.SourceText :=
+  localOrganizationFamily.source .amended2022 33 "2" "各专门委员会受本级人民代表大会领导；在大会闭会期间，受本级人民代表大会常务委员会领导。"
 
 @[legal_model] structure LevelFacts where
   provincialOrPrefectureCongress : FactStatus
@@ -141,9 +145,8 @@ theorem leadershipCompliant_spec (f : LeadershipFacts) :
 
 /-! ## 第34条第1款：专门委员会组成人员的产生与闭会期间任免 -/
 
-@[legal_source] def art34p1Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_001", "2022-03-11", 34, "1"⟩
-  quotation := "各专门委员会的主任委员、副主任委员和委员的人选，由主席团在代表中提名，大会通过。在大会闭会期间，常务委员会可以任免专门委员会的个别副主任委员和部分委员，由主任会议提名，常务委员会会议通过。"
+@[legal_source] def art34p1Source : LawSource.SourceText :=
+  localOrganizationFamily.source .amended2022 34 "1" "各专门委员会的主任委员、副主任委员和委员的人选，由主席团在代表中提名，大会通过。在大会闭会期间，常务委员会可以任免专门委员会的个别副主任委员和部分委员，由主任会议提名，常务委员会会议通过。"
 
 @[legal_model] structure SelectionFacts where
   nominatedByPresidium : FactStatus
@@ -205,9 +208,8 @@ theorem interimChangeValid_iff (f : InterimChangeFacts) :
 
 /-! ## 第34条第2款：任期与「产生新的专门委员会」终止条件 -/
 
-@[legal_source] def art34p2Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_001", "2022-03-11", 34, "2"⟩
-  quotation := "各专门委员会每届任期同本级人民代表大会每届任期相同，履行职责到下届人民代表大会产生新的专门委员会为止。"
+@[legal_source] def art34p2Source : LawSource.SourceText :=
+  localOrganizationFamily.source .amended2022 34 "2" "各专门委员会每届任期同本级人民代表大会每届任期相同，履行职责到下届人民代表大会产生新的专门委员会为止。"
 
 @[legal_model] structure ContinuityFacts where
   sameTermAsCongress : FactStatus
@@ -241,9 +243,8 @@ theorem termExpiry_not_termination (f : ContinuityFacts) (v : FactStatus) :
 
 /-! ## 第38条：代表任期从第一次会议到下届第一次会议 -/
 
-@[legal_source] def art38Source : LawSource.SourceText where
-  provision := ⟨.registered "cn_02_001", "2022-03-11", 38, "1"⟩
-  quotation := "地方各级人民代表大会代表任期，从每届本级人民代表大会举行第一次会议开始，到下届本级人民代表大会举行第一次会议为止。"
+@[legal_source] def art38Source : LawSource.SourceText :=
+  localOrganizationFamily.source .amended2022 38 "1" "地方各级人民代表大会代表任期，从每届本级人民代表大会举行第一次会议开始，到下届本级人民代表大会举行第一次会议为止。"
 
 @[legal_model] structure DeputyTermFacts where
   firstSessionHeld : FactStatus
