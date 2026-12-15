@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **68 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **69 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 68 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 69 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -80,7 +80,7 @@
 | [9](03_civil_commercial.md?plain=1#L134) | `b6eddccdca4c` | 公司法第265条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L376) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7642728683) 持股恰为一半时需对照两种解释 |
 | [10](03_civil_commercial.md?plain=1#L146) | `1be9cf187352` | 证券投资基金法第52条、第58条、第60条 | [证明](../../CnLaw/Findings/NationalSweepDiscoveries.lean#L291) |  |
 | [11](03_civil_commercial.md?plain=1#L158) | `46d599163928` | 证券法第181条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L276) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7704787629) 核对证券法第181条已发行情形缺少最低罚款兜底 |
-| [12](03_civil_commercial.md?plain=1#L170) | `b8a6905e8415` | 拍卖法第64条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L436) |  |
+| [12](03_civil_commercial.md?plain=1#L170) | `b8a6905e8415` | 拍卖法第64条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L436) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7721307152) 核对拍卖法第64条的复核意见 |
 | [13](03_civil_commercial.md?plain=1#L182) | `b70f215efcf9` | 商业银行法第79条 | [证明](../../CnLaw/Findings/NationalZ3Discoveries.lean#L120) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7640618736) 两条涉及同一门槛，合并核数 [PR #472](https://github.com/lean-cn-law/lean-cn-law/pull/472) |
 | [14](03_civil_commercial.md?plain=1#L194) | `c1a1cdebe6a9` | 海商法第226条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L191) |  |
 | [15](03_civil_commercial.md?plain=1#L206) | `ea2f4e9bf090` | 农村土地承包法第32条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L754) |  |
