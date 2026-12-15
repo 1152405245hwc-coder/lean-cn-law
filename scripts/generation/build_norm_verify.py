@@ -1565,12 +1565,12 @@ def verify_complete_articles(registrations: dict, base: str) -> None:
                               cwd=ROOT,text=True,capture_output=True,check=False)
     previous = json.loads(baseline.stdout)["articles"] if baseline.returncode == 0 else []
     affected = set(modified)
-    # A verifier/core/source change can invalidate previous confirmed
+    # A verifier/parser/core/source change can invalidate previous confirmed
     # conclusions even if the legal model files are untouched. Recheck their
     # owners, but do not make unrelated old partial articles newly required.
     if any(p.startswith(("CnLaw/Kernel/","CnLawNormVerify/","CnLawNational/","corpus/")) or
            p in {"scripts/generation/build_norm_verify.py","scripts/verification/check_semantics_conformance.py",
-                 "scripts/norm_verify_registrations.json","reports/national_300_skeleton_index.json",
+                 "scripts/parsers.py","scripts/norm_verify_registrations.json","reports/national_300_skeleton_index.json",
                  "scripts/verification/normverify_deferrals.py","scripts/verification/normverify_deferrals.json"}
            for p in paths):
         affected |= {owner for row in previous if row["status"] == "complete"

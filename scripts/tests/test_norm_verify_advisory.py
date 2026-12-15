@@ -508,3 +508,96 @@ class NormVerifyAdvisoryTest(unittest.TestCase):
             self.assertEqual(resolve_discovered([a, b], registered_sources(regs), regs), {})
             with self.assertRaisesRegex(ValueError, "Duplicate or overlapping"):
                 resolve_discovered([a, dict(b, meaningType="List Seat")], registered_sources(regs), regs)
+
+    def test_parser_change_rechecks_confirmed_article_owners(self):
+        import subprocess
+        import tempfile
+        from generation import build_norm_verify as verifier
+
+        confirmed = "CnLaw.Semantics.Confirmed"
+        partial = "CnLaw.Semantics.Partial"
+        model_path = "CnLaw/Semantics/Partial.lean"
+        previous = {"articles": [
+            {"status": "complete", "owners": [confirmed]},
+            {"status": "partial", "owners": [partial]},
+        ]}
+        baseline = subprocess.CompletedProcess([], 0, stdout=json.dumps(previous))
+        cases = [
+            (["README.md"], [], []),
+            (["scripts/build_site.py"], [], []),
+            (["scripts/parsers.py"], [], [confirmed]),
+            (["scripts/generation/build_norm_verify.py"], [], [confirmed]),
+            ([model_path], [partial], [partial]),
+            ([model_path], [], [partial]),
+            (["scripts/parsers.py", model_path], [partial], [confirmed, partial]),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for module in (confirmed, partial):
+                path = root.joinpath(*module.split(".")).with_suffix(".lean")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("-- fixture\n", encoding="utf-8")
+            for paths, changed, expected in cases:
+                with self.subTest(paths=paths, changed=changed), \
+                        patch.object(verifier, "ROOT", root), \
+                        patch("verification.check_semantics_conformance.changed_modules", return_value=changed), \
+                        patch.object(verifier.subprocess, "check_output", return_value=("\0".join(paths)+"\0").encode()), \
+                        patch.object(verifier.subprocess, "run", return_value=baseline), \
+                        patch.object(verifier, "with_validity_snapshots", return_value={}), \
+                        patch.object(verifier, "registered_sources", return_value={}), \
+                        patch.object(verifier, "discover_bindings", side_effect=StopIteration) as discover, \
+                        contextlib.redirect_stdout(io.StringIO()):
+                    if expected:
+                        with self.assertRaises(StopIteration):
+                            verifier.verify_complete_articles({}, "base")
+                        discover.assert_called_once_with({}, extra_modules=expected)
+                    else:
+                        verifier.verify_complete_articles({}, "base")
+                        discover.assert_not_called()
+
+    def test_parser_recheck_preserves_partial_scope_and_blocks_regression(self):
+        import subprocess
+        import tempfile
+        from generation import build_norm_verify as verifier
+
+        owner = "CnLaw.Semantics.Confirmed"
+        complete = dict(law="fixture", edition="v1", article=1, suffix=0, owners=[owner],
+                        status="complete", material=10, mapped=10, extracted=10, readableRecords=True)
+        partial = dict(complete, article=2, status="partial", mapped=7, extracted=7,
+                       definiteOmissions=[{"path": "1", "quote": "unmapped"}])
+        baseline = subprocess.CompletedProcess([], 0, stdout=json.dumps({"articles": [complete, partial]}))
+        # Rechecking this owner also reports its old partial article. Only the
+        # previously confirmed article becomes a regression obligation.
+        for current, regressed in (([complete, partial], False),
+                                   ([dict(complete, status="partial"), partial], True),
+                                   ([partial], True)):
+            with self.subTest(current=current), tempfile.TemporaryDirectory() as tmp:
+                root = pathlib.Path(tmp)
+                path = root.joinpath(*owner.split(".")).with_suffix(".lean")
+                path.parent.mkdir(parents=True)
+                path.write_text("-- fixture\n", encoding="utf-8")
+
+                def report(_bindings, _discovered, _sources, _base, output, **kwargs):
+                    self.assertEqual(kwargs["selected_modules"], {owner})
+                    output.write_text(json.dumps({"articles": current}), encoding="utf-8")
+
+                with patch.object(verifier, "ROOT", root), \
+                        patch("verification.check_semantics_conformance.changed_modules", return_value=[]), \
+                        patch.object(verifier.subprocess, "check_output", return_value=b"scripts/parsers.py\0"), \
+                        patch.object(verifier.subprocess, "run", return_value=baseline), \
+                        patch.object(verifier, "with_validity_snapshots", return_value={}), \
+                        patch.object(verifier, "registered_sources", return_value={}), \
+                        patch.object(verifier, "discover_bindings", return_value=[]) as discover, \
+                        patch.object(verifier, "resolve_discovered", return_value={}), \
+                        patch("verification.normverify_deferrals.approved_deferrals", return_value={}), \
+                        patch.object(verifier, "report_article_coverage", side_effect=report) as coverage, \
+                        contextlib.redirect_stdout(io.StringIO()) as output:
+                    if regressed:
+                        with self.assertRaisesRegex(SystemExit, "1 definite gaps/regressions"):
+                            verifier.verify_complete_articles({}, "base")
+                        self.assertIn('"reason": "confirmed coverage regressed"', output.getvalue())
+                    else:
+                        verifier.verify_complete_articles({}, "base")
+                        self.assertNotIn("ERROR", output.getvalue())
+                    discover.assert_called_once_with({}, extra_modules=[owner])
+                    coverage.assert_called_once()
