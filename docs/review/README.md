@@ -91,6 +91,8 @@ python scripts/review_points.py scripts/tests/fixtures/review_points/points.json
 
 首次使用新版时，统一账本旧标记没有足够信息确认当时的证明依据，原已记录的题目可能再次出现。补充的规范配对和行政法规静态检查沿用原标识。网页只比较已列出的材料，无法从同名定理判断其前提或所依赖的定义是否改变，维护者可用下文的离线检查进一步核对。
 
+有些合并来源没有独立展示卡，材料标识只记录其编号和证明关联。例如，题目 `e0120b2694c9` 的次来源 `1ef86e766bb8` 若仅修改 `ExportControlFineJump.lean` 注释中的引文，页面标记不会变化。这类改动仍需人工核对原文件。
+
 ## 三、社区复核意见如何进入公开台账？
 
 页面与《疑似漏洞复核中心》共用同一套去重账本与公开复核历史，确保同一问题在多份材料中出现时不会重复打扰复核者：
@@ -139,6 +141,26 @@ python scripts/review_impact.py diff ../before.json ../after.json
 - 结果供安排复验。工具不比较证明策略或外部库实现，不判定数学等价、法源适用性或法律结论。未关联的依据和未解析的声明仍需另查。报告不会自动改动浏览器进度、公开事件或确认统计。
 
 维护提取器时，可用 `lake build CnLawNormVerify.ReviewDeclarations` 单独构建 `CnLawNormVerify/ReviewDeclarations.lean`。运行 `python scripts/tests/review_declarations_e2e.py` 可检查同名定理的前提变化和依赖定义变化。
+
+### 跨版本核对模型绑定
+
+要追查法源、解释和模型如何影响复核题，请在 Linux 或 WSL 中安装 Lean 和 Lake，从两个版本的仓库根目录各生成一份绑定快照。两边须使用同一版复核工具。请使用新文件名，采集期间保持检出内容不变。比较时只读两份文件。
+
+```sh
+# 在旧版目录运行
+python scripts/review_bindings.py -o ../before-bindings.json
+# 在新版目录运行
+python scripts/review_bindings.py -o ../after-bindings.json
+python scripts/review_binding_impact.py ../before-bindings.json ../after-bindings.json
+```
+
+绑定快照复用编译环境中发现的法源和模型。采集时会按需加载绑定所在的专题模块，包含尚未由 `CnLaw` 根模块导入的声明。配套依据按原顺序与解释中的角色和范围一一配对，再统一排序。法源标识中的版别与复核题库的语料版本各有含义，不能互相代替。空发现或编译失败会中止采集。导出文件用于本工具离线比较，摘要只用于检查文件完整性。
+
+先看 `changes` 的新旧证据，再按 `affected` 中的题号查看各自版本的依赖路径。只有从题目的支持定理沿依赖路径到达绑定或所用模型，才能将变化列为该题的复验线索。一个模型可被多个版别共用，命中共享模型时仍需核对适用的版别及条款。声明摘要变化可能源于定义重排，不能据此推断法律含义变化。
+
+即使没有题目引用某个绑定，也会单独比较它和模型的定义。请查阅 `unmatched_changes` 中尚未归题的变化。两侧的 `coverage` 分列未列定理、未解析和未命中绑定的题目。零命中也可能只是当前题库没有覆盖相应模型。
+
+解释已声明只说明模型提供了解释信息。涉及历史版本时，缺少相应 Norm 或独立核验记录的部分仍待核验。报告不认定法律解释正确，也不写入个人记录或正式台账。
 
 ### 生成增量题包和前后对照页
 
