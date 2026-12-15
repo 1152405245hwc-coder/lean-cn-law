@@ -17,11 +17,11 @@
 社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），按复核进度分为两类：
 
 - **复查已有结论**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
-- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律语义扫雷分册总览](reports/national_300_semantic_audit/README.md) 与 [全网 Z3 数值求解报告](reports/national_300_z3_audit.md)）。
+- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律条文语义初筛分册总览](reports/national_300_semantic_audit/README.md) 与 [全国法律数值与边界自动排查报告](reports/national_300_z3_audit.md)）。
 
 下面任意一点都值得单独反馈。
 1. **语境与解释核查**：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？
-2. **三类性质判断**：这条线索属于真正的**立法技术瑕疵**（`legislativeDefect`）、**待补解释空白**（`interpretiveGap`），还是立法者有意保留给法官衡平的**有意留白**（`constructiveLeave`）？
+2. **三类性质判断**：这条线索属于真正的**立法技术瑕疵**（如罚则倒挂、数值断崖、程序死锁）、**待补解释空白**（有待司法或行政解释明确），还是立法者有意保留给法官衡平的**立法有意留白**？
 3. **修法建议把关**：若已有修法建议草案，是否符合我国立法技术规范、是否存在实务副作用？
 
 如果发现模型漏掉了条件，直接在原帖写下“原来的前提、我补充的依据、结论会怎样变”。附上题目编号或链接，方便后续核对[处理进展](https://lean-cn-law.com/review.html)。
@@ -36,7 +36,7 @@
 需要我判断时再问，代我公开发布前先确认。
 ```
 
-仓库内置的[六个官方技能](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成本地核验；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)入手，指出一处会改变判断的条件（浏览器草稿保存在本地，点题目里的反馈链接即可公开留言）。
+仓库内置的[官方 Agent Skills 套件](.agents/skills/README.md)会按您的目标自动分工：能运行代码的助手会查重、按专题实现并完成本地核验；仅用浏览器也可直接从[抽三题试试](https://lean-cn-law.com/pilot.html)或[按问题复核](https://lean-cn-law.com/review.html)入手，指出一处会改变判断的条件（浏览器草稿保存在本地，点题目里的反馈链接即可公开留言）。
 
 如果您关注某条[社区讨论](https://github.com/lean-cn-law/lean-cn-law/discussions)，直接贴上链接即可：助手会核对原帖回复、[看板卡片](https://github.com/orgs/lean-cn-law/projects/1)与关联 PR，补齐缺失证据并整理复现结果或可直接发布的回复草稿，无需先认领整个部门。
 

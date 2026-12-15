@@ -305,7 +305,7 @@ def _is_cross_dept_dropdown(value: str) -> bool:
     if not value:
         return False
     low = value.lower().strip()
-    return "跨部门" in value or "cross-department" in low or "跨省市" in value or "m3.6" in low
+    return "跨部门" in value or "cross-department" in low or "跨省市" in value or "cross-province" in low or "m3.6" in low
 
 
 def _match_department_from_dropdown(value: str) -> str | None:
@@ -403,7 +403,13 @@ def classify_issue(
             # Check target path field (legal_review.yml) or title/citation
             target_text = ""
             for heading, val in sections.items():
-                if "涉及的文件路径" in heading or "Target File" in heading or "涉及的官方成文法" in heading:
+                if (
+                    "涉及的法律名称与条号" in heading
+                    or "Law & Article" in heading
+                    or "涉及的文件路径" in heading
+                    or "Target File" in heading
+                    or "涉及的官方成文法" in heading
+                ):
                     target_text += "\n" + val
             inferred = infer_department_from_text(target_text or f"{title}\n{body}")
             if len(inferred) == 1:

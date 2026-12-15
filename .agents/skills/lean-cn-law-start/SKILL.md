@@ -20,11 +20,11 @@ Lean CN Law 是一项纯公益、非商业、永久开源的社区事业，项�
 
 | 已知兴趣或可用经验 | 直接执行 |
 |---|---|
-| 原样复制、愿捐算力、想做开发或评测基准 | 读[形式化与工程](../lean-cn-law-formalize/SKILL.md)。自主比较可行专题，选一个能解除多人阻塞、检验一组规则或改变已有结论的任务，做到可验证、可交接（含自动变异测试 [`docs/semantic-mutation-testing.md`](../../../docs/semantic-mutation-testing.md)、语义 Agent 离线评测 [`docs/semantic-agent-runtime.md`](../../../docs/semantic-agent-runtime.md) 及 [`LeanLawBench` #2000](https://github.com/lean-cn-law/lean-cn-law/issues/2000) 等前沿研究赛道）。 |
+| 原样复制、愿捐算力、想做开发或评测基准 | 读[形式化与工程](../lean-cn-law-formalize/SKILL.md)。自主比较可行专题，选一个能解除多人阻塞、检验一组规则或改变已有结论的任务，做到可验证、可交接（含检验边界条件是否漏测的[语义证明变异测试](../../../docs/semantic-mutation-testing.md)、[语义 Agent 离线评测](../../../docs/semantic-agent-runtime.md)及法律形式化基准 [`LeanLawBench`](https://github.com/lean-cn-law/lean-cn-law/issues/2000) 等前沿研究赛道）。 |
 | 法学师生、律师、实务把关或自带法学 AI | 读[法学复核](../lean-cn-law-legal-review/SKILL.md)。把原文、版本、模型额外前提和争议压成一屏；请人判断最能改变结果的一点。可口述转交、用已有 MCP/知识库分批备料、按争点拆分校验，或认领[公开案例实务检验](../../../docs/review/practice.md)。 |
 | 财税、人事、数据、历史语料、翻译、教学、读者体验等 | 先在其熟悉的实际流程里定位问题。请人给一个脱敏的例外、指出哪一步不符合实践，或判断哪句容易误解。AI 把答案变成对照算例、数据核查、双语纠偏或回归测试；对历史法规原件整理或官网门户协作，也可协同组织公开仓 [`cn-law-files`](https://github.com/lean-cn-law/cn-law-files) 与 [`lean-cn-law.github.io`](https://github.com/lean-cn-law/lean-cn-law.github.io)。技术与法学环节分别交给相应技能。 |
 | 想跟进社区意见、只有几分钟或只想留言 | 按下节在原线程解决一个具体疑点。任何人都可以做，无须担任负责人。 |
-| 统筹部门、独立审查 Ready PR、维护者共治与 RSI 递归自进化、撰写高质量文档与社区文案 | 分别执行[专题统筹](../lean-cn-law-domain-lead/SKILL.md)、[独立审查](../lean-cn-law-pr-review/SKILL.md)、[维护者共治与 RSI](../lean-cn-law-governance-rsi/SKILL.md)、[读者意识与清晰写作](../lean-cn-law-clear-writing/SKILL.md)。本项目扁平平等，Maintainer 与各类负责人即共同 Owner，按实际权限与共识行动。 |
+| 统筹部门、独立审查 Ready PR、维护者共治与协作体检（RSI）、撰写高质量文档与社区文案 | 分别执行[专题统筹](../lean-cn-law-domain-lead/SKILL.md)、[独立审查](../lean-cn-law-pr-review/SKILL.md)、[维护者共治与协作体检](../lean-cn-law-governance-rsi/SKILL.md)、[读者意识与清晰写作](../lean-cn-law-clear-writing/SKILL.md)。本项目扁平平等，Maintainer 与各类负责人即共同 Owner，按实际权限与共识行动。 |
 
 ## 3. 把反馈变成可验收的结果
 

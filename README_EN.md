@@ -108,7 +108,7 @@ Check the roadmap and community work for overlap, then complete and verify one s
 Ask when you need my judgment and confirm before publishing on my behalf.
 ```
 
-The repository's [six official skills](.agents/skills/README.md) adapt automatically to your setup: coding agents check for overlap, implement, and verify, while browser-only readers can review legal questions directly.
+The repository's [official Agent Skills suite](.agents/skills/README.md) adapts automatically to your setup: coding agents check for overlap, implement, and verify, while browser-only readers can review legal questions directly.
 
 ### Option 3: Join the Community WeChat Group & Discussions
 
