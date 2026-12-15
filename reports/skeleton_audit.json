@@ -2086,18 +2086,34 @@
         "severityThreshold": 4
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "investor_suitability_measures",
+      "title_zh": "证券期货投资者适当性管理办法",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 43,
+      "paragraphs": 59,
+      "items": 55,
+      "open_texture_articles": 29,
+      "open_texture_breakdown": {
+        "reasonableScope": 23,
+        "discretionaryMay": 7,
+        "severityThreshold": 1
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 135,
-    "articles": 5158,
+    "corpora_count": 136,
+    "articles": 5201,
     "unnumbered_sections": 10,
-    "paragraphs": 7800,
-    "items": 2840,
-    "open_texture_articles": 1762,
+    "paragraphs": 7859,
+    "items": 2895,
+    "open_texture_articles": 1791,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1295,
-    "in_scope_resolved_refs": 1295,
+    "resolved_refs": 1339,
+    "in_scope_resolved_refs": 1339,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

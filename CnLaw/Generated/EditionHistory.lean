@@ -63,6 +63,7 @@ def editionVersion_illegal_employment_compensation : Version := ⟨"illegal_empl
 def editionVersion_income_tax_impl : Version := ⟨"income_tax_impl", "income_tax_impl", "a446e421817436caf81febc10edf2b320f9a74a7c30779f57624f47803003b43", 20190101, none⟩
 def editionVersion_income_tax_law : Version := ⟨"income_tax_law", "income_tax_law", "09f7537808cedd341e04822c4f26442ae5b85d37462619beff5fe3e61359beb3", 20190101, none⟩
 def editionVersion_insurance_law_2015_article_56 : Version := ⟨"insurance_law_2015_article_56", "insurance_law_2015_article_56", "91e1fc865010654e6286ae163f4b227cc7c94efc6fbf0719b174519ad5015aff", 20150424, none⟩
+def editionVersion_investor_suitability_measures : Version := ⟨"investor_suitability_measures", "investor_suitability_measures", "b42796b1360ae69d4370339082ce57a89bede07e2a1f3789092b23513632dfd5", 20220812, none⟩
 def editionVersion_ip_punitive_interp : Version := ⟨"ip_punitive_interp", "ip_punitive_interp", "f45a0077ac9528f3e6e2dbfb6d97158f8729f1c9a0c4b6981bc4b760d203e9b1", 20260501, none⟩
 def editionVersion_labor_arbitration_case_rules : Version := ⟨"labor_arbitration_case_rules", "labor_arbitration_case_rules", "4a01ab37913f0d6900b029b496a1242d97d0925ad805d623512cfa8318748cec", 20170701, none⟩
 def editionVersion_labor_arbitration_law : Version := ⟨"labor_arbitration_law", "labor_arbitration_law", "2501af39ba4bfc9402123cd3f5143043cc155da3c5aa4febe15e7e0e3f2a5e12", 20080501, none⟩
@@ -202,6 +203,7 @@ def versions : List Version := [
   editionVersion_income_tax_impl,
   editionVersion_income_tax_law,
   editionVersion_insurance_law_2015_article_56,
+  editionVersion_investor_suitability_measures,
   editionVersion_ip_punitive_interp,
   editionVersion_labor_arbitration_case_rules,
   editionVersion_labor_arbitration_law,

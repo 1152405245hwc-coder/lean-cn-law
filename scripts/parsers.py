@@ -866,7 +866,7 @@ class ArticleMap(dict):
 
 # Existing complete, checksum-pinned single-file editions with relative citations.
 # The inventory is an independent import check, not a rule for inferring adjacency.
-PINNED_SPANS = {**CIVIL_CODE_BOOK_RANGES, "company_law": (1, 266)}
+PINNED_SPANS = {**CIVIL_CODE_BOOK_RANGES, "company_law": (1, 266), "investor_suitability_measures": (1, 43)}
 
 
 def pinned_article_map(corpus: str, articles: list[Article]) -> dict:

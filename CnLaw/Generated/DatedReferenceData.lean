@@ -70,6 +70,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "income_tax_impl", 20190101, none⟩,
   ⟨.corpus "income_tax_law", 20190101, none⟩,
   ⟨.corpus "insurance_law_2015_article_56", 20150424, none⟩,
+  ⟨.corpus "investor_suitability_measures", 20220812, none⟩,
   ⟨.corpus "ip_punitive_interp", 20260501, none⟩,
   ⟨.corpus "labor_arbitration_case_rules", 20170701, none⟩,
   ⟨.corpus "labor_arbitration_law", 20080501, none⟩,
