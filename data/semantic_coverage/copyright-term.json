@@ -1,0 +1,86 @@
+[
+  {
+    "law_id": "cn_03_004",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.unlimited_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.one_author"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.any_in_term"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.all_expired"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.living_suffices"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.missing_biography"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.last_death"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.following_year"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.no_limit_for_three"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.photo_exception_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.still_protected_iff"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.no_revival"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.old_term_unknown"
+  },
+  {
+    "law_id": "cn_03_004",
+    "article": "65",
+    "module": "CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightTerm",
+    "theorem": "CnLaw.Semantics.CopyrightTerm.already_expired"
+  }
+]
