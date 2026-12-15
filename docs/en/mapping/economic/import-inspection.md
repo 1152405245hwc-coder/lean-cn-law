@@ -1,0 +1,19 @@
+---
+
+## Import and Export Commodity Inspection Law · Import filing, examination and unauthorized sale or use
+
+The [PRC Import and Export Commodity Inspection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_c7eb1ede24c3424795bbcf3c7e6bb60a.html) (`cn_05_008`) is read under the [fifth amendment](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/202106/t20210602_207794.html), promulgated and effective 2021-04-29. The import branch of Article 32 is read with Article 42 of the [Implementing Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1829). The [sixth revision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=106851) was issued on 2026-08-08 and took effect on 2026-08-15. Pending key `import-export-inspection-rules-2026`.
+
+Module and namespace are `CnLaw.Semantics.Economic.ImportExportInspection.Imports`. Check one import consignment at a time. First determine whether inspection by the statutory agency is mandatory under Articles 5 and 9 and special rules, including exemptions and inspection by other bodies. A positive performance finding requires both applicability and satisfaction of the stated conditions. A negative finding alone cannot establish a violation.
+
+| Provision | Conditions and counterexamples | Public theorems |
+| --- | --- | --- |
+| Arts. 11 and 21 | The consignee or its agent files with the inspection agency at the customs declaration location. The agent must submit a power of attorney. The office can be correct even though the document was omitted. That omission alone cannot establish failure to file or absence of authority. | `filing_iff`, `missing_letter_iff`, `agency_at_wrong_place` |
+| Art. 12 | Filing at the proper office leaves a separate inquiry into whether the consignee or agent accepted inspection at the designated place and within the agency's time limit. Check completion within the uniform time limit and certificate issuance separately. | `examination_iff`, `distinct_places` |
+| Art. 13 | Outside mandatory inspection, the consignee must apply for inspection and certification on discovering a quality defect, damage or shortage when the certificate is needed for a claim. If scope is uncertain, confirmed damage and need for proof still leave both Articles 11 and 13 open. | `claim_iff`, `scope_unresolved` |
+| Art. 32, imports | Unauthorized sale or use of goods subject to mandatory inspection without filing or inspection calls for confiscation of unlawful gains and a fine. After filing, unauthorized use still requires checking inspection status. Neither unauthorized sale nor use means this branch is excluded. | `sanction_iff`, `filing_alone`, `no_unauthorized_act` |
+| Art. 32, amount | Cross-multiply in fen for an inclusive 5% to 20% band. For a value of 100, 5 and 20 qualify, while 4 and 21 fail. At 101, a fine of 5 falls short. A whole-fen option exists exactly for values of 5 fen or more. | `fine_iff`, `integer_fine_exists`, `valuation_pending` |
+
+**Review limits** The first branch of Regulations Article 42 treats missing filing and missing inspection as alternatives. Each status needs independent assessment. A procedural defect alone cannot settle either. Check the agent's capacity, the application within 20 days after customs release, destination inspection and exceptions under Articles 13, 16 and 18 separately. Article 19 covers failed inspections. Excluding this penalty branch gives no permission to sell or use the goods.
+
+Zero or missing values require review. For positive values below 5 fen no whole-fen amount lies exactly in the band. Review units and rounding rules before drawing any conclusion on liability. The model leaves gain amounts, mitigation or exemption, verification procedures and criminal liability open. See the [export topic](import-export-inspection.md) for exports.

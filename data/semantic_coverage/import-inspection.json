@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_008",
+    "article": "11",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.filing_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.missing_letter_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.agency_at_wrong_place"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.examination_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "12",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.distinct_places"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.claim_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "13",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.scope_unresolved"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.sanction_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.filing_alone"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.no_unauthorized_act"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.fine_iff"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.integer_fine_exists"
+  },
+  {
+    "law_id": "cn_05_008",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.ImportExportInspection.Imports",
+    "theorem": "CnLaw.Semantics.Economic.ImportExportInspection.Imports.valuation_pending"
+  }
+]
