@@ -1,6 +1,6 @@
 # 726 条台账中 192 条初筛线索的实务补查
 
-2026-12-14 · AI 参与 · 待独立法学复核 · [项目方法](../../../docs/review/practice.md) · [初筛](../screening-726/README.md) · [台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/results/unified_defects_ledger.json)
+2026-12-14 · AI 参与 · 待独立法学复核 · [项目方法](../../../docs/review/practice.md) · [初筛](../screening-726/README.md) · [台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/results/unified_defects_ledger.json)
 
 本轮只取初筛的 [183 条分组记录](../screening-726/groups.jsonl)与 [9 条排除候选](../screening-726/excluded.jsonl)。按台账完整 ID 取并集，保留原始序号。每一条均附原题或历史定位、规范版本、反向检验与待核问题。不会更新复核票、处置、任务归属或全局统计。
 

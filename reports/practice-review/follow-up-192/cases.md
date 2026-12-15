@@ -10,7 +10,7 @@
 
 ### 69 · 《农村集体经济组织法》第40条、第42条
 
-`national_semantic_300:fb163c0d6415` · [原文 2024-06-28](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95/versions/2024-06-28.md#L421) · [第40条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95/versions/2024-06-28.md#L413) · [题面](https://lean-cn-law.com/review.html#fb163c0d6415) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L583)
+`national_semantic_300:fb163c0d6415` · [原文 2024-06-28](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95/versions/2024-06-28.md#L421) · [第40条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95/versions/2024-06-28.md#L413) · [题面](https://lean-cn-law.com/review.html#fb163c0d6415) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L583)
 
 **章程对照** · 未量化是否不能分配经营收益？
 
@@ -22,7 +22,7 @@
 
 ### 126 · 《证券投资基金法》第119条
 
-`national_semantic_300:40e3970903e9` · [原文 2015-04-24](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E6%B3%95/versions/2015-04-24.md#L859) · [题面](https://lean-cn-law.com/review.html#40e3970903e9) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L105)
+`national_semantic_300:40e3970903e9` · [原文 2015-04-24](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%8A%95%E8%B5%84%E5%9F%BA%E9%87%91%E6%B3%95/versions/2015-04-24.md#L859) · [题面](https://lean-cn-law.com/review.html#40e3970903e9) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/443) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/CivilCommercial.lean#L105)
 
 **边界复算** · 同额所得下，擅改重要股东是否必然比擅设公司罚得重？
 
@@ -34,7 +34,7 @@
 
 ### 204 · 《药品管理法》第117条
 
-`national_semantic_300:691d587c7330` · [原文 2019-08-26](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%8D%AF%E5%93%81%E7%AE%A1%E7%90%86%E6%B3%95/versions/2019-08-26.md#L513) · [题面](https://lean-cn-law.com/review.html#691d587c7330) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/Administrative.lean#L136)
+`national_semantic_300:691d587c7330` · [原文 2019-08-26](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%8D%AF%E5%93%81%E7%AE%A1%E7%90%86%E6%B3%95/versions/2019-08-26.md#L513) · [题面](https://lean-cn-law.com/review.html#691d587c7330) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Administrative.lean#L122)
 
 **相近案例** · 低货值饮片适用特别款是否实际受罚更重？
 
@@ -46,7 +46,7 @@
 
 ### 216 · 《道路交通安全法》第94条
 
-`national_semantic_300:0a685fb5f000` · [原文 2021-04-29](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%81%93%E8%B7%AF%E4%BA%A4%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95/versions/2021-04-29.md#L463) · [题面](https://lean-cn-law.com/review.html#0a685fb5f000) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/Administrative.lean#L152)
+`national_semantic_300:0a685fb5f000` · [原文 2021-04-29](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%81%93%E8%B7%AF%E4%BA%A4%E9%80%9A%E5%AE%89%E5%85%A8%E6%B3%95/versions/2021-04-29.md#L463) · [题面](https://lean-cn-law.com/review.html#0a685fb5f000) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Administrative.lean#L152)
 
 **相近案例** · 未收费是否导致检验机构全部免责？
 
@@ -58,7 +58,7 @@
 
 ### 290 · 《注册会计师法》第10条、第13条
 
-`national_semantic_300:da6c59573743` · [原文 2014-08-31](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B3%A8%E5%86%8C%E4%BC%9A%E8%AE%A1%E5%B8%88%E6%B3%95/versions/2014-08-31.md#L89) · [第10条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B3%A8%E5%86%8C%E4%BC%9A%E8%AE%A1%E5%B8%88%E6%B3%95/versions/2014-08-31.md#L71) · [题面](https://lean-cn-law.com/review.html#da6c59573743) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/Economic.lean#L1019)
+`national_semantic_300:da6c59573743` · [原文 2014-08-31](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B3%A8%E5%86%8C%E4%BC%9A%E8%AE%A1%E5%B8%88%E6%B3%95/versions/2014-08-31.md#L89) · [第10条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B3%A8%E5%86%8C%E4%BC%9A%E8%AE%A1%E5%B8%88%E6%B3%95/versions/2014-08-31.md#L71) · [题面](https://lean-cn-law.com/review.html#da6c59573743) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L1019)
 
 **跨期保留** · 注册后仅被限制民事行为能力能否继续执业？
 
@@ -70,7 +70,7 @@
 
 ### 303 · 《种子法》第37条、第40条
 
-`national_semantic_300:4c4f1477b89f` · [原文 2021-12-24](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A7%8D%E5%AD%90%E6%B3%95/versions/2021-12-24.md#L227) · [第37条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A7%8D%E5%AD%90%E6%B3%95/versions/2021-12-24.md#L217) · [题面](https://lean-cn-law.com/review.html#4c4f1477b89f) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/Economic.lean#L1041)
+`national_semantic_300:4c4f1477b89f` · [原文 2021-12-24](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A7%8D%E5%AD%90%E6%B3%95/versions/2021-12-24.md#L227) · [第37条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E7%A7%8D%E5%AD%90%E6%B3%95/versions/2021-12-24.md#L217) · [题面](https://lean-cn-law.com/review.html#4c4f1477b89f) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L1041)
 
 **相近案例** · 免证农民能否履行标签编号义务？
 
@@ -82,7 +82,7 @@
 
 ### 376 · 《水法》第81条第2款
 
-`national_static_300:a43cb5861e3d` · [原文 2016-07-02](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%B4%E6%B3%95/versions/2016-07-02.md#L349) · [题面](https://lean-cn-law.com/review.html#a43cb5861e3d) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Generated/NationalAudit310.lean#L132)
+`national_static_300:a43cb5861e3d` · [原文 2016-07-02](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%B4%E6%B3%95/versions/2016-07-02.md#L349) · [题面](https://lean-cn-law.com/review.html#a43cb5861e3d) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Generated/NationalAudit310.lean#L132)
 
 **跨期收窄** · 水污染防治法废止是否阻断全部污染防治？
 
@@ -94,7 +94,7 @@
 
 ### 382 · 《深海海底区域资源勘探开发法》第11条、第26条
 
-`national_semantic_300:bbc3eb2d43ea` · [原文 2016-02-26](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95/versions/2016-02-26.md#L171) · [第11条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95/versions/2016-02-26.md#L97) · [题面](https://lean-cn-law.com/review.html#bbc3eb2d43ea) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalAudit/Ecological.lean#L511)
+`national_semantic_300:bbc3eb2d43ea` · [原文 2016-02-26](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95/versions/2016-02-26.md#L171) · [第11条](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95/versions/2016-02-26.md#L97) · [题面](https://lean-cn-law.com/review.html#bbc3eb2d43ea) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Ecological.lean#L511)
 
 **范围待核** · 风险已出现但尚无损害，能否仅凭第26条罚款？
 
@@ -106,7 +106,7 @@
 
 ### 400 · 《野生动物保护法》第55条
 
-`national_semantic_300:66ed81d6359b` · [原文 2022-12-30](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E4%BF%9D%E6%8A%A4%E6%B3%95/versions/2022-12-30.md#L329) · [历史题面](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/reports/national_300_semantic_audit/07_ecological_environment.md#L43) · [既有认领](https://github.com/lean-cn-law/lean-cn-law/issues/447#issuecomment-7643297765) · [既有 PR](https://github.com/lean-cn-law/lean-cn-law/pull/1642) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/aec06b57bbfac6099a31676ed50ac81cd6174ff3/CnLaw/Findings/NationalZ3Discoveries.lean#L195)
+`national_semantic_300:66ed81d6359b` · [原文 2022-12-30](https://github.com/lean-cn-law/cn-law-files/blob/074a2d8f2715e0c6a9a8bda3c7ede9c1860176f9/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E9%87%8E%E7%94%9F%E5%8A%A8%E7%89%A9%E4%BF%9D%E6%8A%A4%E6%B3%95/versions/2022-12-30.md#L329) · [历史题面](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/reports/national_300_semantic_audit/07_ecological_environment.md#L43) · [既有认领](https://github.com/lean-cn-law/lean-cn-law/issues/447#issuecomment-7643297765) · [既有 PR](https://github.com/lean-cn-law/lean-cn-law/pull/1642) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/447) · [核对定理](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalZ3Discoveries.lean#L195)
 
 **边界复算** · 违法所得增加1元会否必然少罚？
 
