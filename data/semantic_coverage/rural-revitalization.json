@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_05_060",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.local_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.unknown_tier_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.year_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.unreported_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.annual_iff"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.missed_year"
+  },
+  {
+    "law_id": "cn_05_060",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.RuralRevitalization.Reporting",
+    "theorem": "CnLaw.Semantics.RuralRevitalization.inspection_iff"
+  }
+]
