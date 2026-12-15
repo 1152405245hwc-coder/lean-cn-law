@@ -1,0 +1,80 @@
+[
+  {
+    "law_id": "cn_05_045",
+    "article": "14",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.interference_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.grounds_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.no_ground_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.open_ground_pending"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.interference_vs_ground_four"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.termination_required"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.refund_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.unknown_amount"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.no_balance_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.agency_loss_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "66",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.loss_does_not_reduce_refund"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.compensation_iff"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.Tourism.AgencyTermination",
+    "theorem": "CnLaw.Semantics.Tourism.AgencyTermination.dispute_without_termination"
+  }
+]
