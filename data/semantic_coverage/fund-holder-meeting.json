@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_018",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.tenth_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.self_call_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "83",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.two_tenths"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.notice_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.late_and_unannounced"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.first_quorum_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.shortfall_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.window_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.repeat_allowed_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.repeat_quorum_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.repeat_edges"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.general_vote_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.special_vote_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.unknown_type_iff"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.proxy_changes_denominator"
+  },
+  {
+    "law_id": "cn_03_018",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting",
+    "theorem": "CnLaw.Semantics.SecuritiesFunds.HolderMeeting.represented_votes"
+  }
+]
