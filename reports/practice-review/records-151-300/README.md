@@ -2,7 +2,7 @@
 
 2026-12-14 · laazy 整理，AI 参与 · [检索方法](../../../docs/review/practice.md) · [逐条检索式与完整 ID](queries.jsonl) · [台账快照](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/results/unified_defects_ledger.json)
 
-从 [#2071 的 466 条待核线索](https://github.com/lean-cn-law/lean-cn-law/pull/2071) 中按原台账顺序取题，跳过另册详述的编号。序号只在该快照内有效。原假设摘自台账，含待质疑的判断与模型预测，并非复核结论。按短编号查原题、法条及讨论。库内文本标注文件日期，不能据此推断施行日或个案适用版本。
+从 [初筛的 466 条待核线索](../screening-726/pending.jsonl) 中按原台账顺序取题，跳过另册详述的编号。序号只在该快照内有效。原假设摘自台账，含待质疑的判断与模型预测，并非复核结论。按短编号查原题、法条及讨论。库内文本标注文件日期，不能据此推断施行日或个案适用版本。
 
 **未命中 88 条** · **限定范围对照 1 条** · **相近或排除 3 条**。没有足以确认实际利用成功的材料。请独立法学复核者优先核对每条指出的事实差异、规范承接和适用条件，尤其是当时与现行规则是否导致不同结果。此处不登记认领、意见或处置。
 
@@ -48,7 +48,7 @@
 
 **未命中**　查实际农村居民按户发簿依据。旧合作社措辞与现实中是否拒发户口簿要分开。
 
-[原题](https://lean-cn-law.com/review.html#d60755110c4a) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [库内文本 1958-01-09](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%88%B7%E5%8F%A3%E7%99%BB%E8%AE%B0%E6%9D%A1%E4%BE%8B/versions/1958-01-09.md#L45) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Administrative.lean#L911)
+[原题](https://lean-cn-law.com/review.html#d60755110c4a) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/444) · [库内文本 1958-01-09](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%88%B7%E5%8F%A3%E7%99%BB%E8%AE%B0%E6%9D%A1%E4%BE%8B/versions/1958-01-09.md#L45) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Administrative.lean#L905)
 
 ## 165 · 《教育法》第77条 · `61ef340a68b7`
 
@@ -472,7 +472,7 @@
 
 **未命中**　无偿且没有其他收入时比例基数为零。运输、保管与技术服务收入应逐项查，不能以货值替代。
 
-[原题](https://lean-cn-law.com/review.html#eb6e04731a45) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 2018-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%B3%95/versions/2018-12-29.md#L265) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L278)
+[原题](https://lean-cn-law.com/review.html#eb6e04731a45) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 2018-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%BA%A7%E5%93%81%E8%B4%A8%E9%87%8F%E6%B3%95/versions/2018-12-29.md#L265) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L251)
 
 ## 239 · 《人民币管理条例》（2018-03-19）第39条第1款 · `0819c5d75313`
 
@@ -504,7 +504,7 @@
 
 **未命中**　零营业所得不排除存在转移或隐匿财物价值，先穷尽两个备选基数。
 
-[原题](https://lean-cn-law.com/review.html#1d1e97e613a9) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 1997-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%BB%B7%E6%A0%BC%E6%B3%95/versions/1997-12-29.md#L221) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L278)
+[原题](https://lean-cn-law.com/review.html#1d1e97e613a9) · [讨论](https://github.com/lean-cn-law/lean-cn-law/issues/445) · [库内文本 1997-12-29](https://github.com/lean-cn-law/cn-law-files/blob/c1ce140a74022bc0a52bffcd4c327a38954f4a6d/corpus/%E6%B3%95%E5%BE%8B/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E4%BB%B7%E6%A0%BC%E6%B3%95/versions/1997-12-29.md#L221) · [原模型](https://github.com/lean-cn-law/lean-cn-law/blob/8b1bc10459b28039e39d12d66e1c251141e7d16d/CnLaw/Findings/NationalAudit/Economic.lean#L241)
 
 ## 251 · 《公路法》第38条 · `67aa3ef83c7d`
 
