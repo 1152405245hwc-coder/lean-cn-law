@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.demand_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.maturity_irrelevant"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.acceptance_required"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.paid_unknown"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.no_positive_balance"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.last_fen"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "35",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.partial_payment"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.income_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.property_iff"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.no_office"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.supervisor_paths"
+  },
+  {
+    "law_id": "cn_03_020",
+    "article": "36",
+    "module": "CnLaw.Semantics.CivilCommercial.Bankruptcy.EstateRecovery",
+    "theorem": "CnLaw.Semantics.Bankruptcy.EstateRecovery.income_not_property"
+  }
+]
