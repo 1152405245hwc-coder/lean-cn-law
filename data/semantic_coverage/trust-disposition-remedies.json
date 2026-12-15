@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.trustee_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.revocation_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.loss_without_disposition"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.recipient_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.knowledge_at_acceptance"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.loss_alone_insufficient"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.earlier_notice"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.final_day"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.uncertain_trigger"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "22",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.timely_exercise"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.removal_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.gross_without_loss"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "23",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.ordinary_loss_without_removal"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.common_effect_iff"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.no_order"
+  },
+  {
+    "law_id": "cn_03_016",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies",
+    "theorem": "CnLaw.Semantics.Trust.DispositionRemedies.one_applicant"
+  }
+]
