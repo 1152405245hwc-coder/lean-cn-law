@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_07_018",
+    "article": "61",
+    "module": "CnLaw.Findings.NationalAudit.Ecological",
+    "theorem": "CnLaw.Findings.NationalAudit.Ecological.biosecurity_art61_para3_omits_assist_store_possess_use"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Biosafety.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Biosafety.edges1"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Biosafety.edges2"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "75",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.Biosafety.common_positive_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.AlienSpecies",
+    "theorem": "CnLaw.Semantics.Biosecurity.ban_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "60",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.AlienSpecies",
+    "theorem": "CnLaw.Semantics.Biosecurity.excluded_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.AlienSpecies",
+    "theorem": "CnLaw.Semantics.Biosecurity.introduction"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.AlienSpecies",
+    "theorem": "CnLaw.Semantics.Biosecurity.recovery_cases"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.AlienSpecies",
+    "theorem": "CnLaw.Semantics.Biosecurity.shared_fine_iff"
+  },
+  {
+    "law_id": "cn_07_018",
+    "article": "81",
+    "module": "CnLaw.Semantics.Ecology.Biosecurity.AlienSpecies",
+    "theorem": "CnLaw.Semantics.Biosecurity.approval_pending"
+  }
+]
