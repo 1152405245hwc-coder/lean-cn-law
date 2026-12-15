@@ -1,0 +1,56 @@
+[
+  {
+    "law_id": "cn_05_034",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.permitDue_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.filing_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "25",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.concurrent_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.enforcement_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.fineFits_iff"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.missing_gain"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.fixed_equivalence"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.band_order"
+  },
+  {
+    "law_id": "cn_05_034",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.Ports.Operation",
+    "theorem": "CnLaw.Semantics.Ports.Operation.cross_band_iff"
+  }
+]
