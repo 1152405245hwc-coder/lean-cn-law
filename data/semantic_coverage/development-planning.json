@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_02_056",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
+    "theorem": "CnLaw.Semantics.DevelopmentPlanning.shortest_route"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
+    "theorem": "CnLaw.Semantics.DevelopmentPlanning.route_preserved"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
+    "theorem": "CnLaw.Semantics.DevelopmentPlanning.missing_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "20",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
+    "theorem": "CnLaw.Semantics.DevelopmentPlanning.without_approval"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
+    "theorem": "CnLaw.Semantics.DevelopmentPlanning.duties_iff"
+  },
+  {
+    "law_id": "cn_02_056",
+    "article": "21",
+    "module": "CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment",
+    "theorem": "CnLaw.Semantics.DevelopmentPlanning.failure_iff"
+  }
+]
