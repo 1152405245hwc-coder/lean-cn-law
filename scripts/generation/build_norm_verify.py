@@ -1191,51 +1191,70 @@ def full_article_conclusion(units: dict[str,str], mappings: list[dict], records:
                 "readableRecords":bool(records and all(r["quote"] for r in records))}
     whole = units["0"]
     material = {i for i,c in enumerate(whole) if not c.isspace() and c not in "，。；：、！？（）,.!?;:"}
-    # The printed ordinal is an address, not a legal word. Only remove a
-    # prefix recognized by the pinned parser as that exact numbered child,
-    # with a unique location in the article; never strip numbers in sentences.
+    # Recover addresses from the pinned paragraph/item structure, not from
+    # occurrences of a unit's text elsewhere in the article. Require the exact
+    # full paragraph sequence before assigning any paragraph or child offset.
     from parsers import ITEM_RE, parse_cn_numeral
-    for path, unit in units.items():
-        if "." not in path:
-            continue
-        label = ITEM_RE.match(unit)
-        if (label and str(parse_cn_numeral(label.group(1) or label.group(2))) == path.rsplit(".",1)[-1]
-                and unit in whole and whole.find(unit) == whole.rfind(unit)):
-            start = whole.index(unit)
-            material.difference_update(range(start,start+label.end()))
+    unit_offsets = {"0": 0}
+    paragraphs = [path for path in units if path != "0" and "." not in path]
+    ordered = [str(i) for i in range(1,len(paragraphs)+1)]
+    if set(paragraphs) == set(ordered) and "\n".join(units[p] for p in ordered) == whole:
+        offset = 0
+        for path in ordered:
+            unit = units[path]
+            unit_offsets[path] = offset
+            items = []
+            cursor = 0
+            for line in unit.split("\n"):
+                # The first block is p.text; only subsequent printed item
+                # headers introduce p.items, including their continuation lines.
+                label = ITEM_RE.match(line) if cursor else None
+                if label:
+                    number = parse_cn_numeral(label.group(1) or label.group(2))
+                    items.append((number,cursor,label.end()))
+                cursor += len(line)+1
+            counts = Counter(number for number,_,_ in items)
+            for index,(number,start,prefix) in enumerate(items):
+                end = items[index+1][1]-1 if index+1 < len(items) else len(unit)
+                child = f"{path}.{number}"
+                if number and counts[number] == 1 and units.get(child) == unit[start:end]:
+                    unit_offsets[child] = offset+start
+                    # Strip only this trusted child's printed address. Numerals
+                    # in its body, or in an unlocated child, remain material.
+                    material.difference_update(range(offset+start,offset+start+prefix))
+            offset += len(unit)+1
 
     def positions(path, quote, spans, verified_layout=False):
         unit = units.get(path)
-        if (verified_layout and quote and unit and "\n" in unit and
-                unit.replace("\n", "") == quote and unit in whole and
-                whole.find(unit) == whole.rfind(unit)):
+        start = unit_offsets.get(path)
+        if start is None or not quote or not unit:
+            return set()
+        if verified_layout and "\n" in unit and unit.replace("\n", "") == quote:
             # A successful typed projection already verified its explicitly
             # declared printed-line joining. Preserve original source offsets;
             # no words, spaces or punctuation are normalized here.
             original = [i for i, char in enumerate(unit) if char != "\n"]
-            start = whole.index(unit)
             return {start + original[i] for a,b in spans for i in range(a,b)
                     if 0 <= i < len(original)}
-        if (not quote or not unit or quote not in unit or unit.find(quote) != unit.rfind(quote)
-                or unit not in whole or whole.find(unit) != whole.rfind(unit)):
+        if quote not in unit or unit.find(quote) != unit.rfind(quote):
             return set()
-        start = whole.index(unit) + unit.index(quote)
+        start += unit.index(quote)
         return {start+i for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
 
     def candidate_positions(path, quote, spans):
         # Bound uncertainty without crediting any candidate as mapped/extracted.
-        # Both the unit and its excerpt may have overlapping occurrences.
+        # Repeated/overlapping excerpts stay within their trusted structural unit.
         unit = units.get(path)
-        if not quote or not unit:
+        offset = unit_offsets.get(path)
+        if offset is None or not quote or not unit:
             return set()
         def starts(text, part):
             start = text.find(part)
             while start >= 0:
                 yield start
                 start = text.find(part, start+1)
-        offsets = {start+i for start in starts(unit,quote)
-                   for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
-        return {start+i for start in starts(whole,unit) for i in offsets}
+        return {offset+start+i for start in starts(unit,quote)
+                for a,b in spans for i in range(a,b) if 0 <= i < len(quote)}
 
     mapped = set()
     possible = set()
