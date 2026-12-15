@@ -14,6 +14,7 @@ namespace CnLaw.Semantics.Shared.ActionVocabulary
 @[legal_auxiliary "跨法抽象行为概念，不代表任何具体法定职权"]
 inductive Action where
   | examine | approve | change | revoke | decide | prescribe
+  | invest | leaseOut | contractOut | distribute
   | elect | appoint | remove | nominate | submit | file | enact | amend | supplement
   | publish | sign | issue | interpret | supervise | implement | lead | manage | assign
   | divide | prepare | execute | protect | guarantee | represent | conduct
