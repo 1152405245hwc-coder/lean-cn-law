@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_065",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.ban_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "53",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.intent_pending_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.stop_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.fine_power_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.positive_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.missing_value"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.exists_positive_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FoodSecurity.Seedlings",
+    "theorem": "CnLaw.Semantics.FoodSecurity.Seedlings.above_cap"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.GrainInfrastructure.admissible_iff"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.GrainInfrastructure.edges1"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.GrainInfrastructure.edges2"
+  },
+  {
+    "law_id": "cn_05_065",
+    "article": "68",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Economic",
+    "theorem": "CnLaw.Semantics.FixedFine.GrainInfrastructure.common_positive_iff"
+  }
+]
