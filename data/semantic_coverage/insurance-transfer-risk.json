@@ -1,0 +1,110 @@
+[
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.notice_due_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.failure_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.succession_despite_exception"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.transfer_defence_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.either_notice_blocks"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.missing_cause"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.unproved_notice_failure"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "50",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.bar_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.receipt_clock"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.no_receipt"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.voyage_boundary"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "49",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.refund_balance"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.voyage_change"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.unproved_increase"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.general_defence_iff"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.defence_needs_duty"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.unrelated_accident"
+  },
+  {
+    "law_id": "cn_03_010",
+    "article": "52",
+    "module": "CnLaw.Semantics.CivilCommercial.Insurance.TransferRisk",
+    "theorem": "CnLaw.Semantics.Insurance.TransferRisk.different_causes"
+  }
+]
