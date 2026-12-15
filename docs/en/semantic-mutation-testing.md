@@ -1,5 +1,7 @@
 # Semantic Proof Mutation Testing for Lean 4 Legal Models
 
+The [local theorem repair experiment](semantic-llm-repair.md) includes offline replay without a model.
+
 [Mutation engine](../../scripts/semantic_mutation_check.py) · [8-department benchmark report](../../reports/semantic_mutation_benchmark.md) · [Benchmark JSON](../../results/semantic_mutation/benchmark.json) · [Unit tests](../../scripts/tests/test_semantic_mutation_check.py) · [中文](../semantic-mutation-testing.md)
 
 In [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739), community contributor `@zaenzhang` raised a foundational question for legal formalization: **if a key statutory condition in a Lean 4 legal model is altered—even enough to change the final legal calculation—will the existing Lean proofs catch it?**
@@ -76,3 +78,28 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 ```
 
 Contributors are warmly invited to extend [`scripts/semantic_mutation_check.py`](../../scripts/semantic_mutation_check.py) with additional legal-domain mutation operators (such as `min`↔`max` floor/cap swaps, rounding-direction flips, calendar-day `±1` start-point shifts, and automated boundary-anchor suggestions for surviving mutants).
+
+## 5. What changed in the surviving mutants?
+
+Following [#1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739), the [replay tool](../../scripts/semantic_survivor_feedback.py) checks survivors against [fixed observations](../../scripts/semantic_survivor_cases.py). Run only in a trusted checkout. Build the imports first. No model key is required. The source modules and historical benchmark stay untouched.
+
+```sh
+lake build CnLaw.Semantics.Social.LaborContract.Basic CnLaw.Semantics.Constitutional.Legislation.RecordReview
+python scripts/semantic_survivor_feedback.py --list
+python scripts/semantic_survivor_feedback.py --case social-03 --case constitutional-03
+python scripts/semantic_survivor_feedback.py --jobs 4 > survivor-feedback.json
+```
+
+Replay checks the survivor set, verifies each selected module's SHA-256 and regenerates the edit fingerprint with the original engine. The original model must pass the fixed assertion. The mutant must pass the module's existing proofs, fail that same assertion and then prove a different output in Lean. Each run checks only the selected modules. It neither rebuilds downstream consumers nor replaces the eight-department benchmark.
+
+| Case | Control and observation |
+|---|---|
+| `social-03` | Both versions give 0 for a two-month fixed term. At exactly three months, changing `<` to `≤` drops the probation cap from 1 month to 0. |
+| `constitutional-03` | Dropping one applicant changes `requestBody .stateCouncil` from true to false. The result for `.otherStateOrgan` stays false. |
+| `economic-14` | Both validators reject 13 months. Direct calls return 480000 and 520000 fen. Both versions prove the same formula for every input satisfying `valid`. |
+| `social-24` | Both versions prove that the additional wage period equals `min (n - 1) 11` for every natural number `n`. Changing the comparison at one month preserves the result. |
+| `property-control` | Separate synthetic control excluded from benchmark totals. With notice on day 100, the edit changes `none` to `some 0` on day 159. Day 160 still yields `some 1` (fen). |
+
+**Replay snapshot (Lean 4.36.0, base `34657066`)**. Of 167 valid historical mutants, 32 survived. All 32 survived the existing module proofs again. Added assertions distinguished 31 outputs. The 30 `changed` cases cover 24 model computations, 3 input validators and 3 research proposals. One case was `outside_valid_only`. The remaining `equivalent` case has a universal proof. These regression checks target known edits. They do not estimate detection on unseen mutants, establish a statutory defect or constitute legal review.
+
+**Reading the feedback**. Version 1 JSON includes the separate control in `cases` when selected. Verify `source_sha256` and `fingerprint`, then inspect `input`, `expected`, `observed` and `control`. Use `assertion` to check the original behavior and `counterexample` to locate a difference. Totals cover only selected benchmark rows. Exit 0 means every selected case has a verdict. Exit 1 indicates an `inconclusive` row (see `stage` and `diagnostic`). Exit 2 indicates an argument, provenance or toolchain preflight error. A missing witness, timeout or compile error cannot prove equivalence. The tool identifies potential gaps in model constraints and never edits theorems.

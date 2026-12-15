@@ -23,7 +23,7 @@ class ConformanceTest(unittest.TestCase):
             ["lake", "env", sys.executable, "-c", "import os; print(os.environ['LEAN_PATH'])"],
             cwd=ROOT, text=True).strip()
 
-    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None):
+    def audit(self, body, discover=False, strict_validity=False, extra_modules=(), structures=None, complete_sources=None, new_gate_advisory=False):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / (MODULE.replace(".", "/") + ".lean")
@@ -63,11 +63,31 @@ class ConformanceTest(unittest.TestCase):
                               "import CnLawNormVerify.Conformance\n" +
                               f'\n#eval auditSemantics ["{MODULE}"] {json.dumps(str(root.as_posix()))}' + (" true true" if strict_validity else " false false" if structures is not None else "")
                               + (" " + structures if structures is not None else "")
-                              + (" " + complete_sources if complete_sources is not None else "") + "\n", encoding="utf-8")
+                              + (" " + complete_sources if complete_sources is not None else "")
+                              + (" [] [] true" if new_gate_advisory else "") + "\n", encoding="utf-8")
             env = os.environ.copy()
             env["LEAN_PATH"] = tmp + os.pathsep + self.lean_path
             return subprocess.run(["lean", str(driver)], cwd=ROOT, env=env,
                                   capture_output=True, text=True)
+
+    def test_normverify_deferral_is_compiled_request_not_approval(self):
+        source = """
+namespace DeferralDiscoveryFixture
+@[legal_model, norm_verify_defer "manual review required"] def requested : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.registered "fixture", "v1", 96, "1"⟩, "fixture quotation"⟩,
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }, 1⟩
+@[legal_model] def ordinary : LegalModel Nat :=
+  ⟨{ source := ⟨⟨.registered "fixture", "v1", 97, "1"⟩, "ordinary quotation"⟩,
+     methods := [.literal], conclusion := "fixture", scopeNote := "fixture" }, 2⟩
+end DeferralDiscoveryFixture
+"""
+        result = self.audit(source, discover=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        rows = {r["declaration"].split(".")[-1]: r for r in
+                (json.loads(line) for line in result.stdout.splitlines() if line.startswith("{"))
+                if r.get("directModel")}
+        self.assertEqual(rows["requested"]["normDeferralRequest"], "manual review required")
+        self.assertIsNone(rows["ordinary"]["normDeferralRequest"])
 
     def test_article_identity_new_constructors_and_legacy_pair_gate(self):
         good = """
@@ -105,6 +125,155 @@ end ArticleIdentityFixture
             self.audit(good.replace('.dotted 91 "03"', '.dotted 91 "3.1"'))
         with self.assertRaises(subprocess.CalledProcessError):
             self.audit(good.replace(".inserted 91 3", ".inserted 91 0"))
+
+    def test_organization_identity_requires_bound_name_owner(self):
+        good = """
+namespace OrganizationFixture
+open CnLaw.Organization
+@[legal_model] def organ : OrgId := ⟨"fixture-organ"⟩
+@[legal_model] def identity : LegalModel OrgId :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture", "v1", 1, "1"⟩, "Fixture organ, also called A."⟩,
+     methods := [.literal], conclusion := "one identity", scopeNote := "fixture only" }, organ⟩
+@[legal_model, legal_organization] def names : IdentityNames identity :=
+  ⟨["Fixture organ", "A"], by decide, by decide, by decide, false, []⟩
+@[legal_model] def matchesActor (actor : OrgId) := actor == organ
+@[legal_model] def matchesBinding : LegalModel (OrgId → Bool) :=
+  ⟨identity.reading, matchesActor⟩
+end OrganizationFixture
+"""
+        result = self.audit(good, strict_validity=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        discovered = self.audit(good, discover=True)
+        self.assertEqual(discovered.returncode, 0, discovered.stdout + discovered.stderr)
+        self.assertTrue(any(row.get("kind") == "organization_mapping"
+                            for row in (json.loads(line) for line in discovered.stdout.splitlines() if line.startswith("{"))))
+        coordinated = good.replace("Fixture organ, also called A.", "Fixture and another organ.")
+        coordinated = coordinated.replace('["Fixture organ", "A"]', '["Fixture organ"]')
+        coordinated = coordinated.replace("false, []⟩", 'false, [("Fixture organ",["Fixture ","organ"])]⟩')
+        result = self.audit(coordinated, strict_validity=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = self.audit(coordinated.replace('["Fixture ","organ"]','["Missing ","organ"]'), strict_validity=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("organization mapping requires", result.stdout + result.stderr)
+        for body, expected in [
+            (good.replace(", legal_organization", ""), "missing source-bound legal_organization"),
+            (good.replace('"Fixture organ", "A"', '"not in quote", "A"'), "organization mapping requires"),
+            (good.replace("actor == organ", 'actor == (⟨"fixture-organ"⟩ : OrgId)'),
+             "raw organization identity/category construction"),
+            (good.replace("end OrganizationFixture", """
+@[legal_auxiliary "not an owner"] def raw : OrgType := ⟨"new-class"⟩
+end OrganizationFixture"""), "raw organization identity/category construction"),
+        ]:
+            with self.subTest(expected=expected):
+                result = self.audit(body, strict_validity=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout + result.stderr)
+        raw = good.replace("actor == organ", 'actor == (⟨"fixture-organ"⟩ : OrgId)')
+        transitional = self.audit(raw, strict_validity=True, new_gate_advisory=True)
+        self.assertEqual(transitional.returncode, 0, transitional.stdout + transitional.stderr)
+        self.assertIn("REVIEW transition #2074", transitional.stdout)
+        old_error = self.audit(raw.replace('"v1", 1, "1"', '"v1", ⟨1,0⟩, "1"'),
+                               strict_validity=True, new_gate_advisory=True)
+        self.assertNotEqual(old_error.returncode, 0)
+        self.assertIn("legacy pair constructor", old_error.stdout)
+        duplicate = good.replace("end OrganizationFixture", """
+@[legal_model] def copy : OrgId := ⟨"fixture-organ"⟩
+@[legal_model] def copyIdentity : LegalModel OrgId := ⟨identity.reading, copy⟩
+@[legal_model, legal_organization] def copyNames : IdentityNames copyIdentity :=
+  ⟨["Fixture organ"], by decide, by decide, by decide, false, []⟩
+end OrganizationFixture""")
+        result = self.audit(duplicate)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("organization mapping requires", result.stdout + result.stderr)
+
+    def test_organization_duplicate_across_unrelated_modules(self):
+        def owner(namespace):
+            return f"""import CnLaw.Kernel.LegalModel.Attributes
+open CnLaw CnLaw.Organization
+namespace {namespace}
+@[legal_model] def organ : OrgId := ⟨"same-identity"⟩
+@[legal_model] def identity : LegalModel OrgId :=
+  ⟨{{ source := ⟨⟨.pending "fixture" "Fixture", "v1", 1, "1"⟩, "Organ"⟩,
+      methods := [.literal], conclusion := "identity", scopeNote := "fixture" }}, organ⟩
+@[legal_model, legal_organization] def names : IdentityNames identity :=
+  ⟨["Organ"], by decide, by decide, by decide, false, []⟩
+end {namespace}
+"""
+        left, right = "CnLaw.Semantics.Shared.OrgOwnerA", "CnLaw.Semantics.Shared.OrgOwnerB"
+        results = self.audit_edition_cases([(left, owner("OrgOwnerA")), (right, owner("OrgOwnerB"))],
+                                            [([left], False), ([right], False)])
+        for result in results:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("duplicate organization key", result.stdout + result.stderr)
+
+    def test_registered_organization_names_require_reused_typed_roles(self):
+        owner = "CnLaw.Semantics.Shared.KnownOrganization"
+        consumer = "CnLaw.Semantics.Shared.OrganizationConsumer"
+        owner_body = """import CnLaw.Kernel.LegalModel.Attributes
+open CnLaw CnLaw.Organization
+namespace KnownOrganization
+@[legal_model] def organ : OrgId := ⟨"canonical-identity"⟩
+@[legal_model] def identity : LegalModel OrgId :=
+  ⟨{ source := ⟨⟨.pending "a" "Fixture A", "v1", 1, "1"⟩, "Named institution"⟩,
+     methods := [.literal], conclusion := "identity", scopeNote := "fixture" }, organ⟩
+@[legal_model, legal_organization] def names : IdentityNames identity :=
+  ⟨["Named institution"], by decide, by decide, by decide, false, []⟩
+end KnownOrganization
+"""
+        consumer_body = f"""import {owner}
+open CnLaw CnLaw.Organization
+namespace OrganizationConsumer
+@[legal_model, legal_non_action] inductive Actor where | named deriving DecidableEq
+@[legal_model] def actors : LegalModel (List Actor) :=
+  ⟨{{ source := ⟨⟨.pending "b" "Fixture B", "v2", 2, "1"⟩, "Named institution"⟩,
+     methods := [.literal], conclusion := "actor", scopeNote := "fixture" }}, [.named]⟩
+@[legal_model] def labels : LegalModel.EnumerationMapping actors :=
+  ⟨[("Named institution",[.named])], by decide, by decide, by decide, by decide⟩
+"""
+        good = """@[legal_model, legal_organization_use] def uses : OrganizationReferences labels :=
+  ⟨fun | .named => some (.organization KnownOrganization.organ)⟩
+"""
+        for adapter, passes in [("",False),(good,True),
+                                (good.replace("some (.organization KnownOrganization.organ)","none"),False)]:
+            with self.subTest(adapter=adapter):
+                result = self.audit_edition_modules([(owner,owner_body),(consumer,consumer_body+adapter+"end OrganizationConsumer")],[consumer])
+                if passes:
+                    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode,0)
+                    self.assertIn("requires a source-bound legal_organization_use",result.stdout+result.stderr)
+        # A new edition can legitimately name the same canonical identity by
+        # explicit projection. It does not maintain another raw string key.
+        reuse = consumer_body[:consumer_body.index("@[legal_model, legal_non_action]")]+"""
+@[legal_model] def reused : LegalModel OrgId :=
+  ⟨{ source := ⟨⟨.pending "b" "Fixture B", "v2", 2, "1"⟩, "Named institution"⟩,
+     methods := [.literal], conclusion := "same legal identity", scopeNote := "fixture" }, KnownOrganization.identity.expected⟩
+@[legal_model, legal_organization] def reusedNames : IdentityNames reused :=
+  ⟨["Named institution"], by decide, by decide, by decide, false, []⟩
+end OrganizationConsumer
+"""
+        result = self.audit_edition_modules([(owner,owner_body),(consumer,reuse)],[consumer])
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        # A new key cannot evade the existing concrete name registration.
+        duplicate = consumer_body[:consumer_body.index("@[legal_model, legal_non_action]")]+"""
+@[legal_model] def duplicate : OrgId := ⟨"different-key"⟩
+@[legal_model] def duplicateIdentity : LegalModel OrgId :=
+  ⟨{ source := ⟨⟨.pending "b" "Fixture B", "v2", 2, "1"⟩, "Named institution"⟩,
+     methods := [.literal], conclusion := "identity", scopeNote := "fixture" }, duplicate⟩
+@[legal_model, legal_organization] def duplicateNames : IdentityNames duplicateIdentity :=
+  ⟨["Named institution"], by decide, by decide, by decide, false, []⟩
+"""
+        result = self.audit_edition_modules([(owner,owner_body),(consumer,duplicate+"end OrganizationConsumer")],[consumer])
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("registered organization name",result.stdout+result.stderr)
+        distinction = """@[legal_model] def distinction : LegalModel (OrgId × OrgId) :=
+  ⟨{ source := ⟨⟨.pending "b" "Fixture B", "v2", 3, "1"⟩, "Two distinct same-named institutions in separate jurisdictions"⟩,
+     methods := [.literal], conclusion := "distinct identities", scopeNote := "synthetic separate territories" },
+    (KnownOrganization.organ,duplicate)⟩
+@[legal_model, legal_organization_distinction] def difference : IdentityDistinction distinction := ⟨by decide⟩
+"""
+        result = self.audit_edition_modules([(owner,owner_body),(consumer,duplicate+distinction+"end OrganizationConsumer")],[consumer])
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
     def test_shared_requires_classification_and_bound_models(self):
         result = self.audit('''
@@ -420,7 +589,7 @@ def probeSec : Sec :=
 def probeItem : Item :=
   { loc := ⟨probeSec, "1", some 0⟩
     rules := [{ kind := .power, who := "actor", what := "one and two", quote := "one and two" }] }
-def probeSnapshot : Snapshot := ⟨"fixture", "2020-01-01", [probeItem]⟩
+def probeSnapshot : Snapshot := { law := "fixture", edition := "2020-01-01", items := [probeItem] }
 def projection : LegalModel.EnumerationProjection model :=
   { relation := .authority, paragraphRelations := [.authority], actor := "actor", prerequisites := []
     decode := fun s => if s == "one and two" then some [1,2] else if s == "two and one" then some [2,1] else none
@@ -932,6 +1101,161 @@ end SourceCoverageFixture
         self.assertIn("SourceCoverageFixture.second", second["models"])
         self.assertNotIn("SourceCoverageFixture.first", second["models"])
 
+    def test_retained_editions_expand_distinct_sources_without_default_inheritance(self):
+        fixture = """
+namespace RetainedFixture
+inductive V where | old | retained | changed | unknown deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"fixture", [(.old, ⟨⟨"fixture","v1"⟩,"Fixture"⟩),
+    (.retained, ⟨⟨"fixture","v2"⟩,"Fixture"⟩),
+    (.changed, ⟨⟨"fixture","v3"⟩,"Fixture"⟩),
+    (.unknown, ⟨⟨"fixture","v4"⟩,"Fixture"⟩)], by decide, by decide, by decide, by decide, []⟩
+@[legal_model] def value (n : Nat) := n
+@[legal_versioned_model] def versioned :=
+  LegalModel.Versioned.fromEditions family value [
+    .retained [.old,.retained] 1 "1" "same"
+      (fun source => { source := source, methods := [.literal], conclusion := "same", scopeNote := "fixture" }) 1,
+    .at .changed 1 "1" "changed"
+      (fun source => { source := source, methods := [.literal], conclusion := "changed", scopeNote := "fixture" }) 2]
+example : LegalModel.expectedAtEdition? family versioned.rules .old = some 1 ∧
+    LegalModel.expectedAtEdition? family versioned.rules .retained = some 1 ∧
+    LegalModel.expectedAtEdition? family versioned.rules .changed = some 2 ∧
+    LegalModel.expectedAtEdition? family versioned.rules .unknown = none := by decide
+end RetainedFixture
+"""
+        result = self.audit(fixture, discover=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines() if line.startswith("{")]
+        cases = sorted((r for r in rows if r["declaration"].startswith("RetainedFixture.versioned.case")
+                 and r.get("directModel")), key=lambda r: r["declaration"])
+        self.assertEqual([r["edition"] for r in cases], ["v1", "v2", "v3"])
+        self.assertEqual([r["quotation"] for r in cases], ["same", "same", "changed"])
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.audit(fixture.replace("[.old,.retained]", "[.old,.old,.retained]"), discover=True)
+
+    def test_versioned_mapping_reuses_only_same_text_and_same_value(self):
+        fixture = """
+namespace MappingReuseFixture
+inductive V where | old | retained | textChanged | valueChanged deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"fixture", [(.old, ⟨⟨"fixture","v1"⟩,"Fixture"⟩),
+    (.retained, ⟨⟨"fixture","v2"⟩,"Fixture"⟩),
+    (.textChanged, ⟨⟨"fixture","v3"⟩,"Fixture"⟩),
+    (.valueChanged, ⟨⟨"fixture","v4"⟩,"Fixture"⟩)], by decide, by decide, by decide, by decide, []⟩
+@[legal_versioned_model] def group :=
+  LegalModel.Versioned.fromEditions family (fun (xs : List Nat) => xs) [
+    .retained [.old,.retained] 1 "1" "registered name"
+      (fun source => { source := source, methods := [.literal], conclusion := "same", scopeNote := "fixture" }) [1],
+    .at .textChanged 1 "1" "new name"
+      (fun source => { source := source, methods := [.literal], conclusion := "text changed", scopeNote := "fixture" }) [1],
+    .at .valueChanged 1 "1" "registered name"
+      (fun source => { source := source, methods := [.literal], conclusion := "value changed", scopeNote := "fixture" }) [2]]
+    (namedProjections := [(.old,"first"),(.textChanged,"textVariant"),(.valueChanged,"valueVariant")])
+@[legal_model, legal_versioned_mapping group] def mapping : LegalModel.EnumerationMapping first :=
+  ⟨[("registered name",[1])],by decide,by decide,by decide,by decide⟩
+"""
+        missing = self.audit(fixture + "\nend MappingReuseFixture\n", strict_validity=True)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("versioned mapping is missing for changed or unmatched case", missing.stdout)
+        complete = fixture + """
+@[legal_model] def textMapping : LegalModel.EnumerationMapping textVariant :=
+  ⟨[("new name",[1])],by decide,by decide,by decide,by decide⟩
+@[legal_model] def valueMapping : LegalModel.EnumerationMapping valueVariant :=
+  ⟨[("registered name",[2])],by decide,by decide,by decide,by decide⟩
+example : group.case1.sharedMapping.entries = mapping.entries := by decide
+end MappingReuseFixture
+"""
+        result = self.audit(complete, strict_validity=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        discovered = self.audit(complete, discover=True)
+        self.assertEqual(discovered.returncode, 0, discovered.stdout + discovered.stderr)
+        rows = [json.loads(line) for line in discovered.stdout.splitlines() if line.startswith("{")]
+        cases = {r["edition"]:r for r in rows if r.get("directModel") and r.get("edition")}
+        self.assertEqual(set(cases), {"v1","v2","v3","v4"})
+        self.assertEqual([x["terms"] for x in cases["v2"]["mappedText"]],[["registered name"]])
+        self.assertEqual([x["terms"] for x in cases["v3"]["mappedText"]],[["new name"]])
+
+    def test_mapping_default_proofs_reject_missing_and_duplicate_terms(self):
+        fixture = """
+namespace MappingProofFixture
+@[legal_model] def model : LegalModel (List Nat) :=
+  ⟨{ source := ⟨⟨.pending "fixture" "Fixture", "v1", 1, "1"⟩, "first second"⟩,
+     methods := [.literal], conclusion := "two values", scopeNote := "fixture" }, [1,2]⟩
+@[legal_model] def mapping : LegalModel.EnumerationMapping model :=
+  { entries := [("first",[1]),("second",[2])] }
+end MappingProofFixture
+"""
+        self.assertEqual(self.audit(fixture, discover=True).returncode, 0)
+        for replacement, field in (
+            ('[("first",[1])]', "complete"),
+            ('[("first",[1]),("first",[2])]', "distinctTerms"),
+            ('[("first",[1]),("second",[1])]', "distinctValues"),
+            ('[("",[1]),("second",[2])]', "termsPresent"),
+        ):
+            with self.subTest(field=field):
+                invalid = fixture.replace('[("first",[1]),("second",[2])]', replacement)
+                with self.assertRaises(subprocess.CalledProcessError) as failed:
+                    self.audit(invalid, discover=True)
+                self.assertIn(field, failed.exception.stdout + failed.exception.stderr)
+
+    def test_identical_version_cases_must_use_retained(self):
+        fixture = """
+namespace RedundantCaseFixture
+inductive V where | v1 | v2 deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"fixture", [(.v1, ⟨⟨"fixture","one"⟩,"Fixture"⟩),
+    (.v2, ⟨⟨"fixture","two"⟩,"Fixture"⟩)], by decide, by decide, by decide, by decide, []⟩
+@[legal_versioned_model] def group :=
+  LegalModel.Versioned.fromEditions family (fun (n : Nat) => n) [
+    .at .v1 1 "1" "same"
+      (fun source => { source := source, methods := [.literal], conclusion := "same", scopeNote := "fixture" }) 1,
+    .at .v2 1 "1" "same"
+      (fun source => { source := source, methods := [.literal], conclusion := "same", scopeNote := "fixture" }) 1]
+end RedundantCaseFixture
+"""
+        duplicate = self.audit(fixture, strict_validity=True)
+        self.assertNotEqual(duplicate.returncode, 0)
+        self.assertIn("use one retained case", duplicate.stdout)
+        transitional = self.audit(fixture, strict_validity=True, new_gate_advisory=True)
+        self.assertEqual(transitional.returncode, 0, transitional.stdout + transitional.stderr)
+        self.assertIn("REVIEW transition #2074", transitional.stdout)
+        retained = fixture.replace('.at .v1 1 "1" "same"', '.retained [.v1,.v2] 1 "1" "same"')
+        retained = retained.replace(',\n    .at .v2 1 "1" "same"\n      (fun source => { source := source, methods := [.literal], conclusion := "same", scopeNote := "fixture" }) 1', '')
+        result = self.audit(retained, strict_validity=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        changed = self.audit(fixture.replace('.at .v2 1 "1" "same"', '.at .v2 1 "1" "changed"'), strict_validity=True)
+        self.assertEqual(changed.returncode, 0, changed.stdout + changed.stderr)
+        distinct = self.audit(fixture.replace('}) 1]', '}) 2]'), strict_validity=True)
+        self.assertEqual(distinct.returncode, 0, distinct.stdout + distinct.stderr)
+        reading = self.audit(fixture.replace('scopeNote := "fixture" }) 1]', 'scopeNote := "different evidence" }) 1]'), strict_validity=True)
+        self.assertEqual(reading.returncode, 0, reading.stdout + reading.stderr)
+        self.assertIn("different readings", reading.stdout)
+
+    def test_versioned_public_alias_uses_edition_key_not_case_index(self):
+        fixture = """
+namespace NamedProjectionFixture
+inductive V where | v1 | v2 | unused deriving DecidableEq
+@[legal_edition_family] def family : Edition.Family V :=
+  ⟨"fixture", [(.v1, ⟨⟨"fixture","one"⟩,"Fixture"⟩),
+    (.v2, ⟨⟨"fixture","two"⟩,"Fixture"⟩),
+    (.unused, ⟨⟨"fixture","unused"⟩,"Fixture"⟩)], by decide, by decide, by decide, by decide, []⟩
+@[legal_versioned_model] def group :=
+  LegalModel.Versioned.fromEditions family (fun (n : Nat) => n) [
+    .retained [.v2,.v1] 1 "1" "same"
+      (fun source => { source := source, methods := [.literal], conclusion := "same", scopeNote := "fixture" }) 1]
+    (namedProjections := [(.v1,"published")])
+example : published.provision.edition = "one" ∧ group.case0.provision.edition = "two" := by decide
+end NamedProjectionFixture
+"""
+        result = self.audit(fixture, discover=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        invalid = fixture.replace('(.v1,"published")','(.unused,"published")')
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.audit(invalid, discover=True)
+        duplicate = fixture.replace('(.v1,"published")','(.v1,"published"),(.v1,"other")')
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.audit(duplicate, discover=True)
+
     def test_versioned_source_projection_is_not_a_normative_model_dependency(self):
         fixture = """
 namespace VersionSourceFixture
@@ -971,7 +1295,7 @@ import CnLawNormVerify.Adapter
 open CnLaw CnLawNormVerify NormSemanticsPilot
 def parent := (CnLawNational.N.Constitution.S001.items.find? (fun i =>
   i.loc.sec.articleId == (.ordinary 67))).get!
-def snap : Snapshot := ⟨"cn_01_001","2018-03-11",[parent]⟩
+def snap : Snapshot := { law := "cn_01_001", edition := "2018-03-11", items := [parent] }
 def source : LawSource.SourceText :=
   ⟨⟨.registered "cn_01_001","2018-03-11",(.ordinary 67),"1.9"⟩,
     "（九）在全国人民代表大会闭会期间，根据国务院总理的提名，决定部长、委员会主任、审计长、秘书长的人选；"⟩

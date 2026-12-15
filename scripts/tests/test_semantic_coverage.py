@@ -142,6 +142,60 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(data["total"], 2)
         self.assertEqual([r["law_id"] for r in data["statutes"]], ["cn_06_001"])
 
+    def test_article_report_counts_keys_not_witnesses(self):
+        self.write_records(self.first, {**self.second, "article": "17_1"})
+        report = sc.article_report("cn_05_001", ["17", "17_1"], root=self.root)
+        self.assertEqual(report["national_registered_articles"], 1)
+        self.assertEqual(report["registered_in_selection"], 1)
+        plain, inserted = report["articles"]
+        self.assertEqual(plain, {"article": "17", "witnesses": []})
+        self.assertEqual(inserted["article"], "17_1")
+        self.assertEqual([w["theorem"] for w in inserted["witnesses"]], ["Rules.double", "Rules.extra"])
+        self.assertEqual(inserted["witnesses"][0]["path"], "CnLaw/Semantics/Economic/Proof.lean")
+        self.write_records(self.first, self.second)
+        single = sc.article_report("cn_05_001", ["17", "17"], root=self.root)
+        self.assertEqual((single["national_registered_laws"], single["national_registered_articles"]), (1, 2))
+        self.assertEqual([r["article"] for r in single["articles"]], ["17"])
+        self.write_records(self.first, {**self.second, "law_id": "cn_06_001", "article": "17_1"})
+        other = sc.article_report("cn_06_001", root=self.root)
+        self.assertEqual(other["national_registered_articles"], 2)
+        self.assertEqual(other["articles"][1]["witnesses"][0]["theorem"], "Rules.extra")
+
+    def test_unregistered_law_preserves_real_keys_without_implying_availability(self):
+        path = self.root / "CnLawNational/S/Social/S001/Part001.lean"
+        with path.open("a", encoding="utf-8") as handle:
+            for key in ("art100", "art17_10", "art17_2", "art9"):
+                handle.write(f'def s_{key} : Sec := ⟨"cn_06_001#{key}", "cn_06_001", 0, .inForce, []⟩\n')
+        report = sc.article_report("cn_06_001", root=self.root)
+        self.assertEqual([r["article"] for r in report["articles"]], ["9", "17", "17_1", "17_2", "17_10", "100"])
+        self.assertEqual(report["registered_in_selection"], 0)
+        self.assertIn("Claim status unknown", report["note"])
+        path.write_text('def s_body : Sec := ⟨"cn_06_001#body", "cn_06_001", 0, .inForce, []⟩\n', encoding="utf-8")
+        self.assertEqual(sc.article_report("cn_06_001", root=self.root)["articles"],
+                         [{"article": "body", "witnesses": []}])
+
+    def test_article_report_rejects_unknown_repealed_and_reversed_endpoints(self):
+        for law, bounds in (("cn_00_000", None), ("cn_05_001", ["17", "18"]),
+                            ("cn_05_001", ["17_1", "17"]), ("cn_05_001", ["17_2", "17_2"])):
+            with self.subTest(law=law, bounds=bounds), self.assertRaises(ValueError):
+                sc.article_report(law, bounds, root=self.root)
+
+    def test_article_cli_lists_the_whole_property_services_chapter(self):
+        args = ["cli", "--law-id", "cn_03_001", "--articles", "937", "950"]
+        out = io.StringIO()
+        with patch.object(sys, "argv", args + ["--json"]), contextlib.redirect_stdout(out):
+            sc.main()
+        report = json.loads(out.getvalue())
+        self.assertEqual([r["article"] for r in report["articles"]], list(map(str, range(937, 951))))
+        registered = {r["article"] for r in report["articles"] if r["witnesses"]}
+        self.assertTrue({"944", "946", "949"} <= registered)
+        self.assertEqual(report["registered_in_selection"], len(registered))
+        for options in (["--articles", "937", "950"], args[1:] + ["--uncovered"],
+                        args[1:] + ["--department", "Social"]):
+            with patch.object(sys, "argv", ["cli", *options]), contextlib.redirect_stderr(io.StringIO()), \
+                    self.assertRaises(SystemExit):
+                sc.main()
+
     def test_dashboard_totals_and_source_links(self):
         data = build_site._load_dashboard_data(ROOT)
         metrics = data["metrics"]

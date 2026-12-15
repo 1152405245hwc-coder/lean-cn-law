@@ -37,7 +37,7 @@ reservedToNpc 表示该法律是否依法属于人大保留；否定该事实才
 
 
 @[legal_model] def otherLawsModelBinding : LegalModel (OrgId → Action → FactStatus → FactStatus) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.2" "（二）制定和修改除应当由全国人民代表大会制定的法律以外的其他法律；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 67 "1.2" "（二）制定和修改除应当由全国人民代表大会制定的法律以外的其他法律；"), methods := [.literal]
      conclusion := "制定与修改应由全国人大制定以外的其他法律，不包括第三项的部分补充路径。"
      scopeNote := "只核验明列机关和法律类别；是否为全国人大保留须另核。"
      externalFacts := ["拟议法律是否应当由全国人大制定。"] }, otherLaw⟩
@@ -47,11 +47,7 @@ reservedToNpc 表示该法律是否依法属于人大保留；否定该事实才
   CnLaw.LegalModel.mk otherLawsModelBinding.reading [.enact,.amend]
 
 @[legal_model] def otherLawActionMapping : CnLaw.LegalModel.EnumerationMapping otherLawActions :=
-  { entries := [("制定和修改",[.enact,.amend])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("制定和修改除应当由全国人民代表大会制定的法律以外的其他法律",[.enact,.amend])] }
 
 -- 第2项保留类别未知，就不能确认属于常委会的“其他法律”。
 example : otherLaw npcscOrgId .enact .undetermined = .undetermined := by decide
@@ -69,7 +65,7 @@ npcEnacted、partialChange、recess 对应制定机关、部分变更、闭会�
 
 
 @[legal_model] def partialNpcLawAmendmentModelBinding : LegalModel (OrgId → Action → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := (constitutionFamily.source .amended2018 ⟨67,0⟩ "1.3" "（三）在全国人民代表大会闭会期间，对全国人民代表大会制定的法律进行部分补充和修改，但是不得同该法律的基本原则相抵触；"), methods := [.literal]
+  ⟨{ source := (constitutionFamily.source .amended2018 67 "1.3" "（三）在全国人民代表大会闭会期间，对全国人民代表大会制定的法律进行部分补充和修改，但是不得同该法律的基本原则相抵触；"), methods := [.literal]
      conclusion := "闭会期间只对全国人大制定的法律部分补充修改，且不得抵触其基本原则。"
      scopeNote := "四项事实均对应同一法案；不得以缺证认定不抵触。"
      externalFacts := ["全国人大制定、部分变更、闭会及基本原则抵触认定。"] }, npcLawChange⟩
@@ -78,11 +74,8 @@ npcEnacted、partialChange、recess 对应制定机关、部分变更、闭会�
   CnLaw.LegalModel.mk partialNpcLawAmendmentModelBinding.reading [.supplement,.amend]
 
 @[legal_model] def partialChangeActionMapping : CnLaw.LegalModel.EnumerationMapping partialChangeActions :=
-  { entries := [("部分补充和修改",[.supplement,.amend])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("在全国人民代表大会闭会期间，对全国人民代表大会制定的法律进行部分补充和修改，但是不得同该法律的基本原则相抵触",[.supplement,.amend])]
+    termsPresent := by simp }
 
 /-- 对两个已知布尔输入复用立法法的计算。这里只证明计算一致，2023年立法法的时间效力另行判断。 -/
 private theorem known_partial_bridge (r conflict : Bool) :
@@ -92,6 +85,13 @@ private theorem known_partial_bridge (r conflict : Bool) :
 
 -- 第3项即使制定主体、部分变更与闭会均已成立，基本原则抵触未知仍返回待定。
 example : npcLawChange npcscOrgId .amend .established .established .established .undetermined = .undetermined := by decide
+
+/-- 第3项的四项外部事实共同参与判断。缺失任一必要事实不能由其他
+已知事实代替；基本原则抵触取否定后参与合取。 -/
+example (npc partialFact recess conflict : FactStatus) :
+    npcLawChange npcscOrgId .amend npc partialFact recess conflict =
+      FactStatus.all [npc,partialFact,recess,conflict.not] := by
+  cases npc <;> cases partialFact <;> cases recess <;> cases conflict <;> decide
 
 /-! ## 共享动作概念的本条解释适配
 只提供该法律语境下的动作词义成分，不改变主体、对象、程序及外部事实条件。 -/
@@ -103,5 +103,17 @@ example : npcLawChange npcscOrgId .amend .established .established .established 
       | .amend => [.amend]
       | .supplement => [.supplement])
 
+
+/-- 两项立法权限分别保留保留事项排除和闭会部分变更路径。
+条件和禁止抵触基本原则的例外字段由实际抽取逐项核对。 -/
+@[norm_projection] def otherLawActionProjection : CnLaw.LegalModel.EnumerationProjection otherLawActions :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := []
+    decode := otherLawActionMapping.decode,auditModelOmissions := true }
+
+@[norm_projection] def partialChangeActionProjection : CnLaw.LegalModel.EnumerationProjection partialChangeActions :=
+  { relation := .authority,actor := "全国人民代表大会常务委员会",prerequisites := ["在全国人民代表大会闭会期间"]
+    exceptions := ["不得同该法律的基本原则相抵触"]
+    decode := fun text => partialChangeActionMapping.decode (text ++ "，但是不得同该法律的基本原则相抵触")
+    auditModelOmissions := true }
 
 end CnLaw.Semantics.Constitution.CommitteeLegislation

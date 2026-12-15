@@ -157,7 +157,7 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.InterpretiveAuthority.draft_carrier_not_authorized
 #print axioms CnLaw.InterpretiveAuthority.eligible_requires_basis_binding
 #print axioms CnLaw.InterpretiveAuthority.guidingPoint_not_forceOfLaw
-#print axioms CnLaw.InterpretiveAuthority.local_court_never_authorized
+#print axioms CnLaw.InterpretiveAuthority.missing_competence_not_authorized
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_is_not_incompetent
 #print axioms CnLaw.InterpretiveAuthority.pending_filing_keeps_binding_effect
 #print axioms CnLaw.InterpretiveAuthority.unauthorized_has_no_binding
@@ -170,10 +170,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Coverage.readComplete_examples
 #print axioms CnLaw.Coverage.readComplete_iff
 #print axioms CnLaw.Coverage.readComplete_nil
+-- CnLaw.Kernel.OfficeHolding
+#print axioms CnLaw.OfficeHolding.at_beginning
+#print axioms CnLaw.OfficeHolding.conflicting_holders_are_undetermined
+#print axioms CnLaw.OfficeHolding.exact_end_excluded
+#print axioms CnLaw.OfficeHolding.known_holder_preserves_authority
+#print axioms CnLaw.OfficeHolding.lookup_handoff
+#print axioms CnLaw.OfficeHolding.lookup_single
+#print axioms CnLaw.OfficeHolding.lookup_unique_sound
+#print axioms CnLaw.OfficeHolding.missing_record_is_undetermined
+#print axioms CnLaw.OfficeHolding.unconfirmed_holder_is_undetermined
 -- CnLaw.Kernel.Organization
 #print axioms CnLaw.Organization.FactStatus.all_eq_established_iff
 #print axioms CnLaw.Organization.FactStatus.and_eq_established_iff
+#print axioms CnLaw.Organization.FactStatus.and_established
 #print axioms CnLaw.Organization.FactStatus.and_undetermined_not_established
+#print axioms CnLaw.Organization.FactStatus.established_and
 #print axioms CnLaw.Organization.FactStatus.or_eq_negated_iff
 #print axioms CnLaw.Organization.distinct_actor_without_chain_never_authorized
 #print axioms CnLaw.Organization.dynamicDivision_ended_not_anchored
@@ -7530,6 +7542,8 @@ DO NOT hand-edit; regenerate with:
 -- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Congress
 #print axioms CnLaw.Semantics.Constitution.Congress.mayExtendTerm_iff
 #print axioms CnLaw.Semantics.Constitution.Congress.proposalGround_iff
+-- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.LegislativePowers
+#print axioms CnLaw.Semantics.Constitution.LegislativePowers.adoptedByVote_matches_threshold
 -- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.ListedPowers
 #print axioms CnLaw.Semantics.Constitution.ListedPowers.actionUniverse_complete
 -- CnLaw.Semantics.Constitution.StateInstitutions.NationalPeopleCongress.Personnel
@@ -10492,6 +10506,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.StatutoryPeriods.Metrology.expiry_boundary
 
 -- === CnLaw.Semantics.Shared ===
+-- CnLaw.Semantics.Shared.ActionManners
+#print axioms CnLaw.Semantics.Shared.ActionManners.matched_degree
+#print axioms CnLaw.Semantics.Shared.ActionManners.matched_rule
+#print axioms CnLaw.Semantics.Shared.ActionManners.mismatched_rule
+#print axioms CnLaw.Semantics.Shared.ActionManners.missing_rule
 -- CnLaw.Semantics.Shared.FixedFine
 #print axioms CnLaw.Semantics.FixedFine.accepts_band
 #print axioms CnLaw.Semantics.FixedFine.accepts_gate
@@ -10526,6 +10545,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.CorpusPosition.resolveAt_inForce_all_ancestors_inForce
 #print axioms CnLaw.CorpusPosition.security_section_heading_boundaries
 #print axioms CnLaw.CorpusPosition.security_section_headings_not_item_paths
+-- CnLaw.Semantics.Shared.QuantityCriteria
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_exact
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_mismatch
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_missing
+#print axioms CnLaw.Semantics.ComparisonConditions.assessQuantity_qualitative
+#print axioms CnLaw.Semantics.ComparisonConditions.reportedQuantity_mismatched
+-- CnLaw.Semantics.Shared.Relations
+#print axioms CnLaw.Semantics.Shared.Relations.mutual_established_iff
 -- CnLaw.Semantics.Shared.StatutoryAllocation
 #print axioms CnLaw.Semantics.StatutoryAllocation.bankruptcyArt43And113Detailed_claim_capped
 #print axioms CnLaw.Semantics.StatutoryAllocation.bankruptcyArt43And113Detailed_conserved

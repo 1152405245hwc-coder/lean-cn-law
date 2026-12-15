@@ -1,3 +1,4 @@
+import CnLaw.Semantics.Shared.PublicAffairs
 import CnLaw.Semantics.Shared.ActionVocabulary
 import CnLaw.Semantics.Constitution.Editions
 import CnLaw.Kernel.LegalModel.Attributes
@@ -54,13 +55,8 @@ def functionModel1 :=
        conclusion := "行政措施、行政法规、决定、命令四类动作均以宪法和法律为依据。"
        scopeNote := "明列动作不意味着具体措施已有合法依据。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.1" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.1" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.1" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.1" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.1" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.1" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding1"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.1" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding1")])
 
 /-- 第89条第2项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -72,13 +68,8 @@ def functionModel2 :=
        conclusion := "向全国人大或其常委会提出议案，不是最终制定法律。"
        scopeNote := "仅两类受案机关，Function.submitBill 可接收其他机关作为反例。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.2" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.2" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.2" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.2" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.2" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.2" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding2"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.2" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding2")])
 
 /-- 第89条第3项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -90,13 +81,8 @@ def functionModel3 :=
        conclusion := "规定各部委任务职责、统一领导其工作及不属于各部委的全国性行政工作。"
        scopeNote := "分别保留部门内与部门外的行政工作范围。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.3" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.3" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.3" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.3" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.3" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.3" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding3"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.3" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding3")])
 
 /-- 第89条第4项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -108,13 +94,8 @@ def functionModel4 :=
        conclusion := "统一领导全国地方各级国家行政机关，并规定中央与省级行政机关职权的具体划分。"
        scopeNote := "领导与划分是不同的明列动作，非任何地方事务的个案授权。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.4" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.4" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.4" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.4" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.4" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.4" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding4"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.4" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding4")])
 
 /-- 第89条第5项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -126,13 +107,8 @@ def functionModel5 :=
        conclusion := "分别明列发展计划和国家预算的编制及执行。"
        scopeNote := "四个动作不等同于最终审批。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.5" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.5" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.5" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.5" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.5" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.5" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding5"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.5" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding5")])
 
 /-- 第89条第6项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -140,37 +116,37 @@ def functionModel6 :=
   let oldText := "（六）领导和管理经济工作和城乡建设；"
   let oldFunctions : List Function := [.leadAndManageEconomy,.leadAndManageUrbanRuralConstruction]
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.6" oldText
+    .at .enacted1982 89 "1.6" oldText
       (fun source =>
         { source := source, methods := [.literal]
           conclusion := "1982版第6项明列职能。"
           scopeNote := "历史文本见证，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended1988 ⟨89,0⟩ "1.6" oldText
+    .at .amended1988 89 "1.6" oldText
       (fun source =>
         { source := source, methods := [.literal]
           conclusion := "1988版第6项明列职能。"
           scopeNote := "依原文与修正案重建文本；本项未变，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended1993 ⟨89,0⟩ "1.6" oldText
+    .at .amended1993 89 "1.6" oldText
       (fun source =>
         { source := source, methods := [.literal]
           conclusion := "1993版第6项明列职能。"
           scopeNote := "依原文与修正案重建文本；本项未变，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended1999 ⟨89,0⟩ "1.6" oldText
+    .at .amended1999 89 "1.6" oldText
       (fun source =>
         { source := source, methods := [.literal]
           conclusion := "1999版第6项明列职能。"
           scopeNote := "依原文与修正案重建文本；本项未变，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended2004 ⟨89,0⟩ "1.6" oldText
+    .at .amended2004 89 "1.6" oldText
       (fun source =>
         { source := source, methods := [.literal]
           conclusion := "2004版第6项明列职能。"
           scopeNote := "历史文本见证，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended2018 ⟨89,0⟩ "1.6" "（六）领导和管理经济工作和城乡建设、生态文明建设；"
+    .at .amended2018 89 "1.6" "（六）领导和管理经济工作和城乡建设、生态文明建设；"
       (fun source =>
         { source := source, methods := [.literal,.historical]
           conclusion := "2018版明确增加生态文明建设，与经济和城乡建设同列。"
           scopeNote := "Function 的生态文明构造子在1982、2004版不属此项。" }) [.leadAndManageEconomy,.leadAndManageUrbanRuralConstruction,.leadAndManageEcologicalCivilization]
-  ] (projectionNames := ["historicalFunctions1982Item6", "", "", "", "historicalFunctions2004Item6", "functionBinding6"])
+  ] (namedProjections := [(.enacted1982,"historicalFunctions1982Item6"),(.amended2004,"historicalFunctions2004Item6"),(.amended2018,"functionBinding6")])
 
 /-- 第89条第7项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -182,13 +158,8 @@ def functionModel7 :=
        conclusion := "明确列举教育、科学、文化、卫生、体育和计划生育工作。"
        scopeNote := "仅比较该款明列事项。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.7" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.7" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.7" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.7" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.7" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.7" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding7"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.7" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding7")])
 
 /-- 第89条第8项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -196,37 +167,22 @@ def functionModel8 :=
   let oldText := "（八）领导和管理民政、公安、司法行政和监察等工作；"
   let oldFunctions : List Function := [.leadManageCivilAffairs,.leadManagePublicSecurity,.leadManageJudicialAdministration,.leadManageSupervision]
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.8" oldText
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004] 89 "1.8" oldText
       (fun source =>
-        { source := source, methods := [.literal]
-          conclusion := "1982版第8项明列职能。"
-          scopeNote := "历史文本见证，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended1988 ⟨89,0⟩ "1.8" oldText
-      (fun source =>
-        { source := source, methods := [.literal]
-          conclusion := "1988版第8项明列职能。"
-          scopeNote := "依原文与修正案重建文本；本项未变，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended1993 ⟨89,0⟩ "1.8" oldText
-      (fun source =>
-        { source := source, methods := [.literal]
-          conclusion := "1993版第8项明列职能。"
-          scopeNote := "依原文与修正案重建文本；本项未变，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended1999 ⟨89,0⟩ "1.8" oldText
-      (fun source =>
-        { source := source, methods := [.literal]
-          conclusion := "1999版第8项明列职能。"
-          scopeNote := "依原文与修正案重建文本；本项未变，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended2004 ⟨89,0⟩ "1.8" oldText
-      (fun source =>
-        { source := source, methods := [.literal]
-          conclusion := "2004版第8项明列职能。"
-          scopeNote := "历史文本见证，具体适用与结构化Norm另核。" }) oldFunctions,
-    .at .amended2018 ⟨89,0⟩ "1.8" "（八）领导和管理民政、公安、司法行政等工作；"
+        { source := source, methods := [.literal,.historical]
+          conclusion := "1982至2004五版第8项均明列监察等职能。"
+          scopeNote := "各版分别核引；中间版由修正案重建，不推断个案适用或具体职权继受。" }) oldFunctions,
+    .at .amended2018 89 "1.8" "（八）领导和管理民政、公安、司法行政等工作；"
       (fun source =>
         { source := source, methods := [.literal,.historical]
           conclusion := "2018版明列民政、公安、司法行政等工作，不再明列监察。"
           scopeNote := "构造子全集跨版保留监察；未明列事项须另有适用依据，不以等字自行授权。" }) [.leadManageCivilAffairs,.leadManagePublicSecurity,.leadManageJudicialAdministration]
-  ] (projectionNames := ["historicalFunctions1982Item8", "", "", "", "historicalFunctions2004Item8", "functionBinding8"])
+  ] (namedProjections := [(.enacted1982,"historicalFunctions1982Item8"),(.amended2004,"historicalFunctions2004Item8"),(.amended2018,"functionBinding8")])
+
+/-- 第8项历史引文逐版核对。只处理法源证据，不将旧版职权归属自动
+继承至新版。修正后未明列监察也不是对其他法定授权的全面否定。 -/
+@[norm_projection] def historicalItem8Quotations : CnLaw.LegalModel.HistoricalQuotationProjection :=
+  CnLaw.LegalModel.HistoricalQuotationProjection.ofModels functionModel8.rules
 
 /-- 第89条第9项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -238,13 +194,8 @@ def functionModel9 :=
        conclusion := "管理对外事务并同外国缔结条约和协定。"
        scopeNote := "缔结不等于其他机关的批准、废除程序。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.9" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.9" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.9" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.9" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.9" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.9" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding9"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.9" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding9")])
 
 /-- 第89条第10项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -256,13 +207,8 @@ def functionModel10 :=
        conclusion := "领导和管理国防建设事业。"
        scopeNote := "国防建设不等同于最高军事指挥。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.10" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.10" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.10" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.10" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.10" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.10" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding10"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.10" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding10")])
 
 /-- 第89条第11项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -274,13 +220,8 @@ def functionModel11 :=
        conclusion := "领导管理民族事务，保障少数民族平等权利、民族自治地方自治权利。"
        scopeNote := "两个保障对象不同，不把形式化存在当个案权利认定。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.11" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.11" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.11" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.11" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.11" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.11" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding11"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.11" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding11")])
 
 /-- 第89条第12项：逐版核对原文，组内共享明列职权表示。 -/
 @[legal_versioned_model]
@@ -292,13 +233,8 @@ def functionModel12 :=
        conclusion := "分别保护华侨正当权益、归侨和侨眷合法权益。"
        scopeNote := "三类身份与权益是否正当或合法需要实际证据。" } : Interpretation.Reading LawSource.SourceText)
   CnLaw.LegalModel.Versioned.fromEditions constitutionFamily (fun (xs : List Function) => xs) [
-    .at .enacted1982 ⟨89,0⟩ "1.12" text describe functions,
-    .at .amended1988 ⟨89,0⟩ "1.12" text describe functions,
-    .at .amended1993 ⟨89,0⟩ "1.12" text describe functions,
-    .at .amended1999 ⟨89,0⟩ "1.12" text describe functions,
-    .at .amended2004 ⟨89,0⟩ "1.12" text describe functions,
-    .at .amended2018 ⟨89,0⟩ "1.12" text describe functions
-  ] (projectionNames := ["", "", "", "", "", "functionBinding12"])
+    .retained [.enacted1982,.amended1988,.amended1993,.amended1999,.amended2004,.amended2018] 89 "1.12" text describe functions
+  ] (namedProjections := [(.amended2018,"functionBinding12")])
 
 
 /-- 实际已绑定的逐项模型集合；不是第二份版别或职权名单。 -/
@@ -358,29 +294,8 @@ def itemCandidate (action : Function) : Option Nat := do
 /-! ## 第89条第1项：行政措施、行政法规及决定命令 -/
 
 
-@[legal_model] def functionMapping1 : CnLaw.LegalModel.EnumerationMapping functionBinding1 :=
-  { entries := [("规定行政措施",[.prescribeMeasures]), ("制定行政法规",[.makeAdministrativeRegulations]), ("发布决定和命令",[.issueDecisions,.issueOrders])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item1Mapping : CnLaw.LegalModel.EnumerationMapping functionModel1.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping1 rfl
-
-@[legal_model] def historicalFunctions1993Item1Mapping : CnLaw.LegalModel.EnumerationMapping functionModel1.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping1 rfl
-
-@[legal_model] def historicalFunctions1999Item1Mapping : CnLaw.LegalModel.EnumerationMapping functionModel1.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping1 rfl
-
-
-@[legal_model] def historicalFunctions1982Item1Mapping : CnLaw.LegalModel.EnumerationMapping functionModel1.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping1 rfl
-
-@[legal_model] def historicalFunctions2004Item1Mapping : CnLaw.LegalModel.EnumerationMapping functionModel1.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping1 rfl
-
+@[legal_model, legal_versioned_mapping functionModel1] def functionMapping1 : CnLaw.LegalModel.EnumerationMapping functionBinding1 :=
+  { entries := [("规定行政措施",[.prescribeMeasures]), ("制定行政法规",[.makeAdministrativeRegulations]), ("发布决定和命令",[.issueDecisions,.issueOrders])] }
 
 /-- 第89条第1项规定“根据宪法和法律”。具体行为的依据由调用方提供，机关职权归属不能单独证明个案合法。
 只有第一项的动作才参与相应依据事实核验；不由行政措施或行政法规名称推断其已取得宪法法律依据。 -/
@@ -391,7 +306,7 @@ def itemCandidate (action : Function) : Option Nat := do
   ⟨{ source := functionBinding1.reading.source, methods := [.literal,.systematic]
      conclusion := "明列第一项职权并不替代根据宪法和法律的事实核验。"
      scopeNote := "第89条第一项；配套立法法仅对制定行政法规明确依据，不覆盖所有其他动作。"
-     supporting := [⟨⟨⟨.registered "cn_02_035","2023-03-13",⟨72,0⟩,"1"⟩,
+     supporting := [⟨⟨⟨.registered "cn_02_035","2023-03-13",72,"1"⟩,
        "国务院根据宪法和法律，制定行政法规。"⟩,.companionNorm,"2023年立法法第72条第一款。"⟩]
      externalFacts := ["具体行为的适用法源及依据是否成立。"] }, firstItemBasis⟩
 
@@ -400,123 +315,35 @@ example : firstItemBasis stateCouncilOrgId .makeAdministrativeRegulations .undet
 /-! ## 第89条第2项：提出议案 -/
 
 
-@[legal_model] def functionMapping2 : CnLaw.LegalModel.EnumerationMapping functionBinding2 :=
-  { entries := [("向全国人民代表大会或者全国人民代表大会常务委员会提出议案",[.submitBill npcOrgId,.submitBill npcscOrgId])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item2Mapping : CnLaw.LegalModel.EnumerationMapping functionModel2.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping2 rfl
-
-@[legal_model] def historicalFunctions1993Item2Mapping : CnLaw.LegalModel.EnumerationMapping functionModel2.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping2 rfl
-
-@[legal_model] def historicalFunctions1999Item2Mapping : CnLaw.LegalModel.EnumerationMapping functionModel2.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping2 rfl
-
-
-@[legal_model] def historicalFunctions1982Item2Mapping : CnLaw.LegalModel.EnumerationMapping functionModel2.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping2 rfl
-
-@[legal_model] def historicalFunctions2004Item2Mapping : CnLaw.LegalModel.EnumerationMapping functionModel2.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping2 rfl
-
+@[legal_model, legal_versioned_mapping functionModel2] def functionMapping2 : CnLaw.LegalModel.EnumerationMapping functionBinding2 :=
+  { entries := [("向全国人民代表大会或者全国人民代表大会常务委员会提出议案",[.submitBill npcOrgId,.submitBill npcscOrgId])] }
 
 example : item (CnLaw.Edition.select .amended2018) stateCouncilOrgId (.submitBill stateCouncilOrgId) = none := by decide
 
 /-! ## 第89条第3项：部门职责与全国性行政工作 -/
 
 
-@[legal_model] def functionMapping3 : CnLaw.LegalModel.EnumerationMapping functionBinding3 :=
+@[legal_model, legal_versioned_mapping functionModel3] def functionMapping3 : CnLaw.LegalModel.EnumerationMapping functionBinding3 :=
   { entries := [("规定各部和各委员会的任务和职责",[.assignMinistryAndCommissionDuties]), ("统一领导各部和各委员会的工作",[.leadMinistriesAndCommissions]),
-      ("领导不属于各部和各委员会的全国性的行政工作",[.leadNationalAdministrationOutsideDepartments])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item3Mapping : CnLaw.LegalModel.EnumerationMapping functionModel3.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping3 rfl
-
-@[legal_model] def historicalFunctions1993Item3Mapping : CnLaw.LegalModel.EnumerationMapping functionModel3.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping3 rfl
-
-@[legal_model] def historicalFunctions1999Item3Mapping : CnLaw.LegalModel.EnumerationMapping functionModel3.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping3 rfl
-
-
-@[legal_model] def historicalFunctions1982Item3Mapping : CnLaw.LegalModel.EnumerationMapping functionModel3.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping3 rfl
-
-@[legal_model] def historicalFunctions2004Item3Mapping : CnLaw.LegalModel.EnumerationMapping functionModel3.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping3 rfl
-
+      ("领导不属于各部和各委员会的全国性的行政工作",[.leadNationalAdministrationOutsideDepartments])] }
 
 /-! ## 第89条第4项：地方行政机关及职权划分 -/
 
 
-@[legal_model] def functionMapping4 : CnLaw.LegalModel.EnumerationMapping functionBinding4 :=
-  { entries := [("统一领导全国地方各级国家行政机关的工作",[.leadLocalAdministrativeOrgans]), ("规定中央和省、自治区、直辖市的国家行政机关的职权的具体划分",[.divideCentralAndProvincialAdministrativePowers])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item4Mapping : CnLaw.LegalModel.EnumerationMapping functionModel4.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping4 rfl
-
-@[legal_model] def historicalFunctions1993Item4Mapping : CnLaw.LegalModel.EnumerationMapping functionModel4.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping4 rfl
-
-@[legal_model] def historicalFunctions1999Item4Mapping : CnLaw.LegalModel.EnumerationMapping functionModel4.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping4 rfl
-
-
-@[legal_model] def historicalFunctions1982Item4Mapping : CnLaw.LegalModel.EnumerationMapping functionModel4.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping4 rfl
-
-@[legal_model] def historicalFunctions2004Item4Mapping : CnLaw.LegalModel.EnumerationMapping functionModel4.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping4 rfl
-
+@[legal_model, legal_versioned_mapping functionModel4] def functionMapping4 : CnLaw.LegalModel.EnumerationMapping functionBinding4 :=
+  { entries := [("统一领导全国地方各级国家行政机关的工作",[.leadLocalAdministrativeOrgans]), ("规定中央和省、自治区、直辖市的国家行政机关的职权的具体划分",[.divideCentralAndProvincialAdministrativePowers])] }
 
 /-! ## 第89条第5项：计划与预算 -/
 
 
-@[legal_model] def functionMapping5 : CnLaw.LegalModel.EnumerationMapping functionBinding5 :=
-  { entries := [("编制和执行国民经济和社会发展计划和国家预算",[.prepareDevelopmentPlan,.implementDevelopmentPlan,.prepareBudget,.executeBudget])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item5Mapping : CnLaw.LegalModel.EnumerationMapping functionModel5.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping5 rfl
-
-@[legal_model] def historicalFunctions1993Item5Mapping : CnLaw.LegalModel.EnumerationMapping functionModel5.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping5 rfl
-
-@[legal_model] def historicalFunctions1999Item5Mapping : CnLaw.LegalModel.EnumerationMapping functionModel5.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping5 rfl
-
-
-@[legal_model] def historicalFunctions1982Item5Mapping : CnLaw.LegalModel.EnumerationMapping functionModel5.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping5 rfl
-
-@[legal_model] def historicalFunctions2004Item5Mapping : CnLaw.LegalModel.EnumerationMapping functionModel5.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping5 rfl
-
+@[legal_model, legal_versioned_mapping functionModel5] def functionMapping5 : CnLaw.LegalModel.EnumerationMapping functionBinding5 :=
+  { entries := [("编制和执行国民经济和社会发展计划和国家预算",[.prepareDevelopmentPlan,.implementDevelopmentPlan,.prepareBudget,.executeBudget])] }
 
 /-! ## 第89条第6项：经济、城乡及生态文明 -/
 
 
 @[legal_model] def functionMapping6 : CnLaw.LegalModel.EnumerationMapping functionBinding6 :=
-  { entries := [("经济工作",[.leadAndManageEconomy]), ("城乡建设",[.leadAndManageUrbanRuralConstruction]), ("生态文明建设",[.leadAndManageEcologicalCivilization])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("经济工作",[.leadAndManageEconomy]), ("城乡建设",[.leadAndManageUrbanRuralConstruction]), ("生态文明建设",[.leadAndManageEcologicalCivilization])] }
 
 
 example : item (CnLaw.Edition.select .amended2004) stateCouncilOrgId .leadAndManageEcologicalCivilization = none := by decide
@@ -525,39 +352,48 @@ example : item (CnLaw.Edition.select .amended2018) stateCouncilOrgId .leadAndMan
 /-! ## 第89条第7项：教育等六方面 -/
 
 
-@[legal_model] def functionMapping7 : CnLaw.LegalModel.EnumerationMapping functionBinding7 :=
-  { entries := [("教育",[.leadManageEducation]), ("科学",[.leadManageScience]), ("文化",[.leadManageCulture]), ("卫生",[.leadManageHealth]), ("体育",[.leadManageSports]), ("计划生育",[.leadManageFamilyPlanning])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+@[legal_model, legal_versioned_mapping functionModel7] def functionMapping7 : CnLaw.LegalModel.EnumerationMapping functionBinding7 :=
+  { entries := [("教育",[.leadManageEducation]), ("科学",[.leadManageScience]), ("文化",[.leadManageCulture]), ("卫生",[.leadManageHealth]), ("体育",[.leadManageSports]), ("计划生育",[.leadManageFamilyPlanning])] }
 
-@[legal_model] def historicalFunctions1988Item7Mapping : CnLaw.LegalModel.EnumerationMapping functionModel7.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping7 rfl
+/-- 与自治机关共用事业主题词汇，但本条是国务院领导和管理工作，
+不把公共主题标签当作相同的具体权限、地域范围或法律定义。 -/
+@[legal_model] def publicAffairsFunctions : LegalModel
+    (List (CnLaw.Semantics.Shared.PublicAffairs.Field × Function)) :=
+  ⟨{ functionBinding7.reading with
+      conclusion := "国务院领导和管理教育、科学、文化、卫生、体育、计划生育六方面工作。"
+      scopeNote := "主题共用不表示权限共用；仅对应2018版第七项的明列工作。" },
+    [(.education,.leadManageEducation),(.science,.leadManageScience),(.culture,.leadManageCulture),
+     (.health,.leadManageHealth),(.sports,.leadManageSports),(.familyPlanning,.leadManageFamilyPlanning)]⟩
 
-@[legal_model] def historicalFunctions1993Item7Mapping : CnLaw.LegalModel.EnumerationMapping functionModel7.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping7 rfl
+@[legal_model] def publicAffairsFunctionsMapping : LegalModel.EnumerationMapping publicAffairsFunctions :=
+  { entries := [("教育",[(.education,.leadManageEducation)]),("科学",[(.science,.leadManageScience)]),
+      ("文化",[(.culture,.leadManageCulture)]),("卫生",[(.health,.leadManageHealth)]),
+      ("体育",[(.sports,.leadManageSports)]),("计划生育",[(.familyPlanning,.leadManageFamilyPlanning)])] }
 
-@[legal_model] def historicalFunctions1999Item7Mapping : CnLaw.LegalModel.EnumerationMapping functionModel7.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping7 rfl
+@[norm_projection] def publicAffairsFunctionsProjection : LegalModel.EnumerationProjection publicAffairsFunctions :=
+  { relation := .authority,actor := "国务院",prerequisites := []
+    decode := fun text => do
+      let rest ← text.dropPrefix? "领导和管理"
+      let fields ← rest.toString.dropSuffix? "工作"
+      LegalModel.decodeCoveredClauses "、" publicAffairsFunctionsMapping.decode (fields.toString.replace "和" "、")
+    auditModelOmissions := true }
 
+/-- 只给出明列工作所在项号，不据此判断个案行权的全部条件。
+未知或非唯一主题对应保持未定，不能把技术一词自动等同科学。 -/
+@[legal_model] def publicAffairsItem (actor : OrgId)
+    (field : CnLaw.Semantics.Shared.PublicAffairs.Field) : Option Nat := do
+  let [(_, function)] := publicAffairsFunctions.expected.filter (fun entry => entry.1 == field) | none
+  item (CnLaw.Edition.select .amended2018) actor function
 
-@[legal_model] def historicalFunctions1982Item7Mapping : CnLaw.LegalModel.EnumerationMapping functionModel7.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping7 rfl
-
-@[legal_model] def historicalFunctions2004Item7Mapping : CnLaw.LegalModel.EnumerationMapping functionModel7.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping7 rfl
-
+@[legal_model] def publicAffairsItemBinding :
+    LegalModel (OrgId → CnLaw.Semantics.Shared.PublicAffairs.Field → Option Nat) :=
+  ⟨publicAffairsFunctions.reading,publicAffairsItem⟩
 
 /-! ## 第89条第8项：民政、公安与司法行政等 -/
 
 
 @[legal_model] def functionMapping8 : CnLaw.LegalModel.EnumerationMapping functionBinding8 :=
-  { entries := [("民政",[.leadManageCivilAffairs]), ("公安",[.leadManagePublicSecurity]), ("司法行政",[.leadManageJudicialAdministration])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+  { entries := [("民政",[.leadManageCivilAffairs]), ("公安",[.leadManagePublicSecurity]), ("司法行政",[.leadManageJudicialAdministration])] }
 
 
 /-- 第89条第8项明列的工作可直接核对。其他事项须有适用于该版本及事项的依据。 -/
@@ -596,162 +432,35 @@ example : item (CnLaw.Edition.select .amended2018) stateCouncilOrgId .leadManage
 example : eighthItemScope (CnLaw.Edition.select .amended2018) .leadManageSupervision (fun _ _ => .undetermined) = .undetermined := by decide
 
 
-@[legal_model] def historicalFunctions1982Item6Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions1982Item6 :=
-  { entries := [("经济工作",[.leadAndManageEconomy]), ("城乡建设",[.leadAndManageUrbanRuralConstruction])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+@[legal_model, legal_versioned_mapping functionModel6] def historicalFunctions1982Item6Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions1982Item6 :=
+  { entries := [("经济工作",[.leadAndManageEconomy]), ("城乡建设",[.leadAndManageUrbanRuralConstruction])] }
 
-@[legal_model] def historicalFunctions1988Item6Mapping : CnLaw.LegalModel.EnumerationMapping functionModel6.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item6Mapping rfl
-
-@[legal_model] def historicalFunctions1993Item6Mapping : CnLaw.LegalModel.EnumerationMapping functionModel6.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item6Mapping rfl
-
-@[legal_model] def historicalFunctions1999Item6Mapping : CnLaw.LegalModel.EnumerationMapping functionModel6.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item6Mapping rfl
-
-
-@[legal_model] def historicalFunctions1982Item8Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions1982Item8 :=
-  { entries := [("民政",[.leadManageCivilAffairs]), ("公安",[.leadManagePublicSecurity]), ("司法行政",[.leadManageJudicialAdministration]), ("监察",[.leadManageSupervision])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item8Mapping : CnLaw.LegalModel.EnumerationMapping functionModel8.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item8Mapping rfl
-
-@[legal_model] def historicalFunctions1993Item8Mapping : CnLaw.LegalModel.EnumerationMapping functionModel8.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item8Mapping rfl
-
-@[legal_model] def historicalFunctions1999Item8Mapping : CnLaw.LegalModel.EnumerationMapping functionModel8.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind historicalFunctions1982Item8Mapping rfl
-
-
-@[legal_model] def historicalFunctions2004Item6Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions2004Item6 :=
-  { entries := [("经济工作",[.leadAndManageEconomy]), ("城乡建设",[.leadAndManageUrbanRuralConstruction])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-
-@[legal_model] def historicalFunctions2004Item8Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions2004Item8 :=
-  { entries := [("民政",[.leadManageCivilAffairs]), ("公安",[.leadManagePublicSecurity]), ("司法行政",[.leadManageJudicialAdministration]), ("监察",[.leadManageSupervision])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
+@[legal_model, legal_versioned_mapping functionModel8] def historicalFunctions1982Item8Mapping : CnLaw.LegalModel.EnumerationMapping historicalFunctions1982Item8 :=
+  { entries := [("民政",[.leadManageCivilAffairs]), ("公安",[.leadManagePublicSecurity]), ("司法行政",[.leadManageJudicialAdministration]), ("监察",[.leadManageSupervision])] }
 
 /-! ## 第89条第9项：对外事务及条约协定 -/
 
 
-@[legal_model] def functionMapping9 : CnLaw.LegalModel.EnumerationMapping functionBinding9 :=
-  { entries := [("管理对外事务",[.manageForeignAffairs]), ("同外国缔结条约和协定",[.concludeTreatiesWithForeignStates,.concludeAgreementsWithForeignStates])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item9Mapping : CnLaw.LegalModel.EnumerationMapping functionModel9.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping9 rfl
-
-@[legal_model] def historicalFunctions1993Item9Mapping : CnLaw.LegalModel.EnumerationMapping functionModel9.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping9 rfl
-
-@[legal_model] def historicalFunctions1999Item9Mapping : CnLaw.LegalModel.EnumerationMapping functionModel9.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping9 rfl
-
-
-@[legal_model] def historicalFunctions1982Item9Mapping : CnLaw.LegalModel.EnumerationMapping functionModel9.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping9 rfl
-
-@[legal_model] def historicalFunctions2004Item9Mapping : CnLaw.LegalModel.EnumerationMapping functionModel9.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping9 rfl
-
+@[legal_model, legal_versioned_mapping functionModel9] def functionMapping9 : CnLaw.LegalModel.EnumerationMapping functionBinding9 :=
+  { entries := [("管理对外事务",[.manageForeignAffairs]), ("同外国缔结条约和协定",[.concludeTreatiesWithForeignStates,.concludeAgreementsWithForeignStates])] }
 
 /-! ## 第89条第10项：国防建设 -/
 
 
-@[legal_model] def functionMapping10 : CnLaw.LegalModel.EnumerationMapping functionBinding10 :=
-  { entries := [("领导和管理国防建设事业",[.leadManageDefenseConstruction])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item10Mapping : CnLaw.LegalModel.EnumerationMapping functionModel10.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping10 rfl
-
-@[legal_model] def historicalFunctions1993Item10Mapping : CnLaw.LegalModel.EnumerationMapping functionModel10.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping10 rfl
-
-@[legal_model] def historicalFunctions1999Item10Mapping : CnLaw.LegalModel.EnumerationMapping functionModel10.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping10 rfl
-
-
-@[legal_model] def historicalFunctions1982Item10Mapping : CnLaw.LegalModel.EnumerationMapping functionModel10.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping10 rfl
-
-@[legal_model] def historicalFunctions2004Item10Mapping : CnLaw.LegalModel.EnumerationMapping functionModel10.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping10 rfl
-
+@[legal_model, legal_versioned_mapping functionModel10] def functionMapping10 : CnLaw.LegalModel.EnumerationMapping functionBinding10 :=
+  { entries := [("领导和管理国防建设事业",[.leadManageDefenseConstruction])] }
 
 /-! ## 第89条第11项：民族事务及两类保障 -/
 
 
-@[legal_model] def functionMapping11 : CnLaw.LegalModel.EnumerationMapping functionBinding11 :=
-  { entries := [("领导和管理民族事务",[.leadManageEthnicAffairs]), ("保障少数民族的平等权利",[.safeguardMinorityEquality]), ("民族自治地方的自治权利",[.safeguardRegionalAutonomy])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item11Mapping : CnLaw.LegalModel.EnumerationMapping functionModel11.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping11 rfl
-
-@[legal_model] def historicalFunctions1993Item11Mapping : CnLaw.LegalModel.EnumerationMapping functionModel11.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping11 rfl
-
-@[legal_model] def historicalFunctions1999Item11Mapping : CnLaw.LegalModel.EnumerationMapping functionModel11.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping11 rfl
-
-
-@[legal_model] def historicalFunctions1982Item11Mapping : CnLaw.LegalModel.EnumerationMapping functionModel11.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping11 rfl
-
-@[legal_model] def historicalFunctions2004Item11Mapping : CnLaw.LegalModel.EnumerationMapping functionModel11.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping11 rfl
-
+@[legal_model, legal_versioned_mapping functionModel11] def functionMapping11 : CnLaw.LegalModel.EnumerationMapping functionBinding11 :=
+  { entries := [("领导和管理民族事务",[.leadManageEthnicAffairs]), ("保障少数民族的平等权利",[.safeguardMinorityEquality]), ("民族自治地方的自治权利",[.safeguardRegionalAutonomy])] }
 
 /-! ## 第89条第12项：华侨、归侨和侨眷权益 -/
 
 
-@[legal_model] def functionMapping12 : CnLaw.LegalModel.EnumerationMapping functionBinding12 :=
-  { entries := [("华侨的正当的权利和利益",[.protectOverseasChineseLegitimateInterests]), ("归侨和侨眷的合法的权利和利益",[.protectReturneeLawfulInterests,.protectRelativesLawfulInterests])]
-    termsPresent := by decide
-    distinctTerms := by decide
-    distinctValues := by decide
-    complete := by decide }
-
-@[legal_model] def historicalFunctions1988Item12Mapping : CnLaw.LegalModel.EnumerationMapping functionModel12.case1 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping12 rfl
-
-@[legal_model] def historicalFunctions1993Item12Mapping : CnLaw.LegalModel.EnumerationMapping functionModel12.case2 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping12 rfl
-
-@[legal_model] def historicalFunctions1999Item12Mapping : CnLaw.LegalModel.EnumerationMapping functionModel12.case3 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping12 rfl
-
-
-@[legal_model] def historicalFunctions1982Item12Mapping : CnLaw.LegalModel.EnumerationMapping functionModel12.case0 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping12 rfl
-
-@[legal_model] def historicalFunctions2004Item12Mapping : CnLaw.LegalModel.EnumerationMapping functionModel12.case4 :=
-  CnLaw.LegalModel.EnumerationMapping.rebind functionMapping12 rfl
-
+@[legal_model, legal_versioned_mapping functionModel12] def functionMapping12 : CnLaw.LegalModel.EnumerationMapping functionBinding12 :=
+  { entries := [("华侨的正当的权利和利益",[.protectOverseasChineseLegitimateInterests]), ("归侨和侨眷的合法的权利和利益",[.protectReturneeLawfulInterests,.protectRelativesLawfulInterests])] }
 
 /-- 已有审核入口复用明确的各项绑定，避免另建第二份法源清单。 -/
 @[legal_auxiliary "按零基索引读取已经独立绑定的职权清单，供审核入口使用，不新增权限判断"]
@@ -817,5 +526,110 @@ example : item ⟨.amended1993, by decide⟩ stateCouncilOrgId .leadManageSuperv
 example : item ⟨.amended1999, by decide⟩ stateCouncilOrgId .leadAndManageEcologicalCivilization = none := by decide
 example : item ⟨.amended1988, by decide⟩ stateCouncilOrgId (.submitBill npcscOrgId) = some 2 := by decide
 example : functionModel1.expectedAt? .enacted1978 = none := by decide
+
+/-- 第89条统领句的共同机关与职权类别由各编号项实际抽取分别核实；
+统领句核验不能替代任何一项的具体权限或条件对照。 -/
+@[legal_model] def councilAuthorityIntroduction : LegalModel (List OrgId) :=
+  ⟨{ source := constitutionFamily.source .amended2018 89 "1" "国务院行使下列职权："
+     methods := [.literal]
+     conclusion := "以下明列各项的共同主体为国务院，法律行为类别为职权。"
+     scopeNote := "只确认共同主体与职权类别，不能扩大各项的事项或法定前提。" },[stateCouncilOrgId]⟩
+
+@[legal_model] def councilAuthorityIntroductionMapping : LegalModel.EnumerationMapping councilAuthorityIntroduction :=
+  { entries := [("国务院行使下列职权：",[stateCouncilOrgId])] }
+
+@[norm_projection] def councilAuthorityIntroductionProjection : LegalModel.EnumerationProjection councilAuthorityIntroduction :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], introductionSuffix := some "行使下列职权：",
+    decode := councilAuthorityIntroductionMapping.decode, auditModelOmissions := true }
+
+/-! ## 现行第89条第一至十二项的独立结构化对照
+每个投影取精确项号和版本。不把十二项合并成一条抽取；明列职能、行为范围和
+具体权力的法定依据仍由原有模型约束。 -/
+
+@[norm_projection] def functionProjection1 : LegalModel.EnumerationProjection functionBinding1 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := fun text => do
+      let rest ← text.dropPrefix? "根据宪法和法律，"
+      LegalModel.decodeCoveredClauses "，" functionMapping1.decode rest.toString, auditModelOmissions := true }
+
+@[norm_projection] def functionProjection2 : LegalModel.EnumerationProjection functionBinding2 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := functionMapping2.decode, auditModelOmissions := true }
+
+@[legal_model] def functionFullMapping3 : LegalModel.EnumerationMapping functionBinding3 :=
+  { entries := [("规定各部和各委员会的任务和职责",[.assignMinistryAndCommissionDuties]), ("统一领导各部和各委员会的工作",[.leadMinistriesAndCommissions]), ("并且领导不属于各部和各委员会的全国性的行政工作",[.leadNationalAdministrationOutsideDepartments])] }
+
+@[norm_projection] def functionProjection3 : LegalModel.EnumerationProjection functionBinding3 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := LegalModel.decodeCoveredClauses "，" functionFullMapping3.decode, auditModelOmissions := true }
+
+@[norm_projection] def functionProjection4 : LegalModel.EnumerationProjection functionBinding4 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := LegalModel.decodeCoveredClauses "，" functionMapping4.decode, auditModelOmissions := true }
+
+@[norm_projection] def functionProjection5 : LegalModel.EnumerationProjection functionBinding5 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := functionMapping5.decode, auditModelOmissions := true }
+
+@[legal_model] def functionFullMapping6 : LegalModel.EnumerationMapping functionBinding6 :=
+  { entries := [("领导和管理经济工作和城乡建设、生态文明建设",[.leadAndManageEconomy,.leadAndManageUrbanRuralConstruction,.leadAndManageEcologicalCivilization])] }
+
+@[norm_projection] def functionProjection6 : LegalModel.EnumerationProjection functionBinding6 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := functionFullMapping6.decode, auditModelOmissions := true }
+
+@[legal_model] def functionFullMapping7 : LegalModel.EnumerationMapping functionBinding7 :=
+  { entries := [("领导和管理教育、科学、文化、卫生、体育和计划生育工作",[.leadManageEducation,.leadManageScience,.leadManageCulture,.leadManageHealth,.leadManageSports,.leadManageFamilyPlanning])] }
+
+@[norm_projection] def functionProjection7 : LegalModel.EnumerationProjection functionBinding7 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := functionFullMapping7.decode, auditModelOmissions := true }
+
+@[legal_model] def functionFullMapping8 : LegalModel.EnumerationMapping functionBinding8 :=
+  { entries := [("领导和管理民政、公安、司法行政等工作",[.leadManageCivilAffairs,.leadManagePublicSecurity,.leadManageJudicialAdministration])] }
+
+@[norm_projection] def functionProjection8 : LegalModel.EnumerationProjection functionBinding8 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := functionFullMapping8.decode, auditModelOmissions := true }
+
+@[norm_projection] def functionProjection9 : LegalModel.EnumerationProjection functionBinding9 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := LegalModel.decodeCoveredClauses "，" functionMapping9.decode, auditModelOmissions := true }
+
+@[norm_projection] def functionProjection10 : LegalModel.EnumerationProjection functionBinding10 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := functionMapping10.decode, auditModelOmissions := true }
+
+@[legal_model] def functionFullMapping11 : LegalModel.EnumerationMapping functionBinding11 :=
+  { entries := [("领导和管理民族事务",[.leadManageEthnicAffairs]), ("保障少数民族的平等权利和民族自治地方的自治权利",[.safeguardMinorityEquality,.safeguardRegionalAutonomy])] }
+
+@[norm_projection] def functionProjection11 : LegalModel.EnumerationProjection functionBinding11 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := LegalModel.decodeCoveredClauses "，" functionFullMapping11.decode, auditModelOmissions := true }
+
+@[legal_model] def functionFullMapping12 : LegalModel.EnumerationMapping functionBinding12 :=
+  { entries := [("保护华侨的正当的权利和利益",[.protectOverseasChineseLegitimateInterests]), ("保护归侨和侨眷的合法的权利和利益",[.protectReturneeLawfulInterests,.protectRelativesLawfulInterests])] }
+
+@[norm_projection] def functionProjection12 : LegalModel.EnumerationProjection functionBinding12 :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := LegalModel.decodeCoveredClauses "，" functionFullMapping12.decode, auditModelOmissions := true }
+
+/-- 第1项的根据包含宪法和法律；这里只表示明确的法源类型，
+不认定适用的具体条文、事实或措施已经合法。 -/
+@[legal_model, legal_non_action] inductive FirstItemBasisKind where
+  | constitution | statute deriving DecidableEq
+
+@[legal_model] def firstItemBasisKinds : LegalModel (List FirstItemBasisKind) :=
+  ⟨firstItemBasisBinding.reading,[.constitution,.statute]⟩
+
+@[legal_model] def firstItemBasisKindsMapping : LegalModel.EnumerationMapping firstItemBasisKinds :=
+  { entries := [("根据宪法和法律",[.constitution,.statute])] }
+
+@[norm_projection] def firstItemBasisKindsProjection : LegalModel.EnumerationProjection firstItemBasisKinds :=
+  { relation := .authority, actor := "国务院"
+    prerequisites := [], decode := fun text => do
+      let basis ← text.dropSuffix? "，规定行政措施，制定行政法规，发布决定和命令"
+      firstItemBasisKindsMapping.decode basis.toString, auditModelOmissions := true }
 
 end CnLaw.Semantics.Constitution.CouncilFunctions

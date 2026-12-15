@@ -77,12 +77,17 @@ def _live_articles(root: Path, statute: dict) -> set[str]:
     }
 
 
-def collect_coverage(root: Path = ROOT, *, theorems: dict[str, list[str]] | None = None) -> dict:
-    """Derive the numerator and denominator from the same national statute catalog."""
+def _statutes(root: Path) -> dict[str, dict]:
     catalog = json.loads((root / "reports/national_300_skeleton_index.json").read_text(encoding="utf-8"))
     statutes = {row["law_id"]: row for row in catalog["statutes"]}
     if not statutes or len(statutes) != len(catalog["statutes"]) or len(statutes) != catalog["totals"]["live_statutes"]:
         raise ValueError("National statute index has duplicate IDs or an inconsistent total")
+    return statutes
+
+
+def collect_coverage(root: Path = ROOT, *, theorems: dict[str, list[str]] | None = None) -> dict:
+    """Derive the numerator and denominator from the same national statute catalog."""
+    statutes = _statutes(root)
     if theorems is None:
         # As in --check-topic, inspect sources even before global registries are refreshed.
         if __package__:
@@ -146,13 +151,74 @@ def collect_coverage(root: Path = ROOT, *, theorems: dict[str, list[str]] | None
     }
 
 
+def article_report(law_id: str, bounds: list[str] | None = None, *, root: Path = ROOT) -> dict:
+    """List actual live addresses, including those without a registered witness."""
+    statute = _statutes(root).get(law_id)
+    if statute is None:
+        raise ValueError(f"Unknown national law {law_id}")
+    keys = sorted(_live_articles(root, statute),
+                  key=lambda key: () if key == "body" else tuple(map(int, key.split("_"))))
+    if not keys:
+        raise ValueError(f"No live articles found for {law_id}")
+    if bounds:
+        first, last = bounds
+        for key in bounds:
+            if key not in keys:
+                raise ValueError(f"Unknown live article {law_id} / {key}")
+        keys = keys[keys.index(first):keys.index(last) + 1]
+        if not keys:
+            raise ValueError("Article range is reversed")
+
+    data = collect_coverage(root)
+    witnesses = {key: [] for key in keys}
+    for record in data["records"]:
+        if record["law_id"] == law_id and record["article"] in witnesses:
+            witnesses[record["article"]].append({
+                "path": record["module"].replace(".", "/") + ".lean",
+                "theorem": record["theorem"],
+            })
+    return {
+        "law_id": law_id,
+        "short_title": statute["short_title"],
+        "national_registered_laws": data["covered"],
+        "national_laws": data["total"],
+        "national_registered_articles": len({(r["law_id"], r["article"]) for r in data["records"]}),
+        "registered_in_selection": sum(bool(items) for items in witnesses.values()),
+        "articles": [{"article": key, "witnesses": items} for key, items in witnesses.items()],
+        "note": "Local registrations only. Check source, PRs and Projects separately. Claim status unknown.",
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--uncovered", action="store_true", help="List laws without registered proofs")
     parser.add_argument("--department", help="Filter the statute list by national department ID, e.g. Economic")
+    parser.add_argument("--law-id", help="List live articles and registered proofs for one national law")
+    parser.add_argument("--articles", nargs=2, metavar=("FIRST", "LAST"),
+                        help="Inclusive live article keys for --law-id, e.g. 937 950")
     parser.add_argument("--json", action="store_true", help="Print full national totals and filtered statute list")
     args = parser.parse_args()
+    if args.articles and not args.law_id:
+        parser.error("--articles requires --law-id")
+    if args.law_id and (args.uncovered or args.department):
+        parser.error("--law-id cannot be combined with statute list filters")
     try:
+        if args.law_id:
+            report = article_report(args.law_id, args.articles)
+            if args.json:
+                print(json.dumps(report, ensure_ascii=False, indent=2))
+                return
+            print(f"National registrations: {report['national_registered_laws']}/{report['national_laws']} laws, "
+                  f"{report['national_registered_articles']} distinct article keys")
+            print(f"{args.law_id} {report['short_title']}: "
+                  f"{report['registered_in_selection']}/{len(report['articles'])} selected keys registered")
+            print(report["note"])
+            print("article\tregistration\tproofs")
+            for row in report["articles"]:
+                proofs = " | ".join(f"{w['path']} {w['theorem']}" for w in row["witnesses"])
+                state = "registered" if proofs else "unregistered"
+                print(f"{row['article']}\t{state}\t{proofs}")
+            return
         data = collect_coverage()
     except (ValueError, OSError) as error:
         parser.error(str(error))

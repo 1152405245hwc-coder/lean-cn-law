@@ -286,14 +286,32 @@ jobs:
             echo 'See this step log for each module and declaration.'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Report Norm–Semantics verification (advisory; independent review required)
+      - name: Determine bounded transition for new NormVerify gates
+        id: normverify-transition
         if: github.event_name == 'pull_request'
+        run: python3 scripts/check_semantics_conformance.py --new-gate-transition-base "$(git rev-parse HEAD^1)"
+
+      - name: Require independent approval of explicit NormVerify deferrals on transition PRs
+        if: github.event_name == 'pull_request' && steps.normverify-transition.outputs.advisory == 'true'
+        run: python3 scripts/build_norm_verify.py --deferrals-base "$(git rev-parse HEAD^1)"
+
+      - name: Require resolved typed Norm–Semantics projections in changed modules
+        if: github.event_name == 'pull_request' && steps.normverify-transition.outputs.advisory != 'true'
+        shell: bash
+        run: python3 scripts/build_norm_verify.py --required-base "$(git rev-parse HEAD^1)"
+
+      - name: Require complete changed article coverage where evidence is available
+        if: steps.normverify-transition.outputs.advisory != 'true'
+        run: python3 scripts/build_norm_verify.py --require-complete-base "$(git rev-parse HEAD^1)"
+
+      - name: Report Norm–Semantics verification (advisory; independent review required)
+        if: always() && github.event_name == 'pull_request'
         continue-on-error: true
         shell: bash
         run: |
           set +e
           report="$RUNNER_TEMP/law-binding-report.txt"
-          python3 scripts/build_norm_verify.py --report | tee "$report"
+          python3 scripts/build_norm_verify.py --report --coverage-base "$(git rev-parse HEAD^1)" | tee "$report"
           report_status=${PIPESTATUS[0]}
           python3 scripts/build_norm_verify.py --check
           generation_status=$?
@@ -303,7 +321,7 @@ jobs:
             echo '### 法源绑定及 Norm–Semantics 核验（非合并门禁）'
             echo "Discovery: $report_status; generated freshness: $generation_status; independent Lean build: $build_status"
             echo 'Candidates and discrepancies require independent human review; assembly matches are not legal verdicts.'
-            grep -E '^(NormVerify discovery:|PENDING |  CANDIDATE |  No exact |MATCHED |REVIEW )' "$report" || true
+            grep -E '^(NormVerify discovery:|PENDING |  CANDIDATE |  No exact |MATCHED |REVIEW |COVERAGE|TEXT COVERAGE)' "$report" || true
             if (( report_status || generation_status || build_status )); then
               echo '⚠️ 核验失败：必须由独立审阅者检查本步骤日志并明确处理，不得视为已一致。'
             fi
