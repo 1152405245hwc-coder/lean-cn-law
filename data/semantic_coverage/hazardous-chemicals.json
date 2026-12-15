@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_06_030",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.duty_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.producer_excluded"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.missing_quantity"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "48",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.missing_exclusion_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.initial_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.suspension_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "100",
+    "module": "CnLaw.Semantics.Social.HazardousChemicals.SafeUse",
+    "theorem": "CnLaw.Semantics.HazardousChemicals.outside_band_iff"
+  },
+  {
+    "law_id": "cn_06_030",
+    "article": "71",
+    "module": "CnLaw.Findings.NationalAudit.Social",
+    "theorem": "CnLaw.Findings.NationalAudit.Social.hazchem_art71_self_produced_transport_missing_doc"
+  }
+]
