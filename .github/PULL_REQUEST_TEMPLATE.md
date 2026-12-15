@@ -47,7 +47,7 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 
 ## 批量粒度与零冲突热点隔离 / Batch Granularity & Zero-Conflict Isolation
 - [ ] **按法/按章合批（Batch Granularity）**：同一部法律、同一章节或同一专题的规则已合并至本专题 PR 或清晰拆分为 Stacked PR 链（非单条微 PR 刷屏；独立缺陷证明或定向修补除外）
-- [ ] **专题 PR 零冲突隔离（Topic-PR Isolation）**：新语义模块置于 `CnLaw/Semantics/<Dept>/`，双语映射写入 `docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`，独立专题笔记置于 `docs/topics/<dept>/`；**未手改**全仓自动生成热点文件（`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 自动同步区块、`site/{,en/}index.html`、`site/{,en/}research/phase-3.html`）
+- [ ] **专题 PR 零冲突隔离（Topic-PR Isolation）**：新语义模块置于 `CnLaw/Semantics/<Dept>/`，双语映射写入 `docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`，独立专题笔记置于 `docs/topics/<dept>/`；**未手改**全仓自动生成热点文件（`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`site/assets/contributors.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 自动同步区块、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`）
 - [ ] **职责分离与归档纯度（Dev vs Public & Frozen Archives）**：若为工程/形式化开发 PR，**未混入**图文公众报告（`site/public/`）；已冻结的第一、二期研究与公众报告归档 HTML 零改动
 
 ## 法条忠实度、版权合规与纯内核检查 / Fidelity, Copyright & Pure Kernel
@@ -55,9 +55,10 @@ Briefly describe the scope of this PR (statute/chapter batch, doctrinal calibrat
 - [ ] **法条原文逐字核对与三类诚实定性**：所有引文逐字核对自 `corpus/` 或权威官方数据源；诚实区分立法瑕疵（`legislativeDefect`）、解释空白（`interpretiveGap`）与有意留白（`constructiveLeave`）
 - [ ] **新增发现跨规范核验 / Cross-Norm Check (for new findings)**：已列明核对过的生效司法解释、行政法规、部门规章及登记规范与条款，说明已填补、部分回应或待明确场景（未查到时注明检索来源与日期）
 - [ ] **纯内核与零依赖公理审计**：`CnLaw/` 与 `Main.lean` 不包含 `sorry`、`admit`、`native_decide`、自定义 `axiom` 或模块顶层 `set_option maxRecDepth`
-- [ ] **UTF-8 无 BOM + LF 换行与本地全量核验 / Full local verification**。若修改了站点渲染的文档，已运行 `python scripts/build_site.py --exclude-phase3` 同步页面。已安装 Z3 依赖并通过全量核验。将 `<base-ref>` 替换为本 PR 要比较的本地基线提交或引用（use the local comparison commit or ref）。
+- [ ] **UTF-8 无 BOM + LF 换行与本地两阶段核验 / Two-stage local verification**。若修改了站点渲染的文档，已运行 `python scripts/build_site.py --exclude-phase3` 同步页面。已安装 Z3 依赖，提交前运行全量核验，变更进入本地 `HEAD` 后（追加或 amend 提交后重跑）再运行增量语义架构门禁（`<base-ref>` 替换为本地比较基线提交或引用 / replace with the local comparison commit or ref）：
   - `python -m pip install -r scripts/search-requirements.txt`
-  - `python scripts/verify_all.py --base "<base-ref>"`
+  - `python scripts/verify_all.py --base "<base-ref>"`（提交前 / before committing）
+  - `python scripts/check_semantics_conformance.py --base "<base-ref>"`（变更进入本地 `HEAD` 后、Ready 前，仅检查 `base..HEAD` 已提交改动 / after committing to local `HEAD` and before Ready）
 
 ---
 

@@ -93,12 +93,15 @@
    - 确保已安装与 [`lean-toolchain`](lean-toolchain) 一致的 Lean `v4.36.0` 与 Python 3.10+。运行 `python -m pip install -r scripts/search-requirements.txt` 安装边界求解器。
    - `CnLaw/Generated/`、`reports/`、`results/` 与自动生成的站点 HTML 页面只通过脚本更新；若修改了由 `build_site.py` 渲染的文档页面（如 `ROADMAP.md`、`CONTRIBUTING.md`、`developer-guide.md`、`maintainer-playbook.md`、`audit-log.md`），请运行 `python scripts/build_site.py --exclude-phase3` 同步对应 HTML。
    - 若 CI 提示生成文件未同步，可从运行摘要下载 `generated-files-patch`，在 PR 分支根目录用 `git apply` 应用并提交。
-   - 在提交审查或由 `Draft` 转为 `Ready for review` 前，在仓库根目录运行全量核验。将 `<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用。
+   - 在专题分支上分**提交前**与**变更进入本地 `HEAD` 后、提请审查（Ready）前**两阶段在仓库根目录运行全量核验与增量语义架构门禁（`<base-ref>` 替换为本次 PR 要比较的本地基线提交或引用）：
      ```sh
+     # 1) 提交前（或每次更新工作区后）：运行全量本地核验
      python scripts/verify_all.py --base "<base-ref>"
+     # 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行增量语义架构门禁（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）
+     python scripts/check_semantics_conformance.py --base "<base-ref>"
      ```
-     在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base`。
-   - 判例回放放在 `scripts/judgments/` 目录直属的 `.lean` 文件中，注明裁判来源与核对争点，提供 `main : IO UInt32`（非零退出码表示核对失败）。回放可用匿名 `example` 或私有定理；可复用的公开定理放在 `CnLaw/`。单独复测时执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
+     在 `main` 上执行无基线核验时，改用 `python scripts/verify_all.py --no-base` 与 `python scripts/sync_registry.py --check-semantics-imports`（`check_semantics_conformance.py` 为增量差异门禁，不接受 `--no-base`；全仓盘点请使用 `--inventory`）。
+   - 新的判例校准或回归证明应直接置于所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块；历史 `scripts/judgments/*.lean` 仅作存量回归保留（支持删除式迁出，CI 增量门禁拒绝在 `scripts/` 下新增或改写 `.lean` 文件，详见 [`scripts/README.md`](scripts/README.md)）。单独复测存量回放可执行 `lake build` 后运行 `lake env lean --run scripts/judgments/<文件名>.lean`。
 3. **独立审查与文档索引**
    - PR 就绪后，由一名未参与撰写的独立审查者同步覆盖法条忠实度、形式化与工程严谨性、立法技术与双语表达三个维度，实质问题解决后给出 `VERDICT: CONVERGED`；外部 Fork PR 由维护者完整审阅差异后核准 CI。
    - 更多文档见：最高准则 [`AGENTS.md`](AGENTS.md) · 开源治理 [`GOVERNANCE.md`](GOVERNANCE.md) · 开发者指南 [`docs/developer-guide.md`](docs/developer-guide.md) · 维护者手册 [`docs/maintainer-playbook.md`](docs/maintainer-playbook.md) · 实时状态 [`docs/STATUS.md`](docs/STATUS.md) · 决策记录 [`docs/decisions.md`](docs/decisions.md) · PR 清单 [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)。
@@ -120,7 +123,7 @@
 python scripts/check_department_builds.py
 ```
 
-提交前仍须完整通过上述全部核验命令。
+提交前完成全量本地核验；变更进入本地 `HEAD` 后、提请审查前完成增量语义架构门禁。
 
 ---
 

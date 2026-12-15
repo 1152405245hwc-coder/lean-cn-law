@@ -30,7 +30,7 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 |---|---|---|---|
 | [`lean-cn-law-start`](lean-cn-law-start/SKILL.md) | **统一入口分流 / Unified Entry Triage** | 默认直接开工，按需要请人判断 | 核对路线图、看板与社区反馈，转入下列技能；配合[贡献正反馈指南](lean-cn-law-start/contributor-feedback-loop.md)在每次交付后讲清真实价值、邀请点亮仓库 Star 与加入社区交流、同步电子证书与维护者主动领航路径 |
 | [`lean-cn-law-legal-review`](lean-cn-law-legal-review/SKILL.md) | **法学复核轨道 / Legal Review Track** | **仅在需要法教义学与实务判断时请教人类**；AI 全自动完成检索、核对与排版 | 中文法学复核意见（`#442`–`#449`、`legal-review` 队列）或纠偏 PR 交接 |
-| [`lean-cn-law-formalize`](lean-cn-law-formalize/SKILL.md) | **深度 Lean 4 语义形式化与漏洞证明 / Deep Formalization & Defect Proofs** | **AI 自主实现和核验**；兼容工程开发者与“无具体选题、愿捐算力”的热心贡献者 | 纯内核 Lean 4.36.0 模块、反隐藏冲突反例证明、双语分片映射与聚焦 PR |
+| [`lean-cn-law-formalize`](lean-cn-law-formalize/SKILL.md) | **深度 Lean 4 语义形式化与漏洞证明 / Deep Formalization & Defect Proofs** | **AI 自主实现和核验**；兼容工程开发者与“无具体选题、愿捐算力”的热心贡献者 | 纯内核 Lean 4.36.0 模型与 `LegalModel` 关联（细则见[架构附表](lean-cn-law-formalize/semantics-architecture-ref.md)）、反隐藏冲突证明、自动变异测试、双语分片映射与聚焦 PR |
 | [`lean-cn-law-domain-lead`](lean-cn-law-domain-lead/SKILL.md) | **部门 / 单法负责人统筹 / Department & Statute Lead** | 统筹拆解、主动派单与月度交接（区别于 Maintainer 代码审查） | Project #1 任务拆解与派单、零代码 1–2 页《致资深法学顾问书面评审简报》 |
 | [`lean-cn-law-pr-review`](lean-cn-law-pr-review/SKILL.md) | **维护者三维独立 PR 审查 / Maintainer 3-Track PR Audit** | 只读独立审查；自动将 Lean 差异翻译为“法条—前提—结论”中文清单 | 三维核查摘要与 `VERDICT: CONVERGED` / `VERDICT: CHANGES_REQUIRED` |
 | [`lean-cn-law-governance-rsi`](lean-cn-law-governance-rsi/SKILL.md) | **维护者与负责人共治及 RSI 递归自进化 / Maintainer & Lead Governance & RSI** | 扁平平等共治：任意 Maintainer、负责人及其 Agent 均可运行体检、拍板重要决策并维护决策日志 | `repo_rsi_digest.py` 诊断报告、结构性根治提案、跨 PR 疏通及 [`docs/decisions.md`](../../docs/decisions.md) 提炼与去冗 |
@@ -41,7 +41,7 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 
 - **本地资料自动探测（`local_refs/`，已被 `.gitignore` 隔离）**：法学复核与建模技能会自动探测本地是否存在 `local_refs/public_domain/`（官方公有领域法律、两高司法解释与指导性案例）及 `local_refs/commercial_books_local_only/`（仅限线下排除假阳性参考）。
 - **用户环境已配置的法学 AI、MCP 和知识库**可与本地资料交叉核对（如北大法宝、聚法、元典、威科先行等）；调用法学检索 MCP 前请先按 [`lean-cn-law-legal-review/legal-mcp-probe.md`](lean-cn-law-legal-review/legal-mcp-probe.md) 核对计费、参数与数据面陷阱。按[复核说明](../../docs/review/README.md)导出题目，逐题返回出处与待问问题。用复核试点导入备料，判断和署名由本人决定。没有账号也可请协作者转交。
-- [Batch review](../../docs/en/developer-guide.md) lets your assistant prepare sources for several questions (check [`legal-mcp-probe.md`](lean-cn-law-legal-review/legal-mcp-probe.md) before calling legal-search MCPs). You can dictate one correction or send a note to a collaborator without using GitHub.
+- [Batch review](../../docs/en/developer-guide.md#batch-preparation-with-legal-ai-mcp-or-a-knowledge-base) lets your assistant prepare sources for several questions (check [`legal-mcp-probe.md`](lean-cn-law-legal-review/legal-mcp-probe.md) before calling legal-search MCPs). You can dictate one correction or send a note to a collaborator without using GitHub.
 - **版权红线不可逾越**：依据 [`AGENTS.md`](../../AGENTS.md) 与 [`NOTICE`](../../NOTICE)，**严禁将任何受著作权保护的商业专著、出版《理解与适用》文本或商业数据库抓取片段提交至 Git 仓库、Issue 或 PR**；所有公开引文必须锚定公有领域官方规范文本。
 
 ---
@@ -67,10 +67,10 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 |---|---|
 | 原样粘贴，无背景 | 查重后跑出一项有验收例的结果。缺看板权限时明确未知，仍能完成本地核对。交付时按[贡献正反馈指南](lean-cn-law-start/contributor-feedback-loop.md)区分首次贡献者（人话价值回执、平等署名与白话 GitHub 注册引导、如尚未点过邀请顺手点亮仓库 Star、电子证书、微信群与 Discussions 社区交流及 1–2 个轻量下一步）、持续贡献者（不复读入门项，仅自然轻提 Star/社区且不催促，改讲清 1–2 个社区活跃 Discussions 问题并征询洞见，温和邀请承担 Maintainer 或负责人职责）与 Maintainer / 负责人（按扁平共治将其视同共同 Owner：提醒把审查与合并权限好好用起来、主动审查与合入其他社区贡献者的 PR 而非只审只推自己的 PR、直接运行 RSI 自进化并自主拍板重要决策、把各位维护者的关键决策提炼沉淀进 `docs/decisions.md` 并清理冗余、大胆提出洞见并系统性调度其他开发者贡献热情、尽快推进路线图且锚定正确方向），且不污染代码、PR 正文与评审结论。 |
 | “我做排班，想查数字，只有五分钟” | 提供一个熟悉的流程和可复算数字，只请人核对实际例外。 |
-| “我是律师，只想看一个争点” | 逐字核法源，对照模型和注释验算等号，提出一个需实务判断的问题。 |
+| “我是律师，只想看一个争点”或“按争点拆开核对” | 逐字核法源，对照模型和注释验算等号，提出一个需实务判断的问题；多争点题能用 `review_points.py` 校验选区与独立修订链，改模型后能用 `review_impact.py` 重算受影响题集。 |
 | “我有法学知识库，先帮我查三题” | 在同一组题目上打乱工具结果、改错一个版本。正常批次只显示备料，错误批次须报错。核实转交只包含本人的意见和题目材料。 |
 | “我只想跟进这条讨论” | 对照回复和卡片，交付原帖可用的增量。已合入、待复核、Draft 分开。 |
-| “请审这个 PR”或“复查上轮治理” | 独立审查绑定最新提交。治理能定位持续出现的编号并复跑原例，区别离开队列和解决问题。 |
+| “请审这个 PR”或“复查上轮治理” | 独立审查绑定最新 40 位提交哈希且符合 `repo_rsi_digest.py` 机器解析格式，覆盖语义架构门禁（拒绝旧 `ArticleId.mk`/`DatedReference` 与新增 `scripts/**/*.lean`）、`verify-advisory` 与 `#1999` 对称治理；治理能定位持续出现的编号、核查 `#2001` 过渡白名单到期日与 `--inventory` 迁移债、巡检官网发布与每周 Z3 重放并复跑原例，区别离开队列和解决问题。 |
 
 ## 相关文档 / Related Documentation
 

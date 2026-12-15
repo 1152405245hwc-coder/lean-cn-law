@@ -101,21 +101,26 @@ python scripts/preview_merge.py branch-a branch-b
    - Windows 上落盘后运行 LF 规范化并确认已暂存文件 `CRLF 计数 = 0`。
    - GitHub Flavored Markdown（GFM）中原始 HTML 块（如 `<table>...</table>` 及其末尾注释标记 `<!-- contributors:end -->`）后**必须保留至少一行空行**，否则后续的 Markdown 列表（`- **开源协议**：...`）会被吞入 HTML 块而无法正常渲染。
 4. **PowerShell 内联 Python 注意事项**：在 PowerShell 中避免使用双引号包裹多行 `python -c "..."`（引号易被吞并）；请统一使用单引号 Here-String 管道 `@' ... '@ | python -`。
-5. **标准全量核验**。在仓库根目录运行以下命令，并将 `<base-ref>` 替换为专题 PR 要比较的本地基线提交或引用。
+5. **标准全量核验**。在仓库根目录按**提交前**与**变更进入本地 `HEAD` 后、提请审查（Ready）前**两阶段运行以下命令，将 `<base-ref>` 替换为专题 PR 要比较的本地基线提交或引用（本地 `verify_all.py` 不会自动调用语义架构门禁；`check_semantics_conformance.py --base` 仅检查 `base..HEAD` 已提交改动，须在变更进入本地 `HEAD` 后运行，追加或 amend 提交后重跑）。
    ```sh
    python -m pip install -r scripts/search-requirements.txt
+   # 1) 提交前（工作区就绪时）：运行全量本地核验
    python scripts/verify_all.py --base "<base-ref>"
+   # 2) 变更进入本地 HEAD 后、Ready 前：运行增量语义架构门禁
+   python scripts/check_semantics_conformance.py --base "<base-ref>"
    ```
-   主干无基线核验使用 `python scripts/verify_all.py --no-base`。CI 的 `verify` 和 `verify-national` 门禁调用同一入口的各阶段。PR 的比较基线取实际检出的合并提交的第一父提交 `HEAD^1`。
+   主干无基线核验使用 `python scripts/verify_all.py --no-base` 与 `python scripts/sync_registry.py --check-semantics-imports`（`check_semantics_conformance.py` 不接受 `--no-base`，全仓盘点请使用 `--inventory`）。CI 的 `verify`（含 `verify-core`、4 路 `verify-regressions` 分片及 PR 上的 `verify-advisory` 建议性诊断）和 `verify-national` 门禁调用同一入口的各阶段。PR 的比较基线取实际检出的合并提交的第一父提交 `HEAD^1`。
    同一 PR 推送新提交时自动取消旧 CI。仅当合并结果的全部改动命中[文档白名单](../scripts/verification/ci_scope.py)，才跳过 Lean 工具链、编译、公理审计和依赖 Lean 的回归分片，保留 `verify` 与 `verify-national` 两个检查名。注册表、映射、账本、站点、Z3、贡献者名单和文档回归仍须通过。混合改动、无法识别的范围、主干推送和手动运行全部走完整核验。
-6. **合入后线上巡检**：合入或推送至 `main` 后，跟踪本次触发的工作流并确认结果：
+6. **合入后线上巡检**：合入或推送至 `main` 后，跟踪本次触发的工作流并确认均完成 `success`（同时定期关注每周一运行的 `National Z3 replay`）：
    - `Verify Lean 4 Formalization & Corpus Sync`（`.github/workflows/ci.yml`）
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）单独定时批量运行，可在 `main` 上手动触发。
    - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
+   - `Publish community site after merge`（`.github/workflows/publish-community.yml`，通过最小权限 GitHub App 凭据向组织官网仓库派发发布）
+   - `National Z3 replay`（`.github/workflows/national-z3-replay.yml`，每周一及手动独立重算全国 Z3 结果并保留差异诊断）
    - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：
-   - `sync-status.yml`（`Sync Status & Generated Registries`）在每次合入 `main` 及 UTC 每小时第 17 分钟自动运行，也可手动触发。脚本依次运行 `python3 scripts/build_defect_ledger.py`、`python3 scripts/sync_registry.py --all` 与 `python3 scripts/build_site.py --tracked-only`，在严格白名单内（仅限 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md`、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`，绝不修改任何 Lean 证明源码或已冻结的一二期归档页）受控回写 `main`（带 `[skip ci]` 防循环）；若受保护分支策略拒绝直推，则自动维护单一滚动同步 PR（`bot/sync-status`）并附传补丁构件。当配置 `ORG_PAGES_DISPATCH_TOKEN` 时同步派发组织官网 `Publish community website` 工作流，否则由官网每 30 分钟定时任务自动发布。
+   - `sync-status.yml`（`Sync Status & Generated Registries`）在每次合入 `main` 及 UTC 每小时第 17 分钟自动运行，也可手动触发。脚本依次运行 `python3 scripts/build_defect_ledger.py`、`python3 scripts/sync_registry.py --all` 与 `python3 scripts/build_site.py --tracked-only`，在严格白名单内（仅限 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md`、`reports/norm_verify_article_conclusions.json`、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`，绝不修改任何 Lean 证明源码或已冻结的一二期归档页）受控回写 `main`（带 `[skip ci]` 防循环）；若受保护分支策略拒绝直推，则自动维护单一滚动同步 PR（`bot/sync-status`）并附传补丁构件。合入后的组织官网即时发布由独立的 `.github/workflows/publish-community.yml`（以及在配置 `ORG_PAGES_DISPATCH_TOKEN` 时的回写派发）触发，并辅以官网仓库每 30 分钟的定时兜底发布。
    - 在里程碑交付、公开发现勘误或阶段发布时，更新 [`docs/STATUS.md`](STATUS.md)（及英文版 [`docs/en/STATUS.md`](en/STATUS.md)）：锚定已通过核验的 `main` 提交，按该提交的语料清单、骨架统计与公理审计刷新数字，链接在审 Issue/PR，并勾选路线图中已验收的待办。
    - 阶段发版使用 GitHub Milestone 汇集验收项，在已核验提交上打语义化标签（`v0.x.0` 标记新法域/新能力增量，`v0.x.y` 标记勘误修复）；首个正式标签与兼容性承诺由人类维护者拍板。
 
