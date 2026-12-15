@@ -82,6 +82,7 @@ import CnLaw.Generated.Economic.BeneficialOwnershipMeasures
 import CnLaw.Generated.Economic.IitTransitionNotice
 import CnLaw.Generated.Economic.IncomeTaxImpl
 import CnLaw.Generated.Economic.IncomeTaxLaw
+import CnLaw.Generated.Economic.NetworkDataSecurityRegulation
 import CnLaw.Generated.Economic.PersonalPensionTaxNotice
 import CnLaw.Generated.Economic.SmePaymentRegulation
 import CnLaw.Generated.EditionHistory
