@@ -2,29 +2,37 @@ import Std
 import CnLaw.Kernel.LegalModel.Attributes
 
 /-!
-# PropertyBinding — 民法典第939–940条
+# 物业服务合同对业主的约束力与前期合同提前终止（民法典第939–940条）
 
-法源：《中华人民共和国民法典》，2020-05-28通过，
-2021-01-01施行，第939、940条。
+**法源与版别**：《中华人民共和国民法典》，全国库版别键 2020-05-28（通过日），
+2021-01-01 施行，第939、940条。
 https://www.court.gov.cn/zixun/xiangqing/233181.html
-
-司法解释版本：
-法释〔2009〕8号原第1条属于历史依据。
-法释〔2020〕17号修订决定第十四部分删除原第1条，
-修订自2021-01-01施行。
+法释〔2009〕8号原第1条只作历史对照：法释〔2020〕17号修正决定第十四部分
+自 2021-01-01 起删除该条。
 https://www.court.gov.cn/zixun/xiangqing/282621.html
 
-S1：物业服务合同对业主的约束力。
-S2：新合同生效导致前期物业服务合同提前终止。
+**已建模条款**：
+- 第939条：前期物业服务合同、业委会依法选聘合同对业主的约束力；
+- 第940条：新物业服务合同在前期合同届满前生效，导致前期合同提前终止。
 
-本模块区分规范条件、外部法律认定与证据缺失。
-不核算业主大会表决比例，不判断具体选聘程序合法性，
-不判断物业费金额、退出移交或终止后的继续服务义务。
+**阅读导航**：
+1. 共用三值证据口径与订约主体；
+2. S1 第939条：两类订约路径与约束力；
+3. S2 第940条：新合同主体、成立与生效时点及提前终止。
+各条的法源与解释在首次绑定处给出，后续直接引用。
+
+**计量口径**：条件以三值证据（成立 / 不成立 / 未查明）表示，未查明不等于不成立；
+时点为统一尺度的精确自然数序号，不直接采用日期标签。
+
+**模型边界**：区分规范条件、外部法律认定与证据缺失。不核算业主大会表决比例，
+不判断具体选聘程序合法性，不判断物业费金额、退出移交或终止后的继续服务义务。
 -/
 
 namespace CnLaw.Semantics.PropertyBinding
 
 open CnLaw.LawSource CnLaw.Interpretation
+
+/-! ## 共用三值证据口径与订约主体 -/
 
 /-- 三值证据状态。no 不表示其他法律依据必然不存在。 -/
 @[legal_model, legal_non_action]
@@ -55,6 +63,8 @@ def either : Evidence → Evidence → Evidence
   | .no, .no => .no
   | _, _ => .unknown
 
+/-- 物业服务人的相对方订约主体：建设单位、业主委员会、业主（第939、940条明列），
+以及范围外主体与身份未查明两种输入状态。 -/
 @[legal_model, legal_non_action]
 inductive Signer where
   | developer
@@ -103,14 +113,17 @@ private theorem owners_yes (s : Signer) :
   provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 939, "1"⟩
   quotation := "建设单位依法与物业服务人订立的前期物业服务合同，以及业主委员会与业主大会依法选聘的物业服务人订立的物业服务合同，对业主具有法律约束力。"
 
+/-- 第937条第2款：物业服务人的主体范围，作为两条订约路径的支持依据。 -/
 @[legal_source] def source937p2 : SourceText where
   provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 937, "2"⟩
   quotation := "物业服务人包括物业服务企业和其他管理人。"
 
+/-- 第465条第2款：合同相对性及“法律另有规定”的例外；第939条即属此类例外。 -/
 @[legal_source] def source465p2 : SourceText where
   provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 465, "2"⟩
   quotation := "依法成立的合同，仅对当事人具有法律约束力，但是法律另有规定的除外。"
 
+/-- 第502条第1款：合同成立与生效可以不同时，故约束力另行核验生效状态。 -/
 @[legal_source] def source502p1 : SourceText where
   provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 502, "1"⟩
   quotation := "依法成立的合同，自成立时生效，但是法律另有规定或者当事人另有约定的除外。"
@@ -333,10 +346,12 @@ example : binding939ModelBinding.expected
 
 /-! ## S2 — 第940条 -/
 
+/-- 民法典第940条：新合同在前期合同届满前生效时，前期合同终止。 -/
 @[legal_source] def source940 : SourceText where
   provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 940, "1"⟩
   quotation := "建设单位依法与物业服务人订立的前期物业服务合同约定的服务期限届满前，业主委员会或者业主与新物业服务人订立的物业服务合同生效的，前期物业服务合同终止。"
 
+/-- 第490条第2款：未采用书面形式但已履行主要义务并被接受时合同成立；成立不必以签字为准。 -/
 @[legal_source] def source490p2 : SourceText where
   provision := ⟨.registered "cn_03_001", "2020-05-28", .ordinary 490, "2"⟩
   quotation := "法律、行政法规规定或者当事人约定合同应当采用书面形式订立，当事人未采用书面形式但是一方已经履行主要义务，对方接受时，该合同成立。"

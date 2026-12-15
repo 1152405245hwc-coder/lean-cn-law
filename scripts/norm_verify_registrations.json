@@ -502,6 +502,10 @@
       "imports": [
         "CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilTimeLimits",
         "CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionSuspensionWindow",
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyBinding",
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyDelegation",
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyRenewal",
+        "CnLaw.Semantics.CivilCommercial.Contracts.PropertyTransition",
         "CnLaw.Semantics.Shared.StatutoryTimePeriodBridge",
         "CnLaw.Semantics.Shared.ComparisonConditions"
       ],
