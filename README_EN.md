@@ -150,7 +150,7 @@ If you have contributed to the community or find this project valuable and haven
 
 - **Methodology Adoption**: U.S. immigration-law project [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration) formally credits our proof discipline and corpus review workflow in its `NOTICE`.
 - **Academic Citations**: The [StatuteCert-CN](https://github.com/ctf714/lean-china-law) research paper formally cites LEAN-CHINA-LAW as having **pioneered** Lean 4 formalization of Chinese statutory law; [LawDiff](https://github.com/hhr2449/LawDiff) and [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison) also cite our methods and cases directly.
-- **Benchmarks & Corpora**: Included in [vjeux/slean](https://github.com/vjeux/slean)'s Lean 4.36 legal test suite and MIT's [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus) (1,939 formalization files); all six official Agent Skills are indexed by [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot).
+- **Benchmarks & Corpora**: Included in [vjeux/slean](https://github.com/vjeux/slean)'s Lean 4.36 legal test suite and MIT's [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus) (1,939 formalization files); our official Agent Skills suite is indexed by [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot).
 
 ### Direct Comparison with `lexifina/lean-us-law`
 

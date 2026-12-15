@@ -5,6 +5,18 @@
 
 ---
 
+## 2026-12-16 · 全仓人类可读性、反 AI 自造黑话体检复盘与永久 CI 防退化护栏
+
+- **主导/共识**：仓库深度可读性专项体检与治理共识（余荫铠 `@YinkaiYu` 发起专项要求，经四批 PR 分层落实并由独立审查者逐批收敛）
+- **根因复盘**：多 Agent 高频接力协作期间，由于缺乏面向首次外部读者的把关机制，出现四类系统性可读性退化：① **多 Agent 内部方言泄漏**（将“双桶/桶一/桶二”“语义扫雷”“七通道”“Part A/B”“顺位病理”“夹具/落盘/存根”等内部协作简称直接写入官网、法学复核表单与 Skills）；② **机器数据直出人类界面**（在线《疑似漏洞复核中心》95 张行政法规卡片直接展示 `Z3 边界见证：{...}` 原始 JSON，面向法学界表单暴露英文驼峰代码枚举与 `.lean` 路径）；③ **作者/历史会话中心写作**（预设读者知道 `#1999`/`#2001`/`M3.x`/`T01–T06`/`Option A` 等历史代号，或反复把底层专题规范堆砌到开发者指南正文导致新贡献者与 Agent 上下文被稀释）；④ **缺少 CI 级防退化门禁**（此前仅对首页四行进度条有黑话测试，未覆盖台账 JSON、仪表盘、表单、Skills 长度与 CommonMark 粗体渲染）。
+- **决定（四层永久根治防线）**：
+  1. **展示层全面去黑话与自然语言翻译（底层接口零破坏）**：保持底层 JSON 键名（`confirmed` / `candidate_to_review`）、`needs-owner-decision` 标签与历史解析兼容不变；统一在 `scripts/build_defect_ledger.py` 中将全部 10 类 Z3 求解见证确定性翻译为精确中文反例情景（区分同位阶法律与下位行政法规用语），在 `scripts/build_site.py`、`scripts/sync_registry.py`、`site/`、`docs/`、`.github/ISSUE_TEMPLATE/` 与 `.agents/skills/` 全面清理内部黑话与过时技能计数，并将 `docs/{,en/}developer-guide.md` 底层内核/NormVerify 细则无损抽离至 `docs/{,en/}corpus-and-kernel-internals.md`。非专业口语如“实锤”不列入禁用黑话，仅在正式法学界面优先采用书面表述。
+  2. **写作规范与独立审查双保险**：在 `.agents/skills/lean-cn-law-clear-writing/SKILL.md` 固化“读者意识与反 AI 自造黑话红线”，并在 `.agents/skills/lean-cn-law-pr-review/tracks/{governance,publishing,semantics}.md` 将反黑话、零裸 JSON、零裸代码枚举与表单-脚本同步契约列为必查项。
+  3. **确定性 CI 防退化测试（同时覆盖全量与纯文档快速 CI）**：新增 [`scripts/tests/test_human_readability.py`](../scripts/tests/test_human_readability.py) 并接入 `.github/workflows/ci.yml`（同时在 `verify-regressions` 全量回归与 `docs_only` 快速通道运行，由 `test_ci_scope.py` 锁定不可误删），持续拦截：① 台账 JSON 中的原始 JSON 字符串与内部黑话；② 官网页面、入口文档与路线图/状态页中的内部黑话与过时硬编码技能数；③ 法学复核表单与法学复核技能第四节中的英文代码枚举；④ `.agents/skills/README.md` 漏登新技能目录；⑤ 入口 `SKILL.md` 超过 160 行渐进式披露预算；⑥ 核心文档与 Skills 中的 CommonMark `**...**` 标点粘连渲染错误。
+  4. **表单—分流脚本契约测试**：在 `scripts/tests/test_triage_and_rsi.py` 中直接读取 `.github/ISSUE_TEMPLATE/*.yml` 验证 `repo_rsi_digest.classify_issue()`，防止后续优化表单可读性时静默破坏自动标签分流。
+- **理由 / 适用范围**：确保项目在高度 AI 协同的节奏下长期保持“人类看得懂、法学界用得上、新 Agent 接得住”，从机制上根治 AI 自造黑话回潮。适用于全仓面向人类与 Agent 的文档、表单、官网生成脚本、`.agents/skills/` 与 `.github/workflows/ci.yml`。
+- **出处**：[PR #2295](https://github.com/lean-cn-law/lean-cn-law/pull/2295)、[PR #2296](https://github.com/lean-cn-law/lean-cn-law/pull/2296)、[PR #2297](https://github.com/lean-cn-law/lean-cn-law/pull/2297)、[PR #2298](https://github.com/lean-cn-law/lean-cn-law/pull/2298)
+
 ## 2026-12-16 · 渐进式独立 PR 审查架构、RSI 解析兼容与文档/Skills 零重复分工
 
 - **主导/共识**：跨模型架构评审与维护共识（Gemini 4 Neon × GPT-6.3 Astra，取代 2026-12-11 固定三轨审查条款）

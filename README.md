@@ -150,7 +150,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 
 - **方法论输出**：美国移民法形式化项目 [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration) 在其 `NOTICE` 中正式声明借鉴本项目的证明规范与语料复核流程。
 - **学术引用**：研究论文 [StatuteCert-CN](https://github.com/ctf714/lean-china-law) 正式引用本项目，评价我们**开创**（*pioneered*）了中国法 Lean 4 形式化探索；[LawDiff](https://github.com/hhr2449/LawDiff) 与 [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison) 亦直接引用我们的案例与方法。
-- **语料与基准收录**：入选 [vjeux/slean](https://github.com/vjeux/slean) Lean 4.36 法律测试集与麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus)（收录 1,939 份形式化文件），六个官方 Agent Skills 已获 [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) 收录。
+- **语料与基准收录**：入选 [vjeux/slean](https://github.com/vjeux/slean) Lean 4.36 法律测试集与麻省理工学院 [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus)（收录 1,939 份形式化文件），官方 Agent Skills 套件已获 [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) 收录。
 
 ### 与美国同类项目 `lexifina/lean-us-law` 的直接对比
 

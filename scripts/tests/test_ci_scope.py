@@ -224,6 +224,7 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_triage_and_rsi.py",
             "scripts/tests/test_rsi_review_evidence.py",
             "scripts/tests/test_contribution_brief.py",
+            "scripts/tests/test_human_readability.py",
         ):
             self.assertIn(required_test, unittest_args)
         for job in ("verify-regressions", "verify-advisory"):

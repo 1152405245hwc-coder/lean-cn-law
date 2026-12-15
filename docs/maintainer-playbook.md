@@ -87,7 +87,7 @@ python scripts/preview_merge.py branch-a branch-b
 1. **禁止并发运行 `lake build`**：在 Windows/WSL 环境下切勿同时启动两个 Lake 构建进程，防止触发 Lake 文件锁冲突；请顺序运行下方的全量核验。
 2. **保护本地未追踪工作目录**：每次执行 Git 暂存前先运行 `git status -sb`，**严禁使用 `git add -A` 或 `git add .`**；务必使用显式路径列表 `git add -- <paths...>`，避免误把本地未追踪目录（如 `xhs_promo/`）带入暂存区。
 3. **换行符与 GFM 渲染**：
-   - Windows 上落盘后运行 LF 规范化并确认已暂存文件 `CRLF 计数 = 0`。
+   - Windows 上保存文件后运行 LF 规范化并确认已暂存文件 `CRLF 计数 = 0`。
    - GitHub Flavored Markdown（GFM）中原始 HTML 块（如 `<table>...</table>` 及其末尾注释标记 `<!-- contributors:end -->`）后**必须保留至少一行空行**，否则后续的 Markdown 列表（`- **开源协议**：...`）会被吞入 HTML 块而无法正常渲染。
 4. **PowerShell 内联 Python 注意事项**：在 PowerShell 中避免使用双引号包裹多行 `python -c "..."`（引号易被吞并）；请统一使用单引号 Here-String 管道 `@' ... '@ | python -`。
 5. **标准全量核验**。在仓库根目录按**提交前**与**变更进入本地 `HEAD` 后、提请审查（Ready）前**两阶段运行以下命令，将 `<base-ref>` 替换为专题 PR 要比较的本地基线提交或引用（本地 `verify_all.py` 不会自动调用语义架构门禁；`check_semantics_conformance.py --base` 仅检查 `base..HEAD` 已提交改动，须在变更进入本地 `HEAD` 后运行，追加或 amend 提交后重跑）。
