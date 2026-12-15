@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **69 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **71 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 69 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 71 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -298,7 +298,7 @@
 | [51](05_economic.md?plain=1#L658) | `b8ba41077980` | 反不正当竞争法第24条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L932) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7720918144) 核对反不正当竞争法第24条处罚对象限于有关单位与自然人经营者本人行贿的衔接 |
 | [52](05_economic.md?plain=1#L670) | `4bb2d92ecda2` | 反垄断法第57条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L231) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7646829102) 合并核对普通罚款上限，保留裁量边界 [PR #1330](https://github.com/lean-cn-law/lean-cn-law/pull/1330) |
 | [53](05_economic.md?plain=1#L682) | `22653b4b0a82` | 关税法第14条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L581) |  |
-| [54](05_economic.md?plain=1#L694) | `52ff87e7a885` | 关税法第47条、第48条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L607) |  |
+| [54](05_economic.md?plain=1#L694) | `52ff87e7a885` | 关税法第47条、第48条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L607) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7721336332) 核对关税法第47条走私追征不受期限限制与第48条监管货物三年期限的衔接 |
 | [55](05_economic.md?plain=1#L706) | `932d8f44bba4` | 农业技术推广法第28条、第38条 | 单列法学判断 |  |
 | [56](05_economic.md?plain=1#L718) | `8fc7c36fbc9a` | 数据安全法第45条 | [证明](../../CnLaw/Findings/NationalAudit/Economic.lean#L494) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7692829878) 核对核心数据条款未单列人员罚款 |
 | [57](05_economic.md?plain=1#L730) | `b83c405950a1` | 电子商务法第42条、第43条 | 单列法学判断 | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7720467756) 区分电子商务法第43条反通知无法转送与起诉未通知平台两种情形 |
@@ -430,7 +430,7 @@
 | [4](09_procedural.md?plain=1#L54) | `155f9f8588aa` | 引渡法第25条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L327) | [认领](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7640784090) 复核程序期限和意见接收 [PR #498](https://github.com/lean-cn-law/lean-cn-law/pull/498) |
 | [5](09_procedural.md?plain=1#L68) | `5349659a43da` | 仲裁法第47条、第51条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L358) |  |
 | [6](09_procedural.md?plain=1#L80) | `65103d053b8a` | 刑事诉讼法第172条、第175条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L377) |  |
-| [7](09_procedural.md?plain=1#L92) | `42227cad1e53` | 刑事诉讼法第156条、第160条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L390) |  |
+| [7](09_procedural.md?plain=1#L92) | `42227cad1e53` | 刑事诉讼法第156条、第160条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L390) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/449#issuecomment-7721328395) 核对刑事诉讼法第160条身份不明时侦查羁押期限起算与第156条的衔接 |
 | [8](09_procedural.md?plain=1#L104) | `12bed7eb0cfe` | 引渡法第14条、第18条、第28条、第29条、第30条、第31条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L414) |  |
 | [9](09_procedural.md?plain=1#L116) | `d9ca212f5fb6` | 刑事诉讼法第193条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L435) |  |
 | [10](09_procedural.md?plain=1#L128) | `433a7671df60` | 刑事诉讼法第268条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L453) |  |
