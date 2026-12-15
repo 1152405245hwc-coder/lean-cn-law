@@ -1,0 +1,74 @@
+[
+  {
+    "law_id": "cn_05_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.filing_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.agent_timing"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "20",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.site_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.permission_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.prohibition_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "21",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.release_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.expired_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.refile_iff"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.expiry_boundary"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.consolidation_boundary"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.repacking_suffices"
+  },
+  {
+    "law_id": "cn_05_011",
+    "article": "22",
+    "module": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export",
+    "theorem": "CnLaw.Semantics.Economic.PlantAnimalQuarantine.Export.destination_difference"
+  }
+]
