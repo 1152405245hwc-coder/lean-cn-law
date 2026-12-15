@@ -1,0 +1,200 @@
+[
+  {
+    "law_id": "cn_03_023",
+    "article": "68",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art68Violation_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art69PersonnelCompliance_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "69",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art69InstitutionResponsibility_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "70",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.ruleCoverage_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art71Provision_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "71",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art71Quality_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art72Report_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art72Cooperation_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "72",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.art72Boundaries"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.correctionOrder_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.measureAuthority_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.measureDecision_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.releaseObligation_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.releaseTimely_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.releaseLawful_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.clearedBasis_diverges"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.analogy_diverges"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.application_diverges"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "73",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.revocationEffects_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.reorganizationTrigger_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.reorganizationMeasures_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "74",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.personnelMeasures_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.shareholderCorrectionOrder_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.shareholderTransferOrder_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.shareholderRightsRestriction_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.cancellationGrounds_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.settlementDuty_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "76",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.cancellationMonthBoundaries"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "77",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.mayEntrustAudit_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "112",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.suspensionDecision_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "112",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.terminationDecision_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "112",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.resumeDuty_iff"
+  },
+  {
+    "law_id": "cn_03_023",
+    "article": "112",
+    "module": "CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures",
+    "theorem": "CnLaw.Semantics.FuturesSupervision.disclosure_iff"
+  }
+]
