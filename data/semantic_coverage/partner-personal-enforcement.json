@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_03_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.prohibition_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.no_imputed_act"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.recourse_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.sufficient_assets"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.unknown_assets"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.unclassified_debt"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.one_cent_boundary"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "41",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.prohibited_despite_recourse"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.notice_failure_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.settlement_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.consent_matters"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.limited_priority_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.notice_does_not_set_priority"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "74",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.no_execution_yet"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.entire_execution_suffices"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "48",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.ordinary_ground_iff"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "78",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.limited_only_entire"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "78",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.inability_distinguishes"
+  },
+  {
+    "law_id": "cn_03_012",
+    "article": "42",
+    "module": "CnLaw.Semantics.CivilCommercial.Partnership.PersonalEnforcement",
+    "theorem": "CnLaw.Semantics.Partnership.PersonalEnforcement.shortfall_not_exit"
+  }
+]
