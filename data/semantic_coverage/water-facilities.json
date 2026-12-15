@@ -1,0 +1,98 @@
+[
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutletBothMissing.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutletBothMissing.edges1"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutletAnyMissing.admissible_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.Ecology",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutletAnyMissing.edges1"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.WaterOutlet",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutlet.both_pending"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.WaterOutlet",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutlet.disagreement_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.WaterOutlet",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutlet.proposal_difference_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "67",
+    "module": "CnLaw.Semantics.Administrative.FixedFines.WaterOutlet",
+    "theorem": "CnLaw.Semantics.FixedFine.WaterOutlet.agreement_at_extremes"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.covered_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.breach_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "53",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.scope_pending"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.trigger_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.orders_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.fine_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.fine_pending_iff"
+  },
+  {
+    "law_id": "cn_07_007",
+    "article": "71",
+    "module": "CnLaw.Semantics.Ecology.Water.Facilities",
+    "theorem": "CnLaw.Semantics.Water.Facilities.no_use"
+  }
+]
