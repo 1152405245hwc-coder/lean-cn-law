@@ -928,6 +928,11 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DiplomaticPersonnel.missionRoles_iff
 #print axioms CnLaw.Semantics.DiplomaticPersonnel.seniorAuthority_iff
 #print axioms CnLaw.Semantics.DiplomaticPersonnel.stageChange_iff
+-- CnLaw.Semantics.Administrative.DrugControl.Definitions
+#print axioms CnLaw.Semantics.DrugControlDefinitions.drugStatus_iff
+#print axioms CnLaw.Semantics.DrugControlDefinitions.permissions2p2_iff
+#print axioms CnLaw.Semantics.DrugControlDefinitions.permissions2p2_uniform
+#print axioms CnLaw.Semantics.DrugControlDefinitions.scopeCandidates_disagree_and_pending
 -- CnLaw.Semantics.Administrative.DrugControl.Release
 #print axioms CnLaw.Semantics.DrugControl.durationExamples
 #print axioms CnLaw.Semantics.DrugControl.earlyClearance_iff

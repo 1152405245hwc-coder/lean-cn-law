@@ -187,6 +187,7 @@ import CnLaw.Semantics.Administrative.CulturalRelics.Discovery
 import CnLaw.Semantics.Administrative.CustomsRank.Adjustment
 import CnLaw.Semantics.Administrative.DefenseMobilization.CivilianDuty
 import CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority
+import CnLaw.Semantics.Administrative.DrugControl.Definitions
 import CnLaw.Semantics.Administrative.DrugControl.Release
 import CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
 import CnLaw.Semantics.Administrative.Education.Examinations
