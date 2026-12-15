@@ -1,0 +1,68 @@
+[
+  {
+    "law_id": "cn_02_020",
+    "article": "9",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.treaty_art9_omits_other_treaty_nature_instrument"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "9",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.treaty_art9_patched_covers_other_treaty_nature"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "5",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.treaty_art5_art6_omits_other_treaty_nature_requiring_art8"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "12",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.treaty_art12_bypasses_npcsc_for_important_multilateral"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "12",
+    "module": "CnLaw.Findings.NationalAudit.Constitutional",
+    "theorem": "CnLaw.Findings.NationalAudit.Constitutional.treaty_art12_patched_matches_art11"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.ratification_signature_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.countersignature_boundary"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.approval_signature_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "7",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.ratification_handling_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.approval_handling_iff"
+  },
+  {
+    "law_id": "cn_02_020",
+    "article": "8",
+    "module": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments",
+    "theorem": "CnLaw.Semantics.Constitutional.TreatyProcedure.Instruments.pending_iff"
+  }
+]
