@@ -1,0 +1,44 @@
+[
+  {
+    "law_id": "cn_04_024",
+    "article": "77",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.education_art77_organizer_lighter_than_lender"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "77",
+    "module": "CnLaw.Findings.NationalAudit.Administrative",
+    "theorem": "CnLaw.Findings.NationalAudit.Administrative.education_art77_patched_organizer_at_least_lender"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "79",
+    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
+    "theorem": "CnLaw.Semantics.Education.Examinations.candidate_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
+    "theorem": "CnLaw.Semantics.Education.Examinations.disruption_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
+    "theorem": "CnLaw.Semantics.Education.Examinations.monetary_iff"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
+    "theorem": "CnLaw.Semantics.Education.Examinations.unknown_gain"
+  },
+  {
+    "law_id": "cn_04_024",
+    "article": "80",
+    "module": "CnLaw.Semantics.Administrative.Education.Examinations",
+    "theorem": "CnLaw.Semantics.Education.Examinations.detention_iff"
+  }
+]
