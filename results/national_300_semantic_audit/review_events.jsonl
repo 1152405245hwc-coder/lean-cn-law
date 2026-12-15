@@ -19,3 +19,6 @@
 {"issue": 447, "comment": 7643297765, "ids": ["62a8ac03d6cb", "66ed81d6359b", "32ce65cc0f13"], "kind": "claim", "note": "复核罚款上限与适用条件", "pr": 1642}
 {"issue": 449, "comment": 7640784090, "ids": ["155f9f8588aa"], "kind": "claim", "note": "复核程序期限和意见接收", "pr": 498}
 {"issue": 449, "comment": 7641111684, "ids": ["9d9183316d87"], "kind": "claim", "note": "核对主体资格和结论排除条件", "pr": 530}
+{"issue": 443, "comment": 7719938037, "ids": ["40e3970903e9"], "kind": "opinion", "note": "核对证券投资基金法第119条两款比例罚启动线不同"}
+{"issue": 443, "comment": 7719938245, "ids": ["a4e3eeba51a7"], "kind": "opinion", "note": "核对证券法第42条文件未公开时禁售终点缺失"}
+{"issue": 445, "comment": 7719938476, "ids": ["4f55cd5c2a78"], "kind": "opinion", "note": "核对数据安全法第45、48条人员罚款加重档下限低于一般档上限"}
