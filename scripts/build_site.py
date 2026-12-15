@@ -1782,6 +1782,12 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
     is_en = not zh
     asset_root = "../../" if is_en else "../"
     html_lang = "en" if is_en else "zh-CN"
+    from practice_portal import LABELS
+
+    practice_options = "".join(
+        f'<option value="{slug}">{label if zh else english}</option>'
+        for label, (slug, english) in LABELS.items()
+    )
     canonical_rel = "en/defects/index.html" if is_en else "defects/index.html"
     lang_switch_href = "../../defects/index.html" if is_en else "../en/defects/index.html"
 
@@ -1997,6 +2003,14 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
           </select>
         </div>
         <div class="defects-field">
+          <label for="filterPractice">{"实务判定 · AI 辅助" if zh else "Practice · AI-assisted"}</label>
+          <select id="filterPractice" class="defects-select">
+            <option value="all">{"全部判定" if zh else "All assessments"}</option>
+            {practice_options}
+            <option value="missing">{"暂无记录" if zh else "No record"}</option>
+          </select>
+        </div>
+        <div class="defects-field">
           <label for="filterSearch">{lbl_search}</label>
           <input id="filterSearch" class="defects-search" type="search" placeholder="{html.escape(ph_search, quote=True)}" autocomplete="off">
         </div>
@@ -2032,7 +2046,8 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
   </footer>
 
   <script src="{asset_root}assets/app.js?v=20261210a"></script>
-  <script src="{asset_root}assets/defects.js?v=20261213a"></script>
+  <script src="{asset_root}assets/practice.js"></script>
+  <script src="{asset_root}assets/defects.js?v=20261214"></script>
 </body>
 </html>
 """
@@ -2168,6 +2183,10 @@ def main(argv: list[str] | None = None) -> int:
     if not args.exclude_phase3:
         import build_review
         import sync_registry
+        from practice_portal import read_verdicts
+
+        verdicts = json.dumps(read_verdicts(ROOT), ensure_ascii=False, indent=2)
+        outputs.append((SITE_DIR / "assets" / "practice.json", verdicts + "\n"))
 
         # The review queue, defect ledger and dashboard inspect many of the same modules.
         with sync_registry.reuse_theorem_scans():

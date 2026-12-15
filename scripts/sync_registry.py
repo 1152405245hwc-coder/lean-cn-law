@@ -31,6 +31,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+import practice_portal
 from law_departments import DEPARTMENT_NAMES
 from topic_base import TopicBaseError, read_base_file as _git_show_optional
 
@@ -912,6 +913,7 @@ def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
         "admin_z3_lean_theorems": admin_z3_lean_theorems,
         "ji_static": ji_static,
         "defect_ledger": defect_ledger,
+        "practice_verdicts": practice_portal.read_verdicts(root) if defect_ledger else {},
     }
 
 
@@ -1477,13 +1479,20 @@ def replace_marker_block(text: str, start_marker: str, end_marker: str, replacem
 
 
 def render_snapshots(root: Path, metrics: dict[str, Any], *, base: str | None = None) -> dict[str, str]:
+    def portal(lang):
+        block = render_portal_progress_html(metrics, lang=lang)
+        ledger = metrics.get("defect_ledger")
+        if ledger and "items" in ledger:
+            block += "\n" + practice_portal.summary(ledger, metrics["practice_verdicts"], lang == "zh")
+        return block
+
     targets = [
         ("docs/STATUS.md", STATUS_START, STATUS_END, render_status_table_zh(metrics)),
         ("docs/en/STATUS.md", STATUS_START, STATUS_END, render_status_table_en(metrics)),
         ("README.md", SUMMARY_START, SUMMARY_END, render_readme_summary_zh(metrics)),
         ("README_EN.md", SUMMARY_START, SUMMARY_END, render_readme_summary_en(metrics)),
-        ("site/index.html", PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, render_portal_progress_html(metrics, lang="zh")),
-        ("site/en/index.html", PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, render_portal_progress_html(metrics, lang="en")),
+        ("site/index.html", PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, portal("zh")),
+        ("site/en/index.html", PORTAL_PROGRESS_START, PORTAL_PROGRESS_END, portal("en")),
     ]
     snapshots = {}
     changed = False

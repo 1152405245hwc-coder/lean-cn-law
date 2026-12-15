@@ -9,6 +9,8 @@ on:
       - "scripts/generation/__init__.py"
       - "scripts/generation/site_output.py"
       - "scripts/build_review.py"
+      - "scripts/practice_portal.py"
+      - "reports/practice-review/verdicts-726/verdicts.jsonl"
       - "scripts/numeric_rule_trace.py"
       - "scripts/build_national_skeleton.py"
       - "scripts/dated_references.py"

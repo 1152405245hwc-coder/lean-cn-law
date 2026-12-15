@@ -103,6 +103,14 @@
           </select>
         </div>
         <div class="defects-field">
+          <label for="filterPractice">Practice · AI-assisted</label>
+          <select id="filterPractice" class="defects-select">
+            <option value="all">All assessments</option>
+            <option value="exploited">Successful use</option><option value="failed">Unsuccessful use</option><option value="closed">Branch addressed</option><option value="false-positive">Model false positive</option><option value="risk">Risk remains</option><option value="insufficient">Insufficient evidence</option>
+            <option value="missing">No record</option>
+          </select>
+        </div>
+        <div class="defects-field">
           <label for="filterSearch">Keyword Search</label>
           <input id="filterSearch" class="defects-search" type="search" placeholder="Search law, article, quote, counterexample…" autocomplete="off">
         </div>
@@ -145,6 +153,7 @@
   </footer>
 
   <script src="../../assets/app.js?v=20261210a"></script>
-  <script src="../../assets/defects.js?v=20261213a"></script>
+  <script src="../../assets/practice.js"></script>
+  <script src="../../assets/defects.js?v=20261214"></script>
 </body>
 </html>
