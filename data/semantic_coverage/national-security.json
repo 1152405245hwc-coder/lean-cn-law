@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.protected_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.request_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.relative_controls"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "80",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.targets_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.compensation_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.relief_iff"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.separate_branches"
+  },
+  {
+    "law_id": "cn_02_040",
+    "article": "81",
+    "module": "CnLaw.Semantics.Constitutional.NationalSecurity.Assistance",
+    "theorem": "CnLaw.Semantics.NationalSecurity.unrelated_excluded"
+  }
+]
