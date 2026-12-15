@@ -1,6 +1,6 @@
 # Contributing to LEAN-CHINA-LAW
 
-We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law students, tax and HR practitioners, Lean 4 and software engineers, and public readers. Every contribution counts equally on the [contributor wall](README_EN.md#contributors)—a single comment, Discussion reply, public task card, commit, or code review from your GitHub account qualifies (deduplicated alphabetically by handle; see [sync rules](docs/en/maintainer-playbook.md)).
+We warmly welcome legal scholars, lawmakers, judges, practicing lawyers, law students, tax and HR practitioners, Lean 4 and software engineers, and public readers. Every contribution counts equally on the [contributor wall](README_EN.md#contributors)—a single comment, Discussion reply, public task card, commit, or code review from your GitHub account qualifies (deduplicated alphabetically by handle; see [sync rules](docs/en/maintainer-playbook.md)). After completing a substantive contribution, you may also email [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) to request an official electronic certificate (please include your contribution link or GitHub handle and **specify the exact name you want printed on the certificate**—real name, bilingual name, or handle).
 
 ---
 
