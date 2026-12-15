@@ -1,0 +1,32 @@
+[
+  {
+    "law_id": "cn_02_031",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Compensation",
+    "theorem": "CnLaw.Semantics.NationalDefense.duty_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "51",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Compensation",
+    "theorem": "CnLaw.Semantics.NationalDefense.unknown_level"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Compensation",
+    "theorem": "CnLaw.Semantics.NationalDefense.eligibility_iff"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Compensation",
+    "theorem": "CnLaw.Semantics.NationalDefense.cause_pending"
+  },
+  {
+    "law_id": "cn_02_031",
+    "article": "58",
+    "module": "CnLaw.Semantics.Constitutional.NationalDefense.Compensation",
+    "theorem": "CnLaw.Semantics.NationalDefense.indirect_loss"
+  }
+]
