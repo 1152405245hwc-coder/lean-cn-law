@@ -1,0 +1,50 @@
+[
+  {
+    "law_id": "cn_06_026",
+    "article": "21",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.monthly_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.nco_lump_sum"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "22",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.nco_scope_difference"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "23",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.conscript_lump_sum"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.stop_iff"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.next_month"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.no_monthly_no_stop"
+  },
+  {
+    "law_id": "cn_06_026",
+    "article": "27",
+    "module": "CnLaw.Semantics.Social.VeteransProtection.RetirementPay",
+    "theorem": "CnLaw.Semantics.VeteransProtection.unresolved_date"
+  }
+]
