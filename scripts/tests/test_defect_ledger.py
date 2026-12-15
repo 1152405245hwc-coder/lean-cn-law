@@ -321,6 +321,62 @@ end Two
         self.assertEqual(sum(1 for e in ji_items if e["has_lean_proof"]), 71)
         self.assertEqual(sum(1 for e in ji_items if not e["has_lean_proof"]), 9)
 
+    def test_human_readable_counterexamples_and_channel_labels(self) -> None:
+        for ch_meta in self.ledger["channels"].values():
+            self.assertNotIn("扫雷", ch_meta["zh"])
+        for e in self.items:
+            for field in ("title_zh", "summary_zh", "counterexample_zh"):
+                text = str(e.get(field) or "")
+                self.assertFalse(
+                    '{"' in text or "Z3 边界见证：{" in text,
+                    f"Raw JSON leaked into human-facing {field} for {e['id']}: {text[:120]}",
+                )
+            if e["source_channels"] == ["national_z3_300"] or e["source_channels"] == ["admin_regs_z3"]:
+                self.assertTrue(
+                    str(e.get("counterexample_zh") or "").startswith("反例情景："),
+                    f"Z3-only item missing Chinese counterexample: {e['id']}",
+                )
+
+        # Unit checks for fractional percentages and statutory rank wording
+        self.assertEqual(bdl._fmt_unit_value("1/8", "pct"), "12.5%")
+        self.assertEqual(bdl._fmt_unit_value("1/2", "pct"), "50%")
+        self.assertEqual(bdl._fmt_unit_value("3/200", "pct"), "1.5%")
+
+        same_rank = bdl._format_z3_witness_zh(
+            {
+                "admin_reconsideration_law_days": 60,
+                "special_law_days": 15,
+                "min_conflict_day": 16,
+                "max_conflict_day": 60,
+                "conflict_window_days": 45,
+            }
+        )
+        self.assertIn("《行政复议法》仍允许受理", same_rank)
+        self.assertNotIn("上位法", same_rank)
+
+        lower_reg = bdl._format_z3_witness_zh(
+            {
+                "admin_reconsideration_law_days": 60,
+                "special_reg_days": 15,
+                "min_conflict_day": 16,
+                "max_conflict_day": 60,
+                "conflict_window_days": 45,
+                "norm_level": "adminRegulation",
+            }
+        )
+        self.assertIn("上位法仍允许受理", lower_reg)
+
+        # Verify all 10 live Z3 witness schemas format cleanly without raw JSON or double-percent
+        for rel in ("results/national_300_z3/z3_findings.json", "results/admin_regs_z3/z3_findings.json"):
+            doc = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+            for row in doc.get("findings", []):
+                w = bdl._parse_z3_witness(row.get("z3_witness"))
+                self.assertIsInstance(w, dict, f"Expected parsed witness dict for {row.get('id')}")
+                rendered = bdl._format_z3_witness_zh(w, str(row.get("kind", "")))
+                self.assertTrue(rendered.startswith("反例情景："))
+                self.assertNotIn("%%", rendered)
+                self.assertNotIn('{"', rendered)
+
     def test_channels_6_and_7_fail_closed_on_unverified_theorem(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             sandbox = pathlib.Path(tmp)

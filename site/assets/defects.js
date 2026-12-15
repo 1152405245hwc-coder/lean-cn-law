@@ -182,6 +182,11 @@
         })
         .join("");
       theoremsHtml =
+        '<p class="defect-proof-note">' +
+        (isEn
+          ? "Underlying Lean 4 proof index (for technical verification; legal reviewers do not need to read code):"
+          : "底层机器证明索引（供核对数学证明的技术协作者查看，法学复核无需阅读代码）：") +
+        "</p>" +
         '<p><code>' + esc(item.lean_file) + '</code></p><ul>' +
         thmLis +
         "</ul>";
@@ -510,7 +515,7 @@
           '<p class="defects-empty">' +
           (isEn
             ? "Could not load defects_ledger.json (" + esc(err && err.message) + "). Please serve site/ over HTTP or visit https://lean-cn-law.com/en/defects/index.html."
-            : "未能加载统一缺陷账本数据（" + esc(err && err.message) + "）。如在本地预览，请通过 HTTP 服务打开 site/ 目录，或访问线上门户 https://lean-cn-law.com/defects/index.html。") +
+            : "未能加载复核清单数据（" + esc(err && err.message) + "）。如在本地预览，请通过 HTTP 服务打开 site/ 目录，或访问线上门户 https://lean-cn-law.com/defects/index.html。") +
           "</p>";
       }
     });

@@ -217,7 +217,7 @@
             </button>
             <div class="arch-detail" hidden>
               <p>
-                在研究具体公式之前，生成管线先将整部法规逐条解析为强类型 Lean 骨架数据：记录每条的编号、款项数、开放纹理标记，以及所有“依照本法第 X 条”式的体内交叉引用。随后由 Lean 4 内核自动证明两项结构定理：第一，<strong>全部 284 条编号严格连续无缺漏</strong>；第二，<strong>全部 90 处体内交叉引用全部指向真实有效的现行条文</strong>（同时自动识别出指向《民法典》总则编第 48 条的 1 处跨编外部引用）。
+                在研究具体公式之前，生成管线先将整部法规逐条解析为强类型 Lean 骨架数据：记录每条的编号、款项数、开放纹理标记，以及所有“依照本法第 X 条”式的体内交叉引用。随后由 Lean 4 内核自动证明两项结构定理——以第一期首批 6 份试点文本为例，内核一次性证成：第一，<strong>全部 284 条编号严格连续无缺漏</strong>；第二，<strong>全部 90 处体内交叉引用全部指向真实有效的现行条文</strong>（同时自动识别出指向《民法典》总则编第 48 条的 1 处跨编外部引用）。目前这套机制已扩展至全国 300 部现行法律（实时规模见<a href="dashboard.html">详细进度仪表盘 →</a>）。
               </p>
             </div>
           </div>
@@ -246,13 +246,13 @@
               <span class="arch-num">04</span>
               <span class="arch-name">
                 零外部依赖与零信任公理审计层（Zero-Trust Kernel Audit）
-                <span class="arch-sub">纯 Lean 4.36.0、零 Mathlib 依赖、零 sorry、公开审计全部 91 条定理</span>
+                <span class="arch-sub">纯 Lean 4.36.0、零 Mathlib 依赖、零 sorry，全部公开定理均经公理审计</span>
               </span>
               <span class="arch-toggle-mark" aria-hidden="true">+</span>
             </button>
             <div class="arch-detail" hidden>
               <p>
-                为了把“需要信任的代码量”压缩到极致，整个项目<strong>不依赖任何庞大的第三方数学库（零 Mathlib）</strong>，完全基于 Lean 4.36.0 标准库从零构建，任何人几秒内即可在本地独立编译复验。验证脚本 <code>scripts/verify.py</code> 会自动扫描全部 Lean 源码，确保不存在任何 <code>sorry</code>、<code>admit</code> 或自定义 <code>axiom</code>，并对全部 <strong>91 条公开定理</strong>逐一执行 <code>#print axioms</code>，强制所有证明仅依赖 Lean 语言最底层的三条标准数学公理（<code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>）。
+                为了把“需要信任的代码量”压缩到极致，整个项目<strong>不依赖任何庞大的第三方数学库（零 Mathlib）</strong>，完全基于 Lean 4.36.0 标准库从零构建，任何人几秒内即可在本地独立编译复验。验证脚本 <code>scripts/verify.py</code> 会自动扫描全部 Lean 源码，确保不存在任何 <code>sorry</code>、<code>admit</code> 或自定义 <code>axiom</code>，并对每一条公开定理（从第一期试点的 91 条到当前全国法律库的逾万条定理，实时总数见<a href="dashboard.html">详细进度仪表盘 →</a>）逐一执行 <code>#print axioms</code>，强制所有证明仅依赖 Lean 语言最底层的三条标准数学公理（<code>propext</code>、<code>Classical.choice</code>、<code>Quot.sound</code>）。
               </p>
             </div>
           </div>

@@ -515,7 +515,7 @@ end Outer
         self.assertNotIn("State Council administrative regulations", sync_registry.render_readme_summary_en(no_admin))
 
         no_ledger = dict(base, defect_ledger=None)
-        self.assertNotIn("统一双桶缺陷账本", sync_registry.render_status_table_zh(no_ledger))
+        self.assertNotIn("跨来源去重后的疑似问题复核总清单", sync_registry.render_status_table_zh(no_ledger))
         self.assertIn("已人工复核确认", sync_registry.render_readme_summary_zh(no_ledger))
         self.assertIn("confirmed by legal review", sync_registry.render_readme_summary_en(no_ledger))
 

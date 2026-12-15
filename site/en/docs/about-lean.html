@@ -216,7 +216,7 @@
             </button>
             <div class="arch-detail" hidden>
               <p>
-                Before modeling individual formulas, our deterministic generator parses every statute into strongly typed Lean skeleton modules recording article numbering, paragraph/item counts, open-texture keywords, and internal cross-references. Lean's kernel then mechanically proves two structural theorems: <strong>all 284 articles are contiguously numbered with zero omissions</strong>, and <strong>all 90 unique in-corpus cross-references resolve to live, valid articles</strong> (while explicitly separating 1 out-of-scope reference to Article 48 of the Civil Code General Provisions).
+                Before modeling individual formulas, our deterministic generator parses every statute into strongly typed Lean skeleton modules recording article numbering, paragraph/item counts, open-texture keywords, and internal cross-references. Lean's kernel then mechanically proves two structural theorems—in our Phase 1 pilot of six core texts, for instance, it proved that <strong>all 284 articles are contiguously numbered with zero omissions</strong> and <strong>all 90 unique in-corpus cross-references resolve to live, valid articles</strong> (while explicitly separating 1 out-of-scope reference to Article 48 of the Civil Code General Provisions). The same architecture has since scaled to all 300 active national laws (see the <a href="dashboard.html">Progress Dashboard →</a> for live totals).
               </p>
             </div>
           </div>
@@ -245,13 +245,13 @@
               <span class="arch-num">04</span>
               <span class="arch-name">
                 Zero-Dependency, Zero-Trust Kernel Audit Layer
-                <span class="arch-sub">Pure Lean 4.36.0, zero Mathlib, zero sorry, public #print axioms audit across all 91 theorems</span>
+                <span class="arch-sub">Pure Lean 4.36.0, zero Mathlib, zero sorry, public #print axioms audit across every theorem</span>
               </span>
               <span class="arch-toggle-mark" aria-hidden="true">+</span>
             </button>
             <div class="arch-detail" hidden>
               <p>
-                To keep the trusted computing base minimal and allow anyone to verify the repository in seconds without downloading gigabytes of external libraries, the entire project uses <strong>pure Lean 4.36.0 with zero Mathlib dependencies</strong>. Every run of <code>scripts/verify.py</code> enforces zero <code>sorry</code>, zero <code>admit</code>, zero custom axioms, and executes <code>#print axioms</code> over all <strong>91 public theorems</strong>—restricting every proof strictly to Lean's three standard foundations: <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.
+                To keep the trusted computing base minimal and allow anyone to verify the repository in seconds without downloading gigabytes of external libraries, the entire project uses <strong>pure Lean 4.36.0 with zero Mathlib dependencies</strong>. Every run of <code>scripts/verify.py</code> enforces zero <code>sorry</code>, zero <code>admit</code>, zero custom axioms, and executes <code>#print axioms</code> over every public theorem—from the 91 theorems in our Phase 1 pilot to over 14,000 live audited theorems today (see the <a href="dashboard.html">Progress Dashboard →</a>)—restricting every proof strictly to Lean's three standard foundations: <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.
               </p>
             </div>
           </div>

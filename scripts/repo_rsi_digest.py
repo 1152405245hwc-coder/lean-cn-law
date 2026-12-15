@@ -926,9 +926,9 @@ def compute_rsi_metrics(
 
 
 def render_rsi_markdown(metrics: RSIMetrics) -> str:
-    """Render a crisp 3-minute Owner RSI Governance Digest in Markdown."""
+    """Render a crisp 3-minute Maintainer & Lead Governance Digest (RSI) in Markdown."""
     lines: list[str] = [
-        f"# Lean CN Law — Owner RSI Governance Digest (`{metrics.repo}`)",
+        f"# Lean CN Law — Maintainer & Lead Governance Digest (RSI) (`{metrics.repo}`)",
         "",
         f"- **Generated (UTC)**: `{metrics.generated_at}` | **Merge Window**: last `{metrics.window_hours}h`",
         "",
@@ -942,7 +942,7 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
         f"| Single-Article PR Ratio | {metrics.single_article_pr_count}/{metrics.open_prs_total} | {metrics.single_article_pr_ratio:.1%} |",
         f"| Known Hotspot Touches | {metrics.known_hotspot_hits} | Sampled files across open + {metrics.window_hours}h merged PRs |",
         "",
-        f"## 2. Priority Owner Decisions (`{LABEL_OWNER_DECISION}`: {len(metrics.owner_decision_items)})",
+        f"## 2. Shared Maintainer & Lead Decisions (`{LABEL_OWNER_DECISION}`: {len(metrics.owner_decision_items)})",
         "",
     ]
 

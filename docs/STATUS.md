@@ -17,14 +17,14 @@
 | 核心精证库 Lean 源文件 / 公开定理（`CnLaw`，零 `sorry` / 零自定义公理） | **1237 个 / 14,318 条** | [公理审计](../CnLaw/AxiomAudit.lean) |
 | 深度精证登记发现与法学定性 | **22 项（16 项沿用定性、6 项待复核；沿用定性中含 4 项立法技术瑕疵）** | [现行分类统计](../results/summary.json) |
 | 300 部全国性法律静态体检（零大模型） | **300/300 部现行法 · 23,257 条 · 137 处高信号发现（24 项 Lean 证成）** | [全网静态体检报告](../reports/national_310_static_audit.md) |
-| 300 部全国性法律双模型语义扫雷与盲审 | **300 部 / 854 单元 · 盲审留存 393 项（高优 148 项，已筛除 799 项）· 首批 Lean 新证成 10 项** | [全量语义扫雷总览](../reports/national_300_semantic_audit/README.md) |
-| 300 部全国性法律 Layer-1 全量 Lean 4 骨架（`CnLawNational.S`） | **300/300 部 · 23,258 条/正文单元 · 37,894 款 · 376 个文件 · 1,235 条定理** | [Layer-1 骨架索引](../CnLawNational/S/Index.lean) |
-| 300 部全国性法律 Layer-2 `Norm` IR 全量 Lean 4 编译（`CnLawNational.N`） | **300/300 部 · 23,256/23,257 条（100.00%）· 48,546 条原文校验规范 · 543 个文件 · 922 条定理（另导出 6,937 条数值/罚则、2,079 组张力候选）** | [Layer-2 覆盖报告](../reports/national_300_norm_coverage.md) |
-| 300 部全国性法律 M3.4 Z3 数值与边界自动求解（`NationalZ3Discoveries`） | **300 部 / 6,937 条数值规则 · 36 项高置信数值/边界问题（基准召回 5/5，Z3 独家 6 项）· 22 条款（10 大专题 / 38 条定理）Lean 4 纯内核新证成** | [全网 Z3 求解报告](../reports/national_300_z3_audit.md) |
-| 国务院行政法规 M3.2 静态体检基线 | **584 部现行行政法规 · 22,155 条 · 534 处高信号线索（58 项确定性证成）** | [行政法规静态统计](../results/admin_regs/summary.json) |
-| 国务院行政法规 M3.4 Z3 数值求解（`AdminRegsZ3Discoveries`） | **584 部现行行政法规 · 22,155 条 · 95 项高置信数值/边界问题（横跨 50 部法规 · 62 条 Lean 4 定理全证成）** | [行政法规 Z3 求解报告](../reports/admin_regs_z3_audit.md) |
-| 两高司法解释 M3.2 全网静态体检（`JudicialInterpAudit`） | **727 件目录 / 576 件现行有效（9,016 条 · 4,310 处引用）· 80 处高信号线索（71 项 Lean 证成 + 9 项旧称检出）** | [司法解释静态体检报告](../reports/ji_static_audit.md) |
-| 统一双桶缺陷账本（七通道去重汇总） | **去重总计 727 项：已人工复核实锤 16 项 · 机器筛出待人工复核 711 项（其中 501 项已附 Lean 4 证明，深度语义新暴露 11 项）** | [统一缺陷账本](../results/unified_defects_ledger.json) |
+| 300 部全国性法律双模型语义对照排查与复筛 | **300 部 / 854 单元 · 复筛留存 393 项（高优先 148 项，已筛除 799 项）· 首批 Lean 新证成 10 项** | [全量语义对照排查总览](../reports/national_300_semantic_audit/README.md) |
+| 300 部全国性法律条文结构骨架（`CnLawNational.S`） | **300/300 部 · 23,258 条/正文单元 · 37,894 款 · 376 个文件 · 1,235 条定理** | [结构骨架索引](../CnLawNational/S/Index.lean) |
+| 300 部全国性法律逐条原文规范库（`CnLawNational.N`） | **300/300 部 · 23,256/23,257 条（100.00%）· 48,546 条原文校验规范 · 543 个文件 · 922 条定理（另导出 6,937 条数值/罚则、2,079 组张力候选）** | [逐条规范覆盖报告](../reports/national_300_norm_coverage.md) |
+| 300 部全国性法律数值与边界自动求解（Z3 / `NationalZ3Discoveries`） | **300 部 / 6,937 条数值规则 · 36 项高置信数值/边界问题（基准召回 5/5，求解器独家 6 项）· 22 条款（10 大专题 / 38 条定理）Lean 4 纯内核新证成** | [全网数值边界求解报告](../reports/national_300_z3_audit.md) |
+| 国务院行政法规文本与引用核查基线 | **584 部现行行政法规 · 22,155 条 · 534 处高信号线索（58 项确定性证成）** | [行政法规核查统计](../results/admin_regs/summary.json) |
+| 国务院行政法规数值与边界求解（Z3 / `AdminRegsZ3Discoveries`） | **584 部现行行政法规 · 22,155 条 · 95 项高置信数值/边界问题（横跨 50 部法规 · 62 条 Lean 4 定理全证成）** | [行政法规数值求解报告](../reports/admin_regs_z3_audit.md) |
+| 两高司法解释文本与引用核查（`JudicialInterpAudit`） | **727 件目录 / 576 件现行有效（9,016 条 · 4,310 处引用）· 80 处高信号线索（71 项 Lean 证成 + 9 项旧称检出）** | [司法解释核查报告](../reports/ji_static_audit.md) |
+| 跨来源去重后的疑似问题复核总清单 | **去重总计 727 项：已人工复核确认 16 项 · 机器筛出待人工复核 711 项（其中 501 项已附 Lean 4 证明，专题建模新暴露 11 项）** | [复核总清单 JSON](../results/unified_defects_ledger.json) |
 <!-- status:end -->
 
 ## 二、近期交付
@@ -37,10 +37,10 @@
 | 刑法总则 | 核验刑责年龄、从旧兼从轻、追诉时效的起算与中断、不受追诉期限限制的条件、同种与异种刑并罚，以及减刑、假释专题。[刑法总则专题](https://github.com/lean-cn-law/lean-cn-law/pull/71) |
 | 边界搜索与跨条文例外 | Z3 搜索表决门槛和奖金税后倒挂的候选，Lean 复核具体输入。第三阶段首组用例复现劳动合同保护性续延、受控误译及一期继承模型的双向先死，并验证修订模型排除了后者。[开发指南](developer-guide.md) · [两组冲突检验](rule-pairs.md) |
 | 税务与备案 | 个税法两张税率附表已收录，可逐档核对综合所得模型。受益所有人信息管理办法第 3 条已核验全部免报条件，包括资本恰为 1,000 万元与高出 1 分的边界。[税率表](https://github.com/lean-cn-law/lean-cn-law/pull/43) · [承诺免报](https://github.com/lean-cn-law/lean-cn-law/pull/46) |
-| 全国 300 部法律全量编译与 Z3 自动求解（M3.3–M3.4） | 完成全国 300 部现行法律 100.00% Layer-2 `Norm` IR 编译（23,256/23,257 非空条文、48,546 条原文校验规范、6,937 条数值/罚则规则）及 M3.4 Z3 数值与边界全网自动求解（基准召回 5/5，检出 36 项高置信问题，其中 22 处条款 / 10 大专题 / 38 条定理在 `CnLaw/Findings/NationalZ3Discoveries.lean` 中完成纯内核 Lean 4 证成，含 6 项双大模型未检出的 Z3 独家新发现）；同步落地国务院行政法规全量目录锁文件底座（#821）。[Layer-2 覆盖报告](../reports/national_300_norm_coverage.md) · [Z3 求解报告](../reports/national_300_z3_audit.md) · [法条映射](legal-mapping.md) |
+| 全国 300 部法律全量编译与数值边界自动求解 | 完成全国 300 部现行法律 100.00% 逐条原文规范（`Norm` IR）编译（23,256/23,257 非空条文、48,546 条原文校验规范、6,937 条数值/罚则规则）及 Z3 数值与边界全网自动求解（基准召回 5/5，检出 36 项高置信问题，其中 22 处条款 / 10 大专题 / 38 条定理在 `CnLaw/Findings/NationalZ3Discoveries.lean` 中完成纯内核 Lean 4 证成，含 6 项常规大语言模型排查未检出的求解器独家线索）；同步落地国务院行政法规全量目录锁文件底座。[逐条规范覆盖报告](../reports/national_300_norm_coverage.md) · [数值求解报告](../reports/national_300_z3_audit.md) · [法条映射](legal-mapping.md) |
 | 版本与立法权限 | 劳动合同法两版正文可按生效日和条文位置核对。2023 年修正的《立法法》已逐条核对 120 条。可按条查阅法源、规则和需要有权机关认定的事实。[逐条核验表](legislation-law.md)。[版本沿革](https://github.com/lean-cn-law/lean-cn-law/pull/54) · [立法法核验](https://github.com/lean-cn-law/lean-cn-law/pull/57) |
 
-可认领工作见[四阶段路线图](ROADMAP.md)，任务认领统一在 [GitHub Projects 看板](https://github.com/orgs/lean-cn-law/projects/1)，方案探讨见 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，最新进展见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues)、[Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)、[在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html) 与 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)。**第三阶段优先招募认领**：① **统一双桶缺陷账本分部门法学复核（[在线复核中心](https://lean-cn-law.com/defects/index.html) · [`reports/national_300_semantic_audit/`](../reports/national_300_semantic_audit/README.md) · [`reports/expert_review_packets/`](../reports/expert_review_packets/)，含已全部完成纯内核 Lean 证明的 36/36 Z3 发现与 148/148 高优语义发现）**；② **M3.5 两高司法解释深度形式化与指导性案例/裁判文书反演校准（[`scripts/judgments/`](../scripts/judgments/)）**；③ **M3.6 国务院行政法规（已在 M3.2 完成 584 部静态基线 [`results/admin_regs/summary.json`](../results/admin_regs/summary.json)）、高频部门规章与跨省市地方性法规专题对照**。
+可认领工作见[四阶段路线图](ROADMAP.md)，任务认领统一在 [GitHub Projects 看板](https://github.com/orgs/lean-cn-law/projects/1)，方案探讨见 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，最新进展见 [Issues](https://github.com/lean-cn-law/lean-cn-law/issues)、[Pull Requests](https://github.com/lean-cn-law/lean-cn-law/pulls)、[在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html) 与 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)。**第三阶段优先招募认领**：① **去重复核清单分部门法学复核（[在线复核中心](https://lean-cn-law.com/defects/index.html) · [`reports/national_300_semantic_audit/`](../reports/national_300_semantic_audit/README.md) · [`reports/expert_review_packets/`](../reports/expert_review_packets/)，含已全部完成纯内核 Lean 证明的 36/36 数值求解线索与 148/148 高优先语义线索）**；② **两高司法解释深度形式化与指导性案例/裁判文书反演校准（[`scripts/judgments/`](../scripts/judgments/)）**；③ **国务院行政法规（已完成 584 部文本与引用核查基线 [`results/admin_regs/summary.json`](../results/admin_regs/summary.json)）、高频部门规章与跨省市地方性法规专题对照**。
 
 第三阶段财税专题：[税款追征期限与十万元边界](topics/economic/tax-recovery.md)。
 

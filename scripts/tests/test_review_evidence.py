@@ -124,17 +124,21 @@ class EvidenceTests(unittest.TestCase):
 
     def test_witness_object_order_is_not_a_new_example(self):
         row = self.rows["69e5573bbb0e"]
-        prefix, body = row["example"].split("：", 1)
-        witness = dict(reversed(json.loads(body).items()))
+        self.assertTrue(row["example"].startswith("反例情景："))
+        self.assertNotIn('{"', row["example"])
+        self.assertNotEqual(review.question_key(dict(row, example="反例情景：不同算例。")), row["key"])
 
-        def key():
-            return review.question_key(dict(row, example=prefix + "：" + json.dumps(witness, indent=2)))
-
-        self.assertEqual(key(), row["key"])
-        witness["base_x_fen"] += 1
-        self.assertNotEqual(key(), row["key"])
+        # Preserve backward-compatible key-order canonicalization for legacy JSON-witness strings.
+        witness = {"base_x_fen": 1000000, "threshold_fen": 1000000, "floor_inversion": True}
+        rev_witness = dict(reversed(witness.items()))
+        legacy_a = dict(row, example="Z3 边界见证：" + json.dumps(witness))
+        legacy_b = dict(row, example="Z3 边界见证：" + json.dumps(rev_witness, indent=2))
+        key_a = review.question_key(legacy_a)
+        self.assertEqual(review.question_key(legacy_b), key_a)
+        changed = dict(witness, base_x_fen=witness["base_x_fen"] + 1)
+        self.assertNotEqual(review.question_key(dict(row, example="Z3 边界见证：" + json.dumps(changed))), key_a)
         for text in ("{free text", "different scenario"):
-            self.assertNotEqual(review.question_key(dict(row, example=prefix + "：" + text)), row["key"])
+            self.assertNotEqual(review.question_key(dict(row, example="Z3 边界见证：" + text)), key_a)
 
     def test_primary_proof_role_and_unordered_support(self):
         row = self.rows["896a74238945"]

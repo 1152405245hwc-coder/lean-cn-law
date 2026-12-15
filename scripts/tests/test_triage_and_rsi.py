@@ -727,7 +727,7 @@ class RSIDigestTests(unittest.TestCase):
         self.assertEqual(len(metrics.legal_review_items), 2)
 
         md = rsi.render_rsi_markdown(metrics)
-        self.assertIn("Owner RSI Governance Digest", md)
+        self.assertIn("Maintainer & Lead Governance Digest", md)
         self.assertIn("PR #102", md)
         self.assertIn("Issue #203", md)
         self.assertIn("`CnLaw.lean`", md)
