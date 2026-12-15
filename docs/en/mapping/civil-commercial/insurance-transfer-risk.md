@@ -1,0 +1,19 @@
+## Notice, termination and accident causation after a transfer of insured property
+
+[Insurance Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4c715a53f3d4402c89f62ae77809f638.html), third amendment effective 24 April 2015, Articles 49, 50 and 52. The [Lean model](../../../../CnLaw/Semantics/CivilCommercial/Insurance/TransferRisk.lean) examines one property policy, one change in risk and the relevant insured event. Sending notice, receipt and the insurer's response are separate events.
+
+| Provision and case | Result | Evidence |
+| --- | --- | --- |
+| 49(1)–(2), cargo insurance or different notice terms | The transferee still succeeds to rights and obligations. Either exception removes this statutory notice duty. Otherwise transfer triggers the duty even without a material increase in risk | `succession_despite_exception`, `notice_due_iff` |
+| 49(2), (4), only the transferee gives timely notice | Timely notice by either party defeats this defence. Failure by both must be established | `failure_iff`, `either_notice_blocks`, `unproved_notice_failure` |
+| 49(4), the duty went unfulfilled | Transfer must cause a material increase in risk and that increase must cause the event. An unresolved link leaves the defence unresolved if all other elements hold | `transfer_defence_iff`, `missing_cause` |
+| 49(3), 50, voyage cover on a means of transport has begun | Given both contractual powers and a material increase caused by transfer, the insurer can raise the premium through day 30 after receipt, then the window closes. Termination remains barred. Non-receipt differs from missing timing evidence | `bar_iff`, `receipt_clock`, `no_receipt`, `voyage_boundary` |
+| 49(3), 52(1), effective termination by the insurer | Refund to the policyholder equals the positive balance of collected over earned premium in fen. No positive balance remains when the latter covers the former | `refund_balance` |
+| 52(1), material increase during the contract term | The insured must give timely notice under the contract. The insurer's contractual powers are separate and voyage cover remains subject to Article 50. Uncertain materiality cannot establish either power | `voyage_change`, `unproved_increase` |
+| 52(2), risk increase possibly unrelated to transfer | Failure to notify and causation of the insured event are both required. An unrelated event defeats this ground. Article 49 separately requires transfer to have caused the increase | `general_defence_iff`, `defence_needs_duty`, `unrelated_accident`, `different_causes` |
+
+### Inputs and limits
+
+- Check transfer, materiality and timely dispatch under Articles 1, 4 and 5 of [SPC Interpretation IV](https://cicc.court.gov.cn/html/1/218/62/84/12841.html). Assess the circumstances together. An increase within coverage foreseen or foreseeable by the insurer at inception does not qualify. Pending reply does not erase timely notice. Delivery, registration, validity and final relief need separate review.
+- Article 49(3) requires receipt of the notice referred to in paragraph 2. If special arrangements make its status uncertain, preserve that uncertainty. Under the ordinary rules in [Civil Code](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html) Articles 200–204 and 1259, count from the following day and include the final day through its cutoff. Supply a legally adjusted count after any holiday extension, cutoff and special rules, or `none` if unresolved. Article 52 does not import this 30-day window.
+- Calculate the refund only after effective termination by the insurer. The earned premium runs from commencement of cover through termination under the contract. Exercise of the power and arrears remain outside the calculation. Each defence concerns its own paragraph. Where the provisions overlap, keep both results for a separate assessment of priority and ultimate liability.
