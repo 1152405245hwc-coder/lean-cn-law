@@ -1,12 +1,12 @@
 # 全国 300 部法律语义体检 · 法学复核追踪台账 / Legal Review Ledger
 
-本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **35 项**关联社区认领或复核意见。
+本追踪台账汇总了全国 300 部现行法律双模型语义体检筛出的 **393 项**候选线索（其中 **305 项**已关联 Lean 4 证明：新增证明 277 项、既有证明 28 项；另有 **88 项**单列为法学判断待核线索），目前已有 **38 项**关联社区认领或复核意见。
 
 **无需看代码即可参与复核**：欢迎直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按部门与证明状态筛选，或前往 [**按问题参与复核（`review.html`）**](https://lean-cn-law.com/review.html) 体验三题一轮的轻量核对。
 
 **阅读与口径说明**：Lean 4 证明严格针对模型写明的前提条件，认领与讨论意见本身不直接确立法律漏洞结论，最终定性以链接中的独立法学复核记录为准。下表「意见与进度」留白表示本台账暂无关联记录，认领前请核对项目看板和相关讨论。点击分册序号可直达对应候选正文，点击「证明」可定位首条 Lean 定理，如需查阅某编号关联的全部定理，可按候选编号检索 [A 组证明索引](../../results/national_300_semantic_audit/proof_index_part_a.json) 或 [B 组证明索引](../../results/national_300_semantic_audit/proof_index_part_b.json)。
 
-> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 35 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
+> **English**: This ledger tracks all **393** candidates from the 300-statute semantic audit (305 linked to Lean 4 proofs, 88 flagged for doctrinal review, 38 with recorded community claims or comments). Browse interactively in the online [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) or [**Review by Question (`review.html`)**](https://lean-cn-law.com/en/review.html). Proof links verify logical consequences under explicit model assumptions; claims and comments do not establish final legal conclusions. A blank cell indicates no linked record here. Check the project board and discussions before claiming a task.
 
 台账生成与事件登记规范见 [维护手册](../../docs/maintainer-playbook.md) · [Maintainer Playbook](../../docs/en/maintainer-playbook.md)。
 
@@ -131,7 +131,7 @@
 | [60](03_civil_commercial.md?plain=1#L748) | `39330c961b8b` | 海商法第109条、第117条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L227) |  |
 | [61](03_civil_commercial.md?plain=1#L760) | `c26304359f8d` | 海商法第189条、第190条、第192条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L240) |  |
 | [62](03_civil_commercial.md?plain=1#L772) | `e9fd2d7df140` | 海商法第250条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L264) |  |
-| [63](03_civil_commercial.md?plain=1#L784) | `ab21828de6de` | 电子签名法第12条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L736) |  |
+| [63](03_civil_commercial.md?plain=1#L784) | `ab21828de6de` | 电子签名法第12条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L736) | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7720302649) 核对电子签名法第12条无主营业地时经常居住地标准对法人的适用 |
 | [64](03_civil_commercial.md?plain=1#L796) | `0e2d72cafb75` | 企业破产法第65条、第66条 | 单列法学判断 |  |
 | [65](03_civil_commercial.md?plain=1#L808) | `5da430fce295` | 公司法第144条、第146条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L425) |  |
 | [66](03_civil_commercial.md?plain=1#L820) | `317e381f59d2` | 民法典第85条、第89条、第91条、第94条 | [证明](../../CnLaw/Findings/NationalAudit/CivilCommercial.lean#L512) |  |
@@ -197,7 +197,7 @@
 | [46](04_administrative.md?plain=1#L584) | `e422be1afdcd` | 户口登记条例第13条 | 单列法学判断 |  |
 | [47](04_administrative.md?plain=1#L596) | `3f285a6c8e9d` | 枪支管理法第9条、第10条、第30条 | [证明](../../CnLaw/Findings/NationalAudit/Administrative.lean#L393) |  |
 | [48](04_administrative.md?plain=1#L608) | `ccfc919e5a09` | 监狱法第31条 | [证明](../../CnLaw/Findings/NationalAudit/Administrative.lean#L299) |  |
-| [49](04_administrative.md?plain=1#L620) | `20fdd3ed6e50` | 突发事件应对法第85条、第94条 | 单列法学判断 |  |
+| [49](04_administrative.md?plain=1#L620) | `20fdd3ed6e50` | 突发事件应对法第85条、第94条 | 单列法学判断 | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/444#issuecomment-7720302174) 核对突发事件应对法第85条个人信息销毁与第94条材料归档的衔接 |
 | [50](04_administrative.md?plain=1#L632) | `cdd64b104ab8` | 精神卫生法第25条、第28条、第29条 | 单列法学判断 |  |
 | [51](04_administrative.md?plain=1#L644) | `99b360c24e69` | 精神卫生法第83条 | [证明](../../CnLaw/Findings/NationalAudit/Administrative.lean#L925) |  |
 | [52](04_administrative.md?plain=1#L656) | `7441d5620d67` | 药品管理法第98条、第121条 | 单列法学判断 |  |
@@ -417,7 +417,7 @@
 | [8](08_criminal.md?plain=1#L106) | `4f682774e82d` | 刑法第146条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L89) |  |
 | [9](08_criminal.md?plain=1#L118) | `9ccf6616b9fc` | 刑法第165条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L153) |  |
 | [10](08_criminal.md?plain=1#L130) | `4dd33cb53ecf` | 反有组织犯罪法第36条、第37条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L181) |  |
-| [11](08_criminal.md?plain=1#L142) | `9ad71f0b593d` | 反电信网络诈骗法第25条 | 单列法学判断 |  |
+| [11](08_criminal.md?plain=1#L142) | `9ad71f0b593d` | 反电信网络诈骗法第25条 | 单列法学判断 | [意见](https://github.com/lean-cn-law/lean-cn-law/issues/448#issuecomment-7720302431) 核对反电信网络诈骗法第25条第二款第四项支付结算监测义务主体 |
 | [12](08_criminal.md?plain=1#L154) | `2d48274d2758` | 反间谍法第62条 | [证明](../../CnLaw/Findings/NationalAudit/CriminalProcedural.lean#L220) |  |
 
 ## 诉讼与非诉讼程序法 · [讨论 #449](https://github.com/lean-cn-law/lean-cn-law/issues/449)
