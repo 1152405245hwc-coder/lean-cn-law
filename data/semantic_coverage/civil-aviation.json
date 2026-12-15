@@ -1,0 +1,62 @@
+[
+  {
+    "law_id": "cn_05_024",
+    "article": "50",
+    "module": "CnLaw.Findings.NationalAudit.Economic",
+    "theorem": "CnLaw.Findings.NationalAudit.Economic.civilAviation_art50_art51_single_pilot_no_deputy"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.loss_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.loss_window"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.delay_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.missing_clock"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "148",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.recipient_difference"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.compliant_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.bar_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.bar_excluded_iff"
+  },
+  {
+    "law_id": "cn_05_024",
+    "article": "142",
+    "module": "CnLaw.Semantics.Economic.CivilAviation.Objections",
+    "theorem": "CnLaw.Semantics.Economic.CivilAviation.Objections.compliant_precludes_bar"
+  }
+]
