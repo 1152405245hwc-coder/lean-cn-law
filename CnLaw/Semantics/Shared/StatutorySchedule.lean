@@ -191,34 +191,35 @@ theorem annualBonusSeparateSchedule_all_six_adjacent_cliffs :
     multMaxNum := 10
     multDen := 1 }
 
-/-- Continuous-threshold patch for Export Control Law Art. 33 minimum fine (`T' = 100,000 yuan`). -/
-@[legal_model] def exportControlArt33PatchedFine : FixedToMultipleFine :=
-  { exportControlArt33Fine with threshold := 10_000_000 }
+/-- Continuous-threshold patch for Export Control Law Art. 33 **minimum** fine only
+(`T' = 100,000 yuan`); the statutory maximum fine remains unchanged (`exportControlArt33Fine.evalMax`). -/
+@[legal_model] def exportControlArt33PatchedMinFine (turnoverFen : Nat) : Nat :=
+  ({ exportControlArt33Fine with threshold := 10_000_000 } : FixedToMultipleFine).evalMin turnoverFen
 
 @[legal_model] def exportControlArt33FineModel : LegalModel FixedToMultipleFine :=
   ⟨{ source := ⟨⟨.registered "cn_05_059", "2020-12-01", (.ordinary 33), "1"⟩,
        "出口经营者未取得相关管制物项的出口经营资格从事有关管制物项出口的，给予警告，责令停止违法行为，没收违法所得，违法经营额五十万元以上的，并处违法经营额五倍以上十倍以下罚款；没有违法经营额或者违法经营额不足五十万元的，并处五十万元以上五百万元以下罚款。"⟩
      methods := [.literal]
-     conclusion := "第 33 条罚款上限在 50 万元端点连续衔接，而罚款下限在 50 万元端点由 50 万元骤跳至 250 万元（单分跳升 200 万元）；将下限分界改至 10 万元可满足连续衔接条件。"
+     conclusion := "第 33 条罚款上限在 50 万元端点连续衔接，而罚款下限在 50 万元端点由 50 万元骤跳至 250 万元（单分跳升 200 万元）；仅将下限分界改至 10 万元并维持原 50 万元上限规则可使下限连续衔接且恒不高于原上限。"
      scopeNote := "仅建模第 33 条定额-倍数罚款幅度与临界点跳变及下限连续补丁，不建模警告、没收违法所得或第 34–37 条。"
      assumptions := ["金额以分计，五十万元以上含本数。"]
      externalFacts := ["未取得出口经营资格及违法经营额核定。"] },
    exportControlArt33Fine⟩
 
-@[legal_model] def exportControlArt33PatchedFineModel : LegalModel FixedToMultipleFine :=
+@[legal_model] def exportControlArt33PatchedMinFineModel : LegalModel (Nat → Nat) :=
   ⟨{ source := exportControlArt33FineModel.reading.source
      methods := [.literal]
-     conclusion := "将第 33 条最低罚款定额档分界线调整为 10 万元（50 万元 ÷ 5）后，满足核验内核连续衔接条件，单步增量恒不超过 5 分。"
-     scopeNote := "仅针对最低罚款一侧的修法补丁对照模型。" },
-   exportControlArt33PatchedFine⟩
+     conclusion := "仅将第 33 条最低罚款定额档分界线调整为 10 万元（50 万元 ÷ 5）并保持原 50 万元最高罚款规则不变后，最低罚款满足核验内核连续衔接条件（单步增量恒不超过 5 分），且对任意违法经营额均不超过原法定罚款上限。"
+     scopeNote := "仅暴露最低罚款一侧的修法补丁对照函数；最高罚款仍由 `exportControlArt33Fine.evalMax` 刻画。" },
+   exportControlArt33PatchedMinFine⟩
 
 /-- Verbatim universal equivalence with `ExportControlFineJump.minFineFen`, `maxFineFen`,
 and `patchedMinFineFen`. -/
 theorem exportControlArt33_agrees_with_kernel (turnoverFen : Nat) :
     exportControlArt33Fine.evalMin turnoverFen = ExportControlFineJump.minFineFen turnoverFen ∧
     exportControlArt33Fine.evalMax turnoverFen = ExportControlFineJump.maxFineFen turnoverFen ∧
-    exportControlArt33PatchedFine.evalMin turnoverFen = ExportControlFineJump.patchedMinFineFen turnoverFen := by
-  unfold exportControlArt33PatchedFine exportControlArt33Fine
+    exportControlArt33PatchedMinFine turnoverFen = ExportControlFineJump.patchedMinFineFen turnoverFen := by
+  unfold exportControlArt33PatchedMinFine exportControlArt33Fine
     FixedToMultipleFine.evalMin FixedToMultipleFine.evalMax FixedToMultipleFine.cutoff
     ExportControlFineJump.minFineFen ExportControlFineJump.maxFineFen
     ExportControlFineJump.patchedMinFineFen
@@ -228,20 +229,30 @@ theorem exportControlArt33_agrees_with_kernel (turnoverFen : Nat) :
 1. Fine band is non-empty for every turnover;
 2. Maximum fine is continuous across `50,000,000` fen (single-fen step `≤ 10`);
 3. Minimum fine jumps by `200,000,000` fen at `49,999,999 → 50,000,000`;
-4. Patched minimum fine is continuous across all `Nat` (single-fen step `≤ 5`).
+4. Patched minimum fine is continuous across all `Nat` (single-fen step `≤ 5`) and never exceeds the
+   original statutory maximum fine `exportControlArt33Fine.evalMax`.
 (Bridge re-derivation of an already-registered `ExportControlFineJump` finding; 不作为独立新条目入库。) -/
 theorem exportControlArt33_properties_from_kernel (x : Nat) :
     exportControlArt33Fine.evalMin x ≤ exportControlArt33Fine.evalMax x ∧
     exportControlArt33Fine.evalMax x ≤ exportControlArt33Fine.evalMax (x + 1) ∧
     exportControlArt33Fine.evalMax (x + 1) ≤ exportControlArt33Fine.evalMax x + 10 ∧
     exportControlArt33Fine.evalMin 50_000_000 - exportControlArt33Fine.evalMin 49_999_999 = 200_000_000 ∧
-    exportControlArt33PatchedFine.evalMin x ≤ exportControlArt33PatchedFine.evalMin (x + 1) ∧
-    exportControlArt33PatchedFine.evalMin (x + 1) ≤ exportControlArt33PatchedFine.evalMin x + 5 := by
+    exportControlArt33PatchedMinFine x ≤ exportControlArt33PatchedMinFine (x + 1) ∧
+    exportControlArt33PatchedMinFine (x + 1) ≤ exportControlArt33PatchedMinFine x + 5 ∧
+    exportControlArt33PatchedMinFine x ≤ exportControlArt33Fine.evalMax x := by
   have hnonempty := exportControlArt33Fine.evalRange_nonempty (by decide) (by decide) x
   have hmax := exportControlArt33Fine.evalMax_step_bounded_of_continuous rfl (by decide) x
   have hjump := exportControlArt33Fine.evalMin_jump_at_cutoff (by decide)
-  have hpatch := exportControlArt33PatchedFine.evalMin_step_bounded_of_continuous rfl (by decide) x
-  exact ⟨hnonempty, hmax.1, hmax.2, by simpa [exportControlArt33Fine, FixedToMultipleFine.cutoff] using hjump, hpatch.1, hpatch.2⟩
+  have hpatch :=
+    ({ exportControlArt33Fine with threshold := 10_000_000 } : FixedToMultipleFine).evalMin_step_bounded_of_continuous
+      rfl (by decide) x
+  have hpatch_le_max : exportControlArt33PatchedMinFine x ≤ exportControlArt33Fine.evalMax x := by
+    unfold exportControlArt33PatchedMinFine exportControlArt33Fine
+      FixedToMultipleFine.evalMin FixedToMultipleFine.evalMax FixedToMultipleFine.cutoff
+    simp only [↓reduceIte, Nat.div_one]
+    split <;> split <;> omega
+  exact ⟨hnonempty, hmax.1, hmax.2, by simpa [exportControlArt33Fine, FixedToMultipleFine.cutoff] using hjump,
+    hpatch.1, hpatch.2, hpatch_le_max⟩
 
 /-! ## 3. PRC Commercial Bank Law (2015) Arts. 73(2) & 79 (`CommercialBankFines`) Bridge -/
 
