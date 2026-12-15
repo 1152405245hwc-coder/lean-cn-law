@@ -2,7 +2,7 @@
    - Reading progress hairline
    - Scroll-driven morphing wordmark: LEAN-CHINA-LAW <-> LEAN-CN-LAW
    - Pneuma (芒) / Ousia (荒) light/dark reading theme toggle (desktop + mobile)
-   - Mobile navigation drawer (with 1-tap EN/中文 switcher) & collapsible mobile article TOC
+   - Responsive navigation with report and project disclosures & collapsible mobile article TOC
    - Active section highlight in sticky TOC
    - Quiet Fontaine Easter Egg drawer (3-scene Neuvillette & Furina tribute) */
 
@@ -14,20 +14,14 @@
   function syncThemeButtons(mode) {
     var btns = document.querySelectorAll(".theme-toggle");
     Array.prototype.forEach.call(btns, function (btn) {
-      var label = btn.querySelector(".arkhe-label");
-      if (label) {
-        if (isEn) {
-          label.textContent = mode === "ousia" ? "Ousia" : "Pneuma";
-        } else {
-          label.textContent = mode === "ousia" ? "荒" : "芒";
-        }
-      }
-      btn.setAttribute(
-        "aria-label",
-        isEn
-          ? (mode === "ousia" ? "Switch to light mode (Pneuma)" : "Switch to dark mode (Ousia)")
-          : (mode === "ousia" ? "切换为日间浅色阅读（芒）" : "切换为夜间深蓝阅读（荒）")
-      );
+      const dark = mode === "ousia";
+      const current = isEn ? (dark ? "Ousia" : "Pneuma") : (dark ? "荒" : "芒");
+      const action = isEn
+        ? (dark ? "Switch to light mode (Pneuma)" : "Switch to dark mode (Ousia)")
+        : (dark ? "切换为日间浅色阅读（芒）" : "切换为夜间深蓝阅读（荒）");
+      btn.querySelector(".arkhe-label").textContent = current;
+      btn.setAttribute("aria-label", current + (isEn ? ", " : "，") + action);
+      btn.title = action;
     });
   }
 
@@ -56,65 +50,153 @@
     applyTheme(saved);
   }
 
+  // Enhance the existing links, including older report headers with fewer destinations.
+  function setupNavigation(header) {
+    const nav = header.querySelector(".header-nav");
+    const theme = header.querySelector(".theme-toggle");
+    const brand = header.querySelector(".brand-link");
+    if (!nav || !theme || !brand) return;
+    const links = Array.from(nav.querySelectorAll("a:not(.lang-switch)"));
+    const home = links.find(link => link.href === brand.href);
+    if (!home) return;
+    const tools = document.createElement("div");
+    tools.className = "nav-tools";
+    const compact = window.matchMedia("(max-width: 960px)");
+
+    function icon(path) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      const stroke = document.createElementNS(svg.namespaceURI, "path");
+      stroke.setAttribute("d", path);
+      svg.append(stroke);
+      return svg;
+    }
+
+    // Identify by destination, not translated text or position. Portable review pages use absolute URLs.
+    function item(target, path, hint) {
+      const link = links.find(a => target.test(a.pathname));
+      if (link) {
+        link.prepend(icon(path));
+        if (hint) {
+          const detail = document.createElement("small");
+          detail.textContent = hint;
+          link.append(detail);
+        }
+      }
+      return link;
+    }
+    home.textContent = isEn ? "Home" : "首页";
+    // Both wordmarks label the home link as the header folds on scroll.
+    brand.setAttribute("aria-label", "LEAN-CHINA-LAW · LEAN-CN-LAW " + home.textContent);
+    home.prepend(icon("M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"));
+    const reports = [
+      item(/\/public\/(?:index|phase-1)\.html$/, "M5 3h14v18H5z M9 7h6 M9 11h6 M9 15h3",
+        isEn ? "Charts and everyday examples" : "用图表和生活案例读懂法律"),
+      item(/\/research\/(?:index|phase-1)\.html$/, "M14 3H5v18h14V8z M14 3v5h5 M9 16v-2 M12 16v-5 M15 16v-3",
+        isEn ? "Models, proofs and findings" : "查阅模型、证明与研究发现")
+    ];
+    const project = [
+      item(/\/docs\/about-lean\.html$/, "m2 9 10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v7",
+        isEn ? "How Lean checks proofs" : "了解 Lean 如何检验证明"),
+      item(/\/docs\/roadmap\.html$/, "m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16",
+        isEn ? "Milestones and next steps" : "查看阶段目标与后续计划"),
+      item(/\/docs\/dashboard\.html$/, "M3 3h7v10H3z M14 3h7v6h-7z M3 17h7v4H3z M14 13h7v8h-7z",
+        isEn ? "Coverage and review progress" : "追踪法律覆盖与复核进度")
+    ];
+    const review = item(/\/defects\/index\.html$/, "M9 5H5v16h14V5h-4 M9 3h6v4H9z M9 14l2 2 4-5");
+    const contribute = item(/\/docs\/contributing\.html$/, "M4 12h16 M14 6l6 6-6 6");
+    if (contribute) contribute.classList.add("nav-join");
+    // Keep new destinations reachable until they have a dedicated placement.
+    const placed = new Set([home, ...reports, ...project, review, contribute]);
+    project.push(...links.filter(link => !placed.has(link)));
+    if (review && /\/(review|pilot)\.html$/.test(location.pathname)) {
+      review.setAttribute("aria-current", "location");
+    }
+
+    const language = nav.querySelector(".lang-switch");
+    if (language) {
+      language.prepend(icon("M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M3 12h18 M12 3q-8 9 0 18 8-9 0-18"));
+      tools.append(language);
+    }
+    const menu = document.createElement("button");
+    menu.className = "menu-toggle";
+    menu.type = "button";
+    menu.innerHTML = "<span></span><span></span>";
+    nav.id = "primary-navigation";
+    menu.setAttribute("aria-controls", nav.id);
+    tools.append(theme, menu);
+    nav.after(tools);
+
+    function group(title, path, entries) {
+      const details = document.createElement("details");
+      details.name = "primary-sections";
+      const summary = document.createElement("summary");
+      summary.append(icon(path), title, icon("m6 9 6 6 6-6"));
+      const panel = document.createElement("div");
+      panel.className = "nav-panel";
+      panel.append(...entries.filter(Boolean));
+      details.append(summary, panel);
+      if (panel.querySelector("[aria-current]")) summary.classList.add("is-current");
+      return details;
+    }
+
+    function showMenu(open) {
+      nav.hidden = compact.matches && !open;
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", isEn ? (open ? "Close menu" : "Open menu") : (open ? "关闭导航" : "展开导航"));
+    }
+
+    function layout() {
+      const mobile = compact.matches;
+      header.classList.toggle("nav-compact", mobile);
+      menu.hidden = !mobile;
+      showMenu(false);
+      if (mobile) {
+        tools.after(nav);
+        nav.replaceChildren(...links);
+      } else {
+        tools.before(nav);
+        nav.replaceChildren(home,
+          group(isEn ? "Reports" : "报告", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14", reports),
+          group(isEn ? "Project" : "项目", "m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5", project));
+        if (review) nav.append(review);
+        if (contribute) tools.append(contribute);
+      }
+    }
+    layout();
+    compact.addEventListener("change", layout);
+    header.classList.add("nav-ready");
+
+    function dismiss(event) {
+      const active = nav.querySelector("details[open]");
+      const escape = event.key === "Escape";
+      const follow = event.type === "click" && event.target.closest("a");
+      if (active && (escape || follow || !active.contains(event.target))) {
+        active.open = false;
+        if (escape) active.querySelector("summary").focus();
+      }
+      if (compact.matches && !nav.hidden && (escape || follow ||
+          (!nav.contains(event.target) && !menu.contains(event.target)))) {
+        showMenu(false);
+        if (escape) menu.focus();
+      }
+    }
+    menu.addEventListener("click", () => showMenu(nav.hidden));
+    document.addEventListener("click", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") dismiss(event);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     var currentMode = root.getAttribute("data-theme") === "ousia" ? "ousia" : "pneuma";
     var header = document.querySelector(".site-header");
-    var headerInner = header ? header.querySelector(".header-inner") : null;
-    var desktopNav = header ? header.querySelector(".header-nav") : null;
-
-    // Build mobile header controls (1-tap language switch + theme toggle + 2-line menu drawer)
-    if (header && headerInner && desktopNav) {
-      var controls = document.createElement("div");
-      controls.className = "header-mobile-controls";
-
-      var desktopLang = desktopNav.querySelector(".lang-switch");
-      if (desktopLang) {
-        controls.appendChild(desktopLang.cloneNode(true));
-      }
-
-      var mobileThemeBtn = document.createElement("button");
-      mobileThemeBtn.className = "theme-toggle";
-      mobileThemeBtn.type = "button";
-      mobileThemeBtn.innerHTML =
-        '<span class="arkhe-dot"></span><span class="arkhe-label">' + (isEn ? "Pneuma" : "芒") + "</span>";
-      mobileThemeBtn.addEventListener("click", toggleTheme);
-
-      var menuBtn = document.createElement("button");
-      menuBtn.className = "menu-toggle";
-      menuBtn.type = "button";
-      menuBtn.setAttribute("aria-label", isEn ? "Open navigation menu" : "展开导航菜单");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.innerHTML = "<span></span><span></span>";
-
-      controls.appendChild(mobileThemeBtn);
-      controls.appendChild(menuBtn);
-      headerInner.appendChild(controls);
-
-      var drawer = document.createElement("nav");
-      drawer.className = "mobile-nav-drawer";
-      drawer.setAttribute("aria-label", isEn ? "Mobile navigation" : "移动端导航");
-      var drawerInner = document.createElement("div");
-      drawerInner.className = "mobile-nav-inner";
-      Array.prototype.forEach.call(desktopNav.querySelectorAll("a:not(.lang-switch)"), function (a) {
-        var clone = a.cloneNode(true);
-        clone.addEventListener("click", function () {
-          header.classList.remove("is-menu-open");
-          menuBtn.setAttribute("aria-expanded", "false");
-        });
-        drawerInner.appendChild(clone);
-      });
-      drawer.appendChild(drawerInner);
-      header.appendChild(drawer);
-
-      menuBtn.addEventListener("click", function () {
-        var open = header.classList.toggle("is-menu-open");
-        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-    }
-
-    var desktopToggle = document.getElementById("themeToggle");
-    if (desktopToggle) {
-      desktopToggle.addEventListener("click", toggleTheme);
+    if (header) setupNavigation(header);
+    var themeToggle = document.getElementById("themeToggle");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", toggleTheme);
     }
     applyTheme(currentMode);
 

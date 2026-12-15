@@ -1,6 +1,9 @@
-"""Check the paths readers can follow in each language without JavaScript."""
+"""Check bilingual reader navigation with and without JavaScript."""
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -97,6 +100,82 @@ class ReaderNavigationTests(unittest.TestCase):
                             self.assertTrue(dest.is_file(), dest)
                             if link.fragment:
                                 self.assertIn(f'id="{link.fragment}"', dest.read_text(encoding="utf-8"))
+
+    def test_responsive_navigation_in_browser(self):
+        """Exercise the shared assets with real headers, including the frozen report links."""
+        browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chrome")
+        if not browser:
+            self.skipTest("Chrome or Chromium not on PATH")
+        css = (SITE / "assets/style.css").read_text(encoding="utf-8")
+        js = (SITE / "assets/app.js").read_text(encoding="utf-8")
+        frames = []
+        for name in ("index.html", "en/docs/dashboard.html", "research/phase-1.html", "wechat/index.html"):
+            page = SITE / name
+            source = page.read_text(encoding="utf-8")
+            header = source[source.index('<header class="site-header">'):source.index("</header>") + 9]
+            lang = "en" if name.startswith("en/") else "zh-CN"
+            # srcdoc keeps all frames same-origin and permits real 320px viewports in headless Chrome.
+            fixture = (f'<!doctype html><html lang="{lang}"><base href="{page.as_uri()}">'
+                       f'<style>{css}</style>{header}<script>'
+                       'const destinations = () => [...document.querySelectorAll("header a")].map(a => a.href).sort().join("|");'
+                       'window.original = destinations(); window.destinations = destinations;'
+                       f'</script><script>{js}</script></html>')
+            for width in (320, 1024):
+                frames.append(f'<iframe title="{name}" width="{width}" height="520" srcdoc="{escape(fixture)}"></iframe>')
+        probe = """
+        window.addEventListener("load", () => {
+          for (const frame of document.querySelectorAll("iframe")) {
+            const doc = frame.contentDocument, win = frame.contentWindow;
+            function check(ok, reason) {
+              if (!ok) throw Error(frame.title + " " + frame.width + " " + reason);
+            }
+            check(win.original === win.destinations(), "changed or duplicate link");
+            const nav = doc.querySelector(".header-nav");
+            const menu = doc.querySelector(".menu-toggle");
+            const theme = doc.querySelector("#themeToggle");
+            check(menu && theme && doc.querySelectorAll(".theme-toggle").length === 1, "missing controls");
+            const labels = doc.documentElement.lang === "en" ? ["Pneuma", "Ousia"] : ["芒", "荒"];
+            for (let i = 0; i < 2; i++) {
+              const dark = doc.documentElement.dataset.theme === "ousia";
+              const label = labels[Number(dark)];
+              check(theme.innerText.trim() === label && theme.getAttribute("aria-label").includes(label),
+                    "current reading theme");
+              check(theme.querySelector(".arkhe-dot").offsetWidth, "visible theme marker");
+              theme.click();
+              check((doc.documentElement.dataset.theme === "ousia") !== dark, "theme changed");
+            }
+            if (frame.width === "320") {
+              check(!nav.offsetWidth && menu.offsetWidth, "menu initially closed");
+              menu.click();
+              check(nav.offsetWidth && menu.getAttribute("aria-expanded") === "true", "open menu");
+              check([...nav.querySelectorAll("a")].every(a => a.offsetHeight >= 44), "tap targets");
+              nav.querySelector("a").focus();
+              doc.activeElement.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape", bubbles:true}));
+              check(!nav.offsetWidth && doc.activeElement === menu, "Escape restores focus");
+            } else {
+              const groups = nav.querySelectorAll("summary");
+              check(groups.length === 2 && !menu.offsetWidth, "desktop groups");
+              groups[0].click();
+              check(groups[0].parentNode.querySelectorAll("a").length === 2, "both reports");
+              groups[1].click();
+              check(!groups[0].parentNode.open && groups[1].parentNode.open, "one open group");
+              doc.body.click();
+              check(!nav.querySelector("details[open]"), "dismiss outside");
+            }
+            check(doc.querySelector(".header-inner").scrollWidth <= win.innerWidth, "overflow");
+          }
+          document.body.textContent = "passed";
+        });
+        window.onerror = message => { document.body.textContent = message; };
+        """
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp, "navigation.html")
+            path.write_text('<!doctype html><meta charset="utf-8">' + "".join(frames) +
+                            f"<script>{probe}</script>", encoding="utf-8")
+            result = subprocess.run([browser, "--headless", "--disable-background-networking",
+                                     f"--user-data-dir={tmp}/profile", "--dump-dom", path.as_uri()],
+                                    check=True, capture_output=True, timeout=45)
+            self.assertTrue(b"<body>passed</body>" in result.stdout, result.stdout[-500:])
 
     def test_home_and_participation_guide(self):
         for root in (SITE, SITE / "en"):
