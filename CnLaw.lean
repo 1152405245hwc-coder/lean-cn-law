@@ -552,6 +552,7 @@ import CnLaw.Semantics.CivilCommercial.JudicialInterpretations.TemporalEffect
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillActs
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillDates
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.BillRecourse
+import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion
 import CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain
 import CnLaw.Semantics.CivilCommercial.Partnership.DebtExposure
 import CnLaw.Semantics.CivilCommercial.Partnership.ExitSettlement

@@ -7291,6 +7291,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BillRecourse.timely_no_compensation
 #print axioms CnLaw.Semantics.BillRecourse.unverified_mail_address
 #print axioms CnLaw.Semantics.BillRecourse.unverified_notice
+-- CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion
+#print axioms CnLaw.Semantics.ChequeCompletion.after_amount_entry
+#print axioms CnLaw.Semantics.ChequeCompletion.amount_authority_iff
+#print axioms CnLaw.Semantics.ChequeCompletion.blank_amount
+#print axioms CnLaw.Semantics.ChequeCompletion.complete_iff
+#print axioms CnLaw.Semantics.ChequeCompletion.payee_authority_iff
+#print axioms CnLaw.Semantics.ChequeCompletion.payee_entry_effect
+#print axioms CnLaw.Semantics.ChequeCompletion.required_gap_iff
+#print axioms CnLaw.Semantics.ChequeCompletion.settlement_bar_iff
 -- CnLaw.Semantics.CivilCommercial.NegotiableInstruments.EndorsementChain
 #print axioms CnLaw.Semantics.NegotiableInstruments.EndorsementChain.append_one_iff
 #print axioms CnLaw.Semantics.NegotiableInstruments.EndorsementChain.broken_prefix
