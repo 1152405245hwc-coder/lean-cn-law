@@ -1,0 +1,64 @@
+---
+
+## SPC Interpretation on Civil Trade Secret Cases (`CnLaw/Semantics/CivilCommercial/IntellectualProperty/TradeSecretInterpretation.lean`)
+
+[Provisions of the Supreme People's Court on Several Issues Concerning the Application of Law in the Trial of Civil Cases of Infringement of Trade Secrets](https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/司法解释/最高人民法院/最高人民法院关于审理侵犯商业秘密民事案件适用法律若干问题的规定/) (Fa Shi [2020] No. 7, promulgated 10 September 2020, effective 12 September 2020, 29 articles, currently in force). Module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TradeSecretInterpretation`, theorem namespace `CnLaw.Semantics.TradeSecretInterpretation`. Source locations use the pending key `.pending "spc-trade-secret-interp-2020"` in `LawSource.SourceText`.
+
+This topic covers the three trade-secret elements and boundaries (Arts. 1–7), acquisition/use/employees/substantial identity/reverse engineering, standing and temporal application (Arts. 8–14, 16–18, 26–28), and preservation/litigation confidentiality/criminal evidence/damages procedure (Arts. 15, 19–25). It separately checks the current positions of the Anti-Unfair Competition Law (AUL) article/paragraph citations used by the interpretation. Conditions involving discretion, open concepts or unverified facts use three-valued `FactStatus`; the models do not decide whether specific information is protected, whether infringement occurred, or the amount of damages, and make no defect finding.
+
+Because the judicial interpretation has no national skeleton `law_id`, this topic **does not create `data/semantic_coverage/*.json`** and does not fabricate an identifier; registration will follow once the skeleton is connected. No global generated file or `results/` ledger was modified.
+
+| Provision | Model and boundary | Public theorems |
+|---|---|---|
+| Art. 1 | Paras. 1–3 enumerate technical information, operational information and customer-information items; the open “etc.” is not closed. | `article1_enumeration_shapes` |
+| Art. 2 | Para. 1 excludes claims that a specific customer is a trade secret based solely on a long-term stable transaction relationship; para. 2 requires personal trust, voluntary customer choice after departure and employee proof for a finding of no improper means of acquisition. | `customerClaimSucceeds_iff`, `noImproperMeansByCustomerChoice_iff` |
+| Art. 3 | At the time of the alleged act the information must be neither generally known nor easily obtainable; any established public condition negates non-publicness, and missing proof remains undetermined. | `notPublic_iff`, `notPublic_negated_iff` |
+| Art. 4 | Any one of five public-knowledge grounds in para. 1 suffices; para. 2 requires new information derived from public information to independently satisfy Art. 3, without reviving the original public information. | `publiclyKnown_iff`, `derivativeNotPublic_iff` |
+| Art. 5 | Para. 1 requires reasonable measures taken before the alleged act; para. 2 lists five open-ended factors, none treated as an independent sufficient condition. | `reasonableMeasuresFinding_iff`, `article5_factor_shape` |
+| Art. 6 | Any one of seven measure categories plus normality-sufficient prevention of leakage triggers a finding of corresponding confidentiality measures; the other-reasonable-measures catch-all is retained. | `article6MeasureSufficient_iff` |
+| Art. 7 | Commercial value must derive from non-publicness and be actual or potential; stage results in production/operation must also satisfy para. 1. | `commercialValueFound_iff`, `stageResultCommercialValue_iff` |
+| Arts. 1, 3, 5, 7 combined | Combines the four positive elements—information type, non-publicness, commercial value and corresponding confidentiality measures; does not replace case-specific fact-finding. | `tradeSecretEstablished_iff` |
+| Art. 8 | Acquiring a trade secret by violating law or recognized business ethics constitutes acquisition by other improper means. | `otherImproperAcquisition_iff` |
+| Art. 9 | Direct use, use after modification/improvement, or adjusting/optimizing/improving production and operation based on the secret: any one of three use forms suffices. | `useOfTradeSecret_iff` |
+| Art. 10 | Para. 1 statutory or contractual confidentiality duty; para. 2 requires absence of contractual terms, contextual factors and knowledge or constructive knowledge. | `declaredConfidentialityDuty_iff`, `impliedConfidentialityDuty_iff` |
+| Art. 11 | Enumerates two personnel categories (management and other labor-relation personnel); does not decide actual labor relations, position or access opportunity. | `employeeOrFormerQualifies_iff` |
+| Art. 12 | Five access-channel/opportunity factors are discretionary considerations, not all mandatory or individually sufficient; the model only records their scope. | `article12_factor_shape` |
+| Art. 13 | Para. 1 uses absence of substantive difference as its condition; para. 2's five factors are discretionary and are not converted into necessary conditions. | `substantiallyIdenticalFinding_iff` |
+| Art. 14 | Reverse engineering requires public channel, technical means and dismantling/mapping/analysis; the lawful-source defense is independent development, or valid reverse engineering without prior improper acquisition. | `reverseEngineeringDefined_iff`, `lawfulSourceDefense_iff`, `lawfulSourceDefense_priorImproper` |
+| Art. 15 | Preservation requires the respondent's conduct plus enforcement difficulty/other harm or irreparable harm; urgent rulings are due within 48 hours, with 48 included and 49 excluded. | `behaviorPreservationConditions_iff`, `urgentRulingWithin48_iff`, `urgentRulingWithin48_boundary` |
+| Art. 16 | Supports civil liability against non-operator natural persons, legal persons and unincorporated organizations that infringe trade secrets; does not decide the specific damages items of former AUL Art. 17. | `nonOperatorCivilLiability_iff` |
+| Art. 17 | Default cessation generally lasts until the secret becomes public; where that period is clearly unreasonable and the secret is not yet public, the court may limit duration or scope while protecting competitive advantage. | `defaultInjunctionContinues_iff`, `limitedInjunctionAvailable_iff` |
+| Art. 18 | A request to return or destroy carriers or clear controlled information falls within the general support scope, with case-specific exceptions preserved. | `carrierRemedySupported_iff` |
+| Art. 19 | Infringement causing public disclosure makes commercial value a relevant damages factor; para. 2 lists four open-ended factors. | `publicDisclosureValueRelevant_iff`, `article19_factor_shape` |
+| Art. 20 | Para. 1's request to refer to a license fee is the trigger, with discretionary factors not made cumulative prerequisites; para. 2 lists nine damages factors. | `licenseFeeReferenceRequested_iff`, `article20_factor_shape` |
+| Art. 21 | Written application plus a covered litigation activity requires necessary confidentiality measures; breach triggers civil liability and, under the respective conditions, compulsory measures or criminal liability. | `litigationConfidentialityMeasures_iff`, `litigationDisclosureSanctions_spec` |
+| Art. 22 | Para. 2 collection requires authority-held evidence, relevance, objective inability to collect, application and no impact on ongoing criminal proceedings; para. 1's review standard is described but not separately modeled. | `criminalEvidenceCollectionAllowed_iff` |
+| Art. 23 | An effective criminal judgment, the same infringement and a party's claim together support using the criminal finding as the civil damages basis. | `criminalJudgmentBasisSupported_iff` |
+| Art. 24 | The first sentence requires preliminary evidence, infringer control of books and an application to order production; the second requires an order, no justified reason and refusal/false production for an adverse inference. | `accountBookOrderAvailable_iff`, `adverseProfitInference_iff` |
+| Art. 25 | Suspension requires the same criminal case pending, a request, hearing the parties and necessity of the criminal outcome as the basis. | `civilSuspensionSupported_iff` |
+| Art. 26 | An exclusive licensee may sue directly; a sole licensee may sue jointly or alone if the right holder does not sue; an ordinary licensee may sue jointly or alone with written authorization. | `exclusiveLicenseeStanding_iff`, `soleLicenseeStanding_iff`, `ordinaryLicenseeStanding_iff` |
+| Art. 27 | First-instance specified content requires timely specification before debate end and clear content; new second-instance content may be jointly adjudicated only with both parties' consent, with mediation and separate suit tracks noted separately. | `firstInstanceHearsSpecified_iff`, `secondInstanceJointAdjudication_iff` |
+| Art. 28 | Continuing after the amendment or occurring after the amendment suffices to apply the amended law; actual amendment and conduct dates are externally verified. | `appliesAmendedLaw_iff` |
+| Art. 29 | Source anchors for paras. 1–2 are provided; effective date and transitional application are recorded in the module header and this document, without a separate theorem. | Source anchors (no public theorem) |
+| Citation check for Arts. 1, 3, 5, 7, 11, 13, 20 | `currentAULClauseExists` only checks current paragraph positions under the 2025 AUL revision (Art. 9 has 2 paragraphs, Art. 17 has 1, Art. 32 has 1): cited Art. 9(4), Art. 9(3), Art. 32(2) and Art. 17(4) have no corresponding position; unchecked articles remain undetermined. | `old_reference_paragraphs_missing`, `current_reference_paragraphs_present`, `other_article_clause_unknown` |
+
+### Synthetic regression controls
+
+- `tradeSecret_examples`: holding other elements fixed, changing non-publicness or confidentiality measures yields established, negated and undetermined outcomes.
+- `measures_examples`: under Art. 6, only device control established plus normal sufficiency passes; undetermined normal sufficiency remains undetermined; all seven grounds negated yields negation.
+- `reverse_examples`: prior improper acquisition blocks reverse engineering; without prior improper acquisition reverse engineering suffices; independent development independently supports the defense.
+- `urgentRulingWithin48_boundary`: 48 hours passes and 49 hours fails in urgent cases.
+- `old_reference_paragraphs_missing` and `current_reference_paragraphs_present`: witness only current article/paragraph position boundaries and do not imply invalidity of substantive rules.
+
+`fs_or_established_iff` is a pure three-valued logic proof aid annotated with `legal_auxiliary`; it carries no independent legal judgment.
+
+### Boundaries pending legal review (false-positive guard, not entered as defects)
+
+The following static clues in `results/ji_static_audit/faults.jsonl` are only leads for systematic interpretation pending review; this work does not hold the interpretation wholly invalid, does not classify them as `legislativeDefect`, and does not enter them into the defect ledger:
+
+- `42d12b829680` (Art. 1(1)), `d3f80f9adab3` (Art. 1(2)), `23e4838184bc` (Art. 3), `7672bc37c28f` (Art. 5(1)) and `b899f770fe1d` (Art. 7(1)) cite AUL Art. 9(4), while the current 2025 revision has only 2 paragraphs in Art. 9;
+- `ef5f48f98bef` (Art. 11) cites Art. 9(3), while current Art. 9 has only 2 paragraphs;
+- `9b761abe177d` (Art. 13(1)) cites Art. 32(2), while current Art. 32 has only 1 paragraph;
+- `ac98cce39f7b` (Art. 20(2)) cites Art. 17(4), while current Art. 17 has only 1 paragraph.
+
+`old_reference_paragraphs_missing` only proves that the cited positions do not exist under the current paragraph counts; whether the substantive rules continue, how systematic interpretation should operate, and whether the interpretation needs amendment all await legal review. The current AUL Art. 39 burden-of-proof model is in `CnLaw/Semantics/CivilCommercial/IntellectualProperty/TradeSecretBurdens.lean` (national corpus `Economic.S016`, Art. 39), and its connection to this interpretation still requires independent Norm/legal review. Other items pending review include: the evidentiary standard for voluntary customer choice under Art. 2; the boundary between public channels and derived new information under Art. 4; the reasonableness of confidentiality measures under Arts. 5–6; transformation of discretionary factors under Arts. 12–13 into case findings; urgent circumstances and the start of the 48-hour period under Art. 15; “justified reason” and the amount of adverse inference under Art. 24; license types and authorization scope under Art. 26; and coordination between old and new judicial interpretations under Art. 29. The models make no final determination on Art. 29 transitional rules, the Art. 12 access-opportunity conclusion, Art. 19/20 damages calculation, or the weight of open-ended factors.
