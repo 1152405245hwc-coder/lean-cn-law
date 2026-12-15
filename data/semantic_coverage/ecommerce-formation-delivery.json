@@ -1,0 +1,116 @@
+[
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.invalid_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.no_denial"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.without_alternative"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.prohibited_cannot_override"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.invalid_but_submission_failed"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.other_agreement_controls"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "49",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.consumer_unverified"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.express_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.stamp_controls_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.service_time_known"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.mismatch_and_missing"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.actual_pending"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.first_joint"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.missing_one"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.first_after_prefix"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.earlier_possible"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.agreement_pending_iff"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.no_fallback"
+  },
+  {
+    "law_id": "cn_05_052",
+    "article": "51",
+    "module": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery",
+    "theorem": "CnLaw.Semantics.Economic.ECommerce.FormationDelivery.agreement_vs_receipt"
+  }
+]
