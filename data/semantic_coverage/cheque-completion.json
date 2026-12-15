@@ -1,0 +1,38 @@
+[
+  {
+    "law_id": "cn_03_009",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion",
+    "theorem": "CnLaw.Semantics.ChequeCompletion.required_gap_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "84",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion",
+    "theorem": "CnLaw.Semantics.ChequeCompletion.complete_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion",
+    "theorem": "CnLaw.Semantics.ChequeCompletion.amount_authority_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "85",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion",
+    "theorem": "CnLaw.Semantics.ChequeCompletion.blank_amount"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion",
+    "theorem": "CnLaw.Semantics.ChequeCompletion.payee_authority_iff"
+  },
+  {
+    "law_id": "cn_03_009",
+    "article": "86",
+    "module": "CnLaw.Semantics.CivilCommercial.NegotiableInstruments.ChequeCompletion",
+    "theorem": "CnLaw.Semantics.ChequeCompletion.payee_entry_effect"
+  }
+]
