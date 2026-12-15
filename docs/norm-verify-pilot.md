@@ -1,7 +1,11 @@
 # Norm–Semantics advisory verification
 
+> **读者定位与中文说明**：**NormVerify** 是本仓库用于自动核对“逐条抽取的法条结构化规则（`Norm`）”与“手写可执行 Lean 4 语义模型（`Semantics`）”之间是否一致的工程实验工具。本页是面向形式化建模与工具链开发者的技术参考（法律复核协作者无需阅读本页，请前往 [`docs/review/README.md`](review/README.md) 或 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)）；全仓文档索引见 [`docs/README.md`](README.md)。
+>
+> **Reader orientation**: *NormVerify* checks consistency between extracted statutory rules (`Norm`) and hand-written executable Lean 4 semantic models (`Semantics`). This page is an engineering reference for formalization developers; legal reviewers can start at [`docs/review/README.md`](review/README.md).
+
 See [Discussion #1023](https://github.com/lean-cn-law/lean-cn-law/discussions/1023#discussioncomment-20342865)
-and [#1641](https://github.com/lean-cn-law/lean-cn-law/issues/1641).
+and [tracking issue #1641](https://github.com/lean-cn-law/lean-cn-law/issues/1641).
 
 ```sh
 lake build CnLawNormVerify

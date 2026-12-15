@@ -31,7 +31,7 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 同一中文法律术语（如「善意」「占有」「亲属」「重大损失」「经营者」「行政行为」「内水」「船舶」等）在不同法律或不同编章中往往具有不同外延（可参考 `python scripts/extract_definitions.py`）：
 - **按法、按条限定作用域**：除非制定法明文转致，**严禁将异义术语合并为单一全局共享类型或谓词**；应限定在所属法律与专题命名空间下并在映射文档注明定义条文与版本。
 - **新建或迁移 `CnLaw/Semantics/` 前，先读两处**：
-  1. **架构与法源关联细则（按需全文）**：[`semantics-architecture-ref.md`](semantics-architecture-ref.md)（与 [开发指南](../../../docs/developer-guide.md#法源解释与模型关联) 同步）。新增或修改的 Semantics 模块必须通过 `check_semantics_conformance.py --base` 六项硬门禁：
+  1. **架构与法源关联细则（按需全文）**：[`semantics-architecture-ref.md`](semantics-architecture-ref.md)（与 [语料版本与内核架构参考](../../../docs/corpus-and-kernel-internals.md#法源解释与模型关联) 同步）。新增或修改的 Semantics 模块必须通过 `check_semantics_conformance.py --base` 六项硬门禁：
      - 实质定义与表示类型标记 `@[legal_model]` 并经直接 `LegalModel` 与完整 `Interpretation.Reading` / `LawSource.SourceText` 绑定；纯辅助定义才用 `@[legal_auxiliary "具体理由"]`，不得借此规避绑定；
      - 条号使用显式 `ArticleId.ordinary` / `.inserted` / `.dotted` / `.body`，禁止旧 `⟨n, s⟩`（`ArticleId.mk`）、已弃用的 `ArticleKey` / `ArticleId.numbered` 与 `DatedReference`；
      - 有限法律枚举显式标注 `@[legal_action]` 或 `@[legal_non_action]`，动作枚举绑定唯一 `Shared.ActionVocabulary.Action` 适配器，明列范围补齐 `EnumerationMapping`；

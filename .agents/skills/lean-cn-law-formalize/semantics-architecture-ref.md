@@ -1,6 +1,6 @@
 # 法源—解释—模型关联操作规范 / Source–Reading–Model Authoring Reference
 
-> 本文件为 [`lean-cn-law-formalize/SKILL.md`](SKILL.md) 的按需细则附表，适用于新建或迁移 `CnLaw/Semantics/` 下的实质法律模型（覆盖法源—解释—模型绑定、版本效力与显式条号构造等语义架构门禁，以及 `NormVerify` 逐条原文—规则机器核验）。总体架构说明见 [开发指南](../../../docs/developer-guide.md#法源解释与模型关联)。
+> 本文件为 [`lean-cn-law-formalize/SKILL.md`](SKILL.md) 的按需细则附表，适用于新建或迁移 `CnLaw/Semantics/` 下的实质法律模型（覆盖法源—解释—模型绑定、版本效力与显式条号构造等语义架构门禁，以及 `NormVerify` 逐条原文—规则机器核验）。总体架构说明见 [语料版本与内核架构参考](../../../docs/corpus-and-kernel-internals.md#法源解释与模型关联)。
 
 ## A. 先区分对象，再选择模型所在层
 

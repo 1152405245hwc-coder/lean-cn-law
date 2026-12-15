@@ -1,6 +1,13 @@
 # 共享证据对接规格与验收样例
 
-[T02.1](https://github.com/lean-cn-law/lean-cn-law/issues/1966) 约定如何从证明或机器发现找到争点，以及如何从一句批注回到当时的依据。下文区分已有校验与拟议验收，自动导入与跨专题影响反查不在本规格的实现范围内。
+> **读者定位与内部编号速查**：本文件是面向复核工作台开发者、工具链维护者与协作 Agent 的**工程接口验收规格**（零代码法学复核者无需阅读本页，请直接前往 [`docs/review/README.md`](README.md) 或 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)）。
+> 文中沿用的工作项编号均出自协作跟踪议题 [Issue #1966](https://github.com/lean-cn-law/lean-cn-law/issues/1966)：
+> - **T01**：争点级复核记录格式与校验脚本（[`scripts/review_points.py`](../../scripts/review_points.py)）；
+> - **T02.1 / T02.2**：共享证据双向追溯规格（本页）及后续导入、去重与合并实现；
+> - **T03**：固定测试样本上的前端/交互试用验证；**T04–T06**：下游工作台与自动化证据接入阶段；
+> - **Q2 / Q6**：《宪法》第 111 条第 2 款形式化对照试点中的两项待核问题编号（Q2 核对“等委员会”开放列举，Q6 核对条文文字映射覆盖范围）。
+
+[共享证据追溯规格（Issue #1966 / T02.1）](https://github.com/lean-cn-law/lean-cn-law/issues/1966)约定如何从证明或机器发现找到争点，以及如何从一句批注回到当时的依据。下文区分已有校验与拟议验收，自动导入与跨专题影响反查不在本规格的实现范围内。
 
 ## 一、共用证据与字段责任
 
@@ -46,7 +53,7 @@ T01 严格检查字段集合，不接受额外的审阅目标、证明或授权�
 - 无关联 Reading 的发现：保留原类型，不补造读法；未知诊断继续待核。
 - 版本组合变化：旧意见可回放，新版不继承已审；仅模型前提改变也适用。
 
-上述是验收报告用语，不是新增存储字段。第 97 条夹具尚未提供两个争点到真实定理、ReviewTarget 和当次诊断的逐项绑定，不能声称全链路已通。
+上述是验收报告用语，不是新增存储字段。第 97 条测试样本尚未提供两个争点到真实定理、ReviewTarget 和当次诊断的逐项绑定，不能声称全链路已通。
 
 ## 三、劳动合同法第 97 条：已有精确样例
 
@@ -54,7 +61,7 @@ T01 严格检查字段集合，不接受额外的审阅目标、证明或授权�
 
 反向从 `reviewer-a` 对 `one-year` 的第 2 次修订出发，按同轮记录的题包绑定和争点摘要查清单，核对 `summary@83`，再检查定理第三个等价式中的月份相等条件。题内摘要不是官方条文。此处是人工核对路径，不能由同题关系推定两个争点都已绑定定理。
 
-完整输入沿用[争点清单](../../scripts/tests/fixtures/review_points/points.json)和[模拟记录](../../scripts/tests/fixtures/review_points/records.jsonl)，不改夹具。
+完整输入沿用[争点清单](../../scripts/tests/fixtures/review_points/points.json)和[模拟记录](../../scripts/tests/fixtures/review_points/records.jsonl)，不改测试样本。
 
     id = 896a74238945
     key = 0d1f30d6d0e6b1dbf5e8057a
@@ -133,9 +140,9 @@ T01 严格检查字段集合，不接受额外的审阅目标、证明或授权�
 
 ### 换版实验：原题、争点和意见分别核对
 
-对比 #2152 的 [A 版](https://github.com/lean-cn-law/lean-cn-law/blob/37a0b0fc8474f34ba190597d4d515896e869300d/docs/review/formalization-preview.json)与 [B 版](https://github.com/lean-cn-law/lean-cn-law/blob/05c888abf3743147b77de3fc362370a211982dee/docs/review/formalization-preview.json)。两版 `sourceRef` 相同，导出内容不同。B 版[第 105 条第 2 款](https://github.com/lean-cn-law/lean-cn-law/blob/05c888abf3743147b77de3fc362370a211982dee/docs/review/formalization-preview.json#L3720-L3760)已增加一题，询问 Norm 的结构化字段是否忠实于原文；本组唯一的模型读法仍属于第 1 款。**有第二款的 Norm 题，不等于有第二款的 Semantics 读法。**
+对比 [#2152](https://github.com/lean-cn-law/lean-cn-law/pull/2152) 的 [A 版](https://github.com/lean-cn-law/lean-cn-law/blob/37a0b0fc8474f34ba190597d4d515896e869300d/docs/review/formalization-preview.json)与 [B 版](https://github.com/lean-cn-law/lean-cn-law/blob/05c888abf3743147b77de3fc362370a211982dee/docs/review/formalization-preview.json)。两版 `sourceRef` 相同，导出内容不同。B 版[第 105 条第 2 款](https://github.com/lean-cn-law/lean-cn-law/blob/05c888abf3743147b77de3fc362370a211982dee/docs/review/formalization-preview.json#L3720-L3760)已增加一题，询问 Norm 的结构化字段是否忠实于原文；本组唯一的模型读法仍属于第 1 款。**有第二款的 Norm 题，不等于有第二款的 Semantics 读法。**
 
-固定两份公开预览，只取题面、清单和争点键。每个旧争点在内存中配一条 `unknown` 模拟记录，保持原记录不变，依次对照 A、B、A。每次使用目标版本自己的清单，避免把“旧清单被拒”误当成“已检查旧意见”。不落盘、不提交意见，不把模拟记录当作模型实测或人工批注。
+固定两份公开预览，只取题面、清单和争点键。每个旧争点在内存中配一条 `unknown` 模拟记录，保持原记录不变，依次对照 A、B、A。每次使用目标版本自己的清单，避免把“旧清单被拒”误当成“已检查旧意见”。不写入磁盘文件、不提交意见，不把模拟记录当作模型实测或人工批注。
 
 | 核对项 | 结果 |
 | --- | --- |
@@ -145,7 +152,7 @@ T01 严格检查字段集合，不接受额外的审阅目标、证明或授权�
 | 返回 A 版 | 193 条模拟记录均能按原版复验。此处是无状态校验，不代表工作台已实现历史恢复 |
 
 <details>
-<summary>复算：在本 PR 仓库根目录用 Python 3.12 运行，需 gh 可读取两份公开 JSON</summary>
+<summary>复算：在仓库根目录用 Python 3.12 运行，需 gh 可读取两份公开 JSON</summary>
 
 ```python
 import json

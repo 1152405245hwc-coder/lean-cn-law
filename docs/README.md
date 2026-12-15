@@ -2,7 +2,7 @@
 
 本页为 `lean-cn-law` 文档体系的唯一入口索引，按“长期宪法 → 协作手册 → 动态路线图与状态 → 核心验证报告 → 部门法分片与专题笔记”五层组织，严格隔离长期准则与动态阶段数据。[English Index](en/README.md)
 
-> **零代码 3 分钟参与法学复核**：律师、法官与法学院师生无需编程，直接前往 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) · [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**3 分钟自然语言 + AI 参与指南**](../CONTRIBUTING.md) · [**官方 6 大 Agent Skills**](../.agents/skills/README.md) · [**`legal-review` 待复核队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions 讨论区**](https://github.com/lean-cn-law/lean-cn-law/discussions)。
+> **零代码 3 分钟参与法学复核**：律师、法官与法学院师生无需编程，直接前往 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) · [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**3 分钟自然语言 + AI 参与指南**](../CONTRIBUTING.md) · [**官方 Agent Skills 套件**](../.agents/skills/README.md) · [**`legal-review` 待复核队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions 讨论区**](https://github.com/lean-cn-law/lean-cn-law/discussions)。
 
 ---
 
@@ -22,6 +22,7 @@
 | [`.agents/skills/README.md`](../.agents/skills/README.md) | **官方 Agent Skills 套件与三句话入口**：覆盖统一分流、法学复核、高自治 Lean 4 建模、部门/单法负责人统筹、渐进式独立 PR 审查、RSI 治理与读者意识清晰写作 |
 | [`docs/architecture.md`](architecture.md) | 形式化内核、按部门分层目录（`CnLaw/Semantics/<Dept>/`）与多解释/权限/时空效力架构总览 |
 | [`docs/developer-guide.md`](developer-guide.md) | 环境配置、全量校验流水线、分片构建、离线引用反查与新增法规操作指南 |
+| [`docs/corpus-and-kernel-internals.md`](corpus-and-kernel-internals.md) | **进阶架构参考**：全国目录对账、固定版本与点号条文、组织/公历/有理数瀑布内核及 `NormVerify` 深度规范 |
 | [`docs/maintainer-playbook.md`](maintainer-playbook.md) | 维护者概览手册：扁平平等共治、PR 分流、渐进式独立审查入口、Fork CI 核准、CODEOWNERS 分工、维护者与负责人 RSI 治理（[`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py)）与发版规范 |
 | [`docs/external-identifiers.md`](external-identifiers.md) | 跨法域法条标识（`/cn/...`）与 `lexifina/awesome-formal-law` 互操作字段说明 |
 
@@ -29,38 +30,38 @@
 
 | 文档 / 门户页 | 定位 |
 |---|---|
-| [`docs/ROADMAP.md`](ROADMAP.md) | 三层使命评估框架、四阶段战略演进蓝图、M3.1–M3.6 四轨纵深里程碑与长期认领入口 |
+| [`docs/ROADMAP.md`](ROADMAP.md) | 三层使命评估框架、四阶段战略演进蓝图、第三阶段四轨纵深里程碑与长期认领入口 |
 | [`docs/STATUS.md`](STATUS.md) | **自动同步的实时仪表盘**（由 `scripts/sync_registry.py --sync-status` 生成，勿手改数字） |
-| [在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（[`site/docs/dashboard.html`](../site/docs/dashboard.html)） | **官方八大法律部门覆盖矩阵**、基础形式化 vs 深度语义建模拆解、七通道缺陷去重漏斗与纯内核公理审计 |
-| [在线《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)（[`site/defects/index.html`](../site/defects/index.html)） | **零代码双桶缺陷复核工作台**（数据源 [`results/unified_defects_ledger.json`](../results/unified_defects_ledger.json)，由 [`scripts/build_defect_ledger.py`](../scripts/build_defect_ledger.py) 确定性构建） |
+| [在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)（[`site/docs/dashboard.html`](../site/docs/dashboard.html)） | **官方八大法律部门覆盖矩阵**、基础形式化 vs 深度语义建模拆解、跨来源线索去重进展与纯内核公理审计 |
+| [在线《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)（[`site/defects/index.html`](../site/defects/index.html)） | **零代码法学复核工作台**（区分“已人工复核确认”与“机器筛出待人工复核”，数据源 [`results/unified_defects_ledger.json`](../results/unified_defects_ledger.json)，由 [`scripts/build_defect_ledger.py`](../scripts/build_defect_ledger.py) 确定性构建） |
 | [按问题复核](https://lean-cn-law.com/review.html) · [抽三题试试](https://lean-cn-law.com/pilot.html)（[`docs/review/README.md`](review/README.md)） | **按问题引导的零代码复核试点**：四类日常法学问题抽题试手、完整示范案例（[`docs/review/examples.md`](review/examples.md)）与可复现分流说明 |
 
 ## 四、核心研究报告、内部技术报告与跨法复核记录
 
 | 文档 | 定位 |
 |---|---|
-| [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | **内部技术报告**：全国 300 部现行法律零大模型确定性静态体检（附[九大部门法定义评审包](../reports/expert_review_packets/)） |
-| [`reports/national_300_semantic_audit/README.md`](../reports/national_300_semantic_audit/README.md) | **内部技术报告与认领队列**：全国 300 部现行法律双推理模型全量语义扫雷与对抗盲审分部门核查清单（附[393 项法学复核追踪表](../reports/national_300_semantic_audit/review-ledger.md)） |
-| [`reports/national_300_norm_coverage.md`](../reports/national_300_norm_coverage.md) | **内部技术报告**：全国 300 部现行法律 Layer-2 `Norm` IR 全量编译覆盖报告 |
-| [`docs/element-evaluation.md`](element-evaluation.md) | **M3.3 六字段规范要件盲评基线**：从 Lean 编译库回读 48,546 条规范评测 1,930 款样本与人工独立双标与裁定接入指南（附[参考集设计](element-reference.md)与[评测总表](../reports/element_evaluation.md)） |
+| [`reports/national_310_static_audit.md`](../reports/national_310_static_audit.md) | **内部技术报告**：全国 300 部现行法律零大模型文本与引用核查（附[九大部门法定义评审包](../reports/expert_review_packets/)） |
+| [`reports/national_300_semantic_audit/README.md`](../reports/national_300_semantic_audit/README.md) | **内部技术报告与认领队列**：全国 300 部现行法律双推理模型全量语义对照排查与复筛分部门核查清单（附[393 项法学复核追踪表](../reports/national_300_semantic_audit/review-ledger.md)） |
+| [`reports/national_300_norm_coverage.md`](../reports/national_300_norm_coverage.md) | **内部技术报告**：全国 300 部现行法律逐条原文规范库（`Norm` IR）全量编译覆盖报告 |
+| [`docs/element-evaluation.md`](element-evaluation.md) | **六字段规范要件盲评基线**：从 Lean 编译库回读 48,546 条规范评测 1,930 款样本与人工独立双标裁定接入指南（附[参考集设计](element-reference.md)与[评测总表](../reports/element_evaluation.md)） |
 | [`reports/national_300_z3_audit.md`](../reports/national_300_z3_audit.md) | **内部技术报告**：全国 300 部现行法律全网 Z3 数值与边界求解扫描报告（附 [`NationalZ3Discoveries.lean`](../CnLaw/Findings/NationalZ3Discoveries.lean)） |
 | [`reports/peer_ecosystem_integration.md`](../reports/peer_ecosystem_integration.md) | **内部技术报告**：国内中文形式化法学开源生态（MIT / Apache-2.0）兼容深融与纯内核重构记录 |
-| [`results/admin_regs/summary.json`](../results/admin_regs/summary.json) | **M3.2 静态体检基线**：584 部现行国务院行政法规确定性静态体检与线索统计 |
-| [`reports/admin_regs_z3_audit.md`](../reports/admin_regs_z3_audit.md) | **M3.4 行政法规全网 Z3 求解报告**：584 部现行国务院行政法规 Z3 数值求解、95 处高置信发现与 62 条 Lean 4 证明（附 [`AdminRegsZ3Discoveries.lean`](../CnLaw/Findings/AdminRegsZ3Discoveries.lean)） |
-| [`reports/ji_static_audit.md`](../reports/ji_static_audit.md) | **M3.2 两高司法解释全网静态体检报告**：727 件目录 / 576 件现行有效司法解释静态体检、80 处线索与 71 项 Lean 4 证成（附 [`JudicialInterpAudit.lean`](../CnLaw/Generated/JudicialInterpAudit.lean)） |
-| [`docs/guiding-case-calibration.md`](guiding-case-calibration.md) | **M3.5 最高法指导性案例回放校准指南**：12 件里程碑指导性案例导入 15 个实定法模块回放与 37 条校准定理（附[逐案校准报告](../reports/guiding_case_calibration.md)） |
-| [`docs/local-filing-review.md`](local-filing-review.md) | **M3.6 地方立法备案审查与六省市横向比较指南**：《立法法》越权备案审查契约与六省市婚育假期对照模型（32 条纯内核定理） |
-| [`docs/semantic-mutation-testing.md`](semantic-mutation-testing.md) | **Stage-4 Lean 4 语义证明变异测试指南**：零原地改写隔离式语义变异检验引擎与 8 大部门 80.8% 击杀率基准（附[实测报告](../reports/semantic_mutation_benchmark.md)） |
-| [`docs/admin-version-regression.md`](admin-version-regression.md) | **M3.4 行政法规相邻版本数值回归**：1,301 个历史正文版本数值门槛回归、经营者集中双版本 Lean 证明与历史异文核对（附[逐项回归表](../reports/admin_version_regression.md)） |
-| [`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py) | **RSI 递归自进化治理引擎**：PR 流动性、合并热点、高信噪比队列与结构性根治指标采集脚本 |
+| [`results/admin_regs/summary.json`](../results/admin_regs/summary.json) | **行政法规文本与引用核查基线**：584 部现行国务院行政法规确定性扫描与线索统计 |
+| [`reports/admin_regs_z3_audit.md`](../reports/admin_regs_z3_audit.md) | **行政法规全网数值边界求解报告**：584 部现行国务院行政法规 Z3 数值求解、95 处高置信发现与 62 条 Lean 4 证明（附 [`AdminRegsZ3Discoveries.lean`](../CnLaw/Findings/AdminRegsZ3Discoveries.lean)） |
+| [`reports/ji_static_audit.md`](../reports/ji_static_audit.md) | **两高司法解释全网文本与引用核查报告**：727 件目录 / 576 件现行有效司法解释扫描、80 处线索与 71 项 Lean 4 证成（附 [`JudicialInterpAudit.lean`](../CnLaw/Generated/JudicialInterpAudit.lean)） |
+| [`docs/guiding-case-calibration.md`](guiding-case-calibration.md) | **最高法指导性案例回放校准指南**：12 件里程碑指导性案例导入 15 个实定法模块回放与 37 条校准定理（附[逐案校准报告](../reports/guiding_case_calibration.md)） |
+| [`docs/local-filing-review.md`](local-filing-review.md) | **地方立法备案审查与六省市横向比较指南**：《立法法》越权备案审查契约与六省市婚育假期对照模型（32 条纯内核定理） |
+| [`docs/semantic-mutation-testing.md`](semantic-mutation-testing.md) | **Lean 4 语义证明变异测试指南**：零原地改写隔离式语义变异检验引擎与 8 大部门 80.8% 击杀率基准（附[实测报告](../reports/semantic_mutation_benchmark.md)） |
+| [`docs/admin-version-regression.md`](admin-version-regression.md) | **行政法规相邻版本数值回归**：1,301 个历史正文版本数值门槛回归、经营者集中双版本 Lean 证明与历史异文核对（附[逐项回归表](../reports/admin_version_regression.md)） |
+| [`scripts/repo_rsi_digest.py`](../scripts/repo_rsi_digest.py) | **协作体检与持续改进引擎（RSI）**：PR 流动性、合并热点、高信噪比队列与结构性根治指标采集脚本 |
 | [`reports/legislative_predictive_power.md`](../reports/legislative_predictive_power.md) | **内部技术报告**：基于 `lexifina/china-law` 立法史的修法预测力实证回测 |
 | [`reports/china_law_upstream_errata.md`](../reports/china_law_upstream_errata.md) | 上游 `lexifina/china-law` 对账与勘误清单 |
 | [`docs/findings-for-public.md`](findings-for-public.md) | 现行登记发现与法学三类定性总表（同步渲染至在线站点） |
 | [`docs/legal-mapping.md`](legal-mapping.md) | 法条条文 ↔ Lean 4 定理全量双向映射索引（专题增量请写入 [`docs/mapping/`](mapping/README.md) 分片目录） |
 | [`docs/amendment-proposals.md`](amendment-proposals.md) | 候选修法补丁与 2026 年《企业破产法》二审稿事前压力测试对照 |
-| [`docs/draft-stress.md`](draft-stress.md) | **Stage-4 立法草案事前压力测试引擎（命令行原型）**：新旧草案条文对照、下游引用回查、Z3 分段表断崖求解与 Lean 4 算术重放（附[《劳动合同法》回放](../results/draft_labor/report.md)与[合成分段表示例](../results/draft_schedule/report.md)） |
+| [`docs/draft-stress.md`](draft-stress.md) | **立法草案事前压力测试引擎（命令行原型）**：新旧草案条文对照、下游引用回查、Z3 分段表断崖求解与 Lean 4 算术重放（附[《劳动合同法》回放](../results/draft_labor/report.md)与[合成分段表示例](../results/draft_schedule/report.md)） |
 | [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) | 配套司法解释与登记发现的双向复核清单 |
-| [`docs/judicial-links.md`](judicial-links.md) | **M3.2/M3.5 两高司法解释条号联核与跨版本对齐**：727 个两高目录关联 393 项候选（附[24 项优先初读](judicial-triage.md)、[跨版本历史条号说明](edition-links.md)、[联核总表](../reports/judicial_links.md)与[定位变化表](../reports/edition_links.md)） |
+| [`docs/judicial-links.md`](judicial-links.md) | **两高司法解释条号联核与跨版本对齐**：727 个两高目录关联 393 项候选（附[24 项优先初读](judicial-triage.md)、[跨版本历史条号说明](edition-links.md)、[联核总表](../reports/judicial_links.md)与[定位变化表](../reports/edition_links.md)） |
 | [`docs/rule-pairs.md`](rule-pairs.md) | 跨法条逻辑冲突与 Z3 + Lean 自动反例见证记录 |
 | [`docs/audit-log.md`](audit-log.md) | 历次独立交叉审查与收敛归档日志 |
 
