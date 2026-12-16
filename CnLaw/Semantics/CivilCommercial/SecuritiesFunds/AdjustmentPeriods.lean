@@ -40,9 +40,19 @@ inductive BuildUpPhase where
   deriving DecidableEq
 
 /-- 以日序比较：评价日不晚于六个月界点的，处于建仓期。界点当日按仍在
-六个月内处理；如需另作解释，由调用方调整界点。 -/
+六个月内处理；直接调用时须满足 `effectiveDay ≤ day` 且
+`effectiveDay ≤ sixMonthBoundary`（可配合 `buildUpPhaseChecked` 做前置校验）。
+如需另作解释，由调用方调整界点。 -/
 @[legal_model] def buildUpPhase (sixMonthBoundary day : Nat) : BuildUpPhase :=
   if day ≤ sixMonthBoundary then .withinBuildUp else .afterBuildUp
+
+/-- 带基金合同生效日防呆校验的建仓期阶段判定：要求 `effectiveDay ≤ day` 且
+`effectiveDay ≤ sixMonthBoundary`，否则返回 `none`（避免将合同生效前的日序误判为建仓期内）。 -/
+@[legal_model] def buildUpPhaseChecked (effectiveDay sixMonthBoundary day : Nat) : Option BuildUpPhase :=
+  if effectiveDay ≤ day ∧ effectiveDay ≤ sixMonthBoundary then
+    some (buildUpPhase sixMonthBoundary day)
+  else
+    none
 
 /-- 建仓期内的一组数据。 -/
 @[legal_model] structure BuildUpFacts where
@@ -79,9 +89,20 @@ inductive BuildUpStatus where
       methods := [.literal]
       conclusion := "建仓期内（评价日不晚于六个月界点）投资范围与投资策略须全程符合基金合同约定，投资组合比例尚未达标的输出待建仓完成状态；建仓期届满后投资组合比例亦须符合约定。"
       scopeNote := "仅核验第 34 条建仓期内外的范围、策略与比例状态切换，不自行计算六个月公历界点或处理合同特别延期条款。"
-      assumptions := ["六个月界点当日按仍在六个月内处理（`day ≤ sixMonthBoundary`）。"]
+      assumptions := ["六个月界点当日按仍在六个月内处理（`day ≤ sixMonthBoundary`）；直接调用 `buildUpPhase` 须满足前置条件 `effectiveDay ≤ day` 且 `effectiveDay ≤ sixMonthBoundary`（或使用 `buildUpPhaseChecked` 进行前置校验）。"]
       externalFacts := ["基金合同生效日起六个月的公历界点、评价日、投资范围/投资策略/投资组合比例是否符合基金合同约定。"] }
     (buildUpPhase, buildUpStatus)
+
+@[legal_model] def buildUpCheckedBinding :
+    LegalModel (Nat → Nat → Nat → Option BuildUpPhase) :=
+  LegalModel.mk
+    { source := measuresArt34
+      methods := [.literal]
+      conclusion := "在显式校验基金合同生效日与六个月界点日序不倒挂（`effectiveDay ≤ day` 且 `effectiveDay ≤ sixMonthBoundary`）的前提下判定建仓期阶段，不满足前置日序时 fail-closed 返回 `none`。"
+      scopeNote := "为第 34 条建仓期阶段判断提供合同生效日前置防呆校验，不自行计算六个月公历界点。"
+      assumptions := ["合同生效日与六个月界点按自然日序输入，且 `effectiveDay ≤ sixMonthBoundary`。"]
+      externalFacts := ["基金合同生效日、六个月公历界点、评价日。"] }
+    buildUpPhaseChecked
 
 theorem buildUp_scope_or_strategy (p f) (h : f.scopeOk = false ∨ f.strategyOk = false) :
     buildUpStatus p f = .noncompliant := by
@@ -106,6 +127,21 @@ theorem buildUp_boundary_changes (b : Nat) (f : BuildUpFacts)
     buildUpStatus (buildUpPhase b (b + 1)) f = .noncompliant := by
   have h2 : ¬ (b + 1 ≤ b) := by omega
   simp [buildUpPhase, buildUpStatus, hs, ht, hr, h2]
+
+theorem buildUpPhaseChecked_none_before_effective (effectiveDay sixMonthBoundary day : Nat)
+    (h : day < effectiveDay) :
+    buildUpPhaseChecked effectiveDay sixMonthBoundary day = none := by
+  unfold buildUpPhaseChecked
+  have hnot : ¬ (effectiveDay ≤ day ∧ effectiveDay ≤ sixMonthBoundary) := by omega
+  simp [hnot]
+
+theorem buildUpPhaseChecked_within_iff (effectiveDay sixMonthBoundary day : Nat)
+    (heff : effectiveDay ≤ sixMonthBoundary) :
+    buildUpPhaseChecked effectiveDay sixMonthBoundary day = some .withinBuildUp ↔
+      effectiveDay ≤ day ∧ day ≤ sixMonthBoundary := by
+  unfold buildUpPhaseChecked buildUpPhase
+  by_cases h1 : effectiveDay ≤ day <;> by_cases h2 : day ≤ sixMonthBoundary <;>
+    simp [heff, h1, h2]
 
 /-! ## 第 35 条：被动超限十个交易日调整期 -/
 
@@ -139,31 +175,47 @@ inductive AdjustStatus where
 def tradingDaysSince (isTradingDay : Nat → Bool) (breachDay day : Nat) : Nat :=
   ((List.range (day + 1)).filter fun d => breachDay < d && isTradingDay d).length
 
-/-- 第 35 条。`specialCase` 表示属于证监会规定的特殊情形。 -/
+/-- 第 35 条。`specialCase` 表示属于证监会规定的特殊情形（仅附属于管理人之外因素导致的被动超限但书，不豁免管理人自身行为超限）。 -/
 @[legal_model] def adjustStatus (cause : BreachCause) (specialCase : Bool) (inBreach : Bool)
     (elapsedTradingDays : Nat) : AdjustStatus :=
   if !inBreach then .compliant
-  else if specialCase then .review
   else match cause with
-    | .unknown => .review
     | .managerAction => .activeBreach
+    | .unknown => .review
     | .external =>
-      if elapsedTradingDays ≤ 10 then .withinAdjustmentWindow else .adjustmentOverdue
+      if specialCase then .review
+      else if elapsedTradingDays ≤ 10 then .withinAdjustmentWindow else .adjustmentOverdue
+
+/-- 将交易日历计数 `tradingDaysSince` 与第 35 条调整期状态判定 `adjustStatus` 组合的入口。 -/
+@[legal_model] def adjustStatusByCalendar (isTradingDay : Nat → Bool) (cause : BreachCause)
+    (specialCase : Bool) (inBreach : Bool) (breachDay day : Nat) : AdjustStatus :=
+  adjustStatus cause specialCase inBreach (tradingDaysSince isTradingDay breachDay day)
 
 @[legal_model] def adjustBinding :
     LegalModel (BreachCause → Bool → Bool → Nat → AdjustStatus) :=
   LegalModel.mk
     { source := measuresArt35
       methods := [.literal]
-      conclusion := "因基金管理人之外的因素导致投资比例不符合第 32 条或基金合同约定的，在十个交易日内（含第 10 个交易日）处于调整期，第 11 个交易日起逾期；管理人自身行为造成的超限不适用本条调整期；原因不明或属于中国证监会规定特殊情形的留待复核。"
+      conclusion := "因基金管理人之外的因素导致投资比例不符合第 32 条或基金合同约定的，在十个交易日内（含第 10 个交易日）处于调整期，第 11 个交易日起逾期；但属于中国证监会规定特殊情形的留待复核；管理人自身行为造成的超限不适用第 35 条被动调整期与特殊情形但书，直接判定为主动违规；原因不明的留待复核。"
       scopeNote := "仅核验第 35 条十个交易日调整期与原因分流，不处理第 56 条第（九）项处罚或具体交易日历休市认定。"
       assumptions := ["“十个交易日内”含第 10 个交易日；超限日之后起算已过交易日数。"]
       externalFacts := ["是否处于超限状态、超限原因归属、是否属于中国证监会规定的特殊情形、交易所实际交易日历及已过交易日数。"] }
     adjustStatus
 
+@[legal_model] def adjustByCalendarBinding :
+    LegalModel ((Nat → Bool) → BreachCause → Bool → Bool → Nat → Nat → AdjustStatus) :=
+  LegalModel.mk
+    { source := measuresArt35
+      methods := [.literal]
+      conclusion := "按外部交易日历统计超限发生日之后的已过交易日数，并依据第 35 条十个交易日调整期与原因分流规则输出合规、调整期内、逾期、主动违规或待复核状态。"
+      scopeNote := "仅将 `tradingDaysSince` 接入 `adjustStatus`，交易日历认定与特殊情形认定仍为外部输入。"
+      assumptions := ["超限发生日当日不计入十个交易日，自次日起按交易日历累加。"]
+      externalFacts := ["交易所实际交易日历、超限发生日、评价日、超限原因归属及证监会特殊情形认定。"] }
+    adjustStatusByCalendar
+
 theorem adjust_compliant_iff (c s b e) :
     adjustStatus c s b e = .compliant ↔ b = false := by
-  cases b <;> cases s <;> cases c <;> simp [adjustStatus] <;> split <;> simp_all
+  cases b <;> cases c <;> cases s <;> simp [adjustStatus] <;> split <;> simp_all
 
 theorem adjust_external_window_iff (e) :
     adjustStatus .external false true e = .withinAdjustmentWindow ↔ e ≤ 10 := by
@@ -179,12 +231,82 @@ theorem adjust_ten_day_boundary :
     adjustStatus .external false true 11 = .adjustmentOverdue := by decide
 
 theorem adjust_manager_action (s e) :
-    adjustStatus .managerAction s true e = if s then .review else .activeBreach := by
-  cases s <;> simp [adjustStatus]
+    adjustStatus .managerAction s true e = .activeBreach := by
+  simp [adjustStatus]
+
+/-- 管理人自身行为造成的超限，即使 `specialCase = true` 也不适用第 35 条但书豁免。 -/
+theorem adjust_manager_action_ignores_specialCase (e : Nat) :
+    adjustStatus .managerAction true true e = .activeBreach := by
+  simp [adjustStatus]
+
+theorem adjust_external_specialCase (e : Nat) :
+    adjustStatus .external true true e = .review := by
+  simp [adjustStatus]
 
 theorem adjust_unknown_cause (s e) :
     adjustStatus .unknown s true e = .review := by
   simp [adjustStatus]
+
+/-- 评价日不晚于超限发生日时，超限日之后经过的交易日数为 0。 -/
+@[legal_auxiliary "纯日历交易日计数辅助函数的零值边界定理，不含法律判断。"]
+theorem tradingDaysSince_eq_zero_of_le (isTradingDay : Nat → Bool) (breachDay day : Nat)
+    (hle : day ≤ breachDay) :
+    tradingDaysSince isTradingDay breachDay day = 0 := by
+  unfold tradingDaysSince
+  rw [List.length_eq_zero_iff, List.filter_eq_nil_iff]
+  intro d hd
+  rw [List.mem_range] at hd
+  simp only [Bool.and_eq_true, decide_eq_true_eq, not_and]
+  intro hlt
+  omega
+
+/-- 评价日顺延一日时，交易日计数至多增加 1（仅在次日为交易日且晚于超限日时加 1）。 -/
+@[legal_auxiliary "纯日历交易日计数辅助函数的单步递推定理，不含法律判断。"]
+theorem tradingDaysSince_succ (isTradingDay : Nat → Bool) (breachDay day : Nat) :
+    tradingDaysSince isTradingDay breachDay (day + 1) =
+      tradingDaysSince isTradingDay breachDay day +
+        if breachDay < day + 1 && isTradingDay (day + 1) then 1 else 0 := by
+  unfold tradingDaysSince
+  rw [List.range_succ, List.filter_append, List.length_append]
+  simp only [List.filter_cons, List.filter_nil]
+  cases (breachDay < day + 1 && isTradingDay (day + 1)) <;> simp
+
+/-- 交易日计数随评价日单调不减。 -/
+@[legal_auxiliary "纯日历交易日计数辅助函数的单调性定理，不含法律判断。"]
+theorem tradingDaysSince_mono_day (isTradingDay : Nat → Bool) (breachDay : Nat)
+    {d₁ d₂ : Nat} (hle : d₁ ≤ d₂) :
+    tradingDaysSince isTradingDay breachDay d₁ ≤
+      tradingDaysSince isTradingDay breachDay d₂ := by
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hle
+  clear hle
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have h1 : tradingDaysSince isTradingDay breachDay (d₁ + k) ≤
+        tradingDaysSince isTradingDay breachDay (d₁ + k + 1) := by
+      rw [tradingDaysSince_succ]
+      omega
+    exact Nat.le_trans ih h1
+
+theorem adjustStatusByCalendar_within_on_or_before_breachDay
+    (isTradingDay : Nat → Bool) (breachDay day : Nat) (hle : day ≤ breachDay) :
+    adjustStatusByCalendar isTradingDay .external false true breachDay day =
+      .withinAdjustmentWindow := by
+  simp [adjustStatusByCalendar, tradingDaysSince_eq_zero_of_le isTradingDay breachDay day hle,
+    adjustStatus]
+
+theorem adjustStatusByCalendar_external_window_iff
+    (isTradingDay : Nat → Bool) (breachDay day : Nat) :
+    adjustStatusByCalendar isTradingDay .external false true breachDay day =
+      .withinAdjustmentWindow ↔
+      tradingDaysSince isTradingDay breachDay day ≤ 10 := by
+  simp [adjustStatusByCalendar, adjustStatus]
+
+theorem adjustStatusByCalendar_manager_action
+    (isTradingDay : Nat → Bool) (specialCase : Bool) (breachDay day : Nat) :
+    adjustStatusByCalendar isTradingDay .managerAction specialCase true breachDay day =
+      .activeBreach := by
+  simp [adjustStatusByCalendar, adjustStatus]
 
 /-- 交易日计数：只计超限日之后的交易日，非交易日不计。 -/
 @[legal_auxiliary "纯日历交易日计数工具函数的算例验证，不含法律判断。"]
@@ -197,5 +319,10 @@ example : buildUpStatus .afterBuildUp ⟨true, true, false⟩ = .noncompliant :=
 example : adjustStatus .external false true 10 = .withinAdjustmentWindow := by decide
 example : adjustStatus .external true true 30 = .review := by decide
 example : adjustStatus .managerAction false true 1 = .activeBreach := by decide
+example : adjustStatus .managerAction true true 1 = .activeBreach := by decide
+example : adjustStatusByCalendar (fun d => d % 7 < 5) .external false true 4 18 =
+    .withinAdjustmentWindow := by decide
+example : adjustStatusByCalendar (fun d => d % 7 < 5) .external false true 4 21 =
+    .adjustmentOverdue := by decide
 
 end CnLaw.Semantics.SecuritiesFunds.AdjustmentPeriods
