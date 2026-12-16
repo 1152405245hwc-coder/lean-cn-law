@@ -8,7 +8,7 @@ from copy import deepcopy
 from collections import Counter
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePath
 import re
 import subprocess
 import sys
@@ -29,6 +29,13 @@ def lean_name(value: str) -> str:
     if not LEAN_NAME.fullmatch(value):
         raise ValueError(f"Invalid Lean declaration or module: {value!r}")
     return value
+
+
+def normalize_include_relpath(rel: str, *, path_cls: type[PurePath] | None = None) -> str:
+    normalized = (Path if path_cls is None else path_cls)(rel).as_posix()
+    if "\\" in normalized:
+        raise ValueError(f"Corpus source path contains literal backslash: {rel!r}")
+    return normalized
 
 
 def render_argument(argument: dict[str, str], output: Path) -> str:
@@ -73,10 +80,14 @@ def render_argument(argument: dict[str, str], output: Path) -> str:
         return (f"(CnLaw.LegalModel.supportingSource {lean_name(row['model'])} "
                 f"⟨.registered {lit('law')}, {lit('edition')}, {identity}, {lit('path')}⟩)")
     if set(argument) == {"text"}:
-        path = ROOT / argument["text"]
-        if not path.resolve().is_relative_to(ROOT / "corpus") or not path.is_file():
+        # Check the spelling before '..' can hide a literal backslash.
+        path = ROOT / normalize_include_relpath(argument["text"])
+        source = path.resolve()
+        if not source.is_relative_to(ROOT / "corpus") or not path.is_file():
             raise ValueError(f"Missing or invalid corpus source: {argument['text']}")
-        return f"(include_str {json.dumps(Path(os.path.relpath(path, output.parent)).as_posix())})"
+        # relpath alone collapses '..' lexically even after a directory symlink.
+        rel = normalize_include_relpath(os.path.relpath(source, output.parent.resolve()))
+        return f"(include_str {json.dumps(rel)})"
     raise ValueError(f"Unsupported argument registration: {argument}")
 
 
@@ -955,7 +966,7 @@ def render(registrations: dict, bindings: list[dict] | None = None) -> dict[Path
             used.add(name)
             body = re.sub(
                 r'include_str "([^"]+)"',
-                lambda m: render_argument({"text": str((WITNESSES.parent / m[1]).resolve().relative_to(ROOT))}, output),
+                lambda m: render_argument({"text": (WITNESSES.parent / m[1]).relative_to(ROOT).as_posix()}, output),
                 sections[name],
             )
             body = render_witness_sources(body, source_projections.get(name, {}), output)
