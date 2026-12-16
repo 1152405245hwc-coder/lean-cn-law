@@ -6774,6 +6774,13 @@
 <ul><li>不重复 <code>Basic.lean</code> 的代位继承和死亡顺序推定，也不重复 <code>LegacyAcceptance.lean</code> 的接受期限计算。</li><li>不判断第1124条期限起算、届满、节假日顺延及接受表示效力。</li><li>不确定中间继受人的继承人范围、资格、继承顺序、具体份额或遗产金额。</li><li>不判断遗嘱效力、另行安排内容、遗赠物所有权、部分分割效果及死亡后的其他继承路径。</li><li>输入针对相关遗产，已经完成必要的事实一致性核对；法律事实与证据认定不由枚举模型替代。</li></ul>
 <p>上述定理刻画给定事实模型的规则效果及边界，不宣称证明立法瑕疵。</p>
 <hr>
+<h3>民法典 · 同日遗嘱的设立先后与抵触范围</h3>
+<p>两份自书遗嘱都写着同一天，甲将同一套房屋全部给一人，乙全部给另一人。假定两项处分均有效且未撤回。若录像等证据足以证明乙在后，房屋这一项以乙为准。若只能证明同日，单凭日期无法指定在后者。另有一笔存款的处分互不抵触时，房屋的争议不决定存款归属。</p>
+<p><a href="https://www.court.gov.cn/zixun/xiangqing/233181.html" target="_blank" rel="noopener">《中华人民共和国民法典》</a>（2020 年 5 月 28 日通过，2021 年 1 月 1 日起施行）第 1142 条第 3 款为主，第 1134 条仅提供自书遗嘱的日期记载要求。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Succession/WillPriority.lean" target="_blank" rel="noopener">逐项比较模型</a>与<a href="https://github.com/lean-cn-law/lean-cn-law/issues/2263#issuecomment-7757024888" target="_blank" rel="noopener">同日遗嘱复核意见</a>对应。</p>
+<div class="table-scroll"><table><thead><tr><th>核验问题</th><th>判断范围</th><th>公开定理</th></tr></thead><tbody><tr><td>何时需要比较</td><td>候选处分与至少一项仍可参与比较的处分抵触。受益人不同不能替代抵触认定。</td><td><code>applies_iff</code>、<code>no_rival</code>、<code>irrelevant_item</code></td></tr><tr><td>先后能否确定</td><td>同日可补充已查明的顺序。顺序未知与确属同时分列。已核实的异日日期与其他顺序认定不一致时退回待核。</td><td><code>pair_order</code>、<code>same_date_evidence</code>、<code>later_date_check</code>、<code>earlier_date</code></td></tr><tr><td>三份以上如何处理</td><td>逐项核对所有可能抵触的处分。另一项已撤回则排除，撤回待核且可能在后则保留争议。输入顺序不影响结果。</td><td><code>strictly_last_iff</code>、<code>third_will</code>、<code>permutation</code>、<code>strict_priority_asymmetric</code></td></tr></tbody></table></div>
+<p><code>priority</code> 每次只问一项处分能否据本款严格在后而优先。调用方须列全同一争议部分的其他处分并核定效力、撤回、变更与抵触范围。顺序以候选相对另一项为准，跨次比较须一致。<code>datedRival</code> 仅接收已经核实的实际设立日期。日期待核时直接使用全案查明的顺序，仍不明则留空。</p>
+<p><a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Succession/Basic.lean" target="_blank" rel="noopener">既有日期比较与一期修法设想</a>保留用于研究。未证实严格在后，不自动推定另一份在后、遗嘱无效、均分或转为法定继承。真实意思解释、举证后果、跨期适用及财产分配另审。</p>
+<hr>
 <h3>承租人死亡后按原合同租赁房屋的主体资格（民法典第732条）</h3>
 <p><a href="https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html" target="_blank" rel="noopener">官方全文</a>与<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/corpus/civil_code_contracts.md" target="_blank" rel="noopener">合同编语料</a>第732条逐字核对，适用自2021年1月1日起施行的文本：</p>
 <blockquote><p>第七百三十二条 承租人在房屋租赁期限内死亡的，与其生前共同居住的人或者共同经营人可以按照原租赁合同租赁该房屋。</p></blockquote>

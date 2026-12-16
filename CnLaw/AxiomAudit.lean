@@ -8518,6 +8518,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1138_oral_survives_if_emergency_ongoing_or_incapable_concrete
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1139_1140_notarized_and_witness_exclusion_concrete
 #print axioms CnLaw.Semantics.WillFormalityRequirements.art1140_disqualified_witness_never_counts
+-- CnLaw.Semantics.CivilCommercial.Succession.WillPriority
+#print axioms CnLaw.Semantics.WillPriority.applies_iff
+#print axioms CnLaw.Semantics.WillPriority.earlier_date
+#print axioms CnLaw.Semantics.WillPriority.irrelevant_item
+#print axioms CnLaw.Semantics.WillPriority.later_date_check
+#print axioms CnLaw.Semantics.WillPriority.no_rival
+#print axioms CnLaw.Semantics.WillPriority.pair_order
+#print axioms CnLaw.Semantics.WillPriority.permutation
+#print axioms CnLaw.Semantics.WillPriority.same_date_evidence
+#print axioms CnLaw.Semantics.WillPriority.strict_priority_asymmetric
+#print axioms CnLaw.Semantics.WillPriority.strictly_last_iff
+#print axioms CnLaw.Semantics.WillPriority.third_will
 -- CnLaw.Semantics.CivilCommercial.Tort.AnimalLiabilityLadder
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1245_general_proven_intent_or_gross_exempt_or_mitigated
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1245_general_unproven_or_no_fault_strict
