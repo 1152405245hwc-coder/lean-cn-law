@@ -1,5 +1,6 @@
 import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Interpretation
+import CnLaw.Kernel.VotingThreshold
 
 /-!
 # 基金财产的禁止投资与活动、关联交易程序
@@ -34,8 +35,8 @@ open CnLaw CnLaw.Interpretation
 
 @[legal_source] def measuresArt32p1i4 : LawSource.SourceText where
   provision := ⟨.pending "public_fund_operation_measures" "公开募集证券投资基金运作管理办法",
-    "2014-08-08", ArticleId.ordinary 32, "1.4"⟩
-  quotation := "（四）一只基金持有其他基金（不含货币市场基金），其市值超过基金资产净值的百分之十，但基金中基金除外；"
+    "2014-08-08", ArticleId.ordinary 32, "1"⟩
+  quotation := "基金管理人运用基金财产进行证券投资，不得有下列情形：（一）一只基金持有一家公司发行的证券，其市值超过基金资产净值的百分之十；（二）同一基金管理人管理的全部基金持有一家公司发行的证券，超过该证券的百分之十；（三）基金财产参与股票发行申购，单只基金所申报的金额超过该基金的总资产，单只基金所申报的股票数量超过拟发行股票公司本次发行股票的总量；（四）一只基金持有其他基金（不含货币市场基金），其市值超过基金资产净值的百分之十，但基金中基金除外；（五）基金中基金持有其他单只基金，其市值超过基金资产净值的百分之二十，或者投资于其他基金中基金；（六）基金总资产超过基金净资产的百分之一百四十；（七）违反基金合同关于投资范围、投资策略和投资比例等约定；（八）中国证监会规定禁止的其他情形。"
 
 @[legal_source] def measuresArt33 : LawSource.SourceText where
   provision := ⟨.pending "public_fund_operation_measures" "公开募集证券投资基金运作管理办法",
@@ -151,7 +152,7 @@ theorem unconditional_items (u : FundUse)
     { source := fundLawArt73p1
       methods := [.literal, .systematic]
       supporting :=
-        [ ⟨measuresArt32p1i4, .companionNorm, "《公开募集证券投资基金运作管理办法》第 32 条第 1 款第（四）项就持有其他基金（不含货币市场基金）设 10% 净值上限并豁免基金中基金；是否直接构成基金法第 73 条第 1 款第（四）项“国务院证券监督管理机构另有规定”存在两种读法。"⟩ ]
+        [ ⟨measuresArt32p1i4, .companionNorm, "《公开募集证券投资基金运作管理办法》第 32 条第 1 款列明基金财产进行证券投资不得有的八项情形，其中第（四）项禁止一只基金持有其他基金（不含货币市场基金）市值超过基金资产净值的百分之十（基金中基金除外）；是否将限额内持有其他基金直接读作基金法第 73 条第 1 款第（四）项“国务院证券监督管理机构另有规定”存在两种读法。"⟩ ]
       conclusion := "并列呈现将办法第 32 条第 1 款第（四）项读作“另有规定”的体系读法与未将其直接视为“另有规定”的字面读法，并证成二者的分歧边界，不替法学复核预设采纳结论。"
       scopeNote := "仅对照两种解释在限额内持有其他基金份额上的分歧，不裁断跨层级规范效力或具体监管口径。"
       externalFacts := ["持有其他基金份额是否满足办法第 32 条第 1 款第（四）项限额要求，以及证监会是否另有专门允许规定。"] }
@@ -187,9 +188,12 @@ theorem readings_disagree_witness :
   independentTotal : Nat
   deriving DecidableEq
 
-/-- 三分之二以上独立董事通过，交叉相乘比较，含本数。 -/
+/-- 三分之二以上独立董事通过：复用 `CnLaw.VotingThreshold.atLeastTwoThirds`
+进行整数交叉相乘比较（含本数），并 fail-closed 要求独立董事总人数大于零且
+赞成人数不超过独立董事总人数。 -/
 @[legal_model] def twoThirdsIndependents (f : RelatedPartyFacts) : Bool :=
-  decide (0 < f.independentTotal ∧ f.independentTotal * 2 ≤ f.independentFor * 3)
+  decide (0 < f.independentTotal ∧ f.independentFor ≤ f.independentTotal) &&
+    CnLaw.VotingThreshold.atLeastTwoThirds.meets f.independentFor f.independentTotal
 
 /-- 办法第 33 条的程序核对。重大关联交易另须董事会审议并经三分之二以上独立董事通过。 -/
 @[legal_model] def relatedPartyProcedureOk (f : RelatedPartyFacts) : Bool :=
@@ -203,9 +207,9 @@ theorem readings_disagree_witness :
       methods := [.literal, .systematic]
       supporting :=
         [ ⟨fundLawArt73p2, .relatedProvision, "《证券投资基金法》第 73 条第 2 款确立关联交易须遵循持有人利益优先原则、防范利益冲突、符合证监会规定并履行信息披露义务的上位要求。"⟩ ]
-      conclusion := "相关关联交易须事先取得基金托管人同意并按规定披露；属于重大关联交易的，还须提交基金管理人董事会审议并经三分之二以上独立董事通过（含本数，独立董事总人数为零时不通过）。"
+      conclusion := "相关关联交易须事先取得基金托管人同意并按规定披露；属于重大关联交易的，还须提交基金管理人董事会审议并经三分之二以上独立董事通过（含本数，独立董事总人数为零或赞成人数超过总人数时不通过）。"
       scopeNote := "仅核验可客观记录的事前托管人同意、信息披露与重大关联交易董事会及独立董事表决程序；不判断重大利害关系认定、持有人利益优先、防范利益冲突或每半年定期审查义务。"
-      assumptions := ["“三分之二以上”含本数，采用整数交叉相乘并要求独立董事总人数大于零。"]
+      assumptions := ["“三分之二以上”含本数，复用通用表决内核 `CnLaw.VotingThreshold.atLeastTwoThirds` 采用整数交叉相乘，并要求独立董事总人数大于零且赞成人数不超过总人数。"]
       externalFacts := ["是否事先取得基金托管人同意、是否按规定披露、是否属于重大关联交易、是否提交董事会审议、赞成与总计独立董事人数。"] }
     (twoThirdsIndependents, relatedPartyProcedureOk)
 
@@ -230,7 +234,48 @@ theorem two_thirds_boundary :
     twoThirdsIndependents ⟨true, true, true, true, 2, 3⟩ = true ∧
     twoThirdsIndependents ⟨true, true, true, true, 3, 5⟩ = false ∧
     twoThirdsIndependents ⟨true, true, true, true, 4, 6⟩ = true ∧
-    twoThirdsIndependents ⟨true, true, true, true, 0, 0⟩ = false := by decide
+    twoThirdsIndependents ⟨true, true, true, true, 0, 0⟩ = false ∧
+    twoThirdsIndependents ⟨true, true, true, true, 10, 3⟩ = false := by decide
+
+/-- 独立董事表决全称充要条件：总人数须为正、赞成人数不超过总人数，且满足三分之二以上交叉相乘门槛。 -/
+theorem twoThirdsIndependents_iff (f : RelatedPartyFacts) :
+    twoThirdsIndependents f = true ↔
+      0 < f.independentTotal ∧
+      f.independentFor ≤ f.independentTotal ∧
+      f.independentTotal * 2 ≤ f.independentFor * 3 := by
+  unfold twoThirdsIndependents CnLaw.VotingThreshold.atLeastTwoThirds
+    CnLaw.VotingThreshold.RatioThreshold.meets
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  omega
+
+/-- 越界负例（全称定理）：赞成人数大于独立董事总人数时，一律 fail-closed 判为不通过。 -/
+theorem twoThirdsIndependents_false_of_gt (f : RelatedPartyFacts)
+    (hgt : f.independentTotal < f.independentFor) :
+    twoThirdsIndependents f = false := by
+  unfold twoThirdsIndependents
+  have hnot : ¬ (0 < f.independentTotal ∧ f.independentFor ≤ f.independentTotal) := by omega
+  simp [hnot]
+
+/-- 零分母负例（全称定理）：独立董事总人数为零时，一律不通过。 -/
+theorem twoThirdsIndependents_false_of_zero_total (f : RelatedPartyFacts)
+    (hz : f.independentTotal = 0) :
+    twoThirdsIndependents f = false := by
+  unfold twoThirdsIndependents
+  simp [hz]
+
+/-- 与仓库通用表决内核 `CnLaw.VotingThreshold.evaluateVote` 的精确等价定理。 -/
+theorem twoThirdsIndependents_eq_evaluateVote (f : RelatedPartyFacts) :
+    twoThirdsIndependents f = true ↔
+      CnLaw.VotingThreshold.evaluateVote
+        ⟨none, CnLaw.VotingThreshold.atLeastTwoThirds, .totalEligible, 1, 0⟩
+        ⟨f.independentTotal, 0, f.independentTotal, f.independentFor⟩ = some .approved := by
+  rw [CnLaw.VotingThreshold.evaluateVote_approved_iff, twoThirdsIndependents_iff]
+  simp [CnLaw.VotingThreshold.VoteRule.valid, CnLaw.VotingThreshold.RatioThreshold.valid,
+    CnLaw.VotingThreshold.atLeastTwoThirds, CnLaw.VotingThreshold.Tally.valid,
+    CnLaw.VotingThreshold.Tally.eligibleTotal, CnLaw.VotingThreshold.VoteRule.hasQuorum,
+    CnLaw.VotingThreshold.VoteRule.hasApproval, CnLaw.VotingThreshold.RatioThreshold.meets]
+  erw [decide_eq_true_eq]
+  constructor <;> intro h <;> omega
 
 /-- 第 73 条第 2 款要求的持有人利益优先、防范利益冲突，属于需要实质判断的要求，
 程序核对通过不等于这些要求已经满足。 -/
@@ -246,5 +291,6 @@ example : useStatus ⟨.otherFundUnits, false, true⟩ = .notListedAsProhibited 
 example : relatedPartyProcedureOk ⟨true, true, false, false, 0, 3⟩ = true := by decide
 example : relatedPartyProcedureOk ⟨true, true, true, true, 2, 3⟩ = true := by decide
 example : relatedPartyProcedureOk ⟨true, true, true, true, 1, 3⟩ = false := by decide
+example : relatedPartyProcedureOk ⟨true, true, true, true, 10, 3⟩ = false := by decide
 
 end CnLaw.Semantics.SecuritiesFunds.ProhibitedActs
