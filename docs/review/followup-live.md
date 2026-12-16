@@ -10,7 +10,7 @@
 
 绑定执行需要与端点一致的官方编译采集器、绑定比较器和
 [#2063](https://github.com/lean-cn-law/lean-cn-law/pull/2063) 提供的公开题包与队列协议。
-未安装前置时只可用原有非绑定入口。隔离试合的提交与上游 main 要分别记录。
+缺队列时仍可在本地准备比较输入，不能生成复查题包。隔离试合的提交与上游 main 要分别记录。
 不得替换端点脚本、放松 hash 检查或改写输入 head 来使历史提交通过。
 
 执行要求 Python 3.12、POSIX 或 WSL 内的 Linux Python/Git/Bash、与端点 pin
@@ -18,6 +18,33 @@
 `unsupported_execution_platform`；离线重放和复算仍可在原生 Windows 使用。
 工具链目录可以复用受信任的已安装版本；各端 `.lake`、Git 对象副本和输出目录
 独立，不引入可写的共享编译缓存。工具链安装耗时须另记，不混入采集耗时。
+
+## 从本地可信事件准备输入
+
+仅处理已独立核实的仓库和提交。采集会运行端点代码，事件文件本身不证明
+来源或授权。不要传入未经审查的 PR。用完整历史、已安装的工具链和两个
+符合当前协议的提交，在仓库根执行（输出目录须不存在，父目录须可写）：
+
+```sh
+# BEFORE、AFTER 为已核实的完整提交 SHA
+printf '{"ref":"refs/heads/main","before":"%s","after":"%s"}\n' "$BEFORE" "$AFTER" > ../push.json
+python3 scripts/review_binding_auto.py --repo . --event ../push.json --output ../pair --prepare-only
+python3 scripts/review_binding_impact.py ../pair/before.json ../pair/after.json
+```
+
+`prepared` 仅说明两个端点各自独立采集并通过编解码与材料核对。原始文件仅供
+本地比较，未经过公开题包过滤，不上传。未归题变化和未覆盖项仍需复核。
+队列前置齐全且两端同协议时，可用另一个新目录直接执行完整路径：
+
+```sh
+python3 scripts/review_binding_auto.py --repo . --event ../push.json --output ../review
+```
+
+此命令先准备两份证据，再经原 `run-bindings` 实现独立重采两端并复算
+（共四次采集）。缺前置、协议不符、执行失败、复算不一致或覆盖不完整均退出 2，
+不会自动降级成仅准备。即使执行已核实，也须单独看覆盖状态。相同输入重放可
+比对产物键，已有输出不覆盖。题包内按题归并，不提供跨事件投递去重、
+通知或人工采纳。两种命令都不改变默认工作流。
 
 ## 执行顺序与可信边界
 

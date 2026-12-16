@@ -23,11 +23,11 @@ import test_review_followup as fixtures
 import review_followup as driver
 import review_followup_live as live
 import review_followup_worker as worker
+import review_bindings as codec
 
 HAS_BINDINGS = all((fixtures.SCRIPTS / (name + ".py")).is_file()
                    for name in ("review_bindings", "review_binding_impact", "review_binding_followup"))
 if HAS_BINDINGS:
-    import review_bindings as codec
     import review_binding_followup as binding
 
 
@@ -61,8 +61,7 @@ class PrerequisiteTests(unittest.TestCase):
                 status="incomplete", reason="binding_prerequisites_missing"))
 
 
-@unittest.skipUnless(HAS_BINDINGS, "fixed main / #2063 binding prerequisites not installed")
-class LiveTests(fixtures.ReplayFixture):
+class BindingFixture(fixtures.ReplayFixture):
     def setUp(self):
         self.bindings = rows()
         super().setUp()
@@ -106,6 +105,9 @@ class LiveTests(fixtures.ReplayFixture):
         return dict(binding=json.loads(codec.encode(snap, doc["bindings"])),
                     lean_version=doc.get("lean_version", "Lean (version 4.36.0, fixture)"))
 
+
+@unittest.skipUnless(HAS_BINDINGS, "fixed main / #2063 binding prerequisites not installed")
+class LiveTests(BindingFixture):
     def run_live(self, after, *, paths=None, name="output"):
         paths = paths or self.inputs(after)
         output = self.home / name
