@@ -5,6 +5,7 @@
     "codex",
     "copilot",
     "dependabot",
+    "fdu-math-admin",
     "github-actions",
     "renovate",
     "web-flow"
@@ -75,12 +76,6 @@
       "avatar_url": "https://avatars.githubusercontent.com/u/100913391?v=4",
       "html_url": "https://github.com/crazywoola",
       "id": 100913391
-    },
-    {
-      "login": "FDU-MATH-admin",
-      "avatar_url": "https://avatars.githubusercontent.com/u/110413956?u=aec092bf08400ec58d21072d8e90808f9de4c39a&v=4",
-      "html_url": "https://github.com/FDU-MATH-admin",
-      "id": 110413956
     },
     {
       "login": "GarrisonDivision",
