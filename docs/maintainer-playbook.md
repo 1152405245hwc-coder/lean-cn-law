@@ -135,8 +135,8 @@ python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --arti
 ## 五、贡献者墙自动化治理与规模化基建
 
 1. **平等署名**
-   - [同步脚本](../scripts/sync_contributors.py)采集主干和全部 PR 提交中能识别的作者、共同作者与提交者，包括未合入 PR。Issue、PR、正式评审、提交评论、会话评论、逐行评论、Discussion 发帖、评论和回复都计入。公开 Project #1 的卡片创建者和草稿作者也计入。仅被指派不代表本人参与。
-   - 每小时第 7 和第 37 分钟批量采集全部公开贡献，推送、评论和评审等活动留到下一批统一处理。同步使用已登录 GitHub 凭据，看板仅匿名读取公开数据。看板不可用时保留历史署名，下一轮重试。离线 `--check` 核对双语 README 与[贡献者数据](../site/assets/contributors.json)是否一致。
+   - [同步脚本](../scripts/sync_contributors.py)采集主干和全部 PR 提交中能识别的作者、共同作者与提交者，包括未合入 PR。PR、正式评审、提交评论、PR 会话评论和逐行评论都计入。仅参与 Issue 或 Discussion 不计入。公开 Project #1 的卡片创建者和草稿作者也计入。仅被指派不代表本人参与。
+   - 每小时第 7 和第 37 分钟批量采集符合条件的公开贡献，推送、评论和评审等活动留到下一批统一处理。同步使用已登录 GitHub 凭据，看板仅匿名读取公开数据。数据源读取失败时不更新名单，下一轮重试。离线 `--check` 核对双语 README 与[贡献者数据](../site/assets/contributors.json)是否一致。
    - 站点页脚读取同一名单，过滤机器人和明确排除的账号，按用户名排序，每位展示一次。回归测试用 `python -m unittest discover -s scripts/tests -p test_sync_contributors.py`。
 2. **跨会话无缝交接**：
    - 如需关闭已解决的关联 Issue，先核对合入提交与所有承诺条文/定理已全部在 `main` 落地，并在 Issue 中用通俗准确的中文总结贡献者成果后关闭。
