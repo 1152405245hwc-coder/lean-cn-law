@@ -52,6 +52,7 @@
       <a class="toc-back" href="../index.html">← 返回门户首页</a>
       <div class="toc-heading">目录</div>
       <ul class="toc-list">
+          <li><a href="#topics">算例与验证实验</a></li>
           <li><a href="#findings">研究发现与复核</a></li>
           <li><a href="#amendments">修法建议</a></li>
           <li><a href="#mapping">法条与证明映射</a></li>
@@ -63,7 +64,11 @@
         <h1>第三期研究报告（进行中）</h1>
         <p class="article-lead">记录第三阶段的研究发现、法学复核、修法建议和 Lean 证明。 <a href="phase-2.html">第二期研究报告（v0.2.0 归档）</a></p>
       </header>
-      <section id="findings"><h2>研究发现与复核</h2><h3>约定周日发薪，周六调休上班会改变应付日吗？</h3>
+      <section id="topics"><h2>算例与验证实验</h2>
+<h3 id="legacy-acceptance-60-days"><a href="../cases/legacy-acceptance-60-days.html">已知受遗赠，75 天后才知道遗赠人去世，60 日从哪天算？</a></h3><p>假设算例，起算依据待复核。受遗赠人在遗赠人去世前就知道遗赠安排，去世 75 天后才获悉死讯，次日表示接受。若从死亡日起算，声明逾期。若按征求意见稿从获悉死讯日起算，声明在期内。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/172">参与讨论</a></p>
+<h3 id="legal-rule-mutation-testing"><a href="../research/legal-rule-mutation-testing.html">法条中的关系写反了，为什么 Lean 证明仍可能通过？</a></h3><p>Lean 只检查给定定义下的命题。首轮法律规则变异测试仅限两个模块副本中人为注入的三个样本。作者报告原证明检出 0/3，补充断言检出 3/3。由此无法推算全仓错误率。 <a href="https://github.com/lean-cn-law/lean-cn-law/issues/2252">参与讨论</a></p>
+</section>
+<section id="findings"><h2>研究发现与复核</h2><h3>约定周日发薪，周六调休上班会改变应付日吗？</h3>
 <p>按《工资支付暂行规定》第七条，假设约定每月 15 日发薪，本月 15 日是休息的周日。若 14 日周六也休息、13 日周五上班，应在 13 日支付。若 14 日调休上班，应在 14 日支付。若 14 日安排不明，即使确定 13 日上班，也要先核实 14 日。<a href="https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/WagePayment/Payday.lean" target="_blank" rel="noopener">两种安排的证明</a>见 <code>sunday_payday</code>，资料缺失见 <code>missing_day</code>。</p>
 <h3>房屋异议登记过期，原权利人就没办法了吗？</h3>
 <p>第 100 日办理异议登记，无期间顺延，第 116 日才起诉。迟诉不能恢复登记，但在没有其他受理障碍的普通民事确权案中，法院仍应受理。受理不等于胜诉：还要看能否证明登记有误且自己现在仍享有物权。</p>

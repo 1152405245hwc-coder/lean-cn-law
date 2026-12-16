@@ -61,7 +61,7 @@ class RepoInfraTests(unittest.TestCase):
                         "## Earlier material\n\n<!-- phase:v0.2 -->\n\nOld material\n"
                         f"\n<!-- phase:v0.3 -->\n\n## Stage III {name} ({lang})\n", encoding="utf-8",
                     )
-            with patch.object(build_site, "ROOT", sandbox):
+            with patch.multiple(build_site, ROOT=sandbox, RESEARCH_TOPICS={}):
                 for lang in ("zh", "en"):
                     rendered = build_site.render_phase3_research(lang)
                     self.assertNotIn("Earlier material", rendered)
