@@ -96,6 +96,14 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 
 -- @norm-verify-text-mapping {"key":["cn_02_001","2022-03-11",85,0,"3","市辖区、不设区的市的人民政府，经上一级人民政府批准，可以设立若干街道办事处，作为它的派出机关。"],"owners":["CnLaw.Semantics.Constitutional.LocalOrganization.DispatchedOrgans"],"spans":[[0,3],[4,9],[32,37]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",18,0,"1","被开除中国共产党党籍，因犯罪受过刑事处罚，利用宗族或者黑恶势力从事非法活动，组织或者参加非法宗教活动或者邪教活动的，不得作为候选人。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[0,10],[11,20],[21,37],[38,56]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",20,0,"1","村民委员会成员可以向村民委员会提出辞职申请，其职务自村民会议或者村民代表会议审议通过之日起终止。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[26,30],[32,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",23,0,"1","村民委员会成员出缺，可以由村民会议或者村民代表会议进行补选。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[13,17],[19,25]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",25,0,"2","村民会议由村民委员会召集。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[5,10]],"unmappedClauses":[]}
+
 section
 /-! 2023年《立法法》第105条第1款。全国性法律就同一事项的新一般规定与旧特别规定不一致且
 不能确定如何适用时的裁决权限。此为法定职权，无委托或地方辖区要件。
