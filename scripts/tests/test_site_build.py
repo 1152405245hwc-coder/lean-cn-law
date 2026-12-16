@@ -145,6 +145,7 @@ class BuildTests(unittest.TestCase):
     def test_standalone_review_build_writes_version_last_and_only_for_live_pages(self):
         with (
             tempfile.TemporaryDirectory() as tmp,
+            patch("build_cross_review.render_outputs", return_value=()),
             patch("build_defect_ledger.build_ledger", return_value={"items": []}),
             patch.object(practice_portal, "read_verdicts", return_value={}),
             patch.object(build_review, "collect", side_effect=lambda _, **kwargs: {}),
@@ -170,6 +171,7 @@ class BuildTests(unittest.TestCase):
         for source in (
             "scripts/build_site.py", "scripts/generation/site_output.py", "scripts/build_review.py",
             "scripts/generation/__init__.py", "scripts/practice_portal.py", practice_portal.REPORT,
+            "scripts/build_cross_review.py", "scripts/cross_review.py", "scripts/review_exchange.py",
             "scripts/numeric_rule_trace.py", "scripts/build_national_skeleton.py",
             "scripts/dated_references.py", "scripts/norm_batch.py", "scripts/norm_sources.py",
             "scripts/build_skeleton.py", "scripts/citation_index.py", "scripts/civil_structure.py",

@@ -135,6 +135,7 @@
     root.innerHTML=heading(t("按问题复核法条","Review Provisions by Question"),t("抽三题试试","Try 3 questions"),"pilot.html")+
       '<p class="rv-lead">'+t("点「进入核对」，写一句您发现的问题即可。您可以复制给协作者，也可以自行在 GitHub 留言。草稿留在当前页面，离开前可导出。",
         "Open an item and write even one sentence. Copy it for a collaborator or post on GitHub yourself. Export drafts before leaving this page.")+'</p>'+
+      '<div class="rv-links"><a href="cross-review.html">'+t("交叉复核工作台","Cross-review workspace")+' →</a></div>'+
       '<nav class="rv-tabs" aria-label="'+t("问题分类","Question categories")+'">'+questions.map((q,i)=>'<button><strong>'+q+'</strong><small class="rv-tab-sub">'+tabSubs[i]+'</small><span></span></button>').join("")+'</nav>'+
       scopeNote+'<p class="rv-tab-hint" id="tabHint"></p>'+
       '<div class="rv-bar rv-search"><input id="q" type="search" aria-label="'+t("搜索","Search")+
