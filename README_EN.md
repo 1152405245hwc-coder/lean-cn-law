@@ -520,7 +520,31 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.
 
-## 8. Star History
+## 8. Citation
+
+If this repository's Lean 4 formalizations, structured statutory datasets, or research reports are useful in your research, please cite the project using [`CITATION.cff`](CITATION.cff) (or click **Cite this repository** in the GitHub sidebar). When citing specific coverage figures, draft-amendment tests, or individual proofs, we recommend also noting the **access date**, **Git commit**, or **specific report URL** for reproducibility.
+
+**BibTeX**:
+
+```bibtex
+@software{lean_cn_law,
+  author  = {{Lean CN Law Community}},
+  title   = {{LEAN-CHINA-LAW}: Formal Verification and Legislative Analysis of PRC Law},
+  year    = {2026},
+  url     = {https://github.com/lean-cn-law/lean-cn-law},
+  note    = {Portal: https://lean-cn-law.com/}
+}
+```
+
+**APA**:
+
+```text
+Lean CN Law Community. (2026). LEAN-CHINA-LAW: Formal Verification and Legislative Analysis of PRC Law [Computer software]. GitHub. https://github.com/lean-cn-law/lean-cn-law
+```
+
+For Chinese citation formats (GB/T 7714 and PRC legal footnotes), see [README.md](README.md).
+
+## 9. Star History
 
 Passed 100 stars in under 61 hours and 1,247 merged PRs in its launch week; ranked #2 worldwide by forks among Lean repositories created in December 2026 (behind only Google DeepMind), held Top 4 for 10 consecutive updates on MIT's global Lean leaderboard, and entered the Global Top 10 across all three boards (Overall, Star Growth, and Proof Activity) as #1 in Law & Policy on all three.
 

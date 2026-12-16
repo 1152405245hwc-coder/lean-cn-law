@@ -520,7 +520,35 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 - **开源协议**：本项目代码、验证模型与研究文档采用 **Apache License 2.0**（详见 [`LICENSE`](LICENSE)）；`corpus/` 目录内收录的中国法律法规与司法解释原文依据《中华人民共和国著作权法》第五条第（一）项属于公有领域文件（详见 [`NOTICE`](NOTICE)）。
 - **免责声明**：本项目全部内容仅用于立法技术研究、法学教育交流与公共讨论，**不构成任何具体案件、劳动争议、遗产分配或税务申报的正式法律意见、律师建议、税务筹划方案或司法裁判依据**。现实个案请结合全部证据材料、最新有效规定与专业律师、税务师意见处理。
 
-## 八、Star History
+## 八、学术引用
+
+如果本仓库的 Lean 4 形式化模型、法规结构化数据或研究报告对您的学术论文、立法研究或技术工作有所帮助，欢迎使用根目录的 [`CITATION.cff`](CITATION.cff)（也可在 GitHub 右侧栏点击 **Cite this repository** 一键复制），或参考以下格式引用。若引用特定覆盖进度、修法草案测试或具体证明，建议同时注明**访问日期**、**对应代码版本**（Git commit）或**研究报告页面链接**，便于他人复现核对。
+
+**BibTeX**（英文论文与国际会议推荐）：
+
+```bibtex
+@software{lean_cn_law,
+  author  = {{Lean CN Law Community}},
+  title   = {{LEAN-CHINA-LAW}: Formal Verification and Legislative Analysis of PRC Law},
+  year    = {2026},
+  url     = {https://github.com/lean-cn-law/lean-cn-law},
+  note    = {Portal: https://lean-cn-law.com/}
+}
+```
+
+**GB/T 7714**（中文参考文献）：
+
+```text
+中国法律形式化开源社区（Lean CN Law）. LEAN-CHINA-LAW 开源验证项目[CP/OL]. (2026)[引用日期]. https://github.com/lean-cn-law/lean-cn-law.
+```
+
+**中文法学脚注**（引用特定研究报告时，可将标题与链接替换为对应报告页，如《第二期研究报告：民法典与商刑专题》）：
+
+```text
+参见中国法律形式化开源社区（Lean CN Law）：《中国法律体系形式化建模与立法验证》，载 https://lean-cn-law.com/，[引用日期]访问。
+```
+
+## 九、Star History
 
 开源不到 61 小时破百星、首周合并 1,247 份 PR；在 2026 年 12 月全球新建 Lean 仓库中 Fork 数位列第 2（仅次于 Google DeepMind），曾在 MIT 全球 Lean 趋势榜连续 10 期位居前四，并在综合趋势、Star 增长与证明活动三榜同时位列全球前十、均为法律类第 1。
 

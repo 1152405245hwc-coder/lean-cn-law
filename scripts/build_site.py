@@ -46,6 +46,8 @@ SITE_DIR = ROOT / "site"
 EN_SITE_DIR = SITE_DIR / "en"
 GITHUB_BLOB = "https://github.com/lean-cn-law/lean-cn-law/blob/main"
 SITE_URL = "https://lean-cn-law.com/"
+COMMUNITY_AUTHOR_ZH = "中国法律形式化开源社区（Lean CN Law）"
+COMMUNITY_AUTHOR_EN = "Lean CN Law Community"
 
 # Each bilingual article supplies the heading and qualified abstract for both
 # the Phase-3 report and its own page. Paths are public citation identifiers.
@@ -679,7 +681,7 @@ def render_shell(
     is_en = lang == "en"
     asset_root = "../../" if is_en else "../"
     html_lang = "en" if is_en else "zh-CN"
-    author_meta = author_meta or ("Yin-Kai Yu (余荫铠)" if is_en else "余荫铠 (Yin-Kai Yu)")
+    author_meta = author_meta or (COMMUNITY_AUTHOR_EN if is_en else COMMUNITY_AUTHOR_ZH)
     alternates = ""
     if bilingual_path:
         alternates = "".join(
@@ -961,6 +963,7 @@ def render_phase1_research_zh() -> str:
         ],
         toc=toc,
         body_html=body_html,
+        author_meta="余荫铠 (Yin-Kai Yu)",
     )
 
 
@@ -1060,6 +1063,7 @@ def render_phase1_research_en() -> str:
         ],
         toc=toc,
         body_html=body_html,
+        author_meta="Yin-Kai Yu (余荫铠)",
     )
 
 
@@ -1194,7 +1198,7 @@ def render_topic_page(topic: ResearchTopic, lang: str) -> str:
             f'<a href="../research/phase-3.html#{topic.anchor}">{back}</a>',
             f'<a href="{topic.issue_url}">{discuss}</a>',
         ],
-        toc=toc, body_html=f"<section>{content}</section>", author_meta="Lean CN Law",
+        toc=toc, body_html=f"<section>{content}</section>",
     )
 
 
@@ -2025,7 +2029,7 @@ def render_defects_center_page(lang: str, root: Path = ROOT, *, data: dict | Non
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
-  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="author" content="{html.escape(COMMUNITY_AUTHOR_ZH if zh else COMMUNITY_AUTHOR_EN, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
@@ -2352,7 +2356,7 @@ def render_theorem_map_page(lang: str, stats: dict, root: Path = ROOT) -> str:
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — LEAN-CHINA-LAW</title>
-  <meta name="author" content="余荫铠 (Yin-Kai Yu)">
+  <meta name="author" content="{html.escape(COMMUNITY_AUTHOR_ZH if zh else COMMUNITY_AUTHOR_EN, quote=True)}">
   <meta name="description" content="{html.escape(description, quote=True)}">
   <link rel="canonical" href="https://lean-cn-law.com/{canonical_rel}">
   <link rel="icon" href="{asset_root}assets/favicon.svg" type="image/svg+xml">
