@@ -1,6 +1,6 @@
 # 参与贡献指南（Contributing to LEAN-CHINA-LAW）
 
-欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号创建公开任务卡、提交代码、发起 PR 或参与 PR 评论与评审，均可计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。仅参与 Issue 或 Discussion 不计入自动名单。完成有效贡献后，也可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（来信请附上贡献链接或 GitHub 账号，并**写明希望印在证书上的署名**——真实姓名、中英文名或常用网名均可）；如果还没给仓库点过 Star，也欢迎顺手为 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮一颗 ★ 并加入[社区微信群](https://lean-cn-law.com/wechat/)或 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 与大家多多交流。
+欢迎法学研究者、立法工作者、法官、律师、法学院师生、财税与人力从业者、Lean 4 / 软件工程师以及关注公共法学的读者共同参与。项目由社区**平等共建**——用 GitHub 账号留一条评论、回复一则讨论、创建公开任务卡、提交代码或参与评审，都同等计入[贡献者墙](README.md#contributors)（按账号去重并按字母排序，详见[同步范围](docs/maintainer-playbook.md)）。完成有效贡献后，也可致信 [`hello@lean-cn-law.com`](mailto:hello@lean-cn-law.com) 申领官方电子证书（来信请附上贡献链接或 GitHub 账号，并**写明希望印在证书上的署名**——真实姓名、中英文名或常用网名均可）；如果还没给仓库点过 Star，也欢迎顺手为 [`lean-cn-law/lean-cn-law`](https://github.com/lean-cn-law/lean-cn-law) 点亮一颗 ★ 并加入[社区微信群](https://lean-cn-law.com/wechat/)或 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) 与大家多多交流。
 
 ---
 

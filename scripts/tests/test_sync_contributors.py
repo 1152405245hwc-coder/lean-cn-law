@@ -44,25 +44,22 @@ class SyncContributorsTests(unittest.TestCase):
                 {"user": {"login": "CommitCommenter", "id": 4}, "body": "@mentions are not authors"},
                 {"user": {"login": "review-bot[bot]", "type": "Bot"}},
             ],
-            f"{api}/issues?state=all&per_page=100": [
-                {"url": f"{api}/issues/2", "user": {"login": "IssueAuthor", "id": 5}},
-                {"url": f"{api}/issues/3", "pull_request": {"url": f"{api}/pulls/3"}},
-            ],
+            f"{api}/issues?state=all&per_page=100": [{"user": {"login": "IssueAuthor", "id": 5}}],
             f"{api}/issues/comments?per_page=100": [
-                {"issue_url": f"{api}/issues/2", "user": {"login": "IssueOnly", "id": 6}},
-                {"issue_url": f"{api}/issues/3", "user": {"login": "PullRequestCommenter", "id": 8}},
-                {"issue_url": f"{api}/issues/2", "user": {"login": "CodeReviewer", "id": 7}},
+                {"user": {"login": "DiscussionReader", "id": 6}, "body": "@mentions are not authors"},
                 {"user": {"login": "Automation", "type": "Bot"}},
                 {"user": None},
             ],
             f"{api}/pulls/comments?per_page=100": [
                 {"user": {"login": "CodeReviewer", "id": 7}},
+                {"user": {"login": "discussionreader"}},
                 {"user": {"login": "codex"}},
             ],
         }
         with (
             patch.object(sc, "fetch_paginated_api", side_effect=lambda url, token: pages[url]),
             patch.object(sc, "fetch_pr_users_graphql", return_value=[]),
+            patch.object(sc, "fetch_discussion_users_graphql", return_value=[]),
             patch.object(sc, "fetch_user_profile", side_effect=lambda login, token: {
                 "login": login, "id": {"CoAuthorId": 101, "CoAuthorPlain": 102, "AtHandleAuthor": 103}[login]
             }),
@@ -79,12 +76,14 @@ class SyncContributorsTests(unittest.TestCase):
                 "CommitAuthor",
                 "CommitCommenter",
                 "Committer",
-                "PullRequestCommenter",
+                "DiscussionReader",
+                "IssueAuthor",
             ],
         )
         by_login = {p["login"]: p for p in people}
         self.assertEqual(by_login["CoAuthorId"]["id"], 101)
         self.assertIn("avatars.githubusercontent.com/u/101", by_login["CoAuthorId"]["avatar_url"])
+        self.assertEqual(by_login["DiscussionReader"]["id"], 6)
 
     def test_current_identity_wins_over_renamed_or_forged_trailers_in_same_sync(self) -> None:
         message = (
@@ -100,6 +99,7 @@ class SyncContributorsTests(unittest.TestCase):
         with (
             patch.object(sc, "fetch_paginated_api", side_effect=rest),
             patch.object(sc, "fetch_pr_users_graphql", return_value=[{"login": "NewName", "id": 56}]),
+            patch.object(sc, "fetch_discussion_users_graphql", return_value=[]),
             patch.object(sc, "fetch_user_profile", return_value={"login": "Mismatch", "id": 100}) as lookup,
         ):
             users = sc.fetch_all_github_users("example/law", "token")
@@ -107,7 +107,7 @@ class SyncContributorsTests(unittest.TestCase):
         self.assertEqual(users, [{"login": "NewName", "id": 56}])
         self.assertEqual(sc.merge_and_sort_contributors(users, ["newname"]), [])
 
-    def test_authenticated_graphql_reviews_and_profile_hydration(self) -> None:
+    def test_authenticated_graphql_reviews_discussions_and_profile_hydration(self) -> None:
         api = "https://api.github.com/repos/example/law"
         rest_pages = {
             f"{api}/contributors?per_page=100": [{"login": "Committer", "id": 1}],
@@ -164,6 +164,105 @@ class SyncContributorsTests(unittest.TestCase):
             if query == sc.COMMIT_AUTHORS_MORE_QUERY:
                 self.assertEqual(variables, {"id": "C1", "cursor": "authors-p1"})
                 return {"node": {"authors": page([{"user": {"login": "PrCoAuthor", "databaseId": 34}}])}}
+            if query == sc.DISCUSSIONS_QUERY:
+                return {
+                    "repository": {
+                        "hasDiscussionsEnabled": True,
+                        "discussions": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [
+                                {
+                                    "number": 100,
+                                    "author": {
+                                        "__typename": "User",
+                                        "login": "DiscussionAuthor",
+                                        "databaseId": 20,
+                                        "avatarUrl": "https://avatars.githubusercontent.com/u/20?v=4",
+                                        "url": "https://github.com/DiscussionAuthor",
+                                    },
+                                    "comments": {
+                                        "pageInfo": {"hasNextPage": True, "endCursor": "dc-p1"},
+                                        "nodes": [
+                                            {
+                                                "id": "DC_1",
+                                                "author": {
+                                                    "__typename": "User",
+                                                    "login": "DiscussionCommenter1",
+                                                    "databaseId": 21,
+                                                    "avatarUrl": "https://avatars.githubusercontent.com/u/21?v=4",
+                                                    "url": "https://github.com/DiscussionCommenter1",
+                                                },
+                                                "replies": {
+                                                    "pageInfo": {"hasNextPage": True, "endCursor": "dr-p1"},
+                                                    "nodes": [
+                                                        {
+                                                            "author": {
+                                                                "__typename": "User",
+                                                                "login": "DiscussionReplier1",
+                                                                "databaseId": 22,
+                                                                "avatarUrl": "https://avatars.githubusercontent.com/u/22?v=4",
+                                                                "url": "https://github.com/DiscussionReplier1",
+                                                            }
+                                                        }
+                                                    ],
+                                                },
+                                            }
+                                        ],
+                                    },
+                                }
+                            ],
+                        },
+                    }
+                }
+            if query == sc.DISCUSSION_COMMENTS_MORE_QUERY:
+                self.assertEqual(variables["number"], 100)
+                return {
+                    "repository": {
+                        "discussion": {
+                            "comments": {
+                                "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                "nodes": [
+                                    {
+                                        "id": "DC_2",
+                                        "author": {
+                                            "__typename": "User",
+                                            "login": "DiscussionCommenter2",
+                                            "databaseId": 23,
+                                            "avatarUrl": "https://avatars.githubusercontent.com/u/23?v=4",
+                                            "url": "https://github.com/DiscussionCommenter2",
+                                        },
+                                        "replies": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []},
+                                    },
+                                    {
+                                        "id": "DC_3",
+                                        "author": {"__typename": "Mannequin", "login": "ghost-import"},
+                                        "replies": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []},
+                                    },
+                                ],
+                            }
+                        }
+                    }
+                }
+            if query == sc.DISCUSSION_REPLIES_MORE_QUERY:
+                self.assertEqual(variables["id"], "DC_1")
+                return {
+                    "node": {
+                        "replies": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [
+                                {
+                                    "author": {
+                                        "__typename": "User",
+                                        "login": "DiscussionReplier2",
+                                        "databaseId": 24,
+                                        "avatarUrl": "https://avatars.githubusercontent.com/u/24?v=4",
+                                        "url": "https://github.com/DiscussionReplier2",
+                                    }
+                                }
+                            ],
+                        }
+                    }
+                }
             raise AssertionError(f"Unexpected GraphQL query: {query[:40]}")
 
         def fake_profile(login: str, token: str | None) -> dict | None:
@@ -189,9 +288,16 @@ class SyncContributorsTests(unittest.TestCase):
             [
                 "CarolHandle",
                 "Committer",
+                "DiscussionAuthor",
+                "DiscussionCommenter1",
+                "DiscussionCommenter2",
+                "DiscussionReplier1",
+                "DiscussionReplier2",
                 "GraphQLReviewer1",
                 "GraphQLReviewer2",
                 "InlineReviewer",
+                "IssueAuthor",
+                "IssueCommenter",
                 "PrAuthor",
                 "PrCoAuthor",
                 "PrCommitAuthor",
@@ -217,7 +323,7 @@ class SyncContributorsTests(unittest.TestCase):
         api.assert_called_once_with("https://api.github.com/orgs/lean-cn-law/projectsV2/1/items?per_page=100", None)
         self.assertEqual([u["login"] for u in users], ["DraftAuthor", "CardCreator", "Coordinator"])
 
-    def test_live_sync_never_writes_a_partial_wall_when_project_unavailable(self) -> None:
+    def test_live_sync_preserves_history_on_project_failure_but_respects_renames_and_exclusions(self) -> None:
         cfg = sc.build_payload(sc.DEFAULT_REPO, ["excluded"], [
             {"login": "Historical", "id": 1}, {"login": "Old", "id": 2}, {"login": "Excluded", "id": 3},
         ])
@@ -226,29 +332,17 @@ class SyncContributorsTests(unittest.TestCase):
             patch.object(sc, "resolve_github_token", return_value="token"),
             patch.object(sc, "fetch_paginated_api", return_value=[]),
             patch.object(sc, "fetch_pr_users_graphql", return_value=[{"login": "New", "id": 2}]),
+            patch.object(sc, "fetch_discussion_users_graphql", return_value=[]),
             patch.object(sc, "fetch_project_users", side_effect=RuntimeError("unavailable")),
             patch.object(sc, "write_lf", return_value=False) as write,
             patch.object(sys, "stderr", new_callable=io.StringIO) as errors,
             patch.object(sys, "stdout", new_callable=io.StringIO),
         ):
-            with self.assertRaisesRegex(RuntimeError, "unavailable"):
-                sc.main([])
-        write.assert_not_called()
-
-    def test_live_sync_does_not_carry_forward_unverified_legacy_credits(self) -> None:
-        cfg = sc.build_payload("example/law", ["excluded"], [
-            {"login": "OldIssueOnly", "id": 1}, {"login": "OlderLogin", "id": 2},
-        ])
-        with (
-            patch.object(sc, "load_config", return_value=cfg),
-            patch.object(sc, "resolve_github_token", return_value="token"),
-            patch.object(sc, "fetch_all_github_users", return_value=[{"login": "Current", "id": 2}]),
-            patch.object(sc, "write_lf", return_value=False) as write,
-            patch.object(sys, "stdout", new_callable=io.StringIO),
-        ):
             self.assertEqual(sc.main([]), 0)
+        self.assertIn("Project #1 unavailable", errors.getvalue())
+        self.assertEqual(write.call_args_list[0].args[0], sc.DATA_PATH)
         people = json.loads(write.call_args_list[0].args[1])["contributors"]
-        self.assertEqual([p["login"] for p in people], ["Current"])
+        self.assertEqual([p["login"] for p in people], ["Historical", "New"])
 
     def test_unauthenticated_live_sync_never_writes_a_partial_wall(self) -> None:
         with (
@@ -274,6 +368,14 @@ class SyncContributorsTests(unittest.TestCase):
         auth.assert_not_called()
         fetch.assert_not_called()
         self.assertEqual([call.args[0] for call in write.call_args_list], [sc.DATA_PATH, *sc.README_PATHS])
+
+    def test_disabled_discussions_returns_empty(self) -> None:
+        with patch.object(
+            sc,
+            "fetch_graphql",
+            return_value={"repository": {"hasDiscussionsEnabled": False, "discussions": {"nodes": []}}},
+        ):
+            self.assertEqual(sc.fetch_discussion_users_graphql("example/law", "tok"), [])
 
     def test_filters_bots_and_excluded_agents_and_sorts_case_insensitive(self) -> None:
         raw = [

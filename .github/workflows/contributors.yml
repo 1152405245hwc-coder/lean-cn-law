@@ -2,7 +2,7 @@ name: Sync Contributors Wall
 
 on:
   schedule:
-    # Batch qualifying public contribution types, offset from the hourly status sync.
+    # Batch all public contribution types, offset from the hourly status sync.
     - cron: "7,37 * * * *"
   workflow_dispatch:
 
@@ -101,12 +101,12 @@ jobs:
           if [ -n "$existing_pr" ]; then
             gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" \
               --title "chore(contributors): sync equal contributor wall" \
-              --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering commits, co-authors, pull requests and their reviews/comments, commit comments, and project cards. Issue and Discussion participation alone does not qualify.'
+              --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).'
             pr_num="$existing_pr"
           else
             pr_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --head bot/sync-contributors \
               --title "chore(contributors): sync equal contributor wall" \
-              --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering commits, co-authors, pull requests and their reviews/comments, commit comments, and project cards. Issue and Discussion participation alone does not qualify.')"
+              --body 'Automated refresh of `site/assets/contributors.json`, `README.md`, and `README_EN.md` covering all equal contribution forms (commits, Co-authored-by, PRs, PR reviews, issues, comments, and GitHub Discussions).')"
             pr_num="${pr_url##*/}"
           fi
           verify_sync_branch "$pr_num"
