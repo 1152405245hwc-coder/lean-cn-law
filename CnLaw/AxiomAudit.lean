@@ -9164,6 +9164,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Legislation.Supervision.peer_scopes_independent
 #print axioms CnLaw.Semantics.Legislation.Supervision.residual_thresholds
 #print axioms CnLaw.Semantics.Legislation.Supervision.rule_conflict_alone_insufficient
+-- CnLaw.Semantics.Constitutional.LocalOrganization.CommitteeTermination
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeDutiesEnded_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeExamples
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committeeGapExamples
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.committee_candidates_disagree_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.deputyTermActive_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.expiry_tension_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.interimChangeValid_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.leadershipCompliant_spec
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.mayEstablishCommittee_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.nextSession_ends_deputy_term
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.selectionValid_iff
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.termExpiry_not_termination
+#print axioms CnLaw.Semantics.LocalOrganization.CommitteeTermination.termYears_spec
 -- CnLaw.Semantics.Constitutional.MartialLaw.Lifting
 #print axioms CnLaw.Semantics.Constitutional.MartialLaw.compensationDue_iff
 #print axioms CnLaw.Semantics.Constitutional.MartialLaw.either_event
@@ -9276,6 +9290,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PublicOffice.RepeatedSanction.cap_reachable_iff
 #print axioms CnLaw.Semantics.PublicOffice.RepeatedSanction.capped_sum
 #print axioms CnLaw.Semantics.PublicOffice.RepeatedSanction.exact_bounds
+-- CnLaw.Semantics.Constitutional.PublicOffice.SanctionRestoration
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.adminSanction_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.backPay_candidates_unverified_and_disagree
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.correctionRedetermination_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.correction_revocation_without_57_58_compensation
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.criminalSanction_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.generalRemedy_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.propertyReturn_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.remedy_boundaries
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.remunerationCompensation_iff
+#print axioms CnLaw.Semantics.PublicOfficeRestoration.restorationDuty_iff
 -- CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.above_half_with_missing_evidence_stays_open
 #print axioms CnLaw.Semantics.StateCompensationDiscretion.accepted_pending_uses_new_rule
