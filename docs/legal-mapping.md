@@ -2335,15 +2335,16 @@ Penryn-wu 在 [#239](https://github.com/lean-cn-law/lean-cn-law/issues/239) 对�
 
 ## 《民法典》买卖合同检验期间、质量保证期与二年通知期限（`CnLaw/Semantics/CivilCommercial/Contracts/SaleInspectionPeriod.lean`）
 
-语料依据：`corpus/civil_code_contracts.md`（第 620–623 条）。本专题为现行规则正面实现核验（10 条公开定理，未引用 `corpus/sale_contract_interp.md`），不新增 `SEMANTIC_FAULTS` 或修法草案。
+语料依据：`corpus/civil_code_contracts.md`（第 620–623 条）；`corpus/sale_contract_interp.md` 第 12 条仅作“合理期限由人民法院个案认定、二年是最长的合理期限”的支持依据。本专题为现行规则正面实现核验（19 条公开定理），不新增 `SEMANTIC_FAULTS` 或修法草案。
 
 | 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
 |---|---|---|
-| 第 620–621 条：约定检验期怠于通知、二年上限（730 日近似）、质保期替代二年、出卖人恶意豁免与收货日 `none` 兜底 | `evaluateInspectionNotice` | `art621_two_year_and_warranty_switch_concrete`, `art621_seller_bad_faith_always_unrestricted`, `art621_missing_delivery_day_undetermined`, `art621_agreed_period_no_notice_deemed_conforming`, `art621_warranty_overrides_two_year_cap` |
-| 第 622 条：约定检验期过短仅限外观瑕疵、法定最低期限底线不可缩短 | `effectivePeriodWithStatutoryFloor`, `evaluateInspectionNotice` | `art622_art623_short_period_and_receipt_concrete`, `art622_statutory_floor_never_shortened`, `art622_too_short_agreed_period_only_binds_apparent` |
+| 第 620–621 条：约定检验期怠于通知与期限边界、二年上限（730 日近似）、质保期替代二年、出卖人恶意豁免与收货日 `none` 兜底 | `evaluateInspectionNotice`, `outerNoticeCapDays` | `art621_two_year_and_warranty_switch_concrete`, `art621_seller_bad_faith_always_unrestricted`, `art621_missing_delivery_day_undetermined`, `art621_agreed_period_no_notice_deemed_conforming`, `art621_agreed_period_boundary`, `art621_warranty_overrides_two_year_cap` |
+| 第 621 条第 2 款：合理期限与外部上限相互独立；发现或者应当发现之日、合理期限任一缺失时为未定而非及时；超过外部上限独立判定为视为符合约定；合理期限末日边界 | `evaluateInspectionNotice`, `outerNoticeCapDays`, `outerLimitKind` | `art621_reasonable_period_missing_input_concrete`, `art621_outer_limit_kind_matches_cap`, `art621_missing_discovery_day_within_cap_undetermined`, `art621_missing_reasonable_period_within_cap_undetermined`, `art621_beyond_outer_cap_deemed_conforming`, `art621_reasonable_period_boundary`, `art621_timely_without_agreed_period_requires_reasonable_period` |
+| 第 622 条：约定检验期过短仅限外观瑕疵、法定最低期限底线不可缩短 | `effectivePeriodWithStatutoryFloor`, `evaluateInspectionNotice` | `art622_art623_short_period_and_receipt_concrete`, `art622_statutory_floor_never_shortened`, `art622_statutory_floor_single_sided`, `art622_too_short_agreed_period_only_binds_apparent` |
 | 第 623 条：未约定检验期限时签收单载明数量型号规格的推定与相反证据推翻 | `receiptPresumesApparentInspection` | `art623_contrary_evidence_rebuts_presumption`, `art623_presumption_requires_no_agreed_period_and_listed_specs` |
 
-**建模边界：**二年按 730 日平年整日算术近似；合理期限长短、约定过短与交易习惯、出卖人明知/应知及相反证据推翻标准由外部事实认定。
+**建模边界：**二年按 730 日平年整日算术近似；合理期限长短、发现或者应当发现之日、约定过短与交易习惯、出卖人明知/应知及相反证据推翻标准由外部事实认定。无适用的约定检验期限且通知未超过外部上限时，发现日或合理期限未提供的，结果为未定（`.undetermined`），不因二年或质量保证期未届满而判为及时。
 ---
 
 ## 《民法典》建设工程价款优先受偿权行使期限、顺位与放弃限制（`CnLaw/Semantics/CivilCommercial/Contracts/ConstructionPricePriority.lean`）
