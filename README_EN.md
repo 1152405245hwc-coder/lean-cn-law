@@ -529,7 +529,7 @@ If this repository's Lean 4 formalizations, structured statutory datasets, or re
 ```bibtex
 @software{lean_cn_law,
   author  = {{Lean CN Law Community}},
-  title   = {{LEAN-CHINA-LAW}: Formal Verification and Legislative Analysis of PRC Law},
+  title   = {{LEAN-CHINA-LAW}: Formal Verification and Legislative Analysis of {PRC} Law},
   year    = {2026},
   url     = {https://github.com/lean-cn-law/lean-cn-law},
   note    = {Portal: https://lean-cn-law.com/}

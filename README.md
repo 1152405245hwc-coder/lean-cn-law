@@ -529,7 +529,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 ```bibtex
 @software{lean_cn_law,
   author  = {{Lean CN Law Community}},
-  title   = {{LEAN-CHINA-LAW}: Formal Verification and Legislative Analysis of PRC Law},
+  title   = {{LEAN-CHINA-LAW}: Formal Verification and Legislative Analysis of {PRC} Law},
   year    = {2026},
   url     = {https://github.com/lean-cn-law/lean-cn-law},
   note    = {Portal: https://lean-cn-law.com/}
@@ -539,7 +539,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
 **GB/T 7714**（中文参考文献）：
 
 ```text
-中国法律形式化开源社区（Lean CN Law）. LEAN-CHINA-LAW 开源验证项目[CP/OL]. (2026)[引用日期]. https://github.com/lean-cn-law/lean-cn-law.
+中国法律形式化开源社区（Lean CN Law）. 中国法律体系形式化建模与立法验证[CP/OL]. (2026)[引用日期]. https://github.com/lean-cn-law/lean-cn-law.
 ```
 
 **中文法学脚注**（引用特定研究报告时，可将标题与链接替换为对应报告页，如《第二期研究报告：民法典与商刑专题》）：
