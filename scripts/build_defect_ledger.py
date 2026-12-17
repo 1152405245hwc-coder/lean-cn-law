@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic unified 2-bucket defect ledger engine for LEAN-CHINA-LAW.
+"""Deterministic unified defect ledger engine for LEAN-CHINA-LAW.
 
-Ingests and deduplicates all 7 defect discovery channels into exactly two
-public review buckets:
+Ingests and deduplicates all 7 defect discovery channels into two initial
+review buckets. A review decision can move an entry into a third bucket:
   1. `confirmed`            (已人工复核实锤 — doctrinally adjudicated items)
   2. `candidate_to_review`  (机器筛出待人工复核 — deduplicated machine-screened
                              candidates awaiting human legal review, each tagged
                              with `has_lean_proof`, exact Lean module/theorems,
                              department, verbatim quote, and review links)
+  3. `resolved_false_positive` (已排除误报 — reviewed and dismissed)
 
 The 7 ingested channels are:
   1. `core_deep_audit`        — results/faults.json (results/summary.json)
@@ -1156,8 +1157,10 @@ BUCKET_SORT_RANK: dict[str, int] = {
 def _apply_review_decisions(root: Path, entries: list[dict[str, Any]]) -> None:
     """Apply validated human legal-review decision events from review_events.jsonl.
 
-    Only explicit ``kind == "decision"`` events carrying a verified reviewer
-    attribution, source comment reference, rationale, and valid 4-way
+    Offline checks validate the fields, not the identity or authority of the
+    reviewer. Maintainers must check attribution against the source comment.
+    Only explicit ``kind == "decision"`` events with a named reviewer,
+    source comment reference, rationale, and valid 4-way
     ``disposition`` advance ledger buckets. Opinions, claims, objections, and
     revisions never change adjudication status.
     """
@@ -1243,7 +1246,7 @@ def _apply_review_decisions(root: Path, entries: list[dict[str, Any]]) -> None:
 
 
 def build_ledger(root: Path = ROOT, *, include_source_proofs: bool = False) -> dict[str, Any]:
-    """Build the complete deduplicated 2-bucket defect ledger deterministically."""
+    """Build the complete deduplicated defect ledger deterministically."""
     from review_ledger import apply_proof_scopes
 
     proof_by_cand, z3_resolved_a = _load_proof_indices(root)
@@ -1953,11 +1956,11 @@ def render_ledger_json(root: Path = ROOT) -> str:
 
 
 def check_topic_ledger(root: Path = ROOT, *, base: str | None = None) -> int:
-    """Validate unified 2-bucket ledger generation deterministically in isolation.
+    """Validate unified ledger generation deterministically in isolation.
 
     Topic PRs do not need to edit ``results/unified_defects_ledger.json`` (post-merge
     ``sync-status.yml`` refreshes it centrally). Always verifies deterministic build and
-    the exact 2-bucket partition invariant; when ``base`` is given, rejects stale partial
+    the partition into confirmed, pending, and dismissed entries; when ``base`` is given, rejects stale partial
     edits to ``results/unified_defects_ledger.json``.
     """
     out_path = root / LEDGER_OUTPUT_REL

@@ -388,8 +388,10 @@
     var tabAll = document.getElementById("tabCountAll");
     var tabConf = document.getElementById("tabCountConfirmed");
     var tabCand = document.getElementById("tabCountCandidate");
+    var tabDismissed = document.getElementById("tabCountDismissed");
     if (tabAll) tabAll.textContent = String(s.total_deduplicated || 0);
     if (tabConf) tabConf.textContent = String(s.confirmed_total || 0);
+    if (tabDismissed) tabDismissed.textContent = String(s.resolved_false_positive_total || 0);
     if (tabCand) tabCand.textContent = String(s.candidate_to_review_total || 0);
 
     var deptSel = document.getElementById("filterDept");

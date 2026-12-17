@@ -109,7 +109,7 @@ python scripts/review_points.py scripts/tests/fixtures/review_points/points.json
 
 - **自动分流状态**：已在台账中确认、有正式处置、登记了独立法学复核或已获维护者采纳的条目，会自动归入 **「社区已复核」**；已有公开认领的待核项单列在 **「有人认领」**，不再进入默认自动出题队列。再次访问时，新发现、需要重审（`reopened`）及高优先级条目会排在前面；在线访问期间若检测到站点清单更新，页面顶部会提示刷新。
 - **证明范围勘误**：原筛查或索引概括超过定理范围时，在 [proof-scope.jsonl](proof-scope.jsonl) 用候选编号和原定理全名定位，写明同文件内支持更正的定理（`proof`）、复核问题与准确摘要。在专题 PR 中运行 `python scripts/review_ledger.py` 与 `python scripts/verify_all.py --base "<base-ref>"` 核验（勿在专题 PR 中提交全局热点 `results/unified_defects_ledger.json` 或 `site/assets/defects_ledger.json`，合并后由 `sync-status.yml` 自动重算并同步站点展示；本地预览可另行试跑 `build_defect_ledger.py` 与 `build_site.py` 后丢弃热点改动）。原扫描材料与公开复核状态保留，另按下列流程处理法律意见。
-- **全国语义体检事件**：认领、意见、异议、模型修订与复核处置统一按 [维护手册](../maintainer-playbook.md) 登记在 `results/national_300_semantic_audit/review_events.jsonl`。
+- **全国语义体检事件**：认领、意见、异议、模型修订与复核处置统一按 [维护手册](../maintainer-playbook.md) 登记在 `results/national_300_semantic_audit/review_events.jsonl`。登记处置时请注明复核人、理由和来源评论。离线校验只核对字段与链接格式，署名和处置依据由维护者对照原评论核实。
 - **对照样本与专题复核事件**：可在 `docs/review/links/` 下新增按日期命名的 JSONL 分片（按文件名和行号顺序追加，使用完整记录 ID 及仓库内公开相对路径），支持以下事件类型：
   - `work`（专题工作）、`opinion`（社区意见）、`self`（作者自查）；
   - `independent`（独立法学复核者的公开判断）、`adopted`（维护者在独立复核后明确采纳）、`reopened`（出现新证据需要重审）——这三类必须写明 `reviewer`、`reason`（含法源、版本、条件与理由）及 `edition`（语料镜像完整提交号），合入前由维护者核实身份、独立性、依据与范围；语料换版后需重新确认，不得静默沿用。
@@ -278,7 +278,7 @@ python scripts/verify.py
 - 原题包协议要求保留历史而与无个人信息交付冲突时，该题的 `distribution.status=anonymous_only`；`anonymous-hints.json` 单列只读匿名提示、状态资格、完整影响路径和原因。受影响数仍包括它，不让一条历史阻断其他题包或以后无关区间。历史未变且没有新影响时不重复生成匿名提示；移除仍单列，已确认和仍被认领项仍只提示。
 - `coverage.privacy_projected` 明示两端隐藏了原文的主编号，`counts` 分开列受影响数、受影响且状态可领数、原题包数及仅匿名提示数。声明未解析等比较失败仍是 `incomplete`；可完成的完整比较不因原包分发受限变成永久未完成。公开见证可复算比较，但无法从中恢复署名/理由原文，也不能单凭摘要证明原 Git 来源；核对隐藏材料与原提交的对应关系须可信端点重放。
 
-为避免合并高峰期积压过多 65 分钟建议任务挤占主干与 PR 的共享 Actions 并发槽位（见 #2557），`push` 到 `main` 的自动运行按分支归并（`review-followup-${{ github.ref }}` 且 `cancel-in-progress` 为 `true`），同一分支始终只保留最新一次自动建议运行；手动 `workflow_dispatch` 仍按完整 `before` / `after` 独立分组且不互相取消，需要补跑任意跨提交历史区间时可随时手工重放。相同区间副本通过只读 Actions 查询复用仍可下载的完整产物。来源必须是同仓库 main 分支上由推送或手动触发的同一工作流。查询失败时明确未完成。只有比较步骤成功、报告与本次计划的产物标识一致，并且写入可选的安装耗时记录后通过离线复算，才会发布可供复用的完整材料。比较异常退出、清单残缺或复算失败时改用未完成报告。未完成产物的名称包含运行号与尝试次数，允许修复后重放。产物过期后可以重新计算，不把已经过期的链接当作有效交付。[GitHub 并发说明](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)；[artifact 查询接口](https://docs.github.com/en/rest/actions/artifacts)。
+工作流的 concurrency key 含完整 `before` 和 `after`，不同连续推送不会替换彼此的待执行区间。GitHub 默认会替换同组的旧 pending 运行，即使 `cancel-in-progress` 为 false，因此这里不以 `main` 或 workflow 名单独分组。相同区间副本串行，通过只读 Actions 查询复用仍可下载的完整产物。来源必须是同仓库 main 分支上由推送或手动触发的同一工作流。查询失败时明确未完成。只有比较步骤成功、报告与本次计划的产物标识一致，并且写入可选的安装耗时记录后通过离线复算，才会发布可供复用的完整材料。比较异常退出、清单残缺或复算失败时改用未完成报告。未完成产物的名称包含运行号与尝试次数，允许修复后重放。产物过期后可以重新计算，不把已经过期的链接当作有效交付。[GitHub 并发说明](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency)；[artifact 查询接口](https://docs.github.com/en/rest/actions/artifacts)。
 
 下载 Actions artifact 后先读 `summary.md` 和 `report.json`，再看快照、比较 JSON 与题包目录。`cost.json` 单列本地阶段耗时；工作流另提供 `toolchain-setup-cost.json`（实际执行过安装步骤时）。保留整个下载包和原始提交号，离线重算应复用包内快照，不用最新仓库材料替换其中一侧。`questions.jsonl` 仅包含已通过当前材料、标识和可用性检查的公开题包。是否支持法学结论仍须人判断。
 
