@@ -1165,7 +1165,27 @@ def run_triage_event(
         scheduled = event_name == "schedule"
         if not scheduled and (run.get("event") != "pull_request" or not run.get("head_sha")):
             return []
-        prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
+        # A unique association avoids listing all open PRs on every push.
+        # Always check live metadata before classification. Fork events can
+        # omit associations, and several PRs can point at exactly the same SHA.
+        source = run.get("head_repository") or {}
+        owner = (source.get("owner") or {}).get("login")
+        branch = run.get("head_branch")
+        links = [] if scheduled else (run.get("pull_requests") or [])
+        number = links[0].get("number") if len(links) == 1 else None
+        if type(number) is int and number > 0:
+            pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+            if pr.get("state") != "open" or pr.get("number") != number:
+                return []
+            prs = [pr]
+        else:
+            # Fork runs often have no PR number. Filter at the API boundary
+            # without trusting the branch name (or the result) as identity.
+            params = {"state": "open", "per_page": 100}
+            if not scheduled and owner and branch and source.get("id"):
+                params["head"] = f"{owner}:{branch}"
+            prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?{urlencode(params)}", token)
+        source_id = source.get("id")
         added: list[str] = []
         for pr in prs:
             if pr["draft"]:
@@ -1173,8 +1193,14 @@ def run_triage_event(
             if scheduled:
                 if set(_extract_label_names(pr)) & set(TRACK_LABELS):
                     continue
-            elif pr["head"]["sha"] != run["head_sha"]:
-                continue
+            else:
+                head = pr["head"]
+                if head["sha"] != run["head_sha"]:
+                    continue
+                if source_id and (head.get("repo") or {}).get("id") != source_id:
+                    continue
+                if branch and head.get("ref") != branch:
+                    continue
             added.extend(run_triage_item(repo, int(pr["number"]), token, dry_run=dry_run))
         return added
 
