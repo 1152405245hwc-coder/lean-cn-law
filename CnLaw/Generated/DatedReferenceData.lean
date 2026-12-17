@@ -104,6 +104,7 @@ def provisionWindows : List ProvisionWindow := [
   ⟨.corpus "personal_pension_measures", 20221026, none⟩,
   ⟨.corpus "personal_pension_tax_notice", 20240101, none⟩,
   ⟨.corpus "personal_pension_withdrawal_notice", 20250901, none⟩,
+  ⟨.corpus "private_fund_regulation", 20230901, none⟩,
   ⟨.corpus "private_lending_interp", 20210101, none⟩,
   ⟨.corpus "property_service_interp", 20210101, none⟩,
   ⟨.corpus "public_institution_absence", 20140701, none⟩,

@@ -2048,18 +2048,37 @@
         "severityThreshold": 2
       },
       "parenthesis_issues": 0
+    },
+    {
+      "id": "private_fund_regulation",
+      "title_zh": "私募投资基金监督管理条例",
+      "norm_level": "adminRegulation",
+      "china_law_path": "行政法规/私募投资基金监督管理条例",
+      "articles": 62,
+      "paragraphs": 95,
+      "items": 74,
+      "open_texture_articles": 11,
+      "open_texture_breakdown": {
+        "fairnessOrGoodFaith": 1,
+        "publicOrderGoodMorals": 1,
+        "indeterminateStandard": 1,
+        "reasonableScope": 5,
+        "discretionaryMay": 3,
+        "severityThreshold": 3
+      },
+      "parenthesis_issues": 0
     }
   ],
   "totals": {
-    "corpora_count": 133,
-    "articles": 5037,
+    "corpora_count": 134,
+    "articles": 5099,
     "unnumbered_sections": 10,
-    "paragraphs": 7618,
-    "items": 2711,
-    "open_texture_articles": 1725,
+    "paragraphs": 7713,
+    "items": 2785,
+    "open_texture_articles": 1736,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1241,
-    "in_scope_resolved_refs": 1241,
+    "resolved_refs": 1263,
+    "in_scope_resolved_refs": 1263,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,
