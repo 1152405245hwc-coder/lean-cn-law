@@ -33,6 +33,7 @@ import html
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -1405,6 +1406,14 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
     conf_tax = ls.get("confirmed_by_taxonomy", {})
     raw_ch = ls.get("raw_channel_counts", {})
     dedup_ch = ls.get("channel_dedup_presence", {})
+    core_items = [
+        item for item in ledger.get("items", [])
+        if "core_deep_audit" in item.get("source_channels", [])
+    ]
+    core_confirmed_items = [item for item in core_items if item.get("review_bucket") == "confirmed"]
+    core_conf_total = len(core_confirmed_items) if core_items else int(m.get("confirmed_findings", ls["confirmed_total"]))
+    core_conf_tax = Counter(item.get("taxonomy") for item in core_confirmed_items if item.get("taxonomy")) if core_items else conf_tax
+    core_under_review = max(0, raw_ch.get("core_deep_audit", 0) - core_conf_total)
     deep_width = max(0.0, min(100.0, p["deep_nat_pct"]))
     coverage = m["semantic_coverage"]
     evidence = semantic_evidence(coverage, data["theorem_lines"], zh)
@@ -1500,7 +1509,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                     '1. 重点法规深度形式化复核',
                     f"{raw_ch.get('core_deep_audit', 0)}",
                     f"{dedup_ch.get('core_deep_audit', 0)}",
-                    f"{ls['confirmed_total']} 项已复核（立法技术瑕疵 {conf_tax.get('legislativeDefect', 0)}、解释空白 {conf_tax.get('interpretiveGap', 0)}、有意留白 {conf_tax.get('constructiveLeave', 0)}）+ {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} 项复核纠偏中，全部附纯内核证明",
+                    f"{core_conf_total} 项已复核（立法技术瑕疵 {core_conf_tax.get('legislativeDefect', 0)}、解释空白 {core_conf_tax.get('interpretiveGap', 0)}、有意留白 {core_conf_tax.get('constructiveLeave', 0)}）+ {core_under_review} 项复核纠偏中，全部附纯内核证明",
                 ),
                 (
                     '2. 300 部法律双模型语义对照排查',
@@ -1712,7 +1721,7 @@ def render_dashboard_page(lang: str, root: Path = ROOT, *, data: dict | None = N
                 '1. Core Statute Deep Audit',
                 f"{raw_ch.get('core_deep_audit', 0)}",
                 f"{dedup_ch.get('core_deep_audit', 0)}",
-                f"{ls['confirmed_total']} reviewed ({conf_tax.get('legislativeDefect', 0)} drafting defects, {conf_tax.get('interpretiveGap', 0)} interpretive gaps, {conf_tax.get('constructiveLeave', 0)} deliberate policy choices) + {raw_ch.get('core_deep_audit', 0) - ls['confirmed_total']} under recalibration; all Lean-proved",
+                f"{core_conf_total} reviewed ({core_conf_tax.get('legislativeDefect', 0)} drafting defects, {core_conf_tax.get('interpretiveGap', 0)} interpretive gaps, {core_conf_tax.get('constructiveLeave', 0)} deliberate policy choices) + {core_under_review} under recalibration; all Lean-proved",
             ),
             (
                 '2. 300-Law Dual-LLM Semantic Screening',

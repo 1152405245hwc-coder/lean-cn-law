@@ -196,6 +196,22 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("ref: main", wall)
         self.assertIn("python3 scripts/sync_contributors.py --check", wall)
 
+    def test_review_followup_coalesces_main_pushes_and_keeps_dispatch_independent(self):
+        workflow = (ROOT / ".github/workflows/review-evidence-followup.yml").read_text(encoding="utf-8")
+        concurrency = workflow.split("\nconcurrency:\n", 1)[1].split("\njobs:", 1)[0]
+        self.assertIn(
+            "group: review-followup-${{ github.event_name == 'push' && github.ref "
+            "|| format('dispatch-{0}-{1}', inputs.before, inputs.after) }}",
+            concurrency,
+        )
+        self.assertIn("cancel-in-progress: ${{ github.event_name == 'push' }}", concurrency)
+        self.assertNotIn("github.event.before", concurrency)
+        self.assertIn(
+            "run-name: review-followup ${{ github.event.before || inputs.before }} "
+            "${{ github.event.after || inputs.after }}",
+            workflow,
+        )
+
     def test_scope_is_shared_and_only_lean_steps_are_omitted(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertIn("git show HEAD^1:scripts/verification/ci_scope.py", workflow)

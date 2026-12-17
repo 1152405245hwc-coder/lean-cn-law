@@ -19,11 +19,13 @@ permissions:
   contents: read
   actions: read
 
-# Different push intervals never share a group. GitHub may replace a pending
-# duplicate, but that duplicate covers exactly the same before/after interval.
+# Coalesce rapid push runs on main so merge bursts never starve the shared
+# Actions runner pool (see #2557). Keep manual workflow_dispatch interval
+# replays isolated by their explicit before/after SHAs so any skipped
+# historical span can still be replayed independently without cancelling.
 concurrency:
-  group: review-followup-${{ github.event.before || inputs.before }}-${{ github.event.after || inputs.after }}
-  cancel-in-progress: false
+  group: review-followup-${{ github.event_name == 'push' && github.ref || format('dispatch-{0}-{1}', inputs.before, inputs.after) }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   follow-up:

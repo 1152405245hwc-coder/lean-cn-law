@@ -1143,16 +1143,18 @@ def _public_ledger_metrics(m: dict[str, Any]) -> dict[str, Any]:
     if dl and isinstance(dl.get("summary"), dict):
         ds = dl["summary"]
         ledger_confirmed = int(ds.get("confirmed_total", m["confirmed_findings"]))
+        ledger_resolved_fp = int(ds.get("resolved_false_positive_total", 0))
         ledger_candidates = int(ds.get("candidate_to_review_total", 0))
         ledger_candidates_proved = int(ds.get("candidate_with_lean_proof", 0))
-        ledger_total = int(ds.get("total_deduplicated", ledger_confirmed + ledger_candidates))
+        ledger_total = int(ds.get("total_deduplicated", ledger_confirmed + ledger_resolved_fp + ledger_candidates))
     else:
         ledger_confirmed = int(m["confirmed_findings"])
+        ledger_resolved_fp = 0
         ledger_candidates = int(m["under_review_findings"]) + survived
         ledger_candidates_proved = national_proved + z3_proved_clauses
         ledger_total = ledger_confirmed + ledger_candidates
 
-    review_ratio = ledger_confirmed / max(1, ledger_total)
+    review_ratio = (ledger_confirmed + ledger_resolved_fp) / max(1, ledger_total)
     review_pct = round(review_ratio * 100.0, 1)
 
     return {
