@@ -45,6 +45,15 @@ Briefly state the goal, linked source (Project #1 / Issue / Discussion), and fal
 - [ ] 法学复核、立法技术与双语研究文档（Doctrinal Review & Bilingual Docs）
 - [ ] 仓库基建、自动化脚本与测试（Tooling, CI & Tests）
 
+## 送审状态 / Ready-for-Review Status
+
+> [!IMPORTANT]
+> **完成本地自检后请直接以 Ready 提交**，勿顺手挂 `--draft`；如使用草稿模式开发，推送完成后必须运行 `gh pr ready` 或点击 **Ready for review**，否则按 [`AGENTS.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md) 第四条第 2 款不会被自动审查或合入。
+>
+> Open completed PRs directly as Ready instead of passing `--draft`. If you develop in draft mode, run `gh pr ready` or click **Ready for review** after pushing; per `AGENTS.md` Art. 4.2, maintainers will not auto-review or merge Draft PRs.
+
+- [ ] **已确认送审状态**（Ready for review）：完成本地自检后已直接以 Ready 提交，或已将草稿转为 `Ready for review`
+
 ## 批量粒度与零冲突热点隔离 / Batch Granularity & Zero-Conflict Isolation
 - [ ] **按法/按章合批（Batch Granularity）**：同一部法律、同一章节或同一专题的规则已合并至本专题 PR 或清晰拆分为 Stacked PR 链（非单条微 PR 刷屏；独立缺陷证明或定向修补除外）
 - [ ] **专题 PR 零冲突隔离（Topic-PR Isolation）**：新语义模块置于 `CnLaw/Semantics/<Dept>/`，双语映射写入 `docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`，独立专题笔记置于 `docs/topics/<dept>/`；**未手改**全仓自动生成热点文件（`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`site/assets/contributors.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 自动同步区块、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html`、`site/{,en/}research/phase-3.html`）
