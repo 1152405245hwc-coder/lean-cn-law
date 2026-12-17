@@ -35,15 +35,34 @@ class CodeownersPolicyTests(unittest.TestCase):
         self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", self.raw)
 
-    def test_no_global_wildcard_and_crazywoola_only_reviews_actions(self) -> None:
+    def test_no_global_wildcard_and_community_lead_anti_flood(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
         self.assertNotIn("*", patterns)
-        routes = {"/.github/workflows/", "/.github/actions/"}
-        self.assertEqual({p for p, owners in self.rules if "@crazywoola" in owners}, routes)
+        expected_crazywoola_routes = {
+            "/AGENTS.md",
+            "/GOVERNANCE.md",
+            "/LICENSE",
+            "/docs/decisions.md",
+            "/docs/ROADMAP.md",
+            "/docs/en/ROADMAP.md",
+            "/.github/",
+            "/.github/workflows/",
+            "/.github/actions/",
+            "/.agents/skills/",
+        }
+        self.assertEqual(
+            {p for p, owners in self.rules if "@crazywoola" in owners},
+            expected_crazywoola_routes,
+        )
         rules = dict(self.rules)
-        for route in routes:
+        expected_actions_owners = set(rules["/.github/"]) | {"@Acfufu", "@laazy"}
+        for route in ("/.github/workflows/", "/.github/actions/"):
             self.assertGreater(patterns.index(route), patterns.index("/.github/"))
-            self.assertEqual(set(rules[route]), set(rules["/.github/"]) | {"@crazywoola"})
+            self.assertEqual(
+                set(rules[route]),
+                expected_actions_owners,
+                f"{route} must keep /.github/ governance reviewers plus co-technical leads only",
+            )
 
     def test_owner_yinkaiyu_only_on_governance_paths(self) -> None:
         expected = {
@@ -59,6 +78,34 @@ class CodeownersPolicyTests(unittest.TestCase):
         }
         actual = {pattern for pattern, owners in self.rules if "@YinkaiYu" in owners}
         self.assertEqual(actual, expected)
+
+    def test_taohuang_only_on_six_governance_paths(self) -> None:
+        expected = {
+            "/AGENTS.md",
+            "/GOVERNANCE.md",
+            "/LICENSE",
+            "/docs/decisions.md",
+            "/docs/ROADMAP.md",
+            "/docs/en/ROADMAP.md",
+        }
+        actual = {
+            pattern for pattern, owners in self.rules if "@taohuang1998th-droid" in owners
+        }
+        self.assertEqual(actual, expected)
+
+    def test_alexfanzong_opted_out_of_taxation_override(self) -> None:
+        patterns = [pattern for pattern, _ in self.rules]
+        rule_map = dict(self.rules)
+        self.assertEqual(
+            {pattern for pattern, owners in self.rules if "@alexfanzong" in owners},
+            {"/CnLaw/Semantics/Economic/", "/docs/"},
+        )
+        self.assertGreater(
+            patterns.index("/CnLaw/Semantics/Economic/Taxation/"),
+            patterns.index("/CnLaw/Semantics/Economic/"),
+            "Taxation route must follow Economic so opt-out overrides parent rule",
+        )
+        self.assertNotIn("@alexfanzong", rule_map["/CnLaw/Semantics/Economic/Taxation/"])
 
     def test_constitutional_docs_override_general_docs_rule(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
