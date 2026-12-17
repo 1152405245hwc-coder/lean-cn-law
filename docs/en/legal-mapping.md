@@ -5849,6 +5849,30 @@ The official text uses a half-width colon before the lists in Arts. 7 and 23. Th
 
 ---
 
+## National common language and script · Requirements by setting
+
+A Chinese-language publication needing foreign text calls for an annotation check. A foreign-language broadcast calls for an approval check. A public service sign raises separate questions about concurrent use and the prominence of standard Chinese characters.
+
+The [Law of the PRC on the Standard Spoken and Written Chinese Language](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=104475) (`cn_02_036`) was revised on 2025-12-27 and took effect on 2026-01-01. On 2026-12-17 the excerpts were checked against the Ministry of Commerce and [market regulator’s text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_9609977550394ce59646b2aa74759083.html) and matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/国家通用语言文字法`. The [2026-08-28 catalogue](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists this edition. No later amendment or repeal was found. The [2026-11-06 decision amending 15 laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not cover this law.
+
+Module `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandards`. Theorem prefix `CnLaw.Semantics.CommonLanguage.SectorStandards`.
+
+| Provision | Rule and limits | Proofs |
+| --- | --- | --- |
+| 10 | The default applies to official business of a state organ once a statutory exception is ruled out. If one applies, consult that law. Without established scope or a finding on the exception, application remains unresolved. | `official_default`, `official_defer` |
+| 11(1–2) | Schools and other educational institutions use the national common language and script as the basic medium of instruction. The standards for textbooks they use apply separately. Instruction can take place without textbooks. Only the first sentence of paragraph 2 is included. | `teaching_scope`, `textbook_scope` |
+| 12(1–2) | Chinese-language publications must meet the standards. A need to use foreign languages or scripts triggers necessary annotations in the national common language and script. Uncertainty about need leaves the general requirement intact. | `annotation_trigger`, `publication_independent` |
+| 13(1–2) | Radio and television stations use Putonghua as their basic broadcast language. A need to broadcast in a foreign language requires approval by the State Council’s radio and television authority. Missing approval requires evidence of its absence. | `approval_required`, `approval_missing` |
+| 14(1) | Sentence 2 only. Signs, advertisements, notices, signboards and comparable displays using foreign and Chinese text together for public service needs must use standard Chinese characters and give them prominence. Mere presence falls short. Contradictory reports of absence and prominence or unestablished scope leave compliance unresolved. | `prominence_trigger`, `concurrent_text`, `prominence_matters`, `display_defer` |
+| 17 | Information processing and information technology products qualify independently. Portals, mobile apps and comparable online platforms qualify if government-sponsored or providing public services. The standards requirement concerns the national common language and script actually used there. | `digital_trigger`, `product_independent`, `app_service` |
+| 21(1–2) | Jobs using Putonghua as a working language require speaking ability. Announcers, presenters, film, television and stage actors, teachers and state organ staff separately face national proficiency standards. Training tailored to circumstances is triggered by falling short. | `training_scope`, `teacher_grade_unknown`, `ability_without_listed_role` |
+
+Each check concerns the same object and use. Comparable displays and platforms beyond the named examples require separate classification. On the app route alone, a non-government app providing public services qualifies. If that service status is unknown, coverage remains unresolved. Article 17 alone imposes no universal mandate to use the language on every platform.
+
+Enter missing or conflicting evidence as unresolved. A negative trigger establishes no exemption from liability. Annotation adequacy, criteria for prominence, textbook selection, job-specific levels and industry standards under Article 21(3) require separate review. The [existing topic](mapping/constitutional/common-language.md) covers Articles 15, 16, 18, 19, 29, 30 and 31, including audiovisual use, dialect and character permissions, and liability. These permissions are outside the individual checks here. No overall legality assessment is made.
+
+---
+
 ## National Common Language Law · Usage duties, exceptions and legal liability
 
 [National Common Language Law of the PRC (2025 revision)](http://www.npc.gov.cn/npc/c2/c30834/202512/t20251227_450731.html). Adopted 2000-10-31, revised 2025-12-27, in force 2026-01-01. National ID `cn_02_036`. Module `CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability`. Theorem prefix `CnLaw.Semantics.CommonLanguage`.
@@ -6049,6 +6073,33 @@ Under `actor_iff`, the three provisions cover international organizations, forei
 
 ---
 
+## Voter roll challenges, candidate selection and local recall
+
+The [Electoral Law of the National People's Congress and Local People's Congresses of the People's Republic of China](https://www.gjxfj.gov.cn/2020-10/17/c_139960643.htm) (`cn_02_002`) was amended for the seventh time on 2020-10-17. The [amendment](https://www.court.gov.cn/xinshidai/xiangqing/263741.html) took effect on 2020-10-18. The [official list](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) through 2026-08-28 identifies that revision. The excerpts agree with the [Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/806564dfba8d4e23bf132d25a01035fe.pdf), the National Public Complaints and Proposals Administration text and the pinned mirror.
+
+Module `CnLaw.Semantics.Constitutional.Election.Procedure`. References give article and paragraph. Each test covers only the stated conditions and does not certify an election or recall.
+
+| Provision | What changes the result | Proof |
+| --- | --- | --- |
+| 28.1 | Publication 19 days ahead falls short and 21 suffices. At 20 days the result depends on inclusion of the cutoff and remains open if unspecified. | `publication_boundary` |
+| 29.1 | The complaint and decision periods are 5 and 3 days from publication and complaint respectively. Counting the start gives maximum gaps of 4 and 2 days, excluding it gives 5 and 3. For a dissatisfied complainant filing exactly 5 days before the election, cutoff inclusion matters. | `complaint_decision_limits` `suit_boundary` `counting_difference` |
+| 30.2–3 | Parties and people’s organizations may nominate alone or jointly. Each group a voter or deputy signs with needs at least 10 signers. The organizational count or individual’s cumulative count may equal the seats but cannot exceed them. | `nomination_iff` `nomination_unknown` |
+| 31.1–2 | Excess over seats ranges from 1/3 to 1 times the seats for direct elections and 1/5 to 1/2 for indirect elections, inclusive. No compliant individual proposer’s list alone meets either band. | `slate_bounds` `one_proposer_insufficient` |
+| 32.2 | Indirect nominations and deliberation require at least 2 days. Vote directly within the band, hold a preliminary vote above it. The next step below it remains open. With 1 seat and at least 2 nominees even sufficient time cannot yield an in-band shortlist. | `preliminary_route` `preliminary_cannot_reduce` |
+| 44.1–2 | With 3 voters and 2 seats, three totals of 2 exhaust capacity. Totals of 3, 2 and 2 exceed it. The bound scales to repeated groups. Even with 3 seats, nobody can outrank a unanimous candidate. | `two_seat_capacity` `unanimous_rank` |
+| 45.1, 3 | At the initial direct vote, turnout must exceed half the electorate and votes must exceed half the participants. The tied group faces a new vote only if higher ranks leave seats but the group overfills them. | `revote_iff` `revote_unknown` |
+| 50.1–2 | A written request to the county standing committee must give reasons. It takes at least 50 original constituency voters for a county deputy and 30 for a township deputy. | `request_iff` `request_missing` |
+| 53.1 | Recall needs more than half of all original constituency voters. Among 100 voters, 50 signatures clear both numerical thresholds, but 50 votes fall short and 51 suffice. | `recall_boundary` `signatures_not_majority` |
+
+### Checking the boundaries
+
+- Articles 28 and 29 use verified calendar-day gaps from publication through complaint and decision to filing. Verify same-day order separately. Both periods use the same starting-day convention. Backward cutoffs use a separate parameter. With gaps of 5 and 3 days and filing exactly 5 days ahead, changing these conventions changes the results. These are computational assumptions pending checks against applicable local rules. A late decision does not automatically bar filing. Extensions, service and judgment deadlines are outside scope.
+- Article 30 counts distinct nominees in the same constituency or electoral unit. Unknown capacity or no actual nomination leaves the result open. Missing signatures leave the individual route open within the cap. Articles 31 and 32 address regular elections, rounding the lower bound up and upper bound down. Zero seats fail the band and leave the preliminary step open. The special rule for 1 seat in a further election under Article 45 paragraph 4 and by-elections under Article 57 are excluded.
+- Articles 31 and 32 continue the existing review of [single-seat ratios](../../reports/national_300_semantic_audit/02_constitutional_related.md?plain=1#L29) and [shortfalls](../../reports/national_300_semantic_audit/02_constitutional_related.md?plain=1#L535). Actual allocations and election procedures need checking before inferring practical relevance. No legislative defect is asserted.
+- Articles 44 and 45 require independent verification of actors, ballots and ranking. Unverified records, inconsistent headcounts or minimum vote totals exceeding capacity leave the answer open. Passing capacity alone cannot establish ballot validity. The existing single-seat tally remains separate. Articles 50 and 53 use separate signature and approval counts. A count above the electorate or a zero electorate leaves the result open. Meeting and office rules under the Deputies Law and Local Organic Law remain separate.
+
+---
+
 ## Establishing autonomous areas, staffing their organs and approving regulations
 
 The [Law of the People's Republic of China on Regional Ethnic Autonomy](https://xzfy.moj.gov.cn/c/2021-01-06/487588.shtml) (`cn_02_009`) was adopted in 1984. The [2001 amendment](https://zfgb.fujian.gov.cn//7533) took effect on promulgation on 2001-02-28. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 lists this edition. On 2026-12-17 the quoted passages were checked against the Ministry of Justice text and the pinned mirror. They match.
@@ -6126,6 +6177,30 @@ All modeled quotations were verified verbatim against the official NPC publicati
 4. **Art. 35(3) pending legal review**. Both readings assume Art. 35(1) is satisfied and the organization or individual is in China. `domesticComplianceRequired` treats an MFA announcement as a prerequisite for all duties. This additional assumption does not follow from the MFA's duty under Art. 35(2) alone. `domesticComplianceByObject` tests compliance with announced content and with each departmental or regional measure separately. The existence, validity and applicability of each measure require independent verification. The prohibition on violating the resolution and related measures under Art. 35(1) depends only on the common conditions. Without an announcement but with an effective, applicable measure, the first reading returns `.negated` and the second returns `⟨.negated, .established, .established⟩`. If there is no such measure or its status is unknown, only the second component changes to `.negated` or `.undetermined`, respectively.
 
 Inputs use three-valued `FactStatus`. A known negative takes precedence in a conjunction. Otherwise, any unverified prerequisite leaves the result `.undetermined`.
+
+---
+
+## Protecting memorials and determining who may sue for infringements of personality interests
+
+The [Law of the People’s Republic of China on the Protection of Heroes and Martyrs](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f01f57e84ad14981bb095cc865946bd5.html) was adopted on 2018-04-27 and, under Article 30, took effect on 2018-05-01. The [official list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 records the 2018 text. No later amendment or repeal was found through 2026-12-17. The [decision amending fifteen laws on 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not affect this law. The quoted passages on the State Administration for Market Regulation website match the pinned mirror (`lexifina/china-law@8cfb75cf/法律/英雄烈士保护法`).
+
+National identifier `cn_02_045`, module `CnLaw.Semantics.Constitutional.HeroesMartyrs.MemorialAndRemedies`, namespace `CnLaw.Semantics.HeroesMartyrs.MemorialAndRemedies`.
+
+| Article | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 9(1–2) | For non-military sites, both public access and free admission are required. Military management calls for a separate check under military rules. Uncertain management also leaves compliance open. | `access_iff`, `military_review` |
+| 10(2) | Occupation of land or facilities turns on location within the protected area. Damage or defacement turns on whether the object itself is a memorial facility. Unknown categories and a bare plot also classified as the memorial itself require review. | `unclear_property`, `property_boundary`, `facility_boundary` |
+| 10(2), 27(1) | Harmful activity within the protected area requires prompt intervention by the custodian. Only disregard of an actual warning triggers criticism, education and an order to correct by the relevant heroes and martyrs protection or cultural relics department of local government at county level or above, within its remit. Unverified or inapplicable authority remains undecided. | `intervention_iff`, `refusal_boundary`, `correction_iff`, `no_authority` |
+| 17(1–2) | Education authorities must include this subject in the national education system with a focus on young students. Both authorities and schools of all types and levels must include it in teaching and organize commemorative education activities. The first test does not assess schools. | `education_roles`, `education_outside` |
+| 22(2) | The second sentence requires a covered setting and infringement of a name, portrait, reputation or honor by insult, defamation or another means in the same act. Settings beyond public places, the internet, broadcasting, film and publications require separate assessment. | `public_ban_iff` |
+| 25(1–2) | A close relative’s basis for suit does not require public interest harm. The procuratorial route additionally requires such harm and either no close relatives or non-filing by close relatives. Unverified filing is insufficient to establish non-filing. A reported filing despite no relatives leaves the assessment unresolved. | `family_iff`, `public_iff`, `contradictory_filing`, `filing_order` |
+| 26 | The first clause tests means, interests infringed and public interest harm. A relative’s filing defeats the priority condition in Article 25(2) while the civil liability conditions in Article 26 may still hold. | `civil_iff`, `filing_not_immunity` |
+
+Each assessment concerns one facility or the same act concerning one hero or martyr. Evidence supplies location, harm, eligibility and filing status. Unverified or conflicting evidence leaves the individual fact unresolved. Other established facts may still determine the result. Failure to meet a condition does not establish immunity. Article 17 specifies no separate duty to educate service members. Article 9 covers access to military-managed facilities. The final clause of Article 17(2), the specific trademark and advertising prohibition, departmental reporting, legal aid, public security sanctions and criminal liability are outside this assessment.
+
+**Limits of filing priority**　A missing court record does not establish that existing relatives will not sue. Even confirmed non-filing does not establish consent to a procuratorial suit. The [procuratorial public interest litigation rules](https://www.hefeiss.jcy.gov.cn/jwgk/jwxz/202207/t20220707_3741256.shtml), in Articles 90(1)(3), 90(2), 92, 95 and 96, address termination upon objection, the exception for support of a suit, consultation and continuing public interest harm. The model tests only the express conditions of Article 25 and leaves the final decision to the case process. [Civil Code Article 185](https://wb.flk.npc.gov.cn/flfg/PDF/bd53dd912c1048f2aecbaa229238334b.pdf#page=31) provides a comparison on civil liability without extending the model beyond heroes and martyrs. The [promulgation order](https://www.court.gov.cn/zixun/xiangqing/516361.html) for the Procuratorial Public Interest Litigation Law records adoption on 2026-11-06 and commencement on 2027-01-01. The model does not apply it early.
+
+The existing `OnlineProtection` module covers Article 23 duties upon discovering a user’s relevant post (immediate cessation of transmission, disposal measures, prevention of spread, record preservation and reporting) and Article 24 reporting and handling. These proofs and registrations are not repeated.
 
 ---
 
@@ -6267,6 +6342,35 @@ The [Law of the People's Republic of China on Rule-of-Law Publicity and Educatio
 ### Companion-norm check and scope boundaries
 
 As of 2026-12-14, public searches across NPC, MOJ, and SPC channels found no dedicated judicial interpretation or State Council implementing regulation for this Law (national implementation currently relies on the 9th Five-Year Plan 2026–2030, joint ministerial notices, and local regulation revisions). Art. 63 takes fixed Boolean screening inputs. In `FactStatus`, unverified facts remain `.undetermined` and never collapse to `false`; substantive elements of disciplinary sanctions, public security penalties, and criminal liability remain governed by their respective statutes.
+
+---
+
+## Who may legislate first and who resolves conflicts?
+
+The [Legislation Law of the People’s Republic of China](https://hubca.miit.gov.cn/zwgk/zcwj/flfg/art/2023/art_617433c825534c34a1104d67a6254ba2.html) (cn_02_035) was amended for the second time on 2023-03-13. The [amendment](https://wb.flk.npc.gov.cn/flfg/PDF/e4ab62be00d1476d97f65aaa5b56c336.pdf#page=1) took effect on 2023-03-15. Checked on 2026-12-17, the quotations match the pinned mirror `lexifina/china-law@8cfb75cf/法律/立法法`. A search for amendments after 2026-08-28 found no later version. The [decision amending fifteen laws on 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not concern this law.
+
+Module `CnLaw.Semantics.Constitutional.Legislation.CompetenceReview`, namespace `CnLaw.Semantics.Legislation.CompetenceReview`. Parentheses identify paragraphs, with items after the dot. Each query concerns one matter. Missing facts remain open unless other facts already decide the result.
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 11(1.5) | Deprivation of political rights suffices. A compulsory measure or penalty must restrict personal liberty to qualify under this item. | `liberty_iff` |
+| 12 | Items 4 and 5 of Article 11 preclude delegation. Other reserved matters pass only if no law has been enacted and both judicial-system and further exclusions have been ruled out. Arbitration is not automatically classified as judicial. | `liberty_blocks_delegation`, `remaining_subject` |
+| 13(2) | The fifth anniversary meets the ceiling. Later expiry depends on evidence of a different provision in the decision. Missing evidence then leaves the test open, as do invalid or reversed dates. | `five_year_edges`, `invalid_term` |
+| 13(3) | Count back 6 calendar months from expiry. Inclusive and strict readings differ only on that day. Invalid dates or failed subtraction leave the test open. | `report_difference`, `missing_report_date`, `no_window` |
+| 81(1) | Urban and rural development and management, ecological conservation, historical and cultural preservation and grassroots governance are listed. A specific statutory rule controls. An incomplete search, or unresolved classification without further evidence where no override exists, leaves scope open. | `listed_and_override`, `scope_evidence` |
+| 82(2–3) | A city divided into districts must also show local conditions and need, absence of reservation, and no national law or administrative regulation already made. Enactment closes this route even before commencement. | `city_first_iff`, `no_city_shortcut` |
+| 104 | For past facts the bar remains if either a special provision or its purpose of better protecting the rights and interests of citizens, legal persons and other organizations is absent. One confirmed and one unknown leaves it open. Removing the bar alone does not decide application. | `past_bar_iff`, `incomplete_exception` |
+| 105(1–2) | The newer general and older special rules must conflict on the same matter and application must remain undecidable. The NPC Standing Committee adjudicates between laws, the State Council between administrative regulations. Missing evidence does not establish inability to decide. | `referral_iff`, `missing_priority` |
+
+### Can a short delegation leave time to report?
+
+The existing inclusive approach is tested alongside a strict reading. Add 5 calendar years to a reference day excluded from the period or subtract 6 calendar months from expiry. The calculation uses the last day of the target month if necessary and makes no holiday adjustment. On these assumptions, 2024-02-29 yields 2029-02-28 and 2029-03-01 exceeds the default ceiling.
+
+Expiry on 2024-08-31 gives a cutoff of 2024-02-29. Both readings accept a report 1 day earlier and reject one a day later. If authority begins on 2024-04-30, every report on or after that date is late. If authority begins on the cutoff, the inclusive reading still allows that day. Whether implementation can be reported then requires separate review. This supplements the [Article 13 short delegation review](../../reports/national_300_semantic_audit/02_constitutional_related.md#L77) and establishes timing only. Classification as a legislative defect remains open.
+
+### Limits
+
+Article 12 checks the subject of delegation by the National People’s Congress (NPC) or its Standing Committee to the State Council. Actual need, the decision and exercise of power require separate checks. Article 13 covers the ceiling and timing only, leaving substitute terms, report contents and renewal outside scope. Articles 81 and 82 concern subject matter and prior legislation by a district-divided city’s people’s congress or its standing committee. Starting authority, compatibility, approval and other routes are separate. Article 104 covers the listed instruments. Article 105 labels each route with its authority and requires an established trigger. Existing work covers the same-issuer principles of Article 103. Under Article 106 paragraph 1 item 1 the issuing body resolves a newer general and older special conflict for local regulations or rules from that same body. No duplicate entry is made.
 
 ---
 
@@ -6482,6 +6586,36 @@ Module `CnLaw.Semantics.Constitutional.NationalEmblem.Display`, namespace `CnLaw
 
 ---
 
+## Does flying the flag at half-mast also permit draping it over the deceased?
+
+The [National Flag Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html) (national catalogue `cn_02_018`) was amended for the second time on 2020-10-17. [Presidential Order No. 59](https://www.court.gov.cn/xinshidai/xiangqing/263741.html) gives 2021-01-01 as the effective date of the amendment. The excerpts match the pinned mirror `lexifina/china-law@8cfb75cf/法律/国旗法`. The national committee of the political consultative conference starts on a separate line in Article 5 item 2. The catalogue skeleton assigns items 3 and 4 to `2.3` and `2.4`. The [model](../../CnLaw/Semantics/Constitutional/NationalFlag/Display.lean) follows the continuous official list at `1.3` and `1.4`.
+
+After death, an outstanding contribution to world peace alone allows referral for a half-mast decision. Draping requires a separate qualifying ground. A negative result concerns only the condition tested. Enter unresolved or contradictory evidence as unknown. The [registered theorems](../../data/semantic_coverage/national-flag-display.json) use the namespace `CnLaw.Semantics.NationalFlag.Display`.
+
+| Article | Test and boundary | Proof |
+| --- | --- | --- |
+| 5 items 1–4 | Listed sites and institutional locations have a daily duty. Airports, ports, railway stations and other border crossings require entry or exit status. Border and coastal posts qualify independently. | `daily_grounds`, `airport_or_post` |
+| 15(1) | After death, check offices and outstanding contributions separately. Both groups may apply. | `mourning_grounds` |
+| 15(2) | A national memorial ceremony suffices independently. For severe natural disasters, public health emergencies and other misfortunes, check whether the event caused exceptionally heavy casualties. This tests grounds for discretionary display only. | `memorial_or_casualties` |
+| 15(3)–(4) | For paragraph 1 items 3–4 or paragraph 2, a relevant State Council department or a provincial, autonomous region or directly administered municipal government reports first. The State Council decides. A state-established funeral body or the State Council sets the date and place. Scheduling cannot replace approval. | `approval_iff`, `schedule_without_approval` |
+| 16(1) | During a mourning ceremony the flag may cover the deceased’s body, coffin or urn if the person falls under Article 15 paragraph 1 items 1–3, is a martyr or otherwise qualifies under state rules. Item 4 alone is insufficient. | `covering_iff`, `fourth_item` |
+| 17(3) | When flown alongside other flags, a central, higher or prominent position suffices. Without confirmed simultaneous display, the assessment remains open. | `placement_iff` |
+| 18(2) | Reach the top before lowering to half-mast and again before final descent. The gap from the flag’s top to the pole’s top must equal 1/3 of the pole length. For length 9, only 3 among gaps 2, 3 and 4 qualifies. | `sequence_iff`, `third_neighbors` |
+| 18(2) | Missing integer readings in a common unit, zero length or an excessive gap leave the ratio open. A gap equal to the positive length fails. A known missed ascent defeats the full sequence even without readings. | `invalid_measurement`, `missing_measurement` |
+| 19(1) | Damage, soiling, fading or failure to meet specifications bars display or use. Inverted hanging, inverted insertion and other disrespectful methods independently trigger the ban. | `flag_ban_iff` |
+| 20 | The flag and its design are covered. Trademarks, patented designs and commercial advertising each trigger the ban. Check private funerals and other inappropriate circumstances separately. | `use_ban_iff` |
+| 20 / 16(1) | Assume ceremonial draping alone and no other inappropriate circumstance. If Article 16 conditions hold and the event also qualifies as a private funeral, both findings stand and the combined assessment remains open. | `funeral_overlap` |
+| 23 | Check public setting, intent, insult to the national flag and the means used, including unlisted means. Minor cases go to the detention branch, others to criminal review. No routing without confirmed common conditions and a severity finding. Fading alone does not establish intent. | `common_iff`, `route_split`, `faded_without_intent` |
+| 23 | For minor cases check only the ceiling for detention proposed by public security organs. The inclusive 15-day cap admits 14 and 15 days and excludes 16. A different authority, missing days or 0 days leaves the check open. Positive duration is an input convention. | `detention_iff`, `detention_missing`, `detention_edges` |
+
+For Article 5(2), the model uses the registered identifier of the CPC Central Committee solely to identify the name. The CPC Central Commission for Discipline Inspection has no separate registry entry. The model retains the quoted name and checks its location independently without assigning an organization identifier.
+
+Article 5 applies every day. Article 6 paragraph 1 separately lists institutions such as local people’s governments for working days. Even as a State Council department, the Ministry of Foreign Affairs has an independent daily basis under Article 5. The [school topic](mapping/constitutional/national-flag.md) covers school duties under Article 6, festivals under Article 7, weather under Article 13 and school ceremonies under Article 14. This topic does not register those 4 articles or assess times, geographical reach of half-mast decisions, diplomatic protocol, recovery of flags or actual sanctions.
+
+**Facts and scope for review**. The report and decision must concern the same matter. If different bodies set the date and place separately, leave the joint finding open. A private funeral that also qualifies as a mourning ceremony is a hypothetical test. Verify the nature of the event and any special rules. For example, Article 4 of the [Measures for the Burial of Martyrs](https://www.mva.gov.cn/gongkai/zfxxgkpt/zhengce/guizhang/202212/P020221222719677076346.pdf) (revised 2022-11-30, effective 2023-02-01) requires the national flag on a martyr’s urn or coffin and separately regulates Party and military flags. The model does not compute those rules. The example establishes no statutory conflict or drafting defect.
+
+---
+
 ## Must a school hoist the national flag when a major holiday falls on a rest day?
 
 The [National Flag Law of the People's Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e1206b52a484dfdba6ea8b76d75a7f0.html) was amended for the second time on 2020-10-17. The [amending decision](https://www.court.gov.cn/xinshidai/xiangqing/263741.html) took effect on 2021-01-01. The [Lean model](../../CnLaw/Semantics/Constitutional/NationalFlag/School.lean) uses namespace `CnLaw.Semantics.NationalFlag`. Unverified facts remain undetermined. Absence of a duty under one provision implies no prohibition.
@@ -6496,6 +6630,30 @@ The [National Flag Law of the People's Republic of China](https://www.samr.gov.c
 Suppose National Day falls on a school rest day. The school belongs only to the second group, conditions permit hoisting and the weather is normal. Article 6 supplies no routine duty, but Article 7 requires hoisting. Change only capacity to absent and neither ground applies. Change only the weather to severe and omission is permitted. A daily exception alone does not settle the weekly ceremony count.
 
 Reviewers should check institutional status, suitable conditions, severe weather and weeks straddling vacations. The model leaves timing, ceremony quality and liability open. No legislative defect is claimed.
+
+---
+
+## National security decisions, review powers and limits on restrictions
+
+[National Security Law of the People’s Republic of China](https://www.szns.gov.cn/xxgk/bmxxgk/qsfj/xxgk/zcfg/zcfgjgfxwj/content/post_10698811.html) · cn_02_040 · effective 2015-07-01 · [validity record](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201507/t20150727_781243.html). The cited text matches the pinned mirror.
+
+Module `CnLaw.Semantics.Constitutional.NationalSecurity.Duties` · namespace `CnLaw.Semantics.NationalSecurity.Duties`
+
+| Article | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 35.1–2 | The National People’s Congress (NPC) decides questions of war and peace. Its Standing Committee may decide on a declaration of war during an NPC recess given armed attack or the need to fulfil a treaty on joint defence against aggression. | `war_roles` |
+| 35.2, 37 | The Standing Committee decides on a state of emergency nationwide or in individual provinces, autonomous regions or municipalities as a whole. The State Council decides for parts of such units under law. Unknown territory leaves jurisdiction open. | `territorial_split`, `unknown_area` |
+| 64 | An exceptionally serious event must endanger national security. Check the specific need, allocation of powers, remaining authority and procedure. Partial mobilization still goes to the Standing Committee even though an emergency in part of a provincial unit goes to the State Council. | `regional_area_decision`, `no_area_no_routing`, `mobilization_needs`, `outside_deciders` |
+| 36 | For a presidential declaration or mobilization order, check for a valid prior NPC or Standing Committee decision supporting that act. A State Council decision alone does not satisfy this test. | `matching_basis`, `council_alone` |
+| 38 | The Central Military Commission’s unified command clause requires both military action and a national security purpose. It does not establish decision-making authority under Article 64. | `command_not_decision` |
+| 40.1–2 | Local people’s congresses and their standing committees ensure observance and implementation within their jurisdictions. The county-level minimum applies only to standing committees. Local government management requires territorial and legal grounds. | `county_qualifier`, `separate_management` |
+| 59 | Foreign investment, specified items, key technologies, network information technology products or services, construction projects involving national security, and other major matters or activities all require actual or potential impact. Significance in the residual category needs evidence. | `review_iff`, `residual_risk` |
+| 60 | After confirming scope and central department status, check separate statutory or administrative regulatory authority to decide and to give an opinion. Evidence of the latter leaves the former dependent on its own evidence. | `decision_iff`, `opinion_only` |
+| 83 | When national security work requires special measures restricting citizens’ rights and freedoms, lawful conduct and compliance with the limit of actual need are both required. The combined test remains visible when applicability is uncertain. | `restrictions_iff`, `need_limit` |
+
+Read with [the 2018 Constitution](https://www.cac.gov.cn/2018-03/22/c_1122572643.htm), Articles 67(19)–(21), 80 and 89(16). For each matter, use the same territory and stage. Enter unresolved or conflicting evidence as undetermined. An actor outside the branch leaves the result open. A failed condition concerns only that test.
+
+The model leaves specific procedures, the content of prior decisions, sector-specific review authority and the actual limit of need to external evidence. It does not decide how supervision is allocated under Article 60, confer powers under Article 83 or revisit protection and benefits under Articles 80–81. Independent comparison with extracted rules and legal review remain pending.
 
 ---
 
@@ -6595,6 +6753,33 @@ Module `CnLaw.Semantics.Constitutional.PeopleAssessors.Panel`, namespace `CnLaw.
 The [Supreme People's Court interpretation](https://www.court.gov.cn/fabu/xiangqing/154792.html) (Fa Shi [2019] 5, effective 2019-05-01) separately addresses timing, alternates and specialist rosters in Article 3 and excluded cases and prior mediation in Articles 5 and 6. Articles 9 and 13 address treating inseparable issues as fact and recording opinions on law in seven-member panels. This module reuses existing voting roles. The Article 22 majority proof remains registered only in `CnLaw.Semantics.Constitutional.PublicOffice.Deliberation`.
 
 [Joint reply (II)](https://www.court.gov.cn/zixun/xiangqing/488991.html) (Fa [2025] 247), question ten, addresses incidental civil public interest claims in first-instance criminal proceedings before primary courts. Classify the proceedings as criminal. The incidental claim alone does not trigger Article 16 item 2. Whether three members suffice requires separate review. For remands and retrials in question eleven, determine the applicable procedure first. These materials guide inputs and are not separately formalized. Social impact and classification under item 4 require case-specific judgment. No legislative defect is claimed.
+
+---
+
+## Selecting procurators, correcting appointments and avoiding conflicts of office
+
+Whose approval follows a local chief procurator’s election? May spouses serve as rank-and-file procurators in different departments of the same procuratorate? The model examines the procedure and the restrictions separately.
+
+The [Ministry of Justice text of the Procurators Law](https://xzfy.moj.gov.cn/c/2021-01-06/487587.shtml) (`cn_02_027`, revised 2019-04-23, effective 2019-10-01) corresponds to [entry 27 in the NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=5). Compared with the pinned mirror `lexifina/china-law@8cfb75cf/法律/检察官法`, the Ministry uses half-width rather than full-width parentheses around item numbers in Articles 24 and 25. The quoted text matches after omitting the printed item numbers.
+
+Module `CnLaw.Semantics.Constitutional.ProcuratorOffice.SelectionAndRecusal`. Each assessment concerns one candidate, procedure or pair of people. An unverified or inapplicable subject yields no conclusion. Missing evidence stays unresolved unless other facts suffice to establish or exclude the condition. Failure to satisfy a condition does not establish immunity, invalidity or disciplinary liability.
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 14(1) | First appointments require competitive nomination from qualified candidates, examination, assessment and standards of integrity and ability. Nomination does not establish appointment. | `nomination_iff` |
+| 15(2) | In addition to general qualifications, lawyers need at least 5 years of actual practice, substantial experience and good standing. Law teachers and researchers need an intermediate or higher professional title, at least 5 years in teaching or research, outstanding research ability and corresponding results. With verified full years, 4 falls short while 5 and 6 meet the minimum. Unknown duration prevents confirmation. The two routes return separate results. | `years_iff`, `selection_iff`, `missing_years` |
+| 18(3)–(4) | For a local chief, election by the local people's congress precedes reporting to the next higher chief, who submits the matter to the standing committee at that higher level for approval. Affirming a later linked step while denying its prerequisite leaves the record unresolved. | `approval_iff`, `election_alone`, `disputed_approval` |
+| 21 | Either ineligibility or a procedural violation in a chief's election empowers the next higher chief to propose withholding approval to the standing committee at that chief's level. Exercise and outcome remain separate. | `motion_iff` |
+| 22 | Discovery of an appointment violating eligibility requirements obliges the appointing authority to revoke it. A superior procuratorate discovering this at a lower office must also require that office to seek revocation from the appointing authority. Denying any discovery while affirming discovery by the superior leaves both duties unresolved. | `correction_iff`, `contradictory_discovery` |
+| 24(1), all items | Marriage, direct blood relationship, collateral kinship within 3 generations or close affinity suffices. Counting from a common ancestor includes generations 2 and 3, excludes 4 and flags counts below 2. Check chiefs and deputies with committee members, chiefs and deputies with ordinary procurators in the same office, ordinary procurators in one department, and chiefs and deputies at adjacent superior and subordinate offices. | `generation_boundary`, `missing_generation`, `kin_iff`, `peer_difference`, `leadership_pairs`, `inconsistent_location` |
+| 25(1), both items | For one spouse, parent or child, check partnership or founding status at a local law firm, representation or defence as a lawyer in the district, and other paid legal services to litigants there. Any applicable route requires recusal from office. | `recusal_iff`, `paid_difference`, `outside_subject` |
+
+### Two questions for legal review
+
+- Under Article 24 item 2, a group-wide bar catches spouses holding only ordinary posts in different departments of one office. Giving item 3 independent effect by reading item 2 as pairing leaders with ordinary procurators leaves this pair outside the bar. Both readings bar them in the same department. Multiple posts are possible. One department implies one office. The model flags conflicting locations, simultaneous chief and deputy records for one person, simultaneous chiefs in one office and inconsistent collateral generation data.
+- Under Article 25 item 2, both service routes concern the district. Suppose the relative supplies other paid legal services to a litigant outside a lawyer capacity, with no firm-based trigger. Recusal follows if lawyer capacity qualifies only representation and defence. It does not follow here if that qualifier extends to other services. [Item 3 of the Supreme People's Procuratorate list](https://www.spp.gov.cn/zdgz/202110/t20211020_532942.shtml) uses similar wording. Neither question is classified as a legislative defect.
+
+Existing work covers Articles 12, 13 and 37. The general 5 years of legal work, potentially reduced to 4 or 3 for specified degrees, cannot replace Article 15 occupational experience. The 2-year restriction on acting as a lawyer is separate from the former office's case restriction, which has no 2-year cap and includes guardian and close-relative exceptions. The Judges Law serves only as a comparison.
 
 ---
 
@@ -7000,6 +7185,28 @@ Each assessment covers one positive debt in fen or one identified asset. The pro
 
 ---
 
+## Bankruptcy petitions, review deadlines and options after acceptance
+
+[Enterprise Bankruptcy Law of the People's Republic of China, Ministry of Justice text](https://xzfy.moj.gov.cn/c/2021-01-06/487747.shtml) (`cn_03_020`, promulgated 2006-08-27, effective 2007-06-01). The quotations match the pinned mirror `lexifina/china-law@8cfb75cf/法律/企业破产法`. A search on 2026-12-17 found no promulgated replacement. The [second-reading draft](https://www.xinhuanet.com/legal/20260825/2f0aba01239a4ef0a40359d5360b74b1/c.html) is excluded.
+
+Module `CnLaw.Semantics.CivilCommercial.Bankruptcy.PetitionReview`, namespace `CnLaw.Semantics.Bankruptcy.PetitionReview`. Each test concerns one enterprise legal person and one case. Apply a role-specific result only after verifying the applicant's identity and capacity. Each result covers only the stated conditions. Missing facts leave a question open when they could change the answer.
+
+| Provision | Facts, effect and boundary | Proofs |
+| --- | --- | --- |
+| 2(1)–(2) | Inability to pay debts due must coincide with either insufficient assets or a manifest lack of repayment capacity. A clear prospect of losing repayment capacity independently supports reorganization. | `cause_iff`, `rescue_absent` |
+| 7(1)–(2), 70(1) | For direct reorganization, risk alone with the ability to pay debts due satisfies the debtor's financial test only. Conversely, inability to pay debts due suffices for the creditor's filing test. The debtor's test requires further facts. | `risk_only`, `unpaid_only` |
+| 10(1)–(3) | For creditor petitions the court has 5 days from receipt to notify the debtor. A debtor raising an objection has 7 days from receipt of notice. The court has 10 days from expiry of the objection period to rule. Other petitions allow 15 days from receipt. Each limit includes its last day. | `notice_limits`, `ordinary_limits`, `missing_clocks` |
+| 10(3) | Special circumstances requiring more time and approval by the next higher court permit an extension. Exercising it adds 15 days to the ruling limits, giving 25 and 30 days. With permission established but exercise unknown, days 11 through 25 on the first route remain unresolved. A recorded extension without verified permission also remains unresolved. | `permission_iff`, `extended_limits`, `extension_uncertain`, `unsupported_extension` |
+| 11(1), 12(1) first sentence | Serve the applicant within 5 days of either ruling. Refusal also requires reasons. Established omission of reasons defeats the combined test even with unknown service timing. | `service_limits`, `missing_service` |
+| 70(2) | After acceptance of a creditor's liquidation petition and before declaration of bankruptcy, the debtor may seek reorganization. A capital contributor must also hold at least 1/10 of registered capital. For 10k fen of capital and positive integer k, k−1 fen falls short while k and k+1 fen qualify. Missing figures, zero capital or a contribution exceeding capital leave the ratio unresolved. | `stake_unknown`, `stake_iff`, `conversion_iff`, `one_fen` |
+| 95(1)–(2), 70(2) | A debtor seeking settlement in this interval must present a draft agreement. The test does not require an initial creditor liquidation petition. A declaration recorded alongside confirmed non-acceptance leaves both routes unresolved. | `settlement_iff`, `different_origins`, `inconsistent_record` |
+
+Inputs are legally counted days. Verify starting events, deadline adjustments, chronology and exclusion of time for supplements or corrections under [Article 7 of the Supreme People's Court's Bankruptcy Interpretation (I)](https://www.court.gov.cn/fabu/xiangqing/3158.html) externally. Notification and receipt require separate evidence. Adding the periods cannot establish a single deadline.
+
+The model leaves open whether risk alone supports settlement or liquidation. It does not decide acceptance, dismissal, appeals, reorganization approval or settlement recognition. The different original-petition conditions in Articles 70 and 95 follow the text and do not establish a legislative defect.
+
+---
+
 ## Redemption of pledged property or property held under a lien
 
 `CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyRedemption.lean` covers both paragraphs of [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) Article 37 (adopted in 2006, effective 1 June 2007). It concerns the administrator recovering the debtor’s property. Under `outside_iff`, `assess` returns `none` exactly when the court has yet to accept the petition, the security interest is invalid, the secured claim is zero or the current market value is unknown.
@@ -7359,7 +7566,7 @@ This does not assert that current law necessarily lacks a remedy. It asserts tha
 | Members convene themselves | Art. 26 makes the assembly the organ of power; Art. 27(2) states no signature threshold or procedure | `unverified` |
 | Representative assembly exercises item 4 | Art. 28(4) does not exclude item 4; but the representative assembly is itself convened by the council | `unverified` |
 
-`candidate_outcomes_differ` proves that the literal reading and the articles-based alternative reach opposite results on the same case: the council refuses to convene, but a convener designated by the articles has convened; notice, attendance, a qualified presider, one person one vote and forty of sixty votes are all satisfied. The literal reading denies a valid recall; the articles-based candidate affirms it. `no_verified_conclusion` shows that, because every candidate is unverified, the candidate set yields no unique current conclusion. The result demonstrates interpretive divergence and a pending-review state only; it does not present any candidate as current law or classify a legislative defect.
+`candidate_outcomes_differ` proves that the literal reading and the articles-based alternative reach opposite results on the same case: the council refuses to convene, but a convener designated by the articles has convened; notice, attendance, a qualified presider, one person one vote and forty of sixty votes are all satisfied. The literal reading denies a valid recall; the articles-based candidate affirms it. `no_verified_conclusion` shows that, because every candidate is unverified, the candidate set yields no unique current conclusion. The result demonstrates interpretive divergence and a pending-review state only; it does not present any candidate as current law or classify a legislative defect. Fifteen new public disagreement theorems complete the matrix: fourteen supply the remaining fourteen pairs, and another re-proves the literal–articles pair on the same compact witness set, so `compactWitnessA`, `compactWitnessB` and `compactWitnessC` cover all `C(6,2)=15` pairs among the six candidates. Their Boolean signatures across these three synthetic witnesses are literal `100`, articles `010`, supervisory board `001`, government order `011`, members themselves `101`, and representative assembly `110`; all six are distinct. The original `candidate_outcomes_differ` is retained unchanged. Two Boolean witnesses yield at most `2²=4` signatures and cannot distinguish six candidates, so three witnesses attain the Boolean information-theoretic lower bound. This concerns only the size of the chosen synthetic witness set; it does not claim a unique optimal test set in the real fact space or alter the legal-review status of any candidate.
 
 ### 3. Synthetic regressions
 
@@ -7387,6 +7594,30 @@ Questions for legal review:
 8. What is the scope of “close relatives”, what exceptions does “generally” allow to the five-to-fifteen-household rule, and how is an “appropriate number of women representatives” determined?
 
 All these questions await legal review. This module does not classify any candidate as a legislative defect, interpretive gap or deliberate leave, and does not present a formal result as an authoritative interpretation.
+
+---
+
+## Which conditions must a rural collective economic organization check at formation and division?
+
+The [PRC Law on Rural Collective Economic Organizations](https://nyncw.sh.gov.cn/fl/20250430/dd5888fc8fe649b8b4f213fc972d9b7a.html) (`cn_03_024`) was adopted on 2024-06-28 and took effect on 2025-05-01 under Article 67. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 lists this version under civil and commercial law, item 24. On 2026-12-17 the cited passages in the Shanghai Municipal Agricultural and Rural Affairs Commission text matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/农村集体经济组织法`.
+
+Module `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.FormationAndDivision`. Assess each fact for the same organization and transaction as established, negated or undetermined. Record conflicting evidence as undetermined. One disproved necessary condition defeats the conjunction.
+
+| Provision | What changes the result? | Proofs |
+| --- | --- | --- |
+| Arts. 19(1), 20(1) | Check all five requirements covering members, collective property, charter, name and domicile, and governing bodies. Omission of changes and deregistration defeats the seven-part charter check. Determine any other required contents case by case. | `formation_iff`, `charter_iff` |
+| Art. 32(1) | An organization with few members may appoint 1 or 2 individual supervisors. Counts of 0 and 3 fail. An unknown count remains unresolved even if the organization qualifies as small. | `alternative_iff`, `alternative_edges` |
+| Arts. 23(1), 24(1) | Both require an inventory and verification of assets. A merger requires a balance sheet and property list. Division requires allocating property and separating claims and debts on that basis. | `accounts_iff` |
+| Arts. 23(2), 24(2) | Check each merging party’s members’ assembly decision or the original organization’s decision on division. Check subsequent review by the competent township government or subdistrict office, then submission to and approval by a local government at or above county level. | `merger_iff`, `division_iff`, `additional_party` |
+| Arts. 23(3), 24(3) | Check notice to each creditor. Same-day notice after approval counts as 0. Counts of 9 and 10 days are timely, 11 is late. Unconfirmed approval or an unknown count leaves timeliness unresolved. | `notice_iff`, `notice_edges`, `no_approval_clock` |
+| Art. 24(4) | For each pre-division claim or debt, follow a written repayment agreement already reached with the relevant creditor or debtor by division. Apply statutory joint and several rights or liabilities only after checking all candidates and ruling each out. | `agreement_iff`, `joint_iff`, `found_agreement` |
+| Arts. 36(2), 40(1) | Income rights in collectively owned operating assets may be quantified as shares for the organization’s own members. A plan that also divides the property itself among individual members still triggers the prohibition. | `partition_iff`, `quantification_iff`, `shares_do_not_override` |
+
+A written agreement reached after division and an oral agreement made by division cannot supply each other’s missing conditions, even with the correct counterparties. An incomplete search with no qualifying agreement leaves both outcomes unresolved. An applicable agreement may itself provide for joint and several liability.
+
+**Scope**  Membership, other charter requirements, whether members are few and the operating asset classification under Article 40(2) require external assessment. The cited part of Article 32 sets no supervisory board size or term. The existing assembly module covers the usual council size and term in Article 29. Completing the allocation steps does not prove every disposition lawful. Distribution amounts are outside scope.
+
+Verify the order of steps independently of the fact of approval. For actual notices after approval, determine the starting point, extensions and completion externally. Under the [Trial Measures for Registration](https://nynct.hlj.gov.cn/nynct/c115424/202610/c00_31982481.shtml) effective 2026-11-01, the 30-day deregistration application period in Article 15 and the registrar’s announcement invalidating the old certificate in Article 16 are separate from the 10-day creditor notice. The model does not decide the validity of registrations, resolutions or agreements.
 
 ---
 
@@ -10065,6 +10296,35 @@ Even when a false ad is ruled out, a recommendation in other false publicity can
 
 ---
 
+## Implementing Regulation of the PRC Law on the Protection of Consumer Rights and Interests (State Council Order No. 778, issued 2024-03-15, effective 2024-07-01): Operator Obligations, Complaint and Mediation Procedures, and Penalty Boundaries
+
+Grounded in the [Implementing Regulation of the PRC Law on the Protection of Consumer Rights and Interests](../../corpus/consumer_protection_impl.md) (State Council Order No. 778, edition date 2024-03-15, effective 2024-07-01, 53 articles), covering Articles 7–22, 24, 44–47, and 49–51. The regulation uses edition identity `⟨"consumer_protection_impl", "2024-03-15"⟩`, matching `edition_consumer_protection_impl_2024_03_15` in `CnLaw.Generated.ValidityEvents`. Both modules use three-valued `FactStatus`, integer amounts in `fen`, and `Option Nat` day counts, keeping unverified facts fail-closed at `.undetermined`; the exact output meaning of each model is stated in its `LegalModel.conclusion` and module header.
+
+| Statutory Provision & Subject | Normative Scope & Modeling Notes | Lean 4 Symbols | Core Proved Theorems and Boundary Cases |
+|---|---|---|---|
+| Art. 7: safety assurance for paid and free goods/services; special notice for free defective goods | Both paid and free supply carry the safety duty; a free defect that does not violate mandatory rules and does not affect normal use must be truthfully disclosed before supply. | `freeSafetyBreach`, `freeDefectNoticeBreach` | `free_safety_iff`, `free_defect_notice_iff`, `free_defect_conditions_exclude_notice` |
+| Art. 8: measures for defective goods/services and recall duties | Upon discovering a defect, the operator must stop sale, warn, recall, render harmless, destroy, or stop production as applicable; recall distinguishes the trigger from five duties (plan, publish information, inform rights, keep complete records, bear necessary costs); sellers and related operators must assist and cooperate. | `defectMeasures`, `recallDuties`, `recallAssistBreach` | `defect_measures_iff`, `defect_measures_breach_iff`, `recall_trigger_iff`, `recall_duties_iff`, `recall_missing_costs_not_compliant`, `recall_assist_iff` |
+| Arts. 9–10: false advertising, differential pricing, price labeling and auto-renewal | Prohibits false or misleading advertising and differential pricing through algorithms or other means under equal transaction conditions; price labels must be complete, accurate and prominent; auto-renewal must prominently remind the consumer before acceptance and before the renewal date. | `advertisingBreach`, `differentialPricingBreach`, `priceLabelBreach`, `autoRenewalBreach` | `advertising_breach_iff`, `differential_pricing_iff`, `differential_pricing_unknown_consumer_knowledge`, `price_label_breach_iff`, `auto_renewal_breach_iff`, `auto_renewal_requires_both_notices` |
+| Arts. 11–12: freedom of choice and performing promises | Prohibits forced bundling or restricting the choice of other goods/services; bundled sales must be prominently brought to the consumer's attention; promises made about goods/services must be performed. | `choiceViolation`, `promiseBreach` | `coercion_breach_iff`, `bundle_notice_breach_iff`, `lawful_bundle_still_notice`, `promise_breach_iff`, `promise_unknown_not_presumed` |
+| Arts. 13–14: identity disclosure, lease/lessor management, platform dispute handling, livestream advertising duties | Offline and online operators must truthfully identify themselves; a lessee operating a counter or premises must display the lessor's true name and mark; lessors must verify and manage; platforms must build dispute-handling mechanisms and disclose necessary information in litigation; livestream marketing follows advertising-law duties. | `premisesIdentityBreach`, `distantIdentityBreach`, `rentalIdentityBreach`, `lessorManagementBreach`, `platformDisputeBreach`, `liveAdDutyBreach` | `premises_identity_breach_iff`, `distant_identity_breach_iff`, `distant_identity_self_only`, `rental_identity_breach_iff`, `lessor_management_breach_iff`, `platform_system_breach_iff`, `platform_disclosure_breach_iff`, `platform_no_dispute_no_disclosure_duty`, `live_ad_duty_breach_iff` |
+| Arts. 15–17: inducing elderly consumers, minors' online games, standard-form clauses | Prohibits inducing elderly consumers to buy unsuitable goods/services through false advertising; online game services must implement anti-addiction rules and verify identity; standard-form clauses must not unfairly exclude or restrict consumer rights, reduce or exempt operator liability, or aggravate consumer liability. | `elderInducementBreach`, `minorGameBreach`, `formatClauseBreach` | `elder_inducement_iff`, `elder_inducement_unsuitable_required`, `minor_game_rules_breach_iff`, `minor_game_management_breach_iff`, `format_clause_breach_iff`, `format_clause_reasonable_excludes_breach` |
+| Art. 18: three-guarantee periods and refund price | Agreed periods may not be shorter than national requirements; the period runs from delivery or completion of service, or from installation completion where separate installation is required; replacement restarts the period; repair time is excluded; refund follows the documented price unless the operator proves a different price actually paid. | `warrantyFloor`, `warrantyStartWithin`, `warrantyReplacementWithin`, `warrantyRepairExcludedWithin`, `refundPrice` | `warranty_floor_iff`, `warranty_floor_edges`, `warranty_install_start_iff`, `warranty_delivery_start_iff`, `warranty_replacement_restarts`, `warranty_repair_exclusion_iff`, `warranty_repair_inconsistent`, `refund_price_proved_different`, `refund_price_default_invoice`, `refund_price_missing` |
+| Arts. 19–21: unconditional returns, deposits, closure/relocation notice | Unconditional-return exceptions must be prominently marked, default consent is prohibited, and refusal without confirmation is prohibited; unboxing for inspection does not affect merchantability; deposit terms, return method, period and conditions must be stated and followed; closure or relocation requires 30-day advance notice to consumers. | `returnScopeBreach`, `returnMarkingBreach`, `openedGoodsReturnBreach`, `depositAgreementBreach`, `depositRefundBreach`, `closureNoticeBreach` | `return_scope_breach_iff`, `return_marking_breach_iff`, `return_default_option_breach_iff`, `return_refusal_breach_iff`, `confirmed_exception_lawful_refusal`, `opened_goods_return_breach_iff`, `deposit_agreement_breach_iff`, `deposit_refund_breach_iff`, `closure_notice_iff`, `closure_notice_edges` |
+| Arts. 22 and 24: prepaid consumption, collection stop and balance refund, commercial communications and telemarketing | Prepaid contracts must specify goods/services, price, refund method, etc.; performance must not lower quality; failure to perform as agreed requires continued performance or refund; material business risk requires stopping prepayment collection; closure requires advance notice and refund of unused balance; commercial communications must be labeled and prominently notified, telemarketing requires consent and an opt-out, and must stop after explicit refusal. | `prepaymentContractBreach`, `prepaymentPerformanceBreach`, `prepaymentRemedyBreach`, `stopCollectionBreach`, `prepayClosureNoticeBreach`, `unusedBalanceRefund`, `commercialContactBreach`, `cancellationBreach` | `prepayment_contract_breach_iff`, `prepayment_performance_breach_iff`, `prepayment_remedy_breach_iff`, `prepayment_only_remedy_missing`, `stop_collection_breach_iff`, `prepay_closure_notice_breach_iff`, `unused_refund_gap_iff`, `unused_refund_gap_amount`, `unused_refund_edges`, `commercial_contact_breach_iff`, `cancellation_breach_iff`, `cancellation_method_required_even_without_request` |
+| Arts. 44–45: operator complaint-handling mechanism and mediation organizations' timely handling | Art. 44(1) requires operators to establish a convenient, efficient complaint-handling mechanism and timely resolve consumer disputes; Art. 44(2) encouragement of first-question responsibility, advance compensation and online dispute resolution is not modeled as a mandatory duty; Art. 45 requires consumer associations or lawfully established mediation organizations to handle mediation requests promptly. | `complaintMechanismBreach`, `mediationOrganizationTimelyBreach` | `complaint_mechanism_breach_iff`, `complaint_mechanism_edges`, `mediation_organization_timely_breach_iff`, `mediation_organization_edges` |
+| Art. 46(1)–(2): complaint elements, 7-working-day processing and notice, rejection notice | A complaint requires four elements: true identity information, a clear respondent, a specific request and factual basis; the administrative department must process and notify the consumer within 7 working days of receipt; a decision not to accept must state reasons and other dispute-resolution channels. | `complaintAdmissible`, `complaintProcessingTimely`, `rejectionNoticeBreach` | `complaint_admissible_iff`, `complaint_admissible_missing_basis`, `complaint_admissible_edges`, `complaint_processing_timely_iff`, `complaint_processing_missing_days`, `complaint_processing_edges`, `rejection_notice_breach_iff`, `rejection_notice_edges` |
+| Art. 46(3)–(4): 60-day mediation deadline, exclusion of appraisal/testing time, termination, delegated mediation with dual consent | Where both parties consent to mediation, it must conclude within 60 days from acceptance, excluding appraisal and testing time; unsuccessful mediation must be terminated; delegation to a consumer association or other mediation organization requires consent of both consumer and operator. | `mediationDeadlineWithin`, `mediationFailureTerminationBreach`, `delegationWithoutConsentBreach` | `mediation_completed_within_iff`, `mediation_overdue_not_compliant`, `mediation_deadline_edges`, `mediation_deadline_missing`, `mediation_failure_termination_breach_iff`, `mediation_termination_edges`, `delegation_without_consent_breach_iff`, `delegation_without_consent_edges` |
+| Art. 47: negotiated or designated appraisal/testing institutions and sampling inspection | The parties may agree on an appraisal/testing institution; only when agreement is impossible may the administrative department designate one; major, complex disputes involving numerous consumers may enter sampling inspection, and the entrusted institution must have corresponding qualifications; the module treats the three scope elements as cumulative. | `appraisalDesignationBreach`, `samplingInspectionEligibilityBreach`, `samplingInspectionQualificationBreach` | `appraisal_designation_breach_iff`, `appraisal_designation_edges`, `sampling_inspection_eligibility_breach_iff`, `sampling_inspection_eligibility_edges`, `sampling_inspection_qualification_breach_iff`, `sampling_inspection_qualification_edges`, `sampling_inspection_full_compliance` |
+| Art. 49: fraud punitive damages, label/instruction defect exception, malicious-claim exclusion | Fraud supports a punitive-damages claim under Art. 55(1) of the Consumer Rights Protection Law; defects in labels, manuals or promotional materials that do not affect quality and do not mislead are excepted; malicious claims by smuggling, swapping, counterfeiting, falsifying production dates, fabricating facts, etc. are excluded from that provision. | `fraudPunitiveEligible` | `fraud_punitive_eligible_iff`, `malicious_claim_excludes_punitive`, `label_defect_safe_harbor_excludes_punitive`, `label_defect_affecting_quality_allows_punitive`, `fraud_unknown_misleading_not_established`, `fraud_unknown_quality_affects_not_established` |
+| Art. 50(1)–(2): other-law priority, fallback penalty and two fine tiers | Where other laws/regulations provide the penalty authority and method, those provisions govern; otherwise the regulation's fallback applies. Para. 1: fine 1–5× illegal gains, or up to 300,000 yuan (30,000,000 fen) absent illegal gains; Para. 2 for Art. 22 prepayment violations: fine 1–10× illegal gains, or up to 500,000 yuan (50,000,000 fen) absent illegal gains. | `fallbackPenaltyApplies`, `fineTier1Lawful`, `fineTier2Lawful` | `fallback_penalty_applies_iff`, `fallback_penalty_edges`, `fine_tier1_lawful_iff`, `fine_tier1_no_proceeds_iff`, `fine_tier1_edges`, `fine_tier1_missing`, `fine_tier1_zero_proceeds_undetermined`, `fine_tier2_lawful_iff`, `fine_tier2_no_proceeds_iff`, `fine_tier2_edges`, `fine_tier2_missing`, `fine_tier2_zero_proceeds_undetermined`, `tier2_allows_fine_rejected_by_tier1`, `tier1_no_proceeds_cap_cliff`, `tier2_no_proceeds_cap_cliff` |
+| Art. 51: mitigation, minor timely correction, first offense leniency circumstances | Any one of three statutory circumstances satisfies the precondition for lighter, mitigated or no penalty: active elimination or mitigation of harmful consequences; minor violation promptly corrected with no harmful consequences; first offense with minor harmful consequences promptly corrected. The model does not choose among lighter, mitigated or no penalty under the Administrative Penalty Law. | `leniencyEligible` | `leniency_eligible_iff`, `leniency_active_mitigation_sufficient`, `leniency_minor_corrected_sufficient`, `leniency_first_offense_sufficient`, `leniency_edges` |
+
+Scope note: This topic verifies operator protection duties, complaint and mediation deadlines, punitive-damages claim preconditions, and administrative fine arithmetic under Articles 7–22, 24, 44–47, and 49–51. It does not evaluate civil liability under Art. 48, the Art. 50(3) cross-reference to Art. 56 of the Consumer Rights Protection Law, administrative sanctions or criminal liability under Art. 52, or the specific rules of referred statutes such as the Administrative Penalty Law or the Public Security Administration Punishments Law. Fine ceilings at Art. 50 are represented in integer fen; the phrases "1 to 5 times", "1 to 10 times", "up to 300,000 yuan" and "up to 500,000 yuan" are treated as closed intervals inclusive of endpoints; illegal gains asserted with a zero amount are treated as contradictory input and left undetermined. The 7-working-day count in Art. 46 is supplied as an external fact under the statutory working-day calendar without encoding holiday adjustments.
+
+Certified boundary note: Art. 50(1) and (2) set administrative fine ceilings of 300,000 and 500,000 yuan respectively when there are no illegal gains, but once any positive illegal gain exists the ceiling immediately switches to 5× or 10× that gain. The model formally proves the arithmetic cliff at one fen of illegal gains via `tier1_no_proceeds_cap_cliff` and `tier2_no_proceeds_cap_cliff` (candidate `legislativeDefect`, pending legal review; no edit to global `SEMANTIC_FAULTS`).
+
+---
+
 ## Known defects, quality representations and remedies after day seven
 
 [Law of the PRC on the Protection of Consumer Rights and Interests](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_615af9ed6bcd4974bf853dd2e02bc663.html), second amendment of 25 October 2013, effective 15 March 2014, Articles 23(1)–(2) and 24. The [Lean model](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/QualityRemedies.lean) covers goods already received and purchased for personal consumption. Assess each defect and disputed remedy separately.
@@ -10415,6 +10675,31 @@ The [2020 third amendment published by the National Copyright Administration](ht
 Article 25 is evaluated at statute level. Attribution, work title and other rights still need checking before publication. Articles 2–3 of the [textbook payment rules](https://www.ncac.gov.cn/xxfb/flfg/bmgz/202410/t20241015_869494.html), effective 1 December 2013, address textbook types, length and prior objections. Their list differs from the amended Act. The model leaves the prior-objection exception in the earlier rules for separate legal review and does not establish lawful use in a particular case.
 
 Article 27 here addresses neither contract validity nor the form of a licence. Removing the Art. 29 bar alone gives no affirmative permission. Article 30 leaves the options in its first sentence open and does not set an assignment price. Articles 2 and 15 of the [written works payment rules](https://www.ncac.gov.cn/xxfb/flfg/bmgz/202410/P020241015611738263184.pdf) separately address absent agreements and textbooks. Verify work type and use before applying them. No amounts are computed.
+
+---
+
+## Copyright ownership, exhibition of originals and uses without permission
+
+[Copyright Law of the People’s Republic of China](https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf) (`cn_03_004`), [amended in 2020](https://www.ncac.gov.cn/xxfb/ywxx/202011/t20201112_47358.html), effective 2021-06-01. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) identifies this edition. The 7 articles match the pinned mirror `lexifina/china-law@8cfb75cf/法律/著作权法`.
+
+New module `CnLaw.Semantics.CivilCommercial.IntellectualProperty.CopyrightOwnership`. The first 2 rows register existing proofs from `JointWork` and `EmploymentWork` in the same directory. The remaining rows give new proofs, limited to the questions shown.
+
+| Provision | Facts and effects | Theorems |
+| --- | --- | --- |
+| 14(2) | When coauthors cannot agree and there is no proper reason to object, one may not block another’s exercise of rights. Assignment, exclusive licensing and pledging are excluded. | `cannot_block_iff`, `text_difference` |
+| 18(1)–(2) | For an ordinary work made in the course of employment, the author holds copyright and the employer has priority within its business. In special cases the author retains attribution and the employer holds the other rights. The resources route also requires a qualifying work and employer responsibility. | `ordinary_iff`, `split_iff` |
+| 18(1) | For the author of an ordinary employment work, licensing a third party within 2 years of delivery is barred here if the mode matches the employer’s use and consent is absent. Missing classification, invalid dates or a missing final-day clock leave the result open. | `unknown_work`, `ordinary_bar`, `anniversary`, `closing_minute`, `invalid_delivery` |
+| 19 | The commissioned creator takes by default if there is no contract or no clear allocation. Unknown terms, a missing holder under clear terms, or a named contractual holder despite a finding of no clear terms leave ownership unresolved. | `commission_owner`, `commission_pending` |
+| 20(1)–(2) | Transfer of the original alone leaves other rights unchanged. Its owner holds the exhibition right for fine art and photographs. The publication-right defence separately checks transfer by the author while unpublished and exhibition of that original by the transferee. | `transferred_commission`, `display_only`, `exhibition_iff` |
+| 24(1.9), 24(1.12) | Both routes require publication. Free performance requires no audience charge, no performer pay and no profit motive. Accessible provision must reach persons with reading disabilities in a form they can perceive. Both routes check author and title credits, normal use and absence of unreasonable prejudice to legitimate interests. | `performance_iff`, `accessible_iff`, `independent_limits` |
+| 42(2) | For a sound recording of another’s musical work already lawfully recorded by another, absence of an opt-out permits recording without permission subject to remuneration. A prohibition by the copyright holder bars use under this route. | `recording_routes` |
+| 46(1)–(2) | Radio and television stations need permission to broadcast another’s unpublished work. Publication removes this requirement. Payment remains due under this article even when publication is unresolved. | `broadcast_fee`, `unresolved_use` |
+
+[Implementing Regulations](https://xzfg.moj.gov.cn/law/download?LawID=598&t=1780015724168&type=pdf) (effective 2013-03-01), article 9, lists only assignment for inseparable works. The existing comparison identifies exclusive licensing and pledging as textual differences. The current statute governs the exercise test. Exclusion alone does not establish invalidity.
+
+Article 12(2) of the Regulations uses delivery. Under the general method of [Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) (effective 2021-01-01) articles 201–204, only post-delivery acts are considered on delivery day. Counting begins the next day. A missing anniversary falls on the last day of the month, with statutory holiday rollover. The cutoff minute and 1 minute before are within time, 1 minute after is late. The holiday schedule and cutoff require evidence. The 2 years do not determine the end of priority use.
+
+Article 24 tests compliance with credit duties alongside the permission and payment exemptions. Separate review is needed for agreements or modes of use making attribution impossible under article 19 of the Regulations. Articles 42 and 46 address their own licensing and remuneration routes only. Actual payment, rates and broadcast signal rights are outside scope. Parties, publication, manner of use and prejudice require external evidence. Failure of a route alone does not establish infringement.
 
 ---
 
@@ -11147,6 +11432,30 @@ Under `no_recourse_iff` and `pending_iff`, the model reports no further recourse
 - `established_iff` ties creation to an effective contract. Registration without an effective contract calls for review. `forbidden_iff` and `follows_iff` distinguish prohibited separate dispositions from transfers with underlying rights. Different or unresolved terms under Article 380 require examination. Article 381 attaches transfer to enforcement of the mortgage.
 - For partial transfers without contrary terms, `enjoys_iff` checks whether the transferred portion of the dominant estate involves the easement under Article 382. `bound_iff` and `cannot_oppose_iff` combine Articles 383 and 374 for the servient estate. An unknown link requires review, as does unresolved good faith where the affected easement is unregistered. An unaffected portion supplies no ground under these provisions.
 - Article 385 applies to previously registered easements. `amend_iff` and `cancel_iff` require prompt amendment on change or transfer and cancellation on extinction. `mortgage_filing` isolates a transfer following mortgage enforcement. No fixed deadline is assumed.
+
+---
+
+## Evidence for data messages and electronic certification services
+
+The [Electronic Signature Law of the People’s Republic of China](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_4ed0e4a46946479c90a9e0f2c76a11ef.html) (`cn_03_019`) was amended for the second time on 2019-04-23. [The amendment took effect on promulgation](https://www.shanghai.gov.cn/cmsres/49/4928419da2214a1f832d7246c1217ddd/8f14e45fceea167a5a36dedd4bea2543.pdf). [Beijing’s government lists it as effective](https://www.beijing.gov.cn/zhengce/zhengcefagui/202202/t20220208_2606143.html). On 2026-12-17 the ministry text for all 9 articles below matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/电子签名法`.
+
+The [existing data message model](mapping/civil-commercial/data-message.md) addresses verified facts. This registration adds 12 of its proofs. The new `MessageEvidence` module addresses missing evidence under Articles 9–12. `Certification` covers Articles 17, 18 and 23. Modules sit under `CnLaw.Semantics.CivilCommercial.ElectronicSignature`. New theorem namespaces append the module short name to `CnLaw.Semantics.ElectronicSignature`.
+
+| Article | Facts that change the result | Proofs |
+| --- | --- | --- |
+| 5–6 | Backfill. Both tests require effective display and retrieval at any time. Original form also requires integrity since finalization, discounting endorsements and the specified changes of form alone. Retention additionally requires the same format or faithful conversion and identifiable parties and times. An original can fail retention if receipt time cannot be identified. | `original_iff`, `preserved_iff`, `original_without_receipt_time` |
+| 9 | Absent an override, authorization, automatic dispatch by the sender’s system, or a matching check by the recipient using a sender-approved method suffices. An agreement controls. Uncertainty about its existence or applicable result prevents fallback. | `attribution_iff`, `agreed_attribution`, `unresolved_attribution` |
+| 10 | A statute, administrative regulation or agreement can require acknowledgment. The second sentence turns on the sender receiving the recipient’s acknowledgment. That fact may remain unknown even where the duty is certain. | `required_iff`, `confirmation_iff`, `obligation_without_confirmation` |
+| 11 | Agreements apply separately to dispatch and receipt. Default dispatch turns on entry outside sender control. Receipt uses entry into the designated system, or first entry into any recipient system if none was designated. Uncertain designation or a designated entry earlier than the overall first entry leaves default receipt unresolved. | `dispatch_rules`, `arrival_iff`, `designation_bound`, `receipt_agreed`, `receipt_pending_iff`, `receipt_boundary` |
+| 12 | Check the agreement for each side. Without one, uncertainty about the principal place of business blocks fallback to habitual residence. If there is no principal place and residence cannot be established, location remains unresolved. | `place_order`, `location_pending_iff`, `missing_primary` |
+| 17 | All six groups must hold. Check corporate status, technical and management staff, funding and premises, compliant technology and equipment, cryptography documentation and other statutory or regulatory requirements. Unchecked additional requirements cannot be presumed met. | `qualified_iff` |
+| 18.1 | Filing with the competent department and providing materials can both be complete while qualifications remain unresolved. Lawful review and consultation must precede the decision. Counting from receipt, days 44 and 45 meet the time limit, day 46 exceeds it. Missing or reversed timing or a wrong decision maker requires review. Grant requires issuance, refusal requires written notice and reasons. | `filing_iff`, `filing_without_verified_conditions`, `decision_iff`, `decision_limits`, `decision_pending`, `refusal_needs_both` |
+| 23.1–2 | For planned suspension or termination, test notice to parties at 89, 90 and 91 days and reporting to the authority at 59, 60 and 61 days in advance. Each first value falls short, each last value suffices and equality depends on interpretation. With more than 60 but fewer than 90 days, only reporting is timely if both occur together. Negotiations and suitable arrangements are checked separately. | `joint_difference_iff`, `notice_limits`, `report_limits`, `report_only`, `missing_dates` |
+| 23.3–4 | Failure to reach a transfer agreement is recorded separately. For planned suspension or termination without revocation it triggers a duty to request an authority-arranged transfer. Pending talks do not establish failure. Revocation follows separate departmental rules and remains unresolved here. | `handover_iff`, `revocation_pending` |
+
+Verify agreements issue by issue for the same message. Facts may be established, negated or unresolved. Times and locations distinguish a known value, confirmed absence and insufficient evidence. The designated system belongs to the comparison set. Inconsistent logs affect only the default route. Article 10 does not determine the Article 11 timestamp. The [Article 12 review question](../../reports/national_300_semantic_audit/review-ledger.md#L134) remains open without assuming that legal persons always have or lack habitual residence.
+
+Article 18 treats “within” as inclusive. Same-day elapsed time may be 0. Legally counted days are inputs. Commencement, working days, exclusions and extensions require separate verification. Article 23 uses the planned date minus the performance date. Missing dates do not establish delay. Compare minimum lead time with performance strictly before the calculated date. When both acts occur together, joint timeliness differs only at 90 days, while reporting alone differs at 60. Equality remains unresolved without a chosen reading. Articles 10 and 23–26 of the [ministry’s 2015 revision of the certification service measures](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_79e49c1b615442f9b8ab31c604275d79.html) provide context without settling the endpoint here. The model does not decide licence validity, sanctions or legislative defects.
 
 ---
 
@@ -12976,6 +13285,20 @@ Articles 44–48 of the [CSRC operational measures](https://www.csrc.gov.cn/csrc
 
 ---
 
+## Securities Investment Fund Law · Prohibited uses of fund property and related-party procedures
+
+Article 73 of the Securities Investment Fund Law as amended in 2015, with Articles 32(1) and 33 of the [CSRC operational measures](https://www.csrc.gov.cn/csrc/c106256/c1653978/content.shtml). Part of the statute track [#2161](https://github.com/lean-cn-law/lean-cn-law/issues/2161). Registry ID `cn_03_018`. The [model](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/ProhibitedActs.lean) is `CnLaw.Semantics.SecuritiesFunds.ProhibitedActs`.
+
+| Provision | Test and boundaries | Public theorems |
+| --- | --- | --- |
+| Law art. 73(1) | Items (i), (iii), (v), (vi) and (vii) are prohibited outright. Item (ii) (lending or providing guarantees to others) applies only where it violates applicable rules. Item (iv) bars trading other fund units unless the CSRC provides otherwise. | `unconditional_items`, `lending_prohibited_iff`, `other_funds_exception_iff` |
+| Law art. 73(1)(iv) and Measures art. 32(1)(iv) | The Measures allow a fund to hold other funds (excluding money market funds) within 10% of NAV and allow funds of funds to hold other funds. If that permission counts as the CSRC providing otherwise, holding within the limit is not prohibited; on a literal reading it remains prohibited. Both readings are modelled with a full domain characterization of their divergence and a witness, without deciding between them. | `readings_agree_when_csrc_allows`, `readings_disagree_iff`, `readings_disagree_witness` |
+| Measures art. 33 | A related-party transaction requires prior custodian consent and disclosure. A major related-party transaction also requires board review and approval by at least two thirds of the independent directors. "At least two thirds" is inclusive: 2 of 3 suffices, 3 of 5 does not. Zero independent directors or approval counts exceeding the total independent directors fail closed by returning `none`, regardless of whether the transaction is major. | `relatedPartyProcedureOk_none_iff`, `relatedPartyProcedureOk_none_of_zero_total`, `relatedPartyProcedureOk_none_of_gt`, `relatedPartyProcedureOk_some_true_iff`, `relatedPartyProcedureOk_some_false_iff`, `related_requires_prior_consent`, `related_requires_disclosure`, `major_requires_board`, `nonmajor_iff`, `two_thirds_boundary`, `twoThirdsIndependents_iff`, `twoThirdsIndependents_false_of_gt`, `twoThirdsIndependents_false_of_zero_total`, `twoThirdsIndependents_eq_evaluateVote` |
+
+The model does not decide what counts as a major interest or a major related-party transaction, nor the substantive requirements of putting holders' interests first and preventing conflicts of interest. The board's duty to review related-party matters at least every half year is ongoing and not modelled. Measures art. 54 refers punishment for breaching art. 33 to Law art. 130, whose text addresses art. 73(1)(vi); that cross-reference is left for review.
+
+---
+
 ## Factors affecting shares among statutory heirs of the same order
 
 ### Authorities and module
@@ -14747,6 +15070,31 @@ The debt is net of actual payments. Value, availability, ability to pay and enfo
 
 ---
 
+## What may a general partnership change by agreement?
+
+The [Partnership Enterprise Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_28f19c7b1d204e69a131292d0b793078.html) (`cn_03_012`) was revised on 2006-08-27 and took effect on 2007-06-01 under Article 109. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=8) includes this edition. The passages below match the repository mirror and the text published by the State Administration for Market Regulation.
+
+Module and namespace are `CnLaw.Semantics.CivilCommercial.Partnership.Affairs`. Article 3 concerns prospective general partners. The remaining rules cover general partnerships. Identify the actor and matter first. Facts can be established, disproved or unresolved. Conflicting evidence remains unresolved.
+
+| Provision | Facts that change the result | Proofs |
+| --- | --- | --- |
+| 3 | Any qualifying identity suffices. For a social group without public-benefit status or another bar, the two readings give different results. | `shared_bar_iff`, `group_difference` |
+| 16(1–3) | For goods, intellectual property, land use rights or other property rights requiring valuation, all partners may agree on value or jointly commission a statutory appraisal agency. For services, all must agree on the method and record it in the agreement. Neither route covers money. Unknown form leaves both results open. | `labor_missing_iff`, `property_route_iff`, `delegation_limit`, `unknown_form` |
+| 31(1.1–1.6) | Check unanimity separately for a name change, change of business scope or principal location, disposal of real estate, transfer or disposal of intellectual or other property rights, a guarantee for another in the firm’s name, and hiring a non-partner manager. A guarantee exception does not extend to real estate. | `missing_consent_iff`, `separate_matters` |
+| 32(1–2) | An applicable contractual exception or unanimous consent removes the self-dealing bar. The ban on competing alone or jointly remains. | `trade_bar_iff`, `competition_despite_consent` |
+| 33(1–2) | Check profits and losses separately. The agreement may not give all profits or assign all losses to a subset. Without clear terms, negotiate first. If negotiations fail, use paid-in proportions. Equal sharing comes last, only if those proportions cannot be determined. | `prohibited_iff`, `equal_last_iff`, `fallback_order`, `independent_terms` |
+| 37 | Restrictions on conducting affairs or representing the firm cannot be invoked against a good-faith third party. Lack of consent to a guarantee and protection against a representation limit can coexist, with separate evidence. | `shield_iff`, `internal_and_external` |
+| 46 | For an open-ended partnership where withdrawal has no adverse effect on operations, check notice to all other partners separately. Leads of 0 and 29 days fall short, while 30 and 31 suffice. Missing notice differs from unknown timing. | `withdrawal_iff`, `notice_evidence`, `notice_edges` |
+
+### Question for legal review and limits
+
+- In Article 3, does the public-benefit qualifier modify only public institutions or also social groups? Under the first reading, group status suffices. Under the second, public-benefit status is also required. The example is synthetic. Neither reading is presumed authoritative. Absence of this bar cannot establish overall eligibility.
+- The scope of a variation under Article 31, competition under Article 32, and the restrictions and good faith under Article 37 require external findings. The model does not decide passage of a resolution, contract validity or damages. Harmful conduct under Article 32(3) requires separate review.
+- Article 33 selects a basis without computing amounts. A prohibited term stops selection. Its validity and any replacement require separate analysis. Unverified negotiation outcomes or paid-in proportions do not lead to equal sharing.
+- Article 46 uses the shortest legally verified lead among recipients and treats 30 days as a minimum. Unknown timing leaves compliance unresolved unless an omission is established. No effective withdrawal date is inferred. Existing work on personal enforcement and exit settlement distinguishes automatic withdrawal under Article 48 from expulsion under Article 49. Article 49(1) lists 4 grounds including one based on agreement. Written notice and the 30-day period for a challenge are outside these proofs.
+
+---
+
 ## Why might settlement have to wait after expulsion takes effect?
 
 [PRC Partnership Enterprise Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_28f19c7b1d204e69a131292d0b793078.html), revised 27 August 2006 and effective 1 June 2007, Articles 49, 51 and 54. The [Lean model](../../CnLaw/Semantics/CivilCommercial/Partnership/ExitSettlement.lean) covers ordinary general partnerships. Each test addresses one statutory route. Unverified facts remain open.
@@ -16274,6 +16622,31 @@ These reference checks do not constitute Lean kernel
 verification.
 
 The target module builds with Lean 4.36.0. Compilation alone does not establish agreement with the source text or independent legal approval.
+
+---
+
+## Private funds: qualified investors, the 200-investor cap, the ban on principal or return guarantees, and registration and filing periods
+
+The [offering model](../../CnLaw/Semantics/CivilCommercial/PrivateFunds/Fundraising.lean) and the [registration and filing model](../../CnLaw/Semantics/CivilCommercial/PrivateFunds/RegistrationFiling.lean) rely on the repository skeleton of the [Regulation on the Supervision and Administration of Private Investment Funds](https://flk.npc.gov.cn/detail?id=ff80818188c8b06b01898afbf07b6a96) (State Council Decree No. 762, effective 1 September 2023; see [the corpus text](../../corpus/private_fund_regulation.md)). The offering model also cites article 87(1) of the Securities Investment Fund Law (2015 amendment, national catalogue cn_03_018) as a versioned source for the 200-investor cap. Predicate facts are generally supplied as FactStatus values (unverified facts keep an undetermined result), whereas investor counts and elapsed working days or months are supplied as Nat values, and the completion and filing states for art. 22(1) filing status are supplied as Bool values. Each model's sources_live checks the Regulation's effective date and the in-force status of the relevant articles. The related track is [#2112](https://github.com/lean-cn-law/lean-cn-law/issues/2112).
+
+Qualified-investor status, holding on behalf of others, promotion to unspecified persons, registration status, conducting investment activities, exceptions to the name restriction, complete liquidation status, filing of the first or a new fund within 12 months, and elapsed working days and months are verified externally and supplied as inputs. The cumulative investor count follows the "cumulative" wording of Regulation art. 18(1); look-through checks and aggregation are done outside the model. The models do not address the specific qualified-investor standards (art. 18(3)), suitability matching under art. 19, or the computation of working days and calendar periods.
+
+| Source | Test | Lean proofs |
+|---|---|---|
+| Regulation art. 18(1), Fund Law art. 87(1) | Offer or transfer only to qualified investors, with cumulative investors not exceeding the number prescribed by law. For privately offered funds the cap is 200; the cap itself is compliant. | art18_iff, cap_inclusive, cap_exceeded, statutory_cap_boundary |
+| Regulation art. 20 | Any of the following violates art. 20: offering or transferring to persons other than qualified investors or to investors holding for others; promotion to unspecified persons; false, partial or exaggerated promotion; promotion in the custodian's name; promising no loss of principal or a minimum return. A guarantee promise violates art. 20 regardless of investor qualification or the count. | art20_iff, guarantee_violates, guarantee_witness, non_qualified_witness |
+| Regulation arts. 18 and 20 together | A compliant offering satisfies art. 18(1) and involves none of the art. 20 circumstances. | compliant_iff, compliant_witness |
+| Regulation art. 10(4) | Using the words "fund" or "fund management", or similar names, to conduct investment activities without registration is prohibited, unless laws, administrative regulations or the State provide otherwise. Registered managers, non-investment uses, and statutory exceptions are not prohibited by this paragraph. | name_use_prohibited_iff, registered_name_allowed, non_investment_name_allowed, name_without_investment_not_prohibited, exception_name_allowed |
+| Regulation art. 22(1) | File within 20 working days after the offering is completed. "Within" is read as including the 20th working day; the 21st and beyond are overdue, distinguishing overdue-filed from overdue-unfiled cases. The period has not started before completion, and contradictory inputs (not completed yet marked filed or positive elapsed days) fail closed with none. | filing_boundary, filing_none_iff, not_started_iff, filed_in_time_iff, within_period_iff, overdue_filed_iff, overdue_unfiled_iff, contradictory_not_completed_filed |
+| Regulation art. 14(1)(4), (5) | The registration and filing body shall deregister a manager that files no first private fund within 12 months of registration, or files no new private fund within 12 months after all managed funds are liquidated; undetermined liquidation or 12-month filing facts remain undetermined. Here 12 months is an integer-month model boundary (the end of the 12th month is still within the period) rather than a calendar-date duration calculation. | noFirstFundWithinYear_iff, twelve_month_boundary, first_fund_unknown, noNewFundAfterLiquidation_iff, liquidation_twelve_month_boundary, liquidation_requires_all, liquidation_unknown_preserved, new_fund_unknown_after_liquidation |
+
+Penalty links: art. 44 covers using the relevant names to conduct investment activities without registration under art. 10; art. 48 covers violations of arts. 17, 18 and 20 on qualified-investor management and offering methods; art. 50 covers failure to file a completed private fund in violation of art. 22(1). The models describe only the rule conditions; they compute no fines and decide no case liability. Whether "fails to file" in art. 50 includes late filing is not stated directly, and the models take no position on it, keeping overdue-filed and overdue-unfiled outcomes distinct.
+
+**Private fund track · [#2112](https://github.com/lean-cn-law/lean-cn-law/issues/2112)**
+
+- The "number prescribed by law" in art. 18(1) is, for privately offered funds, the cumulative cap of 200 in Fund Law art. 87(1); funds formed as companies or partnerships must also be read with the numbers in the relevant laws. The model represents this number by the parameter cap (the functions themselves have no default parameter), explicitly passing statutoryCap (200) under the Fund Law baseline.
+- Article 20 repeats the ban on offering or transferring to persons other than qualified investors, overlapping art. 18(1). In the model nonQualified enters both the art. 18 compliance test and the art. 20 violation test; see non_qualified_witness.
+- Article 32(3) also prohibits promising no loss of principal or a minimum return when providing or reporting information, with penalties under art. 56, which differs in scope from arts. 20 and 48. This model addresses only art. 20.
 
 ---
 
@@ -20270,6 +20643,41 @@ the candidate establishes neither automatic liability nor a confirmed legislativ
 |---|---|---|
 | Anti-Domestic Violence Law Art. 23 and Fa Shi [2022] No. 17 Arts. 1–2 | Eligible filer, wishes and grounds when old age, disability, serious illness or another qualifying reason prevents filing. Acceptance is independent of divorce filing and issuance review. | `accept_iff`, `proxy_boundary`, `divorce_irrelevant`, `review_independent_acceptance` |
 | Law Art. 27 and provisions Arts. 3 and 6 | Repeated stalking between family members causing physical or psychological harm, judicial assessment of substantial likelihood of abuse or real danger, and other issuance conditions | `stalking_iff`, `issue_iff`, `danger_boundary`, `illness_stalking_boundary` |
+
+---
+
+## CSRC Measures on the Operation of Publicly Offered Securities Investment Funds · Build-up period and adjustment of passive breaches
+
+Articles 34 and 35 of [CSRC Order No. 104](https://www.csrc.gov.cn/csrc/c106256/c1653978/content.shtml). Part of the statute track [#2161](https://github.com/lean-cn-law/lean-cn-law/issues/2161). The [model](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/AdjustmentPeriods.lean) is `CnLaw.Semantics.SecuritiesFunds.AdjustmentPeriods`. Dates are day indices. The caller supplies the six-month boundary from the calendar and the trading-day calendar; months are not converted to a fixed number of days.
+
+| Provision | Test and boundaries | Public theorems |
+| --- | --- | --- |
+| Article 34 | Within six months of the contract taking effect, the investment scope and strategy must follow the fund contract, while ratios may not yet do so. After that period the ratios must also comply. A breach of scope or strategy fails regardless of the phase, and the checked entry points fail closed with `none` when `day < effectiveDay` or `sixMonthBoundary < effectiveDay`. | `buildUp_scope_or_strategy`, `buildUp_ratio_pending_iff`, `buildUp_after_iff`, `buildUp_after_ratio_fails`, `buildUp_boundary_changes`, `buildUpPhaseChecked_none_iff`, `buildUpPhaseChecked_none_before_effective`, `buildUpPhaseChecked_within_iff`, `buildUpPhaseChecked_after_iff`, `buildUpStatusChecked_none_iff`, `buildUpStatusChecked_ratio_pending_iff`, `buildUpStatusChecked_after_ratio_fails_iff`, `buildUpStatusChecked_boundary_changes` |
+| Article 35 | A breach caused by factors outside the manager's control must be adjusted within ten trading days. After ten trading days the output is overdue; the tenth trading day is still within the window; a CSRC-prescribed special case returns `review`. The calendar-based entry point fails closed with `none` whenever `day < breachDay`, and otherwise counts trading days elapsed after the breach day. | `adjust_external_window_iff`, `adjust_external_overdue_iff`, `adjust_ten_day_boundary`, `adjust_external_specialCase`, `tradingDaysSince_eq_zero_of_le`, `tradingDaysSince_succ`, `tradingDaysSince_mono_day`, `adjustStatusByCalendar_none_iff`, `adjustStatusByCalendar_within_on_breachDay`, `adjustStatusByCalendar_external_window_iff`, `adjustStatusByCalendar_external_overdue_iff`, `adjustStatusByCalendar_ten_day_boundary`, `tradingDaysSince_weekdays` |
+| Article 35 | Neither the adjustment window nor the CSRC special-case proviso applies to a breach caused by the manager's own actions, which always returns `activeBreach` regardless of `specialCase`. An unknown cause returns `review`. | `adjust_manager_action`, `adjust_manager_action_ignores_specialCase`, `adjustStatusByCalendar_manager_action`, `adjust_unknown_cause`, `adjust_compliant_iff` |
+
+Whether the six-month boundary day is still "within six months" is treated as inclusive and left for review. Trading days are counted after the breach day, which itself is not counted; a different reading of the starting point can be handled through the input. The article imposes a duty to adjust and the model does not infer a penalty for a passive breach within the window. Article 56(ix) on failure to adjust is outside this module.
+
+---
+
+## CSRC Measures on the Operation of Publicly Offered Securities Investment Funds · Investment limits and liquidity floor
+
+Articles 28 and 32 of [CSRC Order No. 104](https://www.csrc.gov.cn/csrc/c106256/c1653978/content.shtml), effective 8 August 2014. Part of the statute track [#2161](https://github.com/lean-cn-law/lean-cn-law/issues/2161). The Securities Investment Fund Law as amended in 2015 is `cn_03_018` in the national skeleton. The [model](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/InvestmentLimits.lean) is `CnLaw.Semantics.SecuritiesFunds.InvestmentLimits`. Amounts and market values are in RMB fen, holdings use one minimum unit, and every ratio is compared by cross-multiplication without floating point or rounding; zero denominators or impossible accounting inputs (`managerHeld > securityTotal` or `totalAssets < netAssets`) fail closed by returning `none`.
+
+| Provision | Test and boundaries | Public theorems |
+| --- | --- | --- |
+| Article 32(1)(i) | A fund holds securities issued by one company whose market value exceeds 10% of the fund's net asset value. "Exceeds" excludes equality: with NAV 10000 fen, 1000 fen is not caught and 1001 fen is; zero NAV fails closed. | `overTenPctOfNav_none_iff`, `overTenPctOfNav_iff`, `overTenPctOfNav_false_iff`, `equal_ten_pct_nav_ok`, `one_unit_over_nav`, `overTenPctOfNav_mono` |
+| Article 32(1)(ii) | All funds managed by the same manager together hold more than 10% of the securities issued by one company. The test aggregates across the manager, so two funds each below 10% can exceed 10% when combined; zero security total or `managerHeld > securityTotal` fails closed. | `overTenPctOfSecurity_none_iff`, `overTenPctOfSecurity_iff`, `overTenPctOfSecurity_false_iff`, `equal_ten_pct_security_ok`, `one_unit_over_security`, `overTenPctOfSecurity_mono`, `aggregate_can_exceed`, `aggregate_can_exceed_witness` |
+| Article 32(2), (4) | Funds that fully replicate an index are not subject to items (i) and (ii) and return `exemptIndex` on valid inputs. Whether other special fund types designated by the CSRC are exempt depends on those separate rules; the model returns `reviewSpecial` and assumes no exemption. | `doubleTenStatus_none_iff`, `index_exempt`, `special_review`, `ordinary_exceeds_iff`, `ordinary_within_iff`, `ordinary_decided` |
+| Article 32(1)(iv)–(v) & (4) | A fund holds other funds (excluding money market funds) above 10% of NAV, except funds of funds. A fund of funds holds one other fund above 20% of NAV, or invests in another fund of funds. The two items apply to disjoint categories; special fund types under Article 32(4) route ratio checks to `reviewSpecial` (without exempting the FoF-of-FoF ban); zero NAV fails closed. | `item4Status_none_iff`, `item5Status_none_iff`, `item4_item5_disjoint_scope`, `item4_special_review`, `item4_exceeds_iff`, `item4_within_iff`, `item4_ten_boundary`, `item5_invests_in_fof`, `item5_special_review`, `item5_exceeds_iff`, `item5_within_iff`, `fof_twenty_boundary` |
+| Article 32(1)(vi) & (4) | Total assets exceed 140% of net assets. Exactly 140% is not caught; special fund types under Article 32(4) route to `reviewSpecial`; zero net assets or `totalAssets < netAssets` fails closed. | `leverage_none_iff`, `leverage_special_review`, `leverage_exceeds_iff`, `leverage_within_iff`, `leverage_boundary` |
+| Article 28 | An open-end fund keeps cash or government bonds maturing within one year of at least 5% of NAV, except special fund types designated by the CSRC. "At least" includes equality; non-open-end funds return `notOpenEnd`, special open-end fund types return `specialExempt`, and zero NAV fails closed. | `liquidity_none_iff`, `liquidity_not_open_end`, `liquidity_special_exempt`, `liquidity_shortfall_iff`, `liquidity_compliant_iff`, `liquidity_boundary`, `limits_jointly_satisfiable` |
+
+Item (ii) says only "exceeds 10% of such securities" and, unlike item (i), does not say "market value". The model takes quantities or values measured on one basis and does not choose a basis for the text. If the two bases diverge, that calls for separate review. Money market funds are excluded from "other funds" in item (iv) and must be removed from the input first.
+
+The module only decides whether holdings at one point in time fall within the listed situations. It does not determine the cause of a breach and does not compute the six-month build-up period in Article 34 or the ten-trading-day adjustment period in Article 35. Whether and when a breach caused by market movement or other factors outside the manager's control becomes a violation requires those provisions. Items (iii), (vii) and (viii) of Article 32(1), ratios set by the fund contract, and related-party transactions (Article 33) are outside this module.
+
+As a departmental rule, the Measures are not currently registered in `data/semantic_coverage/`; coverage registration may be added once a uniform departmental-rule convention is established.
 
 ---
 
@@ -24399,6 +24807,25 @@ The [Lean model](../../CnLaw/Semantics/Administrative/Highway/HighwayFine.lean) 
 
 ---
 
+## Does reaching the age limit for a post require leaving active service?
+
+[Law of the PRC on Officers on Active Service](https://tyjrt.jl.gov.cn/gk/zcfg2022/zh_415516/202207/t20220712_8508043.html) (cn_04_014), Articles 14–16, 43, 44 and 46. The [NPC catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=10) lists the 2000 text. The [second amendment](https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-2001-09-04.pdf#page=1) took effect on publication on 2000-12-28. Article 54 retains the original regulations’ effective date of 1989-01-01. The [reform decision](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3523309.html) temporarily adjusts application in areas including grades, appointments and resettlement. These results concern the statutory text only. Check pilot coverage and implementing rules for individual cases.
+
+Module and namespace `CnLaw.Semantics.Administrative.ActiveOfficers.Service`. Quotations were checked against the text published by the Jilin provincial veterans affairs authority and the pinned repository copy.
+
+| Provision | Facts that change the result | Proof |
+| --- | --- | --- |
+| 14(1–2), 15 | For military, political, logistics and equipment officers in combat units, baseline ages from platoon through corps are 30, 35, 40, 45, 50 and 55. Regional deputy and principal limits are 63 and 65. Shipboard battalion and regimental limits are 45 and 50, and the flying regimental limit is 50. Other units use the baseline through deputy regiment inclusive and at regional level, with 50, 55, 58 and 60 for principal regiment, division, deputy corps and principal corps. | `regiment_special`, `outside_referral` |
+| 14(3), 16 | Combat division and principal corps posts and senior technical posts allow up to 5 extra years, combat deputy corps up to 3. Positive increments require exceptional work needs and competent approval of an appropriate amount. Technical baselines are 40, 50 and 60. A senior extension of 5 raises the service limit to 65. | `increment_iff`, `increment_edges`, `technical_baselines`, `senior_extension` |
+| 43, 44 | Minimum years are 8 for platoon, 10/12, 14/16 and 18/20 for deputy/principal company, battalion and regiment, and 12, 16 and 20 for technical grades. The threshold is met exactly and 1 year later, but unmet 1 year earlier. Missing standards or years leave it unresolved. | `ordinary_minima`, `minimum_edges`, `minimum_missing` |
+| 46(1–2) | Principal regiment, division, deputy corps and principal corps have service limits of 50, 55, 58 and 60. Other posts follow the posting limit. A principal regimental officer in a combat unit without shipboard duty, flying or extension reaches the posting limit at 45 and the statutory age trigger at 50. | `direct_ages`, `regiment_gap`, `duty_edges`, `duty_unknown` |
+
+**For legal review.** Article 14(2) does not repeat the combat unit restriction. Article 15 refers only to paragraph 1. Applying paragraph 2 independently gives hypothetical shipboard battalion and deputy regimental posts outside combat units limits of 45 and 50. Carrying over the paragraph 1 restriction gives 40 and 45. Without an extension, the deputy regimental officer aged 45 through 49 triggers Article 46 only under the latter reading (`outside_divergence`, `divergence_reaches_duty`). The existence of such posts, applicable rules and choice of reading remain open. No defect is established.
+
+Verify peacetime officer status, a single post, unit, duties, age and credited whole years externally. Supply no post for an ineligible subject or conflicting or unknown classification. Enter 0 for a confirmed absence of extension. Missing, excessive or unsupported increments leave posting age unresolved (`posting_missing`). Under Article 46, the 4 direct service limits remain calculable. Other limits remain unresolved (`other_missing`). Being below the age limit leaves other grounds open. Meeting the minimum gives no automatic permission to leave. See `CnLaw.Findings.NationalAudit.Administrative` for the existing Articles 45 and 47 counterexample.
+
+---
+
 ## Officers in active service · Posting restrictions and recusal
 
 [Chapter IV, Arts. 30–32](https://tyjrt.jl.gov.cn/gk/zcfg2022/zh_415516/202207/t20220712_8508043.html) of the PRC Law on Officers in Active Service (`cn_04_014`), second amendment of 28 December 2000. The [amending decision](https://zfgb.fujian.gov.cn//7308) took effect on promulgation.
@@ -24549,6 +24976,29 @@ Check the same record and act. For Article 32 independently confirm a first publ
 
 ---
 
+## Filing, transfer and control of archival records
+
+[Archives Law of the People’s Republic of China](https://www.saac.gov.cn/daj/falv/202006/79ca4f151fde470c996bec0d50601505.shtml), [2020 revision](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html), effective 2021-01-01 (`cn_04_011`). The cited passages match the pinned text. After the dot, references are to the [Implementing Regulations](https://xzfg.moj.gov.cn/front/law/detail?LawID=1851) as revised on 2026-10-29. Module `CnLaw.Semantics.Administrative.Archives.Administration`, namespace `CnLaw.Semantics.Archives.Administration`.
+
+| Law · Regulations | Facts and effect | Proof |
+| --- | --- | --- |
+| 14(1–2) | For materials due for filing with no contrary prohibition, timely delivery to the internal archives office or archivist and centralized management are both required. Conflicting classifications leave performance unresolved. | `filing_iff` |
+| 15(1) · 20(2) | Count completed calendar years from creation. The ordinary transfer point is 10 years for county repositories and 20 for central, provincial and district-divided city repositories. Tests cover 0, 9/10/11 and 19/20/21 years. Missing destination or age leaves timing unresolved. | `ordinary_iff`, `anniversary`, `missing_basis` |
+| 15(1) · 20(3–4) | Extension requires specialized records or a need for secrecy, plus inspection and consent by the archives authority at the same level. Abolition of the unit permits early transfer. Risk of insecurity or severe damage from inadequate storage or other causes permits early custody after consultation. | `extension_iff`, `early_routes` |
+| 15(2) | Where the repository consented and actually took early custody, the original producer or holder handles government information disclosure before expiry. Archival access rules apply upon expiry. | `disclosure_switch` |
+| 21(1–2) · 24(1–2) | After retention expires, omission of either periodic appraisal or its report leaves a duty unmet. Even with both, destruction still requires a separate authorization check. | `appraisal_gap`, `report_not_authority` |
+| 22(1–2) | For records created by non-state enterprises, social service institutions and other covered entities or individuals, either important preservation value or mandatory secrecy triggers the owner’s duty of care. Gifts of these records to foreign individuals or organizations are prohibited. | `custody_iff`, `foreign_gift` |
+| 23(1,3) · 26 | Trading state-owned originals is prohibited regardless of buyer. Article 22 separately tests foreign recipients. For state-owned records, a listed entity may sell copies for a qualifying purpose with approval by the competent national or provincial archives authority. | `sale_bans`, `copy_sale_iff` |
+| 25 · 27(1–2) | Check unauthorized export by a listed method for both state-owned records and those under Article 22, including copies of both. Grade 1 records cannot leave the country. Other covered items require approval when export is genuinely necessary. A copy approved for sale can still be exported without authorization. | `unauthorized_iff`, `first_grade`, `separate_approvals` |
+| 37(1–2) | Reliable origin, proper procedures and compliant elements together support equal legal effect and use as electronic proof. Irregular procedures fail the compliance test and leave effect unresolved. | `electronic_iff`, `irregular_procedure` |
+| 43 | The competent archives authority may consult relevant materials under this provision when inspecting on a lead of illegality and meeting security and confidentiality requirements. For an unverified or out-of-scope actor, the factual test remains available and authority stays unresolved. | `inspection_iff`, `outside_authority` |
+
+Each check concerns the same item and event. The caller supplies completed anniversaries and actual expiry separately. Extension eligibility does not set a new date. Early custody and extension may both be available. The model gives neither priority. Access and publication under Articles 27–32 remain in the existing modules.
+
+Creation and current ownership are separate facts. Conflicting sale and gift classifications leave both bans unresolved. The [National Archives Administration’s explanatory outline](https://www.saac.gov.cn/daj/tzgg/202406/0d09e7655ed8461fb56a4813fd936350.shtml) supports including both classes of copies and the positive reading of Article 37. The [Electronic Archives Management Measures](https://www.saac.gov.cn/daj/xzfgk/202412/41b270e9dfc44f48a09adcc5f4fe8296.shtml) inform external verification. Individual evidentiary weight, data export compliance, customs clearance and penalties are outside scope. A negative result for one restriction confers no general permission.
+
+---
+
 ## Basic Healthcare and Health Promotion Law · Institutional prohibitions and fines
 
 [Official Chinese text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_284ca04787a946ecbb4161718dfd04f2.html) (adopted 2019-12-28, effective 2020-06-01). The SAMR text matches the wording and punctuation of `lexifina/china-law@8cfb75cf` for Arts. 39(4), 40(3), 99(2) and 100. Module `CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines`, theorem prefix `CnLaw.Semantics.BasicHealthcare`.
@@ -24568,6 +25018,25 @@ Check the same record and act. For Article 32 independently confirm a first publ
 
 ---
 
+## Blood collection, clinical checks and fee relief
+
+The [Blood Donation Law of the People's Republic of China](https://www.fxxq.gov.cn/xqq/file/2023-11-16/17001036281374028e4928a108a34198018bd612a5691edf.pdf) (cn_04_032) was adopted and promulgated on 1997-12-29 and took effect on 1998-10-01. The [NPC catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12) lists the original edition. The cited passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/献血法`.
+
+[CnLaw.Semantics.Administrative.BloodDonation.ClinicalSafety](../../CnLaw/Semantics/Administrative/BloodDonation/ClinicalSafety.lean) · `CnLaw.Semantics.BloodDonation.ClinicalSafety`
+
+| Provision | Scope and boundary | Proof |
+| --- | --- | --- |
+| 2.2, 9.1 | For healthy citizens volunteering to donate, ages 18 through 55 in completed years are included, 17 and 56 excluded. Stations still owe a free necessary examination. Medical ineligibility triggers explanation and a bar on collection. Unknown fitness leaves that trigger open. | `encouraged_iff`, `screening_triggers`, `encouragement_no_clearance` |
+| 9.2 | The usual volume is 200 mL. Both 199 and 201 depart from it without exceeding the cap. Volumes of 399 and 400 are within the cap, 401 exceeds it. A missing or 0 reading leaves both checks open. | `volume_limits`, `missing_records` |
+| 9.2 | Repeat whole blood collections must be at least 6 calendar months apart. From 2023-08-31, 2024-02-28 is early, while 2024-02-29 and 2024-03-01 meet the minimum. Missing, invalid or reversed dates leave the result open. | `interval_result`, `cutoff_inclusive` |
+| 10.3, 13 | Stations must withhold untested blood and blood that failed testing. Missing evidence differs from confirmed omission. A station test can pass even when the institution skips its check. Blood below national standards cannot be used clinically. | `supply_bar`, `separate_checks` |
+| 14.1, 14.2 | Check collection, storage, separation and testing costs individually. Other items need separate evidence. An unpaid donor in clinical need is exempt. A spouse or lineal relative needs support under applicable provincial rules for the waiver or reduction requested. Both grounds can coexist. | `named_relief`, `unresolved_relief` |
+| 19, 22 | A station collecting in breach of operating rules and medical staff using substandard blood on a patient each trigger correction. Compensation also requires resulting harm to the donor or patient respectively. An unconfirmed or wrong actor, or denial of use coupled with harm attributed to that use, leaves both outcomes open. | `collection_triggers`, `patient_triggers`, `unconfirmed_actor`, `conflicting_use`, `harm_pending` |
+
+The model compares whole blood volumes in integer millilitres. It uses the last day of the target month when the corresponding day is absent, with no holiday adjustment. These are modelling conventions. The model does not decide platelet intervals, actual eligibility, provincial rates or monetary awards. Articles 11, 18 and 20 remain in existing work. A volume finding alone does not establish illegal collection.
+
+---
+
 ## Blood Donation Law · Trading prohibitions and discretionary additional fines
 
 [PRC Blood Donation Law](https://www.nhc.gov.cn/fzs/c100048/201808/ea9fb73f399d4cedb1b3438825646505.shtml) (adopted and promulgated 1997-12-29, effective 1998-10-01, `cn_04_032`).
@@ -24583,6 +25052,29 @@ The [new model](../../CnLaw/Semantics/Administrative/BloodDonation/Trading.lean)
 Both synthetic examples exclude other grounds. Purchase alone triggers the general ban in Art. 11 without triggering Art. 18 (`purchase_only`). A medical institution selling to a buyer outside both classes still meets Art. 18 item 2 (`other_buyer`). The difference in actors and conduct awaits legal review. No defect is claimed.
 
 Art. 20 records only the fine evidence from the [existing model](../../CnLaw/Semantics/Administrative/FixedFines/Administrative.lean#L217) in [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771). The clinical-use duty in Art. 11, non-fine measures, criminal liability and case-specific discretion are outside scope. Independent Norm comparison and legal review of the new model remain pending.
+
+---
+
+## Peacetime use of civil air defense works, demolition and siren test notices
+
+The [Civil Air Defense Law of the People’s Republic of China](https://gfdy.sh.gov.cn/zwgk/jcgk/zcfg/flfg/20201109/b234528bfc4646b9b2c3131ea430d007.html) (national identifier `cn_04_031`) took effect on 1997-01-01. The [amending decision](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/201601/t20160112_26500.html) took effect upon promulgation on 2009-08-27. The [National People’s Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12) records that amendment. The quoted passages match both the Shanghai Municipal National Defense Mobilization Office text and the repository’s fixed copy.
+
+Module `CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices`, namespace `CnLaw.Semantics.CivilAirDefense.Peacetime`.
+
+| Article | Facts that change the result | Proof |
+| --- | --- | --- |
+| 4(2) | The central share enters the central budget. Each local people’s government at or above county level budgets its own share. A lower or unknown level leaves the local allocation open without changing the central result. | `budget_split` |
+| 5(2), 26 | Investors use and manage the works in peacetime and receive the proceeds. The funds must come from that peacetime use. Both rights can coexist with a breach if the use impairs air defense effectiveness. | `proceeds_iff`, `rights_with_limit`, `impairment_iff` |
+| 25(3) | For a unit responsible under national rules, either construction or use suffices. Maintenance can be required before first use. | `upkeep_iff`, `unused_project` |
+| 27, opening clause | Work by an organization or individual is prohibited if it impairs use or reduces protective capacity. Discharge, dumping and hazardous items are outside this check. | `work_iff` |
+| 28 | For works under Article 21, check necessity and prior approval by the competent civil air defense department separately from compliant reconstruction or compensation by the demolishing unit. Compensation cannot replace approval. Approval alone does not prove performance. | `removal_iff`, `payment_without_approval`, `approval_without_performance` |
+| 35(2) | The host unit maintains the siren facility. A finding of unauthorized removal requires actual removal and lack of authorization. Unverified authorization leaves that finding open. | `host_cannot_self_authorize` |
+| 35(3) | Local people’s governments may organize tests as needed starting at county level. Lower levels fall outside this grant. An unknown organizer leaves authority open. Timely notice cannot supply authority. | `organizer_edges`, `unknown_actor` |
+| 35(3) | Published notice 4 days ahead falls short, while 5 and 6 days suffice. Confirmed nonpublication without an interval fails. A missing interval after publication or an interval contradicting nonpublication leaves the result open. | `notice_iff`, `short_notice`, `notice_edges`, `no_interval` |
+
+The level threshold includes the named level. To model a minimum notice period, the last permissible publication day is taken to be day 5 before the test. This is a modeling interpretation. The input is the externally verified test day minus the publication day. Negative values indicate later publication. The model does not choose between working and calendar days. The notice check concerns an actual test.
+
+Article 5 does not establish title to the works in this model. Under Article 28, a payment receipt alone cannot establish that applicable rules recognize compensation as performance. If both reconstruction and compensation remain unverified, performance remains open. An actor outside the specified class is not presumed exempt. The existing `Liability` module covers construction and sanctions under Articles 22, 48 and 49. Demolition alone does not establish refusal to rebuild here.
 
 ---
 
@@ -24733,6 +25225,35 @@ Both fines are mandatory. Zero represents omission and one fen is the smallest p
 
 ---
 
+## Cryptography categories, protected information and commercial regulation
+
+The [Cryptography Law of the People's Republic of China](https://www.oscca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml) (`cn_04_070`) was adopted on 2019-10-26 and took effect on 2020-01-01. The [list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=15) identifies the 2019 enactment. On 2026-12-17 the 13 excerpts were checked against the [NPC Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/ae21d83445074060a3228ae9c4ee528f.pdf), the national cryptography authority's text and the pinned mirror. No discrepancies were found.
+
+Module `CnLaw.Semantics.Administrative.Cryptography.Regulation`, namespace `CnLaw.Semantics.Cryptography.Regulation`.
+
+| Article | Conditions that change the result | Theorems |
+| --- | --- | --- |
+| 6(2) | Across the three categories, only core cryptography fits top secret information and only commercial cryptography fits information outside state secrets. | `category_partition` |
+| 7(1) | The inclusive ceilings are top secret for core and confidential for ordinary cryptography. Both cover the lowest secret grade. | `secret_levels` |
+| 8(1) | A grade on information marked outside state secrets requires review. For a known state secret of unknown grade, core fits, ordinary remains undecided and commercial does not fit. | `uncertain_classification` |
+| 14 | Wired or wireless transmission of state secrets and systems storing or processing them each trigger protection. Check the category against the grade and require both encryption and authentication. | `protection_iff`, `missing_grade` |
+| 25(1–2) | For a commercial cryptography operator, the voluntary route alone under Articles 25–26 requires all three interests to be absent. Testing and certification bodies need qualifications and compliance with law, regulations and technical rules. | `voluntary_iff`, `agency_iff` |
+| 26(1) | National security, the national economy and public welfare, or the public interest triggers required listing. The product must pass testing and certification by a qualified body before sale or supply. A later pass is too late. | `product_iff`, `late_pass` |
+| 26(2) | Use of both categories requires certification of the service by a commercial cryptography certification body. With one category, the two assumptions diverge. Insufficient evidence leaves the result open. | `service_certification`, `single_category`, `scope_disagreement` |
+| 27(1) | An operator of critical information infrastructure subject to a protection mandate must use commercial cryptography and carry out an application security assessment itself or through a commercial cryptography testing body. | `assessment_iff`, `assessment_scope` |
+| 28(1–2) | Import licensing requires a national security or public interest ground and an encryption function. Export control also covers international obligations of China and does not require encryption. Commercial cryptography used in mass consumer products is excepted from both. | `trade_iff`, `export_only`, `consumer_override` |
+| 29 | Check recognition by the national cryptography authority for institutions using commercial cryptography in e-government electronic certification. General electronic certification alone does not suffice. | `recognition_iff`, `recognition_limits` |
+
+### Limits and question for review
+
+Each check concerns one object at one time. Missing or contradictory evidence leaves the affected fact undetermined. Where scope and performance are separate outputs, performance is assessed only within confirmed scope. Article 7 borrows the three grade names from the state secrets module without importing secrecy periods. Article 14 checks only the specified measures.
+
+Under Article 26(2), does use of either critical network equipment or a specialized cybersecurity product alone suffice? Article 21 of the [Regulations on Commercial Cryptography](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_10e1c1e13f6d49bda70487902a92112d.html) uses the same wording. The [national cryptography authority's guidance](https://www.oscca.gov.cn/sca/xxgk/2020-03/26/content_1060687.shtml) points to the service catalogue. Review the specific service and applicable catalogue. The model compares either category with requiring both. It establishes no conflict of authority or legislative defect.
+
+Articles 25–26 address required listing without inferring actual listing or permission. Article 27 checks that an assessment takes place, leaving the outcome, coordination and procurement review separate. Article 28 covers statutory grounds and the exception. Lists, licensing and presentation under Articles 31–33 of the regulations need separate checks. Article 29 omits administration of electronic signatures and data messages. Existing penalty work on Articles 35, 36, 37 and 39 is not registered again.
+
+---
+
 ## Cryptography Law · Optional additional fines based on unlawful gains
 
 [Cryptography Law of the PRC](https://www.oscca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml) (adopted in 2019, effective 2020-01-01 under Art. 44). Module `CnLaw.Semantics.Administrative.Cryptography.AdditionalFines`. Theorems under `CnLaw.Semantics.Cryptography.AdditionalFines`.
@@ -24800,6 +25321,31 @@ Module `CnLaw.Semantics.Administrative.CulturalRelics.Discovery`, theorem prefix
 | Arts. 74 and 93 item 9 (backfill) | Purchase records versus the express references to sales and auctions. Registered under Art. 93. | [#1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716), `culturalRelics_art74_art93_purchase_record_gap` |
 
 Query each time limit separately using established whole seconds or legally counted days. Computing start dates, extensions and immediacy is outside scope. Review is pending on the exercise of retention under Art. 76 and whether discovery qualifies refusal in Art. 91 item 1. Non-transfer alone cannot establish breach. Art. 95 personnel liability is outside scope. Existing leads `175a9fddfda9` and `c699079bf8c2` concern express lists only and do not establish immunity.
+
+---
+
+## When may Customs inspect, detain or sell goods?
+
+The [Customs Law of the People's Republic of China](https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/ldbjglxgfl/202303/P020230313589081879122.pdf) (cn_04_010) was [amended for the sixth time with immediate effect](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/202106/t20210602_207794.html) on 2021-04-29. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) records this edition. On 2026-12-17 the cited passages matched both the Foreign Ministry copy and the repository snapshot.
+
+The [clearance model](../../CnLaw/Semantics/Administrative/Customs/Clearance.lean) uses `CnLaw.Semantics.Customs.Clearance`. Each inquiry concerns one person, consignment or detention. Results address only the listed conditions. Missing facts that could change the result leave it unresolved.
+
+| Provision | Facts, results and limits | Proofs |
+| --- | --- | --- |
+| 6 para. 1 item 4 | In a Customs surveillance zone or specified nearby coastal or border area, suspicion of smuggling supports a body search. Detaining a person requires suspicion of a smuggling crime and approval by the director of the directly subordinate Customs office or a local director authorized by that director. Denying smuggling suspicion while affirming criminal smuggling suspicion leaves both powers unresolved. | `approval_routes`, `inspection_without_detention`, `detention_requires_approval` |
+| 6 same item | The ordinary ceiling is 24 hours. Above 24 and through 48 hours special circumstances are necessary. Beyond 48 hours the total exceeds the limit. Both ceilings are inclusive, measured in seconds. No actual extension is inferred. | `duration_bands` |
+| 24 paras. 2, 3 | For an ordinary import declaration by the consignee, the day index runs from the conveyance's entry declaration. Day 0 is invalid, days 1 through 14 timely, and day 15 onward meets the timing condition for a late fee. The exporter must declare after arrival in the zone. Special permission or uncertainty about it leaves individual compliance open. | `late_days`, `export_difference`, `export_sequence` |
+| 27, 28 para. 1 | Before declaration the consignee needs consent to view or sample imports. Sampling must follow clearance where quarantine is required. The relevant consignee or consignor must attend inspection. Unconfirmed identity leaves that duty open. Customs assesses necessity separately for opening goods directly, reinspection and sampling. | `sample_only`, `attendance_independent` |
+| 30 para. 1 | Ordinary removal for sale requires goods still undeclared more than 3 months after the conveyance's entry declaration. The last day is excluded from the trigger. Misdelivery on unloading, excess unloading, unsuitable storage and abandonment require separate review. | `sale_after_expiry` |
+| 30 para. 1 | For a balance after costs and taxes, no application or an unverified application history within one year of lawful sale gives no confirmed basis for transfer to the treasury. A timely application supports repayment once the licence exception is ruled out. If imports are restricted and the consignee is confirmed unable to provide a required licence when due for that application, repayment is denied and the balance goes to the treasury. The balance also goes to the treasury if the year expires without an application. | `timely_refund`, `treasury_within_year`, `no_treasury_without_application`, `treasury_after_year`, `unknown_application` |
+| 31 | Temporary imports must leave and temporary exports return within the original 6 months from entry or exit. A needed extension requires formalities. Approval is separate. | `return_window` |
+| 37 para. 1 | Without permission, 12 listed dealings with supervised goods are prohibited. Other conduct requires classification as another disposition. Permission does not settle contractual validity. | `disposal_scope` |
+
+### Timing and questions for review
+
+- [Declaration rules, article 7](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2025/art_703b3595d0b540a3aec57766577e5481.html) repeat the statutory wording on advance notice. The import day index is supplied externally. Adjustments, exemptions and special declarations require separate checks. For exports declared after arrival without special permission, compare at least 24 hours with strictly more. Only 86400 seconds separates the readings. Both reject 86399 seconds and accept 86401 seconds. Inclusion of the endpoint awaits review. This comparison establishes neither a legislative defect nor differing enforcement practices.
+- The calendar anniversary is included, clamped to month end if necessary, without automatic holiday adjustment. From 2024-01-31, 3 months end on 2024-04-30. From 2024-02-29, 1 year ends on 2025-02-28. Invalid dates, reversed chronology or missing endpoints leave timing open. The separate extension duty still follows need (`missing_end`, `invalid_chronology`).
+- The [Customs rules on undeclared imports, arts. 7, 9 and 10](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=100971) are departmental rules (2024 revision, effective 2024-12-01). Article 7 distinguishes refusal to accept an application from denial of repayment. Under article 9, the applicant submits proof of consignee status and obtains the relevant licences after Customs approval. Pending verification leaves `unable` undetermined. Article 10 concerns requests before the removal decision. The model uses the first application date or, absent a verified application, the review date to test timeliness under the Customs Law only. See [temporary admission rules, articles 10 and 11](https://www.ccpitzj.gov.cn/art/2025/6/12/art_1229881158_2556569.html) for commencement and extension procedures. Articles 66 through 69 remain in the existing guarantee topic.
 
 ---
 
@@ -24911,6 +25457,26 @@ The scope of institutions and jobs under item 1 and the link between expertise a
 
 ---
 
+## Submitting facility plans and implementing national defense requirements
+
+The [National Defense Transportation Law of the People’s Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230724_3205417.html) was adopted on 2016-09-03 and took effect on 2017-01-01 (`cn_04_061`). The [National People’s Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14) lists this edition as administrative law entry 61. The provisions checked on the Beijing municipal government website match the repository snapshot.
+
+Module and namespace `CnLaw.Semantics.Administrative.DefenseTransport.ProjectProcedures`.
+
+| Provision | Question and result | Proof |
+| --- | --- | --- |
+| 16(1) | The defense transportation authority of a government at or above county level drafts the plan jointly with its transport department. Review by the development and reform department must precede submission to the government at that same level. Submission does not establish approval. | `plan_submission_iff`, `plan_order_boundary`, `plan_order_unknown` |
+| 26, 31 | The defense transportation authority at or above county level must promptly inform the relevant military authorities about facility construction or the basic information it holds on civilian vehicles, vessels and other means of transport. It must seek their views and propose projects after consolidation. Consultation does not require assent. | `facility_proposal_iff`, `proposal_order_boundary`, `proposals_missing_order` |
+| 29(1), 31 | Based on defense needs, the national defense transportation authority determines categories and scope jointly with the relevant State Council and military departments. Timely public disclosure is checked separately and cannot replace project notification. | `public_scope_iff`, `publication_separate`, `carrier_proposal_and_publication` |
+| 27(1) | For covered facility projects, the relevant government’s defense transportation authority works with its development and reform, finance and transport departments and the relevant military authorities to settle details with the project owner. | `facility_terms_iff` |
+| 32, 27(1) | For covered civilian transport projects, the defense transportation authority at or above county level works with its finance and transport departments and the relevant military authorities to settle details with the citizens and organizations concerned and sign an agreement. Once the three common parties participate and terms are settled, the facility test still depends on development and reform participation and the civilian transport test on signature. | `carrier_terms_iff`, `distinct_requirements`, `unconfirmed_lead` |
+
+Each check concerns a single matter. Performance remains undetermined unless the lead authority and applicable scope are confirmed. County level qualifies. Identity, level, same-level relationships, project coverage and timeliness require external evidence. Roles reflect statutory functions. Extra participants are allowed by the test, and other rules may require a facility agreement.
+
+The model compares the positions of two events that occurred. Simultaneous or reversed events fail strict precedence. Missing order evidence leaves that condition unresolved, though a separate known failure can defeat the combined test. The model does not compute dates or decide the remaining paragraphs of Article 16, requisition, contract validity or liability.
+
+---
+
 ## Defense Transport Resource Control, Reserve Mobilization & Disposal, Pricing, and Liability
 
 The [National Defense Transportation Law of the PRC](http://www.npc.gov.cn/npc/c2/c12435/c12488/201905/t20190521_270150.html) (national catalogue `cn_04_061`, adopted 3 September 2016 by the 22nd Session of the 12th NPC Standing Committee under Presidential Order No. 50, effective 1 January 2017, unamended; cross-checked against the official NPC publication and the pinned mirror `lexifina/china-law@8cfb75cf` with zero textual discrepancies) governs civil-military transportation resources and reserves. [ReservesAndLiability.lean](../../CnLaw/Semantics/Administrative/DefenseTransport/ReservesAndLiability.lean) formalizes and universally proves eight interlocking articles, registered in [defense-transport.json](../../data/semantic_coverage/defense-transport.json).
@@ -24937,6 +25503,30 @@ The [National Defense Transportation Law of the PRC](http://www.npc.gov.cn/npc/c
 ### Model Scope and Companion-Norm Notes
 
 Externally verified facts and approvals use three-valued `FactStatus` so unknowns never collapse to negation. Art. 45(2) preserves the statutory text's separate land-resources and urban-rural planning inputs; post-2018 institutional consolidation into Natural Resources departments is determined externally without altering the conjunctive structure. Specific fee-settlement measures under Art. 39, public-security and criminal referrals under Art. 57, and mobilization measures under the National Defense Law and National Defense Mobilization Law are not presumed within this module.
+
+---
+
+## Degree requirements, defense votes and award resolutions
+
+The [Degree Law of the People's Republic of China (NPC text reproduced by the Ministry of Education)](https://qspfw.moe.gov.cn/html/sublaws/20240428/21723.html) was adopted on 2024-04-26 and, under Article 45, took effect on 2025-01-01. The [NPC list of laws in force, page 15](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=15) lists this edition. The wording and punctuation of Articles 9, 10, 19–21 and 24–28 match the pinned mirror `lexifina/china-law@8cfb75cf/法律/学位法`. The national catalogue ID is `cn_04_079`.
+
+The module and namespace are `CnLaw.Semantics.Administrative.Degree.GrantingProcedure`. Each row tests its own conditions. Facts may be established, negated or undetermined. An unresolved fact cannot cure a known failure of a necessary condition.
+
+| Article | Facts and boundaries | Theorems |
+| --- | --- | --- |
+| [19](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L48) | Undergraduate education, a course pass or sufficient credits, successful graduation review, the required theory, knowledge and skills, and initial research or practice ability. Other forms of graduation work remain possible. | `bachelor_iff` |
+| [20](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L144) | Master's education requires a course pass or credits, research or practice training, and a successful defense of a thesis or prescribed practical work. Solid foundations, systematic specialist knowledge and the corresponding ability are also required. A professional applicant who has not passed a thesis defense can satisfy this article by defending prescribed work successfully if the other conditions hold. | `master_iff`, `professional_work` |
+| [21](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L161) | Doctoral education has the same three groups of alternatives, with solid and comprehensive theory and systematic, in-depth knowledge. Academic applicants need independent research ability and research innovation. Professional applicants need independent practice ability and innovation in practice. Research innovation cannot replace the latter. An unknown track leaves both graduate assessments undetermined. | `doctorate_iff`, `professional_innovation`, `unknown_track` |
+| [25(1)–(2)](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L194) | For the same thesis or practical work, check referral to experts before organizing the defense separately from completed expert review and conformity with institutional rules before entry. Referral alone cannot establish eligibility to proceed. | `review_steps` |
+| [26(1), (3)](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L227) | At least 3 members for a master's defense and 5 for a doctorate, including at least 2 outside experts for the doctorate. At least 2/3 of all members must approve. A panel of 3 needs 2 votes and a panel of 5 needs 4. A total of 0 or excess votes leaves the result undetermined. Excess outside experts make only the doctoral calculation undetermined. | `defense_vote_iff`, `panel_iff`, `invalid_defense`, `defense_cutoff`, `unanimous_panels` |
+| [27(2)](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L280) | The doctoral panel may recommend a master's award if it finds the master's but not the doctoral standard met, the applicant has never received a master's in that discipline or specialty from that institution, and the applicant consents. The degree evaluation committee must still consider the recommendation. | `recommendation_iff` |
+| [10(1)–(2)](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L315) | Article 9(1)(3) places award and refusal resolutions within the special quorum rule. The evaluation committee has an odd membership of at least 9. At least 2/3 of all members must attend and strictly more than 1/2 of all members must approve. With 9 members, 6 attending and 4 in favor, the meeting has a quorum but falls 1 vote short. | `council_iff`, `unknown_council`, `council_cutoffs`, `present_majority_insufficient` |
+| [24](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L356) | For a bachelor's application, check review organized by the evaluation committee and the numerical requirements for its vote. | `bachelor_decision_iff` |
+| [28](../../CnLaw/Semantics/Administrative/Degree/GrantingProcedure.lean#L372) | Graduate decisions require reliance on the defense resolution, review of the application and satisfaction of the evaluation committee's numerical requirements. A failed defense can also yield a resolution. For either review route, missing meeting figures leave the result undetermined if no other procedural condition is known to fail. | `graduate_decision_iff`, `missing_minutes` |
+
+The record check assumes at most 1 vote per attendee. The numerical assessment is undetermined for an evaluation committee with 0 members, attendance above membership or approvals above attendance. Defense calculations take verified counts. Both bodies count against full membership. Article 9 supplies context only. The model covers meetings and votes of the evaluation committee itself. It does not determine the motion's direction, members' qualifications, delegated powers, public access to defenses or the final validity of an award.
+
+Articles 20 and 21 do not expressly limit the practical work route to professional degrees. Qualifying work, ability and innovation require external assessment. General conditions in Article 18, local standards under Article 22, reapplication under Article 27(1) and institutional authorization are outside scope. Existing work covers the Article 23 acceptance period and Articles 37 and 39–41 on adverse decisions, prior notice and review. Those entries are unchanged.
 
 ---
 
@@ -24981,6 +25571,30 @@ The model leaves appointment authority under Art. 16, promotion eligibility and 
 
 ---
 
+## Appointment, dispatch and departure of diplomatic personnel abroad
+
+[PRC Law on Diplomatic Personnel Stationed Abroad](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/201802/t20180214_9276668.shtml) (`cn_04_054`), adopted and promulgated on 2009-10-31, effective 2010-01-01. The cited passages in the Ministry of Foreign Affairs text match the pinned mirror `lexifina/china-law@8cfb75cf/法律/驻外外交人员法`. The [2026-08-28 list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records the 2009 enactment. The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not affect this law. No subsequent amendment or repeal was located.
+
+Module `CnLaw.Semantics.Administrative.OverseasDiplomaticPersonnel.Posting`, namespace `CnLaw.Semantics.DiplomaticPersonnel.Posting`. The [post and rank study](mapping/administrative/diplomatic-personnel.md) supplies the types. Arts. 13, 14 and 17 are not registered again. Ambassadorial rank alone does not establish a representative’s status as ambassador extraordinary and plenipotentiary.
+
+| Article | Facts that change the result | Proofs |
+| --- | --- | --- |
+| 6 | All seven items are necessary. With the others met, 22 completed years fail and 23 or 24 pass. Unknown age leaves the result open unless another requirement fails. | `qualified_iff`, `age_iff`, `missing_age` |
+| 7 | Check criminal punishment, expulsion from public office, dismissal by a state organ, listed personal or spousal statuses and other bars separately. The candidate’s foreign permanent residence permit alone defeats the combined screen. | `barred_iff`, `independent_bar` |
+| 16 | Reading “以下” inclusively in the two sequences in Art. 11 gives exactly third secretary, attaché, vice consul and consular attaché for mission decisions abroad. Only the foreign ministry decides the consul general post, but another sending department may dispatch. | `mission_iff`, `consular_routes`, `unknown_route` |
+| 24 | The President dispatches and recalls ambassadors extraordinary and plenipotentiary and representatives or deputies with that status on the NPC Standing Committee’s decision. For other representatives and deputies the State Council decides the post, and it or the sending department handles dispatch and return. Unverified status leaves both routes open for those posts. | `presidential_iff`, `representative_routes` |
+| 20(1) | Demotion or removal requires rank reduction except at attaché rank. Unknown rank leaves this open unless both sanctions are ruled out. | `lower_iff`, `rank_limits` |
+| 20(2) | Leaving the post and returning home trigger the default termination rule. Actual diplomatic need permits retention. The two outputs report the default and eligibility, leaving the actual decision outside the model. | `departure_iff`, `retention_open` |
+| 22 | A vacancy or inability to serve requires a designated substitute. After a separate test of the statutory elements, simultaneous reports of vacancy and an incumbent unable to serve leave the case unresolved. | `actingBasis_iff`, `acting_conflict` |
+| 25 | Appropriate shortening or extension requires a work need and approval by the sending department. | `adjustment_iff` |
+| 26 | Reassignment, inability to serve, breach of law or serious misconduct, a spouse acquiring listed nationality or permits, or other unsuitability each require early return. Reassignment suffices even without Art. 25 approval. | `early_iff`, `acquisition_pending`, `recall_independent` |
+
+Arts. 6 and 7 concern candidates and Art. 26 concerns serving personnel abroad. Art. 7 item 5 and Art. 26 item 4 treat foreign nationality, long-term residence and permanent residence permits as alternatives. A spouse’s present permit does not establish when it was obtained. Unverified or inconsistent evidence leaves the individual fact open. Residual grounds need separate support. Passing the screen gives no entitlement to appointment.
+
+For remaining staff under Art. 24 the foreign ministry or another sending department handles dispatch and return. An unknown post leaves authority unresolved. Service abroad matters only where it changes authority. Art. 26 determines a duty only. It neither converts presidential recall into administrative return nor proves departure and return home. Art. 20 retention procedures and individual decisions require separate inquiry.
+
+---
+
 ## Anti-Drug Law, Article 2 — statutory definition of narcotics and the boundary of lawful use
 
 [PRC Anti-Drug Law](https://flk.npc.gov.cn/), adopted 29 December 2007, effective 1 June 2008 (`cn_04_051`; checked 15 December 2026).
@@ -24994,6 +25608,29 @@ Linked to [legal review claim #444](https://github.com/lean-cn-law/lean-cn-law/i
 | Arts. 2(1), 2(2) | Tests two parallel readings side by side: classifying narcotics by substance scope, and excluding lawful-use situations from the term “narcotics”. Both are `unverified`, do not enter the current rule set, and disagree on a synthetic case. | `scopeCandidates_disagree_and_pending` |
 
 Model boundary: the supplied statutory text covers only the Anti-Drug Law and does not contain the text of Criminal Law Art. 357, so no cross-statute quotation is invented and no divergence between the two definitions is decided. Whether another substance belongs to the open category is an externally determined fact; no control list, addiction threshold or quantity threshold is invented. All theorems are anti-false-positive checks, not defects entered into the ledger, and await legal review; candidate readings are not classified as legislative defects, interpretive gaps or constructive leave. Independent Norm comparison and legal review remain pending.
+
+---
+
+## Drug testing, community treatment and decisions on compulsory isolation
+
+[Anti-Drug Law of the People’s Republic of China](https://xz.spb.gov.cn/xzyzglj/c100065/c100066/202306/18b41a8d9a364a7f95e8ca43b44051d6.shtml), adopted 2007-12-29, effective 2008-06-01. The [NPC list of effective laws](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14) identifies the 2007 text. The quoted passages match the repository mirror.
+
+Module `CnLaw.Semantics.Administrative.DrugControl.Treatment` · Namespace `CnLaw.Semantics.DrugControl.Treatment` · `cn_04_051`
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 32(1) | Police may conduct necessary testing of suspected users. Compulsion also requires refusal and approval by the head of a public security organ at county level or above or its dispatched agency. Refusal alone leaves unresolved approval pending. | `forced_test_iff`, `approval_pending` |
+| 33(1)–(2) | Community treatment lasts exactly 36 calendar months. Neither 35 nor 37 months qualifies, nor do 36 months plus extra days. An alternative to the registered domicile must be the current place of residence with a fixed abode. | `exact_term`, `plan_iff` |
+| 35(2) | A serious breach or renewed use during community treatment requires participating staff to report promptly to police. A serious breach also counts under Article 38. Reporting alone does not impose isolation. | `report_iff`, `breach_link` |
+| 38(1)–(2) | Addiction plus refusal of community treatment, use during it, serious breach or subsequent relapse supplies the factual basis under paragraph 1. Item 2 has no separate repeat-use test. Severe addiction combined with difficulty overcoming it through community treatment separately permits a direct police decision. | `listed_iff`, `direct_without_list` |
+| 38(1)(4) | Pending legal review. Relapse after community treatment alone satisfies an either-history reading but fails a both-histories reading. With addiction confirmed and all other grounds negated, uncertainty on this item leaves paragraph 1 unresolved. | `history_difference` |
+| 39(1)–(2) | Pregnancy precludes compulsory isolation despite a listed ground. For a woman currently nursing her own child, the age test holds at 11 completed months and fails at 12 or 13. | `pregnancy_overrides`, `nursing_limit` |
+| 39(1)–(2) | Absent other protection, non-application is discretionary at 15 but this discretion ends at 16 and remains unavailable at 17. Non-application under paragraph 1 leads to community treatment. Unconfirmed addiction leaves referral unresolved. Lack of referral does not mandate isolation. | `discretion_limit`, `unknown_ages`, `outside_scope` |
+| 40(1) | Police must prepare the decision document and serve the person before enforcement. Simultaneous service fails. A service record contradicting confirmed non-preparation leaves the result unresolved. | `before_execution`, `service_evidence` |
+
+[Regulations on Drug Rehabilitation](https://xzfg.moj.gov.cn/front/law/detail?LawID=1852) (revised 2026-10-29), Articles 20–21 and 25–26, provide context for serious breach, reporting and competent authorities. The model takes those findings externally. It neither infers addiction from testing nor decides actual jurisdiction. Conflicting evidence is entered as unknown. Both readings of Article 38(1)(4) await review and neither is adopted. This comparison establishes no legislative defect.
+
+The term check uses completed calendar months and any remainder. It does not compute dates. The existing `DrugControl.Release` module covers Article 47 (2 years plus up to 1 year of extension) and Article 48 (up to 3 years of community rehabilitation after release). Article 33 sets a fixed 3-year term for a different measure. Voluntary admission under Article 38(3) and notifications under Article 40 are outside this model.
 
 ---
 
@@ -25058,6 +25695,28 @@ Article 35 coverage alone cannot establish an Article 87 breach. Report validity
 
 ---
 
+## Can a school that meets the basic conditions be set up for profit?
+
+The Education Law of the People's Republic of China (`cn_04_024`) was amended for the third time on 2021-04-29. The [amending decision](https://wb.flk.npc.gov.cn/flfg/PDF/ba429593bd6a484e8ef5638ef89ab9e5.pdf) took effect on 2021-04-30. On 2026-12-17 we checked the excerpts in the [Ministry of Education text](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202107/t20210730_547843.html) through a web reader. They match the pinned mirror `lexifina/china-law@8cfb75cf/法律/教育法`. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records this edition as of 2026-08-28. We found no subsequent amendment or repeal. The [decision amending fifteen laws on 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) did not affect this law.
+
+Module `CnLaw.Semantics.Administrative.Education.Duties`, namespace `CnLaw.Semantics.Education.Duties`. Each check concerns one matter and the actors specified in the provision. Facts may be established, negated or undetermined. Missing or conflicting evidence leaves that fact undetermined. Other facts can still determine the result.
+
+| Provision | Boundary tested | Theorems |
+| --- | --- | --- |
+| 26 para. 4 | Using public funds or donated assets to found or co-found an institution triggers the prohibition. A breach also requires a proposed for-profit form. The use of a donation for founding needs separate evidence. | `violation_iff`, `unknown_participation` |
+| 27 items 1–4 | All four groups are necessary. Check organization and charter, qualified teachers, compliant teaching premises, facilities, equipment and other applicable standards, and necessary funds with a stable source. Other standards are assessed externally. Adequate funds cannot cure an unstable source. A donated contribution to co-founding can still bar a for-profit form when all conditions hold. | `basics_iff`, `conditions_and_ban` |
+| 30 item 5 | For a fee already collected by a school or other educational institution, check compliance with national rules and disclosure of fee items. Disclosure cannot cure an unlawful charge. | `fee_duty_iff` |
+| 43 item 4 | A learner may challenge a school sanction before the relevant department. Infringement by a school or teacher of personal, property or other verified lawful interests supports a complaint or legal action under applicable law. An objection alone does not establish the infringement ground for litigation. Uncertain infringement leaves that ground open. | `remedies_iff`, `objection_alone` |
+| 56 para. 2 | Growth in education appropriations must strictly exceed growth in recurring fiscal revenue at the same level of government. With an exact common denominator, among numerator differences of −1, 0 and +1, only +1 passes. Also check gradual growth in education expenses per enrolled student and in both teacher pay and operating funds per student. | `growth_iff`, `growth_limits`, `pay_independent` |
+| 56 missing data | Missing or incomparable figures leave the comparison open. The combined test fails if any trend is negated and otherwise remains undetermined. | `missing_growth`, `missing_comparison_with_trends` |
+| 78 | A school or other educational institution charging a learner in violation of national rules triggers a refund order. Nondisclosure with uncertain compliance leaves that ground open. The education department or another competent administrative department orders repayment. Directly responsible supervisors and other directly responsible personnel face disciplinary sanctions under law. | `fee_roles`, `disclosure_and_refund`, `unverified_roles` |
+
+Article 78 checks one department and one person separately. We read “other” as excluding the preceding class. Exactly one established class in each pair lets the trigger apply to that subject. Both or neither established leaves the subject-specific conclusion open. This convention for conflicting evidence leaves the underlying refund ground intact.
+
+For Article 56, comparable periods, measurement conventions and gradual trends require external assessment. Signed integer numerators over a common positive denominator preserve declines. A smaller decline alone cannot establish overall compliance. The proofs do not decide approval, admissibility or the type of sanction, or establish a legislative defect. Existing registrations for Articles 77, 79 and 80 remain unchanged.
+
+---
+
 ## Education Law · Cheating and disruption in national education examinations
 
 [Education Law of the PRC, NPC Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/ba429593bd6a484e8ef5638ef89ab9e5.pdf) (`cn_04_024`, third amendment adopted on 29 April 2021, [effective 30 April](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/202104/t20210430_529302.html)). The wording and punctuation of Articles 79 and 80 match `lexifina/china-law@8cfb75cf` item by item, excluding headings and layout breaks.
@@ -25087,6 +25746,30 @@ The Article 19 test reads the 24-hour limit as covering both the report and the 
 Restrictions of personal liberty also require the applicable Article 18 procedures (with emergency reporting and approval handled under Articles 19 and 20) and other procedures prescribed by law. The family must be told on site or notified immediately after implementation. One route must cover the implementing authority, place and duration. Elapsed time must stay within the externally determined statutory limit. Achieving the purpose or losing the requisite conditions independently requires immediate release (`family_iff`, `additional_iff`).
 
 The same report and formalities must also be completed immediately upon return to the authority. Given a finding of no undue delay, a pair of times can meet both tests exactly when return occurs by second 86,400 (`filing_exists_iff`). This sets no deadline for return and does not resolve cases with separate advance or repeated filings. Immediacy is assessed case by case. Three-valued logic preserves unresolved assessments. Establish the measure type, times, notice content and release triggers before evaluation. Distinguish confirmed omissions from incomplete evidence.
+
+---
+
+## Escalating warnings, activating response and returning requisitioned property
+
+[Emergency Response Law of the People’s Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202609/t20260904_4850732.html) (revised 2024-06-28, effective 2024-11-01, `cn_04_049`). The cited text matches the pinned mirror `lexifina/china-law@8cfb75cf/法律/突发事件应对法`. The [amending decision of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) took effect on promulgation and did not change the cited provisions.
+
+Module `CnLaw.Semantics.Administrative.EmergencyMeasures.WarningResponse`, theorem prefix `CnLaw.Semantics.EmergencyResponse.Measures`.
+
+| Provision | Facts and conclusions | Theorems |
+| --- | --- | --- |
+| 2.1, 2.3 | Four event categories. For public health matters, apply this law here only if other laws have no provision on the issue. An applicable special rule or unresolved coverage leaves the downstream assessment open. | `health_priority`, `missing_kind` |
+| 60.3 | Citizens, legal persons and other organizations must report immediately upon discovering an event or abnormal signs of a possible event. A recipient outside its remit must transfer immediately. An uncertain remit leaves transfer open. | `report_iff`, `transfer_boundary` |
+| 63.2 | Natural disasters, accidents and public health events must admit advance warning. Levels 1 through 4 correspond to red, orange, yellow and blue. Social security events fall outside this scale. | `grading_scope`, `signal_pairs` |
+| 64.1 | For eligible events, imminence or rising likelihood requires the competent local government at county level or above to issue the alert, decide and announce entry into the warning period and simultaneously report to the next higher government. | `issue_iff` |
+| 66.1, 67.1 | After both issuance and the declaration for the area, levels 3 and 4 trigger the basic measures. Levels 1 and 2 retain them and require more. If only the precise level is unknown, the basic duty stands and the additional duty is unresolved. | `basic_iff`, `additional_iff`, `missing_level` |
+| 66.1.2, 66.1.4 | Check orders to collect and report, disclosure of channels and enhanced monitoring, forecasting and warning. Separately check regular public release of forecasts and assessments plus management of related reporting. Each group requires all its elements. | `monitoring_iff`, `publication_iff` |
+| 67.1 | When additional measures are due, 0 qualifying instances fail the minimum, 1 and 2 meet it and an unknown count remains unresolved. Basic measures do not count. | `minimum_iff`, `minimum_edges`, `missing_count` |
+| 72.1, 73.1 | After occurrence, either government role triggers immediate activation and a report to superiors. Article 73 requires the government exercising unified leadership to take at least one measure for the first three categories. Organization alone leaves that assessment open. | `activation_iff`, `disposal_iff`, `organizer_only` |
+| 12.1 | Completion of use or the end of emergency handling triggers prompt return. Requisition itself warrants fair and reasonable compensation. Subsequent damage or loss is checked separately. | `return_iff`, `loss_ground` |
+
+Determine scope and actors issue by issue. Reporting, warning-period measures and requisition consequences take applicability as external evidence. Grading, issuance, activation and disposal use Article 2 directly. Mark disputed facts as unresolved. A duty to issue does not establish issuance. Warning level does not determine response level. Suitability for the event and potential harm requires separate review, as do feasibility of return after loss, compensation amounts and number of payments. Only the listed conditions are modeled. Independent source-to-rule comparison and legal review remain pending.
+
+[Personal data and archives](https://github.com/lean-cn-law/lean-cn-law/pull/2208) covers Articles 83–87, 92, 94 and 99 separately.
 
 ---
 
@@ -25364,18 +26047,40 @@ The [PRC Firearms Control Law](https://flk.npc.gov.cn/) (`cn_04_030`, national s
 | Art. 31 | Transporting firearms requires safe and reliable enclosed transport equipment and a dedicated escort; lodging during the journey must be reported to the local public-security organ; firearms and ammunition must be transported separately as required. Each violation trigger is checked separately. | `safeTransport_iff` |
 | Art. 32 | Mailing firearms and concealing firearms in mailed items are both prohibited; either established fact triggers the prohibition. | `mailBan_iff` |
 | Art. 33 | Any unit or individual carrying firearms into or out of the country without permission triggers the general prohibition; specific approving organs are addressed in Arts. 34–36. | `borderCarry_iff` |
-| Art. 34(1)–(2) | Personnel of foreign diplomatic and consular missions in China must obtain prior approval from the Ministry of Foreign Affairs to bring firearms in, and must notify the Ministry in advance and complete procedures to carry firearms out. Paragraph 2 also provides that firearms brought in under paragraph 1 may not be carried out of the mission premises. Read literally together, if export necessarily requires first removing the firearm from the premises, completing the export path and complying with paragraph 2 cannot both hold. Five candidate readings diverge from the strict literal reading on the same case, all marked `unverified`. | `art34_literal_iff`, `art34_literal_conflict`, `art34_export_vs_literal_ban`, `art34_no_literal_dual_satisfaction`, `art34_candidates_disagree`, `art34_candidates_unverified` |
+| Art. 34(1)–(2) | Personnel of foreign diplomatic and consular missions in China must obtain prior approval from the Ministry of Foreign Affairs to bring firearms in, and must notify the Ministry in advance and complete procedures to carry firearms out. Paragraph 2 also provides that firearms brought in under paragraph 1 may not be carried out of the mission premises. Read literally together, if export necessarily requires first removing the firearm from the premises, completing the export path and complying with paragraph 2 cannot both hold. Five candidate readings diverge from the strict literal reading on the same case, and the four alternatives also diverge pairwise from one another, covering all ten pairs among the five candidates; three synthetic witnesses separate all five; all are marked `unverified`. | `art34_literal_iff`, `art34_literal_conflict`, `art34_export_vs_literal_ban`, `art34_no_literal_dual_satisfaction`, `art34_candidates_disagree`, `art34_alternative_candidates_disagree`, `art34_candidates_unverified` |
 | Art. 35 | A foreign sports delegation entering China or a Chinese sports delegation leaving China for a shooting sport event must obtain approval from the State Council sports administrative department if it needs to carry sporting firearms in or out. Failure to obtain approval is checked separately. | `sportsDelegation_required_iff`, `sportsDelegation_unapproved_iff` |
 | Art. 36 | Persons other than those covered by Arts. 34 and 35 must obtain prior approval from the State Council public-security department to carry firearms into or out of the country. Failure to obtain approval is checked separately. | `otherPersonnel_required_iff`, `otherPersonnel_unapproved_iff` |
 | Art. 37(1) | On approved entry with firearms, the person must register at the border inspection station at the place of entry on the approval document, apply for a firearm carry permit, declare to customs, and customs releases on the carry permit; on reaching the destination, the person must apply on the carry permit to the prefecture-level city people's government public-security organ to exchange it for a firearm holding permit. | `inboundEntryDuties_iff`, `inboundDestinationAndRelease_iff` |
 | Art. 37(2) | On approved exit with firearms, the person must declare to customs at the place of exit on the approval document, and the border inspection station releases on the approval document. | `outboundProcedure_iff` |
 | Art. 38 | Where a foreign transport vehicle carries firearms into or in transit through China, the person in charge must declare to the border inspection station, which seals the firearms and unseals them when the vehicle exits. Declaration, sealing and exit unsealing are checked separately. | `foreignVehicle_iff` |
 
-**Article 34 candidate readings (all `unverified`, not current rules)**　Ledger clue `35f4754b3fec` is formalized as same-case divergence rather than a settled legislative defect. The five candidates are: (1) strict cumulative reading, under which paragraph 2's prohibition on firearms admitted under paragraph 1 includes the removal needed for export; (2) paragraph 2 restricts only ordinary carrying, not necessary movement for departure; (3) special arrangement or permission by the Ministry of Foreign Affairs allows removal for exit procedures; (4) transfer or consignment means the original person does not "carry" the firearm out of the premises; (5) a separate exit permit must first be obtained before removal. The model proves that on the same synthetic facts (approved entry, intent to export, need to remove from the mission premises first, notification to the Ministry, plus the corresponding candidate-specific fact), the strict literal reading fails while each other candidate holds. All five are `legal_auxiliary` candidates with `status = .unverified` and `isCurrent = false`; none enters the current rule set. No `legislativeDefect` is declared, and `interpretiveGap` or `constructiveLeave` is not ruled out; legal review remains pending.
+**Article 34 candidate readings (all `unverified`, not current rules)**　Ledger clue `35f4754b3fec` is formalized as same-case divergence rather than a settled legislative defect. The five candidates are: (1) strict cumulative reading, under which paragraph 2's prohibition on firearms admitted under paragraph 1 includes the removal needed for export; (2) paragraph 2 restricts only ordinary carrying, not necessary movement for departure; (3) special arrangement or permission by the Ministry of Foreign Affairs allows removal for exit procedures; (4) transfer or consignment means the original person does not "carry" the firearm out of the premises; (5) a separate exit permit must first be obtained before removal. The model proves that on the same synthetic facts (approved entry, intent to export, need to remove from the mission premises first, notification to the Ministry, plus the corresponding candidate-specific fact), the strict literal reading fails while each other candidate holds. Two further mixed witnesses still in the same basic fact domain prove the six pairs among the four alternatives: in the first, special arrangement holds while consignment and separate permit are negated; in the second, consignment holds while special arrangement and separate permit are negated. Together with the original witness and the four pairs against the strict literal reading, this covers all ten pairs. The five candidates have the following Boolean signatures over the three witnesses: strict literal `000`, daily carrying `111`, special arrangement `110`, consignment `101`, and separate exit permit `100`; since two Boolean witnesses yield at most `2²=4` signatures, fewer than three cannot distinguish five candidates. All five are `legal_auxiliary` candidates with `status = .unverified` and `isCurrent = false`; none enters the current rule set. No `legislativeDefect` is declared, and `interpretiveGap` or `constructiveLeave` is not ruled out; legal review remains pending.
 
 **Synthetic regressions**　Each model fixes other facts and varies one at a time: Art. 28 changes refusal from unresolved to mandatory confiscation; Art. 30 separates intra-province and cross-province destination authorities and independently checks absent permit, missing one of four declarations, unpermitted carriage and non-compliant transport; Art. 31 varies separate transport, dedicated escort or lodging report; Arts. 35–38 vary delegation route, other-personnel status, inbound/outbound stage, destination and exit unsealing facts. All examples test model outputs only and do not decide individual cases.
 
 **Boundaries and pending review**　The model relies only on the supplied statutory text; no separate search was made of Ministry of Foreign Affairs implementing rules, sports or customs regulations, or enforcement practice. Art. 29 "special need", Art. 31 technical equipment standards, specific agency identities mentioned in Arts. 30 and 34, and Art. 37 approval-document and permit details require external verification or legal review. The model does not decide criminal liability, administrative penalties, actual permit issuance, diplomatic practice, compensation or succession of agency powers. All theorems are false-positive guards; not entered as defects; legal review pending. Independent Norm comparison and full semantic architecture gates are run serially by the coordinator.
+
+---
+
+## Authority, certificates and territorial restrictions under the Firearms Control Law
+
+Selected provisions of Articles 6–12 of the [Firearms Control Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_03a88157bf8a49c19f6b35a2e3ce5c19.html) (`cn_04_030`). The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12) records the second amendment, [effective](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html) on 2015-04-24. Checked on 2026-12-17 against the State Administration for Market Regulation text. The quoted passages match the pinned mirror (`lexifina/china-law@8cfb75cf/法律/枪支管理法`). The introductory line of Article 6(1) ends with a half-width colon online and a full-width colon in the mirror. Only item (1) is quoted from that paragraph.
+
+Module `CnLaw.Semantics.Administrative.FirearmsControl.Permits`, namespace `CnLaw.Semantics.FirearmsControl.Permits`.
+
+| Article | Facts that affect the result | Theorems |
+| --- | --- | --- |
+| 6(1)(1) | Competitive shooting organizations require provincial sports approval. Commercial ranges require provincial public security approval. Neither substitutes for the other. | `qualification_iff` |
+| 7(1)–(2) | For official firearms, review and issuance each require the national or provincial public security authority. The test checks categories only. It assumes no identity requirement and establishes no particular jurisdiction. | `official_pair_iff` |
+| 8(1)–(2) | Beyond Article 6, the national sports authority proposes for competitive organizations and provincial public security refers for commercial ranges. Both require national public security approval. Provincial issuance of a possession certificate is checked separately at allocation. | `competitive_iff`, `commercial_iff`, `sport_limits` |
+| 9 | For hunting grounds, check the forestry approval document, public security review and issuance of a purchase certificate by the public security authority of a city divided into districts. The first two levels are verified externally and include the provincial level and above. | `ground_iff` |
+| 10(2) | Approval by the accepting authority triggers a duty to refer to the public security authority of a city divided into districts. Check referral after approval separately from issuance. Paragraph 1 documents and filing destination are outside scope. | `referral_iff`, `city_unresolved` |
+| 11 | For a unit or individual who purchased a hunting or tranquilizer gun, the deadline concerns filing for a possession certificate with the original purchase certificate issuer. The inclusive limit admits 0, 29 and 30 counted days. Day 31 is late. | `filing_iff`, `filing_edges`, `missing_days`, `outside_scope` |
+| 12(1)–(2) | For civilian firearms allocated to commercial ranges or hunting grounds, check removal from the respective premises. Following Article 6(2), pair hunters with hunting areas and herders with pastoral areas for hunting guns. | `venue_ban_iff`, `region_ban_iff`, `unverified_subject` |
+
+An unverified subject, object or inconsistent record leaves the case unresolved. Article 11 uses legally counted days after purchase. Zero means no day has yet counted. Starting rules, calendars and extensions require external verification. With an unknown count, a confirmed wrong recipient still defeats the combined test. Otherwise the result remains unresolved. Article 12 establishes no general permission to carry.
+
+For Articles 9 and 10, the existing national audit theorem `tcm_art28_and_firearms_art30_prefecture_city_gap` addresses divisions without a corresponding municipal authority. Verify substitute jurisdiction separately and leave the municipal step unresolved when evidence is missing. Approval still triggers the referral duty even if the destination remains unresolved. No new legislative defect is asserted.
 
 ---
 
@@ -25419,6 +26124,30 @@ enforcement department. Facts may be established, negated or undetermined.
 Synthetic Article 28(3) tests use fen. With designation alone and all fine conditions met, 0 (omission), 1, 499999 and 5000001 fail, while 500000, 500001, 4999999 and 5000000 pass. With market-regulator status alone and the underlying violation established, unknown or negated refusal leaves the minimum proposal undetermined or negated respectively. The correction order stands in both cases.
 
 **Review limits** Whether a signage or intervention lapse shows failure to implement measures depends on the measures and evidence of execution. Severity, causation and refusal require external findings. Separate results do not settle cumulative penalties or relief. Other Article 8 duties are outside scope. The existing [Articles 10 and 28 lead](../../reports/national_300_semantic_audit/04_administrative.md#L992) and [Articles 22 and 30 lead](../../reports/national_300_semantic_audit/04_administrative.md#L416) remain open for review.
+
+---
+
+## Authority and procedure for port inspections and emergency measures
+
+The [Frontier Health and Quarantine Law of the People’s Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=102318) (cn_04_009) was revised on 2024-06-28 and took effect on 2025-01-01. On 2026-12-17 we checked the [National People’s Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=10) and the text republished by the Ministry of Commerce from the National People’s Congress. The selected provisions match the repository mirror.
+
+Module `CnLaw.Semantics.Administrative.FrontierHealthQuarantine.PortResponse`, namespace `CnLaw.Semantics.FrontierHealthQuarantine.PortResponse`.
+
+| Article (paragraph.item) | Facts and limits | Theorems |
+| --- | --- | --- |
+| 3(2) | Both lists require joint work by the national disease control authority and the General Administration of Customs, followed by publication. Only the quarantine list requires prior State Council approval under this paragraph. | `catalogue_difference` |
+| 11(1,3) | Customs may require a truthful health declaration from travellers. Inspecting travel documents additionally requires necessity. Refusal of inspection by an entering foreign national permits denial of entry. Simultaneous notice to immigration depends on that decision. Notice outside this authority remains unresolved. | `passport_need`, `notice_trigger` |
+| 12(1,2) | Either an infection finding or a suspected case of a quarantinable disease triggers immediate on-site control and prompt notice by Customs. Local disease control authorities at or above county level arrange transfer upon receipt. For possible monitored disease, check card issuance and prompt notice separately from possession of the card for priority care. | `transfer_iff`, `suspected_and_card` |
+| 21(1,2) | For a body or skeletal remains, either the consignor or its agent can make the required truthful declaration. Passing inspection before crossing is separate. The nearby cremation duty for death from a quarantinable disease applies to the body. | `declaration_and_check`, `cause_controls` |
+| 22 | Check other public-health goods beyond the named classes. Regulation as a drug, veterinary drug or medical device excludes this special procedure. Where applicable, both prior Customs approval and a passed inspection before crossing are required. The second output remains unresolved for excluded or uncertain cases. | `special_iff`, `open_goods`, `device_exception` |
+| 34 | Chapter applicability requires both a major epidemic and a need for emergency measures at the port. | `chapter_iff` |
+| 35(1,2) | Check participation by the General Administration of Customs and the national health and disease control authorities in requesting State Council approval to activate the response. A joint request suffices. Local governments at the port must provide support from county level upwards. | `request_iff`, `local_support` |
+| 36(1.4,2) | Given chapter applicability and specific need, the State Council decision must cover the measure. Even prior notice cannot turn a partial suspension into closure. Relative to implementation, −1 qualifies as prior, 0 and +1 do not. With unknown publication time the combined test fails if authority is ruled out and remains unresolved otherwise. | `authority_iff`, `prior_iff`, `procedure_iff`, `partial_only`, `missing_time`, `timing_edges` |
+| 37 | Once measures are taken, timely adjustment or lifting based on actual conditions must be accompanied by publication. Lifting alone fails this test. | `follow_up_iff` |
+
+Each test concerns one matter. Unverified facts or conflicting evidence enter as unresolved. A record of receipt despite both qualifying findings being ruled out leaves transfer unresolved. A different type of local body leaves support unresolved. A negative result concerns only the stated test. Articles 21 and 22 do not determine final clearance. A separate model covers penalties under Article 46.
+
+Article 3(1) also covers other diseases requiring measures. This alone does not establish temporary inclusion on the quarantine list. Article 35 checks the request and leaves actual approval outside the test. Article 36 covers only paragraph 1 item 4 and the publication order in paragraph 2. Activation approval alone does not establish authority to close a port. A difference of 1 denotes adjacent distinguishable instants. Enter uncertainty if their order cannot be verified. Timeliness under Article 37 requires external assessment. Articles 36 and 37 specify no uniform day count. Supplementary rules under Article 55 require separate review.
 
 ---
 
@@ -25504,6 +26233,27 @@ Article 29 returns three parallel results for schools providing undergraduate or
 
 ---
 
+## Program duration, institutional responsibilities and faculty appointments
+
+[Higher Education Law of the People’s Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201901/t20190117_780649.html). The [second amendment](https://hbj.nea.gov.cn/xxgk/fdzdgknr/hbjgfl/flwj/202311/t20231105_196016.html) took effect on promulgation, 2018-12-29. The original law took effect on 1999-01-01. On 2026-12-17 the cited passages were checked against the version marked valid by the Beijing municipal government. They match the pinned mirror.
+
+`cn_04_035` · `CnLaw.Semantics.Administrative.HigherEducation.Governance` · `CnLaw.Semantics.HigherEducation.Governance`
+
+| Provision | Scope and limits | Proofs |
+| --- | --- | --- |
+| 17(1) | “To” includes both endpoints. Junior college and master’s programs span 2 to 3 years, bachelor’s 4 to 5 and doctoral 3 to 4. A period of 7/2 years fits the doctoral range and exceeds the master’s limit. A missing level or duration or a denominator of 0 leaves the comparison open. | `exact_ranges`, `endpoints`, `missing_duration` |
+| 17(1) | Part-time higher education leading to academic credentials requires an appropriate extension. A school may adjust its own duration based on actual need. The article specifies no approval step. Other rules may apply. | `adjustment_independent` |
+| 39(1–2) | State institutions require the president to take responsibility under Party committee leadership. For institutions run by non-state sponsors, compliance with the applicable national rules is assessed separately. Conflicting, absent or uncertain classifications leave the result open. | `distinct_regimes`, `ambiguous_sponsor` |
+| 39(1), 41(1)(3) | For a new unit at a state institution, the president drafts the plan and the Party committee deliberates and decides on establishment. The committee decides on the candidate and the president makes the appointment. Both checks remain open unless state sponsorship is confirmed. | `divided_powers`, `outside_state_regime` |
+| 42(1)(1–5) | The academic committee deliberates on discipline development, program offerings and teaching and research plans. It evaluates teaching and research results. Investigation pairs with handling a dispute or making a finding of misconduct. For other matters of academic development, evaluation or standards, the check covers charter authority, deliberation and decision. | `committee_routes`, `unresolved_matter`, `handling_is_not_identification` |
+| 47(1–3) | Assistants, lecturers, associate professors and professors need teaching credentials, systematic theoretical knowledge, teaching and research abilities, assigned courses and prescribed hours. Both professorial ranks also need solid theoretical foundations, substantial teaching and research experience, distinguished teaching and either a high-quality paper or book or outstanding teaching and research results. | `cumulative_basics`, `senior_conditions`, `missing_rank` |
+| 41(1)(4), 48(1–2) | Check prior assessment of eligibility and conformity with duties, conditions and term. Equality, voluntariness and signatures by the president and teacher are checked separately and cannot replace the assessment. | `appointment_checks`, `signatures_without_review` |
+| 51(2) | For appointments, check assessment of political and ideological conduct, professional ethics, proficiency and actual performance. A second check also requires use of the results. If assessment is complete but use is unknown, this second result remains open. | `assessment_and_use`, `use_unverified` |
+
+Each check concerns the same institution, matter or appointment. Conflicting evidence leaves the fact unresolved. A known failure defeats a conjunction even when another fact is unknown. The appropriate extension, charter authority, academic merit and detailed eligibility criteria require external assessment. The checks do not determine graduation, contract validity or mandatory appointment. Existing topics cover admission under article 19 and establishment under articles 27 to 30.
+
+---
+
 ## Historical administrative texts awaiting source review
 
 - **Check the original**. Tobacco Monopoly Law Implementation Regulations, Article 60 as issued in 1997, before the 2013 revision. The [Ministry of Justice](https://xzfg.moj.gov.cn/front/law/detail?LawID=1185&Query=) and [Beijing](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/199707/t19970703_780539.html) texts give lower bounds of 50% and 5% respectively. `CnLaw.AdminVersionRegression.reversed_0` proves that the first reading conflicts with the 10% ceiling for every positive base. With amounts in fen, `amount` denotes 100 times the fine and `base` denotes total purchases.
@@ -25557,6 +26307,21 @@ The level mappings `surveyorScopeMapping` and `enforcerScopeMapping` derive thei
 State confirmation, project classification, survey validity, advice and deadlines require external findings. Failure to designate staff or monitor is not a separate Art. 109 trigger here. Other liability remains open. Referral does not establish that orders were issued. Legal review is pending on surveys by lower-level institutions and partial correction. No legislative defect is asserted.
 
 **Administrative law review queue · Art. 109 and Art. 67 of the [Implementing Measures](https://xzfg.moj.gov.cn/front/law/detail?LawID=1451)** (issued and effective 6 December 1991, Ministry of Justice ID 1451). Consider a major project meeting both geographic tests, with construction begun without a survey and no other trigger. At the initial stage the Measures allow a county-level or higher government health department to impose CNY 2,000–20,000 optionally. The Law requires a government disease control department at or above county level to impose CNY 100,000–500,000. Only the former accepts CNY 20,000. Even omission cannot satisfy both texts (`initial_disagreement`, `no_common_initial_fine`). The Measures also cover possible natural foci, which alone do not establish state confirmation (`implementing_iff`, no separate national statute credit for the Measures). Review is requested on post-revision applicability, transfer of functions and the need to update the text. The comparison does not establish a choice between two valid sanctions.
+
+---
+
+[Statutory text in Chinese](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061), amended 2026-08-28, effective 2026-09-01. `cn_04_027`
+
+Module and namespace `CnLaw.Semantics.Administrative.Lawyer.FirmFormation`
+
+Each application is checked against common and form-specific requirements. Use legally determined full years and check the three-year suspension window separately. Missing counts remain unknown. Comparisons hold the common facts fixed. Documents, review procedure and licensing decisions are outside scope.
+
+| Provision and model | Test and limits | Theorems |
+|---|---|---|
+| [Art. 17](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormation.lean#L58) | Check the name, premises, charter, lawyers, founders’ experience and suspension history, and assets. An unknown suspension record cannot establish a clear record. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormation.common_iff`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.unknown_suspension_not_cleared` |
+| [Art. 18](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormation.lean#L84) | A partnership requires at least three partners and three years of practice for every founder. Both minima leave the common conditions in force. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormation.partnership_iff`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.two_partners_insufficient`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.partnership_at_minima` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormation.lean#L109) | Four years can meet the partnership experience requirement. An individual firm requires five. A founder’s suspension within the window blocks both forms. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormation.individual_iff`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.four_years_distinguish_forms`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.five_years_preserve_common`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.suspension_blocks_both` |
+| [Art. 22](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormation.lean#L147) | The parent partnership must have existed for three years and have at least twenty practicing lawyers. The test distinguishes nineteen from twenty. Extra staff cannot establish an unknown firm age. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormation.branch_threshold_iff`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.branch_nineteen_twenty`<br>`CnLaw.Semantics.Administrative.Lawyer.FirmFormation.branch_age_unknown` |
 
 ---
 
@@ -25793,6 +26558,61 @@ covers `CnLaw.Semantics.FixedFine.WeatherBulletin.admissible_iff` and `edges1`. 
 
 ---
 
+## Moving weather stations, protecting observation sites and issuing forecasts
+
+The [Meteorology Law of the People’s Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230714_3162873.html) (national register `cn_04_037`) first took effect on 2000-01-01. The [third amendment](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/201611/t20161117_40678.html) was promulgated and took effect on 2016-11-07. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12) lists this amendment last. Checked on 2026-12-17. Beijing’s web text ends the introduction to Article 20(1) with a half-width colon. The quotation follows the full-width colon in the [NPC Standing Committee Gazette](https://wb.flk.npc.gov.cn/flfg/PDF/122410464eb64e2f93a9129a474368b5.pdf) and the pinned mirror. The other statutory excerpts match the mirror.
+
+Module `CnLaw.Semantics.Administrative.Meteorology.Services`, namespace `CnLaw.Semantics.Meteorology.Services`. Each test addresses only the conditions below. Unverified facts remain unknown. Known facts can still settle an individual question.
+
+| Provision | Question and boundary | Theorems |
+| --- | --- | --- |
+| 12 | When urban planning or a national key project necessitates relocation, the meteorological authority under the State Council approves moves of national reference climate stations and basic weather stations. The provincial authority approves other moves. Without a confirmed ground the model assigns no authority. | `central_iff`, `provincial_iff` |
+| 12 and regulation 18(3) | For a necessary move for a national key project, check whether an atmospheric background station also falls in either category. If both are excluded and background status is unknown, the regulatory route remains open. | `background_difference_iff`, `uncertain_background` |
+| 20(1)(2) | The ban on installing a high-frequency electromagnetic radiation device requires both a location inside the protected area and an effect on observation equipment performance. The boundary is externally verified. | `radiation_iff` |
+| 21 | If harm from new construction, expansion or alteration is genuinely unavoidable, the developer must obtain provincial meteorological consent and implement the appropriate measures before work begins. Consent alone is insufficient. | `construction_iff`, `consent_alone_insufficient` |
+| 22(1)–(2) | Check duties separately for public forecasts and severe weather warnings. Stations under meteorological authorities issue them to the public within their duties. Other parties face a ban. Unknown affiliation or a claimed station duty despite denied affiliation leaves both questions open. | `duty_iff`, `ban_iff`, `conflicting_duty` |
+| 22(3) | Stations of other relevant departments of the State Council or provincial governments may issue specialist forecasts for their own system. Unconfirmed status leaves this authority open. It does not lift the public issuance ban for either category above. | `specialist_iff`, `separate_audiences` |
+| 30(3) | Check the operating organization against provincial conditions, the technical standards for equipment actually used and the operating rules. Unconfirmed operator status leaves compliance open. Part XI of the amendment removed the qualification wording. No separate certificate test is imposed. | `operation_iff`, `outside_operation` |
+| 31(2), 37 | Installing a nonconforming lightning protection device triggers the conditions for correction and a warning. Compensation separately requires nonconformity at use and loss caused to another by that use. Denied use coupled with asserted causation leaves compensation open. | `installation_iff`, `lightning_iff`, `no_loss`, `contradictory_loss` |
+
+### Question for legal review on atmospheric background stations
+
+Article 18(3) of the [regulation protecting meteorological facilities and observation environments](https://xzfg.moj.gov.cn/front/law/detail?LawID=353) (amended 2016-02-06) and Articles 3 and 8 of the [station relocation licensing measures](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230714_3162662.html) (amended 2020-03-24) expressly assign background stations to the meteorological authority under the State Council. Provincial preliminary review and final approval are distinct. The model compares the regulation with the statute. The measures provide additional context.
+
+The comparison aligns basic weather stations in the statute with national basic weather stations in the regulation. If a background station falls in neither statutory category, the statutory residual category gives provincial approval while the regulation gives central approval. If either category applies, both give central approval. The scope and actual overlap of station categories need review. This conditional difference establishes no actual conflict and selects no priority rule.
+
+Article 21 does not settle the Article 20 inquiry. Article 17 of the regulation separately requires written consent in specified cases. The model does not decide construction clearance. Article 22 covers original issuance only and leaves consequences of issuance beyond a station’s duties open. The existing `Media` module addresses publication, timely sourcing and attribution of time and station under Articles 24 and 25. `AssessmentSubjects` covers climate feasibility under Article 34. This topic does not repeat Article 38 or decide individual sanctions or damages.
+
+---
+
+## National Intelligence Law: Authority Gates, Safeguards, and Liability Routing (Arts. 5, 15–19, 23–25, 28–32)
+
+`CnLaw/Semantics/Administrative/NationalIntelligence/NationalIntelligence.lean` provides a pure Lean 4 formalization (23 public theorems, zero `sorry`, zero custom axioms) of the National Intelligence Law of the PRC (`cn_04_065`, enacted 27 June 2017, effective 28 June 2017; amended and effective 27 April 2018; official NPC text at `http://www.npc.gov.cn/npc/c2/c30834/201905/t20190521_281475.html`, verified verbatim against the pinned mirror `lexifina/china-law@8cfb75cf` with zero textual discrepancies). It models the enactment/amendment timeline, the three statutory intelligence agencies, differentiated procedural gates for intelligence powers, duties arising from priority use or requisition, internal secrecy and safeguard boundaries, and Chapter IV liability routing and authority asymmetries.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Art. 32 & 2018 Amendment Decision. Each check returns true exactly when `Ymd.ofDay?` accepts the Gregorian date and it falls on or after the relevant start date (2017-06-28 for the original law or 2018-04-27 for the amendment). Article 32’s `art32_in_force_iff` verifies the timeline only and does not count toward deep semantic coverage. | `originalEffectiveDate`, `amendment2018Date`, `inForceOn`, `in2018EditionOn` | `art32_in_force_iff`, `edition2018_iff`, `edition2018_implies_in_force` |
+| Art. 5(1): exhaustive three-agency definition of "national intelligence work institutions" (state security organs, public security intelligence agencies, military intelligence agencies) | `IntelligenceAgency`, `intelligenceAgencyScope`, `intelligenceAgencyMapping` | `art5_agency_mem_scope` |
+| Art. 15: strict approval gate for technical reconnaissance and identity protection measures (missing fact preserved as `.undetermined`; lack of strict approval negated) | `art15SpecialMeasureAuthorized` | `art15_authorized_iff`, `art15_no_strict_approval_negated` |
+| Art. 16: three field actions (entering restricted areas, inquiry, inspecting/retrieving records/items) with Shared ActionVocabulary adapter and dual "approval + credentials shown" gate | `Art16Action`, `art16ActionAdapter`, `art16ActionAuthorized` | `art16_authorized_iff`, `art16_without_credentials_negated` |
+| Art. 17(1)–(2): emergency passage priority (urgent mission + credentials); priority use or requisition of vehicles, communication tools, sites or buildings. Mission completion triggers prompt return or restoration and payment of the prescribed fees. Established loss caused by the use or requisition triggers compensation even if the mission is incomplete or completion is uncertain. Unresolved loss or causation leaves the duty undetermined. The model does not determine when payment is due. | `art17p1PassagePriorityEligible`, `RequisitionObject`, `art17p2RequisitionEligible`, `Art17PostUseObligations`, `art17p2PostUseObligations` | `art17p1_passage_iff`, `art17p2_fee_independent_of_loss`, `art17p2_loss_triggers_compensation`, `art17p2_obligation_statuses` |
+| Art. 18: requesting inspection-exemption facilitation from Customs and Exit-Entry Border Inspection (request power, without auto-expanding the open-ended "and other organs" clause) | `InspectionExemptionAgency`, `art18ExemptionRequestEligible` | `art18_request_iff` |
+| Art. 19 vs. Art. 29 & Art. 7(1): internal nondisclosure covers three object classes (state secrets, trade secrets, personal information), whereas Art. 29 detention/warning penalties cover only state secrets related to national intelligence work | `ProtectedSecretKind`, `art19InternalDisclosureProhibited`, `art29AdminDetentionCoversSecret` | `art19_vs_art29_secret_scope_asymmetry` |
+| Art. 23 vs. Art. 7(2): personal-safety protection/rescue for staff and cooperative personnel (and their close relatives); general assisting citizens without a cooperative relationship fall outside Art. 23's literal scope | `ProtectionEligibleRole`, `ThreatenedPerson`, `art23ProtectionDutyTriggered` | `art23_protection_iff`, `art23_general_citizen_outside_literal_scope` |
+| Art. 24(2) (2018-04-27 amended edition): eight enumerated resettlement-assisting government departments (incorporating Veterans Affairs and Healthcare Security added in 2018) | `ResettlementDepartment`, `resettlementDeptScope2018`, `resettlementDeptMapping2018` | `art24p2_2018_departments_count` |
+| Art. 25(1)–(2): dual-track relief for injury/death pensions and property-loss compensation arising from assisting national intelligence work | `art25p1PensionEligible`, `art25p2PropertyCompEligible` | `art25_relief_iff` |
+| Arts. 28–31: closed `[1, 15]`-day detention gate; authority asymmetry excluding military intelligence agencies from Art. 28/29 administrative detention/warning; absence of direct administrative fines in Chapter IV; Art. 30 routing to the Public Security Administration Punishments Law vs. Art. 31 internal discipline | `PenaltyAuthority`, `penaltyAuthorityRefs`, `art28_29HasAdminPenaltyPower`, `art28_29DetentionDaysValid`, `art28_29DetentionAuthorized`, `OffenseTrack`, `AdminSanctionKind`, `LiabilityDisposition`, `chapter4Liability` | `art28_29_detention_days_iff`, `art28_29_detention_authorized_iff`, `art28_29_military_intel_no_detention_power`, `chapter4_sanction_structure_split`, `art30_vs_art31_non_criminal_path` |
+
+**Scope boundaries and items for legal review**:
+- **Text verification**: All modeled provisions match verbatim between the official NPC 2018 amended text and the pinned mirror `lexifina/china-law@8cfb75cf`, with no discrepancies.
+- **Three-valued epistemic logic & term relativity**: External factual determinations (approval, credentials, urgency, loss, causation, criminality) use `FactStatus` so missing facts stay `.undetermined`; "close relatives" in Art. 23 is scoped strictly to this statute.
+- **Open doctrinal questions**:
+  1. Art. 7(1) obligates citizens and organizations to keep "national intelligence work secrets" confidential, whereas Art. 29's warning/up-to-15-day detention penalty applies only to "state secrets related to national intelligence work" — liability routing for non-classified intelligence work secrets remains for doctrinal review;
+  2. Art. 23's personal-safety protection and rescue duty enumerates agency staff and persons with a cooperative relationship (and their close relatives), omitting ordinary citizens fulfilling general Art. 7/14 assistance duties — interplay with Art. 7(2)'s general protection clause remains for review;
+  3. Military intelligence agencies are included among the three intelligence agencies in Art. 5(1) and may recommend disciplinary sanctions under Arts. 28–29, yet administrative warning/detention powers are vested solely in state security and public security organs (likely intentional institutional allocation, flagged for doctrinal confirmation).
+
+---
+
 ## Effects of notarization, review and civil actions
 
 [Notarization Law of the PRC](https://xzfy.moj.gov.cn/c/2021-01-06/487828.shtml) · cn_04_047 · effective 2018-01-01 · checked 2026-12-15
@@ -25825,6 +26645,31 @@ These checks await independent Norm comparison and legal review. They do not ass
 - Art. 30 and Rule 35. Supply one row per working day from acceptance to the cutoff. The starting convention, calendar and necessary time are external. Force majeure, supplementation and verification exclude an overlapping day only once (`ledger_partition`, `excluded_block`). At a count of 15, one more excluded day stays within the limit. The next ordinary day exceeds it. With review facts fixed, appending working days cannot cure lateness (`fifteen_then_sixteen`, `overdue_persists`).
 
 Screening lead `6b004423f5a0` remains open for legal review. The theorem `arbitrarily_long_ledger` shows that the net count can stay at 15 given any additional number of working days independently justified for verification. Rule 35 also requires timely notice. Rule 64 caps supplementation and verification during reconsideration of a certificate at six months. The model neither applies this cap to first issuance nor establishes that a particular delay is justified or that the legislation is defective.
+
+---
+
+## Establishing a notarial office, qualifying as a notary and screening applications
+
+The [Notarization Law of the People’s Republic of China](https://sfj.beijing.gov.cn/sfj/zwgk/2024zcwj/744120751/fl91/744123068/index.html) (cn_04_047) was amended for the second time on 2017-09-01. [This edition took effect on 2018-01-01](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=62924). The quoted provisions match the pinned mirror.
+
+Module `CnLaw.Semantics.Administrative.Notarization.Practice`, namespace `CnLaw.Semantics.Notarization.Practice`.
+
+| Provision | Facts that change the outcome | Theorems |
+| --- | --- | --- |
+| 8 | With its own name, fixed premises and necessary funds, an office falls short with 1 notary and meets the threshold with 2. An unknown count leaves the test open. Approval is separate. | `office_iff`, `missing_counts` |
+| 18 | Both routes require Chinese nationality, age 25 through 65 inclusive and the conduct requirements of item 3. Ordinary entry also requires qualification by examination and a successful assessment. It takes 2 years of training, or 1 year with at least 3 years in another legal profession. | `common_iff`, `ordinary_iff`, `training_unknown` |
+| 19 | Law teachers or researchers need a senior title. Civil servants or lawyers need at least a bachelor’s degree and 10 years of specified work. Both groups must meet the common requirements, have left their posts and pass assessment. Article 18 items 4 and 5 do not carry over. | `special_iff`, `distinct_routes`, `career_unknown` |
+| 20 | One route must succeed and all bars must be ruled out, including absent or limited civil capacity, criminal punishment for an intentional or duty-related negligent offence, expulsion from public office and revocation of either practice certificate (notary or lawyer). Appointment is separate. | `entry_iff` |
+| 23(1.1) | Practice by one notary at 2 or more offices simultaneously triggers the prohibition. Successive transfers do not add up. | `multiple_iff` |
+| 24(1.2) | For an incumbent, age 65 or above or inability to continue for health reasons suffices under this item. With health grounds excluded and nationality and conduct satisfied, the overlap with the common test occurs exactly at 65. Both articles 23 and 24 leave the result open without confirmed status. | `removal_iff`, `age_intersection`, `outside_office`, `missing_age` |
+| 25(1–2) | General locations are domicile, habitual residence, place of the act and place of the fact. For real estate the property location remains available. Mandates, declarations, gifts and wills also allow general locations. If property involvement is uncertain and the tests differ, the result stays open. | `general_iff`, `property_iff`, `away_from_property`, `unresolved_property` |
+| 31 | The 9 grounds cover missing guardian representation for persons lacking full capacity, lack of interest, technical appraisal, dispute, deception or false evidence, insufficient evidence or refusal to supplement, an untrue or unlawful matter, public morals and refusal to pay the prescribed fee. Any one suffices. With the other 8 excluded and no refusal to supplement, unknown sufficiency leaves the result open. | `refusal_iff`, `evidence_pending` |
+
+Counts, age and completed years are externally verified. All stated limits include the endpoint. Missing or contradictory evidence leaves the affected fact unresolved. Other facts can still settle the result. For example, 2 years of training suffice for the duration test even if experience in another legal profession is unknown.
+
+The common requirements under article 19 follow [articles 7 and 8 of the Measures for the Administration of Notarial Practice](https://www.moj.gov.cn/policyManager/attach/downloadFile?realfilename=6ae4b5748e144b2eafe09e50478e973c-2021-12-28.pdf#page=2). An earlier proof (`NationalZ3Discoveries.notary_art18_art24_age_65_overlap`) checks the age shared by articles 18 and 24. The new test distinguishes applicants from incumbents. The overlap establishes neither simultaneous appointment and removal nor a legislative defect.
+
+Article 25 tests application locations only. Practice areas and cross-regional services require separate review. Absence of article 31 grounds does not establish a duty to issue. [Article 48 item 6 of the Notarization Procedure Rules](https://fsssfj.fushun.gov.cn/sfj/96c612bd-21d1-4288-9ef1-565c510854ba/dddfb591-cb42-4b54-878a-0361e3aa7f5a/20220726131851077117.pdf#page=15) also asks whether insufficient evidence can be supplemented. The [existing issuance model](mapping/administrative/notarization-issuance.md) covers curable insufficiency without refusal and the article 30 limit of 15 working days from acceptance, excluding necessary time for force majeure, supplementary evidence or verification.
 
 ---
 
@@ -25879,6 +26724,30 @@ This table inventories the disposition of all 94 articles of the Nuclear Safety 
 Note 1: Art. 27 in group A is not in the numeric catalogue, but it is a computing premise of Core — the Art. 28 renewal deadline `L − 60` takes Art. 27(3) ("operating-licence validity equals design life") directly as input — so it is grouped in A rather than by catalogue presence; Art. 94 (in force 2018-01-01) is inventoried only and not modelled. Note 2: the 5 screened-out items in one sentence — 4 false positives plus the Art. 90 financial-guarantee `constructiveLeave`, not elaborated.
 
 Note 3 (what the counts mean): the seven modules of this topic hold 142 public theorems (Core 20 + Timeline 34 + WasteExemption 10 + Penalties 16 + Definitions 10 + ScopeDefinitions 28 + LiabilityReferrals 24). About half come in "universal iff + `decide` instance" pairs: the legal content lives in the modelling declarations (`structure`/`def` mapped to the statutory wording), while the theorems only guarantee internal consistency and boundary flips. The number of theorems should therefore not be read as the number of proven legal conclusions.
+
+---
+
+## Nuclear facility applications, shutdown safeguards and technical appraisal
+
+The [Nuclear Safety Law of the People's Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/202110/t20211028_958223.shtml) (`cn_04_066`) was adopted on 2017-09-01 and took effect on 2018-01-01 under Article 94. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) lists the 2017 text as administrative law entry 66. On 2026-12-17 the provisions below on the ministry website matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/核安全法`.
+
+Module `CnLaw.Semantics.Administrative.NuclearSafety.Licensing` checks one proceeding for one facility. Filings go to the State Council department responsible for nuclear safety oversight. Facts may be established, negated or undetermined. Unresolved conflicting evidence remains undetermined. The model withholds assessment unless the relevant role and context are established. A negated requirement defeats a conjunction. One unknown with all others established leaves it undetermined.
+
+| Provision | Conditions and result | Proofs |
+| --- | --- | --- |
+| 22(3) | An operator seeking to change licensing conditions must seek approval. An outstanding filing requires confirmed non-submission. Filing alone cannot establish approval. | `change_unfiled_iff`, `change_scope` |
+| 23 | Assess geology, seismicity, weather, hydrology, environment, population distribution and other relevant factors scientifically. Technical criteria must be met when submitting the siting safety analysis report. Completion also requires a favorable review followed by receipt of the site selection review opinion. | `siting_sequence`, `filing_without_opinion` |
+| 25 and 30(1) | Before construction or decommissioning the operator must apply and supply the corresponding form, report, environmental impact assessment documents, quality assurance documents and other materials required by laws or administrative regulations. Evidence of the preliminary safety analysis report for construction does not establish submission of the safety analysis report for decommissioning. | `construction_iff`, `retirement_iff`, `reports_separate`, `other_documents`, `filing_scope` |
+| 29 | Once operation ends, safe management and safety throughout shutdown must accompany retention of essential functions, technical personnel and records needed for decommissioning. All may be present without a decommissioning application. | `shutdown_iff`, `preservation_without_application` |
+| 33 | When organizing a safety review the regulator must engage a technical support body without an interest in the applicant. An unknown interest leaves compliance undecided. On the actual engagement reading, even a conflicted appointee remains responsible for the truth and accuracy of its conclusions. | `independent_appraisal`, `responsibility_survives` |
+
+An external assessment determines other relevant factors and required documents. Confirmed absence of applicable items satisfies that category. Evidence is stage-specific. The report comparison holds the other requirements fixed. Proper submission, technical findings and interests require external verification. The model does not decide licence validity, factual accuracy or sanctions.
+
+### Related licensing procedures
+
+[Ministry Order 8](https://www.mee.gov.cn/gzk/gz/202112/t20211214_964042.shtml), effective 2019-10-01, provides context only for civil nuclear power plants, research reactors and nuclear fuel cycle facilities under Article 2. Article 7(3) allows later submission of commissioning programme content under specified conditions with consent. Pending content alone cannot establish non-submission of the preliminary report. Article 8 allows joint applications and simultaneous issuance of the opinion and construction licence in specified cases. The model imposes no order between those documents.
+
+Article 26 caps construction licences at 10 years. Order Article 28 requires extension formalities 30 days before expiry for unfinished construction unless an exception applies, in which case filing is still required. Law Article 27 requires application before initial loading. Order Article 9 also requires the operating licence before loading. The licence lasts for the design life. Law Article 28 requires application 5 years before expiry for continued operation and approval before continuing. Existing work in `NuclearSafetyTimeline`, `NuclearSafetyCore` and the national administrative law audit covers timing. No duplicate registrations were added.
 
 ---
 
@@ -25942,6 +26811,29 @@ Placement & claim: this module is complementary to `CnLaw/Semantics/Administrati
 
 ---
 
+## Passport issuance, replacement and refusal
+
+[Passport Law of the People's Republic of China](https://www.nia.gov.cn/n741440/n741547/c1014017/content.html), adopted and promulgated on 2006-04-29, effective 2007-01-01. The cited wording and punctuation match the pinned mirror `lexifina/china-law@8cfb75cf/法律/护照法`. The National Immigration Administration prints article 3 as one paragraph. The mirror separates the two sentences. Only the first is used here.
+
+`cn_04_048` · `CnLaw.Semantics.Administrative.Passport.Issuance` · `CnLaw.Semantics.Passport.Issuance`
+
+| Article | Facts and legal effect | Proofs |
+| --- | --- | --- |
+| 3(1), 4(1–3) | Ordinary passports may be issued by the Ministry of Public Security’s exit-entry authority or a delegated local public security exit-entry authority at county level or above. Only the Ministry of Foreign Affairs issues diplomatic passports. It may also issue service passports or delegate that power to foreign affairs departments of provincial, autonomous regional, directly administered municipal or district-divided city governments. Embassies and consulates may issue ordinary and service passports. Other overseas offices need a foreign ministry mandate. Conflicting confirmed identities leave authority unresolved. | `ordinary_iff`, `service_iff`, `conflicting_identity`, `delegated_post` |
+| 7(2) | Ordinary passports last 5 years at age 15 and 10 years at ages 16 and 17. The upper band includes 16, complementing the under-16 band. No term follows here for unknown age or another kind. | `duration_iff`, `no_duration_iff` |
+| 10 | A change in registered details triggers a duty to apply for endorsement. Confirming performance requires supporting evidence and an application to the issuer. | `endorsement_iff` |
+| 11(1), 16(1) | Approaching expiry, nearly exhausted visa pages, disabling damage, loss or theft, or another justified need supports an application for renewal or replacement. Loss or theft also calls for a declaration of cancellation. | `application_iff`, `missing_routes` |
+| 16(1–2) | Loss of nationality also calls for cancellation. Further grounds require evidence. Forgery, alteration, fraudulent acquisition or actual cancellation by the issuer establishes invalidity. With the first three ruled out and cancellation unknown, loss alone leaves invalidity unresolved here. | `invalid_iff`, `lost_pending` |
+| 13 | Any ground suffices for refusal. They cover lack of Chinese nationality, inability to prove identity, fraud in the application, serving a sentence, court notice barring exit over pending civil litigation, criminal defendant or suspect status, and a competent State Council department’s finding of danger to national security or major loss to national interests after exit. All must be ruled out to clear this article. | `refusal_iff`, `clear_iff` |
+| 14 | For criminal punishment for obstructing national or border control, time runs from completion of the sentence. For repatriation for unlawful exit, residence or work, it runs from repatriation. The clocks are independent. A missing start, invalid date, earlier assessment or out-of-range end leaves that clock unresolved. | `temporary_iff`, `unknown_start`, `invalid_calendar`, `known_end`, `unknown_end` |
+| 13, 14 | Either ground suffices. Check current grounds even after a bar expires. Clearing both articles does not establish entitlement to issuance. | `independent_bars` |
+
+Article 6 remains in `PublicServices.Identity`. Its 15 days run from receipt of materials. Remoteness, difficult transport or special circumstances must coincide with inability to issue on time and approval by the head of the issuing authority to extend the total to 30 days. Article 7 reuses the existing age function. The relevant age is externally verified.
+
+The [ordinary passport rules](https://www.nia.gov.cn/n741440/n741547/c1295795/content.html) also give a range of 6 months to 3 years. Both limits are admissible durations. The model counts the start day and includes the final day, using the kernel calendar for 36 months without holiday adjustments. For a start on 2024-01-01 and an unknown individual end, the bar applies through 2024-06-30, is unresolved from 2024-07-01 through 2026-12-31 and has expired on 2027-01-01. This counting convention needs legal review. Each route tracks one event. Verify event identity and conflicting evidence separately. No rule for merging repeated events or automatic approval is inferred.
+
+---
+
 ## People's Police Law, Articles 26–28 — Eligibility, recruitment and leadership posts
 
 The PRC People's Police Law (`cn_04_023`) was adopted on 28 February 1995 and amended on 26 October 2012. The amending decision took effect on 1 January 2013. The model uses the national catalogue's effective date and quotes the [amended text, p. 4](https://www.hengyang.jcy.gov.cn/ycyw1/fgwj/202312/P020231215499452341460.pdf#page=4).
@@ -25960,6 +26852,44 @@ The high school education level in Article 26 and the credential in Article 28 a
 ### Previously proved finding
 
 [PR #1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716) supplied `CnLaw.Findings.NationalAudit.Administrative.policeLaw_art2_art18_lists_abolished_rtl_branch` for Articles 2(2) and 18 (`b1f6c33e8fca`). It checks the value assigned to the re-education through labour administration branch after abolition in the existing classification. The registry permits one entry per theorem, under Article 2 here, with Article 18 cross-referenced above. The original review item remains unchanged.
+
+---
+
+## When do police powers and duties change?
+
+The [People’s Police Law of the People’s Republic of China](https://jyj.ln.gov.cn/jyj/zfgk/zfxxgk/fdzdgknr/xzfg/306525B2F4C64C13A704798AC6B89407/index.shtml) (`cn_04_023`) was adopted on 1995-02-28 and [amended](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/201210/t20121001_444452.html) on 2012-10-26, effective 2013-01-01. The [NPC list of laws in force, page 11](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=11) identifies this edition. A search on 2026-12-17 found a [draft for public comment](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202601/t20260105_530152.html) and no later promulgated text. The Liaoning Prison Administration text was checked online against the pinned mirror. After “紧急需要” in Article 13 paragraph 1, the quotation follows the official page’s “，” where the mirror uses “、”.
+
+Module `CnLaw.Semantics.Administrative.PeoplePolice.Powers`, namespace `CnLaw.Semantics.PeoplePolice.Powers`. Each assessment concerns one event. Facts may be established, negated or undetermined. Conflicting evidence on a fact leaves it undetermined. Failure of a condition alone does not establish immunity.
+
+| Provision | Facts that change the result | Proof |
+| --- | --- | --- |
+| 9 para. 1 | A public security officer acting to maintain public order must show appropriate credentials and have grounds to suspect unlawful or criminal conduct for the on-site check. Taking the person to the agency after the check requires a criminal accusation, suspicion of offending at the scene, suspected offending with identity unknown, or possible possession of stolen goods. Missing evidence about identity alone cannot establish the third ground. Continued questioning also requires arrival and approval by that agency. A reported transfer after a denied check, or an approval decision despite denied arrival, leaves the assessment open. | `continuation_iff`, `inconsistent_sequence` |
+| 9 paras. 2, 3 | Approval requires immediate notice to family or workplace. Refusal requires immediate release. Unknown approval leaves both triggers open. After continued questioning, perceived need for detention or another compulsory measure triggers a timely decision. Inability to decide in time independently triggers immediate release. | `approval_branches`, `notice_iff`, `decision_and_release` |
+| 9 para. 2 | From arrival, 24 hours (86400 seconds) is inclusive. Another 1 second requires special circumstances and extension approval by a public security organ at county level or above. The total ceiling includes 48 hours (172800 seconds). Another 1 second exceeds it. Missing elapsed time leaves the result open. | `ceiling_iff`, `clock_edges` |
+| 13 paras. 1, 2 | Urgent duty and credentials allow public security officers priority on public transport. Priority of passage also requires obstruction. Agency priority use requires a criminal investigation need, necessity and compliance with national rules. Check both holder and resource categories. Actual use entails prompt return and appropriate payment even without loss. Resulting loss adds compensation. Denied use with loss attributed to use leaves the result open. | `passage_iff`, `scope_iff`, `use_without_loss`, `compensation_iff` |
+| 19 | An off-duty officer encountering an emergency must act under this provision if it falls within the officer’s duties. | `emergency_iff` |
+| 32 paras. 1, 2 and 33 | Officers may object as prescribed to superior orders they consider erroneous. Objection alone cannot suspend or alter execution. Rejected objections leave obedience required. If the same instruction objectively exceeds statutory or regulatory duties, refusal is permitted and exercising that right entails simultaneous reporting to the superior agency. Uncertain scope leaves execution and refusal open. | `objection_limits`, `mistake_vs_excess`, `refusal_report_iff` |
+| 48 para. 3 | A disciplinary breach and necessity for the particular measure permit discretionary suspension or confinement. | `measure_iff` |
+| [Regulations on Supervision of Public Security Organs](https://xzfg.moj.gov.cn/law/download?LawID=483&t=1776290361112&type=pdf#page=4), Article 12, effective 2011-10-01 | Check the supervisory unit’s assessment and decision and the same-level chief supervisor’s approval before execution. Suspension lasts 10 to 60 days and confinement 1 to 7 days. Both endpoints count. Missing days leave the result open. | `inspection_iff`, `duration_iff`, `duration_edges` |
+
+### Scope
+
+Articles 11 and 17 of the [rules on continued questioning](https://gat.xinjiang.gov.cn/gat/flfg/201803/2107eaa25205444699e1ecfa5fcfa29f/files/%E5%85%AC%E5%AE%89%E6%9C%BA%E5%85%B3%E9%80%82%E7%94%A8%E7%BB%A7%E7%BB%AD%E7%9B%98%E9%97%AE%E8%A7%84%E5%AE%9A.pdf) provide an ordinary 12-hour limit and staged extensions. A direct extension from 12 to 48 hours is prohibited. The clock checks only the statutory ceiling. It does not assess those stages, records or overall legality. Special circumstances, necessity, approving level, causation and legal duties require external findings. Fees, damages and responsibility for consequences under Article 32 are outside scope. Article 33 is read as requiring a report upon refusal. The joint assessment covers superior decisions and orders only. Supervisory time limits apply here only to public security organs. These distinctions do not establish a legislative defect.
+
+---
+
+[Statutory text in Chinese](https://qsy.jinan.gov.cn/colqsy10166/art/2025/art_qsy10166_qsy69124.html), adopted 2021-08-20, effective 2022-03-01. `cn_04_076`
+
+Module and namespace `CnLaw.Semantics.Administrative.Physicians.ClinicalConsent`
+
+Each check concerns a specific act by one physician. Disclosure, written consent, emergency approval and prior consent are distinct. Failure of a listed route alone does not establish illegality. Clinical assessments and applicability are external. Missing evidence can leave a condition unresolved.
+
+| Provision and model | Test and limits | Theorems |
+|---|---|---|
+| [Art. 25](../../CnLaw/Semantics/Administrative/Physicians/ClinicalConsent.lean#L46) | For procedures such as surgery, the recipient depends on whether disclosure to the patient is possible and appropriate. Where both hold, a relative’s consent cannot cure the lack of patient consent. | `CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.specific_consent_iff`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.inappropriate_uses_relative`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.relative_cannot_replace_patient` |
+| [Art. 26](../../CnLaw/Semantics/Administrative/Physicians/ClinicalConsent.lean#L75) | Clinical research requires compliance, ethical conduct, ethics review and written informed consent. Review alone cannot replace writing. | `CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.research_iff`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.review_cannot_replace_writing` |
+| [Art. 27](../../CnLaw/Semantics/Administrative/Physicians/ClinicalConsent.lean#L106) | Refusal of emergency care is separate from the immediate treatment route. Approval by an authorized person cannot establish that opinions were unobtainable. Absence of approval does not excuse refusal. | `CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.immediate_route_iff`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.refusal_independent_of_approval`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.delegate_preserves_unknown_opinion`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.refusal_without_immediate_route` |
+| [Art. 29](../../CnLaw/Semantics/Administrative/Physicians/ClinicalConsent.lean#L137) | Use not specified in the drug instructions requires special circumstances, the patient’s prior express informed consent and evidence for that use. The relative route under Article 25 does not establish this consent. | `CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.unlisted_use_iff`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.evidence_still_required`<br>`CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.relative_path_does_not_supply_patient_consent` |
 
 ---
 
@@ -26033,6 +26963,26 @@ Each check concerns one planning round. External evidence establishes institutio
 
 ---
 
+## Police rank promotion, recalculation after demotion and retention on retirement
+
+The [PRC Regulations on Police Ranks](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3509578.html) took effect on publication on 1992-07-01. The [amendment](https://www.caac.gov.cn/XXGK/XXGK/FLFG/201601/t20160112_26500.html) took effect on 2009-08-27. The [2026-08-28 register of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists this edition. The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) did not affect it. No later amendment or repeal was found as of 2026-12-17.
+
+National ID `cn_04_017`. Module and namespace `CnLaw.Semantics.Administrative.PoliceRank.Progression`. The Hengqin Legal Affairs Bureau text uses half-width colons after the introductory phrases in Article 14 paragraphs 2 and 3. The pinned mirror `lexifina/china-law@8cfb75cf/法律/人民警察警衔条例` uses full-width colons. The excerpts start after these marks and match both texts.
+
+| Provision | Conditions and boundaries | Theorems |
+| --- | --- | --- |
+| 14.1–2 | Starting ranks from 二级警员 through 二级警司 require 3 years per step. 一级警司 through 二级警督 require 4. Externally verified completed years include academy training while in service. At 0 or 1 year short the period has not elapsed. At the anniversary or 1 year later it has. Unknown years or no fixed period leave maturity undetermined. | `years_by_rank`, `maturity_iff`, `anniversaries` |
+| 14.1, 14.3–4 | The current rank must be in the post’s range and on the fixed schedule, otherwise the result is undetermined. The target must be in range and 1 step higher. At maturity, all 3 assessed criteria covering compliance, competence and conduct require a pass for mandatory promotion. Any confirmed failure requires deferral. Outstanding merit permits early promotion before maturity. | `regular_scope`, `due_routes`, `early_route` |
+| 15 | Selection starts at 一级警督. Both the current rank and higher target must be in range. Character and ability as well as work performance must inform selection. Time alone cannot establish selection. | `selection_iff` |
+| 17 | Both 警司 to 警督 and 警督 to 警监 require prior successful training at the corresponding police academy. A non-increase leaves the question open. A 科员 at 一级警司 who passes assessment after 4 years is due for promotion but cannot advance to 三级警督 without passing training. | `training_scope`, `nonrise_pending`, `due_but_training` |
+| 21.1–2 | Breach of discipline permits demotion except at 二级警员. Actual demotion restarts the period at the new rank. From 一级警司 to 二级警司 the new period is 3 years. Unconfirmed breach, no decrease, no fixed period or unknown new service time leaves maturity open. | `reduction_iff`, `restart_pending`, `shorter_after_reduction` |
+| 22.1–2 | Expulsion from public office independently cancels rank. Either criminal sentence also suffices, deprivation of political rights or imprisonment for a fixed term or higher, including the threshold itself. | `cancellation_iff` |
+| 19.1, 22.3 | Both 离休 and 退休 retain rank on retirement but may not wear insignia. The same sentencing test applies to subsequent crimes. If one ground is ruled out and the other is unknown, retention remains open and the ban stands. | `retirement_effect`, `pending_sentence` |
+
+Identity, post and rank are verified inputs. The model reuses rank order and post ranges from the adjustment module. Missing assessments remain unknown. Training credit and successful completion are separate. Approval, initial awards, the size of demotion, other sanctions, Article 19 paragraph 2 and the existing dismissal wording check are outside scope. No legislative defect is claimed. Independent comparison against extracted rules and legal review remain pending.
+
+---
+
 ## Police rank adjustments after a change of post
 
 [Regulations of the PRC on Police Ranks of the People's Police](https://www.zsfy.gov.cn/article/view/cateid/7383/id/48894.html), adopted on 1 July 1992. The model uses the revision of 27 August 2009, checked on 13 December 2026. National ID `cn_04_017`. Module and namespace `CnLaw.Semantics.Administrative.PoliceRank.Adjustment`.
@@ -26070,6 +27020,32 @@ Officer status, current rank and new post must be known. The technical prefix ad
 
 ---
 
+## Birth permissions, family support and childcare
+
+The [Population and Family Planning Law of the PRC](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202306/t20230625_3144425.html) was [amended with effect on 2021-08-20](https://wb.flk.npc.gov.cn/flfg/PDF/3c59272858dc41d89ebb8d641bea5e5a.pdf). The [list of laws in force on 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records the 2021 amendment as the latest. All 17 excerpts match the Beijing municipal government text and the pinned mirror.
+
+Law `cn_04_039`. Module and namespace `CnLaw.Semantics.Administrative.PopulationPlanningServices.FamilySupport`. Unverified or conflicting evidence stays unresolved for the fact concerned. A negative result addresses only the specific condition tested.
+
+| Provision | What changes the result | Proofs |
+| --- | --- | --- |
+| 18(1) | For a couple considering 1 more child, 2 existing children fall within the general permission, while 3 or 4 require a separate basis. An unknown count stays unresolved. | `count_boundary`, `count_unknown` |
+| 18(2–3) | Both sets of measures, for further births and for ethnic minorities, name the congress or standing committee of a province, autonomous region or municipality. Neither names a provincial government or grants an extra child based on one spouse’s ethnicity. | `maker_limits` |
+| 18(2,4) | Where the spouses’ provincial household registration rules differ, eligibility under either suffices for the same request. Divergent outcomes without verified rule differences remain unresolved. With 3 children a request may still be possible. Approval is separate. | `favorable_iff`, `inconsistent_inputs`, `beyond_three` |
+| 21(1) | Free technical services require a couple of reproductive age practising family planning and a nationally designated basic service. | `free_iff` |
+| 28(3) | For a confirmed childcare institution, assess setup and service standards separately from filing with the county government’s health department. Filing cannot cure substandard service. | `nursery_compliance`, `filing_independent` |
+| 31(1–4) | Voluntarily limiting births to one child for life during the relevant policy period concerns certificate issuance. Rewards depend on receipt and applicable rules. The employer must implement measures assigned to it by law, regulation or rule. Earlier entitlement governs continued support for older people. | `employer_iff`, `issue_not_receipt`, `continued_independent` |
+| 32(1) | First sentence only. With the certificate and other requirements satisfied, accidental disability of the only child qualifies under both readings. See below for non-accidental death. | `death_difference`, `disability_suffices` |
+| 41(2) | If a childcare institution abuses infants or toddlers, directly responsible supervisors and other directly responsible persons face a lifetime ban on infant and toddler care. Unconfirmed institution status or conflicting role classifications remain unresolved. Compliance and filing do not settle personal responsibility. | `ban_iff`, `ban_pending`, `filing_no_immunity` |
+| 46(1) | For citizens, legal persons and other organizations alleging infringement of their own rights by an administrative authority implementing family planning, check the common basis for reconsideration or litigation. Unknown standing stays unresolved. Admissibility, sequence and outcome are outside scope. | `remedy_iff`, `applicant_unknown` |
+
+### Article 32 question for legal review
+
+Suppose the only child died from a non-accidental cause, with no accidental disability. Given a certificate and all other requirements, assistance follows if “accidental” modifies disability alone. Extending it to death reverses the result. The [Lingbao special assistance guide](https://www.lingbao.gov.cn/16000/616608864/1340512.html) lists death without an accident requirement. This local example supports the first reading within that programme. The comparison does not establish a national conflict or a drafting defect.
+
+Articles 25, 39 and 40 remain with the existing leave and sanctions models. Article 41 here covers only the occupational ban. No social maintenance fee or fine is assessed.
+
+---
+
 ## Preschool Education Law, Arts. 25, 26 and 29–31 · Kindergartens in residential developments, registration, changes and closure
 
 [Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (cn_04_080), adopted 2024-11-08, in force from 2025-06-01, checked 2026-12-16.
@@ -26089,6 +27065,30 @@ Module and namespace `CnLaw.Semantics.Administrative.Preschool.FacilitiesLicensi
 Applicability at each stage is given. Grouped facts require all components. Synchronization, inclusive status, local coverage, staffing, facilities, relevant timing requirements and placement of all enrolled children need external verification. Item 8 of Art. 29 is met if no further conditions apply, and stays open when that has yet to be checked.
 
 Article 30 checks only the sequence of three recorded events. Indices distinguish events on the same day. Uncertain order needs further evidence. Meeting conditions alone does not establish a licence or valid registration. The model sets no universal notice period under Art. 31. Military kindergartens and affiliated classes are outside scope. The [State Council General Office notice](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/201901/t20190122_367640.html) helps distinguish construction, transfer and operation. Its special campaign dates are excluded.
+
+---
+
+## Kindergarten sponsorship, employment and operational liability
+
+The [Preschool Education Law of the People's Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (`cn_04_080`) was adopted on 2024-11-08 and took effect on 2025-06-01. The [list of laws in force as of 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records the 2024 enactment. The 7 articles below matched the fixed mirror paragraph by paragraph on the market regulator's website.
+
+Module and namespace `CnLaw.Semantics.Administrative.Preschool.Operation`. [Source](../../CnLaw/Semantics/Administrative/Preschool/Operation.lean). Only the selected conditions are covered.
+
+| Provision | Facts that change the result | Proofs |
+| --- | --- | --- |
+| 34(1) | Any entity or individual founding or co-founding a for-profit private kindergarten triggers the ban by using fiscal funds, state assets, collective assets or donated assets. | `sponsorship_iff` |
+| 35(1) | Control by private capital through acquisitions or other means requires a public or nonprofit private target for this paragraph to apply. Conflicting positive classifications leave the result open. | `control_iff`, `conflicting_kind` |
+| 35(2) | The direct or indirect listing ban covers all kindergartens as corporate assets at home or abroad. A listed company investing stock-market proceeds in a for-profit private kindergarten or buying its assets triggers separate restrictions. A cash purchase needs no stock-market funding. | `listing_iff`, `purchase_independent` |
+| 41(1) | The kindergarten and its sponsor must meet applicable standards for both teachers and other staff. A shortfall in either category suffices. | `staffing_gap` |
+| 44(1–2) | At hiring, check with education, public security and other relevant authorities. A missed check and a hiring bar are separate. Listed or comparable records or another danger such as alcohol abuse can bar hiring even after a check. For current staff, immediate suspension and lawful termination still require a report to the county education authority. The model only identifies grounds for discretionary listing. | `bar_iff`, `query_separate`, `report_still_required` |
+| 59(2) | Either primary-style instruction or teaching primary courses suffices for a kindergarten. | `teaching_iff` |
+| 69(2–3) | Parents must be shown fee items, rates, services, refund rules and any other required information. Missing refund rules make disclosure incomplete. An improper charge requires collection and a breach of charging rules. | `disclosure_iff`, `disclosure_and_collection` |
+| 79(1.5, 1.7, 1.8) | Any selected teaching, staffing or fee violation grounds an order to correct within a time limit and a warning. An incorrect or uncertain subject leaves effects open. Unlawful gains trigger refund then confiscation. Serious circumstances trigger suspension of admissions and licence revocation. | `grounds_iff`, `subject_pending`, `consequences`, `shortfall_alone` |
+| 79(1–2) | A completed refund must strictly precede confiscation. Ties and reverse order fail. Missing evidence leaves order open. Only actual revocation under the preceding paragraph triggers this check for failure to arrange appropriate placements for enrolled children. | `sequence_iff`, `evidence_iff`, `order_boundary`, `revocation_distinct` |
+
+Missing or conflicting evidence leaves the individual fact open. Independent sufficient grounds can still decide a result. Article 79 covers only three grounds attributable to the kindergarten. Their absence establishes no exemption. Agency responsibilities, staffing standards, risks, course classification, fee rules, unlawful gains and severity require external assessment. Event ranks distinguish events on the same day. No refund amount is calculated.
+
+Existing proofs cover admission tests under Article 15 and class size under Article 29. The selected sentence of Article 41 sets no per-class headcount. Annual checks under [Article 62(2) of the Law on the Protection of Minors](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_54358c05e57642ab895176413f7cd4d7.html) fall outside the hiring check in Article 44. Article 44(3) on individual sponsors and the rules for other institutions under Article 59 are outside scope.
 
 ---
 
@@ -26141,6 +27141,27 @@ Review the scope of necessity in Article 86, the basis for relaxation in Article
 
 ---
 
+## Private schools from establishment to governance and asset management
+
+The [national list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=13) identifies the [Private Education Promotion Law](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202204/t20220421_620261.html) (cn_04_040) as amended in 2018. The [amendment decision](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/201901/t20190110_193990.html) took effect on 2018-12-29. From 2021-09-01 the voting rule comes from [implementing regulation 26(2)](https://app.www.gov.cn/govdata/gov/202105/14/471349/article.html). The quoted statutory passages match the fixed mirror. The Ministry of Education uses a half-width colon after the introduction to article 22, the mirror a full-width one. The quotation ends before it.
+
+Module `CnLaw.Semantics.Administrative.PrivateEducation.Operation`, namespace `CnLaw.Semantics.PrivateEducation.Operation`. Check the same application, motion or asset throughout. Conflicting evidence is supplied as unresolved. Inclusive thresholds count equality.
+
+| Provision | What changes the result | Proofs |
+| --- | --- | --- |
+| 17 | Add 3 or 6 calendar months to acceptance, clamping to month end and including the deadline. Check written form within 3 months. Only private higher education institutions may use the additional window through month 6. A written decision in that window with unknown school type remains unresolved. Invalid or reversed dates leave timing unresolved. Service is reported separately without computing its deadline or extensions. | `decision_windows`, `bad_dates` |
+| 18(1–2) | Check licence issuance on approval and reasons on refusal. If a licence is recorded despite refusal, report the reasons check and suspend the case conclusion. | `follow_up_iff`, `inconsistent_refusal` |
+| 19(1) | For a sponsor’s proposal, the prohibition requires both profit status and compulsory education. A for-profit proposal with unknown education level remains unresolved. Missing this prohibition does not confer approval. | `prohibition_iff`, `compulsory_pending` |
+| 21(1–2) | For school councils and boards, check only two numerical conditions. The board needs at least 5 members. Those with 5 or more years of education and teaching experience must account for at least 1/3 of all members. A board of 5 needs 2 qualifying members. On a board of 6, 2 still suffice. Missing roster or tenure evidence leaves the check unresolved. A known empty roster fails the size test. | `composition_iff`, `fifth_year`, `missing_roster` |
+| 22(1.1) | Separate authority over principal appointments and dismissals from the vote under implementing regulation 26(2.2). At least 2/3 of all members must agree. With 6 members, 4 participating and 3 in favour, the tally is 1 short. A total of 0, excess attendance, more votes than participants or unconfirmed council or board status leaves the result unresolved. | `vote_iff`, `vote_pending`, `attendance_trap` |
+| 36 | Sponsor contributions, state assets, gifts and school accumulations can overlap. Any confirmed category supports the school’s legal-person property rights. No ownership transfer is inferred. | `property_iff` |
+| 37(1) | During the school’s existence, all its assets fall under lawful school management and use and the prohibition on appropriation. This can be checked independently of classification under article 36. | `all_assets` |
+| 38(1–2) | A for-profit school’s discretion over rates leaves disclosure duties intact. Check costs, market demand, publication of both items and rates, and acceptance of regulatory oversight. Other factors and local rules require separate review. | `fee_duties`, `discretion_without_publication` |
+
+Article 14 on preparation (30 days) and articles 56–60 on closure remain in the existing modules. The voting check counts one vote per participant and tests only the threshold. It does not resolve the validity of the resolution, other decision-making bodies or additional composition requirements under regulation 26.
+
+---
+
 ## Private Education Promotion Law of the PRC · Closure, student placement and payment priority
 
 [Statutory text](https://www.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202204/t20220421_620261.html) (`cn_04_040`, effective 2018-12-29, checked 2026-12-15).
@@ -26189,6 +27210,22 @@ Check the [Regulations on Public Cultural and Sports Facilities](https://www.spo
 
 ---
 
+[Statutory text in Chinese](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202008/t20200804_1973824.html), adopted 2016-12-25, effective 2017-03-01. `cn_04_064`
+
+Module and namespace `CnLaw.Semantics.Administrative.PublicCulture.FundingOversight`
+
+Each check concerns one matter, one organization and, where relevant, an individual. Articles 56–58 focus on local governments. Assessment or disclosure gaps require separate review before finding an unlawful omission. Actor eligibility, seriousness and direct responsibility are external findings. An unresolved fact is not treated as disproved.
+
+| Provision and model | Test and limits | Theorems |
+|---|---|---|
+| [Art. 55](../../CnLaw/Semantics/Administrative/PublicCulture/FundingOversight.lean#L28) | The prohibition applies to every organization and individual. Either appropriation or diversion suffices. Ruling both out requires two negative findings. | `CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.funding_breach_iff`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.funding_clear_iff` |
+| [Art. 56](../../CnLaw/Semantics/Administrative/PublicCulture/FundingOversight.lean#L49) | When deciding subsidies or awards, check feedback, evaluation, public participation and use of the results. Consultation cannot replace participation in evaluation. | `CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.assessment_iff`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.feedback_cannot_replace_participation`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.decision_basis_pending` |
+| [Art. 57](../../CnLaw/Semantics/Administrative/PublicCulture/FundingOversight.lean#L70) | A participatory evaluation leaves two separate duties, timely disclosure and actively accepting public scrutiny. | `CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.openness_iff`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.participation_does_not_discharge_openness` |
+| [Art. 58](../../CnLaw/Semantics/Administrative/PublicCulture/FundingOversight.lean#L95) | An unlawful failure of duty by a local government triggers correction within a time limit. Individual discipline also requires serious circumstances and direct responsibility. | `CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.omission_discipline_iff`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.omission_without_seriousness` |
+| [Art. 59](../../CnLaw/Semantics/Administrative/PublicCulture/FundingOversight.lean#L122) | Item 1 covers local governments at all levels and relevant departments of governments at county level or above. A correction order can be assessed while individual responsibility is unresolved. | `CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.funding_correction_iff`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.funding_discipline_iff`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.prohibition_wider_than_correction`<br>`CnLaw.Semantics.Administrative.PublicCulture.FundingOversight.unknown_responsibility` |
+
+---
+
 ## Public Health Emergency Response Law · Discovery, reporting and exclusion after investigation
 
 [Official Chinese text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e8dee9361eaa4d83a63f0c603dbf2df1.html), adopted on 2025-09-12 and effective from 2025-11-01 under Article 65. National ID `cn_04_081`. The wording and punctuation of Article 30(3)–(4) and Articles 31, 32 and 58 match `lexifina/china-law@8cfb75cf`.
@@ -26204,6 +27241,29 @@ New module `CnLaw.Semantics.Administrative.PublicHealthEmergency.Reporting`. The
 | Art. 58 | Backfilled from [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771). For a unit experiencing or at risk of an emergency, a reporting breach or interference causing serious consequences carries an additional fine of 1,000,000 to 10,000,000 fen inclusive. | `CnLaw.Semantics.FixedFine.EmergencyReport.admissible_iff`, `edges1` |
 
 The original Article 58 module is `CnLaw.Semantics.Administrative.FixedFines.Administrative`. A single late report establishes neither a breach nor causation or serious consequences by itself. Article 30(2) on online and alternative channels for health institutions and their personnel is outside scope. Immediacy has no numerical proxy. Review is needed on simultaneous performance through one report, evidence of immediacy and the scope of Article 32 protection. Independent Norm comparison and legal classification remain pending.
+
+---
+
+## Establishment, donor naming and operation of public libraries
+
+The [Public Library Law of the People’s Republic of China](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/fl/202012/t20201204_905426.html) (`cn_04_067`) first took effect on 2018-01-01. Entry 67 under administrative law in the [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=15) records the 2018 amendment. The [amending decision](https://www.xinhuanet.com/politics/2018-10/27/c_1123620808.htm) took effect upon promulgation on 2018-10-26. The cited passages match both the amended text published by the Ministry of Culture and Tourism and the repository snapshot.
+
+Module `CnLaw.Semantics.Administrative.PublicLibrary.EstablishmentAndOperations`, namespace `CnLaw.Semantics.PublicLibrary.EstablishmentAndOperations`.
+
+| Article | Test and boundary | Theorems |
+| --- | --- | --- |
+| 15(1) | All six requirements apply together. Even with sufficient start-up funds and every other requirement met, an unverified stable source of operating funds leaves readiness unresolved. | `ready_iff`, `funding_boundary` |
+| 16 | Read with Article 15. A charter without a plan for residual assets fails the joint check. The listed matters are a minimum. | `charter_iff`, `missing_plan` |
+| 17 | Match formation, change and termination to their respective filings. An outstanding duty requires a confirmed event with its own filing missing. Formation registration cannot cover a later change. | `pending_iff`, `change_after_formation` |
+| 20(1–3) | For donor naming, special collections and themed events have no founder restriction. The library, its building and other facilities require a qualifying founder under paragraph 2 (citizens, legal persons and other organizations). Both routes require legal compliance, national and public interests, public order and good morals. | `naming_iff`, `founder_boundary` |
+| 24(1–2) | All libraries must collect widely in line with their mission and users’ needs and comply with the law. A government-founded library can meet both checks yet fail to collect local materials systematically or to preserve and pass on local culture. | `collection_checks`, `missing_local` |
+| 28(1) | Poor custody and arbitrary disposal are separate findings. If disposal occurred without following the competent authority’s rules, breach of the conditional duty remains unresolved while genuine necessity is unknown. | `breach_iff`, `disposal_independence` |
+| 28(2) | Even with fire and theft protection, fragile materials require special measures under national rules and standards without also having to be ancient or rare. | `special_gap`, `fragile_item` |
+| 29(2) | The prohibition covers commercial use of facilities, equipment or premises unrelated to library services. For known commercial use with an uncertain link to services, the result remains unresolved. | `business_iff`, `relation_unverified` |
+
+Each check concerns the same proposed or existing public library. Resolve conflicting evidence as unknown. Assess suitability, registration formalities, founder status, necessity and compliance externally. A missing statutory basis does not imply a general prohibition or permission. No penalty follows from the model.
+
+Article 38 already distinguishes opening on rest days from providing some opening hours on statutory holidays in `PublicServices.Culture`. Articles 33, 43, 44, 50 and 53 remain in `PublicLibrary.ReaderRights`, including free services, charging and reader privacy. The text contains no explicit low-price or mortgage prohibition. Articles 28 and 29 do not supply one by inference. Other applicable rules require separate review.
 
 ---
 
@@ -26369,6 +27429,43 @@ The operative sentence of the Resolution ("第五届全国人民代表大会常�
 
 ---
 
+## Provisional Regulations on Retirement of Veteran Cadres (Lixiu) and NPCSC Approval Resolution
+
+National catalog entry `cn_04_003` is the *Resolution of the Standing Committee of the National People's Congress Approving the Provisional Regulations of the State Council on the Retirement of Veteran Cadres* (adopted 29 September 1980 at the 16th Session of the 5th NPCSC). The attached *Provisional Regulations of the State Council on the Retirement of Veteran Cadres* were approved on 29 September 1980 and promulgated for implementation by the State Council on 7 October 1980 (taking effect from the month of promulgation under Article 11).
+
+This topic introduces the first formal semantics model in [the Lean module](../../CnLaw/Semantics/Administrative/RetiredCadres/ProvisionalRules.lean) and registers its public theorems in [the evidence shard](../../data/semantic_coverage/retired-cadres.json). Because the national skeleton `CnLawNational.S.Administrative.S003` contains only the single unnumbered resolution body (`cn_04_003#body`) without separate nodes for the attached regulations, all shard entries register under `"article": "body"` for `cn_04_003`, while the Lean `LawSource.SourceText` anchors cleanly distinguish the 1980-09-29 Resolution (`.registered "cn_04_003"`) from the 1980-10-07 attached Provisional Regulations (`.pending "sc_1980_retired_cadres_provisional"`, Articles 1–6 and 11).
+
+### Source Verification and Textual Variants
+
+- **NPCSC Resolution**: Anchored to the repository mirror `lexifina/china-law@8cfb75cf` (`flk_id: 2c909fdd678bf17901678bf5ac1c007d`).
+- **Attached Provisional Regulations**: Verified verbatim against the [official public text on 12371.cn (Communist Party Members Website)](https://www.12371.cn/2021/02/01/ARTI1612173208522794.shtml).
+- **Textual variants in the Resolution**: The operative sentence of the Resolution is verbatim identical in both the mirror and 12371.cn. Minor non-substantive differences appear only in the title and date line:
+  1. Title: the mirror includes "第五届" ("5th" NPCSC), whereas 12371.cn and the national catalog omit "第五届".
+  2. Date line: the mirror reads "（1980年9月29日通过）", whereas 12371.cn reads "(1980年9月29第五届全国人民代表大会常务委员会第十六次会议通过)" (half-width parentheses and missing "日" after "29").
+
+### Covered Provisions and Key Theorems
+
+| Provision | Rules and critical boundaries | Main theorems |
+|---|---|---|
+| Resolution body (1980-09-29) | Approval power belongs exclusively to the 16th Session of the 5th NPCSC; promulgation and implementation belong exclusively to the State Council | `resolutionAuthority_iff` |
+| Provisional Regs. Art. 11 | Directly covers cadres of Party/government organs, people's organizations, and state-owned enterprises/institutions; personnel in collective-owned enterprises/institutions are covered only if they are state cadres assigned by the organization for work needs | `unitCovered_collective_iff` |
+| Provisional Regs. Art. 1(1) | First/Second Revolutionary Civil War: no rank/grade threshold; War of Resistance Against Japan: deputy county head (or equivalent) or administrative grade 18 and above (`1 ≤ g ≤ 18`); pre-founding post-Anti-Japanese War: deputy administrative commissioner (or equivalent) or administrative grade 14 and above (`1 ≤ g ≤ 14`); post-founding excluded; all require being aged/frail and unable to continue normal work | `meetsPeriodAndRank_grade_boundaries`, `shouldLixiu_established_iff` |
+| Provisional Regs. Art. 1(1), missing grade | A missing grade leaves the grade test undetermined at any threshold. In both periods with a threshold, a qualifying position suffices. Otherwise the combined rank test remains undetermined, including when the position is unknown. | `meetsAdminGradeAtLeast_none`, `meetsPeriodAndRank_missing_grade` |
+| Provisional Regs. Art. 1(2) | Already-retired cadres who satisfy Art. 1(1) and Art. 11 must be converted to *lixiu* status | `shouldConvertRetiredToLixiu_established_iff` |
+| Provisional Regs. Art. 2 | *Lixiu* requires both submission by the employing unit within cadre management authority and approval by the appointing/removing organ | `lixiuApprovalSatisfied_iff` |
+| Provisional Regs. Art. 3(2), Art. 4 | Local placement is managed by the original unit; non-local placement (in-province or cross-province) is managed by the receiving area's cadre/personnel department; cross-province placement requires two-province consultation; Beijing/Tianjin/Shanghai are strictly controlled; inland cadres from Qinghai-Tibet and other plateau areas requesting inland return must be accommodated by the relevant provinces, autonomous regions, or municipalities | `managementBody_iff`, `plateau_return_to_municipality_tension` |
+| Provisional Regs. Art. 5(2) | Work-injury disabled *lixiu* cadres needing daily-living assistance may generally receive a nursing fee up to the local Grade-2 ordinary machinery worker standard wage (`proposed ≤ cap` in integer fen; exceeding by 1 fen is negated; `cap = 0` stays undetermined) | `workInjuryNursingFeeWithinCap_iff` |
+| Provisional Regs. Art. 6(1)–(3) | Under non-historical cross-province placement, general funds are transferred to the receiving cadre/personnel department while medical expenses remain reimbursed by the original unit; historically receiving-paid cases shift general funds to the receiving department's budget; one-time relocation resettlement allowance is 0 fen (local), 15,000 fen (150 yuan, general non-local), or 30,000 fen (300 yuan, rural production team — exact 2× ratio); extra one-time personal round-trip reimbursement covers parents, children, or native place | `funding_and_medical_channel_spec`, `resettlementAllowanceFen_spec` |
+
+### Identified Norm Tensions and Open Questions for Legal Review
+
+1. **Norm tension in Art. 3(2) between strict control for Beijing/Tianjin/Shanghai and mandatory inland accommodation for plateau cadres (`plateau_return_to_municipality_tension`)**: Sentence 2 mandates strict control for requests to relocate to Beijing, Tianjin, or Shanghai, while Sentence 3 mandates that relevant provinces, autonomous regions, and municipalities shall accommodate inland cadres from Qinghai-Tibet and other plateau regions returning inland. When such a cadre requests placement in Beijing, Tianjin, or Shanghai, both sentences trigger simultaneously without an express priority rule. The model exposes both triggers without silently suppressing either, leaving classification (`interpretiveGap` vs. clarification by implementing rules) to legal review.
+2. **Medical expense responsibility under the Art. 6(1) historical exception**: Where payments were historically handled by the receiving area, Art. 6(1) directs the receiving area's cadre/personnel department to budget and pay, without explicitly stating whether the cross-province rule that the original unit reimburses medical expenses is also shifted. The model returns `.undetermined` on that branch rather than guessing.
+3. **Health/work-capacity prerequisite for already-retired cadres under Art. 1(2)**: Whether "meeting the above provisions" automatically treats prior retirement as satisfying "aged, frail, and unable to continue normal work" or requires independent verification is kept explicit as an input for legal review.
+4. **Historical scope**. The model covers only the 1980 Resolution and attached Provisional Regulations as enacted. Under item 9 of [劳人老〔1982〕10号](https://xxgk.jl.gov.cn/zcbm/fgw_97992/xxgkmlqy/201912/t20191212_6291076.html), the later Several Provisions prevailed wherever Article 1 conflicted with them. The other articles continued to apply at that time. Items 10, 13 and 18 address placement, nursing allowances and funding respectively. The model does not incorporate these later rules or determine current applicability.
+
+---
+
 ## Law on Science and Technology Progress · IP from publicly funded science and technology plan projects
 
 [PRC Law on Science and Technology Progress](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html) (second revision adopted and promulgated 2021-12-24, effective 2022-01-01). Module `CnLaw.Semantics.Administrative.SciTechProgress.ProjectIP`, theorem prefix `CnLaw.Semantics.SciTechProgress`. The quotations from Article 32(1)–(3) and both paragraphs of Article 34 match `lexifina/china-law@8cfb75cf`.
@@ -26461,6 +27558,31 @@ Review against the [Measures for the Administration of Sports Events](https://ww
 
 ---
 
+## School exercise and remedies in sports disputes
+
+[Sports Law of the People’s Republic of China](https://www.sport.gov.cn/n10503/c24405484/content.html) · cn_04_025 · revised 2022-06-24 · effective 2023-01-01 · checked 2026-12-17
+
+Module `CnLaw.Semantics.Administrative.Sports.Participation` · namespace `CnLaw.Semantics.Sports.Participation`
+
+| Provision | Conditions and effects | Proofs |
+| --- | --- | --- |
+| 26.1 | Schools must provide the full prescribed PE curriculum and protect class time. Meeting the daily exercise minimum cannot cure a diverted class. | `classes_iff` |
+| 27.1 | On-campus extracurricular sport must enter the teaching plan and align with PE content. Schools must also ensure at least 1 hour of daily exercise for students while at school. In whole seconds, 3599 falls short and 3600 and 3601 qualify. Missing duration leaves the time test open. | `exercise_iff`, `missing_duration`, `duration_edges` |
+| 92.1–2 | A challenge to a listed management decision, an athlete registration or transfer dispute, or another competitive sport dispute can qualify. Arbitrability under the Arbitration Law or a labour dispute under the Labour Dispute Mediation and Arbitration Law independently excludes jurisdiction. Separately check a basis such as an agreement, charter or event rules. | `screening_iff`, `exclusion_controls` |
+| 95.2 | After a positive Article 92 screen, absence of an internal mechanism or failure to handle the matter promptly opens this route. Unknown availability does not establish absence. Timely handling closes only this route. | `internal_iff`, `unknown_mechanism` |
+| 96.1 | For a challenge to a decision of a sports social organisation, athlete management unit or event organiser, or to an internal outcome, count from receipt of that document. Days 20 and 21 qualify and day 22 exceeds the limit. No finding of lateness without an established trigger and count. | `challenge_iff`, `challenge_unknown`, `challenge_edges` |
+| 98.1 | Any of six grounds suffices. They concern error in applying law or regulations, lack of jurisdiction, a composition or procedural breach capable of affecting fairness, forged evidence relied on, concealment by the other party of evidence capable of affecting fairness, and listed arbitrator misconduct in the case. Either Article 92 exclusion establishes the jurisdictional ground for the same matter. | `ground_iff`, `excluded_award` |
+| 98.1 | The party must apply to the intermediate people’s court where the sports arbitration commission is located. From receipt of the award, days 29 and 30 qualify and day 31 exceeds the limit. Missing days leave timing unresolved. | `petition_iff`, `petition_edges`, `missing_award_time` |
+| 98.2 | The court must set aside the award if a collegiate panel verifies any listed ground or the court finds a violation of the public interest. The latter finding suffices even when all six grounds fail. | `public_interest` |
+
+The daily test covers students, including primary and secondary pupils. School performance alone establishes no arbitration jurisdiction. For Article 92(1)(1), verify the issuer, the anti-doping or other management rule, the decision and the challenge together. The examples of sanctions remain open. For a registration dispute with a valid basis and no Arbitration Law exclusion, unresolved labour status leaves jurisdiction open.
+
+Use one party, matter and receipt per time test. Supply legally counted days, with 0 for the receipt day and inclusive upper limits. [Sports Arbitration Rules](https://www.sport.gov.cn/gdnps/files/c26011408/26015072.pdf), Articles 8, 13 and 14, address counting from the following day, applications and internal handling. Check extensions and court deadlines separately. The model computes no calendar dates, predicts no acceptance and omits the renewed proceedings under Article 98(3).
+
+Compared with `lexifina/china-law@8cfb75cf/法律/体育法`, the official introduction to Article 98(1) ends in “申请撤销裁决：” where the mirror has “申请撤销裁决:”. The model uses the official full-width colon. Other quoted passages match the pinned text apart from layout.
+
+---
+
 ## Law on Guarding State Secrets · Duration, notice of changes and declassification
 
 [PRC Law on Guarding State Secrets](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2024/art_4870c40a6f8249389684d03786d41639.html) (`cn_04_013`, second revision adopted 27 February 2024, effective 1 May 2024). The six statutory paragraphs quoted match lexifina/china-law@8cfb75cf in wording and punctuation.
@@ -26479,6 +27601,32 @@ Module `CnLaw.Semantics.Administrative.StateSecrets.Terms`, theorem prefix `CnLa
 **Prior evidence and review.** [#1716](https://github.com/lean-cn-law/lean-cn-law/pull/1716) proved `CnLaw.Findings.NationalAudit.Administrative.secrets_art20_art24_date_and_condition_gap` (`97f03b48ff68`, registered once under Art. 24). The literal model omits dates and conditions. Article 43(1) of the [classification management rules](https://www.gjbmj.gov.cn/n1/2025/1212/c461457-40623278.html) (National Administration of State Secrets Protection Order No. 1 of 2025, effective 1 May 2025) expressly covers both. Review the earlier lead accordingly. It cannot establish that automatic declassification is unavailable today. Missing review evidence at expiry leaves the first sentence unverified. It establishes neither ongoing secrecy nor permission to disclose.
 
 Article 19 of the [implementing regulations](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2024/art_8f6dddff03bf45eb907697833dab7eb9.html) (effective 1 September 2024) addresses counting from issuance or notification. The model leaves the start date, necessity, early release, long-term and unmarked cases, approval for cumulative excess under Art. 38 of the rules and delivery before expiry under Art. 41 outside the calculation. Please review the effect of missing review evidence and the recipients of notice when access scope changes.
+
+---
+
+## Protection of survey markers, post-use checks and damage from improper operation
+
+[Surveying and Mapping Law of the People’s Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=91395) (revised 2017-04-27, effective 2017-07-01, `cn_04_018`). Module and namespace `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection`.
+
+The object must be a survey marker known to be either permanent or temporary. Article 41 paragraph 2 defines permanence. Both categories are protected against damage and unauthorized movement while in use. The site rules apply only to permanent markers. Authorization, the control area and danger require external findings. Unknown facts remain unresolved.
+
+The remaining checks concern permanent markers and distinct statutory actors. Article 44 records a post-use examination gap as of the observation time. Article 64 covers the warning and correction order under item 5 only. Causation requires independent evidence. Failure of item 5 leaves item 1 and other grounds open. Relocation approval, fines, disciplinary action, compensation and criminal liability are outside scope.
+
+| Provision and proof | Facts and conclusion | Theorem |
+| --- | --- | --- |
+| [Art. 41](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L32) | For a marker known to be permanent or temporary, permanence or current use establishes coverage. Damage or unauthorized movement establishes the act. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.interference_iff` |
+| [Art. 41](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L38) | An active marker is protected against unauthorized movement even if its category is unresolved. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.active_marker` |
+| [Art. 41](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L42) | For damage to an idle marker, permanence determines coverage. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.idle_marker` |
+| [Art. 41](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L60) | Occupation of the site and activity jeopardizing safety and effectiveness in the control area have distinct conditions. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.site_iff` |
+| [Art. 41](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L67) | The damage prohibition protects an active temporary marker. Neither site rule applies to it. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.temporary_scope` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L82) | The builder must mark the site visibly and entrust the local body to designate a custodian. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.installation_iff` |
+| [Art. 44](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L104) | Surveyors using a permanent marker must hold surveying credentials and ensure the marker remains intact. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.surveyor_iff` |
+| [Art. 44](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L109) | Even with credentials and an intact marker, a missing examination becomes relevant when use ends. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.after_use` |
+| [Art. 44](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L114) | Entrustment can coexist with a missed check. A completed check cannot substitute for the user’s duty to preserve the marker. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.entrusted_but_unchecked` |
+| [Art. 45](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L131) | The competent surveying and geoinformation department at or above county level must both inspect and maintain the marker as prescribed. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.maintenance_iff` |
+| [Art. 45](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L136) | Even with a check by the custodian and an inspection by the authority, maintenance remains a separate requirement. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.different_roles` |
+| [Art. 64](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L155) | Item 5 alone covers a violation of this law involving improper operation that caused damage to a permanent marker. It triggers a warning and an order to correct. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.improper_use_iff` |
+| [Art. 64](../../CnLaw/Semantics/Administrative/SurveyingMapping/MarkerProtection.lean#L160) | Even with a failure to preserve the marker and both violations established, unresolved causation leaves item 5 open. | `CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection.causation_open` |
 
 ---
 
@@ -26535,6 +27683,31 @@ Ad classification, institution, valid approval, publication, content comparison,
 
 ---
 
+## Traditional Chinese medicine practice, medicines and transmission
+
+The [Traditional Chinese Medicine Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6955e10a898d449b8b8adb3b0f25f25d.html) was adopted on 2016-12-25 and took effect on 2017-07-01. The [list of laws in force on 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists the 2016 enactment. All 7 articles matched the fixed mirror paragraph by paragraph against the State Administration for Market Regulation webpage.
+
+Module `CnLaw.Semantics.Administrative.TraditionalChineseMedicine.Practice` · namespace `CnLaw.Semantics.TCM.Practice` · `cn_04_063`
+
+| Article | Facts and consequences | Proofs |
+| --- | --- | --- |
+| 14(1–2) | Check approval under the applicable national rules. For clinics under the special regime, check name, address, scope, staffing, other required information and filing with the local county-level traditional Chinese medicine authority before practice. Approval alone cannot replace this filing. | `filing_iff`, `opening_routes` |
+| 15(2) | Apprenticeship or years of practice must be accompanied by proven expertise. With other conditions met, 0 or 1 distinct recommending physicians fall short, 2 or 3 suffice and an unknown count remains open. The provincial authority’s assessment of practical skills and results must also be passed. | `qualification_iff`, `recommendation_edges`, `missing_count` |
+| 15(2) | Eligibility is separate from actual qualification. Both private and institutional practice require qualification, registration consistent with the assessment and activity within scope. Confirmed registration with expressly denied qualification calls for review. | `practice_iff`, `registration_limits` |
+| 23(2) | A specific origin alone does not establish genuine regional status. Long-term clinical selection, superior quality and efficacy compared with the same herb from other regions, stable quality and high recognition are also required. | `origin_iff` |
+| 28(1–2) | In-house processing and use require market unavailability and a need under the institution’s own physician’s prescription. Actual processing triggers filing. The substantive conditions can hold despite missing filing with an identifiable local drug regulator at the level of a city divided into districts. Reprocessing can qualify even with market supply given clinical need and an in-house physician’s prescription. | `in_house_iff`, `omission_iff`, `permission_and_omission`, `supplied_reprocessing` |
+| 31(2) | Check the institution’s preparation permit for in-house work. A contracted manufacturer needs a production permit and another medical institution needs a preparation permit. Both routes also require filing where the principal is located with the provincial drug regulator. An unidentified maker leaves the result open. | `preparation_routes`, `unclear_maker` |
+| 32(1) | For exclusively traditional methods, prior variety filing with the institution’s local provincial drug regulator dispenses with an approval number. Check the number for other varieties. Unknown methods leave the route open. Variety filing cannot replace contract filing. | `variety_routes`, `distinct_filings` |
+| 42(1) | The competent authority at provincial level or above organizes selection and provides support for subjects of significant academic value within its territory. Bearers must transmit knowledge, train successors and collect, organize and safeguard records. Representative intangible heritage status independently triggers a reference to the relevant heritage law provisions. | `selection_iff`, `duties_iff`, `referral_independent` |
+
+Evaluate one subject and matter at a time. Conflicting or insufficient evidence leaves the fact unresolved. An independent failed requirement can still defeat a conjunction. Eligibility for clinic filing, valid recommendations, assessment results, comparisons between herbs and traditional methods require external findings. No numerical standards are imposed on open terms.
+
+Article 28 leaves filing performance unresolved when the receiving authority cannot be identified. The existing administrative division analysis is separate. The model does not classify reprocessing as processing or decide penalties. For Article 32 compare [Article 55 of the implementing regulations for the Drug Administration Law](https://www.mee.gov.cn/zcwj/gwywj/202601/t20260128_1142757.shtml). The model follows the statute’s approval-number terminology and does not decide the transitional effect of existing approvals.
+
+Article 42 concerns academic transmission. It does not supply a personal eligibility test or decide compliance under heritage law. Articles 19, 54 and 57 remain in the advertising and fixed-fine models. These proofs cover the stated questions only.
+
+---
+
 ## Teachers Law of the PRC · Qualifications, appointments and performance reviews
 
 [Statutory text](https://www.gjxfj.gov.cn/gjxfj/fgwj/flfg/webinfo/2014/05/1601761496653503.htm) (`cn_04_020`, effective 2009-08-27, checked 2026-12-15).
@@ -26559,6 +27732,29 @@ Appointment concerns a school and teacher already under the appointment system. 
 
 ---
 
+## When do agreed rewards still have a statutory minimum?
+
+[Law on Promoting the Transformation of Scientific and Technological Achievements](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/201512/t20151204_122621.html) (amended 2015-08-29, effective 2015-10-01, `cn_04_028`). The cited wording on the Ministry of Science and Technology site matches the pinned mirror `lexifina/china-law@8cfb75cf/法律/促进科技成果转化法`. The [NPC directory](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12) lists the 2015 amendment. No subsequent amendment was found in the search after 2026-08-28.
+
+Module `CnLaw.Semantics.Administrative.TechnologyTransfer.Rewards`, namespace `CnLaw.Semantics.TechnologyTransfer.Rewards`.
+
+| Article | Test and limits | Proofs |
+| --- | --- | --- |
+| 18 | For results held by a state-established R&D institution or university, check its authority to transfer, license or invest them as equity. Negotiated pricing requires internal notice of both name and proposed price. Listing or auction alone does not trigger this clause. Other or unknown bases leave notice unresolved. | `notice_iff`, `pricing_routes` |
+| 21 | Check submission to the supervising authority and coverage of the number of lawfully acquired results, conversion and income distribution. Onward reporting is outside scope. | `report_iff` |
+| 46(2) | A separate finding of failure to submit as required triggers a correction order. Circulated criticism also requires seriousness. Uncertain severity leaves correction intact. A missing field alone does not establish failure. | `criticism_iff`, `correction_only` |
+| 43 | The institution retains all income. Where rewards are due and funds allocated, check payment before use and the main purpose of the balance. No percentage defines main use. | `use_after_payment` |
+| 44(1–2) | Reuse Article 2. After conversion, an important contribution to creation or conversion suffices for the service result. The completing unit must fully consult its scientific and technical staff and disclose its rules internally when making them. | `entitlement_iff`, `procedure_iff` |
+| 45(1–2) | Default terms require absence of both rules and agreements on method and amount. Timing alone does not displace them. State-established R&D institutions and universities remain bound even with an agreement. | `fallback_iff`, `mandatory_floor`, `agreed_floor`, `agreed_shortfall` |
+| 45(1)(1–2) | Transfer or licence net income and shares or capital interests attributable to the result each carry a 50% minimum. For 101 units, 50 falls short and 51 suffices. | `ratio_pending`, `half_edges`, `odd_net` |
+| 45(1)(3) | For own or joint implementation, check 3 to 5 consecutive years after successful production begins, each at least 5% of annual operating profit from the result. Terms of 2 or 6 years fall outside this range. With 20 fen profit each year, payments of 2, 0 and 1 fen fail the annual test. | `profit_edges`, `years_iff`, `length_edges`, `no_averaging` |
+
+Check entitlement before choosing a standard and testing the corresponding base. The standard concerns total extraction. Individual allocation remains separate. A negative answer on mandatory standards leaves the duty to pay intact. Partial terms or conflicting evidence are unresolved inputs. Priority and validity are outside scope. [Related work](mapping/administrative/research-collaboration-rights.md) covers participation under Article 19. Participation does not by itself establish important contribution.
+
+Use integer fen or units with a common denominator. Inclusive minima use exact cross multiplication. Missing data, nonpositive bases, negative withdrawals and withdrawals exceeding their stated source require review. Confirm the entire term and continuity externally. Keep missing years as empty records. Both endpoints count. Additional payments outside the term are not judged. The [State Council provisions](https://app.www.gov.cn/govdata/gov/201603/02/371762/article.html) address notice duration in point 3 and reporting dates in point 5. Neither is calculated here.
+
+---
+
 ## Non-motor vehicle lane borrowing pilot
 
 The pilot covers the clause before the semicolon in the second sentence of Article 57(1) of the 2021 Road Traffic Safety Law and Article 70(2) of the 2017 Regulations. It assesses four rules individually: the duty to use an existing non-motor vehicle lane, permission to use the adjacent motor vehicle lane within a segment where occupation prevents use of the original lane, the duty to return promptly after passing the affected portion, and the duty of a motor vehicle to slow and yield when it encounters that borrowing within the affected portion. “Promptly” is retained as part of the duty. The encounter assessment uses a bounded ordinary-segment interpretation. Unknown facts remain unresolved, and junctions or special traffic controls require separate assessment. [Lean semantics](../../CnLaw/Semantics/Administrative/RoadTraffic/Borrowing.lean) · [Official regulation](https://xzfg.moj.gov.cn/front/law/detail?LawID=75)
@@ -26566,6 +27762,54 @@ The pilot covers the clause before the semicolon in the second sentence of Artic
 The boundary comparison holds the affected segment, lane conditions, and borrowing fixed while varying whether a motor vehicle encounters the same manoeuvre. Z3 finds the first input, and Lean checks the borrowing permission and the duty to slow and yield for both inputs. The result concerns the individual rule in Article 70(2). Junction priority and interaction with other rules require additional legal and factual premises. [Lean boundary witness](../../CnLaw/Semantics/Administrative/RoadTraffic/Borrowing.lean)
 
 Only the usable-lane duty in [Law art. 57](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html) is registered. Article 70(2) of the Regulations has no separate entry in the national statute catalog. The pilot leaves the no-lane branch and conflicts of priority open. Run `python -m unittest discover -s scripts/tests -p test_traffic_borrowing.py` and `lake build CnLaw.Semantics.Administrative.RoadTraffic.Borrowing`.
+
+---
+
+## Planning permits, changes and compensation
+
+The [Urban and Rural Planning Law](https://www.mee.gov.cn/ywgz/fgbz/fl/201906/t20190605_705768.shtml) took effect on 2008-01-01. The [second amendment](https://www.samr.gov.cn/fgs/fzxc/art/2023/art_eaa1a373f7c94d239a4d4d0d49dacfbb.html) took effect on 2019-04-23. The cited paragraphs match `lexifina/china-law@8cfb75cf/法律/城乡规划法`. The [NPC directory](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=14) lists the 2019 amendment. As of 2026-12-17 the search found no further amendment or repeal after 2026-08-28. The [2026-11-06 decision on 15 laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not amend this law.
+
+`cn_04_050` · [CnLaw.Semantics.Administrative.UrbanPlanning.Permits](../../CnLaw/Semantics/Administrative/UrbanPlanning/Permits.lean) · Namespace `CnLaw.Semantics.UrbanPlanning.Permits`
+
+| Provision | Conditions and consequences | Proofs |
+| --- | --- | --- |
+| 36.1–2 | Only projects requiring approval or ratification under national rules and receiving state land use rights by allocation require the developer to apply for a siting opinion before submission. Either condition disproved suffices for exemption. | `siting_iff`, `exemption_iff` |
+| 37.1–2 | In city or town planning areas, the developer must apply for a land use planning permit after the applicable project procedure, even for a filing-only allocation. Applying for land separately requires prior receipt of the permit. | `allocation_steps`, `filing_only` |
+| 38.1–2 | In city or town planning areas, a grant of state land use rights is barred if planning conditions have not been set. Collecting the permit requires both project documents and a signed grant contract. Neither their joint presence nor collection proves contract validity or cures an earlier breach. | `grant_bar`, `collection_iff` |
+| 40.2 | A missing site plan counts as an omission only when its preparation is required. Conformity with both the regulatory detailed plan and the planning conditions is a separate test. It proves neither a complete application nor actual issuance. | `additional_missing`, `conformity_iff` |
+| 43.1–2 | Necessity triggers an application but cannot override a conflict with the regulatory detailed plan. After a lawful change the planning authority must promptly notify the land authority at its level and publicize the change. The developer must separately file it promptly with the relevant government land authority. | `necessary_but_barred`, `separate_duties` |
+| 44.2 | Self-removal must be completed within the approved use period. Reading the endpoint as inclusive, offsets −1 and 0 are timely and +1 is late. Self-removal with unknown timing remains unresolved. Noncompletion alone does not prove delay. | `removal_iff`, `removal_edges` |
+| 50.1 | A prior siting opinion or a land use, construction project or rural construction planning permit suffices for the document requirement. Compensation also requires a lawful plan amendment causing loss to the permit holder’s lawful rights or interests. | `compensation_iff`, `opinion_alone` |
+| 64 | Construction without a required permit or in breach of a held permit triggers a stop order. Contradictory affirmative reports leave all measures unresolved. If correction can eliminate the impact, order correction within a time limit. Otherwise distinguish demolition within a time limit from confiscation when demolition is impossible. | `stop_iff`, `conflicting_reports`, `correction_controls`, `irreversible_routes`, `pending_correction` |
+
+Each test concerns the same project and the statutory actor identified in the row. Unverified facts remain unknown. The time unit and approved endpoint require external evidence. The compensation test concerns the same holder and amendment, excluding paragraph 2 and valuation. Article 64 assumes a permit is required. If the violation is established but correction and demolition feasibility are unknown, only the stop order is established. The model does not choose the object of confiscation or assess fines.
+
+---
+
+## Delayed development, transfer restrictions and mortgage disposal
+
+The [Urban Real Estate Administration Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/zfjcs/art/2023/art_4f2801aad61c4e44b2d65ac46811b29f.html) (`cn_04_021`) was amended for the third time on 2019-08-26. The [amending decision](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=68137) took effect on 2020-01-01. The quoted passages match `lexifina/china-law@8cfb75cf/法律/城市房地产管理法`. A search on 2026-12-17 found no decision after 2026-08-28 amending or repealing this law.
+
+Module and namespace: `CnLaw.Semantics.Administrative.UrbanRealEstate.DevelopmentTransfer`. Only the tests listed below are covered. For Article 38, 1.1 and 1.3 denote items 1 and 3 of paragraph 1.
+
+| Article | Facts that change the result | Theorems |
+| --- | --- | --- |
+| 26 | For a granted development still unstarted after the contractual date, 12 and 24 completed calendar months meet the respective time thresholds for a fee and uncompensated recovery. Delay caused by force majeure, government or departmental action, or indispensable preparatory work excludes both. | `idle_thresholds`, `delay_exception`, `idle_missing`, `idle_uncertain` |
+| 26 | The 20% ceiling is inclusive. In fen, 5 times the proposed fee may not exceed the grant premium. | `cap_edges` |
+| 39(1)–(2) | Full contractual payment, a land use certificate and development as agreed are cumulative. Housing construction meets the investment test at 25% of total development investment. Tract development requires readiness for industrial or other construction use. A completed house also requires an ownership certificate. | `investment_exact`, `investment_edges`, `transfer_iff` |
+| 38(1.1, 1.3) | Failure of Article 39 on a grant transfer and actual lawful recovery are separate bars. Where both project tests apply, sufficient housing investment cannot cure missing tract readiness. Reaching the recovery threshold does not establish recovery. | `tract_bar`, `recovery_distinct` |
+| 40(1)–(2) | Allocation transfers require submission to the competent government under State Council rules. With approval and no waiver, the transferee completes grant formalities and pays the premium. A valid waiver shifts land revenue handling to the transferor, who must remit it to the state or otherwise handle it as prescribed. | `ordinary_allocation`, `waiver_switch` |
+| 41 | A signed written transfer contract must state how the land use right was acquired. | `contract_iff` |
+| 51 | For mortgaged property on allocated land, a lawful auction and prior payment of the premium equivalent from its proceeds satisfy the sequencing requirement. | `priority_iff` |
+| 52 | Houses added after signing are outside the mortgage. They may lawfully be sold together when auction of the mortgaged property is needed. The mortgagee has no priority over the added houses’ proceeds. | `separate_proceeds` |
+| 62(1)–(2) | Mortgage registration and registration of a subsequent transfer are separate duties. The latter test checks acquisition of both the land use right and house ownership by the same person through the same disposal. | `conveyance_iff`, `inconsistent_disposal` |
+
+### Reading the results
+
+- Article 26 takes externally verified completed calendar months, using 0 before or on the contractual date. Starting dates and extensions are assessed separately. If elapsed time is missing, non-commencement is confirmed and all exceptions are ruled out, both timing tests remain unresolved. At two years both minima can be met. This does not establish that the measures can be combined. [Articles 14 and 15 of the Measures for the Disposal of Idle Land](https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/flfggz/gz/bmgz/202004/t20200423_3727922.htm) separately address the rate, approvals and notice of hearing rights.
+- Under Article 39, applicability is assessed for each project category. A total of 0 or missing evidence leaves the ratio unresolved. A known failure of another necessary condition still defeats compliance. Article 45 uses the housing offered for presale. The existing `Presale` module covers that test and Article 68 liability.
+- A refusal paired with a valid waiver under Article 40 leaves both subsequent duties unresolved. Denial of a lawful auction coupled with payment from that lawful auction under Article 51 leaves sequencing unresolved. Denial of a mortgage coupled with acquisition through its disposal under Article 62 leaves both duties unresolved. Article 51 does not guarantee surplus proceeds. Article 62 tests triggers only. The local government at or above county level designates the mortgage registration department.
+- Unverified facts remain unresolved. The model does not determine contract validity, all transfer bars, completion of registration or the final outcome in an individual case.
 
 ---
 
@@ -26629,6 +27873,21 @@ For Article 50(1), the host’s on-post agreement and appropriate pay remain cov
 Article 58 gives no uniform percentage. Compliance with the payroll standard for appropriation and use requires external findings. The frontline share uses total employee education funds on the same accounting basis and integer cross multiplication. Competence, program qualifications, assessment, employment barriers and applicable intermediary rules also require evidence. Missing facts do not establish a statutory defect.
 
 For expert review under Article 29 of the Higher Education Law see `HigherEducation.Establishment`. Termination and liquidation under the Private Education Promotion Law (`PrivateEducation.SchoolClosure`) and national examination liability under the Education Law (`Education.Examinations`) remain separate.
+
+---
+
+[Statutory text in Chinese](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202304/t20230428_3083946.html), revised 2022-04-20, effective 2022-05-01. `cn_04_029`
+
+Module and namespace `CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways`
+
+The first three rows identify specific gaps. Absence of a gap does not establish overall compliance. The last row checks eligibility for a training certificate and credit conversion. Actor relationships, job classifications and applicable training and qualifications require external assessment. Gaps in evidence can leave a result unresolved.
+
+| Provision and model | Test and limits | Theorems |
+|---|---|---|
+| [Art. 24](../../CnLaw/Semantics/Administrative/VocationalEducation/TrainingPathways.lean#L55) | Technical trades and specified occupations can overlap. A valid special operations qualification leaves separate checks for training and safety education before work. | `CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.technical_gap_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.specified_gap_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.overlapping_trades` |
+| [Art. 28](../../CnLaw/Semantics/Administrative/VocationalEducation/TrainingPathways.lean#L91) | Signing a joint operation agreement without defining rights and duties leaves a gap. An agreement for commissioned training is checked separately. | `CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.joint_gap_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.mandate_gap_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.signed_without_terms` |
+| [Art. 30](../../CnLaw/Semantics/Administrative/VocationalEducation/TrainingPathways.lean#L119) | The apprenticeship agreement is checked for joint student recruitment by an enterprise and vocational school combined with work and study. Employee training alone cannot trigger this paragraph. | `CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.apprenticeship_gap_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.no_joint_recruitment`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.distinct_agreements` |
+| [Art. 51](../../CnLaw/Semantics/Administrative/VocationalEducation/TrainingPathways.lean#L142) | A training certificate is distinct from the qualification for a particular job. A vocational school must recognize eligible training outcomes before credit conversion becomes available. Actual conversion is separate. | `CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.training_certificate_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.certificate_without_required_qualification`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.credit_route_iff`<br>`CnLaw.Semantics.Administrative.VocationalEducation.TrainingPathways.credit_tracks_recognition` |
 
 ---
 
@@ -26712,6 +27971,58 @@ New module `CnLaw.Semantics.Economic.AgriProductQuality.Penalties`, theorem pref
 1. **Pure seller under Art. 36(1)(iv) (potential `interpretiveGap`)**. Art. 72(ii) expressly addresses use. Within the shared scope, compare the literal fallback to Art. 71(iii) with the systematic reading extending the Art. 72(ii) fine tier to sale. For general operators, the Art. 71 minimum is 10 times the Art. 72 minimum below CNY 10,000 and twice that minimum at or above CNY 10,000. For rural households, the minima are CNY 500 and CNY 300 respectively, a ratio of 5/3 at every goods value. Which reading does enforcement practice support?
 2. **Omission of "short of a crime" in Art. 72 vs Arts. 70, 71 and 78**: The model preserves this textual asymmetry (only established crimes route out under Art. 78 when Art. 72 applies). Legal review should verify whether Art. 27 of the Administrative Penalty Law unifies criminal-referral gating across all three articles in practice.
 3. **Scope of "rural household" and the CNY 10,000 cliff**: "Rural household" is scoped strictly to Arts. 70–72 without classifying family farms or cooperative members. Whether the 10x lower-bound jump at CNY 10,000 in Art. 72 reflects policy tiering (`constructiveLeave`) moderated by general mitigation rules or a drafting flaw awaits doctrinal review.
+
+---
+
+## Agricultural product safety from production zones to retesting
+
+[Law of the People’s Republic of China on Agricultural Product Quality and Safety](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f5a0c2c6c3724a6aad91645043b012ce.html) · `cn_05_038` · revised 2022-09-02 · effective 2023-01-01. The [National People’s Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=20) records the 2022 revision. On 2026-12-17 the 21 statutory excerpts were checked against the market regulator’s online text and the pinned mirror. All matched.
+
+Module `CnLaw.Semantics.Economic.AgriProductQuality.SafetyControls` · namespace `CnLaw.Semantics.AgriProductQuality.SafetyControls`.
+
+| Provision | Facts and limits | Theorems |
+| --- | --- | --- |
+| 21.1–2 | The site must lie in an operative zone for that product. Planting, raising, fishing, gathering or establishing a production base each suffices. A proposal alone does not establish implementation. | `zone_iff` |
+| 27.1–3 | Enterprises, farmers’ cooperatives and agricultural social service organizations must keep records. At cessation, 1 completed calendar year falls short, while 2 and 3 suffice. For households acting as other producers, the duration remains measurable but individual breach is left open. | `retention_short_iff`, `years_boundary`, `outside_keepers` |
+| 29.1–2 | Use of a nationally prohibited input or another toxic or harmful substance triggers the ban. Whether an applicable safety or withdrawal period remains unexpired is separate. Expiry cannot cure prohibited use. | `input_risks`, `expiry_no_cure` |
+| 34.2 | Enterprises and cooperatives can test directly or commission testing as required. After a failed test, either late or missing controls or a subsequent sale flags a problem. Product handling can be assessed separately from identity. | `test_routes`, `failed_response` |
+| 37.1 | Wholesale markets must establish or engage a testing body and conduct spot tests on incoming products for sale. On finding noncompliance they must both demand immediate cessation of sales and report to the relevant local departments. | `sampling_iff`, `response_omission` |
+| 39.1–2 | Within the applicable product scope and absent special livestock or poultry rules, enterprises and cooperatives must issue certificates. Households selling their own produce are encouraged to do so. Applicable or unresolved special rules leave the individual result open. Buyers must obtain and retain qualifying proof and issue a certificate when selling after mixing or splitting lots. | `certificate_split`, `buyer_iff` |
+| 47.3 | A lower agricultural authority must not repeat a supervisory check on a batch already checked by its superior. If the earlier check is known but batch identity is uncertain, the result is open. Market tests and retests are separate. | `batch_boundary` |
+| 51.1–2 | For ordinary checks, assess the producer’s or operator’s objection within 5 working days from receipt of results. For rapid tests, assess the sampled party’s objection within 4 hours from the instant of receipt. Working days 4 and 5 qualify, day 6 does not. Seconds 14,399 and 14,400 qualify, second 14,401 does not. With an unknown or ineligible applicant only the clock is assessed. | `ordinary_iff`, `rapid_iff`, `application_edges`, `unresolved_application` |
+| 51.1–2 | Both readings bar reuse of the same institution and successive rapid tests. With a different institution, an ordinary initial test and a rapid retest, only the standalone reading triggers the ban. | `comparison_domain`, `retest_bar` |
+| 51.3 | The retesting body’s clock starts on receipt of the retest sample. Reports issued on working days 6 and 7 are timely, day 8 is late, and missing counts leave timing unresolved. | `report_iff` |
+
+### Scope and issue for legal review
+
+Assess one product and one role at a time. Unverified or conflicting facts remain unresolved. Where a rule presupposes a specific actor, confirm that role before use. Product coverage, reporting recipients, applicable intervals, calendar anniversaries and working-day counts require external evidence. The model takes completed years and verified counts, with no date input. Round fractional seconds up. A pre-receipt event has no valid count. “At least” and “within” include equality. The application model does not decide which authority accepts a request.
+
+The [ministry’s certificate guidance](https://jgs.moa.gov.cn/gzdt/jgjdt/202512/t20251223_6480038.htm) distinguishes household sales from resale after repacking. The law uses recovery of sold products in Articles 70–72. This topic addresses control and stopping sales without inferring a separate general recall duty or calculating penalties.
+
+**Review question for Article 51(2).** Does the last sentence carry forward the initial rapid-test condition? [Article 30(2) of the monitoring measures, revised 2022-01-07](https://fgs.moa.gov.cn/flfg/202201/t20220127_6387803.htm), states the restriction separately and supports the standalone reading. The narrower reading remains an unverified comparison and grants no permission. When institution identity and retest method are known but initial method is unknown, only the standalone candidate has its required facts. Article 29 of those measures uses 5 days. The statutory model retains 5 working days under Article 51(1). No legislative defect is asserted.
+
+---
+
+## Agricultural machinery purchases, promotion, operation and quality liability
+
+The [PRC Law on Promotion of Agricultural Mechanization](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_9871703936d2418bb4a931fd52d463b6.html) (`cn_05_036`) took effect on 2004-11-01. This topic uses the amendment effective 2018-10-26, listed in the [NPC catalogue of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf). Each quoted passage in the market regulator's text matches the pinned mirror `lexifina/china-law@8cfb75cf/法律/农业机械化促进法`.
+
+The module and namespace are `CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse`. Each row tests only the stated conditions. Facts are supplied externally, with missing or conflicting evidence recorded as undetermined. Unmatched parties leave Articles 4 and 21 unresolved. Other rows assume the stated actors. A negative condition does not establish general immunity.
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 4.1 | The prohibition covers coercing a farmer or agricultural production and business organization to buy the coercer's chosen product. A recommendation alone lacks coercion. | `coercion_iff`, `outside_buyer` |
+| 14.1 | Seller recourse requires prior compensation for the quality-related loss and producer responsibility for it. A user's demand for payment does not establish payment. | `recourse_iff`, `before_payment` |
+| 15.1–2 | For products in the compulsory certification catalogue, factory release, sale and import require both certification and marking under paragraph 1. Mandatory technical requirements still matter for sales outside the catalogue. | `certification_iff`, `missing_mark`, `sale_iff`, `unlisted_sale` |
+| 16.2 | Suitability, safety and reliability together meet the product test for the testing agency's publication duty. Failing that test does not establish a ban on publication. | `publication_iff` |
+| 18.2 | Both national and provincial promotion catalogues require voluntary application by the producer and four successful assessments. Even with the three shared criteria met, an unresolved assessment of technological advancement leaves an otherwise qualifying application undecided. | `catalogue_iff`, `advanced_matters`, `involuntary_application` |
+| 20.2 | The user must follow operating procedures. Check each hazardous part alongside the work site. Each needs a guard or a warning sign. With a guard on the part and none at the site, the site sign determines the protection result. | `operation_iff`, `site_sign_decisive` |
+| 21.1 | For paid work, a farmer or machinery operations organization may serve a local or nonlocal farmer or agricultural production and business organization. Mutual consent still requires negotiation on equal terms. Quality standards are separate. | `service_iff`, `unmatched_service` |
+| 32.1 | Improper appraisal for a producer or seller, fabricated results or a false certificate must cause user loss. If all three acts are denied but causation by those acts is affirmed, the result is unresolved. | `appraisal_iff`, `inconsistent_cause`, `false_proof_alone` |
+
+Article 15 reads certification and marking together in light of Article 2 of the [compulsory product certification rules](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_1fb2082e0cca45cbb8e70b4a33e15e99.html). The model tests only the statutory prohibitions. Special cases and exemptions under Articles 41 and 42 of those rules need separate review. Articles 16 and 18 use separate evidence. Only the comparison assumes identical findings on shared criteria. Meeting Article 18(2) does not guarantee listing or establish a purchase subsidy.
+
+The [existing subsidy model](../../CnLaw/Semantics/Economic/AgriculturalMechanization/Subsidies.lean) covers direct payments and interest subsidies under Article 27, fuel subsidies under Article 28 and liability over funds under Article 34. Article 32 sets no appraisal fee schedule. No fee or waiver is inferred. Article 20 addresses user precautions here, leaving administrative oversight outside the model. These readings await legal review. No legislative defect is claimed.
 
 ---
 
@@ -26878,6 +28189,29 @@ Under Articles 11–12 of the trial standards, `cappedConcentration` applies onl
 
 ---
 
+## Asset appraisal practice, report signatures and contractual rights
+
+The [Asset Appraisal Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a57124de6414b9eb2db48bfcdaef0c3.html) was adopted on 2016-07-02 and took effect on 2016-12-01. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=20) lists the 2016 enactment. All 10 extracts match the fixed mirror `lexifina/china-law@8cfb75cf/法律/资产评估法`. The introductory lines of Articles 14 and 20 use an ASCII colon on the regulator’s page and a full-width colon in the mirror. Those lines are outside the extracts.
+
+Law `cn_05_047` · Module and namespace `CnLaw.Semantics.Economic.AssetAppraisal.Practice`
+
+| Provision | Facts and limits | Proofs |
+| --- | --- | --- |
+| 8(1), (2) | For a verified professional, passing the qualification exam establishes appraiser status. Classification in the other group requires confirmed non-passage, professional knowledge and practical experience. Unknown exam status or inconsistent evidence leaves the category open. | `appraiser_iff`, `other_iff`, `unresolved_iff` |
+| 5 | A practising professional must have joined an institution and practise at exactly 1 institution. Confirmed failure to join defeats compliance even if the count is unknown. | `affiliation_iff`, `missing_count` |
+| 14(1)(2) | Count distinct institutions at the same time. A count of 0 fails Article 5. Neither 0 nor 1 triggers the concurrent practice ban. The inclusive threshold covers both 2 and 3. | `concurrent_iff`, `practice_boundary` |
+| 14(1)(5), (7) | Signing without handling the engagement triggers item 5. Even a professional who handled it triggers item 7 by signing a false report or one with a material omission. | `unhandled_iff`, `signature_iff` |
+| 20(1)(6) | On the same report with a material omission, a professional’s signature triggers the personal prohibition even before the institution issues it. The institutional prohibition requires issuance. | `issue_iff`, `signed_before_issue` |
+| 18 | If the client withholds required material or supplies it untruthfully, the institution may lawfully refuse the demand for performance. An unverified contractual relationship leaves both contractual rights unresolved. | `refusal_iff`, `parties_unverified` |
+| 19 | Demanding a false report or otherwise unlawfully interfering with the result suffices. If required material is withheld and a false-report demand is ruled out, unresolved interference leaves the right to terminate open. | `termination_iff`, `withheld_only` |
+| 30 | A client who objects to the report may ask the institution for an explanation. Each request is assessed separately. A request solely for reassessment remains unresolved. | `explanation_iff`, `other_request` |
+
+Identity, actual participation, materiality and unlawful interference require external evidence. A failed or unresolved identity check leaves the assessment open. A negative result concerns only the cited condition. It establishes neither immunity nor the effect of a contract or report.
+
+Existing models cover institutional staffing (15), assignment (24), methods and internal review (26), signatures and seals (27–28) and retention (29). This topic examines individual conduct and the parties’ rights separately.
+
+---
+
 ## Appraisal assignments, signatures, choice of methods, review and retention
 
 [Asset Appraisal Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4a57124de6414b9eb2db48bfcdaef0c3.html) (adopted 2016-07-02, effective 2016-12-01, `cn_05_047`). Module and namespace `CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards`.
@@ -26909,6 +28243,31 @@ Also checked Articles 2, 3, 11, 14 and 15 of the [finance ministry supervision m
 | Arts. 56, 57 and 66. Check each payment against 5% and determine the refund after independent verification of lawful dues | `minimum20`, `checkSide`, `settle` | `positive_iff`, `exact_at_cap`, `separate_accounts`, `minimum_sound`, `reject_excess_due`, `known_due_conservation` |
 
 Use fen for price and receipts. The lower bound in twentieths of a fen equals twenty times the payment less the price, floored at zero. A zero bound still requires checking the inverse relationship between rate and price. One sale cannot fix a unique rate. Exact refunds require verified lawful dues, also checked against any applicable statutory cap.
+
+---
+
+## Duplicate audit requests, verification and correction under the Audit Law
+
+[Official text in Chinese](https://www.audit.gov.cn/n10018889/n10137162/n10137201/c10191187/content.html) (amended 2021-10-23, effective 2022-01-01, `cn_05_021`). Module and namespace `CnLaw.Semantics.Economic.Audit.MaterialRequests`.
+
+Articles 34–36 and 47 of the Audit Law. Match one authority, audited entity, record and audit need. Jurisdiction, procedure, relevance to the audit and other conditions require independent checks. System inspection is limited to the information system branch. Falsity, incompleteness and obstruction require separate evidence. The final check covers correction orders only.
+
+| Article and proof | Scope and result | Theorem |
+| --- | --- | --- |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L44) | Financial and accounting records qualify directly. Operational and management records require a revenue or spending link. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.scope_iff` |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L50) | For management records alone, delivery and duplication cannot establish a missing link. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.management_link` |
+| [Art. 35](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L66) | The bar requires actual acquisition through the statutory channels, sufficiency for the need and a duplicate request. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.bar_iff` |
+| [Art. 35](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L71) | Access alone does not establish the bar if nothing was obtained. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.access_alone` |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L86) | The limited request test requires a covered record and exclusion of the duplicate bar. Other conditions are checked separately. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.request_iff` |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L91) | For a repeated request for financial records obtained through the specified channels, unresolved sufficiency leaves the test open. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.in_scope_repeat` |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L96) | A new item does not trigger this bar even if earlier records were sufficient for other needs. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.fresh_material` |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L110) | Cooperation is required when analysis of acquired records calls for verification with the audited entity. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.cooperation_iff` |
+| [Art. 34](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L114) | The bar on resubmission can coexist with a duty to cooperate in factual verification. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.verify_without_resubmission` |
+| [Art. 36](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L131) | During an audit, system security, reliability and economy are alternative inspection subjects. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.inspection_iff` |
+| [Art. 36](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L136) | A check confined to system economy still requires an ongoing audit. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.economy_alone` |
+| [Art. 47](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L165) | The audit authority must order correction for refusal or delay in responding to a lawful request, provision of false or incomplete records, or refusal or obstruction of an authorized check. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.correction_iff` |
+| [Art. 47](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L172) | Refusal of a barred duplicate request alone fails the correction test. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.refused_repeat` |
+| [Art. 47](../../CnLaw/Semantics/Economic/Audit/MaterialRequests.lean#L177) | Separately established obstruction of a lawful inspection suffices without a refusal to provide records. | `CnLaw.Semantics.Economic.Audit.MaterialRequests.obstruction_independent` |
 
 ---
 
@@ -26963,6 +28322,31 @@ Mark the scope input negative or uncertain for an unsupported actor, object or i
 - Under Article 42, when at least 2 investigators show only credentials, incomplete production permits refusal under one reading. The other requires both documents to be absent. Formalities fail under both. Where applicable, [Article 55 of the Administrative Penalty Law](https://ynca.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_7e7c9405aba34e899aa3a7ca88376771.html) separately addresses failure to show credentials. It does not settle the missing-notice case. Article 34 inspections of institutions remain in the existing topic.
 
 These differences concern candidate readings. No legislative defect is established. Authority under Articles 38–41 does not establish that a takeover, revocation, restraint or freeze occurred.
+
+---
+
+## Submitting budget drafts and deciding when execution requires an adjustment
+
+[Budget Law of the People's Republic of China](https://jdjc.mof.gov.cn/fgzd/202111/t20211111_3765227.htm) (`cn_05_019`, second amendment effective 2018-12-29). The 8 articles match the Ministry of Finance text paragraph by paragraph. Cross-checked against the [Implementing Regulations](https://app.www.gov.cn/govdata/gov/202008/20/461993/article.html) effective 2020-10-01. Module `CnLaw.Semantics.Economic.Budget.Process`, namespace `CnLaw.Semantics.Budget.Process`.
+
+| Provision | Question and boundary | Proof |
+| --- | --- | --- |
+| 44(1–4) | The annual draft needs a lead of at least 45 days at central level and 30 at provincial, prefectural and county levels. For cities with districts and autonomous prefectures, either preliminary review or consultation suffices. A 29-day lead on one route with the other unknown leaves the result open. | `draft_lead`, `city_alternative` |
+| 52(1) | Finance has 20 days from legislative approval to notify departments. Departments have 15 days from receipt to notify units. Taking 21 and 14 days still misses the first deadline. | `reply_limits`, `missing_interval` |
+| 52(2–5) | For formal general and special allocations, central deadlines run 30 and 90 days from approval. Provinces have 30 days from receipt for either central transfer. Local allocations at county level and above run 30 and 60 days from local approval. Emergency timeliness and permission for instalments or advances followed by settlement are separate checks. | `transfer_limits` |
+| 69(3–6) | The preliminary adjustment plan needs 30 days before the standing committee meeting. A central lead of 30 to 44 days meets this test but falls short for the annual draft. At county level finance seeks comments from the relevant standing committee office. | `revision_lead`, `revision_missing` |
+| 40 | Reserves must fall within 1% to 3% of positive general public budget expenditure at the same level. For 100 yuan, 1 and 3 yuan qualify. Moving 1 fen outside either end fails. A zero denominator is unresolved. | `reserve_range`, `reserve_edges` |
+| 35(2) | The provincial debt balance after borrowing may equal the ceiling. An excess of 1 fen fails. A repayment plan, stable funding and public-interest capital use excluding recurrent spending are required. Conflicting classifications of the same use are unresolved. | `borrowing_iff`, `ceiling_edges` |
+| 66(1,3) | All excess revenue must reduce the deficit or replenish the budget stabilization fund. A province with a shortfall still unbalanced after corrective measures needs approval by its congress or standing committee to add a deficit. Equality triggers neither route. | `excess_partition`, `deficit_iff`, `revenue_edges` |
+| 67(1.1–1.4) | During execution of an approved budget, any need to change total expenditure, draw on the stabilization fund, reduce priority spending or increase borrowing triggers adjustment. | `adjustment_iff` |
+| 71(1) | Exclude the local spending change caused by an increased special transfer from above when no local match is required. An independent need for more debt still triggers adjustment. If matching is unknown and this is the only candidate change in total spending, the result remains open. | `transfer_exception`, `matching_matters` |
+| 69(2,7) | Check approval by the national standing committee, the local standing committee at county level or above, or the township congress respectively. Urgent emergency increases draw on reserves first. Insufficiency permits early spending arrangements. An adjustment still requires inclusion in the plan and approval before the budget changes. | `approval_routes`, `emergency_still_blocked` |
+
+### Inputs and limits
+
+- Compare legally counted intervals between the specified authorities and events. A minimum lead includes the stated number of days, and a deadline includes its last day. Same-day order, calendars and extensions require separate verification. Unknown intervals or conflicting sequences leave the segment unresolved. Article 52(5) does not establish a blanket waiver in this model. Advance estimates under regulation 48 are separate.
+- Compare integer fen directly or by cross multiplication without rounding. Article 35 covers local bonds for necessary construction investment in approved provincial budgets. Regulations 43–45 distinguish the balance ceiling from the scale of borrowing. Allocation of limits, issue procedures and on-lending are outside this check. For article 66, regulation 78 excludes transfer and government debt revenue from both figures. Classify each fen once in a complete allocation. No excess or an allocation exceeding it leaves use unresolved. Filing and next-year recovery are separate.
+- Adjustment needs require external findings. Under regulation 78, actual expenditure below budget through savings alone does not establish a need to cut total spending. Reporting under article 71(2) is separate. Article 69 takes grounds remaining after exclusions. Arranging emergency spending and approving an adjustment are distinct questions. These results do not establish a legislative defect.
 
 ---
 
@@ -27136,6 +28520,49 @@ New module `CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview`, theorem n
 
 ---
 
+## Conditions for outbound personal information: Regulations Article 35 vs PIPL Article 38
+
+Article 35 of the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`) lists eight conditions; Article 38(1) of the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (effective 2021-11-01, `cn_05_064`) lists four. The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Conditions.lean) takes whether each condition holds as input and models both the literal reading and the absorbing reading in parallel.
+
+- Inclusion. The four PIPL conditions (assessment, certification, standard contract, other conditions) correspond to items 1–3 and 8 of Article 35. Whatever satisfies the literal PIPL list satisfies the Regulations list (`pipl_subset_regulation`).
+- Additionally listed conditions. Items 4–7 of Article 35 are necessity for a contract with the individual, cross-border HR, statutory duties or obligations, and emergencies. The first two and emergencies also appear in Article 5(1)–(3) of the 2024 CAC Provisions.
+- Difference. The Regulations permit while the literal PIPL list does not exactly when one of items 4–7 holds and none of the four PIPL conditions holds (`difference_iff`, `added_ground_only_regulation`). Any disagreement between the literal lists runs only in this direction (`disagreement_one_direction`).
+- Competing interpretations. PIPL Article 38(1)(4) includes other conditions prescribed by administrative regulations, and the Regulations are an administrative regulation. The model binds the absorbing reading via `piplAbsorbingRule` and `CnLaw.Interpretation` (`piplLiteralCandidate`, `piplAbsorbingCandidate`, `piplInterpretationModel`), proving that under the absorbing reading the two lists agree (`absorbing_reading_agrees`) and that the two candidates satisfy `DisagreeOn` on the added grounds (`candidates_disagree_on_added_grounds`), without choosing between them.
+
+---
+
+## Exemptions and route selection for outbound data transfers
+
+The [Provisions on Promoting and Regulating Cross-border Data Flows](https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm) (CAC Order No. 16, promulgated and effective 2024-03-22), Articles 3–8 and 10, read with the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (effective 2021-11-01), Articles 13 and 38–40, and the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (effective 2025-01-01), Article 35. The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Routes.lean) maps the facts of an outbound transfer (CIIO status, whether the current batch contains important data or personal information, each exemption ground, and cumulative headcounts since 1 January) to `Option Route`: `some .exempt`, `some .contractOrCert`, `some .assessment`, or `none` (fail-closed). Whether an exemption ground holds and whether data is important data are external inputs. For non-CIIOs with no exemption under Articles 3–6 and no security-assessment trigger, only zero sensitive personal information combined with fewer than 100,000 non-sensitive individuals qualifies for the Article 5(4) exemption, while 1–9,999 sensitive individuals or 100,000–999,999 non-sensitive individuals fall under Article 8 (standard contract or certification); any alternative doctrinal reading of Article 5(4) on sensitive personal information is left for legal review.
+
+- Batch attributes, YTD cumulative counts, and fail-closed scope. `personalInfo` and `importantData` describe the current transfer batch, whereas `nonSensitive` and `sensitive` record cumulative individuals since 1 January (across earlier batches in the same calendar year). Cumulative counts are consulted only when the current batch contains personal information and no exemption applies, so prior-batch counts never block or alter Article 3 exemptions or important-data assessments when `personalInfo = false` (`non_personal_route_independent_of_counts`, `batch_vs_ytd_regression_table`). Unexempted transfers containing neither personal information nor important data fall outside Articles 5(4), 7, and 8 and fail closed to `none` (`volume_none_iff`, `route_none_iff`).
+- Articles 3, 4, 5(1)–(3), and 6(2). If any exemption ground holds, the route is `some .exempt` regardless of cumulative counts or CIIO status (`exempt_ground_wins`), based on the last sentence of Articles 7 and 8.
+- Last sentence of Article 5 and Article 4. The personal information covered by Article 5 excludes important data, so Article 5(1)–(3) do not exempt a transfer containing important data; `art4` likewise explicitly checks `f.personalInfo && !f.importantData`; Article 3 requires that the data contain neither personal information nor important data.
+- Articles 7 and 8 and scope boundaries. Without an exemption ground, the route equals `volumeRoute` (`no_ground_volume`): only when `!f.ciio && f.personalInfo` and no assessment trigger fires does zero sensitive with fewer than 100,000 non-sensitive qualify under Article 5(4), while remaining non-CIIO personal-information transfers (including 1–9,999 sensitive individuals) fall under Article 8 (`contractOrCert`); CIIOs and batches without personal information never fall into `.contractOrCert` (`ciio_never_contract_or_cert`, `non_personal_never_contract_or_cert`). `route_assessment_iff`, `route_contract_iff`, `route_exempt_iff`, and `route_total` characterize each outcome.
+- Consistency. Where the full decision differs from `volumeRoute`, an exemption ground holds and the route becomes `some .exempt` (`route_changes_only_to_exempt`).
+- PIPL Article 39 and Article 10 of the 2024 Provisions. An exemption removes only the assessment, standard contract, or certification procedure; notice, separate consent, and impact assessment obligations are outside this model's scope, and exceptions to Article 39 are left for legal review.
+
+---
+
+## Deed tax accrual, registration checks and pre-registration refunds
+
+[Deed Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193053/content.html) (adopted 2020-08-11, effective 2021-09-01, `cn_05_058`). Module and namespace `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration`.
+
+| Article | Scope and result | Theorems |
+| --- | --- | --- |
+| [Art. 9](../../CnLaw/Semantics/Economic/Taxation/DeedTaxRegistration.lean#L29) | Use the day of signing or receipt of an equivalent instrument. Conflicting dates trigger no priority rule. | `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.single_basis`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.shared_date`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.conflict_no_priority` |
+| [Art. 10](../../CnLaw/Semantics/Economic/Taxation/DeedTaxRegistration.lean#L58) | Both filing and payment must precede registration. Simultaneity fails. Missing timing evidence remains open. | `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.both_before`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.one_at_entry`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.missing_precision` |
+| [Art. 11](../../CnLaw/Semantics/Economic/Taxation/DeedTaxRegistration.lean#L91) | Checking the applicable payment or relief certificate or related information meets the verification duty. Refusal depends separately on noncompliance. | `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.checked_iff`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.refusal_iff` |
+| [Art. 11](../../CnLaw/Semantics/Economic/Taxation/DeedTaxRegistration.lean#L102) | Information checks can reveal underpayment and require refusal. A relief certificate check can leave compliance open. | `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.information_reveals_shortfall`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.relief_and_unresolved_compliance` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/DeedTaxRegistration.lean#L141) | If the instrument never takes effect, is invalid, revoked or terminated before registration, tax paid may be claimed back. Processing requires an actual qualifying application. | `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.application_iff`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.processing_iff`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.termination_before_filing` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/DeedTaxRegistration.lean#L159) | A later event falls outside this route. Unknown order stays unresolved. Without prior payment there is no tax to claim back here. | `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.registration_boundary`, `CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.no_payment` |
+
+Use one taxpayer and one ordinary land or building transfer. For Article 9, confirm the applicable instrument first. Leave both inputs empty if unresolved. `none` withholds a date conclusion. Conflicting records prompt further verification. Article 10 compares the later of filing and payment with registration on the same time scale. Leave the time unknown if the same date gives no reliable order. Article 11 covers the registry only. Checking evidence alone establishes neither tax compliance nor satisfaction of other registration conditions.
+
+For Article 12, verify the ground and its timing, the tax paid and actual application separately. Lawful processing does not establish disbursement. See parts IV and V of [MOF and STA Announcement No. 23 of 2021](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202092/content.html). Special accrual dates, separate deadlines for transactions requiring no further registration and refunds after judicial reversal of title require separate checks. Examples are synthetic.
+
+---
+
 ## E-commerce registration exceptions, retention and payment losses
 
 The [PRC E-Commerce Law](https://www.samr.gov.cn/wljys/gzzd/art/2023/art_3e75434c954b4cb9bd14867dacff26d1.html) (cn_05_052) was adopted on 2018-08-31 and took effect on 2019-01-01. The [national legislature’s list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=21) records the 2018 enactment. All 11 articles match the repository mirror paragraph by paragraph on the market regulator’s website.
@@ -27283,6 +28710,26 @@ Article 48 concerns reporting the engagement, distinct from submitting appraisal
 
 ---
 
+## Indirect discharge, excess emissions and temporary environmental tax relief
+
+[Environmental Protection Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193032/content.html) (second amendment of 2025-10-28, `cn_05_049`). Module and namespace `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge`.
+
+| Article | Scope and result | Theorems |
+| --- | --- | --- |
+| [Art. 2](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L27) | Taxpayer status requires territory, operator status and direct discharge of a taxable pollutant into the environment. Direct discharge outside the territory fails this test. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.taxpayer_iff`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.directly_discharged_outside` |
+| [Art. 4](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L54) | Delivery to a qualifying facility or storage or disposal of solid waste at a compliant site suffices. Unknown site compliance can leave the second route open. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.either_route`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.unresolved_storage_site` |
+| [Art. 5](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L72) | Noncompliant storage or disposal triggers paragraph 2. Unresolved compliance stays open. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.improper_iff`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.unresolved_handling` |
+| [Art. 5](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L107) | An excess discharge of the corresponding pollutant by a qualifying plant can trigger paragraph 1 alongside upstream exclusion under Article 4. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.excess_iff`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.different_operators` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L120) | Temporary relief under item 3 covers emissions below or at the limit and excludes the excess route for that discharge. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.relief_iff`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.exclusive` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L133) | Equality qualifies. A missing comparison leaves both excess and relief unresolved. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.at_limit`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.missing_comparison` |
+| [Art. 26](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean#L154) | For an Article 2 taxpayer, separately verify damage caused by the discharge. Causation may remain uncertain. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.damage_iff`, `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.causal_link_pending` |
+
+Check the operator and pollutant separately for delivery and for discharge by a treatment plant. The sewage facilities in Article 4(1) and the urban and rural sewage facilities in Articles 5 and 12 require separate classification. Domestic waste treatment sites must also be lawfully established. `Ordering` compares the discharge with the applicable limits. Competent sources determine national and local standards, monitoring and aggregation. `none` preserves uncertainty.
+
+Article 4 considers the facility or site for solid waste. Article 5 also calls for checking how the waste is stored or disposed of. Conflicting evidence requires separate investigation. Failure of one route decides no other route. Amounts, other Article 12 relief and the type and extent of liability are outside scope. Examples are synthetic.
+
+---
+
 ## Export Control Law Art. 33 Minimum-Fine Threshold Jump (CnLaw/Semantics/Economic/MarketRegulation/ExportControlFineJump.lean)
 
 Sources: the National People's Congress legal database (flk.npc.gov.cn; promulgated 2020-10-17, effective 2020-12-01) and the MOFCOM China Export Control Information Network statute page, anchored on the in-repo `CnLawNational/S/Economic/S059.lean` Layer-1 skeleton (`lexifina/china-law@8cfb75cfc5`). The Export Control Law is not among the 90 laws in `corpus/*.md`; following the established precedent of `CnLaw/Semantics/NationalSweepDiscoveries.lean` modelling national-sweep laws from the skeleton, this module proceeds from that skeleton anchor. Amounts are in fen. Claimed in [Issue #1081](https://github.com/lean-cn-law/lean-cn-law/issues/1081).
@@ -27323,6 +28770,25 @@ Use the same item, transaction and statutory actors throughout. Verify which app
 Articles 13 and 14 of the Regulations address dual-use prohibitions and licensing, subject to special rules. Articles 28–30 cover additional listing grounds, measures and removal conditions. Special transactions require application, approval and reporting as prescribed. Removal also requires cooperation, truthful statements, cessation, proactive remedies, elimination of harm, making and honouring commitments and clearance of grounds. Article 22 also covers inaccurate presentation. Under point 6 of [Joint Announcement No. 52 of 2026](https://www.mofcom.gov.cn/zfxxgk/gkml/art/2026/art_60f81879274e4681bb3a01b52b312d80.html), customs may agree to separate unrelated goods. These additional conditions are contextual only. The model does not decide licence outcomes or credit records.
 
 **Article 39 question for legal review.** `comparison_domain` requires verified, consistent responsibility and criminal punishment facts. `life_scope_diverges` compares two unverified hypotheses. For a person criminally punished for an export control violation outside both personnel categories, carrying the preceding subject forward fails to trigger the lifetime bar, while reading the final clause independently triggers it. The operative model leaves this unresolved. No authoritative interpretation settling this point was found in the sources checked. This example establishes no legislative defect. Discretion over removal is also no evidence of a loophole.
+
+---
+
+## Farmland occupation tax bands, adjustments and relocation relief
+
+[Farmland Occupation Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193037/content.html) (adopted 2018-12-29, effective 2019-09-01, `cn_05_053`). Module and namespace `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates`.
+
+| Article and proof | Facts and conclusions | Theorems |
+| --- | --- | --- |
+| [Art. 3](../../CnLaw/Semantics/Economic/FarmlandOccupation/LocalRates.lean#L25) | Exact fractional area gives proportional tax for a fixed rate. A zero denominator or rate stops this ordinary calculation. | `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.charge_unavailable`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.exact_charge`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.proportional_area` |
+| [Art. 4](../../CnLaw/Semantics/Economic/FarmlandOccupation/LocalRates.lean#L61) | A zero denominator is unresolved. Exactly one, two and three mu stay in the lower acreage band. The last requires more than three. | `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.band_unavailable`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.band_boundaries`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.above_three` |
+| [Art. 5](../../CnLaw/Semantics/Economic/FarmlandOccupation/LocalRates.lean#L94) | Exactly half a mu does not qualify. An increase of exactly half the base meets the cap. One extra fen fails. | `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.uplift_unavailable`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.uplift_iff`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.half_mu_excluded`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.uplift_cap` |
+| [Art. 7](../../CnLaw/Semantics/Economic/FarmlandOccupation/LocalRates.lean#L129) | For eligible approved relocation the two areas conserve occupied land. Only the excess over the former homestead gets half treatment. | `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.relocation_partition`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.relocation_full_iff`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.relocation_excess` |
+| [Art. 8](../../CnLaw/Semantics/Economic/FarmlandOccupation/LocalRates.lean#L155) | A continuing benefit after a change of use prevents this trigger. An uncertain benefit leaves it open. | `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.supplemental_iff`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.changed_use_pending` |
+| [Art. 12](../../CnLaw/Semantics/Economic/FarmlandOccupation/LocalRates.lean#L175) | Reducing a four-unit base by three breaches the limit. Substituting six units after an uplift would wrongly pass it. | `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.reduction_unavailable`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.reduction_limits`, `CnLaw.Semantics.Economic.FarmlandOccupation.LocalRates.wrong_basis` |
+
+Article 4 uses a numerator and denominator for mu per person and returns bounds in fen per square metre. Zero denominator leaves the result open. Articles 5 and 12 test numerical adjustments to the same positive rate under Article 4(2). Article 12 covers taxable uses of other agricultural land under its first paragraph, excluding the third. Local decisions, procedures and provincial averages need separate review.
+
+Areas in Articles 3 and 7 use common fractional square-metre units. Relocation concerns rural residents approved to move and build their own homes within the prescribed limits, without other exemptions. Article 8 tests only the trigger for additional payment.
 
 ---
 
@@ -27418,6 +28884,31 @@ Each assessment concerns one investment and one issue. Record disputed or missin
 Articles 21, 27–28, 30, 39–40 and 44 of the [Implementing Regulations](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f074179e9ce74e6e81f9c441ac8345f0.html) guide the inputs and limits. Check non-discrimination and market value separately for expropriation. Verify a written policy commitment within authority and the statutory interest behind any change externally. A change of government alone does not justify breach. Timeliness, fairness and reasonableness of compensation under Article 28 of the Regulations require separate assessment. Article 44 confirms the transition endpoint. Expiry alone establishes no dissolution.
 
 Under Articles 8 and 14(9) of the [complaint rules](https://www.mofcom.gov.cn/zcfb/wgtzgl/art/2020/art_0007e3c9dd814b7a827aac22ff08d62f.html), statutory time limits still matter. Prior or pending reconsideration or litigation over the same matter can bar complaint acceptance. The model tests only the effect of seeking coordination on the two remedies. It does not compute deadlines, decide complaint acceptance or infer that a security decision is challengeable.
+
+---
+
+## Import and export controls, investigations and trade remedies
+
+[Foreign Trade Law of the People's Republic of China](https://www.mofcom.gov.cn/zfxxgk/gkml/art/2025/art_fdc193e921ce4a298fe46e85c242b54e.html) · `cn_05_020` · revised 2025-12-27 · effective 2026-03-01
+
+The selected provisions match the Ministry of Commerce text and the pinned mirror after removal of layout whitespace. Module and namespace are `CnLaw.Semantics.Economic.ForeignTrade.ControlsAndRemedies`.
+
+| Provision | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 17(2) | For goods under automatic licensing, an application by the consignee or consignor before customs declaration triggers mandatory approval. An ineligible or unverified applicant leaves the effect unresolved. Customs separately checks submission of the certificate. | `automatic_iff`, `proof_separate` |
+| 17(3), 21(1) | Free technology trade requires contract filing with the competent department or its delegate. Restricted technology requires licensing. Conflicting affirmative classifications leave both routes unresolved. | `filing_route`, `technology_conflict`, `restricted_technology` |
+| 18(1.4, 1.7) | Domestic shortage, effective conservation of potentially exhaustible resources, or establishing or accelerating the establishment of a specific domestic industry can support measures for goods or technology. A shortage can coexist with unrestricted goods. | `goods_ground_iff`, `ground_without_control` |
+| 21(1–2) | Quota and licence controls are expressly listed for restricted goods. Other methods require separate review. Either listed control requires permission under State Council rules from the competent department alone or with other relevant departments. A quota alone is insufficient. | `goods_permission_iff`, `quota_without_permission` |
+| 29(1.3, 1.4) | For international services, the purposes of establishing a specific domestic service industry, accelerating its establishment or safeguarding the national foreign exchange balance each suffice. | `service_ground_iff` |
+| 41(1.3) | For trade order purposes, the competent department may lawfully investigate matters needed to assess remedies alone or jointly. Without confirmed participation by that department, authority remains unresolved. | `inquiry_iff` |
+| 42(1–3) | Launch requires notice. Written questionnaires, hearings, field investigations and commissioned investigations are alternatives. Other methods need separate support. A report or ruling based on results also requires notice. This cannot replace launch notice. | `methods_iff`, `notices_iff` |
+| 45 | For dumped foreign products entering China, price must be strictly below normal value. A price 1 fen below qualifies on price, equality or 1 fen above fails. Missing prices leave the result unresolved unless another necessary condition fails. | `dumping_iff`, `normal_edges`, `price_missing` |
+| 47 | Imported products may receive subsidies directly or indirectly from the exporting country or region. Even with material retardation, an indirect subsidy with unverified specificity cannot establish all elements. | `subsidy_iff`, `indirect_obstruction` |
+| 48 | A large increase in import volume must cause serious injury or a threat of serious injury to a domestic industry producing like or directly competing products. Material retardation of establishment alone cannot substitute. | `safeguard_iff`, `obstruction_not_serious_injury` |
+
+Articles 18 and 29 cover only the listed items here. Catalogue status and actual controls require separate evidence. Article 17 tests the certificate condition alone for customs purposes. Article 21 does not equate tariff quotas with ordinary quotas. Each assessment concerns the same transaction and direction. Disputed facts remain unresolved. A confirmed alternative suffices and a disproved necessary condition defeats the particular test.
+
+Under Articles 45 and 47 each measure requires its own causal evidence of material injury or threat to an established domestic industry, or material retardation of establishment. Prices use exact fen for the same quantity and currency. If comparison is unavailable, the pair is omitted. Article 48 uses a separate seriousness standard. Investigation findings under Article 44, necessity and the final exercise of discretion require separate review. No finding of a legislative defect follows.
 
 ---
 
@@ -27532,6 +29023,36 @@ Module `CnLaw.Semantics.Economic.ArtificialIntelligence.GenerativeAIService`, na
 **Synthetic comparison** Synthetic facts hold all other conditions fixed and vary one item. Art. 2: satisfying the service definition without special rules is in scope only; with special rules it remains in scope and those rules govern without exclusion; research/application without domestic public provision is excluded. Art. 7: all five established yields compliance; one negated yields negation; an undetermined personal-information basis yields undetermined. Art. 11: with all three violations negated and a request received, all three restrictions are met and request handling is triggered; undetermined unnecessary collection does not establish the restriction. Art. 14: illegal content alone triggers content duties but not user disposition; user illegal activity alone triggers user record preservation but not content reporting. Art. 17: capacity established with no change/cancellation event triggers assessment and initial filing only. Art. 21: no superior penalty provision plus serious circumstances establishes fallback and suspension but not referral; a superior penalty provision establishes referral but neither fallback nor suspension, while public security punishment and criminal liability can still stand independently. Art. 23: a required but unheld license establishes obligation and breach while foreign-investment obligation is not triggered by license facts; once held, breach is negated.
 
 **Pending legal review** The boundary between Art. 2 special priority and out-of-scope exclusion; understanding Art. 7(3) “consent or other statutory circumstance” only within the training-data clause rather than as a global personal-information legality standard; Art. 10 “effective measures” and minor-protection standards; Art. 11 necessity, unlawfulness and timeliness; Art. 14(2) disposition ladder and “according to law and agreement”; Art. 17 change/cancellation events; Art. 21 “laws and administrative regulations contain no provision” and “serious circumstances”; and Art. 23 statutory license basis all require external findings and legal review. Articles 1, 3, 4, 5, 6, 13, 16, 18, 19, 20, 22 and 24 are not modeled; the Deep Synthesis and Algorithm Recommendation regulations cross-referenced by Arts. 12 and 17 are not replicated. National corpus/Norm integration and independent Norm–Semantics comparison remain pending; these models are not adopted legal interpretations.
+
+---
+
+Which bids enter the price benchmark, who may be recommended, and when must the evaluation stop? This topic follows the same procurement from method selection to remedies and liability. Amounts and scores are exact. Each function states its unit. Convert yuan to fen before comparing with an existing fen-based ledger.
+
+The [article record](../../data/government_procurement/coverage.csv) lists 500 rows across 17 instruments. It distinguishes 92 modeled rows, 352 partial rows and 56 context rows. [National evidence](../../data/semantic_coverage/government-procurement.json) selects one public proof for each of 81 provisions of the Government Procurement Law. This includes partial rules. Articles 1, 3, 9, 13, 14, 39 and 87 remain context only. Supplementary instruments do not add national statutes.
+
+## Sources and review entry points
+
+- [Government Procurement Law](https://guangdong.chinatax.gov.cn/gdsw/czsw_zfcg/2019-06/14/content_7b3cd6a08023458ba310e5664c752cea.shtml) (GPL, amended 31 August 2014) and [Implementing Regulations](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201502/t20150227_1195516.htm) (GPR, effective 1 March 2015).
+- [Ministry of Finance Order 87](https://www.mof.gov.cn/gp/xxgkml/tfs/201707/t20170718_2652766.htm) (effective 1 October 2017), [Order 94](https://www.mof.gov.cn/gp/xxgkml/tfs/201801/t20180102_2791702.htm) (effective 1 March 2018) and [low-price notice](https://gks.mof.gov.cn/guizhangzhidu/202601/t20260121_3982332.htm) (CK26002, effective 1 February 2026).
+- [Code, version and official URL for each instrument](../../data/government_procurement/sources.csv). The 24 entries include seven additional sources for linked procedures. The Chinese evidence retains official titles and distinguishes clauses within a notice from numbered articles.
+
+| Source | What changes the outcome? | Lean proof |
+|---|---|---|
+| GPL 2, 4, 26–32 · GPR 7, 25, 28 | Two additions can each fall below the tender threshold but jointly exceed it. Check category, fiscal year, authorization and budget adjustments. | [`topUp_meets_split`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Route/Methods.lean) |
+| GPL 22–25 · GPR 18, 20 | Only the designer’s subsidiary bids. The narrow exclusion does not reach it on that fact alone. Check affiliation and other restrictions independently. | [`designer_affiliate_gap`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Party/Joint.lean) |
+| GPL 34–35 · MOF87 27, 47 | Committee size, odd membership and the minimum number of experts are separate conditions. The expert floor rounds up. | [`feasiblePanel`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Tender/Panel.lean) |
+| MOF87 31, 54–55, 57, 59 | On the same screened roster, exact scores on a positive common scale give the existing brand pool when no preference applies. A tie still requires a decision. | [`brand_pool_iff`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Agreement.lean) |
+| MOF87 60 · CK26002 II | Compare the mean, second-lowest price and ceiling separately. A committee finding is a separate input. A trigger starts review. | [`trigger_iff`](../../CnLaw/Semantics/Economic/GovernmentProcurement/LowPrice.lean) |
+| CK2046 9 · CK2219 II · GB2534 III | Once eligibility and the product are established, overlapping identities do not duplicate one preference. Contract amounts stay separate. | [`multi_identity_single`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Policy/Stack.lean) |
+| GPL 36–37, 77 · GPR 74 · MOF87 37 | Objective bid links and independently established conduct are distinct inputs. Links alone do not entail a fine in this model. | [`penalty_ignores_links`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Collusion/Effect.lean) |
+| GPL 31(3), 46–50 | Separate the two routes. For supplements compare the same original amount against all chargeable entries in that ledger. | [`supplement_ledger`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Agreement.lean) |
+| GPL 52–58 · GPR 53–58 · MOF94 17, 26–28, 42 | Signing, challenge, complaint, handling and suspension use different clocks. Check delivery, working days and rollover assumptions. | [`pause_cannot_span`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Cross/Timeline.lean) |
+| GPL 71–82 · GPR 68 · MOF94 36 | With no reply and no aggravation, the warning conditions differ. Review both readings. | [`unanswered_two_routes`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Formal/ContestCore.lean) |
+| GPL 36 · GPR 25 · MOF87 31 · CO 3 | Three witnesses compare counts, warnings and permitted procurement methods. Each theorem specifies its domain. | [`brand_count`](../../CnLaw/Semantics/Economic/GovernmentProcurement/Readings.lean) |
+
+## Evidence limits
+
+Read the definitions together with the hypotheses. An agreement theorem only covers the common domain of two models. Judgments about evidence, unlawfulness, the seriousness of conduct, calendar exceptions and policy eligibility remain inputs. [Examples and replication](topics/economic/government-procurement.md) · [Legal review queue](topics/economic/government-procurement-review.md) · [Case checks](topics/economic/government-procurement-cases.md).
 
 ---
 
@@ -27660,6 +29181,79 @@ Zero or missing values require review. For positive values below 5 fen no whole-
 
 ---
 
+## Import and Export Commodity Inspection Law · Exemption, supervision and reinspection applications
+
+The [PRC Import and Export Commodity Inspection Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_c7eb1ede24c3424795bbcf3c7e6bb60a.html) (`cn_05_008`) is modeled as amended by the [fifth amendment](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/202106/t20210602_207794.html), effective 2021-04-29. See the [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_90e35faa8fc8479eb86162a3bcfaca14.html). The statutory excerpts match the pinned mirror `lexifina/china-law@8cfb75cf/法律/进出口商品检验法`. Module and namespace are `CnLaw.Semantics.Economic.ImportExportInspection.Supervision`.
+
+The [Implementing Regulations](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=1829) use the [sixth revision effective 2026-08-15](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=106851). The [Reinspection Measures](https://www.hengqin.gov.cn/lab/flfg/bmgz/content/post_3644461.html) use the revision effective 2018-07-01. Compare the instruments only where those editions apply. Identity, catalogue coverage, effective exemption and evidence require external findings for the same consignment and matter.
+
+| Provision | Scenario and boundary | Proof |
+| --- | --- | --- |
+| 3, 8 | The 2021 amendment removed the former Article 22 licensing provision. Article 3 lists commodity inspection authorities and other lawfully established inspection bodies. Article 8 covers the latter taking assignments from parties to foreign trade or foreign inspection bodies. An unqualified or unverified recipient leaves this assessment unresolved. | `subject_iff`, `mandate_iff` |
+| 5(1), 5(3), Regulations 6(2) | The statutory route requires listing, national eligibility, application by consignee or consignor and approval after review by the national authority. The Regulations also list a producer applying alone, still subject to approval. Effective exemption is assessed separately. | `exemption_iff`, `producer_only` |
+| 5(2) | For listed goods without exemption, lack of inspection bars import sale and use. Lack of a pass bars export. A failed inspection triggers only the export bar in this paragraph. A reported pass despite no inspection leaves both unresolved. | `failed_inspection`, `no_inspection`, `contradictory_pass` |
+| 19(1), 22 | Authorities conduct spot checks under national rules outside mandatory inspection under the Law. The national department and inspection authorities may also check goods inspected by other bodies whose inspection and appraisal activities they supervise. This second basis checks authority, activity and actual inspection separately. | `ordinary_iff`, `distinct_spot_bases` |
+| 25, Regulations 10 | Licensed categories require document examination and a comparison with the goods. The Regulations also cover mandatory certification alone. Both steps can be completed even if the goods differ from the documents. | `verification_iff`, `certification_only` |
+| 26, Regulations 52 | A pass and a need permit an inspection mark or seal. Unauthorized replacement or damage must concern the same item actually affixed by the authority. Evidence of a mark cannot establish the origin of a damaged seal. Fines are outside scope. For substitution of samples or goods see Regulations 47. | `choices_iff`, `interference_iff` |
+| 27, Regulations 35, Measures 6 | An inspection declarant disputing the authority’s result has 15 days from receipt. Where force majeure or another justified reason prevents application, counting resumes when the cause ends. Counted days 0, 14 and 15 qualify, 16 is late. Missing counts or suspension exceeding elapsed time leave timing unresolved. | `application_iff`, `time_iff`, `deadline_edges`, `missing_time`, `inconsistent_time` |
+
+The [customs exemption guide](https://online.customs.gov.cn/static/pages/guides/000729007000/000729007000.html) also lists producers in Article 2 of the exemption measures. Differences in express scope alone do not establish conflict. Absence of an Article 5 bar does not authorize release. See Regulations 19 and 44 for failed imports. Check special inspections, other exemptions and compulsory inspection separately under Article 9 and Regulations 4–6.
+
+The [customs reinspection guide](https://online.customs.gov.cn/static/pages/guides/000729006000/000729006000.html) labels the quoted rule Article 28. The current Law places it in Article 27 and addresses remedies in Article 28. Timing is returned separately. If declarant status is absent or unclear, the combined assessment stays unresolved. Counting conventions, calendars, extensions and suspension facts are external. The model leaves destination, repeat applications, materials, acceptance and the deadline for a decision outside scope. Proofs specific to subordinate instruments are excluded from statutory registration.
+
+---
+
+## Animal Husbandry Law · Genetic resources, farm management and wholesale market sites
+
+The [Animal Husbandry Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_a0ccfd3dfa904c05833fbf9733c0f62d.html) (`cn_05_037`) was revised on 2022-10-30 and took effect on 2023-03-01. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 identifies this revision. The provisions below match the pinned mirror `lexifina/china-law@8cfb75cfc5` paragraph by paragraph.
+
+Module `CnLaw.Semantics.Economic.AnimalHusbandry.ResourcesAndFarms`, theorem prefix `CnLaw.Semantics.AnimalHusbandry.ResourcesAndFarms`.
+
+| Provision | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 13(1–2) | The national agriculture authority draws up or revises and publishes its list based on resource distribution. Provincial authorities use the national plan and local resource conditions, publish their lists and file them with the national authority. Each level is checked separately. | `register_steps` |
+| 15, 17(3) | Before committee identification of a new discovery, the provincial authority must prepare a plan, take interim measures and file with the national agriculture authority. Even with all steps complete, export and joint research and use with foreign entities or individuals remain prohibited, regardless of where the collaboration occurs. | `interim_omission`, `protection_and_ban` |
+| 16(1) | Ordinarily the provincial agriculture authority receives the application and reviews and forwards it for national agricultural approval after evaluation. If the State Council designates another approving authority or that fact is unresolved, the ordinary procedure returns unknown. | `ordinary_import`, `other_authority` |
+| 17(1–2) | Listing qualifies both export and domestic research and use with foreign partners for the application duty. An unlisted export still triggers quarantine formalities and quarantine. Domestic cooperation alone does not trigger that export duty. | `listed_routes`, `unlisted_export` |
+| 17(1), 16(1) | Article 17 requires a national benefit-sharing proposal with the provincial application, followed by review, referral and national agricultural approval. Under both articles, denying referral while confirming approval through that referral leaves the result unresolved. | `benefit_steps`, `inconsistent_sequence` |
+| 39(1) | Premises and facilities, technical personnel, disease prevention, waste treatment and reuse facilities, and other statutory conditions are cumulative. Suitability for farm size and additional requirements need external evidence. | `facilities_complete` |
+| 39(2) | The founder files the name, address, breeds and scale with the county agriculture authority at the farm location. Obtaining an identification code is checked separately and cannot prove filing completeness. | `filing_and_code` |
+| 40 | General compliance requires both spatial planning and legal compliance. The prohibition checks construction, a restricted zone and a breach of applicable law. The text gives no four-zone list. Zoning and governing rules need independent verification. | `planning_and_law`, `restricted_construction` |
+| 41, 39(1) | Check stock details, inputs, disease prevention, illness, death and safe disposal, waste management and other required records. A missing component makes its group incomplete. Both checklists return unknown unless farm status is established. | `records_complete`, `uncertain_farm` |
+| 50 | Use of either drugs or containers compromising bee product quality or safety triggers the prohibition. Unconfirmed beekeeper or production context returns unknown. Equipment standards are outside scope. | `either_harmful_use` |
+| 62(2) | Disease prevention requirements must be met and the nearest breeding farm and nearest large farm must each be over 3000 metres away. Distances of 2999 and 3000 metres fail. At 3001 metres only that distance test passes. | `both_distances`, `metre_edges`, `missing_distance` |
+
+The [approval regulations for cross-border transfers and foreign research cooperation](https://www.mee.gov.cn/ywgz/fgbz/xzfg/202303/t20230316_1019793.shtml) address listed resources for export and domestic cooperation in Articles 6 and 8 respectively, supporting the shared qualifier in Article 17. Applicable listing requires separate evidence. Article 15 supplies the common identification point. Article 50 distinguishes specific items from location restrictions. The full regulatory procedure and post-approval quarantine under Article 16 are outside scope.
+
+Facts can be established, negated or unknown. Composite items under Articles 39 and 41 require all components. Residual items require confirmation of compliance or absence of further requirements. Article 62 reads “beyond” as excluding equality. Distances are exact fractions of a metre with externally verified measurement points. A missing distance or zero denominator leaves that test unknown. A confirmed failure elsewhere still defeats overall compliance.
+
+These checks do not decide individual permit validity, sanctions or legislative defects.
+
+---
+
+## Urban maintenance tax, payment and withholding by underlying tax
+
+[Urban Maintenance and Construction Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html) (adopted 2020-08-11, effective 2021-09-01, `cn_05_057`). Module and namespace `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming`.
+
+| Article | Scope and result | Theorems |
+| --- | --- | --- |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L32) | Domestic payment of either VAT or consumption tax suffices. One denial and one unknown leave status open. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.taxpayer_iff`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.either_tax_suffices` |
+| [Art. 6](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L58) | Authority depends on need and coverage. A reporting gap requires an issued measure and verified nonreporting. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.discretion_iff`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.reporting_iff` |
+| [Art. 6](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L69) | Unused authority creates no reporting gap. Unknown reporting after issuance stays unresolved. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.authority_without_measure`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.uncertain_report` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L110) | Check accrual equality and joint payment for each corresponding pair. Both pairs must pass when both apply. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.timing_iff`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.paired_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L121) | The two underlying taxes may accrue separately. Swapping distinct dates between pairs fails. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.swapped_dates`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.separate_dates` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L132) | Unknown dates or payment evidence may leave timing open. Proven failure of joint payment suffices to fail. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.payment_unverified`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.missing_date` |
+| [Art. 8](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L158) | Either underlying withholding duty qualifies the agent. Check the consumption tax gap separately. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.agent_iff`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.consumption_gap_iff` |
+| [Art. 8](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean#L169) | Taxpayer and withholding status can differ. A gap may exist only on the VAT side. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.distinct_roles`, `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.one_gap_only` |
+
+Article 1 concerns taxpayer status. Check the amounts excluded under Article 3 separately. Article 6 includes major public infrastructure, special industries and groups, responses to major emergencies and other covered cases. Verify need, coverage, State Council measures and reporting to the NPC Standing Committee separately. No tax amount or individual relief follows from the authority alone.
+
+For Article 7, establish that the corresponding local tax is payable. Each `PairEvidence` covers one underlying tax and `none` denotes missing accrual evidence. Combine the checks only when both apply. Under item V of [STA Announcement No. 26 of 2021](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194992/content.html), externally verify joint payment at the same place within the same payment period. Matching bank timestamps alone is insufficient. The special VAT credit rule in item III is outside scope.
+
+For Article 8, verify each withholding duty separately. Assess performance when the underlying tax has been withheld and corresponding local tax is subject to withholding. Leave performance unresolved if premature. Underlying tax violations, late fees and penalties are outside scope. Examples are synthetic.
+
+---
+
 ## Market participants, supervision and commercial duties
 
 Law names link to official texts. Article numbers open the pinned national snapshot. Each model tests only the listed conditions. Establish facts, roles, special rules and other applicable laws separately. Do not treat unknown facts as false. Amounts use integer fen. Day counts start at zero, with working days, holiday extensions and same-day ordering assessed separately.
@@ -27694,6 +29288,33 @@ Article 3(1), items 1 and 2, of the State Council Provisions on Notification Thr
 
 ---
 
+## Measurement standards, production and liability for measuring instruments
+
+[Metrology Law of the People’s Republic of China](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_5fde74a478f44491a30b1fefcca087d7.html) · cn_05_005 · [Fifth amendment effective 2018-10-26](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html). The excerpts match the pinned mirror `lexifina/china-law@8cfb75cf/法律/计量法`. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not amend this law. No later amendment was found in the search covering the period after 2026-08-28.
+
+[Module and namespace](../../CnLaw/Semantics/Economic/Metrology/ProductionControl.lean) `CnLaw.Semantics.Economic.Metrology.ProductionControl`
+
+| Article | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 8 | Enterprises and public institutions may establish standards for their own needs. Under the general rule the highest standard in each category must pass assessment chaired by the relevant government metrology department before use. Uncertain pilot coverage leaves this requirement unresolved. | `highest_use_iff`, `establishment_and_pilot` |
+| 12 | Manufacture or repair requires suitable facilities, staff and verification equipment. Repair alone still requires the equipment. | `capacity_iff`, `repair_needs_equipment` |
+| 13 | For a new product never made by that enterprise or public institution, sample performance must pass assessment before production by a government metrology department at or above provincial level. A provincial assessment counts. A lower level does not suffice. | `prior_assessment_iff`, `first_and_level` |
+| 14 | An instrument using non-statutory units must also be manufactured, sold or imported contrary to the rules. Import alone leaves a breach unresolved if compliance is unknown. | `prohibited_iff`, `import_rule_unresolved` |
+| 15 | Manufacturers and repairers must verify instruments and ensure metrological conformity. Conforming products also require certificates. A certificate cannot replace verification. Its absence alone does not establish nonconformity. A finding of conformity inconsistent with failed performance leaves certification unresolved. | `verification_iff`, `certificate_independent`, `conflicting_quality`, `missing_certificate_alone` |
+| 17(1) | Individual businesses have express permission to make or repair simple instruments. No prohibition follows from a missed condition. Check scope and management under paragraph 2 separately. | `simple_work_iff`, `outside_unit` |
+| 23 | Making or selling an unapproved new product gives grounds to stop manufacture and sale of that type and confiscate illegal gains. An additional fine is discretionary. A seller need not be a first-time producer. | `stop_iff`, `sale_routes` |
+| 24 | Making, repairing or selling a nonconforming instrument gives grounds to confiscate illegal gains with a discretionary additional fine. Repair alone can trigger this provision without triggering Article 23. | `defective_iff`, `repair_routes` |
+
+Check each actor, instrument and event separately. Unverified or conflicting evidence on a fact remains unresolved. Actor-specific checks return no determination for an unconfirmed or different actor. A negative result on a ground establishes no general exemption.
+
+For Article 8, externally check the [pilot extension through 2027-10-22](https://www.samr.gov.cn/xw/zj/art/2024/art_b601b21f5beb4a7e900e4971d18094dd.html) for internal enterprise standards in Beijing, Shanghai, Chongqing, Hangzhou, Guangzhou and Shenzhen. Where applicable, the assessment requirement falls away. The model takes pilot applicability as an input and does not calculate dates or extend the exception to public institutions.
+
+Check [Implementing Rules, Articles 10, 14 and 15](https://www.samr.gov.cn/jls/zcfg/jlfg/art/2023/art_41061647ce67439b948f1a7ff833bd97.html) for jurisdiction, business conditions, type identification and prototype testing. [New Product Measures, Article 3](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_8f47e47edcff49e9a2eb2bab7b74fca9.html) links type approval to production for sale, catalogue inclusion and the regulatory method. Article 13 tests the statutory conditions alone. For Article 23, leave assessment status unresolved if no applicable assessment is identified. Assess at the time of the act.
+
+For the same sale, failed assessment and individual nonconformity may occur separately or together. The model identifies grounds only. It does not decide cumulative penalties, amounts or liability for use under Articles 25–26. Independent text-to-rule comparison and legal review remain pending.
+
+---
+
 ## Compulsory verification, bars on use and data in accuracy disputes
 
 [Metrology Law of the People’s Republic of China](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_5fde74a478f44491a30b1fefcca087d7.html) (fifth amendment 2018-10-26, effective 2018-10-26, `cn_05_005`). Module and namespace `CnLaw.Semantics.Economic.Metrology.VerificationEvidence`.
@@ -27714,6 +29335,17 @@ First establish instrument type at the relevant time and use only the correspond
 Also checked Articles 2 and 5–7 of the [compulsory verification measures](https://www.samr.gov.cn/jls/zt/jlfwzxqy/zcfg/art/2023/art_2e0bce6712174a7e91369516b8f3613a.html), Articles 11, 12, 22, 25–30 and 34–36 of the [implementing rules](https://www.samr.gov.cn/jls/zcfg/jlfg/art/2023/art_41061647ce67439b948f1a7ff833bd97.html) and items 2, 4 and 5 of [SAMR Announcement 42 of 2020](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2023/art_d095685b12544ed3aa6dbc3aaf7c136e.html). Type approval alone does not count. Check date, scope notes and initial or recurring verification for each instrument. For other working instruments the announcement allows noncompulsory verification or calibration. Calibration alone without either verification route meets neither express route in Article 9(2). This does not establish illegality. The calibration choice is not extended to all measurement standards.
 
 Absence of this Article 9 bar does not imply permission. Article 22 of the implementing rules separately addresses workplace use without verification marks or certificates, expiry and teaching demonstrations. No actual authority, verification cycle, arbitration verification, authenticity, conflict between data or liability is decided. Examples are synthetic. No independent Norm comparison is claimed.
+
+---
+
+## Liability allocation and fine bands in Articles 55–58 of the Regulations on Network Data Security Management
+
+Articles 55–58 of the [Regulations on Network Data Security Management](https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0192949a1da4355d) (State Council Order No. 790, promulgated 2024-09-24, effective 2025-01-01, registered corpus ID `network_data_security_regulation`), compared with Article 66(2) of the [Personal Information Protection Law](https://flk.npc.gov.cn/detail?id=ff8081817b6472a3017b656cc2040044) (`cn_05_064`). The [Lean model](../../CnLaw/Semantics/Economic/DataExport/Liability.lean) classifies direct-penalty enumeration by `(article, paragraph)` pair; entity fine amounts are represented as exact integer `fen` (`Nat`, 10,000 yuan = 1,000,000 fen). Fines and employment bans on directly responsible officers and other directly liable personnel, as well as Article 59 on lighter, mitigated, or remitted penalties under the Administrative Penalty Law, are outside this module's scope.
+
+- Enumeration allocation and valid-clause domain. `liabilityRule` first checks `validClause` against the 64 articles and statutory paragraph counts of the Regulations, failing closed to `none` for invalid coordinates (`invalid_clause_fail_closed`). Among valid clauses, Article 55 enumerates Articles 12, 16–20, 22, 40(1)–(2), 41, and 42 (`some .art55`); Article 56 enumerates Article 13 (`some .art56`); and Article 57 enumerates Articles 29(2), 30(2)–(3), 31, and 32 (`some .art57`), all pairwise disjoint and valid (`targets_disjoint_and_valid`). All other valid clauses return `some .notListedIn55to57`, meaning only that they are **not enumerated in Articles 55–57**: handler obligations or prohibitions among them (such as Article 30(1)) trigger Article 58 referral to higher-level laws when violated, whereas hortatory provisions (Articles 29(3) and 40(4)), state-organ duties (Article 29(1)), and civil-liability references (Article 40(3)) are not penalized under Article 58 (`art40_paragraph_split`, `art29_paragraph_split`, `art30_paragraph_split`).
+- Chapter V cross-border provisions. None of Articles 34–39 is enumerated in Articles 55–57 (`cross_border_not_listed_in_55to57`): Articles 35 and 37–39 impose obligations or prohibitions whose violation triggers Article 58 referral to the Cybersecurity Law, Data Security Law, PIPL, and other laws; by contrast, Article 34 states a coordination-mechanism administrative duty (governed by Article 60 for state organs, not Article 58), and Article 36 is an international-treaty connection clause.
+- Entity fine bands and exact boundaries. `art55FineRule`, `art56FineRule`, and `art57FineRule` bind the entity fine bands for Articles 55–57: Article 55's first band sets no entity fine (`art55_base_no_fine`), while its mandatory second band ("up to 1,000,000 yuan") requires a strictly positive amount `0 < x ≤ 100,000,000` (`0` fen fails, `art55_aggravated_zero_false`, `art55_aggravated_boundaries`). All bands of Articles 56 and 57 verify `0`, `lo - 1`, `lo`, `hi`, and `hi + 1` boundaries (`art56_base_boundaries`, `art56_aggravated_boundaries`, `art57_base_boundaries`, `art57_aggravated_boundaries`), meet at 1,000,000 and 500,000 yuan respectively (`art56_bands_meet`, `art57_bands_meet`), and keep second-band amounts no lower than first-band amounts (`art56_aggravated_not_below_base`, `art57_aggravated_not_below_base`).
+- Strict cap ordering and PIPL comparison. The second-band entity cap of Article 55 is strictly below Article 57's, which is strictly below Article 56's (`art55_cap_lowest`), and every permissible fine across those three second-band rules is strictly below the 50,000,000 yuan (5,000,000,000 fen) fixed cap under PIPL Article 66(2) bound via `pipl66SeriousRule` (`regulation_caps_below_pipl_serious`). Whether both laws could apply to the same act is left for legal review.
 
 ---
 
@@ -27804,6 +29436,29 @@ The Law uses its national registry identifier. The other instruments are identif
 
 ---
 
+## Can a provider refuse service after withdrawal, and what safeguards apply to children's data?
+
+[Personal Information Protection Law of the People's Republic of China](https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm) (`cn_05_064`), adopted 2021-08-20, effective 2021-11-01. The excerpts checked on 2026-12-17 match the pinned mirror `lexifina/china-law@8cfb75cf/法律/个人信息保护法`. The [2026-11-06 decision amending 15 laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) did not amend this law.
+
+Module `CnLaw.Semantics.Economic.PersonalInformation.ConsentSafeguards`, namespace `CnLaw.Semantics.PersonalInformation.ConsentSafeguards`.
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 14.1 | Consent-based processing requires an informed, voluntary and explicit decision. This test covers the quality of consent only. | `quality_iff` |
+| 15.1–2 | Lack of a convenient channel leaves the right to withdraw intact. Withdrawal leaves the effect of prior processing based on that consent unchanged. This neither validates the original processing nor authorizes continued use. | `channel_gap`, `prior_effect_iff` |
+| 16 | Refusal of goods or services on grounds of dissent or withdrawal breaches this rule if processing is unnecessary for provision. Unknown necessity leaves a withdrawal-based refusal unresolved. | `refusal_iff`, `necessity_boundary` |
+| 28.1–2 | Use completed years at processing. Age 13 suffices for sensitivity. At 14 and 15 check other grounds. Unknown age with all other grounds ruled out leaves sensitivity open. Sensitive processing requires a specific purpose, sufficient necessity and strict safeguards. | `child_iff`, `age_boundary`, `protection_iff` |
+| 29 | Check separate consent where consent is required. Independently check any applicable written requirement under laws or administrative regulations. Separate consent can still lack written form. | `separate_gap_iff`, `writing_gap_iff` |
+| 30 | Unless notice may be omitted under this law, additional notice covers both necessity and impact on individual rights and interests. A consent exception alone does not establish a notice exemption. | `notice_gap_iff`, `exempt_notice` |
+| 31.1–2 | Below 14, check consent from parents or another guardian where consent is required. An independent basis leaves the special rules requirement intact. With unknown age, no independent basis and neither consent, the guardian consent issue remains open. | `guardian_gap_iff`, `rules_gap_iff`, `independent_still_needs_rules`, `unknown_age` |
+| 28–29, 31 | Below 14, with no independent basis, parental consent without separate consent or strict safeguards still leaves two gaps. | `child_consent_limits` |
+
+Assume one handler and one processing activity within the law. Missing or conflicting evidence leaves a fact unresolved. Applicability of Article 13(1), items 2–7, is externally verified. Following paragraph 2 and the [compliance audit guidelines](https://www.cac.gov.cn/2025-02/14/c_1741233507681519.htm) on consent-based processing, an independent basis removes the separate and guardian consent gaps under this law for that activity. If the relevant sensitivity or age condition holds, the basis is uncertain and the relevant consent is absent, the gap remains unresolved. Any remaining written requirement under other laws or administrative regulations is assessed separately.
+
+Parental authority, necessity, other sensitivity grounds and notice exemptions require external findings. The Article 16 exception removes only that prohibition. No counterexample establishes a legislative defect. These proofs do not determine overall lawfulness.
+
+---
+
 ## Construction near oil and gas pipelines and encounters between projects
 
 [PRC Law on the Protection of Oil and Natural Gas Pipelines](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201806/t20180628_776543.html) (adopted 2010-06-25, effective 2010-10-01, item 43 under Economic Law in the [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=20)). National identifier `cn_05_043`. Module and namespace `CnLaw.Semantics.Economic.PipelineProtection.Construction`.
@@ -27882,6 +29537,29 @@ Module `CnLaw.Semantics.Economic.ECommerce.PlatformIP`, namespace `CnLaw.Semanti
 
 ---
 
+## Who approves a port master plan and when must authorities decide on licences and dangerous goods operations?
+
+The [Port Law of the People's Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=66097) (cn_05_034) took effect on 2004-01-01. We use the third amendment, effective 2018-12-29. The passages cited match the repository snapshot and the National People's Congress text reproduced by the Ministry of Commerce.
+
+Module `CnLaw.Semantics.Economic.Ports.PlanningOperation`, namespace `CnLaw.Semantics.Ports.PlanningOperation`.
+
+| Provision | Checks and limits | Proofs |
+| --- | --- | --- |
+| 11.1–4 | For major ports the State Council transport department consults the relevant State Council departments and military authorities before joint approval with the provincial government. For important ports the province consults that transport department before approving. Other ports require local city or county approval and provincial filing. For either of the first two categories, a city or county port administration must obtain its own government's clearance before submitting its draft. Overlapping designations leave the approval route unresolved while the prior review duty remains ascertainable. | `approval_routes`, `prior_review`, `overlapping_designations` |
+| 13.1 | For port facilities using shoreline within the master plan area, project approval by the State Council or its comprehensive economic macro-regulation department removes the separate approval requirement. Otherwise deep water requires joint approval by the State Council transport and macro-regulation departments. Other shoreline requires port administration approval. Neither approval substitutes for the other. | `separate_routes`, `exemption_iff`, `approval_not_interchangeable` |
+| 23 | Check fixed premises, suitable facilities, equipment, technical specialists and managers, and other statutory or regulatory conditions. If only the last is unknown, qualification remains unresolved. | `qualification_iff` |
+| 24 | Check 30 days from receipt of the specified written application and 20 working days from acceptance separately. Check issuance after a grant and written notice plus communication of reasons after refusal. Evidence of both refusal and issuance for the same decision leaves the check unresolved. | `deadlines`, `missing_times`, `different_results`, `refusal_steps` |
+| 35 | Handling or transshipping dangerous goods in port requires reporting name, properties, packaging, time and place to the port administration. For individual reports check the decision within 24 hours of receipt separately from whether both the reporter and maritime authority were notified. | `reporting`, `response_limit`, `unknown_duration` |
+| 37.2 | Potentially hazardous activities in port, including excavation and blasting, require genuine necessity such as construction needs, appropriate safeguards and port administration approval. Approval alone cannot cure missing safeguards. | `exception_iff`, `prohibition_iff` |
+
+[Port Operation Rules, Article 10](https://xxgk.mot.gov.cn/2020/gz/202112/t20211222_3632500.html) ([effective 2021-02-01](https://xxgk.mot.gov.cn/jigou/fgs/202012/t20201231_3510628.html)) starts the clock at acceptance. Both upper limits are inclusive. Each count is established externally. With synthetic counts of 30 days from receipt and 21 working days from acceptance, only the first test passes. Article 11 covers corrections and acceptance. Check the actual materials and counting rules before drawing conclusions. Divergent results alone do not establish a conflict of norms.
+
+[Port Dangerous Goods Safety Rules, Article 46(1)](https://xxgk.mot.gov.cn/2020/gz/202308/t20230818_3892685.html) (amendment effective 2023-08-03) supplies the decision deadline. Exactly 86400 seconds from receipt is timely, 86401 is late. Only exact whole seconds are accepted. Unverified durations remain unresolved. Advance reporting, renewed reports, periodic declarations and additional regulatory particulars are outside this check.
+
+Publication of plans, classification criteria, depth standards and sanctions are outside scope. Article 37 covers only the first sentence of paragraph 2. The existing operations topic retains Articles 22, 25 and 49 without duplicate registration. Both rules use provisional source identifiers. Independent source-to-rule comparison and legal review remain pending.
+
+---
+
 ## Port Law · Licensing, concurrent operations by tally operators and gain-based fines
 
 [Port Law of the PRC, MOFCOM text](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=66097) (adopted 28 June 2003, effective 1 January 2004, third amendment effective 29 December 2018, `cn_05_034`). All five passages match `lexifina/china-law@8cfb75cf` including punctuation.
@@ -27927,6 +29605,46 @@ Inquiry and response windows are separate. Receipt, timely action, expiry and lo
 
 ---
 
+## Price Law: pricing catalogues, pricing authorities and liability for ultra vires pricing (`CnLaw/Semantics/Economic/Price/PricingAuthority.lean`)
+
+[Formal model](../../CnLaw/Semantics/Economic/Price/PricingAuthority.lean)
+
+This topic covers Articles 19, 20, 22(1), 44, 45 and 47(2) of the Price Law of the People's Republic of China (adopted 29 December 1997, in force 1 May 1998, never amended; `cn_05_030`). It separates three questions: who drafts a pricing catalogue, who sets prices under it, and what follows when a government body prices beyond its authority. Quotations match the pinned mirror `lexifina/china-law@8cfb75c` verbatim. All 32 public theorems compile under the Lean 4.36.0 kernel and depend only on `{propext, Classical.choice, Quot.sound}`. Facts that are not established are kept as `FactStatus.undetermined` rather than forced to true or false.
+
+The topic complements open PRs and does not remodel their articles: Arts. 14, 18, 23, 30, 31, 39, 40 and 41 are in #2247 (`PriceConduct`), Arts. 34 and 43 in #1817 (`PriceInspection`), and Art. 42 in `FixedFines.Economic` on main.
+
+| Provision | Question clarified | Key theorems |
+|---|---|---|
+| Art. 19(2)–(3) | Drafting and approval belong to different bodies. The central catalogue is drafted by the State Council pricing department and approved by the State Council. A local catalogue is drafted by the provincial pricing department, agreed by the provincial government and reviewed by the State Council pricing department. Approving bodies do not thereby become drafters | `only_state_council_price_dept_drafts_central`, `only_provincial_price_dept_drafts_local`, `central_catalog_iff`, `local_catalog_iff`, `provincial_approval_without_central_review_insufficient`, `provincial_government_approves_but_does_not_draft` |
+| Art. 19(3) | A local catalogue must follow the powers and scope set in the central catalogue; if that is unverified, the result stays undetermined | `unverified_central_scope_left_open` |
+| Art. 19(4) | The express ban covers local governments below the provincial level. Departments are not named; they lack catalogue power because paragraphs 2–3 do not grant it, not because paragraph 4 bans them | `banned_governments_also_ungranted`, `city_dept_ungranted_but_not_expressly_banned` |
+| Art. 20 | Three listed pricing authorities, each confined to its catalogue. Central prices for "important" goods and services also need State Council approval; if importance is unclassified and there is no approval, the result is undetermined | `catalog_scope_is_necessary`, `important_central_price_needs_state_council`, `unclassified_importance_without_approval_left_open`, `state_council_approval_settles_importance` |
+| Art. 20(3) | City and county governments need both provincial authorisation and the local catalogue scope. Township governments appear in no paragraph | `city_county_pricing_iff`, `city_county_without_authorization_not_listed`, `township_never_listed` |
+| Arts. 19(4) and 20(3) | Catalogue power and pricing power diverge: a county government may not draft a catalogue but may set prices when authorised | `catalog_power_differs_from_pricing_power` |
+| Art. 20(2)–(3) | The provincial government itself is not listed as a pricing authority, yet it is the authorising body in paragraph 3 | `provincial_government_authorizes_but_is_not_listed` |
+| Art. 22(1) | Price-and-cost investigation and consultation are both required; neither replaces the Art. 23 hearing | `pricing_procedure_iff` |
+| Art. 45 | Covers ultra vires setting or adjusting of prices and failure to implement statutory intervention or emergency measures. The body must be ordered to correct and may be publicly criticised; responsible officials receive administrative sanctions. No fine, confiscation or revocation | `article45_three_conducts`, `criticism_discretionary_correction_mandatory`, `no_property_sanction_against_government` |
+| Arts. 45 and 20 | Unauthorised city/county pricing and township pricing fall under Art. 45. When the Art. 20 result is undetermined, Art. 45 does not follow automatically. Pricing by the provincial government itself or by city/county departments is undetermined | `unauthorized_city_pricing_triggers_45`, `authorized_city_pricing_not_45`, `township_pricing_triggers_45`, `open_pricing_question_no_automatic_45`, `unlisted_government_actor_left_open` |
+| Art. 44 | Correction order and warning do not wait for the deadline. A fine "may" be imposed only after failure to correct within the deadline. The Law sets no amount or range | `warning_does_not_wait_for_deadline`, `corrected_in_time_no_fine`, `article44_fine_iff`, `article44_sets_no_amount` |
+| Art. 47(2) | Interest rates, exchange rates, insurance premium rates, securities and futures prices are expressly excluded; whether other prices fall under the Law is still decided by Art. 2 | `exclusion_iff` |
+
+**Boundaries and worked examples**
+
+- **Catalogue power is not pricing power.** A county government that drafts its own pricing catalogue breaches Art. 19(4). The same county government, authorised by the provincial government and acting within the local catalogue, may set a local water price under Art. 20(3). The model decides these separately (`catalog_power_differs_from_pricing_power`).
+- **Missing authorisation triggers Art. 45.** Without provincial authorisation, none of the three paragraphs of Art. 20 covers the county's pricing, so the model finds Art. 45 "beyond pricing authority" established (`unauthorized_city_pricing_triggers_45`); with authorisation it does not (`authorized_city_pricing_not_45`).
+- **No pecuniary sanction under Art. 45.** The model records fines, confiscation and revocation as unavailable and adds nothing the text does not say.
+- **Two stages in Art. 44.** An operator who refuses to supply inspection records may be ordered to correct and warned before the deadline expires, but not fined; one who corrects in time is not fined; only failure to correct by the deadline opens a discretionary fine. The Law sets no amount, so the model fills in none (`art44StatutoryFineRange` is `none`).
+
+**For legal review (not presumed to be legislative defects)**
+
+1. Art. 20 does not list the provincial government itself as a pricing authority, although paragraph 3 makes it the authorising body. Whether it may set government prices directly, or only through its pricing department, is left undetermined (`unlisted_government_actor_left_open`). Possible classification: `interpretiveGap` or `constructiveLeave`, depending on institutional-function rules.
+2. Art. 20(3) authorises city and county governments, not their pricing departments, which usually draft the prices in practice. Whether departmental pricing is "beyond pricing authority" under Art. 45 is likewise undetermined.
+3. Whether implementing regulations or rules set a range for the Art. 44 fine was not checked in this topic.
+
+**Out of scope**: the substantive pricing criteria in Art. 21; the duty of units to supply information in Art. 22(2); liability of pricing staff in Art. 46; government fees in Art. 47(1).
+
+---
+
 ## Equal access, enforcement and compensation for changes to commitments
 
 [Private Economy Promotion Law of the People’s Republic of China](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202506/t20250609_1960123.html), adopted 2025-04-30, effective 2025-05-20 under Article 78. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=22) lists the 2025 text. The quoted passages match the repository mirror. National identifier `cn_05_068`, module `CnLaw.Semantics.Economic.PrivateEconomy.MarketSafeguards`, namespace `CnLaw.Semantics.PrivateEconomy.MarketSafeguards`.
@@ -27965,6 +29683,56 @@ Article 70 uses the parties in paragraph 1. Paragraph 2 treats the two interests
 | Art. 73(2) and overlap | A large state-owned enterprise delaying payment to a small or medium-sized private economic organization on internal process grounds can meet both paragraphs. Changing only the creditor’s size can leave paragraph 1 applicable alone. Neither payment branch applies without refusal or delay. | `large_liability_iff`, `soe_overlap`, `no_refusal_or_delay` |
 
 The model assumes this edition applies. Art. 77 status, size, other covered items, other grounds of breach and causation require external findings. A negative result excludes only the tested route. Audit oversight, court procedure, government commitments, specific deadlines and compensation amounts are outside scope. Overlap does not imply double recovery. Coordination of remedies awaits legal review. See also the [SME payment regulations](https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2025/art_2610a93b60554b9c81d6e37c2bc8232f.html) and the [SPC reply on third-party payment conditions](https://www.court.gov.cn/zixun/xiangqing/441281.html). SME status alone does not establish private status, and the model draws no conclusion on contract validity from the prohibition alone.
+
+---
+
+## Grounds for four procurement methods under the Government Procurement Law
+
+[Official text in Chinese](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html) (2014 amendment, `cn_05_032`). Module and namespace `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds`.
+
+Articles 29–32 of the Government Procurement Law cover goods or services here. The checks distinguish statutory grounds from approvals, procedural rules and panel composition. Supply constraints and causal links require external verification. Amounts are verified integer fen. Unknown facts retain a separate value. The cap applies only to the addition route.
+
+| Article and proof | Scope and result | Theorem |
+| --- | --- | --- |
+| [Art. 29](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L34) | Special characteristics restricting the supplier pool and disproportionate open tender costs provide alternative grounds for invitation. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.invitation_iff` |
+| [Art. 29](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L39) | A limited pool still requires special characteristics when the cost ground fails. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.limited_alone` |
+| [Art. 30](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L79) | Check failed bidding, indeterminate specifications or requirements due to complexity or special features, urgency and inability to calculate the total in advance. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.negotiation_iff` |
+| [Art. 30](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L87) | Insufficient time for the user's urgent need suffices even if other grounds are unresolved. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.urgency_independent` |
+| [Art. 30](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L91) | Complexity alone fails if specifications and requirements can be determined. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.complexity_alone` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L108) | An addition requires consistency or service compatibility, a need to retain the supplier and compliance with the cumulative cap. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.addition_iff` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L115) | Exactly ten percent passes the amount test. One more fen fails. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.last_fen` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L123) | With a remainder of nine fen on division by ten, a prior one-fen addition can still change the outcome. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.prior_matters` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L148) | A unique supplier, unforeseen urgency preventing other sourcing and a qualifying addition are alternatives. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.sole_source_iff` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L153) | If the cap fails and uniqueness is ruled out, the emergency route remains independent. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.over_cap` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L159) | An unforeseen emergency leaves the route unresolved if alternative supply is unknown and the other two routes fail. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.urgent_but_alternatives_unknown` |
+| [Art. 32](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L173) | Inquiry requires goods with uniform specifications and standards, ample stock and little price variation. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.inquiry_iff` |
+| [Art. 32](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L179) | Services alone fall outside this inquiry ground. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.services_excluded` |
+| [Art. 32](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L182) | Stable prices cannot establish eligibility when stock is uncertain. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.uncertain_stock` |
+
+---
+
+## Product Quality Law on labels, packaging and correction orders
+
+[Official text in Chinese](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=66099) (2018 amendment, `cn_05_013`). Module and namespace `CnLaw.Semantics.Economic.ProductQuality.Labels`.
+
+Articles 27, 28, 36 and the opening clause of Article 54 of the Product Quality Law. Assess one product and its packaging. Truthfulness, certification, Chinese names and address, specifications and date information enter as separately verified remaining defects. Unknown facts are preserved. Only grounds for a correction order are assessed. Production or sales restrictions, fines and confiscation are outside scope.
+
+| Article and proof | Scope and result | Theorem |
+| --- | --- | --- |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L36) | Omission requires unpackaged goods and either food status or difficulty attaching a label due to product characteristics. | `CnLaw.Semantics.Economic.ProductQuality.Labels.omission_iff` |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L41) | Unpackaged non-food items still require evidence of difficulty. Missing evidence stays unresolved. | `CnLaw.Semantics.Economic.ProductQuality.Labels.unpacked_difference` |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L71) | Each failure needs its own trigger and absence of both permitted methods. | `CnLaw.Semantics.Economic.ProductQuality.Labels.gap_iff` |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L79) | Advance materials do not cure missing warnings for products easily damaged by misuse. | `CnLaw.Semantics.Economic.ProductQuality.Labels.advance_not_warning` |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L84) | Advance materials and a Chinese warning satisfy both selected notice tests. | `CnLaw.Semantics.Economic.ProductQuality.Labels.alternative_warning` |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L123) | With no label, the omission exception determines the result. | `CnLaw.Semantics.Economic.ProductQuality.Labels.missing_label` |
+| [Art. 27](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L129) | For an existing label include truthfulness and remaining defects checked separately. | `CnLaw.Semantics.Economic.ProductQuality.Labels.existing_label` |
+| [Art. 28](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L149) | Test packaging quality, warnings and storage or transport instructions for covered products. | `CnLaw.Semantics.Economic.ProductQuality.Labels.packaging_iff` |
+| [Art. 28](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L158) | Good packaging quality cannot cure absent handling precautions for products that must stay upright. | `CnLaw.Semantics.Economic.ProductQuality.Labels.upright_needs_precautions` |
+| [Art. 36](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L176) | The seller check requires sale of this product and an Article 27 defect. | `CnLaw.Semantics.Economic.ProductQuality.Labels.seller_iff` |
+| [Art. 36](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L181) | The seller rule preserves the unpackaged food exception. | `CnLaw.Semantics.Economic.ProductQuality.Labels.seller_exemption` |
+| [Art. 54](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L201) | A confirmed seller defect establishes the ground for correction. | `CnLaw.Semantics.Economic.ProductQuality.Labels.seller_implies_correction` |
+| [Art. 54](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L205) | Missing labels on both product and packaging establish the ground without proof of sale. | `CnLaw.Semantics.Economic.ProductQuality.Labels.packaged_without_label` |
+| [Art. 54](../../CnLaw/Semantics/Economic/ProductQuality/Labels.lean#L210) | A handling defect alone cannot trigger this correction ground when Article 27 compliance is confirmed. | `CnLaw.Semantics.Economic.ProductQuality.Labels.storage_gap_alone` |
 
 ---
 
@@ -28051,6 +29819,26 @@ Module and namespace are `CnLaw.Semantics.Economic.Railway.PassengerFares`. Each
 Article 12 covers the specified carrier-caused inability to travel. Its second result requires both applicability and performance, so a negative result alone cannot establish breach. Rules Article 31 also addresses natural disasters, seats and price differences. Article 69 here covers one indivisible fare surplus. A pending refund alone cannot establish impossibility. The payer may differ from the passenger. Criminal liability is outside scope.
 
 Rules Articles 16, 26, 27 and 29 address lost real-name tickets, fare collection, surcharges and refusal of carriage. Check ticketless status, exemptions, loss and other surcharge grounds separately. Article 27 allows a 50% surcharge on the supplementary fare for the distance already travelled where the enterprise has not consented and the relevant ground holds. How this discretion interacts with the Act's direction to surcharge under applicable rules requires review. The model leaves amounts open and distinguishes refusal of carriage from an order to leave the train. The existing `PassengerTicket` topic covers [Civil Code](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html) Article 815.
+
+---
+
+## Resource tax on own use, mine thresholds and relief accounting
+
+[Resource Tax Law of the PRC](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/zys/202005/t453526.html) (adopted 2019-08-26, effective 2020-09-01, `cn_05_056`). Module and namespace `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions`.
+
+| Article and proof | Facts and conclusions | Theorems |
+| --- | --- | --- |
+| [Art. 5](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L33) | A direct input must be incorporated into the final taxable product. Uncertain incorporation leaves the exception unresolved. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.continuous_use_iff`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.physical_input_only` |
+| [Art. 16](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L54) | A zero design reserve yields no ratio. Exactly 20% qualifies when design life exceeds fifteen years. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.reserves_missing`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.reserve_threshold`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.reserve_boundary` |
+| [Art. 16](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L79) | Fifteen years of design life is insufficient. Exactly five remaining years qualifies on the life route if the design period passes. Criteria can disagree. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.life_threshold`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.short_design`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.distinct_measures` |
+| [Art. 6](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L109) | Thirty grams of hydrogen sulphide per cubic metre qualifies. Exactly 300 metres of water does not. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.gas_reduction_iff`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.gas_boundaries` |
+| [Art. 6](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L136) | A depletion indicator does not override other limits, including the ban on repeated relief after re-entry. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.mine_reduction_iff`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.mine_reentry_blocked` |
+| [Art. 7](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L161) | Mining tailings is a separate ground for local consideration even without major loss. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.provincial_ground_iff`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.tailings_without_loss` |
+| [Art. 8](../../CnLaw/Semantics/Economic/ResourceTax/ReliefConditions.lean#L179) | Qualifying gas cannot bypass failed accounting. Unverified accuracy differs from an established inability to report accurately. | `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.accounting_iff`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.inaccurate_records`, `CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.reduction_pending` |
+
+Use exact inputs in the stated units without rounding. Water depth is in centimetres, hydrogen sulphide in milligrams per cubic metre and durations in whole months. Reserve counts use one common unit per mine. Each depletion test is separate. The gas model covers only high sulphur and deep water. Article 7 tests provincial authority. Article 8 requires separate accounts and accurate reporting.
+
+[Announcement No. 12 of 2025](https://jiangsu.chinatax.gov.cn/art/2025/11/12/art_23636_11221.html), effective 2025-12-01, requires direct material incorporated in a taxable end product. Section VIII generally allows one reduction per product. The depletion criterion cannot be changed once selected. Unknown design reserves require the remaining-life criterion. Records, cumulative volume or time caps and restrictions on repeated relief after re-entry remain separate checks.
 
 ---
 
@@ -28245,6 +30033,28 @@ Art. 48(2) and (3) map four and three conditions through `fakeMapping` and `infe
 
 ---
 
+## Budget support, financing and payment for small and medium-sized enterprises
+
+The [SME Promotion Law of the People’s Republic of China](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250306_1958895.html) (cn_05_033) was revised on 2017-09-01 and took effect on 2018-01-01. On 2026-12-17 the quotations from all 8 paragraphs on the National Bureau of Statistics website matched the pinned text at `lexifina/china-law@8cfb75cf/法律/中小企业促进法`. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) lists this revision. No amendment or repeal was found after 2026-08-28.
+
+The module and namespace are `CnLaw.Semantics.Economic.SMESupport.FundingAndPayment`. The first column gives article and paragraph. Actor status, business scope, performance and causation require external evidence. Unknown facts remain unresolved. An actor outside the specified class receives no finding of exemption.
+
+| Provision | Result and limits | Theorems |
+| --- | --- | --- |
+| 8.1, 8.2 | The central budget must include both an SME budget line and dedicated funding. Local governments at or above county level must allocate funds in their own budgets. Performance also depends on local circumstances. | `central_both`, `local_performance` |
+| 10.2 | A qualifying local government, including at county level, may establish a development fund even if it omitted the allocation. Permission imposes no duty to establish a fund. | `permission_despite_omission`, `local_scope` |
+| 16.2 | For national policy financial institutions, the test asks whether they provide SME financial services in multiple forms within their business scope. It implies no entitlement to a particular loan. | `service_requirements`, `service_actor` |
+| 20.1 | When an SME applies for secured financing against a receivable, the payer of that receivable must promptly confirm the debt relationship. Uncertain timing cannot establish delay. | `confirmation_missed`, `timing_unknown` |
+| 40.2 | Deduct goods and services SMEs cannot supply from the department’s annual government procurement project budget. Reserve at least 30% of the balance for SMEs and at least 60% of the actual SME reservation for small and micro enterprises. Cross multiplication in fen includes both endpoints and tests 1 fen on either side. | `both_shares`, `annual_edges`, `inner_edges` |
+| 40.2 | A missing report, no positive balance, or either reservation exceeding its parent amount leaves both tests unresolved. With a positive balance and zero reserved, the first fails and the second remains unresolved. | `unusable_report`, `zero_reserved`, `fixed_eighteen` |
+| 53.1, 53.2 | If a state organ, public institution or large enterprise owes an SME overdue payment in breach of contract for goods, works or services, the SME can demand payment. Compensation additionally requires loss caused by the delay. Timely confirmation can coexist with default. Both claims remain unresolved if paragraph 1 is unproven. | `default_elements`, `outside_or_unknown`, `independent_loss`, `confirmation_and_default` |
+
+With an eligible budget of 100 yuan and 18 yuan reserved for small and micro enterprises, increasing the SME reservation from 30 to 40 yuan lowers their share from 60% to 45%. This disproves a fixed 18% test against the annual base. In a budget of 101 fen with reservations of 30 and 18 fen, increasing the exclusion from 0 to 1 fen changes the first test from failure to success.
+
+The exclusion and both reservations must use consistent project data. Deduction implements the exception as read here. Individual projects require separate review under [Articles 6 to 8 of the procurement measures](https://gks.mof.gov.cn/guizhangzhidu/202012/P020201228514483258334.pdf). [Article 16 paragraph 2 of the SME payment regulations](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_1dec471c11084d128a63d746383b6139.html) gives specified payers 30 days from the SME’s request to confirm the debt. This model neither computes that deadline nor extends it to all payers. See the [existing topic on inspections and charges](mapping/economic/sme-inspections-and-charges.md).
+
+---
+
 ## Inspections, charges and remedies for small and medium-sized enterprises
 
 [Law of the People's Republic of China on Promotion of Small and Medium-sized Enterprises](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250306_1958895.html) · cn_05_033 · revised 2017-09-01 · effective 2018-01-01 · checked 2026-12-16
@@ -28282,6 +30092,51 @@ Excluded are licensing and general administration under Article 52, publication 
 Payment and confirmation date checks cover only consecutive days counted from the next day through the inclusive deadline. See [Civil Code Articles 201, 203 and 204](https://www.court.gov.cn/zixun/xiangqing/233181.html). Keep other conventions such as inclusive start dates outside these functions. Verify calendars, rollovers and cutoffs externally. The two complaint stages use separate verified calendars. Forwarding does not establish receipt. Feedback predating the result or sent while the result was still outstanding triggers a conflict and preserves the evidence. Article 25(2) caps the handling deadline at day 90. A later date from the supplied calendar leaves the deadline unverified. Civil counting rules do not automatically govern complaints.
 
 [SPC Reply Fa Shi (2024) No. 11](https://www.court.gov.cn/zixun/xiangqing/441281.html), effective 27 August 2024, cites Articles 6 and 8 of the then applicable regulation in point 1. Point 2 addresses judicial determination of payment terms, liability and interest after invalidation of a large enterprise's third-party payment condition. This branch is excluded. The ordinary daily rate is not applied to it, and its interest rule supplies no substitute in this model for an ordinary agreement below the floor.
+
+---
+
+## Stamp duty valuation fallbacks, two exemptions and filing jurisdiction
+
+[Stamp Tax Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2021/6/10/art_23636_1288.html) (adopted 2021-06-10, effective 2022-07-01, `cn_05_063`). Module and namespace `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue`.
+
+| Article and proof | Facts and conclusions | Theorems |
+| --- | --- | --- |
+| [Art. 6](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L37) | For an unstated amount, a zero settlement remains known. An unverified settlement does not permit fallback. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settled_value_controls`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settlement_missing` |
+| [Art. 6](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L43) | When settlement cannot determine the amount, a missing mandatory regulated value cannot be replaced with market value. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.controlled_price_only`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settlement_unavailable_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L73) | Use the trading day before transfer registration. Face value requires confirmed absence of a close, not a pending record. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.previous_close_first`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.face_only_without_close`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.valuation_missing_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L106) | Check the eligible healthcare institution as purchaser. Selling alone does not qualify. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.medical_exemption_iff`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.seller_not_buyer` |
+| [Art. 12](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L127) | An individual’s electronic order still requires an e-commerce operator as counterparty. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.electronic_order_iff`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.counterparty_unresolved` |
+| [Art. 13](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L151) | For domestic taxpayers, realty transfers use property location. Other instruments use the entity’s office or the individual’s signing location or residence. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.realty_override`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.personal_venue_iff`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.entity_location` |
+| [Art. 14](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean#L175) | Unverified domestic representation of an overseas taxpayer leaves both withholding and self-filing open. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.agent_or_self`, `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.agent_unresolved` |
+
+Articles 6 and 7 assume a taxable contract or deed without a stated amount, or a securities transfer without a price. Missing data alone never starts a fallback. Inputs in fen refer to the entire taxable amount with quantity, timing and applicable pricing rules checked externally. See `CnLaw.Semantics.StampTaxSchedules` for stated amounts.
+
+Only Article 12 items 7 and 8 are tested. A nonprofit healthcare institution needs approval or filing with the competent health authority at county level or above under [Announcement No. 22 of 2022, section IV](https://app.www.gov.cn/govdata/gov/202206/30/486707/article.html). Article 13 covers domestic taxpayers. Article 14 selects withholding or self-filing for overseas taxpayers. These routes exclude securities. For overseas filing locations see the [tax authority guidance](https://tianjin.chinatax.gov.cn/11200000000/0300/030005/20231030142446878.shtml).
+
+---
+
+## Statistics Law on interagency reporting and public access
+
+[Official text in Chinese](https://www.stats.gov.cn/xxgk/zcfggz/tjfl2020/202410/P020241211632705411409.pdf) (2024 amendment, `cn_05_003`). Module and namespace `CnLaw.Semantics.Economic.Statistics.Sharing`.
+
+Articles 23, 25, 27 and 29 of the Statistics Law. Match the direction of transfer, the institutional role and the same version of the data. Transfer conditions, timeliness and safeguards require separate review. The existing Statistics.Survey model addresses Article 28. Identity protection, including possible inference from aggregates, and other legal confidentiality grounds enter separately.
+
+| Article and proof | Scope and result | Theorem |
+| --- | --- | --- |
+| [Art. 23](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L44) | Test the county threshold for statistical agencies and relevant departments separately from township governments. | `CnLaw.Semantics.Economic.Statistics.Sharing.retention_iff` |
+| [Art. 23](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L49) | Every entity covered by the sharing mechanism duty also has the record management duty. | `CnLaw.Semantics.Economic.Statistics.Sharing.sharing_implies_retention` |
+| [Art. 23](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L56) | Township status triggers the first duty alone. | `CnLaw.Semantics.Economic.Statistics.Sharing.township_only` |
+| [Art. 25](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L76) | The same-level provision duty covers needed administrative records and material for national accounts. | `CnLaw.Semantics.Economic.Statistics.Sharing.provide_iff` |
+| [Art. 25](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L81) | Survey material from a department's own survey falls under the same-level reporting rule. | `CnLaw.Semantics.Economic.Statistics.Sharing.report_iff` |
+| [Art. 25](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L85) | Neither same-level duty applies between different levels under this paragraph. | `CnLaw.Semantics.Economic.Statistics.Sharing.different_level` |
+| [Art. 25](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L89) | Both duties may cover the same material needed for national accounts and obtained by departmental survey. | `CnLaw.Semantics.Economic.Statistics.Sharing.overlapping_material` |
+| [Art. 25](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L104) | The reverse flow requires a matching department and relevant statistical material. | `CnLaw.Semantics.Economic.Statistics.Sharing.inbound_iff` |
+| [Art. 27](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L120) | Check level, survey origin and department identity for publisher designation only. | `CnLaw.Semantics.Economic.Statistics.Sharing.publisher_iff` |
+| [Art. 27](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L125) | Reporting to a statistical agency does not make that recipient the surveying department. | `CnLaw.Semantics.Economic.Statistics.Sharing.report_does_not_transfer` |
+| [Art. 29](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L152) | The duty of timely public access requires a qualifying survey and exclusion of identity protection and all other confidentiality grounds. | `CnLaw.Semantics.Economic.Statistics.Sharing.public_duty_iff` |
+| [Art. 29](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L159) | Excluding identity protection alone does not resolve other confidentiality grounds. | `CnLaw.Semantics.Economic.Statistics.Sharing.confidentiality_pending` |
+| [Art. 29](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L164) | Publisher identity cannot override protection of survey subjects. | `CnLaw.Semantics.Economic.Statistics.Sharing.protected_department_data` |
+| [Art. 29](../../CnLaw/Semantics/Economic/Statistics/Sharing.lean#L169) | Administrative records without survey origin may require internal provision without triggering this public access duty. | `CnLaw.Semantics.Economic.Statistics.Sharing.internal_only` |
 
 ---
 
@@ -28328,6 +30183,29 @@ Module and theorem prefix `CnLaw.Semantics.Economic.CrossStraitInvestment.Procee
 | Arts. 6 ¶2 and 10 | Funds after liquidation confirmed to be distinct from investment returns can qualify for remittance to Taiwan without qualifying as returns for reinvestment. Conversely, lawful investment returns can fall under Art. 6 ¶2 while neither remittance route meets its conditions. | `remittance_without_returns`, `reinvestment_without_remittance` |
 
 The other income and post-liquidation categories include an assessment of the investor's lawful entitlement. The legal requirements for each remittance destination are checked separately. Investor status, market access, liquidation distributions, foreign exchange procedures and transaction validity are outside the model. Exclusion from Art. 6 ¶2 leaves paragraph 1 open for assessment. Independent source comparison and legal review remain pending.
+
+---
+
+## When can tax authorities preserve assets, enforce payment or recover tax?
+
+[PRC Law on the Administration of Tax Collection](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_1dbea81872cb4fda9ab3ccc45c627531.html), [amendment effective 2015-04-24](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html). A search through 2026-12-17 found a [draft released for comment on 2026-11-06](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html) and no newly promulgated revision. Compared with `lexifina/china-law@8cfb75cf/法律/税收征收管理法`, the official page uses half-width colons before the lists in Articles 35, 38 and 40 where the mirror uses full-width colons. Excerpts stop before those colons. The quoted wording agrees.
+
+`cn_05_012` · `CnLaw.Semantics.Economic.TaxCollection.Procedure` · `CnLaw.Semantics.TaxCollection.Procedure`
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 35.1 | Any one ground suffices for assessment. The taxpayer may lawfully omit books, fail to keep required books, destroy books without authority or refuse records, keep books with defects making an audit difficult, miss both the original and ordered filing deadlines after liability arose, or report a markedly low basis without justification. Unknown justification does not establish the last ground. | `assessment_iff`, `accounting_grounds`, `filing_steps`, `low_without_proof` |
+| 38.1, 38.3 | For a business taxpayer, the tested path requires grounds to suspect evasion, an early payment order before the tax period, clear signs of transfer or concealment found within the ordered period, a demand for security and inability to furnish it, director approval and a nonessential asset. | `preservation_iff` |
+| 38.2, 39 | Timely payment after preservation triggers immediate release. Liability requires failure to release immediately and resulting direct loss to lawful interests. Evidence affirming both immediate release and loss caused by delay leaves liability unresolved. | `compensation_iff`, `conflicting_release` |
+| 40.1, 40.3 | Check payment, remittance or payment of guaranteed tax according to capacity. The original default must be followed by a payment order, continued default, director approval and a nonessential asset. Unknown or out-of-scope capacity remains unresolved. | `enforcement_iff`, `unknown_capacity`, `essentials_protected` |
+| 51 | Given overpayment, discovery by the authority triggers immediate refund. The taxpayer route tests discovery within 3 years from settlement and payment, independently of the date of application. | `refund_boundary` |
+| 52.1 | If the authority caused nonpayment or underpayment, it may demand payment within 3 years. Expiry does not lift the surcharge prohibition. | `no_surcharge`, `missing_deadline` |
+| 52.2 | Reuse TaxRecovery for mistakes. Actual extension changes the result only at or above CNY 100000 after 3 years and through 5 years. Unverified extension in that interval leaves the result open. | `extension_matters`, `invalid_or_unconfirmed`, `extension_days`, `extension_fen` |
+| 52.3 | For established evasion, resistance or fraud and a covered recovery item, the preceding time limits do not apply. The outcome can differ from mistake cases beyond 5 years. | `beyond_five`, `finding_required` |
+
+**Scope** Each test stands alone. Assessment does not itself authorize preservation or enforcement. Article 35 covers taxpayers. Item 4 requires audit difficulty for either category of defects. Articles 38 and 40 each require separate approval by the director of a tax bureau or branch at county level or above. Both exclude housing and goods essential to individuals and their dependants. Valuation, specific assets, methods and further procedures require separate review. Direct loss under Article 39 follows Article 70 of the [Implementing Rules](https://www.chinatax.gov.cn/chinatax/n810214/c102374/c102377/c102378/c3575330/content.html).
+
+**Time and evidence** Verify attribution, mistake, cumulative amount, start and holiday adjustments separately under Articles 80–83 and 109 of the Rules. Article 52 runs from the day tax was due but unpaid or underpaid. Inputs are day indices or signed differences from legally determined endpoints, never encoded calendar dates. The last day counts. Offsets −1, 0 and 1 denote the preceding day, deadline and following day. Amounts use fen. Article 51 leaves processing deadlines, interest exceptions and offsets under Articles 78 and 79 of the Rules outside this test. Unknown facts remain unresolved. Evaluate causes separately and review mixed attribution independently. Article 88 remedies remain in `PeerTaxAdministration`. Results cover only the modeled conditions.
 
 ---
 
@@ -28396,6 +30274,32 @@ Classification, conduct, applicable limits and quantities in common units requir
 
 ---
 
+## Vessel tonnage tax from port entry to recovery
+
+The [PRC Vessel Tonnage Tax Law](https://gss.mof.gov.cn/gszhs/falvlagui/202012/t20201231_3638669.htm) (`cn_05_051`) first took effect on 2018-07-01. The [2018-10-26 amendment is listed as effective](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=79A689D4F7AC3229E0533A0820C6BA3C). On 2026-12-17 the cited text matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/船舶吨税法`. No later amendment was found in the search covering dates after 2026-08-28. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not amend this law.
+
+Module and namespace `CnLaw.Semantics.Economic.TonnageTax.Collection`.
+
+| Provision | Test and limits | Proof |
+| --- | --- | --- |
+| 1.1 | A voyage must originate at a port outside China and enter a domestic port. Exemptions are assessed separately. | `voyage_iff` |
+| 3.1–3 | Chinese registration suffices for preference. Alternatively, the flag state or region must have signed a treaty or agreement with China granting reciprocal most-favoured-nation treatment for vessel taxes and fees. Only other confirmed taxable vessels receive the ordinary rate. | `rate_routes`, `rate_pending` |
+| 4.2 | Each declaration by the person responsible for a taxable vessel requires a separate check. A valid choice consists of one distinct term listed in the schedule. Unconfirmed capacity or a missing list leaves the result open. | `one_only`, `choice_subject` |
+| 8.1 | Accrual falls on the entry date for a confirmed taxable voyage. Invalid dates yield no date. | `entry_day` |
+| 10.1.1 | During the licence term a repair day counts under item 1 only without passenger or cargo transfers. The daily test also covers refuge, quarantine and alteration. | `repair_day` |
+| 14.1 | A change in net tonnage caused by repair or alteration during the term preserves validity. Evidence is required at clearance. Cargo handling defeats the daily extension under Article 10 item 1 while validity continues. | `proof_at_clearance`, `valid_without_extension` |
+| 12.1 | Counting from Customs’ issue of the payment voucher, days 14 and 15 are timely. Day 16 incurs 1 day of charges at 5/10000 of arrears per day through settlement. | `payment_limits`, `timely_iff`, `late_amount` |
+| 17.1 | Once Customs discovers a shortfall or omission, collection is normally mandatory within 1 year of the due date. If the vessel’s violation caused it, Customs may recover within 3 years with a daily charge of 5/10000 of the shortfall from the due date. Both windows include their last day. | `recovery_pending`, `recovery_edges`, `distinct_clocks` |
+| 17.2 | After Customs discovers excess collection, the 24-hour notice period includes second 86400. The combined test also requires interest at the bank’s demand deposit rate for the same period. | `refund_edges` |
+
+Article 4 tests one choice per filing. Eligibility under the schedule is supplied externally. Article 8 covers the entry day only, leaving renewal aside. Article 10 covers item 1 only, excluding requisition and documentary checks. The existing Article 9 exemption proof remains separate. Article 17 covers paragraphs 1 and 2 only. Vessel-initiated claims and steps after receipt of notice are outside scope.
+
+Article 12 assumes a single settlement with unchanged principal. External counting and rollover rules place the last timely day at index 15. Each subsequent day counts towards arrears. Principal is in fen and charges retain precision of 1/10000 fen without settlement rounding. Payment of 10000 fen on day 17 incurs 2 days of charges totalling 10 fen.
+
+Article 17 takes a nonnegative day offset from the due date to Customs’ action. Start-day inclusion, holiday policy and calendar require external determination. Excluding the first day with no rollover, 367 days after 2023-03-01 the ordinary window has closed while the violation window remains open. If causation is uncertain, authority to recover remains unresolved in this example. Recovery charges require separate confirmation of lawful recovery and chargeable days. There is no automatic addition to Article 12 charges. Unconfirmed taxable status or capacity does not establish an exemption.
+
+---
+
 ## Tourism Law · Agency termination, refunds and a tourist’s liability
 
 The [second amendment of the Tourism Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html) took effect on 26 October 2018. National entry `cn_05_045` links to the [model and quotations](../../CnLaw/Semantics/Economic/Tourism/AgencyTermination.lean) in `CnLaw.Semantics.Tourism.AgencyTermination`.
@@ -28448,6 +30352,26 @@ For Article 71, count a public carrier’s conduct only under the special provis
 
 ---
 
+## Motorcycle displacement, single collection and payment before registration
+
+[Vehicle Purchase Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193038/content.html) (adopted 2018-12-29, effective 2019-07-01, `cn_05_054`). Module and namespace `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling`.
+
+| Article | Scope and result | Theorems |
+| --- | --- | --- |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L32) | Domestic acquisition for own use also requires displacement above 150 mL. Equality is excluded at every positive scale. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.motorcycle_iff`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.threshold_excluded` |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L44) | 150.1 mL meets the threshold. Own use remains necessary. A zero denominator leaves displacement unresolved. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.fractional_excess`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.invalid_scale` |
+| [Art. 3](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L62) | A new acquisition and prior collection for the same vehicle trigger the bar. Unverified history stays open. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.bar_iff`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.history_unverified` |
+| [Art. 11](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L84) | A match only at the taxpayer’s location requires verified absence of a registration requirement. Check agreement if that requirement is unknown. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.office_iff`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.residence_only` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L120) | Both filing and payment must fall within 60 days. Day 61 on either side fails even with incomplete evidence for the other. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.ordinary_deadline`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.last_day_and_next`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.missing_evidence` |
+| [Art. 13](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L148) | Payment must precede registration. The same date alone leaves order open. Exact simultaneity fails. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.before_registration_iff`, `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.same_day_unresolved` |
+| [Art. 13](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean#L159) | Payment on day 30 after registration and payment on day 61 before registration separate the two tests. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.deadlines_independent` |
+
+Article 1 covers only motorcycles acquired domestically by an entity or individual. Verify acquisition for own use under Article 2. A positive pair `(n,d)` represents `n/d` mL without truncation. Missing or nonpositive data remain unresolved. Article 3 checks prior collection for the same vehicle. Secondhand status or a prior exemption alone does not prove collection. Loss of eligibility under Article 14 is a separate question.
+
+Articles 11–13 assume a taxable vehicle subject to the respective duty. Establish the registration requirement externally. Liability arises on acquisition. The ordinary period uses externally verified elapsed days, with zero on that date. Evaluate completed filing and payment events on or after acquisition. Disputed dates, holiday adjustments, extensions and nonperformance are outside scope. Establish the sequence of payment and registration separately. `none` denotes insufficient evidence. Article 13(2) electronic checks are outside scope. Examples are synthetic.
+
+---
+
 ## Vehicle Purchase Tax Law, Arts. 2, 6 and 7 — acquisition modes and missing tax-base price cases
 
 [PRC Vehicle Purchase Tax Law](https://flk.npc.gov.cn/), adopted 29 December 2018 and effective on 1 July 2019 (`cn_05_054`; checked 15 December 2026).
@@ -28463,6 +30387,45 @@ Linked to [legal review claim #445](https://github.com/lean-cn-law/lean-cn-law/i
 | Arts. 6, 7, 17 | Compares a reading resting only on the text of Arts. 6 and 7 with a reading under which the general assessment power of the Tax Collection Administration Law fills the missing price. Both are `unverified`, do not enter the current rule set, and disagree in a synthetic self-production case with no same-kind price and a declared price not obviously low. | `missingBaseCandidates_disagree_and_pending` |
 
 Model boundary: the Art. 6 citation now follows the official current text in full, including the introductory sentence and items (1) to (4); the existing `AcquisitionMode` six-constructor enumeration and Art. 2 citation have been rechecked, with item (4) corresponding to gift, award and other means. Prices are in fen; VAT exclusion, exchange-rate conversion, “obviously low” and “justified reason” are external determinations, and no low-price ratio threshold is invented. Missing-price cases retain two parallel candidate readings, all `unverified` and excluded from the current rule set, and are not classified as legislative defects, interpretive gaps or constructive leave. All theorems are anti-false-positive checks, not defects entered into the ledger, and await legal review. Independent Norm comparison and legal review remain pending.
+
+---
+
+## Vehicle and vessel tax relief, filing locations and vehicle documents
+
+[Vehicle and Vessel Tax Law of the PRC](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/ccs/202110/t460471.html) (revision effective 2019-04-23, `cn_05_044`). Module and namespace `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling`.
+
+| Article and proof | Facts and conclusions | Theorems |
+| --- | --- | --- |
+| [Art. 4](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean#L32) | Energy conservation and new energy qualify separately. A severe disaster alone needs resulting payment difficulty. An alternative special reason needs actual necessity. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.national_ground_iff`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.disaster_needs_hardship`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.special_cause_only` |
+| [Art. 5](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean#L61) | Public transport qualifies independently. Rural ownership of a listed vehicle cannot settle the rural branch when primary use is unknown. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.provincial_class_iff`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.residence_not_enough`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.public_transport_independent` |
+| [Art. 7](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean#L98) | The legal exception uses the owner’s or manager’s location. The ordinary route uses registration or withholding location. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.exempt_from_registration`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.ordinary_location` |
+| [Art. 7](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean#L106) | An unresolved registration duty preserves agreement between the two routes and leaves disagreement open. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.conflicting_locations`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.coincident_locations` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean#L134) | Registration or periodic inspection triggers a duty to provide payment or exemption evidence. Verification is a further check. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.submission_trigger`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.checked_proof_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean#L144) | For periodic inspection, exemption evidence alone meets the submission requirement. A check cannot cure the absence of both forms of evidence. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.proof_not_verification`, `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.missing_both_proofs` |
+
+Articles 4 and 5 concern authorization. Disaster-related hardship must be causal. The rural branch covers motorcycles, three-wheeled automobiles and low-speed trucks. Actual relief depends on applicable measures and dates. Article 7 tests one location. A missing registration record does not establish a legal exception. Article 10(2) covers vehicle owners or managers applying for registration or periodic inspection. Proof may take any legally recognized form. The model does not determine approval.
+
+---
+
+## Which works must protect navigation, and when do costs shift?
+
+The [Waterway Law of the People’s Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230724_3205765.html) (cn_05_046) was adopted on 2014-12-28 and first took effect on 2015-03-01. [Part 6 of the amending decision](https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/flfggz/fl/202004/t20200422_3727774.htm) changed Article 28(3) with effect on promulgation, 2016-07-02. The [NPC list of laws in force, page 20](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=20) lists the 2016 amendment. On 2026-12-17 we compared the 7 selected articles with the 2014 mirror and found the same wording.
+
+The [model](../../CnLaw/Semantics/Economic/Waterways/Protection.lean) and [new evidence records](../../data/semantic_coverage/waterway-protection.json) concern one project at a time. Article 27 supplies the scope input for the existing [assessment model](../../CnLaw/Semantics/Economic/Waterways/Assessment.lean). A special project within the Article 27 exception still needs a separate check for Article 28 exclusions.
+
+| Article | Conditions and limits | Proofs |
+|---|---|---|
+| 24 | A structure built over or through a waterway must meet the navigation requirements of its planned technical grade. Bridges are one example. | `crossing_failure` |
+| 25(1) | A permanent barrier dam on a navigable river requires a passage facility of the planned grade. Planning, design, construction, acceptance and commissioning must each coincide with the main project. Unknown acceptance timing leaves compliance open even if all other checks pass. | `dam_fulfilled`, `acceptance_unknown` |
+| 25(2) | Difficulty maintaining original navigation capacity during dam construction triggers remedial measures at the developer’s expense. Examples include temporary channels and transshipment around the dam. | `relief_pending` |
+| 25(3) | If a previously non-navigable river can carry traffic after dam construction, concurrent construction or reserving space suffices. A contrary national provision displaces only the default allocation of construction costs to the transport authority. | `passage_options`, `distinct_rivers` |
+| 26(1) | A structure facing a river, lake or sea must also lie within the protection area for this paragraph to apply. | `bank_failure` |
+| 27 | Any of the three references suffices. Article 25(3) alone does not qualify. Special works such as flood control or water supply qualify for the exception to the ban on worsening navigation conditions only when carried out under a law, administrative regulation or State Council provision. | `related_iff`, `lowering_iff` |
+| 31 | Where construction affects normal operation, the waterway and maritime authorities make temporary adjustments as needed. Once the impact ends, they must promptly reverse actual adjustments. Emergency flood works displace only the cost rule. Denying adjustment while attributing it to flood response leaves restoration and costs unresolved. | `adjustment_iff`, `inconsistent_adjustment`, `emergency_restore` |
+| 32 | Check each temporary facility or remnant affecting navigation. The developer must remove it promptly and before completion acceptance. Removal at acceptance is too late. | `clearance_iff`, `not_before_acceptance` |
+| 33(1–2) | Endangerment does not require actual damage. Construction-caused damage triggers repair or lawful compensation. An outstanding remedy is confirmed only if both alternatives are ruled out. | `redress_pending`, `special_still_bound` |
+
+**Limits** The statute fixes the duty holder. Project classification, protection boundaries, technical compliance, synchrony, causation and timeliness require external findings. Unknown facts remain open unless other evidence decides the question. Article 25(2) supplies no calculation here for compensation to vessels. Article 31 restoration and costs require actual adjustment without separate proof of initial necessity. Failure to establish compliance under Article 32 does not by itself establish a late-removal penalty. The analysis found no sufficient basis to identify a conflict of rules.
 
 ---
 
@@ -28499,6 +30462,30 @@ Articles 6 and 31 of the [Implementing Measures for Labor Dispatch Licensing](ht
 The caller supplies the scope and gains to [`LaborDispatchFine.assess`](../../CnLaw/Semantics/Social/LaborContract/LaborDispatchFine.lean). Under Articles 28(2), 32 and 33 of the [Administrative Penalty Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_3712fbfaaed942b3b6b66f14d5288723.html) (2021 revision), the gains calculation, restitution, lighter or mitigated penalties and non-imposition require separate review. Compute only where the ordinary rule applies and no restitution is due. Unresolved scope or unknown gains within scope require review. Out-of-scope cases have a separate result.
 
 `ceiling_lower_iff` proves that the fine ceiling falls below the zero-gain ceiling exactly when `0 < g < 1,000,000`. Gains of one fen and one yuan give ceilings of five fen and five yuan, respectively. At CNY 9,999.99, 10,000 and 10,000.01, the ceilings are CNY 49,999.95, 50,000 and 50,000.05 (`acceptance`). This confirms the ceiling change in [issue #446, item 8](https://github.com/lean-cn-law/lean-cn-law/issues/446). The severity of individual penalties and legislative classification remain for legal review.
+
+---
+
+## Accessibility duties from construction to complaint handling
+
+[PRC Law on Building an Accessible Environment](https://wb.flk.npc.gov.cn/flfg/PDF/c845735d7d86448e9849051acbcb4aba.pdf) · `cn_06_029` · adopted 2023-06-28 · effective 2023-09-01. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_90e35faa8fc8479eb86162a3bcfaca14.html) dated 2026-03-12 lists the 2023 text. On 2026-12-17 the quoted passages matched the fixed mirror against the NPC Standing Committee Gazette.
+
+Module and namespace `CnLaw.Semantics.Social.AccessibilityConstruction.FacilitiesAndInformation`
+
+| Article and paragraph | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 12.1–2 | Standards apply to new construction, alteration or extension of a listed or otherwise covered site. Planning, design, construction, acceptance and handover for use must each keep pace with the main project. Effective links and continuity with surrounding facilities are also required. Late handover alone defeats paragraph 2. | `standard_iff`, `coordination_iff` |
+| 18.1 | An existing covered site must fall short of standards to enter the planning scope. For governments at or above county level, check both a targeted plan and arrangements for implementation. | `plan_scope` |
+| 18.2–3 | Owners or managers form the default group. An applicable agreement can designate a user. If retrofitting is infeasible, the responsible party must take necessary alternative measures. This trigger can be assessed even when individual responsibility is unresolved. | `default_scope`, `no_agreement`, `substitute_trigger`, `designated_user` |
+| 22.1, 22.3 | State support covers lifts or other accessibility additions to existing multi-storey homes in older urban neighbourhoods. Paragraph 3 does not repeat the neighbourhood restriction. Check consultation and lawful cooperation by homeowners in existing multi-storey housing without deciding a vote. | `support_iff`, `lift_cooperation` |
+| 24.2 | A driver or passenger with a physical disability qualifies the vehicle for priority. Actual priority use calls for a conspicuously displayed special vehicle sign or a disability certificate. A certificate alone cannot establish who travelled in the vehicle. | `priority_iff`, `missing_proof_iff`, `passenger_with_card` |
+| 24.3 | If spaces are sufficient, vehicles driven by or carrying other people with limited mobility may also use them. Check each named group and other qualifying people. Failure to establish this permission implies no general ban. | `additional_iff`, `other_occupant` |
+| 29 | For governments at all levels and their relevant departments, assess general public information access for disabled and older people separately. Emergency information releases trigger simultaneous accessible communication when conditions permit. Unknown readiness leaves that duty unresolved even for a natural disaster release. | `emergency_iff`, `readiness_unknown` |
+| 37.1 | The relevant State Council departments must improve rules for medicine labels and package inserts and require producers and distributors to provide accessible versions of both. A requirement covering labels alone falls short even if both sets of rules are in place. | `medicine_iff`, `leaflet_required` |
+| 62.1 | When a competent department of a government at or above county level receives an accessibility complaint or report, it must handle the matter promptly and reply. A report alone suffices without prior proof of a violation. | `response_iff`, `report_only` |
+
+Article 18 does not rank owners and managers. Without an agreement, the model identifies an individual only if that person is the sole default candidate. Multiple candidates without an agreement or conflicting evidence of designation leave attribution unresolved. This is an evidentiary limit. Planning and responsibility are assessed separately.
+
+Facts can be established, negated or unresolved. Actor-specific performance remains unresolved outside the specified role. Assess space sufficiency, feasibility, lawful cooperation, emergency readiness and timeliness externally. Articles 29 and 37 list formats without deciding which combination suffices. The model neither adjudicates individual products nor imposes penalties.
 
 ---
 
@@ -28654,6 +30641,32 @@ Also checked [Regulations on Education for Persons with Disabilities](https://ww
 
 ---
 
+## Donated projects, completion notices and disclosure
+
+[Public Welfare Donations Law of the People’s Republic of China](https://pjzx.mof.gov.cn/zhengceguiding/201212/t20121225_720768.htm) (adopted 1999-06-28, effective 1999-09-01, `cn_06_014`). Module and namespace `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure`.
+
+Article 13 concerns public welfare construction projects funded by donations. Evaluate contract terms, approval procedures, organization and quality separately. Check notice gaps after completion as of the observation date. No extra deadline, finding of unlawful delay or decision on contract validity is supplied.
+
+For the same recipient, Article 19 covers two internal systems. Article 20 paragraph 1 covers reports to the relevant government departments for one year and the power to audit finances. Article 22 covers public disclosure. Record evidence for each audience separately and keep unknown facts unresolved. Necessity for an audit is external and establishes no actual audit.
+
+| Provision and proof | Facts and conclusion | Theorem |
+| --- | --- | --- |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L50) | The signed agreement must address funding, construction, management and use. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.contract_iff` |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L57) | The recipient must complete approval procedures, organize work alone or with the donor, and meet national quality standards. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.execution_iff` |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L64) | A signed agreement without terms on use is incomplete. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.missing_use_terms` |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L70) | Joint organization suffices for the organizer requirement. Approval procedures and quality remain to be checked. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.joint_organization` |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L76) | Organization by the donor alone falls outside both routes. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.donor_alone` |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L101) | After completion a missing report to the donor on construction, spending or quality acceptance leaves a gap. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.notice_gap_iff` |
+| [Art. 13](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L109) | With acceptance information missing, completion determines whether the gap has arisen. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.missing_acceptance` |
+| [Art. 19](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L123) | The recipient needs sound systems for accounting and for use of donated property. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.governance_iff` |
+| [Art. 20](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L143) | The annual government report must cover both use and management for the same year. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.annual_report_iff` |
+| [Art. 20](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L148) | An incomplete report alone cannot establish a need to audit. A complete report does not preclude a necessary audit. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.audit_independence` |
+| [Art. 22](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L165) | Public disclosure must cover receipt, use and management. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.disclosure_iff` |
+| [Art. 22](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L170) | Even with the donor and government informed and use and management disclosed, public disclosure still depends on receipt information. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.separate_audiences` |
+| [Art. 22](../../CnLaw/Semantics/Social/PublicWelfareDonation/ProjectDisclosure.lean#L176) | Full publication may coexist with missing use information for government and missing spending information for the donor. | `CnLaw.Semantics.Social.PublicWelfareDonation.ProjectDisclosure.publication_alone` |
+
+---
+
 ## Guardianship and continuity of care for older people
 
 [Law of the People’s Republic of China on the Protection of the Rights and Interests of Older People](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_3c63a2ea4deb48c3810cfe7390a591e8.html) · `cn_06_012` · [current status](https://www.beijing.gov.cn/zhengce/zhengcefagui/202206/t20220606_2730650.html) · [third amendment effective on publication](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/201901/t20190110_193990.html) on 2018-12-29. Article 85 retains the earlier commencement date of 2013-07-01. The quoted passages agree with the pinned mirror.
@@ -28737,6 +30750,52 @@ Use consistent facts for one worker and one defendant. Identity, a national basi
 For example, a higher standard imposed because of sex leaves the first route open if the occupational exception is unresolved. Proven disability discrimination in the same recruitment can still support a worker’s claim. If the only finding is a restriction on marriage in the employment contract, Article 27(3) can be breached even while its classification as employment discrimination remains unresolved. The classification of a childbirth restriction cannot fill that gap. An external finding is an input to this test and implies no prior administrative clearance to sue.
 
 [Articles 43 and 44 of the Law on the Protection of Women’s Rights and Interests](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html) also address recruitment conditions and service agreements. Only the specified routes under the Employment Promotion Law are checked here. Other causes of action, contract validity, court acceptance, success on the merits, damages and employment agency liability remain outside the model.
+
+---
+
+## Imported equipment, Chinese labelling and advance notice
+
+[Special Equipment Safety Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html) (adopted 2013-06-29, effective 2014-01-01, `cn_06_022`). Module and namespace `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale`.
+
+Assume equipment covered by Article 2 and the applicable catalogue, outside the special supervision settings of Article 100. Article 21 checks the factory release. Article 30 paragraph 2 checks accompanying files at import against Article 21. Applicable safety specifications determine the open set of required files. The Chinese-language test covers the listed elements only.
+
+Licensing requirements, inspection results, completeness of files and the seller’s statutory record system need external findings. Keep uncertain facts unresolved. Article 31 tests notice to the correct authority before import without assuming a fixed lead time. Article 82 paragraph 2 tests grounds for correction and a fine for sellers importing equipment themselves. Amounts, combined penalties, other actors, sale prohibitions under Article 27 paragraph 3 and import inspection rules under Article 30 paragraph 3 remain open.
+
+| Provision and proof | Facts and conclusion | Theorem |
+| --- | --- | --- |
+| [Art. 21](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L39) | The nameplate, safety warning and its explanation must each be prominently displayed. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.display_iff` |
+| [Art. 21](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L44) | Complete factory documents cannot make up for a missing prominent warning explanation. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.incomplete_display` |
+| [Art. 27](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L68) | At sale, check safety technical specifications, related standards and completeness of documents together. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.product_iff` |
+| [Art. 27](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L73) | Even if product and papers pass, the seller’s inspection, acceptance and sales record system requires a separate finding. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.system_separate` |
+| [Art. 30](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L89) | The equipment must meet Chinese safety specifications and pass inspection. A Chinese production licence must be held if required. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.import_conditions_iff` |
+| [Art. 30](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L94) | Without a licence, otherwise satisfactory equipment remains unresolved if the licensing requirement is unknown. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.missing_license` |
+| [Art. 30](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L98) | No licence status can overcome a failure to meet the inspection condition. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.inspection_independent` |
+| [Art. 30](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L119) | Accompanying files must meet Article 21 and all four listed elements must use Chinese. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.files_iff` |
+| [Art. 30](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L125) | Passing paragraph 1 cannot cure the absence of a Chinese warning explanation under paragraph 2. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.warning_translation` |
+| [Art. 31](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L140) | Notice must precede import and reach the competent department at the place of import. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.notice_iff` |
+| [Art. 31](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L144) | Late notice and timely notice to the wrong recipient each fail the test. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.notice_defects` |
+| [Art. 82](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L163) | For a seller importing the equipment itself, either a missing statutory system or failure of advance notice triggers paragraph 2. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.correction_iff` |
+| [Art. 82](../../CnLaw/Semantics/Social/SpecialEquipment/ImportAndSale.lean#L170) | Neither duty substitutes for the other. With a system and early notice but an unknown recipient, the ground remains unresolved. | `CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.grounds_separate` |
+
+---
+
+## Who participates in family education and who must provide guidance?
+
+The [Family Education Promotion Law of the People's Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5e7f62e58b53493da4a434e840eef947.html) (`cn_06_028`) was adopted on 2021-10-23 and took effect on 2022-01-01 under Article 55. The [list of laws in force as of 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) identifies this edition. On 2026-12-17 the quoted text was checked against the official publication and matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/家庭教育促进法`.
+
+The module and namespace are `CnLaw.Semantics.Social.FamilyEducation.Duties`. Each assessment concerns one family, actor or activity. Facts may be established, refuted or undetermined. An unverified or inapplicable identity leaves the assessment open. Conflicting evidence must be recorded as undetermined for the disputed fact. A shortfall requires a triggered duty and at least one confirmed omission. Liability requires separate review.
+
+| Article | Question and boundary | Proof |
+| --- | --- | --- |
+| 19 | Check close cooperation by parents or other guardians with a primary or secondary school, kindergarten, infant care provider or community separately. Cooperation can be assessed even when the community offers no activity. Active participation concerns public-interest family education guidance or practical activities offered by that partner. | `participation_iff`, `community_no_offer` |
+| 21 | After lawful delegation of care, regular inquiries must cover studies, daily life and mental state. A confirmed omission concerning mental state suffices even if the other two are unknown. Frequency requires external assessment. | `inquiry_trigger_iff`, `inquiry_complete_iff`, `mental_state_gap` |
+| 29 paras. 1 and 2 | A family's need calls for timely service from the guidance institution. Difficulty meeting family education responsibilities separately calls for coordination with relevant departments and tailored service in light of the circumstances. Both duties can apply. No application or fixed number of days is assumed. | `timely_without_targeted`, `timely_gap_iff`, `targeted_gap_iff` |
+| 31 | During guidance services, the prohibition covers direct and disguised organization of for-profit educational training by a guidance institution. When only disguised organization is established and direct organization is ruled out, unknown profit status leaves the result open. | `training_iff`, `disguised_only`, `agency_unverified` |
+| 34 | A court hearing a divorce case must guide both spouses if they have minor children. Guiding one alone is insufficient. A divorce judgment need not have been issued. | `divorce_duty_iff`, `both_spouses_iff` |
+| 36 para. 1 | Individuals, legal persons and unincorporated organizations may lawfully establish nonprofit family education service institutions. Other legal requirements are checked externally. Falling outside this permission does not prove prohibition. Formation alone does not establish guidance institution status under Article 31. | `formation_iff`, `missing_identity` |
+| 42 | Primary and secondary schools and kindergartens with the requisite capacity must support public-interest family education guidance activities run by service stations. Education authority guidance is treated as a manner of performance. If support was provided but guidance is unknown, the duty stands and a shortfall remains uncertain. Community status alone cannot establish school status. | `support_iff`, `support_gap_iff`, `guidance_pending`, `community_distinction` |
+
+Article 17 para. 1 item 2 lists joint participation among methods to use reasonably. The model imposes no attendance requirement for both parents at every event. See `CnLaw.Semantics.Social.CareAndAccess.Care` for cooperation, refusal or neglect, obstruction and its statutory exception for separated or divorced parents under Article 20, and contact with the caregiver and minor and shared responsibility under Article 21. This topic refines regular inquiries without reproving contact duties. See `CnLaw.Semantics.Social.FamilyEducation.Interventions` for interventions and liability under Articles 43 and 48–52. No penalty or legislative defect is determined here.
 
 ---
 
@@ -28879,6 +30938,31 @@ An unresolved evidence inquiry differs from a finding that the specified proof i
 
 ---
 
+## Early intervention, school notice and return to school
+
+[Law of the People’s Republic of China on the Prevention of Juvenile Delinquency](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2021/art_9e4015c0908a45d1ae98d0bc6bc95899.html) (revised 2020-12-26, effective 2021-06-01, `cn_06_013`). Module and namespace `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention`.
+
+Actor status, misconduct under Article 28, discovery, jurisdiction, seriousness and timeliness require external findings. A guardian includes a parent or another guardian. Article 31 tests discretion alone and leaves other routes, including Article 33, open. Article 32 tests notice after a decision to take educational management measures. The classification of a disciplinary action alone is external.
+
+Article 34 requires established class skipping or truancy. Ordinary absence alone cannot establish either. No extra repetition threshold applies. An unverified reason stays unresolved. Article 37 concerns the same guardian or school discovering a minor organizing or joining a group engaged in misconduct. The reporting test asks about suspected wrongdoing by that group without requiring conviction.
+
+| Provision and proof | Facts and conclusion | Theorem |
+| --- | --- | --- |
+| [Art. 29](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L38) | After discovery by a guardian, failure to stop the conduct promptly or to strengthen guidance leaves a gap. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.guardian_gap_iff` |
+| [Art. 30](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L54) | Police, residents’ committees and villagers’ committees discovering a local case must intervene promptly and urge guardians to fulfil their duties. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.local_gap_iff` |
+| [Art. 30](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L59) | After intervention alone, follow-up duties differ by actor. Local jurisdiction matters to Article 30. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.separate_follow_up` |
+| [Art. 31](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L79) | Given statutory misconduct, refusal to correct or serious circumstances suffice for this discretionary power. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.discretion_iff` |
+| [Art. 31](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L84) | Without either ground, management, education and non-discrimination duties remain. Either ground opens discretion. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.baseline_without_discretion` |
+| [Art. 32](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L102) | A decision to take educational management measures without timely notice to a guardian leaves a gap. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.notice_gap_iff` |
+| [Art. 32](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L107) | Even with discretion under Article 31 and no notice, the gap still depends on an actual decision. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.discretion_before_decision` |
+| [Art. 34](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L130) | An established instance of class skipping or truancy triggers contact and inquiry without a repetition threshold. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.contact_iff` |
+| [Art. 34](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L135) | The school and guardian must also urge return when a valid reason has been ruled out. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.urge_return_iff` |
+| [Art. 34](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L140) | While the reason is unresolved, contact and inquiry are due. The return obligation remains open. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.reason_outstanding` |
+| [Art. 37](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L162) | After discovery of organizing or joining a group engaged in misconduct, finding grounds to suspect unlawful or criminal activity by that group triggers immediate reporting to police. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.report_iff` |
+| [Art. 37](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L167) | Discovery of participation suffices for prompt intervention. The additional report turns on discovery of suspected wrongdoing by that group. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.same_group` |
+
+---
+
 ## Who decides when a minor can return to an ordinary school?
 
 [Law of the People's Republic of China on the Prevention of Juvenile Delinquency](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2021/art_9e4015c0908a45d1ae98d0bc6bc95899.html) (cn_06_013), revised 2020-12-26, effective 2021-06-01. Checked against the [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) and the [Ministry of Education youth legal education portal](https://qspfw.moe.gov.cn/html/sublaws/20201228/17884.html). All seven selected articles match the Tianjin Communications Administration text paragraph by paragraph. Web extraction of the national legal database gazette differs at Article 38 item 2, the punctuation of Article 45 paragraph 1 and the request verb in Article 46 paragraph 1. Without confirming the page images these differences do not establish a textual variant.
@@ -28908,6 +30992,38 @@ The existing Article 44 proof `CareAndAccess.EducationRoutes.school_grounds` is 
 
 ---
 
+## Contract formation, probation and limits at departure
+
+[Labor Contract Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html) · cn_06_018 · [amended 2012-12-28, effective 2013-07-01](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html). Checked on 2026-12-17. No subsequent amendment was found after 2026-08-28. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not amend this law.
+
+All 26 excerpts match the official text and the pinned mirror `lexifina/china-law@8cfb75cf/法律/劳动合同法`. The regulator's page uses ASCII colons after the introductions in 14.2, 41.1 and 41.2 where the mirror uses full-width colons. Excerpts end before those marks.
+
+`CnLaw.Semantics.Social.LaborContractFormation.Terms`
+
+| Provision | Test and limits | Lean proof |
+| --- | --- | --- |
+| 10.2 | Where employment began without simultaneous written execution, signing by the end of 1 calendar month from commencement is timely. If the rule does not apply or timing is unknown, the result is undetermined. | `written_window` |
+| 14.2.1–2 | Continuous service of 10 years qualifies. Initial introduction of the contract system or re-contracting on restructuring a state enterprise also requires less than 10 years to retirement under item 2. Exactly 10 years remaining defeats that item but leaves item 1 available. | `reform_overlap`, `uncertain_years` |
+| 14.2 | A worker requesting or accepting a contract or renewal without requesting a fixed term can qualify through service or renewal after 2 consecutive fixed terms. Only the latter requires absence of grounds under Article 39 and Article 40 items 1 and 2. A fixed-term request defeats this duty. Inconsistent choices remain unresolved. | `open_term_iff`, `fixed_request` |
+| 19.1–3 | Only 1 probation agreement per pair. Task contracts and terms below 3 months preclude probation. Fixed terms starting at 3, 12 and 36 months allow up to 1, 2 and 6 months respectively. Open-ended contracts allow up to 6 months. Even a short repeat fails. | `probation_bands`, `probation_limits` |
+| 21.1 | During confirmed probation, absence of all 3 grounds triggers the bar on employer dismissal. Dismissal without giving reasons is flagged independently even where an exception applies. | `dismissal_limits` |
+| 23.2 | For a worker under a confidentiality duty, check for a restriction in either the employment or confidentiality agreement and agreed monthly compensation throughout the post-employment restriction. Only the terms are assessed. | `monthly_terms` |
+| 24.1–2 | Check senior management, senior technical staff or others with confidentiality duties. The post-employment activity must meet the statutory description of working for a competitor or operating independently. Only then test the inclusive cap of 2 years or 24 months. | `restriction_scope`, `restriction_limit` |
+| 41.1 | At least 20 workers or, below 20, at least 10% of staff. Cutting 19 meets the threshold out of 190 but fails out of 191. A total of 0 or cuts exceeding headcount leaves the result unresolved. | `scale_exact`, `scale_transition` |
+| 41.1.1–4 | Any of statutory reorganization, severe business difficulties, listed adjustments still requiring cuts after contract changes, or other major changes in underlying economic conditions preventing performance suffices. A production shift alone does not. | `grounds_iff` |
+| 41.1 | Given size and grounds, explain to the union or all staff at least 30 days in advance, hear the union or workers, then report the plan to the labor authority before cuts. | `procedure_iff`, `missing_evidence` |
+| 41.2 | Retention priority covers longer fixed terms, open-ended contracts, or households without another employed member and with an elderly or minor dependent. Contradictory classifications of the same contract remain unresolved. | `priority_iff`, `priority_conflict` |
+
+### Scope and evidence
+
+Assume ordinary full-time employment under this law. A missing fact remains unknown unless another fact settles the test. Calendar periods are established externally. Count completed years for service and remaining time, completed months for the contract, and round any partial month upward only for comparison with an upper limit. Same-day signing may take 0 months. A 0-month probation proposal or part-time work is outside this test. Article 19 reuses `LaborContract.Basic` for the caps.
+
+For Article 14, the qualifying renewal after 2 terms is an input. See [Interpretation II, Articles 10–11](https://www.court.gov.cn/zixun/xiangqing/472691.html) and [example 2 published by the Supreme People's Court](https://www.court.gov.cn/zixun/xiangqing/431252.html) for the worker's choice. The older consent comparison stays in `LaborContract.Basic`. Item 2 implies item 1 on identical service facts. This does not establish a legislative defect.
+
+For Article 23, omitted compensation does not settle claims under Interpretation I, Article 36. Article 24 does not decide access to secrets or proportionality under [Interpretation II, Article 13](https://www.court.gov.cn/zixun/xiangqing/472691.html). Under Article 41, the order of hearing and reporting is externally verified. Longer duration is a factual assessment. No ranking among priority groups, individual protection under Article 42 or overall lawfulness is inferred. Independent text-to-rule comparison and legal review remain pending.
+
+---
+
 ## SPC Labor Dispute Interpretation (I): Non-Compete Floors, Rescission, and Early-Termination Cost Inversion (`CnLaw/Semantics/Social/Labor/LaborDisputeInterpCore.lean`)
 
 [Official text](https://www.court.gov.cn/zixun/xiangqing/282121.html) · [Interpretation (I) corpus](../../corpus/labor_dispute_interp1.md) · [Labor Contract Law corpus](../../corpus/labor_contract_law.md) · [Lean model](../../CnLaw/Semantics/Social/Labor/LaborDisputeInterpCore.lean)
@@ -28926,6 +31042,33 @@ This module formalizes Articles 36–40 of the Supreme People's Court *Interpret
 - **The exact `40x` minimum-wage crossover under Article 36**: With a local monthly minimum wage of RMB 2,500 (250,000 fen), the exact break-even point is RMB 100,000 in total wages over the prior 12 months (RMB 8,333.33… per month). At RMB 99,999.99 total annual wages, 30% of the monthly average is RMB 2,499.99975, so the RMB 2,500 local minimum wage governs (`30,000,000` units of 1/120 fen). At RMB 100,000.01, 30% of the monthly average (`30,000,003` units) takes over without a single rounding error.
 - **Early-termination cost inversion under Article 39**: On a 24-month non-compete, unilateral employer termination at month 6 pays 9 months total (saving 15 months), and termination at month 21 pays 24 months (breaking even). Terminating at month 22 (with only 2 months left) requires 25 months of pay under literal Article 39(2)—more expensive than keeping the covenant alive and exceeding Labor Contract Law Article 24's 24-month ceiling. The model keeps both the literal reading and the remaining-term-capped reading visible side by side as an `interpretiveGap` for doctrinal review.
 - **Modeling boundary**: Reasonableness of geographic/industry scope, liquidated-damages reduction, and regional special rules (such as Shenzhen's 50% technical-secrets floor) remain handled separately by `Noncompete`, `NoncompeteCompensation`, or external judicial fact-finding.
+
+---
+
+## Legal aid, notice to appoint defence counsel and service duties
+
+[Legal Aid Law of the People’s Republic of China](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202504/t20250402_4053713.html) (cn_06_027, adopted 2021-08-20, effective 2022-01-01). The quotations match the effective text published by the Beijing municipal government and the fixed repository mirror checked on 2026-12-17.
+
+New module `CnLaw.Semantics.Social.LegalAid.Eligibility`. In the same directory, `LegalAidMeans` covers Articles 32 and 42. `AidReview` covers Article 44(1) and distinguishes permission from provision. Rows marked as existing proofs add registrations only.
+
+| Provision | Preconditions, effect and limits | Theorems |
+| --- | --- | --- |
+| 25.1 | For an unrepresented criminal suspect or defendant, any ground triggers mandatory notice by the court, procuratorate or public security organ handling the case. Check minority, visual, hearing or speech disability, adulthood with limited ability to recognize one’s conduct, possible life imprisonment or death, a capital review defendant applying for aid, a defendant tried in absentia, and other persons covered by laws or regulations. Conflicting age findings suspend both routes. | `mandatory_iff`, `review_application`, `open_residual`, `inconsistent_age` |
+| 25.2 | The court may notify in other ordinary criminal proceedings for a defendant who has not retained counsel. An unresolved residual ground alone can keep this route open to question. | `court_route` |
+| 26 | After receipt of statutory notice, possible life imprisonment or death, or capital review status, requires a lawyer with at least 3 years of relevant practice. 2 completed years fall short, 3 and 4 qualify. Missing records leave the duty intact. | `experience_iff`, `shortfall_iff`, `review_years`, `missing_years` |
+| 27 | Restricting or impairing the right to retain counsel when giving notice violates the prohibition even before receipt. | `interference_iff` |
+| 32 | Existing proof. The means condition falls away for qualifying close relatives protecting heroes’ or martyrs’ personality rights, civil claims arising from acts of bravery, state compensation after acquittal on retrial, related claims by victims of abuse, abandonment or domestic violence, or other prescribed grounds. | `unrestricted_iff` |
+| 42 | Existing proofs. Evidence must support the relevant category for waiver of verification. These cover specified groups without a fixed livelihood, recipients of social or judicial assistance or preferential treatment, qualifying migrant workers in cities, and other prescribed persons. The worker ground requires a remuneration or workplace injury damages claim. | `waived_iff`, `worker_only` |
+| 44.1 | Existing proofs. After application, where timely litigation, arbitration or administrative reconsideration is necessary, 6 days left in a running period qualify, 7 do not. Immediate preservation, advance execution or another prescribed ground can independently permit early aid. Permission does not establish provision. | `early_iff`, `early_cutoff`, `permission_not_performance` |
+| 44.2 | After actual provision, check timely completion of formalities and submission of materials separately. Supplying papers can leave formalities outstanding. | `outstanding_iff`, `papers_only` |
+| 20 | Legal aid personnel breach the ban by collecting any property from the recipient. Unconfirmed staff status leaves the result unresolved. | `collection_iff` |
+| 63.1.3 | Within the overlap with Article 20, the sanction ground additionally requires a lawyer or grassroots legal service worker. Liability of other personnel requires separate assessment. | `sanction_iff`, `other_staff` |
+
+The application requirement in Article 25(1)(5) governs that ground alone. Hearing disability can independently trigger notice without an application. Article 26 turns separately on receipt. Capital review status does not supply a finding on possible sentence. Article 27 also covers discretionary notice actually given. Jurisdiction, evidence and other applicable rules require separate assessment.
+
+Under the [Procedures for Handling Legal Aid Cases](https://sft.fujian.gov.cn/fjfw/nps/zcfb/202309/t20230920_6261254.htm) (Ministry of Justice Order 148, effective 2023-09-01), Article 26 specifies criminal defence experience and Article 21 uses the agency’s time limit. Where applicable, verify these inputs separately. General practice alone is insufficient. Article 43 remains in `AidReview` without repeat registration. The agency must review and decide within 7 days of receipt. For incomplete materials it must identify all supplements at once or request an explanation. Only failure to respond as required triggers deemed withdrawal. Under procedural Articles 13, 17 and 44, exclude the starting day and time needed for supplements, explanations and interregional verification. A holiday at expiry extends the period.
+
+New rules distinguish established, negated and unresolved facts. Existing Boolean inputs require verified facts. Neither exemption from a means condition nor waiver of verification alone establishes approval. Article 63 does not compute penalties. No legislative defect is claimed. Independent text-to-rule comparison and legal review remain pending.
 
 ---
 
@@ -29007,6 +31150,56 @@ It compares the disease-related marriage bar under the former law cited in the p
 
 ---
 
+## From premarital examination to consent for surgery
+
+The [Maternal and Infant Health Care Law of the PRC][law] (cn_06_011) took effect on 1995-06-01. The [second amendment][decision] of 2017-11-04 took effect on 2017-11-05. The passages used here match the Beijing Municipal Health Commission text and the pinned copy.
+
+Module `CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice`
+
+| Article | Facts that change the result and limits of the rule | Proof |
+| --- | --- | --- |
+| 8(1)–(2) | Coverage requires checks for serious hereditary diseases, designated infectious diseases and relevant mental illnesses. Once a premarital examination has taken place, the institution owes a certificate even without a positive finding. Whether the examination took place is assessed separately. | `complete_iff`, `outstanding_iff` |
+| 9 | After examination, a designated infection in its infectious period or a relevant mental illness during an episode triggers medical advice and postponement of marriage by both parties. Delay in giving advice does not postpone their duty. | `defer_iff`, `advice_missing` |
+| 16 | A finding or suspicion of serious hereditary disease in a couple of reproductive age triggers advice. The couple must take appropriate measures based on that advice. The model separately checks whether advice is available to act on. | `suspicion_and_basis`, `measures_basis_iff` |
+| 17 | After a prenatal examination, a finding or mere suspicion of fetal abnormality calls for prenatal diagnosis. Until diagnosis takes place, Article 18 lacks a prerequisite. | `diagnosis_iff`, `suspicion_before_diagnosis` |
+| 18(1)–(3) | After diagnosis, any of three grounds requires the physician to explain the situation to both spouses and advise termination. They are serious fetal hereditary disease, serious fetal defect, or serious maternal illness making continued pregnancy potentially life-threatening or seriously harmful to the woman's health. If only the last health risk remains uncertain and all alternatives are ruled out, the result is unresolved. | `advice_iff`, `health_risk_decides` |
+| 19(1) | Check consent and a signed opinion separately for termination and ligation under this law. Check the guardian instead if the patient lacks capacity. Unclear capacity leaves the result unresolved. Even when Article 18 applies, personal agreement without signature fails the personal requirement. | `consent_iff`, `capacity_pending`, `advice_without_signature`, `guardian_signature` |
+
+Disease classification under Article 38 and related rules, disease phase, severity, causation, capacity and guardianship require external evidence. Missing or conflicting evidence leaves the fact unresolved. Article 9 does not decide marital validity. Premarital disclosure of serious illness under [Civil Code Article 1053][code] requires a separate classification.
+
+Articles 4, 17 and 21 of the [implementing measures][rules] (2023 revision) address informed choice, selection of measures and disease lists. The model neither prescribes a particular measure nor authorizes compulsory diagnosis. Article 24 of the [prenatal diagnosis rules][prenatal] (2019 revision) addresses the spouses' choice of plan and written informed consent after a fetal abnormality is found, and selection by close relatives if the woman lacks cognitive capacity. Assess that process separately from surgical consent under Article 19. Kinship alone does not establish guardianship. The model tests paragraph 1 alone, leaving coordination of these procedures, authorization and free services outside its conclusions. Independent comparison with source records and legal review are pending.
+
+[law]: https://wjw.beijing.gov.cn/zwgk_20040/zcwj2022/flfg/202304/t20230407_2992827.html
+[decision]: https://www.caac.gov.cn/XXGK/XXGK/FLFG/201712/t20171211_47957.html
+[code]: https://nmca.miit.gov.cn/zwgk/zcwj/flfg/art/2021/art_fa4b2d35db784827b280bc785e8df7d5.html
+[rules]: https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=97800
+[prenatal]: https://www.nhc.gov.cn/wjw/c100221/202201/681c3d285fe149abb8fcf2779f6aef21/files/%E4%BA%A7%E5%89%8D%E8%AF%8A%E6%96%AD%E6%8A%80%E6%9C%AF%E7%AE%A1%E7%90%86%E5%8A%9E%E6%B3%95.pdf
+
+---
+
+## Military casualty benefits and insurance periods after discharge
+
+[Military Insurance Law of the People's Republic of China](https://www.nhsa.gov.cn/art/2012/4/27/art_104_6421.html) · `cn_06_021` · Adopted 2012-04-27 · Effective 2012-07-01 · Checked 2026-12-17
+
+Module `CnLaw.Semantics.Social.MilitaryInsurance.Benefits` · Namespace `CnLaw.Semantics.MilitaryInsurance.Benefits`
+
+| Article | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 7, 8 | War or duty can qualify either outcome. Illness alone falls outside Article 7 but can qualify disability subject to Article 10. Both tests remain undecided without a confirmed subject, event and consistent record. | `death_iff`, `disability_iff`, `illness_only`, `outside_case` |
+| 9 | With the classification and corresponding standard determined under applicable rules, disability calculation also requires a rating. Missing evidence alone does not defeat eligibility. | `grade_matters` |
+| 10(1.1–1.4) | Check causation for intentional crime, intoxication or drug use, self-injury or suicide, and other grounds prescribed by laws, administrative regulations or military regulations. Any established ground bars both benefits. All must be ruled out for clearance. | `exclusion_of_cause`, `exclusion_clear_iff`, `both_blocked` |
+| 11 | A rated war or duty disability can trigger work injury benefits on recurrence after discharge and subsequent employment. Denying that employment while confirming recurrence after it leaves the case undecided. | `relapse_iff`, `inconsistent_relapse` |
+| 16(1–2) | Post-discharge employee pension participation triggers military transfer of the relationship and funds and local continuation. Missing funds leave performance incomplete. The separate employee pension calculation still combines all three periods. | `transfer_complete_iff`, `pension_without_completion`, `pension_missing_iff` |
+| 49 | Service counts as unemployment insurance contributions under this article upon post-discharge participation. Denial with positive later contributions is inconclusive. Omitting service preserves the sum only at zero service. | `participation_matters`, `inconsistent_contributions`, `unemployment_missing_iff`, `service_omitted_iff` |
+
+The National Healthcare Security Administration text matches the mirror for these provisions. The [State Taxation Administration](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193024/content.html) marks the full text effective and uses a half-width colon after the introduction to Article 10. The model follows the healthcare administration’s full-width punctuation.
+
+The caller verifies scope and record consistency. Cause, applicable additional grounds, rating and standards require external evidence. If intoxication is known but causation is unresolved and all other grounds are ruled out, exclusion remains undecided. Article 11 does not require prior insurance payment.
+
+For each scheme, add pre-entry contributions, active service and post-discharge contributions in the same exact unit. A confirmed absence counts as zero. Any missing period or unconfirmed scope withholds the total. Article 16(2) calls for aggregation. Only Article 49 expressly deems service contributions in this comparison. No benefit amounts or entitlement to a pension or unemployment payment are determined.
+
+---
+
 ## Military Insurance Law · Contributions, subsidies and transfer to employee medical insurance
 
 [PRC Military Insurance Law](https://rsj.gz.gov.cn/zcfg/flfg/content/post_7993648.html) (cn_06_021, adopted 2012-04-27, effective 2012-07-01). Module `CnLaw.Semantics.Social.MilitaryInsurance.Medical`. Theorem prefix `CnLaw.Semantics.MilitaryInsurance`.
@@ -29024,6 +31217,37 @@ Synthetic checks match 0 and 1 fen to 0 and 1 fen respectively without judging p
 ### Registration of earlier evidence
 
 [PR #1718](https://github.com/lean-cn-law/lean-cn-law/pull/1718) supplied `CnLaw.Findings.NationalAudit.Social.militaryInsurance_art39_art43_spouse_confidentiality_gap`, registered once under Art. 43. Art. 39(1) expressly includes accompanying unemployed spouses in recordkeeping. Art. 43 does not separately name them for confidentiality. [Social law lead #27](https://github.com/lean-cn-law/lean-cn-law/issues/446) also mentions Art. 45(5), which the earlier theorem does not independently model. The comparison cannot establish absence of protection.
+
+---
+
+## Starting mine operations, assigning workers and restarting after accidents
+
+[PRC Mine Safety Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_a0a7d16765044801bd54f837b5303aa5.html) · cn_06_008 · [List of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=23) · Article 50 originally took effect on 1993-05-01. The [amending decision](https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/FLFG/201601/t20160112_26500.html) took effect on 2009-08-27. The passages cited from the Act matched the pinned mirror on 2026-12-17.
+
+Module `CnLaw.Semantics.Social.MineSafety.Production` · Namespace `CnLaw.Semantics.MineSafety.Production`
+
+Use evidence for the same project, person or accident. An inapplicable, inconsistent or unverified subject or setting leaves the case undetermined. Unknown evidence does not count as a negative, although one known failure defeats a conjunction. Meeting a prerequisite grants no permission. Digits after a dot denote paragraphs.
+
+| Provision | Facts that change the result | Theorems |
+| --- | --- | --- |
+| 7 | Safety facilities must match the main works at design, construction and entry into production and use. A mismatch at any stage defeats the combined test. | `all_stages` |
+| 8.1–2 | Both safety rules and industry specifications apply. Approval cannot cure noncompliance or replace participation by the labour authority in design review. | `review_iff`, `approval_cannot_cure` |
+| 12.1–2 | Approval must precede construction and the work must follow the approved design. Check inspection by the competent authority and participation by the labour authority separately. Failure to meet standards bars acceptance and production even after inspection. | `prior_approval`, `barred_despite_inspection` |
+| 12.2 | If the project owner arranges acceptance and the facilities pass before use without inspection by the competent authority, the Work Safety Law test succeeds and the mine statute’s procedure fails. Both tests can also succeed together. | `organizer_difference`, `pass_before_use` |
+| 24.2 | At a mine enterprise meeting on work safety, absence of a union representative leaves the participation requirement unmet. The union retains its right to comment and make suggestions. | `voice_despite_absence` |
+| 26.1–2 | Before starting special work, employees need safety education and training, specialized training, a passing assessment and the operating certificate. A mismatched or uncertain role leaves this test undetermined. | `special_work_iff`, `special_scope` |
+| 27.1 | A mine director must undergo assessment, have safety expertise and be able both to lead safe production and to handle accidents. Assessment alone does not establish those capacities. | `director_iff` |
+| 29.1–2 | Test hiring a minor for underground labour separately from assigning a female employee to it. For an existing female employee who is a minor, a new underground assignment alone triggers only the assignment bar in this transaction. Surface work falls outside these two bars. Other restrictions need separate review. | `hiring_vs_assignment`, `protected_groups`, `underground_required` |
+| 36 | A mine accident calls for immediate rescue even if casualties are unknown. In that case the casualty reporting trigger remains open. With casualties, both authorities must receive immediate, truthful reports. Denying the accident while confirming casualties from it leaves all three outputs undetermined. | `inconsistent_accident`, `rescue_without_casualties`, `dual_report` |
+| 36 | A coal mine production safety accident without casualties does not trigger this casualty clause but does trigger reporting under the coal mine regulation. | `coal_without_casualties` |
+| 39 | Establishing causes and proposing safeguards cannot replace removing site hazards before restarting. Unverified clearance leaves this prerequisite undetermined. | `prevention_no_substitute` |
+
+### Related rules
+
+- The [Work Safety Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_ccdfbf1b0ad247f882cc82512e057c6d.html) as amended effective 2021-09-01 distinguishes departmental review, construction to approved designs and acceptance organized by the project owner under regulatory oversight in Articles 33 and 34. The comparison models the first sentence of Article 34.2. Article 27.2 requires principal officers and safety managers of mines to pass assessment. Undergoing assessment alone does not prove a director passed.
+- The [Coal Mine Safety Regulation](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/xzfg/202602/t20260203_594029.shtml), effective 2024-05-01, specifies provincial review and owner responsibility for organizing acceptance and its results in Articles 14 and 16. The difference in roles awaits legal review. The model infers neither priority nor transfer of powers. Article 48 adds procedures after a shutdown for rectification. Removing hazards under Article 39 is only a prerequisite.
+- Article 83 of the Work Safety Law separately addresses personnel at the scene and the officer receiving the report. Article 59.1 of the coal regulation requires reports to local emergency management, the department supervising coal mine safety and the local mine safety inspectorate. The comparison tests only the enterprise’s reporting trigger. Article 36 returns rescue duty, casualty reporting duty, and whether reporting was both required and performed as specified. A negative last result alone cannot establish failure to report. Immediacy is assessed externally without a fixed hour count.
+- The national audit already addresses responsibility for investigating ordinary accidents under Article 37. Article 60 of the coal regulation allocates investigations by severity. The national mine safety inspectorate and its local offices organize the investigation and handling of major, relatively major and ordinary accidents in accordance with the Regulations on the Reporting, Investigation and Handling of Production Safety Accidents. This topic does not repeat or register Article 37 or directly apply the prior result to coal mines.
 
 ---
 
@@ -29098,6 +31322,98 @@ In `CnLaw.Semantics.NssfConcentration`, `before_iff`, `invalid_iff` and `assesse
 
 ---
 
+## Occupational disease diagnosis, investigations and two levels of appraisal
+
+The [Law of the PRC on Prevention and Control of Occupational Diseases](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250902_4189399.html) (`cn_06_015`) is cited as amended and effective on 2018-12-29. Part IV of the [decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F), effective on publication on 2026-11-06, left these provisions unchanged. The quoted excerpts match the pinned mirror `lexifina/china-law@8cfb75cf/法律/职业病防治法`.
+
+Module and namespace: `CnLaw.Semantics.Social.OccupationalDisease.Diagnosis`. Each assessment concerns one worker in the same proceeding. Unverified facts remain unresolved unless other facts determine the outcome.
+
+| Provision | What changes the result | Proof |
+| --- | --- | --- |
+| 44 | The provider may be located where the employer is based or where the worker has household registration or habitual residence. Its legal eligibility to diagnose occupational diseases requires separate verification. | `venue_iff` |
+| 46.2 | A verified absence of evidence negating the necessary link between occupational hazards and clinical manifestations requires a positive diagnosis. Unknown evidence cannot establish a failure to comply. Contrary evidence alone does not compel a negative diagnosis. | `diagnosis_outstanding`, `unknown_evidence` |
+| 46.3 | The practising physician under review must have participated, hold the diagnostic qualification and sign the certificate. The responsible institution must review and seal it. | `certificate_iff` |
+| 47.2 | When workplace hazard information is needed, the diagnostic or appraisal institution may investigate directly. If it requests an investigation, the health authority must organize one within 10 days. | `organization_iff`, `distinct_limits` |
+| 48.2 | Referral is mandatory if the worker disputes the supplied material or dissolution or bankruptcy leaves no employer to supply it. The health authority must decide within 30 days of receipt. Missing material due to dissolution cannot settle the evidence question under Article 46. | `referral_iff`, `disputed_before_receipt`, `referral_not_diagnosis`, `missing_days` |
+| 52.1–2 | The direct application goes to the locality of the diagnosing institution. Organizing appraisal requires an actual application in addition to an objection and a local health authority at or above the level of a city divided into districts. | `organize_review_iff`, `objection_alone` |
+| 52.3 | Reappraisal requires dissatisfaction with the finding of the committee of a city divided into districts. The application goes to the health authority of a province, autonomous region or centrally administered municipality. A challenge to a nonexistent finding remains unresolved. | `no_leap`, `municipal_required` |
+| 55.2 | During either diagnosis or medical observation of a suspected case, the employer may neither rescind nor terminate the worker’s employment contract. | `bar_iff`, `prohibited_acts` |
+
+“Within” includes the last day. Supply legally counted days from request to organization and from receipt to determination separately. Days 9 and 10 qualify, day 11 is late. Days 29 and 30 qualify, day 31 is late. An unknown count leaves timeliness open without displacing an established duty. Starting dates, extensions and calendars require separate verification.
+
+Articles 34 and 35 of the [Measures for Occupational Disease Diagnosis and Appraisal](https://www.nhc.gov.cn/bgt/201801fgp/202106/1b2fcff4e8444b8b99e1bc108e90d443/files/1733795711156_76263.pdf) (2021-01-04) specify initial municipal and final provincial appraisal. The model checks the statutory grounds, location and organizing level only. It does not compute regulatory filing periods or determine acceptance. Comprehensive analysis under Article 46 paragraph 1 remains a professional assessment. The `CareAndAccess.Work` topic covers pre-departure examinations under Article 35 paragraph 2. Falling outside the protection period here gives no permission to end the contract.
+
+---
+
+## Occupational disease prevention, diagnosis and patient protection (`CnLaw/Semantics/Social/OccupationalDisease/PreventionDiagnosis.lean`)
+
+[Formal model](../../CnLaw/Semantics/Social/OccupationalDisease/PreventionDiagnosis.lean)
+
+This topic covers Articles 5, 6, 17, 26, 33, 37, 43, 44, 46, 48, 52, 55, 56, 58, 59, 60, 61, 74, 77, 80 and 81 of the Occupational Disease Prevention and Control Law of the PRC (amended and in force 29 December 2018, `cn_06_015`), separating prevention duties, hazard disclosure, acute-incident response, diagnosis and appraisal procedure, patient protection and penalty boundaries. The module has 1,541 lines and 167 public theorems, with 58 `@[legal_model]` declarations, 43 `@[legal_source]` anchors, 5 shared auxiliary definitions or lemmas and 1 auxiliary article-position theorem. All factual inputs use `FactStatus`, and periods and amounts use `Option Nat`; unverified inputs propagate through strong Kleene logic as `.undetermined` instead of being collapsed to booleans. Money is an integer number of RMB cents and multipliers are computed as integers. Articles, catalogue standards and technical judgments not listed above remain outside this module.
+
+| Provision | What needs clarifying | Core theorems |
+|---|---|---|
+| Art. 5 | The employer is liable for occupational disease hazards produced by its own unit; hazards not produced by the unit do not fall under this article's liability | `unit_responsible_for_own_hazard`, `unit_not_responsible_for_unrelated_hazard` |
+| Art. 6 | The principal person in charge has overall responsibility for the unit's occupational disease prevention; other personnel do not fall under that description merely by the principal's role | `principal_overall_prevention_duty`, `other_staff_not_principal_under_article6` |
+| Art. 17 | Construction projects that may produce occupational disease hazards require a pre-evaluation at the feasibility-study stage; for Art. 17(2), being a medical institution project and possibly producing radioactive occupational disease hazards are checked as two independent premises, triggering submission of a pre-evaluation report and prohibiting construction without submission and approval; the health administration makes and gives written notice of its review decision within 30 days of receiving the report; the report must cover impact assessment, hazard category and protective measures | `construction_project_feasibility_pre_evaluation_required`, `non_hazard_project_not_trigger_article17p1`, `radioactive_medical_project_report_required`, `radioactive_construction_requires_submission_and_approval`, `radioactive_project_unapproved_construction_prohibited`, `pre_evaluation_review_deadline_30_days`, `pre_evaluation_report_requires_all_three_contents` |
+| Art. 26 | Daily monitoring is assigned to a designated person and the monitoring system must operate normally; periodic testing and evaluation results must be filed, reported to the health administration and published to workers; testing and evaluation must be conducted by an accredited institution and be objective and true; where standards are not met the employer must take immediate remedial measures, must stop the hazardous work if the failure persists, and may resume only after compliance | `daily_monitoring_requires_person_and_normal_system`, `periodic_evaluation_requires_file_report_and_publication`, `unaccredited_or_false_evaluator_rejected`, `immediate_treatment_required_on_noncompliance`, `stop_work_required_when_hazard_persists`, `cannot_resume_until_compliant` |
+| Art. 33 | On entering an employment contract the employer must truthfully disclose occupational disease hazards, consequences, protective measures and benefits and write them into the contract, without concealment or deception; after a change of post or job content to undisclosed hazardous work the employer must disclose again and negotiate a contract amendment; where the employer violates the two preceding paragraphs the worker may refuse the hazardous work and the employer may not terminate the contract for that reason; other termination grounds are outside this article's assessment | `complete_written_disclosure_required`, `oral_only_or_oral_means_insufficient`, `concealment_or_false_statement_violates_disclosure`, `changed_undisclosed_hazardous_job_repeats_disclosure`, `violation_gives_worker_right_to_refuse`, `termination_due_to_lawful_refusal_prohibited`, `other_termination_grounds_left_open` |
+| Art. 37 | Where an acute occupational disease hazard incident occurs or may occur, the employer must immediately take emergency rescue and control measures and report promptly; after receiving the report the health administration must organise investigation and handling; for workers suffering or possibly suffering acute harm the employer must promptly arrange treatment, health examination and medical observation, with costs borne by the employer | `acute_incident_requires_immediate_measures_and_report`, `health_dept_required_after_acute_report`, `acute_worker_care_covers_all_three`, `acute_care_cost_borne_by_employer`, `acute_care_cost_worker_or_other_rejected` |
+| Art. 43 | A medical institution undertaking occupational disease diagnosis must hold a medical institution practice licence, have suitable technical personnel, instruments and equipment, and a sound quality management system; it may not refuse a worker's request for diagnosis | `diagnosis_institution_requires_license_and_three_conditions`, `diagnosis_institution_may_not_refuse_worker`, `non_refusal_of_diagnosis_complies` |
+| Art. 44 | A worker may seek diagnosis at a qualified institution in the place of the employer, the worker's household registration or habitual residence; other locations are not authorised by this article | `worker_may_diagnose_at_employer_location`, `worker_may_diagnose_at_household_registration`, `worker_may_diagnose_at_habitual_residence`, `other_diagnosis_venue_not_authorized_by_article44`, `all_three_statutory_diagnosis_venues_allowed` |
+| Art. 46 | Diagnosis must comprehensively analyse three groups of factors: occupational history, exposure history and workplace hazard conditions, and clinical manifestations and auxiliary examination results; where no evidence negates a necessary link between the hazard and clinical manifestations, the patient must be diagnosed with an occupational disease; an unknown evidential state is left undetermined; the diagnosis certificate must be signed by a qualified participating physician and sealed after institutional review | `diagnosis_requires_all_three_factor_groups`, `no_negating_evidence_requires_diagnosis`, `negating_evidence_does_not_trigger_mandatory_diagnosis`, `unknown_negating_evidence_left_open`, `diagnosis_certificate_requires_signature_and_institution_seal` |
+| Art. 48 | Where the employer does not provide workplace hazard testing results and other materials, the diagnosis or appraisal institution must combine clinical manifestations, auxiliary examination results, occupational history and exposure history and refer to the worker's statement and routine supervisory inspection information; where the worker objects to the materials or the employer has dissolved or gone bankrupt, the institution must request the health administration to investigate, and the administration must decide within 30 days of receiving the request | `employer_non_provision_triggers_alternative_diagnosis_path`, `employer_provision_does_not_trigger_alternative_rule`, `alternative_diagnosis_requires_all_evidence_categories`, `worker_objection_triggers_health_dept_investigation`, `employer_dissolution_or_bankruptcy_triggers_investigation`, `no_objection_no_article48_investigation`, `health_dept_investigation_deadline_30_days` |
+| Art. 52 | A party objecting to a diagnosis may apply for appraisal; diagnosis disputes are appraised by an appraisal committee organised by a local people's government health administration at or above the districted-city level; a party dissatisfied with the municipal appraisal conclusion may apply to the provincial health administration for reappraisal | `diagnosis_objection_allows_appraisal_application`, `no_diagnosis_objection_no_article52_appraisal_application`, `appraisal_requires_districted_city_or_above_health_dept`, `county_level_appraisal_body_rejected`, `dissatisfied_with_municipal_appraisal_allows_provincial_reappraisal`, `no_dissatisfaction_no_municipal_reappraisal_right` |
+| Art. 55 | On finding a suspected occupational disease patient, a medical institution must inform the worker and promptly notify the employer; the employer may not terminate or dissolve the employment contract during diagnosis or medical observation; costs during that period are borne by the employer | `suspected_patient_requires_notice_to_worker_and_employer`, `suspected_period_termination_prohibited`, `suspected_period_maintaining_contract_complies`, `suspected_period_costs_borne_by_employer`, `suspected_period_worker_or_other_cost_bearer_rejected` |
+| Art. 56 | The employer must guarantee statutory occupational disease benefits and arrange treatment, rehabilitation and periodic examinations; a patient unfit to continue the original work must be transferred and properly resettled; workers exposed to occupational disease hazards must receive an appropriate post allowance | `patient_treatment_rehab_and_periodic_check_all_required`, `patient_benefits_must_be_guaranteed`, `unfit_patient_requires_transfer_and_resettlement`, `fit_patient_transfer_rule_not_triggered`, `exposed_worker_post_allowance_duty` |
+| Art. 58 | Besides work-injury insurance, a patient with a civil-law right to compensation may claim compensation from the employer; the presence or absence of work-injury insurance does not extinguish that civil claim | `civil_compensation_claim_survives_work_injury_insurance`, `civil_compensation_claim_without_insurance`, `no_civil_right_means_no_article58_claim` |
+| Art. 59 | Where the employer has not participated in work-injury insurance, the employer bears the patient's medical care and living security; where insured, this article's employer burden is not triggered | `uninsured_employer_bears_medical_and_living_security`, `insured_employer_article59_burden_not_triggered` |
+| Art. 60 | A patient's statutory benefits remain unchanged after changing employer; on split, merger, dissolution or bankruptcy, the employer must conduct health examinations for workers exposed to occupational disease hazards and properly resettle occupational disease patients | `benefits_preserved_after_job_change`, `no_job_change_article60p1_not_triggered`, `all_restructuring_events_trigger_health_check_and_placement`, `no_restructuring_no_article60p2_duty` |
+| Art. 61 | A patient whose employer no longer exists or whose employment relationship cannot be confirmed may apply to the local medical security and civil affairs departments for medical and living assistance; local governments at all levels must take other measures according to local conditions so that such patients receive medical treatment | `employer_gone_patient_eligible_for_social_assistance`, `unconfirmed_relationship_patient_eligible_for_social_assistance`, `ineligible_patient_not_covered_by_article61`, `local_government_must_take_additional_measures` |
+| Art. 74 | Failure by an employer or medical institution to report an occupational disease or suspected occupational disease as required, or falsification, triggers rectification order, warning and fine; ordinary failure to report may be fined up to RMB 10,000 (inclusive), while falsification carries RMB 20,000 to 50,000 (inclusive) | `failure_to_report_triggers_article74_penalty`, `false_report_triggers_article74_penalty`, `no_report_violation_no_article74_penalty`, `failure_to_report_fine_up_to_10k`, `false_report_fine_band_20k_to_50k_edges` |
+| Art. 77 | Where an employer violates this Law and has already caused serious harm to a worker's life or health, the hazardous work is ordered stopped or the government is asked to order closure, with a concurrent fine of RMB 100,000 to 500,000 (inclusive) | `serious_harm_triggers_stop_or_closure_and_fine`, `no_serious_harm_no_article77_sanction`, `serious_harm_fine_band_10w_to_50w_edges` |
+| Art. 80 | Where an occupational health technical service institution or a medical institution undertaking occupational disease diagnosis acts beyond scope, fails to perform statutory duties or issues a false certificate, warning, confiscation of illegal gains and a fine follow; illegal gains of RMB 5,000 or more carry a fine of 2 to 5 times the gains, while no illegal gain or gains below RMB 5,000 carry a fixed fine of RMB 5,000 to 20,000; serious circumstances cancel the relevant qualification | `all_three_institution_violations_trigger_penalty`, `no_institution_violation_no_article80_penalty`, `institution_fine_uses_multiplier_at_5000_gain`, `institution_fine_uses_fixed_band_below_5000_gain`, `zero_illegal_gain_uses_fixed_band`, `serious_institution_violation_cancels_qualification`, `ordinary_institution_violation_no_qualification_cancellation_under_serious_clause` |
+| Art. 81 | A member of an occupational disease diagnosis appraisal committee who accepts property or other benefits from a party receives a warning, confiscation of the benefits, a discretionary concurrent fine of RMB 3,000 to 50,000 (inclusive), disqualification from committee membership and removal from the provincial expert pool | `committee_member_accepting_benefit_triggers_penalty`, `committee_bribery_fine_band_3000_to_50k_edges`, `committee_bribery_requires_disqualification_and_removal`, `no_bribery_no_article81_disqualification` |
+
+**Boundaries and examples**:
+
+- **Uniform status semantics.** A model conclusion that holds returns `.established`; one that definitively fails or is not triggered returns `.negated`; one whose key facts are unverified or depend on competent-authority discretion returns `.undetermined`. Unverified inputs propagate through strong Kleene conjunction, disjunction and negation rather than being collapsed to `Bool`; a definitively false precondition uniformly yields `.negated` and does not assert an opposite legal conclusion.
+- **The 30 days in Arts. 17 and 48.** The universal theorem proves for every `days : Nat` that `expected (some days) = .established ↔ days ≤ 30`: day 30 and earlier are within the period, day 31 is outside, and `none` (unverified days) returns `.undetermined`. How the starting day is counted, whether calendar or working days apply, and whether the decision or determination is actually delivered or notified are left to external facts; the text does not say working days.
+- **Compliance and remediation in Art. 26.** The model does not decide whether a workplace meets national occupational health standards. It checks only the conditional chain "below standard — immediate remediation — still below standard — stop work — compliant — resume work". A `.negated` precondition uniformly returns `.negated`, while unverified preconditions or remediation facts return `.undetermined`; monitoring cycles, testing frequency, the scope of institutional accreditation and truthfulness are external facts.
+- **"No negating evidence" in Art. 46.** Where no evidence negates the necessary link, the model requires diagnosis; where negating evidence exists, the mandatory-diagnosis rule is not triggered, which does not affirmatively prove "not an occupational disease"; an unknown state remains undetermined. Medical judgment about the necessary link and substantive review of the diagnosis certificate remain external.
+- **Inapplicable branches in Arts. 33 and 56.** Where a contract is terminated for a reason other than the worker's lawful refusal of hazardous work, or a patient is fit to continue the original work, the corresponding rule uniformly returns `.negated`, meaning that rule is not triggered; it does not make an opposite finding on other termination grounds or the transfer duty. Only unverified key facts return `.undetermined`. Only the express prohibitions and arrangement duties in the text are fixed.
+- **The RMB 5,000 boundary in Art. 80.** The universal theorems cover all integer illegal gains and fines: for illegal gains of RMB 5,000 (500,000 cents) or more, `expected (some gain) (some fine) = .established ↔ 2 * gain ≤ fine ∧ fine ≤ 5 * gain`; for gains below RMB 5,000 (499,999 cents or less), `expected (some gain) (some fine) = .established ↔ 500000 ≤ fine ∧ fine ≤ 2000000`; no illegal gain (0 cents) also uses the fixed band. If either amount is unverified (`none`), the result is `.undetermined`. The model does not assess "serious circumstances" or handle criminal liability or disciplinary procedure.
+- **Endpoints in Arts. 74, 77 and 81.** The universal theorems prove the closed-interval boundaries for every `fineCents : Nat`: for general failure to report under Art. 74 the ceiling is RMB 10,000 (100 万分, `1000000` cents), and 0 is also within the discretionary "may concurrently fine" range; falsification carries RMB 20,000 to 50,000 (`2000000` to `5000000` cents); Art. 77 carries RMB 100,000 to 500,000 (`10000000` to `50000000` cents); Art. 81 carries RMB 3,000 to 50,000 (`300000` to `5000000` cents). An unverified amount returns `.undetermined`.
+- **Matters not modelled.** The occupational disease catalogue, diagnostic standards, technical rules for occupational health examinations, evaluation of "serious harm", "serious circumstances" and "appropriate", work capacity appraisal, detailed work-injury insurance payment rules, administrative reconsideration and litigation, and criminal procedure are not fixed here. This module covers 21 articles and does not replace the whole Occupational Disease Prevention and Control Law. It also checks the article positions of all 43 source anchors with `all_source_article_positions_match`.
+
+---
+
+## Who qualifies for safeguards for returned overseas Chinese and their relatives?
+
+The [Law of the People’s Republic of China on the Protection of the Rights and Interests of Returned Overseas Chinese and the Family Members of Overseas Chinese](https://www.gjxfj.gov.cn/gjxfj/xxgk/fgwj/flfg/webinfo/2016/03/1460585589853219.htm) (`cn_06_003`) took effect on 1991-01-01. This topic uses the second amendment of 2009-08-27. The quoted statutory passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/归侨侨眷权益保护法`. No subsequent amendment was found in the search covering the period after 2026-08-28 through 2026-12-17. The [decision of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not amend this law. The [Implementing Measures](https://xzfg.moj.gov.cn/front/law/detail?LawID=89) took effect on 2004-07-01 and are cited separately.
+
+The [Lean module](../../CnLaw/Semantics/Social/ReturnedOverseasChinese/Safeguards.lean) checks each claim separately. The [evidence file](../../data/semantic_coverage/overseas-chinese-safeguards.json) registers 9 statutory articles. Only confirmed status as a returnee or family member supports an individual assessment. Missing or conflicting evidence is unresolved. A failed condition alone cannot establish immunity.
+
+| Article and paragraph | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 2.1–3 | A Chinese citizen settled abroad who returns to settle in China meets the returned status definition. For a relative in China, check the link to the same overseas or returned Chinese person. A child’s spouse needs no long-term support relationship. For other relatives an unverified support relationship leaves that route open. | `returned_iff`, `family_iff`, `support_boundary` |
+| 6 | The national congress must provide appropriate representation for returned overseas Chinese. Local congresses also require a relatively large local population of returnees. An unknown body leaves the result open. Neither the population nor the quota is quantified. | `quota_scope` |
+| 7.1–2 | A lawful application to form an association does not establish lawful formation. Protection of an asset also requires that it belong to the association. Social activities are outside scope. | `association_property_iff` |
+| 11 | All levels of government must support lawful investment to establish an industry. High-tech enterprises receive special emphasis. Ordinary industries can qualify too. The form of support is left open. | `ordinary_industry` |
+| 13.1–2, 27 | Ownership of private homes in China is protected. Lawful expropriation, requisition or demolition requires the construction entity to provide both reasonable compensation and proper resettlement. Paragraph 2 tests its express terms only. For unlawful occupation in China, the competent authority must order return. Damages depend on resulting loss. Contradictory findings about the same act leave both routes unresolved. | `relocation_iff`, `return_and_loss`, `inconsistent_housing` |
+| 15 | Check the person’s remittance income and then delayed payment of the same sum under Article 18 of the Measures. Timely payment does not rule out other infringements. | `delay_iff` |
+| 18.1–2 | An application triggers processing within the prescribed period. Priority also requires critical illness or death of a direct relative abroad, time-limited handling of overseas property or another special circumstance, resulting urgency and valid evidence from the applicant. No uniform day count or approval is inferred. | `priority_iff`, `property_boundary` |
+| 19.1–2 | The right to visit family abroad extends beyond employees. Benefits under paragraph 2 additionally require employee status and eligibility under national rules. | `visit_benefits_iff` |
+| Measures 23.3, 24.1 | Employees who do not meet national retirement conditions and have approval to settle abroad fall within the one-off separation payment provision. Before the destination entry visa is obtained, the employing unit or school may not stop wages because of the application to leave. Only these two issues are tested. No permission after visa issuance is inferred. | `fee_iff`, `wage_stop_iff`, `outside_scope` |
+
+### Overseas property without a deadline
+
+Article 18 of the Law expressly mentions a time limit. Article 21 of the Measures omits that qualifier. Both lists are open. For an urgent application with valid evidence and no other listed ground, handling property without a deadline matches only the latter express item. If its status as another special circumstance is unresolved, statutory priority remains unresolved. This comparison does not establish a conflict.
+
+Article 2 of the Measures separately governs recognition and notarized proof of support. Article 3 governs retention and loss of status. These procedures, benefit amounts and insurance settlement are outside scope. [Existing work](../../CnLaw/Semantics/Social/ReturnedOverseasChinese/Settlement.lean) covers continued payments after settlement and remedies under Articles 20 and 28.
+
+---
+
 ## Protection orders · filing, venue, ruling times and reconsideration
 
 [Anti-Domestic Violence Law of the PRC](https://www.szgm.gov.cn/xxgk/qbmbscxxgkml/qtgzb_118011/xxgk/zcfg_118017/gjsszcfg_118018/content/post_4536164.html) (adopted 2015-12-27, effective 2016-03-01, `cn_06_023`). Module and namespace `CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview`.
@@ -29164,6 +31480,31 @@ Article 22 covers paragraphs 3 and 4. Check independence, timeliness of engageme
 
 ---
 
+## Red Cross governance, priority of passage and emblem use
+
+[Red Cross Society Law of the People’s Republic of China](https://wjw.wuxi.gov.cn/doc/2023/02/03/3874847.shtml) · `cn_06_009` · revised 2017-02-24 · effective 2017-05-08 under Article 30.
+
+The [national legislature’s catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=23) lists the 2017 revision. As of 2026-12-17, the search found no amendment after 2026-08-28. The quoted passages in the Wuxi Municipal Health Commission text match the pinned mirror `lexifina/china-law@8cfb75cf/法律/红十字会法`.
+
+Module and namespace `CnLaw.Semantics.Social.RedCrossSociety.Rescue`. Positions give article, paragraph and item where applicable.
+
+| Position | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 8.1 | Each board must be elected by, answer to, report to and accept supervision by the members’ congress. Even if all other conditions hold, an unverified supervisory board report leaves the joint assessment open. | `governance_iff`, `supervisors_report` |
+| 11.1.1 | In war, armed conflict or another emergency within the provision, both the sick or injured and other victims qualify for emergency rescue and humanitarian assistance. | `aid_iff` |
+| 12 | Personnel, supplies or vehicles must be on a rescue or relief mission in a qualifying event and bear the emblem. If only the open category of other emergencies could apply and remains unverified, the other passage conditions cannot establish priority. | `priority_iff`, `other_emergency` |
+| 13 | No organisation or individual may obstruct Society staff lawfully performing rescue, relief or first aid duties. The prohibition can apply even to an unmarked rescuer. | `obstruction_iff`, `unmarked_rescuer` |
+| 14.3, 14.4 | Protective use identifies persons, equipment or facilities entitled to respect and protection in war or armed conflict. Indicative use identifies people or things linked to Red Cross activities. For equipment, that link alone leaves protected status to be checked. | `protective_iff`, `indicative_iff`, `related_equipment` |
+| 15 | Medical and health institutions of the national armed forces must follow the relevant Geneva Conventions and Additional Protocols when using the emblem. A different or unknown institution type leaves breach unassessed. | `military_breach_iff`, `military_scope` |
+| 16 | False use, abuse, alteration or exploitation for profit of the emblem or name each engages the prohibition. Alteration requires no separate showing of profit seeking. | `prohibited_iff`, `no_profit_needed` |
+| 27.1.1, 27.1.2, 27.1.5, 27.2 | For a natural person, legal person or other organisation within the selected items, check resulting damage, a public order violation and a crime separately. Unconfirmed or inapplicable actor status leaves all three open. For the Society and its staff, paragraph 2 refers only to the first two items. Obstruction alone falls under item 5. | `outside_actor`, `civil_iff`, `separate_grounds`, `referral_iff`, `obstruction_alone` |
+
+Article 8 specifies no term length. The model checks election and accountability. Under the [emblem regulations](https://www.cnipa.gov.cn/art/2024/1/30/art_96_190068.html), Articles 3 and 4 restrict use and distinguish the two functions. Article 11 allows specified military medical personnel, premises, items and medical transport to use a protective emblem as a marking in peacetime. Article 14 here tests what the emblem identifies. Permission to display it and treaty compliance require separate evidence.
+
+Assess one incident and the same conduct at a time. Record missing or conflicting evidence as unresolved. A negative result concerns only the condition tested. Article 27 omits items 3, 4 and 6 from this assessment. Its referral does not establish a penalty or resolve concurrent liability. Articles 20–24 and 26 remain with existing donation models.
+
+---
+
 ## Protection of returned overseas Chinese and their relatives — benefits after settlement abroad
 
 The [PRC Law on the Protection of the Rights and Interests of Returned Overseas Chinese and Their Relatives](https://www.gjxfj.gov.cn/gjxfj/xxgk/fgwj/flfg/webinfo/2016/03/1460585589853219.htm) (`cn_06_003`) took effect on 1991-01-01. The model uses the second amendment of 2009-08-27. Both paragraphs of Article 20 and Article 28 match `lexifina/china-law@8cfb75cf` including punctuation.
@@ -29203,6 +31544,31 @@ Linked to [legal review claim #446](https://github.com/lean-cn-law/lean-cn-law/i
 | Art. 57 | On fraud in obtaining science-popularization commendations or awards, the awarding department or unit revokes the honor, reclaims medals and certificates, and recovers bonuses and other material rewards; the recipient's work unit or a relevant department imposes discipline, and the two capacities may be separate. The model does not attribute discipline power to the awarding entity, and serves as a comparison for non-monetary benefit treatment in Art. 55. | `award57_spec` |
 
 Model boundary: the citations for Arts. 49, 50, 55 and 57 now follow the official current text, split by paragraph: Art. 49(1) (second sentence) governs donation and investment preferences, Art. 49(2) separately records science organizations receiving funding and donations, Art. 55 expressly lists “withholding, intercepting or misappropriating science-popularization property or obtaining science-popularization policy support by fraud”, and Art. 57 expressly lists “obtaining science-popularization commendations or awards by fraud” while separating the recovery actor from the disciplinary actor. The scope of recovery for non-monetary preferences remains three parallel candidate readings, all `unverified` and excluded from the current rule set; none is classified as a legislative defect, interpretive gap or constructive leave. “Serious circumstances”, the “certain period” and the underlying facts are external determinations, and no threshold is invented. All theorems are anti-false-positive checks, not defects entered into the ledger, and await legal review. Independent Norm comparison and legal review remain pending.
+
+---
+
+## Who must provide science outreach and public access?
+
+The [Law of the People’s Republic of China on Popularization of Science and Technology](https://most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202412/t20241226_192778.html) was revised, promulgated and took effect on 2024-12-25. See the [NPC list of laws in force, page 24](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=24). All 16 excerpts match the Ministry of Science and Technology text and the pinned mirror.
+
+`cn_06_017` · Module `CnLaw.Semantics.Social.SciencePopularization.Duties` · Namespace `CnLaw.Semantics.SciencePopularization`
+
+| Article (paragraph) | Facts and legal consequences | Proofs |
+| --- | --- | --- |
+| 20(2) | University compliance on these points requires general science and technology courses, research integrity and technology ethics education, inclusion in public service functions and necessary support. | `university_iff` |
+| 22(1) | Research and development institutions and universities must support and organize activities by scientific and technical personnel and teachers. Capacity qualifies the option to establish dedicated posts and premises. | `organization_iff`, `capacity_only_for_setting` |
+| 40(1,3) | Scientific and technical personnel and teachers must participate actively and provide support. Encouragement for older scientific and technical personnel coexists with that duty. | `participation_iff`, `senior_still_obliged` |
+| 35(1) | For products and services supplied and information published by organizations or individuals, check lawfulness, scientific soundness and absence of false or erroneous content together. | `quality_iff` |
+| 36(1,2) | The responsible department must promptly clarify and correct widely disseminated, seriously harmful false or erroneous information. Even with limited spread, a network service provider discovering such dissemination by users must act immediately to contain it. | `clarification_iff`, `discovery_without_wide_spread`, `distinct_evidence` |
+| 44(1,2) | Governments must budget at their own level. Separately check whether a relevant department failed to arrange needed funding. Conflicting central and local identities leave budget compliance unresolved. | `funding_separate`, `conflicting_levels` |
+| 46(1,2) | Construction support depends on planning conformity. Operating performance assessment concerns fiscally supported venues. If government investment in construction remains unknown, access and conversion remain unresolved. | `funding_is_not_construction` |
+| 46(2) | Venues built with government investment require necessary full-time staff, year-round public access and free or discounted admission for young people. Unauthorized conversion is prohibited. Discretionary subsidies for financial difficulty and need do not waive access. | `access_iff`, `authorization_pending`, `subsidy_iff`, `aid_does_not_waive` |
+| 47(2) | Fiscally established research and development institutions, universities and vocational schools must open science and technology infrastructure and resources to the public when conditions permit. Vocational status alone cannot establish Article 22 coverage. | `resources_iff`, `vocational_only` |
+| 51(1) | Science and technology program projects established with fiscal funds require reasonable outreach tasks tailored to project needs unless classified. Unknown classification leaves applicability unresolved. The exception implies no prohibition. | `project_iff`, `secrecy_boundary` |
+
+Each row covers selected clauses. A finding may be established, negated or unresolved. Conflicting evidence leaves the disputed fact unresolved. A negative condition gives no general exemption. Verify status, competence, capacity, youth eligibility, concessions, reach, harm, authorization and classification externally. No numerical deadline is inferred from prompt or immediate action.
+
+Article 46 distinguishes funding from government investment in construction. It does not establish free admission for everyone. Unclear authorization for a conversion and conflicting reports denying conversion yet asserting unauthorized conversion both leave unauthorized use unresolved. Article 56 remedies stay in `Science.Support`. For donations, preferences, use of funds and recovery see `Science.BenefitRecovery` and `Science.Support` (49, 50, 53, 55–57). The examples test assumptions and establish no legislative defect.
 
 ---
 
@@ -29290,6 +31656,28 @@ See the [promulgation notice](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/a
 - Rule 3.11 supports the grouping in Article 48 paragraph 1. Other grounds must include applicable post-design-life inspection failures or adverse assessments. Internal approvals under rule 3.10, subsequent enhanced inspections and related measures, disabling equipment and cancellation require separate checks.
 
 The two proofs exclusive to technical rules have no separate statutory registration. Article 72 paragraph 5, reporting to higher authorities and fines are outside scope. Independent machine comparison with extracted rules and legal review remain pending. No legislative defect is claimed.
+
+---
+
+## When must a union participate in investigations and negotiations?
+
+[Trade Union Law of the People’s Republic of China](https://fgw.sh.gov.cn/cmsres/a5/a5f076bdd04149498bc651dec82c681b/b7ed9c73b2a91b1dec794c231775af3b.pdf) · `cn_06_006` · [amended 2021-12-24, effective 2022-01-01](https://gsswtzb.gov.cn/theme/show-5214.html). On 2026-12-17 the quoted passages matched the fixed mirror `lexifina/china-law@8cfb75cf/法律/工会法`. The [2026-08-28 catalogue](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records this amendment. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not cover this law. No later amendment or repeal was found.
+
+Module `CnLaw.Semantics.Social.UnionParticipation.CollectiveRights` · Namespace `CnLaw.Semantics.UnionParticipation.CollectiveRights`
+
+| Provision | Conditions and limits | Theorems |
+| --- | --- | --- |
+| 26 | A union may investigate a possible infringement of workers’ lawful rights. Relevant units must assist once the union investigates the matter. A prior finding of infringement is unnecessary. | `cooperation_iff` |
+| 27 | Union participation is mandatory in investigations and handling of work-related casualties or other serious threats to workers’ health. A right to investigate alone does not establish this duty. | `participation_iff`, `inquiry_without_mandatory_participation` |
+| 28 | A stoppage or slowdown triggers the union’s duty to negotiate for workers. If the reasonableness of a demand remains unknown, the unit’s duty to resolve it remains open. | `resolution_iff`, `pending_demand` |
+| 39.1 | Major management and development matters require hearing the union. Meetings on workers’ immediate interests require a union representative. Assess topics beyond the 7 listed categories individually. Both duties can apply. | `listed_meeting`, `other_meeting`, `hearing_without_attendance`, `unknown_unit` |
+| 54.1.3 | Obstructing participation in an investigation of another infringement can meet this item even without a health hazard under Article 27. | `obstruction_iff`, `other_infringement` |
+| 54.1.4 | Refusal to negotiate on equal terms must lack justification. A confirmed refusal with unresolved justification leaves the item open. | `refusal_iff` |
+| 56 | A union staff member must breach this law and harm workers’ or the union’s interests for the common grounds for correction or discipline. Removal under the charter additionally requires seriousness, compensation requires resulting loss. Unknown or out-of-scope roles leave all three open. | `staff_basis_iff`, `staff_outside`, `independent_consequences`, `violation_needed` |
+
+Articles 26, 28 and 39 cover enterprises, public institutions and social organizations. An unknown or unlisted unit leaves the result open. Classify listed topics by substance. Unclassified topics with insufficient evidence remain open.
+
+Article 54 tests only the two listed grounds, without deciding government action. Article 56 assumes the same wrongful act throughout, leaving sanction selection, damages amounts and criminal liability outside scope. These are partial models pending independent text comparison and legal review. No legislative defect is claimed.
 
 ---
 
@@ -29417,6 +31805,29 @@ Under `CnLaw.Semantics.Social.Pension`, `FlexibleRetirement` checks retirement m
 
 ---
 
+## Workplace hazards, evacuation and the conditions for cutting power
+
+The [Work Safety Law of the People’s Republic of China](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml) (`cn_06_016`) took effect on 2002-11-01. The [amendments adopted on 2021-06-10 took effect on 2021-09-01](https://www.mem.gov.cn/hd/gzly/lyhf/202110/t20211013_399934.shtml). The [decision of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) took effect upon promulgation and left the provisions cited here unchanged.
+
+On 2026-12-17 we checked the quotations against the Ministry of Emergency Management text. They match the pinned mirror `lexifina/china-law@8cfb75cf/法律/安全生产法`. The introduction to Article 65 ends with a half-width colon on the Ministry website and a full-width colon in the mirror. We quote only two clauses from paragraph 1, item 3.
+
+Module `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponse`, namespace `CnLaw.Semantics.WorkplaceSafety.HazardResponse`. Each assessment concerns the same event and the relevant parties. Enter unresolved or conflicting evidence as undetermined. A negative result concerns only the condition tested and establishes no exemption from liability.
+
+| Provision | Facts and legal effect | Proof |
+| --- | --- | --- |
+| 46(1)–(2) | Safety managers who cannot handle a problem found on inspection must promptly report it to the responsible person in their unit. For a major accident hazard, permission under this paragraph to escalate to the competent regulator requires an actual report under the preceding paragraph and a failure to respond promptly. A duty alone does not establish performance. | `internal_trigger`, `escalation_iff`, `duty_without_report` |
+| 55(1) | Workers who discover an emergency directly threatening personal safety may stop work. Evacuation also requires checking whether feasible emergency measures were taken beforehand. Cases with no feasible measure require individual assessment. | `stop_and_leave` |
+| 55(2) | In that emergency the unit may neither reduce wages, benefits or other entitlements nor terminate its employment contract with the worker because the worker stopped work or took emergency evacuation measures. Causation is assessed separately. Both results remain open if the relationship or action is unconfirmed. | `evacuation_protection`, `stop_protection`, `inconsistent_cause` |
+| 59 | Discovery of an accident hazard or another unsafe factor requires an immediate report to either the on-site safety manager or the person in charge of the unit. | `immediate_routes` |
+| 61 | Dispatched workers used by the unit have both the Article 55 right to stop and the Article 59 reporting duty, each subject to its own trigger. Both remain open under this route unless the dispatch relationship is confirmed. | `dispatched_duties` |
+| 65(1)(3) | If safety cannot be assured before or during removal of a major hazard, the regulator must order withdrawal from the danger area and temporary suspension of operations or cessation of use of relevant facilities or equipment. Resumption requires removal and approval after review. Claimed post-removal approval despite non-removal leaves the result open. | `unsafe_major`, `recovery_review` |
+| 70(1) | The competent regulator must have lawfully ordered suspension of operations, construction or use of relevant facilities or equipment over a major hazard. Refusal, real accident risk, safety safeguards and approval by the department’s principal head are all required for the power measure. Written notice to the supplier is checked separately. | `power_iff`, `outside_order` |
+| 70(2) | Count completed hours from notice to the operator until cutoff. Normally at least 24 hours are required. No advance notice counts as 0. Both 0 and 23 fall short, while 24 and 25 suffice. An emergency endangering production safety waives only the lead time. With all other conditions met and timing unknown, the result stays open unless the exception is confirmed. | `advance_iff`, `notice_boundary`, `cutoff_iff`, `urgent_limit`, `missing_lead` |
+
+Emergency evacuation under Article 55 paragraph 2 is established separately. Missing evidence about paragraph 1 measures alone cannot defeat protection. A duty to issue orders under Article 65 does not prove an Article 70 order was issued. Real accident risk alone does not establish urgency. Other enforcement measures, lifting measures and penalties are outside scope. Article 24 staffing remains covered by the existing [sector and workforce test](../../CnLaw/Semantics/Social/CareAndAccess/Work.lean#L118) without a new registration.
+
+---
+
 ## Atomic Energy Law · Nuclear fuel licensing, nuclear security rectification, nuclear import commitments and radioactive material thresholds
 
 [PRC Atomic Energy Law](http://www.npc.gov.cn/npc/c2/c30834/202509/t20250912_447757.html) (adopted 2025-09-12 at the 17th Session of the Standing Committee of the 14th NPC, Presidential Order No. 51, effective 2026-01-15). [Model](../../CnLaw/Semantics/Ecology/AtomicEnergy/LiabilityAndControl.lean) module `CnLaw.Semantics.Ecology.AtomicEnergy.LiabilityAndControl`; the [coverage register](../../data/semantic_coverage/atomic-energy.json) registers `cn_07_025` Arts. 23, 41, 52, 54, 55, 56 and 61 for the first time (with Art. 50(1) and Art. 58 cross-referenced in supporting sources and commentary).
@@ -29492,6 +31903,27 @@ The model reads 擅自 as acting without the relevant approval. The scope and pr
 
 ---
 
+## Which land qualifies as black soil land and who must protect it?
+
+The [Black Soil Protection Law of the People’s Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019525.shtml) (national catalogue ID `cn_07_021`) was adopted on 2022-06-24 and took effect on 2022-08-01. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 lists the 2022 enactment. A paragraph-by-paragraph web comparison found matching text for all 6 articles in the Ministry of Ecology and Environment publication and the pinned mirror. Both print “修恢复” in Article 4. The quotation preserves that wording.
+
+[Part XII of the amending decision of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) changed only Article 10, paragraph 3 of the Black Soil Protection Law, leaving the other provisions cited here unchanged, so we will address Article 10 separately once the revised text is in the repository.
+
+Module `CnLaw.Semantics.Ecology.BlackSoil.Protection`, namespace `CnLaw.Semantics.BlackSoil.Protection`. Each assessment concerns the same parcel or matter. Facts can be established, negated or undetermined. Missing or conflicting evidence on a fact leaves it undetermined. An independently disproved requirement can still defeat a conjunction.
+
+| Provision | Facts and limits | Proofs |
+| --- | --- | --- |
+| Art. 2 para. 2 | Check the relevant areas of Heilongjiang, Jilin, Liaoning and Inner Mongolia. Cultivated land must have good soil properties, high fertility and black or dark black humus topsoil. Use verified full provincial names. Unknown location leaves the result open when all other conditions hold. | `current_iff`, `unknown_province` |
+| Art. 4 para. 2 | Former black soil land that has ceased to be cropland may still qualify in principle for inclusion for restoration. Confirmed impossibility is an exception. Unresolved feasibility leaves the exception open. Actual boundaries require separate findings. | `restoration_iff`, `lost_cropland` |
+| Art. 5 para. 2 | Reuse the soil assessment under Article 2 for the same parcel and check for a deep black soil layer. The result concerns the duty to designate permanent basic farmland under prescribed standards. Actual designation requires separate verification. | `designation_iff` |
+| Art. 17 paras. 2, 3 | Rural collective economic organizations, villagers’ committees and villagers’ groups supervise contractors’ reasonable use for agreed purposes and protection. Check separately for conduct requiring intervention. Collectives also share duties of reasonable use, infrastructure development, suitable techniques and maintenance with agricultural enterprises, farmers’ cooperatives, households and other qualifying parties. Other parties require independent grounds. | `supervision_iff`, `care_iff` |
+| Art. 21 paras. 1, 2 | Construction requires genuine necessity, strict lawful approval and replacement cropland comparable in quantity and quality. Actual occupation triggers a check of stripping and compliance with standards. Separately check whether the project entity prepared a reuse plan and filed it with the natural resources authority. A wrong party leaves plan compliance open. Claims of compliant stripping or filing despite denial of the underlying step leave the respective result open. | `exception_iff`, `performance_iff`, `approval_not_prerequisite`, `conflicting_records`, `wrong_party` |
+| Art. 31 para. 3 | Withholding cropland protection subsidies is discretionary where an agricultural operator breached a duty and persisted after criticism and education. A claim of continued failure after education coupled with denial of education or breach leaves the result open. | `discretion_iff`, `education_boundary`, `disputed_failure` |
+
+Article 17 distinguishes supervisors from contractors. Contractual land rights alone do not establish operator status. Article 5 para. 1 specifies agricultural production uses and Article 21 addresses construction. The model infers no blanket ban on all changes of use. Thickness thresholds, nearby reuse destinations, local procedures and penalties remain outside scope. The existing trade topic covers Articles 20, 32 and 37. The national audit already examined filing and sanctions under Articles 21 and 33.
+
+---
+
 ## Black Soil Protection Law · Excavation and illegal trade
 
 [PRC Black Soil Protection Law](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019525.shtml), adopted 2022-06-24, effective 2022-08-01. Module `CnLaw.Semantics.Ecology.BlackSoil.Trade`, theorem prefix `CnLaw.Semantics.BlackSoil`.
@@ -29536,6 +31968,30 @@ These author checks await independent comparison against the source provisions a
 
 ---
 
+## Packaging design, waste recovery and labelling on resale
+
+The [Circular Economy Promotion Law of the People's Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673624.shtml) (`cn_07_015`) took effect on 2009-01-01. The [amendment](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_595519) took effect on 2018-10-26. On 2026-12-17 the quoted passages matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/循环经济促进法`. The module and namespace are `CnLaw.Semantics.Ecology.CircularProducts.Marketing`.
+
+Article 1242 of the [Ecological and Environmental Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e81fe47c6817477da98d33f96fdd11a3.html), effective 2026-08-15, does not list this law among the repeals. Article 1227 refers to this and other laws for green and low-carbon duties where that section provides no administrative penalty. Article 1224 separately addresses producers and operators breaching mandatory limits on excessive packaging. The design check does not determine that penalty. The [2026-08-28 list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records the 2018 amendment. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) did not amend this law. No later revision was found.
+
+| Article, paragraph and item | Test and limits | Proofs |
+| --- | --- | --- |
+| 19.3 | Packaging standards apply at design. Waste of resources or pollution caused by excessive packaging is checked separately. Harm need not occur before noncompliance can be established. | `standard_independent`, `packaging_risk` |
+| 37.3 | A waste recovery market must meet environmental, safety, fire and any other applicable requirements. Passing the three named checks leaves the result open if the rest remain unverified. | `market_iff`, `market_open` |
+| 38.1 | Waste electrical and electronic products, scrapped motor vehicles and vessels, waste tyres and spent lead-acid batteries each qualify. Other specified products need separate evidence. Either dismantling or reuse triggers compliance with applicable laws and administrative regulations. | `named_suffices`, `other_products` |
+| 39.1 | Recovered electrical and electronic products sold after repair must meet reuse standards and visibly identify the product as reused. | `repaired_sale_iff` |
+| 39.2 | When dismantling and recycling are needed, the product must be sold to a qualified dismantler. Delivery to a dismantler alone leaves fulfilment open if its qualifications are unknown. | `transfer_iff`, `qualification_matters` |
+| 40.2 | For remanufactured or refurbished goods sold, quality must meet state-prescribed standards and the corresponding category must be prominently marked. | `resale_iff` |
+| 39.1, 40.2, 56.1.1–56.1.2 | A correct but inconspicuous label fails the sales requirement without satisfying literal absence. Whether a label for the other category alone counts as missing remains unresolved. | `inconspicuous_reuse`, `inconspicuous_resale`, `wrong_label`, `missing_iff` |
+| 56.1 | For a confirmed seller, either listed act in violation of this law requires the local market regulator to order correction within a time limit. If the seller is unconfirmed, only the conduct is assessed. | `correction_iff`, `seller_unverified` |
+| 56.1 | Licence revocation requires an actual order and failure to correct by the deadline. A reported default without an order leaves revocation unresolved. Compensation for loss caused does not require default. | `revocation_iff`, `inconsistent_order`, `loss_without_delay` |
+
+Each assessment concerns the same object. Facts may be confirmed, disproved or unresolved. External evidence determines classification, applicable standards, label placement, the basis for a violation, orders, default and causation of loss. Article 56 paragraph 1 item 1 adds no repair condition. Item 2 is tested by category. Placement is assessed only for an existing label. The model reads the label as corresponding to the actual category. Treatment of mislabelling for sanctions awaits legal review. The counterexamples test inferences and establish no legislative defect.
+
+Mandatory recovery, use and harmless disposal under Article 15 are covered by `WasteRecovery.Duties`. The Article 56 fine range is covered by `FixedFine.CircularEconomy`. Neither proof set is duplicated or registered here. Independent comparison with the statutory text and legal review remain pending.
+
+---
+
 ## Coal Law · Resource Recovery, Safe Mining, and Mine Zone Protection
 
 PRC Coal Law (`cn_07_010`, adopted 1996-08-29, effective 1996-12-01, fourth amendment adopted and effective 2016-11-07; [NPC Active Laws Catalog](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf) · [2016 Amendment Decision, Presidential Order No. 57](http://www.caac.gov.cn/XXGK/XXGK/FLFG/201611/t20161117_40678.html) · Official Gazette of the NPC Standing Committee 2016 No. 6, pp. 1025–1029). Module [`CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection`](../../CnLaw/Semantics/Ecology/CoalLaw/MiningAndProtection.lean), namespace `CnLaw.Semantics.CoalLaw`.
@@ -29567,6 +32023,31 @@ PRC Coal Law (`cn_07_010`, adopted 1996-08-29, effective 1996-12-01, fourth amen
 
 ---
 
+## Coal mine construction, production, supply and work in mining areas
+
+[Coal Law of the People’s Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/200802/t20080202_117973.shtml) · `cn_07_010`. Originally effective 1996-12-01. The [fourth amendment](https://www.caac.gov.cn/XXGK/XXGK/FLFG/201611/t20161117_40678.html) took effect on 2016-11-07. See the [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=26). Quoted passages match the pinned mirror.
+
+Module `CnLaw.Semantics.Ecology.CoalLaw.ProductionTrade` · Namespace `CnLaw.Semantics.CoalLaw.ProductionTrade`
+
+| Provision | Facts and effects | Proofs |
+| --- | --- | --- |
+| 18(1) | Lawful land procedures are required. Expropriation also requires both land and resettlement payments and arrangements for displaced residents. With procedures complete but land compensation unpaid, uncertain expropriation leaves compliance open. | `taking_iff`, `taking_uncertain` |
+| 20 | Check acquisition before production and the prohibition on unlicensed production at the time examined separately. A later permit does not change the earlier facts. | `later_permit` |
+| 21 | Does the national importance requirement qualify both kinds of coal? Both readings agree when importance is established and diverge for scarce coal lacking that importance. | `scarce_scope_diverges`, `important_convergence` |
+| 32 | Bureau directors, mine managers and other principal officers must observe safety rules, strengthen management, implement the responsibility system and take effective preventive measures. Conflicting classifications of the same office remain unresolved. | `manager_duties`, `conflicting_role` |
+| 33(1) | Even at a licensed mine, missing either safety education or training bars an employee from work. If education is complete but training unverified, the result remains open. | `permit_no_substitute`, `training_pending` |
+| 43(1)–(2) | Coal supplied to users by mining or trading enterprises must meet the applicable national or industry standard and match both grade and price. Mixing in impurities, adulteration and passing off inferior coal are tested independently. Any one triggers the prohibition. | `trader_quality`, `abuse_clear_iff` |
+| 44 | Even when all three checks pass, contractual nonconformity causing user loss triggers compensation. An unconfirmed or out-of-scope supplier, or loss attributed to nonconformity despite full conformity, leaves the result open. | `contract_alone`, `supplier_unconfirmed` |
+| 52(1)–(2) | Potentially dangerous work in the extraction zone requires prior mine consent, coal authority approval and safeguards. In the wider mine area, units building public works or other projects must consult and reach agreement with the mine before construction. Check both paragraphs when both apply. | `agreement_independent`, `agreement_no_approval`, `consent_pending`, `risk_pending` |
+
+### Questions for legal review
+
+- Article 21 compares a shared modifier with one applying only to special coal. The latter is a grammatical hypothesis. Article 3 of the [interim rules on special and scarce coal](https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=18937) includes economic importance in a joint definition. Whether the hypothetical case can occur needs review. Article 11 imposes further project restrictions outside this model.
+- Articles 32–33 cover management and employee duties. Check separate examinations, qualifications for special operations and full-time appointments under Articles 21–22 of the [Coal Mine Safety Regulation](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/xzfg/202602/t20260203_594029.shtml).
+- Unverified or conflicting evidence stays open. The applicable standard and causal loss require external findings. Article 43(1) covers the first sentence only. Article 52 tests completion before work, leaving the relative order of the three steps outside the model. No overall permission or penalty follows. The existing Article 52/62 penalty comparison is unchanged.
+
+---
+
 ## Deep Seabed Area Resources Exploration and Development Law · Permits, Contracts and Tiered Liability
 
 [PRC Deep Seabed Area Resources Exploration and Development Law](http://www.npc.gov.cn/npc/c2/c10134/201905/t20190521_290521.html), adopted 2016-02-26 by the 19th Session of the 12th NPC Standing Committee, effective 2016-05-01 (sole current edition, unamended; verified verbatim against the pinned mirror `lexifina/china-law@8cfb75cf` with no textual divergence). Module [`CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability`](../../CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean), theorem prefix `CnLaw.Semantics.DeepSeabed`.
@@ -29586,6 +32067,30 @@ Fines use exact integer fen (1 CNY = 100 fen) with closed endpoints. Elapsed wor
 **Prior work backfilled**　(1) [PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) formalized the Art. 25(1) CNY 100,000–500,000 fine band for exploration/development without a permit or ISA contract in `CnLaw.Semantics.Administrative.FixedFines.Ecology` (`CnLaw.Semantics.FixedFine.SeabedContract.admissible_iff`), backfilled once under Art. 25 without duplication; (2) [PR #1718](https://github.com/lean-cn-law/lean-cn-law/pull/1718) proved National Audit item #37 (`CnLaw.Findings.NationalAudit.Ecological.deepSea_art11_art26_no_damage_breach_unpenalized`, the gap between Art. 11's "likely to occur" emergency duty and Art. 26's "causing damage" penalty prerequisite), backfilled once under Art. 26.
 
 **Legal review requested**　(1) Practical boundary between "major change" (Art. 10(1)) and general "change" (Art. 10(2)) under the Licensing Measures and ISA contract practice; (2) Art. 23(1) cites Art. 9(2) yet item (2) lists only contract breach without personnel safety breaches (Art. 9(4) refers to work safety and labor protection laws — confirm whether `constructiveLeave` or a statutory gap); (3) Art. 26 cites only Arts. 9(3), 11, and 12 and requires actual damage, leaving Arts. 13 (environmental baseline/monitoring) and 14 (biodiversity) without a direct administrative fine in this statute — confirm doctrinal classification against companion rules and contract remedies.
+
+---
+
+## Desertification control projects from filing to compensation
+
+The [PRC Law on Prevention and Control of Desertification](https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673626.shtml) (`cn_07_012`) took effect on 2002-01-01. This topic cites the amended text effective 2018-10-26 in the national catalogue. On 2026-12-17 we compared the cited passages on the Ministry of Ecology and Environment website with the pinned mirror `lexifina/china-law@8cfb75cf/法律/防沙治沙法`. They agree. [Part 10 of the amendment decision effective on promulgation on 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) merged and amended former Article 11 paragraphs 2 and 3 and amended Article 46, leaving the provisions below unchanged.
+
+Module `CnLaw.Semantics.Ecology.Desertification.Project`, namespace `CnLaw.Semantics.Desertification.Project`.
+
+Can an operator who already holds land use rights omit the treatment agreement from a for-profit application? Article 26 paragraph 1 addresses prior acquisition of rights. Paragraph 2 separately lists the attachments. An existing use right removes the first trigger, but the filing remains incomplete without the agreement.
+
+| Provision | Conditions and result | Proof |
+| --- | --- | --- |
+| Art. 10 para. 1 | Control activities must follow the plan. The separate development or use route requires a location within desertified land. | `planning_iff` |
+| Art. 24 para. 2 | For public-interest projects the forestry and grassland department or another competent department of a local government at county level or above must provide both a site and free technical guidance. Performance remains unresolved unless both project and authority qualify. | `support_iff` |
+| Art. 25 para. 1 | Holders of use rights over desertified state land and holders of contractual management rights over desertified farmers’ collective land must treat it. Genuine inability permits delegation or cooperation. Either arrangement requires an agreement specifying rights and duties even when capacity remains unknown. | `holder_scope`, `agreement_independent` |
+| Art. 26 paras. 1 and 2 | Operators initially holding neither right must first contract with the owner or user and lawfully acquire use rights. Before work starts, for-profit operators must apply to the project locality’s forestry and grassland department at county level or above or another department designated by the competent government. Attach lawful title evidence, the treatment agreement, a complete plan consistent with the statutory plan and proof of funds. | `prior_duty_iff`, `filing_iff`, `missing_agreement`, `existing_right`, `outside_profit` |
+| Art. 27 items 1–6 | Check boundaries, staged goals and deadline, main measures, water source and quota approved by the local water authority, subsequent use and vegetation care, and any other required details. With all else satisfied, unknown consent leaves the filing unresolved and confirmed absence defeats compliance. | `content_iff`, `water_consent` |
+| Art. 34 para. 1 | Check the cap only for treatment of desertified state land lawfully approved by a government at county level or above. The inclusive ceiling admits 69 and 70 years and excludes 71 or any excess. Unknown duration, unconfirmed approval or collective land leaves this test unresolved. | `ceiling_iff`, `outside_ceiling`, `no_term`, `year_edges` |
+| Art. 35 | Where special ecological protection needs lead to approval of treated land as a nature reserve or a closed protection area for desertified land, the approving authority owes the operator reasonable economic compensation. | `compensation_iff` |
+
+Article 25 remains unresolved if both tenure categories are asserted for one plot or neither qualifying status is established. Failure to establish permission does not imply prohibition. Article 26 applies to for-profit projects. Negation covers both initial rights. Only the trigger for prior acquisition is tested. Agreement terms, actual performance and identity with the attached document require separate evidence. Filing compliance does not decide acceptance, approval or sanctions. Project facts determine further required details. Confirmed absence of further requirements satisfies the final item.
+
+Durations are exact rational years. A value of 0 passes only the cap test. The model determines neither a grant nor an expiry date or compensation amount. Existing module `CnLaw.Semantics.Ecology.Desertification.Treatment` covers adherence to the plan and continued treatment after failed inspection under Articles 28 and 29. Those results are not registered again.
 
 ---
 
@@ -29676,6 +32181,29 @@ Art. 65 uses “and” to list recipients. Art. 72 uses “or” for omissions. 
 
 ---
 
+## Energy conservation in fixed-asset projects and key energy users
+
+The [Energy Conservation Law](https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673623.shtml) (`cn_07_011`) reflects the [second amendment](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html), effective 2018-10-26. On 2026-12-17 the quoted passages on the Ministry of Ecology and Environment website matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/节约能源法`. A search for amendments since 2026-08-28 found no later revision or repeal. The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) did not amend this law.
+
+Article 1242 of the [Ecological and Environmental Code](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e81fe47c6817477da98d33f96fdd11a3.html) brought it into force on 2026-08-15 without repealing this law. Article 1009 provides for energy reviews and joint evaluation of energy use and carbon emissions. Article 1010 requires annual reports and expressly refers to this law to identify key energy users. Article 1227 addresses supplementary penalty grounds. The model does not resolve overlapping sanctions.
+
+Module `CnLaw.Semantics.Ecology.EnergySaving.Management`, namespace `CnLaw.Semantics.EnergySaving.Management`. A negative finding on one ground grants no permission or immunity.
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 15 | Failure to meet mandatory conservation standards bars the developer from starting work and, after completion, from putting the project into operation or use. For government investments it also bars construction approval by the competent authority. | `standards_stages`, `distinct_grounds` |
+| [National Development and Reform Commission Order 31](https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20529), Arts. 3 and 8(2) | The measures on energy reviews and carbon assessment took effect on 2025-09-01. Article 2 scope and the need for review are external findings. A required review omitted or conducted contrary to the rules, or a failed review, bars construction and use after completion. Lawful absence of separate review alone triggers neither bar. A failed review recorded despite no requirement leaves the result open. | `review_alternatives`, `distinct_grounds` |
+| 68(2) | Starting or using a noncompliant project triggers an order to stop the relevant activity and retrofit within a time limit. Referral to the same-level government for closure within its powers additionally requires a production project and either infeasibility or failure to retrofit by the deadline. | `referral_iff`, `nonproductive` |
+| 27(2) | All energy users covered by this provision need consumption statistics and energy-use analysis systems, metering and statistics by category, and truthful and complete data. | `records_iff` |
+| 52(2), items 1 and 2 | Annual aggregate consumption in tonnes of standard coal has inclusive lower bounds and an exclusive upper bound for designation. 4999 falls short. At 5000, 5001 and 9999 designation by a relevant State Council department or a provincial, autonomous region or municipal energy conservation department directly under the respective provincial-level government is required. At 10000 and 10001 designation is unnecessary. Missing consumption leaves status and downstream assessments open. | `key_bands`, `key_edges`, `designated`, `unknown_consumption` |
+| 53, sentence 1 | Each year check delivery of the previous year's report to the energy conservation department. A submission still possible on time remains open. | `annual_iff` |
+| 55(1) | Create the post, appoint a manager with conservation expertise, practical experience and an intermediate or higher technical title, and file with both the energy conservation department and other relevant departments. With all else satisfied, missing evidence of the latter filing leaves compliance open. Confirmed omission defeats it. | `staffing_iff`, `second_filing`, `outside_scope` |
+| 82 | Improper reporting or false content calls for a time-limited correction order. A fine also requires an actual order and failure to correct by the deadline. An overdue record without an order leaves the fine condition open while the correction ground remains separately assessable. | `response_steps`, `inaccurate_report`, `fine_conditions` |
+
+A synthetic project meets the standards but misses a required review. The procedural bar still applies. This does not establish a conflict. Assess each project and user separately and mark conflicting evidence on a fact as undetermined. Article 52 uses a nonnegative numerator and positive denominator for the user's total, independently of project thresholds. Until key status is established, assessments under Articles 53, 55 and 82 stay open. Other reporting defects and false content require separate evidence. Report contents, deadline calculations and fine amounts are outside scope. See [building efficiency](mapping/ecology/building-efficiency.md) for Articles 35, 36, 37, 79 and 80.
+
+---
+
 ## Fishing licences, operating areas and vessel inspection
 
 [Fisheries Law of the People’s Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/202609/t20260908_1165306.shtml) · cn_07_004 · revised 2025-12-27 · effective 2026-05-01 · checked 2026-12-17
@@ -29718,6 +32246,31 @@ Synthetic tests compare mesh sizes 39 and 40 against 40 units and juvenile share
 **Legal review pending**　[National audit item 46](../../reports/national_300_semantic_audit/07_ecological_environment.md#L573) (`10ebf933f47e`) asks who sets the cap. Art. 45(3) does not list juvenile shares. A [Fujian powers and responsibilities list](https://bb.fujian.gov.cn/xxgk/wjgk/202108/W020210825571046661231.pdf#page=5) cites Art. 35(2) of the provincial implementing measures on same-species weight. With 15 kg of juveniles and a hypothetical cap of 1/4, a denominator of 100 kg is within bounds while 50 kg exceeds the cap. Check waters, species, measurement basis and continuing validity locally. No nationwide threshold or legislative defect is inferred.
 
 **Backfill**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771), `CnLaw.Semantics.Administrative.FixedFines.Ecology`, Art. 76(1), prefix `CnLaw.Semantics.FixedFine.Fishery`. Unapproved fishing for listed targets or in a reserve carries CNY 10,000–200,000 or, in serious cases, CNY 200,000–2,000,000. Registered `admissible_iff`, `edges1`, `edges2`, `common_positive_iff` without changing the model.
+
+---
+
+## Island planning, coastal works and territorial sea base points
+
+[Island Protection Law of the People’s Republic of China](https://www.mee.gov.cn/ywgz/fgbz/fl/202303/t20230314_1019567.shtml) · cn_07_016 · adopted 2009-12-26 · effective 2010-03-01. The quoted passages match the fixed mirror `lexifina/china-law@8cfb75cf/法律/海岛保护法`. The [amendment decision of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) took effect on publication and did not change the provisions cited here.
+
+Module `CnLaw.Semantics.Ecology.IslandProtection.PlanningAndWorks` · namespace `CnLaw.Semantics.IslandProtection.PlanningAndWorks`
+
+| Provision | Conditions and limits | Proofs |
+| --- | --- | --- |
+| 9.1 | The State Council’s ocean authority leads national drafting with peer departments and military authorities and submits the plan to the State Council for approval. | `national_route` |
+| 10.1 | The ocean authority of a coastal province or autonomous region leads with both partners. Submission to its own government for approval and filing with the State Council are separate checks. | `provincial_route` |
+| 10.2–3 | A coastal municipality directly under the central government must include the special island plan in its city master plan. The special plan must specify protection measures by category. | `municipal_content` |
+| 24.1 | Land, water and energy assessments and a lawful environmental impact assessment leave the combined result open if compliance with environmental capacity remains unknown. | `assessment_iff`, `capacity_pending` |
+| 25.1 | Ecological safeguards may be built first or alongside the project. Either arrangement still requires prior planning. | `sequence_iff`, `simultaneous_still_needs_plan` |
+| 26.1 | For a building or facility on an inhabited island beach, this removal duty requires both lack of lawful approval and serious damage to the island and surrounding marine ecosystem. Missing evidence alone cannot establish lack of approval. | `demolition_iff` |
+| 16.2, 27.1 | Changing the coastline of an island in a nature reserve is prohibited. On inhabited islands, coastline changes and reclamation links are strictly restricted, including coastline changes outside the express application route. | `reserve_ban_iff`, `other_coast_change` |
+| 27.1 | Where necessary reclamation or enclosure changes the coastline, or a reclamation link is necessary, check submission of the project justification, approved impact report and other required documents, plus sea-use approval. A complete record does not lift the reserve ban. | `application_iff`, `paperwork_iff`, `approval_does_not_displace_ban` |
+| 37.1–2 | The provincial-level government draws the boundary and files it with the State Council’s ocean authority. Works inside are covered regardless of terrain risk. Other activities require a possibility of altering terrain or landforms. | `delineation_iff`, `zone_scope_iff`, `nonwork_risk` |
+| 37.2 | Only necessary works to protect the base point qualify, with scientific review, consent from the State Council’s ocean authority and lawful approval procedures after consent. Filing cannot replace consent. For works, contradictory records denying consent but affirming completion after consent leave both outputs open. | `exception_iff`, `inconsistent_consent`, `consent_alone_insufficient`, `filing_cannot_replace_consent` |
+
+Check one plan or project at a time. Articles 24–27 concern inhabited islands here. The evidence must establish official roles, location, necessity, damage and procedural history. Unknown facts remain open unless another fact decides the condition. The model does not infer location from filing or determine approval validity, penalties, planning bases or project quotas.
+
+The checks cover the specified clauses. Independent comparison with a reviewed statutory snapshot and legal review remain pending. The overlapping checks do not establish a legislative defect.
 
 ---
 
@@ -29867,6 +32420,31 @@ All monetary values use exact integer fen (`Nat`, CNY 10,000 = `1_000_000` fen) 
 Article 21 eligibility is independent of the Article 20 difference. Inputs are assessed totals in integer fen. Project pricing, reasonableness and recoverability require external findings. Allocation after partial recovery and evidentiary standards await legal review. These synthetic tests have no independent Norm comparison yet.
 
 **Prior evidence**　[#1718](https://github.com/lean-cn-law/lean-cn-law/pull/1718) supplied `CnLaw.Findings.NationalAudit.Ecological.renewableEnergy_art29_to_31_zero_loss_collapse` for the shared zero-loss model of Articles 29–31 (review item 24, `7f2b18d2f13b`). Registered once under Article 30 following the original definitions. Zero loss leaves the modeled correction trigger unsatisfied and precludes a positive fine. Other regulatory grounds remain open. No legislative defect is established.
+
+---
+
+## Who may recover sea area use rights and when compensation is due
+
+The [Law of the People's Republic of China on the Administration of Sea Area Use](https://www.mfa.gov.cn/wjb_673085/zzjg_673183/bjhysws_674671/bhflfg/hysyxgfl/202303/P020230313591039690900.pdf) (`cn_07_013`) was adopted on 2001-10-27 and took effect on 2002-01-01. The cited passages in the Ministry of Foreign Affairs copy match the pinned mirror `lexifina/china-law@8cfb75cf/法律/海域使用管理法`. The [NPC catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=26) lists the 2001 enactment. A search for changes after 2026-08-28 found no amendment or repeal. The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not cover this law.
+
+Module `CnLaw.Semantics.Ecology.SeaUseRights.Recovery`, namespace `CnLaw.Semantics.SeaUseRights.Recovery`. See [project approval](mapping/ecology/marine-project-approval.md) for Articles 16–19 and 21.
+
+| Provision | Facts and limits | Proofs |
+| --- | --- | --- |
+| 25(1.1–1.6) | Aquaculture, ship breaking, tourism and recreation, salt and mining, public welfare, and construction including ports and shipyards have inclusive maxima of 15, 20, 25, 30, 40 and 50 years respectively. Tests cover zero, each cap and ±1/d year for any positive integer d. Missing category or duration leaves the result open. | `limit_iff`, `limit_edges`, `missing_limit` |
+| 28(1) | A necessary change must conform to marine functional zoning and be submitted to the original approving government. Even then, actual implementation may lack authorization. | `reporting_iff`, `report_without_authority` |
+| 30(1–2) | Public interest or national security may justify lawful recovery by the original approving government. With actor and procedure verified, recovery 1 day before expiry triggers compensation under this paragraph, recovery at expiry or 1 day later does not. Missing timing cannot establish early recovery. | `compensation_iff`, `early_only`, `missing_offset` |
+| 35(1.1–1.4) | Military use and dedicated wharves for official vessels each qualify. Transport infrastructure including channels and anchorages and public welfare including education, research, disaster mitigation and maritime rescue and salvage must be noncommercial. | `exemption_iff` |
+| 36(1.1–1.3) | Public utilities, major national construction or aquaculture must satisfy the central finance and marine departments’ rules. Both competent departments must approve the same proposal. For aquaculture outside Article 35, financial approval alone is insufficient. | `relief_iff`, `aquaculture_review` |
+| 46(1) | Unauthorized change triggers an order to correct within a time limit, confiscation of illegal proceeds and a fine. Refusal to correct triggers cancellation and recovery by the issuing government. | `misuse_stages`, `issuer_required` |
+| 46(1) | Use the fee due for that area during the unlawful change. Both 5 and 15 times the base are inclusive. Check ±1 fen at each limit for positive bases. A missing base is unresolved. A base of 0 gives only 0 arithmetically. | `band_iff`, `band_edges`, `missing_or_zero` |
+| 48(1) | Unlawful late payment by an annual payer triggers an order to pay within a specified period. Cancellation and recovery by the issuing government additionally require that order and continued refusal within the period. A refusal record conflicting with no order or no default leaves recovery open. | `arrears_stages`, `no_order`, `issuer_required` |
+
+**Authority and evidence.** Article 30 concerns the original approving government. Articles 46 and 48 concern the issuing government. Their identity requires verification. Unverified authority leaves the corresponding compensation or cancellation and recovery question open. Article 30 does not by itself determine compensation for enforcement measures. Both Article 48 stages remain open unless the holder is confirmed as an annual payer.
+
+Classification, mixed uses, analogous uses within open categories, authorization, actual recovery and procedure, and the fee due require external evidence. A ceiling does not determine the grant. Check Article 35 exemption separately from Article 36 relief. A reduction does not imply exemption. Relief for the original use does not establish a base of 0 during misuse. Even with a verified base of 0, arithmetic cannot establish the legality of a zero fine. Compensation amounts and actual sanctions require case review. No legislative defect is asserted.
+
+The [renewal, expiry and removal proposal](https://github.com/lean-cn-law/lean-cn-law/pull/1943) covers Articles 26, 29, 45 and 47. This topic adds no models or registrations for them.
 
 ---
 
@@ -30333,6 +32911,28 @@ Articles 2–6 and 13 of the [SPC interpretation as originally published](https:
 
 ---
 
+## Arbitration agreements, foreign-related tribunals and award review
+
+[Arbitration Law of the People’s Republic of China](https://www.jingyuan.gov.cn/zfxxgk/bmhxzxxgk/bmdw/rlzyhshbzj/fdzdgknr/lzyj/zcfg/art/2025/art_a4a3102929594a33a0352cbcbc1eb04a.html), revised 2025-09-12 and effective 2026-03-01 under Article 96. The cited passages in the Jingyuan county government text match the pinned mirror `lexifina/china-law@8cfb75cf/法律/仲裁法`.
+
+`CnLaw.Semantics.Procedural.Arbitration.ForeignReview` (`cn_09_004`)
+
+| Article | Test and limits | Proof |
+| --- | --- | --- |
+| 27(1,3) | A contract clause or another written agreement before or after the dispute suffices for form. Deemed existence requires an assertion on application, no denial before the first hearing, a tribunal prompt and a record. Silence alone falls short. | `distinct_bases`, `deemed_iff` |
+| 72 | Count 3 calendar months from receipt. Missing or invalid receipt gives no end date. A missing, invalid or non-later filing date leaves the comparison open. The day before and the last day are within the unadjusted period. The next day exceeds it. | `missing_end`, `period_unknown`, `period_order`, `period_edges` |
+| 81(2) | Absent a clear seat agreement, consult the agreed rules. Only if they contain no provision does the tribunal choose in light of the circumstances and convenience of dispute resolution. Unknown rules leave that authority unresolved. | `tribunal_last`, `seat_priority` |
+| 82(1) | For a two-party dispute check the foreign element and written agreement. Maritime disputes need no registration test. Otherwise check each enterprise against the statutory areas. The ad hoc route also requires a Chinese seat, qualified members and adherence to agreed rules. Deemed existence alone supplies no proof of writing. | `enterprise_iff`, `special_iff`, `deemed_without_writing` |
+| 82(1) | For a tribunal constituted under this route, count from the following day through the 3rd working day. File party names, seat, composition and rules with the arbitration association. Insufficient calendar data leaves timing unresolved. | `filing_iff`, `filing_unknown`, `filing_edges` |
+| 83(1,2) | A party must prove a ground verified by a collegiate court panel. Lack of agreement, notice or hearing defects, composition or procedure contrary to rules, or excess of scope or authority can suffice. Other causes preventing presentation must be beyond the respondent’s responsibility. A court finding against the award on public interest grounds independently requires annulment. | `grounds_iff`, `annul_iff` |
+| 84(1,2) | Refusal of enforcement imports Article 83(1) with the respondent bearing proof. A different or unverified role leaves this route unresolved. The independent public interest test concerns enforcement of the award. | `refusal_iff`, `different_roles` |
+
+Article 27 covers form and deemed existence only. Court priority under Article 31 already has a proof. Articles 28 and 42–49 are not registered again. Article 81 covers seat selection order only. Article 82 excludes interim measures and consequences of incomplete filing. Other areas require national designation. Check each party separately. Unverified or conflicting evidence is unknown. Pair proof and verification for the same specific ground in the same proceeding. Failure to establish a ground does not compel dismissal or enforcement.
+
+Article 72 excludes the starting day and uses month end if no corresponding date exists. Holiday extensions and transit are outside this calculation. From 2026-11-30 to 2027-02-28 is 90 days, while 2026-05-01 to 2026-08-01 is 92 days. The earlier 90-day approximation cannot replace calendar months. Filing uses an external workday schedule. Filing on or before formation remains unresolved.
+
+---
+
 ## Arbitration Law, Arts. 42–49 · Constitution, disclosure and recusal
 
 [Statutory text](https://legalinfo.moj.gov.cn/pub/sfbzhfx/zt/2025nzt0120/xcgvxxddzcf/202509/t20250915_525094.html) · `cn_09_004` · Checked 2026-12-16
@@ -30385,6 +32985,30 @@ The model fixes one principal, agent and matter and excludes later ratification.
 Under Articles 62(2) and 89(1), `authorized` checks the verified list of specific grants for acknowledging, abandoning or modifying a claim, settling, bringing a counterclaim or filing an appeal. Acknowledging a claim is distinct from admitting facts. A bare grant of “full authority” yields an empty list (`blanket_denies_all`). By `newly_authorized_iff`, the powers gained are exactly the additions absent from the original list. `grant_one` and `other_unchanged` cover any single addition. Ordinary powers, procedural availability and the ultimate effect of an act remain separate questions.
 
 The caller supplies the variation or termination event under Article 63 independently of the six powers. `outstanding` tracks the party’s written notice to the court and the court’s notice to the opposing party separately (`party_duty_iff`, `court_duty_iff`). After either event both steps must be complete to clear the list (`complete_iff`). This does not determine when the change takes effect.
+
+---
+
+## How do agreements, appearance and deadlines affect ordinary civil proceedings at first instance?
+
+[Civil Procedure Law of the People’s Republic of China](https://ipc.court.gov.cn/zh-cn/news/view-6231.html) (2023 amendment, effective 2024-01-01, `cn_09_003`). See the [catalogue of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) and [effective date](https://www.zqdzfy.gov.cn/uploads/ueditor/file/20250717/1752715122186384.pdf). On 2026-12-17 the quoted passages matched both the Supreme People’s Court text and the pinned mirror.
+
+Module `CnLaw.Semantics.Procedural.CivilProcedure.OrdinaryTrial`, namespace `CnLaw.Semantics.CivilProcedure.OrdinaryTrial`. Each test addresses one condition in domestic ordinary proceedings. Failure of one ground alone cannot establish lack of jurisdiction.
+
+| Provision | Conditions, results and limits | Theorems |
+| --- | --- | --- |
+| 35 | For contract or other property rights disputes, check the parties’ written choice, actual connection, court level and exclusive jurisdiction. The 5 examples allow other places with a verified connection. | `agreement_iff` |
+| 103(3) | For a pending case, urgency and a ruling within 48 hours after acceptance of the application jointly establish that the time limit applies and was met. | `urgent_timely` |
+| 104(2) | Acceptance of a pre-action application starts the clock. Hours 47 and 48 are timely, 49 is late. In both settings a ruling granting preservation triggers the duty to begin enforcement immediately. | `pretrial_clock`, `ruling_edges` |
+| 126 | The court must register a qualifying claim or issue a written ruling declining acceptance if it fails the conditions. Days 6 and 7 are timely, day 8 is late. Notification and appeals are separate. | `filing_routes`, `filing_edges` |
+| 128(1) | The court has 5 days from registration to send the complaint copy. Days 4 and 5 are timely, day 6 is late. The defendant’s 15 days to respond run from receipt. | `separate_periods`, `dispatch_edges` |
+| 130(1) | An objection on day 14 or 15 of the ordinary defence period is timely, day 16 is late. A successful objection requires transfer to a competent court, an unsuccessful one requires dismissal of the objection. Both consequences remain open pending review. | `objection_edges`, `timely_transfer`, `ruling_exclusive` |
+| 130(2), 35 | Absent an objection, a breach of court level or exclusive jurisdiction blocks both routes. Where both limits are respected, a counterclaim can cure improper venue even without written choice. | `common_bar`, `counterclaim_without_writing` |
+| 152 | Count 6 calendar months from registration, using month end if the corresponding day is missing. The baseline for 2024-08-31 is 2025-02-28. After verified adjustments, the preceding day and the deadline are timely, the next day is outside this period. Invalid or reversed dates and missing adjustments leave the result open. | `invalid_start`, `six_calendar_months`, `segment_unknown`, `month_edges` |
+| 152 | Special circumstances requiring more time and approval by the court president permit a 6-month extension. Further extension requires continuing need and higher court approval. Permission alone establishes neither actual extension nor its further duration. | `further_iff`, `president_alone` |
+
+Article 85(2) supports counting only. Externally verified hours and days exclude the starting hour or day and account for applicable holiday, transit and postal rules. The filing review trigger is verified separately. Missing or reversed intervals are unknown. Calculate each trial period separately, starting the approved first extension from the verified original deadline. Under [Article 243 of the Supreme People’s Court interpretation (2022 amendment)](https://www.court.gov.cn/zixun/xiangqing/353651.html), verify the closing event and excluded periods externally, including publication, appraisal, settlement negotiations and handling jurisdictional objections or disputes between courts. Count overlapping days once and include applicable holiday adjustments.
+
+Article 130(2) reuses `CivilAppearance.assess`. Once the defence period has expired, use offset 0 for its first day and verified records of the first objection, substantive appearance, counterclaim and jurisdiction. Absence here means confirmed non-filing. Incomplete evidence cannot establish absence. The effect of a late first objection remains open. Existing modules `Recusal`, `ServiceOfProcessPeriods` and `PreActionPreservation` respectively address recusal decisions under Article 49, the 30 days for public notice under Article 95 and lawful suit or arbitration within 30 days after measures under Article 104(3). These results are excluded from this registration.
 
 ---
 
@@ -30509,6 +33133,30 @@ Article 400 requires questioning the defendant, hearing the views of other parti
 
 ---
 
+## Who reviews an incoming criminal assistance request and who decides?
+
+The [PRC Law on International Criminal Judicial Assistance](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3517145.html) was adopted and took effect on 2018-10-26. See the [National People's Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf). On 2026-12-17 the cited passages were checked against the Hengqin government publication and the pinned mirror. The Article 14 introduction ends in a full-width colon on the government page and an ASCII colon in the mirror. The quotation stops before this mark. Item numbers and terminal separators are omitted from item excerpts.
+
+Module `CnLaw.Semantics.Procedural.InternationalCriminalAssistance.IncomingRequests` (`cn_09_010`). Each test concerns the same request and matter. Unknown or disputed facts remain undetermined. A negative result concerns only the condition tested.
+
+| Provision | Test and boundary | Theorems |
+| --- | --- | --- |
+| 4(2)–(3) | Harm to protected interests or a breach of basic legal principles triggers a prohibition. A separate bar applies to covered proceedings in China by foreign institutions, organizations or individuals without competent authority consent. An unknown or out-of-scope actor gives an undetermined result. | `substantive_bar`, `domestic_limits` |
+| 13(1)–(3) | Absent treaty rules on content, check all seven items and materials. Only absence of a treaty adds the reciprocity undertaking. Chinese translations cover both request and attachments unless a lawful alternative under Article 3(3) is used, in which case check compliance with it. | `no_treaty_iff`, `silent_treaty`, `translation_paths` |
+| 14, items 1–7 | Any ground permits refusal. Item 2 tests domestic proceedings and limitation at receipt. Under item 5 either discriminatory purpose or the corresponding risk of unfair treatment suffices. Item 7 requires an independently established basis. | `discretion_iff` |
+| 15(1)–(2) | The liaison authority reviews form and content. With everything else compliant under the default rule, a missing attachment translation changes mandatory referral to a possible request for supplementation or resubmission. Manifest harm independently permits direct refusal even for compliant papers. | `intake_routes`, `attachment_matters` |
+| 16(1), items 2–3 | After review, a finding that refusal is required in whole or in part entails returning the papers with reasons. A purely military offence permits refusal but cannot supply that finding. Conditional execution requires communication via the liaison authority, acceptance and a written assurance. | `refusal_scope`, `discretion_without_decision`, `conditional_sequence` |
+| 44(1)–(2) | At expiry, continued need for sealing, seizure or freezing requires a fresh foreign request to the liaison authority. A foreign release decision calls for prompt lifting by the handling authority after notice through the competent authority. Conflicting instructions leave both results open. | `renewal_boundary` |
+| 53 | Return may be approved with reliable and sufficient evidence and a favorable legal review by the competent authority. Separately test whether deductions precede return and concern reasonable execution expenses. | `return_and_costs` |
+| 54 | For incoming confiscation or return requests, the liaison authority may seek sharing jointly with the competent authority. Both must negotiate the amount or proportion with the foreign state. A proposal alone sets no share. | `proposal_without_terms`, `sharing_procedure` |
+| 56(1)–(2) | Transfer abroad requires nationality, dual criminality, a final judgment, written consent and both states’ consent. Proxy consent also requires necessity. Commutation of a suspended death or life sentence to a fixed term by request time removes only that ground. Less than one year remaining, pending litigation in China or other unsuitability may still justify refusal. | `transfer_iff`, `term_edges`, `term_unknown`, `commutation` |
+
+The expiry under Article 44 is supplied externally. A new request does not extend the measure automatically. Article 56 compares remaining days at request time with a verified calendar year on the same basis (365 or 366 days). One day below triggers this ground, equality and one day above do not. Missing or invalid spans leave the comparison open. A finite remainder reported for an uncommuted suspended death or life sentence leaves the refusal assessment open.
+
+The [2024 trial implementation provisions](https://www.hunan.gov.cn/zqt/zcsd/202405/t20240513_33300169.html) (Articles 2, 4–5, 16–17 and 20–21) provide context for document review, referral and decisions. The model leaves treaty applicability, factual assessments, exercise of discretion and the choice of remedy to reviewers. It does not decide specific service or evidence procedures, or repeat Articles 33, 63 or 64. No legislative defect is claimed.
+
+---
+
 ## International Criminal Judicial Assistance Law, Articles 63 and 64: post-transfer detention pending conversion and timing continuity (pending legal review)
 
 [PRC International Criminal Judicial Assistance Law](https://flk.npc.gov.cn/) (adopted and effective 26 October 2018, `cn_09_010`; verified 15 December 2026).
@@ -30538,6 +33186,33 @@ Module `CnLaw.Semantics.Procedural.InternationalCriminalAssistance.TransferDeten
 - Article 25(2) gives the court discretion in remaining ordinary trials. See `permission_iff`, `ordinary_age` and `acceptance`. Under CPL Art. 35(1) and Legal Aid Law Art. 24, the individual or close relatives may apply if hardship or another reason prevented retention. The general application route requires filing and a positive eligibility finding for a duty to assign counsel (`application_iff`). Application and notice can coexist. Financial circumstances do not change notice (`notice_independent`).
 - `overlapping` proves that concurrent grounds produce one notice duty. The model makes no claim about how many lawyers may be assigned. `none_iff` covers every empty result, either retained counsel or no mandatory ground outside an ordinary trial. Other discretionary grounds such as interpretation Art. 48, validity of proxy requests, deadlines, lawyer qualifications, refusal and replacement are outside scope.
 - The age example excludes local rules and defense coverage pilots. Where applicable, [the 2017 pilot measures](https://www.court.gov.cn/fabu/xiangqing/62912.html), Art. 2(3), require notice even in other ordinary first-instance cases without retained counsel. Check time and place separately before applying the statutory baseline.
+
+---
+
+## Time limits, extensions and access to counsel in criminal proceedings
+
+The [Criminal Procedure Law of the People's Republic of China](https://wb.flk.npc.gov.cn/flfg/PDF/da00605597e54c3099cf628755a26e67.pdf) (national identifier `cn_09_001`) is used as amended for the third time in 2018, effective 2018-10-26 under [Presidential Order No. 10](https://www.spp.gov.cn/spp/zdgz/201810/t20181026_396789.shtml). The excerpts match both the NPC Standing Committee Gazette and the pinned repository text. Module `CnLaw.Semantics.Procedural.CriminalProcedure.CustodyLimits`, namespace `CnLaw.Semantics.CriminalProcedure.CustodyLimits`.
+
+| Article | Question and boundary | Proof |
+| --- | --- | --- |
+| 39(3) | During investigation of crimes endangering national security or terrorist crimes, defense counsel needs the investigating authority's permission to meet a detained suspect. Even with permission, check separately whether the authority notified the detention center in advance. | Existing `DefenseMeeting.permission_iff` newly registered, new `notice_independent` |
+| 79(1)–(2) | Compare the same duration against 12 months for release on guarantee pending trial and 6 for residential surveillance. The endpoint is within the cap. Actual expiry independently requires prompt lifting, as does finding that criminal responsibility should not be pursued. | `measure_limits_iff`, `expiry_suffices` |
+| 91(1)–(2) | Where police consider arrest necessary, the ordinary submission period is 3 days after detention. Special circumstances allow 1 to 4 extra days. A major suspect involved in itinerant, repeated or joint offending may qualify for up to 30 days in total. Each route is checked separately. | `submission_iff`, `no_increment_evidence`, `extended_iff` |
+| 91(3) | The procuratorate has 7 days after receiving the written request to decide. With 2 days for submission and 8 for review, the total is 10 yet review is late. | `separate_clocks` and the following counterexample |
+| 119(2) | A single summons or compelled appearance meets the cap through 12 hours. Beyond 12 through 24 hours, both the statutory assessment of exceptional gravity and complexity and the need for detention or arrest are required. A further 1 second exceeds the limit. | `summons_bands`, `summons_unknown` |
+| 156 | Investigative custody after arrest starts with 2 months. Complexity, inability to finish at expiry and approval by the next higher procuratorate allow 1 extra month. | `initial_iff` |
+| 158(1), items 1–4 | Remote areas with extremely difficult transportation, itinerant offending, and wide scope with difficult evidence collection each require a major and complex case. Major criminal group cases are listed separately. Any category, inability to finish at Article 156 expiry and provincial procuratorial approval or decision allow 2 more months. | `provincial_iff` |
+| 159 | A possible fixed term of 10 years (120 months) meets the threshold, as does a heavier penalty. A further 2 months require actual expiry of the Article 158 extension, continued inability to finish and fresh provincial procuratorial approval or decision. | `ten_years`, `further_iff`, `final_stage_threshold`, `no_substitution` |
+
+**Reading the results**
+
+Verify actors, subjects and stage from the case file first. Article 79 concerns measures imposed on suspects or defendants by courts, procuratorates or public security organs. A local comparison cannot establish legality where actors fall outside the rule or records conflict. Unknown facts remain open unless other facts determine the answer. `missing_periods` rules out affirming compliance without duration evidence.
+
+Apply Article 105 and other relevant rules separately to starting points, transit and holidays. Supply counted seconds or the smallest whole number of days or calendar months covering the counted interval. Never truncate excess time. The wording on maximum durations, periods within a limit and authorized extensions includes the endpoint. No date conversion is performed. Verify actual Article 156 expiry and the Article 158 extension separately before considering successive stages. Article 157 postponement and Article 160 recalculation or unresolved identity require separate review.
+
+**Related procedures**
+
+Under Articles 80 and 200 of the [public security rules for criminal cases](https://www.nia.gov.cn/n741440/n741587/n1316094/n1459238/c1460628/content.html) (2020 amendment), the 24-hour limit requires approval by the head of a county-level or higher public security organ for compelled appearance and by the head of the handling department for summons. Articles 148–150 specify submission procedures. The model checks statutory conditions and durations only. It cannot establish actual authorization or resolve disguised confinement under Article 119(3). The counterexample identifies an error in pooling time limits and provides no evidence of a statutory defect.
 
 ---
 
@@ -30649,6 +33324,32 @@ The [Lean model](../../CnLaw/Semantics/Procedural/Extradition/HandoverAndAuthori
 
 ---
 
+## Which facts change the review of an extradition request?
+
+The [Extradition Law of the People's Republic of China](https://www.fuxin.gov.cn/content/2020/401131.html) (national catalogue `cn_09_006`) was adopted and promulgated on 2000-12-28 and took effect that day under Article 55. The [list of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) as of 2026-08-28 lists the 2000 enactment. The text of the 8 selected articles matched the Fuxin municipal government's publication paragraph by paragraph.
+
+Module `CnLaw.Semantics.Procedural.Extradition.RequestAssessment`. Article 7 checks necessary conditions only. Refusal grounds, treaties and procedure require separate review. Article 48 changes direction and concerns China's request for provisional measures abroad.
+
+| Article | Scenario and boundary | Proof |
+| --- | --- | --- |
+| 7(1)–(2) | Both countries must criminalize the conduct. For prosecution, each must allow at least 1 year of fixed-term imprisonment or a heavier penalty. For enforcement, at least 6 months must remain when the request is made. A count with 5 months remaining can benefit from another with 6 months only if both meet dual criminality. | `prosecution_iff`, `enforcement_iff`, `sentence_edges`, `coverage_iff` |
+| 8, items 1–8 | Any ground requires refusal. Items 2 and 6 use the situation at receipt. A purely military offence or a bar to criminal liability under either country's law suffices. A promise of an opportunity for retrial in person after extradition removes only the ground based on judgment in absentia. Chinese nationality still requires refusal. | `mandatory_iff`, `promise_limited` |
+| 9, items 1–2 | Discretion arises from Chinese jurisdiction together with proceedings underway or in preparation, or from humanitarian unsuitability due to age, health or other reasons. Neither ground determines the actual decision. | `discretion_iff` |
+| 26, items 1–2 | The Supreme People's Court must approve a ruling it finds consistent with the law and treaty. Otherwise it may vacate and remand or change the ruling directly. A different reviewing body yields an undetermined result. | `review_fork` |
+| 28(1) | After approval or modification, transmission to the Ministry of Foreign Affairs on counted day 7 from the ruling with simultaneous service on the person is timely. Day 8 is late. | `delivery_iff`, `delivery_edges` |
+| 29(1)–(2) | On receipt of an eligibility ruling the Ministry must refer the decision to the State Council. Receipt of a non-extradition ruling requires prompt notice to the requesting state. A remand alone combined with recorded receipt of an approval or modification leaves both duties undetermined. | `referral_iff`, `remand_receipt_conflict` |
+| 31(2) | After detention by public security authorities, 30 full days without Ministry receipt of a formal request trigger revocation. An actual 15-day extension on foreign request moves this to 45 days. If requested but unconfirmed, the result is undetermined after 30 through 44 complete days without receipt. | `detention_limits`, `detention_edges`, `detention_unknown`, `extension_matters` |
+| 48 | In an emergency before a formal request, China may request provisional measures through diplomatic channels. Other channels require the requested state's consent. This creates no inference that the foreign state must act. | `provisional_iff`, `unknown_channel` |
+
+### Inputs and limits
+
+- Each assessment concerns one request, review round or detention. Facts may be established, negated or undetermined. Article 8 risks, Article 9 humanitarian assessments, treaty compliance and ruling content require external findings. The two refusal tests remain separate. Discretion cannot cancel a duty.
+- Both lower limits are inclusive. Use completed months, with 1 year equal to 12 months for comparing sentence lengths. No fixed day conversion applies. Enter the maximum available fixed term, 0 if unavailable, and leave unknown lengths unresolved. Heavier penalties are assessed separately. Unknown purpose leaves the penalty test unresolved.
+- The applicable calendar and starting point are external. Article 28 counts full days preceding transmission, so day 7 corresponds to 6. Transmission compliance and actual receipt are separate. Article 31 counts complete consecutive days without receipt. Receipt on day 30 leaves 29 complete days. Later receipt after 30 full days does not erase an earlier trigger. An extension recorded despite a confirmed absence of a request yields an undetermined result.
+- The model leaves aside Article 18 supplementation, release after overdue supplementation, Article 25 reporting and submissions, and existing work on Articles 36, 38, 40, 42, 43 and 52. Article 29 stops at referral or notice. It does not infer a State Council decision or delegation effects. The separate model of Articles 63 and 64 of the International Criminal Judicial Assistance Law concerns provisional custody during transfer of sentenced persons. No detention period is imported across laws. This topic makes no finding of legislative defect.
+
+---
+
 ## Providing foreign law and assisting the court
 
 `CnLaw.Semantics.ForeignLawAscertainment` covers Articles 1, 2, 9 and 10 of the [SPC Interpretation (II) on the Law on the Application of Laws to Foreign-Related Civil Relations](https://www.court.gov.cn/zixun/xiangqing/419042.html) (Fa Shi [2023] No. 12, effective 1 January 2024). It assumes a court hearing a foreign-related civil or commercial case, with applicability of foreign law and the choice question settled. Article 13 gives this text priority over conflicting earlier SPC interpretations. Article 12 allows reference to these rules for Hong Kong and Macao law subject to special provisions, outside this model.
@@ -30708,6 +33409,30 @@ A party may apply orally or in writing. Separately check reasons, newly discover
 
 ---
 
+## When can a party seek arbitration after mediation, and who must produce evidence?
+
+The [PRC Labor Dispute Mediation and Arbitration Law](https://chinajob.mohrss.gov.cn/c/2022-07-15/356212.shtml) (national ID `cn_09_007`) was adopted on 2007-12-29 and took effect on 2008-05-01 under Article 54. The [list of laws in force as of 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) identifies this edition. The passages used here from China Employment match the pinned mirror `lexifina/china-law@8cfb75cf/法律/劳动争议调解仲裁法`.
+
+The [Lean module](../../CnLaw/Semantics/Procedural/LaborArbitration/MediationAccess.lean) and [theorem register](../../data/semantic_coverage/labor-arbitration-mediation-access.json) address one matter in a single labor dispute. Each result concerns only the stated ground. Facts may be established, negated or undetermined. An independent ground can suffice even when other facts remain unknown.
+
+| Provision | Facts and boundaries | Theorems |
+| --- | --- | --- |
+| Art. 5 and Art. 14 para. 3 | Unwillingness to mediate or failed mediation each supports applying for arbitration. Early failure requires no 15-day wait. For the separate lapse ground, with no agreement within the period after the mediation organization receives the application, 14 completed days fall short, 15 and 16 suffice. Unknown elapsed time leaves that ground open. | `direct_iff`, `early_failure`, `elapsed_iff`, `fifteen_days` |
+| Art. 14 para. 2 | Each party may sign or seal the written agreement. Even if one signs and the other seals, both the mediator’s signature and the organization’s seal are required. | `form_iff`, `mixed_signatures` |
+| Art. 15 | Once binding force is confirmed, nonperformance by the agreed deadline permits the other party to seek arbitration. Unconfirmed binding force calls for review. | `default_iff`, `binding_pending` |
+| Art. 16 | For employer default, the worker seeking a payment order must present the agreement and show wage arrears, medical costs for a work injury, economic compensation or damages. A missing or mismatched party relationship calls for review. Lack of the document does not change the Article 15 test. | `order_iff`, `party_pending`, `document_matters` |
+| Art. 29 | Refusal independently supports a suit on the same matter. With no decision and no refusal, 4 completed working days fall short. Passing the cutoff on working day 5 suffices, as do 6 completed days. Unknown time then leaves the result open. Simultaneous refusal and absence of a decision require review. | `suit_iff`, `waiting_boundary`, `unknown_days`, `refusal_and_conflict` |
+| Art. 6 | The employer must produce evidence relevant to the dispute and under its control. Nonproduction entails adverse consequences without a prior tribunal order. | `evidence_iff`, `no_order` |
+| Art. 39 para. 2 | Where evidence concerns the arbitration claim, the employer controls it and the worker cannot produce it, the tribunal may order production by a deadline. Adverse consequences here also require an actual order and a missed deadline. An unsupported order or a reported breach without an order leaves consequences open. | `tribunal_iff`, `unsupported_order` |
+
+### Scope
+
+Only completed days count, starting at 0 on receipt. The start, corrections, extensions and actual cutoffs are verified externally. Article 29 follows the working days in Articles 30, 31 and 80 of the [Rules for Handling Labor and Personnel Dispute Arbitration Cases](https://chinajob.mohrss.gov.cn/h5/c/2022-07-15/356204.shtml) (effective 2017-07-01). Article 14 has a separate clock. Reaching agreement, satisfying formalities and binding force are separate assessments. Effects of subsequent agreements are outside the calculation.
+
+Articles 12 and 13 of the [Supreme People’s Court Interpretation (I) on labor disputes](https://www.court.gov.cn/zixun/xiangqing/282121.html) (effective 2021-01-01) address exceptions to court acceptance after delay and the payment order procedure. Court acceptance, issuance, jurisdictional directions, arbitration notices and case outcomes are outside the model. Article 42 governs tribunal mediation documents separately. Existing work on limitation, adjudication periods and remedies against final awards is not registered again.
+
+---
+
 ## Tenant priority in enforcement free of a lease
 
 [Supreme People's Court interpretation on enforcement objection suits](https://www.court.gov.cn/zixun/xiangqing/471731.html), Fa Shi [2025] No. 10, effective 24 July 2025 under Article 23. Article 20(1) maps to `CnLaw/Semantics/Procedural/CivilProcedure/LeaseExecution.lean`.
@@ -30744,6 +33469,27 @@ Use legally counted time after external checks of event order, commencement and 
 | [57](../../CnLaw/Semantics/Procedural/Maritime/Injunction.lean#L157) | Reject on confirmed failure of Art. 56 or the Art. 55 ground. Absence of those grounds does not compel issuance. Rule within 48 hours or 2,880 minutes of accepting the application. | `rejection_iff`, `security_overrides`, `minute_boundary` |
 | [58](../../CnLaw/Semantics/Procedural/Maritime/Injunction.lean#L192) | A dissatisfied party may seek reconsideration once within five days of receiving the ruling. The court has five days from receipt of the request to decide. Test each period independently without assuming admissibility. Enforce immediately despite reconsideration. An interested person’s objection requires a favorable judicial assessment to trigger revocation on this ground. | `first_only`, `CnLaw.Semantics.Maritime.Injunction.separate_clocks`, `no_stay`, `objection_not_enough` |
 | [60](../../CnLaw/Semantics/Procedural/Maritime/Injunction.lean#L239) | A wrongful application entails liability for resulting loss to the respondent or an interested person. Revocation alone establishes neither error nor causal loss. | `CnLaw.Semantics.Maritime.Injunction.compensation_iff`, `revocation_distinct` |
+
+---
+
+## Which ships may be arrested for a bareboat charterer’s debt, and when must preservation end?
+
+[Special Maritime Procedure Law of the People’s Republic of China](https://www.sh.msa.gov.cn/flfg/88248.jhtml) (`cn_09_005`), [adopted 1999-12-25 and effective 2000-07-01](https://fgw.sh.gov.cn/ys-syjf-zc-2.4.1/20240408/c70802a44ad6470dbf8c0e5658641a23.html). On 2026-12-17 the cited provisions matched the pinned mirror (`lexifina/china-law@8cfb75cf/法律/海事诉讼特别程序法`). The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not affect this law.
+
+Module `CnLaw.Semantics.Procedural.Maritime.ShipArrest`, namespace `CnLaw.Semantics.Maritime.ShipArrest`. Hold the maritime claimant and claim fixed and examine one vessel at a time. Verify standing, claim category, conflicting evidence and jurisdiction externally. Record unresolved facts as undetermined. A failed condition rules out only the route examined.
+
+| Provision | Facts that change the outcome | Proofs |
+| --- | --- | --- |
+| Art. 23(1)(2), (2), (3) | At arrest the liable bareboat charterer may still charter the ship concerned or have acquired it. Another vessel must belong to that person and the claim must not concern ship ownership or possession. Military or government service bars arrest in either case. | `original_iff`, `other_iff`, `public_use_blocks` |
+| Art. 24(1), items 1–3 | Prior arrest normally bars a repeat application on the same claim. Any of insufficient security, risk of partial or total default by the guarantor, consent on reasonable grounds to release or return of security, or inability to prevent either by reasonable measures lifts that bar. Government service still bars arrest. | `barred_iff`, `risk_not_permission` |
+| Art. 28, both paragraphs | Filing on day 30 qualifies, filing on day 31 alone does not. Applying for arrest during litigation or arbitration independently removes the general limit. | `limit_iff`, `independent_routes`, `arbitration_day` |
+| Art. 18, both paragraphs | Respondent security or a party’s justified request requires prompt release. Separately, days 29 and 30 are within time. From day 31 the ordinary ground for prompt release or return requires ruling out timely suit, timely arbitration under the agreement and arrest applications during either proceeding. | `release_iff`, `lapse_iff`, `last_day`, `late_unknown` |
+| Art. 29 | The arrest period must have expired, security must be absent and continued detention unsuitable. The claimant must have sued or requested arbitration before applying to the arresting maritime court for sale. Respondent security triggers release and defeats this route. | `sale_iff`, `secured` |
+| Art. 30(2) | A dissatisfied party has 5 days from receipt of the ruling and 1 application for reconsideration. The court has a separate 5 days from receipt of the application. Tests cover days 4, 5 and 6. Reconsideration suspends enforcement of the ruling. | `review_limits`, `separate_deadlines` |
+
+Day indices reflect externally determined starting and extension rules. Day 0 marks the triggering event. Application timing and count, decision timing and actual pendency are independent checks. Article 18 follows the applicable procedure. Timely arbitration under the agreement suffices without a parallel suit. Unresolved arbitration validity remains undetermined. When Article 28 removes the general limit, Article 29 still needs independent evidence of expiry. Passage of 30 days alone cannot establish eligibility for sale.
+
+Articles 25, 27 and 30 of the [Supreme People’s Court interpretation](https://www.njhsfy.gov.cn/zh/culture/detail/id/330.html) address recognition of settlement or security-period agreements, security delivered directly to the claimant and sale at the respondent’s request. Articles 2 and 3 of the [ship arrest and sale rules](https://www.court.gov.cn/fabu/xiangqing/13551.html) address different claimants and approval of sale for bareboat operation debts. These effects are outside the computation. No case outcome or legislative defect is established.
 
 ---
 
@@ -30864,6 +33610,34 @@ Adopted 2009-06-27 and effective 2010-01-01. Compare Arts. 16 and 58 of the [Arb
 | [22](../../CnLaw/Semantics/Procedural/RuralLandArbitration/AdmissionService.lean#L133) | Failure to qualify, court acceptance, statutory assignment elsewhere or an effective disposition leads to refusal before admission or termination after it. Filing suit alone does not establish court acceptance. | `CnLaw.Semantics.RuralLandArbitration.AdmissionService.refusal_iff`, `CnLaw.Semantics.RuralLandArbitration.AdmissionService.acceptance_iff`, `refusal_becomes_termination`, `court_bar`, `pending_court_record` |
 | [23](../../CnLaw/Semantics/Procedural/RuralLandArbitration/AdmissionService.lean#L187) | For refusal use receipt. For termination use discovery. Both require written notice with reasons to the applicant within five working days. A negative interval flags reverse order. A missing start with all other checks met remains unresolved. | `CnLaw.Semantics.RuralLandArbitration.AdmissionService.termination_iff`, `CnLaw.Semantics.RuralLandArbitration.AdmissionService.refusal_notice_iff`, `missing_start`, `adverse_boundaries` |
 | [24](../../CnLaw/Semantics/Procedural/RuralLandArbitration/AdmissionService.lean#L226) | Let L run from receipt to acceptance and D from acceptance to service, both in working days. Art. 23 uses L+D for the applicant. For the respondent, Art. 24 uses D and Rule 16 uses L+D. Results differ exactly when D ≤ 5 < L+D, e.g. L=1 and D=5. Use each party’s own service event. | `CnLaw.Semantics.RuralLandArbitration.AdmissionService.divergence_iff`, `rule_implies_statute`, `aligned_on_receipt`, `respondent_endpoints` |
+
+---
+
+## Rural land contract arbitration — scope, mediation and awards
+
+[Law of the PRC on Mediation and Arbitration of Rural Land Contracting Disputes](https://xxgk.qinshui.gov.cn/xzf/qszrzyj/fdzdgknr/gzdt/202312/t20231208_1900079.shtml) · `cn_09_008` · adopted 2009-06-27 · effective 2010-01-01. The quoted passages match the pinned mirror `lexifina/china-law@8cfb75cf/法律/农村土地承包经营纠纷调解仲裁法`. The [NPC catalogue](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=30) lists the original enactment. As of 2026-12-17, the search found no amendment or repeal after 2026-08-28. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not concern this law.
+
+Module `CnLaw.Semantics.Procedural.RuralLandArbitration.ScopeAward` · namespace `CnLaw.Semantics.RuralLandArbitration.ScopeAward`
+
+| Article | Facts and effect | Proofs |
+| --- | --- | --- |
+| 2(2)–(3) | At least one ground must apply — contract, transfer, recovery or adjustment, confirmation, infringement, or another dispute specified by law or regulation. Transfer forms remain open. Disputes arising from expropriation of collectively owned land and its compensation are excluded even if another ground matches. An unverified exclusion prevents confirmation. | `scope_iff`, `taking_overrides` |
+| 10(2) | Each party signs, seals or fingerprints the agreement. The formal test also requires the mediator’s signature and the mediation body’s seal. | `agreement_iff` |
+| 11(3) | Both parties must acknowledge receipt of the tribunal’s mediation instrument. Both readings require a prompt award if the withdrawing party has yet to acknowledge receipt. | `receipt_effect`, `reversal_divergence`, `before_own_receipt` |
+| 13(1) | Count farmer representatives and relevant professionals together, once per person. At least half of all members must qualify, rounding up for odd totals. Missing figures, zero membership or overcounts give no determination. | `share_iff`, `share_unknown`, `half_boundary` |
+| 44(2) | For a three-member tribunal under Art. 27(1), agreement of the two other arbitrators controls. Otherwise, with all opinions known, the presiding arbitrator’s view controls. Missing opinions do not establish a split. | `majority_or_chief`, `award_unknown` |
+| 47 | Finish within 60 days of acceptance. Extension requires complexity warranting more time, director approval and written notice to the parties. Use the actual extension, capped at 30 days. At 90 days, 29 extra days fall short, 30 suffice numerically and 31 exceed the cap. | `duration_iff`, `extension_checks`, `duration_unknown`, `duration_edges` |
+| 48 | A dissatisfied party may sue within 30 days of its own receipt. If neither sues, days 31 and 30 do not establish effectiveness by lapse. Day 31 for both does. | `challenge_iff`, `challenge_edges`, `effective_iff` |
+
+### Question for legal review
+
+Under Art. 11(3), suppose the withdrawing party alone has acknowledged receipt. Reading receipt as completion by both parties triggers a prompt award. Reading it as acknowledgment by the withdrawing party does not trigger that particular duty. Neither reading establishes effectiveness at that point. [Arbitration Rules, Arts. 29–30](https://www.forestry.gov.cn/c/www/gkbmgz/300092.jhtml) also distinguish effectiveness and withdrawal. [Supreme People’s Court interpretation, Arts. 2–3](https://www.court.gov.cn/zixun/xiangqing/282621.html) addresses suits over the original dispute. These sources do not expressly settle this sequence. No legislative defect is asserted.
+
+### Limits
+
+Test each claim separately. Art. 2 informs the scope input in the existing Arts. 20–24 model. Art. 34 and the default scenario remain outside this topic. Art. 13 tests composition alone. Art. 44 governs the tribunal, not committee elections.
+
+Supply legally counted days after adjusting for the trigger, excluded time and applicable holiday extensions. [Rules, Arts. 54 and 58](https://www.forestry.gov.cn/c/www/gkbmgz/300092.jhtml) cover arbitration timing, including exclusions such as appraisal. The model checks duration, extension grounds and approval, and written notice separately. It does not compute dates, the notice deadline or invalidity. Art. 48 assumes one party per side with no other right holders. Unknown receipt time leaves that party’s test open. Court acceptance and withdrawal of suit require separate review.
 
 ---
 
