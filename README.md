@@ -394,7 +394,7 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
   <tr>
     <td align="center" width="145">
       <a href="https://github.com/howtoenter">
-        <img src="https://avatars.githubusercontent.com/u/89368772?u=ce24c816ab4288b351d1d6c1b14f7508471135ab&amp;v=4&amp;s=96" width="64" height="64" alt="howtoenter" /><br />
+        <img src="https://avatars.githubusercontent.com/u/89368772?v=4&amp;s=96" width="64" height="64" alt="howtoenter" /><br />
         <sub><b>@howtoenter</b></sub>
       </a>
     </td>
