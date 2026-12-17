@@ -13,14 +13,14 @@
 <p>
   <a href="https://www.gigalean.org"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/gigalean-en-dark.svg"><img alt="MIT Global Lean Index: #3 Overall, #2 Growth, behind Google and DeepMind" src="site/assets/badges/gigalean-en-light.svg" height="70"></picture></a>
   <a href="https://github.com/lexifina/awesome-formal-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/awesome-formal-law-en-dark.svg"><img alt="Global Formal Law Directory: #1 China, #4 Worldwide across 282 Projects" src="site/assets/badges/awesome-formal-law-en-light.svg" height="70"></picture></a>
-  <a href="https://lszoszk.github.io/lean-law-map/#china-lean-cn-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-en-dark.svg"><img alt="Global Lean Law Community: #1 Contributors & Forks, 1,200+ Merged PRs, 14k+ Proofs" src="site/assets/badges/momentum-en-light.svg" height="70"></picture></a>
+  <a href="https://lszoszk.github.io/lean-law-map/#china-lean-cn-law"><picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/badges/momentum-en-dark.svg"><img alt="Global Lean Law Community: #1 Contributors &amp; Forks · 80+ Contributors · 17k+ Proofs" src="site/assets/badges/momentum-en-light.svg" height="70"></picture></a>
 </p>
 
 LEAN-CHINA-LAW is **China's first open-source initiative to formalize statutory law in Lean 4**, turning the rigid rules of PRC statutes, administrative regulations, and judicial interpretations into machine-checkable mathematical models to expose hidden arithmetic cliffs, textual blind spots, and logical contradictions, and to test draft amendments before they take effect.
 
-> Passed **100 stars in under 61 hours**, **1,247 merged PRs**, and **14,000+ public Lean theorems** in its launch week, with 100% of China's 300 national laws baseline-formalized and **over 80%** under deep modeling.
+> Backed by **80+ contributors**, **1,800+ pull requests** (1,247 merged in launch week), and **17,700+ public Lean proofs**, with 100% of China's 300 active national laws baseline-formalized and **289 (96.3%)** covered by topic models and proofs.
 >
-> Ranked **#2 in 24-hour growth** and **#3 overall** on [MIT's global Lean leaderboard (GigaLean)](https://www.gigalean.org) (behind only Google and Google DeepMind, ahead of Lean 4 itself), entering the Global Top 10 across all three boards—Overall, Star Growth, and Proof Activity—and ranking **#1 in Law & Policy on all three**. Among single-jurisdiction Lean formal-law communities worldwide, ranked **#1 in contributors**, **#1 in forks**, and **#1 in merged PRs**. [See rankings & citations →](#rankings-research-citations-and-international-listings)
+> Ranked **#2 in 24-hour growth** and **#3 overall** on [MIT's global Lean leaderboard (GigaLean)](https://www.gigalean.org) (behind only Google and Google DeepMind, ahead of Lean 4 itself), entering the Global Top 10 across all three boards—Overall, Star Growth, and Proof Activity—and ranking **#1 in Law & Policy on all three**. Ranked **#1 worldwide in stars** and **#1 worldwide in forks** in GitHub's `computational-law` topic, and among single-jurisdiction Lean formal-law communities worldwide, **#1 in contributors**, **#1 in forks**, **#1 in merged PRs**, and **#3 in stars**. [See rankings & citations →](#rankings-research-citations-and-international-listings)
 
 Current progress at a glance (full breakdowns on the [Progress Dashboard](https://lean-cn-law.com/en/docs/dashboard.html) and [Defect Review Center](https://lean-cn-law.com/en/defects/index.html)):
 
@@ -128,8 +128,8 @@ If you have contributed to the community or find this project valuable and haven
 
 **MIT Global Lean Leaderboard ([GigaLean](https://www.gigalean.org))**
 
-- **#3 Overall & #2 in 24-Hour Growth**: Behind only Google and Google DeepMind, ahead of Lean 4 itself; held Top 4 for 10 consecutive updates and repeatedly stood alongside OpenAI, Anthropic, Google DeepMind, and Google.
-- **Global Top 10 Across All Three Boards**: Simultaneously in the Global Top 10 out of 1,800+ Lean repositories on Overall Trending, Star Growth, and Proof Activity.
+- **#3 Overall & #2 in 24-Hour Growth**: Behind only Google and Google DeepMind, ahead of Lean 4 itself; held Top 4 for 10 consecutive updates and repeatedly stood alongside OpenAI, Anthropic, Meta, Google DeepMind, and Google.
+- **Global Top 10 Across All Three Boards**: Simultaneously in the Global Top 10 out of 1,900+ Lean repositories on Overall Trending, Star Growth, and Proof Activity.
 - **#1 in Law & Policy Across All Three Boards**: Ranked #1 in the Law & Policy category on Overall Trending, Star Growth, and Proof Activity (the only legal project in the Global Top 25 for both Overall and Proof Activity).
 
 **Global Formal-Law Community & GitHub Rankings**
@@ -138,24 +138,27 @@ If you have contributed to the community or find this project valuable and haven
   - **#1 worldwide in contributors**
   - **#1 worldwide in forks**
   - **#1 worldwide in merged PRs** (1,000+ merged in under 5 days, 1,247 in launch week)
-- **GitHub Global & Topic Fork Rankings**:
-  - **#2 worldwide by forks among Lean repositories created in December 2026** (out of 9,200+ repositories, behind only Google DeepMind)
+  - **#3 worldwide in stars** (#1 in Asia-Pacific, behind only the U.S. and Canada)
+- **GitHub Global & Topic Rankings**:
+  - **#2 worldwide by forks** (behind only Google DeepMind) and **#5 by stars** among 10,000+ Lean repositories created in December 2026
   - **#1 worldwide by forks among Lean repositories created in its launch week**
+  - **#1 worldwide by stars in the `computational-law` topic**
   - **#1 worldwide by forks in the `computational-law` topic**
   - **#1 worldwide by forks in the `china-law` topic**
   - **#1 worldwide by forks among Lean repositories in the `legal-tech` topic**
-- **Flagship Chinese Project in Global Directories**: Ranked **#1 in China and #4 worldwide** across 282 jurisdiction projects on [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law); featured as China's biggest project in the 64-country [World Laws in Lean](https://github.com/kaminskypavel/lean-world-laws) atlas; listed by [Legalese](https://github.com/legalese/legal-formalization-resources), [Silent Stars](https://github.com/capuz/silentstars), and [Ssalmukstar](https://git.ssalmukstar.com/en/c/learn/).
+- **Open Math Index Rising Leaderboard**: Across 106,000+ mathematical software repositories tracked by [Open Math Index](https://github.com/FelixJiashengFu/open-math-index), ranked **#11 overall**, **#2 among Lean projects**, and **#2 in Logic & Formalization** in weekly growth (ahead of Google Anneal, Meta Code Proof, Lean 4, and Mathlib).
+- **Flagship Chinese Project in Global Directories**: Ranked **#1 in China and #4 worldwide** across 284 jurisdiction projects on [Awesome Formal Law](https://github.com/lexifina/awesome-formal-law); featured as China's biggest project in the 64-country [World Laws in Lean](https://github.com/kaminskypavel/lean-world-laws) atlas; listed by [Legalese](https://github.com/legalese/legal-formalization-resources), [Silent Stars](https://github.com/capuz/silentstars), and [Ssalmukstar](https://git.ssalmukstar.com/en/c/learn/).
 
 **Cross-Jurisdiction Adoption, Academic Citations & Benchmarks**
 
 - **Cross-Jurisdiction Adoption & Reference**: U.S. immigration-law project [lean-us-immigration](https://github.com/TingRubato/lean-us-immigration) formally credits our proof discipline and corpus review workflow in its `NOTICE`, and Philippine legal-compliance project [ph-compliance-lean](https://github.com/raphaelmans/ph-compliance-lean) (used experimentally in `balaod.ph`) lists LEAN-CHINA-LAW as China's representative reference project.
 - **Academic Citations**: The [StatuteCert-CN](https://github.com/ctf714/lean-china-law) research paper formally cites LEAN-CHINA-LAW as having **pioneered** Lean 4 formalization of Chinese statutory law; [LawDiff](https://github.com/hhr2449/LawDiff) and [Policy-Comparison](https://github.com/sgly2004/Policy-Comparison) also cite our methods and cases directly.
-- **Benchmarks & Corpora**: Included in [vjeux/slean](https://github.com/vjeux/slean)'s Lean 4.36 legal test suite and MIT's [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus) (1,939 formalization files); our official Agent Skills suite is indexed by [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot).
+- **Benchmarks & Corpora**: Included in [vjeux/slean](https://github.com/vjeux/slean)'s Lean 4.36 legal test suite and MIT's [GigaLean Corpus](https://github.com/ricfulop/mit-cba-gigalean-corpus) (1,939 formalization files); our official Agent Skills suite is indexed by [AI SOTA Feed](https://github.com/FutureGadget/ai-sota-feed-bot) and [LLM Digest](https://www.llm-digest.com/skills/lean-cn-law-lean-cn-law).
 
 ### Direct Comparison with `lexifina/lean-us-law`
 
 - **[`lexifina/lean-us-law`](https://github.com/lexifina/lean-us-law)** focuses on broad automated shallow structural translation of U.S. federal statutes into Lean skeletons, without deep article-by-article executable rule modeling or a systematic human legal review loop.
-- **LEAN-CHINA-LAW** pairs **nationwide breadth with deep mathematical rigor and human legal review**: alongside baseline screening of all 300 active national laws and 584 State Council administrative regulations, it delivers over 14,000 Lean 4 proofs, pre-enactment legislative draft stress-testing (such as the August 2026 *Enterprise Bankruptcy Law* Second-Reading Draft), a no-code online Defect Review Center, and Public & Research Reports.
+- **LEAN-CHINA-LAW** pairs **nationwide breadth with deep mathematical rigor and human legal review**: alongside baseline screening of all 300 active national laws and 584 State Council administrative regulations, it delivers over 17,700 Lean 4 proofs, pre-enactment legislative draft stress-testing (such as the August 2026 *Enterprise Bankruptcy Law* Second-Reading Draft), a no-code online Defect Review Center, and Public & Research Reports.
 
 ### Chinese & Greater China Formal-Law Ecosystem
 
@@ -344,6 +347,6 @@ For Chinese citation formats (GB/T 7714 and PRC legal footnotes), see [README.md
 
 ## 9. Star History
 
-Passed 100 stars in under 61 hours and 1,247 merged PRs in its launch week; ranked #2 worldwide by forks among Lean repositories created in December 2026 (behind only Google DeepMind), held Top 4 for 10 consecutive updates on MIT's global Lean leaderboard, and entered the Global Top 10 across all three boards (Overall, Star Growth, and Proof Activity) as #1 in Law & Policy on all three.
+Passed 100 stars in under 61 hours and 1,247 merged PRs in its launch week; ranked #2 worldwide by forks (behind only Google DeepMind) and #5 by stars among 10,000+ Lean repositories created in December 2026, #1 worldwide in both stars and forks in the `computational-law` topic, held Top 4 for 10 consecutive updates on MIT's global Lean leaderboard, and entered the Global Top 10 across all three boards (Overall, Star Growth, and Proof Activity) as #1 in Law & Policy on all three.
 
 [![GitHub stars over time](https://api.star-history.com/svg?repos=lean-cn-law/lean-cn-law&type=Date)](https://www.star-history.com/#lean-cn-law/lean-cn-law&Date)
