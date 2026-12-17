@@ -17,6 +17,19 @@ import sync_contributors as sc  # noqa: E402
 
 
 class SyncContributorsTests(unittest.TestCase):
+    def test_coauthors_are_independent_of_line_endings(self) -> None:
+        lines = [
+            "feat: sample",
+            "",
+            "Co-authored-by: Alice <101+Alice@users.noreply.github.com>",
+            "Co-authored-by: Bob <Bob@users.noreply.github.com>",
+            "",
+        ]
+        for sep in ("\n", "\r\n", "\r"):
+            with self.subTest(sep=sep):
+                authors = sc.parse_coauthored_by_trailers(sep.join(lines))
+                self.assertEqual([a["login"] for a in authors], ["Alice", "Bob"])
+
     def test_rest_sources_including_coauthors_and_commit_comments(self) -> None:
         api = "https://api.github.com/repos/example/law"
         pages = {

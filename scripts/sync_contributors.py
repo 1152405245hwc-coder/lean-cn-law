@@ -476,6 +476,7 @@ def parse_coauthored_by_trailers(
     found: list[dict[str, Any]] = []
     if not message:
         return found
+    message = message.replace("\r\n", "\n").replace("\r", "\n")
     for match in COAUTHOR_RE.finditer(message):
         name = match.group("name").strip()
         email_raw = match.group("email").strip()
