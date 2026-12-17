@@ -30,7 +30,7 @@ lean-cn-law/
 │   ├── build_review.py     # Generates review and pilot pages for the website and offline use
 │   ├── generation/site_output.py # Writes changed files, stages Pages and checks local links
 │   ├── repo_rsi_digest.py  # Maintainer & Lead governance telemetry digest (RSI) & high-signal Issue/PR label triage engine
-│   ├── sync_contributors.py # Syncs commit, PR, issue, conversation and inline comment authors to the site and READMEs
+│   ├── sync_contributors.py # Syncs commit, PR, Issue, comment, Discussion, and public Project #1 card authors to the site and READMEs
 │   ├── test_labor_corpus.py # Official extraction & partial-repeal regression tests
 │   ├── tests/              # Unit tests for court sources, contributor sync, and repository infrastructure (layout in scripts/README.md, including generation/, verification/, reporting/)
 │   ├── check_semantics_conformance.py # Incremental gate for Semantics architecture, editions, and scripts/**/*.lean boundary (invoking CnLawNormVerify/Conformance.lean)

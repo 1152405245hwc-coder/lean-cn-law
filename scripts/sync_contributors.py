@@ -43,6 +43,7 @@ DEFAULT_EXCLUDE = (
     "claude",
     "codex",
     "copilot",
+    "cursoragent",
     "dependabot",
     "github-actions",
     "renovate",
@@ -798,6 +799,10 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError(f"{DATA_PATH} must contain a 'contributors' list")
         contributors = merge_and_sort_contributors(raw_contributors, exclude)
     else:
+        # Always merge built-in bot/agent exclusions during live sync so newly
+        # added DEFAULT_EXCLUDE entries take effect automatically without hand-editing
+        # site/assets/contributors.json in topic PRs.
+        exclude = sorted({*DEFAULT_EXCLUDE, *exclude})
         token = resolve_github_token()
         if not token:
             parser.error(
