@@ -2871,6 +2871,26 @@
       "bytes": 31067,
       "lines": 359,
       "document_number": "中华人民共和国国务院令第762号"
+    },
+    {
+      "id": "public_fund_operation_measures",
+      "department": "CivilCommercial",
+      "local_file": "corpus/public_fund_operation_measures.md",
+      "lawrefbook_path": "",
+      "china_law_path": "",
+      "source_url": "https://www.csrc.gov.cn/csrc/c106256/c1653978/content.shtml",
+      "title_zh": "公开募集证券投资基金运作管理办法",
+      "title_en": "Measures for the Operation and Management of Publicly Offered Securities Investment Funds",
+      "norm_level": "departmentalRule",
+      "enacted_date": "2014-07-07",
+      "amended_date": "2014-07-07",
+      "effective_date": "2014-08-08",
+      "expected_start_article": 1,
+      "parent_law_id": null,
+      "sha256": "2f3d6f300a80f24ece269ebc1052777eb321359a95333f97813fb90d901a4bed",
+      "bytes": 28958,
+      "lines": 307,
+      "document_number": "中国证券监督管理委员会令第104号"
     }
   ],
   "historical_editions": [
