@@ -390,6 +390,62 @@ class ReviewTests(unittest.TestCase):
                                     check=True, capture_output=True, timeout=40)
             self.assertIn(b"<body>passed</body>", result.stdout[-300:], result.stderr[-500:])
 
+    def test_follow_up_isolates_same_key_history_and_exports_complete_results(self):
+        row = next(r for r in self.data["groups"][0] if review.available(r))
+        change = dict(oldKey=row["key"], material=[], paths=[["Example.main", "Example.helper"]], added=[],
+                      budget=dict(units=150, size=400))
+        change["bindings"] = {
+            side: [dict(relation=relation, binding="Example." + side, path=["Example.root", "Example.helper"],
+                        reasons=["binding_changed"])]
+            for side, relation in (("before", "binding_dependency"), ("after", "model_candidate"))}
+        context = dict(scope="a"*64, comparison=dict(before="a", after="b"), excluded=[],
+                       coverage=dict(compared_declarations=True, unlinked={}, unresolved={}),
+                       changes={row["id"]: change})
+        data = dict(self.data, groups=[[row], [], [], []], pilot=[row["id"]], practice=True, followUp=context)
+        probe = r"""
+        (async()=>{
+          const el=id=>document.getElementById(id), data=JSON.parse(el("review-data").textContent);
+          const {id,key}=data.groups[0][0];
+          const panel=el("case").querySelector("aside").textContent;
+          if(!panel.includes("Example.before") || !panel.includes("Example.after") ||
+             !/模型候选|Model candidate/.test(panel) || !/绑定依赖|Binding dependency/.test(panel))return;
+          const old={id,key,scope:"b".repeat(64),finished:true,choice:"unknown",reason:"earlier"};
+          const file=el("file");
+          Object.defineProperty(file,"files",{value:[{size:200,text:async()=>JSON.stringify({
+            version:"review-2/"+data.edition,records:[old]})}]});
+          await file.onchange();
+          old.references="another reference";
+          await file.onchange();
+          old.scope="c".repeat(64);
+          await file.onchange();
+          await file.onchange();
+          if(document.querySelectorAll("#earlier details").length!==3)return;
+          if(!el("earlier") || el("why").value || !el("save").disabled ||
+             !el("case").textContent.includes("Example.helper"))return;
+          let blob;
+          URL.createObjectURL=x=>{blob=x;return "blob:test";};
+          HTMLAnchorElement.prototype.click=()=>{};
+          el("results").click();
+          if(blob)return;
+          el("decision").querySelector("input[value=yes]").click();
+          el("why").value="current";el("why").oninput();
+          if(!el("finish").disabled)return;
+          el("refs").value="public reference";el("refs").oninput();
+          el("why").value="x".repeat(10000);el("why").oninput();
+          el("finish").click();el("results").click();
+          if(blob || !el("message").textContent.includes(id))return;
+          el("why").value="current";el("why").oninput();
+          el("finish").click();el("results").click();
+          const result=JSON.parse(await blob.text());
+          if(result.id===id && result.key===key && result.reason==="current" &&
+             result.assessment==="yes" && result.sources[0]==="public reference")
+            document.body.textContent="passed";
+        })();
+        """
+        for lang in ("zh", "en"):
+            with self.subTest(lang=lang):
+                self.run_pilot(data, probe, lang)
+
     def test_editorial_callout_and_scope_clarification(self):
         import build_site
         import sync_registry
