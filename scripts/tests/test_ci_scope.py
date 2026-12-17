@@ -170,6 +170,27 @@ class ScopeTests(unittest.TestCase):
             ):
                 self.assertFalse(ci_scope.docs_only("pull_request"))
 
+    def test_lightweight_paths_require_ordinary_edits_and_no_other_inputs(self):
+        def classified(*changes):
+            records = b"".join(f":{mode} 123abcd 456def0 {op}\0{path}\0".encode()
+                               for path, mode, op in changes)
+            with patch.object(ci_scope.subprocess, "check_output", side_effect=[b"parent", records]):
+                return ci_scope.docs_only("pull_request")
+
+        edits = [(path, "100644 100644", "M") for path in (
+            "site/assets/wechat-group-qr.png", "site/wechat/uplocal/qrcode.png",
+            ".github/CODEOWNERS", "scripts/tests/test_triage_and_rsi.py",
+        )]
+        self.assertTrue(classified(*edits))
+        for path in ci_scope.PRESENTATION_FILES:
+            self.assertTrue(classified((path, "100644 100644", "M")))
+            for mode, op in (("100644 000000", "D"), ("000000 100644", "A"),
+                             ("100644 100755", "M"), ("100644 120000", "T")):
+                self.assertFalse(classified((path, mode, op)))
+        for path in ("site/assets/review.js", "scripts/verification/ci_scope.py", "Model.lean",
+                     "scripts/tests/test_ci_scope.py", "corpus/a.png", ".github/workflows/ci.yml"):
+            self.assertFalse(classified(*edits, (path, "100644 100644", "M")), path)
+
     def test_uncertain_diffs_require_full_verification(self):
         for data in (b"broken", b"\xff\0", b":000000 120000 0000000 1234567 A\0docs/link.md\0"):
             with patch.object(ci_scope.subprocess, "check_output", side_effect=[b"parent", data]):
@@ -196,20 +217,64 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("ref: main", wall)
         self.assertIn("python3 scripts/sync_contributors.py --check", wall)
 
-    def test_scope_is_shared_and_only_lean_steps_are_omitted(self):
+    def test_background_work_does_not_replace_checks_or_drop_push_intervals(self):
+        workflows = ROOT / ".github/workflows"
+        inventory = (workflows / "semantics-inventory.yml").read_text()
+        self.assertIn("schedule:", inventory)
+        self.assertIn("workflow_dispatch:", inventory)
+        self.assertNotIn("pull_request:", inventory)
+        self.assertIn("check_semantics_conformance.py --inventory", inventory)
+        self.assertIn("GITHUB_STEP_SUMMARY", inventory)
+        self.assertNotIn("continue-on-error", inventory)
+        followup = (workflows / "review-evidence-followup.yml").read_text()
+        self.assertIn("group: review-followup-main", followup)
+        self.assertIn("queue: max", followup)
+        self.assertNotIn("cancel-in-progress: true", followup)
+        self.assertFalse((workflows / "stop-closed-pr.yml").exists())
+
+    def test_inactive_prs_do_not_claim_required_check_names_or_start_label_workers(self):
+        workflows = ROOT / ".github/workflows"
+        ci = (workflows / "ci.yml").read_text()
+        self.assertIn("types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, closed]", ci)
+        guard = ("github.event_name == 'pull_request' && "
+                 "(github.event.pull_request.draft == true || github.event.action == 'closed')")
+        self.assertIn("${{ " + guard + "\n      && format('Inactive PR #{0}', github.event.number)", ci)
+        for name in ("verify", "verify-national"):
+            header = ci.split("\n  " + name + ":\n")[1].split("    runs-on:")[0]
+            self.assertIn("if: ${{ !(" + guard + ") }}", header)
+            self.assertIn("name: ${{ " + guard + " && 'inactive-" + name + "' || '" + name + "' }}", header)
+        labels = (workflows / "triage-and-label.yml").read_text()
+        self.assertIn("!startsWith(github.event.workflow_run.display_title, 'Inactive PR #')", labels)
+        self.assertIn("github.event_name != 'workflow_run' ||", labels)
+
+    def test_lake_cache_writes_only_on_main_after_verification(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text()
+        saves = [step for step in workflow.split("      - name:") if "actions/cache/save@" in step]
+        self.assertEqual(len(saves), 2)
+        for step in saves:
+            self.assertIn("github.event_name == 'push'", step)
+            self.assertIn("github.ref == 'refs/heads/main'", step)
+            self.assertIn("outputs.cache-hit != 'true'", step)
+            self.assertIn("outputs.cache-primary-key", step)
+        for step in workflow.split("      - name:"):
+            if "path: .lake/build" in step:
+                self.assertNotIn("actions/cache@", step)
+
+    def test_both_required_checks_classify_before_running_pr_code(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()
         self.assertIn("git show HEAD^1:scripts/verification/ci_scope.py", workflow)
-        self.assertEqual(workflow.count("    needs: scope\n"), 4)
-        core = workflow.split("\n  verify-core:\n")[1].split("\n  verify-regressions:\n")[0]
+        self.assertEqual(workflow.count("git show HEAD^1:scripts/verification/ci_scope.py"), 2)
+        self.assertNotIn("needs: scope", workflow)
+        core = workflow.split("\n  verify:\n")[1].split("\n  verify-national:\n")[0]
         national = workflow.split("\n  verify-national:\n")[1].split("\n  report-sync-results:\n")[0]
         for stage in ("topic --ci", "regenerate", "checks --ci"):
             step = next(s for s in core.split("      - name:") if f"--stage {stage}" in s)
-            self.assertNotIn("needs.scope.outputs.docs_only", step)
+            self.assertNotIn("steps.changes.outputs.docs_only", step)
         doc_reg_step = next(
             s for s in core.split("      - name:")
             if s.lstrip().startswith("Check documentation, site and governance regressions")
         )
-        self.assertRegex(doc_reg_step, r"(?m)^        if:\s*needs\.scope\.outputs\.docs_only == 'true'\s*$")
+        self.assertRegex(doc_reg_step, r"(?m)^        if:\s*steps\.changes\.outputs\.docs_only == 'true'\s*$")
         run_match = re.search(r"(?m)^        run:\s*\|\s*\n((?:          .*\n?)+)", doc_reg_step)
         self.assertIsNotNone(run_match, "Missing multiline run block in docs_only regression step")
         raw_lines = [line.strip() for line in run_match.group(1).splitlines() if line.strip() and not line.strip().startswith("#")]
@@ -228,10 +293,13 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_human_readability.py",
         ):
             self.assertIn(required_test, unittest_args)
-        for job in ("verify-regressions", "verify-advisory"):
-            header = workflow.split(f"\n  {job}:\n")[1].split("    runs-on:")[0]
-            self.assertIn("needs.scope.outputs.docs_only != 'true'", header)
+        for lane, job in (("core", core), ("national", national)):
+            self.assertNotIn("needs:", job)
+            self.assertIn("fetch-depth: 2", job)
+            self.assertLess(job.index('python3 -I "$RUNNER_TEMP/ci_scope.py"'),
+                            job.index("python3 scripts/"))
+            self.assertIn(f"run_ci_workers.py {lane} ", job)
         for step in (core + national).split("      - name:"):
             if any(key in step for key in ("elan", "actions/cache", "lake_cache_key", "--stage core-proofs",
                                            "--stage departments", "--stage national", "check_semantics_conformance")):
-                self.assertIn("if: needs.scope.outputs.docs_only != 'true'", step)
+                self.assertIn("if: steps.changes.outputs.docs_only != 'true'", step)
