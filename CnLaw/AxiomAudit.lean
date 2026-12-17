@@ -1370,6 +1370,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.substandardDrug_iff
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.violations98_production_iff
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.violations98_unapproved_iff
+-- CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.amounts
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.claim_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.claimant_unknown
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.conflicting_knowledge
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.eligible_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.floor_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.intervention_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.local_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.no_estimate
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.online_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.open_scope
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.pending_research
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.release_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.separate_sale
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.silence_iff
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.standard_veto
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.threshold_steps
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.trial_boundary
+#print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.trial_routes
 -- CnLaw.Semantics.Administrative.DrugControl.Definitions
 #print axioms CnLaw.Semantics.DrugControlDefinitions.drugStatus_iff
 #print axioms CnLaw.Semantics.DrugControlDefinitions.permissions2p2_iff
@@ -2815,6 +2835,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PublicHealthEmergency.Reporting.testingDuty_iff
 #print axioms CnLaw.Semantics.PublicHealthEmergency.Reporting.testingReport_iff
 #print axioms CnLaw.Semantics.PublicHealthEmergency.Reporting.unitResponse_iff
+-- CnLaw.Semantics.Administrative.PublicHealthEmergency.Response
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.adjustment_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.alternatives_unknown
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.care_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.classes_alone
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.deletion_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.duty_before_launch
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.launch_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.leapfrog_no_substitute
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.listed_not_enough
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.missing_duration
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.notice_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.ordinary_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.outside_government
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.pay_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.plan_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.release_and_data
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.release_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.selection_iff
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.special_pay
+#print axioms CnLaw.Semantics.PublicHealthEmergency.Response.warning_routes
 -- CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Absence
 #print axioms CnLaw.Semantics.PublicInstitutionAbsence.consecutive_iff
 #print axioms CnLaw.Semantics.PublicInstitutionAbsence.cumulative_iff
@@ -3144,6 +3185,36 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SciTechProgress.ResearchResources.sharing_paths
 #print axioms CnLaw.Semantics.SciTechProgress.ResearchResources.single_source_pending
 #print axioms CnLaw.Semantics.SciTechProgress.ResearchResources.uncertain_subject
+-- CnLaw.Semantics.Administrative.ServicememberStatus.ServicememberStatus
+#print axioms CnLaw.Semantics.ServicememberStatus.art2_art69_active_personnel_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art2_art69_missing_rank_undetermined
+#print axioms CnLaw.Semantics.ServicememberStatus.art2_art69_non_active_negated
+#print axioms CnLaw.Semantics.ServicememberStatus.art32p2_missing_ground_or_procedure_prohibited
+#print axioms CnLaw.Semantics.ServicememberStatus.art32p2_revocation_permitted_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art34p1_supply_system_iff_conscript
+#print axioms CnLaw.Semantics.ServicememberStatus.art38p1_compensation_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art38p2_parent_excluded_from_visit_travel_expense
+#print axioms CnLaw.Semantics.ServicememberStatus.art38p2_spouse_visit_dismissal_prohibited_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art42p1_accompany_hukou_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art42p1_conscript_excluded
+#print axioms CnLaw.Semantics.ServicememberStatus.art42p1_parent_follow_child_hukou_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art44_discharged_routed_to_veterans_law_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art48_martyr_commendation_exclusive
+#print axioms CnLaw.Semantics.ServicememberStatus.art50_family_vs_bereaved_housing_split
+#print axioms CnLaw.Semantics.ServicememberStatus.art52p2_bereaved_illness_omission_vs_art50
+#print axioms CnLaw.Semantics.ServicememberStatus.art52p2_spouse_placement_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art53_soe_mandatory_vs_private_non_mandatory
+#print axioms CnLaw.Semantics.ServicememberStatus.art57p2_three_track_split
+#print axioms CnLaw.Semantics.ServicememberStatus.art60_court_priority_and_procuratorate_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art61_legal_aid_and_judicial_relief_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art61_priority_independent_of_infringement_and_suit
+#print axioms CnLaw.Semantics.ServicememberStatus.art62_missing_public_interest_or_duty_impact_negated
+#print axioms CnLaw.Semantics.ServicememberStatus.art62_public_interest_suit_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art66_fraud_revocation_iff
+#print axioms CnLaw.Semantics.ServicememberStatus.art67_civil_independent_of_public_sanctions
+#print axioms CnLaw.Semantics.ServicememberStatus.art68_family_implies_bereaved
+#print axioms CnLaw.Semantics.ServicememberStatus.art68_family_vs_bereaved_asymmetry
+#print axioms CnLaw.Semantics.ServicememberStatus.art71_in_force_iff
 -- CnLaw.Semantics.Administrative.SoldierRank.System
 #print axioms CnLaw.Semantics.Administrative.SoldierRank.conscript_order_strict
 #print axioms CnLaw.Semantics.Administrative.SoldierRank.cross_category_comparison_disagreement
@@ -17318,6 +17389,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.unpaid_or_unallocated
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.warranty_iff
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.years_boundary
+-- CnLaw.Semantics.Economic.Railway.Delivery
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.announcement_iff
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.arrival_boundary
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.conflicting_collection
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.earlier_processing
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.fallback_iff
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.freight_iff
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.independent_plans
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.inspection_split
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.missing_period
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.no_self_sale
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.refusal_needs_receipt
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.request_evidence
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.request_iff
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.storage_without_arrears
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.treasury_iff
+#print axioms CnLaw.Semantics.Economic.Railway.Delivery.treasury_missing
 -- CnLaw.Semantics.Economic.Railway.LossCompensation
 #print axioms CnLaw.Semantics.Economic.Railway.LossCompensation.amount_edges
 #print axioms CnLaw.Semantics.Economic.Railway.LossCompensation.capped_full_iff

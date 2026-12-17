@@ -25696,6 +25696,33 @@ Model boundary: the Art. 98 citations follow the official current text in full, 
 
 ---
 
+## From clinical trials to additional compensation for counterfeit or substandard drugs
+
+The [Drug Administration Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_b73ec9dabb2d468281d6c994b4bcdaf8.html) (catalogue ID `cn_04_007`) was revised on 2019-08-26 and took effect on 2019-12-01. The [Ministry of Commerce database](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=68222) lists it as in force. The quoted passages match both the official text published by the market regulator and the repository’s pinned copy.
+
+Module `CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess`, namespace `CnLaw.Semantics.DrugAdministration.MarketAccess`.
+
+| Provision | Question and boundary | Proofs |
+| --- | --- | --- |
+| 19(1) | Bioequivalence trials follow the filing route. For ordinary applications, working days 59 and 60 after acceptance are within time. Once the period expires (coded as 61), consent is deemed given only if the sponsor received no timely notification. The content of any timely decision is separate. | `silence_iff`, `trial_boundary`, `trial_routes` |
+| 26 | The drug addresses a seriously life-threatening disease with no effective treatment or an urgent public health need. Both routes require trial data showing efficacy and predicting clinical value. Conditional approval remains discretionary. | `eligible_iff` |
+| 78 | After actual conditional approval, check risk management and timely research by the marketing authorization holder. Unfinished research before expiry remains pending. Overdue noncompletion or failure to demonstrate that benefits outweigh risks requires action by the national drug regulator. The measure remains open. | `intervention_iff`, `pending_research` |
+| 33 | For a batch released by the manufacturer, check the holder’s procedure, review, prior signature by the authorized quality officer and compliance with national drug standards. Noncompliance bars release even with complete paperwork. | `release_iff`, `standard_veto` |
+| 61(2) | Online sale breaches this paragraph for any of seven named categories or other drugs under special national control. If all seven are ruled out but other special controls remain uncertain, the result for an online sale is unresolved. | `online_iff`, `open_scope` |
+| 76(2) first sentence, 76(3) | In-house preparations require a passing test under the prescribed procedure, a physician’s prescription and use within the same institution. Even then a separate market sale breaches the ban. Transfers require separate review. | `local_iff`, `separate_sale` |
+| 144(3) | Reuse the four counterfeit and seven substandard grounds in Article 98 separately. Production has no additional knowledge test. Sale or use requires knowledge. Claimed knowledge conflicting with both classifications being negative remains unresolved, as does claimant status without established victim or close-relative standing. | `claim_iff`, `claimant_unknown`, `conflicting_knowledge` |
+| 144(3) | Once the conditions hold, compute price × 10 or loss × 3 separately and top up only below 100000 fen. Prices of 9999, 10000 and 10001 fen yield 100000, 100000 and 100010 fen. Losses of 33333 and 33334 fen yield 100000 and 100002 fen. A missing base affects only its own route. | `floor_iff`, `amounts`, `no_estimate`, `threshold_steps` |
+
+### Scope
+
+Acceptance is coded as 0. The legally counted working day is established externally and may be unknown. Code 61 begins immediately after expiry without waiting another full working day. Eligibility under Article 26 does not establish actual approval under Article 78. See Articles 23, 24, 63 and 66 of the [drug registration measures](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_3275cb2a929d4c34ac8c0421b2a9c257.html). Separate vaccine provisions and certificate entries are outside scope.
+
+Article 9 of the [online drug sales measures](https://www.samr.gov.cn/cms_files/filemanager/samr/www/samrnew/samrgkml/nsjg/fgs/202209/W020220901560054930904.pdf#page=3) regulates prescription provenance and real-name checks for online sales to individuals. Prescription status alone does not establish the Article 61 ban. Falling outside it gives no general permission. Articles 46 and 59 of the [implementing regulations](https://www.mee.gov.cn/zcwj/gwywj/202601/t20260128_1142757.shtml), effective 2026-05-15, separately address high-risk online retail restrictions and approval for transfers. Those tests are outside this module.
+
+The two additional amounts exclude compensatory damages. The model neither adds them nor selects the higher amount. Assess the same actor and drug at one point in time, with standing and knowledge established externally. Neither estimate is returned until the claim conditions hold. Articles 3 and 9–11 of the [Supreme People’s Court interpretation on punitive damages for food and drugs](https://www.court.gov.cn/zixun/xiangqing/440841.html) address purchasing agents, choice of claim, household consumption and defenses. Their application requires separate review. No legislative defect is asserted.
+
+---
+
 ## Earthquake disaster mitigation · Seismic safety assessment and fines
 
 [PRC Law on Protecting Against and Mitigating Earthquake Disasters](https://www.fmx.gov.cn/content/2025/789409.html), revised in 2008, effective 2009-05-01 under Article 93 (`cn_04_033`).
@@ -27276,6 +27303,32 @@ Each check concerns one matter, one organization and, where relevant, an individ
 
 ---
 
+## Activating a public health response, choosing measures and protecting rights
+
+The [PRC Law on Response to Public Health Emergencies](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e8dee9361eaa4d83a63f0c603dbf2df1.html) was adopted on 2025-09-12 and, under Article 65, took effect on 2025-11-01. The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=13) includes it. The cited passages match the pinned text. Catalogue `cn_04_081`. Module `CnLaw.Semantics.Administrative.PublicHealthEmergency.Response`. Namespace `CnLaw.Semantics.PublicHealthEmergency.Response`.
+
+| Provision | Facts and consequences | Proofs |
+| --- | --- | --- |
+| 36(2) | After a warning, governments at or above county level must lift the warning and its measures once the risk passes, and immediately activate a response if the event occurs. Conflicting findings that the same risk both passed and materialized at the same time leave both results open. | `warning_routes` |
+| 38 | The government receiving the departmental report must immediately decide to activate, announce publicly, report concurrently to the next higher government and notify peers in potentially affected areas. Necessity permits reporting further up without replacing the next-level report. | `launch_iff`, `leapfrog_no_substitute` |
+| 39(1) | Once a government at or above county level activates the response, check that it organized the relevant departments to act under the plan. A duty to activate leaves actual implementation unresolved. | `plan_iff`, `duty_before_launch` |
+| 9 | Check authority, procedure and fit. With alternatives, also check maximum protection of lawful interests, less harm to others and less disruption to production and daily life. If the basic checks pass but the harm test fails and alternatives are unknown, the result remains open. | `selection_iff`, `alternatives_unknown` |
+| 39(1.4, 1.6) | Screening, monitoring, medical observation, prophylactic medication and suspensions of work, business or classes all remain subject to Article 9. A poor fit fails even without alternatives. | `listed_not_enough` |
+| 40(2) | The notice must specify content and scope, with the necessary explanation. If only the simultaneous duration announcement is missing, the check fails for a determinable duration, passes for an indeterminable one and stays open if determinability is unknown. | `notice_iff`, `missing_duration` |
+| 46(1) | During emergency operations, local governments at or above county level must ensure both essential supplies and basic medical services. | `care_iff` |
+| 46(3) | After the event occurs, a lawful government suspension of work or business triggers employer duties concerning wages and living allowances under applicable rules. Class suspension alone does not qualify. It cannot rule out an unverified work or business suspension. | `pay_iff`, `classes_alone` |
+| 49 | Governments at or above county level must promptly arrange expert assessment and base adjustments to both response level and measures on it. Effective control calls for both a timely announcement ending the response and cessation of lawful measures. | `adjustment_iff`, `release_iff`, `outside_government` |
+| 8 | Personal information processed for this response must be deleted promptly once the response effort ends. Even if both Article 49 steps are complete, the end of the effort requires separate evidence. | `deletion_iff`, `release_and_data` |
+| 2(2) | In a major infectious disease outbreak, a special rule on the same issue, or uncertainty about that rule, withholds the ordinary wage conclusion even during a confirmed lawful work suspension. | `ordinary_iff`, `special_pay` |
+
+Each check concerns one event and one legal question. Verify jurisdiction, timing, fit with the nature of the event and the degree and extent of potential harm externally. Unconfirmed or inapplicable actors leave the corresponding checks open. A denial of publication paired with a simultaneous duration announcement, or a denial of the event paired with a confirmed work or business suspension for it, also requires verification.
+
+Article 37 provides for graded responses. The model assigns no initial level or decision maker by grade. Article 38 covers only the government stage where a higher level exists. Article 40 covers adoption notices only. Article 8 covers the deletion trigger only. Article 2 addresses priority where this law provides a rule. No result determines payment amounts or liability.
+
+For major outbreaks, check the [Law on Prevention and Control of Infectious Diseases](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_397cd55d710842979494a429d02fa2be.html) separately. Article 58 addresses medical observation of specified close contacts. Article 64 addresses isolation. Article 67 covers essential supplies and medical services during measures under Articles 63–66, and employment protection where measures under Article 58 or Articles 63–66 prevent work. These rules are outside the model.
+
+---
+
 ## Public Health Emergency Response Law · Discovery, reporting and exclusion after investigation
 
 [Official Chinese text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e8dee9361eaa4d83a63f0c603dbf2df1.html), adopted on 2025-09-12 and effective from 2025-11-01 under Article 65. National ID `cn_04_081`. The wording and punctuation of Article 30(3)–(4) and Articles 31, 32 and 58 match `lexifina/china-law@8cfb75cf`.
@@ -27554,6 +27607,33 @@ Article 86 uses relative growth. When spending rises from 100 to 102 fen and rec
 **Question for legal review**　Does “and” in Article 111 require both sources or list alternative sources? For an established sharing breach involving fiscal funds alone, the first reading fails and the second succeeds. Neither hypothesis has been adopted. The [State Council opinion](https://www.most.gov.cn/szyw/yw/201501/t20150126_117930.html) calls for stronger duplication checks. [Article 2 of the ministry’s evaluation rules](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2026/202601/t20260116_195736.html) defines the scope of evaluation. These do not settle the scope of liability here. Duplication alone does not establish a violation in this model, and confidentiality does not imply a blanket exemption from sharing.
 
 Article 60 covers part-time work only, leaving entrepreneurship while on leave outside scope. Article 68 addresses inability to complete the project only. Articles 32 and 34 remain with the existing project intellectual property module. Independent provision-by-provision comparison and legal review remain pending.
+
+---
+
+## Law on the Protection of the Status, Rights and Interests of Military Personnel: Scope, Honor Revocation, Benefits, Preferential Treatment, and Remedies (Arts. 2, 32, 34, 38, 42, 44, 48, 50, 52, 53, 57, 60–62, 66–69, 71)
+
+`CnLaw/Semantics/Administrative/ServicememberStatus/ServicememberStatus.lean` provides a pure Lean 4 verification (29 public theorems, zero `sorry`, zero custom axioms) of the Law of the PRC on the Protection of the Status, Rights and Interests of Military Personnel (`cn_04_075`, enacted 10 June 2021 by the 29th Session of the 13th NPC Standing Committee, Presidential Order No. 86, effective 1 August 2021; [official NPC text](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311890.html), verified verbatim with zero textual discrepancies across all 19 modeled articles against the pinned mirror `lexifina/china-law@8cfb75cf`). It covers the effective-date boundary, active-duty scope and veteran routing, statutory asymmetry between military family members and bereaved relatives, conjunctive honor-revocation gates, pay/leave/hukou tracks, differentiated pension/housing/employment/transit tiers, judicial priority, procuratorial public-interest litigation, and parallel civil/administrative/criminal liability. No new legislative defect entries are registered.
+
+| Statutory provision / verification purpose | Model symbols | Theorems |
+|---|---|---|
+| Under Art. 71, the law is in force on valid Gregorian dates on or after 1 August 2021. | `effectiveDate`, `inForceOn` | `art71_in_force_iff` (effective-date check only, excluded from registered deep semantic coverage) |
+| Arts. 2, 44, 69: active-duty PLA (officers, NCOs, conscripts) and PAPF coverage, exclusion of non-active personnel even when rank is unknown (otherwise missing rank leaves coverage undetermined), and Art. 44 routing of lawfully discharged veterans to veterans' protection legislation | `ArmedForceBranch`, `RankCategory`, `coveredActivePersonnel`, `routedToVeteransLaw` | `art2_art69_active_personnel_iff`, `art2_art69_non_active_negated`, `art2_art69_missing_rank_undetermined`, `art44_discharged_routed_to_veterans_law_iff` |
+| Art. 68(1)–(2): inclusion and statutory asymmetry between military family members (spouse, parents/supporters, minor children, dependent adult children) and bereaved relatives (adding independent adult children and dependent siblings; independent siblings excluded from both) | `RelativeKind`, `isMilitaryFamilyMember`, `isBereavedRelative` | `art68_family_implies_bereaved`, `art68_family_vs_bereaved_asymmetry` |
+| Art. 32(2): lifetime tenure of military honors and dual conjunctive revocation gate (both statutory ground and statutory procedure required; missing either prohibits revocation) | `honorRevocationPermitted` | `art32p2_revocation_permitted_iff`, `art32p2_missing_ground_or_procedure_prohibited` |
+| Art. 34(1): dual pay regime (salary system for officers and NCOs vs. supply-based living system for conscripts) | `PayRegime`, `payRegimeForRank` | `art34p1_supply_system_iff_conscript` |
+| Art. 38(1)–(2): compensation for work-necessitated untaken/incomplete leave, ban on dismissing a spouse for lawfully taking visit leave, including after returning to work, and exclusion of parents/supporters from unit-funded visit travel expenses despite their inclusion in Art. 68(1) | `unusedLeaveCompensationEligible`, `spouseVisitDismissalProhibited`, `visitTravelExpenseRelativeEligible`, `visitTravelExpenseCovered` | `art38p1_compensation_iff`, `art38p2_spouse_visit_dismissal_prohibited_iff`, `art38p2_parent_excluded_from_visit_travel_expense` |
+| Art. 42(1): rank-gated accompanying hukou transfer (officers unconditional on rank, NCOs gated on prescribed conditions, conscripts excluded) and separate conditional parent follow-child hukou | `accompanyHukouEligible`, `parentFollowChildHukouEligible` | `art42p1_accompany_hukou_iff`, `art42p1_conscript_excluded`, `art42p1_parent_follow_child_hukou_iff` |
+| Art. 48(2)–(3): all three categories carry pensions and other benefits. The certificate and the commendation grant each require and follow from martyr status | `DeathPensionCategory`, `DeathPensionSpec`, `deathPensionFor` | `art48_martyr_commendation_exclusive` |
+| Art. 50(2)–(3): two-tier housing preference (both military families and bereaved relatives receive priority resolution when qualifying; only bereaved relatives additionally receive preferential discounts) | `PreferentialSubject`, `HousingPreferentialResult`, `art50HousingPreferential` | `art50_family_vs_bereaved_housing_split` |
+| Arts. 52(2), 53: spouse placement track split by prior workplace, Art. 52(2) omission of relatives of personnel who died of illness from mandatory priority employment (contrasted with Art. 50), and SOE mandatory (`应当`) vs. qualified private enterprise permissive (`可以`) hiring obligations | `PriorWorkplaceKind`, `SpousePlacementTrack`, `art52SpousePlacement`, `art52PriorityEmploymentEligible`, `EnterpriseKind`, `HiringObligationLevel`, `art53HiringObligation` | `art52p2_spouse_placement_iff`, `art52p2_bereaved_illness_omission_vs_art50`, `art53_soe_mandatory_vs_private_non_mandatory` |
+| Art. 57(2): three-track transit preference (free urban public transit for servicemembers only; priority long-distance ticketing/boarding for servicemembers, bereaved relatives, and accompanying family members, excluding unaccompanied family; fare discount for disabled servicemembers only) | `TransitPreferentialSpec`, `art57p2TransitPreferential` | `art57p2_three_track_split` |
+| Arts. 60, 61, 62, 66, 67: court priority handling under Art. 60 and priority for legal aid and judicial relief under Art. 61 based solely on difficulty defending lawful rights, regardless of infringement findings or filing status (other eligibility conditions assessed separately), three conjunctive substantive prerequisites for procuratorial public-interest litigation, revocation and administrative penalty for fraudulent claims, and civil liability independent of public-security or criminal sanctions | `RightsRemedySpec`, `art60Art61RightsRemedy`, `art62PublicInterestSuitEligible`, `art66FraudRevocationAndPenalty`, `art67CivilLiabilityAttached` | `art60_court_priority_and_procuratorate_iff`, `art61_legal_aid_and_judicial_relief_iff`, `art61_priority_independent_of_infringement_and_suit`, `art62_public_interest_suit_iff`, `art62_missing_public_interest_or_duty_impact_negated`, `art66_fraud_revocation_iff`, `art67_civil_independent_of_public_sanctions` |
+
+**Scope boundaries, companion checks, and items for doctrinal review**:
+- `inForceOn` uses `Ymd.ofDay?` to validate the `YYYYMMDD` input before comparison. Invalid dates return `false`. Active-duty status, statutory grounds/procedures, work necessity, prescribed conditions, and public-interest litigation prerequisites use three-valued `CnLaw.Organization.FactStatus`. Missing evidence leaves a conjunction `.undetermined` unless a known negative makes it `.negated`.
+- Following Legal Term Relativity, Art. 68 definitions of "military family members" and "bereaved relatives" are scoped strictly to this statute and are not merged with Civil Code close-relative or Veterans Protection Law concepts.
+- **Doctrinal review item**: Art. 52(2) lists only bereaved relatives of martyrs and personnel who died in the line of duty (plus qualifying spouses) for mandatory local-government priority employment, omitting bereaved relatives of personnel who died of illness (unlike Arts. 50, 57, 60, 61, and 68; a similar split appears in Art. 55(3)–(4) admissions preferences). [Art. 46 of the 2024 revised Regulations on Pensions and Preferential Treatment for Servicemembers](https://app.www.gov.cn/govdata/gov/202408/13/518214/article.html) likewise omits this group from its priority employment sentence. Whether this reflects deliberate differentiation (`constructiveLeave`) or a gap (`interpretiveGap`) remains open for doctrinal review.
+- Detailed pay scales, martyr/disability assessment criteria, hukou rules, and housing/pension standards governed by State Council/CMC regulations (e.g., Regulations on Pensions and Preferential Treatment for Servicemembers and the Veterans Protection Law) remain external inputs.
 
 ---
 
@@ -29941,6 +30021,32 @@ The adequacy of disclosure, causation, proof and allocation of responsibility re
 - Paragraph 2(2). The cumulative count t of specified recipients must be positive and deduplicated. The e employees confirmed to qualify for exclusion under a lawfully implemented employee shareholding plan and the u pending cases are disjoint. Their sum cannot exceed t (`inconsistent_iff`). If k of the pending cases qualify, the count is t − e − k. The headcount ground applies if all k from 0 to u give more than 200 and fails if all give at most 200. A range crossing the threshold needs review (`all_above_iff`, `all_at_most_iff`, `review_witnesses`). Aggregation, deduplication and plan eligibility require external findings.
 - Paragraph 2(1), (3). An unspecified audience or another statutory or administrative-regulation ground independently establishes a public offering. A non-public result requires specified recipients, a negative count test and no other ground (`unspecified_public`, `other_public`, `nonpublic_iff`). Inconsistent inputs take priority for correction. Unresolved and inconsistent classifications both withhold final checks.
 - Paragraphs 1 and 3. Check statutory conditions and lawful registration with the competent authority separately for public offerings (`registration_required`, `public_conditions`). For non-public offerings any advertising, public solicitation or disguised public offering method triggers the ban (`nonpublic_ban`). Verify any effect of the method on audience facts before classification. A clear check grants no permission to issue securities.
+
+---
+
+## Railway delivery, collection and sale of unclaimed items
+
+The [Railway Law of the People's Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=6948) (national catalogue `cn_05_009`) originally took effect on 1991-05-01. The [second amendment](https://source.nra.gov.cn/jglz/apjc/zcfg/202106/t20210624_198499.shtml) took effect on promulgation on 2015-04-24. Checked on 2026-12-17. The [consultation draft](https://www.nra.gov.cn/xxgk/gkml/ztjg/zqyj/202611/t20261123_352405.shtml) is excluded.
+
+For Article 16(1), the [National Railway Administration copy](https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml) reads “全国约定的期限”. The Ministry of Commerce text and the repository snapshot both read “合同约定的期限” (the contractual period). The model quotes the latter. Selection between a contractual and a regulatory period requires separate verification.
+
+Module and namespace: `CnLaw.Semantics.Economic.Railway.Delivery`.
+
+| Provision | Facts and legal effect | Proof |
+| --- | --- | --- |
+| 15(2–3) | Relief supplies or other designated goods have priority. Local traffic requiring national rail transit must enter the national transport plan. Either duty can arise alone. | `independent_plans` |
+| 16(1–2) | Arrival beyond the applicable limit triggers liquidated damages. After 30 days overdue without delivery, the consignor, consignee or passenger may claim as for loss. Standing outside these roles or unverified leaves entitlement undecided. | `arrival_boundary`, `request_iff`, `request_evidence` |
+| 19(1) | After inspection of goods or parcels, an accurate declaration puts inspection costs and inspection damage on the carrier. A mismatch shifts costs to the consignor and leaves damages unresolved. | `inspection_split` |
+| 20(1) | Where packing is needed, the proper-packing fallback requires both national and industry standards to be absent. Ruling out just one does not suffice. | `fallback_iff` |
+| 21 | After arrival the consignee or passenger owes unpaid amounts and shortfalls. Late collection triggers storage charges even without arrears. | `storage_without_arrears` |
+| 22(1) | After 30 days uncollected from dispatch of the collection notice, or on written refusal by the consignee, the carrier must notify the consignor. Sale follows 30 days without reply from receipt. Conflicting collection and refusal records preserve the notice trigger but cannot establish sale authority. | `freight_iff`, `refusal_needs_receipt`, `conflicting_collection` |
+| 22(2) | The first 90 days run from dispatch of notice for parcels and arrival for baggage. If uncollected, public notice is mandatory. Sale is optional after another 90 days uncollected from publication. Excess time in the first stage cannot replace the second. | `announcement_iff`, `missing_period` |
+| 22(3–4) | Dangerous or restricted items require handover and bar sale by the carrier. If a shorter period may apply to items unsuitable for long storage, that stage remains unresolved before the ordinary threshold. | `no_self_sale`, `earlier_processing` |
+| 22(1–2) | For a net balance of at least 1 fen, day 180 after sale is included. Remittance to the treasury starts no earlier than day 181 if unclaimed in time. Goods also require inability to refund the consignor. For parcels and baggage check recovery by the consignor, consignee or passenger. | `treasury_iff`, `treasury_missing` |
+
+Each assessment concerns one stage of a single consignment. Counted days, service, collection, standing and causation require external evidence. A completed period includes equality, and a recovery window includes its last day. Missing counts cannot establish expiry. Written refusal independently triggers notice. The second count runs only from actual receipt or publication following initiation of the procedure. The model does not validate calendar dates or reconstruct chronology. Withholding a sale finding on conflicting collection and refusal records is an evidentiary convention.
+
+Articles 40 and 42 of the [Railway Freight Transport Rules](https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html) (effective 2026-05-01) address notice and disclosure of free storage when the carrier unloads, and handling of non-collection or written refusal. Article 22 waiting periods do not set the free storage period under Article 21. The Article 16 claim test leaves amounts and exemptions to separate assessment under Articles 17 and 18 in `LossCompensation`. No legislative defect is asserted.
 
 ---
 

@@ -23524,6 +23524,33 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 从临床试验到假劣药增加赔偿
+
+[《中华人民共和国药品管理法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_b73ec9dabb2d468281d6c994b4bcdaf8.html)（全国目录 `cn_04_007`）于 2019-08-26 修订，2019-12-01 施行。[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=68222)标注现行有效。下列引文逐段核对市场监管总局全文与仓库固定镜像，未见异文。
+
+模块 `CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess`，命名空间 `CnLaw.Semantics.DrugAdministration.MarketAccess`。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 19(1) | 生物等效性试验走备案路径。一般申请自受理起，第 59、60 个工作日内均未逾期。期限一过（记作 61），限内未通知申办者才视为同意。限内已通知时不发生默示效果，通知内容另查。 | `silence_iff`、`trial_boundary`、`trial_routes` |
+| 26 | 严重危及生命且无有效疗法，或公共卫生急需。两路都须已有试验数据显示疗效并能预测临床价值。满足条件只说明可以附条件批准。 | `eligible_iff` |
+| 78 | 对实际获附条件批准的药品，查持有人风险管理和按期研究。期限未过且尚未完成时研究结果待定。逾期未按要求完成或不能证明获益大于风险，国务院药品监督管理部门应依法处理，具体措施另定。 | `intervention_iff`、`pending_research` |
+| 33 | 持有人对已出厂放行的同批药品核对规程、审核、质量受权人事先签字及国家药品标准。标准不符时，其余手续齐全也禁止放行。 | `release_iff`、`standard_veto` |
+| 61(2) | 网售触及七类明列药品或其他国家实行特殊管理的药品即违反本款。七类均排除而其他范围待核时，网售判断待定。 | `online_iff`、`open_scope` |
+| 76(2) 首句、76(3) | 医疗机构自配制剂须依规检验合格、凭医师处方在本单位使用。即使满足这些条件，另行市场销售仍违反禁令。院外使用另查调剂依据。 | `local_iff`、`separate_sale` |
+| 144(3) | 分别调用第 98 条假药四项和劣药七项判断。生产一支无另加的明知条件，销售或使用须明知。两类均否却输入明知为假劣药时待定。受害人及其近亲属两种资格均未证实时，请求判断待定。 | `claim_iff`、`claimant_unknown`、`conflicting_knowledge` |
+| 144(3) | 请求要件成立时，价款 × 10 或损失 × 3 分别计算，低于 100000 分才补足。价款 9999、10000、10001 分分别对应 100000、100000、100010 分。损失 33333、33334 分对应 100000、100002 分。基数未知只影响该路。 | `floor_iff`、`amounts`、`no_estimate`、`threshold_steps` |
+
+### 适用范围
+
+受理时点记 0，工作日次序由外部依法核定，未核定时保留未知。61 表示期限届满后，无须再等满一个工作日。第 26 条的可能性不能代替第 78 条的实际批准事实。[《药品注册管理办法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_3275cb2a929d4c34ac8c0421b2a9c257.html)第 23、24、63、66 条供核对，疫苗另列情形及注册证书记载未纳入。
+
+[《药品网络销售监督管理办法》](https://www.samr.gov.cn/cms_files/filemanager/samr/www/samrnew/samrgkml/nsjg/fgs/202209/W020220901560054930904.pdf#page=3)第 9 条对向个人网售处方药规定处方来源和实名要求。仅凭处方属性无法推出第 61 条禁售，未触及该款也不能推出可以网售。[《药品管理法实施条例》](https://www.mee.gov.cn/zcwj/gwywj/202601/t20260128_1142757.shtml)（2026-05-15 施行）第 46、59 条另涉高风险药品网络零售限制及制剂调剂审批，本模块未判断这些条件。
+
+增加赔偿仅列两种请求数额，不累加、不自动择高，不含损失赔偿。同一行为人、同一药品按同一认知时点核对，身份和明知由外部认定。请求条件未证实时两路均不报价。[最高人民法院食品药品惩罚性赔偿司法解释](https://www.court.gov.cn/zixun/xiangqing/440841.html)第 3、9–11 条涉及代购、请求权选择、生活消费及抗辩，个案适用另查。上述边界不作立法缺陷认定。
+
+---
+
 ## 防震减灾法 · 建设工程地震安全性评价与罚款
 
 [《中华人民共和国防震减灾法》](https://www.fmx.gov.cn/content/2025/789409.html)（2008 年修订，依第 93 条自 2009-05-01 施行，`cn_04_033`）。
@@ -25097,6 +25124,32 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 突发公共卫生事件的响应启动、措施选择与权益保障
+
+[《中华人民共和国突发公共卫生事件应对法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e8dee9361eaa4d83a63f0c603dbf2df1.html)于2025-09-12通过，依第65条自2025-11-01施行，已列入[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=13)。所引片段与固定镜像一致。全国目录编号 `cn_04_081`，模块 `CnLaw.Semantics.Administrative.PublicHealthEmergency.Response`，命名空间 `CnLaw.Semantics.PublicHealthEmergency.Response`。
+
+| 条款 | 事实与法律效果 | 证明 |
+| --- | --- | --- |
+| 36(2) | 预警后，县级以上政府在风险消除时应解除预警及其措施，事件发生时应立即启动响应。同一风险在同一时点既已消除又已实现，两项均待核。 | `warning_routes` |
+| 38 | 本级受报政府须立即决定启动、向社会公告、同时报告上一级并通报可能受影响地区的同级政府。必要时可越级，仍须报告上一级。 | `launch_iff`、`leapfrog_no_substitute` |
+| 39(1) | 县级以上政府实际启动后，查是否组织有关部门按预案处置。仅知依法应启动，履行情况仍待核。 | `plan_iff`、`duty_before_launch` |
+| 9 | 权限、程序、相适应都要查。多种方案可选时，还须兼顾最大程度保护合法权益、较小的他人权益损害和较小的生产生活影响。若损害条件不满足且有无替代方案未知，基础要求均满足时仍待核。 | `selection_iff`、`alternatives_unknown` |
+| 39(1.4, 1.6) | 排查、监测、医学观察、预防性服药及停工、停业、停课均受第9条约束。即使没有其他方案，不相适应仍不能通过。 | `listed_not_enough` |
+| 40(2) | 采取措施须公告内容和范围并作必要说明。其余均满足而未同时公告期限时，期限可确定则不符合，不可确定则符合，可否确定不明则待核。 | `notice_iff`、`missing_duration` |
+| 46(1) | 应急处置期间，县级以上地方政府的基本生活必需品供应和基本医疗服务须同时核实。 | `care_iff` |
+| 46(3) | 事件发生后，政府依法停工或停业期间，用人单位应按规定支付工资、发放生活费。仅停课不触发本款。未核实停工或停业时不能仅凭停课排除适用。 | `pay_iff`、`classes_alone` |
+| 49 | 县级以上政府须及时组织专家研判，响应级别和处置措施都要依据研判结果调整。有效控制后，及时宣布解除响应与停止执行依法采取的措施缺一不可。 | `adjustment_iff`、`release_iff`、`outside_government` |
+| 8 | 若个人信息为此次应对而处理，应对结束后须及时删除。即使第49条两项均已履行，应对是否结束仍须单独核实。 | `deletion_iff`、`release_and_data` |
+| 2(2) | 重大传染病疫情中，若同一事项有专门规定或尚待查明，即使已依法停工，也暂不沿用本法的工资判断。 | `ordinary_iff`、`special_pay` |
+
+每次核对同一事件中的一个法律问题。管辖、及时性、措施与事件性质及可能危害程度和范围等是否相适应，均由外部核定。主体不符或身份未核时，对应判断保留未定。否认已公告却确认同时公告了期限，或否认事件发生却确认正处于针对该事件的停工、停业期间，也须先核实。
+
+第37条规定分级响应。模型不指定初始级别或各级别的决定机关。第38条仅查存在上一级的政府环节，第40条仅查采取措施时的公告，第8条仅查删除义务的触发，第2条仅查本法已有规定时的适用顺序。各项结果不确定给付数额或法律责任。
+
+重大疫情还须另查[《中华人民共和国传染病防治法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_397cd55d710842979494a429d02fa2be.html)。第58条涉及特定密切接触者的医学观察，第64条涉及隔离。第67条涉及第63至66条措施期间的生活必需品和医疗保障，以及因第58条或第63至66条措施不能工作时的劳动保障。这些特别规则未纳入本模型。
+
+---
+
 ## 突发公共卫生事件应对法 · 发现、报告与调查排除
 
 [《中华人民共和国突发公共卫生事件应对法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e8dee9361eaa4d83a63f0c603dbf2df1.html)（2025-09-12 通过，依第65条自 2025-11-01 施行）。全国目录 `cn_04_081`。第30条第3、4款、第31、32、58条与镜像 `lexifina/china-law@8cfb75cf` 正文及标点一致。
@@ -25375,6 +25428,33 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 **待法学复核**　第111条的“和”要求两种资金同时投入，还是并列列出任一可触发的来源？已违反共享义务且只用财政性资金时，前者不满足，后者满足。两种假设均未采纳。[国务院意见](https://www.most.gov.cn/szyw/yw/201501/t20150126_117930.html)要求强化查重评议，[科技部开放共享评价考核实施细则第2条](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/gfxwj/gfxwj2026/202601/t20260116_195736.html)界定考核对象。二者不足以直接确定本条责任范围。模型不从重复购置推出违法，也不从保密推出全面免除共享。
 
 第60条仅查兼职，不推及离岗创业。第68条仅查项目不能完成的免责。第32、34条沿用既有项目知识产权专题。逐条原文与模型的独立对照及法学复核待开展。
+
+---
+
+## 《军人地位和权益保障法》主体外延、荣誉撤销、待遇优待与救济责任核验（第 2、32、34、38、42、44、48、50、52、53、57、60–62、66–69、71 条）
+
+`CnLaw/Semantics/Administrative/ServicememberStatus/ServicememberStatus.lean` 基于全国性法律目录已锁定文本《中华人民共和国军人地位和权益保障法》（`cn_04_075`，2021 年 6 月 10 日第十三届全国人民代表大会常务委员会第二十九次会议通过，中华人民共和国主席令第八十六号公布，2021 年 8 月 1 日起施行；[全国人大官方全文](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311890.html)，与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字核对上述 19 条无异文；29 条公开定理，零 `sorry`、零自定义公理）对本法施行界碑、现役军人及武警适用范围、军人家属与遗属外延不对称、荣誉撤销双重门槛、待遇保障与抚恤优待差异化门槛、司法优先与检察公益诉讼及法律责任并行进行正面核验与差异显性化证明，不新增立法缺陷条目。
+
+| 法定条款项 / 核验目的 | 建模符号 | 证明定理 |
+|---|---|---|
+| 第 71 条：仅当输入是合法公历日期且不早于 2021 年 8 月 1 日时，才判定本法已施行。 | `effectiveDate`, `inForceOn` | `art71_in_force_iff`（仅核验施行时间边界，不计入深度语义覆盖登记） |
+| 第 2、44、69 条：解放军与武警部队服现役的军官（警官）、军士（警士）、义务兵适用范围，已确认非现役者排除，其他情况下职级缺证则待定及依法退出现役人员依第 44 条转致《退役军人保障法》体系 | `ArmedForceBranch`, `RankCategory`, `coveredActivePersonnel`, `routedToVeteransLaw` | `art2_art69_active_personnel_iff`, `art2_art69_non_active_negated`, `art2_art69_missing_rank_undetermined`, `art44_discharged_routed_to_veterans_law_iff` |
+| 第 68 条第 1、2 款：军人家属（配偶、父母/扶养人、未成年子女、不能独立生活成年子女）与三类遗属（配偶、父母/扶养人、子女、由其承担抚养义务的兄弟姐妹）的法定外延包含关系与不对称边界（能独立生活成年子女及受抚养兄弟姐妹仅属遗属，非受抚养兄弟姐妹两类均不纳入） | `RelativeKind`, `isMilitaryFamilyMember`, `isBereavedRelative` | `art68_family_implies_bereaved`, `art68_family_vs_bereaved_asymmetry` |
+| 第 32 条第 2 款：军人荣誉终身享有与撤销双重法定门槛（须同时具备法定事由与法定程序，缺一禁止撤销） | `honorRevocationPermitted` | `art32p2_revocation_permitted_iff`, `art32p2_missing_ground_or_procedure_prohibited` |
+| 第 34 条第 1 款：薪酬双轨制（军官与军士实行工资制度，义务兵实行供给制生活待遇制度） | `PayRegime`, `payRegimeForRank` | `art34p1_supply_system_iff_conscript` |
+| 第 38 条第 1、2 款：确因工作需要未休假或未休满假经济补偿、禁止因配偶依法享受探亲假而辞退、解聘或解除劳动关系（含返岗后），以及探亲路费部队保障主体不含“父母（扶养人）”与第 68 条第 1 款军人家属范围之差异 | `unusedLeaveCompensationEligible`, `spouseVisitDismissalProhibited`, `visitTravelExpenseRelativeEligible`, `visitTravelExpenseCovered` | `art38p1_compensation_iff`, `art38p2_spouse_visit_dismissal_prohibited_iff`, `art38p2_parent_excluded_from_visit_travel_expense` |
+| 第 42 条第 1 款：配偶及法定子女随军落户职级门槛（军官无附加职级条件、军士须符合规定条件、义务兵排除）及军人父母随子女落户独立门槛 | `accompanyHukouEligible`, `parentFollowChildHukouEligible` | `art42p1_accompany_hukou_iff`, `art42p1_conscript_excluded`, `art42p1_parent_follow_child_hukou_iff` |
+| 第 48 条第 2、3 款：三类均享受抚恤金和其他待遇，颁发烈士证书、发放烈士褒扬金各自均以评定为烈士为充要条件 | `DeathPensionCategory`, `DeathPensionSpec`, `deathPensionFor` | `art48_martyr_commendation_exclusive` |
+| 第 50 条第 2、3 款：住房优待两层门槛（军人家属与三类遗属均享优先解决，仅三类遗属叠加享有当地人民政府优惠） | `PreferentialSubject`, `HousingPreferentialResult`, `art50HousingPreferential` | `art50_family_vs_bereaved_housing_split` |
+| 第 52 条第 2 款、第 53 条：随军配偶按原单位性质分轨安置、第 52 条第 2 款“应当优先安排就业”未列入病故军人遗属（对比第 50 条三类遗属并列口径）以及国有企业“应当”聘用与有条件民营企业“可以”聘用的规范强度分流 | `PriorWorkplaceKind`, `SpousePlacementTrack`, `art52SpousePlacement`, `art52PriorityEmploymentEligible`, `EnterpriseKind`, `HiringObligationLevel`, `art53HiringObligation` | `art52p2_spouse_placement_iff`, `art52p2_bereaved_illness_omission_vs_art50`, `art53_soe_mandatory_vs_private_non_mandatory` |
+| 第 57 条第 2 款：交通优待三轨分流（市内公共交通免费仅限军人；境内长途优先购票乘车含军人、三类遗属及随同出行家属，不含单独出行军人家属；票价优惠仅限残疾军人） | `TransitPreferentialSpec`, `art57p2TransitPreferential` | `art57p2_three_track_split` |
+| 第 60、61、62、66、67 条：第 60 条法院优先立案、审理和执行，第 61 条法律援助与司法救助的优先条件仅看维权是否遇到困难，不随侵害认定或起诉状态变化（其他法定条件另核）、人民检察院公益诉讼三重合取实质要件、骗取荣誉待遇抚恤优待取消与行政处罚，以及民事责任独立于治安管理处罚和刑事责任 | `RightsRemedySpec`, `art60Art61RightsRemedy`, `art62PublicInterestSuitEligible`, `art66FraudRevocationAndPenalty`, `art67CivilLiabilityAttached` | `art60_court_priority_and_procuratorate_iff`, `art61_legal_aid_and_judicial_relief_iff`, `art61_priority_independent_of_infringement_and_suit`, `art62_public_interest_suit_iff`, `art62_missing_public_interest_or_duty_impact_negated`, `art66_fraud_revocation_iff`, `art67_civil_independent_of_public_sanctions` |
+
+**建模边界、配套核查与待法学复核事项**：
+- `inForceOn` 先用 `Ymd.ofDay?` 校验 `YYYYMMDD` 输入，无效日期返回 `false`。是否服现役、法定事由、法定程序、工作需要、符合规定条件及公益诉讼三重要件均以 `CnLaw.Organization.FactStatus` 三值逻辑表达，合取中已知否定优先，否则缺证保持 `.undetermined`。
+- 第 68 条“军人家属”与“遗属”严格遵循法律术语相对性，仅在本法作用域内定义，不与《民法典》近亲属或《退役军人保障法》相关概念合并。
+- **待法学复核差异**：第 52 条第 2 款“应当优先安排就业”仅明列“烈士、因公牺牲军人的遗属和符合规定条件的军人配偶”，未列入“病故军人的遗属”（与第 50、57、60、61、68 条并列三类遗属的体例不同；类似体例亦见于第 55 条第 3、4 款升学优待）。[2024 年修订《军人抚恤优待条例》第 46 条](https://app.www.gov.cn/govdata/gov/202408/13/518214/article.html)的优先安排就业一句同样未列病故军人遗属。该差异属立法有意区分（`constructiveLeave`）还是规范空白（`interpretiveGap`），留待法学复核。
+- 军人工资标准、烈士评定与残疾等级评定、随军落户与住房保障具体条件由国务院、中央军事委员会及配套《军人抚恤优待条例》《退役军人保障法》另行规范，不作为本模块硬编码前提。
 
 ---
 
@@ -27768,6 +27848,32 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - 第 2 款第 2 项。特定对象累计人数取去重后的正整数。确定依法适用员工持股计划排除的人数与待核人数互不重叠，合计超过总人数时退回核对（`inconsistent_iff`）。设总人数为 t、已排除 e 人，另有 u 人待核。若其中最终排除 k 人，计入人数为 t − e − k。对 0 至 u 的所有 k 都超过 200 人时，人数依据成立。都不超过时，该项不成立。两端跨过门槛时待核（`all_above_iff`、`all_at_most_iff`、`review_witnesses`）。累计范围、去重及计划合法性等须另行核实。
 - 第 2 款第 1、3 项。向不特定对象发行，或有法律、行政法规规定的其他公开发行依据，均可独立命中。只有对象均特定、人数依据不成立且排除其他依据时，才输出非公开（`unspecified_public`、`other_public`、`nonpublic_iff`）。矛盾数据先核对，待核与矛盾均不输出最终检查结果。
 - 第 1、3 款。公开发行须符合法定条件并依法向有权机关报经注册，两项分别提示（`registration_required`、`public_conditions`）。已定为非公开时，广告、公开劝诱、变相公开任一方式均触发禁令（`nonpublic_ban`）。方式本身可能影响对象事实的认定，需在分类前复核。无提示不构成发行许可。
+
+---
+
+## 铁路运输中的交付、领取与变卖
+
+[《中华人民共和国铁路法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=6948)（全国目录 `cn_05_009`）原法自 1991-05-01 施行，[第二次修正决定](https://source.nra.gov.cn/jglz/apjc/zcfg/202106/t20210624_198499.shtml)自 2015-04-24 公布施行。核对日为 2026-12-17。[修订草案征求意见稿](https://www.nra.gov.cn/xxgk/gkml/ztjg/zqyj/202611/t20261123_352405.shtml)未作为现行法使用。
+
+第 16 条第 1 款在[国家铁路局转载页](https://source.nra.gov.cn/xxgk/gkml/ztjg/gfzd/fl/202111/t20211111_261214.shtml)作“全国约定的期限”，商务部所载修正文本与仓库固定镜像均作“合同约定的期限”。本专题按商务部文本引用。合同与主管部门规定何者适用须另核。
+
+模块及命名空间为 `CnLaw.Semantics.Economic.Railway.Delivery`。
+
+| 条款 | 事实与法律效果 | 证明 |
+| --- | --- | --- |
+| 15(2–3) | 抢险救灾或国家另定优先的物资应优先运输。地方铁路运输须经国家铁路时，计划应纳入国家铁路运输计划。两项义务可各自成立。 | `independent_plans` |
+| 16(1–2) | 运到用时超过适用期限触发违约金。逾期满 30 日仍未交付，适格托运人、收货人或旅客可按灭失请求赔偿。身份未明或不符，权利未决。 | `arrival_boundary`, `request_iff`, `request_evidence` |
+| 19(1) | 货物或包裹经检查，申报相符由企业承担检查费并赔偿检查所致损坏。不符由托运人负担检查费，损坏赔偿未决。 | `inspection_split` |
+| 20(1) | 货物需要包装时，国家与行业标准都不存在才转用妥善包装要求。只确认其中一类不存在还不够。 | `fallback_iff` |
+| 21 | 到站后收货人或旅客应支付托运人未付、少付的费用。即使没有欠费，逾期领取仍触发保管费。 | `storage_without_arrears` |
+| 22(1) | 发出领取货物通知满 30 日无人领取，或收货人书面通知拒领，企业应通知托运人。自托运人接到通知又满 30 日未答复，由企业变卖。书面拒领与已领取记录并存时，保留拒领通知事由，不能据此肯定可售。 | `freight_iff`, `refusal_needs_receipt`, `conflicting_collection` |
+| 22(2) | 包裹从发出领取通知、行李从到站起满 90 日无人领取应公告。公告满 90 日仍无人领取才可依通常程序变卖，第一段多等不能抵第二段。 | `announcement_iff`, `missing_period` |
+| 22(3–4) | 危险或限运物品须移交，禁止自行变卖。不宜久存且可能依法缩期时，未满通常期限的该段判断未决。 | `no_self_sale`, `earlier_processing` |
+| 22(1–2) | 变卖扣费后净额至少 1 分，至第 180 日仍在领回期内。第 181 日起，期内无人领回才涉及上缴国库。货物还须无法退还托运人，包裹、行李查托运人、收货人或旅客是否领回。 | `treasury_iff`, `treasury_missing` |
+
+每次核同一票的一个阶段。日数、送达、领取、身份和因果关系由外部核实。“满”按已过足额日数计算，“内”包含末日。缺失日数不能证明届满，书面拒领可以独立触发通知。两段时间分别输入，第二段只计依法启动程序后实际接到通知或公告以来的期间。模型不校验原始日历或重建事件顺序。已领取与拒领并存时保留未决属于证据处理约定。
+
+[《铁路货物运输规则》](https://xxgk.mot.gov.cn/jigou/fgs/202602/t20260226_4200973.html)（2026-05-01 施行）第 40、42 条分别涉及企业卸车时的通知、免费保管期限告知及无人领取或书面拒领的处理。第 22 条的处置等待期不用于推算第 21 条的免费期。第 16 条的请求事由不裁断赔偿额或免责，另见第 17、18 条的 `LossCompensation`。本专题未认定立法缺陷。
 
 ---
 
