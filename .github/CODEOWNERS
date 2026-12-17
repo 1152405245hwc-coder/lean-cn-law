@@ -45,6 +45,9 @@
 # General documentation & bilingual web portal
 /docs/ @laazy @WenjieChenfromChina @alexfanzong
 /site/ @LianghongMo @Acfufu
+# Keep the site reviewers and include the community lead on both WeChat QR images.
+/site/assets/wechat-group-qr.png @LianghongMo @Acfufu @crazywoola
+/site/wechat/uplocal/qrcode.png @LianghongMo @Acfufu @crazywoola
 
 # Constitutional, Governance & Strategic Decision files
 # Placed LAST so GitHub's last-matching-pattern rule ensures these override /docs/.

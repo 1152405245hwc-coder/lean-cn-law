@@ -40,6 +40,10 @@ class CodeownersPolicyTests(unittest.TestCase):
     def test_no_global_wildcard_and_community_lead_anti_flood(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
         self.assertNotIn("*", patterns)
+        wechat_images = {
+            "/site/assets/wechat-group-qr.png",
+            "/site/wechat/uplocal/qrcode.png",
+        }
         expected_crazywoola_routes = {
             "/AGENTS.md",
             "/GOVERNANCE.md",
@@ -51,12 +55,16 @@ class CodeownersPolicyTests(unittest.TestCase):
             "/.github/workflows/",
             "/.github/actions/",
             "/.agents/skills/",
+            *wechat_images,
         }
         self.assertEqual(
             {p for p, owners in self.rules if "@crazywoola" in owners},
             expected_crazywoola_routes,
         )
         rules = dict(self.rules)
+        for image in wechat_images:
+            self.assertGreater(patterns.index(image), patterns.index("/site/"))
+            self.assertEqual(set(rules[image]), set(rules["/site/"]) | {"@crazywoola"})
         expected_actions_owners = set(rules["/.github/"]) | {"@Acfufu", "@laazy"}
         for route in ("/.github/workflows/", "/.github/actions/"):
             self.assertGreater(patterns.index(route), patterns.index("/.github/"))
