@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "81d4807a9a1a9437461b92a207774815f435e4e2",
-  "inputFingerprint": "b207d1db45912582802cbc11b04c4ef9f4c8b9f89f492232659e443a8d442447",
+  "revision": "9ef09f3054b9a64a4c0efa366d0369957118124c",
+  "inputFingerprint": "ede2c68d4881bc32b6beca21a290ba016eb5194e0027c1be54c1db67ea915a6d",
   "selection": "discovered",
   "articles": [
     {
@@ -2790,12 +2790,108 @@
     {
       "law": "cn_02_055",
       "edition": "2026-03-12",
+      "article": 22,
+      "suffix": 0,
+      "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_055",
+      "edition": "2026-03-12",
+      "article": 23,
+      "suffix": 0,
+      "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_055",
+      "edition": "2026-03-12",
+      "article": 24,
+      "suffix": 0,
+      "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_055",
+      "edition": "2026-03-12",
+      "article": 25,
+      "suffix": 0,
+      "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_055",
+      "edition": "2026-03-12",
+      "article": 26,
+      "suffix": 0,
+      "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_055",
+      "edition": "2026-03-12",
       "article": 31,
       "suffix": 0,
       "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
       "currentSnapshot": true,
       "owners": [
         "CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_02_055",
+      "edition": "2026-03-12",
+      "article": 50,
+      "suffix": 0,
+      "snapshotSha256": "74b54ce64f52e540a1d684998aaf25ceb81d5a2ea650d97faccd7b2fbc0a45fd",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"
       ],
       "status": "sourceUnavailable",
       "material": 0,
@@ -3108,6 +3204,54 @@
       "readableRecords": true
     },
     {
+      "law": "cn_03_007",
+      "edition": "2023-12-29",
+      "article": 116,
+      "suffix": 0,
+      "snapshotSha256": "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_007",
+      "edition": "2023-12-29",
+      "article": 162,
+      "suffix": 0,
+      "snapshotSha256": "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_03_007",
+      "edition": "2023-12-29",
+      "article": 224,
+      "suffix": 0,
+      "snapshotSha256": "e424c4b58fe9ef2c6a68fb830244f500894b4df3f3842330f162f7f7434fca34",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
       "law": "cn_09_009",
       "edition": "2010-08-28",
       "article": 7,
@@ -3127,6 +3271,6 @@
   "summary": {
     "covered": 82,
     "total": 23249,
-    "observedConclusions": 125
+    "observedConclusions": 134
   }
 }
