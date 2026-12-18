@@ -65,6 +65,8 @@ private def relationKind : EnumerationRelation → NKind
   | .right => .right
   | .exemption => .exemption
   | .other => .other
+  | .penalty => .penalty
+  | .effect => .effect
 
 private def projectionQuote (model : LegalModel (List α))
     (projection : LegalModel.EnumerationProjection model) : String :=
@@ -499,5 +501,81 @@ example :
     (row.reviewTarget? snapshot 1 "code-revision").map (·.provision) =
       some ⟨.registered "fixture","v1",1,"1"⟩ ∧
     ({row with coverage := .enumerationProjection}).reviewTarget? snapshot 1 "code-revision" = none := by decide
+
+-- 罚则（penalty）与效力（effect）枚举投影的正例回归及跨模态错配闭锁控制。
+private def penaltyEffectFixtureSec : Sec :=
+  { id := "fixture#art2", lawId := "fixture", articleNo := 2, status := .inForce,
+    subs := [("1", .inForce), ("2", .inForce)] }
+
+private def penaltyFixtureRecord : Norm :=
+  { kind := .penalty, who := "违法行为人", what := "处一万元以上五万元以下罚款",
+    quote := "违法行为人违反本法规定的，处一万元以上五万元以下罚款。" }
+
+private def effectFixtureRecord : Norm :=
+  { kind := .effect, who := "恶意串通的民事法律行为", what := "无效",
+    quote := "行为人与相对人恶意串通，损害他人合法权益的民事法律行为无效。" }
+
+private def penaltyEffectSnapshot : Snapshot :=
+  { law := "fixture", edition := "v1",
+    items := [
+      ⟨⟨penaltyEffectFixtureSec, "1", some 0⟩, [penaltyFixtureRecord], true⟩,
+      ⟨⟨penaltyEffectFixtureSec, "2", some 1⟩, [effectFixtureRecord], true⟩
+    ] }
+
+private def penaltyFixtureModel : LegalModel (List String) :=
+  ⟨{ source := ⟨⟨.registered "fixture", "v1", .ordinary 2, "1"⟩,
+       "违法行为人违反本法规定的，处一万元以上五万元以下罚款。"⟩
+     methods := [.literal]
+     conclusion := "合成罚则投影回归夹具。"
+     scopeNote := "仅用于验证 penalty 关系映射与错配闭锁。" },
+   ["fine_10k_to_50k"]⟩
+
+private def effectFixtureModel : LegalModel (List String) :=
+  ⟨{ source := ⟨⟨.registered "fixture", "v1", .ordinary 2, "2"⟩,
+       "行为人与相对人恶意串通，损害他人合法权益的民事法律行为无效。"⟩
+     methods := [.literal]
+     conclusion := "合成效力投影回归夹具。"
+     scopeNote := "仅用于验证 effect 关系映射与错配闭锁。" },
+   ["void"]⟩
+
+private def penaltyFixtureProjection : EnumerationProjection penaltyFixtureModel :=
+  { relation := .penalty
+    actor := "违法行为人"
+    auditModelOmissions := true
+    decode := fun text => if text == "处一万元以上五万元以下罚款" then some ["fine_10k_to_50k"] else none }
+
+private def effectFixtureProjection : EnumerationProjection effectFixtureModel :=
+  { relation := .effect
+    actor := "恶意串通的民事法律行为"
+    auditModelOmissions := true
+    decode := fun text => if text == "无效" then some ["void"] else none }
+
+#guard
+  let penaltyChecks := enumerationProjectionRegressions penaltyFixtureModel penaltyFixtureProjection penaltyEffectSnapshot
+  let effectChecks := enumerationProjectionRegressions effectFixtureModel effectFixtureProjection penaltyEffectSnapshot
+  let wrongPenaltyAsEffect : EnumerationProjection penaltyFixtureModel :=
+    { penaltyFixtureProjection with relation := .effect, paragraphRelations := [.effect] }
+  let wrongEffectAsPenalty : EnumerationProjection effectFixtureModel :=
+    { effectFixtureProjection with relation := .penalty, paragraphRelations := [.penalty] }
+  let wrongPenaltyAsDuty : EnumerationProjection penaltyFixtureModel :=
+    { penaltyFixtureProjection with relation := .duty, paragraphRelations := [.duty] }
+  let evidence :=
+    enumerationEvidence penaltyFixtureModel penaltyFixtureProjection penaltyEffectSnapshot ++
+    enumerationEvidence effectFixtureModel effectFixtureProjection penaltyEffectSnapshot
+  !penaltyChecks.isEmpty && penaltyChecks.all id &&
+  !effectChecks.isEmpty && effectChecks.all id &&
+  enumerationDiagnosis penaltyFixtureModel penaltyFixtureProjection penaltyEffectSnapshot == .agrees &&
+  enumerationDiagnosis effectFixtureModel effectFixtureProjection penaltyEffectSnapshot == .agrees &&
+  (articleRecordCoverage penaltyEffectSnapshot (.ordinary 2) evidence).map RecordCoverageRow.coverage ==
+    [.enumerationProjection, .enumerationProjection] &&
+  !(enumerationProjectionRegressions penaltyFixtureModel wrongPenaltyAsEffect penaltyEffectSnapshot).all id &&
+  !(enumerationProjectionRegressions effectFixtureModel wrongEffectAsPenalty penaltyEffectSnapshot).all id &&
+  !(enumerationProjectionRegressions penaltyFixtureModel wrongPenaltyAsDuty penaltyEffectSnapshot).all id &&
+  enumerationDiagnosis penaltyFixtureModel wrongPenaltyAsEffect penaltyEffectSnapshot == .recordSelectionUnresolved &&
+  enumerationDiagnosis effectFixtureModel wrongEffectAsPenalty penaltyEffectSnapshot == .recordSelectionUnresolved &&
+  (enumerationEvidence penaltyFixtureModel wrongPenaltyAsEffect penaltyEffectSnapshot).isEmpty &&
+  (enumerationEvidence effectFixtureModel wrongEffectAsPenalty penaltyEffectSnapshot).isEmpty &&
+  compareEnumeratedRecord penaltyFixtureRecord .effect "违法行为人" [] [] penaltyFixtureProjection.decode ["fine_10k_to_50k"] == some false &&
+  compareEnumeratedRecord effectFixtureRecord .penalty "恶意串通的民事法律行为" [] [] effectFixtureProjection.decode ["void"] == some false
 
 end CnLawNormVerify

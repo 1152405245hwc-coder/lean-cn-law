@@ -103,9 +103,12 @@ private unsafe def evalRows (α : Type) (type : Expr) (rows : Array Expr) : Meta
     values := values ++ result.toArray
   return values
 
-unsafe def discoverNormVerify : MetaM Unit := do
+private unsafe def discoverNormVerifyCore (targetModules? : Option (List String) := none) : MetaM Unit := do
   let env ← getEnv
   for i in [:env.header.moduleNames.size] do
+    if let some targets := targetModules? then
+      unless targets.contains env.header.moduleNames[i]!.toString do
+        continue
     for decl in editionFamilyTag.ext.getModuleEntries env i do
       let names ← Meta.evalExpr (List CnLaw.Edition.NamedReference)
         (mkApp (mkConst ``List [0]) (mkConst ``CnLaw.Edition.NamedReference))
@@ -288,3 +291,10 @@ unsafe def discoverNormVerify : MetaM Unit := do
         ("edition", toJson p.edition), ("article", articleJson p.article),
         ("suffix", articleSuffixJson p.article), ("paragraph", toJson p.paragraph), ("quotation", toJson q)])
       IO.println row.compress
+
+unsafe def discoverNormVerify : MetaM Unit :=
+  discoverNormVerifyCore none
+
+/-- 按指定模块名白名单输出已编译标记声明，同时保留完整导入环境以解析跨文件模型与类型引用。 -/
+unsafe def discoverNormVerifyFor (targetModules : List String) : MetaM Unit :=
+  discoverNormVerifyCore (some targetModules)
