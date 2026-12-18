@@ -40,10 +40,16 @@ Write for a cold reviewer who has **not** seen your private chat: state the goal
 <!-- 详细核验记录可折叠，风险与未验事项保持可见。Fold long logs only. Keep risks and unverified claims visible. -->
 
 ## PR 类型 / PR Category
-- [ ] 新增法规 / 司法解释语料骨架（Corpus & Skeleton）
-- [ ] Lean 4 语义建模与全称定理证明（Batched Formal Semantics & Proofs）
-- [ ] 法学复核、立法技术与双语研究文档（Doctrinal Review & Bilingual Docs）
-- [ ] 仓库基建、自动化脚本与测试（Tooling, CI & Tests）
+<!-- 可多选。请在摘要或上表中给出关键事实的原始链接和验证位置。已有证据无需重复，审查结论留给审查者。
+Select all that apply. Link key claims to primary sources and checks in the summary or tables above. Avoid duplicate evidence. Leave verdicts to reviewers. -->
+
+- [ ] 法条语义与语料 · 官方原文、版次和适用条件 / Legal models and corpus · official text, edition and conditions
+- [ ] 数学证明与核验 · 目标函数、定理和适用域 / Proofs and verification · function, theorem and domain
+- [ ] 法律发现与缺陷 · 可达反例及定性依据 / Legal findings · reachable example and grounds for classification
+- [ ] 通用内核与架构 · 接口约束和调用方 / Kernel and architecture · contracts and callers
+- [ ] 工程与自动化 · 复现步骤和回归结果 / Engineering and automation · reproduction and regression results
+- [ ] 研究报告与文档 · 数据来源、口径和结论范围 / Research and docs · data, definitions and scope
+- [ ] 治理与审查流程 · 适用对象、在途影响及过渡 / Governance and review · affected users, open PRs and transition
 
 ## 送审状态 / Ready-for-Review Status
 
