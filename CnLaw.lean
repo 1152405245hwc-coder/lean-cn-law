@@ -11,6 +11,7 @@ import CnLaw.Kernel.InterpretiveAuthority
 import CnLaw.Kernel.LawSource
 import CnLaw.Kernel.LegalModel
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Norm
 import CnLaw.Kernel.OfficeHolding
 import CnLaw.Kernel.Organization
