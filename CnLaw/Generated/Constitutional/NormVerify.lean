@@ -86,7 +86,25 @@ def CnLawNormVerify.TemporalValidity.snapshot_cn_02_055_2026_03_12 : CnLawNormVe
 
 -- @norm-verify-text-mapping {"key":["cn_02_033","2025-10-28",25,0,"2","村民会议由村民委员会召集。"],"owners":["CnLaw.Semantics.Constitutional.VillageElection.Procedure"],"spans":[[5,10]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",22,0,"1","县级以上人民政府应当统筹经济社会发展规划和公共资源配置"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[12,20],[21,27]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",23,0,"3","地方各级人民政府"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,8]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",23,0,"3","地方各级人民政府应当组织和引导各族群众共同参与社区建设、社区治理、社区活动"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,8],[23,27],[28,32],[33,37]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",24,0,"1","县级以上人民政府应当加强民族地区之间、民族地区与其他地区之间人口流动服务平台的共建和信息的共享"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[12,18],[19,30]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",24,0,"1","民族地区之间、民族地区与其他地区之间"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,6],[7,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",25,0,"1","县级以上人民政府应当依法保障民族地区之间、民族地区与其他地区之间跨区域就业创业公民的合法权益"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[14,20],[21,32]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",25,0,"1","民族地区之间、民族地区与其他地区之间"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[0,6],[7,18]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",26,0,"3","各级各类学校及其他教育机构应当结合学校和学生的特点，促进各族学生共同学习、共同生活、共同成长进步"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[32,36],[37,41],[42,48]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",31,0,"2","网络运营者应当加强对其用户发布的信息的管理，发现含有前款规定的破坏民族团结进步内容的信息的，应当依法立即停止传输该信息，采取消除等处置措施，防止信息扩散，保存有关记录，并向有关主管部门报告。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[50,59],[60,69],[70,76],[77,83],[85,94]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",50,0,"1","县级以上人民政府应当将铸牢中华民族共同体意识、促进民族团结进步工作纳入国民经济和社会发展规划及年度计划，将相关工作经费列入预算"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices"],"spans":[[35,46],[47,51],[61,63]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_02_055","2026-03-12",54,0,"1","公民对破坏民族团结进步的行为有权进行投诉和举报，对国家机关及其工作人员不履行或者不正确履行铸牢中华民族共同体意识、促进民族团结进步法定职责的行为有权进行检举。"],"owners":["CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies"],"spans":[[18,23],[76,78]],"unmappedClauses":[]}
 
