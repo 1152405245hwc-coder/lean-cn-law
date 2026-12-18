@@ -4,6 +4,7 @@
     "claude",
     "codex",
     "copilot",
+    "cursoragent",
     "dependabot",
     "fdu-math-admin",
     "github-actions",
@@ -114,12 +115,6 @@
       "id": 270274574
     },
     {
-      "login": "cursoragent",
-      "avatar_url": "https://avatars.githubusercontent.com/u/199161495?u=78542e6d0b901fe0aa5207ee195f992d2cc6cb3d&v=4",
-      "html_url": "https://github.com/cursoragent",
-      "id": 199161495
-    },
-    {
       "login": "Egbertjing",
       "avatar_url": "https://avatars.githubusercontent.com/u/91329273?u=fb76936d2db4877a273c7c303d6c092237e6e7cf&v=4",
       "html_url": "https://github.com/Egbertjing",
@@ -157,7 +152,7 @@
     },
     {
       "login": "howtoenter",
-      "avatar_url": "https://avatars.githubusercontent.com/u/89368772?u=ce24c816ab4288b351d1d6c1b14f7508471135ab&v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/89368772?v=4",
       "html_url": "https://github.com/howtoenter",
       "id": 89368772
     },
