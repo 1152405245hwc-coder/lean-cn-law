@@ -23,6 +23,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import build_norm_verify  # noqa: E402
 import semantic_mutation_check as smc  # noqa: E402
 
 
@@ -454,7 +455,15 @@ class DownstreamDiscoveryTests(unittest.TestCase):
     def test_fragment_body_is_checked_through_generated_entry(self) -> None:
         fragment = (ROOT / "scripts/norm_verify_witnesses.lean").read_text(encoding="utf-8")
         generated = (ROOT / "CnLaw/Generated/CivilCommercial/NormVerify.lean").read_text(encoding="utf-8")
-        self.assertIn(generated[generated.index("section\n"):], fragment)
+        # Discovered checks follow the witness sections in the generated entry.
+        names = ("NormSemanticsPilot", "NormSemanticsPilot.CrossProvision",
+                 "NormSemanticsPilot.ExactTimePeriod")
+        sections = build_norm_verify.reviewed_sections()
+        body = "\n\n".join(sections[name] for name in names) + "\n"
+        self.assertIn(body, fragment)
+        start = generated.index("section\n")
+        self.assertEqual(generated[start:start + len(body)], body)
+        self.assertEqual(generated.splitlines().count("section"), len(names))
         self.assertIn("def NormSemanticsPilot.civilCode", generated)
         self.assertNotIn("def NormSemanticsPilot.civilCode", fragment)
 
