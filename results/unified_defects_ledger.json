@@ -28,18 +28,18 @@
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 48,
+      "deep_semantics_exposed": 49,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 811,
-    "deduplicated_merged_count": 74,
+    "raw_total_before_dedup": 812,
+    "deduplicated_merged_count": 75,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 42,
+      "deep_semantics_exposed": 43,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,7 +49,7 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 48,
+    "deep_semantics_exposed_scanned": 49,
     "deep_semantics_exposed_new_unique": 21
   },
   "by_department": [
@@ -2311,27 +2311,34 @@
       "quote": "经审查认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题需要修改或者废止，而制定机关不予修改或者废止的，应当向委员长会议提出予以撤销的议案、建议",
       "official_url": "",
       "has_lean_proof": true,
-      "lean_file": "CnLaw/Findings/NationalAudit/Constitutional.lean",
+      "lean_file": "CnLaw/Semantics/Constitutional/LegislationLaw/ApplicationAndReview.lean",
       "lean_files": [
+        "CnLaw/Semantics/Constitutional/LegislationLaw/ApplicationAndReview.lean",
         "CnLaw/Findings/NationalAudit/Constitutional.lean"
       ],
       "lean_theorems": [
         "CnLaw.Findings.NationalAudit.Constitutional.legislation_art112_autonomous_reg_authority_conflict",
-        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art112_patched_matches_art108"
+        "CnLaw.Findings.NationalAudit.Constitutional.legislation_art112_patched_matches_art108",
+        "CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview.art108_art112_autonomous_region_revocation_deadlock"
       ],
       "source_channels": [
-        "national_semantic_300"
+        "national_semantic_300",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "national_semantic_300",
           "id": "dc529f08f406"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "be6671ec090b"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E7%AB%8B%E6%B3%95%E6%B3%95%E3%80%8B%E7%AC%AC108%E6%9D%A1%E3%80%81%E7%AC%AC112%E6%9D%A1%20%28dc529f08f406%29",
-      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Constitutional.lean"
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/LegislationLaw/ApplicationAndReview.lean"
     },
     {
       "id": "national_semantic_300:26817f14d20f",
