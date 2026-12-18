@@ -571,19 +571,25 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
       </a>
     </td>
     <td align="center" width="145">
+      <a href="https://github.com/Ningqifeng2026">
+        <img src="https://avatars.githubusercontent.com/u/318164941?u=8ac97522b4c7fde97688fd836b3fe80c06b95716&amp;v=4&amp;s=96" width="64" height="64" alt="Ningqifeng2026" /><br />
+        <sub><b>@Ningqifeng2026</b></sub>
+      </a>
+    </td>
+    <td align="center" width="145">
       <a href="https://github.com/nintendomustdie">
         <img src="https://avatars.githubusercontent.com/u/207826285?v=4&amp;s=96" width="64" height="64" alt="nintendomustdie" /><br />
         <sub><b>@nintendomustdie</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/panh99">
         <img src="https://avatars.githubusercontent.com/u/134433891?v=4&amp;s=96" width="64" height="64" alt="panh99" /><br />
         <sub><b>@panh99</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Penryn-wu">
         <img src="https://avatars.githubusercontent.com/u/317384188?v=4&amp;s=96" width="64" height="64" alt="Penryn-wu" /><br />
@@ -608,14 +614,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@randomcat4</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/RichardHuang0001">
         <img src="https://avatars.githubusercontent.com/u/92980576?v=4&amp;s=96" width="64" height="64" alt="RichardHuang0001" /><br />
         <sub><b>@RichardHuang0001</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/ripple-zhu">
         <img src="https://avatars.githubusercontent.com/u/367739163?v=4&amp;s=96" width="64" height="64" alt="ripple-zhu" /><br />
@@ -640,14 +646,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@SCP-2048</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/scruple2026">
         <img src="https://avatars.githubusercontent.com/u/281195729?v=4&amp;s=96" width="64" height="64" alt="scruple2026" /><br />
         <sub><b>@scruple2026</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/SDFSCSFDSD">
         <img src="https://avatars.githubusercontent.com/u/221499281?v=4&amp;s=96" width="64" height="64" alt="SDFSCSFDSD" /><br />
@@ -672,14 +678,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@Sierror0908</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sorenyou">
         <img src="https://avatars.githubusercontent.com/u/102862945?v=4&amp;s=96" width="64" height="64" alt="Sorenyou" /><br />
         <sub><b>@Sorenyou</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Sunburst07">
         <img src="https://avatars.githubusercontent.com/u/304531735?u=18fbc1923acc4d1ae71fe6718e896fd0ac24136c&amp;v=4&amp;s=96" width="64" height="64" alt="Sunburst07" /><br />
@@ -704,14 +710,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@taohuang1998th-droid</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/TingRubato">
         <img src="https://avatars.githubusercontent.com/u/29974463?v=4&amp;s=96" width="64" height="64" alt="TingRubato" /><br />
         <sub><b>@TingRubato</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/tongkeliu">
         <img src="https://avatars.githubusercontent.com/u/119164437?v=4&amp;s=96" width="64" height="64" alt="tongkeliu" /><br />
@@ -736,14 +742,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@vexpaer</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/viceversah90-commits">
         <img src="https://avatars.githubusercontent.com/u/293065612?v=4&amp;s=96" width="64" height="64" alt="viceversah90-commits" /><br />
         <sub><b>@viceversah90-commits</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/Vierblatt">
         <img src="https://avatars.githubusercontent.com/u/185149007?u=1b802dbf5bcdca309a5fbdf49bf731a6c15f0b3e&amp;v=4&amp;s=96" width="64" height="64" alt="Vierblatt" /><br />
@@ -768,14 +774,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@weartem13</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/WenjieChenfromChina">
         <img src="https://avatars.githubusercontent.com/u/159882841?v=4&amp;s=96" width="64" height="64" alt="WenjieChenfromChina" /><br />
         <sub><b>@WenjieChenfromChina</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/xueli142">
         <img src="https://avatars.githubusercontent.com/u/186011366?v=4&amp;s=96" width="64" height="64" alt="xueli142" /><br />
@@ -800,14 +806,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@YinkaiYu</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/youwei16">
         <img src="https://avatars.githubusercontent.com/u/40784982?v=4&amp;s=96" width="64" height="64" alt="youwei16" /><br />
         <sub><b>@youwei16</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/yuhaodi11-maker">
         <img src="https://avatars.githubusercontent.com/u/297318140?v=4&amp;s=96" width="64" height="64" alt="yuhaodi11-maker" /><br />
@@ -832,14 +838,14 @@ LEAN-CHINA-LAW 是**中国首个面向成文法体系的开源 Lean 4 形式化�
         <sub><b>@Zhen1999</b></sub>
       </a>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="145">
       <a href="https://github.com/zhoukirk">
         <img src="https://avatars.githubusercontent.com/u/197412012?v=4&amp;s=96" width="64" height="64" alt="zhoukirk" /><br />
         <sub><b>@zhoukirk</b></sub>
       </a>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="145">
       <a href="https://github.com/ziwangprincex">
         <img src="https://avatars.githubusercontent.com/u/148463879?u=2fe828869db76aee34278537f5745a8ff83589ca&amp;v=4&amp;s=96" width="64" height="64" alt="ziwangprincex" /><br />
