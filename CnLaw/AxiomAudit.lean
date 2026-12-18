@@ -1437,6 +1437,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DrugControl.Treatment.report_iff
 #print axioms CnLaw.Semantics.DrugControl.Treatment.service_evidence
 #print axioms CnLaw.Semantics.DrugControl.Treatment.unknown_ages
+-- CnLaw.Semantics.Administrative.EarthquakeEmergency.Response
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.activation_routes
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.avoidance_iff
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.beijing_difference
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.command_and_activation
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.declaration_iff
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.emergency_iff
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.fault_veto
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.handback_order
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.outside_beijing
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.planning_routes
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.remedy_routes
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.safe_placement_iff
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.safety_independent
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.unknown_grade
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.unknown_project
+#print axioms CnLaw.Semantics.EarthquakeEmergency.Response.window_edges
 -- CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
 #print axioms CnLaw.Semantics.EarthquakeMitigation.assessment_excluded_iff
 #print axioms CnLaw.Semantics.EarthquakeMitigation.assessment_iff
