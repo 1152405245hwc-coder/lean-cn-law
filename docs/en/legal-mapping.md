@@ -6122,6 +6122,28 @@ Article 20 is a cross-reference to `CnLaw.Semantics.StatutoryPeriods.Autonomy` o
 
 ---
 
+## Who is responsible for community development, cross-regional services and school education?
+
+The [Law of the People’s Republic of China on Promoting Ethnic Unity and Progress](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_a91340a51a38461eaec1b8fb48291d66.html) (`cn_02_055`) was adopted on 2026-03-12 and took effect on 2026-07-01. On 2026-12-17, the passages cited were checked against the State Administration for Market Regulation text and matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/民族团结进步促进法`. A check of the [catalogue of laws in force](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) and a search for amendments and repeals after 2026-08-28 found no change to this law. The [2026-11-06 decision amending fifteen laws](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not affect it.
+
+The [model](../../CnLaw/Semantics/Constitutional/EthnicUnity/CommunityServices.lean) and [registration](../../data/semantic_coverage/ethnic-unity-community-services.json) cover only the clauses below. The module and namespace are `CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices`. The [existing edition record](../../CnLaw/Semantics/Constitutional/EthnicUnity/Editions.lean) supplies commencement under Article 65.
+
+| Provision | Question | Conditions and limits | Theorems |
+| --- | --- | --- | --- |
+| 22 | Coordination by governments at or above county level | Both socioeconomic planning and public resource allocation must be coordinated. A local tier recorded for the central government leaves performance unresolved. | `coordination_iff`, `authority_boundary` |
+| 23(3) | Local participation | Both organization and guidance are checked for community development, governance and activities. A known local government can be assessed even below county level or with an unknown tier. | `participation_iff`, `local_boundary` |
+| 24 | Cross-regional mobility | A crossing with at least one ethnic region qualifies in either direction. If the origin is known to be outside such regions and the destination is unknown, coverage is unresolved. Both joint platform development and information sharing must be strengthened. | `area_iff`, `mobility_iff`, `unknown_destination` |
+| 24–25 | Conflicting evidence | Under one territorial classification at one time, opposite classifications for the same region leave the geographic test unresolved. Even confirmed employment of a citizen cannot establish the duty on this evidence. | `inconsistent_area` |
+| 25 | Protection of citizens | Citizenship and either employment or starting a business are required in addition to the geographic test. Neither activity is needed for the two measures under Article 24. Personal coverage and the government’s duty are separate outputs. | `protection_iff`, `mobility_without_work` |
+| 26(3) | Schools and other educational institutions | Measures must account for both institutional and student characteristics and promote learning, living and growing together. No student outcome is presumed. | `school_iff` |
+| 50(1) | Planning and funding | Both tasks must appear in the socioeconomic development plan and the annual plan. With both in place, missing budget provision defeats the test and unverified funding leaves it unresolved. | `provision_iff`, `budget_independent`, `missing_level` |
+
+Articles 22, 24, 25 and 50 include the county tier under the ordinary meaning of the threshold. The model includes the central government and checks the verified tier of local governments. An unverified or inapplicable actor or an unmet tier requirement leaves performance unresolved. Article 25 still returns personal coverage separately. A failed necessary condition defeats a conjunction. An unknown fact alone does not.
+
+Regional status requires consistent external classification. Individual ethnicity cannot establish it. Article 22 covers coordination only and Article 23 covers participation only. The model excludes service outcomes under Article 24, training and vocational services under Article 25, admissions and teacher exchanges under Article 26, and fiscal supervision under Article 50. It determines no penalties. See [liability and remedies](mapping/constitutional/ethnic-unity-liability.md) for Articles 31, 54 and 57–64.
+
+---
+
 ## Ethnic Unity and Progress Promotion Law: Legal Liability, Network Duties, Supervision Remedies and Local Legislative Authority
 
 The [model](../../CnLaw/Semantics/Constitutional/EthnicUnity/LiabilityAndRemedies.lean) formalizes the Law of the People's Republic of China on Promoting Ethnic Unity and Progress (adopted on 12 March 2026 at the 4th Session of the 14th National People's Congress, promulgated by Presidential Order No. 71, effective 1 July 2026; national catalog ID `cn_02_055`). The [theorem index](../../data/semantic_coverage/ethnic-unity-liability.json) covers 10 articles (31, 54 and 57–64). The [version register](../../CnLaw/Semantics/Constitutional/EthnicUnity/Editions.lean) already records the commencement date under Article 65 and identifies the text in force on a given date. This topic uses that record without duplicating it.
@@ -21644,6 +21666,22 @@ This note adds no Lean code and does not change the existing model.
 
 ---
 
+## Evidence for a non-listed joint stock company's acquisition of its shares to reduce capital
+
+[Model](../../CnLaw/Semantics/CivilCommercial/Company/ReductionRepurchase.lean) · [Company Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html) (`cn_03_007`, revised and promulgated 2023-12-29, effective 2024-07-01) · [Corpus](../../corpus/company_law.md).
+
+Use evidence for one non-listed joint stock company, one ordinary non-proportional reduction and one creditor. Establish the applicable edition at the relevant time. A repurchase promise alone does not establish a capital reduction purpose. The checklist returns `documented = false` for out-of-scope, missing or contrary evidence. This does not establish illegality or defeat a claim. Inspect the inputs, votes and timing separately.
+
+| Scenario | Source | Check | Proof and control |
+|---|---|---|---|
+| S1 Reduction votes | Arts. 116(3), 146(1)–(2) | `votes` uses `capitalReductionVotes` for each meeting. Verify the full roster of potentially affected classes and charter requirements. An unknown roster must not be encoded as empty. Zero attendance fails. Duplicate IDs, missing ballots or inconsistent counts remain unresolved. | `unknown_roster`, `incomplete_ballot`, `each_meeting`. With 120 eligible votes, 60 of 90 present passes exactly. A class falling from 2/3 to 1/3 fails. |
+| S2 Notice and publication | Art. 224(2) | `times` uses `CreditorNotice`. Verify recipient, publication method and sequence. Under ordinary counting, the resolution is day 0. Check extensions and closing times separately. | `clocks_required`. With no extension and before closing, notice on day 10 and publication on day 30 pass. Either one day later fails. An unresolved final-day time differs from no record. |
+| S3 Acquisition and departure from proportionality | Arts. 162(1)(1), 162(2), 224(3) | `documented` separately requires shareholder approval of the acquisition and statutory or charter grounds for the departure. The reduction tally alone cannot show acquisition approval. No meeting count is inferred. | `documented_iff`, `separate_approvals`, `controls`. Either missing or negative item prevents a pass despite S1 and S2. |
+
+Ordinary periods follow [Civil Code](https://www.court.gov.cn/zixun/xiangqing/233181.html) Arts. 201, 203 and 204 (promulgated 2020-05-28, effective 2021-01-01). Review loss coverage under Company Law Art. 225 and other acquisition purposes separately. The model leaves agreement validity, payment maturity and defenses, meeting procedure, protection of all creditors, inventory, balance sheet, registration and cancellation after acquisition open. A pass establishes neither completion nor enforceability.
+
+---
+
 ## Who manages property and business during reorganization?
 
 Articles 72–74 of the [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) (adopted 27 August 2006, effective 1 June 2007) map to `corpus/enterprise_bankruptcy_law.md` and `CnLaw.Semantics.ReorganizationManagement`. `provisions_live` checks four paragraph positions. The period runs from the court's reorganization ruling until the procedure ends. Outside it, `allocate` returns `none` (`outside_iff`).
@@ -30028,6 +30066,33 @@ Article 70 uses the parties in paragraph 1. Paragraph 2 treats the two interests
 | Art. 73(2) and overlap | A large state-owned enterprise delaying payment to a small or medium-sized private economic organization on internal process grounds can meet both paragraphs. Changing only the creditor’s size can leave paragraph 1 applicable alone. Neither payment branch applies without refusal or delay. | `large_liability_iff`, `soe_overlap`, `no_refusal_or_delay` |
 
 The model assumes this edition applies. Art. 77 status, size, other covered items, other grounds of breach and causation require external findings. A negative result excludes only the tested route. Audit oversight, court procedure, government commitments, specific deadlines and compensation amounts are outside scope. Overlap does not imply double recovery. Coordination of remedies awaits legal review. See also the [SME payment regulations](https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2025/art_2610a93b60554b9c81d6e37c2bc8232f.html) and the [SPC reply on third-party payment conditions](https://www.court.gov.cn/zixun/xiangqing/441281.html). SME status alone does not establish private status, and the model draws no conclusion on contract validity from the prohibition alone.
+
+---
+
+## Comparing the grounds for four government procurement methods
+
+Why might two models disagree when tendering would take too long? [MethodGrounds](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L55) uses the urgency input it receives. [Route](../../CnLaw/Semantics/Economic/GovernmentProcurement/Route/Choice.lean#L110) also checks foreseeability and whether delay by the purchaser caused the urgency. The comparison tests both the raw timing fact and the result of that additional check.
+
+The sources are [Articles 29–32 of the Government Procurement Law](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html) (amended 31 August 2014, `cn_05_032`) and [Articles 26 and 27 of its Implementing Regulations](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201502/t20150227_1195516.htm) (State Council Order No. 658, effective 1 March 2015). Both models evaluate the same goods or services project. Construction, public tender thresholds, approvals and procedural steps lie outside this comparison.
+
+### How to check the results
+
+The [comparison module](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean) maps known Boolean inputs to the two definite values of `FactStatus` via `FactStatus.ofBool` and compares the full outputs. An unresolved fact must remain undetermined. The [evidence file](../../data/semantic_coverage/procurement-method-agreement.json) lists the theorems under `RuleGauge.MethodAgreement`.
+
+| Provision | Facts and limits | Proof |
+| --- | --- | --- |
+| Art. 29 | Selective tendering. Special characteristics and the resulting limited supplier pool jointly correspond to `specialLimited`. Disproportionate public tender costs provide an independent ground. | [`invitation_agrees`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L35) |
+| Art. 30 and Regulation Art. 26 | Competitive negotiation. Map failed tender and uncertain requirements field by field. Verify the reason the total price cannot be calculated in advance separately. Both models agree after applying the urgency qualification. | [`negotiation_agrees`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L56) |
+| Art. 30(3) | When does using the timing fact alone as the urgency input change the overall result? See the four inputs below. | [`urgency_gap_iff`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L65), [`delay_pair`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L75) |
+| Art. 31(3) | Single-source additions. Add prior and proposed amounts in integer fen. The cap is 10% of the original contract amount. A zero increment may pass the cap check even though there is no new purchase. | [`top_up_agrees`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L86), [`zero_increment`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L110) |
+| Art. 31 and Regulation Art. 27 | Use `Route.Grounds.uniqueSource` after checking why indispensable technology or special public service requirements leave just one supplier. Separately verify why an emergency prevents sourcing elsewhere. The first two grounds remain available when the addition route closes. | [`sole_source_agrees`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L99) |
+| Art. 31(3) | At the cap, uncertainty about the need to retain the supplier leaves the addition unresolved. One fen above the cap rules out that ground. | [`pending_at_cap`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L118) |
+| Art. 32 | Request for quotations. Both specifications and standards must be uniform to set `uniform`. Check stock and price stability as well. Neither model admits services on otherwise identical facts. | [`inquiry_agrees`](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L132) |
+
+### Reproducible boundary checks
+
+- **Time pressure.** Independently vary whether tendering takes too long, whether the urgency was unforeseeable, whether the purchaser caused the delay and whether a tender drew no bids. Exclude every other ground. Of the 16 combinations, using the raw timing input changes the result in exactly one. Tendering takes too long, the urgency was foreseeable and caused by the purchaser, and no other ground holds. Remove only the purchaser's delay and both models accept. If a tender drew no bids, that ground suffices even when the urgency route fails.
+- **Cumulative additions.** Take a 10,000-fen contract with prior additions of 900 fen and a verified consistency requirement. An extra 100 fen reaches the cap. Whether the original supplier is necessary determines this ground. An extra 101 fen exceeds the cap by one fen. The limit applies only to the third ground for single-source procurement.
 
 ---
 

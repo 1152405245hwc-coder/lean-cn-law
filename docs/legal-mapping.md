@@ -6146,6 +6146,28 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 社区建设、跨区域服务与学校教育由谁负责
+
+[《中华人民共和国民族团结进步促进法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2026/art_a91340a51a38461eaec1b8fb48291d66.html)（`cn_02_055`）于 2026-03-12 通过，自 2026-07-01 施行。2026-12-17 逐段核对市场监管总局网页，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/民族团结进步促进法` 一致。查阅[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)并检索 2026-08-28 后的修改、废止决定，未发现本法变更。[2026-11-06 修改十五部法律的决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)不涉及本法。
+
+[模型](../CnLaw/Semantics/Constitutional/EthnicUnity/CommunityServices.lean)与[登记](../data/semantic_coverage/ethnic-unity-community-services.json)只覆盖下列分句。模块与命名空间均为 `CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices`。沿用本法第 65 条的[版本登记](../CnLaw/Semantics/Constitutional/EthnicUnity/Editions.lean)。
+
+| 条款 | 核验事项 | 条件与边界 | 定理 |
+| --- | --- | --- | --- |
+| 22 | 县级以上政府统筹 | 经济社会发展规划和公共资源配置均须纳入同一统筹安排。中央人民政府若被填入地方层级，履行情况未决。 | `coordination_iff`、`authority_boundary` |
+| 23(3) | 地方政府组织社区参与 | 社区建设、治理、活动各要核实组织和引导。地方政府身份已知时，即使低于县级或层级待查，也能核这一款。 | `participation_iff`、`local_boundary` |
+| 24 | 跨区域人口流动 | 已跨区域且至少一端确属民族地区，即满足地域条件。起点确定为其他地区而终点待查时，地域条件未决。加强平台共建与信息共享缺一不可。 | `area_iff`、`mobility_iff`、`unknown_destination` |
+| 24–25 | 同一行程的资料冲突 | 按同一时点和划分，记录为未跨区域却把两端分别认作民族地区和其他地区，地域判断未决。即使已确认公民就业也不能据此确认保障义务。 | `inconsistent_area` |
+| 25 | 就业创业公民权益 | 另核公民身份，就业、创业任一即可。两者均否时，仍可能满足第 24 条两项措施。分别输出保障对象和该政府的义务是否成立。 | `protection_iff`、`mobility_without_work` |
+| 26(3) | 学校及其他教育机构 | 须兼顾学校和学生特点，并促进共同学习、共同生活、共同成长进步。考察的是措施，不要求学生已达到特定结果。 | `school_iff` |
+| 50(1) | 工作安排与经费 | 国民经济和社会发展规划、年度计划都要纳入两项工作。两份文件齐备时，相关经费未列入预算则不满足，是否列入待查则未决。 | `provision_iff`、`budget_independent`、`missing_level` |
+
+第 22、24、25、50 条的“县级以上”按通常文义含县级。模型将中央人民政府计入，地方政府按实核层级判断。主体不符、身份未明或层级条件未确认时，不认定已履行或未履行。第 25 条仍单独返回对象判断。核实某一必要条件不成立即可否定合取，事实待查本身不等于否定。
+
+“民族地区”由外部按同一口径认定，不能用个人民族身份代替。第 22 条只查统筹，第 23 条只查共同参与，第 24 条不评价便利化成效，第 25 条不涉及培训及职业服务，第 26 条不涉及招生和教师交流，第 50 条不涉及财政部门监督。上述判断不推导处罚。第 31、54、57–64 条见[责任与救济专题](mapping/constitutional/ethnic-unity-liability.md)。
+
+---
+
 ## 《民族团结进步促进法》法律责任、网络管理义务、监督救济与地方立法权限
 
 [模型](../CnLaw/Semantics/Constitutional/EthnicUnity/LiabilityAndRemedies.lean)依据《中华人民共和国民族团结进步促进法》（2026 年 3 月 12 日第十四届全国人民代表大会第四次会议通过，中华人民共和国主席令第七十一号公布，自 2026 年 7 月 1 日起施行；全国目录 `cn_02_055`）建模。[登记分片](../data/semantic_coverage/ethnic-unity-liability.json)收录第 31、54、57–64 条共 10 条的公开定理。第 65 条规定的施行日已载入[版本登记](../CnLaw/Semantics/Constitutional/EthnicUnity/Editions.lean)，可据此查询指定日期的有效文本，本专题不重复登记。
@@ -19786,6 +19808,22 @@ JG4-S1未在该批六个配套典型案例中找到直接对应的反向案例�
 
 ---
 
+## 非上市股份公司为减资收购本公司股份时的证据核对
+
+[模型](../CnLaw/Semantics/CivilCommercial/Company/ReductionRepurchase.lean) · [《公司法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_067c072db6ef4679a2e0180996be4cf8.html)（`cn_03_007`，2023-12-29 修订公布，2024-07-01 起施行）· [对应原文](../corpus/company_law.md)。
+
+给定同一非上市股份公司、同一普通非同比减资、同一债权人的证据。先按事实时点核适用版本。即使合同中约定回购，也须另核是否确为减资收购。下表只检验列明的证据，`documented = false` 包括范围外、缺证和反证，不能据此认定违法或驳回请求。原始事实、计票结果与期限状态分别可查。
+
+| 场景 | 原文 | 核验 | 证明与反例 |
+|---|---|---|---|
+| S1 减资表决 | 第116条第3款、第146条两款 | `votes` 复用 `capitalReductionVotes`，按实际票权逐会计算。核明可能受影响的类别及章程要求，清单未知不可填空。零出席未达门槛，重复编号、缺票或票数矛盾待核。 | `unknown_roster`、`incomplete_ballot`、`each_meeting`。总票权120、出席90、赞成60恰达，类别2/3改为1/3即不足。 |
+| S2 通知与公告 | 第224条第2款 | `times` 复用 `CreditorNotice`。已核行为不早于决议、通知对象与公告方式。无特殊计时规则，决议日为第0日，逐项核顺延和截止时刻。 | `clocks_required`。无顺延、未过截止时刻，第10日通知、第30日公告及时，任一晚一日不通过。末日时刻不明与无记录分列。 |
+| S3 收购与非同比依据 | 第162条第1款第1项、第2款及第224条第3款 | `documented` 另核股东会批准收购，以及法律或章程允许偏离比例的依据。不由减资票数推定收购获批，不推断会议次数。 | `documented_iff`、`separate_approvals`、`controls`。任一缺证或否定，即使 S1、S2 达标也不通过。 |
+
+通常计日见[《民法典》](https://www.court.gov.cn/zixun/xiangqing/233181.html)（2020-05-28 公布，2021-01-01 起施行）第201、203、204条。《公司法》第225条弥亏减资、其他收购目的另核。未判定对赌条款效力、付款期限与抗辩、会议程序效力、全体债权人保护、财产清单、资产负债表、登记及收购后注销。证据核对通过不能证明减资完成或可强制履行。
+
+---
+
 ## 重整期间谁行使财产管理和营业经营职权？
 
 [《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 72 至 74 条对应 `corpus/enterprise_bankruptcy_law.md` 和 `CnLaw.Semantics.ReorganizationManagement`。`provisions_live` 核对四处款位。以法院裁定债务人重整之日起至重整程序终止为重整期间，期间外 `allocate` 返回 `none`（`outside_iff`）。
@@ -27851,6 +27889,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 第73条第2款及两款衔接 | 大型国企以内部流程拖延向中小民营经济组织付款，可同时符合两款。仅改为非中小规模，第一款仍可适用。没有拒付或拖延，两款的账款路径均不触发。 | `large_liability_iff`、`soe_overlap`、`no_refusal_or_delay` |
 
 模型以本版适用为前提。第77条民营资格、双方规模、开放列举中的其他事项、其他违法或违约依据及因果关系均由外部核定。否定仅排除该路径。未建模审计监督、法院程序、政府失诺、具体期限及赔偿数额。两款并列命中不推导重复赔偿，责任如何衔接待法学复核。另参[保障中小企业款项支付条例](https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2025/art_2610a93b60554b9c81d6e37c2bc8232f.html)及[最高法第三方付款前提条款效力批复](https://www.court.gov.cn/zixun/xiangqing/441281.html)，不将中小企业与中小民营经济组织直接等同，不从禁令单独推断合同效力。
+
+---
+
+## 政府采购方式的事由对照
+
+同一项目确实来不及招标，两份模型为什么可能给出不同结果？[MethodGrounds](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean#L55) 直接采用传入的紧急事由。[Route](../CnLaw/Semantics/Economic/GovernmentProcurement/Route/Choice.lean#L110) 还核对紧迫情况能否预见、是否因采购人拖延所致。把单纯的时限事实和审查后的事由分开，即可核对两种输入下的结果。
+
+依据[《政府采购法》](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html)（2014 年 8 月 31 日修正，`cn_05_032`）第 29 至 32 条和[《实施条例》](https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/201502/t20150227_1195516.htm)（国务院令第 658 号，2015 年 3 月 1 日施行）第 26、27 条。限同一货物或服务项目。这里只核对普通采购事由，工程、公开招标门槛、批准及程序另核。
+
+### 如何核对
+
+[对照模块](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean)用 `FactStatus.ofBool` 将已查明的布尔事实转成“成立”或“否定”，比较完整返回值。未决事实不能直接当作否定。所有定理位于 `RuleGauge.MethodAgreement`，见[登记分片](../data/semantic_coverage/procurement-method-agreement.json)。
+
+| 条款 | 事实及适用边界 | 证明 |
+| --- | --- | --- |
+| 第 29 条 | 邀请招标。项目特殊性与由此引起的供应范围限制共同对应 `specialLimited`。公开招标费用占比过大是独立路径。 | [`invitation_agrees`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L35) |
+| 第 30 条、条例第 26 条 | 竞争性谈判。逐项传递招标失败和需求不确定的事实。总价无法预估的原因须事先核定。对紧急路径先核对条例条件，两种判断一致。 | [`negotiation_agrees`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L56) |
+| 第 30 条第三项 | 若把时间不足直接当作紧急事由，何时会改变整项判断？见下方四项事实对照。 | [`urgency_gap_iff`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L65)、[`delay_pair`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L75) |
+| 第 31 条第三项 | 单一来源添购。既往添购和本次金额按分累计，上限为原合同采购金额的 10%。零额可能满足上限，仍须排除本次没有添购的情形。 | [`top_up_agrees`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L86)、[`zero_increment`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L110) |
+| 第 31 条、条例第 27 条 | 唯一来源按 `Route.Grounds.uniqueSource` 核定，涉及不可替代技术或特殊公共服务要求与供应唯一性的因果联系。紧急情况下不能向其他供应商采购的原因另核。添购路径关闭时仍检查前两项。 | [`sole_source_agrees`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L99) |
+| 第 31 条第三项 | 恰好达到上限时，继续向原供应商采购的必要性若未查明，保留待定。超出一分即足以否定添购项。 | [`pending_at_cap`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L118) |
+| 第 32 条 | 询价。规格和标准均统一才对应 `uniform`。还须核实现货及价格条件。同样的输入若改为服务，两边都拒绝询价。 | [`inquiry_agrees`](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodAgreement.lean#L132) |
+
+### 可独立复算的边界
+
+- **时间不足。** 分别切换时间不足、不可预见、采购人拖延、已招标但无人投标四项事实，其余事由均排除。16 种组合中，直接传入时限事实只在一种组合下改变结果。此时招标来不及，情况可预见且由采购人拖延所致，也没有其他成立的事由。只去掉拖延这一原因，两个判断均成立。若已有无人投标这一独立事由，即使紧急路径不成立，谈判事由仍成立。
+- **累计添购。** 原合同 10,000 分，已添购 900 分，项目一致性要求已证实。再添购 100 分恰好达到上限，是否必须向原供应商添购决定该项能否成立。若再添购 101 分，累计超限一分。这个上限只约束第三项，不能用它否定全部单一来源事由。
 
 ---
 

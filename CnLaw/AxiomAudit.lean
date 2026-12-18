@@ -4617,6 +4617,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CompanyMeeting.triggered_iff
 #print axioms CnLaw.Semantics.CompanyMeeting.untriggered_iff
 #print axioms CnLaw.Semantics.CompanyMeeting.vice_iff
+-- CnLaw.Semantics.CivilCommercial.Company.ReductionRepurchase
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.clocks_required
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.controls
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.documented_iff
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.each_meeting
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.incomplete_ballot
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.separate_approvals
+#print axioms CnLaw.Semantics.CompanyLaw.ReductionRepurchase.unknown_roster
 -- CnLaw.Semantics.CivilCommercial.Company.ReservesWaterfall
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art210_allocation_conserved
 #print axioms CnLaw.Semantics.CompanyLaw.ReservesWaterfall.art210_capped_agrees_away_from_cap
@@ -11623,6 +11631,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EthnicRegionalAutonomy.Organs.standing_iff
 #print axioms CnLaw.Semantics.EthnicRegionalAutonomy.Organs.two_filings
 #print axioms CnLaw.Semantics.EthnicRegionalAutonomy.Organs.wrong_office
+-- CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.area_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.authority_boundary
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.budget_independent
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.coordination_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.inconsistent_area
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.local_boundary
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.missing_level
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.mobility_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.mobility_without_work
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.participation_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.protection_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.provision_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.school_iff
+#print axioms CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices.unknown_destination
 -- CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies
 #print axioms CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies.art31_compliant_iff
 #print axioms CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies.art31_omitting_report_breaches
@@ -16192,6 +16215,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms RuleGauge.Audit.total_perm
 #print axioms RuleGauge.Audit.trigger_iff
 #print axioms RuleGauge.Audit.trigger_monotone
+-- CnLaw.Semantics.Economic.GovernmentProcurement.MethodAgreement
+#print axioms RuleGauge.MethodAgreement.delay_pair
+#print axioms RuleGauge.MethodAgreement.inquiry_agrees
+#print axioms RuleGauge.MethodAgreement.invitation_agrees
+#print axioms RuleGauge.MethodAgreement.negotiation_agrees
+#print axioms RuleGauge.MethodAgreement.pending_at_cap
+#print axioms RuleGauge.MethodAgreement.sole_source_agrees
+#print axioms RuleGauge.MethodAgreement.top_up_agrees
+#print axioms RuleGauge.MethodAgreement.urgency_gap_iff
+#print axioms RuleGauge.MethodAgreement.zero_increment
 -- CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.addition_iff
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.complexity_alone
