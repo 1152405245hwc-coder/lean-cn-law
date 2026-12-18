@@ -947,6 +947,7 @@ import CnLaw.Semantics.Ecology.Fisheries.Catch
 import CnLaw.Semantics.Ecology.Fisheries.Licensing
 import CnLaw.Semantics.Ecology.IslandProtection.PlanningAndWorks
 import CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands
+import CnLaw.Semantics.Ecology.LandManagement.PenaltyTriggers
 import CnLaw.Semantics.Ecology.MarineProject.Approval
 import CnLaw.Semantics.Ecology.MineralResources.Rights
 import CnLaw.Semantics.Ecology.NationalPark.ProtectiveMeasures
