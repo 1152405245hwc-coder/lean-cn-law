@@ -50,6 +50,7 @@ CANONICAL_TOP_LEVEL_FILES: frozenset[str] = frozenset({
     "AGENTS.md",
     "ARCHITECTURE.md",
     "CITATION.cff",
+    "CLAUDE.md",
     "CONTRIBUTING.md",
     "CONTRIBUTING_EN.md",
     "CnLaw.lean",

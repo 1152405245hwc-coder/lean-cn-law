@@ -2,7 +2,7 @@
 
 > **English summary**: This document is the single authoritative codemap and layout invariant contract for `lean-cn-law`. It defines top-level directory responsibilities, cross-layer dependency rules, and machine-enforced CI layout checks (`scripts/verification/repo_layout.py`). For timeless principles see [`AGENTS.md`](AGENTS.md); for setup and step-by-step recipes see [`docs/en/developer-guide.md`](docs/en/developer-guide.md); for decision history see [`docs/decisions.md`](docs/decisions.md).
 >
-> **文档定位（中文单语 · 低漂移架构契约）**：本文件只描述仓库的宏观数据流、顶层目录唯一正交职责、不可违反的架构不变量与可执行门禁入口，不抄录脚本参数或易变的文件明细。仓库最高宪法见 [`AGENTS.md`](AGENTS.md)，开发环境与操作步骤见 [`docs/developer-guide.md`](docs/developer-guide.md)，历史决策理由见 [`docs/decisions.md`](docs/decisions.md)。
+> **文档定位（中文单语 · 低漂移架构契约）**：本文件只描述仓库的宏观数据流、顶层目录唯一正交职责、不可违反的架构不变量与可执行门禁入口，不抄录脚本参数或易变的文件明细。仓库最高宪法见 [`AGENTS.md`](AGENTS.md)（根目录极简路由指针见 [`CLAUDE.md`](CLAUDE.md)），开发环境与操作步骤见 [`docs/developer-guide.md`](docs/developer-guide.md)，历史决策理由见 [`docs/decisions.md`](docs/decisions.md)。
 
 ---
 
