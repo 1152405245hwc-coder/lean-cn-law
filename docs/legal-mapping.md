@@ -6034,6 +6034,30 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 进入使馆、处理外交邮袋与查验私人行李的界限
+
+模块 `CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Inviolability`，命名空间 `CnLaw.Semantics.DiplomaticPrivileges.Inviolability`。
+
+[《中华人民共和国外交特权与豁免条例》](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/200403/t20040304_9276664.shtml)（`cn_02_011`）于 1986-09-05 通过、公布并施行。2026-12-18 核对外交部所载中文文本，本专题引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/外交特权与豁免条例` 一致。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)列为 1986 年通过，检索未见 2026-08-28 后修改或废止本条例的决定。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 4.1 | 馆舍保护与馆舍资格始终同值，不受进入者身份、馆长或其授权人员是否同意的影响。中国国家工作人员进入馆舍，馆长或经其授权者事先同意即可满足该要件。两路均否定才认定欠缺同意。人员或馆舍资格未确认，进入判断未定。 | `mission_entry_protection_eq_premises`、`mission_entry_consent_iff`、`mission_entry_missing_authority`、`mission_entry_outside_scope` |
+| 6、10.1 | 使馆档案、文件或来往公文各有保护依据。获准进入不解除馆舍或档案的不受侵犯。 | `mission_record_basis_iff`、`mission_consent_preserves_records` |
+| 10.2 | 对已确认的外交邮袋，开拆或扣留各自触及禁令。资格未确认时不推断可以开拆。 | `diplomatic_bag_prohibition_iff`、`diplomatic_bag_status_unresolved` |
+| 10.3 | 每件均须是外交文件或公务用品，还须加封、有可识别的外部标记。清单完整是核实全部物品的证据要求。已知部分合规而清单不全时，整袋合规未定。 | `diplomatic_bag_compliance_iff`、`diplomatic_bag_incomplete_manifest` |
+| 12、21 | 在人身不受侵犯的范围内，逮捕或拘留任一措施均触及禁令。外交代表资格未确认时，人身、寓所及财产判断均未定。 | `diplomatic_restraint_iff`、`diplomatic_unconfirmed_agent` |
+| 13.1、13.2 | 对受保护行为分别核实寓所和财产。第14条对该财产另有规定与否由外部核定，只改变财产判断，未查明时财产判断未定。 | `diplomatic_property_only_exception` |
+| 18.2 | 中国有关机关须有重大理由推定外交代表私人行李内有第1款免税范围外、禁止运进、禁止运出或检疫管制物品。四路均否定才确认免验。查验时另须本人或其授权者在场。 | `diplomatic_inspection_iff`、`diplomatic_exemption_iff` |
+| 18.2 | 仅检疫事由成立而本人和授权者均不在场，免验例外成立，当场仍不能查验。行李适用资格或机关权限未确认，两项均未定。 | `diplomatic_quarantine_presence`、`diplomatic_inspection_scope` |
+| 21 | 中国公民或获在华永久居留资格的外国人仅就公务行为受此保护。两种身份同时报真时未定。永久居留外国人的私人行为不在此路径内，不能由此推导强制措施合法。 | `diplomatic_official_limit`、`diplomatic_status_conflict`、`diplomatic_special_private_act` |
+
+按同一行为核实身份及公务性质。事实分为已证实、已否定和未定。邮袋合规与资格分查，私人行李查验例外不授权开拆邮袋。第18条第1款仅用于定位免税范围，具体免税资格和重大理由须另核。第13条只核寓所及财产不受侵犯，未计算积极保护措施。第14、15、20、25条不增加登记，相关管辖及执行问题见[原专题](mapping/constitutional/diplomatic-privileges.md)。
+
+个案另查第26条对等待遇及第27条的条约、协议。按第27条，条约另有规定时适用条约，但排除中国声明保留的条款，双边协议另有规定时按协议执行。[《维也纳外交关系公约》](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/gknrlb/tywj/tyqk/200404/t20040408_7949263.shtml)第22、24、27、29、30、36、38条可供对读。例如第22条写馆长许可，条例第4条明列其授权人员，具体授权能否归于馆长须核实。[外交部条约数据库](https://treaty.mfa.gov.cn/Treaty/web/detail1.jsp?objid=1531876003781)列中国保留第14、16条。本模型不裁定个案条约适用，不主张立法缺陷。逐条原文与规则的机器对照缺少唯一已审核快照，法律解释待复核。
+
+---
+
 ## 使馆行政技术人员及家属的管辖与执行豁免
 
 [《中华人民共和国外交特权与豁免条例》](https://www.mfa.gov.cn/wjb_673085/zfxxgk_674865/zcfg/fl/200403/t20040304_9276664.shtml)于1986年9月5日通过、公布并施行。[Lean 模型](../CnLaw/Semantics/Constitutional/DiplomaticPrivileges/Immunity.lean)仅计算第20条第2款首句转引的民事、行政管辖抗辩及判决执行豁免。事实取已证实、已否定或未定。以下定理属于 `CnLaw.Semantics.DiplomaticPrivileges`。
@@ -27626,6 +27650,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 海南自由贸易港的投资准入、税收优惠与境外固废禁令
+
+模块 `CnLaw.Semantics.Economic.HainanFreeTradePort.Investment`，命名空间 `CnLaw.Semantics.HainanFreeTradePort.Investment`。
+
+[《中华人民共和国海南自由贸易港法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5249174/content.html)（cn_05_062，2021-06-10公布施行）。所引本法分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/海南自由贸易港法` 一致。2026-08-28后未检出本法修废决定，[2026-11-06修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+| 条款 | 判断与边界 | 证明 |
+| --- | --- | --- |
+| 18(2) | 国家安全、社会稳定、生态保护红线、重大公共利益及其他国家实行准入管理的领域须全部排除。红线例外成立即不能援用全面放开，仍须另查具体限制。 | `hainan_opening_iff`、`hainan_redline_blocks` |
+| 19(1) | 准入前国民待遇与负面清单管理并用。发布港内专用外资准入负面清单，须国务院有关部门会同海南省制定，并在发布前报国务院批准。 | `hainan_foreign_regime_iff`、`hainan_publication_iff` |
+| 20(1)–(2) | 放宽市场准入特别清单由国务院有关部门会同海南省制定，承诺即入具体办法由海南省会同国务院有关部门制定。前一清单的制定组合成立，仍不能证明外资清单发布程序合规。 | `hainan_joint_instruments`、`hainan_distinct_lists` |
+| 20(2) | [海南省政府令第310号](https://www.hnftp.gov.cn/zczdtx/tzzc/202303/t20230301_3369298.html)第2、7、8条（第15条规定自公布日2022-11-30施行）。适用事项有合格书面承诺、已交部分合规且无不可后补的缺件，触发当场备案出证义务。范围未确认或不适用时不判该义务。 | `hainan_filing_iff`、`hainan_filing_scope` |
+| 27(2) | 核对全岛封关运作时的销售税安排。货物或服务均须落在零售环节。未核定实际开征日期、简并税费范围或应纳税额。 | `hainan_sales_stage_iff` |
+| 30(1) | 企业查港内注册及企业条件，个人查港内范围及个人条件。两项优惠分别判断。 | `hainan_income_separation` |
+| 30(1) | [财税〔2020〕31号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5202204/content.html)第一条（2020-01-01起，[财税〔2025〕3号](https://jdxq.haikou.gov.cn/xinwen/2025/show-9733.html)第一项延至2027-12-31）。限港内总机构的港内机构所得。适用15%企业税率须港内注册、实质性运营、目录项目为主营且主营收入占比达到60%。等于即满足，少1分不满足，多1分满足。占比达标、注册和目录主营已确认时，实质性运营未核则待核。 | `hainan_company_rate_iff`、`hainan_company_rate_status`、`hainan_company_unverified`、`hainan_sixty_percent` |
+| 30(1) | [财税〔2025〕4号](https://jdxq.haikou.gov.cn/xinwen/2025/show-9561.html)第一、四、五项（2025-01-01至2027-12-31）。港内工作且清单核定为高端或紧缺人才，仅实际税负超过15%的部分可免。等于或少1分没有超额，多1分才有。港内工作已核且税负超过15%时，一类资格被否定、另一类未核则待核。 | `hainan_excess_iff`、`hainan_excess_status`、`hainan_excess_unverified`、`hainan_fifteen_percent` |
+| 34(1) | 境外来源与固体废物属性同时成立即禁止输入。即便投资适用一般开放规则，也不能据此放行该物品。 | `hainan_waste_ban_iff`、`hainan_opening_with_ban` |
+
+承诺即入逐步实施，第21条的设立便利不能推出普遍凭承诺登记。第32、33条的清单与规划作为背景，个案管控依据另核。未核事实保留未定。两项比例均以分为单位交叉相乘，临界比较适用于阈值恰为整数分且其余条件成立的情形。金额缺失、分母为零或主营超过总收入时待核。所得归属、人才认定、实际税负口径和年度汇算另核。通知的比例不属于第30条明文，未计算税款。
+
+---
+
 ## 海南自由贸易港“一线放开、二线管住”：哪些货物免关税、哪些基金不可自主减免？
 
 [模型](../CnLaw/Semantics/Economic/HainanFreeTradePort/TradeAndCustomsTax.lean)按全国人大常委会 2021 年 6 月 10 日通过并公布施行的[《中华人民共和国海南自由贸易港法》](http://www.npc.gov.cn/npc/c2/c30834/202106/t20210610_311889.html)（`cn_05_062`，与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字核对一致，无异文）建模，并核对配套规范《关于海南自由贸易港货物进出“一线”、“二线”及在岛内流通税收政策的通知》（财关税〔2025〕12 号）、海关总署公告 2025 年第 158 号（加工增值免关税税收征管暂行办法）与海关总署公告 2025 年第 172 号（进口货物海关径予放行管理规定）。[登记分片](../data/semantic_coverage/hainan-ftp-trade-customs-tax.json)登记本法第 13、14、16、26、28、29 条（首次语义登记）。
@@ -32333,6 +32379,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 刑事二审中，谁能启动程序，法院应当怎样审查？
+
+模块 `CnLaw.Semantics.Procedural.CriminalProcedure.AppealProcedure`，命名空间 `CnLaw.Semantics.CriminalProcedure.AppealProcedure`。
+
+[《中华人民共和国刑事诉讼法》](https://wb.flk.npc.gov.cn/flfg/PDF/da00605597e54c3099cf628755a26e67.pdf)（全国目录 `cn_09_001`）采用2018年第三次修正文本，依[主席令第十号](https://www.spp.gov.cn/spp/zdgz/201810/t20181026_396789.shtml)自2018-10-26施行。第227条跨页处另核[中国海警局全文](https://www.ccg.gov.cn/zcfg/202405/t20240515_179.html)。所引法律文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/刑事诉讼法` 一致。2026-12-18 检索时查到[2026-11-03 初审的修正草案](https://v.npc.gov.cn/2026/11/03/VIDEQ5buCSI162etpSgDrXvQ261103.shtml)，未见2026-08-28以后已生效的新修正。
+
+| 条款 | 核验条件与边界 | 证明 |
+| --- | --- | --- |
+| 227(1),(3) | 不服地方各级法院一审判决或裁定，向上一级法院书面或口头上诉。被告人、自诉人及其法定代理人不另查同意。辩护人、近亲属须经被告人同意。主体或形式不明则未定。被告人有上诉权且确遭剥夺才认定违反禁令。任一条件被否定即排除违反，其余待核。 | `appeal_principal_forms`、`appeal_delegated_consent`、`appeal_missing_identity`、`appeal_deprivation_status` |
+| 227(2) | 附带民事当事人及其法定代理人据此只能就附带民事部分上诉。其他身份另查。 | `appeal_civil_scope` |
+| 228 | 地方检察院认为本级法院一审判决、裁定确有错误，须向上一级法院抗诉。主体不符时未定。 | `appeal_protest_trigger` |
+| 230 | 上诉与抗诉均自接到文书次日起计。判决计10日，裁定计5日，各查末日前后1日及当日。收件日不计数，不判断当天提交无效。 | `appeal_next_day`、`appeal_day_windows`、`appeal_adjacent_days` |
+| 233(1)–(2) | 包括单人案件在内，事实和法律适用都审查完整才算全面，不受上诉或抗诉范围限制。另查特别义务，只有共同犯罪中仅部分被告人上诉，且未审查全案或未一并处理，才认定违反。两项判断各自保留待核结果。 | `appeal_full_review_status`、`appeal_joint_breach_status`、`appeal_joint_review` |
+| 234(1.1–1.4) | 上诉案件中，列名主体对一审事实或证据的异议须可能影响定罪量刑。死刑上诉、检察院抗诉、其他应开庭案件各自触发合议庭开庭事由。其他依据不明且前三项均不成立时未定。 | `appeal_panel_grounds`、`appeal_unresolved_hearing` |
+| 237(1)–(2) | 辩方上诉，按被告人核定抗诉或自诉人上诉是否针对本人。两者均无时二审不得加刑。发回后须有新的犯罪事实且检察院补充起诉，才能据此解除原审限制。解除限制不授予加刑权。 | `appeal_bars_by_stage`、`appeal_exception_scope` |
+| 238(1.1–1.5) | 违反公开审判规定、违反回避制度、审判组织组成违法，任一即须撤销原判发回。剥夺或限制法定诉讼权利、其他程序违法各须可能影响公正审判，风险不得跨项借用。 | `appeal_procedural_remand` |
+| 243(1)–(2) | 可能判死刑、附带民事诉讼或第158条任一情形，还须省级高院批准或决定，才可延长2个月。特殊情况还需延长须报最高法院批准，未定追加时长。最高法院受理时自定期限。 | `appeal_extension_grounds`、`appeal_further_approval` |
+| 243(1)–(2) | 通常审限和首次延长每段各加2个公历月。法院层级不明、最高法院受理或日期不存在时不给固定末日。核定末日计入，检查前后1日。 | `appeal_calendar_none`、`appeal_calendar_pair`、`appeal_month_order`、`appeal_term_neighbors` |
+
+[最高人民法院关于适用《中华人民共和国刑事诉讼法》的解释](https://www.hefeiss.jcy.gov.cn/jcyw1/xsjc/202102/t20210204_3124003.shtml)（法释〔2021〕1号，第655条，2021-03-01施行）用作辅助依据。第394条规定的发回情形可能允许不开庭，表中只查法定开庭事由。具体许可与不开庭后的义务见[二审开庭专题](mapping/procedural/criminal-appeal-hearing.md)。第402、403条用于区分抗诉对象和重审例外。解释的法源编号待核。
+
+**月末怎样计期？** 解释第202条第1款同时提到下月同日和起算日在月末的情形。以2024-02-29为基准加2个月，对应日优先得到2024-04-29，月末优先得到2024-04-30。两种算法都在目标月无同日时取月末。模型并列返回候选日期，未选定优先顺序。请复核该款对审限的适用，不能直接套用第2款的刑期算法或据此认定立法缺陷。
+
+第105条的交邮、路途、节假日以及第235条的阅卷时间另核。模型只计算未调整的期间，并对外部核定的末日另作比较。第158条的案件分类沿用[强制措施期限专题](mapping/procedural/criminal-procedure-custody-limits.md)的核验范围，仅输入是否命中。资格、事实和裁量未核定时保留未定，其他已确认条件仍可独立决定结果。
+
+---
+
 ## 刑事上诉撤回与一审裁判生效
 
 [最高人民法院关于适用《中华人民共和国刑事诉讼法》的解释](https://www.court.gov.cn/zixun/xiangqing/286491.html)（法释〔2021〕1号，第 655 条规定自 2021 年 3 月 1 日起施行，法释〔2012〕21号同时废止）。[CriminalAppealWithdrawal](../CnLaw/Semantics/Procedural/CriminalProcedure/CriminalAppealWithdrawal.lean) 限唯一有效上诉、无抗诉、二审宣告裁判前。第 380 条规定判决十日、裁定五日，自接到文书次日起算。输入已核定的共同届满日和同一日历上的日序号，不处理异日届满、期限调整或第 385 条撤回抗诉。
@@ -32383,6 +32456,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 **合成对照。** 移管回国并已指定执行机关时，第0日与第100日先行关押状态相同。转换刑期等于外国刑期且等于最高刑期、性质不加重时通过；重于外国刑罚、超过最高刑期、剥夺自由改财产刑均否定；同刑期、同上限下性质加重否定，性质是否加重未定保留未定；最高刑期缺证或尽可能一致评估未定保留未定。羁押100日折抵后剩余0或按日递减。先行关押至第1000日仍未裁定时，无外部上限则两候选均认为有文字期限空白；存在外部上限时严格文义仍见文本无终点，体系转致候选认为已填补。
 
 **待法学复核。** 第63、64条是否因未设申请/裁定/先行关押最长期限而存在程序衔接空白；第62条允许双方发起请求，第3条第2款仅就执行外国提出的刑事司法协助请求作转致，体系候选的适用前提与转致可能性，以及该空白属于立法瑕疵、解释空白还是有意留白，均待法学复核。模型不将线索 `f837eb852b3b` 作为缺陷入库，也不判断具体外国判决的刑期换算。未做独立 Norm 对照。
+
+---
+
+## 取保候审与监视居住如何衔接？
+
+模块 `CnLaw.Semantics.Procedural.CriminalProcedure.BailResidence`，命名空间 `CnLaw.Semantics.CriminalProcedure.BailResidence`。
+
+[《中华人民共和国刑事诉讼法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_48b3b0c3f954448e996602a71fc6f878.html)（`cn_09_001`）第三次修正，依[主席令第十号](https://www.spp.gov.cn/spp/zdgz/201810/t20181026_396789.shtml)自2018-10-26施行。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/刑事诉讼法` 一致。第71条第3款中监视居住与逮捕之间，市场监管总局公布的全文与镜像均用顿号，[公报](https://wb.flk.npc.gov.cn/flfg/PDF/da00605597e54c3099cf628755a26e67.pdf#page=8)网页提取结果显示分号，未据此认定原件有异文。[2026-11-03初审消息](https://v.npc.gov.cn/2026/11/03/VIDEQ5buCSI162etpSgDrXvQ261103.shtml)涉及草案。
+
+| 条款 | 核验范围和边界 | 证明 |
+| --- | --- | --- |
+| 67(1) | 人民法院、人民检察院、公安机关对犯罪嫌疑人、被告人查四项之一。管制、拘役、独立适用附加刑择一。第2、3项须核不致发生社会危险性，第4项须羁押期满、案未结且需要取保。机关不明、未列入或对象未确认时未定。 | `bail_listed_grounds`、`bail_scope_unresolved` |
+| 68 | 已决定取保时，责令提出保证人或交纳保证金恰选一种。并用不合要求，另一种是否责令不明时不能确认单选。 | `bail_single_security` |
+| 69 | 保证人须与本案无牵连、有履行能力、享有政治权利、人身自由未受限制，并有固定住处和收入。 | `bail_surety_requirements` |
+| 71(1) | 未经批准离市县、变动报告超时、传讯未及时到案、干扰证人作证、毁灭或伪造证据或串供，任一即违规。住址、工作单位或联系方式变动后向执行机关报告。 | `bail_general_breach_iff`、`bail_change_clock` |
+| 71(2) | 特定场所、人员会见或通信、特定活动、交存证件分别核对。行为必须与已下达的限制对应。 | `bail_matching_order` |
+| 71(3–4) | 违反任一款且已交金，核查部分或全部没收，并列具结悔过、重新交金、提出保证人、监视居住、逮捕供区别情形处理。未交金仍可能因违规且需要逮捕而先行拘留。 | `bail_forfeiture_trigger`、`bail_response_screen`、`bail_detention_without_deposit` |
+| 73 | 已交金、取保结束且两款均未违反时，凭解除通知或有关法律文书向银行领取。违规未核清，不能确认领取条件。同一违规记录触发没收审查时，未违规条件不成立。 | `bail_collection_documents`、`bail_forfeiture_blocks_collection` |
+| 74(1–2) | 逮捕条件须配合病情、孕哺、唯一扶养、因特殊情况或办案需要更适宜、羁押期满未结且需要监视居住之一。另一路须符合取保条件、不能提出保证人且不交金。仅未提出不能证明无能力提出。 适用范围已确认时，任一路成立即满足条件，两路均否才排除，其余待核。范围未确认时也待核。 | `residence_arrest_route_iff`、`residence_routes_established_iff`、`residence_routes_negated_iff`、`residence_routes_undetermined_iff`、`residence_without_arrest` |
+| 75(1) | 原则上在住处执行。无固定住处，或涉嫌危害国家安全犯罪、恐怖活动犯罪之一且在住处执行可能有碍侦查并经上一级公安机关批准，才有指定事由。羁押场所和专门办案场所仍禁用。 | `residence_site_iff`、`residence_forbidden_site` |
+| 75(2) | 指定居所实际执行后通知家属。无法通知时适用例外。实际执行未确认时未定。通知义务与是否超时分开核查。 无论经过多少小时或时长是否已知，通知义务均只取决于执行情况和无法通知的例外。 | `residence_notice_duty_eq`、`residence_notice_overdue`、`residence_notice_exception`、`residence_notice_clock` |
+
+按同一人同一阶段核查。第67、74条的病情按严重疾病且生活不能自理整体核定，孕哺限怀孕或正在哺乳自己婴儿的妇女。事实矛盾时输入未定。第71条第2款逐项输入具体命令和对应行为，后续处理和领款使用前两款各自的违规判断。候选为空只表示未确认已交金违规这一前提。模型不选择处分，不推断个案权限或措施整体合法。
+
+第71、75条分别从变动、执行起算。外部核定至报告、通知或尚未完成时至核查的法定计入时长，按覆盖该时长所需的最小整数小时输入。以内含本数，0、23、24小时未超时，25小时超时。未超时不能证明已履行。时长缺失且义务确定时，超时未定。
+
+[关于取保候审若干问题的规定](https://www.court.gov.cn/fabu/xiangqing/372491.html)第4条明确禁止同时使用两种保证。第25、27、29条另涉银行退款通知、没收决定和涉嫌故意新罪时暂扣等程序，未纳入本专题。第79条最长期限与解除见[强制措施期限专题](mapping/procedural/criminal-procedure-custody-limits.md)。
 
 ---
 

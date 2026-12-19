@@ -842,6 +842,7 @@ import CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication
 import CnLaw.Semantics.Constitutional.Deputies.Duties
 import CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment
 import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity
+import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Inviolability
 import CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval
 import CnLaw.Semantics.Constitutional.Election.DirectElectionProvisions
 import CnLaw.Semantics.Constitutional.Election.Procedure
@@ -1132,6 +1133,7 @@ import CnLaw.Semantics.Economic.GovernmentProcurement.Tender.Review
 import CnLaw.Semantics.Economic.GovernmentProcurement.Tender.Submission
 import CnLaw.Semantics.Economic.GovernmentProcurement.Tender.Time
 import CnLaw.Semantics.Economic.GuangdongSEZ.Employment
+import CnLaw.Semantics.Economic.HainanFreeTradePort.Investment
 import CnLaw.Semantics.Economic.HainanFreeTradePort.TradeAndCustomsTax
 import CnLaw.Semantics.Economic.HighwayProtection.Permits
 import CnLaw.Semantics.Economic.ImportExportInspection.Export
@@ -1342,6 +1344,8 @@ import CnLaw.Semantics.Procedural.CivilProcedure.ServiceOfProcessPeriods
 import CnLaw.Semantics.Procedural.CivilProcedure.SmallClaims
 import CnLaw.Semantics.Procedural.CivilProcedure.ThirdPartyRevocation
 import CnLaw.Semantics.Procedural.CommunityCorrections.Execution
+import CnLaw.Semantics.Procedural.CriminalProcedure.AppealProcedure
+import CnLaw.Semantics.Procedural.CriminalProcedure.BailResidence
 import CnLaw.Semantics.Procedural.CriminalProcedure.CompulsoryMedical
 import CnLaw.Semantics.Procedural.CriminalProcedure.CriminalAppealHearing
 import CnLaw.Semantics.Procedural.CriminalProcedure.CriminalAppealWithdrawal
