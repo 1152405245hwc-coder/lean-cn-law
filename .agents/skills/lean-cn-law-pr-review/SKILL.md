@@ -87,4 +87,5 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 5. **堆叠 PR 安全已核实**：确认不存在以本分支为 `base` 的开放子 PR（若存在，先将子 PR 的 `base` 改回 `main`，且合并时**严禁**传 `--delete-branch`）。
 
 - **执行合并**：按授权提交 GitHub `APPROVE`，仅在逐项确认后解除过时的 `CHANGES_REQUESTED` 并注明依据和提交哈希。再次核对目标提交后执行 `gh pr merge <pr> --squash --match-head-commit <40-char-sha>`。提交变化时停止并复核新差异。
+- **合并后回链与 Issue 闭环**：合入后核对关联 Issue：若本 PR 已完整满足原 Issue 全部验收条件但正文漏写 `Closes #...`，顺手回原 Issue 留评同步合入链接并关闭；若仅属阶段性进展或关联长期汇总帖，则在原 Issue 留一句进展同步、避免误关。
 - **交接**：没有合并权限或本次未获合并授权时，分别列出审查结论、必需检查、未解决线程、待决标签和下一步。尚未核实的项目标为未核实。
