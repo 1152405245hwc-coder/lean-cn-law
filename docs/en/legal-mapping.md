@@ -26471,6 +26471,33 @@ Check the contemporary State Council Gazettes, original orders and corrections b
 
 ---
 
+## Resident identity cards, from application to inspection and disclosure liability
+
+The [Resident Identity Card Law of the People’s Republic of China](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/203777/index.html) was amended on 2011-10-29. The amendment took effect on 2012-01-01. The [list of laws in force on 2026-08-28](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records the 2011 edition. No later amendment was found. The passages quoted from the Beijing traffic police website match the fixed mirror `lexifina/china-law@8cfb75cf/法律/居民身份证法`. The introduction to Article 15(1) ends with a half-width colon online and a full-width colon in the mirror. The quotation ends before it.
+
+National identifier `cn_04_042`, module `CnLaw.Semantics.Administrative.IdentityCard.Procedures`, namespace `CnLaw.Semantics.IdentityCard.Procedures`. Each assessment concerns one person and event. Conflicting evidence leaves the affected fact unresolved.
+
+| Provision | Decision and limits | Proof |
+| --- | --- | --- |
+| 2, 7(2) | Resident Chinese citizens must apply from age 16. Below 16, a guardian applies if the citizen opts in. Unknown age or unconfirmed scope leaves both duties unresolved. | `filing_routes` |
+| 7(1) | The window runs from the 16th birthday through the corresponding day 3 calendar months later. Use month end if necessary, as in 2023-11-30 to 2024-02-29. Invalid dates and earlier filings yield no timeliness decision. | `filing_end_spec`, `window_limits` |
+| 11(1)–(2) | Loss normally requires a replacement application. Below 16 the special rule makes it optional. | `loss_routes` |
+| 3(3) | Initial applications, renewals and replacements require fingerprint registration. Unknown registration leaves omission unresolved. | `fingerprint_omission` |
+| 12(2) | A temporary card application requires both a pending application of any of these kinds and urgent need. | `temporary_iff` |
+| 12(1) | Police must issue within 60 days of form submission. An appropriate extension for transport difficulties adds at most 30 days. A 29-day extension cannot cover day 90. | `cap_limits`, `timely_iff`, `unknown_extension`, `extension_limits` |
+| 15(1) | Suspicion, lawful scene control, a serious public security emergency or a qualifying venue requires a need to identify the relevant person. Item 5 requires another statutory basis. Police must act lawfully on duty and show credentials first. | `venue_iff`, `grounds_iff`, `inspection_iff` |
+| 15(3) | Inspection leaves the seizure ban in place. Only public security organs enforcing residential surveillance under criminal procedure law fall within the exception. The exception alone grants no power. | `seizure_exception`, `inspection_without_seizure` |
+| 19(1), (3) | Check staff coverage, acquisition through duties or services, personal data recorded on the card and disclosure. Unresolved criminal status leaves criminal and administrative routes open. Established conduct causing harm to others still triggers civil liability. | `breach_iff`, `liability_routes`, `missing_classification`, `civil_iff` |
+
+### Reading the results
+
+- The model reuses `ResidentCard.application` from Public Services. Article 5 validity periods remain registered there. Article 7 uses the corresponding day excluding the starting day from the count, without deciding venue or holiday adjustments. Article 11 covers loss only.
+- Article 12 takes a verified elapsed day count. Extensions over 30 days fail the cap test. On days 61 through 90, if neither transport difficulty nor appropriateness is ruled out, an unknown extension or one exceeding 30 days leaves timeliness unresolved. No truncation is assumed. Beyond day 90 issuance is late. Fingerprint collection difficulties and temporary card processing speed are outside scope.
+- The 5 transport locations in Article 15(1), item 4 need no major event. The other venue route requires both a major event in progress and designation by the government of a city divided into districts. Inspection authority remains unresolved for an unconfirmed or ineligible actor. Refusal is outside scope.
+- Article 19 leaves the list of entities open. Staff coverage requires external verification. Unconfirmed or ineligible actors get no liability decision. Penalties, confiscation and the existing paragraph 2 fine proof for responsible personnel are outside scope.
+
+---
+
 ## Disease classification, reporting deadlines and control powers
 
 [Law of the People’s Republic of China on the Prevention and Treatment of Infectious Diseases](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_397cd55d710842979494a429d02fa2be.html) · revised 2025-04-30 · effective 2025-09-01 · `cn_04_015`. The cited passages match the fixed repository mirror.
@@ -28632,6 +28659,29 @@ These differences concern candidate readings. No legislative defect is establish
 
 ---
 
+## Aggregating one person's equity for beneficial ownership filing
+
+What if two indirect interests each fall below 25% but together reach it? [Article 6(1)(i) of the Administrative Measures for Beneficial Ownership Information](https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111915185929550.pdf#page=3) looks to the interest ultimately owned by the individual. Exactly 25% qualifies. The People's Bank of China and the State Administration for Market Regulation issued the Measures under Order No. 3 of 2024 on 29 April 2024, effective 1 November 2024.
+
+In [section 3.1, Example 4 of the second edition of the filing guide](https://lincang.gov.cn/file/lincang/A01A01A04A02/file/20260205/1770279195349078600.pdf#page=15), person 3 owns 20% of B and 50% of C. C owns 50% of B, which owns 70% of A. The two paths give person 3 interests of 14% and 17.5% in A, totalling 31.5%. Following that example, the model multiplies fractions along each path and adds direct and indirect interests for the same person before applying the threshold.
+
+The [equity module](../../CnLaw/Semantics/Economic/FinancialRegulation/BeneficialOwnershipEquity.lean) uses namespace `CnLaw.Semantics.BeneficialOwnership.Equity`. The declaration `equityRule` links the computation to the registered edition and provision. Examples other than the guide's are synthetic.
+
+| Question | Condition or result | Public theorems |
+| --- | --- | --- |
+| Which rule applies? | Check the registered edition and the position of Article 6(1)(i). | `article_six_item_one` |
+| When does calculation stop? | A report requires verified scope and ownership, unique company IDs and a valid register on every reachable branch. Each row must have distinct holders and positive fractions totalling one. Every branch must end at an individual within the company count. | `valid_row_iff`, `no_report_iff`, `invalid_inputs` |
+| When is a report guaranteed? | A verified register with unique company IDs, valid rows and all referenced companies and the target present yields a report if each corporate owner ranks below its investee using ranks from zero to the row count minus one. Only the proof needs these ranks. | `ranked_success`, `guide_ranked` |
+| Are any paths or people missing or repeated? | Each successful report lists every path supported by the register and every reachable person exactly once. Paths through a common intermediary remain distinct. | `routes_exact`, `people_exact`, `shared_company` |
+| Do matching totals suffice? | Counting one path twice and omitting another of equal value to the same individual preserves each person’s equity total and threshold result. Reordering paths also leaves those results unchanged. | `silent_replacement`, `order_invariant` |
+| Who owns the interest? | Persons 1 and 3 qualify in the guide. In a separate example, move one of two 12.5% paths from person 1 to person 3. Each now holds 12.5% and falls below the threshold. | `guide_example_four`, `changed_owner` |
+| Is the threshold applied correctly? | From any complete list of registered paths without duplicates, select the person's paths, multiply the fractions along each and sum the products. Check the reported share against that sum, then check the threshold. Adding 12.49%, 12.5% or 12.51% indirectly to a direct 12.5% gives a negative, positive and positive result respectively. | `amount_and_cut`, `inclusive_cut`, `adjacent` |
+| Does person 1 still qualify if someone else owns the 6.25% indirect interest? | Person 1 holds 18.75% directly and 25% × 25% = 6.25% through company B, reaching exactly 25%. Change only the owner of that stake in B to person 4. Persons 1 and 4 now hold 18.75% and 6.25% of the target respectively. Both fall below the threshold. | `sixteenth_owner` |
+
+The model covers an ordinary company at a single date with complete, acyclic and verified equity interests. A reviewer must establish applicability, identities and ultimate ownership and consolidate separate entries for the same direct holder. The calculation follows only paths reachable from the target and cannot detect undisclosed facts. The working report retains people below the threshold. A negative result leaves other grounds open. Partnership interests, nominee arrangements, economic and voting rights, actual control, fallback rules and filing exemptions are outside scope.
+
+---
+
 ## Submitting budget drafts and deciding when execution requires an adjustment
 
 [Budget Law of the People's Republic of China](https://jdjc.mof.gov.cn/fgzd/202111/t20211111_3765227.htm) (`cn_05_019`, second amendment effective 2018-12-29). The 8 articles match the Ministry of Finance text paragraph by paragraph. Cross-checked against the [Implementing Regulations](https://app.www.gov.cn/govdata/gov/202008/20/461993/article.html) effective 2020-10-01. Module `CnLaw.Semantics.Economic.Budget.Process`, namespace `CnLaw.Semantics.Budget.Process`.
@@ -30551,6 +30601,24 @@ Only Article 12 items 7 and 8 are tested. A nonprofit healthcare institution nee
 
 ---
 
+## Stamp duty taxpayer categories, tax amount, two-item and two-party calculation, ledger increase
+
+PRC Stamp Duty Law · cn_05_063 · adopted 2021-06-10, in force 2022-07-01 · checked 2026-12-17
+
+Module `CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation` · namespace `CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation`
+
+| Provision | Conditions and limits | Proof |
+| --- | --- | --- |
+| 1 | Units and individuals who execute taxable instruments or conduct securities transactions within China are taxpayers, as are those who execute instruments abroad for use within China. The two categories exhaust this article: either one established suffices and an undetermined other category does not affect the result, both negated negates taxpayer status, and other combinations remain undetermined. | `taxpayerStatus_established_iff`, `taxpayerStatus_negated_iff`, `taxpayerStatus_undetermined_cases` |
+| 8 (with 4) | Tax payable is the tax basis multiplied by the applicable rate, with items and rates following the appended stamp duty schedule. The amount is non-decreasing in the basis and zero at a zero basis; a negative basis or rate yields no amount rather than zero. | `taxAmount_of_nonneg`, `taxAmount_invalid_none`, `taxAmount_monotone_basis`, `taxAmount_zero_basis` |
+| 9 | Where one instrument carries two taxable items with amounts separately stated, each is taxed at its own rate; where amounts are not separately stated, the higher rate applies to the total. The higher-rate result is never below the separate calculation, and the two coincide when the rates are equal. An undetermined listing status, out-of-range amounts or a negative rate yields no amount. | `twoItemAmount_listed`, `twoItemAmount_unlisted`, `twoItemAmount_undetermined_none`, `twoItemAmount_invalid_none`, `twoItemAmount_unlisted_ge_listed`, `twoItemAmount_equal_rates` |
+| 10 | Where one instrument is executed by two parties, each party's tax is computed on the amount it is concerned with, totalling the sum of both amounts multiplied by the applicable rate; a negative amount or rate yields no amount. | `twoPartyAmounts_of_nonneg`, `twoPartyAmounts_invalid_none`, `twoPartyAmounts_sum` |
+| 11 | For a business ledger on which stamp duty has been paid, a later-year increase in the combined paid-in capital and capital reserve is taxed on the increase multiplied by the applicable rate, non-decreasing in the increase. No increase leaves this article without a conclusion rather than encoding zero tax; a negative amount or rate yields no amount. | `ledgerIncreaseAmount_of_increase`, `ledgerIncreaseAmount_no_increase_none`, `ledgerIncreaseAmount_invalid_none`, `ledgerIncreaseAmount_monotone_current` |
+
+Quotations were checked verbatim against the pinned mirror's article layer (CnLawNational.N.Economic.S063). Article 3 on the securities transferor already has a registered entry and Articles 6, 7, 12, 13 and 14 already have modules, so this topic does not re-prove them; the schedule's item rates are outside this topic and the applicable rate is supplied externally. For legal review: whether three or more items or parties need separate modelling of the higher-rate and separate-calculation rules, and whether a decrease in a ledger's combined amount supports a refund or later-year offset, which this article does not state.
+
+---
+
 ## Statistics Law on interagency reporting and public access
 
 [Official text in Chinese](https://www.stats.gov.cn/xxgk/zcfggz/tjfl2020/202410/P020241211632705411409.pdf) (2024 amendment, `cn_05_003`). Module and namespace `CnLaw.Semantics.Economic.Statistics.Sharing`.
@@ -30619,6 +30687,24 @@ Module and theorem prefix `CnLaw.Semantics.Economic.CrossStraitInvestment.Procee
 | Arts. 6 ¶2 and 10 | Funds after liquidation confirmed to be distinct from investment returns can qualify for remittance to Taiwan without qualifying as returns for reinvestment. Conversely, lawful investment returns can fall under Art. 6 ¶2 while neither remittance route meets its conditions. | `remittance_without_returns`, `reinvestment_without_remittance` |
 
 The other income and post-liquidation categories include an assessment of the investor's lawful entitlement. The legal requirements for each remittance destination are checked separately. Investor status, market access, liquidation distributions, foreign exchange procedures and transaction validity are outside the model. Exclusion from Art. 6 ¶2 leaves paragraph 1 open for assessment. Independent source comparison and legal review remain pending.
+
+---
+
+## Tax collection and administration: deferred filing and prepayment, deferred payment, late fees, and void unauthorized relief decisions
+
+Law of the People's Republic of China on the Administration of Tax Collection · cn_05_012 · amended version in force 2015-04-24 · checked 2026-12-18
+
+Module `CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee` · namespace `CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee`
+
+| Article | Conditions and boundaries | Theorems |
+| --- | --- | --- |
+| 27.1 | Deferred filing is available when all three conditions hold: the person is a taxpayer or withholding agent, cannot file the tax return or submit the withholding report on time, and the tax authority approves the deferral. Negation of any condition defeats deferral under this paragraph; an undetermined condition that could affect the outcome stays undetermined, while a negated condition defeats the result even if others are undetermined. | `deferredFilingEligibility_established_iff`, `deferredFilingEligibility_negated_iff`, `deferredFilingEligibility_undetermined_cases` |
+| 27.2 | A person approved to defer filing or reporting must prepay tax within the tax period according to the tax actually paid in the previous period or the amount assessed by the tax authority. When approval is established, the prepaid amount is the selected basis; only the selected amount is checked for non-negativity, and the unselected amount, even if negative, does not affect the result. When approval is negated or undetermined, no amount is produced rather than encoding inapplicability as zero; a negative selected amount is invalid input yielding no result; any result is non-negative and equals one of the two bases. | `deferredFilingPrepayment_prior_paid`, `deferredFilingPrepayment_assessed`, `deferredFilingPrepayment_unchosen_irrelevant`, `deferredFilingPrepayment_not_approved_none`, `deferredFilingPrepayment_negative_chosen_none`, `deferredFilingPrepayment_result_nonneg` |
+| 31.2 | The deferred-payment months are produced when all four conditions hold — the person is a taxpayer, has special difficulties, cannot pay the tax on time, and the provincial-level state or local taxation bureau approves — and the months are greater than zero and no more than three. Exactly three months is within the cap; three and a half months exceeds it and yields no result; two and a half months is within it; zero or negative months yield no result; any condition negated or undetermined yields no result. Withholding agents are outside the subject scope of this paragraph. | `deferredPaymentMonths_some_iff`, `deferredPaymentMonths_result_bounds`, `deferredPaymentMonths_boundary`, `deferredPaymentMonths_unmet_none` |
+| 32 | A taxpayer's failure to pay tax within the prescribed period and a withholding agent's failure to remit tax within the prescribed period are parallel triggers with independent inputs; when either is established, the late fee is the overdue tax multiplied by the number of overdue days and by five ten-thousandths, unaffected by the other trigger being undetermined or negated. When neither trigger is established (both negated or undetermined), no amount is produced rather than encoding inapplicability as zero; a negative overdue amount is invalid input yielding no result; any result is non-negative; the fee is monotone non-decreasing in overdue days. Boundary values: overdue tax of 20,000 yuan yields 10 yuan for one day and 20 yuan for two days, and zero for zero days or zero overdue tax. | `lateFee_formula`, `lateFee_either_trigger_alone`, `lateFee_no_trigger_none`, `lateFee_negative_amount_none`, `lateFee_result_nonneg`, `lateFee_monotone_days`, `lateFee_boundary_values` |
+| 33.2 | A tax reduction or exemption decision is void under this paragraph when the deciding actor is a local people's government at any level, a competent department of a people's government at any level, a unit, or an individual, and the decision was made without authorization in violation of laws or administrative regulations. Negation of either condition means only that the decision is not void under this paragraph, without judging validity under other provisions; one condition established with the other undetermined stays undetermined. | `unauthorizedReliefDecisionVoid_established_iff`, `unauthorizedReliefDecisionVoid_negated_iff`, `unauthorizedReliefDecisionVoid_undetermined_cases` |
+
+Quotations were checked verbatim against the repository's fixed clause-level mirror (CnLawNational.N.Economic.S012); the law has 94 articles in total. Articles 35, 38, 39, 40, 51, 52, and 88 are already registered and are not re-proved here, and the assessment, preservation, enforcement, inspection, and penalty articles covered by a topic under review are outside this topic. Qualification judgments are three-valued throughout (strong Kleene semantics), with undetermined propagating only where it could affect the outcome; amounts and deferred months are rational numbers. For legal review: the criterion for choosing between the previous period's actually paid tax and the tax authority's assessed amount as the prepayment basis under Article 27 paragraph 2, and the settlement amount within the approved deferral; the calendar computation of the three-month start and expiry dates and whether late fees accrue during an approved deferral under Article 31 paragraph 2; and the calendar determination of the first and last overdue days under Article 32.
 
 ---
 

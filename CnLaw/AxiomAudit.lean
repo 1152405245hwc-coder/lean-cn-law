@@ -2027,6 +2027,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HighwayFine.boundary_witnesses
 #print axioms CnLaw.Semantics.HighwayFine.inversion_iff
 #print axioms CnLaw.Semantics.HighwayFine.strict_mono_of_pos
+-- CnLaw.Semantics.Administrative.IdentityCard.Procedures
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.breach_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.cap_limits
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.civil_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.extension_limits
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.filing_end_spec
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.filing_routes
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.fingerprint_omission
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.grounds_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.inspection_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.inspection_without_seizure
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.liability_routes
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.loss_routes
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.missing_classification
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.seizure_exception
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.temporary_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.timely_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.unknown_extension
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.venue_iff
+#print axioms CnLaw.Semantics.IdentityCard.Procedures.window_limits
 -- CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.breach_iff
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.duties_iff
@@ -14216,6 +14236,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_none_iff
 #print axioms CnLaw.Semantics.BeneficialOwnership.one_fen_boundary
+-- CnLaw.Semantics.Economic.FinancialRegulation.BeneficialOwnershipEquity
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.adjacent
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.amount_and_cut
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.article_six_item_one
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.changed_owner
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.guide_example_four
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.guide_ranked
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.inclusive_cut
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.invalid_inputs
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.no_report_iff
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.order_invariant
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.people_exact
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.ranked_success
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.routes_exact
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.shared_company
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.silent_replacement
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.sixteenth_owner
+#print axioms CnLaw.Semantics.BeneficialOwnership.Equity.valid_row_iff
 -- CnLaw.Semantics.Economic.FinancialRegulation.CommercialBankFines
 #print axioms CnLaw.Semantics.CommercialBankFines.boundary_witnesses
 #print axioms CnLaw.Semantics.CommercialBankFines.ceiling_drop_iff
@@ -17879,6 +17917,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settlement_missing
 #print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settlement_unavailable_iff
 #print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.valuation_missing_iff
+-- CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.ledgerIncreaseAmount_invalid_none
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.ledgerIncreaseAmount_monotone_current
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.ledgerIncreaseAmount_no_increase_none
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.ledgerIncreaseAmount_of_increase
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxAmount_invalid_none
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxAmount_monotone_basis
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxAmount_of_nonneg
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxAmount_zero_basis
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxpayerStatus_established_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxpayerStatus_negated_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.taxpayerStatus_undetermined_cases
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoItemAmount_equal_rates
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoItemAmount_invalid_none
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoItemAmount_listed
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoItemAmount_undetermined_none
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoItemAmount_unlisted
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoItemAmount_unlisted_ge_listed
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoPartyAmounts_invalid_none
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoPartyAmounts_of_nonneg
+#print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.twoPartyAmounts_sum
 -- CnLaw.Semantics.Economic.Statistics.Sharing
 #print axioms CnLaw.Semantics.Economic.Statistics.Sharing.confidentiality_pending
 #print axioms CnLaw.Semantics.Economic.Statistics.Sharing.different_level
@@ -17914,6 +17973,30 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Statistics.Survey.system_switch
 #print axioms CnLaw.Semantics.Statistics.Survey.unknown_end
 #print axioms CnLaw.Semantics.Statistics.Survey.use_alone
+-- CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingEligibility_established_iff
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingEligibility_negated_iff
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingEligibility_undetermined_cases
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingPrepayment_assessed
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingPrepayment_negative_chosen_none
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingPrepayment_not_approved_none
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingPrepayment_prior_paid
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingPrepayment_result_nonneg
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredFilingPrepayment_unchosen_irrelevant
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredPaymentMonths_boundary
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredPaymentMonths_result_bounds
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredPaymentMonths_some_iff
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.deferredPaymentMonths_unmet_none
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_boundary_values
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_either_trigger_alone
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_formula
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_monotone_days
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_negative_amount_none
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_no_trigger_none
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.lateFee_result_nonneg
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.unauthorizedReliefDecisionVoid_established_iff
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.unauthorizedReliefDecisionVoid_negated_iff
+#print axioms CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee.unauthorizedReliefDecisionVoid_undetermined_cases
 -- CnLaw.Semantics.Economic.TaxCollection.Procedure
 #print axioms CnLaw.Semantics.TaxCollection.Procedure.accounting_grounds
 #print axioms CnLaw.Semantics.TaxCollection.Procedure.assessment_iff

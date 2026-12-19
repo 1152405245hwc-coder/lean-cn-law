@@ -24292,6 +24292,33 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 居民身份证申领、发放、查验与信息泄露责任
+
+[《中华人民共和国居民身份证法》及修改决定](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/203777/index.html)记载，该法于 2011-10-29 修正，修改决定自 2012-01-01 施行。[2026-08-28 现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列为 2011 年修正版，此后未检出新修改决定。北京交管局网页所用引句与固定镜像 `lexifina/china-law@8cfb75cf/法律/居民身份证法` 一致。第 15 条第 1 款引导句末网页用半角冒号，镜像用全角冒号，引句止于冒号前。
+
+全国编号 `cn_04_042`，模块 `CnLaw.Semantics.Administrative.IdentityCard.Procedures`，命名空间 `CnLaw.Semantics.IdentityCard.Procedures`。每次核同一人、同一事件，证据相互抵触的事实记未定。
+
+| 条款 | 判定与边界 | 证明 |
+| --- | --- | --- |
+| 2、7(2) | 境内居住的中国公民年满 16 周岁应申领。未满可自愿申领，选择申领时由监护人代办。主体范围或年龄不明时两项均未定。 | `filing_routes` |
+| 7(1) | 从年满 16 周岁当天至 3 个公历月后的对应日，含两端。无对应日取月末，例如 2023-11-30 至 2024-02-29。无效日期或提前申请不判逾期。 | `filing_end_spec`, `window_limits` |
+| 11(1)–(2) | 遗失通常应申请补领。未满 16 周岁适用可以申请的特别规定。 | `loss_routes` |
+| 3(3) | 申领、换领、补领都须登记指纹。登记情况未知时，欠缺也未定。 | `fingerprint_omission` |
+| 12(2) | 上述任一办证期间还须急需用证，才满足申请临时证的条件。 | `temporary_iff` |
+| 12(1) | 自提交登记表起，公安机关应在 60 日内发放。延长须交通不便且适当，最多再加 30 日。延长 29 日不能覆盖第 90 日。 | `cap_limits`, `timely_iff`, `unknown_extension`, `extension_limits` |
+| 15(1) | 嫌疑、依法现场管制、严重危害社会治安突发事件、特定场所均须对相应人员有查明身份的需要。第 5 项须有其他法律规定。人民警察须依法执行职务并先出示执法证件。 | `venue_iff`, `grounds_iff`, `inspection_iff` |
+| 15(3) | 查验许可不解除扣押禁令。例外限公安机关依刑事诉讼法执行监视居住，例外本身不授予扣押权。 | `seizure_exception`, `inspection_without_seizure` |
+| 19(1)、(3) | 核实工作人员范围、履职或服务中获取、证载个人信息和泄露。构罪与尚不构罪分流。构罪未明时两路未决，行为成立且造成他人损害仍可确定民事责任。 | `breach_iff`, `liability_routes`, `missing_classification`, `civil_iff` |
+
+### 如何使用这些结论
+
+- 复用公共服务专题的 `ResidentCard.application`。第 5 条有效期沿用该专题，不重复登记。第 7 条按不计起日的对应日算法求原始末日，不判断受理地点或假日顺延。第 11 条只核丢失。
+- 第 12 条输入已核定的发放日数。超过 30 日的延长不符合上限。第 61 至 90 日，交通不便和适当性均未被否定时，延长量未知或超过 30 日则未决，不自行截短。超过 90 日必超期。未判断指纹采集困难或临时证发放速度。
+- 第 15 条第 1 款第 4 项的 5 类交通场所无需重大活动。另一场所路径须同时处于重大活动期间且场所由设区的市级人民政府规定。主体不符或未核定时不判断查验权限。拒查处置另核。
+- 第 19 条的单位范围开放，工作人员资格外部核实。不符合或未核定时不判断责任。不计算处罚或没收，不涉及第 2 款已有的单位责任人员罚款证明。
+
+---
+
 ## 传染病分类、疫情直报与防控决定权限
 
 [《中华人民共和国传染病防治法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_397cd55d710842979494a429d02fa2be.html)（2025-04-30 修订，2025-09-01 施行，`cn_04_015`）。所引片段与仓库固定镜像一致。
@@ -26455,6 +26482,29 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 受益所有人信息备案中同一自然人的股权归集
+
+两条间接持股路径各自都不到 25%，合计达到 25%，该如何判断？[《受益所有人信息管理办法》第六条第一款第（一）项](https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111915185929550.pdf#page=3)以自然人最终拥有的权益为准，25% 本身达标。该办法由中国人民银行、国家市场监督管理总局令〔2024〕第 3 号公布，版别为 2024-04-29，2024-11-01 施行。
+
+[《受益所有人信息备案指南》第二版第 3.1 节示例 4](https://lincang.gov.cn/file/lincang/A01A01A04A02/file/20260205/1770279195349078600.pdf#page=15)中，丙持有 B 的 20%，另持有 C 的 50%，C 持有 B 的 50%，B 持有 A 的 70%。丙经 B 持有 A 的 14%，经 C 和 B 再持有 17.5%，合计 31.5%。据此，模型逐层相乘，按同一人汇总直接及各条间接持股，再判断是否达标。
+
+[股权模块](../CnLaw/Semantics/Economic/FinancialRegulation/BeneficialOwnershipEquity.lean)的命名空间为 `CnLaw.Semantics.BeneficialOwnership.Equity`。`equityRule` 绑定登记版别、条款项和实际计算。以下除指南外均为合成对照。
+
+| 核验问题 | 改变判断的条件或核验结果 | 公开定理 |
+| --- | --- | --- |
+| 适用哪一项 | 对照登记版别和第六条第一款第一项的结构位置 | `article_six_item_one` |
+| 何时停止 | 适用范围或权益归属未核实、公司编号重复，或从目标出发遇到缺表、直接持有人重复、比例非正、合计不等于一，均不输出结论。每条分支都须在全表公司数以内到达自然人，遇环即不出报告 | `valid_row_iff`、`no_report_iff`、`invalid_inputs` |
+| 何时一定返回 | 全表公司编号唯一、各行有效、引用的公司都有登记、目标在表内，且公司可在表长以内编号，使持股公司的序号小于被投资公司。外部核实后必有报告。该编号仅供证明 | `ranked_success`、`guide_ranked` |
+| 有没有少算或重算 | 成功返回时，与登记表逐边核对，每条完整路径和每位可达自然人各列一次。两条路径共用中间公司时仍分别计算 | `routes_exact`、`people_exact`、`shared_company` |
+| 合计无误是否足够 | 同一人的两条不同路径贡献相等时，重复一条并遗漏另一条能保住每个人的份额及达标结果。只调换顺序则无影响 | `silent_replacement`、`order_invariant` |
+| 股权归谁 | 指南示例中甲、丙达标。另设两条路径各贡献 12.5%，把其中一条的最终持有人从甲改为丙，二人各得 12.5%，均未达标 | `guide_example_four`、`changed_owner` |
+| 持股合计与门槛 | 从无重且列全的登记路径中筛出本人路径，逐路连乘后求和，独立核对报表份额，再核对门槛。直接持有 12.5%，另经公司持有 12.49%、12.5%、12.51%，分别未达、达到、达到 | `amount_and_cut`、`inclusive_cut`、`adjacent` |
+| 这笔 6.25% 的间接持股改归他人后，甲还达标吗 | 甲直持 18.75%，另经乙公司持有 25% × 25% = 6.25%，合计恰达 25%。只把甲在乙公司的这笔直接持股改由第四人持有，甲与第四人分别为 18.75% 和 6.25%，均未达标 | `sixteenth_owner` |
+
+限于普通公司同一时点完整、无环、权益归属明确的持股。外部须核实适用范围、身份和最终权益，将同一直接持有人的分笔记录先行合并。程序只展开目标可达分支，无法查出表外事实。内部明细保留未达标者，未达到本项不能排除其他识别理由。未处理合伙权益、代持、收益权、表决权、实际控制、兜底或免报。
+
+---
+
 ## 预算草案如何送审，执行中何时需要调整
 
 [《中华人民共和国预算法》](https://jdjc.mof.gov.cn/fgzd/202111/t20211111_3765227.htm)（`cn_05_019`，2018-12-29 第二次修正并施行）。所列8条与财政部公布文本逐段一致。配套核对[《中华人民共和国预算法实施条例》](https://app.www.gov.cn/govdata/gov/202008/20/461993/article.html)（2020-10-01 施行）。模块 `CnLaw.Semantics.Economic.Budget.Process`，命名空间 `CnLaw.Semantics.Budget.Process`。
@@ -28378,6 +28428,24 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 印花税纳税人两类、应纳税额、两税目与两方分别计算、营业账簿增加部分
+
+《中华人民共和国印花税法》 · cn_05_063 · 2021-06-10 通过，2022-07-01 施行 · 核对 2026-12-17
+
+模块 `CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation` · 命名空间 `CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 1 | 在境内书立应税凭证、进行证券交易的单位和个人为纳税人，在境外书立在境内使用的应税凭证的单位和个人亦应缴纳；两类为本条穷尽列举，任一类成立即为纳税人且另一类未定不影响结论，两类均被否定时地位被否定，其余组合保留未定。 | `taxpayerStatus_established_iff`, `taxpayerStatus_negated_iff`, `taxpayerStatus_undetermined_cases` |
+| 8（辅引 4） | 应纳税额按照计税依据乘以适用税率计算，税目、税率依照所附《印花税税目税率表》执行；计税依据越大税额不减，计税依据为零时税额为零，负计税依据或者负税率不产生金额、不编码为零。 | `taxAmount_of_nonneg`, `taxAmount_invalid_none`, `taxAmount_monotone_basis`, `taxAmount_zero_basis` |
+| 9 | 同一应税凭证载有两个税目事项并分别列明金额的，按照各自适用的税目税率分别计算；未分别列明金额的，按总金额从高适用税率。从高结果恒不低于分别计算结果，两税率相等时两结果相等；是否分别列明未定、金额越界或者税率为负时不产生金额。 | `twoItemAmount_listed`, `twoItemAmount_unlisted`, `twoItemAmount_undetermined_none`, `twoItemAmount_invalid_none`, `twoItemAmount_unlisted_ge_listed`, `twoItemAmount_equal_rates` |
+| 10 | 同一应税凭证由两方当事人书立的，按照各自涉及的金额分别计算应纳税额，合计为两方金额之和乘以适用税率；负金额或者负税率不产生金额。 | `twoPartyAmounts_of_nonneg`, `twoPartyAmounts_invalid_none`, `twoPartyAmounts_sum` |
+| 11 | 已缴纳印花税的营业账簿，以后年度记载的实收资本（股本）、资本公积合计金额增加的，按照增加部分乘以适用税率计算应纳税额，增加越多税额不减；合计金额未增加时本条不给出结论，不编码为零税额，负金额或者负税率不产生金额。 | `ledgerIncreaseAmount_of_increase`, `ledgerIncreaseAmount_no_increase_none`, `ledgerIncreaseAmount_invalid_none`, `ledgerIncreaseAmount_monotone_current` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Economic.S063）。第3条证券交易出让方已有既有登记，第6、7、12、13、14条已有既有模块，本专题不重证；附表各税目具体税率数值不在本专题内，适用税率由外部核定。待法学复核：三个以上税目事项与三方以上当事人的从高、分别计算口径是否需另建模；营业账簿合计金额减少时是否退税或者抵减以后年度，本条未明示。
+
+---
+
 ## 统计资料同级提供、部门公布主体与保密例外
 
 [《中华人民共和国统计法》](https://www.stats.gov.cn/xxgk/zcfggz/tjfl2020/202410/P020241211632705411409.pdf)（2024-09-13 修正，`cn_05_003`）。模块及命名空间 `CnLaw.Semantics.Economic.Statistics.Sharing`。
@@ -28448,6 +28516,24 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 第6条第2款、第10条 | 清算后资金已核实不属投资收益时，依法汇回台湾也不能证明符合收益再投资路径。反之，依法取得的收益可落入再投资条文范围，即使两个汇款去向的条件均未满足。 | `remittance_without_returns`、`reinvestment_without_remittance` |
 
 其他合法收入及清算后资金按已核定属该投资者且可依法取得的相应类别输入。两个去向分别核定依法汇款的条件。模型不决定投资者身份、市场准入、清算分配、外汇手续或实际交易效力。排除第6条第2款并不排除第一款的出资形式。尚待独立法源对照及法学复核。
+
+---
+
+## 税收征收管理延期申报与预缴、延期缴纳、滞纳金与擅自减免决定无效
+
+《中华人民共和国税收征收管理法》 · cn_05_012 · 2015-04-24 修正施行 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee` · 命名空间 `CnLaw.Semantics.Economic.TaxCollection.DeferralAndLateFee`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 27.1 | 纳税人或者扣缴义务人身份、不能按期办理纳税申报或者报送代扣代缴、代收代缴税款报告表、经税务机关核准三要件同时成立时可以延期申报；任一要件被否定即不依本款延期申报；要件未定且可能影响结果时保留未定，要件被否定时即使其余未定也否定。 | `deferredFilingEligibility_established_iff`, `deferredFilingEligibility_negated_iff`, `deferredFilingEligibility_undetermined_cases` |
+| 27.2 | 经核准延期办理申报、报送事项的，应当在纳税期内按照上期实际缴纳的税额或者税务机关核定的税额预缴税款。核准成立时按被选定的依据给出预缴金额，只校验被选定金额非负，未被选定的另一金额取值（含负数）不影响结果；核准被否定或未定时不产生金额，不编码为零；被选定金额为负属非法输入，不产生结果；结果金额恒非负且等于两依据之一。 | `deferredFilingPrepayment_prior_paid`, `deferredFilingPrepayment_assessed`, `deferredFilingPrepayment_unchosen_irrelevant`, `deferredFilingPrepayment_not_approved_none`, `deferredFilingPrepayment_negative_chosen_none`, `deferredFilingPrepayment_result_nonneg` |
+| 31.2 | 纳税人因有特殊困难、不能按期缴纳税款、经省、自治区、直辖市国家税务局、地方税务局批准四要件同时成立，且延期月数大于零、不超过三个月时给出该月数；恰为三个月在上限之内，三个半月超过上限不产生结果，两个半月在上限之内，月数为零或为负不产生结果；任一要件被否定或未定时不产生结果。扣缴义务人不在本款主体范围内。 | `deferredPaymentMonths_some_iff`, `deferredPaymentMonths_result_bounds`, `deferredPaymentMonths_boundary`, `deferredPaymentMonths_unmet_none` |
+| 32 | 纳税人未按照规定期限缴纳税款与扣缴义务人未按照规定期限解缴税款是并列触发情形，各有独立输入，任一成立时滞纳金为滞纳税款乘以滞纳天数再乘以万分之五，另一情形未定或被否定不影响结果；两种情形均未成立（均被否定或未定）时不产生金额，不编码为零；滞纳税款为负属非法输入，不产生结果；结果恒非负；滞纳金随滞纳天数单调不减。边界值：滞纳税款20000元滞纳1日为10元、2日为20元，滞纳0日或滞纳税款为零时为零。 | `lateFee_formula`, `lateFee_either_trigger_alone`, `lateFee_no_trigger_none`, `lateFee_negative_amount_none`, `lateFee_result_nonneg`, `lateFee_monotone_days`, `lateFee_boundary_values` |
+| 33.2 | 作出减税、免税决定的主体属于地方各级人民政府、各级人民政府主管部门、单位和个人范围，且该决定为违反法律、行政法规规定擅自作出的减税、免税决定时，该决定依本款无效；任一要件被否定只表示不依本款无效，不判断该决定是否因其他规定无效或有效；一要件成立、另一未定时保留未定。 | `unauthorizedReliefDecisionVoid_established_iff`, `unauthorizedReliefDecisionVoid_negated_iff`, `unauthorizedReliefDecisionVoid_undetermined_cases` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Economic.S012），全法共94条。既有登记第35、38、39、40、51、52、88条不重证，在审专题涉及的核定、保全、强制执行、检查与罚则条款不在本专题内。资格类判断一律三态（强克莱尼语义），未定只在可能影响结果时传播；金额与延期月数用有理数表示。待法学复核：第27条第2款上期实际缴纳税额与税务机关核定税额二者以何者为预缴依据的选择标准及延期内结算金额；第31条第2款三个月的起算日与到期日历法计算、延期期间滞纳金是否加收；第32条滞纳天数起止日的历法认定。
 
 ---
 
