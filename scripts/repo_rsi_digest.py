@@ -2376,6 +2376,21 @@ def _independent_converged_head(
     return _independent_audit_state(node, author, high_impact_needed=high_impact_needed)[0]
 
 
+def _required_checks_failed(context_nodes: list[dict[str, Any]]) -> bool:
+    """Only classify one settled, unambiguous result per required check."""
+    required = {"verify", "verify-national"}
+    runs = [c for c in context_nodes if c.get("name") in required]
+    if len(runs) != len(required) or {c["name"] for c in runs} != required:
+        return False
+    failures = {"FAILURE", "TIMED_OUT"}
+    outcomes = {c.get("conclusion") for c in runs}
+    return (
+        all(c.get("status") == "COMPLETED" for c in runs)
+        and outcomes <= failures | {"SUCCESS"}
+        and bool(outcomes & failures)
+    )
+
+
 def _review_metadata(
     node: dict[str, Any],
     *,
@@ -2421,10 +2436,16 @@ def _review_metadata(
             for c in context_nodes
         )
     )
+    head_oid = node.get("headRefOid")
+    valid_head_oid = isinstance(head_oid, str) and bool(head_oid)
+    commit_matches_head = valid_head_oid and commit_obj.get("oid") == head_oid
     if has_action_required:
         checks_detail = "ACTION_REQUIRED"
     elif passed:
         checks_detail = "SUCCESS"
+    elif (complete and commit_matches_head and _AUDIT_HEAD_SHA.fullmatch(head_oid)
+          and rollup.get("state") == "FAILURE" and _required_checks_failed(context_nodes)):
+        checks_detail = "FAILURE"
     elif rollup_present and (
         rollup is None
         or (
@@ -2456,8 +2477,6 @@ def _review_metadata(
     else:
         converged, text_converged, proto, hi_verified, hi_state = (False, False, None, False, "NOT_APPLICABLE")
 
-    head_oid = node.get("headRefOid")
-    valid_head_oid = isinstance(head_oid, str) and bool(head_oid)
     all_cr_reviews = [
         r for r in reviews["nodes"]
         if r.get("state") == "CHANGES_REQUESTED"
@@ -2476,7 +2495,6 @@ def _review_metadata(
     )
     # Bind the new triage buckets to the commit supplying both the CI rollup and
     # revision time, without changing the existing review_stage contract.
-    commit_matches_head = valid_head_oid and commit_obj.get("oid") == head_oid
     stale_changes_requested_only = bool(
         changes_requested and cr_all_stale_sha and not head_has_objection and commit_matches_head
     )
