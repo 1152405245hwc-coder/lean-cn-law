@@ -1024,6 +1024,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilAirDefense.duty_iff
 #print axioms CnLaw.Semantics.CivilAirDefense.fine_iff
 #print axioms CnLaw.Semantics.CivilAirDefense.no_fine
+-- CnLaw.Semantics.Administrative.CivilServant.Discipline
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_automatic_release
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_discipline_cutoff
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_discipline_no_clock
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_discipline_procedure
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_penalty_catalogue
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_post_qualifications
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_probation_cutoff
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_probation_incomplete
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_probation_neighbours
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_rating_notice
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_rating_uses
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_recruitment_veto
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_release_effects
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_repeat_threshold
+#print axioms CnLaw.Semantics.CivilServant.Discipline.civil_term_neighbours
 -- CnLaw.Semantics.Administrative.CivilServant.Exit
 #print axioms CnLaw.Semantics.CivilServant.Exit.absence_limits
 #print axioms CnLaw.Semantics.CivilServant.Exit.adjacent_assessments
@@ -2629,6 +2645,27 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PeoplePolice.Powers.refusal_report_iff
 #print axioms CnLaw.Semantics.PeoplePolice.Powers.scope_iff
 #print axioms CnLaw.Semantics.PeoplePolice.Powers.use_without_loss
+-- CnLaw.Semantics.Administrative.Physicians.AssessmentTraining
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_assessor_authority
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_certificate_prohibition
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_cycle_exact
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_cycle_neighbors
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_due_on_anniversary
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_education_guarantee
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_expansion_route
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_interference_routes
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_order_requirements
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_pause_exact
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_pause_neighbors
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_records_prohibition
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_residency_safeguards
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_result_recipient
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_retest_invalid
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_retest_sequence
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_retest_timing
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_simplification_conditions
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_special_reserved
+#print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_training_not_optional
 -- CnLaw.Semantics.Administrative.Physicians.ClinicalConsent
 #print axioms CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.delegate_preserves_unknown_opinion
 #print axioms CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.evidence_still_required
@@ -24530,12 +24567,77 @@ DO NOT hand-edit; regenerate with:
 #print axioms RuleGauge.Walkthrough.twoColumns
 #print axioms RuleGauge.Walkthrough.unchangedButUnreported
 #print axioms RuleGauge.Walkthrough.wrongDomain
+-- CnLaw.Examples.GuidingCases.Adjustment
+#print axioms CnLaw.Examples.GuidingCases.ordinary_is_not_a_computed_award
+#print axioms CnLaw.Examples.GuidingCases.upstream_direction_only
+#print axioms CnLaw.Examples.GuidingCases.upstream_no_award
+-- CnLaw.Examples.GuidingCases.Observation
+#print axioms CnLaw.Examples.GuidingCases.observation_limit
+-- CnLaw.Examples.GuidingCases.SeaUse
+#print axioms CnLaw.Examples.GuidingCases.amount_only_impossible
+#print axioms CnLaw.Examples.GuidingCases.band_index
+#print axioms CnLaw.Examples.GuidingCases.band_nonunique_iff
+#print axioms CnLaw.Examples.GuidingCases.case178
+#print axioms CnLaw.Examples.GuidingCases.common_amount_exists
+#print axioms CnLaw.Examples.GuidingCases.controls178
+#print axioms CnLaw.Examples.GuidingCases.exact_ordinary
+#print axioms CnLaw.Examples.GuidingCases.exact_special
+#print axioms CnLaw.Examples.GuidingCases.independent_prior_actor
+#print axioms CnLaw.Examples.GuidingCases.inverse178
+#print axioms CnLaw.Examples.GuidingCases.kinds_differ
+#print axioms CnLaw.Examples.GuidingCases.passes178_iff
+#print axioms CnLaw.Examples.GuidingCases.reclamation_boundaries
+#print axioms CnLaw.Examples.GuidingCases.recover_base178
+#print axioms CnLaw.Examples.GuidingCases.robust_band
+#print axioms CnLaw.Examples.GuidingCases.unknown_kind
+-- CnLaw.Examples.GuidingCases.Settlement
+#print axioms CnLaw.Examples.GuidingCases.amount_bound
+#print axioms CnLaw.Examples.GuidingCases.case166
+#print axioms CnLaw.Examples.GuidingCases.controls166
+#print axioms CnLaw.Examples.GuidingCases.linked_direction166
+#print axioms CnLaw.Examples.GuidingCases.no_automatic_bad_faith
+#print axioms CnLaw.Examples.GuidingCases.scope166_exact
+-- CnLaw.Examples.GuidingCases.Streaming
+#print axioms CnLaw.Examples.GuidingCases.benefit_scope
+#print axioms CnLaw.Examples.GuidingCases.consent_blocks189
+#print axioms CnLaw.Examples.GuidingCases.controls189
+#print axioms CnLaw.Examples.GuidingCases.fee_and_clause_do_not_identify_threshold
+#print axioms CnLaw.Examples.GuidingCases.guarded_nonunique189
+#print axioms CnLaw.Examples.GuidingCases.interval_controls
+#print axioms CnLaw.Examples.GuidingCases.linked_screen189
+#print axioms CnLaw.Examples.GuidingCases.nonunique189
+#print axioms CnLaw.Examples.GuidingCases.one_fen
+#print axioms CnLaw.Examples.GuidingCases.range_exact
+#print axioms CnLaw.Examples.GuidingCases.screening189_exact
+#print axioms CnLaw.Examples.GuidingCases.substituted_fee_error
+#print axioms CnLaw.Examples.GuidingCases.unknown_straddles
+-- CnLaw.Examples.GuidingCases.Traffic
+#print axioms CnLaw.Examples.GuidingCases.any90
+#print axioms CnLaw.Examples.GuidingCases.case90
+#print axioms CnLaw.Examples.GuidingCases.controls90
+#print axioms CnLaw.Examples.GuidingCases.evidence90_exact
+#print axioms CnLaw.Examples.GuidingCases.forced_stop_preserves_duty
+#print axioms CnLaw.Examples.GuidingCases.motion_only_impossible
+#print axioms CnLaw.Examples.GuidingCases.one90
+#print axioms CnLaw.Examples.GuidingCases.signal_necessary_sufficient
+#print axioms CnLaw.Examples.GuidingCases.whole_motion_history_insufficient
 -- CnLaw.Examples.IncomeTaxRoyaltyRounding
 #print axioms CnLaw.Examples.IncomeTaxRoyaltyRounding.first_tax_cent
 #print axioms CnLaw.Examples.IncomeTaxRoyaltyRounding.income_gap
 #print axioms CnLaw.Examples.IncomeTaxRoyaltyRounding.tax_gap
 #print axioms CnLaw.Examples.IncomeTaxRoyaltyRounding.tax_step
 #print axioms CnLaw.Examples.IncomeTaxRoyaltyRounding.taxable_gap
+-- CnLaw.Examples.IncomeTaxSpecialDeductions
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.certificate_fixed
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.certificate_with_rent
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.combined_example
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.degree_and_loan_by_month
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.elderly_by_month
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.elderly_month_cap
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.medical_actual_up_to_limit
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.rent_by_month
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.total_of_valid
+#print axioms CnLaw.Examples.IncomeTaxSpecialDeductions.valid_iff
 -- CnLaw.Examples.PrcStateCouncilHolidays2024To2025
 #print axioms CnLaw.Examples.PrcStateCouncilHolidays2024To2025.prcStateCouncil2024To2025_rollover_workingDays_and_failClosed
 #print axioms CnLaw.Examples.PrcStateCouncilHolidays2024To2025.prcStateCouncil2024To2025_six_months_vs_180_days_divergence

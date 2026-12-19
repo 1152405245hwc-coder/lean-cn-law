@@ -23030,6 +23030,33 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 公务员录用、定期考核与处分解除
+
+模块 `CnLaw.Semantics.Administrative.CivilServant.Discipline`，命名空间 `CnLaw.Semantics.CivilServant.Discipline`。
+
+[《中华人民共和国公务员法》](https://wb.flk.npc.gov.cn/flfg/PDF/a4eda488197f43099e611ccef594f0bd.pdf)（`cn_04_045`）于 2018-12-29 修订，2019-06-01 施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)截至 2026-08-28 仍列该版。2026-12-18 检索未发现此后修正，[2026-11-06 修改十五部法律的决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)未涉及本法。所引文字与全国人大常委会公报及固定镜像 `lexifina/china-law@8cfb75cf/法律/公务员法` 一致。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 25(1) | 报考人须同时符合第13条条件和省级以上公务员主管部门规定的拟任职位资格。两组事实分别核定。 | `civil_post_qualifications` |
+| 26(1) | 因犯罪受过刑事处罚、被开除党籍、被开除公职、依法列为失信联合惩戒对象或另有法律规定的禁止情形，任一成立即不得录用。前四项均排除而第五项待核，禁止状态仍待核。 | `civil_recruitment_veto` |
+| 34 | 普通试用期一年。末日前一天和末日尚未触发期满后果。次日起，期满合格应任职，不合格应取消录用，结果不明则两项待核。 | `civil_probation_cutoff`, `civil_probation_neighbours`, `civil_probation_incomplete` |
+| 38(1–2) | 优秀、称职、基本称职、不称职均须书面通知本人。等次未核定时，通知合规性待核。 | `civil_rating_notice` |
+| 39 | 保留等次并列出调整职位、职务、职级、级别、工资及奖励、培训、辞退八项用途。通知另核。未核定等次时不输出依据清单，单次不称职不直接推出辞退。 | `civil_rating_uses` |
+| 62、64(2) | 六类处分中，警告、记过、记大过分别为6、12、18个月，降级、撤职均为24个月。开除无固定期间。 | `civil_penalty_catalogue` |
+| 63(2–3) | 对已作出的处分核调查决定、认定事实和拟处分依据的告知、陈述申辩保障、有无因申辩加重、期限、权限、程序及书面通知本人。期限是否遵守由外部核定。 | `civil_discipline_procedure` |
+| 64(1–2) | 期内不得晋升职务、职级和级别。工资档次禁令仅及记过、记大过、降级、撤职。开除不输出期内判断。 | `civil_discipline_cutoff`, `civil_discipline_no_clock`, `civil_term_neighbours` |
+| 65(1–2) | 开除以外，期满、期内悔改且未再违纪违法才满足本款自动解除条件。确认解除后，工资档次、级别、职务、职级晋升不再受原处分影响。解除降级、撤职不视为恢复原级别、原职务、原职级。 | `civil_automatic_release`, `civil_release_effects` |
+| 65(1) 跨法对照 | 同一警告满6个月且有悔改，期内仅再有不构成应受政务处分违法行为的违纪。按本款不满足自动解除条件，按下述第26条第2款满足。 | `civil_repeat_threshold` |
+
+**计期约定。** 依[《新录用公务员试用期管理办法（试行）》](https://www.huaihua.gov.cn/rsj/c108774/202609/c8e1c3bf2a4b4fea8bc96b5b491c4772.shtml)第2、13条核报到日和顺延情形。顺延等不适用普通试用期的情形返回未决。单项处分起日由外部核定。两者均按日初观察，含首日，用公历月计算，一年计12个月。起日为月初时取最后一个月末日，否则取目标月起日对应日号减一，超出则取月末。例如从2023-08-31起的警告到2024-02-29仍在期内，2024-03-01已过末日。起日缺失、日期无效或倒序均不作时段判断。
+
+**待法学复核。** [《中华人民共和国公职人员政务处分法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_ab57f6e13fa04bb0be9401980ae52af5.html)（2020-07-01施行）第2条第2款将第二、三章适用于任免机关、单位对违法公职人员给予处分。上表复用该法第8、26条既有模型。例中原处分针对违法行为，期内再犯的性质须另核。两条文字门槛可区分，个案适用关系仍需审查，未认定立法缺陷。
+
+第63条第1款的实体质量要求、第64条第3款的撤职降级别另核。处分、取消录用和定期考核不称职的申诉入口见第95条，办理期限见[退出公职与复核申诉期限](mapping/administrative/civil-servant-exit.md)第96条。这里不重算救济期限。
+
+---
+
 ## 公务员辞去公职、辞退、提前退休与复核申诉期限
 
 [《中华人民共和国公务员法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_6af2e9cf52224593b4dc15258bb34860.html) · cn_04_045 · [2018-12-29 修订，2019-06-01 施行](https://wb.flk.npc.gov.cn/flfg/PDF/a4eda488197f43099e611ccef594f0bd.pdf) · [现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=13)。2026-12-17 通过官方网页与固定镜像逐段核对，所选条文未见文字差异。
@@ -24931,6 +24958,37 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 ### 适用边界
 
 [《公安机关适用继续盘问规定》](https://gat.xinjiang.gov.cn/gat/flfg/201803/2107eaa25205444699e1ecfa5fcfa29f/files/%E5%85%AC%E5%AE%89%E6%9C%BA%E5%85%B3%E9%80%82%E7%94%A8%E7%BB%A7%E7%BB%AD%E7%9B%98%E9%97%AE%E8%A7%84%E5%AE%9A.pdf)第 11、17 条另设一般 12 小时和分段延长条件，不得直接从 12 延至 48 小时。模型只比较法律总上限，未审查规章各阶段、盘问记录或个案全部合法性。特殊情况、必要性、批准层级、损失因果及法定职责由外部核实。未计算费用、赔偿额或第 32 条执行后果的责任。第 33 条按拒绝时同时报告理解，合并判断仅及上级决定和命令。督察期限仅用于公安机关，不推广到其他警种。上述差异未据以认定法律缺陷。
+
+---
+
+## 医师定期考核不合格后，何时可以继续执业？
+
+模块 `CnLaw.Semantics.Administrative.Physicians.AssessmentTraining`，命名空间 `CnLaw.Semantics.Physicians.AssessmentTraining`。
+
+[《中华人民共和国医师法》](https://wjw.beijing.gov.cn/zwgk_20040/zcwj2022/flfg/202304/t20230407_2992842.html)（`cn_04_076`，2021-08-20 通过，2022-03-01 施行）。北京市卫生健康委员会标注有效，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/医师法` 一致。[2026-11-06 修改十五部法律的决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)未涉及本法。检索 2026-08-28 以后的修改决定，未发现本法新修正。
+
+住院医师规范化培训（住培）的结业考核、增加执业范围的考核和定期考核分别核实。例如，暂停期满但复考结果未知时，即使住培结业考核合格，也不能据此确认可以继续执业。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 14(3) | 增加执业范围的一般通道须经相关专业培训并考核合格。法律或行政法规另定资质条件，或是否另有规定待核时，即使两项齐备也暂不判断能否直接援用一般通道。 | `physician_expansion_route`、`physician_special_reserved` |
+| 24(1) | 对病历等医学文书及有关资料，隐匿、伪造、篡改均受禁。销毁另核是否擅自。 | `physician_records_prohibition` |
+| 24(2) | 即使证明真实，与执业范围无关或类别不符仍触发出具禁令。虚假本身也足够。 | `physician_certificate_prohibition` |
+| 38(1) | 国家建立健全住培制度和临床带教激励机制，还须保障培训期间待遇，严格管理培训过程和结业考核。 | `physician_residency_safeguards` |
+| 40(1) | 医疗卫生机构须合理调配人力，并按规定和计划保障本机构医师接受继续医学教育。只落实计划不足以证明全部履行。 | `physician_education_guarantee` |
+| 42(2) | 县级以上人民政府卫生健康主管部门可直接考核。医疗卫生机构或行业组织须获相应委托。执业经历较长且无不良行为记录才可依本句简化程序，不能据此免考。 | `physician_assessor_authority`、`physician_simplification_conditions` |
+| 42(2) | 周期为3年，按36个公历月计算。2年、4年均不符。基准日无效时不输出日期。 | `physician_cycle_exact`、`physician_cycle_neighbors` |
+| 42(3) | 受托方须将考核结果报准予注册的卫生健康主管部门备案。只报其他机关不能证明履行。 | `physician_result_recipient` |
+| 42(4) | “三个月至六个月”按文义含两端。整月方案下，2、7个月不符，3、4、5、6个月合限。基准日无效也不输出期满日。 | `physician_pause_exact`、`physician_pause_neighbors` |
+| 42(4) | 医师定期考核不合格，县级以上人民政府卫生健康主管部门应责令暂停并要求接受相关专业培训。即使暂停期合限，漏掉培训仍不满足两项要求。 | `physician_order_requirements`、`physician_training_not_optional` |
+| 42(4) | 因本次不合格实际暂停，期满应复考。提前取得的成绩不能据此确认继续执业。期满当天及以后，复考合格才确认本款许可。日期无效或暂停事实未核时两项待核。 | `physician_retest_sequence`、`physician_retest_invalid`、`physician_retest_timing`、`physician_due_on_anniversary` |
+| 49(3) | 阻碍依法执业、干扰正常工作或生活各自受禁。后段另核侮辱、诽谤、威胁、殴打等手段与人格尊严或人身安全受侵害。 | `physician_interference_routes` |
+
+### 适用前提与未决事项
+
+- 每次核同一事项。只判断表中列明的要件。主体资格、委托关系、行为和成绩由外部核定。证据缺失或冲突的事实记为待核。同一身份同时核为直接主管部门和受托类别时，权限与报备履行均待核。受托资格可单独核对，未确认资格时不评价报备履行。第49条其他手段能否纳入“等”也须外部核定。
+- 按核定基准日加公历月，无对应日取月末。以对应日为期满比较首日是计算约定。例如 2023-11-30 加3个月至 2024-02-29，前一天复考合格仍不能确认许可。不推定命令起算时刻，不排除非整月方案。培训要求单查，不把培训完成证明另设为复考合格后的许可条件。
+- [既有注册与执业模型](mapping/administrative/physicians-practice.md)已核第15条多机构执业。该条要求办理相关手续，第42条第3款的备案对象是考核结果。复考仍不合格涉及第17条第1款第4项，本专题只判第42条许可不成立，不判注销或处罚。
 
 ---
 
@@ -32178,7 +32236,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ## 通用法律公历内核（`CnLaw/Kernel/TimePeriod.lean`，#1311）跨三部门五专题落地与精确期间对照（跟踪 #1641）
 
-本专题模块 [`CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean`](../CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean) 在**不修改既有模块任何公开签名**的前提下，将通用公历期间内核 `CnLaw.Kernel.TimePeriod`（#1311）对接至民法商法、行政法、诉讼与非诉讼程序法三大部门的五部已核验法规专题，并在独立对照目标 [`CnLawNormVerify/ExactTimePeriod.lean`](../CnLawNormVerify/ExactTimePeriod.lean) 中闭合 #1641「对齐精确期间与开放条件」检查项（完整保留既有 `180` 日旧模型告警对照，同时证明精确公历模型零单位错配与兜底要件防静默否定）。所有定理均为纯 Lean 4.36.0 内核证明，零 `sorry`、零自定义公理。
+本专题模块 [`CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean`](../CnLaw/Semantics/Shared/StatutoryTimePeriodBridge.lean) 在**不修改既有模块任何公开签名**的前提下，将通用公历期间内核 `CnLaw.Kernel.TimePeriod`（#1311）对接至民法商法、行政法、诉讼与非诉讼程序法三大部门的五部已核验法规专题，并通过[精确期间对照定理](../scripts/norm_verify_witnesses.lean#L194-L267)核验 #1641「对齐精确期间与开放条件」检查项（完整保留既有 `180` 日旧模型告警对照，同时证明精确公历模型零单位错配与兜底要件防静默否定）。所有定理均为纯 Lean 4.36.0 内核证明，零 `sorry`、零自定义公理。
 
 ### 一、全称公历跨度定理：为什么固定日数近似必然产生系统性偏差
 
@@ -32197,7 +32255,7 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | **民法商法**：《中华人民共和国票据法》（2004-08-28 修正施行）第 17 条（四项五档票据权利时效） | 对接 `BillLimitationPeriods`：将五类票据权利映射为精确公历 `PeriodSpec`（2 年 / 2 年 / 6 个月 / 6 个月 / 3 个月），全称证明第 17 条第 2、3 项两档 6 个月期限恒严格长于 180 日近似，并给出跨闰年 2 年 731 日（`2023-03-11 → 2025-03-11`）、6 个月 184 日（`2024-03-11 → 2024-09-11`）与 3 个月 89 日（`2023-01-31 → 2023-04-30`）三档见证。 | `billRightPeriodSpec`、`BillLimitationExactInput`、`evalBillLimitationExact`、`bill_six_month_exact_strictly_exceeds_approx` |
 | **行政法**：《中华人民共和国行政处罚法》（2021-01-22 修订，2021-07-15 施行）第 36 条（二年/五年追责时效与连续违法起算位移） | 对接 `AdministrativePenaltyLimitation`：保留「法律另有规定」兜底 `none` 与连续/继续违法自行为终了日起算规则，并依部门法规则相对性默认 `.noRollover`（第 36 条无法定节假日顺延规定，避免向不利于相对人方向扩大追责期限）；全称证明公历跨度恰为 `730 / 1825` 日时与既有 `limitationVerdictContinuous` 完全一致，并证出跨 2024 闰年二年期（`2023-03-11 → 2025-03-11`，731 日）的分歧见证。 | `adminPenaltyPeriodSpec`、`evalAdminPenaltyLimitationExact`、`admin_penalty_exact_agrees_when_span_matches` |
 | **程序法**：《中华人民共和国民事诉讼法》（2023-09-01 修正，2024-01-01 施行）第 85、212、213、215、216 条（再审 6 个月申请期与 3 个月审查期） | 对接 `CivilRetrialWindow`：直接将 `TimePeriod.computePeriodEnd` 算出的精确 6 个月/3 个月公历跨度与第 85 条第 3 款法定休假日顺延天数注入既有 `RetrialApplicationInput` / `RetrialReviewInput`；全称证明合算届满日精确等于公历调整后末日且 `sixMonthDays ∈ [181, 184]`，并结合国办发明电〔2023〕7号核验 2024 年五一假期顺延（`2023-11-01 + 6m = 2024-05-01 → 2024-05-06`，182 + 5 = 187 日）。 | `retrialApplicationExactInput`、`retrialReviewExactInput`、`retrialApplicationExactInput_deadline_exact`、`statutory_time_period_bridge_concrete_regression` |
-| **跨层对照（`CnLawNormVerify`）**：《民法典》第 194 条第 1–2 款 `Norm`–`Semantics` 精确期间与兜底对照 | 独立目标 [`CnLawNormVerify/ExactTimePeriod.lean`](../CnLawNormVerify/ExactTimePeriod.lean) 与 [`scripts/norm_verify_advisory.py`](../scripts/norm_verify_advisory.py)：保留对 180 日旧模型的单位差异提示，同时证明 `StatutoryTimePeriodBridge.evaluateArt194Exact` 与 `满六个月` 规范单位严格对齐（`disagreesAt = some false`）且保留第（五）项兜底未决态。 | `NormSemanticsPilot.ExactTimePeriod.art194p2_exact_bound_unit_aligned`、`art194p2_exact_strictly_exceeds_legacy_180`、`art194_exact_calendar_and_residual_witness` |
+| **跨层对照（`CnLawNormVerify`）**：《民法典》第 194 条第 1–2 款 `Norm`–`Semantics` 精确期间与兜底对照 | [精确期间对照定理](../scripts/norm_verify_witnesses.lean#L194-L267)、[民商法模块登记](../scripts/norm_verify_registrations.json#L512-L535)与 [`scripts/norm_verify_advisory.py`](../scripts/norm_verify_advisory.py)：保留对 180 日旧模型的单位差异提示，同时证明 `StatutoryTimePeriodBridge.evaluateArt194Exact` 与 `满六个月` 规范单位严格对齐（`disagreesAt = some false`）且保留第（五）项兜底未决态。 | `NormSemanticsPilot.ExactTimePeriod.art194p2_exact_bound_unit_aligned`、`art194p2_exact_strictly_exceeds_legacy_180`、`art194_exact_calendar_and_residual_witness` |
 
 ---
 

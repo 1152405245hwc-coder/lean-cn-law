@@ -193,6 +193,7 @@ import CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines
 import CnLaw.Semantics.Administrative.BloodDonation.ClinicalSafety
 import CnLaw.Semantics.Administrative.BloodDonation.Trading
 import CnLaw.Semantics.Administrative.CivilAirDefense.Liability
+import CnLaw.Semantics.Administrative.CivilServant.Discipline
 import CnLaw.Semantics.Administrative.CivilServant.Exit
 import CnLaw.Semantics.Administrative.CoastGuard.Expedited
 import CnLaw.Semantics.Administrative.CoastGuard.MaritimePowers
@@ -285,6 +286,7 @@ import CnLaw.Semantics.Administrative.Passport.Issuance
 import CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 import CnLaw.Semantics.Administrative.PeoplePolice.Appointment
 import CnLaw.Semantics.Administrative.PeoplePolice.Powers
+import CnLaw.Semantics.Administrative.Physicians.AssessmentTraining
 import CnLaw.Semantics.Administrative.Physicians.ClinicalConsent
 import CnLaw.Semantics.Administrative.Physicians.Practice
 import CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss
@@ -1667,7 +1669,14 @@ import CnLaw.Examples.GovernmentProcurement.Replay
 import CnLaw.Examples.GovernmentProcurement.RuleGauge
 import CnLaw.Examples.GovernmentProcurement.Spillover
 import CnLaw.Examples.GovernmentProcurement.Walkthrough
+import CnLaw.Examples.GuidingCases.Adjustment
+import CnLaw.Examples.GuidingCases.Observation
+import CnLaw.Examples.GuidingCases.SeaUse
+import CnLaw.Examples.GuidingCases.Settlement
+import CnLaw.Examples.GuidingCases.Streaming
+import CnLaw.Examples.GuidingCases.Traffic
 import CnLaw.Examples.IncomeTaxRoyaltyRounding
+import CnLaw.Examples.IncomeTaxSpecialDeductions
 import CnLaw.Examples.PrcStateCouncilHolidays2024To2025
 import CnLaw.Examples.PropertyOvercharge
 import CnLaw.Findings.AdminRegsZ3Discoveries
