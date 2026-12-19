@@ -1473,20 +1473,17 @@ def discover_direct_importers(module_rel: str, root: Path = ROOT) -> list[str]:
 
     CnLaw/CnLawNormVerify are Lake libraries; scripts/judgments contains standalone
     witnesses. Compiling a witness checks its proofs but does not execute its `main`.
-    Keep the former Semantics/Findings order, then append the additional consumers.
+    Standalone semantic regressions are compiled like witnesses. Keep the former
+    Semantics/Findings order, then append the additional consumers.
     """
+    if __package__:
+        from .verification.lean_consumers import downstream_sources
+    else:
+        from verification.lean_consumers import downstream_sources
+
     mod_name = _module_name_from_rel(module_rel)
-    importers: list[str] = []
-    for sub in ("CnLaw", "CnLawNormVerify", "scripts/judgments"):
-        base = root / sub
-        for path in sorted(base.rglob("*.lean")):
-            rel = path.relative_to(root).as_posix()
-            if rel == module_rel or any(
-                part.startswith(".") or part == "__pycache__" for part in path.relative_to(base).parts
-            ):
-                continue
-            if _directly_imports(path.read_text(encoding="utf-8"), mod_name):
-                importers.append(rel)
+    importers = [rel for rel in downstream_sources(root)
+                 if rel != module_rel and _directly_imports((root / rel).read_text(encoding="utf-8"), mod_name)]
     return sorted(importers, key=lambda rel: (
         0 if rel.startswith("CnLaw/Semantics/") else 1 if rel.startswith("CnLaw/Findings/") else 2,
         rel,
