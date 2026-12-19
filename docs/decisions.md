@@ -5,6 +5,15 @@
 
 ---
 
+## 2026-12-19 · 治理架构升级第二批：GitHub Teams 分工与 CODEOWNERS 精简
+
+- **主导/共识**：治理架构升级提案 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 经社区讨论对齐（含 Teams 名单细化）后进入第二批落地
+- **决定**：
+  1. **建立 16 个 GitHub Teams 承接分工**：`governance`、`maintainers`、`triage-reviewers`、`kernel-and-ci`、`site-and-docs`、`engineering`、`community-ops`、`legal-review` 与 8 个 `dept-*` 部门团队；`.github/CODEOWNERS` 只引用具备仓库 write 权限的守门组（`kernel-and-ci`、`governance`、`site-and-docs`）。
+  2. **精简 `.github/CODEOWNERS` 为 Teams 路由**：核心 Lean 内核、校验脚本、工作流与 actions 路由 `@lean-cn-law/kernel-and-ci`；宪法与治理文件、`.github/` 与 `.agents/skills/` 路由 `@lean-cn-law/governance`；双语官网页路由 `@lean-cn-law/site-and-docs`（两张微信群二维码另保留社区负责人）。不再为八大法律部门语义子树、生成骨架、示例、findings、语料、`/docs/` 与 `docs/mapping/` 设置个人 Owner，日常路径改由自动打标与开放审查池承接；继续禁止全局 `*` 通配符。
+- **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地。
+- **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)
+
 ## 2026-12-17 · 跨学科社区最宽松平等署名原则（恢复 Issue / Discussion / 评论全渠道纳入贡献者墙）
 
 - **主导/共识**：`@YinkaiYu` 明确长期治理原则（回退 [PR #2358](https://github.com/lean-cn-law/lean-cn-law/pull/2358) 对贡献者墙采集范围的收窄并向 `@maix00` 同步说明）

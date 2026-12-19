@@ -41,126 +41,77 @@ class CodeownersPolicyTests(unittest.TestCase):
         self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", self.raw)
 
-    def test_no_global_wildcard_and_community_lead_anti_flood(self) -> None:
+    def test_no_global_wildcard(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
         self.assertNotIn("*", patterns)
-        wechat_images = {
+
+    def test_team_routing_table_locked(self) -> None:
+        rules = dict(self.rules)
+        self.assertEqual(
+            rules,
+            {
+                "/CnLaw/Kernel/": ["@lean-cn-law/kernel-and-ci"],
+                "/scripts/": ["@lean-cn-law/kernel-and-ci"],
+                "/.agents/skills/": ["@lean-cn-law/governance"],
+                "/site/": ["@lean-cn-law/site-and-docs"],
+                "/site/assets/wechat-group-qr.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
+                "/site/wechat/uplocal/qrcode.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
+                "/AGENTS.md": ["@lean-cn-law/governance"],
+                "/GOVERNANCE.md": ["@lean-cn-law/governance"],
+                "/LICENSE": ["@lean-cn-law/governance"],
+                "/docs/decisions.md": ["@lean-cn-law/governance"],
+                "/docs/ROADMAP.md": ["@lean-cn-law/governance"],
+                "/docs/en/ROADMAP.md": ["@lean-cn-law/governance"],
+                "/.github/": ["@lean-cn-law/governance"],
+                "/.github/workflows/": ["@lean-cn-law/kernel-and-ci"],
+                "/.github/actions/": ["@lean-cn-law/kernel-and-ci"],
+            },
+        )
+
+    def test_only_write_teams_and_qr_community_lead_are_owners(self) -> None:
+        gate_teams = {
+            "@lean-cn-law/kernel-and-ci",
+            "@lean-cn-law/governance",
+            "@lean-cn-law/site-and-docs",
+        }
+        qr_images = {
             "/site/assets/wechat-group-qr.png",
             "/site/wechat/uplocal/qrcode.png",
         }
-        expected_crazywoola_routes = {
-            "/AGENTS.md",
-            "/GOVERNANCE.md",
-            "/LICENSE",
-            "/docs/decisions.md",
-            "/docs/ROADMAP.md",
-            "/docs/en/ROADMAP.md",
-            "/.github/",
-            "/.github/workflows/",
-            "/.github/actions/",
-            "/.agents/skills/",
-            *wechat_images,
-        }
-        self.assertEqual(
-            {p for p, owners in self.rules if "@crazywoola" in owners},
-            expected_crazywoola_routes,
-        )
-        rules = dict(self.rules)
-        for image in wechat_images:
-            self.assertGreater(patterns.index(image), patterns.index("/site/"))
-            self.assertEqual(set(rules[image]), set(rules["/site/"]) | {"@crazywoola"})
-        expected_actions_owners = set(rules["/.github/"]) | {"@Acfufu", "@laazy"}
+        for pattern, owners in self.rules:
+            for owner in owners:
+                if "/" in owner:
+                    self.assertIn(owner, gate_teams, f"Unexpected team {owner} on {pattern}")
+                else:
+                    self.assertEqual(owner, "@crazywoola", f"Unexpected individual {owner} on {pattern}")
+                    self.assertIn(pattern, qr_images)
+
+    def test_override_routes_follow_parent_rules(self) -> None:
+        patterns = [pattern for pattern, _ in self.rules]
         for route in ("/.github/workflows/", "/.github/actions/"):
             self.assertGreater(patterns.index(route), patterns.index("/.github/"))
-            self.assertEqual(
-                set(rules[route]),
-                expected_actions_owners,
-                f"{route} must keep /.github/ governance reviewers plus co-technical leads only",
-            )
+        for image in ("/site/assets/wechat-group-qr.png", "/site/wechat/uplocal/qrcode.png"):
+            self.assertGreater(patterns.index(image), patterns.index("/site/"))
 
-    def test_owner_yinkaiyu_only_on_governance_paths(self) -> None:
-        expected = {
-            "/AGENTS.md",
-            "/GOVERNANCE.md",
-            "/LICENSE",
-            "/docs/decisions.md",
-            "/docs/ROADMAP.md",
-            "/docs/en/ROADMAP.md",
-            "/.github/",
-            "/.github/workflows/",
-            "/.github/actions/",
-        }
-        actual = {pattern for pattern, owners in self.rules if "@YinkaiYu" in owners}
-        self.assertEqual(actual, expected)
-
-    def test_taohuang_only_on_six_governance_paths(self) -> None:
-        expected = {
-            "/AGENTS.md",
-            "/GOVERNANCE.md",
-            "/LICENSE",
+    def test_routine_paths_stay_out_of_codeowners(self) -> None:
+        governance_files = {
             "/docs/decisions.md",
             "/docs/ROADMAP.md",
             "/docs/en/ROADMAP.md",
         }
-        actual = {
-            pattern for pattern, owners in self.rules if "@taohuang1998th-droid" in owners
-        }
-        self.assertEqual(actual, expected)
-
-    def test_alexfanzong_opted_out_of_taxation_override(self) -> None:
-        patterns = [pattern for pattern, _ in self.rules]
-        rule_map = dict(self.rules)
-        self.assertEqual(
-            {pattern for pattern, owners in self.rules if "@alexfanzong" in owners},
-            {"/CnLaw/Semantics/Economic/", "/docs/"},
-        )
-        self.assertGreater(
-            patterns.index("/CnLaw/Semantics/Economic/Taxation/"),
-            patterns.index("/CnLaw/Semantics/Economic/"),
-            "Taxation route must follow Economic so opt-out overrides parent rule",
-        )
-        self.assertNotIn("@alexfanzong", rule_map["/CnLaw/Semantics/Economic/Taxation/"])
-
-    def test_only_mapping_subtrees_clear_documentation_owners(self) -> None:
-        docs = [(p, owners) for p, owners in self.rules if p.startswith("/docs/")]
-        general = dict(docs)["/docs/"]
-        self.assertTrue(general)
-        self.assertEqual(
-            [p for p, owners in docs if not owners],
-            ["/docs/mapping/", "/docs/en/mapping/"],
-        )
-        for folder in ("mapping", "en/mapping", "review", "research", "topics", "en/topics"):
-            path = f"/docs/{folder}/example/page.md"
-            with self.subTest(path=path):
-                owners = next(o for p, o in reversed(docs) if p.endswith("/") and path.startswith(p))
-                self.assertEqual(owners, [] if folder.endswith("mapping") else general)
-
-    def test_constitutional_docs_override_general_docs_rule(self) -> None:
-        patterns = [pattern for pattern, _ in self.rules]
-        docs_idx = patterns.index("/docs/")
-        for protected in ("/docs/decisions.md", "/docs/ROADMAP.md", "/docs/en/ROADMAP.md"):
-            self.assertGreater(
-                patterns.index(protected),
-                docs_idx,
-                f"{protected} must appear after /docs/ so GitHub last-match-wins applies",
-            )
-
-    def test_all_eight_departments_routed_without_owner(self) -> None:
-        required_depts = (
-            "/CnLaw/Semantics/Constitutional/",
-            "/CnLaw/Semantics/CivilCommercial/",
-            "/CnLaw/Semantics/Administrative/",
-            "/CnLaw/Semantics/Economic/",
-            "/CnLaw/Semantics/Social/",
-            "/CnLaw/Semantics/Ecology/",
-            "/CnLaw/Semantics/Criminal/",
-            "/CnLaw/Semantics/Procedural/",
-        )
-        rule_map = dict(self.rules)
-        for dept in required_depts:
-            self.assertIn(dept, rule_map, f"Missing CODEOWNERS entry for {dept}")
-            self.assertTrue(rule_map[dept], f"Empty owners list for {dept}")
-            self.assertNotIn("@YinkaiYu", rule_map[dept])
+        for pattern, _ in self.rules:
+            for prefix in (
+                "/CnLaw/Semantics/",
+                "/CnLaw/Generated/",
+                "/CnLaw/Examples/",
+                "/CnLaw/Findings/",
+                "/corpus/",
+                "/docs/",
+                "/reports/",
+            ):
+                if prefix == "/docs/" and pattern in governance_files:
+                    continue
+                self.assertFalse(pattern.startswith(prefix), f"Routine path routed: {pattern}")
 
 
 class TriageWorkflowSecurityTests(unittest.TestCase):
