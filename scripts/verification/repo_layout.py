@@ -20,6 +20,7 @@ from typing import Mapping, Sequence
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RATCHET_PATH = pathlib.Path(__file__).resolve().with_name("repo_layout_ratchet.json")
+RATCHET_REL = RATCHET_PATH.relative_to(ROOT).as_posix()
 
 # Lake Lean 4 libraries declared in lakefile.toml — the ONLY top-level
 # directories permitted to use PascalCase.
@@ -145,10 +146,9 @@ def tracked_paths(root: pathlib.Path = ROOT) -> list[str]:
     return sorted(p for p in raw.decode("utf-8", "surrogateescape").split("\0") if p)
 
 
-def load_ratchet(path: pathlib.Path = RATCHET_PATH) -> dict[str, tuple[str, ...]]:
-    data = json.loads(path.read_text(encoding="utf-8"))
+def _parse_ratchet(data: object, source: str) -> dict[str, tuple[str, ...]]:
     if not isinstance(data, dict):
-        raise ValueError(f"Ratchet file {path} must be a JSON object.")
+        raise ValueError(f"Ratchet file {source} must be a JSON object.")
     out: dict[str, tuple[str, ...]] = {}
     for key in RATCHET_KEYS:
         raw_list = data.get(key)
@@ -161,8 +161,25 @@ def load_ratchet(path: pathlib.Path = RATCHET_PATH) -> dict[str, tuple[str, ...]
         out[key] = tuple(raw_list)
     unknown = sorted(set(data) - set(RATCHET_KEYS) - {"_comment"})
     if unknown:
-        raise ValueError(f"Unknown keys in ratchet file {path}: {unknown}")
+        raise ValueError(f"Unknown keys in ratchet file {source}: {unknown}")
     return out
+
+
+def load_ratchet(path: pathlib.Path = RATCHET_PATH) -> dict[str, tuple[str, ...]]:
+    return _parse_ratchet(json.loads(path.read_text(encoding="utf-8")), str(path))
+
+
+def load_base_ratchet(rev: str = "HEAD^1", *, root: pathlib.Path = ROOT) -> dict[str, tuple[str, ...]] | None:
+    """Load the ratchet at the base revision; None when the rev or file is absent (bootstrap)."""
+    proc = subprocess.run(
+        ["git", "show", f"{rev}:{RATCHET_REL}"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return None
+    return _parse_ratchet(json.loads(proc.stdout), f"{rev}:{RATCHET_REL}")
 
 
 def _is_production_script(rel: str) -> bool:
@@ -245,10 +262,11 @@ def check_layout(
     architecture_text: str,
     ratchet: Mapping[str, Sequence[str]],
     *,
+    base_ratchet: Mapping[str, Sequence[str]] | None = None,
     source_reader: Mapping[str, str] | None = None,
     root: pathlib.Path = ROOT,
 ) -> list[Violation]:
-    """Validate all L1-L10 layout invariants and monotonic ratchet buckets."""
+    """Validate all L1-L11 layout invariants and monotonic ratchet buckets."""
     violations: list[Violation] = []
     pending_case = set(ratchet["pending_case_collisions"])
 
@@ -467,6 +485,19 @@ def check_layout(
         )
     )
 
+    # L11: Ratchet exception sets may only shrink relative to the base branch.
+    if base_ratchet is not None:
+        for key in RATCHET_KEYS:
+            for rel in sorted(set(ratchet[key]) - set(base_ratchet[key])):
+                violations.append(
+                    Violation(
+                        "L11-ratchet-expansion",
+                        rel,
+                        f"Ratchet bucket `{key}` may only shrink relative to the base branch; "
+                        "do not add new exceptions (migrate the file or fix the violation instead).",
+                    )
+                )
+
     return violations
 
 
@@ -484,6 +515,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="exit nonzero on any layout or ratchet violation")
     parser.add_argument("--report", action="store_true", help="print ratchet counts and violations")
+    parser.add_argument(
+        "--base",
+        default="HEAD^1",
+        help="git rev of the target branch for the ratchet no-expansion check (default: HEAD^1; pass '' to disable)",
+    )
     args = parser.parse_args(argv)
 
     paths = tracked_paths(ROOT)
@@ -493,7 +529,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     arch_text = arch_path.read_text(encoding="utf-8")
     ratchet = load_ratchet(RATCHET_PATH)
-    violations = check_layout(paths, arch_text, ratchet, root=ROOT)
+    base_ratchet = load_base_ratchet(args.base, root=ROOT) if args.base else None
+    violations = check_layout(paths, arch_text, ratchet, base_ratchet=base_ratchet, root=ROOT)
 
     if args.report or not args.check:
         print(render_report(ratchet, violations))

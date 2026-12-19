@@ -68,9 +68,10 @@ class RepoLayoutLiveTests(unittest.TestCase):
         self.assertFalse(ratchet_raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", ratchet_raw)
         ratchet = rl.load_ratchet(rl.RATCHET_PATH)
+        base_ratchet = rl.load_base_ratchet(root=ROOT)
 
         paths = rl.tracked_paths(ROOT)
-        violations = rl.check_layout(paths, arch_text, ratchet, root=ROOT)
+        violations = rl.check_layout(paths, arch_text, ratchet, base_ratchet=base_ratchet, root=ROOT)
         self.assertEqual(
             [v.format() for v in violations],
             [],
@@ -97,11 +98,12 @@ class RepoLayoutLiveTests(unittest.TestCase):
 
 
 class RepoLayoutSyntheticRuleTests(unittest.TestCase):
-    def _rules(self, paths, *, arch=None, ratchet=None, sources=None) -> list[str]:
+    def _rules(self, paths, *, arch=None, ratchet=None, base_ratchet=None, sources=None) -> list[str]:
         violations = rl.check_layout(
             paths,
             _minimal_arch_text() if arch is None else arch,
             _empty_ratchet() if ratchet is None else ratchet,
+            base_ratchet=base_ratchet,
             source_reader={} if sources is None else sources,
         )
         return [v.rule for v in violations]
@@ -214,6 +216,59 @@ class RepoLayoutSyntheticRuleTests(unittest.TestCase):
             self._rules(paths, ratchet=ratchet, sources=fixed_sources),
             ["L10-prod-reads-tests"],
         )
+
+    def test_l11_ratchet_may_only_shrink_relative_to_base(self) -> None:
+        base = _empty_ratchet(frozen_reports_files=["reports/old.md"])
+        kept = _minimal_paths() + ["reports/old.md"]
+        self.assertEqual(self._rules(kept, ratchet=base, base_ratchet=base), [])
+        # Migrating the file and shrinking the whitelist together passes.
+        self.assertEqual(
+            self._rules(_minimal_paths(), ratchet=_empty_ratchet(), base_ratchet=base),
+            [],
+        )
+        # Any entry added relative to the base branch fails.
+        expanded = _empty_ratchet(frozen_reports_files=["reports/old.md", "reports/new.md"])
+        self.assertEqual(
+            self._rules(kept + ["reports/new.md"], ratchet=expanded, base_ratchet=base),
+            ["L11-ratchet-expansion"],
+        )
+        collision = _empty_ratchet(pending_case_collisions=["Tests"])
+        self.assertEqual(
+            self._rules(
+                _minimal_paths() + ["Tests/Example.lean"],
+                ratchet=collision,
+                base_ratchet=_empty_ratchet(),
+            ),
+            ["L11-ratchet-expansion"],
+        )
+        # Without a base ratchet (bootstrap commit) only the absolute bucket checks apply.
+        self.assertEqual(
+            self._rules(
+                _minimal_paths() + ["reports/new_audit.md"],
+                ratchet=_empty_ratchet(frozen_reports_files=["reports/new_audit.md"]),
+            ),
+            [],
+        )
+
+    def test_counterexamples_new_violation_with_whitelist_entry_and_stale_entry_both_fail(self) -> None:
+        # Counterexample 1: a PR adds a new violating file AND adds the whitelist entry in the same change.
+        self.assertEqual(
+            self._rules(
+                _minimal_paths() + ["reports/new_audit.md"],
+                ratchet=_empty_ratchet(frozen_reports_files=["reports/new_audit.md"]),
+                base_ratchet=_empty_ratchet(),
+            ),
+            ["L11-ratchet-expansion"],
+        )
+        # Counterexample 2: a PR migrates a file away but keeps its stale whitelist entry.
+        legacy = _empty_ratchet(frozen_reports_files=["reports/old.md"])
+        self.assertEqual(
+            self._rules(_minimal_paths(), ratchet=legacy, base_ratchet=legacy),
+            ["L5-reports-frozen"],
+        )
+
+    def test_load_base_ratchet_returns_none_when_rev_or_file_missing(self) -> None:
+        self.assertIsNone(rl.load_base_ratchet("ref-that-does-not-exist", root=ROOT))
 
 
 if __name__ == "__main__":
