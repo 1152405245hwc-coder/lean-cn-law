@@ -347,7 +347,7 @@ One commit, a single comment, a Discussion reply or a public project draft count
     </td>
     <td align="center" width="145">
       <a href="https://github.com/cydjohn">
-        <img src="https://avatars.githubusercontent.com/u/3670895?u=0c3d4adf3bb369a2222fea770592ae3365954282&amp;v=4&amp;s=96" width="64" height="64" alt="cydjohn" /><br />
+        <img src="https://avatars.githubusercontent.com/u/3670895?v=4&amp;s=96" width="64" height="64" alt="cydjohn" /><br />
         <sub><b>@cydjohn</b></sub>
       </a>
     </td>
@@ -399,7 +399,7 @@ One commit, a single comment, a Discussion reply or a public project draft count
     </td>
     <td align="center" width="145">
       <a href="https://github.com/HammudLee">
-        <img src="https://avatars.githubusercontent.com/u/317372354?u=a6a7011f76b3ecfdeacb9991a2813dc06c493bd3&amp;v=4&amp;s=96" width="64" height="64" alt="HammudLee" /><br />
+        <img src="https://avatars.githubusercontent.com/u/317372354?v=4&amp;s=96" width="64" height="64" alt="HammudLee" /><br />
         <sub><b>@HammudLee</b></sub>
       </a>
     </td>
@@ -507,7 +507,7 @@ One commit, a single comment, a Discussion reply or a public project draft count
     </td>
     <td align="center" width="145">
       <a href="https://github.com/luwenkai1997">
-        <img src="https://avatars.githubusercontent.com/u/36141363?u=1d979d3c3df6398c788d19ac7263534d543804da&amp;v=4&amp;s=96" width="64" height="64" alt="luwenkai1997" /><br />
+        <img src="https://avatars.githubusercontent.com/u/36141363?v=4&amp;s=96" width="64" height="64" alt="luwenkai1997" /><br />
         <sub><b>@luwenkai1997</b></sub>
       </a>
     </td>
@@ -533,7 +533,7 @@ One commit, a single comment, a Discussion reply or a public project draft count
     </td>
     <td align="center" width="145">
       <a href="https://github.com/Mikkalis2">
-        <img src="https://avatars.githubusercontent.com/u/348165494?u=3eeb1f33c69699eb6521f02250e6007408e48bd0&amp;v=4&amp;s=96" width="64" height="64" alt="Mikkalis2" /><br />
+        <img src="https://avatars.githubusercontent.com/u/348165494?v=4&amp;s=96" width="64" height="64" alt="Mikkalis2" /><br />
         <sub><b>@Mikkalis2</b></sub>
       </a>
     </td>
@@ -841,7 +841,7 @@ One commit, a single comment, a Discussion reply or a public project draft count
     </td>
     <td align="center" width="145">
       <a href="https://github.com/ziwangprincex">
-        <img src="https://avatars.githubusercontent.com/u/148463879?u=2fe828869db76aee34278537f5745a8ff83589ca&amp;v=4&amp;s=96" width="64" height="64" alt="ziwangprincex" /><br />
+        <img src="https://avatars.githubusercontent.com/u/148463879?v=4&amp;s=96" width="64" height="64" alt="ziwangprincex" /><br />
         <sub><b>@ziwangprincex</b></sub>
       </a>
     </td>
