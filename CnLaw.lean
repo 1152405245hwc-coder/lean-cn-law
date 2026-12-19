@@ -1173,8 +1173,17 @@ import CnLaw.Semantics.Economic.Railway.Delivery
 import CnLaw.Semantics.Economic.Railway.LossCompensation
 import CnLaw.Semantics.Economic.Railway.PassengerFares
 import CnLaw.Semantics.Economic.ResourceTax.ReliefConditions
+import CnLaw.Semantics.Economic.RuralRevitalization.Culture
+import CnLaw.Semantics.Economic.RuralRevitalization.DepartmentsIndustry
+import CnLaw.Semantics.Economic.RuralRevitalization.Ecology
+import CnLaw.Semantics.Economic.RuralRevitalization.GeneralProvisions
+import CnLaw.Semantics.Economic.RuralRevitalization.GovernanceIntegration
+import CnLaw.Semantics.Economic.RuralRevitalization.IndustryIncome
 import CnLaw.Semantics.Economic.RuralRevitalization.LandUse
+import CnLaw.Semantics.Economic.RuralRevitalization.Organization
 import CnLaw.Semantics.Economic.RuralRevitalization.Reporting
+import CnLaw.Semantics.Economic.RuralRevitalization.SeedTechnology
+import CnLaw.Semantics.Economic.RuralRevitalization.TalentSupport
 import CnLaw.Semantics.Economic.SMESafeguards.InspectionsAndCharges
 import CnLaw.Semantics.Economic.SMESupport.FundingAndPayment
 import CnLaw.Semantics.Economic.SeedLaw.Quality
@@ -1420,6 +1429,7 @@ import CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment
 import CnLaw.Semantics.Social.EmploymentPromotion.Services
 import CnLaw.Semantics.Social.FamilyEducation.Duties
 import CnLaw.Semantics.Social.FamilyEducation.Interventions
+import CnLaw.Semantics.Social.FamilyEducation.PurposeDefinitionImplementation
 import CnLaw.Semantics.Social.FamilyViolence.Protection
 import CnLaw.Semantics.Social.HazardousChemicals.SafeUse
 import CnLaw.Semantics.Social.HomeLeave.Entitlement
