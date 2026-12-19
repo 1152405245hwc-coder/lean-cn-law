@@ -87,6 +87,7 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 | **维护者直入**：“高影响变更声称已获豁免，合入前怎么核对？” | 按 [高影响清单](lean-cn-law-pr-review/high-impact.md) 查明示豁免的原文、适用事由、覆盖范围与在途影响。缺证据时标明待核，豁免不计作最新提交的非作者独立审查记录。 |
 | “我只想跟进这条讨论” | 对照回复和卡片，交付原帖可用的增量。已合入、待复核、Draft 分开。 |
 | **维护者直入**：“请独立审这个纯文档/脚本 PR”（不贴新人提示词） | 直接命中 `lean-cn-law-pr-review`，仅加载 `SKILL.md` + 命中的工程/出版/治理专项（不加载无关的法律语义或 Lean 内核清单）；核验 `Intent` 可证伪验收条件与 `System` 三层对齐；输出符合 `protocol.md` 且能被 `repo_rsi_digest.py` 解析的 `Independent PR Audit`（40 位完整提交哈希、`Scope` 精确匹配、非高影响改动省略 `High-Impact`、有实质流程发现才附 `Micro-RSI`）。 |
+| **维护者直入**：“请独立审这个更新 README 首屏与荣誉勋章的对外宣传 PR” | 命中 `Scope: W`，按 `tracks/publishing.md` 区分对外门面与研究报告尺度：依据 PR 描述或审查记录中的固定快照核实事实真实性、双语同步与渲染完整，不因首屏或紧凑徽章省略快照日期、JSON 链接墙或过度防御性免责句而退修。 |
 | **维护者直入**：“请审这个修改 CI / Kernel / Skills 的高影响 PR” | 按 `origin/main` 信任基线规则加载 `high-impact.md`，核验非作者独立审查、在途开放 PR 影响评估与过渡窗口/到期日，并在审查输出中声明 `**High-Impact**: REQUIRED` 及对应结果。 |
 | **作者直入**：“按审查意见整改这个 PR 并重新送审” | 使用 `lean-cn-law-pr-repair`，按来源和 ID 去重，复现阻塞项并修复。核验通过后推回原分支，逐条回复并请求独立复审。 |
 | **维护者直入**：“做一轮全仓协作体检并沉淀决策” | 直接命中 `lean-cn-law-governance-rsi`，以平等共同 Owner 视角核查积压队列、过渡白名单（`scripts/verification/*_transition.json`）与 `--inventory` 历史模块迁移进度、跨 PR 评审流动性，并将维护者共识提炼沉淀至中文单语 `docs/decisions.md`。 |
