@@ -335,6 +335,7 @@ One commit, a single comment, a discussion reply, or a legal review counts—lis
 
 - **License**: Code, formalizations, and documentation are licensed under **Apache License 2.0** ([`LICENSE`](LICENSE)). Verbatim PRC statutory and judicial texts in `corpus/` are public-domain state-organ documents under Article 5(1) of the PRC Copyright Law ([`NOTICE`](NOTICE)).
 - **Disclaimer**: This repository is strictly for legislative research, legal scholarship, and educational purposes; it does not constitute formal legal, tax, or HR advice for any specific case.
+- **Nickname Note**: "谕示裁定枢机" (*Oratrice Mecanique d'Analyse Cardinale*) is an informal community nickname for the project (alongside certain visual tributes on the portal) paying homage to *Genshin Impact*. This is an independent open-source community project and is not affiliated with or endorsed by *Genshin Impact*.
 
 ## 8. Citation
 
