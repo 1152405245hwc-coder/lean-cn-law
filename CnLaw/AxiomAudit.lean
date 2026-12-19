@@ -1390,6 +1390,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DiplomaticPersonnel.missionRoles_iff
 #print axioms CnLaw.Semantics.DiplomaticPersonnel.seniorAuthority_iff
 #print axioms CnLaw.Semantics.DiplomaticPersonnel.stageChange_iff
+-- CnLaw.Semantics.Administrative.DriverPoints.Education
+#print axioms CnLaw.Semantics.DriverPoints.acceptance_iff
+#print axioms CnLaw.Semantics.DriverPoints.application_iff
+#print axioms CnLaw.Semantics.DriverPoints.application_negated_iff
+#print axioms CnLaw.Semantics.DriverPoints.check_iff
+#print axioms CnLaw.Semantics.DriverPoints.check_unknown
+#print axioms CnLaw.Semantics.DriverPoints.combine
+#print axioms CnLaw.Semantics.DriverPoints.complete_history
+#print axioms CnLaw.Semantics.DriverPoints.exhausted
+#print axioms CnLaw.Semantics.DriverPoints.full_unit_overruns
+#print axioms CnLaw.Semantics.DriverPoints.missing_batch_iff
+#print axioms CnLaw.Semantics.DriverPoints.missing_iff
+#print axioms CnLaw.Semantics.DriverPoints.online_iff
+#print axioms CnLaw.Semantics.DriverPoints.online_negated_iff
+#print axioms CnLaw.Semantics.DriverPoints.online_unit
+#print axioms CnLaw.Semantics.DriverPoints.onsite_crossing
+#print axioms CnLaw.Semantics.DriverPoints.onsite_iff
+#print axioms CnLaw.Semantics.DriverPoints.onsite_negated_iff
+#print axioms CnLaw.Semantics.DriverPoints.onsite_unit
+#print axioms CnLaw.Semantics.DriverPoints.posting_step
+#print axioms CnLaw.Semantics.DriverPoints.refusal_iff
+#print axioms CnLaw.Semantics.DriverPoints.repeated_request
+#print axioms CnLaw.Semantics.DriverPoints.service_iff
+#print axioms CnLaw.Semantics.DriverPoints.service_negated_iff
+#print axioms CnLaw.Semantics.DriverPoints.service_unit
+#print axioms CnLaw.Semantics.DriverPoints.unconfirmed_not_posted
+#print axioms CnLaw.Semantics.DriverPoints.within_iff
+#print axioms CnLaw.Semantics.DriverPoints.zero_balance
 -- CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.art121Candidates_disagree_and_pending
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.art121Candidates_required_not_performed
@@ -4324,6 +4352,26 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BillSettlement.position_iff
 #print axioms CnLaw.Semantics.BillSettlement.prior_review_iff
 #print axioms CnLaw.Semantics.BillSettlement.source_locations
+-- CnLaw.Semantics.CivilCommercial.CarWarranty.Repairs
+#print axioms CnLaw.Semantics.CarWarranty.conflicting_records
+#print axioms CnLaw.Semantics.CarWarranty.events_unique
+#print axioms CnLaw.Semantics.CarWarranty.fifth_visit
+#print axioms CnLaw.Semantics.CarWarranty.inconsistent_time
+#print axioms CnLaw.Semantics.CarWarranty.missing_battery_time
+#print axioms CnLaw.Semantics.CarWarranty.missing_common_time
+#print axioms CnLaw.Semantics.CarWarranty.new_choice_iff
+#print axioms CnLaw.Semantics.CarWarranty.new_excess_time
+#print axioms CnLaw.Semantics.CarWarranty.new_net_days
+#print axioms CnLaw.Semantics.CarWarranty.old_excess_time
+#print axioms CnLaw.Semantics.CarWarranty.old_exchange_iff
+#print axioms CnLaw.Semantics.CarWarranty.old_partial_days
+#print axioms CnLaw.Semantics.CarWarranty.old_return_iff
+#print axioms CnLaw.Semantics.CarWarranty.old_short_days
+#print axioms CnLaw.Semantics.CarWarranty.old_whole_days
+#print axioms CnLaw.Semantics.CarWarranty.peak_iff
+#print axioms CnLaw.Semantics.CarWarranty.repeated_copy
+#print axioms CnLaw.Semantics.CarWarranty.thresholds_by_issue
+#print axioms CnLaw.Semantics.CarWarranty.unresolved_records
 -- CnLaw.Semantics.CivilCommercial.CivilCode
 #print axioms CnLaw.CivilCode.complete_numbering
 -- CnLaw.Semantics.CivilCommercial.CivilCodeSupplement
@@ -14574,6 +14622,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DepositInsuranceCap.art5_subrogation_and_excess_conserved
 #print axioms CnLaw.Semantics.DepositInsuranceCap.art5_subrogation_equals_payout
 #print axioms CnLaw.Semantics.DepositInsuranceCap.art5_within_cap_full_payout
+-- CnLaw.Semantics.Economic.Finance.TermSavings
+#print axioms CnLaw.Semantics.TermSavings.adjacent_days
+#print axioms CnLaw.Semantics.TermSavings.adjustment_invariant
+#print axioms CnLaw.Semantics.TermSavings.cent_boundary
+#print axioms CnLaw.Semantics.TermSavings.early_missing_iff
+#print axioms CnLaw.Semantics.TermSavings.early_split
+#print axioms CnLaw.Semantics.TermSavings.holiday_excluded_iff
+#print axioms CnLaw.Semantics.TermSavings.holiday_iff
+#print axioms CnLaw.Semantics.TermSavings.holiday_missing_iff
+#print axioms CnLaw.Semantics.TermSavings.holiday_term
+#print axioms CnLaw.Semantics.TermSavings.invalid_amount
+#print axioms CnLaw.Semantics.TermSavings.invalid_dates
+#print axioms CnLaw.Semantics.TermSavings.maturity
+#print axioms CnLaw.Semantics.TermSavings.missing_dates
+#print axioms CnLaw.Semantics.TermSavings.overdue
+#print axioms CnLaw.Semantics.TermSavings.unresolved_holiday
 -- CnLaw.Semantics.Economic.FinancialRegulation.BeneficialOwnership
 #print axioms CnLaw.Semantics.BeneficialOwnership.capital_threshold
 #print axioms CnLaw.Semantics.BeneficialOwnership.exemption_iff
@@ -18014,6 +18078,31 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.unpaid_or_unallocated
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.warranty_iff
 #print axioms CnLaw.Semantics.Economic.ProductQuality.Remedies.years_boundary
+-- CnLaw.Semantics.Economic.Railway.ChildTickets
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.age_bands
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.candidate_difference_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.commuter_discount
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_beyond
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.comparison_on_route
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.either_exception
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.escort_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.extra_seat
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.free_escort
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.free_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.height_bands
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.low_discount_iff
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.low_ticket_status
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.no_carrier
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.no_comparator
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.open_interval
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.paid_bands
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.party_count
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.party_free_sum
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.pending_exception
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.per_adult
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.procedure_split
+#print axioms CnLaw.Semantics.Economic.Railway.ChildTickets.readings_differ_iff
 -- CnLaw.Semantics.Economic.Railway.Delivery
 #print axioms CnLaw.Semantics.Economic.Railway.Delivery.announcement_iff
 #print axioms CnLaw.Semantics.Economic.Railway.Delivery.arrival_boundary
@@ -20200,6 +20289,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PreActionPreservation.next_day_boundary
 #print axioms CnLaw.Semantics.PreActionPreservation.security_iff
 #print axioms CnLaw.Semantics.PreActionPreservation.timely_either
+-- CnLaw.Semantics.Procedural.CivilProcedure.PropertyFeeReview
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.appeal_withdrawal
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.groups_exact
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.individual_count
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.individual_exact
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.joint_one
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.missing_iff
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.once
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.second_band_fen
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.separate_parties
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.summary_withdrawal
+#print axioms CnLaw.Semantics.CourtFees.PropertyFeeReview.whole_fen_iff
 -- CnLaw.Semantics.Procedural.CivilProcedure.Recusal
 #print axioms CnLaw.Semantics.CivilRecusal.authority_split
 #print axioms CnLaw.Semantics.CivilRecusal.both_timely
@@ -22337,6 +22438,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborInspectionInvestigation.extension_window
 #print axioms CnLaw.Semantics.LaborInspectionInvestigation.limit_bounds
 #print axioms CnLaw.Semantics.LaborInspectionInvestigation.within_sixty
+-- CnLaw.Semantics.Social.LaborInspection.JointReview
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.agrees_with_verified
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.basic
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.basic_review
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.intermediate
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.overrun
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.pending_iff
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.review_completion
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.review_extension
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.review_limitation
+#print axioms CnLaw.Semantics.LaborInspectionJointReview.timely_event_overrun
 -- CnLaw.Semantics.Social.LaborInspection.Period
 #print axioms CnLaw.Semantics.LaborInspectionPeriod.barred_iff
 #print axioms CnLaw.Semantics.LaborInspectionPeriod.continuing_start

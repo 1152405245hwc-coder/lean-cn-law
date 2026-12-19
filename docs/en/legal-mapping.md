@@ -7543,6 +7543,33 @@ or authoritative legal interpretation.
 
 ---
 
+## Household vehicle warranties and repeated repairs
+
+Suppose five one-hour repairs address the same quality problem. Assume the coverage period and documents are established under each order considered separately. Neither threshold in former Article 21 is exceeded. Under current Article 24(1)(4), the consumer can choose replacement or return. Split those five visits between two problems, three and two, and neither cumulative route applies at five days.
+
+[Former AQSIQ Order 150](https://www.samr.gov.cn/fgs/zcfg/art/2023/art_9fba188e30944b618bfe670a00e9a1c5.html) was issued on 29 December 2012 and took effect on 1 October 2013. [SAMR Order 43](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html) was issued on 22 July 2021 and took effect on 1 January 2022, repealing the former order under Article 42. The [model](../../CnLaw/Semantics/CivilCommercial/CarWarranty/Repairs.lean) uses separate sources in `CnLaw.Semantics.CarWarranty`. Applicability requires an independent assessment beyond the repair date.
+
+| Provisions | Scope | Theorems |
+| --- | --- | --- |
+| Former Arts. 19(2), 21 | More than 35 days across quality repairs or more than five repairs for one problem permits replacement by the seller. Exclude transport of specified custom parts and travel for off-site rescue. | `old_exchange_iff`, `old_whole_days`, `old_short_days`, `old_partial_days` |
+| Former Art. 23 | Within coverage, replacement eligibility plus lack of both a same-brand same-model vehicle and a vehicle at least as well equipped permits return. Other grounds may establish eligibility. | `old_return_iff` |
+| Current Arts. 24(1)(4), 24(3), 40 | More than 30 days or more than four repairs for one problem permits the consumer to choose replacement or return. Exclude qualifying custom-part transport, traction battery transport and rescue travel. | `new_choice_iff`, `new_net_days` |
+| Both orders | Fifth repair with at most 35 days under the former rule, conflicting records and excessive deductions. | `fifth_visit`, `unresolved_records`, `inconsistent_time` |
+| Time records under former Art. 21(2) and current Art. 24(3) | Check the sum of exclusions against elapsed time. Missing elapsed time, custom-part transport or rescue travel leaves both calculations open. Only the current rule requires the separate battery transport field. | `old_excess_time`, `new_excess_time`, `missing_common_time`, `missing_battery_time` |
+
+Suppose a 60-minute repair includes 10 minutes of custom-part transport and 20 minutes of rescue travel. With another 29, 30 or 31 minutes of non-overlapping traction battery transport reported, the current calculation gives one day, zero days or a record requiring review, respectively. An unknown battery duration also requires review. The former calculation gives one day in all four cases. These checks flag inconsistent or incomplete evidence. They do not determine liability.
+
+### Evidence and limits
+
+- Verify the actual replacement and return period under former Article 17 or current Article 18, separately from repair coverage. The minimum runs for two years or 50,000 km, whichever comes first. The former rule starts at invoicing. The current rule uses delivery if dates differ. Check extensions and restarts after replacement. Verify invoice and certificate conditions, including continued rights after applying for a replacement certificate under former Article 27. Current Article 14 permits reissue. The Article 19 waiver for repairs is not automatically extended to Article 24.
+- Include only quality repairs for this vehicle and period. Deduplicate by actual event. Conflicting copies or incomplete lists require review. Count each problem once per event and time once overall. Unknown grouping or time leaves that aggregate open while the other can still suffice. No bounds are inferred from incomplete data.
+- Enter exact minutes from agreement to repair through completion. Subtract disjoint exclusions before rounding each event. Ordinary waiting time is not automatically excluded. Zero net time contributes zero. Excess deductions require review. Round each current repair up to a whole day before summing. Under former Article 19 a positive duration under 24 hours counts as one day. Partial days beyond 24 hours remain open under that order.
+- Results concern only the specified route. Other grounds include former Article 20, current Articles 22 and 23 and other items in Article 24. Exemptions, compensation, final liability and performance remain outside scope.
+
+`peak_iff` identifies an issue present in more than the given number of events. `events_unique` proves the accepted event IDs are distinct and `repeated_copy` covers appending a duplicate record. `thresholds_by_issue` connects the event counts to both orders. Seven one-hour repairs for the same issue trigger both rules, while seven unrelated issues trigger neither. Repeating a label does not add a visit. `conflicting_records` shows that conflicting records under one ID leave both results open when the other qualifications hold.
+
+---
+
 ## Negotiable Instruments Law · Cheque particulars, authority to complete blanks and restrictions
 
 The [Negotiable Instruments Law as amended on 28 August 2004](https://www.nfra.gov.cn/cn/view/pages/ItemDetail.html?docId=879935) (`cn_03_009`) and the PBOC [Measures for Payment and Settlement](https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111818072979794.pdf) (Yin Fa [1997] No. 393, effective 1 December 1997) must both apply. Check one domestic paper cheque at one point in time. The [model and sources](../../CnLaw/Semantics/CivilCommercial/NegotiableInstruments/ChequeCompletion.lean) use `CnLaw.Semantics.ChequeCompletion`.
@@ -25812,6 +25839,28 @@ For remaining staff under Art. 24 the foreign ministry or another sending depart
 
 ---
 
+## Driver education credits per session and per scoring cycle
+
+The [State Council Gazette](https://www.gov.cn/gongbao/content/2022/content_5679697.htm) and [Beijing traffic police](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/gabgz/11186803/index.html) reproduce the Measures on Recording Points for Road Traffic Safety Violations (Ministry of Public Security Order 163, signed 17 December 2021, effective 1 April 2022). The [Lean module](../../CnLaw/Semantics/Administrative/DriverPoints/Education.lean) covers Articles 25–27 of this edition.
+
+A driver with at least two points outstanding has already received five points of credit this cycle. An hour of qualifying classroom study and a passed exam carry a two-point rate. Only one point remains under the cycle cap. Crediting both would exceed six. Whether partial credit is available, how to process it and what was actually credited require separate evidence.
+
+| Provision | Question tested | Theorems |
+| --- | --- | --- |
+| Art. 26, items 1–5 | For a confirmed driver applying for education, any exclusion requires refusal. Acceptance requires all exclusions to be ruled out. Check full-point education separately in the current and previous cycles. One attendance in each does not reach two in either. Check listed penalties and education fraud over the last three cycles, licence status and vehicles registered to the driver separately. | `acceptance_iff`, `refusal_iff` |
+| Art. 27, paras. 1–3 | Personal attendance at the specified traffic police programme. Online study requires 30 cumulative minutes in a verified three-day window and a pass for a one-point rate. Classroom study requires 60 minutes and a pass for two. Public service requires 60 minutes for one, with no exam condition. | `online_iff`, `onsite_iff`, `service_iff` and corresponding `_unit` theorems |
+| Art. 25 | Applying for a reduction requires a driver with completed processing, fewer than 12 points and qualifying education. Zero outstanding points leave zero room. | `application_iff`, `within_iff` |
+| Arts. 25 and 27 | Sum new postings for this driver and cycle. A repeat filing confirmed to add nothing preserves the total. Unresolved posting identity leaves the total unknown. | `posting_step`, `repeated_request`, `missing_batch_iff`, `complete_history` |
+| Arts. 25 and 27 | Check the session rate, outstanding points and cycle cap together. Preserve excessive historical totals and leave unverified outcomes unresolved. | `onsite_crossing`, `exhausted`, `check_iff`, `check_unknown` |
+
+Verify identity, programme, window, cycle, session boundaries and distinct postings externally. The rate is returned separately from qualification. Use it for review only after confirming qualification. Extra time does not automatically create extra sessions. Article 26 duties remain unevaluated outside a confirmed driver application. The model leaves repeat filing validity, carryover and liability open.
+
+Zero points satisfy the numerical threshold of fewer than 12 points in Article 25. When the other listed conditions hold, `mayApply` returns a positive result. For every known prior total and session rate, `zero_balance` proves that the upper bound is zero. This result alone cannot establish eligibility in practice. The [Shenzhen Public Security Bureau’s guidance of 30 May 2026](https://ga.sz.gov.cn/gkmlpt/content/12/12813/post_12813050.html) requires points in the current cycle and disallows banking credits. This guidance illustrates local practice.
+
+`online_negated_iff`, `onsite_negated_iff`, `service_negated_iff` and `application_negated_iff` characterize negative results. Together with the positive criteria they leave all remaining cases unresolved. With attendance confirmed and 30 minutes online, an unknown exam result keeps the assessment open. A failed exam rules out qualification, as do 29 minutes even if the exam result is unknown.
+
+---
+
 ## Anti-Drug Law, Article 2 — statutory definition of narcotics and the boundary of lawful use
 
 [PRC Anti-Drug Law](https://flk.npc.gov.cn/), adopted 29 December 2007, effective 1 June 2008 (`cn_04_051`; checked 15 December 2026).
@@ -30501,6 +30550,36 @@ The adequacy of disclosure, causation, proof and allocation of responsibility re
 
 ---
 
+## Railway passenger transport rules · Child tickets and free travel
+
+[Ministry of Transport Order No. 37 of 2022](https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221117_3710710.html) was issued on 3 November 2022 and took effect on 1 January 2023. The pending source key is `mot-railway-passenger-2022`. The module and namespace are `CnLaw.Semantics.Economic.Railway.ChildTickets`.
+
+On a domestic rail journey, a five-year-old who is 1.5 m tall can qualify for free travel under real-name ticketing but needs a full-fare ticket under the height rule. The ticketing regime, age in completed years and height are external facts. Heights are exact fractions of a millimetre.
+
+| Provision | Question tested | Public theorems |
+| --- | --- | --- |
+| Art. 12 para. 1 | Children under 14 under real-name ticketing or below 1.5 m otherwise must travel with an adult. Students needing the train to commute to school and children the carrier agrees to supervise en route qualify independently for exceptions. Evidence may be pending. | `escort_iff`, `either_exception`, `commuter_discount`, `pending_exception` |
+| Art. 12 paras. 2–3 | Under real-name ticketing the discount starts at six and full fare at 14. Otherwise exactly 1.2 m qualifies for a discount and full fare starts at 1.5 m. The two readings differ only between those endpoints. | `age_bands`, `height_bands`, `readings_differ_iff`, `open_interval`, `paid_bands` |
+| Art. 12 paras. 2–4 | Each ticketed adult can take one child under six or below 1.2 m, depending on regime, free without a separate seat. Additional children and those occupying separate seats require discounted tickets. Two sharing and one occupying a separate seat with one adult yield at most one free ride and two discounted tickets when the allowance is used. | `free_iff`, `free_escort`, `low_discount_iff`, `no_carrier`, `per_adult`, `extra_seat`, `party_count`, `party_free_sum` |
+| Art. 12 para. 4 | Discounted tickets must match the accompanying adult’s train and class. The destination can be earlier or the same. Without a comparable adult ticket the result remains open. | `comparison_iff`, `no_comparator` |
+| Art. 13 | Actual free travel triggers advance notice by the passenger and issuance of a travel credential by the carrier. Real-name ticketing adds valid identification at ticket inspection and during travel. The four duties are distinct. Performance and sanctions are outside scope. | `procedure_split` |
+
+### Counting free places
+
+Each row represents one ticketed adult travelling with the party. Count only children below the applicable threshold actually assigned to that adult, once each. Record those without and with separate seats separately. If the first count is s, the group contributes min(s, 1) free places. Summing these gives the maximum for fixed groups. With two children sharing seats with adults, one per adult yields two free places and both with one adult yield one. A child in a separate seat adds a discounted ticket in either case.
+
+An empty list counts zero groups. Unknown assignments or seat use cannot be entered as zero. The count alone cannot determine a fare for a child with missing facts or establish actual free travel.
+
+### Questions for legal review
+
+- Article 12 paragraph 3 says “身高1.2米且不足1.5米”. The provisional model treats adjacent bands as continuous (`heightCandidate true`), giving a discount at 1.3 m. Strict equality (`heightCandidate false`) serves only as a literal comparison and leaves the fare open while the accompaniment threshold still applies. Both candidates have status `unverified`. The theorem `candidate_difference_iff` gives the exact interval on which only the continuous reading directly yields the discounted band. Is there further authority for the lower bound? This is a candidate `interpretiveGap` awaiting review.
+- An accompaniment exception alone leaves the fare rules intact. Below the lower threshold without a ticketed adult, the fare remains open. Counts use actual assignments without choosing beneficiaries or deciding whether reassignment is allowed.
+- Carrier policies on age determination and services, fare recovery and surcharges are outside scope. See the [real-name ticketing rules](https://xxgk.mot.gov.cn/jigou/fgs/202211/t20221125_3714804.html) for the applicable regime.
+
+`low_ticket_status` rules out full fare in the carriage-check band and characterizes every unresolved case. For a five-year-old travelling under real-name ticketing with an adult and no separate seat, unknown use of the adult’s free place leaves the fare unresolved. A used place requires a discount ticket, while an unused place permits free carriage. `comparison_on_route` and `comparison_beyond` cover the destination test. With matching destinations and classes, an unverified train match remains unresolved and a known mismatch fails.
+
+---
+
 ## Railway delivery, collection and sale of unclaimed items
 
 The [Railway Law of the People's Republic of China](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=6948) (national catalogue `cn_05_009`) originally took effect on 1991-05-01. The [second amendment](https://source.nra.gov.cn/jglz/apjc/zcfg/202106/t20210624_198499.shtml) took effect on promulgation on 2015-04-24. Checked on 2026-12-17. The [consultation draft](https://www.nra.gov.cn/xxgk/gkml/ztjg/zqyj/202611/t20261123_352405.shtml) is excluded.
@@ -31226,6 +31305,34 @@ The [Measures for Government Procurement Challenges and Complaints](https://www.
 - **Article 16** (`ProcurementChallenge.lean`). The purchaser or agent continues if a challenge fails or succeeds without affecting the result. For actual or possible impact on an upheld document challenge, clarify or amend and continue if lawful, otherwise amend and restart. For process or result challenges, select another qualified candidate if both the statutory supplier count and lawful reselection requirements hold. Otherwise restart. Indeterminate facts may leave the route open (`pending_reselection_iff`). An actual change caused by the reply independently requires written reporting to the finance department at the same level (`reporting_cases`).
 - **Articles 18–21 and 42** (`ProcurementComplaint.lean`). Count the document requirement in Articles 18 and 19(2)(ii) once. Article 18 item (2) evidence about the challenge and reply belongs to the complaint content. Its omission alone triggers correction (`missing_challenge_evidence_only`) and counts only there. Check Article 20 for each matter, including the exception for matters based on the challenge reply. A sole content defect calls for one written notice within five working days of receipt listing needed corrections and a reasonable deadline. Late or still deficient correction leads to nonacceptance. A separate Article 19 failure alone requires written nonacceptance with reasons. Lack of jurisdiction alone requires written direction to the competent department. Article 21 items (2) and (3) each specify three working days without expressly identifying the start date. Article 42 sets the counting rules. A missing start or one before receipt leaves timeliness unresolved pending independent verification (`three_day_notice_no_timing_result`). A compliant complaint within jurisdiction is accepted upon receipt. Send the reply notice and copies to respondents and other relevant parties within eight working days (`routes`, `only_document_defect`). Other evidence or copy issues, scope issues and overlaps require review without assuming priority.
 - The five-working-day examination period from receipt is separate and adds no time to notices. The verified calendar excludes the start and nonworking days, includes designated makeup workdays and leaves insufficient coverage unresolved. Dispatch on working day eight is timely and on day nine is late (`timing_boundary`, `complaint_examples`). Transit and timely posting are part of the externally verified filing determination. The complaint's merits are outside scope.
+
+---
+
+## Which part of a personal lump-sum time deposit earns the demand rate?
+
+This model covers ordinary personal RMB lump-sum time deposits as of 18 December 2026. Opening and deposit coincide and the certificate rate matches the applicable posted opening rate. The model compares verified day indices with the actual maturity date. It does not convert calendar months into fixed day counts.
+
+| Withdrawal | Posted rate | Lean checks |
+|---|---|---|
+| Ordinary early withdrawal, full or partial | Demand rate on withdrawal for the amount drawn. The balance earns the opening term rate if held to maturity. | `early_split`, `cent_boundary` |
+| A statutory holiday prevents withdrawal at maturity and the customer withdraws the day before the institution's holiday starts | Early paperwork, maturity interest. The holiday can start before maturity. | `holiday_iff`, `holiday_term`, `unresolved_holiday` |
+| At maturity, with or without a rate change | Opening term rate throughout the original term | `maturity`, `adjustment_invariant` |
+| Overdue without agreed automatic renewal | The same principal earns the opening term rate for the original term and the withdrawal-day demand rate only for the excess period. | `adjacent_days`, `overdue` |
+
+`selectPlan` in `CnLaw/Semantics/Economic/Finance/TermSavings.lean` uses integer fen. Drawing RMB 99.99 early from RMB 100 leaves one fen, subject to separate processing requirements. Nonpositive principal or request, overdrawing, maturity at or before opening and withdrawal before opening are input errors. Missing dates or unresolved holiday eligibility do not imply ordinary early withdrawal. See `invalid_amount`, `invalid_dates` and `missing_dates`.
+
+Check the depositor's wishes and any effective automatic renewal agreement covering this maturity. After maturity, an agreement yields `rollover` and uncertainty yields `checkAgreement`. Both retain only the original term rate basis. Verify actual renewal, new principal, term and rate separately. At and after maturity only the amount drawn is assessed. Article 29 certificate and identification requirements for depositors and agents, withdrawal counts, minimum balances, quotes, day counts, conversions, rounding, authorization and deposit insurance remain outside the model.
+
+Article 30 of the implementing rules does not address partial withdrawals separately. Applying the holiday exception to the amount withdrawn in part is an interpretation used for this model. It does not determine whether the bank must accept the request.
+
+### Sources and versions
+
+- [Savings Administration Regulations](https://www.nfra.gov.cn/cbircweb/download/downloadPdf?docId=879944&itemId=927&zcfg=0), State Council Order 107, effective 1 March 1993, revised by Order 588 on 8 January 2011. Articles 18, 23–26, 29, 38 and 40. Earlier transitional deposits are excluded.
+- [PBOC Circular 7 of 1993](https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111818021649458.pdf), effective 14 January 1993, Articles 15(2), 26–28 and 30. The usual initial minimum does not establish a residual minimum. Read Article 28 subject to the renewal exception in Article 25 of the Regulations. [PBOC Circular 77 of 1999](https://www.pbc.gov.cn/zhengwugongkai/attachDir/2025/11/2025111818141394547.pdf#page=5), effective 1 April 1999, Article 11 supplies the maturity rule. The printed 存人日 is read in context as the deposit date.
+- [Implementation background for Circular 129 of 2005](https://fzggw.cq.gov.cn/zwxx/xwbd/202003/t20200319_5773730.html) concerns discretion for other products and does not establish unrestricted early interest terms for this product. The [Q3 2015 monetary policy report](https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2973791/2015110619161324598.pdf#page=21) describes removal of deposit rate ceilings. The [Q4 2020 report](https://jrj.sh.gov.cn/cmsres/52/52d90c03469f4a86a9dcca3338215f06/acddb74fad389db27ef3f1561ab38bc9.pdf#page=13) covers Circular 59 of 2020 and the phaseout of early rates tiered by elapsed term. These materials supply no transaction-specific rate.
+- [PBOC Order 5 of 2026](https://jrj.sh.gov.cn/ZXYW178/20261130/7904add2df274653a50fabceebd97ead.html), Article 31, takes effect on 21 March 2027, repeals the above 1999 and 2005 instruments and addresses inconsistent 1993 interest rules. The [PBOC explanation](https://jr.jl.gov.cn/jrzc/zcjd/202612/t20261203_3691569.html) distinguishes existing contracts from new ones. For a deposit spanning the change, establish which rules govern the contract before applying this model.
+
+`holiday_missing_iff` and `holiday_excluded_iff` distinguish missing evidence from exclusion using the raw facts and dates. `early_missing_iff` gives the exact pending cases for valid early withdrawals. For a withdrawal on day 99 with collection at maturity blocked, a holiday starting on day 100 is adjacent and one starting on day 101 is not. An unknown start leaves the rate unresolved.
 
 ---
 
@@ -32107,6 +32214,26 @@ This module formalizes Articles 36–40 of the Supreme People's Court *Interpret
 - **The exact `40x` minimum-wage crossover under Article 36**: With a local monthly minimum wage of RMB 2,500 (250,000 fen), the exact break-even point is RMB 100,000 in total wages over the prior 12 months (RMB 8,333.33… per month). At RMB 99,999.99 total annual wages, 30% of the monthly average is RMB 2,499.99975, so the RMB 2,500 local minimum wage governs (`30,000,000` units of 1/120 fen). At RMB 100,000.01, 30% of the monthly average (`30,000,003` units) takes over without a single rounding error.
 - **Early-termination cost inversion under Article 39**: On a 24-month non-compete, unilateral employer termination at month 6 pays 9 months total (saving 15 months), and termination at month 21 pays 24 months (breaking even). Terminating at month 22 (with only 2 months left) requires 25 months of pay under literal Article 39(2)—more expensive than keeping the covenant alive and exceeding Labor Contract Law Article 24's 24-month ceiling. The model keeps both the literal reading and the remaining-term-capped reading visible side by side as an `interpretiveGap` for doctrinal review.
 - **Modeling boundary**: Reasonableness of geographic/industry scope, liquidated-damages reduction, and regional special rules (such as Shenzhen's 50% technical-secrets floor) remain handled separately by `Noncompete`, `NoncompeteCompensation`, or external judicial fact-finding.
+
+---
+
+## After a timely complaint, was the investigation completed on time?
+
+Articles 20(1)–(2) and 17 of the [Regulations on Labor Security Inspection](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=128) (State Council Order 423, issued 1 November 2004, effective 1 December 2004) govern separate periods. The [joint review](../../CnLaw/Semantics/Social/LaborInspection/JointReview.lean) retains both findings.
+
+Suppose a violation occurred on 29 February 2020. There was no departmental discovery or report. The first complaint came on 1 March 2022. The case was then opened and the investigation completed before review. The existing Article 20 model includes the second calendar anniversary, clips a missing date to month end and applies no further adjustment.
+
+| Verified facts | Article 20 | Article 17 |
+|---|---|---|
+| One-off violation, completion on working day 60 | Time-barred | Timely |
+| Continuous or continuing violation ending 1 March 2020, same duration | No bar under this article | Timely |
+| Same end date, completion on working day 75, complex case, actual 30-working-day extension, approval by the head of the labor security department unknown | No bar under this article | Unresolved. Timely with approval, late without it |
+
+Under `basic_review` and `timely_event_overrun`, completion within 60 working days leaves the time bar to be checked independently. Timely discovery, a report or a complaint cannot make completion beyond 90 working days timely. A late complaint record alone cannot rule out an earlier complaint. Under `pending_iff`, timeliness is unresolved exactly on working days 61–90 when no extension condition is disproved and at least one remains unknown. `agrees_with_verified` proves agreement with the existing investigation model on fully verified facts.
+
+Working days from case opening are counted externally. The model leaves classification of conduct, complaint acceptance, penalty validity, wage recovery and arbitration limitation periods outside its scope.
+
+`review_limitation` and `review_completion` preserve both results for all inputs. `review_extension` gives the pair on working days 61 through 90. For a leap-day event and a first complaint on the second anniversary, the time bar does not apply. If the case was complex and an extension actually occurred, completion on day 76 is unresolved, timely or late according to whether approval is unknown, given or refused.
 
 ---
 
@@ -34784,6 +34911,18 @@ The availability of arbitration, administrative, judicial and other avenues in A
 - Absent exceptions, a judicial finding of manifest impropriety or an objection by the defendant or defence counsel suffices for permission to revise under Arts. 201(2) and 353(1) (`permission_iff`). In the absence of all three, the court should generally adopt both the charge and the recommendation. The court separately reviews the original and revised recommendations under Art. 354 using the established facts, circumstances of the plea and acceptance, statutory penalties, sentencing in similar cases and other relevant factors. The findings are external inputs.
 - On the revision route, no change or a still manifestly improper revision requires judgment according to law (`judgment_iff`). A revision below that threshold removes this trigger alone. Its suitability requires a separate finding.
 - Further procedure appears in the [five authorities’ Guiding Opinions on leniency for pleading guilty and accepting punishment](https://www.court.gov.cn/zixun/xiangqing/506411.html), Gao Jian Fa [2026] No. 5, points 47–49, effective upon release and replacing the 2019 version under point 71. Exceptions preclude adoption. The court must explain non-adoption and its basis. Manifest impropriety or a well-founded objection requires notice to the procuratorate. After notice it must review the court’s proposal carefully, revise if it finds the proposal reasonable and explain its grounds if it finds it improper. Before revising it must hear views again. It should refrain if the defendant and defence counsel or duty lawyer disagree and there are no new facts or evidence. The court must adopt a revision it finds appropriate. The model’s initial permission does not decide these further requirements.
+
+---
+
+## Property appeals and the one-time reduction of acceptance fees
+
+[Measures for the Payment of Litigation Fees](https://www.court.gov.cn/jianshe/xiangqing/5092.html) (State Council Order 481, effective 1 April 2007), Arts. 13(1), 15–17, 20 para. 1 and 22 para. 2, and the [SPC interpretation of the Civil Procedure Law](https://ipc.court.gov.cn/zh-cn/news/view-6228.html) (2022 revision, effective 10 April 2022), Arts. 202 and 206. [PropertyFeeReview](../../CnLaw/Semantics/Procedural/CivilProcedure/PropertyFeeReview.lean) reuses the brackets and appeal basis in [CourtFees](../../CnLaw/Semantics/Procedural/CivilProcedure/CourtFees.lean).
+
+- Check the duty to prepay first, including exceptions for claims for unpaid remuneration. Group appellants on each side by filing arrangement and enter disputed amounts in fen. Two separate appeals for CNY 5,000 each require two advances of CNY 50. A joint appeal with a verified amount of CNY 10,000 requires one advance of CNY 50. A missing joint amount stays unresolved even when individual figures are available. See `joint_one`, `individual_count` and `separate_parties`.
+- Settlement through mediation, an application to withdraw or use of summary procedure halves the original fee once, even when grounds overlap. Deemed withdrawal alone does not establish an application. Advance and reduction calculations are separate and imply no actual court decision or refund. See `once`, `summary_withdrawal`, `appeal_withdrawal` and `missing_iff`.
+- By `whole_fen_iff`, the reduced fee is an integral number of fen exactly when the original fee in units of CNY 0.00001 is divisible by 2,000. For withdrawal applications in summary proceedings above CNY 10,000 through CNY 100,000, `second_band_fen` equates this to the excess over CNY 10,000 being a multiple of 80 fen. CNY 10,000.01 and 10,000.80 yield CNY 25.000125 and 25.01 respectively. No collection rounding rule is assumed.
+
+`individual_exact` computes each deposit from that appellant’s own request. Separate requests of 10,000 yuan, an unknown amount and 20,000 yuan give 50 yuan, an unknown deposit and 300 yuan in order. `groups_exact` extends the result across groups while retaining each missing position.
 
 ---
 
