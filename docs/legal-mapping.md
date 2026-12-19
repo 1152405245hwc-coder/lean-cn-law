@@ -29810,6 +29810,26 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 家庭教育促进法社会协同指导与法律责任触发
+
+《中华人民共和国家庭教育促进法》 · cn_06_028 · 2021年10月23日通过、2022年1月1日起施行本 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability` · 命名空间 `CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 44 | 婴幼儿照护服务机构、早期教育服务机构为未成年人的父母或者其他监护人提供科学养育指导合取并分列；「科学养育指导等」中未指明的其他指导服务不是第一项成立的必要条件，第四项独立显示该其他服务，仅切换该项时第一至第三项不变；等字不穷尽。完整四元组刻画与整向量混合对照锁定第二至第四项。 | `article44_established`, `article44_gates`, `article44_characterization` |
+| 45 | 医疗保健机构在开展婚前保健、孕产期保健、儿童保健、预防接种等服务时，对有关成年人、未成年人的父母或者其他监护人开展科学养育知识和婴幼儿早期发展的宣传和指导合取并分列；两类对象并列独立。 | `article45_established`, `article45_gates`, `article45_characterization` |
+| 46 | 图书馆等公共文化服务机构和爱国主义教育基地每年定期开展公益性家庭教育宣传、家庭教育指导服务和实践活动，开发家庭教育类公共文化服务产品合取并分列；等字不穷尽。 | `article46Paragraph1_established`, `article46Paragraph1_gates`, `article46Paragraph1_characterization` |
+| 46 | 广播、电视、报刊、互联网等新闻媒体宣传正确的家庭教育知识，传播科学的家庭教育理念和方法，营造重视家庭教育的良好社会氛围合取并分列。 | `article46Paragraph2_established`, `article46Paragraph2_gates`, `article46Paragraph2_characterization` |
+| 47 | 家庭教育服务机构加强自律管理，制定家庭教育服务规范，组织从业人员培训，提高从业人员的业务素质和能力合取并分列。 | `article47_established`, `article47_gates`, `article47_characterization` |
+| 53 | 未成年人的父母或者其他监护人在家庭教育过程中对未成年人实施家庭暴力，依照未成年人保护法、反家庭暴力法等法律追究法律责任的触发合取并分列；具体责任形式由所引法律规定。 | `article53_established`, `article53_gates`, `article53_characterization` |
+| 54 | 违反本法规定构成违反治安管理行为的治安管理处罚触发，与构成犯罪的刑事责任触发并列独立，仅治安与仅犯罪分别整向量验证、第四项不表示当然并罚；或者不建模为同时必然发生。完整四元组刻画与整向量混合对照锁定第二至第四项。 | `article54_established`, `article54_gates`, `article54_characterization` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Social.S028），全法共55条。主干既有登记第19至21、29、31、34、36、42、43、48至52条不触碰，在审专题第22至28、30、32、33、35、37、39、40、41条不重复；本专题接续第44、45、46、47、53、54条。第38条镜像引文含损坏字符，本专题不引用、不建模，待语料修复后另行核验。第55条施行条款按仓库统一效力事件机制处理，本专题不另写本地日期比较，待共享效力事件登记覆盖 cn_06_028 后绑定。每项均以主体类别为独立入参门控（第54条以违反本法规定为门控），并列主体、行为与处置逐项独立入参，析取与合取为强克莱尼语义，未定只在可能影响结果时传播、不塌陷为否定；或者关系不建模为同时必然发生，等字列举不穷尽；结论否定只表示本条该项未触发；第44条未指明的其他指导服务非第一项必要条件、第四项独立显示；各款以完整四元组刻画与整向量混合对照（主体否/未定、第二项否、中间项否、末项否/未定、仅首项、仅末项，去重）锁定全部分量。待法学复核：第44条等指导服务范围、第45条有关成年人与等服务认定、第46条每年定期与正确科学认定、第47条自律管理与业务素质能力认定、第53条家庭教育过程与等法律责任形式衔接、第54条治安管理与犯罪构成衔接。
+
+---
+
 ## 从家暴报案、危险安置到司法保护
 
 [《中华人民共和国反家庭暴力法》](https://sfj.lf.gov.cn/system/2025/12/01/030367636.shtml)（`cn_06_023`）2015-12-27 通过，2016-03-01 施行，见[截至2026-08-28的现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)。所引条文与固定镜像一致。模块及命名空间均为 `CnLaw.Semantics.Social.FamilyViolence.Protection`。
@@ -30022,6 +30042,39 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 第 14 条把连续 2 次固定期限后的续订场景作为输入。次数及续订参见[劳动争议司法解释（二）第 10、11 条](https://www.court.gov.cn/zixun/xiangqing/472691.html)，劳动者选择权另由[最高人民法院发布的案例 2](https://www.court.gov.cn/zixun/xiangqing/431252.html)佐证。历史上是否另需单位同意的比较留在 `LaborContract.Basic`。同一工龄口径下第 2 项蕴含第 1 项，不能据此认定立法缺陷。
 
 第 23 条未约定补偿时，仍须另查劳动争议司法解释（一）第 36 条。第 24 条不判断[司法解释（二）第 13 条](https://www.court.gov.cn/zixun/xiangqing/472691.html)的接密与比例问题。第 41 条听取意见、报告的先后关系由外部核定。较长期限须个案判断，不推断优先类别间的顺序、第 42 条个人保护或解除整体合法性。独立原文与规则对照、法学复核均待开展。
+
+---
+
+## 劳务派遣非法经营罚款断崖的修法补丁
+
+[《劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012 年修正，修正决定自 2013 年 7 月 1 日起施行）第 92 条第 1 款以「有无违法所得」分档：无违法所得可处 5 万元以下罚款，有违法所得并处违法所得一倍以上五倍以下罚款。[`LaborDispatchFine`](../CnLaw/Semantics/Social/LaborContract/LaborDispatchFine.lean) 已证该分档在违法所得 `g ∈ (0, 1 万元)` 全区间发生罚款上限倒挂（`ceiling_lower_iff`：`0 < g < 1,000,000` 分时上限 `5g < 5,000,000` 分）。
+
+本模块 [`LaborDispatchFinePatched`](../CnLaw/Semantics/Social/LaborContract/LaborDispatchFinePatched.lean) 按现行法成熟立法例给出候选修法补丁（反事实对照，非现行法；是否采纳与立法定性留待法学复核）。对照《商业银行法》第 73 条第 2 款、《银行业监督管理法》第 44、45 条、《保险法》第 158–160 条、第 173 条第 2 款、《证券投资基金法》第 119 条等的「不足 X 万元」桥接结构，候选条文为：
+
+> 违反本法规定，未经许可，擅自经营劳务派遣业务的，由劳动行政部门责令停止违法行为，没收违法所得，违法所得一万元以上的，并处违法所得一倍以上五倍以下的罚款；没有违法所得或者违法所得不足一万元的，可以处五万元以下的罚款。
+
+补丁只把「违法所得不足一万元」并入定额档条件，其余原文不动。两点边界如实说明：
+
+1. **没收构造不变**：有违法所得一律没收（含不足一万元），由 `patched_confiscation_preserved` 全称证成没收额恒等于违法所得；
+2. **裁量边界**：定额档的「可以处」性质承袭原条文无违法所得档；小额违法所得由强制倍比档转入可以处定额档，是「不足 X 万元」桥接结构的固有后果（现行金融法立法例中该档多为强制「处」并带下限，本补丁按《劳动合同法》原文保留「可以处」），是否接受留待立法者与法学复核。
+
+金额单位一律为分。
+
+| 定理 | 结论 |
+|---|---|
+| `patched_confiscation_preserved` | 任意正违法所得的没收额恒等于其全额（没收守恒） |
+| `patched_confiscation_matches_original` | 补丁与原条文对同一正违法所得的没收额相同 |
+| `patched_ceiling_floor` | 补丁后任意违法所得罚款上限不低于 5 万元 |
+| `patched_eliminates_cliff` | 不存在违法所得使上限低于无违法所得档 |
+| `patched_restores_inverted_interval` | 原倒挂区间全部恢复至 5 万元上限 |
+| `patched_ceiling_monotone` | 罚款上限对违法所得单调不减 |
+| `patched_ceiling_flat_through_threshold` | 不超过阈值的一切违法所得罚款上限恒为 5 万元（临界无缝衔接） |
+| `patched_ceiling_differs_iff` | 补丁与原条文上限仅在 `(0, 100 万分)` 上不同 |
+| `patched_proportional_construct` | 阈值及以上的完整构造恒为倍比档 `proportional g (5·g) g`（强制并处最低 g、上限 5g、没收 g） |
+| `patched_minimum_above_threshold` | 阈值及以上强制最低罚款额恰为违法所得 g，不为 0 |
+| `patched_small_gain_construct` | 正小额的完整构造为裁量档 `smallGainDiscretionary 5_000_000 g`（可零罚、上限 5 万元、没收 g） |
+| `patched_minimum_small_gain` | 正小额裁量档可零罚，强制最低额为 0 |
+| `patched_acceptance` | 对照算例：1 分所得原上限 5 分、补丁后 5 万元且没收 1 分；恰 1 万元与 2 万元临界核验 |
 
 ---
 

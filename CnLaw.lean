@@ -1439,6 +1439,7 @@ import CnLaw.Semantics.Social.EmploymentPromotion.Services
 import CnLaw.Semantics.Social.FamilyEducation.Duties
 import CnLaw.Semantics.Social.FamilyEducation.Interventions
 import CnLaw.Semantics.Social.FamilyEducation.PurposeDefinitionImplementation
+import CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability
 import CnLaw.Semantics.Social.FamilyViolence.Protection
 import CnLaw.Semantics.Social.HazardousChemicals.SafeUse
 import CnLaw.Semantics.Social.HomeLeave.Entitlement
@@ -1475,6 +1476,7 @@ import CnLaw.Semantics.Social.LaborContract.ExitHealthCheck
 import CnLaw.Semantics.Social.LaborContract.FirstHireDoubleWage
 import CnLaw.Semantics.Social.LaborContract.ForeignWorkerRecognition
 import CnLaw.Semantics.Social.LaborContract.LaborDispatchFine
+import CnLaw.Semantics.Social.LaborContract.LaborDispatchFinePatched
 import CnLaw.Semantics.Social.LaborContract.MaternityLeave
 import CnLaw.Semantics.Social.LaborContract.MedicalLeave
 import CnLaw.Semantics.Social.LaborContract.NonFullTimeWork

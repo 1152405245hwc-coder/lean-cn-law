@@ -21656,6 +21656,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.FamilyEducation.PurposeDefinitionImplementation.article5_characterization
 #print axioms CnLaw.Semantics.Social.FamilyEducation.PurposeDefinitionImplementation.article5_established
 #print axioms CnLaw.Semantics.Social.FamilyEducation.PurposeDefinitionImplementation.article5_gates
+-- CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article44_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article44_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article44_gates
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article45_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article45_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article45_gates
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article46Paragraph1_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article46Paragraph1_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article46Paragraph1_gates
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article46Paragraph2_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article46Paragraph2_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article46Paragraph2_gates
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article47_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article47_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article47_gates
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article53_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article53_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article53_gates
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article54_characterization
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article54_established
+#print axioms CnLaw.Semantics.Social.FamilyEducation.SocialSupportLiability.article54_gates
 -- CnLaw.Semantics.Social.FamilyViolence.Protection
 #print axioms CnLaw.Semantics.Social.FamilyViolence.Protection.additional_removal
 #print axioms CnLaw.Semantics.Social.FamilyViolence.Protection.application_not_removal
@@ -22110,6 +22132,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborDispatchFine.positive_gain
 #print axioms CnLaw.Semantics.LaborDispatchFine.review_iff
 #print axioms CnLaw.Semantics.LaborDispatchFine.source_paragraphs
+-- CnLaw.Semantics.Social.LaborContract.LaborDispatchFinePatched
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_acceptance
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_ceiling_differs_iff
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_ceiling_flat_through_threshold
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_ceiling_floor
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_ceiling_monotone
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_confiscation_matches_original
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_confiscation_preserved
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_eliminates_cliff
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_minimum_above_threshold
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_minimum_small_gain
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_proportional_construct
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_restores_inverted_interval
+#print axioms CnLaw.Semantics.LaborDispatchFinePatched.patched_small_gain_construct
 -- CnLaw.Semantics.Social.LaborContract.MaternityLeave
 #print axioms CnLaw.Semantics.MaternityLeave.additional_infant
 #print axioms CnLaw.Semantics.MaternityLeave.difficult_adds_fifteen
