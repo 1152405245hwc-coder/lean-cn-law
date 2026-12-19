@@ -38,8 +38,8 @@ description: "独立审查或复审 lean-cn-law 的 PR，核对高影响变更�
 | **`K`** | Lean 4 纯内核、公理审计、语义架构门禁与 NormVerify：`*.lean`、`lakefile.toml`、`lean-toolchain`、`CnLawNormVerify/` | [`tracks/lean.md`](tracks/lean.md) |
 | **`E`** | Python 脚本、单测、CI 工作流、语料清单与解析器、JSON/JSONL 台账：`scripts/`、`.github/workflows/`、`results/`、`data/` | [`tracks/engineering.md`](tracks/engineering.md) |
 | **`W`** | 面向外部人类读者的文档、双语一致、官网与公开报告：`README*`、`site/`、`docs/{,en/}mapping/`、`docs/{,en/}findings*`、`docs/{,en/}amendment*` | [`tracks/publishing.md`](tracks/publishing.md) |
-| **`G`** | 仓库宪法、扁平治理、决策日志、文档与 Agent Skills 规范：`AGENTS.md`、`GOVERNANCE.md`、`docs/decisions.md`、`docs/{,en/}maintainer-playbook.md`、`CONTRIBUTING*`、`.agents/skills/`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/CODEOWNERS` | [`tracks/governance.md`](tracks/governance.md) |
-| **`High-Impact`** | **独立于 `Scope`**：触及高影响基础设施路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整） | [`high-impact.md`](high-impact.md) |
+| **`G`** | 仓库宪法、架构契约、扁平治理、决策日志、文档与 Agent Skills 规范：`AGENTS.md`、`ARCHITECTURE.md`、`GOVERNANCE.md`、`docs/decisions.md`、`docs/{,en/}maintainer-playbook.md`、`CONTRIBUTING*`、`.agents/skills/`、`.github/PULL_REQUEST_TEMPLATE.md`、`.github/CODEOWNERS` | [`tracks/governance.md`](tracks/governance.md) |
+| **`High-Impact`** | **独立于 `Scope`**：触及高影响基础设施路径（`ARCHITECTURE.md`、`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整） | [`high-impact.md`](high-impact.md) |
 
 ### 按主张做对抗式审查
 

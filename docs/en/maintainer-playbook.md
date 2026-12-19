@@ -112,7 +112,7 @@ This section gives a concise human overview; **the single source of truth for ex
    - `Sync Contributors Wall` (`.github/workflows/contributors.yml`) runs in scheduled batches and can be dispatched manually on `main`.
    - `Deploy Online Technical Report to GitHub Pages` (`.github/workflows/pages.yml`)
    - `Publish community site after merge` (`.github/workflows/publish-community.yml`, dispatching the organization website via a least-privilege GitHub App token)
-   - `National Z3 replay` (`.github/workflows/national-z3-replay.yml`, weekly Monday and manual independent Z3 recomputation with diff diagnostics)
+   - `National Z3 replay` (`.github/workflows/national-z3-replay.yml`, weekly Monday and manual independent Z3 recomputation with diff diagnostics; see [`docs/runbooks/national-z3-replay.md`](../runbooks/national-z3-replay.md) for triage and local replay)
    - The organization website publishes the project repository’s `site/` directory. Check the [website deployment history](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml) to verify publication.
 
 7. **Status Page & Semantic Releases**:

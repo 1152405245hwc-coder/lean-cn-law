@@ -5,6 +5,16 @@
 
 ---
 
+## 2026-12-19 · 根目录 `ARCHITECTURE.md` 目录契约、CI 布局适应度门禁与分期清债棘轮
+
+- **主导/共识**：仓库架构治理提案 [Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)（衔接 `@crazywoola` 全仓目录审计与测试分片修复）
+- **决定**：
+  1. **确立顶层命名铁律与正交产物分工**：根目录仅 `lakefile.toml` 声明的 3 个 Lake Lean 库（`CnLaw/`、`CnLawNational/`、`CnLawNormVerify/`）使用 PascalCase，其余全部非库顶层目录（含统一后的小写 `tests/`）一律全小写；全仓严禁大小写折叠冲突。终局撤除顶层 `reports/`，数据、产物与文档正交收敛为 `corpus/`（不可变原文）、`data/`（手工结构化输入）、`results/`（纯机器 JSON/JSONL/CSV 与 `SCHEMA.md`）、`docs/`（一切人类可读 Markdown，按 `runbooks/`、`tooling/`、`review/`、`reports/`、`mapping/`、`topics/`、`research/`、`en/` 分子目录）与 `site/`（双语静态门户）。
+  2. **新增根目录 `ARCHITECTURE.md`（中文单语，< 180 行）与零重复分工**：作为目录契约、跨层导入边界与架构不变量的唯一权威地图，纳入 `.github/CODEOWNERS`（`@lean-cn-law/governance`）、`scripts/verification/ci_scope.py` 文档白名单与高影响基建审查范围；同步精简 `docs/{,en/}developer-guide.md` 中已漂移的目录树指向它，并将 `.github/national-z3-replay.md` 迁至 `docs/runbooks/national-z3-replay.md`、4 份 `scripts/*.md` 迁至 `docs/{review,tooling}/`。
+  3. **上线 CI 布局适应度门禁与只减不增单向棘轮**：新增 `scripts/verification/repo_layout.py`、`scripts/verification/repo_layout_ratchet.json` 与 `scripts/tests/test_repo_layout.py`（同时接入全量回归与 `docs_only` 快速通道），零例外拦截大小写冲突、未声明顶层条目、`.github/` 非平台文件、`scripts/` 散落 Markdown 及 `ARCHITECTURE.md` 漏列顶层目录；以路径级单向棘轮冻结 `reports/` 禁新增、`results/` 越界后缀、`data/` 生成快照、`docs/` 历史 `.lean`、`docs/{,en/}` 根目录扁平 Markdown，以及正式生产脚本读取测试样本目录（`scripts/tests/` 或 `tests/`），后续拆为独立小 PR 逐批清零。
+- **理由 / 适用范围**：在多 Agent 高并发 PR 节奏下仅靠静态说明文档无法阻止目录漂移与跨平台冲突，必须将目录契约编译为确定性 CI 适应度检查，同时以单向棘轮保护 50+ 个在途 PR 与自动同步工作流不被一次性重构打断。适用于全仓目录结构、`ARCHITECTURE.md`、`scripts/verification/repo_layout.py`、`.github/workflows/ci.yml`、`.github/CODEOWNERS` 与 `.agents/skills/`。
+- **出处**：[Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)
+
 ## 2026-12-19 · 治理架构升级第二批：GitHub Teams 分工与 CODEOWNERS 精简
 
 - **主导/共识**：治理架构升级提案 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 经社区讨论对齐（含 Teams 名单细化）后进入第二批落地

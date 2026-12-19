@@ -112,7 +112,7 @@ python scripts/preview_merge.py branch-a branch-b
    - `Sync Contributors Wall`（`.github/workflows/contributors.yml`）单独定时批量运行，可在 `main` 上手动触发。
    - `Deploy Online Technical Report to GitHub Pages`（`.github/workflows/pages.yml`）
    - `Publish community site after merge`（`.github/workflows/publish-community.yml`，通过最小权限 GitHub App 凭据向组织官网仓库派发发布）
-   - `National Z3 replay`（`.github/workflows/national-z3-replay.yml`，每周一及手动独立重算全国 Z3 结果并保留差异诊断）
+   - `National Z3 replay`（`.github/workflows/national-z3-replay.yml`，每周一及手动独立重算全国 Z3 结果并保留差异诊断；故障处置与本地复验见 [`docs/runbooks/national-z3-replay.md`](runbooks/national-z3-replay.md)）
    - 组织官网从项目仓库的 `site/` 发布；核对生产部署结果请查看[官网发布记录](https://github.com/lean-cn-law/lean-cn-law.github.io/actions/workflows/pages.yml)。
 
 7. **维护项目状态页与语义化发版**：

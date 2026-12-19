@@ -9,6 +9,11 @@
 | `reporting/` | 全国 Norm 位置缺口与张力证据查询 |
 | `tests/` | 工具回归测试与数据夹具 |
 
+本目录仅保留当前 `README.md`，其余工程工具契约与运维手册统一维护在 [`docs/`](../docs/README.md)：
+- 运维值守手册：[`docs/runbooks/national-z3-replay.md`](../docs/runbooks/national-z3-replay.md)
+- 离线工具契约：[`docs/tooling/model-boundaries.md`](../docs/tooling/model-boundaries.md)、[`docs/tooling/norm-annotation-agreement.md`](../docs/tooling/norm-annotation-agreement.md)、[`docs/tooling/norm-blind-sample.md`](../docs/tooling/norm-blind-sample.md)
+- 公开初审交接流程：[`docs/review/cross-review.md`](../docs/review/cross-review.md)
+
 根目录对应同名 Python 文件是薄兼容入口，原调用命令和外部集成暂不改变。不再并行维护两份实现。其余历史 Python 工具按职责逐步迁移；不要因批量重命名扰动无关专题。
 
 通用 Lean 元编程和编译后读数工具已放进 `CnLawNormVerify/` 下的显式工具模块，Python 编译并调用正式模块。历史 `norm_verify_witnesses.lean` 与判断回放 `judgments/` 属于既有审核证据，继续保留真实回归并分批迁出；新或改写的 scripts Lean 文件由增量门禁拒绝。不得把法律判断改名为工程辅助函数以绕过审阅。

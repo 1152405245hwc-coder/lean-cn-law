@@ -69,7 +69,7 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 
 ## 三、零冲突专题 PR 目录与热点隔离
 
-严格遵守专题 PR 隔离边界，避免多人并行合并冲突：
+严格遵守 [`ARCHITECTURE.md`](../../../ARCHITECTURE.md) 顶层目录契约（`python3 scripts/verification/repo_layout.py --check`）与专题 PR 隔离边界，避免多人并行合并冲突：
 
 - **语义模块路径**：`CnLaw/Semantics/<Dept>/<Topic>/<Module>.lean`
   - 可用 `<Dept>` 目录：`Constitution`（宪法本典）、`Constitutional`、`CivilCommercial`、`Administrative`、`Economic`、`Social`、`Ecology`、`Criminal`、`Procedural`、`Shared`（或全网扫描证明置于 `CnLaw/Findings/...`）。

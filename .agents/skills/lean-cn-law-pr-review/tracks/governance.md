@@ -1,6 +1,6 @@
 # Track G — 治理、文档架构与 Agent 协作专项清单
 
-> **仅当 PR 改动 `AGENTS.md`、`GOVERNANCE.md`、`docs/decisions.md`、`docs/{,en/}maintainer-playbook.md`、`CONTRIBUTING*`、`.agents/skills/`、`.github/PULL_REQUEST_TEMPLATE.md` 或 `.github/CODEOWNERS` 时读取本文件。**
+> **仅当 PR 改动 `AGENTS.md`、`ARCHITECTURE.md`、`GOVERNANCE.md`、`docs/decisions.md`、`docs/{,en/}maintainer-playbook.md`、`CONTRIBUTING*`、`.agents/skills/`、`.github/PULL_REQUEST_TEMPLATE.md` 或 `.github/CODEOWNERS` 时读取本文件。**
 
 ## 逐项核查
 
