@@ -41,6 +41,31 @@ EXPECTED_AUDITED = {
     "NormSemanticsPilot.ExactTimePeriod.art194p2_exact_bound_unit_aligned",
     "NormSemanticsPilot.ExactTimePeriod.art194p2_exact_strictly_exceeds_legacy_180",
     "NormSemanticsPilot.ExactTimePeriod.art194_exact_calendar_and_residual_witness",
+    # Independent expectations from InterpretationImpact.lean, including both row ranges.
+    "Impact.Fee.facts_exact",
+    "Impact.Fee.applies_iff",
+    "Impact.Fee.quantify_eq",
+    "Impact.Fee.rewrite_eq",
+    "Impact.Fee.routes_exact",
+    "Impact.Fee.equivalent_all",
+    "Impact.Fee.restricted_overlap",
+    "Impact.Fee.transfer",
+    "Impact.Fee.amount_transfer",
+    "Impact.Fee.unpaid_reuse",
+    *(f"Impact.Fee.row{i}" for i in range(1, 27)),
+    "Impact.Fee.contractControl",
+    "Impact.Fee.linkExact",
+    "Impact.Fee.sourceRoute",
+    "Impact.Legacy.inputs_exact",
+    "Impact.Legacy.sameDomain",
+    "Impact.Legacy.control_route",
+    "Impact.Legacy.routes_exact",
+    "Impact.Legacy.windowAt",
+    "Impact.Legacy.clock_exact",
+    "Impact.Legacy.waiverSteps",
+    "Impact.Legacy.waiverReuse",
+    "Impact.Legacy.acceptSteps",
+    *(f"Impact.Legacy.row{i}" for i in range(27, 50)),
 }
 
 
@@ -629,6 +654,7 @@ KERNEL_RUN_ARTIFACTS = tuple(
     ROOT / ".lake" / "build" / "lib" / "lean" / rel
     for rel in (
         "CnLawNormVerify/Comparison.olean",
+        "CnLawNormVerify/InterpretationImpact.olean",
         "CnLawNormVerify/Pairing.olean",
         "CnLaw/Generated/CivilCommercial/NormVerify.olean",
     )
