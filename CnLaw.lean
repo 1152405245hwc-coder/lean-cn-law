@@ -316,6 +316,11 @@ import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.Probation
 import CnLaw.Semantics.Administrative.PublicInstitutionPersonnel.SingleDiscipline
 import CnLaw.Semantics.Administrative.PublicLibrary.EstablishmentAndOperations
 import CnLaw.Semantics.Administrative.PublicLibrary.ReaderRights
+import CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure
+import CnLaw.Semantics.Administrative.PublicSecurityPenalty.FineCollectionDetentionSuspension
+import CnLaw.Semantics.Administrative.PublicSecurityPenalty.PersonalPropertyRights
+import CnLaw.Semantics.Administrative.PublicSecurityPenalty.ProcedureInspectionSeizure
+import CnLaw.Semantics.Administrative.PublicSecurityPenalty.ProcedureInvestigationRecusal
 import CnLaw.Semantics.Administrative.PublicServices.Culture
 import CnLaw.Semantics.Administrative.PublicServices.Education
 import CnLaw.Semantics.Administrative.PublicServices.Identity
@@ -920,6 +925,7 @@ import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
+import CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit
 import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
 import CnLaw.Semantics.Criminal.Sentencing.CriminalConfiscation
 import CnLaw.Semantics.Criminal.Sentencing.CriminalFine

@@ -25407,6 +25407,138 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 治安管理处罚法处罚决定程序证据、告知申辩、分流处理、法制审核、决定书与送达
+
+《中华人民共和国治安管理处罚法》 · cn_04_046 · 2025年修订、2026年1月1日起施行本 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure` · 命名空间 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.DecisionProcedure`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 111 | 对没有本人陈述，但其他证据能够证明案件事实的，可以作出治安管理处罚决定；但是，只有本人陈述，没有其他证据证明的，不能作出治安管理处罚决定。 | `article111_established`, `article111_gates`, `article111_characterization` |
+| 112 | 公安机关作出治安管理处罚决定前，应当告知违反治安管理行为人拟作出治安管理处罚的内容及事实、理由、依据，并告知违反治安管理行为人依法享有的权利。 | `article112Paragraph1_established`, `article112Paragraph1_gates`, `article112Paragraph1_characterization` |
+| 112 | 违反治安管理行为人有权陈述和申辩；公安机关必须充分听取违反治安管理行为人的意见，对违反治安管理行为人提出的事实、理由和证据，应当进行复核；违反治安管理行为人提出的事实、理由或者证据成立的，公安机关应当采纳。 | `article112Paragraph2_established`, `article112Paragraph2_gates`, `article112Paragraph2_characterization` |
+| 112 | 违反治安管理行为人不满十八周岁的，还应当依照前两款的规定告知未成年人的父母或者其他监护人，充分听取其意见。 | `article112Paragraph3_established`, `article112Paragraph3_gates`, `article112Paragraph3_characterization` |
+| 112 | 公安机关不得因违反治安管理行为人的陈述、申辩而加重其处罚。 | `article112Paragraph4_established`, `article112Paragraph4_gates`, `article112Paragraph4_characterization` |
+| 113 | 治安案件调查结束后，公安机关应当根据不同情况分别作出处理：确有依法应当给予治安管理处罚的违法行为的，根据情节轻重及具体情况作出处罚决定；依法不予处罚的，或者违法事实不能成立的，作出不予处罚决定；违法行为已涉嫌犯罪的，移送有关主管机关依法追究刑事责任；发现违反治安管理行为人有其他违法行为的，在对违反治安管理行为作出处罚决定的同时，通知或者移送有关主管机关处理。 | `article113Paragraph1_established`, `article113Paragraph1_gates`, `article113Paragraph1_characterization` |
+| 113 | 对情节复杂或者重大违法行为给予治安管理处罚，公安机关负责人应当集体讨论决定。 | `article113Paragraph2_established`, `article113Paragraph2_gates`, `article113Paragraph2_characterization` |
+| 114 | 有下列情形之一的，在公安机关作出治安管理处罚决定之前，应当由从事治安管理处罚决定法制审核的人员进行法制审核；未经法制审核或者审核未通过的，不得作出决定。 | `article114Paragraph1_established`, `article114Paragraph1_gates`, `article114Paragraph1_characterization` |
+| 114 | 公安机关中初次从事治安管理处罚决定法制审核的人员，应当通过国家统一法律职业资格考试取得法律职业资格。 | `article114Paragraph2_established`, `article114Paragraph2_gates`, `article114Paragraph2_characterization` |
+| 115 | 公安机关作出治安管理处罚决定的，应当制作治安管理处罚决定书，决定书应当载明下列内容。 | `article115Paragraph1_established`, `article115Paragraph1_gates`, `article115Paragraph1_characterization` |
+| 115 | 决定书应当由作出处罚决定的公安机关加盖印章。 | `article115Paragraph2_established`, `article115Paragraph2_gates`, `article115Paragraph2_characterization` |
+| 116 | 公安机关应当向被处罚人宣告治安管理处罚决定书，并当场交付被处罚人；无法当场向被处罚人宣告的，应当在二日以内送达被处罚人；决定给予行政拘留处罚的，应当及时通知被处罚人的家属。 | `article116Paragraph1_established`, `article116Paragraph1_gates`, `article116Paragraph1_characterization` |
+| 116 | 有被侵害人的，公安机关应当将决定书送达被侵害人。 | `article116Paragraph2_established`, `article116Paragraph2_gates`, `article116Paragraph2_characterization` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Administrative.S046），全法共144条。在审专题第1至11、24条、第12至23、25条、第26、28至35条、第36至46条、第47至60条、第61至74条、第75至89条、第90至95条与第102至107条、既有登记第27条、传唤询问专题（第96至101、108至110条）与条号转致专题不触碰；本专题接续其未覆盖的第111至116条。第111、112、113、114、116条部分引文分属镜像规范层多项规范、逐句子串拼合；第114条第1款列举情形与第115条第1款载明内容的逐项列举未见于镜像规范层引文，以外部事实入参或者不逐项建模、不编造镜像外文字。并列主体、情形与处置逐项独立入参，析取与合取为强克莱尼语义，未定只在可能影响结果时传播、不塌陷为否定；结论否定只表示本条该项处置未触发。二日为条文直写期限，不以小时近似。待法学复核：第111条其他证据证明力认定、第113条各分流情形优先关系与情节复杂及重大认定、第114条列举情形逐项内容、第115条载明内容逐项列举、第116条及时通知家属的时限认定。
+
+---
+
+## 治安管理处罚法罚款缴纳收缴、拘留暂缓执行、担保人与保证金
+
+《中华人民共和国治安管理处罚法》 · cn_04_046 · 2025年修订、2026年1月1日起施行本 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.FineCollectionDetentionSuspension` · 命名空间 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.FineCollectionDetentionSuspension`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 123 | 受到罚款处罚的人应当自收到处罚决定书之日起十五日以内，到指定的银行或者通过电子支付系统缴纳罚款。但是，有下列情形之一的，人民警察可以当场收缴罚款： | `article123_established`, `article123_gates`, `article123_characterization` |
+| 124 | 人民警察当场收缴的罚款，应当自收缴罚款之日起二日以内，交至所属的公安机关；在水上、旅客列车上当场收缴的罚款，应当自抵岸或者到站之日起二日以内，交至所属的公安机关；公安机关应当自收到罚款之日起二日以内将罚款缴付指定的银行。 | `article124_established`, `article124_gates`, `article124_characterization` |
+| 125 | 人民警察当场收缴罚款的，应当向被处罚人出具省级以上人民政府财政部门统一制发的专用票据；不出具统一制发的专用票据的，被处罚人有权拒绝缴纳罚款。 | `article125_established`, `article125_gates`, `article125_characterization` |
+| 126 | 被处罚人不服行政拘留处罚决定，申请行政复议、提起行政诉讼的，遇有参加升学考试、子女出生或者近亲属病危、死亡等情形的，可以向公安机关提出暂缓执行行政拘留的申请。 | `article126Paragraph1Application_established`, `article126Paragraph1Application_gates`, `article126Paragraph1Application_characterization` |
+| 126 | 公安机关认为暂缓执行行政拘留不致发生社会危险的，由被处罚人或者其近亲属提出符合本法第一百二十七条规定条件的担保人，或者按每日行政拘留二百元的标准交纳保证金，行政拘留的处罚决定暂缓执行。 | `article126Paragraph1Suspension_established`, `article126Paragraph1Suspension_gates`, `article126Paragraph1Suspension_characterization` |
+| 126 | 正在被执行行政拘留处罚的人遇有参加升学考试、子女出生或者近亲属病危、死亡等情形，被拘留人或者其近亲属申请出所的，由公安机关依照前款规定执行。被拘留人出所的时间不计入拘留期限。 | `article126Paragraph2_established`, `article126Paragraph2_gates`, `article126Paragraph2_characterization` |
+| 127 | 担保人应当符合下列条件： | `article127_established`, `article127_gates`, `article127_characterization` |
+| 128 | 担保人应当保证被担保人不逃避行政拘留处罚的执行。 | `article128Paragraph1_established`, `article128Paragraph1_gates`, `article128Paragraph1_characterization` |
+| 128 | 担保人不履行担保义务，致使被担保人逃避行政拘留处罚的执行的，处三千元以下罚款。 | `article128Paragraph2_established`, `article128Paragraph2_gates`, `article128Paragraph2_characterization` |
+| 129 | 被决定给予行政拘留处罚的人交纳保证金，暂缓行政拘留或者出所后，逃避行政拘留处罚的执行的，保证金予以没收并上缴国库，已经作出的行政拘留决定仍应执行。 | `article129_established`, `article129_gates`, `article129_characterization` |
+| 130 | 行政拘留的处罚决定被撤销，行政拘留处罚开始执行，或者出所后继续执行的，公安机关收取的保证金应当及时退还交纳人。 | `article130_established`, `article130_gates`, `article130_characterization` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Administrative.S046），全法共144条。在审专题第1至11、24条、第12至23、25条、第26、28至35条、第36至46条、第47至60条、第61至74条、第75至89条、第90至95条、第102至107条、第111至116条与第117至122条、既有登记第27条、传唤询问专题（第96至101、108至110条）与条号转致专题不触碰；本专题接续其未覆盖的第123至130条。第123条与第127条引文止于冒号，列举未见于镜像规范层原文，相关情形与条件据镜像规范层条件、定义字段逐项入参并披露，不补造引文；第123、124、125、126条部分引文分属镜像规范层多项规范、逐句子串拼合。并列主体、情形与处置逐项独立入参，析取与合取为强克莱尼语义，未定只在可能影响结果时传播、不塌陷为否定；结论否定只表示本条该项处置未触发。金额以整数分计，二百元为20000分、每日行政拘留二百元为每日20000分、三千元为300000分、含本数；十五日、二日为条文直写期限，不另行近似。行政拘留日数为零属非法输入，保证金项记为未定而不落否定分支。待法学复核：第126条等字所指其他情形范围与保证金须恰按每日二百元标准交纳还是达到标准即可、第130条及时退还的时限认定。
+
+---
+
+## 治安管理处罚法侵犯人身权利、财产权利行为处罚档次
+
+《中华人民共和国治安管理处罚法》 · cn_04_046 · 2025年修订、2026年1月1日起施行本 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.PersonalPropertyRights` · 命名空间 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.PersonalPropertyRights`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 47 | 组织、胁迫、诱骗不满十六周岁的人或者残疾人进行恐怖、残忍表演，以暴力、威胁或者其他手段强迫他人劳动，或者非法限制他人人身自由、非法侵入他人住宅、非法搜查他人身体三类行为之一的，处十日以上十五日以下拘留，并处一千元以上二千元以下罚款；情节较轻的，处五日以上十日以下拘留，并处一千元以下罚款。 | `article47_established`, `article47_gates`, `article47_characterization`, `article47_mandatory_fine_floor_only_in_base_tier` |
+| 48 | 组织、胁迫未成年人在不适宜未成年人活动的经营场所从事陪酒、陪唱等有偿陪侍活动的，处十日以上十五日以下拘留，并处五千元以下罚款；情节较轻的，处五日以下拘留或者五千元以下罚款。 | `article48_established`, `article48_gates`, `article48_characterization` |
+| 49 | 胁迫、诱骗或者利用他人乞讨的，处十日以上十五日以下拘留，可以并处二千元以下罚款。 | `article49Paragraph1_established`, `article49Paragraph1_gates`, `article49Paragraph1_characterization` |
+| 49 | 反复纠缠、强行讨要或者以其他滋扰他人的方式乞讨的，处五日以下拘留或者警告。 | `article49Paragraph2_established`, `article49Paragraph2_gates`, `article49Paragraph2_characterization` |
+| 50 | 写恐吓信或者以其他方法威胁他人人身安全，公然侮辱他人或者捏造事实诽谤他人，捏造事实诬告陷害他人企图使他人受到刑事追究或者受到治安管理处罚，对证人及其近亲属进行威胁、侮辱、殴打或者打击报复，多次发送淫秽、侮辱、恐吓等信息或者采取滋扰、纠缠、跟踪等方法干扰他人正常生活，或者偷窥、偷拍、窃听、散布他人隐私六类行为之一的，处五日以下拘留或者一千元以下罚款；情节较重的，处五日以上十日以下拘留，可以并处一千元以下罚款。 | `article50Paragraph1_established`, `article50Paragraph1_gates`, `article50Paragraph1_characterization` |
+| 50 | 有第50条第1款第五项规定的滋扰、纠缠、跟踪行为的，除依照前款规定给予处罚外，经公安机关负责人批准，可以责令其一定期限内禁止接触被侵害人。 | `article50Paragraph2Ban_established`, `article50Paragraph2Ban_gates`, `article50Paragraph2Ban_characterization`, `article50_ban_requires_approval` |
+| 50 | 违反禁止接触规定的，处五日以上十日以下拘留，可以并处一千元以下罚款。 | `article50Paragraph2Violation_established`, `article50Paragraph2Violation_gates`, `article50Paragraph2Violation_characterization` |
+| 51 | 殴打他人，或者故意伤害他人身体的，处五日以上十日以下拘留，并处五百元以上一千元以下罚款；情节较轻的，处五日以下拘留或者一千元以下罚款。 | `article51Paragraph1_established`, `article51Paragraph1_gates`, `article51Paragraph1_characterization` |
+| 51 | 结伙殴打、伤害他人，殴打、伤害残疾人、孕妇、不满十四周岁的人或者七十周岁以上的人，或者多次殴打、伤害他人或者一次殴打、伤害多人三类情形之一的，处十日以上十五日以下拘留，并处一千元以上二千元以下罚款。 | `article51Paragraph2_established`, `article51Paragraph2_gates`, `article51Paragraph2_characterization` |
+| 52 | 猥亵他人的，处五日以上十日以下拘留；猥亵精神病人、智力残疾人、不满十四周岁的人或者有其他严重情节的，处十日以上十五日以下拘留。 | `article52Paragraph1_established`, `article52Paragraph1_gates`, `article52Paragraph1_characterization`, `article52_victim_category_gate` |
+| 52 | 在公共场所故意裸露身体隐私部位的，处警告或者五百元以下罚款；情节恶劣的，处五日以上十日以下拘留。 | `article52Paragraph2_established`, `article52Paragraph2_gates`, `article52Paragraph2_characterization` |
+| 53 | 虐待家庭成员、被虐待人或者其监护人要求处理，对未成年人、老年人、患病的人、残疾人等负有监护、看护职责的人虐待被监护、看护的人，或者遗弃没有独立生活能力的被扶养人三类行为之一的，处五日以下拘留或者警告；情节较重的，处五日以上十日以下拘留，可以并处一千元以下罚款。 | `article53_established`, `article53_gates`, `article53_characterization`, `article53_request_gate` |
+| 54 | 强买强卖商品，强迫他人提供服务或者强迫他人接受服务的，处五日以上十日以下拘留，并处三千元以上五千元以下罚款；情节较轻的，处五日以下拘留或者一千元以下罚款。 | `article54_established`, `article54_gates`, `article54_characterization` |
+| 55 | 煽动民族仇恨、民族歧视，或者在出版物、信息网络中刊载民族歧视、侮辱内容的，处十日以上十五日以下拘留，可以并处三千元以下罚款；情节较轻的，处五日以下拘留或者三千元以下罚款。 | `article55_established`, `article55_gates`, `article55_characterization` |
+| 56 | 违反国家有关规定，向他人出售或者提供个人信息的，处十日以上十五日以下拘留；情节较轻的，处五日以下拘留。 | `article56Paragraph1_established`, `article56Paragraph1_gates`, `article56Paragraph1_characterization`, `article56_sale_or_provide_independent` |
+| 56 | 窃取或者以其他方法非法获取个人信息的，依照第56条第1款的规定处罚：处十日以上十五日以下拘留；情节较轻的，处五日以下拘留。 | `article56Paragraph2_established`, `article56Paragraph2_gates`, `article56Paragraph2_characterization` |
+| 57 | 冒领、隐匿、毁弃、倒卖、私自开拆或者非法检查他人邮件、快件的，处警告或者一千元以下罚款；情节较重的，处五日以上十日以下拘留。 | `article57_established`, `article57_gates`, `article57_characterization` |
+| 58 | 盗窃、诈骗、哄抢、抢夺或者敲诈勒索的，处五日以上十日以下拘留或者二千元以下罚款；情节较重的，处十日以上十五日以下拘留，可以并处三千元以下罚款。 | `article58_established`, `article58_gates`, `article58_characterization` |
+| 59 | 故意损毁公私财物的，处五日以下拘留或者一千元以下罚款；情节较重的，处五日以上十日以下拘留，可以并处三千元以下罚款。 | `article59_established`, `article59_gates`, `article59_characterization` |
+| 60 | 以殴打、侮辱、恐吓等方式实施学生欺凌，违反治安管理的，公安机关应当依照本法、《中华人民共和国预防未成年人犯罪法》的规定，给予治安管理处罚、采取相应矫治教育等措施。 | `article60Paragraph1_established`, `article60Paragraph1_gates`, `article60Paragraph1_characterization`, `article60_dispositions_without_tier` |
+| 60 | 学校违反有关法律法规规定，明知发生严重的学生欺凌或者明知发生其他侵害未成年学生的犯罪，不按规定报告或者处置的，责令改正，对其直接负责的主管人员和其他直接责任人员，建议有关部门依法予以处分。 | `article60Paragraph2_established`, `article60Paragraph2_gates`, `article60Paragraph2_characterization` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Administrative.S046），全法共144条。在审专题第1至11、24条、第12至23、25条、第26、28至35条与第36至46条、既有登记第27条、传唤询问专题（第96条起）与条号转致专题不触碰；第61条起妨害社会管理与程序章不在本专题内。第47、50、51、53条引文止于镜像规范层所载冒号，列举行为据镜像条件字段逐项独立入参。并列行为、主体与处置逐项独立入参，析取与合取为强克莱尼语义，未定只在可能影响结果时传播；拘留以日计、罚款以整数分计，五日以下等未明示下限者下限以零计，情节档位未定时处罚档位未定；「可以责令」以资格确立入档、非必然处置，第60条未设处罚档次、附随处置入档。待法学复核：第47条恐怖残忍表演与强迫劳动认定，第48条不适宜未成年人活动场所与有偿陪侍等字范围，第50条禁止接触期限与第五项行为认定，第51条第1款轻档与第2款加重情形竞合，第52条其他严重情节，第53条监护看护等字范围，第55条民族歧视侮辱内容认定，第56条个人信息与国家有关规定范围，第58条哄抢抢夺界分，第60条学生欺凌认定与矫治教育措施内容。
+
+---
+
+## 治安管理处罚法处罚程序人身检查与生物样本、检查、扣押、鉴定与辨认
+
+《中华人民共和国治安管理处罚法》 · cn_04_046 · 2025年修订、2026年1月1日起施行本 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.ProcedureInspectionSeizure` · 命名空间 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.ProcedureInspectionSeizure`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 102 | 为了查明案件事实，确定违反治安管理行为人、被侵害人的某些特征、伤害情况或者生理状态，需要对其人身进行检查，提取或者采集肖像、指纹信息和血液、尿液等生物样本的，经公安机关办案部门负责人批准后进行；对已经提取、采集的信息或者样本，不得重复提取、采集；提取或者采集被侵害人的信息或者样本，应当征得被侵害人或者其监护人同意。 | `article102_established`, `article102_gates`, `article102_characterization` |
+| 103 | 公安机关对与违反治安管理行为有关的场所或者违反治安管理行为人的人身、物品可以进行检查；检查时，人民警察不得少于二人，并应当出示人民警察证。 | `article103Paragraph1_established`, `article103Paragraph1_gates`, `article103Paragraph1_characterization` |
+| 103 | 对场所进行检查的，经县级以上人民政府公安机关负责人批准，使用检查证检查；对确有必要立即进行检查的，人民警察经出示人民警察证，可以当场检查，并应当全程同步录音录像；检查公民住所应当出示县级以上人民政府公安机关开具的检查证。 | `article103Paragraph2_established`, `article103Paragraph2_gates`, `article103Paragraph2_characterization` |
+| 103 | 检查妇女的身体，应当由女性工作人员或者医师进行。 | `article103Paragraph3_established`, `article103Paragraph3_gates`, `article103Paragraph3_characterization` |
+| 104 | 检查的情况应当制作检查笔录，由检查人、被检查人和见证人签名、盖章或者按指印；被检查人不在场或者被检查人、见证人拒绝签名的，人民警察应当在笔录上注明。 | `article104_established`, `article104_gates`, `article104_characterization` |
+| 105 | 公安机关办理治安案件，对与案件有关的需要作为证据的物品，可以扣押；对被侵害人或者善意第三人合法占有的财产，不得扣押，应当予以登记，但是对其中与案件有关的必须鉴定的物品，可以扣押，鉴定后立即解除另行核验；对与案件无关的物品，不得扣押。 | `article105Paragraph1_established`, `article105Paragraph1_gates`, `article105Paragraph1_characterization` |
+| 105 | 其中与案件有关必须鉴定的物品已经扣押、鉴定完成的，应当立即解除扣押；鉴定仍在进行时不触发，鉴定完成未核时未定。 | `article105Paragraph1AppraisalRelease_established`, `article105Paragraph1AppraisalRelease_gates`, `article105Paragraph1AppraisalRelease_characterization` |
+| 105 | 对扣押的物品，应当会同在场见证人和被扣押物品持有人查点清楚，当场开列清单一式二份，由调查人员、见证人和持有人签名或者盖章，一份交给持有人，另一份附卷备查。 | `article105Paragraph2_established`, `article105Paragraph2_gates`, `article105Paragraph2_characterization` |
+| 105 | 实施扣押前应当报经公安机关负责人批准；因情况紧急或者物品价值不大，当场实施扣押的，人民警察应当及时向其所属公安机关负责人报告，并补办批准手续；公安机关负责人认为不应当扣押的，应当立即解除；当场实施扣押的，应当全程同步录音录像。 | `article105Paragraph3_established`, `article105Paragraph3_gates`, `article105Paragraph3_characterization` |
+| 105 | 对扣押的物品，应当妥善保管，不得挪作他用；对不宜长期保存的物品，按照有关规定处理；经查明与案件无关或者经核实属于被侵害人或者他人合法财产的，应当登记后立即退还；满六个月无人对该财产主张权利或者无法查清权利人的，应当公开拍卖或者按照国家有关规定处理，所得款项上缴国库。 | `article105Paragraph4_established`, `article105Paragraph4_gates`, `article105Paragraph4_characterization` |
+| 106 | 为了查明案情，需要解决案件中有争议的专门性问题的，应当指派或者聘请具有专门知识的人员进行鉴定；鉴定人鉴定后，应当写出鉴定意见，并且签名。 | `article106_established`, `article106_gates`, `article106_characterization` |
+| 107 | 为了查明案情，人民警察可以让违反治安管理行为人、被侵害人和其他证人对与违反治安管理行为有关的场所、物品进行辨认，也可以让被侵害人、其他证人对违反治安管理行为人进行辨认，或者让违反治安管理行为人对其他违反治安管理行为人进行辨认。 | `article107Paragraph1_established`, `article107Paragraph1_gates`, `article107Paragraph1_characterization` |
+| 107 | 辨认应当制作辨认笔录，由人民警察和辨认人签名、盖章或者按指印。 | `article107Paragraph2_established`, `article107Paragraph2_gates`, `article107Paragraph2_characterization` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Administrative.S046），全法共144条。在审专题第1至11、24条、第12至23、25条、第26、28至35条、第36至46条、第47至60条、第61至74条、第75至89条与第90至95条、既有登记第27条、传唤询问专题（第96至101、108至110条）与条号转致专题不触碰；第109条起决定程序与传唤询问专题在第109、110条重叠，故本专题改做其未覆盖的第102至107条。第102至106条部分引文分属镜像规范层多项规范、逐句子串拼合，第102条首句触发条件据镜像条件字段入参。并列主体、对象、情形与处置逐项独立入参，析取与合取为强克莱尼语义，未定只在可能影响结果时传播、不塌陷为否定；结论否定只表示本条该项处置未触发。满六个月以外部事实入参、不以天数近似。待法学复核：第102条等生物样本范围、第103条立即检查例外是否适用于公民住所、第105条必须鉴定物品登记义务与及时报告时限及满六个月起算点、第106条专门性问题范围。
+
+---
+
+## 治安管理处罚法处罚程序立案调查、证据、保密与回避
+
+《中华人民共和国治安管理处罚法》 · cn_04_046 · 2025年修订、2026年1月1日起施行本 · 核对 2026-12-18
+
+模块 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.ProcedureInvestigationRecusal` · 命名空间 `CnLaw.Semantics.Administrative.PublicSecurityPenalty.ProcedureInvestigationRecusal`
+
+| 条款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 90 | 报案、控告、举报、主动投案或者其他国家机关移送的违反治安管理案件，公安机关应当立即立案并进行调查；认为不属于违反治安管理行为的，应当告知报案人、控告人、举报人、投案人，并说明理由。 | `article90_established`, `article90_gates`, `article90_characterization` |
+| 91 | 公安机关及其人民警察对治安案件的调查应当依法进行，严禁刑讯逼供或者采用威胁、引诱、欺骗等非法手段收集证据。 | `article91Paragraph1_established`, `article91Paragraph1_gates`, `article91Paragraph1_characterization` |
+| 91 | 以刑讯逼供、威胁、引诱、欺骗等非法手段收集的证据，不得作为处罚的根据。 | `article91Paragraph2_established`, `article91Paragraph2_gates`, `article91Paragraph2_characterization` |
+| 92 | 公安机关办理治安案件，有权向有关单位和个人收集、调取证据；有关单位和个人应当如实提供证据。 | `article92Paragraph1_established`, `article92Paragraph1_gates`, `article92Paragraph1_characterization` |
+| 92 | 公安机关向有关单位和个人收集、调取证据时，应当告知其必须如实提供证据，以及伪造、隐匿、毁灭证据或者提供虚假证言应当承担的法律责任。 | `article92Paragraph2_established`, `article92Paragraph2_gates`, `article92Paragraph2_characterization` |
+| 93 | 在办理刑事案件过程中以及其他执法办案机关在移送案件前依法收集的物证、书证、视听资料、电子数据等证据材料，可以作为治安案件的证据使用。 | `article93_established`, `article93_gates`, `article93_characterization` |
+| 94 | 公安机关及其人民警察在办理治安案件时，对涉及的国家秘密、商业秘密、个人隐私或者个人信息，应当予以保密。 | `article94_established`, `article94_gates`, `article94_characterization` |
+| 95 | 人民警察在办理治安案件过程中，是本案当事人或者当事人的近亲属，或者本人或者其近亲属与本案有利害关系，或者与本案当事人有其他关系、可能影响案件公正处理的，应当回避；违反治安管理行为人、被侵害人或者其法定代理人也有权要求他们回避。 | `article95Paragraph1_established`, `article95Paragraph1_gates`, `article95Paragraph1_characterization` |
+| 95 | 人民警察的回避由其所属的公安机关决定；公安机关负责人的回避由上一级公安机关决定。 | `article95Paragraph2_established`, `article95Paragraph2_gates`, `article95Paragraph2_characterization` |
+
+所引原文逐字核对仓库固定镜像逐条规范层（CnLawNational.N.Administrative.S046），全法共144条。在审专题第1至11、24条、第12至23、25条、第26、28至35条、第36至46条、第47至60条、第61至74条与第75至89条、既有登记第27条、传唤询问专题（第96条起）与条号转致专题不触碰。第95条第1款引文止于镜像规范层所载冒号，列举情形据镜像条件字段逐项独立入参。并列来源、手段、对象、主体与处置逐项独立入参，析取与合取为强克莱尼语义，未定只在可能影响结果时传播、不塌陷为否定；结论否定只表示本条该项处置未触发。待法学复核：第90条「立即」时限认定与认为不属于违反治安管理行为的告知对象范围、第91条等非法手段范围、第93条「依法」是否同时限定两类来源与等证据材料范围及可以作为证据使用与采信关系、第95条同一人兼具公安机关负责人身份时两决定机关衔接。
+
+---
+
 ## 教育、身份与文化服务的适用边界
 
 表列版本来自全国目录，条号链接到锁定的条文，法名链接到政府发布的全文。事实均须核明，未知不作否定。年龄和年数按已满数计算，事件日序不含工作日折算、顺延和同日先后认定。各项只核所述要件。
@@ -31210,6 +31342,38 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 [CriminalPrincipalScope.lean](../CnLaw/Semantics/Criminal/GeneralProvisions/CriminalPrincipalScope.lean) 处理同一案件中已认定的事实。人数按人去重。第25条要求二人以上共同故意犯罪。共同过失排除在外，应负刑事责任的各按所犯罪行分别处罚。第26条第2款的集团认定另查三人以上、为共同实施犯罪而组成、组织较为固定三个条件。
 
 第26条第1、3、4款由 `classify` 和 `scope` 实现。组织、领导该犯罪集团进行犯罪活动的首要分子按集团所犯全部罪行处罚。该身份由外部认定，不能仅凭第97条所涉聚众犯罪中的首要分子身份或指挥某一罪行推定。其余在共同犯罪中起主要作用者按参与、组织、指挥的罪行并集处罚。各表均以犯罪事实编号，成员个人另犯之罪不自动进入集团表。`scope_iff` 按成员关系刻画去重结果，`empty_iff` 覆盖空输入及不适用分支。空表只表示本条未列出罪行，不推断无罪或免罚。
+
+---
+
+## 《刑法》第67条第1款自首与第68条立功的成立边界
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第六十七条第一款、第六十八条；配套核对[《最高人民法院关于处理自首和立功具体应用法律若干问题的解释》](https://wb.flk.npc.gov.cn/sfjs/PDF/d8c117cba58444b2b6df1c7aee834017.pdf)（法释〔1998〕8号，1998-05-09 施行）与[《最高人民法院关于处理自首和立功若干具体问题的意见》](https://www.court.gov.cn/fabu/xiangqing/2484.html)（法发〔2010〕60号，2010-12-22 印发）。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit` · 命名空间 `CnLaw.Semantics.CriminalSurrenderAndMerit` · 与既有 `CnLaw.Semantics.OtherOffenceDisclosure`（第六十七条第二、三款）互补，不重复。
+
+| 条款 / 依据 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 刑法 67(1) 自首成立 | 自动投案与如实供述自己的罪行两项同时成立才成立一般自首；任一要件否定即不成立，缺证保留未定。 | `art67p1_surrender_iff`, `art67p1_missing_auto_surrender`, `art67p1_unknown_truthful` |
+| 刑法 67(1) 从宽许可；1998 年解释 3；2010 年意见 8 | 自首成立时从轻、减轻许可成立；犯罪较轻另产生免除许可；均属“可以”，不解释为必须从宽。2010 年意见“一般应依法从轻、减轻”仅作辅助说明。 | `art67p1_leniency_iff`, `art67p1_leniency_missing_minor`, `art67p1_no_surrender_no_leniency` |
+| 2010 年意见 1（形迹可疑路径） | 仅因形迹可疑被盘问、教育后主动交代，且未发现与犯罪有关物品的，视为自动投案；发现与犯罪有关物品的，该路径不能认定自动投案。 | `art67_suspicious_route_iff`, `art67_suspicious_items_defeat` |
+| 1998 年解释 1(1)；2010 年意见 1（亲友送案路径） | 经亲友规劝、陪同投案，或亲友报案/通知后送去投案的，视为自动投案；亲友捆绑送案，或亲友带领侦查人员抓捕时无拒捕并如实供认的，不能认定自动投案，但可参照自首酌情从轻。三类事实分别记录，冲突输入不自动择一。 | `art67_relative_routes_iff`, `art67_relative_bound_delivery` |
+| 2010 年意见 2（主要犯罪事实） | 已交代犯罪情节重于未交代、或已交代数额多于未交代的，一般认定为如实供述主要犯罪事实；无法区分或数额相当的一般不认定；投案时未交代主要事实但在司法机关掌握主要事实之前主动交代的，认定。以非负整数权重比较数额或危害，等值默认不认定。 | `art67_main_facts_iff`, `art67_main_facts_edges` |
+| 2010 年意见 2（身份情况） | 身份等情况与真实情况有差别但不影响定罪量刑的，认定为如实供述；自动投案后隐瞒真实身份等情况且影响定罪量刑的，不能认定为如实供述。 | `art67_identity_truthful_iff` |
+| 1998 年解释 1(2)（翻供） | 自动投案并如实供述后又翻供的，原则上不能认定自首；一审判决前又能如实供述的，应当认定自首。 | `art67_recantation_iff`, `art67_recantation_edges` |
+| 1998 年解释 1(2)（共同犯罪） | 共同犯罪人除如实供述本人罪行，还须供述所知的同案犯；主犯还须供述所知其他同案犯的共同犯罪事实，才认定自首。主犯身份未定时保留未定。 | `art67_joint_principal_iff`, `art67_joint_nonprincipal_iff`, `art67_joint_unknown_principal` |
+| 刑法 68；1998 年解释 5（一般立功） | 揭发他人犯罪行为经查证属实、提供重要线索得以侦破其他案件、阻止他人犯罪活动、协助司法机关抓捕其他犯罪嫌疑人、其他有利于国家和社会的突出表现，任一成立即有立功表现。 | `art68_merit_iff`, `art68_merit_edges` |
+| 刑法 68；1998 年解释 7（重大立功） | 案件类重大表现（检举揭发重大犯罪、侦破重大案件重要线索、阻止重大犯罪、协助抓捕重大犯罪嫌疑人）须符合可能判处无期徒刑以上刑罚、案件在本省或全国有较大影响或其他案件标准之一；对国家和社会有其他重大贡献等非案件类表现不套用案件标准，单独成立即可认定重大立功。 | `art68_major_merit_iff`, `art68_major_merit_exact`, `art68_major_merit_negated_iff`, `art68_major_merit_edges`, `art68_other_major_contribution_independent` |
+| 2010 年意见 4（来源排除） | 通过非法手段、违反监管规定、职务获取或亲友提供的他人犯罪线索，不能认定有立功表现；三类排除均不成立时来源合规。 | `art68_merit_source_valid_iff`, `art68_merit_source_exclusion` |
+| 2010 年意见 5（协助抓捕） | 按安排约至指定地点、当场指认辨认、带领侦查人员抓获、提供司法机关尚未掌握的其他案件犯罪嫌疑人联络方式或藏匿地址等行为之一，并使司法机关抓获其他犯罪嫌疑人的，属于协助抓捕；仅提供基本情况或犯罪前、犯罪中掌握的同案犯联络方式、藏匿地址的，不能认定。 | `art68_assist_arrest_iff`, `art68_assist_basic_info_only`, `art68_assist_no_capture` |
+| 刑法 68 从宽许可 | 一般立功成立时，从轻、减轻许可成立；重大立功成立时，减轻、免除许可成立；均属“可以”。 | `art68_leniency_iff`, `art68_leniency_missing_major`, `art68_no_merit_no_leniency` |
+
+**未纳入本模块。** 刑法第六十七条第二、三款准自首与坦白（既有 `OtherOffenceDisclosure` 已覆盖）、第六十八条以外与自首立功相连的减刑假释裁量、2009 年职务犯罪特别意见（法发〔2009〕13号）、立功线索查证程序（2010 年意见 6）、证据材料审查（2010 年意见 7）、共同犯罪量刑平衡（2010 年意见 8 末段）、具体从宽幅度及个案裁量，以及“犯罪较轻”的实体标准均不在本模块定理范围内。
+
+**适用说明。** 2010 年意见第一部分“一般应依法从轻、减轻处罚”与刑法“可以”的规范关系、2010 年意见第二部分“一般认定/一般不认定”的例外空间、以及 1998 年解释“亲友规劝、陪同投案/送去投案”与 2010 年意见“亲友带领侦查人员抓捕”的实务边界，均在模块中保留分层，不写成已确认缺陷。模块主法源为 `cn_08_001`（`2024-03-01`），司法解释法源使用 `.pending` 明示文号与施行/印发日期，不冒充全国法律骨架编号。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/SurrenderAndMerit.lean --check-downstream`（抽样 24/24 与全量 48/48 个变异均被本模块定理或法源条号自检拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块所有引文逐字核对自 `corpus/criminal_law_general.md`、最高人民法院官网 2010 年意见页面及 1998 年司法解释官方文本；新增全国覆盖登记见 [`data/semantic_coverage/criminal-surrender-merit.json`](../data/semantic_coverage/criminal-surrender-merit.json)。
 
 ---
 
