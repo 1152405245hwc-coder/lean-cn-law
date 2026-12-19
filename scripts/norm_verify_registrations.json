@@ -60,6 +60,17 @@
       "sha256": "60f2a776f5c42086fc97155ffdfe1aa9db15a06e4db9acd79a73ba42116d2fd4"
     },
     {
+      "declaration": "NormSemanticsPilot.laborContractLaw",
+      "owner": "CnLaw.Generated.Social.NormVerify",
+      "law": "cn_06_018",
+      "edition": "2012-12-28",
+      "effective": "2013-07-01",
+      "items": "CnLawNational.N.Social.S018.items",
+      "statute": "CnLawNational.S.Social.S018.statute",
+      "fingerprint": "CnLawNational.S.Social.S018.sha256",
+      "sha256": "43d7b7b136747dac1c9dfde637ad1235ebad4979e6c88f5e12ab4206a48d3c62"
+    },
+    {
       "declaration": "NormSemanticsPilot.snapshot_cn_09_009",
       "owner": "CnLaw.Generated.Procedural.NormVerify",
       "law": "cn_09_009",
@@ -634,6 +645,27 @@
       "witnesses": [],
       "sources": [
         "NormSemanticsPilot.snapshot_cn_09_009"
+      ]
+    },
+    {
+      "module": "CnLaw.Generated.Social.NormVerify",
+      "imports": [
+        "CnLaw.Semantics.Social.LaborContract.FirstHireDoubleWage",
+        "CnLawNormVerify.LaborContractPilot"
+      ],
+      "checks": [
+        {
+          "function": "CnLawNormVerify.LaborContractPilot.firstHireChecks",
+          "arguments": [
+            {
+              "declaration": "NormSemanticsPilot.laborContractLaw"
+            }
+          ]
+        }
+      ],
+      "witnesses": [],
+      "sources": [
+        "NormSemanticsPilot.laborContractLaw"
       ]
     }
   ]
