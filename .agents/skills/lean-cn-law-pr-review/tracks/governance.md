@@ -16,4 +16,4 @@
 4. **命令真实性、链接完整与平台同步**：
    - 文档中所有 `python scripts/...` 示例命令与参数须和对应脚本真实 `argparse` 参数一致，可直接执行或清晰标出占位参数；
    - 全部 `.agents/skills/**/*.md` 与 `.github/PULL_REQUEST_TEMPLATE.md` 的相对路径、本仓 `blob/main/` 链接、标题锚点与 UTF-8/LF 卫生通过 `python -m unittest scripts/tests/test_contribution_brief.py scripts/tests/test_repo_infra.py`；
-   - 改动审查协议或入口工作流时，确认 `scripts/repo_rsi_digest.py` 解析契约与 `.agents/skills/README.md` 回放用例同步更新；改动 `docs/decisions.md` 时不篡改 `docs/audit-log.md` 或冻结历史归档；改动 `.github/CODEOWNERS` 时确认无全局 `*` 通配符且通过 `test_triage_and_rsi.py`。
+   - 改动审查协议或入口工作流时，核对新增必填证据是否已在输出模板中给出填写位置或就近提示，确认 `scripts/repo_rsi_digest.py` 解析契约与 `.agents/skills/README.md` 回放用例同步更新；改动 `docs/decisions.md` 时不篡改 `docs/audit-log.md` 或冻结历史归档；改动 `.github/CODEOWNERS` 时确认无全局 `*` 通配符且通过 `test_triage_and_rsi.py`。
