@@ -79,9 +79,9 @@ python scripts/preview_merge.py branch-a branch-b
 
 本节仅提供人类维护者视角的治理概览，**完整可执行细则、各专项清单与机器解析契约统一维护在 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md)（单一数据源，不在本手册重复抄写，避免上下文膨胀与口径漂移）**：
 
-1. **一审只读独立、按 diff 渐进披露**：实质性 PR 转为 `Ready for review` 后，由一名未参与撰写的独立审查者（人工或独立只读子智能体）对照最新 40 位 `HEAD` 审查完整差异——必查三项核心底线（**`Intent` 意图对齐**、**`System` 全系统对齐**、**`Safety` 安全与宪法底线**），并**仅加载本次 diff 实际命中的专项清单**（`S` 法律语义 / `K` Lean 内核 / `E` 工程数据与 CI / `W` 对外出版与双语站点 / `G` 治理与 Agent 协作；触及高影响路径时额外加载独立 **`High-Impact`** 清单），杜绝对纯文档或纯工程 PR 机械套用无关维度。
+1. **一审只读独立、按 diff 渐进披露**：实质性 PR 转为 `Ready for review` 后，由一名未参与撰写的独立审查者（人工或独立只读子智能体）对照最新 40 位 `HEAD` 审查完整差异——必查三项核心底线（**意图对齐**、**全系统对齐**、**安全底线**），并**仅加载本次 diff 实际命中的专项清单**（法律语义 / Lean 内核 / 工程与自动化 / 文档与站点 / 治理与协作；触及高影响路径时额外加载独立**高影响基建**清单），杜绝对纯文档或纯工程 PR 机械套用无关维度。
 2. **法学维护者零代码转译**：凡改动 Lean 法律语义，审查者须先输出平实中文《法条—前提—结论对照表》；若读到实务反例争议，须从反例回查法定前提并重跑原反例与正面场景。
-3. **可选流程改进建议（Micro-RSI）、作者整改闭环与审合一体收口**：每轮审查顺带判断是否暴露重复协作摩擦或文档/Skill 漂移，有实质发现才输出 1–3 条简洁建议。正式结论按 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md) 输出 `Independent PR Audit`（`VERDICT: CONVERGED` 或 `CHANGES_REQUIRED`，与 `scripts/repo_rsi_digest.py` 同步）；作者处理修改请求、CI 失败、合并冲突或生成物漂移时遵循 [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](../.agents/skills/lean-cn-law-pr-repair/SKILL.md) 在原分支复现根治并请求独立复审。具备合并权限的维护者（及其授权审查 Agent）在复审确认收敛、CI 全绿、0 未解决线程且无主干漂移后，按 [`lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步核实其余条件，及时合入或说明暂缓原因；GitHub 正式 `APPROVED`、独立审查收敛、CI 必需检查（`verify` / `verify-national`）与未解决异议仍分开追踪。
+3. **可选流程改进建议、作者整改闭环与审合一体收口**：每轮审查顺带判断是否暴露重复协作摩擦或文档/Skill 漂移，有实质发现才在 `**流程改进建议**` 中输出 1–3 条简洁建议。正式结论按 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md) 使用规范中文标签输出独立 PR 审查结论（`VERDICT: CONVERGED` 或 `CHANGES_REQUIRED`，与 `scripts/repo_rsi_digest.py` 同步，且向后兼容历史英文/单字母代号评论）；作者处理修改请求、CI 失败、合并冲突或生成物漂移时遵循 [`.agents/skills/lean-cn-law-pr-repair/SKILL.md`](../.agents/skills/lean-cn-law-pr-repair/SKILL.md) 在原分支复现根治并请求独立复审。具备合并权限的维护者（及其授权审查 Agent）在复审确认收敛、CI 全绿、0 未解决线程且无主干漂移后，按 [`lean-cn-law-pr-review/SKILL.md`](../.agents/skills/lean-cn-law-pr-review/SKILL.md) 第 6 步核实其余条件，及时合入或说明暂缓原因；GitHub 正式 `APPROVED`、独立审查收敛、CI 必需检查（`verify` / `verify-national`）与未解决异议仍分开追踪。
 
 ---
 

@@ -1,4 +1,4 @@
-# Track K — Lean 4 内核与形式化证明专项清单
+# Lean 内核专项清单
 
 > **仅当 PR 改动 `.lean`、`lakefile.toml`、`lean-toolchain` 或 `CnLawNormVerify/` 时读取本文件。**
 
