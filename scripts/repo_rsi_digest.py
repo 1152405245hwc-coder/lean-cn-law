@@ -2320,7 +2320,8 @@ def _evaluate_head_reviews(
         ):
             continue
         key = login.casefold()
-        if state == "COMMENTED":
+        # Parse an audit independently of the formal approval bit.
+        if state in ("COMMENTED", "APPROVED"):
             verdict, proto, hi_ok = _audit_details(review.get("body") or "", head)
         else:
             verdict, proto, hi_ok = ("", None, False)
@@ -2345,12 +2346,11 @@ def _evaluate_head_reviews(
     if not converged_entries:
         return (False, False, None, False, "NOT_APPLICABLE", False)
 
+    # A legacy audit from another reviewer cannot erase verified high-impact evidence.
+    if any(hi_ok for _, hi_ok in converged_entries):
+        return (True, True, "v2", True, "VERIFIED", False)
     if any(proto == "v1" for proto, _ in converged_entries):
         return (True, True, "v1", False, "NOT_APPLICABLE", False)
-
-    hi_verified = any(hi_ok for _, hi_ok in converged_entries)
-    if hi_verified:
-        return (True, True, "v2", True, "VERIFIED", False)
     if high_impact_needed is False:
         return (True, True, "v2", False, "NOT_REQUIRED", False)
     if high_impact_needed is True:
