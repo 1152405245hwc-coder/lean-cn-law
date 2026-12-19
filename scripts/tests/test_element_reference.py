@@ -94,6 +94,13 @@ class ElementReferenceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fresh source reading"):
             ref.label(samples)
 
+    def test_refusal_to_bear_liability_is_not_an_exemption(self):
+        refusal = self.by_article["cn_03_001", "1000"]["text"]
+        exemption = "因正当防卫造成损害的，不承担民事责任。"
+        self.assertNotIn("exemption", ref.annotate(refusal)["kind"])
+        self.assertIn("exemption", ref.annotate(exemption)["kind"])
+        self.assertIn("exemption", ref.annotate(refusal + exemption)["kind"])
+
     def test_multivalue_fields_boundaries_and_abstention(self):
         fields = self.by_article["cn_03_007", "250"]["fields"]
         self.assertEqual(fields["amt"], ["百分之五以上百分之十五以下", "五万元以上二百万元以下",
