@@ -7272,6 +7272,24 @@ The model leaves open whether risk alone supports settlement or liquidation. It 
 
 ---
 
+## Who must wait after a court ends execution of a reorganization plan?
+
+[PRC Enterprise Bankruptcy Law](https://xzfy.moj.gov.cn/c/2021-01-06/487747.shtml), Article 93(2)–(3), adopted 27 August 2006, effective 1 June 2007 (`cn_03_020`). Module `CnLaw.Semantics.CivilCommercial.Bankruptcy.PlanDistribution`, namespace `CnLaw.Semantics.Bankruptcy.PlanDistribution`.
+
+| Provision | Test and scope | Proofs |
+| --- | --- | --- |
+| 93(2) | Once the court terminates execution, adjustment commitments lapse and payments remain effective. Deduct plan payments from the original claim in fen. No balance is returned for an absent or unconfirmed order, a zero claim or payments exceeding the claim. | `account_unavailable`, `payment_preserved` |
+| 93(2)–(3) | For a reconciled account, the catch-up test requires a positive balance and a recovery rate no higher than any peer’s. These conditions suffice for that test. | `account_gate_iff` |
+| 93(3) | Universal equality blocks everyone if any two rates differ. Under catch-up, someone passes exactly when a balance remains. All who pass have the same rate. With a balance outstanding, the readings disagree on whether anyone passes exactly when rates differ. | `unequal_blocks_all`, `catchUp_exists_iff`, `tied_minima`, `disagreement_iff` |
+
+[An objection to screening item 17](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015999) questions whether lower-paid peers must also wait (`db18654231f3`). At recoveries of 20/100, 20/200 and 0/50, only the third creditor passes the catch-up test. At 5/50 the third ties with the second and both pass. Universal equality blocks all three in both rounds. Each reading remains `unverified`.
+
+Supply the full same-rank group for one round, including the claimant and unpaid peers. The model assumes cumulative payments divided by the original claim. Resolve invalid accounts before drawing group conclusions. The tests leave funding, actual payouts, restitution and security interests open.
+
+`lapse_exact` preserves all three states of the order. `equal_member_iff` and `catch_up_member_iff` test the unpaid share, membership and cross products for each person. `reading_correspondence` fixes both candidates’ scope and result, and `order_invariant` proves that reordering preserves each person’s result. With 1/3 and 2/6, the 2/6 record qualifies under both readings in either position.
+
+---
+
 ## Redemption of pledged property or property held under a lien
 
 `CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyRedemption.lean` covers both paragraphs of [Enterprise Bankruptcy Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html) Article 37 (adopted in 2006, effective 1 June 2007). It concerns the administrator recovering the debtor’s property. Under `outside_iff`, `assess` returns `none` exactly when the court has yet to accept the petition, the security interest is invalid, the secured claim is zero or the current market value is unknown.
@@ -7575,6 +7593,28 @@ Articles 16 and 17 of the [Supreme People's Court Interpretation (II) on the App
 | Missing, disputed or established attribution to the lessee | `Finding.review` | `unresolved_cause`, `attributable_review` |
 
 The second clause does not repeat the attribution language of the first. If the event defeats the purpose but attribution is unknown, disputed or established against the lessee, termination awaits legal review. The equivalence in `termination_iff` describes positive model outputs only. It does not establish a statutory prerequisite of rent relief for termination.
+
+---
+
+## Civil Code Arts. 147, 148 and 151: material mistake, party fraud and manifest unfairness as grounds for revocation
+
+The [Civil Code of the PRC](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml) (adopted 2020-05-28, effective 2021-01-01, `cn_03_001`), Articles 147, 148 and 151: material mistake, fraud by one party, and manifest unfairness as grounds for revocation. Third-party fraud (Article 149), duress (Article 150) and revocation periods (Article 152) are covered by the existing `ThirdPartyFraudVoidable`, `DuressRevocableWindow` and `CivilTimeLimits` modules and are not duplicated here.
+
+Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` · namespace `CnLaw.Semantics.CivilCommercial.VoidableGrounds`.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 147 (material mistake) | A misunderstanding, materiality of the mistake, and the act being based on that mistake must all hold for the actor's right of revocation. | `art147_mistake_iff`, `art147_mistake_exact`, `art147_mistake_negated_iff`, `art147_mistake_edges` |
+| Article 148 (party fraud) | Fraud by one party, causing the other to act against true intent, and performance of the juristic act must all hold for the defrauded party's right of revocation. | `art148_party_fraud_iff`, `art148_party_fraud_exact`, `art148_party_fraud_negated_iff`, `art148_party_fraud_edges` |
+| Article 151 (manifest unfairness) | Taking advantage of the other party's distress or lack of judgment, that exploitation causing the act to be manifestly unfair at formation, and performance of the juristic act must all hold; either distress or lack of judgment suffices, but the exploitation must cause manifest unfairness at formation. | `art151_unfairness_iff`, `art151_unfairness_exact`, `art151_unfairness_negated_iff`, `art151_causation_edges`, `art151_unfairness_edges` |
+
+**Outside this module.** The object and materiality of mistake, concrete findings of fraudulent intent and causation, acting against true intent, findings of distress/lack of judgment/manifest unfairness and Article 151 causation, burden of proof, revocation procedure, the Article 152 period and consequences after revocation (Article 155 et seq.) are external norms or adjudicator findings.
+
+**Scope note.** The module states only the statutory elements and the resulting right of revocation for the three grounds, distinguishing establishment of the ground, continued existence of the right and actual revocation; it does not decide whether the right survives the Article 152 period or whether a court or arbitral tribunal actually revokes the act, and does not assess restitution, compensation or fault liability after revocation, does not expand Article 151's “other circumstances” beyond the listed examples, and leaves third-party fraud, duress and limitation periods outside. None of these are stated as legislative defects.
+
+**Verification.** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds`; `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module; `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/VoidableGrounds.lean --check-downstream` kills 8/8 exhaustive mutants (0 survived); `#print axioms` for its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/civil_code_general.md`; national coverage entries are in [`data/semantic_coverage/civil-voidable-grounds.json`](../../data/semantic_coverage/civil-voidable-grounds.json).
 
 ---
 
@@ -10408,6 +10448,26 @@ Certified boundary note: Art. 50(1) and (2) set administrative fine ceilings of 
 - Article 23(1) concerns quality, performance, use and useful life. Check the duty separately from the missing attribute. Article 24 requires independent findings of nonconformity. Neither the guarantee nor the [burden of proof under 23(3)](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/Defect.lean) establishes it alone. Services and [no-reason returns under Article 25](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/OnlineReturns.lean) fall outside this inquiry.
 - Determine applicable national rules and valid agreements first, preserving uncertainty over conflicts or validity. Under Article 18 of the [Implementing Regulations](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2024/art_0aea188276a44f0baf940ab95ee00e0a.html), effective 1 July 2024, separately examine minimum periods, installation, restart after replacement, time spent on repairs and refund amounts. The model covers the ordinary receipt-based fallback. Grounds for rescission, promptness and expense necessity require external findings.
 - Under the ordinary rules in [Civil Code](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html) Articles 200–204 and 1259, counting starts the next day and includes day seven through its cutoff. Supply Gregorian ordinals, a holiday-adjusted endpoint and whether the applicable cutoff has passed to the [time comparison](../../CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean). For same-day action confirm receipt came first. Use `none` for unknown dates and receipt plus seven if no extension applies.
+
+---
+
+## How does a refund in two instalments differ from a single full refund?
+
+[Article 18(2) of the Regulations for Implementing the Law of the PRC on the Protection of Consumer Rights and Interests](https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml) (State Council Order No. 778, promulgated 15 March 2024, effective 1 July 2024) maps to `returnSettlement` in [ReturnSettlement.lean](../../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ReturnSettlement.lean).
+
+A receipt shows RMB 100 and the consumer paid RMB 80. If the trader fails to prove the difference and refunds RMB 80 followed by RMB 20, the initial shortfall is RMB 20 and the remaining balance is zero. With proof, a single RMB 80 refund suffices. The same pricing rule applies when the actual price is higher.
+
+| Check | Result | Lean evidence |
+| --- | --- | --- |
+| Applicability | The trader performs a return obligation under national rules or an agreement with the consumer. Negative and unresolved findings remain distinct and neither yields amounts. | `applies_iff`, `no_basis_no_amount` |
+| Price evidence | Confirmed failure to prove a difference leaves the receipt price controlling even if the actual price is missing. Other cases reuse `refundPrice`. Equal prices resolve uncertain proof. Different prices with unresolved proof leave the amount open. | `invoice_basis`, `proven_difference`, `equal_prices`, `uncertain_difference`, `missing_actual`, `missing_invoice` |
+| Refund history | Missing records differ from a confirmed empty history. Compare the first positive refund and the total with the amount due. Excess payments leave zero shortfall. | `missing_records`, `first_le_sum`, `single_payment_iff`, `split_refund`, `balance_le_initial` |
+
+This reading treats the second sentence as changing the price basis while retaining the single-payment requirement. Group transfers across channels into verified refund events in chronological order. Amounts are in fen. The shortfalls describe the record at review time and leave entitlement, lateness and treatment of excess payments open.
+
+`settlement_exact` gives both exact shortfalls for any sequence of refunds and all evidence states under statutory, agreed and concurrent grounds. With only an agreement, a proven difference, a receipt for 120 fen and 90 fen paid, refunds of 40 and 50 fen leave first and cumulative shortfalls of 50 and 0 fen. Swapping the prices gives 80 and 30 fen.
+
+`basis_exact` and `basis_negated_iff` show that prices and refund records do not affect the status of the grounds for a return. A negative result requires and follows from a negative finding on trader status or on both statutory and contractual grounds. With only contractual grounds established, unverified and disproved trader status both leave the amount absent. The former remains unresolved.
 
 ---
 
@@ -26847,6 +26907,25 @@ Article 21 does not settle the Article 20 inquiry. Article 17 of the regulation 
 
 ---
 
+## Museum acquisitions, exhibitions and commercial activities
+
+[Regulations on Museums](https://xzfg.moj.gov.cn/front/law/detail?LawID=418), State Council Order No. 659, promulgated 2015-02-09 and effective 2015-03-20. Module `CnLaw.Semantics.Administrative.Museum.Penalties`, namespace `CnLaw.Semantics.Museum.Penalties`. Assess established facts separately for museums within scope. An unknown gain cannot be entered as zero.
+
+| Provision | Result | Proof |
+| --- | --- | --- |
+| 39 | Unclear or unlawful provenance requires acquisition. A serious adverse impact caused by the exhibition theme or content independently triggers the provision. | `article39_iff` |
+| 40(1)–(2) | Commercial activity involving only cultural relics in the collection refers out to cultural heritage rules. Commercial activity involving non-relic collection items independently triggers paragraph 2. | `relics_only`, `non_relic_measures` |
+| 19(2), 40(2) | Article 19 separately prohibits departing from the museum’s purpose and harming visitors’ interests. Article 40 lists the two together. Requiring either breach or both changes the outcome exactly when another business activity breaches just one duty and there is no trade in non-relic collection items. Both readings await review. | `other_business`, `business_split` |
+| 39, 40(2) | A trigger entails correction and a fine of RMB 5,000–20,000 at zero gain or two to five times positive gain plus confiscation of the gain. In serious cases the registration authority revokes registration. | `no_measures_iff`, `measures_exact` |
+| Same | Compared with zero gain, the minimum fine drops for positive gains below RMB 2,500 and the maximum drops below RMB 4,000. For positive gain the ranges intersect exactly from RMB 1,000 through 10,000 inclusive. | `endpoint_drops`, `shared_fine_iff` |
+| Same | In whole fen, confiscation plus the maximum fine stays below RMB 5,000 for positive gains through RMB 833.33. At RMB 833.34 the sum is RMB 5,000.04. | `confiscation_plus_max` |
+
+This extends the [Article 39](https://lean-cn-law.com/review.html#6d77a43c21d6) and [Article 40](https://lean-cn-law.com/review.html#34029c7cc073) leads using `museumReg_art39_art40_complete_inversion`. Even one fen of gain yields a fine of two to five fen. Neither provision specifies a fixed band for small positive gains. The comparison covers statutory ranges only. Individual discretion, relief, jurisdiction, concurrent violations and overall severity remain outside scope. The two readings warrant review under the Article 40 lead. No divergence in practice is presumed.
+
+Under Article 40, trading in both classes of objects still triggers the referral for cultural relics (`referral_iff`). With no business activity, neither sanction reading applies. For all inputs, `business_iff` characterizes each outcome and `candidate_directions` fixes the scope of each candidate and its corresponding result.
+
+---
+
 ## National Intelligence Law: Authority Gates, Safeguards, and Liability Routing (Arts. 5, 15–19, 23–25, 28–32)
 
 `CnLaw/Semantics/Administrative/NationalIntelligence/NationalIntelligence.lean` provides a pure Lean 4 formalization (23 public theorems, zero `sorry`, zero custom axioms) of the National Intelligence Law of the PRC (`cn_04_065`, enacted 27 June 2017, effective 28 June 2017; amended and effective 27 April 2018; official NPC text at `http://www.npc.gov.cn/npc/c2/c30834/201905/t20190521_281475.html`, verified verbatim against the pinned mirror `lexifina/china-law@8cfb75cf` with zero textual discrepancies). It models the enactment/amendment timeline, the three statutory intelligence agencies, differentiated procedural gates for intelligence powers, duties arising from priority use or requisition, internal secrecy and safeguard boundaries, and Chapter IV liability routing and authority asymmetries.
@@ -31897,6 +31976,18 @@ Article 3(2) defines home leave as reunion time and grants travel leave separate
 
 ---
 
+## Housing provident fund contributions after an employer’s finances improve
+
+The model covers Article 20(2) of the [Housing Provident Fund Management Regulations](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm). The third revision of the regulations was issued on 10 August 2026 and took effect on 20 September 2026. [Recovery](../../CnLaw/Semantics/Social/HousingProvidentFund/Recovery.lean) uses the approval test from [Relief](../../CnLaw/Semantics/Social/HousingProvidentFund/Relief.lean). It pairs a rate reduction with a later increase and a deferral with a catch-up payment. Review by the centre alone does not grant relief. Approval by the centre requires separate verification of delegation and the applicability of [item 4 of Jian Jin [2018] No. 45](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html).
+
+- Suppose an approved rate reduction cuts one period’s contribution from 100 to 80 fen. The employer defers another period’s 100 fen with approval. After its finances improve, it raises the rate and pays 99 fen towards the deferral. One fen remains. The 20 fen saved in the first period does not automatically enter the deferred balance. With review alone, the original second-period contribution stays at 100 fen (`reduction`, `approval_to_payment`, `unapproved`).
+- If improvement remains unverified, the balance still shows one fen and the trigger for repayment remains unresolved. Exact payment clears the balance. Across distinct periods, the total reaches zero exactly when credited payments cover each approved deferral (`one_short`, `full_credit`, `balance_zero_iff`).
+- Each period covers one application for the full contribution, implemented as approved. Improvement, adequacy of the rate increase and payment allocation require external findings. The model sets no target rate or deadline, makes no automatic offsets across periods and infers neither lateness nor other arrears from the balance.
+
+`deferred_exact` gives all four fields for every approved deferral. `balance_exact` sums positive differences from raw amounts per period. `recovery_exact` checks both entry points. Crediting 98 of 100 fen leaves 2 fen with the improvement condition unresolved. A 3-fen excess in another period does not offset those 2 fen. A third shortfall of 3 fen brings the total to 5.
+
+---
+
 ## Work injuries, periods away on duty and unrelated personal activities
 
 [WorkActivity](../../CnLaw/Semantics/Social/WorkInjury/WorkActivity.lean) checks Articles 4–5 of the [Supreme People's Court Provisions on Administrative Cases Involving Work Injury Insurance](https://www.court.gov.cn/fabu/xiangqing/6775.html) (Fa Shi [2014] No. 9, effective September 1, 2014). Each check concerns judicial support for a particular determination already made by the social insurance authority.
@@ -32222,6 +32313,25 @@ Use evidence for the same project, person or accident. An inapplicable, inconsis
 - The [Coal Mine Safety Regulation](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/xzfg/202602/t20260203_594029.shtml), effective 2024-05-01, specifies provincial review and owner responsibility for organizing acceptance and its results in Articles 14 and 16. The difference in roles awaits legal review. The model infers neither priority nor transfer of powers. Article 48 adds procedures after a shutdown for rectification. Removing hazards under Article 39 is only a prerequisite.
 - Article 83 of the Work Safety Law separately addresses personnel at the scene and the officer receiving the report. Article 59.1 of the coal regulation requires reports to local emergency management, the department supervising coal mine safety and the local mine safety inspectorate. The comparison tests only the enterprise’s reporting trigger. Article 36 returns rescue duty, casualty reporting duty, and whether reporting was both required and performed as specified. A negative last result alone cannot establish failure to report. Immediacy is assessed externally without a fixed hour count.
 - The national audit already addresses responsibility for investigating ordinary accidents under Article 37. Article 60 of the coal regulation allocates investigations by severity. The national mine safety inspectorate and its local offices organize the investigation and handling of major, relatively major and ordinary accidents in accordance with the Regulations on the Reporting, Investigation and Handling of Production Safety Accidents. This topic does not repeat or register Article 37 or directly apply the prior result to coal mines.
+
+---
+
+## Normal labour and pay components in a minimum wage check
+
+[Minimum Wage Provisions](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230630480094696.pdf), Ministry of Labour and Social Security Order No. 21, issued 20 January 2004 and effective 1 March 2004, Articles 3, 5 and 12. The [Lean model](../../CnLaw/Semantics/Social/WagePayment/MinimumWageComponents.lean) checks one full month or one hour in integer fen.
+
+Suppose a full-time employee takes statutory paid annual leave and the monthly floor is CNY 2,000. Eligible wages of CNY 1,999.99 still fall one fen short even with one fen in overtime pay. If two records describe the same allowance as night work and heat exposure, it is excluded once.
+
+| Provision | Check | Theorems |
+|---|---|---|
+| Arts. 3 and 12(3) | Contractual work within the applicable hours, qualifying statutory leave and lawful social activities during statutory hours qualify. Only failure attributable to the worker triggers the exception. Other causes require separate rules. Unknown facts remain unresolved. | `deemed_normal`, `exception_iff`, `no_service` |
+| Art. 5 | Use monthly rates for full-time employment and hourly rates for part-time employment. Missing or zero rates and mismatched units yield no figure. | `floor_pending_iff`, `gap_pending_iff` |
+| Art. 12(1) | Exclude overtime, special working condition allowances and statutory welfare benefits from wages due. Count matching entries once per ID. Equal amounts under distinct IDs remain separate. Conflicting amounts or inclusion decisions require review. | `duplicate_ignored`, `conflicting_rows_pending`, `excluded_cannot_fill`, `meets_iff` |
+| Art. 12(2) | For piecework, commissions and similar forms with verified scientific and reasonable quotas, check actual pay separately using the same exclusions as a modelling assumption. Unverified or unreasonable quotas leave the wages-due check intact. Ordinary time pay uses paragraph 1 alone. | `quota_comparison`, `due_independent`, `paid_pending_iff` |
+
+Verify coverage, work facts, local rates and local rules externally. Split mixed items and reconcile IDs by worker, period and underlying item. Missing statements and classifications remain unresolved. A confirmed empty statement totals zero. A zero gap meets the floor. The gap alone establishes neither arrears nor damages. Locality selection, partial-period conversions and deductions are outside scope.
+
+`monthly_exact` and `hourly_exact` preserve the positive rate selected regardless of the other field. `selected_payment` connects that rate, the statement units and the quota condition to both amounts. With rates of 200,000 fen per month and 2,000 fen per hour, amounts of 199,999 and 1,999 fen each fall short by one fen in the correct unit. An hourly comparison with a monthly amount due leaves only that result unresolved if the paid statement is valid.
 
 ---
 
@@ -32633,6 +32743,25 @@ The two proofs exclusive to technical rules have no separate statutory registrat
 
 ---
 
+## Checking unpaid unemployment benefits across successive returns to work
+
+[Social Insurance Law](https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1723.html), Article 46 (amended 2018-12-29, `cn_06_020`), [Unemployment Insurance Regulation](https://xzfg.moj.gov.cn/front/law/detail?LawID=517), Article 17 (State Council Order 258, effective 1999-01-22), and [Measures for Claiming and Paying Unemployment Benefits](https://rsj.liaoyuan.gov.cn/xxgk/zcwj/202605/t20260521_737509.html), Article 15(2) (third revision, 2024-06-14).
+
+Module `CnLaw.Semantics.Social.UnemploymentInsurance.RepeatClaim` · Namespace `CnLaw.Semantics.UnemploymentRepeatClaim`
+
+These checks cover ordinary claims after prior receipt, involuntary job loss, registration and a confirmed intention to seek work. The model combines periods under the Law. The Regulation and Measures permit combination. Local awards require independent evidence even when within national limits.
+
+| Check | Test | Theorems |
+| --- | --- | --- |
+| Fresh contributions | After at least one year, validate the new award before adding the balance. With 59 new months, a 13-month award requires review. Reusing 12 past contribution months would let it pass. | `combined_record_iff`, `reused_credit_iff` |
+| Return to work | Paid and unpaid months must sum to the capped award. Excess payments require review. | `next_balance_iff`, `overpayment_invalid_iff` |
+| Short spell | When work resumed during receipt, both work and new contributions lasted less than a year and no new award was entered, only a positive balance can resume. | `short_resume_iff` |
+| Using the uncapped sum | The overstatement equals the smaller of the previous excess and the room below the new cap. At the cap, totals alone cannot reveal it. | `excess_visible_iff`, `carried_excess_exact` |
+
+A balance of 14 months plus 12 new months yields 24 after capping. Five paid months leave 19. Recording 21 instead raises the next total from 23 to 24 with four new months. With five new months both totals are 24. This synthetic test cannot establish duplicate entries without actual records.
+
+---
+
 ## When must a union participate in investigations and negotiations?
 
 [Trade Union Law of the People’s Republic of China](https://fgw.sh.gov.cn/cmsres/a5/a5f076bdd04149498bc651dec82c681b/b7ed9c73b2a91b1dec794c231775af3b.pdf) · `cn_06_006` · [amended 2021-12-24, effective 2022-01-01](https://gsswtzb.gov.cn/theme/show-5214.html). On 2026-12-17 the quoted passages matched the fixed mirror `lexifina/china-law@8cfb75cf/法律/工会法`. The [2026-08-28 catalogue](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html) records this amendment. The [2026-11-06 decision](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) does not cover this law. No later amendment or repeal was found.
@@ -32700,6 +32829,34 @@ Each inquiry concerns the same person and event. Supply unknown values for unver
 
 ---
 
+## Withholding, pay reductions and loss compensation in one pay month
+
+[DeductionGrounds](../../CnLaw/Semantics/Social/WagePayment/DeductionGrounds.lean) covers Articles 15–16 of the [Interim Provisions on Wage Payment](https://www.bjxch.gov.cn/file/20231121/1700536819294067507.pdf#page=267) (Ministry of Labor No. 489 of 1994, effective January 1, 1995) and section III of the [Supplementary Provisions](https://www.sz.gov.cn/zfgb/2002/gb298/content/post_4969442.html) (No. 226, May 12, 1995).
+
+Section III follows [page 270 of the Xicheng government compilation](https://www.bjxch.gov.cn/file/20231121/1700536819294067507.pdf#page=270). The notice is dated May 12. The [Ministry’s distribution record](https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/flfggfxwj/gfxwj/202210/P020221031792812163705.pdf#page=5) gives May 18. Neither date establishes when the provisions took effect.
+
+Check Article 2 first. Domestic enterprises and individual economic organizations must have a labor relationship with the worker. State organs, public institutions and social organizations must have a labor contract relationship with the worker. Check each payment separately. Unresolved facts remain open unless the known facts determine the outcome.
+
+| Question | Proof and limits |
+| --- | --- |
+| Does Article 15 cover this withholding? | `withholding_iff` covers income tax remittance, the worker’s own social insurance contributions, child or parental support subject to a court judgment or ruling requiring withholding, and other fees deductible under laws or regulations. A support obligation alone does not meet the third ground. |
+| Is the reduction expressly excluded from improper deductions? | `reduction_iff` checks explicit provisions in national laws or regulations, a lawfully concluded labor contract, or lawfully adopted workplace rules approved by the workers’ congress. It also covers corresponding reductions for personal leave and similar reasons. Item (4) applies when the enterprise’s total payroll is tied to its economic results, those results decline, wages must therefore fall, and pay remains at or above the local minimum wage. A missed match leaves entitlement and justification open. |
+| Does Article 16 support the positive monthly total? | `compensation_iff` requires actual economic loss to the employer caused by the worker and a relevant compensation clause in the labor contract. The total must fit both the verified amount due and 20% of monthly wages while preserving the local monthly minimum. Other grounds for pay reductions cannot supply the clause. |
+
+At the time of calculation, add any new liability to the opening balance and subtract payments made outside payroll. Count deductions already made this month only in the payroll total. `compensation_ledger_iff` proves that both kinds of payment together must fit the total liability. With the wages and minimum below, a newly confirmed CNY 1,000 debt can support a CNY 100 deduction. A CNY 1,000 debt already paid in full outside payroll cannot. The calculation does not decide whether earlier deductions were justified when made.
+
+Amounts use integer fen. With wages of CNY 3,000, a local minimum of 2,600 and a verified liability of 1,000, the percentage cap allows 600 but the floor allows only 400. After 300, another 100 fits and 100.01 fails. Even with no further deduction, `already_excessive` detects a prior excess. A zero minimum signals missing information. A zero total falls outside the positive deduction test and carries no finding of illegality.
+
+The model checks one compensation obligation at a time. If several debts exist, verify liability and the amount due separately, then apply the percentage cap and minimum wage floor to all compensation deductions for the employee in that month. Two CNY 300 deductions that pass in isolation would exceed the shared CNY 400 limit in this example.
+
+Even with an unverified minimum, `compensation_negated_iff` and `excessive_total` rule out known excesses. With wages of CNY 3,000 and a verified liability of 1,000, a prior deduction of 600.01 exceeds 20% even if nothing is added. With a verified liability of 1, another 0.01 after deducting 1 exceeds the balance. Under `unknown_standard`, the result stays open exactly when the total is positive, both limits are met and none of causation, actual loss or the contract clause has been ruled out. A verified minimum also rules out deductions that leave pay below that minimum.
+
+The wage base, liability, amount due and local standard require external verification. The cap proofs reuse the [LossDeduction](../../CnLaw/Semantics/Social/WagePayment/LossDeduction.lean) cap. The model leaves payment ordering, tax and contribution amounts and local rules open.
+
+`withholding_negated_iff` and `reduction_negated_iff` characterize exclusion of all listed grounds. With every other ground ruled out, an unknown personal insurance share or unknown employee congress approval leaves the respective conclusion open. An independently established tax remittance or express lawful contract term suffices even while the other ground is unresolved.
+
+---
+
 ## Equal treatment at work, maternity and contract expiry
 
 [Law of the PRC on Protection of Women’s Rights and Interests](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html) (revised 2022-10-30, effective 2023-01-01, `cn_06_007`). Module and namespace `CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry`.
@@ -32739,6 +32896,29 @@ Module and namespace `CnLaw.Semantics.Social.WomenRightsProtection.Safeguards`
 Article 64 matches [Civil Code Article 1082](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html). Following Articles 201–203 as a counting convention, the verified last day counts within the period. Input 0 means no prior event, 1 the first calendar month after the event. Check months 11, 12, 13 and 5, 6, 7 respectively. The caller verifies commencement, corresponding dates, month ends and any applicable extension. Missing month evidence leaves that window open. The model takes no raw dates.
 
 Each check assumes the specified actor. Unverified or conflicting evidence stays unknown. A negative result concerns only the condition tested. Article 24 omits concealment and cooperation, Article 25 covers only the indicated items, and Article 67 excludes distribution sanctions. No legislative defect is asserted.
+
+---
+
+## Which commuting injuries changed status after the Work Injury Insurance Regulation was amended?
+
+[CommuteRevision](../../CnLaw/Semantics/Social/WorkInjury/CommuteRevision.lean) compares Articles 14(6) and 16 of the [2003 historical text](https://www.shanghai.gov.cn/nw9813/20200906/0001-9813_701.html) (State Council Order 375, effective 1 January 2004) and the [2010 revision](https://www.shanwei.gov.cn/swrsj/zcfg/content/post_289540.html) (Order 586, effective 1 January 2011). Items 7 and 8 of the amendment changed accident categories, responsibility and exclusions together.
+
+Assume an employee was injured on the commute and only the exclusions shown in the table apply. If the commuting requirements alone fail, other grounds under Article 14 or 15 may still apply. In both versions, an established Article 16 exclusion bars recognition of the same injury under either article, including treatment as a deemed work injury.
+
+| Established facts | 2003 | 2010 |
+| --- | --- | --- |
+| Motor vehicle traffic accident, employee primarily responsible | Pass | Fail |
+| Bicycle-only traffic accident, employee not primarily responsible | Fail | Pass |
+| Motor vehicle traffic accident, employee not primarily responsible | Pass | Pass |
+| Third row with injury caused by a negligent crime | Fail | Pass |
+| Third row with injury caused by an intentional crime | Fail | Fail |
+
+- `incomparable` uses the first two rows to disprove both inclusions. `gained_iff` and `lost_iff` characterize both directions exactly. Accident categories may overlap and cannot be inferred solely from the employee’s mode of travel. `revised_iff` applies the responsibility test to traffic, urban rail, passenger ferry and train accidents.
+- `historical_bar_iff` and `revised_bar_iff` cover all exclusions. The original text addresses harm caused by crime, public security violations or drunkenness. The revision lists intentional crime, drunkenness or drug use. Both cover self-harm and suicide. Each input denotes an established ground in this case. A past conviction or history of drug use alone is insufficient. Verify causation separately when applying the [ministry’s third implementation opinion](https://chinajob.mohrss.gov.cn/h5/c/2025-11-21/464912.shtml). Grounds may overlap.
+- For the four supported administrative findings under Article 6 of the [SPC interpretation](https://www.court.gov.cn/fabu/xiangqing/6775.html) (effective 1 September 2014), `existing_model_bridge` reuses the existing commute model only for the revision. Article 1 addresses documentary evidence, rebuttal and specific evidence for intentional crime. If documents are missing or unclear and the agency has made a finding, courts must review the evidence. `fault_decisive_iff` compares the two possible findings without presuming absence of fault.
+- Under the amendment’s final paragraph, `transition` applies the revision to accidents since the original regulation took effect if recognition was still pending on 1 January 2011. Completed cases are historical comparisons only. Reopening and annulment are outside scope.
+
+`evidence_exact` gives both outcomes in order for every route, accident and exclusion input. For an on-route passenger ferry accident without exclusions, only the second outcome passes. With the trip off route or the drug-use exclusion established, both fail. `route_exact` and `transition_exact` check the route and transition entry points for all inputs.
 
 ---
 

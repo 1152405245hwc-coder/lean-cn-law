@@ -2313,6 +2313,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Meteorology.Services.separate_audiences
 #print axioms CnLaw.Semantics.Meteorology.Services.specialist_iff
 #print axioms CnLaw.Semantics.Meteorology.Services.uncertain_background
+-- CnLaw.Semantics.Administrative.Museum.Penalties
+#print axioms CnLaw.Semantics.Museum.Penalties.article39_iff
+#print axioms CnLaw.Semantics.Museum.Penalties.business_iff
+#print axioms CnLaw.Semantics.Museum.Penalties.business_split
+#print axioms CnLaw.Semantics.Museum.Penalties.candidate_directions
+#print axioms CnLaw.Semantics.Museum.Penalties.confiscation_plus_max
+#print axioms CnLaw.Semantics.Museum.Penalties.endpoint_drops
+#print axioms CnLaw.Semantics.Museum.Penalties.measures_exact
+#print axioms CnLaw.Semantics.Museum.Penalties.no_measures_iff
+#print axioms CnLaw.Semantics.Museum.Penalties.non_relic_measures
+#print axioms CnLaw.Semantics.Museum.Penalties.other_business
+#print axioms CnLaw.Semantics.Museum.Penalties.referral_iff
+#print axioms CnLaw.Semantics.Museum.Penalties.relics_only
+#print axioms CnLaw.Semantics.Museum.Penalties.shared_fine_iff
 -- CnLaw.Semantics.Administrative.NationalIntelligence.NationalIntelligence
 #print axioms CnLaw.Semantics.NationalIntelligence.art15_authorized_iff
 #print axioms CnLaw.Semantics.NationalIntelligence.art15_no_strict_approval_negated
@@ -4151,6 +4165,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.stake_unknown
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.unpaid_only
 #print axioms CnLaw.Semantics.Bankruptcy.PetitionReview.unsupported_extension
+-- CnLaw.Semantics.CivilCommercial.Bankruptcy.PlanDistribution
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.account_gate_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.account_unavailable
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.catchUp_exists_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.catch_up_member_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.disagreement_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.equal_member_iff
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.lapse_exact
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.order_invariant
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.payment_preserved
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.reading_correspondence
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.tied_minima
+#print axioms CnLaw.Semantics.Bankruptcy.PlanDistribution.unequal_blocks_all
 -- CnLaw.Semantics.CivilCommercial.Bankruptcy.Procedure
 #print axioms CnLaw.Semantics.BankruptcyProcedure.dispute_after_accept
 #print axioms CnLaw.Semantics.BankruptcyProcedure.outside_iff
@@ -5337,6 +5364,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConsumerProtection.QualityRemedies.seventh_day
 #print axioms CnLaw.Semantics.ConsumerProtection.QualityRemedies.unproved_terms
 #print axioms CnLaw.Semantics.ConsumerProtection.QualityRemedies.unresolved_legality
+-- CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.applies_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.balance_le_initial
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.basis_exact
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.basis_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.equal_prices
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.first_le_sum
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.invoice_basis
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.missing_actual
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.missing_invoice
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.missing_records
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.no_basis_no_amount
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.proven_difference
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.settlement_exact
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.single_payment_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.split_refund
+#print axioms CnLaw.Semantics.CivilCommercial.ConsumerProtection.ReturnSettlement.uncertain_difference
 -- CnLaw.Semantics.CivilCommercial.Contracts.AcceptanceLateChangeRules
 #print axioms CnLaw.Semantics.AcceptanceLateChangeRules.art486_art487_timing_concrete
 #print axioms CnLaw.Semantics.AcceptanceLateChangeRules.art486_late_dispatch_cured_by_notice
@@ -9197,6 +9241,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.VictimChoiceElection.art186_remedy_single_path_concrete
 #print axioms CnLaw.Semantics.VictimChoiceElection.art186_total_chosen_le_one
 #print axioms CnLaw.Semantics.VictimChoiceElection.art186_undecided_open
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art147_mistake_edges
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art147_mistake_exact
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art147_mistake_iff
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art147_mistake_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art148_party_fraud_edges
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art148_party_fraud_exact
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art148_party_fraud_iff
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art148_party_fraud_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art151_causation_edges
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art151_unfairness_edges
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art151_unfairness_exact
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art151_unfairness_iff
+#print axioms CnLaw.Semantics.CivilCommercial.VoidableGrounds.art151_unfairness_negated_iff
 -- CnLaw.Semantics.CivilCommercial.Insurance.BeneficiaryShares
 #print axioms CnLaw.Semantics.BeneficiaryShares.allocation
 #print axioms CnLaw.Semantics.BeneficiaryShares.conservation
@@ -21571,6 +21629,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HousingFundOpening.registration_fine_iff
 #print axioms CnLaw.Semantics.HousingFundOpening.registration_window
 #print axioms CnLaw.Semantics.HousingFundOpening.under_order_iff
+-- CnLaw.Semantics.Social.HousingProvidentFund.Recovery
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.approval_to_payment
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.balance_exact
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.balance_zero_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.deferred_conservation
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.deferred_exact
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.full_credit
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.one_short
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.payment_pending_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.raise_pending_iff
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.recovery_exact
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.reduction
+#print axioms CnLaw.Semantics.HousingProvidentRelief.Recovery.unapproved
 -- CnLaw.Semantics.Social.HousingProvidentFund.Relief
 #print axioms CnLaw.Semantics.HousingProvidentRelief.application_iff
 #print axioms CnLaw.Semantics.HousingProvidentRelief.approved_iff
@@ -23937,6 +24008,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.receipt_needs_review_iff
 #print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.sources_valid
 #print axioms CnLaw.Semantics.UnemploymentMedicalInsurance.zero_or_one_fen
+-- CnLaw.Semantics.Social.UnemploymentInsurance.RepeatClaim
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.carried_excess_exact
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.combined_record_iff
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.excess_visible_iff
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.next_balance_iff
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.overpayment_invalid_iff
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.reused_credit_iff
+#print axioms CnLaw.Semantics.UnemploymentRepeatClaim.short_resume_iff
 -- CnLaw.Semantics.Social.UnionParticipation.CollectiveRights
 #print axioms CnLaw.Semantics.UnionParticipation.CollectiveRights.cooperation_iff
 #print axioms CnLaw.Semantics.UnionParticipation.CollectiveRights.hearing_without_attendance
@@ -24035,6 +24114,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_default_ruled_out
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_needs_review_iff
 #print axioms CnLaw.Semantics.ConstructionWageAdvance.art30_no_wages
+-- CnLaw.Semantics.Social.WagePayment.DeductionGrounds
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.already_excessive
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.compensation_iff
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.compensation_ledger_iff
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.compensation_negated_iff
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.excessive_total
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.first_cent
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.no_extra_cent
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.reduction_iff
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.reduction_negated_iff
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.split_same_month
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.unknown_standard
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.withholding_iff
+#print axioms CnLaw.Semantics.WagePayment.DeductionGrounds.withholding_negated_iff
 -- CnLaw.Semantics.Social.WagePayment.FundProtection
 #print axioms CnLaw.Semantics.WageFundProtection.applicable_other_law
 #print axioms CnLaw.Semantics.WageFundProtection.cross_project
@@ -24114,6 +24207,32 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MigrantWageSuccession.one_fen
 #print axioms CnLaw.Semantics.MigrantWageSuccession.oral_only
 #print axioms CnLaw.Semantics.MigrantWageSuccession.successor_may_clear_iff
+-- CnLaw.Semantics.Social.WagePayment.MinimumWageComponents
+#print axioms CnLaw.Semantics.MinimumWageComponents.any_exclusion
+#print axioms CnLaw.Semantics.MinimumWageComponents.boundary
+#print axioms CnLaw.Semantics.MinimumWageComponents.conflicting_rows_pending
+#print axioms CnLaw.Semantics.MinimumWageComponents.consistent_key
+#print axioms CnLaw.Semantics.MinimumWageComponents.deemed_normal
+#print axioms CnLaw.Semantics.MinimumWageComponents.due_independent
+#print axioms CnLaw.Semantics.MinimumWageComponents.duplicate_ignored
+#print axioms CnLaw.Semantics.MinimumWageComponents.empty_statement
+#print axioms CnLaw.Semantics.MinimumWageComponents.exception_iff
+#print axioms CnLaw.Semantics.MinimumWageComponents.excluded_cannot_fill
+#print axioms CnLaw.Semantics.MinimumWageComponents.excluded_preserves
+#print axioms CnLaw.Semantics.MinimumWageComponents.floor_pending_iff
+#print axioms CnLaw.Semantics.MinimumWageComponents.gap_exact
+#print axioms CnLaw.Semantics.MinimumWageComponents.gap_pending_iff
+#print axioms CnLaw.Semantics.MinimumWageComponents.hourly_exact
+#print axioms CnLaw.Semantics.MinimumWageComponents.meets_iff
+#print axioms CnLaw.Semantics.MinimumWageComponents.monthly_exact
+#print axioms CnLaw.Semantics.MinimumWageComponents.no_comparison
+#print axioms CnLaw.Semantics.MinimumWageComponents.no_service
+#print axioms CnLaw.Semantics.MinimumWageComponents.one_fen_short
+#print axioms CnLaw.Semantics.MinimumWageComponents.paid_pending_iff
+#print axioms CnLaw.Semantics.MinimumWageComponents.quota_comparison
+#print axioms CnLaw.Semantics.MinimumWageComponents.selected_payment
+#print axioms CnLaw.Semantics.MinimumWageComponents.selected_rate
+#print axioms CnLaw.Semantics.MinimumWageComponents.subtotal_pending_iff
 -- CnLaw.Semantics.Social.WagePayment.Payday
 #print axioms CnLaw.Semantics.WagePayday.advance
 #print axioms CnLaw.Semantics.WagePayday.agreed_workday
@@ -24253,6 +24372,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.review_iff
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.review_pending_iff
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.source_paragraphs
+-- CnLaw.Semantics.Social.WorkInjury.CommuteRevision
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.amended_formula
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.evidence_exact
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.existing_model_bridge
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.fault_decisive_iff
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.gained_iff
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.historical_bar_iff
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.incomparable
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.lost_iff
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.original_formula
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.retained_when_bars_overlap
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.revised_bar_iff
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.revised_iff
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.route_exact
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.transition
+#print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.transition_exact
 -- CnLaw.Semantics.Social.WorkInjury.DeathLumpSum
 #print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_combined_monotone
 #print axioms CnLaw.Semantics.WorkInjuryDeathLumpSum.art39_combined_total_conserved

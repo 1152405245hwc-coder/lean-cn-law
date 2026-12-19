@@ -7296,6 +7296,24 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 重整计划执行终止后，谁还需要等待分配？
+
+[《中华人民共和国企业破产法》](https://xzfy.moj.gov.cn/c/2021-01-06/487747.shtml)第93条第2、3款，2006年8月27日通过，2007年6月1日施行（`cn_03_020`）。模块 `CnLaw.Semantics.CivilCommercial.Bankruptcy.PlanDistribution`，命名空间 `CnLaw.Semantics.Bankruptcy.PlanDistribution`。
+
+| 条款 | 判断及适用范围 | 证明 |
+| --- | --- | --- |
+| 93(2) | 法院裁定终止执行后，调整承诺失效，计划内已受清偿仍有效。按调整前核定债权额（分）扣除已受清偿。无裁定、裁定待查、原额为零或受偿超过原额，均不输出余额。 | `account_unavailable`、`payment_preserved` |
+| 93(2)–(3) | 对成功核账的债权，补差条件等价于余额为正且本人受偿比例不高于任何其他同顺位债权人。 | `account_gate_iff` |
+| 93(3) | 若要求全员比例相等，任意两人比例不同就会阻断全组。若允许先补差，只要有人未足额受偿就有人通过，通过者比例相同。有余额时，两种解释就“有没有人通过”产生分歧，当且仅当组内存在比例差。 | `unequal_blocks_all`、`catchUp_exists_iff`、`tied_minima`、`disagreement_iff` |
+
+[民商法复核帖第17项的异议](https://github.com/lean-cn-law/lean-cn-law/issues/443#issuecomment-7644015999)质疑初筛线索 `db18654231f3` 将等待条件同样施加给落后者。例如三人累计受偿额与原债权额分别为 20/100、20/200、0/50，补差读法下只有第三人通过。第三人补至 5/50 时，第二、三人并列。全员相等读法下这两轮都无人通过。两种解释均为 `unverified`。
+
+调用方须提供同一轮完整的同顺位名单，包含本人和零受偿者。按累计受偿额与调整前债权额比较是模型假设。核账失败须查明原因，不能删掉该人后推断整组结论。模型只检查余额及比例条件，未判断资金是否充足、实际分配金额、返还义务或担保效力。
+
+`lapse_exact` 保留裁定的三种事实状态。`equal_member_iff` 和 `catch_up_member_iff` 逐人检验余额、成员身份和与全表的交叉乘积。`reading_correspondence` 固定两种候选读法的范围和结论，`order_invariant` 证明重排不影响任一人的判断。比例为1/3与2/6时，2/6的记录排在第二或第一，两种读法下均通过。
+
+---
+
 ## 管理人取回质物、留置物的金额上限
 
 [《企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年通过，2007 年 6 月 1 日施行）第三十七条第一、二款对应 `CnLaw/Semantics/CivilCommercial/Bankruptcy/BankruptcyRedemption.lean`。仅讨论管理人取回债务人的质物或留置物。法院尚未受理、担保物权无效、被担保债权为零或当时市价未核定时，`assess` 返回 `none`（`outside_iff`）。
@@ -7573,6 +7591,28 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396642
 | 归责缺证、争议或已认定可归责时分别核验两项请求 | `Finding.review` | `unresolved_cause`、`attributable_review` |
 
 第二句未重述第一句的归责限定。对目的已落空但归责缺证、有争议或可归责于承租人的情形，解除问题留待法律复核。`termination_iff` 仅刻画模型肯定输出，不推导法定解除权必须以租金请求权为前提。
+
+---
+
+## 《民法典》第一百四十七、一百四十八、一百五十一条：重大误解、一方欺诈与显失公平的可撤销事由
+
+[《中华人民共和国民法典》](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml)（2020-05-28 通过，2021-01-01 施行，`cn_03_001`）第一百四十七条、第一百四十八条、第一百五十一条：重大误解、一方欺诈与显失公平的可撤销事由。第三人欺诈（第149条）、胁迫（第150条）、撤销权除斥期间（第152条）另见既有 `ThirdPartyFraudVoidable`、`DuressRevocableWindow`、`CivilTimeLimits` 模块，本专题不重复。
+
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds` · 命名空间 `CnLaw.Semantics.CivilCommercial.VoidableGrounds`。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百四十七条（重大误解） | 存在误解、误解达到重大程度、民事法律行为基于该重大误解实施，三者同时成立时行为人取得撤销权。 | `art147_mistake_iff`, `art147_mistake_exact`, `art147_mistake_negated_iff`, `art147_mistake_edges` |
+| 第一百四十八条（一方欺诈） | 一方实施欺诈手段、使对方在违背真实意思情况下实施民事法律行为、民事法律行为已实施，三者同时成立时受欺诈方取得撤销权。 | `art148_party_fraud_iff`, `art148_party_fraud_exact`, `art148_party_fraud_negated_iff`, `art148_party_fraud_edges` |
+| 第一百五十一条（显失公平） | 一方利用对方处于危困状态或者缺乏判断能力、该利用行为致使民事法律行为成立时显失公平、民事法律行为已实施，各项同时成立时受损害方取得撤销权；危困与缺乏判断能力任一成立即可，但均须因果致使成立时显失公平。 | `art151_unfairness_iff`, `art151_unfairness_exact`, `art151_unfairness_negated_iff`, `art151_causation_edges`, `art151_unfairness_edges` |
+
+**未纳入本模块。** 重大误解的对象与“重大”判断、欺诈故意与因果的具体认定、违背真实意思、危困状态/缺乏判断能力/显失公平及第151条因果关系的个案认定、举证责任、撤销权行使程序、除斥期间（第152条）及撤销后的法律后果（第155条等）由外部规范或审理者核定。
+
+**适用说明。** 本模块只表达三类可撤销事由的法定要件与撤销权成立，区分事由成立、权利存续与实际撤销，不判断除斥期间经过后权利是否存续或法院、仲裁机构是否实际撤销，也不评价撤销后的返还、折价补偿或过错责任；第一百五十一条“等情形”保留为开放范围，不自行扩张到未列明情形；第三人欺诈、胁迫与除斥期间均不在本模块范围。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.VoidableGrounds`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/VoidableGrounds.lean --check-downstream`（全量 8/8 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-voidable-grounds.json`](../data/semantic_coverage/civil-voidable-grounds.json)。
 
 ---
 
@@ -10019,6 +10059,26 @@ Lean 模块：
 - 第 23 条第 1 款检查质量、性能、用途和有效期限等应有属性，义务成立和实际缺失分开核对。第 24 条须独立查明不符合质量要求，不能仅凭保证义务或[第 23 条第 3 款举证责任](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/Defect.lean)推断。服务及[第 25 条无理由退货](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/OnlineReturns.lean)另查。
 - 先核对适用的国家规定及当事人约定，冲突和效力有疑问则留待查明。适用[实施条例](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2024/art_0aea188276a44f0baf940ab95ee00e0a.html)（2024 年 7 月 1 日施行）第 18 条时，另查最低期限、安装完成、更换重算、修理期间扣除及退款金额。模型只处理适用普通收货起算的默认七日，不裁判法定解除条件、退货是否及时或个别费用的必要性。
 - 依[《民法典》](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250312_1958939.html)第 200 至 204、1259 条的通常计日规则，收货次日起算，含第七日截止前。将公历日序、已按法定休假日校正的末日及是否超过适用截止时点送入[期间判断](../CnLaw/Semantics/CivilCommercial/GeneralProvisions/CivilTimeLimits.lean)。同日行使须确认收货在先。时间不明填 `none`，已查明没有顺延填收货日加七。
+
+---
+
+## 退货时，分两次退足与一次退清有什么区别？
+
+[《中华人民共和国消费者权益保护法实施条例》第18条第2款](https://www.mee.gov.cn/zcwj/gwywj/202403/t20240320_1068830.shtml)（国务院令第778号，2024年3月15日公布，2024年7月1日起施行）对应 [ReturnSettlement.lean](../CnLaw/Semantics/CivilCommercial/ConsumerProtection/ReturnSettlement.lean) 中的 `returnSettlement`。
+
+凭证写明100元，消费者实付80元。经营者未能证明差价，先退80元再退20元，首次少退20元，累计缺口为零。若经营者能够证明差价，一次退80元就没有缺口。实付价高于凭证价时也按同一规则处理。
+
+| 核对事项 | 判断 | Lean 证据 |
+| --- | --- | --- |
+| 适用依据 | 经营者依国家有关规定或与消费者约定履行退货义务。未确认适用时保留否定或未定状态，不给出金额。 | `applies_iff`、`no_basis_no_amount` |
+| 价款证据 | 确认未能证明差价时按凭证价，即使实付金额未录入。其他情形复用 `refundPrice`。两价相同无需等待证明结论，两价不同且证明状态未定时暂不计算。 | `invoice_basis`、`proven_difference`、`equal_prices`、`uncertain_difference`、`missing_actual`、`missing_invoice` |
+| 履行记录 | 缺记录与确认尚未退款分开处理。按时间顺序取首笔正额退款和累计退款，分别计算不足部分，超额时缺口记零。 | `missing_records`、`first_le_sum`、`single_payment_iff`、`split_refund`、`balance_le_initial` |
+
+模型将第二句理解为改变计价依据，沿用第一句的一次性要求。一次履行涉及多个支付渠道时，需先核实并归并同一次履行的入账。金额以分计。缺口仅反映核对时的金额，不判断退货权是否成立、是否逾期或如何处理超付。
+
+`settlement_exact` 对法定、约定以及二者同时成立的路径证明首次与累计缺口的精确值，覆盖任意退款记录和证据缺失。仅有约定、差价已证，凭证价120分、实付90分，分次退40分和50分，缺口为50分与0分。对调两种价格，缺口变为80分与30分。
+
+`basis_exact` 和 `basis_negated_iff` 证明退货依据的核对结果与价格和退款记录无关。只有经营者身份被否定，或法定、约定两种依据均被否定，第一项才是否定。仅约定依据成立时，经营者身份尚待核实与已被否定都不输出金额，但前者仍须保留待核状态。
 
 ---
 
@@ -24668,6 +24728,25 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 博物馆取得藏品、展览与经营的罚则
+
+[《博物馆条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=418)（国务院令第659号，2015-02-09 公布，2015-03-20 施行）。模块 `CnLaw.Semantics.Administrative.Museum.Penalties`，命名空间 `CnLaw.Semantics.Museum.Penalties`。以适用本条例的博物馆为对象，分别核对已查明的行为。违法所得须已核定，未知不能按零处理。
+
+| 条款 | 可核对的结论 | 证明 |
+| --- | --- | --- |
+| 第三十九条 | 来源不明或不合法须与取得藏品结合。展览主题或内容造成恶劣影响也可单独触发。 | `article39_iff` |
+| 第四十条第一、二款 | 仅经营文物藏品时转致文物保护规范。经营非文物藏品即独立触发第二款。 | `relics_only`、`non_relic_measures` |
+| 第十九条第二款、第四十条第二款 | 其他经营违反办馆宗旨、损害观众利益，前条分列两项禁止，后条用顿号连接。分别试算任一违反和两者兼具。恰在有其他经营、只违反一项且无非文物藏品经营时，两读法给出不同结果。两者均待复核。 | `other_business`、`business_split` |
+| 第三十九条、第四十条第二款 | 触发时责令改正，无所得罚 5,000 至 20,000 元，有所得没收所得并罚 2 至 5 倍，严重时由登记管理机关撤销登记。 | `no_measures_iff`、`measures_exact` |
+| 同上 | 与零所得相比，正所得低于 2,500 元时罚款下限更低，低于 4,000 元时上限更低。两个罚款区间有共同金额当且仅当正所得在 1,000 至 10,000 元之间，含两端。 | `endpoint_drops`、`shared_fine_iff` |
+| 同上 | 按分相加，正所得至多 833.33 元时，没收所得加最高罚款仍低于 5,000 元。833.34 元时合计 5,000.04 元。 | `confiscation_plus_max` |
+
+沿用[第三十九条线索](https://lean-cn-law.com/review.html#6d77a43c21d6)与[第四十条线索](https://lean-cn-law.com/review.html#34029c7cc073)及已有证明 `museumReg_art39_art40_complete_inversion`。例如所得 1 分，罚款即为 2 至 5 分。条文没有低所得定额档。比较限于条文幅度，不推定个案裁量、减免、管辖、竞合处理或实际处罚轻重。第四十条并列条件的读法请随第四十条线索复核，尚无实务分歧结论。
+
+第四十条的转致只看文物藏品经营。即使同时经营非文物藏品，转致仍成立（`referral_iff`）。三种经营均不存在时，两种处罚读法均不触发。`business_iff` 对任意事实分别刻画两种读法，`candidate_directions` 另证两个假设的适用范围及各自对应的结果。
+
+---
+
 ## 《国家情报法》机构职权门控、保障救济与法律责任分流核验（第 5、15–19、23–25、28–32 条）
 
 `CnLaw/Semantics/Administrative/NationalIntelligence/NationalIntelligence.lean` 基于全国人大官方发布文本《中华人民共和国国家情报法》（`cn_04_065`，2017 年 6 月 27 日通过，2017 年 6 月 28 日起施行；2018 年 4 月 27 日修正并施行；中国人大网 `http://www.npc.gov.cn/npc/c2/c30834/201905/t20190521_281475.html`，经与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字核对完全一致，无异文；23 条公开定理，零 `sorry`、零自定义公理），对其施行与修正时间轴、三类国家情报工作机构范围、差异化职权程序门控、优先使用或征用涉及的义务、内部保密与保障救济边界以及第四章法律责任分流与主体权限不对称进行纯 Lean 4 形式化建模与性质证明。
@@ -29726,6 +29805,18 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 住房公积金降比或缓缴后，经济效益好转时还要做什么？
+
+本专题依据[《住房公积金管理条例》](https://nkj.moa.gov.cn/zcjd/202608/t20260821_6486871.htm)（2026年8月10日第三次修订，2026年9月20日起施行）第20条第2款。[Recovery](../CnLaw/Semantics/Social/HousingProvidentFund/Recovery.lean)沿用 [Relief](../CnLaw/Semantics/Social/HousingProvidentFund/Relief.lean) 的当期审批判断，将提高比例对应已执行的降比，将补缴对应已执行的缓缴。中心仅审核通过仍不足以批准。中心受权审批须另核[建金〔2018〕45号第四项](https://www.beijing.gov.cn/zhengce/zhengcefagui/201905/t20190522_61163.html)的适用性和有效授权。
+
+- 假设某单位一期获批降比，应缴从100分降至80分，另一期获批缓缴100分。效益好转后已提高比例、后一期补了99分，仍有1分待补。前一期的20分差额不自动加入缓缴余额。仅有审核、未获批准时，后一期原应缴仍为100分（`reduction`、`approval_to_payment`、`unapproved`）。
+- 好转情况待核时，未补的1分仍列账，是否已经触发补缴保留未定。恰好补足后余额为零。按互不重复的各期已归属款项计算，全部获批缓缴期都补足才清零（`one_short`、`full_credit`、`balance_zero_iff`）。
+- 每期只处理一项覆盖全额的申请，假设获批后已照批复执行。好转、比例是否已按要求提高和补款归属由外部核定。模型不设恢复幅度或补缴期限，不自动跨期冲抵，也不据余额认定逾期或判断其他欠缴。
+
+`deferred_exact` 对每笔获批缓缴给出全部四项结果。`balance_exact` 直接按各期应补额与已归该期金额求差后相加，`recovery_exact` 核对单期与汇总入口。缓缴100分、已补98分、好转待核时，尚欠2分且触发状态待核。另一期多补3分不抵消这2分，再有一期欠3分则合计5分。
+
+---
+
 ## 工伤认定、因工外出期间和无关个人活动
 
 [最高人民法院关于审理工伤保险行政案件若干问题的规定](https://www.court.gov.cn/fabu/xiangqing/6775.html)（法释〔2014〕9 号，2014 年 9 月 1 日施行）第 4、5 条对应 [WorkActivity](../CnLaw/Semantics/Social/WorkInjury/WorkActivity.lean)。核验对象是法院应否按相应条款支持社会保险行政部门已经作出的特定认定。
@@ -30046,6 +30137,25 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - [《煤矿安全生产条例》](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/xzfg/202602/t20260203_594029.shtml)（2024-05-01 施行）第14、16条明确省级有关部门审查、建设单位组织验收并对结果负责。验收主体差异留待法学复核，模型不选择优先规则，也不推断机构承继。第48条停产整顿后复产另有程序，第39条消险只是一项必要条件。
 - 《安全生产法》第83条另规定现场人员报告和单位负责人接报后的义务。煤矿条例第59条第1款要求向当地应急管理部门、负有煤矿安全生产监督管理职责的部门及所在地矿山安全监察机构报告。对照模型只算煤矿企业报告触发。第36条依次输出抢救义务、伤亡报告义务、该义务触发且已按要求报告，末项为否不能单独认定漏报。“立即”由外部核定，不折算时数。
 - 第37条一般事故调查主体已有全国审计证明。煤矿条例第60条另按等级分配调查职责，重大事故、较大事故、一般事故由国家矿山安全监察机构及其设在地方的矿山安全监察机构依照《生产安全事故报告和调查处理条例》的规定组织调查处理。此处不重证、不登记第37条，也不把原证明直接用于煤矿个案。
+
+---
+
+## 正常劳动与最低工资核对中的工资构成
+
+[《最低工资规定》](https://www.mohrss.gov.cn/xxgk2020/gzk/gz/202112/P020211230630480094696.pdf)（劳动保障部令第 21 号，2004 年 1 月 20 日公布，3 月 1 日起施行）第 3、5、12 条。[Lean 模型](../CnLaw/Semantics/Social/WagePayment/MinimumWageComponents.lean)按一个完整月或一小时核对，金额单位为分。
+
+假设全日制职工依法享受带薪年休假，当月标准为 2,000 元。计入部分为 1,999.99 元，即使另有加班工资 0.01 元，仍差一分。同一笔津贴在两份凭证上分别标为夜班、高温，也只剔除一次。
+
+| 条文 | 如何核对 | 定理 |
+|---|---|---|
+| 第 3 条、第 12 条第 3 款 | 依约正常劳动、依法享受国家规定假期或在法定工作时间内依法参加社会活动，均进入核对。只有本人原因未提供正常劳动才触发排除。非本人原因另查规则，事实未明保留待核。 | `deemed_normal`、`exception_iff`、`no_service` |
+| 第 5 条 | 全日制取月标准，非全日制取小时标准。标准缺失、为零或清单单位不符均不报差额。 | `floor_pending_iff`、`gap_pending_iff` |
+| 第 12 条第 1 款 | 从应付清单剔除延时工资、特殊环境或条件津贴、法定福利待遇等。同号同额且计入口径一致只算一次，同额不同号分别算。金额或计入口径冲突须复核。 | `duplicate_ignored`、`conflicting_rows_pending`、`excluded_cannot_fill`、`meets_iff` |
+| 第 12 条第 2 款 | 计件、提成等有科学合理定额时另核实付，模型沿用第一款剔除口径。定额不明或不合理时保留应付核对。普通计时只核第一款。 | `quota_comparison`、`due_independent`、`paid_pending_iff` |
+
+先核实主体、劳动事实、当地标准和地方口径，拆分混合项目，按人、期间和实际项目统一编号。缺表或缺分类留待核实，确认空表才按零元处理。差额为零表示达到标准，差额不直接认定欠薪或赔偿责任。模型不选择地区、不折算混合期间、不处理扣款。
+
+`monthly_exact` 和 `hourly_exact` 证明另一栏任取时，所选正标准均原值返回。`selected_payment` 将选值、清单单位和定额条件接到应付与实付两项。月标准200000分、小时标准2000分同时存在，普通工资分别为199999分和1999分时各差1分。按小时核对时错填月应付表，只将应付列为待核。
 
 ---
 
@@ -30457,6 +30567,25 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 连续再就业后，怎样核对失业保险金未领月数
+
+[《中华人民共和国社会保险法》](https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1723.html)第46条（2018-12-29 修正，`cn_06_020`）、[《失业保险条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=517)第17条（国务院令第258号，1999-01-22 施行）、[《失业保险金申领发放办法》](https://rsj.liaoyuan.gov.cn/xxgk/zcwj/202605/t20260521_737509.html)第15条第（二）项（2024-06-14 第三次修订）。
+
+模块 `CnLaw.Semantics.Social.UnemploymentInsurance.RepeatClaim` · 命名空间 `CnLaw.Semantics.UnemploymentRepeatClaim`
+
+仅核对前次已领取、本轮非自愿中断就业、已登记并有求职要求的普通待遇记录。沿用社会保险法的合并口径，条例和办法规定可以合并。地方新增核定月数须另有依据，国家上限不能代替核定结果。
+
+| 核对环节 | 判断方法 | 定理 |
+| --- | --- | --- |
+| 重新计算缴费 | 本轮缴费满一年，先按新缴费核对新增月数，再合并前次余额。新缴59个月时申报新增13个月须复核，误加已使用的12个月会放行。 | `combined_record_iff`, `reused_credit_iff` |
+| 再度就业 | 已领与未领之和应等于上轮封顶后的核定总数。已领超过该数须复核。 | `next_balance_iff`、`overpayment_invalid_iff` |
+| 短期续领 | 领金期间再就业不满一年又失业，本轮缴费也不足一年且无新增核定时，仅正余额可续领。 | `short_resume_iff` |
+| 误用封顶前合计 | 多算月数取上轮超限数与本轮距上限的差额中较小者。本轮已达上限时，单看合计无法识别错误。 | `excess_visible_iff`、`carried_excess_exact` |
+
+例如旧余14个月，新增12个月，合并后最多24个月。已领5个月后余19个月，若误记21个月，再新增4个月时合计会从23变成24，再新增5个月时两份账都显示24。例子只检验算法，认定重复入账需要核对实际记录。
+
+---
+
 ## 工会何时有权调查、必须参加或应当协商？
 
 [《中华人民共和国工会法》](https://fgw.sh.gov.cn/cmsres/a5/a5f076bdd04149498bc651dec82c681b/b7ed9c73b2a91b1dec794c231775af3b.pdf) · `cn_06_006` · [2021-12-24 修正，2022-01-01 施行](https://gsswtzb.gov.cn/theme/show-5214.html)。2026-12-17 核对，所引官方原文与固定镜像一致（`lexifina/china-law@8cfb75cf/法律/工会法`）。[2026-08-28 现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列此版本，[2026-11-06 修改决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)不涉及本法，未检出后续修正或废止决定。
@@ -30524,6 +30653,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 同月工资单上的代扣、减发与赔偿扣除
+
+[工资支付暂行规定](https://www.bjxch.gov.cn/file/20231121/1700536819294067507.pdf#page=267)（劳部发〔1994〕489号，1995 年 1 月 1 日施行）第 15、16 条和[补充规定](https://www.sz.gov.cn/zfgb/2002/gb298/content/post_4969442.html)（劳部发〔1995〕226号，1995 年 5 月 12 日）第三项对应 [DeductionGrounds](../CnLaw/Semantics/Social/WagePayment/DeductionGrounds.lean)。
+
+第三项引文据[北京市西城区政府汇编第 270 页](https://www.bjxch.gov.cn/file/20231121/1700536819294067507.pdf#page=270)。补充规定的通知落款为 5 月 12 日，[劳动部办公厅印发记录](https://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/flfggfxwj/gfxwj/202210/P020221031792812163705.pdf#page=5)为 5 月 18 日。两处日期均不用于推定施行日。
+
+先按第 2 条核实适用范围。境内企业、个体经济组织与劳动者须形成劳动关系，国家机关、事业组织、社会团体与劳动者须建立劳动合同关系。每笔分别核对，事实未核时保留未定，已知事实足以决定结果时除外。
+
+| 要核对的问题 | 证明及边界 |
+| --- | --- |
+| 第 15 条允许代扣这笔费用吗？ | `withholding_iff` 区分代缴个税、代缴个人负担的社保费、法院判决或裁定要求代扣的抚养费或赡养费，以及法律法规允许扣除的其他费用。单有抚养义务不足以命中第三项。 |
+| 减发是否属于补充规定明列的排除情形？ | `reduction_iff` 核对国家法律法规、依法签订的劳动合同、依法制定且经职代会批准的厂规厂纪中的明确规定，以及效益联动下浮、事假等相应减发。效益下浮还须工资总额与效益挂钩、工资必须下浮且实付达到当地最低工资。未命中仍须核对应得工资和正当理由。 |
+| 第 16 条能否支持本月累计的正额赔偿扣款？ | `compensation_iff` 要求本人原因造成单位实际经济损失，劳动合同有相应赔偿约定。合计不得超过核定应赔额或当月工资的 20%，扣后须达到当地月最低工资。其他减发依据不能替代赔偿约定。 |
+
+按核算时点，把月内新增责任计入月初余额，再减去工资外清偿。本月已从工资扣除的部分只在累计扣款中计算。`compensation_ledger_iff` 证明两种清偿合计不能超过应赔总额。例如，月初无欠款、月中确认赔偿 1000 元，在其余条件满足时可扣 100 元。若 1000 元已另行全额偿还，就不能再扣。本次核算不追溯判断先前扣款在当时能否成立。
+
+金额按分计算。假设月工资 3000 元、当地月最低工资 2600 元、核定应赔额 1000 元。比例上限为 600 元，保底只容许扣 400 元。已扣 300 元，再扣 100 元恰好，再扣 100.01 元就会少付一分。即便本次追加为零，`already_excessive` 也能识别此前累计超限。零标准表示待核，零扣款不属于正额扣款，不据此判断违法。
+
+模型一次核对一项赔偿义务。若有多项，应分别核实责任和应赔额，再按同一职工当月全部赔偿扣款合计核对比例和保底。以上例为准，两项分别扣 300 元，单看各项都未超限，合计 600 元却超过了共用的 400 元上限。
+
+最低标准待核时，`compensation_negated_iff` 和 `excessive_total` 仍能排除已知超限的扣款。月工资仍为 3000 元，核定应赔额 1000 元时，已扣 600.01 元且不再追加也超比例。若核定应赔额只有 1 元，已扣 1 元再扣 0.01 元就超余额。`unknown_standard` 说明，只要本人原因、实际损失和赔偿约定均未被否定，正额合计又未超余额和比例，标准待核时结果就保持未定。已核标准下，扣后不足保底也会否定支持。
+
+工资基数、责任、应赔余额和当地标准由外部核定。模型的上限定理沿用 [LossDeduction](../CnLaw/Semantics/Social/WagePayment/LossDeduction.lean) 的上限，不决定混合扣款次序、税费数额或地方特别规则。
+
+`withholding_negated_iff` 和 `reduction_negated_iff` 分别刻画何时所有列举路径均已排除。社保个人份额待核或职代会批准待核，其他路径均已排除时结论仍待核。若另有已查明的税款代扣或合法合同明文依据，相应结论即成立。
+
+---
+
 ## 女职工同工同酬、孕产保护和合同期满续延
 
 [《中华人民共和国妇女权益保障法》](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html)（2022-10-30 修订，2023-01-01 施行，`cn_06_007`）。模块及命名空间 `CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry`。
@@ -30563,6 +30720,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 第64条与[《民法典》第1082条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html)同文。参照第201至203条，依法核定的末日计入期限。输入0表示确认无既往事件，1表示事件后首个公历月。分别校验第11、12、13月和第5、6、7月。起算、对应日、月末和是否顺延均由外部核定。月序未核时该时段未决，不接收原始日期。
 
 每项判断限所注明的主体。未核事实或冲突证据记为未决，否定结果仅针对所问条件。第24条未评价隐瞒与配合处理，第25条仅查所列两项，第67条不判断财产少分或不分。未据此认定立法缺陷。
+
+---
+
+## 《工伤保险条例》修订后，哪些通勤事故的结论会改变？
+
+[2003 年公布文本](https://www.shanghai.gov.cn/nw9813/20200906/0001-9813_701.html)（国务院令第 375 号，2004 年 1 月 1 日起施行，仅供历史比较）与 [2010 年修改决定及重新公布文本](https://www.shanwei.gov.cn/swrsj/zcfg/content/post_289540.html)（国务院令第 586 号，2011 年 1 月 1 日起施行）第十四条第（六）项、第十六条对应 [CommuteRevision](../CnLaw/Semantics/Social/WorkInjury/CommuteRevision.lean)。修改决定第七、八项同时调整了事故范围、责任门槛和排除事由。
+
+下表固定职工在上下班途中受到事故伤害，除列明的情形外无其他排除事由。通过仅指这一项成立。仅因通勤要件欠缺而未通过时，可以另查第十四条其他项或第十五条。两版均规定，一旦第十六条排除事由成立，同一伤亡不得认定为工伤或者视同工伤。
+
+| 已认定的事实 | 2003 年版 | 2010 年修订版 |
+| --- | --- | --- |
+| 机动车交通事故，本人主要责任 | 通过 | 未通过 |
+| 仅涉及自行车的交通事故，非本人主要责任 | 未通过 | 通过 |
+| 机动车交通事故，非本人主要责任 | 通过 | 通过 |
+| 上一行另有因过失犯罪伤亡的认定 | 未通过 | 通过 |
+| 第三行另有因故意犯罪伤亡的认定 | 未通过 | 未通过 |
+
+- `incomparable` 用前两行证明两版互不包含。`gained_iff`、`lost_iff` 给出两个方向的充要条件。事故分类可重叠，职工乘坐什么交通工具不能单独决定事故类型。`revised_iff` 将非本人主要责任条件用于交通事故、城市轨道交通、客运轮渡和火车事故。
+- `historical_bar_iff`、`revised_bar_iff` 分别检验全部排除事由。旧版写明因犯罪或违反治安管理伤亡、醉酒导致伤亡，新版列故意犯罪、醉酒或者吸毒，两版均排除自残或自杀。每个输入代表本案相应事由已依法成立，不能仅凭前科、吸毒史作判断。按[人社部对意见（三）的说明](https://chinajob.mohrss.gov.cn/h5/c/2025-11-21/464912.shtml)适用时，致伤亡原因须另核。多个排除事由可以同时成立。
+- [法释〔2014〕9 号](https://www.court.gov.cn/fabu/xiangqing/6775.html)自 2014 年 9 月 1 日施行。`existing_model_bridge` 在第六条四类行政认定支持场景中复用既有通勤模型，仅接修订版。第一条规定文书依据、反证例外及故意犯罪的专门依据。文书缺失或不明且行政部门已作认定时，法院仍须结合证据审查。`fault_decisive_iff` 计算两种责任判断何时改变结果，不推定无责。
+- `transition` 按修改决定末段处理条例施行后、修订施行前发生的事故。到 2011 年 1 月 1 日尚未完成工伤认定的，适用修改决定。已经完成的仅回放旧版，不处理撤销或再审。
+
+`evidence_exact` 对任意在途、事故和排除事实，依次保留未满足和满足非本人主要责任条件时的结果。仅有客运轮渡事故、在途且无排除时，前者不通过，后者通过。改为不在途或有吸毒排除则两项均不通过。`route_exact` 和 `transition_exact` 对全部输入核对路线和过渡规则入口。
 
 ---
 
