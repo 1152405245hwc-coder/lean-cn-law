@@ -57,6 +57,7 @@ class CodeownersPolicyTests(unittest.TestCase):
                 "/site/assets/wechat-group-qr.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
                 "/site/wechat/uplocal/qrcode.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
                 "/AGENTS.md": ["@lean-cn-law/governance"],
+                "/ARCHITECTURE.md": ["@lean-cn-law/governance"],
                 "/GOVERNANCE.md": ["@lean-cn-law/governance"],
                 "/LICENSE": ["@lean-cn-law/governance"],
                 "/docs/decisions.md": ["@lean-cn-law/governance"],

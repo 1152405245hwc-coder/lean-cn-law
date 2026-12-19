@@ -132,6 +132,7 @@ CONSTITUTIONAL_PATHS: frozenset[str] = frozenset(
 # `needs-owner-decision` while remaining auditable for non-author convergence.
 HIGH_IMPACT_INFRA_EXACT: frozenset[str] = frozenset(
     {
+        "ARCHITECTURE.md",
         "scripts/sync_registry.py",
     }
 )
