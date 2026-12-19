@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "9ef09f3054b9a64a4c0efa366d0369957118124c",
-  "inputFingerprint": "ede2c68d4881bc32b6beca21a290ba016eb5194e0027c1be54c1db67ea915a6d",
+  "revision": "3d7645a17d0d0206325de0d93797d3b992a3b2bf",
+  "inputFingerprint": "8902622c93e81e5e7d50ca4170d108cd50fbc8f37021f478779db308f62e59a9",
   "selection": "discovered",
   "articles": [
     {
@@ -3252,6 +3252,22 @@
       "readableRecords": true
     },
     {
+      "law": "cn_06_018",
+      "edition": "2012-12-28",
+      "article": 82,
+      "suffix": 0,
+      "snapshotSha256": "43d7b7b136747dac1c9dfde637ad1235ebad4979e6c88f5e12ab4206a48d3c62",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Social.LaborContract.FirstHireDoubleWage"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
       "law": "cn_09_009",
       "edition": "2010-08-28",
       "article": 7,
@@ -3271,6 +3287,6 @@
   "summary": {
     "covered": 82,
     "total": 23249,
-    "observedConclusions": 134
+    "observedConclusions": 135
   }
 }
