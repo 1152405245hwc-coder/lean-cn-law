@@ -109,6 +109,14 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 
 Contributors are warmly invited to extend [`scripts/semantic_mutation_check.py`](../../scripts/semantic_mutation_check.py) with additional legal-domain mutation operators (such as `min`↔`max` floor/cap swaps, rounding-direction flips, calendar-day `±1` start-point shifts, and automated boundary-anchor suggestions for surviving mutants).
 
+### Incremental PR sampling
+
+In single-file mode, `--prefer-base <full commit SHA>` prioritizes definitions intersecting Git diff hunks and fills any remaining slots from the same module. Deletions use the preceding line as an anchor. Proof-only changes or no matching candidates fall back to module sampling. The results do not measure changed-line coverage.
+
+After successful core checks on a ready PR, `verify` compares the trial merge with its first parent, skipping the lightweight documentation path. It samples up to six mutants per module across operators and definitions for the first two added or modified semantics modules in path order, including their direct consumers. The advisory step has a 90-second budget and does not block merging. To reproduce it in a clean, built checkout, run `python3 scripts/mutation_advisory.py --base <base-commit>`. The comparison ends at HEAD.
+
+The summary reports elapsed time, valid samples, local and downstream detections, survivors, invalid mutants and skipped modules. The log records module names, fingerprints, checked paths and diagnostics. Zero valid samples, timeouts and baseline failures leave coverage unresolved. For survivors, check reachable inputs, the promised behavior and any indirect proofs outside the run using the [review checklist](../../.agents/skills/lean-cn-law-pr-review/tracks/lean.md). Detection counts alone do not measure false positives.
+
 ## 5. What changed in the surviving mutants?
 
 Following [#1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739), the [replay tool](../../scripts/semantic_survivor_feedback.py) checks survivors against [fixed observations](../../scripts/semantic_survivor_cases.py). Run only in a trusted checkout. Build the imports first. No model key is required. The source modules and historical benchmark stay untouched.

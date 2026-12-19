@@ -109,6 +109,14 @@ python3 -m unittest discover -s scripts/tests -p test_semantic_mutation_check.py
 
 欢迎社区协作者在 [`scripts/semantic_mutation_check.py`](../scripts/semantic_mutation_check.py) 基础上继续扩展更多法律领域算子（例如 `min`↔`max` 封顶/保底互换、除数/取整方向切换、日期起算点 `±1` 偏移，以及针对幸存变异的自动边界锚定理补全）。
 
+### PR 增量抽样
+
+单文件模式指定 `--prefer-base <完整提交 SHA>` 时，优先从与 Git 差异行相交的定义中分层抽样，剩余额度由同模块其他定义补足。纯删除以删除位置的前一行为锚点。只改证明或没有匹配候选时仍按模块抽样，因此结果不代表变更行覆盖率。
+
+Ready PR 的核心核验成功后，`verify` 以试合提交的第一父提交为基线，跳过轻量文档路径。对新增或修改的语义模块按路径取前两个，每个模块按算子和定义分层抽取至多 6 个变异，复编直接下游。抽样步骤限时 90 秒，不影响合入。已构建的检出可运行 `python3 scripts/mutation_advisory.py --base <基线提交>` 复查，比较基线与 HEAD，先确认工作区与 HEAD 一致。
+
+步骤摘要列出耗时、有效样本、模块内与下游检出、存活、无效及未抽取数量。日志保留模块、变异指纹、检查路径和诊断。无有效样本、超时或基线失败均不能证明覆盖充分。存活时按[审查清单](../.agents/skills/lean-cn-law-pr-review/tracks/lean.md)复核承诺和可达输入，并检查未运行的间接下游证明。检出数不能直接换算为误报率。
+
 ## 五、存活变异改变了什么
 
 针对 [#1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739) 的追问，[回放工具](../scripts/semantic_survivor_feedback.py)用[固定观察条件](../scripts/semantic_survivor_cases.py)逐个核对存活变异。只在可信检出中运行。先构建导入依赖，再按需运行。无需模型密钥，不写入原模块或历史基准。

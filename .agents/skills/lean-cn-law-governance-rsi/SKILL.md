@@ -38,6 +38,15 @@ python scripts/sync_registry.py --check-semantics-imports
 gh api repos/lean-cn-law/lean-cn-law/codeowners/errors
 ```
 
+安排退修复审时，在已建好的本地 `build/` 目录保存同一轮取数，再离线分流：
+
+```sh
+python scripts/review_recheck.py --fetch > build/reviews.json
+python scripts/review_recheck.py --snapshot build/reviews.json > build/recheck.json
+```
+
+分母是取数时 GitHub 仍要求修改的 Ready PR。按原评审链接、审查提交和最新提交复核。仅有旧版退修（`stale_review`）先交审查者回看，不算作者静默。当前版本明确退修中，只有数学证明阻塞（`current_k_only`）的按[证明核对示例](../lean-cn-law-pr-review/tracks/lean.md)逐项判断，其他阻塞见 `current_other`。混合版本、缺证、未解决讨论或无法可靠解析时查 `needs_check` 的原因。分类和 CI 状态均不能替代审查，不据此自动批准或接管。
+
 逐项核对以下五类健康度信号（任何来源不可见时明确标为未知，不靠猜测补齐）：
 
 1. **队列对比与流动性**：开放 PR 超过百条时，为 `repo_rsi_digest.py` 调高 `--max-pr-file-fetches`（默认 40 会截断文件级热点与高影响审查采样）。对比 Ready 队列、重大决策队列（历史兼容标签 `needs-owner-decision`，实际由**全体 Maintainer 与负责人共同处理**）和法学复核队列的进出变化（`entered` / `both` / `left`），抽查具体 PR 的合入、关闭、转 Draft、改标签与最新回复，区分“状态移动”和“问题真正解决”。重点核查 Maintainer 权限是否充分用于审查和合并**其他社区贡献者的 Ready PR**（避免只审只推自己的 PR、把新人与外部贡献晾在队列里）。
