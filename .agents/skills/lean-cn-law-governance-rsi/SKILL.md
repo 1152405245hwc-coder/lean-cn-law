@@ -47,6 +47,7 @@ gh api repos/lean-cn-law/lean-cn-law/codeowners/errors
    - NormVerify 逐条核验过渡白名单：[`scripts/verification/normverify_transition.json`](../../../scripts/verification/normverify_transition.json)（按 `semantics_paths` 限域，有效期至 `2026-12-28`）。
 4. **自动化工作流与跨仓库兼容巡检**：对照[维护者手册](../../../docs/maintainer-playbook.md)核查过期批准、合并冲突与停滞认领（按最新 40 位提交哈希查验，尊重 `Draft`），并巡检线上工作流状态——含 `ci.yml`（四分片回归耗时平衡、Lake 缓存命中与建议性诊断）、`sync-status.yml`、`contributors.yml`、`pages.yml`、`publish-community.yml`（官网自动发布）、`national-z3-replay.yml`（每周一全国数值边界独立重放）及 `triage-and-label.yml` 的已完成卡片自动归档；核查与组织兄弟仓库（`lean-cn-law.github.io`、`cn-law-files`、`LeanLawBench`）及外部锁定语料镜像（`lexifina/china-law`）的接口与许可边界，未经决策记录确认的外部语料依赖不得静默并入主干。
 5. **决策日志覆盖度与文档可读性巡检**：回查近期已合入的关键架构、内核、CI、法学复核、前端体验与协作 PR 及 Discussions，识别由各位 Maintainer 或负责人确立却尚未沉淀进 `docs/decisions.md` 的重要决策，顺手清理冗余或已被取代的旧条目；同步检查是否出现面向人类与法学界的新增内部黑话或过期文案（对照[`lean-cn-law-clear-writing`](../lean-cn-law-clear-writing/SKILL.md)）。
+- **高影响合入复盘**。复盘高影响自合时，可用 `python scripts/audit_high_impact_merges.py 2990 3013 2744` 按编号只读查询上游。脚本沿用 RSI 的路径与审查规则，逐行输出 JSON。合入前无公开 Review 时标记 `NO_PREMERGE_REVIEW`，有记录但无法确认当前提交的独立高影响审查时标记 `CHECK_EVIDENCE`。文件与审查各取至多 100 条，截断影响判断、合入同秒或事后编辑等情况标记 `INCOMPLETE`。按链接人工复核，包括改名路径、历史提交与明示豁免。普通评论及事后补审不计作合入前 Review，`EVIDENCE_FOUND` 仅表示匹配到证据，不代表允许自合。
 - **按需诊断工具**：`python scripts/preview_merge.py <branch-a> <branch-b>`（并行 PR 合并冲突预演）、`python scripts/review_impact.py snapshot --lean` + `diff`（评估 Lean 改动影响哪些复核题）、`python scripts/semantic_mutation_check.py --check`（语义证明变异测试基准健康度）。
 
 ## 二、选择瓶颈、结构性修复与复测
