@@ -8237,6 +8237,31 @@ Verify the order of steps independently of the fact of approval. For actual noti
 
 ---
 
+## Evidence for rural collective membership, votes on nonmember rights and retained interests
+
+[Official text in Chinese](https://zcggs.moa.gov.cn/tzgg/202407/t20240702_6458184.htm) · version effective 2025-05-01 · `cn_03_024`
+
+Module and namespace are both `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence`.
+
+A missing or inconsistent vote count differs from a valid count below three quarters and from an unlisted right. The proofs also distinguish confirmation, exit, loss of membership and protection upon marriage. The proofs use the [existing model](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/Membership.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 11](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L15) | Exclude both registration routes, the stable relationship or the livelihood basis. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.resident_negated_iff` |
+| [Art. 12](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L21) | Birth stands alone. The general route requires excluding marriage, adoption and policy relocation to return a negative. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.addition_negations` |
+| [Art. 15](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L28) | Only a valid tally below three quarters defeats the vote. Missing or invalid counts leave independent bars intact. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.extension_negated_iff` |
+| [Art. 15](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L48) | Without a tally, no proposal is confirmed. Otherwise eligible item 7 remains open. Item 8 is excluded even with incomplete qualifications. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.missing_tally_does_not_extend_scope` |
+| [Art. 16](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L58) | Lack of a written request or consent defeats permission. Both downstream findings track actual exit. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.exit_and_consequences` |
+| [Art. 17](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L64) | Exclude every ground. Either absence of civil service or appointment under the exception defeats that ground. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.loss_negated_iff` |
+| [Art. 17](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L74) | The two grounds eligible for retention turn only on other membership and civil service subject to its exception. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.special_loss_conditions` |
+| [Art. 17](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L85) | Both grounds excluded or a failure of causation, compliance, consultation or the bounded interest test defeats retention. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.retention_negated_iff` |
+| [Art. 18](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L93) | Absence of marriage or confirmed membership elsewhere excludes this shield. Paragraph one remains separate. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.marriage_negated_iff` |
+| [Art. 18](../../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L100) | Marriage without membership elsewhere activates the shield while an independent ground can still trigger Article 17. | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.shield_with_independent_loss` |
+
+Article 15 uses the full assembly membership. Stricter requirements are checked separately. The vote covers only Article 13 items 7, 9 and 10. Retention depends on the actual ground for loss, consultation and duration. Independent grounds remain possible.
+
+---
+
 The [PRC Law on Rural Collective Economic Organizations](https://zcggs.moa.gov.cn/tzgg/202407/t20240702_6458184.htm) was adopted on 2024-06-28 and took effect on 2025-05-01. Articles 11 and 12 distinguish resident criteria from duties concerning new entrants. Article 15 only permits specified rights. Articles 16–18 address departure and loss.
 
 All members with full civil capacity constitute the assembly under Article 26(1). Article 27(3) sets a general two-thirds threshold and preserves stricter rules. Count valid yes votes against the entire assembly. Check additional stricter rules separately, treating their absence as satisfaction.
@@ -32870,6 +32895,30 @@ Payment and confirmation date checks cover only consecutive days counted from th
 
 ---
 
+## Tracing stamp duty values and testing exemption and filing evidence
+
+[Official text in Chinese](https://jiangsu.chinatax.gov.cn/art/2021/6/10/art_23636_1288.html) · version effective 2022-07-01 · `cn_05_063`
+
+Module and namespace are both `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence`.
+
+Each returned amount must have a legally ordered source. Distinct amounts expose an incorrect price choice. Independent conditions for exclusion preserve unknowns in two exemptions, domestic venue and the overseas withholding process. The proofs use the [existing model](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 6](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L14) | A returned value must be the settlement or, once that basis is unavailable, the amount selected by the applicable pricing rule. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.settlement_amount_iff` |
+| [Art. 6](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L21) | With unequal regulated and market amounts, the choice reverses when regulation is ruled out. An open pricing regime yields no amount. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.different_prices_distinguish_control` |
+| [Art. 7](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L29) | A value must come from the prior trading day’s close or from face value after confirming the absence of that close. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.securities_amount_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L34) | Ineligibility or lack of buyer status suffices. Exclusion on subject matter alone requires ruling out both medicines and medical supplies. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.medical_excluded_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L40) | For an eligible buyer, a non-drug purchase tracks the supplies evidence. Verified medicines qualify regardless of that evidence. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.supplies_after_medicine_check` |
+| [Art. 12](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L45) | This exemption fails if individual status, e-commerce operator status or an electronic order is ruled out. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.electronic_order_excluded_iff` |
+| [Art. 13](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L50) | A realty transfer depends on the property location. Otherwise exclude the office for entities or both signing location and residence for individuals. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.domestic_venue_excluded_iff` |
+| [Art. 13](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L58) | A verified residence suffices for an ordinary individual instrument. A realty transfer at the same candidate venue still tracks the property evidence. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.residence_and_realty_diverge` |
+| [Art. 14](../../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L63) | Proven absence excludes agent withholding. Proven presence excludes self-filing. Unverified representation excludes neither. | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.overseas_routes_excluded_iff` |
+
+Use Article 6 for taxable contracts and transfer deeds with no stated amount, Article 7 for securities with no transfer price. Verify execution-time prices, the trading day before transfer registration, quantities and total amounts in fen externally. Article 12 covers only items 7 and 8 of paragraph 1. Check approval or filing of the nonprofit healthcare institution under section IV of [Announcement No. 22 of 2022](https://app.www.gov.cn/govdata/gov/202206/30/486707/article.html). Articles 13 and 14 here exclude securities. Domestic taxpayer type and transfer type are known. Overseas filing locations require separate review.
+
+---
+
 ## Stamp duty valuation fallbacks, two exemptions and filing jurisdiction
 
 [Stamp Tax Law of the PRC](https://jiangsu.chinatax.gov.cn/art/2021/6/10/art_23636_1288.html) (adopted 2021-06-10, effective 2022-07-01, `cn_05_063`). Module and namespace `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue`.
@@ -33241,6 +33290,32 @@ For Article 71, count a public carrier’s conduct only under the special provis
 - Item (1) and opening condition. Force majeure or an event unavoidable despite reasonable care by the agency and performance assistants must affect the itinerary. Either party may terminate if performance cannot continue. If it can continue only in part, the agency may make reasonable changes after explanation. The model routes express refusal to the tourist’s termination option and excludes settlement as a change in that case. Absence of refusal does not establish consent. See `agency_iff`, `tourist_iff`, `change_iff`.
 - Item (2). Upon termination the organizer deducts only the nonrecoverable portions actually paid to receiving agencies or performance assistants. Enter distinct expenses in fen. By `refund_iff`, the refund plus eligible deductions equals the fee collected. By `rejected_iff`, unauthorized termination, changes, recoveries above individual payments and deductions above receipts yield no refund calculation. Excess liability remains outside scope. For an actual change, `adjustment_balance` accounts separately for increases borne by the tourist and reductions returned.
 - Items (3) and (4). Danger to persons or property requires agency safety measures at shared expense. Stranding requires agency arrangements. Tourists bear additional board and lodging, and both parties share additional return costs. By `safety_iff` and `stranded_iff`, duties may coexist and persist at zero cost. Record each cost by cause and only totals for shared costs. Articles 65–66 on necessary expenses and Article 68 on attributable return costs are outside scope.
+
+---
+
+## Vehicle purchase tax with incomplete displacement, deadline or registration records
+
+[Official text in Chinese](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193038/content.html) · version effective 2019-07-01 · `cn_05_054`
+
+Module and namespace are both `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence`.
+
+An invalid displacement ratio alone cannot rule out the threshold. A verified late payment can exclude timely filing and payment despite a missing filing date. These proofs cover incomplete inputs and distinguish prior collection, filing jurisdiction and registration order. The proofs use the [existing model](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L14) | Domestic acquisition and own use must be established with a positive denominator and displacement strictly above 150 mL. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_established_iff` |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L24) | Rule out acquisition or own use, or verify positive displacement at most 150 mL. Missing data or either zero component alone cannot exclude the condition. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_negated_iff` |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L35) | At any positive scale, equality, one numerator unit above and an invalid zero numerator give three different results. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.displacement_three_outcomes` |
+| [Art. 3](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L43) | The bar on repeat collection fails only if the current acquisition or prior collection on this vehicle is ruled out. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.repeat_bar_negated_iff` |
+| [Art. 11](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L48) | Use registration location when required, taxpayer location otherwise. With that duty unknown, exclusion requires ruling out both locations. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.filing_office_negated_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L54) | An event is timely exactly when elapsed days are known and at most sixty. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_established_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L58) | Only an established elapsed period above sixty days proves lateness. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_negated_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L62) | Both elapsed periods must independently be known and within sixty days. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_established_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L67) | One proven late event suffices even if the other date is missing. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_negated_iff` |
+| [Art. 13](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L72) | Exact simultaneity or payment after registration fails. A shared date without an established sequence leaves the result open. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.registration_order_negated_iff` |
+| [Art. 13](../../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L77) | A payment after day sixty fails the ordinary deadline for any filing evidence yet can precede registration. | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.late_payment_before_registration` |
+
+Article 1 concerns motorcycles acquired domestically for own use as defined in Article 2. Displacement uses a positive ratio in mL. Article 3 requires the same vehicle’s tax history. Loss of relief is separate. Assume each relevant duty applies for Articles 11–13. Verify elapsed days for completed events with acquisition as day zero. Nonperformance, holiday adjustments, extensions and electronic checks are outside scope. Establish registration order independently.
 
 ---
 
@@ -37284,6 +37359,31 @@ Module `CnLaw.Semantics.Procedural.PeopleMediation.Personnel`, namespace `CnLaw.
 | 24(1)(1–3) | Parties in mediation must state facts truthfully, maintain order and respect both the mediator and the other party’s exercise of rights. Unestablished party status leaves the result open. This check does not decide agreement validity. | `duties_iff`, `mediation_duties_pending` |
 
 Selection for a case does not establish consent. See the sibling module `VoluntaryProcess` for express refusal and access to lawful remedies (Articles 3, 17, 18, 23, 26) and `Agreement` for form and effectiveness (Articles 28–32). No evidence from those modules is registered again.
+
+---
+
+## Barriers to commencement, protected choices and outstanding duties under the People’s Mediation Law
+
+[Official text in Chinese](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201101/t20110101_781290.html) · version effective 2011-01-01 · `cn_09_009`
+
+Module and namespace are both `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence`.
+
+When mediation has ended without advice and failure is unverified, only the termination omission is ruled out. Positive tests alone would permit treating unverified failure as no failure. These results distinguish initiation from permission and keep obstruction separate. The proofs use the [existing model](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcess.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 18](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L14) | Neither organ qualifies, the dispute is unsuitable or the time is no longer before acceptance. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.referral_negated_iff` |
+| [Art. 17](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L20) | An application or committee initiative establishes origin. Both must be ruled out to defeat it. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_bounds` |
+| [Art. 17](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L27) | An express refusal, neither source, lack of common willingness or unequal footing defeats commencement. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.commencement_negated_iff` |
+| [Art. 17](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L35) | A confirmed source coexists with a blocked start exactly when a refusal, lack of willingness or inequality is established. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_without_permission_iff` |
+| [Art. 23](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L44) | Denial of any one choice defeats full protection across mediator selection, participation, publicity, expression and settlement. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.rights_negated_iff` |
+| [Art. 26](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L52) | Failure ruled out or termination completed excludes outstanding termination. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_end_negated_iff` |
+| [Art. 26](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L57) | Failure ruled out or lawful advice given excludes outstanding advice. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_advice_negated_iff` |
+| [Art. 3](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L62) | Obstruction retains its own evidence status at every stage, independently of termination or advice. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.access_status_preserved` |
+| [Art. 26](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L66) | Only advice is outstanding exactly when failure and termination are confirmed and advice was not given. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.advice_only_outstanding_iff` |
+| [Art. 26](../../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L73) | After termination without advice, the advice obligation tracks the evidence of failure while obstruction remains independent. | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.ended_without_advice` |
+
+Article 23 concerns freedom to choose. A choice left unused can still be protected. Refusal or a request to end does not establish failure. Available remedies under Article 26 require separate review.
 
 ---
 

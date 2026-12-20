@@ -5262,6 +5262,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.resident_basis_iff
 #print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.retention_iff
 #print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership.two_thirds_and_unlisted_right
+-- CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.addition_negations
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.exit_and_consequences
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.extension_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.loss_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.marriage_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.missing_tally_does_not_extend_scope
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.resident_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.retention_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.shield_with_independent_loss
+#print axioms CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.special_loss_conditions
 -- CnLaw.Semantics.CivilCommercial.Company.Absorption
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.add_price
 #print axioms CnLaw.Semantics.CompanyLaw.Absorption.all_combinations
@@ -20233,6 +20244,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settlement_missing
 #print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.settlement_unavailable_iff
 #print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenue.valuation_missing_iff
+-- CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.different_prices_distinguish_control
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.domestic_venue_excluded_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.electronic_order_excluded_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.medical_excluded_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.overseas_routes_excluded_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.residence_and_realty_diverge
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.securities_amount_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.settlement_amount_iff
+#print axioms CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.supplies_after_medicine_check
 -- CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation
 #print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.ledgerIncreaseAmount_invalid_none
 #print axioms CnLaw.Semantics.Economic.StampDuty.TaxpayerAndCalculation.ledgerIncreaseAmount_monotone_current
@@ -21104,6 +21125,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.residence_only
 #print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.same_day_unresolved
 #print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFiling.threshold_excluded
+-- CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.displacement_three_outcomes
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.filing_office_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.late_payment_before_registration
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_established_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_established_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.registration_order_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.repeat_bar_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_established_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_negated_iff
 -- CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase
 #print axioms CnLaw.Semantics.VehiclePurchaseTaxBase.acquisitionModes_cover
 #print axioms CnLaw.Semantics.VehiclePurchaseTaxBase.art7_iff
@@ -22801,6 +22834,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.rights_iff
 #print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.silence_not_consent
 #print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.start_iff
+-- CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.access_status_preserved
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.advice_only_outstanding_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.commencement_negated_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.ended_without_advice
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_bounds
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_without_permission_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_advice_negated_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_end_negated_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.referral_negated_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.rights_negated_iff
 -- CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService
 #print axioms CnLaw.Semantics.RuralLandArbitration.AdmissionService.acceptance_iff
 #print axioms CnLaw.Semantics.RuralLandArbitration.AdmissionService.adverse_boundaries

@@ -8235,6 +8235,33 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396642
 
 ---
 
+## 农村集体成员资格、非成员表决与权益保留的证据边界
+
+[《中华人民共和国农村集体经济组织法》](https://zcggs.moa.gov.cn/tzgg/202407/t20240702_6458184.htm)（2025-05-01 起施行的版本，`cn_03_024`）
+
+模块与命名空间均为 `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence`。
+
+成员大会票数缺失或异常时，能否排除非成员享有指定权利的提案？成员身份丧失后，哪些事实还会影响既有权益保留？
+
+区分未查清票数、有效票不足四分之三、权利项号不在列三种情况。另对照成员确认、自愿退出、法定丧失和婚姻保护，核实每项否定需要排除哪些事实。 以下定理直接调用[原模型](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/Membership.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第11条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L15) | 居民基础条件 | 现户籍与曾有户籍均排除，或稳定关系、生活保障任一否定，才排除该组条件。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.resident_negated_iff` |
+| [第12条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L21) | 两类增员 | 生育触发项独立。排除一般确认路径须同时排除结婚、收养和政策性移民。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.addition_negations` |
+| [第15条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L28) | 权益提案未通过的条件 | 人数有效且赞成不足四分之三才按票数否定。缺票、零分母或赞成超过总人数时，仍可因独立条件否定。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.extension_negated_iff` |
+| [第15条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L48) | 票数缺失与权利项号 | 其余资格均确认而无计票时，任何项号均不能凭此获准。第七项待核，第八项被排除。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.missing_tally_does_not_extend_scope` |
+| [第16条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L58) | 退出与退出后的事项 | 书面申请或组织同意被否定即排除许可。协商和不得要求分割的触发只看实际退出。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.exit_and_consequences` |
+| [第17条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L64) | 身份丧失 | 各事由都须排除。公务员一项可由非公务员或属于聘任制排除。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.loss_negated_iff` |
+| [第17条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L74) | 可协商保留的两项丧失事由 | 是否另取身份与公务员例外独立。其他丧失事由本身不打开或关闭这项范围。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.special_loss_conditions` |
+| [第17条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L85) | 保留既有权益 | 两项事由均排除，或因果、合规、协商、期限及既有权益限制任一不合，即排除本款保留。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.retention_negated_iff` |
+| [第18条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L93) | 婚后身份保护 | 婚姻被排除或已取得另一组织身份才否定本款保护。第一款所涉原因另行保留。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.marriage_negated_iff` |
+| [第18条](../CnLaw/Semantics/CivilCommercial/CollectiveEconomy/MembershipEvidence.lean#L100) | 婚后保护与其他事由 | 已婚且未另取身份时，第二款保护成立，独立的其他丧失事由仍能触发第17条。 | `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.MembershipEvidence.shield_with_independent_loss` |
+
+第15条分母为全体成员大会成员。更严规则另核，表决只涉及第13条第七、九、十项权利。第17条按已经核明的丧失原因、协商与期限审查，单项保护或例外不排除其他独立事由。
+
+---
+
 [《中华人民共和国农村集体经济组织法》](https://zcggs.moa.gov.cn/tzgg/202407/t20240702_6458184.htm)（2024-06-28 通过，2025-05-01 施行）。第11、12条分开核验居民条件和增员指令。第15条只允许赋予部分权利，不据此确认资格。第16至18条比较离开后的后果。
 
 第26条第1款以全体具有完全民事行为能力的成员组成成员大会。第27条第3款规定一般三分之二门槛和更严规定的优先适用。这里以全体大会成员数为分母，赞成票须有效。更严规定是否满足另核，无更严规定则该项通过。
@@ -30693,6 +30720,32 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 印花税替代计价的金额来源与免税、申报证据边界
+
+[《中华人民共和国印花税法》](https://jiangsu.chinatax.gov.cn/art/2021/6/10/art_23636_1288.html)（2022-07-01 起施行的版本，`cn_05_063`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence`。
+
+实际结算无法确定，政府定价口径和市场口径都有金额。怎样检验程序选对了金额？相对方资格、书立地或境内代理人待查时，又能排除哪些结论？
+
+对每个输出金额追溯计价顺位，并用两个不同金额验证定价规则选取。再给出两类免税凭证、境内申报地点与境外扣缴分流的排除条件，防止把待查一律当成不符合。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenue.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第6条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L14) | 结算与后备金额 | 输出某金额须来自已知结算，或确认结算不能确定后按已核实的定价规则取得。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.settlement_amount_iff` |
+| [第6条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L21) | 两种后备金额不同 | 政府定价或指导价依法适用时取相应金额，不适用时取市价，适用性待查时两者都不能选。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.different_prices_distinguish_control` |
+| [第7条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L29) | 证券交易计价 | 按前一交易日收盘价确定金额，只有确认无收盘价才取面值对应金额。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.securities_amount_iff` |
+| [第12条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L34) | 医疗采购免税 | 机构资格或采购方身份被排除即可。若只看标的，须同时排除药品和卫生材料。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.medical_excluded_iff` |
+| [第12条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L40) | 核清卫生材料 | 合格机构采购非药品时，免税判断等于卫生材料的证据状态。药品已核实则不受该状态影响。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.supplies_after_medicine_check` |
+| [第12条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L45) | 个人电子订单 | 个人身份、相对方的电子商务经营者身份、电子订单三者中有一项确定不符即可排除这项免税。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.electronic_order_excluded_iff` |
+| [第13条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L50) | 排除候选申报地 | 不动产转移只看不动产所在地。其他情形下，单位看机构所在地，个人须同时排除书立地和居住地。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.domestic_venue_excluded_iff` |
+| [第13条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L58) | 同一候选地两种凭证 | 该地已确认为个人居住地时，普通凭证可确认，转移不动产产权仍须独立看不动产所在地。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.residence_and_realty_diverge` |
+| [第14条](../CnLaw/Semantics/Economic/StampDuty/PriceAndVenueEvidence.lean#L63) | 境外主体分流 | 查实无境内代理人才排除代理人扣缴，查实有境内代理人才排除自行申报。 | `CnLaw.Semantics.Economic.StampDuty.PriceAndVenueEvidence.overseas_routes_excluded_iff` |
+
+第6条限未列明金额的应税合同与产权转移书据。第7条限无转让价格的证券交易。外部核实书立时价格、过户登记时前一交易日、数量与整笔金额（分）。第12条只核第一款第七、八项，非营利性医疗卫生机构须依[财政部、税务总局公告2022年第22号](https://app.www.gov.cn/govdata/gov/202206/30/486707/article.html)第四部分核验批准或备案。第13、14条只核非证券凭证，境内主体身份及转移性质已知，境外主体另核申报地点。
+
+---
+
 ## 印花税的计价替代、两类免税凭证和申报管辖
 
 [《中华人民共和国印花税法》](https://jiangsu.chinatax.gov.cn/art/2021/6/10/art_23636_1288.html)（2021-06-10 通过，2022-07-01 施行，`cn_05_063`）。模块及命名空间 `CnLaw.Semantics.Economic.StampDuty.PriceAndVenue`。
@@ -31066,6 +31119,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - 第（一）项及前提。仅当不可抗力或旅行社、履行辅助人已尽合理注意仍不能避免的事件影响行程时适用。不能继续履行，双方均可解除。尚可继续但不能完全履行，旅行社经说明可在合理范围内变更。模型将明确拒绝单列为旅游者可解除的分支，拒绝时不按变更结算。未拒绝不推定已同意。见 `agency_iff`、`tourist_iff`、`change_iff`。
 - 第（二）项。实际解除后，组团社按逐笔实付金额扣除其中不可退部分，收款人限地接社或履行辅助人。以分录入不重复的账目。`refund_iff` 证明退款与合格扣项之和等于已收团费。`rejected_iff` 拒绝无权解除、变更、任一可退额超过实付或合格扣项超团费的输入，不裁判超额部分。实际变更另用 `adjustment_balance` 核对旅游者承担的增加额与应退的减少额。
 - 第（三）（四）项。危及人身或财产安全时旅行社须采取安全措施，费用双方分担。造成滞留时旅行社须安置，新增食宿由旅游者承担，新增返程由双方分担。`safety_iff` 和 `stranded_iff` 允许两项同时触发，费用为零仍保留义务。按成因分账，分担仅记录总额。排除第65、66条一般必要费用结算和第68条归责返程规则。
+
+---
+
+## 车辆购置税排量、申报期限与登记先后在缺证时的判断
+
+[《中华人民共和国车辆购置税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193038/content.html)（2019-07-01 起施行的版本，`cn_05_054`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence`。
+
+摩托车排量的分母为零，可否直接认定未超过150毫升？购置后申报日期待查，已知第61日才缴税，能否认定超出普通期限？
+
+无效排量本身不能排除超过门槛，已核实的逾期缴税足以排除按期申报缴纳。把排量与期限的肯定条件扩展到全部可选输入，补齐否定条件，分别核实重复征税限制、申报地点及登记前缴税。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFiling.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第1条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L14) | 摩托车超过排量门槛 | 境内取得与自用均已确认，且有分母为正、严格超过150毫升的排量。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_established_iff` |
+| [第1条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L24) | 排除摩托车主体条件 | 取得或自用已排除，或有效正排量至多150毫升。排量缺证、零分子和零分母都不能单独排除。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.motorcycle_negated_iff` |
+| [第1条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L35) | 同一精度的相邻排量 | 任意正分母下，正好150毫升、分子加一、分子无效分别产生排除、确认和待查。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.displacement_three_outcomes` |
+| [第3条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L43) | 一次征收 | 本次购置或同车已征事实被排除，才排除本条不再征收的依据。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.repeat_bar_negated_iff` |
+| [第11条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L48) | 申报机关候选地 | 确认须登记看登记地，确认无须登记看纳税人所在地。登记要求待查时须同时排除两地。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.filing_office_negated_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L54) | 单项按期 | 须核实经过日数且不超过六十日。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_established_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L58) | 单项超期 | 经过日数明确超过六十日才认定超期。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.period_negated_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L62) | 申报和缴纳均按期 | 应分别有证据证明申报和缴纳各自不超过六十日。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_established_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L67) | 申报或缴纳超期 | 任一行为查实超过六十日即足够，另一项日期缺失不影响。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.timely_negated_iff` |
+| [第13条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L72) | 注册登记前缴税 | 缴税与登记确实同时或登记在先才排除，只有同日证据仍待查。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.registration_order_negated_iff` |
+| [第13条](../CnLaw/Semantics/Economic/Taxation/VehicleAcquisitionFilingEvidence.lean#L77) | 缴税逾期且登记在后 | 第六十日后缴税，即使申报情况不明也超出普通期限，仍可独立满足登记前缴税。 | `CnLaw.Semantics.Economic.Taxation.VehicleAcquisitionFilingEvidence.late_payment_before_registration` |
+
+第1条只核单位或个人在境内取得摩托车并自用，依第2条认定自用。排量以正分数表示，单位毫升。第3条核同一车辆已征记录，减免条件消失另核。第11至13条均先确认相应义务，按购置当日为零核实已经发生的申报、缴税经过日数，不处理未履行、顺延及延期。登记先后独立取证，电子信息核对另核。
 
 ---
 
@@ -35104,6 +35185,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 24(1)(1–3) | 调解中的当事人须如实陈述、遵守现场秩序、尊重调解员并尊重对方行使权利。身份未确立时未定。不据此判断协议效力。 | `duties_iff`、`mediation_duties_pending` |
 
 个案选任不证明同意调解。一方明确拒绝的效果和不得阻止依法维权见同目录 `VoluntaryProcess`（第 3、17、18、23、26 条）。协议形式与生效见 `Agreement`（第 28–32 条）。本专题未重复登记。
+
+---
+
+## 人民调解法中启动受阻、选择权与调解不成后的两项义务
+
+[《中华人民共和国人民调解法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201101/t20110101_781290.html)（2011-01-01 起施行的版本，`cn_09_009`）
+
+模块与命名空间均为 `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence`。
+
+已经终止调解，尚未告知维权途径，调解是否不成仍待查。可以一并排除两项遗漏吗？仅证明何时构成遗漏，无法排除把待查当作义务未触发。
+
+按同一民间纠纷的相应阶段核验，区分启动来源与能否调解、终止与告知。已终止只能排除终止事项未完成。是否因调解阻止当事人依法维权单独核对。 以下定理直接调用[原模型](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcess.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第18条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L14) | 受理前告知 | 两类机关身份均排除、纠纷不适宜调解或已过受理前阶段，任一可否定本条告知权限。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.referral_negated_iff` |
+| [第17条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L20) | 启动来源 | 申请或委员会主动提出可确认来源，须两者都排除才否定来源。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_bounds` |
+| [第17条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L27) | 能否开始调解 | 一方明确拒绝、两种来源均无、各方自愿或平等条件不满足，任一即可阻断。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.commencement_negated_iff` |
+| [第17条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L35) | 有来源仍受阻 | 能确认来源但不能开始，当且仅当有申请或委员会主动提出，另有明确拒绝、自愿不足或不平等。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.origin_without_permission_iff` |
+| [第23条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L44) | 九项选择 | 选择或接受调解员、接受或拒绝调解、要求终止、两种公开性请求、表达与达成协议，任一受剥夺即排除完整保障。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.rights_negated_iff` |
+| [第26条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L52) | 终止事项 | 调解不成被排除，或已终止，均可排除终止事项尚未完成。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_end_negated_iff` |
+| [第26条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L57) | 告知事项 | 调解不成被排除，或已依法告知，均可排除尚未告知的遗漏。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.pending_advice_negated_iff` |
+| [第3条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L62) | 维权受阻 | 是否因调解阻止依法维权，独立保留原始三态，不受终止或告知影响。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.access_status_preserved` |
+| [第26条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L66) | 仅告知事项未完成 | 调解不成已确认，已经终止且尚未告知，恰好使前两项分别为否和是。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.advice_only_outstanding_iff` |
+| [第26条](../CnLaw/Semantics/Procedural/PeopleMediation/VoluntaryProcessEvidence.lean#L73) | 调解是否不成还未确认 | 已终止而未告知时，第一项可排除，第二项沿用调解不成的证据状态，第三项仍独立。 | `CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcessEvidence.ended_without_advice` |
+
+第23条核验能否行使选择权，未作选择不等于权利被剥夺。拒绝调解或要求终止不直接填作调解不成。第26条各救济途径的适用条件另核。
 
 ---
 
