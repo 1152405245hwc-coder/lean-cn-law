@@ -109,6 +109,7 @@ def editionVersion_public_institution_service_reply : Version := ⟨"public_inst
 def editionVersion_road_traffic_safety_law : Version := ⟨"road_traffic_safety_law", "road_traffic_safety_law", "11e91bdb5e06c449a1ba092e9b855503cda0551fdc3b146b4f1ec05993e65d0d", 20210429, none⟩
 def editionVersion_road_traffic_safety_law_impl : Version := ⟨"road_traffic_safety_law_impl", "road_traffic_safety_law_impl", "a5d54cbc2fcf44e0c3050cc645a048188090b53f78dacdfe08258e9c1b4fd17d", 20171007, none⟩
 def editionVersion_sale_contract_interp : Version := ⟨"sale_contract_interp", "sale_contract_interp", "7f4d49926b5999ad00a140e751f2c1dedf047555ce658b18e09fb47b57df01d4", 20210101, none⟩
+def editionVersion_securities_futures_investment_consulting : Version := ⟨"securities_futures_investment_consulting", "securities_futures_investment_consulting", "63dd0d4fcdcea885202228b15a2a2dde72b21902d4f5a134ebf30eb6a37ceee6", 19980401, none⟩
 def editionVersion_shanghai_enterprise_pension_notice : Version := ⟨"shanghai_enterprise_pension_notice", "shanghai_enterprise_pension_notice", "a14d6a97857d23a6f05310f3750f25408001aef473387b6537edc40d51eb6ef0", 20260816, some (20310816, .expired)⟩
 def editionVersion_shanghai_resident_pension_implementation : Version := ⟨"shanghai_resident_pension_implementation", "shanghai_resident_pension_implementation", "44cddf39f07f9b5a03f1c639e7737b578262e0ddfebe1c7307e2c1b8d356b791", 20240501, some (20290501, .expired)⟩
 def editionVersion_shanghai_resident_pension_measures : Version := ⟨"shanghai_resident_pension_measures", "shanghai_resident_pension_measures", "9c3977e4d50b32d68fc80e85a334028ebd45276149e80980687d413ae0bdc752", 20240501, some (20290501, .expired)⟩
@@ -248,6 +249,7 @@ def versions : List Version := [
   editionVersion_road_traffic_safety_law,
   editionVersion_road_traffic_safety_law_impl,
   editionVersion_sale_contract_interp,
+  editionVersion_securities_futures_investment_consulting,
   editionVersion_shanghai_enterprise_pension_notice,
   editionVersion_shanghai_resident_pension_implementation,
   editionVersion_shanghai_resident_pension_measures,
