@@ -47,6 +47,28 @@ class ReviewEvidenceTests(unittest.TestCase):
             }}}]},
         }
 
+    def test_semantics_and_proof_evidence_before_core(self):
+        body = f"""### Independent PR Audit (`{HEAD}`)
+
+**Scope**: S, K
+
+| 编号与示例规则 | 前提与结论 | 语义核对 | 数学核对 |
+|---|---|---|---|
+| 1 · 达到阈值 | n ≥ 3 时触发 | 3 触发，2 不触发 | 全称等价式在 3 排除严格大于的变体 |
+
+- **Intent**: PASS — 复核阈值是否含本数。
+- **System**: PASS — 核对调用方采用相同单位。
+- **Safety**: PASS — 只读核对示例。
+- **S**: PASS — 应核 1 项，已核 1 项（见表 1），未核 0 项。
+- **K**: PASS — 见表 1 的全称等价式及边界反例。
+
+**VERDICT: CONVERGED**"""
+        self.assertEqual(rsi._audit_details(body, HEAD), ("CONVERGED", "v2", False))
+        pending = body.replace("**S**: PASS", "**S**: UNVERIFIED").replace(
+            "已核 1 项（见表 1），未核 0 项", "已核 0 项，未核 1 项（原文待核）"
+        )
+        self.assertIsNone(rsi._audit_details(pending, HEAD)[0])
+
     def test_review_flows_to_digest_without_approval(self):
         node = self.node(self.review())
         graphql = {"data": {"repository": {"pullRequests": {
@@ -267,6 +289,37 @@ AUDIT_V2_HIGH_IMPACT = f"""### Independent PR Audit (`{HEAD}`)
 **VERDICT: CONVERGED**
 
 <sub>Independent audit</sub>"""
+
+AUDIT_V2_ZH = f"""### 独立 PR 审查（`{HEAD}`）
+
+**审查范围**：工程与自动化、治理与协作
+
+- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。
+- **全系统对齐**：通过 — 检索下游文档、技能与解析器消费者无断裂，不存在未核实项。
+- **安全底线**：通过 — 全程只读，未引入越权或敏感信息。
+- **工程与自动化**：通过 — 新增逻辑具备 fail-closed 边界和单元测试。
+- **治理与协作**：通过 — 遵循扁平共治与单一数据源边界。
+
+**VERDICT: CONVERGED**"""
+
+AUDIT_V2_ZH_HIGH_IMPACT = f"""### 独立 PR 审查（`{HEAD}`）
+
+**审查范围**：工程与自动化、治理与协作
+**高影响基建**：必查
+
+- **意图对齐**：通过 — 需求与验收例逐项核实通过。
+- **全系统对齐**：通过 — 下游调用方与测试基线均已对齐。
+- **安全底线**：通过 — 独立只读审查，无权限扩大。
+- **工程与自动化**：通过 — 边界校验和正反回归全部通过。
+- **治理与协作**：通过 — 保持直观中文标签并兼容既有历史评论。
+- **高影响基建**：通过 — 已核对在途开放 PR 路径重叠与过渡兼容性，确认无阻塞风险。
+
+**流程改进建议**
+- 后续可将审查模板契约校验纳入常规文档可读性测试。
+
+**VERDICT: CONVERGED**
+
+<sub>独立审查</sub>"""
 
 
 class ReviewEvidenceV2Tests(unittest.TestCase):
@@ -606,3 +659,304 @@ class ReviewEvidenceV2Tests(unittest.TestCase):
         self.assertFalse(by_num[41]["independent_converged_head"])
         self.assertEqual(by_num[41]["high_impact_audit"], "UNKNOWN")
         self.assertEqual(rsi.review_stage(by_num[41]), "High-impact audit unknown")
+
+    def test_stale_cr_deadlock_detected_fail_closed_without_weakening_review_stage(self):
+        stale_cr = self.review(login="old-reviewer", state="CHANGES_REQUESTED", head=OLD, body="")
+        stale_cr["submittedAt"] = "2026-12-14T10:00:00Z"
+
+        def make_node(*reviews, opinions=None, threads=None, threads_truncated=False, head_date="2026-12-15T12:00:00Z"):
+            node = self.node(*reviews)
+            node["latestOpinionatedReviews"]["nodes"] = list(opinions or [])
+            node["reviewThreads"] = {
+                "pageInfo": {"hasNextPage": threads_truncated},
+                "nodes": list(threads or []),
+            }
+            node["commits"]["nodes"][0]["commit"]["oid"] = HEAD
+            node["commits"]["nodes"][0]["commit"]["committedDate"] = head_date
+            return node
+
+        # 1. V1 converged on current HEAD + stale old-SHA CR + 0 unresolved threads -> Bucket 1, review_stage stays blocked
+        node_v1 = make_node(self.review(login="r2", body=AUDIT), opinions=[stale_cr], threads=[{"isResolved": True}])
+        meta_v1 = rsi._review_metadata(node_v1, files=["docs/ROADMAP.md"], files_complete=True)
+        self.assertFalse(meta_v1["independent_converged_head"])
+        self.assertEqual(rsi.review_stage(meta_v1), "Changes requested")
+        self.assertTrue(meta_v1["stale_changes_requested_only"])
+        self.assertTrue(meta_v1["current_head_audit_converged"])
+        self.assertFalse(meta_v1["has_current_head_objection"])
+        self.assertEqual(meta_v1["unresolved_review_threads"], 0)
+        self.assertEqual(meta_v1["latest_changes_requested_at"], "2026-12-14T10:00:00Z")
+        self.assertEqual(meta_v1["head_revised_at"], "2026-12-15T12:00:00Z")
+
+        # 2. V2 converged on non-high-impact path vs missing High-Impact on high-impact path
+        node_v2 = make_node(self.review(login="r2", body=AUDIT_V2), opinions=[stale_cr])
+        meta_v2_ok = rsi._review_metadata(node_v2, files=["docs/ROADMAP.md"], files_complete=True)
+        self.assertTrue(meta_v2_ok["current_head_audit_converged"])
+        meta_v2_hi_missing = rsi._review_metadata(node_v2, files=[".github/workflows/ci.yml"], files_complete=True)
+        self.assertFalse(meta_v2_hi_missing["current_head_audit_converged"])
+        meta_v2_unknown_files = rsi._review_metadata(node_v2, files=[], files_complete=False)
+        self.assertFalse(meta_v2_unknown_files["current_head_audit_converged"])
+
+        # 3. Formal APPROVED on current HEAD + stale old-SHA CR -> Bucket 1
+        head_approval = self.review(login="r2", state="APPROVED", head=HEAD, body="")
+        node_approved = make_node(opinions=[stale_cr, head_approval])
+        meta_approved = rsi._review_metadata(node_approved)
+        self.assertTrue(meta_approved["approved_head"])
+        self.assertTrue(meta_approved["stale_changes_requested_only"])
+        self.assertFalse(meta_approved["has_current_head_objection"])
+
+        # Verify through compute_rsi_metrics
+        snap = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [
+                {"number": 1, "draft": False, "author": "a", "labels": [], **meta_v1},
+                {"number": 2, "draft": False, "author": "a", "labels": [], **meta_v2_ok},
+                {"number": 3, "draft": False, "author": "a", "labels": [], **meta_v2_hi_missing},
+                {"number": 4, "draft": False, "author": "a", "labels": [], **meta_v2_unknown_files},
+                {"number": 5, "draft": False, "author": "a", "labels": [], **meta_approved},
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snap)
+        self.assertEqual(metrics.backlog_triage["converged_blocked_by_stale_cr"], [1, 2, 5])
+        # PRs already converged/approved on HEAD must not also appear as waiting for re-review;
+        # PRs 3 & 4 lack valid convergence so they still wait for re-review (>12h since 2026-12-15T12:00Z).
+        self.assertEqual(metrics.backlog_triage["author_revised_waiting_rereview"], [3, 4])
+
+        # 4. Fail-closed negative controls must NEVER enter converged_blocked_by_stale_cr
+        current_head_cr = self.review(login="r3", state="CHANGES_REQUESTED", head=HEAD, body="")
+        missing_sha_cr = dict(stale_cr, commit=None)
+        bot_head_cr = self.review(login="ci-bot", kind="Bot", state="CHANGES_REQUESTED", head=HEAD, body="")
+        head_objection = self.review(login="r3", body=AUDIT_V2.replace("- **Safety**: PASS", "- **Safety**: BLOCK"))
+        neg_nodes = [
+            ("CR on current HEAD", make_node(self.review(login="r2", body=AUDIT), opinions=[current_head_cr])),
+            ("CR with missing commit SHA", make_node(self.review(login="r2", body=AUDIT), opinions=[missing_sha_cr])),
+            ("Bot CR on current HEAD", make_node(opinions=[stale_cr, head_approval, bot_head_cr])),
+            ("Current-HEAD BLOCK objection", make_node(self.review(login="r2", body=AUDIT), head_objection, opinions=[stale_cr, head_approval])),
+            ("Unresolved review thread", make_node(self.review(login="r2", body=AUDIT), opinions=[stale_cr], threads=[{"isResolved": False}])),
+            ("Truncated reviewThreads", make_node(self.review(login="r2", body=AUDIT), opinions=[stale_cr], threads_truncated=True)),
+            ("Self-authored VERDICT: CONVERGED", make_node(self.review(login="Sample-Author", body=AUDIT), opinions=[stale_cr])),
+        ]
+        for key in ("review_threads_complete", "unresolved_review_threads", "has_current_head_objection"):
+            with self.subTest(missing=key):
+                row = dict(snap["open_prs"][0])
+                row.pop(key)
+                partial = rsi.compute_rsi_metrics({**snap, "open_prs": [row]})
+                self.assertEqual(partial.backlog_triage["converged_blocked_by_stale_cr"], [])
+
+        missing_time = dict(stale_cr)
+        missing_time.pop("submittedAt")
+        for opinion in (missing_time, dict(stale_cr, submittedAt="invalid"), dict(stale_cr, submittedAt="2026-12-14")):
+            with self.subTest(cr=opinion):
+                unknown = rsi._review_metadata(make_node(opinions=[stale_cr, dict(
+                    opinion, author={"__typename": "User", "login": "other-reviewer"}
+                )]))
+                partial = rsi.compute_rsi_metrics({**snap, "open_prs": [{"number": 6, **unknown}]})
+                self.assertEqual(partial.backlog_triage["author_revised_waiting_rereview"], [])
+                self.assertEqual(rsi.review_stage(unknown), "Changes requested")
+
+        neg_nodes.append(("Unknown review thread", make_node(opinions=[stale_cr, head_approval], threads=[None])))
+        no_threads = make_node(opinions=[stale_cr, head_approval])
+        no_threads.pop("reviewThreads")
+        neg_nodes.append(("Missing reviewThreads", no_threads))
+
+        for oid in (OLD, None):
+            wrong_ci = make_node(opinions=[stale_cr, head_approval])
+            wrong_ci["commits"]["nodes"][0]["commit"]["oid"] = oid
+            neg_nodes.append((f"CI not bound to HEAD: {oid}", wrong_ci))
+
+        abbreviated = dict(stale_cr, commit={"oid": HEAD[:8]})
+        neg_nodes.append(("Abbreviated CR commit", make_node(opinions=[abbreviated, head_approval])))
+        unknown_page = make_node(opinions=[stale_cr, head_approval])
+        unknown_page["commits"]["nodes"][0]["commit"]["statusCheckRollup"]["contexts"].pop("pageInfo")
+        neg_nodes.append(("Unknown CI pagination", unknown_page))
+
+        for nodes in (None, [None]):
+            incomplete = make_node(opinions=[stale_cr, head_approval])
+            if nodes is None:
+                incomplete["reviews"].pop("nodes")
+            else:
+                incomplete["reviews"]["nodes"] = nodes
+            neg_nodes.append((f"Incomplete review history: {nodes}", incomplete))
+
+        with self.subTest(case="Local date is not a revision timestamp"):
+            undated = rsi._review_metadata(make_node(opinions=[stale_cr], head_date="2026-12-15"))
+            self.assertNotIn("head_revised_at", undated)
+
+        # Also test truncated latestOpinionatedReviews and truncated reviews
+        trunc_op = make_node(self.review(login="r2", body=AUDIT), opinions=[stale_cr])
+        trunc_op["latestOpinionatedReviews"]["pageInfo"]["hasNextPage"] = True
+        neg_nodes.append(("Truncated latestOpinionatedReviews", trunc_op))
+        trunc_rev = make_node(self.review(login="r2", body=AUDIT), opinions=[stale_cr, head_approval])
+        trunc_rev["reviews"]["pageInfo"]["hasPreviousPage"] = True
+        neg_nodes.append(("Truncated reviews", trunc_rev))
+
+        for label, neg_node in neg_nodes:
+            with self.subTest(case=label):
+                meta = rsi._review_metadata(neg_node, files=["docs/ROADMAP.md"], files_complete=True)
+                m = rsi.compute_rsi_metrics({
+                    "repo": "other/repo",
+                    "generated_at": "2026-12-16T12:00:00Z",
+                    "open_prs": [{"number": 99, "draft": False, "author": "sample-author", "labels": [], **meta}],
+                })
+                self.assertEqual(m.backlog_triage["converged_blocked_by_stale_cr"], [])
+
+    def test_v2_chinese_labels_converge_and_preserve_strict_contracts(self):
+        all_five_zh = f"""### 独立 PR 审查 (`{HEAD}`)
+
+**审查范围**：法律语义、Lean 内核、工程与自动化、文档与站点、治理与协作
+
+| 法条 | 前提 | 结论 |
+| --- | --- | --- |
+| 示例 | 条件 | 结论 |
+
+- **意图对齐**：通过 — 已核验需求来源与可证伪验收条件，无阻塞问题。
+- **全系统对齐**：通过 — 已同步检索下游脚本、文档与测试，无未核实缺口。
+- **安全底线**：通过 — 独立只读，遵守宪法与版权红线。
+- **法律语义**：通过 — 应核 1 项，已核 1 项，未核 0 项。
+- **Lean 内核**：通过 — 纯内核零公理扩展，边界定理覆盖完备。
+- **工程与自动化**：通过 — 正反单测全绿。
+- **文档与站点**：通过 — 中英双语同步且渲染正常。
+- **治理与协作**：通过 — 符合读者意识与单一数据源约定。
+
+**VERDICT: CONVERGED**"""
+
+        for body in (
+            AUDIT_V2_ZH,
+            AUDIT_V2_ZH_HIGH_IMPACT,
+            all_five_zh,
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化，治理与协作"),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化, 治理与协作"),
+            AUDIT_V2_ZH.replace("**：", "**: "),
+            all_five_zh.replace("Lean 内核", "Lean内核"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**流程改进建议**", "### 流程改进建议"),
+        ):
+            with self.subTest(valid_zh=body[:60]):
+                self.assertEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+
+        # Ordinary non-high-impact vs high-impact path verification with Chinese labels
+        pr_ordinary = rsi._review_metadata(
+            self.node(self.review(body=AUDIT_V2_ZH)),
+            files=["docs/ROADMAP.md"],
+            files_complete=True,
+        )
+        self.assertTrue(pr_ordinary["independent_converged_head"])
+        self.assertEqual(pr_ordinary["high_impact_audit"], "NOT_REQUIRED")
+
+        pr_hi_missing = rsi._review_metadata(
+            self.node(self.review(body=AUDIT_V2_ZH)),
+            files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+            files_complete=True,
+        )
+        self.assertFalse(pr_hi_missing["independent_converged_head"])
+        self.assertEqual(pr_hi_missing["high_impact_audit"], "MISSING")
+        self.assertEqual(rsi.review_stage(pr_hi_missing), "High-impact audit required")
+
+        pr_hi_ok = rsi._review_metadata(
+            self.node(self.review(body=AUDIT_V2_ZH_HIGH_IMPACT)),
+            files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+            files_complete=True,
+        )
+        self.assertTrue(pr_hi_ok["independent_converged_head"])
+        self.assertEqual(pr_hi_ok["high_impact_audit"], "VERIFIED")
+        self.assertEqual(rsi.review_stage(pr_hi_ok), "Independent audit converged")
+
+        # Invalid Chinese audit contracts must NEVER converge
+        invalid_zh = [
+            AUDIT_V2_ZH.replace(HEAD, OLD),
+            AUDIT_V2_ZH.replace(HEAD, HEAD[:12]),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", ""),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、"),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、未知专项"),
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、工程与自动化"),
+            # Cross-alias duplicate in Scope or bullets must be rejected
+            AUDIT_V2_ZH.replace("工程与自动化、治理与协作", "工程与自动化、E"),
+            AUDIT_V2_ZH.replace("- **治理与协作**：通过", "- **E**: PASS — 跨别名重复。\n- **治理与协作**：通过"),
+            # Duplicate headers across Chinese and English
+            AUDIT_V2_ZH.replace("**审查范围**：工程与自动化、治理与协作", "**审查范围**：工程与自动化、治理与协作\n**Scope**: E, G"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**高影响基建**：必查", "**高影响基建**：必查\n**High-Impact**: REQUIRED"),
+            # Disallowed non-omitted High-Impact values or header/item mismatch
+            AUDIT_V2_ZH.replace("**审查范围**：工程与自动化、治理与协作", "**审查范围**：工程与自动化、治理与协作\n**高影响基建**：无需"),
+            AUDIT_V2_ZH.replace("**审查范围**：工程与自动化、治理与协作", "**审查范围**：工程与自动化、治理与协作\n**高影响基建**：必查"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**高影响基建**：必查\n", ""),
+            # Missing or empty rationale after 通过
+            AUDIT_V2_ZH.replace("- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。", "- **意图对齐**：通过"),
+            AUDIT_V2_ZH.replace("- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。", "- **意图对齐**：通过 — ..."),
+            # Trailing or duplicated 流程改进建议 / smuggled audit item
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**流程改进建议**", "**VERDICT: CONVERGED**\n\n**流程改进建议**"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace("**流程改进建议**", "**流程改进建议**\n- 项一。\n\n**Micro-RSI**"),
+            AUDIT_V2_ZH_HIGH_IMPACT.replace(
+                "- 后续可将审查模板契约校验纳入常规文档可读性测试。",
+                "- **法律语义**：通过 — 隐藏在流程改进建议中。",
+            ),
+            # Word starting with 通过 without delimiter must fail
+            AUDIT_V2_ZH.replace("通过 — 对照", "通过测试但未完成"),
+        ]
+        for body in invalid_zh:
+            with self.subTest(invalid_zh=body):
+                self.assertNotEqual(rsi._audit_verdict(body, HEAD), "CONVERGED")
+
+        # Fail-closed BLOCK (阻塞) and UNVERIFIED (未核实) semantics in Chinese
+        zh_block = AUDIT_V2_ZH.replace(
+            "- **全系统对齐**：通过 — 检索下游文档、技能与解析器消费者无断裂，不存在未核实项。",
+            "- **全系统对齐**：阻塞 — 遗漏解析器兼容。",
+        )
+        self.assertEqual(rsi._audit_verdict(zh_block, HEAD), "CHANGES_REQUIRED")
+
+        zh_unverified = AUDIT_V2_ZH.replace(
+            "- **意图对齐**：通过 — 对照需求说明并独立复验正反输入通过，确认无阻塞风险。",
+            "- **意图对齐**：未核实 — 缺少原 Issue 验收条件。",
+        )
+        self.assertIsNone(rsi._audit_verdict(zh_unverified, HEAD))
+
+        self.assertEqual(
+            rsi._audit_verdict(AUDIT_V2_ZH.replace("通过 — 对照", "通过 / 阻塞 — 对照"), HEAD),
+            "CHANGES_REQUIRED",
+        )
+        self.assertIsNone(
+            rsi._audit_verdict(AUDIT_V2_ZH.replace("通过 — 对照", "通过 | 未核实 — 对照"), HEAD),
+        )
+        self.assertEqual(
+            rsi._audit_verdict(
+                AUDIT_V2_ZH_HIGH_IMPACT.replace(
+                    "- 后续可将审查模板契约校验纳入常规文档可读性测试。",
+                    "- **法律语义**：阻塞 — 隐藏在流程改进建议中的阻塞项。",
+                ),
+                HEAD,
+            ),
+            "CHANGES_REQUIRED",
+        )
+        self.assertIsNone(
+            rsi._audit_verdict(
+                AUDIT_V2_ZH.replace("- **工程与自动化**：", "  - **工程与自动化**：未核实 — 待核\n- **工程与自动化**："),
+                HEAD,
+            ),
+        )
+        self.assertEqual(
+            rsi._audit_verdict(
+                AUDIT_V2_ZH.replace("- **安全底线**：", "* **安全底线**：阻塞 — 越权改动\n- **安全底线**："),
+                HEAD,
+            ),
+            "CHANGES_REQUIRED",
+        )
+
+        # Reviewer A's Chinese 未核实 cannot be cleared by Reviewer B's legacy or Chinese PASS;
+        # only Reviewer A posting a full converged audit (including 高影响基建 on high-impact paths) clears it.
+        blocked_by_a = self.node(
+            self.review(login="a", body=zh_unverified),
+            self.review(login="b", body=AUDIT_V2_HIGH_IMPACT),
+        )
+        self.assertFalse(
+            rsi._review_metadata(blocked_by_a, files=["docs/ROADMAP.md"], files_complete=True)["independent_converged_head"]
+        )
+        cleared_by_a_hi = self.node(
+            self.review(login="a", body=zh_unverified),
+            self.review(login="b", body=AUDIT_V2_HIGH_IMPACT),
+            self.review(login="a", body=AUDIT_V2_ZH_HIGH_IMPACT),
+        )
+        meta_cleared = rsi._review_metadata(
+            cleared_by_a_hi,
+            files=[".agents/skills/lean-cn-law-pr-review/protocol.md"],
+            files_complete=True,
+        )
+        self.assertTrue(meta_cleared["independent_converged_head"])
+        self.assertEqual(meta_cleared["high_impact_audit"], "VERIFIED")

@@ -1,6 +1,6 @@
 ## 变更摘要 / Summary
-请简要说明本 PR 的目标、关联来源（[Project #1 看板](https://github.com/orgs/lean-cn-law/projects/1) / Issue / Discussion）及可核验的验收边界；若触及高影响基建路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整），请一并写明**对在途开放 PR 的影响评估**与过渡/迁移说明。
-Briefly state the goal, linked source (Project #1 / Issue / Discussion), and falsifiable acceptance boundary. If touching high-impact infrastructure paths (`.github/workflows/`, `scripts/verify*`, `scripts/check_*`, `scripts/verification/`, `scripts/sync_registry.py`, `CnLaw/Kernel/`, `.agents/skills/`, or layout), include an **in-flight PR impact assessment** and transition/migration plan.
+请站在**未看过你前序聊天的独立审查者视角**简要说明本 PR 的目标、关联来源（[Project #1 看板](https://github.com/orgs/lean-cn-law/projects/1) / Issue / Discussion）及可核验的验收边界，**勿在标题或正文中遗留私聊临时方案代号（如孤立的“方案 A / 方案 1”“刚才说的”）或未附语境的裸 `#编号`**；若本 PR 是完整解决某一开放 Issue 的最终交付，请显式写明 `Closes #<Issue编号>`（阶段性进展或长期跟踪帖请勿写 `Closes`，合入后回原 Issue 留言同步即可）；若触及高影响基建路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`scripts/sync_registry.py`、`scripts/audit_high_impact_merges.py`、`CnLaw/Kernel/`、`.agents/skills/` 或目录结构调整），请一并写明**对在途开放 PR 的影响评估**与过渡/迁移说明。
+Write for a cold reviewer who has **not** seen your private chat: state the goal, linked source (Project #1 / Issue / Discussion), and falsifiable acceptance boundary, and **never leave orphan chat-menu labels (such as "Option A / Plan 1" or "as discussed above") or bare `#number` references without context**. If this PR is the final delivery that fully resolves an open Issue, explicitly include `Closes #<issue>` (for partial progress or ongoing tracker issues, omit `Closes` and post a progress comment after merge). If touching high-impact infrastructure paths (`.github/workflows/`, `scripts/verify*`, `scripts/check_*`, `scripts/verification/`, `scripts/sync_registry.py`, `scripts/audit_high_impact_merges.py`, `CnLaw/Kernel/`, `.agents/skills/`, or layout), include an **in-flight PR impact assessment** and transition/migration plan.
 
 <!-- 仅法律专题保留此段，其他 PR 可删除至下一节。For other PRs, remove this block up to PR Category. -->
 ### 全国法律专题审查导航 / National Statute Review Guide
@@ -40,10 +40,25 @@ Briefly state the goal, linked source (Project #1 / Issue / Discussion), and fal
 <!-- 详细核验记录可折叠，风险与未验事项保持可见。Fold long logs only. Keep risks and unverified claims visible. -->
 
 ## PR 类型 / PR Category
-- [ ] 新增法规 / 司法解释语料骨架（Corpus & Skeleton）
-- [ ] Lean 4 语义建模与全称定理证明（Batched Formal Semantics & Proofs）
-- [ ] 法学复核、立法技术与双语研究文档（Doctrinal Review & Bilingual Docs）
-- [ ] 仓库基建、自动化脚本与测试（Tooling, CI & Tests）
+<!-- 可多选。请在摘要或上表中给出关键事实的原始链接和验证位置。已有证据无需重复，审查结论留给审查者。
+Select all that apply. Link key claims to primary sources and checks in the summary or tables above. Avoid duplicate evidence. Leave verdicts to reviewers. -->
+
+- [ ] 法条语义与语料 · 官方原文、版次和适用条件 / Legal models and corpus · official text, edition and conditions
+- [ ] 数学证明与核验 · 目标函数、定理和适用域 / Proofs and verification · function, theorem and domain
+- [ ] 法律发现与缺陷 · 可达反例及定性依据 / Legal findings · reachable example and grounds for classification
+- [ ] 通用内核与架构 · 接口约束和调用方 / Kernel and architecture · contracts and callers
+- [ ] 工程与自动化 · 复现步骤和回归结果 / Engineering and automation · reproduction and regression results
+- [ ] 研究报告与文档 · 数据来源、口径和结论范围 / Research and docs · data, definitions and scope
+- [ ] 治理与审查流程 · 适用对象、在途影响及过渡 / Governance and review · affected users, open PRs and transition
+
+## 送审状态 / Ready-for-Review Status
+
+> [!IMPORTANT]
+> **完成本地自检后请直接以 Ready 提交**，勿顺手挂 `--draft`；如使用草稿模式开发，推送完成后必须运行 `gh pr ready` 或点击 **Ready for review**，否则按 [`AGENTS.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md) 第四条第 2 款不会被自动审查或合入。
+>
+> Open completed PRs directly as Ready instead of passing `--draft`. If you develop in draft mode, run `gh pr ready` or click **Ready for review** after pushing; per `AGENTS.md` Art. 4.2, maintainers will not auto-review or merge Draft PRs.
+
+- [ ] **已确认送审状态**（Ready for review）：完成本地自检后已直接以 Ready 提交，或已将草稿转为 `Ready for review`
 
 ## 批量粒度与零冲突热点隔离 / Batch Granularity & Zero-Conflict Isolation
 - [ ] **按法/按章合批（Batch Granularity）**：同一部法律、同一章节或同一专题的规则已合并至本专题 PR 或清晰拆分为 Stacked PR 链（非单条微 PR 刷屏；独立缺陷证明或定向修补除外）
@@ -63,6 +78,11 @@ Briefly state the goal, linked source (Project #1 / Issue / Discussion), and fal
 ---
 
 ## 独立审查入口 / Independent Review
-> 本 PR 转为 `Ready for review` 后，由未参与撰写的独立审查者按 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) 与 [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md) 在 GitHub PR Review 中提交 `Independent PR Audit`（`Intent` / `System` / `Safety` + 按 diff 命中的专项 + 适用时的 `High-Impact`）。作者无需在 PR 正文预填审查结论。
+
+作者准备好送审时，请[确认 PR 已转为 Ready](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-repair/ready.md)。保留 Draft 时请注明剩余工作和送审条件。
+
+When submitting for review, confirm that the PR is ready on GitHub. If it stays in draft, state what remains and when it can be reviewed.
+
+> 本 PR 转为 `Ready for review` 后，由未参与撰写的独立审查者按 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) 与 [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md) 在 GitHub PR Review 中提交规范中文标签的「独立 PR 审查」结论（`意图对齐` / `全系统对齐` / `安全底线` + 按差异命中的专项 + 适用时的 `高影响基建`）。作者无需在 PR 正文预填审查结论。
 >
-> Once marked `Ready for review`, an independent non-author reviewer submits an `Independent PR Audit` review comment following [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) and [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md). Authors should not pre-fill audit verdicts in the PR body.
+> Once marked `Ready for review`, an independent non-author reviewer submits an independent PR review comment using the self-explanatory Chinese labels defined in [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) and [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md). Authors should not pre-fill audit verdicts in the PR body.

@@ -3,14 +3,20 @@
 
 from __future__ import annotations
 
+import contextlib
 from datetime import datetime, timezone
+from http.client import IncompleteRead, InvalidURL, RemoteDisconnected
+import io
 import json
 from pathlib import Path
 import re
+import socket
+import ssl
 import sys
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -35,104 +41,78 @@ class CodeownersPolicyTests(unittest.TestCase):
         self.assertFalse(self.raw.startswith(b"\xef\xbb\xbf"))
         self.assertNotIn(b"\r\n", self.raw)
 
-    def test_no_global_wildcard_and_community_lead_anti_flood(self) -> None:
+    def test_no_global_wildcard(self) -> None:
         patterns = [pattern for pattern, _ in self.rules]
         self.assertNotIn("*", patterns)
-        expected_crazywoola_routes = {
-            "/AGENTS.md",
-            "/GOVERNANCE.md",
-            "/LICENSE",
-            "/docs/decisions.md",
-            "/docs/ROADMAP.md",
-            "/docs/en/ROADMAP.md",
-            "/.github/",
-            "/.github/workflows/",
-            "/.github/actions/",
-            "/.agents/skills/",
-        }
-        self.assertEqual(
-            {p for p, owners in self.rules if "@crazywoola" in owners},
-            expected_crazywoola_routes,
-        )
+
+    def test_team_routing_table_locked(self) -> None:
         rules = dict(self.rules)
-        expected_actions_owners = set(rules["/.github/"]) | {"@Acfufu", "@laazy"}
+        self.assertEqual(
+            rules,
+            {
+                "/CnLaw/Kernel/": ["@lean-cn-law/kernel-and-ci"],
+                "/scripts/": ["@lean-cn-law/kernel-and-ci"],
+                "/.agents/skills/": ["@lean-cn-law/governance"],
+                "/site/": ["@lean-cn-law/site-and-docs"],
+                "/site/assets/wechat-group-qr.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
+                "/site/wechat/uplocal/qrcode.png": ["@lean-cn-law/site-and-docs", "@crazywoola"],
+                "/AGENTS.md": ["@lean-cn-law/governance"],
+                "/ARCHITECTURE.md": ["@lean-cn-law/governance"],
+                "/GOVERNANCE.md": ["@lean-cn-law/governance"],
+                "/LICENSE": ["@lean-cn-law/governance"],
+                "/docs/decisions.md": ["@lean-cn-law/governance"],
+                "/docs/ROADMAP.md": ["@lean-cn-law/governance"],
+                "/docs/en/ROADMAP.md": ["@lean-cn-law/governance"],
+                "/.github/": ["@lean-cn-law/governance"],
+                "/.github/workflows/": ["@lean-cn-law/kernel-and-ci"],
+                "/.github/actions/": ["@lean-cn-law/kernel-and-ci"],
+            },
+        )
+
+    def test_only_write_teams_and_qr_community_lead_are_owners(self) -> None:
+        gate_teams = {
+            "@lean-cn-law/kernel-and-ci",
+            "@lean-cn-law/governance",
+            "@lean-cn-law/site-and-docs",
+        }
+        qr_images = {
+            "/site/assets/wechat-group-qr.png",
+            "/site/wechat/uplocal/qrcode.png",
+        }
+        for pattern, owners in self.rules:
+            for owner in owners:
+                if "/" in owner:
+                    self.assertIn(owner, gate_teams, f"Unexpected team {owner} on {pattern}")
+                else:
+                    self.assertEqual(owner, "@crazywoola", f"Unexpected individual {owner} on {pattern}")
+                    self.assertIn(pattern, qr_images)
+
+    def test_override_routes_follow_parent_rules(self) -> None:
+        patterns = [pattern for pattern, _ in self.rules]
         for route in ("/.github/workflows/", "/.github/actions/"):
             self.assertGreater(patterns.index(route), patterns.index("/.github/"))
-            self.assertEqual(
-                set(rules[route]),
-                expected_actions_owners,
-                f"{route} must keep /.github/ governance reviewers plus co-technical leads only",
-            )
+        for image in ("/site/assets/wechat-group-qr.png", "/site/wechat/uplocal/qrcode.png"):
+            self.assertGreater(patterns.index(image), patterns.index("/site/"))
 
-    def test_owner_yinkaiyu_only_on_governance_paths(self) -> None:
-        expected = {
-            "/AGENTS.md",
-            "/GOVERNANCE.md",
-            "/LICENSE",
-            "/docs/decisions.md",
-            "/docs/ROADMAP.md",
-            "/docs/en/ROADMAP.md",
-            "/.github/",
-            "/.github/workflows/",
-            "/.github/actions/",
-        }
-        actual = {pattern for pattern, owners in self.rules if "@YinkaiYu" in owners}
-        self.assertEqual(actual, expected)
-
-    def test_taohuang_only_on_six_governance_paths(self) -> None:
-        expected = {
-            "/AGENTS.md",
-            "/GOVERNANCE.md",
-            "/LICENSE",
+    def test_routine_paths_stay_out_of_codeowners(self) -> None:
+        governance_files = {
             "/docs/decisions.md",
             "/docs/ROADMAP.md",
             "/docs/en/ROADMAP.md",
         }
-        actual = {
-            pattern for pattern, owners in self.rules if "@taohuang1998th-droid" in owners
-        }
-        self.assertEqual(actual, expected)
-
-    def test_alexfanzong_opted_out_of_taxation_override(self) -> None:
-        patterns = [pattern for pattern, _ in self.rules]
-        rule_map = dict(self.rules)
-        self.assertEqual(
-            {pattern for pattern, owners in self.rules if "@alexfanzong" in owners},
-            {"/CnLaw/Semantics/Economic/", "/docs/"},
-        )
-        self.assertGreater(
-            patterns.index("/CnLaw/Semantics/Economic/Taxation/"),
-            patterns.index("/CnLaw/Semantics/Economic/"),
-            "Taxation route must follow Economic so opt-out overrides parent rule",
-        )
-        self.assertNotIn("@alexfanzong", rule_map["/CnLaw/Semantics/Economic/Taxation/"])
-
-    def test_constitutional_docs_override_general_docs_rule(self) -> None:
-        patterns = [pattern for pattern, _ in self.rules]
-        docs_idx = patterns.index("/docs/")
-        for protected in ("/docs/decisions.md", "/docs/ROADMAP.md", "/docs/en/ROADMAP.md"):
-            self.assertGreater(
-                patterns.index(protected),
-                docs_idx,
-                f"{protected} must appear after /docs/ so GitHub last-match-wins applies",
-            )
-
-    def test_all_eight_departments_routed_without_owner(self) -> None:
-        required_depts = (
-            "/CnLaw/Semantics/Constitutional/",
-            "/CnLaw/Semantics/CivilCommercial/",
-            "/CnLaw/Semantics/Administrative/",
-            "/CnLaw/Semantics/Economic/",
-            "/CnLaw/Semantics/Social/",
-            "/CnLaw/Semantics/Ecology/",
-            "/CnLaw/Semantics/Criminal/",
-            "/CnLaw/Semantics/Procedural/",
-        )
-        rule_map = dict(self.rules)
-        for dept in required_depts:
-            self.assertIn(dept, rule_map, f"Missing CODEOWNERS entry for {dept}")
-            self.assertTrue(rule_map[dept], f"Empty owners list for {dept}")
-            self.assertNotIn("@YinkaiYu", rule_map[dept])
+        for pattern, _ in self.rules:
+            for prefix in (
+                "/CnLaw/Semantics/",
+                "/CnLaw/Generated/",
+                "/CnLaw/Examples/",
+                "/CnLaw/Findings/",
+                "/corpus/",
+                "/docs/",
+                "/reports/",
+            ):
+                if prefix == "/docs/" and pattern in governance_files:
+                    continue
+                self.assertFalse(pattern.startswith(prefix), f"Routine path routed: {pattern}")
 
 
 class TriageWorkflowSecurityTests(unittest.TestCase):
@@ -841,6 +821,1073 @@ class RSIDigestTests(unittest.TestCase):
             "docs/mapping/social/labor.md",
         ):
             self.assertFalse(rsi.is_high_impact_infra_path(path), path)
+
+
+class RSIBacklogTriageTests(unittest.TestCase):
+    def test_four_backlog_triage_buckets_boundaries_and_author_concentration(self) -> None:
+        now = datetime(2026, 12, 16, 23, 0, 0, tzinfo=timezone.utc)
+        snapshot = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T23:00:00Z",
+            "transition_windows": [
+                {
+                    "name": "semantics_conformance_transition",
+                    "expires_on": "2026-12-20",
+                    "excluded_negative_controls": [1856],
+                    "grandfathered_prs": [101, 1856, 301],
+                },
+                {
+                    "name": "far_future_transition",
+                    "expires_on": "2026-12-28",
+                    "grandfathered_prs": [302],
+                },
+                {
+                    "name": "already_expired_transition",
+                    "expires_on": "2026-12-15",
+                    "grandfathered_prs": [303],
+                },
+            ],
+            "open_prs": [
+                # 101: Ready GREEN MERGEABLE stale CR + current-HEAD converged + in expiring transition -> Bucket 1 & 4
+                {
+                    "number": 101,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "current_head_audit_converged": True,
+                    "unresolved_review_threads": 0,
+                    "review_threads_complete": True,
+                    "head_revised_at": "2026-12-15T10:00:00Z",
+                    "latest_changes_requested_at": "2026-12-14T10:00:00Z",
+                    "labels": [],
+                },
+                # 102: Bucket 1 negative — has needs-legal-review escalation label
+                {
+                    "number": 102,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "approved_head": True,
+                    "unresolved_review_threads": 0,
+                    "review_threads_complete": True,
+                    "labels": ["needs-legal-review"],
+                },
+                # 103: Bucket 1 negative — Draft PR
+                {
+                    "number": 103,
+                    "draft": True,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "approved_head": True,
+                    "unresolved_review_threads": 0,
+                    "review_threads_complete": True,
+                    "labels": [],
+                },
+                # 201: Bucket 2 positive — author committed after CR, waiting 12h00m01s (>12h)
+                {
+                    "number": 201,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "head_revised_at": "2026-12-16T10:59:59Z",
+                    "latest_changes_requested_at": "2026-12-16T09:00:00Z",
+                    "labels": [],
+                },
+                # 202: Bucket 2 boundary negative — waiting exactly 12h00m00s (not >12h)
+                {
+                    "number": 202,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "head_revised_at": "2026-12-16T11:00:00Z",
+                    "latest_changes_requested_at": "2026-12-16T09:00:00Z",
+                    "labels": [],
+                },
+                # 203: Bucket 2 negative — head_revised_at <= latest_changes_requested_at
+                {
+                    "number": 203,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "head_revised_at": "2026-12-15T08:00:00Z",
+                    "latest_changes_requested_at": "2026-12-15T09:00:00Z",
+                    "labels": [],
+                },
+                # 204: Bucket 2 negative — missing head_revised_at (fail-closed)
+                {
+                    "number": 204,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "latest_changes_requested_at": "2026-12-15T09:00:00Z",
+                    "labels": [],
+                },
+                # 251: Bucket 3 positive — Ready cross-repo ACTION_REQUIRED (even with UNKNOWN mergeable)
+                {
+                    "number": 251,
+                    "draft": False,
+                    "author": "bob",
+                    "is_cross_repository": True,
+                    "mergeable": "UNKNOWN",
+                    "checks": "RECHECK",
+                    "checks_detail": "ACTION_REQUIRED",
+                    "labels": [],
+                },
+                # 252: Bucket 3 positive — Ready cross-repo MERGEABLE with MISSING check runs
+                {
+                    "number": 252,
+                    "draft": False,
+                    "author": "bob",
+                    "is_cross_repository": True,
+                    "mergeable": "MERGEABLE",
+                    "checks": "RECHECK",
+                    "checks_detail": "MISSING",
+                    "labels": [],
+                },
+                # 253: Bucket 3 negative — cross-repo CONFLICTING with MISSING checks (GitHub skips merge commit)
+                {
+                    "number": 253,
+                    "draft": False,
+                    "author": "bob",
+                    "is_cross_repository": True,
+                    "mergeable": "CONFLICTING",
+                    "checks": "RECHECK",
+                    "checks_detail": "MISSING",
+                    "head_revised_at": "2026-12-15T22:59:59Z",  # >24h -> Bucket 4 only!
+                    "labels": [],
+                },
+                # 254: Bucket 3 negative — same-repo PR with MISSING checks
+                {
+                    "number": 254,
+                    "draft": False,
+                    "author": "alice",
+                    "is_cross_repository": False,
+                    "mergeable": "MERGEABLE",
+                    "checks": "RECHECK",
+                    "checks_detail": "MISSING",
+                    "labels": [],
+                },
+                # 255: Bucket 3 negative — is_cross_repository unknown (fail-closed)
+                {
+                    "number": 255,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "RECHECK",
+                    "checks_detail": "ACTION_REQUIRED",
+                    "labels": [],
+                },
+                # 256: Bucket 3 negative — Draft cross-repo with ACTION_REQUIRED
+                {
+                    "number": 256,
+                    "draft": True,
+                    "author": "bob",
+                    "is_cross_repository": True,
+                    "mergeable": "MERGEABLE",
+                    "checks": "RECHECK",
+                    "checks_detail": "ACTION_REQUIRED",
+                    "labels": [],
+                },
+                # 257: Bucket 3 negative — cross-repo with OTHER (already running/failed CI)
+                {
+                    "number": 257,
+                    "draft": False,
+                    "author": "alice",
+                    "is_cross_repository": True,
+                    "mergeable": "MERGEABLE",
+                    "checks": "RECHECK",
+                    "checks_detail": "OTHER",
+                    "labels": [],
+                },
+                # 301: Bucket 4 expiring (4d left), Draft still warned on transition expiry, NOT stale conflicting
+                {
+                    "number": 301,
+                    "draft": True,
+                    "author": "carol",
+                    "mergeable": "CONFLICTING",
+                    "updated_at": "2026-12-10T00:00:00Z",
+                    "labels": [],
+                },
+                # 1856: Negative control in excluded_negative_controls -> must NOT appear in expiring!
+                {
+                    "number": 1856,
+                    "draft": False,
+                    "author": "carol",
+                    "mergeable": "MERGEABLE",
+                    "labels": [],
+                },
+                # 302: Far-future transition (12d > 7d) + conflicting exactly 24h00m00s -> NOT in Bucket 4
+                {
+                    "number": 302,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "CONFLICTING",
+                    "head_revised_at": "2026-12-15T23:00:00Z",
+                    "labels": [],
+                },
+                # 303: Already expired transition (-1d) -> Bucket 4!
+                {
+                    "number": 303,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "labels": [],
+                },
+                # 304: Conflicting fallback to updated_at > 24h -> Bucket 4
+                {
+                    "number": 304,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "CONFLICTING",
+                    "updated_at": "2026-12-15T20:00:00Z",
+                    "labels": [],
+                },
+                # 305: Conflicting created > 48h ago, but author pushed rebase 1h ago -> NOT stale
+                {
+                    "number": 305,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "CONFLICTING",
+                    "created_at": "2026-12-14T00:00:00Z",
+                    "head_revised_at": "2026-12-16T22:00:00Z",
+                    "labels": [],
+                },
+            ],
+            "open_issues": [],
+            "merged_prs": [],
+        }
+
+        metrics = rsi.compute_rsi_metrics(snapshot, now=now)
+        self.assertEqual(
+            metrics.backlog_triage,
+            {
+                "converged_blocked_by_stale_cr": [101],
+                "author_revised_waiting_rereview": [201],
+                "external_fork_awaiting_ci": [251, 252],
+                "stale_conflicting_or_expiring": [101, 253, 301, 303, 304],
+            },
+        )
+        self.assertEqual(metrics.stale_conflicting_prs, [253, 304])
+        self.assertEqual(
+            [(row["number"], row["days_remaining"]) for row in metrics.expiring_transition_prs],
+            [(303, -1), (101, 4), (301, 4)],
+        )
+        # Ready authors: alice=13, bob=3, carol=1 (Draft PRs 103, 256, 301 excluded)
+        self.assertEqual(metrics.ready_prs_by_author, [("alice", 13), ("bob", 3), ("carol", 1)])
+        self.assertTrue(any("Ready PR concentration: `@alice`" in r for r in metrics.recommendations))
+        self.assertTrue(any("blocked solely by stale old-SHA" in r for r in metrics.recommendations))
+        self.assertTrue(any("waiting >12h for re-review" in r for r in metrics.recommendations))
+        self.assertTrue(any("await security diff review and CI approval" in r for r in metrics.recommendations))
+        self.assertTrue(any("approaching expiry" in r for r in metrics.recommendations))
+
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertIn("## 6. Actionable PR Backlog Triage", md)
+        self.assertIn("`converged_blocked_by_stale_cr` (1)", md)
+        self.assertIn("`author_revised_waiting_rereview` (1)", md)
+        self.assertIn("`external_fork_awaiting_ci` (2)", md)
+        self.assertIn("`stale_conflicting_or_expiring` (5)", md)
+        self.assertIn("expired 1d ago", md)
+        self.assertIn("4d left", md)
+        self.assertIn("### Ready PR Concentration by Author", md)
+        self.assertIn("| `@alice` | 13 | 76.5% |", md)
+
+    def test_default_repo_loads_checked_in_semantics_transition_manifest(self) -> None:
+        now = datetime(2026, 12, 17, 0, 0, 0, tzinfo=timezone.utc)
+        # #1070 is grandfathered in scripts/verification/semantics_conformance_transition.json (expires 2026-12-20);
+        # #1856 is explicitly in excluded_negative_controls.
+        snap_default = {
+            "repo": rsi.DEFAULT_REPO,
+            "generated_at": "2026-12-17T00:00:00Z",
+            "open_prs": [
+                {"number": 1070, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []},
+                {"number": 1856, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []},
+            ],
+        }
+        m_default = rsi.compute_rsi_metrics(snap_default, now=now)
+        self.assertEqual(m_default.backlog_triage["stale_conflicting_or_expiring"], [1070])
+        self.assertEqual(len(m_default.expiring_transition_prs), 1)
+        self.assertEqual(m_default.expiring_transition_prs[0]["window"], "semantics_conformance_transition")
+        self.assertEqual(m_default.expiring_transition_prs[0]["expires_on"], "2026-12-20")
+        self.assertEqual(m_default.expiring_transition_prs[0]["days_remaining"], 3)
+
+        # Unrelated repositories must not inherit lean-cn-law's checked-in PR numbers.
+        m_other = rsi.compute_rsi_metrics({**snap_default, "repo": "someone/other"}, now=now)
+        self.assertEqual(m_other.expiring_transition_prs, [])
+        self.assertEqual(m_other.backlog_triage["stale_conflicting_or_expiring"], [])
+
+    def test_live_snapshot_extracts_graphql_and_rest_triage_metadata(self) -> None:
+        head = "b" * 40
+        old = "1" * 40
+        rest_prs = [
+            {
+                "number": 501,
+                "draft": False,
+                "title": "fork missing checks",
+                "user": {"login": "ext1"},
+                "head": {"sha": head, "repo": {"full_name": "ext1/lean-cn-law"}},
+                "created_at": "2026-12-16T01:00:00Z",
+                "updated_at": "2026-12-16T02:00:00Z",
+                "labels": [],
+            },
+            {
+                "number": 502,
+                "draft": False,
+                "title": "fork action required",
+                "user": {"login": "ext2"},
+                "head": {"sha": head, "repo": None},  # Deleted fork -> cross-repo
+                "created_at": "2026-12-16T01:00:00Z",
+                "updated_at": "2026-12-16T02:00:00Z",
+                "labels": [],
+            },
+            {
+                "number": 503,
+                "draft": False,
+                "title": "author revised after stale CR",
+                "user": {"login": "dev1"},
+                "head": {"sha": head, "repo": {"full_name": rsi.DEFAULT_REPO}},
+                "created_at": "2026-12-14T01:00:00Z",
+                "updated_at": "2026-12-15T05:00:00Z",
+                "labels": [],
+            },
+        ]
+        gql_nodes = [
+            {
+                "number": 501,
+                "headRefOid": head,
+                "mergeable": "MERGEABLE",
+                "reviewDecision": None,
+                "isCrossRepository": True,
+                "createdAt": "2026-12-16T01:00:00Z",
+                "updatedAt": "2026-12-16T02:00:00Z",
+                "author": {"login": "ext1"},
+                "latestOpinionatedReviews": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                "reviews": {"pageInfo": {"hasPreviousPage": False}, "nodes": []},
+                "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                "commits": {"nodes": [{"commit": {
+                    "oid": head,
+                    "committedDate": "2026-12-16T01:30:00Z",
+                    "statusCheckRollup": None,
+                }}]},
+            },
+            {
+                "number": 502,
+                "headRefOid": head,
+                "mergeable": "UNKNOWN",
+                "reviewDecision": None,
+                "isCrossRepository": True,
+                "createdAt": "2026-12-16T01:00:00Z",
+                "updatedAt": "2026-12-16T02:00:00Z",
+                "author": {"login": "ext2"},
+                "latestOpinionatedReviews": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                "reviews": {"pageInfo": {"hasPreviousPage": False}, "nodes": []},
+                "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                "commits": {"nodes": [{"commit": {
+                    "oid": head,
+                    "committedDate": "2026-12-16T01:30:00Z",
+                    "statusCheckRollup": {
+                        "state": "FAILURE",
+                        "contexts": {
+                            "pageInfo": {"hasNextPage": False},
+                            "nodes": [{"name": "verify", "status": "COMPLETED", "conclusion": "ACTION_REQUIRED"}],
+                        },
+                    },
+                }}]},
+            },
+            {
+                "number": 503,
+                "headRefOid": head,
+                "mergeable": "MERGEABLE",
+                "reviewDecision": "CHANGES_REQUESTED",
+                "isCrossRepository": False,
+                "createdAt": "2026-12-14T01:00:00Z",
+                "updatedAt": "2026-12-15T05:00:00Z",
+                "author": {"login": "dev1"},
+                "latestOpinionatedReviews": {
+                    "pageInfo": {"hasNextPage": False},
+                    "nodes": [{
+                        "state": "CHANGES_REQUESTED",
+                        "submittedAt": "2026-12-14T12:00:00Z",
+                        "author": {"login": "rev1", "__typename": "User"},
+                        "commit": {"oid": old},
+                    }],
+                },
+                "reviews": {"pageInfo": {"hasPreviousPage": False}, "nodes": []},
+                "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                "commits": {"nodes": [{"commit": {
+                    "oid": head,
+                    "committedDate": "2026-12-15T04:00:00Z",
+                    "statusCheckRollup": {
+                        "state": "SUCCESS",
+                        "contexts": {
+                            "pageInfo": {"hasNextPage": False},
+                            "nodes": [
+                                {"name": "verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                                {"name": "verify-national", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                            ],
+                        },
+                    },
+                }}]},
+            },
+        ]
+        graphql_resp = {"data": {"repository": {"pullRequests": {
+            "nodes": gql_nodes, "pageInfo": {"hasNextPage": False},
+        }}}}
+        fixed_now = datetime(2026, 12, 16, 20, 0, 0, tzinfo=timezone.utc)
+        self.assertNotIn("pushedDate", rsi._OPEN_QUERY)
+        with patch.object(rsi, "datetime", wraps=datetime) as clock, patch.object(
+            rsi, "_gh_paginate", side_effect=[rest_prs, [], []]
+        ), patch.object(rsi, "_gh_request", return_value=(graphql_resp, {})):
+            clock.now.return_value = fixed_now
+            snap = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "test-token", max_pr_file_fetches=0)
+        by_num = {pr["number"]: pr for pr in snap["open_prs"]}
+        self.assertEqual(by_num[501]["checks_detail"], "MISSING")
+        self.assertEqual(by_num[502]["checks_detail"], "ACTION_REQUIRED")
+        self.assertEqual(by_num[503]["head_revised_at"], "2026-12-15T04:00:00Z")
+        self.assertTrue(by_num[503]["stale_changes_requested_only"])
+        metrics = rsi.compute_rsi_metrics(snap, now=fixed_now)
+        self.assertEqual(metrics.backlog_triage["external_fork_awaiting_ci"], [501, 502])
+        self.assertEqual(metrics.backlog_triage["author_revised_waiting_rereview"], [503])
+
+    def test_bucket2_rejects_equal_commit_and_cr_timestamps(self) -> None:
+        now = datetime(2026, 12, 16, 23, 0, 0, tzinfo=timezone.utc)
+        snap = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T23:00:00Z",
+            "open_prs": [
+                {
+                    "number": 205,
+                    "draft": False,
+                    "author": "alice",
+                    "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS",
+                    "changes_requested": True,
+                    "stale_changes_requested_only": True,
+                    "has_current_head_objection": False,
+                    "head_revised_at": "2026-12-15T09:00:00Z",
+                    "latest_changes_requested_at": "2026-12-15T09:00:00Z",
+                    "labels": [],
+                }
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snap, now=now)
+        self.assertEqual(metrics.backlog_triage["author_revised_waiting_rereview"], [])
+
+    def test_missing_author_renders_without_at_unknown(self) -> None:
+        now = datetime(2026, 12, 16, 23, 0, 0, tzinfo=timezone.utc)
+        snap = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T23:00:00Z",
+            "open_prs": [
+                {"number": i, "draft": False, "mergeable": "MERGEABLE", "labels": []}
+                for i in range(1, 12)
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snap, now=now)
+        self.assertEqual(metrics.ready_prs_by_author, [("unknown", 11)])
+        self.assertFalse(any("Ready PR concentration" in rec for rec in metrics.recommendations))
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertIn("| 未知作者 | 11 | 100.0% |", md)
+        self.assertNotIn("@unknown", md)
+
+    def test_transition_manifests_fail_closed_on_missing_corrupt_or_invalid_entries(self) -> None:
+        base_snap = {
+            "repo": rsi.DEFAULT_REPO,
+            "generated_at": "2026-12-17T00:00:00Z",
+            "open_prs": [{"number": 1070, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "labels": []}],
+        }
+        # 1. Missing checked-in transition manifest file
+        with patch.object(
+            rsi, "TRANSITION_WINDOW_FILES", (("missing_manifest", "scripts/verification/does_not_exist.json"),)
+        ):
+            with self.assertRaises(rsi.TransitionWindowError) as raised:
+                rsi.compute_rsi_metrics(base_snap)
+            self.assertIn("missing", str(raised.exception))
+
+        with TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            # 2. Unreadable checked-in transition manifest file (OSError)
+            unreadable_file = tmp / "unreadable.json"
+            unreadable_file.write_text("{}", encoding="utf-8")
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("unreadable_manifest", str(unreadable_file)),)), patch.object(
+                Path, "read_text", side_effect=OSError("permission denied")
+            ):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("unreadable", str(raised.exception))
+
+            # 3. Corrupt JSON in checked-in transition manifest file
+            corrupt_file = tmp / "corrupt.json"
+            corrupt_file.write_text("{not valid json", encoding="utf-8")
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("corrupt_manifest", str(corrupt_file)),)):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("invalid JSON", str(raised.exception))
+
+            # 3. Non-object JSON in checked-in transition manifest file
+            list_file = tmp / "list.json"
+            list_file.write_text("[1, 2, 3]", encoding="utf-8")
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("list_manifest", str(list_file)),)):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("JSON object", str(raised.exception))
+
+            # 4. Malformed expires_on in checked-in transition manifest file
+            bad_date_file = tmp / "bad_date.json"
+            bad_date_file.write_text(
+                json.dumps({"expires_on": "2026-13-45", "grandfathered_prs": [1070]}),
+                encoding="utf-8",
+            )
+            with patch.object(rsi, "TRANSITION_WINDOW_FILES", (("bad_date_manifest", str(bad_date_file)),)):
+                with self.assertRaises(rsi.TransitionWindowError) as raised:
+                    rsi.compute_rsi_metrics(base_snap)
+                self.assertIn("expires_on", str(raised.exception))
+
+            # 5. CLI main() fails closed with non-zero exit on invalid transition_windows
+            snap_file = tmp / "bad_snap.json"
+            snap_file.write_text(
+                json.dumps(
+                    {
+                        "repo": "other/repo",
+                        "generated_at": "2026-12-17T00:00:00Z",
+                        "transition_windows": [{"name": "bad", "expires_on": "not-a-date", "grandfathered_prs": [1]}],
+                        "open_prs": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with contextlib.redirect_stderr(io.StringIO()) as err:
+                with self.assertRaises(SystemExit) as exited:
+                    rsi.main(["--input-json", str(snap_file)])
+            self.assertEqual(exited.exception.code, 2)
+            self.assertIn("expires_on", err.getvalue())
+
+        # 6. Snapshot override rejects non-list, non-object entry, missing/invalid expires_on, and bad PR lists
+        invalid_overrides = [
+            None,
+            {"expires_on": "2026-12-20", "grandfathered_prs": [1]},
+            ["not-a-dict"],
+            [{"name": "bad", "expires_on": "2026/12/20", "grandfathered_prs": [1]}],
+            [{"name": "bad", "grandfathered_prs": [1]}],
+            [{"name": "bad", "expires_on": "2026-12-20"}],
+            [{"name": "bad", "expires_on": "2026-12-20", "grandfathered_prs": [True]}],
+            [{"name": "bad", "expires_on": "2026-12-20", "grandfathered_prs": [1], "excluded_negative_controls": ["1"]}],
+        ]
+        for override in invalid_overrides:
+            with self.subTest(transition_windows=override):
+                with self.assertRaises(rsi.TransitionWindowError):
+                    rsi.compute_rsi_metrics(
+                        {
+                            "repo": "other/repo",
+                            "generated_at": "2026-12-17T00:00:00Z",
+                            "transition_windows": override,
+                            "open_prs": [],
+                        }
+                    )
+
+    def test_invalid_pr_triage_timestamps_fail_closed(self) -> None:
+        for field in ("head_revised_at", "latest_changes_requested_at", "updated_at", "created_at"):
+            with self.subTest(field=field):
+                snap = {
+                    "repo": "other/repo",
+                    "generated_at": "2026-12-16T23:00:00Z",
+                    "open_prs": [{"number": 1, "draft": False, field: "not-a-timestamp", "labels": []}],
+                }
+                with self.assertRaises(rsi.SnapshotTimestampError) as raised:
+                    rsi.compute_rsi_metrics(snap)
+                self.assertIn(f"open_prs[0].{field}", str(raised.exception))
+
+
+class _FakeResponse:
+    def __init__(self, payload: bytes, headers: dict[str, str] | None = None):
+        self._payload = payload
+        self.headers = headers or {"Content-Type": "application/json"}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self):
+        return self._payload
+
+
+class _ReadEOFResponse(_FakeResponse):
+    def read(self):
+        raise ssl.SSLEOFError(8, "EOF occurred in violation of protocol")
+
+
+class RSIGitHubRetryAndBotFilterTests(unittest.TestCase):
+    URL = "https://api.github.com/repos/lean-cn-law/lean-cn-law/pulls"
+
+    def test_gh_request_retries_tls_drops_with_exponential_backoff(self) -> None:
+        eof = URLError(ssl.SSLEOFError(8, "EOF occurred in violation of protocol"))
+        with patch.object(
+            rsi, "urlopen", side_effect=[eof, IncompleteRead(b"partial"), _ReadEOFResponse(b""), _FakeResponse(b'{"ok": true}', {"X-Test": "1"})]
+        ) as urlopen, patch.object(rsi.time, "sleep") as sleep:
+            payload, headers = rsi._gh_request("GET", self.URL, "token")
+        self.assertEqual(payload, {"ok": True})
+        self.assertEqual(headers, {"x-test": "1"})
+        self.assertEqual(urlopen.call_count, 4)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.0, 2.0, 4.0])
+
+    def test_gh_request_retries_are_bounded_and_keep_network_error_message(self) -> None:
+        eof = URLError(ssl.SSLEOFError(8, "EOF occurred in violation of protocol"))
+        with patch.object(rsi, "urlopen", side_effect=eof) as urlopen, \
+             patch.object(rsi.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, f"network error on {self.URL}"):
+                rsi._gh_request("GET", self.URL, "")
+        self.assertEqual(urlopen.call_count, 4)
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [1.0, 2.0, 4.0])
+
+    def test_lost_write_response_is_not_a_reason_to_write_again(self) -> None:
+        for url, payload in (
+            (self.URL.replace("/pulls", "/issues/12/labels"), {"labels": ["track:lean"]}),
+            (f"{rsi.API_BASE}/graphql", {"query": "mutation { change }"}),
+        ):
+            with self.subTest(url=url), patch.object(
+                rsi, "urlopen", side_effect=[_ReadEOFResponse(b""), _FakeResponse(b"{}")]
+            ) as send, patch.object(rsi.time, "sleep") as sleep:
+                with self.assertRaisesRegex(RuntimeError, "network error"):
+                    rsi._gh_request("POST", url, "", payload)
+                self.assertEqual(send.call_count, 1)
+                sleep.assert_not_called()
+
+    def test_graphql_reads_still_retry(self) -> None:
+        with patch.object(rsi, "urlopen", side_effect=[_ReadEOFResponse(b""), _FakeResponse(b"{}")]) as send, \
+             patch.object(rsi.time, "sleep") as sleep:
+            rsi._gh_request("POST", f"{rsi.API_BASE}/graphql", "", {"query": rsi._OPEN_QUERY})
+        self.assertEqual(send.call_count, 2)
+        sleep.assert_called_once_with(1.0)
+
+    def test_gh_request_does_not_retry_http_errors(self) -> None:
+        error = HTTPError(self.URL, 403, "Forbidden", {}, io.BytesIO(b"denied"))
+        with patch.object(rsi, "urlopen", side_effect=error) as urlopen, \
+             patch.object(rsi.time, "sleep") as sleep:
+            with self.assertRaisesRegex(RuntimeError, r"failed \(403\): denied"):
+                rsi._gh_request("GET", self.URL, "")
+        self.assertEqual(urlopen.call_count, 1)
+        sleep.assert_not_called()
+
+    def test_gh_request_does_not_retry_cert_verification_or_config_errors(self) -> None:
+        cert_err = ssl.SSLCertVerificationError(1, "certificate verify failed")
+        cases: list[tuple[str, Exception, type[Exception]]] = [
+            ("wrapped_cert_error", URLError(cert_err), RuntimeError),
+            ("direct_cert_error", cert_err, ssl.SSLCertVerificationError),
+            ("invalid_url", InvalidURL("nonnumeric port: 'badport'"), InvalidURL),
+            ("unknown_url_type", URLError("unknown url type: ftp"), RuntimeError),
+            ("local_file_error", FileNotFoundError(2, "missing ca bundle"), FileNotFoundError),
+        ]
+        if hasattr(socket, "EAI_NONAME"):
+            cases.append(("nonexistent_host", URLError(socket.gaierror(socket.EAI_NONAME, "not known")), RuntimeError))
+        for label, exc, expected_exc in cases:
+            with self.subTest(case=label), \
+                 patch.object(rsi, "urlopen", side_effect=exc) as urlopen, \
+                 patch.object(rsi.time, "sleep") as sleep:
+                with self.assertRaises(expected_exc):
+                    rsi._gh_request("GET", self.URL, "")
+                self.assertEqual(urlopen.call_count, 1)
+                sleep.assert_not_called()
+
+    def test_gh_request_retries_transient_connection_drops(self) -> None:
+        transient_errors: list[Exception] = [
+            RemoteDisconnected("Remote end closed connection without response"),
+            URLError(ConnectionResetError(54, "Connection reset by peer")),
+            TimeoutError("timed out"),
+        ]
+        if hasattr(socket, "EAI_AGAIN"):
+            transient_errors.append(URLError(socket.gaierror(socket.EAI_AGAIN, "temporary DNS failure")))
+        for exc in transient_errors:
+            with self.subTest(error=type(exc).__name__), \
+                 patch.object(rsi, "urlopen", side_effect=[exc, _FakeResponse(b'{"ok": true}')]) as urlopen, \
+                 patch.object(rsi.time, "sleep") as sleep:
+                payload, _ = rsi._gh_request("GET", self.URL, "")
+                self.assertEqual(payload, {"ok": True})
+                self.assertEqual(urlopen.call_count, 2)
+                sleep.assert_called_once_with(1.0)
+
+    def test_ignored_bot_logins(self) -> None:
+        for login in (
+            "copilot-pull-request-reviewer",
+            "copilot-pull-request-reviewer[bot]",
+            "github-actions",
+            "github-actions[bot]",
+            "GitHub-Actions[bot]",
+        ):
+            self.assertTrue(rsi._is_ignored_bot_login(login), login)
+        for login in ("alice", "", None, "human-copilot"):
+            self.assertFalse(rsi._is_ignored_bot_login(login), login)
+
+    def _review_node(self, *reviews, opinions=()):
+        head = "c" * 40
+        node = {
+            "number": 700,
+            "headRefOid": head,
+            "mergeable": "MERGEABLE",
+            "reviewDecision": None,
+            "author": {"login": "sample-author"},
+            "reviews": {"pageInfo": {"hasPreviousPage": False}, "nodes": list(reviews)},
+            "latestOpinionatedReviews": {"pageInfo": {"hasNextPage": False}, "nodes": list(opinions)},
+            "commits": {"nodes": [{"commit": {
+                "oid": head,
+                "committedDate": "2026-12-15T00:00:00Z",
+                "statusCheckRollup": {
+                    "state": "SUCCESS",
+                    "contexts": {"pageInfo": {"hasNextPage": False}, "nodes": [
+                        {"name": name, "status": "COMPLETED", "conclusion": "SUCCESS"}
+                        for name in ("verify", "verify-national")
+                    ]},
+                },
+            }}]},
+        }
+        return head, node
+
+    def test_required_failure_needs_unambiguous_current_head_checks(self) -> None:
+        for case in ("failure", "timeout", "queued", "running", "missing", "unknown",
+                     "duplicate", "truncated", "optional", "stale", "pending", "approval"):
+            with self.subTest(case=case):
+                _, node = self._review_node()
+                commit = node["commits"]["nodes"][0]["commit"]
+                rollup = commit["statusCheckRollup"]
+                rollup["state"] = "FAILURE"
+                contexts = rollup["contexts"]
+                first, second = contexts["nodes"]
+                first["conclusion"] = "FAILURE"
+                if case == "timeout":
+                    first["conclusion"] = "TIMED_OUT"
+                elif case in ("queued", "running"):
+                    second.update(status="QUEUED" if case == "queued" else "IN_PROGRESS", conclusion=None)
+                elif case == "missing":
+                    contexts["nodes"].pop()
+                elif case == "unknown":
+                    second["conclusion"] = None
+                elif case == "duplicate":
+                    contexts["nodes"].append(dict(first, conclusion="SUCCESS"))
+                elif case == "truncated":
+                    contexts["pageInfo"]["hasNextPage"] = True
+                elif case == "optional":
+                    contexts["nodes"].append(dict(first, name="optional"))
+                    first["conclusion"] = "SUCCESS"
+                elif case == "stale":
+                    commit["oid"] = "d" * 40
+                elif case == "pending":
+                    rollup["state"] = "PENDING"
+                elif case == "approval":
+                    second["conclusion"] = "ACTION_REQUIRED"
+                meta = rsi._review_metadata(node)
+                self.assertEqual(meta["checks"], "RECHECK")
+                expected = "FAILURE" if case in ("failure", "timeout") else "OTHER"
+                self.assertEqual(meta["checks_detail"], "ACTION_REQUIRED" if case == "approval" else expected)
+
+    def test_ignored_bot_reviews_are_excluded_from_human_review_statistics(self) -> None:
+        head, _ = self._review_node()
+        audit_body = (
+            f"### Independent 3-Track Audit (`{head}`)\n\n"
+            "- **Track 1 法源与条件** PASS　核对示例条文。\n"
+            "- **Track 2 工程与内核** PASS　核对示例测试。\n"
+            "- **Track 3 双语与链接** PASS　核对示例链接。\n\n"
+            "**VERDICT: CONVERGED**\n\n"
+            "<sub>示例署名</sub>"
+        )
+        bot_converged = {"author": {"login": "copilot-pull-request-reviewer", "__typename": "User"},
+                         "state": "COMMENTED", "commit": {"oid": head}, "body": audit_body}
+        bot_cr = {"author": {"login": "github-actions[bot]", "__typename": "Bot"},
+                  "state": "CHANGES_REQUESTED", "commit": {"oid": head},
+                  "submittedAt": "2026-12-16T00:00:00Z", "body": ""}
+        bot_opinion = {"author": {"login": "copilot-pull-request-reviewer", "__typename": "User"},
+                       "state": "APPROVED", "commit": {"oid": head}, "body": ""}
+        bot_cr_opinion = {"author": {"login": "copilot-pull-request-reviewer", "__typename": "User"},
+                          "state": "CHANGES_REQUESTED", "commit": {"oid": head},
+                          "submittedAt": "2026-12-16T00:00:00Z", "body": ""}
+        _, node = self._review_node(bot_converged, bot_cr, opinions=[bot_opinion, bot_cr_opinion])
+        meta = rsi._review_metadata(node)
+        self.assertFalse(meta["approval_seen"])
+        self.assertFalse(meta["approved_head"])
+        self.assertFalse(meta["changes_requested"])
+        self.assertFalse(meta["independent_converged_head"])
+        self.assertFalse(meta["has_current_head_objection"])
+        self.assertNotIn("latest_changes_requested_at", meta)
+
+    def test_ignored_bot_accounts_excluded_from_wip_and_merged_statistics(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, 0, tzinfo=timezone.utc)
+        snapshot = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [
+                {"number": 1, "draft": False, "author": "github-actions[bot]", "labels": []},
+                {"number": 2, "draft": True, "author": "github-actions", "labels": []},
+                {"number": 3, "draft": False, "author": "alice", "labels": []},
+            ],
+            "open_issues": [],
+            "merged_prs": [
+                {"number": 9, "merged_at": "2026-12-16T06:00:00Z", "author": "github-actions[bot]", "files": []},
+                {"number": 8, "merged_at": "2026-12-16T05:00:00Z", "author": "bob", "files": []},
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snapshot, now=now)
+        self.assertEqual(metrics.open_prs_total, 3)
+        self.assertEqual(metrics.open_prs_ready, 2)
+        self.assertEqual(metrics.open_prs_draft, 1)
+        self.assertEqual(metrics.ready_prs_by_author, [("alice", 1)])
+        self.assertEqual(metrics.merged_pr_authors, ["bob"])
+        self.assertEqual(metrics.wip_prs_by_author, [("alice", 1, 0)])
+        self.assertEqual(metrics.automation_prs_excluded, 2)
+        self.assertEqual([entry["number"] for entry in metrics.fair_queue], [3])
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertNotIn("@github-actions", md)
+        self.assertIn("Excludes 2 open PR(s) authored by automation accounts.", md)
+        self.assertIn("### WIP Exposure by Author (Ready + Draft)", md)
+        self.assertIn("| `@alice` | 1 | 0 | 1 | 33.3% |", md)
+
+        bots_only = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [{"number": 5, "draft": False, "author": "github-actions[bot]", "labels": []}],
+            "open_issues": [],
+            "merged_prs": [],
+        }
+        bots_metrics = rsi.compute_rsi_metrics(bots_only, now=now)
+        self.assertEqual(bots_metrics.wip_prs_by_author, [])
+        bots_md = rsi.render_rsi_markdown(bots_metrics)
+        self.assertIn("- No human-authored open PRs right now.", bots_md)
+        self.assertNotIn("- No open PRs right now.", bots_md)
+        self.assertNotIn("- No Ready open PRs right now.", bots_md)
+        self.assertNotIn("- No Ready PRs right now.", bots_md)
+        self.assertIn("Excludes 1 open PR(s) authored by automation accounts.", bots_md)
+
+    def test_first_review_advice_omits_already_reviewed_and_blocked_prs(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+        def ready(number, **changes):
+            return {"number": number, "author": f"author{number}", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "files": [], "files_complete": True, **changes}
+
+        head = "d" * 40
+        commented_objection = {
+            "author": {"login": "reviewer1", "__typename": "User"},
+            "state": "COMMENTED",
+            "commit": {"oid": head},
+            "body": (
+                f"### Independent PR Audit (`{head}`)\n\n"
+                "**Scope**: E\n\n"
+                "- **Intent**: BLOCK — missing regression case.\n\n"
+                "**VERDICT: CHANGES_REQUIRED**"
+            ),
+        }
+        _, objected_node = self._review_node(commented_objection)
+        objected_node["headRefOid"] = head
+        objected_node["commits"]["nodes"][0]["commit"]["oid"] = head
+        objected_meta = rsi._review_metadata(objected_node, files=["scripts/foo.py"], files_complete=True)
+        self.assertTrue(objected_meta["has_current_head_objection"])
+        self.assertFalse(objected_meta["changes_requested"])
+        self.assertEqual(rsi.review_stage({"draft": False, "labels": [], **objected_meta}), "Independent review")
+
+        metrics = rsi.compute_rsi_metrics({
+            "open_prs": [ready(11, approved_head=True), ready(12, checks="PENDING"),
+                         ready(13, changes_requested=True), ready(14, independent_converged_head=True),
+                         ready(15), ready(16, approval_seen=True), ready(17),
+                         ready(18, **objected_meta)],
+            "merged_prs": [{"author": "author17", "merged_at": "2026-12-16T06:00:00Z", "files": []}],
+            "open_issues": [],
+        }, now=now)
+        self.assertEqual(len(metrics.fair_queue), 8)
+        advice = next(rec for rec in metrics.recommendations if "prioritize their first review" in rec)
+        self.assertEqual(re.findall(r"#\d+", advice), ["#15"])
+
+        only_objected_newcomer = rsi.compute_rsi_metrics({
+            "open_prs": [ready(18, **objected_meta), ready(17)],
+            "merged_prs": [{"author": "author17", "merged_at": "2026-12-16T06:00:00Z", "files": []}],
+            "open_issues": [],
+        }, now=now)
+        self.assertFalse(any(
+            "lead the Fair Queueing first-review order" in rec or "prioritize their first review" in rec
+            for rec in only_objected_newcomer.recommendations
+        ))
+
+    def test_author_case_variants_unify_wip_and_keep_stable_display_name(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+        alice_ready = {
+            "number": 201,
+            "draft": False,
+            "author": "Alice",
+            "mergeable": "MERGEABLE",
+            "checks": "SUCCESS",
+            "created_at": "2026-12-10T00:00:00Z",
+            "labels": [],
+            "files": [],
+            "files_complete": True,
+        }
+        alice_draft = {
+            "number": 202,
+            "draft": True,
+            "author": "alice",
+            "mergeable": "MERGEABLE",
+            "checks": "SUCCESS",
+            "created_at": "2026-12-11T00:00:00Z",
+            "labels": [],
+            "files": [],
+            "files_complete": True,
+        }
+        bob_ready = {
+            "number": 203,
+            "draft": False,
+            "author": "bob",
+            "mergeable": "MERGEABLE",
+            "checks": "SUCCESS",
+            "created_at": "2026-12-12T00:00:00Z",
+            "labels": [],
+            "files": [],
+            "files_complete": True,
+        }
+
+        for order_name, open_prs in (
+            ("upper_first", [alice_ready, alice_draft, bob_ready]),
+            ("lower_first", [alice_draft, alice_ready, bob_ready]),
+        ):
+            with self.subTest(order=order_name):
+                metrics = rsi.compute_rsi_metrics(
+                    {
+                        "repo": "other/repo",
+                        "generated_at": "2026-12-16T12:00:00Z",
+                        "open_prs": open_prs,
+                        "open_issues": [],
+                        "merged_prs": [
+                            {"number": 90, "merged_at": "2026-12-16T06:00:00Z", "author": "carol", "files": []},
+                            {"number": 91, "merged_at": "2026-12-16T07:00:00Z", "author": "Carol", "files": []},
+                        ],
+                    },
+                    now=now,
+                )
+                self.assertEqual(metrics.ready_prs_by_author, [("Alice", 1), ("bob", 1)])
+                self.assertEqual(metrics.wip_prs_by_author, [("Alice", 1, 1), ("bob", 1, 0)])
+                self.assertEqual(metrics.merged_pr_authors, ["Carol"])
+                self.assertEqual(
+                    [(entry["number"], entry["author"], entry["author_wip"]) for entry in metrics.fair_queue],
+                    [(203, "bob", 1), (201, "Alice", 2)],
+                )
+
+    def test_wip_exposure_and_fair_queueing_order(self) -> None:
+        now = datetime(2026, 12, 16, 12, 0, 0, tzinfo=timezone.utc)
+
+        def pr(number, author, *, draft=False, created="2026-12-10T00:00:00Z"):
+            return {
+                "number": number,
+                "draft": draft,
+                "author": author,
+                "mergeable": "MERGEABLE",
+                "checks": "SUCCESS",
+                "created_at": created,
+                "labels": [],
+                "files": [],
+                "files_complete": True,
+            }
+
+        snapshot = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [
+                pr(21, "newbie", created="2026-12-10T00:00:00Z"),
+                pr(22, "lowwip", created="2026-12-11T00:00:00Z"),
+                pr(23, "newbie2", created="2026-12-09T00:00:00Z"),
+                pr(24, "newbie2", draft=True),
+                pr(25, "busy", created="2026-12-08T00:00:00Z"),
+                pr(26, "vet", created="2026-12-07T00:00:00Z"),
+                pr(27, "github-actions[bot]", created="2026-01-01T00:00:00Z"),
+                pr(28, "newbie"),
+            ],
+            "open_issues": [],
+            "merged_prs": [
+                {"number": 91, "merged_at": "2026-12-16T06:00:00Z", "author": "busy", "files": []},
+                {"number": 92, "merged_at": "2026-12-16T06:00:00Z", "author": "vet", "files": []},
+            ],
+        }
+        metrics = rsi.compute_rsi_metrics(snapshot, now=now)
+        self.assertEqual(
+            metrics.wip_prs_by_author,
+            [("newbie", 2, 0), ("newbie2", 1, 1), ("busy", 1, 0), ("lowwip", 1, 0), ("vet", 1, 0)],
+        )
+        # Newcomers first (no merged PR in window), then low WIP, then oldest first.
+        self.assertEqual([entry["number"] for entry in metrics.fair_queue], [22, 23, 21, 28, 26, 25])
+        self.assertEqual(
+            metrics.fair_queue[0],
+            {
+                "number": 22,
+                "author": "lowwip",
+                "newcomer": True,
+                "author_wip": 1,
+                "stage": "Independent review",
+                "created_at": "2026-12-11T00:00:00Z",
+            },
+        )
+        self.assertFalse(metrics.fair_queue[-1]["newcomer"])
+        self.assertTrue(any(
+            "4 Ready PR(s) from newcomer authors (no merged PR in the last 24h) lead the Fair Queueing first-review order" in rec
+            for rec in metrics.recommendations
+        ))
+        md = rsi.render_rsi_markdown(metrics)
+        self.assertIn("### WIP Exposure by Author (Ready + Draft)", md)
+        self.assertIn("| `@newbie` | 2 | 0 | 2 | 25.0% |", md)
+        self.assertIn("### Fair Queueing Review Order (newcomer & low-WIP first)", md)
+        self.assertIn(
+            "| 1 | [#22](https://github.com/other/repo/pull/22) | `@lowwip` | YES | 1 | "
+            "2026-12-11T00:00:00Z | Independent review |",
+            md,
+        )
+        self.assertNotIn("@github-actions", md)
+
+        solo = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [pr(31, "solo", created="2026-12-10T00:00:00Z")],
+            "open_issues": [],
+            "merged_prs": [{"number": 93, "merged_at": "2026-12-16T06:00:00Z", "author": " padded ", "files": []}],
+        }
+        solo_metrics = rsi.compute_rsi_metrics(solo, now=now)
+        self.assertEqual(solo_metrics.merged_pr_authors, ["padded"])
+        self.assertTrue(solo_metrics.fair_queue[0]["newcomer"])
+        self.assertFalse(any(
+            "lead the Fair Queueing first-review order" in rec or "prioritize their first review" in rec
+            for rec in solo_metrics.recommendations
+        ))
+
+        unknown = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-16T12:00:00Z",
+            "open_prs": [pr(32, "")],
+            "open_issues": [],
+            "merged_prs": [],
+        }
+        unknown_metrics = rsi.compute_rsi_metrics(unknown, now=now)
+        self.assertEqual(unknown_metrics.wip_prs_by_author, [("unknown", 1, 0)])
+        self.assertFalse(unknown_metrics.fair_queue[0]["newcomer"])
+        self.assertIn("| 未知作者 | 1 | 0 | 1 | 100.0% |", rsi.render_rsi_markdown(unknown_metrics))
 
 
 if __name__ == "__main__":

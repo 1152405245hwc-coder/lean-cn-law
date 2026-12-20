@@ -55,6 +55,7 @@ on:
       - "CONTRIBUTING.md"
       - "CONTRIBUTING_EN.md"
       - ".github/workflows/pages.yml"
+      - "data/norm_verify_required_regressions.json"
   workflow_run:
     workflows:
       - "Sync Status & Generated Registries"
@@ -75,7 +76,8 @@ jobs:
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_sha != github.sha)
     concurrency:
       group: pages-build
-      cancel-in-progress: false
+      # A newer build also reads the latest main. Never interrupt deployment.
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - name: Check out current main
