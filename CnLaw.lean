@@ -662,6 +662,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsFabricated
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DeclarationOfDeath
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DuressRevocableWindow
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.GoodSamaritanImmunity
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.LimitedCapacityRatification
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PeriodEndDayAdjust
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionEnumLists
@@ -980,6 +981,7 @@ import CnLaw.Semantics.Criminal.AntiOrganizedCrime.Prevention
 import CnLaw.Semantics.Criminal.AntiTelecomFraud.AntiTelecomFraud
 import CnLaw.Semantics.Criminal.Counterespionage.Measures
 import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
+import CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency
 import CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
 import CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit

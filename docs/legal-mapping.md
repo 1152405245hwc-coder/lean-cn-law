@@ -8082,6 +8082,29 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396642
 
 ---
 
+## 《民法典》第一百五十四至一百五十七条：恶意串通无效、自始无约束力、部分无效与返还补偿
+
+[《中华人民共和国民法典》](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml)（2020-05-28 通过，2021-01-01 施行，`cn_03_001`）第一百五十四至一百五十七条：恶意串通损害他人合法权益无效；无效或被撤销自始没有法律约束力；部分无效不影响其他部分效力时其他部分仍有效；无效、被撤销或者确定不发生效力后的返还、折价补偿、过错赔偿及法律另有规定优先。
+
+模块 `CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences` · 命名空间 `CnLaw.Semantics.CivilCommercial.InvalidConsequences`。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第一百五十四条 | 行为人与相对人恶意串通并损害他人合法权益的，民事法律行为无效；两项须同时成立。 | `art154_malicious_collusion_iff`, `art154_malicious_collusion_exact`, `art154_malicious_collusion_negated_iff`, `art154_malicious_collusion_edges` |
+| 第一百五十五条 | 无效或者被撤销的民事法律行为自始没有法律约束力；无效或被撤销成立即产生自始无约束力。 | `art155_no_binding_force_iff`, `art155_no_binding_force_exact`, `art155_no_binding_force_negated_iff`, `art155_edges` |
+| 第一百五十六条 | 部分无效且不影响其他部分效力的，其他部分仍然有效；部分无效影响其他部分时本句不产生其他部分仍有效结论。 | `art156_partial_invalid_iff`, `art156_partial_invalid_exact`, `art156_partial_invalid_negated_iff`, `art156_edges` |
+| 第一百五十七条 | 无效、被撤销或者确定不发生效力后，取得财产应当返还；不能返还或者没有必要返还的折价补偿；有过错的一方且对方由此受到损失的，承担过错赔偿责任；法律另有规定的依照其规定。三个分量分别记录返还、折价补偿与过错赔偿（须有过错及由此损失）。 | `art157_consequences_iff`, `art157_consequences_exact`, `art157_consequences_negated_iff`, `art157_edges`, `art157_loss_edges` |
+
+**未纳入本模块。** 恶意串通、损害他人合法权益的认定；哪些部分无效及是否影响其他部分；财产能否返还、有无返还必要；过错、损失、各方过错分担与折价补偿数额；法律另有规定的具体内容；无效后的第三人保护及其他请求权，均由外部规范或审理者核定。
+
+**适用说明。** 第157条将“法律另有规定”作为一般规则不适用的前提，三个分量分别记录返还、折价补偿与过错赔偿，第三分量明确要求有过错且对方存在由此造成的损失，不能仅凭过错直接认定赔偿责任；第155条“自始没有法律约束力”不自行展开第三人保护或溯及规则；第156条以“不影响其他部分效力”作为其他部分仍有效的前提。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/CivilCommercial/GeneralProvisions/InvalidConsequences.lean --check-downstream`（全量 8/8 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/civil_code_general.md`；全国覆盖登记见 [`data/semantic_coverage/civil-invalid-consequences.json`](../data/semantic_coverage/civil-invalid-consequences.json)。
+
+---
+
 ## 《民法典》第一百四十七、一百四十八、一百五十一条：重大误解、一方欺诈与显失公平的可撤销事由
 
 [《中华人民共和国民法典》](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml)（2020-05-28 通过，2021-01-01 施行，`cn_03_001`）第一百四十七条、第一百四十八条、第一百五十一条：重大误解、一方欺诈与显失公平的可撤销事由。第三人欺诈（第149条）、胁迫（第150条）、撤销权除斥期间（第152条）另见既有 `ThirdPartyFraudVoidable`、`DuressRevocableWindow`、`CivilTimeLimits` 模块，本专题不重复。
@@ -33867,6 +33890,31 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 主体、任务、事实一致性、审批层级、危险、涉嫌用途和法定计时由外部核定。未确认适用的判断保持未决。已知条件足以决定合取或析取时，其他事实可以仍未知。一次整改按同一时点核对，先拒绝后整改分时输入。若同时报拒绝和整改后仍有隐患，后续权限未决。第 30 条若同时报涉嫌用于同一行为且确认无关，综合权限未决，无关对象禁令仍单列。
 
 各项只检查表列条件。第 25 条查验批准不证明后续手续齐备。第 27 条口头传唤的手续判断不推定免除其他审批，强制传唤只核行为条件。第 31 条未列举的措施不自动取得授权。第 35 条不判断当前能否继续执行。未对个案、其他法律依据或整条机器对照作结论。
+
+---
+
+## 《刑法》第十八、十九条：刑事责任能力与特定主体从宽
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第十八条、第十九条：精神病人无刑事责任能力及看管医疗/强制医疗、间歇性精神病人精神正常时的责任、尚未完全丧失辨认控制能力时的责任与从宽、醉酒人的责任，以及又聋又哑的人或者盲人犯罪的可以从宽。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency` · 命名空间 `CnLaw.Semantics.CriminalCapacityLeniency`。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第十八条第一款 | 精神病人行为时不能辨认或者不能控制自己行为，且经法定程序鉴定确认的，不负刑事责任；精神病人身份、不能辨认或不能控制、法定程序确认三项缺一不成立。 | `art18_no_liability_iff`, `art18_no_liability_exact`, `art18_no_liability_undetermined_edges` |
+| 第十八条第一款后段 | 不负刑事责任时，应当责令家属或者监护人严加看管和医疗；必要的时候，由政府强制医疗。 | `art18_measures_iff`, `art18_measures_exact` |
+| 第十八条第二款 | 间歇性的精神病人在精神正常的时候犯罪，应当负刑事责任；两项须同时成立。 | `art18_intermittent_iff`, `art18_intermittent_edges` |
+| 第十八条第三款 | 尚未完全丧失辨认或者控制自己行为能力的精神病人犯罪，应当负刑事责任，可以从轻或者减轻处罚；从宽为许可而非必须。 | `art18_diminished_iff` |
+| 第十八条第四款 | 醉酒的人犯罪，应当负刑事责任；醉酒事实成立不因醉酒免除或减轻该款责任。 | `art18_intoxicated_iff`, `art18_intoxicated_edges` |
+| 第十九条 | 又聋又哑的人或者盲人犯罪，可以从轻、减轻或者免除处罚；三项均为裁量许可。又聋又哑按同时聋且哑处理，与盲人任一成立即属于该主体范围。 | `art19_eligible_iff`, `art19_eligible_exact`, `art19_leniency_iff`, `art19_leniency_exact`, `art19_blind_undetermined_edges`, `art19_edges` |
+
+**未纳入本模块。** 精神病的医学诊断、行为时辨认控制能力的鉴定、法定程序确认的具体程序、“尚未完全丧失”的程度分级、间歇性状态与精神正常时点、醉酒程度及病理性醉酒与精神病态的关系、强制医疗决定程序、又聋又哑/盲目的具体认定与视力残疾分级，以及个案从宽幅度，均由外部规范、鉴定与事实核定。
+
+**适用说明。** 模型区分“应当负刑事责任”与“可以从轻、减轻或者免除处罚”的裁量许可，不把“可以”写成“应当”；第十八条第一款“不能辨认”与“不能控制”按并列选择关系处理；第十九条“又聋又哑”按并列要件处理，仅聋或仅哑是否属于本条留待外部核对。以上不作为立法缺陷定性。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/CapacityLeniency.lean --check-downstream`（全量 14/14 变异拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-capacity-leniency.json`](../data/semantic_coverage/criminal-capacity-leniency.json)。
 
 ---
 

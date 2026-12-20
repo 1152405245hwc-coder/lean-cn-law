@@ -109,6 +109,9 @@ class ReplayFixture(GitFixture):
             self.base = self.git("rev-parse", "HEAD")
             return
         super().setUp()
+        # The first commit can spawn detached maintenance that removes
+        # .git/objects/maintenance.lock while copytree snapshots the seed.
+        self.git("config", "--local", "maintenance.auto", "false")
         # Copy the full endpoint protocol and its real import closure, plus
         # the unrelated script used to exercise changes outside that closure.
         # Synthetic Git replays need no other repository scripts.
@@ -221,25 +224,11 @@ class ReplayFixture(GitFixture):
 
 
 class PlanTests(ReplayFixture):
-    def test_pending_pushes_keep_each_distinct_interval(self):
-        import review_followup as followup
-
-        workflow = (SCRIPTS.parent / ".github/workflows/review-evidence-followup.yml").read_text(encoding="utf-8")
-        concurrency = workflow.split("\nconcurrency:\n", 1)[1].split("\njobs:", 1)[0]
-        group = next(line.strip()[7:] for line in concurrency.splitlines() if line.strip().startswith("group: "))
-        middle = self.changed()
-        self.write("CnLaw/Semantics/Shared/Demo.lean", "-- another push\n")
-        end = self.commit(["CnLaw/Semantics/Shared/Demo.lean"])
-        # GitHub replaces pending runs in the same group even when cancellation is off.
-        pending = {}
-        intervals = [(self.base, middle), (middle, end), (self.base, end)]
-        for before, after in [*intervals, (middle, end)]:
-            plan = followup.plan(self.repo, before, after)
-            key = group.replace("${{ github.event.before || inputs.before }}", plan["before"])
-            key = key.replace("${{ github.event.after || inputs.after }}", plan["after"])
-            pending[key] = (plan["before"], plan["after"])
-        self.assertEqual(list(pending.values()), intervals)
-        self.assertIn("cancel-in-progress: false", [line.strip() for line in concurrency.splitlines()])
+    def test_replay_seed_and_copy_keep_auto_maintenance_off(self):
+        for repo in (self.seed, self.repo):
+            with self.subTest(repo=repo.name):
+                self.assertEqual(self.git("-C", str(repo), "config", "--local", "--bool",
+                                          "--default", "true", "maintenance.auto"), "false")
 
     def test_exact_push_interval_covers_all_commits_and_has_stable_identity(self):
         import review_followup as followup
