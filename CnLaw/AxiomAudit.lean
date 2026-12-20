@@ -1056,6 +1056,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Archives.UseAndPublication.supplementary_cannot_replace
 #print axioms CnLaw.Semantics.Archives.UseAndPublication.use_iff
 #print axioms CnLaw.Semantics.Archives.UseAndPublication.use_without_publication
+-- CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice
+#print axioms CnLaw.Semantics.ArmedPolice.art10_joint_and_wartime_split
+#print axioms CnLaw.Semantics.ArmedPolice.art10_local_government_always_negated
+#print axioms CnLaw.Semantics.ArmedPolice.art10_peacetime_armed_police_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art11_art14_below_county_negated
+#print axioms CnLaw.Semantics.ArmedPolice.art11_duty_target_unit_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art14_duty_target_unit_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art14_duty_target_unit_undetermined_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art15_major_event_demand
+#print axioms CnLaw.Semantics.ArmedPolice.art19p1i2_patrol_check_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art20_control_and_transfer_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art24_vs_art25_credential_presenter_split
+#print axioms CnLaw.Semantics.ArmedPolice.art25_loss_requires_compensation
+#print axioms CnLaw.Semantics.ArmedPolice.art25_loss_undetermined
+#print axioms CnLaw.Semantics.ArmedPolice.art25_post_duty_return_and_fee_independent_of_loss
+#print axioms CnLaw.Semantics.ArmedPolice.art36_vs_art45_uniform_item_split
+#print axioms CnLaw.Semantics.ArmedPolice.art41_internal_strictly_broader_than_external
+#print axioms CnLaw.Semantics.ArmedPolice.art41p2_excludes_defense_combat
+#print axioms CnLaw.Semantics.ArmedPolice.art45_armed_police_cannot_self_sanction
+#print axioms CnLaw.Semantics.ArmedPolice.art45_detention_days_valid_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art45_fine_endpoints_exact
+#print axioms CnLaw.Semantics.ArmedPolice.art45_fine_monotone
+#print axioms CnLaw.Semantics.ArmedPolice.art45_fine_range_well_formed
+#print axioms CnLaw.Semantics.ArmedPolice.art45_positive_gain_strictly_positive_fine
+#print axioms CnLaw.Semantics.ArmedPolice.art45_zero_gain_fine_collapse
+#print axioms CnLaw.Semantics.ArmedPolice.art46_criminal_liability_iff
+#print axioms CnLaw.Semantics.ArmedPolice.art51_effective_cliff_concrete
+#print axioms CnLaw.Semantics.ArmedPolice.art51_in_force_iff
 -- CnLaw.Semantics.Administrative.BasicHealthcare.CareAccess
 #print axioms CnLaw.Semantics.BasicHealthcare.CareAccess.defer_to_other_law
 #print axioms CnLaw.Semantics.BasicHealthcare.CareAccess.disparity_iff

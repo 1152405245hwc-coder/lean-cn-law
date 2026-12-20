@@ -191,6 +191,7 @@ import CnLaw.Semantics.Administrative.AirDefensePlanning.Evacuation
 import CnLaw.Semantics.Administrative.Archives.Administration
 import CnLaw.Semantics.Administrative.Archives.TransferSecurity
 import CnLaw.Semantics.Administrative.Archives.UseAndPublication
+import CnLaw.Semantics.Administrative.ArmedPolice.ArmedPolice
 import CnLaw.Semantics.Administrative.BasicHealthcare.CareAccess
 import CnLaw.Semantics.Administrative.BasicHealthcare.InstitutionFines
 import CnLaw.Semantics.Administrative.BloodDonation.ClinicalSafety
