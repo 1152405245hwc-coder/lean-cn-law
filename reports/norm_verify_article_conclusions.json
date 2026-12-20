@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "revision": "23eaa0ddd89f52f2a1c6713e59b43582b6928f27",
-  "inputFingerprint": "5acf973da65f513e15f754271f710ae22ed8e8b9b092b669c10a89aa795d742c",
+  "revision": "661acd440434034b6e2b245b6629ada5d1791e40",
+  "inputFingerprint": "10f13d1a607393bdb7da9236e783f8c5cb584249588c61ccfe6cb123f5e2b498",
   "selection": "discovered",
   "articles": [
     {
@@ -3526,6 +3526,86 @@
     {
       "law": "cn_09_009",
       "edition": "2010-08-28",
+      "article": 13,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 14,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 15,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 19,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 24,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
       "article": 7,
       "suffix": 0,
       "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
@@ -3538,11 +3618,43 @@
       "mapped": 0,
       "extracted": 0,
       "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 8,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
+    },
+    {
+      "law": "cn_09_009",
+      "edition": "2010-08-28",
+      "article": 9,
+      "suffix": 0,
+      "snapshotSha256": "2173d9c8edce2ac733646105ba9745162f9dae22f5ae36afcede97b50d817c23",
+      "currentSnapshot": true,
+      "owners": [
+        "CnLaw.Semantics.Procedural.PeopleMediation.Personnel"
+      ],
+      "status": "sourceUnavailable",
+      "material": 0,
+      "mapped": 0,
+      "extracted": 0,
+      "readableRecords": true
     }
   ],
   "summary": {
     "covered": 82,
     "total": 23249,
-    "observedConclusions": 151
+    "observedConclusions": 158
   }
 }
