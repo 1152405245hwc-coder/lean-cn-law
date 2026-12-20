@@ -2633,6 +2633,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormation.suspension_blocks_both
 #print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormation.two_partners_insufficient
 #print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormation.unknown_suspension_not_cleared
+-- CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_failure
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.common_failure
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.individual_failure
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.known_partnership_failure
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_count
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_experience
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_years_both
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.short_staff_dominates
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.suspension_is_decisive
+#print axioms CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.unknown_form
 -- CnLaw.Semantics.Administrative.Lawyer.Practice
 #print axioms CnLaw.Semantics.Lawyer.Practice.both_steps
 #print axioms CnLaw.Semantics.Lawyer.Practice.confidentiality_subject
@@ -20562,6 +20573,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.taxpayer_iff
 #print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.timing_iff
 #print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming.uncertain_report
+-- CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.agent_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.consumption_gap_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.discretion_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_established_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.partial_dates_reveal_failure
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.reporting_gap_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.taxpayer_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_established_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_established_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_negated_iff
 -- CnLaw.Semantics.Economic.Taxation.NevPurchaseRelief
 #print axioms CnLaw.Semantics.NevPurchaseRelief.cap_reached_iff
 #print axioms CnLaw.Semantics.NevPurchaseRelief.computed
@@ -21243,6 +21267,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.residence_not_enough
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.special_cause_only
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.submission_trigger
+-- CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.checked_negated_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.duty_negated_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.exemption_changes_submission_only
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_established_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_negated_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.national_ground_negated_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_established_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_negated_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provincial_class_negated_iff
+#print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.unlisted_tracks_public_transport
 -- CnLaw.Semantics.Economic.Waterways.Assessment
 #print axioms CnLaw.Semantics.Waterways.Assessment.assessmentDue_iff
 #print axioms CnLaw.Semantics.Waterways.Assessment.bars_iff

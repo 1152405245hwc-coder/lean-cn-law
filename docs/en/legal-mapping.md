@@ -27717,6 +27717,31 @@ State confirmation, project classification, survey validity, advice and deadline
 
 ---
 
+## Law firm formation with incomplete evidence about founders or staffing
+
+[Official text in Chinese](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061) · version effective 2026-09-01 · `cn_04_027`
+
+Module and namespace are both `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence`.
+
+The proofs distinguish missing years from a known shortfall and isolate the effects of partnership size, the least experienced founder and the number of practising lawyers. The proofs use the [existing model](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormation.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 17](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L14) | A missing required qualification or a confirmed relevant suspension defeats the common conditions. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.common_failure` |
+| [Art. 17](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L21) | With all other facts satisfied, an unresolved suspension record leaves eligibility unresolved. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.suspension_is_decisive` |
+| [Art. 18](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L25) | With both counts known, fewer than three partners or under three years is independently disqualifying. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.known_partnership_failure` |
+| [Art. 18](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L33) | If partner count is missing, a known shortfall in experience still defeats formation. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_count` |
+| [Art. 18](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L40) | When experience is missing, rejection requires too few partners or a failed common condition. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_experience` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L47) | An unknown duration alone does not show that the five-year threshold was missed. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.individual_failure` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L58) | With three partners and satisfied common conditions, both forms remain unresolved without experience data. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_years_both` |
+| [Art. 22](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L68) | Any of the three known disqualifiers suffices despite missing evidence about the others. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_failure` |
+| [Art. 22](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L89) | Nineteen lawyers rules out a branch even with unknown firm age or legal form. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.short_staff_dominates` |
+| [Art. 22](../../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L93) | Meeting both numerical minima does not settle an unknown legal form. | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.unknown_form` |
+
+The original model supplies the relevant discipline window, professional experience and other common conditions. These thresholds do not decide approval.
+
+---
+
 [Statutory text in Chinese](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061), amended 2026-08-28, effective 2026-09-01. `cn_04_027`
 
 Module and namespace `CnLaw.Semantics.Administrative.Lawyer.FirmFormation`
@@ -31457,6 +31482,33 @@ For disease-related prohibitions and general transport certificates see the [Ani
 
 ---
 
+## Urban maintenance tax when accrual dates or withholding records are missing
+
+[Official text in Chinese](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html) · version effective 2021-09-01 · `cn_05_057`
+
+Module and namespace are both `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence`.
+
+Where both underlying taxes apply, one proven mismatch defeats the combined check even if dates for the other tax are missing. The positive tests now also cover incomplete records. Separate tests distinguish unresolved status from exclusion for taxpayers, relief measures and withholding. The proofs use the [existing model](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 1](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L14) | Excluding taxpayer status requires ruling out domestic payment of both VAT and consumption tax. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.taxpayer_negated_iff` |
+| [Art. 6](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L18) | A proven lack of need or coverage rules out authority under this provision. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.discretion_negated_iff` |
+| [Art. 6](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L23) | A reporting gap is excluded exactly when no measure was issued or reporting is confirmed. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.reporting_gap_negated_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L28) | The two accruals must share a known time and joint payment must be verified. Two missing times do not establish a match. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_established_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L35) | Failure requires a known unequal pair of times or proven lack of joint payment. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_negated_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L41) | Both tax pairs need their own matching accrual time and joint payment. Times may differ across pairs. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_established_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L49) | A mismatch or separate payment on either side defeats the combined test, including when the other record is incomplete. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_negated_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L57) | With both payments open, supplying unequal VAT and corresponding local accruals alone changes the joint check from unresolved to failed. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.partial_dates_reveal_failure` |
+| [Art. 8](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L66) | Both underlying duties must be ruled out to exclude agent status. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.agent_negated_iff` |
+| [Art. 8](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L70) | The VAT gap requires a verified VAT duty and proven failure to withhold the corresponding local tax jointly. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_established_iff` |
+| [Art. 8](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L75) | The VAT gap is excluded by no VAT duty or verified joint withholding on the VAT side. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_negated_iff` |
+| [Art. 8](../../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L80) | No consumption tax duty or verified joint withholding for that tax rules out this gap independently of VAT. | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.consumption_gap_negated_iff` |
+
+Article 1 covers domestic payment status only. Article 3 exclusions require separate review. Check policy need, coverage, State Council action and filing with the NPC Standing Committee externally. Article 7 assumes ordinary taxable payments. Verify joint payment at the same place within the same payment period under item V of [STA Announcement No. 26 of 2021](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194992/content.html). The special VAT credit rule is outside scope. Assess each withholding gap once the underlying tax has been withheld and local tax is subject to withholding. Leave premature performance evidence open.
+
+---
+
 ## Urban maintenance tax, payment and withholding by underlying tax
 
 [Urban Maintenance and Construction Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html) (adopted 2020-08-11, effective 2021-09-01, `cn_05_057`). Module and namespace `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming`.
@@ -33151,6 +33203,31 @@ Linked to [legal review claim #445](https://github.com/lean-cn-law/lean-cn-law/i
 | Arts. 6, 7, 17 | Compares a reading resting only on the text of Arts. 6 and 7 with a reading under which the general assessment power of the Tax Collection Administration Law fills the missing price. Both are `unverified`, do not enter the current rule set, and disagree in a synthetic self-production case with no same-kind price and a declared price not obviously low. | `missingBaseCandidates_disagree_and_pending` |
 
 Model boundary: the Art. 6 citation now follows the official current text in full, including the introductory sentence and items (1) to (4); the existing `AcquisitionMode` six-constructor enumeration and Art. 2 citation have been rechecked, with item (4) corresponding to gift, award and other means. Prices are in fen; VAT exclusion, exchange-rate conversion, “obviously low” and “justified reason” are external determinations, and no low-price ratio threshold is invented. Missing-price cases retain two parallel candidate readings, all `unverified` and excluded from the current rule set, and are not classified as legislative defects, interpretive gaps or constructive leave. All theorems are anti-false-positive checks, not defects entered into the ledger, and await legal review. Independent Norm comparison and legal review remain pending.
+
+---
+
+## Exclusions for vehicle and vessel tax relief, tax locations and vehicle document checks
+
+[Official text in Chinese](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/ccs/202110/t460471.html) · version effective 2019-04-23 · `cn_05_044`
+
+Module and namespace are both `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence`.
+
+For a verified registration application, no proof of payment, uncertain exemption evidence and a check known to be outstanding, the three results are established, open and negative. The proofs separate each result and identify which combinations rule out relief grounds or a candidate tax location. The proofs use the [existing model](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 4](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L14) | Exclude both energy grounds and at least one requirement in each of the disaster hardship and special necessity grounds. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.national_ground_negated_iff` |
+| [Art. 5](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L20) | Exclude public transport and at least one of rural ownership, primary rural use or membership in the listed vehicle classes. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provincial_class_negated_iff` |
+| [Art. 5](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L26) | Once motorcycles, three-wheeled automobiles and low-speed trucks are ruled out, only public transport matters for any ownership or use evidence. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.unlisted_tracks_public_transport` |
+| [Art. 7](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L30) | For a legal registration exception match the owner or manager, otherwise the registration or withholding location. If uncertain, both routes must match. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_established_iff` |
+| [Art. 7](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L40) | Exclude both locations in the applicable route. An unresolved registration requirement requires excluding all four. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L50) | Excluding the duty requires ruling out applications for both registration and periodic inspection. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.duty_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L55) | One application and one submitted form of proof suffice independently of verification. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_established_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L60) | Either both applications are absent or neither proof has been submitted. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L65) | A verified lack of checking independently excludes the final result alongside absent applications or absent proofs. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.checked_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L70) | Given registration, no payment proof and no check, only the middle result changes with exemption evidence. | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.exemption_changes_submission_only` |
+
+Articles 4 and 5 concern authorization. Disaster hardship must be causal. Check actual measures and dates separately. Article 7 examines one candidate location and a legal exception from registration. Article 10(2) concerns a vehicle owner or manager applying to the traffic police. Submission and verified submission are scoped to that application. These tests do not establish violations, time order or final approval.
 
 ---
 

@@ -25522,6 +25522,33 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 律师事务所设立条件中的缺失证据与确定不达标
+
+[《中华人民共和国律师法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061)（2026-09-01 起施行的版本，`cn_04_027`）
+
+模块与命名空间均为 `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence`。
+
+合伙人数尚未核清，但设立人执业年限已明确不足，是否还要等待人数证据？成立年数待核且只有十九名执业律师的合伙所呢？
+
+分别刻画共同条件、合伙所、个人所和分所门槛的否定条件，区分没有年限材料与材料已经证明年限不足。 以下定理直接调用[原模型](../CnLaw/Semantics/Administrative/Lawyer/FirmFormation.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第17条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L14) | 共同条件 | 任一正面条件被排除，或确认有人在法定窗口受过停止执业处罚，就可否定共同条件。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.common_failure` |
+| [第17条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L21) | 只有处罚记录待核 | 其他条件已满足时，处罚有无与共同条件取相反状态，处罚待核则共同条件待核。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.suspension_is_decisive` |
+| [第18条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L25) | 合伙人数及最低年限已知 | 任一数字低于三或共同条件被排除，足以判不达标。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.known_partnership_failure` |
+| [第18条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L33) | 合伙人数未知 | 已知年限不足仍可排除，年限达标也不能补全缺失的人数。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_count` |
+| [第18条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L40) | 合伙年限未知 | 年限缺证时，人数不足或共同条件被排除才会明确不达标。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_partner_experience` |
+| [第19条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L47) | 个人所设立年限 | 须已知不满五年或共同条件不满足，缺失年限本身不足以否定。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.individual_failure` |
+| [第19条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L58) | 两种形式都缺少年限材料 | 合伙人数刚满三人且共同条件满足，缺年限使两条路径都待核。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.missing_years_both` |
+| [第22条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L68) | 分所双门槛 | 主体资格被否、成立不满三年或执业律师不足二十人，各自足以排除。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.branch_failure` |
+| [第22条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L89) | 年限未明且人数已不足 | 只有十九名执业律师时，即便成立年数缺失，结果也确定不达标。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.short_staff_dominates` |
+| [第22条](../CnLaw/Semantics/Administrative/Lawyer/FirmFormationEvidence.lean#L93) | 年限与人数达标，合伙性质待核 | 主体待核时，即使成立满三年且执业律师达标也仍待核。 | `CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence.unknown_form` |
+
+沿用原模型对设立人、处罚窗口与经验年限的核定。合伙人数不同于分所条件所用的执业律师人数。只核主体与数字门槛，不判断审批结果。
+
+---
+
 [《中华人民共和国律师法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=107061)2026-08-28 第四次修正，2026-09-01 施行。 `cn_04_027`
 
 模块与命名空间 `CnLaw.Semantics.Administrative.Lawyer.FirmFormation`
@@ -29264,6 +29291,35 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 城建税两税分别核对时，区分时点缺失、错配与扣缴缺口
+
+[《中华人民共和国城市维护建设税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html)（2021-09-01 起施行的版本，`cn_05_057`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence`。
+
+消费税与对应城建税的发生时点尚待查明，增值税一侧已经查实错配。两项合并核验能否直接判为不符合？
+
+两项均适用时，任一项已证发生时点不同或未同时缴纳，就能排除合并符合。时点缺失本身不足以排除。证明把原来要求时点齐全的肯定条件扩展到任意证据，并分别刻画主体、授权、报备及扣缴缺口何时可排除。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTiming.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第1条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L14) | 境内纳税主体 | 只有境内缴纳增值税、消费税均被排除，才能排除该主体条件。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.taxpayer_negated_iff` |
+| [第6条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L18) | 减免授权 | 法定需要或适用情形已排除，任一项即足以排除授权条件。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.discretion_negated_iff` |
+| [第6条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L23) | 减免规定备案 | 确认尚未作出规定或确认已报备，均可排除报备缺口。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.reporting_gap_negated_iff` |
+| [第7条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L28) | 一项主税与城建税 | 须有可核的同一发生时点，并确认同时缴纳。两边时点都缺失也不能认定一致。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_established_iff` |
+| [第7条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L35) | 单项已排除 | 两时点已知且不同，或查实未同时缴纳。任一事实即可排除。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.timing_negated_iff` |
+| [第7条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L41) | 合并确认 | 两项主税各有一组已核实的相同时点和同时缴纳事实。组间无需同日。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_established_iff` |
+| [第7条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L49) | 合并排除 | 可逐项定位是哪一组发生时点错配或未同时缴纳。另一组缺证不妨碍排除。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.paired_negated_iff` |
+| [第7条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L57) | 只补入错配时点 | 两侧均缺时点、同时缴纳都待查时，补入增值税一组的不同发生时点即从待查转为排除。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.partial_dates_reveal_failure` |
+| [第8条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L66) | 扣缴主体 | 两项主税扣缴义务均被排除，才排除扣缴身份。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.agent_negated_iff` |
+| [第8条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L70) | 增值税侧缺口 | 确认有增值税扣缴义务并查实未同时扣缴对应城建税。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_established_iff` |
+| [第8条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L75) | 排除增值税侧缺口 | 无增值税扣缴义务或已同时扣缴对应城建税，均可排除本侧缺口。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.vat_gap_negated_iff` |
+| [第8条](../CnLaw/Semantics/Economic/Taxation/MaintenanceTaxTimingEvidence.lean#L80) | 排除消费税侧缺口 | 只看消费税扣缴义务与对应城建税的同时扣缴事实。 | `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTimingEvidence.consumption_gap_negated_iff` |
+
+按第1条只核境内缴税主体，第3条不征收的税额另核。第6条由外部认定法定需要、适用情形、国务院规定和向全国人大常委会备案的事实。第7条限普通应税场景，依[国家税务总局公告2021年第26号](https://fgk.chinatax.gov.cn/zcfgk/c100012/c5194992/content.html)第五项核实同一缴纳地点、同一缴纳期限内一并缴纳，免抵税额另核。第8条各侧履行核验限主税已扣缴且有对应城建税应扣缴，未到核验时点的履行证据留待查明。
+
+---
+
 ## 区分城建税纳税与扣缴主体并核验两税对应时序
 
 [《中华人民共和国城市维护建设税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193055/content.html)（2020-08-11 通过，2021-09-01 施行，`cn_05_057`）。模块及命名空间为 `CnLaw.Semantics.Economic.Taxation.MaintenanceTaxTiming`。
@@ -30966,6 +31022,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 第6、7、17条 | 并列比较“仅按本法第6、7条文义承接”与“税收征收管理法一般核定权兜底”两项候选解释；二者均 `unverified`，不进入现行规则集，并在自产无同类售价且申报价格非明显偏低的合成情形上结论相反。 | `missingBaseCandidates_disagree_and_pending` |
 
 建模边界：第6条引文已按官方现行完整文本补齐引导句及（一）至（四）项编号；原 `AcquisitionMode` 六类枚举与第2条引文已复核一致，第（四）项对应受赠、获奖及其他方式。价格均以人民币分为单位；增值税排除、汇率折算、“明显偏低”及“正当理由”均由外部核定，不自行设置低价比例阈值。第6条缺失价格情形保留两项候选解释，全部 `unverified`，不进入现行规则集，不擅自归入立法瑕疵、解释空白或有意留白。所有定理均为防误报核验、不作为缺陷入库、待法学复核；尚待独立 Norm 对照与法学复核。
+
+---
+
+## 车船税减免事由、纳税地点与车辆证明核查的否定条件
+
+[《中华人民共和国车船税法》](https://shanghai.chinatax.gov.cn/zcfw/zcfgk/ccs/202110/t460471.html)（2019-04-23 起施行的版本，`cn_05_044`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence`。
+
+车辆登记申请已确认，纳税证明未提交，免税证明是否提交仍待查，公安交管部门确定尚未核查。提交义务、证明提交、提交后经核查三项各能判到哪一步？
+
+该情形下三项依次为成立、待查、不成立。分别证明每项何时可以排除，并追溯减免授权事由及纳税地点的各个备选条件，防止一项待查掩盖另一项已经查实的事实。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFiling.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第4条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L14) | 国家层面减免事由 | 节能和新能源均已排除，且因灾困难、其他特殊原因确需减免两组各至少有一项要件被排除。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.national_ground_negated_iff` |
+| [第5条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L20) | 省级定期减免对象 | 须排除公共交通，并排除农村居民拥有、主要在农村使用、属于列举车型三个要求中的至少一项。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provincial_class_negated_iff` |
+| [第5条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L26) | 非列举车型 | 排除摩托车、三轮汽车和低速载货汽车后，无论农村居民身份及使用地如何，只剩公共交通一项决定结果。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.unlisted_tracks_public_transport` |
+| [第7条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L30) | 确认纳税地点 | 依法无须登记看所有人或管理人所在地，通常看登记地或扣缴义务人所在地。登记义务待查时须两种路径均匹配。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_established_iff` |
+| [第7条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L40) | 排除纳税地点 | 已知登记义务时排除相应路径的两处地点即可。义务待查时必须排除全部四处。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.location_negated_iff` |
+| [第10条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L50) | 提交义务 | 只有车辆登记、定期检验两种申请都被排除，才排除提交义务。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.duty_negated_iff` |
+| [第10条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L55) | 提交证明成立 | 有一种申请且已提交纳税或免税证明之一，核查结果不影响该项。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_established_iff` |
+| [第10条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L60) | 排除本次申请已提交证明 | 两种申请均无，或纳税、免税证明均未提交。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.provided_negated_iff` |
+| [第10条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L65) | 排除已提交且经核查 | 除前述两种排除情形外，确认未核查也可单独排除末项。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.checked_negated_iff` |
+| [第10条](../CnLaw/Semantics/Economic/VehicleVesselTax/ReliefAndFilingEvidence.lean#L70) | 仅剩免税证明待核 | 登记申请已知、未交纳税证明且尚未核查时，提交状态随免税证明变化，首尾两项固定。 | `CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFilingEvidence.exemption_changes_submission_only` |
+
+第4、5条只指授权范围，因灾纳税困难须有因果关系，具体减免另核国务院办法、地方决定及期间。第7条对同一候选地比较两种路径，依法无须登记须独立查明。第10条第二款限车辆所有人或管理人的申请，核实向公安交管部门提交的法定证明和核查事实。后两项均以本次申请为前提，不据此认定违规、核查时间顺序或最终办理结果。
 
 ---
 
