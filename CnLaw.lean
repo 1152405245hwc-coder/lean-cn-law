@@ -1057,6 +1057,7 @@ import CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze
 import CnLaw.Semantics.Economic.ArtificialIntelligence.GenerativeAIService
 import CnLaw.Semantics.Economic.AssetAppraisal.Practice
 import CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards
+import CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence
 import CnLaw.Semantics.Economic.Audit.MaterialRequests
 import CnLaw.Semantics.Economic.Audit.Organization
 import CnLaw.Semantics.Economic.Audit.Procedure

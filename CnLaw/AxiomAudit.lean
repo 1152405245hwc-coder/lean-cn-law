@@ -15667,6 +15667,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.sole_is_not_waiver
 #print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.statutory_implies_ordinary
 #print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguards.statutory_team_iff
+-- CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.assignment_veto
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.method_failure
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.retention_failure
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.review_failure
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.signature_failure
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.signature_open
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.single_vs_multiple
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.status_matters
+#print axioms CnLaw.Semantics.Economic.AssetAppraisal.ReportSafeguardsEvidence.statutory_failure
 -- CnLaw.Semantics.Economic.Audit.MaterialRequests
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.access_alone
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.bar_iff
