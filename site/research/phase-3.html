@@ -6664,7 +6664,7 @@
 <ul><li>原收费标准：1800分/月/平方米。</li><li>第一期间调整为2500分/月/平方米。</li><li>第二期间调整为2000分/月/平方米。</li><li>未经业主共同决定进行调整。</li><li>已付物业费总额：1328400分。</li><li>法院确认返还违规收费：157440分。</li></ul>
 <p>全量核验会编译 <code>CnLaw/Examples/PropertyOvercharge.lean</code> 中的案情与退款断言。<br>独立回放共用这组输入。</p>
 <pre><code>lake build CnLaw.Examples.PropertyOvercharge
-lake env lean --run Tests/Judgments/PropertyOvercharge.lean</code></pre>
+lake env lean --run tests/judgments/PropertyOvercharge.lean</code></pre>
 <p>157440分是裁判公开确认的金额输入，不是模型从<br>面积、月份及总缴费额重新推导出的结果。</p>
 <p>未公开的投票统计、计费明细及其他调价条件<br>保留未知状态。</p>
 <p>案件事实跨越2021年1月1日，仅复现最高法公开<br>裁判规则，不独立判断新旧法律的时间效力。</p>

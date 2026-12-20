@@ -6840,7 +6840,7 @@
 <ul><li>Original rate: 1800 fen per month per square metre.</li><li>First adjusted rate: 2500 fen per month per square metre.</li><li>Second adjusted rate: 2000 fen per month per square metre.</li><li>Adjustment without a collective decision of the owners.</li><li>Total payments: 1328400 fen.</li><li>Court-confirmed restitution: 157440 fen.</li></ul>
 <p>The full verification suite compiles the case facts and refund assertions in<br><code>CnLaw/Examples/PropertyOvercharge.lean</code>. The standalone replay uses the same inputs.</p>
 <pre><code>lake build CnLaw.Examples.PropertyOvercharge
-lake env lean --run Tests/Judgments/PropertyOvercharge.lean</code></pre>
+lake env lean --run tests/judgments/PropertyOvercharge.lean</code></pre>
 <p>The value of 157440 fen is a published judicial<br>finding, not an amount reconstructed from the floor<br>area, months and aggregate payments.</p>
 <p>Unpublished voting statistics, billing details and<br>other adjustment requirements remain unknown.</p>
 <p>The facts span January 1, 2021. The replay follows<br>the published judicial reasoning without creating<br>a separate retroactivity rule.</p>
