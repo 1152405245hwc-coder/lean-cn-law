@@ -1017,6 +1017,7 @@ import CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability
 import CnLaw.Semantics.Ecology.Desertification.Project
 import CnLaw.Semantics.Ecology.Desertification.Remedies
 import CnLaw.Semantics.Ecology.Desertification.Treatment
+import CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence
 import CnLaw.Semantics.Ecology.Energy.Disclosure
 import CnLaw.Semantics.Ecology.Energy.DisclosureEvidence
 import CnLaw.Semantics.Ecology.EnergySaving.Management

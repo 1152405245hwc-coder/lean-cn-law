@@ -14901,6 +14901,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Desertification.unverified_cost
 #print axioms CnLaw.Semantics.Desertification.violation_iff
 #print axioms CnLaw.Semantics.Desertification.zero_cost
+-- CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.certificate_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.continuation_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.fine_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.inspection_changes_second_ground
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.inspection_evidence_gap
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.order_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.planBreach_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.proposed_fine_conditions
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.unresolved_authority_at_cap
+#print axioms CnLaw.Semantics.Ecology.Desertification.TreatmentEvidence.violation_negated_iff
 -- CnLaw.Semantics.Ecology.Energy.Disclosure
 #print axioms CnLaw.Semantics.Energy.costs_iff
 #print axioms CnLaw.Semantics.Energy.fine_iff
