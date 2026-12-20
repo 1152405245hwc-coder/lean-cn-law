@@ -27500,6 +27500,31 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 从疫苗接收到接种后损害处理
+
+[《中华人民共和国疫苗管理法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_dde03480953841a5912c864dc29003d0.html)于2019-06-29通过，2019-12-01施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)截至2026-08-28仍列2019年通过版本。[2026-11-06修改十五部法律的决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)未涉及本法，检索至2026-12-17未检出后续修订或废止。本专题7条引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/疫苗管理法` 逐字一致。
+
+法律编号 `cn_04_069`，模块 `CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination`，定理命名空间 `CnLaw.Semantics.VaccineAdministration.Vaccination`。
+
+| 条款 | 哪些事实改变结果 | 证明 |
+| --- | --- | --- |
+| 39(3) | 疾控机构或接种单位接收、购进时，不能提供本次运输和储存全过程温度记录或温控不合要求，任一项即触发禁收禁购和立即向县级以上地方药监、卫生健康两部门报告。两项均否也不推定准许接收。 | `reception_trigger` |
+| 44(1–2) | 执业许可、合格人员和冷藏条件须齐备。医师、护士、乡村医生中至少一人本人经规定培训且考核合格，冷藏设施、设备、保管制度缺一不可。医疗机构承担规划内工作另查责任区域指定。规划外资格与机构条件的判定一致。机构符合条件、实际承担规划外工作且未向发证主管部门备案时，才确认备案缺口。两项均不受指定状态影响。 | `qualification_iff`, `independent_filing`, `nonprogramme_qualification_eq`, `nonprogramme_filing_eq` |
+| 46(1) | 医疗卫生人员须按规定真实、准确、完整记录七类明列信息及其他应记内容，同时确保可追溯、可查询。 | `trace_iff` |
+| 39(3), 46(1) | 温度监测记录和接种记录均以疫苗有效期满日为基准。“不少于”含满5年当天，早1日不足，晚1日满足。缺日期或日期无效则未定。 | `retention_missing`, `retention_invalid`, `retention_boundary` |
+| 49(1–2) | 接种单位对规划内疫苗收费0分未违反禁令，1分起即违反。规划外有收取疫苗费和可选接种服务费的依据，不核具体费率。 | `fee_boundary`, `missing_fee` |
+| 52(1–2) | 正面定义须满足且六项排除事由均否。第4项要求接种时处于潜伏期或前驱期并在接种后偶合发病。第5项有说明书禁忌且原病急性复发或加重，仍须核接种前未如实告知。正反条件同时确证时未决。 | `exclusion_iff`, `disclosure_matters`, `reaction_iff`, `conflicting_reaction` |
+| 56(1–2) | 接种中或接种后出现规定损害，归类成立或专业判断不能排除时进入补偿。归类已有肯定或否定结论又报不能排除时未决。规划内由省级财政部门从预防接种经费安排，规划外由相关上市许可持有人承担。类别未定时不指定费用来源。 | `cannot_exclude_route`, `funding_routes`, `unknown_category` |
+| 68(2) | 持有人须按规定投保，与有无损害分查。质量问题致害属于第52条排除项，已按规定投保时仍命中质量风险。拟赔付额和承保限额按分独立比较。任意拟赔付额小于或等于限额即在限内，大于限额即超限，缺数待核。 | `coverage_limits`, `insurance_payment_limit_iff`, `quality_routes` |
+
+### 核验边界
+
+- 逐次核对同一主体、批次、接种和损害。主体身份、按第97条确定的疫苗类别及专业事实由外部核定，主体不符时不作适用判断。单项证据不足或冲突记未定。合格疫苗规范接种致害与质量或违规致害同时确证时，归类和补偿待复核，单项排除事由仍独立显示。
+- 保存期按公历对应日计算，无对应日取月末，不作节假日顺延。这是计算约定。例如2024-02-29期满，保存至2029-02-28当日结束满足下限。期限满足不能证明已经索取记录或记录内容合格。
+- 第56条的损害范围结合动态目录与个案资料外部核定。[市场监管总局刊载的说明](https://www.samr.gov.cn/xw/mtjj/art/2023/art_b0725057ef1e48c09484ee54ca01bc8a.html)指出，不能直接用参考目录判定异常反应。模型不把缺证当作专业判断，也不将未列入目录单独作为排除条件。未核个案补偿标准、实际赔付或赔偿责任。第85、86条储运罚款沿用原专题。
+
+---
+
 ## 职业学校设立、招生与校企合作中的责任分工
 
 [《中华人民共和国职业教育法》](https://hudong.moe.gov.cn/jyb_sjzl/sjzl_zcfg/zcfg_jyfl/202204/t20220421_620064.html)（`cn_04_029`）于2022-04-20修订，2022-05-01施行。教育部正文与固定镜像的本专题引文一致。
@@ -27814,6 +27839,30 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 **配套规范与边界。** 第 56 条第 2 款对负有责任的人员处 20 万元以上 100 万元以下罚款，不按涉及金额分档；第 3 款规定勤勉尽责者可以不予处罚。第 61 条要求制定行政处罚裁量基准，考虑经营规模、内控执行、勤勉尽责程度、持续时间、危害程度和整改情况等因素。截至 2026-12-14 的公开检索未查到专门的反洗钱裁量基准已经发布；[《中国人民银行行政处罚裁量基准适用规定》](https://www.pbc.gov.cn/zhengwugongkai/4081330/4406346/4406348/2025092319185540935/index.html)（中国人民银行令〔2024〕第 6 号，2025 年 1 月 1 日施行）未设针对该临界点的衔接规则。
 
 **仍需法学复核。** 分档本身可能是有意设计；节点两侧下限不连续是否属于立法技术瑕疵，取决于立法背景和裁量基准的后续安排。本笔记不认定立法瑕疵，也不推断实际处罚。来源：[经济法第 16 项复核意见](https://github.com/lean-cn-law/lean-cn-law/issues/445#issuecomment-7691801922)（AI 辅助整理）。
+
+---
+
+## 犬只免疫、疫情报告与疫区封锁权限
+
+[《中华人民共和国动物防疫法》](https://fgs.moa.gov.cn/flfg/202104/t20210425_6366545.htm) · `cn_05_027` · [2021-01-22 第二次修订，2021-05-01 施行](https://wb.flk.npc.gov.cn/flfg/PDF/9aa03de87051412684bab7aa0df1d2a6.pdf)。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=19)列明该版。农业农村部转载正文与固定镜像在本专题引文范围内一致。
+
+模块与命名空间 `CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority`
+
+| 条款 | 事实与边界 | 证明 |
+| --- | --- | --- |
+| 4(2) | 名录变动须依据发生、流行情况和危害程度，由国务院农业农村主管部门及时实施并公布。类别按当时名录核定。 | `revision_iff` |
+| 30(1) | 饲养关系成立后分别核定期接种狂犬病疫苗、凭动物诊疗机构免疫证明向所在地机关申请登记。接种结果只取决于定期接种事实，申请结果只取决于证明、申请去向和是否提出申请。接种待核但申请三项均成立时，申请成立。已接种但申请缺证明，申请不成立。饲养关系未确认时两项均未定。 | `dogKeeping_vaccination_eq`、`dogKeeping_application_eq`、`dog_both`、`keeper_unverified` |
+| 31(1) | 发现染疫或疑似染疫时，法定活动范围内的单位和个人须立即向所在地农业农村主管部门或动物疫病预防控制机构报告。其他主体须及时报告。归属不明时未定。 | `immediate_route`、`other_reporter` |
+| 32(1,3) | 一般认定查县级以上农业农村主管部门。重大疫情查省级主管部门或必要时报中央主管部门认定。另在重大疫情报告期间，必要时所在地县级以上地方政府可以决定封锁，县级在内。 | `ordinary_or_unknown`、`major_route`、`early_iff` |
+| 36 | 国务院农业农村主管部门及时公布全国疫情。全国公布的成立、否定或待核状态均不受省级授权、公布和属地事实影响。省级农业农村主管部门公布本区域疫情须有授权。省级认定已成立而授权未核时，即使已在区域内公布，授权路径仍未定。 | `publication_national_eq`、`regional_iff`、`recognition_without_publication` |
+| 42 | 一类直接适用。二类、三类呈暴发性流行时均按一类处理，名录类别不变。类别未核但暴发性流行已定，三类处理结果一致。 | `first_iff`、`unknown_category` |
+| 39(1.1) / 38(1.1) | 所在地县级以上地方政府农业农村主管部门划定疫点、疫区、受威胁区。二类暴发性流行未核时，划区义务确定，及时报请本级政府封锁的义务未定。三类在本组条文下两项均随暴发性流行事实变化。 | `second_duties`、`zone_scope`、`zoning_unknown` |
+| 38(1.1) | 按一类处理时，1 个行政区域不触发跨区路径，2、3 个均触发地域条件。共同的上一级政府实施或各方上一级政府共同实施均可。0 个或数量不明时未定。必要时上级政府可责成下级实施，另核上下级关系。 | `cross_iff`、`region_limits`、`direction_iff` |
+| 40 | 解除封锁先按主管部门规定的标准和程序评估，再由原决定机关决定并宣布。评估完成但宣布未核，其他要件齐备时仍未定。 | `release_iff` |
+
+每项只核对应路径，否定只排除该路径。活动范围、及时性、重大疫情认定事实、必要性、机关资格与行政区域边界由外部核实。证据矛盾时相应事实按未定输入。认定和报告事实按各自分支取用。本专题不判处罚、检疫申报或无害化处理。
+
+第38条区分报请与实行封锁，模型不从实施行为推定唯一发令主体或原决定机关。重大疫情另查[《重大动物疫情应急条例》](https://xzfg.moj.gov.cn/front/law/detail?LawID=153)第25、27、40条。条例第40条另有验收、由原发布封锁令的政府宣布解除等要求。这里的第40条证明仅覆盖本法解除程序。
 
 ---
 
@@ -30640,6 +30689,31 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 烟草专卖法｜烟叶收购、经营许可与准运
+
+[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=17)列明[《中华人民共和国烟草专卖法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_e3403edbcb0d4b469b4d430191d10030.html)（`cn_05_010`）最近一次修正为 2015 年。该次修正自 2015-04-24 施行。所引主法文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/烟草专卖法` 一致。
+
+[Lean 模块](../CnLaw/Semantics/Economic/TobaccoMonopoly/SupplyPermits.lean) `CnLaw.Semantics.Economic.TobaccoMonopoly.SupplyPermits` · 命名空间 `CnLaw.Semantics.TobaccoMonopoly.SupplyPermits`
+
+| 条款 | 事实、判断与边界 | 定理 |
+| --- | --- | --- |
+| 7.1–2 | 生产烟草制品所需的烤烟和名录内晾晒烟属于本法烟叶。名录外其他晾晒烟可在集市贸易市场出售。名录待核时不推定可售。 | `catalogue_switch`, `catalogue_purchase` |
+| 9.2 | 烟草公司或其委托单位应与种植者签约。仅有签字或仅约定面积均不足，还要约定收购价格。 | `contract_complete`, `unknown_buyer` |
+| 10.1–2 | 其他单位和个人不得收购。公司及受托单位须按国家标准统一收购。种植者按约定面积生产即应按合同价全收，履约事实不明不消除义务。 | `buyer_split`, `area_controls`, `agreed_price` |
+| 12 | 开办生产企业须有国务院烟草专卖行政主管部门批准、生产许可证和工商核准登记。未取证时禁止核准登记，已经登记也不能补足缺证。 | `opening_iff`, `no_registration` |
+| 14.1 | 同一企业、年度和单位的卷烟、雪茄烟拟产总量比计划少 1 或相等均未超过。因市场销售需要多产 1 即须国务院烟草专卖行政主管部门批准。任一数量缺证，超量事实未定。是否须报批与是否已获批准分开判断。需报批时，已批则无缺批违反，批准情况不明则违反待核。 | `annual_approval_duty_eq`, `annual_missing_approval_eq`, `excess_iff`, `plan_edges`, `missing_total` |
+| 15 | 联读实施条例第 12 条。省内经营由省级审批，跨省由国务院烟草专卖行政主管部门审批，均还须批发证和工商核准登记。省级批准不能替代开办生产企业所需的中央批准。 | `wholesale_iff`, `provincial_limits` |
+| 16 | 企业和个人均适用。县工商须受上一级烟草主管部门委托，已设县级烟草主管部门的地方也可由后者发证。实施细则第 9 条按经营场所所在地分流，设县局由县局办理，未设由地市局办理。 | `retail_routes`, `applicant_missing`, `city_fallback` |
+| 21 | 托运、自运均须持证，签发方可为烟草主管部门或其授权机构。自运时即使持证，签发方不明仍须核实凭证是否符合要求。另查拟承运人身份和无证事实，无准运证时承运人不得承运，不以明知为本条前提。 | `permit_duty`, `issuer_check`, `self_transport_unknown_issuer`, `carrier_bar` |
+
+[实施条例](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_4882f33442244df5bd570219964612b7.html)（2023-07-20 修订）第 16 条的收购站点审批、第 32–34 条的签发权限、运输路线和视为无证情形须另核。第 65 条规定电子烟等参照条例有关卷烟的规定执行，本模型不据此扩展主法范围。
+
+[许可证管理办法实施细则](https://www.beijing.gov.cn/zhengce/zhengcefagui/202206/t20220617_2744831.html)（2021-03-31 施行，见第 81 条）在未设县局且无委托时仍给出地市局办理路径。模型分列两份规范的结果，不判断机构职权承继，也不据此认定法律缺陷。
+
+每次核一笔交易或一份中央、省级批准文件。证据欠缺或冲突时，对应事实未定。合取条件中已有一项明确不成立时，仍可判定该组条件不满足。未触发某项要求不能推出一般许可或免责。模型不计算处罚。
+
+---
+
 ## 哪些公路可依法收费，何时必须停收？
 
 模块 `CnLaw.Semantics.Economic.TollRoad.Operation`，命名空间 `CnLaw.Semantics.TollRoad`。
@@ -32982,6 +33056,27 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 深海申请、作业保护与监督
+
+按[全国人大常委会公报](https://wb.flk.npc.gov.cn/flfg/PDF/05dbc586a70640e790362c06c15f6900.pdf)核对《中华人民共和国深海海底区域资源勘探开发法》（cn_07_017），2016-02-26 通过，2016-05-01 施行。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/深海海底区域资源勘探开发法` 一致。查阅[2026-08-28 现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)并检索此后修改、废止决定，截至 2026-12-17 未检出本法变动。[2026-11-06 修改十五部法律的决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)未涉及本法。
+
+模块 `CnLaw.Semantics.Ecology.DeepSeabed.Activities`，命名空间 `CnLaw.Semantics.DeepSeabed.Activities`。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 7 | 中国公民、法人或其他组织向国际海底管理局申请前，须向国务院海洋主管部门申请并提交五项材料。迟申请、缺工作计划、缺海洋环境影响资料或缺应急预案均不满足。第五项依主管部门规定核实。 | `seabed_plan_status`, `seabed_application_plan_status`, `application_iff`, `missing_emergency_plan`, `late_application` |
+| 9(1)–(3) | 专属权限于合同区域内的特定资源。履约、人身安全、海洋环境保护逐项核查。作业区域内的文物、铺设物受保护，即使文物不属合同资源。其他对象另核。 | `exclusive_iff`, `performance_iff`, `relic_without_exclusivity`, `protection_iff` |
+| 11 | 规定事故已发生或可能发生即触发，与是否已采取措施无关。立即启动预案、立即警报、立即向主管部门报告和采取一切实际可行与合理的防损措施缺一不可。主管部门收到报告后及时通报也不能替代承包者发出警报。 | `seabed_trigger_status`, `emergency_iff`, `missing_alarm`, `notice_iff` |
+| 13 | 依合同和主管部门规定核查海况调查、基线、影响评估、制定并执行监测方案、影响监测、设备运行和原始记录保存。其余均满足时，记录保存不明则整体未决。 | `monitoring_iff` |
+| 18 | 调查主体与取得相关成果的承包者适用同一汇交规则。对已核定的非空组合，副本、样本、目录中每种应交载体都须送达海洋主管部门和其他相关部门。任一载体是否应交尚未核清时，整体待核。接收部门还须登记、保管资料和样本并按规定提供利用。 | `seabed_survey_deposit_iff`, `seabed_contract_deposit_iff`, `seabed_schedule_pending`, `two_forms_iff`, `uncertain_schedule`, `custody_iff` |
+| 20 | 定期向国务院海洋主管部门报告活动、环境监测、年度投资及其要求的其他事项。完成监测仍可能漏报，年度投资这一内容不决定报告周期。 | `report_iff`, `monitoring_without_report` |
+| 21 | 国务院海洋主管部门可查承包者用于勘探开发的船舶、设施、设备、航海日志、记录、数据等。用途须核实。未列名且无从确认是否纳入时留待核实。 | `inspect_iff`, `unlisted_pending` |
+| 22 | 承包者应协助、配合该部门的监督检查。有权查航海日志，仍不足以证明实际发生了检查。检查事实不明时履行判断未决。 | `cooperation_iff`, `power_without_inspection` |
+
+主体或适用场景未确证时，履行判断未决。相互冲突的证据先归入未决。立即、及时、定期均由外部核定。第18条的汇交组合依有关规定输入，组合为空或未核清时不判断履行。该条未明列保密条件，个案利用限制另核。第9条第4款转引的规范、许可与处罚均未建模。逐条原文与规则的独立对照及法学复核待开展。
+
+---
+
 ## 深海海底区域资源勘探开发法 · 许可、合同履约与分级法律责任
 
 [《中华人民共和国深海海底区域资源勘探开发法》](http://www.npc.gov.cn/npc/c2/c10134/201905/t20190521_290521.html)（2016-02-26 第十二届全国人大常委会第十九次会议通过，2016-05-01 施行，现行唯一版本，未修正；与仓库固定镜像 `lexifina/china-law@8cfb75cf` 逐字核对一致，无异文）。模块 [`CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability`](../CnLaw/Semantics/Ecology/DeepSeabed/PermitAndLiability.lean)，定理前缀 `CnLaw.Semantics.DeepSeabed`。
@@ -34659,6 +34754,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - 第 31 条。`dutiesBy` 按核验日提示已生效协议的约定履行及委员会监督、督促义务（`oral_iff`、`written_by_iff`），不判断给付到期或违约。第 32 条单看已证实达成协议后是否发生履行或内容争议，一方即可据该条提起诉讼。该条事由独立于记录、分存及书面形式证据是否齐备（`dispute_iff`），不预测法院受理或裁判结果。
 
 不处理劳动争议等特别程序、在线调解、法院调解或强制执行。第 33 条的司法确认另见[民诉司法确认专题](mapping/procedural/mediation-confirmation.md)，本模块不重复计算申请期间。
+
+---
+
+## 人民调解委员会怎样产生委员，谁能参与个案调解？
+
+[《中华人民共和国人民调解法》全文](https://www.audit.gov.cn/n7/n34/n58/c109685/content.html)（`cn_09_009`）于 2010-08-28 通过并公布，2011-01-01 施行。[全国人大现行有效法律目录第 30 页](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=30)列入该版本。2026-12-17 核对审计署所载文本，本专题引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/人民调解法` 一致。
+
+模块 `CnLaw.Semantics.Procedural.PeopleMediation.Personnel`，命名空间 `CnLaw.Semantics.PeopleMediation.Personnel`。每项只回答表中问题。缺证或同一事实证据冲突记为未定，其他已核事实仍可能独立决定结果。
+
+| 条款 | 哪些事实改变判断 | 定理 |
+| --- | --- | --- |
+| 8(2) | 按“三至九”含两端，主任计入委员总数。3–9 名委员且主任 1 名符合人数要求。总数为 2 或 10，主任数未知也不符合。主任多于委员则统计矛盾，结果未定。副主任和成员代表性另核。 | `count_iff`、`count_conflict`、`incomplete_count` |
+| 9(1) | 按设立方对应理解。村民会议或村民代表会议推选村委会所设委员会的委员，居民会议推选居委会所设委员会的委员。企事业单位可由职工大会、职工代表大会或工会组织推选。已知类别跨组不匹配，未核实或不在列的类别待核。 | `election_iff`、`election_unknown` |
+| 9(2) | 可连选连任。逐届检查拟定整年数，单届为 3 年，连任不合并计算。不推算届满日。 | `term_exact` |
+| 13 | 委员或本委员会聘任的人员满足身份来源要求，任一来源成立即可。 | `role_iff` |
+| 14(1) | 两类人员均须为成年公民，公道正派、热心人民调解工作，具备一定文化水平、政策水平和法律知识。素养由外部核定。其余条件齐备时，聘任也不能补足未知的法律知识条件。 | `eligible_iff`、`hired_knowledge` |
+| 15(1)(1–4) | 偏袒、侮辱、索取或收受财物、牟取其他不正当利益、泄露个人隐私或商业秘密，任一即可。调解员在调解工作中有上述行为，所在委员会应批评教育、责令改正。情节严重另触发推选或聘任单位罢免或解聘的条件。 | `conduct_iff`、`mediation_committee_response_iff`、`mediation_response_on_conduct`、`serious_iff` |
+| 15(1) | 身份或工作关联未确立，或行为全否却认定该行为情节严重，两项处理判断均未定。适用范围与行为已确认，仅严重程度待核时，委员会处理条件仍成立。具体人事决定与执行顺序另核。 | `outside_work`、`severity_conflict`、`severity_pending` |
+| 19 | 有调解需要，整份名单由委员会指定或当事人选择，至少 1 人且逐人符合第 13 条。已知无人不符合，名单缺失且其余条件成立时未定。混合选任和个人素养另核。 | `panel_iff`、`roster_missing` |
+| 24(1)(1–3) | 调解中的当事人须如实陈述、遵守现场秩序、尊重调解员并尊重对方行使权利。身份未确立时未定。不据此判断协议效力。 | `duties_iff`、`mediation_duties_pending` |
+
+个案选任不证明同意调解。一方明确拒绝的效果和不得阻止依法维权见同目录 `VoluntaryProcess`（第 3、17、18、23、26 条）。协议形式与生效见 `Agreement`（第 28–32 条）。本专题未重复登记。
 
 ---
 

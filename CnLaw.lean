@@ -383,6 +383,7 @@ import CnLaw.Semantics.Administrative.UrbanPlanning.Permits
 import CnLaw.Semantics.Administrative.UrbanRealEstate.DevelopmentTransfer
 import CnLaw.Semantics.Administrative.UrbanRealEstate.Presale
 import CnLaw.Semantics.Administrative.VaccineAdministration.StorageFines
+import CnLaw.Semantics.Administrative.VaccineAdministration.Vaccination
 import CnLaw.Semantics.Administrative.VehicleRegistration.WheelchairRegistration
 import CnLaw.Semantics.Administrative.VocationalEducation.SchoolEnterprise
 import CnLaw.Semantics.Administrative.VocationalEducation.StudentAccess
@@ -1003,6 +1004,7 @@ import CnLaw.Semantics.Ecology.BuildingEfficiency.ConstructionAndSales
 import CnLaw.Semantics.Ecology.CircularProducts.Marketing
 import CnLaw.Semantics.Ecology.CoalLaw.MiningAndProtection
 import CnLaw.Semantics.Ecology.CoalLaw.ProductionTrade
+import CnLaw.Semantics.Ecology.DeepSeabed.Activities
 import CnLaw.Semantics.Ecology.DeepSeabed.PermitAndLiability
 import CnLaw.Semantics.Ecology.Desertification.Project
 import CnLaw.Semantics.Ecology.Desertification.Remedies
@@ -1037,6 +1039,7 @@ import CnLaw.Semantics.Economic.AgriProductQuality.SafetyControls
 import CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse
 import CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies
 import CnLaw.Semantics.Economic.Agriculture.FarmerBurdens
+import CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority
 import CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability
 import CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense
 import CnLaw.Semantics.Economic.AnimalHusbandry.ResourcesAndFarms
@@ -1343,6 +1346,7 @@ import CnLaw.Semantics.Economic.Taxation.VehiclePurchaseTaxBase
 import CnLaw.Semantics.Economic.Taxation.VehicleVesselTax
 import CnLaw.Semantics.Economic.Taxation.WageAndWelfareAdjustment
 import CnLaw.Semantics.Economic.TobaccoMonopoly.QuantityLimits
+import CnLaw.Semantics.Economic.TobaccoMonopoly.SupplyPermits
 import CnLaw.Semantics.Economic.TollRoad.Operation
 import CnLaw.Semantics.Economic.TonnageTax.Collection
 import CnLaw.Semantics.Economic.Tourism.AgencyTermination
@@ -1453,6 +1457,7 @@ import CnLaw.Semantics.Procedural.Maritime.MaritimeEligibility
 import CnLaw.Semantics.Procedural.Maritime.ShipArrest
 import CnLaw.Semantics.Procedural.PeopleMediation.Agreement
 import CnLaw.Semantics.Procedural.PeopleMediation.Organization
+import CnLaw.Semantics.Procedural.PeopleMediation.Personnel
 import CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess
 import CnLaw.Semantics.Procedural.RuralLandArbitration.AdmissionService
 import CnLaw.Semantics.Procedural.RuralLandArbitration.Hearing
