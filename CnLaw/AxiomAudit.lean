@@ -1989,6 +1989,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Film.ScreeningReview.review_controls
 #print axioms CnLaw.Semantics.Film.ScreeningReview.review_iff
 #print axioms CnLaw.Semantics.Film.ScreeningReview.separate_routes
+-- CnLaw.Semantics.Administrative.FilmIndustry.Penalties
+#print axioms CnLaw.Semantics.FilmIndustry.ad_fine_iff
+#print axioms CnLaw.Semantics.FilmIndustry.ad_fine_requires_warning
+#print axioms CnLaw.Semantics.FilmIndustry.ad_warning_iff
+#print axioms CnLaw.Semantics.FilmIndustry.admissible_iff
+#print axioms CnLaw.Semantics.FilmIndustry.art47_tier_iff
+#print axioms CnLaw.Semantics.FilmIndustry.art49_art52_flat_nested
+#print axioms CnLaw.Semantics.FilmIndustry.art49_art52_multiplier_touch
+#print axioms CnLaw.Semantics.FilmIndustry.art49_tier_iff
+#print axioms CnLaw.Semantics.FilmIndustry.art50_tier_iff
+#print axioms CnLaw.Semantics.FilmIndustry.art51_cumulative_unsatisfiable
+#print axioms CnLaw.Semantics.FilmIndustry.art51_model_readings
+#print axioms CnLaw.Semantics.FilmIndustry.art51_overlap_at_threshold
+#print axioms CnLaw.Semantics.FilmIndustry.art51_overlap_unique
+#print axioms CnLaw.Semantics.FilmIndustry.art51_readings_diverge
+#print axioms CnLaw.Semantics.FilmIndustry.art51_tier_iff
+#print axioms CnLaw.Semantics.FilmIndustry.cumulative_imp_admissible
+#print axioms CnLaw.Semantics.FilmIndustry.film_ad_fine_expected
+#print axioms CnLaw.Semantics.FilmIndustry.film_ad_warning_expected
+#print axioms CnLaw.Semantics.FilmIndustry.film_art47_expected_iff
+#print axioms CnLaw.Semantics.FilmIndustry.film_art48_expected_iff
+#print axioms CnLaw.Semantics.FilmIndustry.film_art49_expected_iff
+#print axioms CnLaw.Semantics.FilmIndustry.film_art50_expected_iff
+#print axioms CnLaw.Semantics.FilmIndustry.film_art52_expected_iff
+#print axioms CnLaw.Semantics.FilmIndustry.flatAllows_mandatory
+#print axioms CnLaw.Semantics.FilmIndustry.flatAllows_of_floor_zero_of_optional
+#print axioms CnLaw.Semantics.FilmIndustry.overlap_at_threshold
+#print axioms CnLaw.Semantics.FilmIndustry.overlap_unique
 -- CnLaw.Semantics.Administrative.FireProtection.Obstructions
 #print axioms CnLaw.Semantics.FireProtection.distinct_lists
 #print axioms CnLaw.Semantics.FireProtection.enforcement_iff
