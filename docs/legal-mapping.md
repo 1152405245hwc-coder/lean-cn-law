@@ -30039,6 +30039,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 政府采购的替代事由与累计添购超限的否定条件
+
+[《中华人民共和国政府采购法》](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html)（2014-08-31 起施行的版本，`cn_05_032`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence`。
+
+添购金额刚好达到原合同的一成，但向原供应商续购的必要性还没查明。再增加一分钱，能否连同单一来源的其他路径一起排除？
+
+对邀请招标、竞争性谈判、单一来源及询价分别给出排除事由的充要条件。把同一合同的累计添购结果代入单一来源判断，检验超限对其余路径的影响。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第29条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L14) | 邀请招标 | 须排除特殊性或由此导致的供应范围限制，并排除费用占比过大。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.invitation_excluded` |
+| [第29条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L19) | 费用占比待核 | 明确不具有特殊性时，供应商范围如何都不能消除费用分支的不确定性。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.costs_pending` |
+| [第30条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L22) | 竞争性谈判 | 三种招标失败均排除后，仍须排除复杂或特殊导致需求不明、时间不足和总额无法预估。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.negotiation_excluded` |
+| [第30条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L30) | 技术复杂且规格明确 | 排除其他事由后，技术复杂且规格明确时，能否确定具体要求单独决定结果。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.requirements_decide` |
+| [第31条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L35) | 累计添购 | 超限、两种需求均被排除、无需向原供应商续购，任一项均足以排除添购事由。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.addition_excluded` |
+| [第31条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L43) | 触顶与超出一分 | 一致性需求成立但续购必要性待核时，恰好触顶仍待核，多一分则排除。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.one_fen_with_missing_evidence` |
+| [第31条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L50) | 单一来源整体排除 | 须同时排除唯一来源、紧急情形下无法另购和添购事由。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.sole_excluded` |
+| [第31条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L55) | 添购超限后 | 即使累计已超限，也须排除唯一供应商和紧急采购分支，才能否定整体事由。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.after_excess` |
+| [第32条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L60) | 询价排除条件 | 货物、规格统一、标准统一、现货充足和价格变化小中至少一项被排除。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.inquiry_excluded` |
+| [第32条](../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L65) | 现货充足与否待核 | 货物、规格和标准条件满足而现货待核时，价格变化小被排除才会明确否定询价事由。 | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.stock_pending` |
+
+限货物或服务，询价限货物。只检验既有模型中的具体事由。公开招标门槛、审批程序、事实之间的因果关系和交易是否实际发生另核。金额按已查明的整数分计。
+
+---
+
 ## 政府采购四种采购方式的法定事由与累计添购上限
 
 [《中华人民共和国政府采购法》](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html)（2014-08-31 修正，`cn_05_032`）。模块及命名空间 `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds`。
@@ -30863,6 +30890,32 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 办法第24条还要求部门项目表右上角标明批准或备案机关等。其他标志是否属于第17条要求由外部核实。有效期按填报日减核实的末日计算，日差为 −1、0、1 时，仅 1 已超过。末日未知且未确认缺标时保持未定。第38条监督检查拒绝权另见既有 `MarketDuties.Supervision`。
 
 条例第29条沿用修法前第25条的编号，对应现第28条。地址、编码能否识别身份及汇总资料能否推断身份均须取证。条例第30条的统计执法用途另核。每次只判断同一行为，责任主体不符或身份未核实则相应处分路径未定。未命中某一事由不推定许可或免责。
+
+---
+
+## 台湾同胞投资保护法中权益处置、出资与汇款的排除条件
+
+[《中华人民共和国台湾同胞投资保护法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_cc91604ef2b44c45a63e8d79d241046f.html)（2020-01-01 起施行的版本，`cn_05_018`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence`。
+
+转让条件已排除、继承条件已经满足，但权益仅可能落入兜底项时，两种处置途径能否一起判否？汇回台湾所需条件未满足，是否连带排除汇往境外？
+
+分开核对共同的标的范围和各自的依法办理条件。只验证成立情形，仍可能将兜底项待核当成明确排除，或把一个汇款去向的障碍套到另一去向。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/CrossStraitInvestment/Proceeds.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第5条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L15) | 转让和继承 | 标的四类全部排除时两项均否。否则每项仅在自身法定条件已否时排除。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.disposition_negated_iff` |
+| [第5条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L22) | 只有兜底认定待核 | 三类明列权益均排除、转让条件不符而继承条件已满足时，另一合法权益的状态只改变继承结论。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.residual_controls_succession` |
+| [第5条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L27) | 一条成立而另一条排除 | 转让成立且继承排除，恰要求标的至少落入一类、转让条件已满足、继承条件明确不符。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.transfer_only_iff` |
+| [第6条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L40) | 出资形式与再投资 | 形式被排除须四类明列形式与等项均否。第二款再投资路径只看投资收益来源是否已否。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.investment_negated_iff` |
+| [第6条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L46) | 等项未决 | 等项未决时，明列形式任一成立即排除形式待核，未确认任何一类时保留待核。收益状态不干扰。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_form_iff` |
+| [第10条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L52) | 两个汇款去向 | 依法取得的投资收益、其他合法收入、清算后资金均排除，或特定去向所需条件已否，才排除相应汇款路径。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_negated_iff` |
+| [第10条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L58) | 两条汇款路径同时排除 | 两个去向均否可能源自同一资金范围障碍，也可能仅因两个去向各自条件均不具备。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_both_excluded_iff` |
+| [第10条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L65) | 其他合法收入独立成立 | 确认属于其他合法收入后，即使投资收益或清算归属待核，两个去向仍分别依各自的条件判断。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.other_income_settles_funds` |
+| [第10条](../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L70) | 补查收益取得条件 | 已证实投资收益且排除其他资金类别时，依法取得待核不妨碍确认第六条的收益来源。回台条件未被排除时回台待核，境外条件不符则该项否。 | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_acquisition_separates_routes` |
+
+限投资者身份已核定的同一标的。各项分类可以重叠，“其他合法权益”和出资形式中的“等”均需单独认定。依法取得、清算归属及各项手续由外部核定，所证结论只涉及相应法条的适用路径。
 
 ---
 

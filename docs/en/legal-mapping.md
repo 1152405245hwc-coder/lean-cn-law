@@ -32218,6 +32218,31 @@ The [comparison module](../../CnLaw/Semantics/Economic/GovernmentProcurement/Met
 
 ---
 
+## Alternative procurement grounds and the cumulative supplement cap
+
+[Official text in Chinese](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html) · version effective 2014-08-31 · `cn_05_032`
+
+Module and namespace are both `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence`.
+
+The proofs distinguish a failed route from incomplete evidence. They feed the cumulative supplement result into the single-source model and test the boundary one fen beyond the limit. The proofs use the [existing model](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGrounds.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 29](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L14) | The cost ground and at least one element of the special procurement ground must fail. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.invitation_excluded` |
+| [Art. 29](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L19) | Without a special feature, unresolved costs remain decisive regardless of supplier range. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.costs_pending` |
+| [Art. 30](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L22) | The three tender failure paths and all other grounds must fail, including the compound specification ground. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.negotiation_excluded` |
+| [Art. 30](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L30) | With complexity confirmed and specifications clear, uncertainty about requirements alone can keep negotiation open. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.requirements_decide` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L35) | Excess cumulative cost, lack of both needs or no need to retain the supplier defeats the supplement route. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.addition_excluded` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L43) | When continuity is required but retaining the supplier is unresolved, one additional fen changes unknown to false. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.one_fen_with_missing_evidence` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L50) | All three alternative routes must be excluded, including the compound emergency ground. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.sole_excluded` |
+| [Art. 31](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L55) | An over-cap supplement does not resolve the unique supplier or emergency route. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.after_excess` |
+| [Art. 32](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L60) | At least one of the five conditions must be known false to exclude quotation requests. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.inquiry_excluded` |
+| [Art. 32](../../CnLaw/Semantics/Economic/GovernmentProcurement/MethodGroundsEvidence.lean#L65) | With goods and both uniformity conditions established but stock unresolved, only a negative stability fact rules out quotation. | `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.stock_pending` |
+
+These tests concern goods or services, and only goods for quotation requests. Other procurement procedures, factual links and the existence of a real transaction remain external. Amounts are verified integer fen.
+
+---
+
 ## Grounds for four procurement methods under the Government Procurement Law
 
 [Official text in Chinese](https://www.sac.gov.cn/xxgk/flfg/art/2015/art_554940d0594a40a6a877dfebf36f9f44.html) (2014 amendment, `cn_05_032`). Module and namespace `CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds`.
@@ -33032,6 +33057,30 @@ Article 14 paragraph 2 of the [Measures for Departmental Statistical Survey Proj
 Article 24 of the Measures also requires the approving or filing authority and other marks in the upper right corner of departmental forms. Whether additional marks fall within Article 17 requires external assessment. Subtract the verified final day from the response date. Among offsets −1, 0 and 1, only 1 is past expiry. An unknown end date leaves the result open unless a missing mark is established. The separate inspection rule under Article 38 appears in `MarketDuties.Supervision`.
 
 Article 29 of the Regulations refers to former Article 25, now Article 28. Identification through addresses or codes and inference from aggregates require evidence. Statistical enforcement under Article 30 requires separate review. Each assessment concerns one event. An unverified or inapplicable actor leaves the corresponding disciplinary route open. Failure to establish a ground implies neither permission nor immunity.
+
+---
+
+## Exclusions for disposition, investment and remittance by Taiwan compatriots
+
+[Official text in Chinese](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_cc91604ef2b44c45a63e8d79d241046f.html) · version effective 2020-01-01 · `cn_05_018`
+
+Module and namespace are both `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence`.
+
+A transfer can be ruled out while succession remains open. The same distinction matters for the two remittance destinations. Positive cases alone would miss treating an unresolved residual category as excluded or extending a restriction from one destination to the other. The proofs use the [existing model](../../CnLaw/Semantics/Economic/CrossStraitInvestment/Proceeds.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 5](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L15) | Excluding all four categories defeats both paths. Otherwise only a known failure of the respective legal condition excludes each path. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.disposition_negated_iff` |
+| [Art. 5](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L22) | After the three named categories fail, failed transfer conditions and satisfied succession conditions leave only succession dependent on the residual assessment. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.residual_controls_succession` |
+| [Art. 5](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L27) | A covered asset, satisfied transfer conditions and failed succession conditions exactly characterise a positive transfer and negative succession pair. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.transfer_only_iff` |
+| [Art. 6](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L40) | All four named forms and the residual must fail to exclude the form. Only a disproved return on investment excludes the second paragraph’s source route. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.investment_negated_iff` |
+| [Art. 6](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L46) | With the residual open, the form remains pending exactly when no named form is established, regardless of the return status. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_form_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L52) | Each destination is excluded by failure of its own conditions or failure of every funds category, including the lawful acquisition test for returns. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L58) | Both destinations fail exactly when all funds categories fail or both destination requirements fail. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_both_excluded_iff` |
+| [Art. 10](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L65) | Established other lawful income leaves each destination dependent solely on its own requirements, irrespective of return and liquidation evidence. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.other_income_settles_funds` |
+| [Art. 10](../../CnLaw/Semantics/Economic/CrossStraitInvestment/ProceedsEvidence.lean#L70) | For returns with no other category, open acquisition evidence leaves a qualifying reinvestment source, a pending Taiwan route unless independently excluded, and a failed overseas route if its own conditions fail. | `CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_acquisition_separates_routes` |
+
+Investor status is assumed. Classifications for one asset may overlap. Other lawful interests, additional investment forms, lawful acquisition, liquidation proceeds and destination requirements are assessed externally. These results concern coverage under the cited provisions.
 
 ---
 

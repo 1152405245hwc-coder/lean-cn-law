@@ -1069,6 +1069,7 @@ import CnLaw.Semantics.Economic.CivilAviation.Objections
 import CnLaw.Semantics.Economic.Construction.JointContracting
 import CnLaw.Semantics.Economic.Construction.Permits
 import CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds
+import CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence
 import CnLaw.Semantics.Economic.CustomsDuty.Collection
 import CnLaw.Semantics.Economic.Cybersecurity.Operations
 import CnLaw.Semantics.Economic.Cybersecurity.SupplyChainReview
@@ -1159,6 +1160,7 @@ import CnLaw.Semantics.Economic.GovernmentProcurement.Fulfil.Settlement
 import CnLaw.Semantics.Economic.GovernmentProcurement.LowPrice
 import CnLaw.Semantics.Economic.GovernmentProcurement.MethodAgreement
 import CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds
+import CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence
 import CnLaw.Semantics.Economic.GovernmentProcurement.Party
 import CnLaw.Semantics.Economic.GovernmentProcurement.Party.Actors
 import CnLaw.Semantics.Economic.GovernmentProcurement.Party.Discrimination

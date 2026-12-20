@@ -15850,6 +15850,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.remittance_without_returns
 #print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.residual_and_returns
 #print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.Proceeds.unlisted_right
+-- CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.disposition_negated_iff
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.investment_negated_iff
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.other_income_settles_funds
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_acquisition_separates_routes
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.pending_form_iff
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_both_excluded_iff
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.remittance_negated_iff
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.residual_controls_succession
+#print axioms CnLaw.Semantics.Economic.CrossStraitInvestment.ProceedsEvidence.transfer_only_iff
 -- CnLaw.Semantics.Economic.CustomsDuty.Collection
 #print axioms CnLaw.Semantics.CustomsDuty.Collection.absent_or_unverified
 #print axioms CnLaw.Semantics.CustomsDuty.Collection.different_windows
@@ -18287,6 +18297,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.uncertain_stock
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.urgency_independent
 #print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGrounds.urgent_but_alternatives_unknown
+-- CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.addition_excluded
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.after_excess
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.costs_pending
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.inquiry_excluded
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.invitation_excluded
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.negotiation_excluded
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.one_fen_with_missing_evidence
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.requirements_decide
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.sole_excluded
+#print axioms CnLaw.Semantics.Economic.GovernmentProcurement.MethodGroundsEvidence.stock_pending
 -- CnLaw.Semantics.Economic.GovernmentProcurement.Party.Actors
 #print axioms RuleGauge.Party.after_term
 #print axioms RuleGauge.Party.consultation_needs_characterization
