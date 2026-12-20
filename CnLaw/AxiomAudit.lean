@@ -1038,6 +1038,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Archives.TransferSecurity.archives_response_unverified
 #print axioms CnLaw.Semantics.Archives.TransferSecurity.archives_secure_channel
 #print axioms CnLaw.Semantics.Archives.TransferSecurity.archives_transfer_without_test
+-- CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.backup_negations
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.backup_scope_without_rule
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.delivery_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.handling_gap_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.incident_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.inspection_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.order_gap_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.originals_gap_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.receipt_before_handling
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.reception_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.transport_negated_iff
 -- CnLaw.Semantics.Administrative.Archives.UseAndPublication
 #print axioms CnLaw.Semantics.Archives.UseAndPublication.additional_necessity
 #print axioms CnLaw.Semantics.Archives.UseAndPublication.archive_alone
@@ -14874,6 +14886,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Energy.refusal_pending
 #print axioms CnLaw.Semantics.Energy.reporting_iff
 #print axioms CnLaw.Semantics.Energy.supply_iff
+-- CnLaw.Semantics.Ecology.Energy.DisclosureEvidence
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.costs_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.fine_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.fine_tracks_own_ground
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.initial_confirmations
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.initial_negations
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.network_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.reporting_negated_iff
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.second_recipient_controls
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.supplier_cannot_supply_network_ground
+#print axioms CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.supply_negated_iff
 -- CnLaw.Semantics.Ecology.EnergySaving.Management
 #print axioms CnLaw.Semantics.EnergySaving.Management.annual_iff
 #print axioms CnLaw.Semantics.EnergySaving.Management.designated

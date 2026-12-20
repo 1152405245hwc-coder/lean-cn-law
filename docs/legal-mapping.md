@@ -23577,6 +23577,34 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 档案移交、安全检查与举报处理的否定条件
+
+[《中华人民共和国档案法》](https://www.saac.gov.cn/daj/falv/202006/79ca4f151fde470c996bec0d50601505.shtml)（2021-01-01 起施行的版本，`cn_04_011`）
+
+模块与命名空间均为 `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence`。
+
+档案移交去向只核清一项、异地备份办法尚未确认适用，或者已接到举报但处理情况不明时，哪一项结论仍须待核？
+
+移交义务尚未触发时，不能据此断定移交失败。以下证明分别给出移交、保管、接收、检查和监督各项结果的否定条件，并比较同一事项中许可与义务、接报与处理的不同状态。 以下定理直接调用[原模型](../CnLaw/Semantics/Administrative/Archives/TransferSecurity.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第16条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L15) | 移交去向 | 主体与变动均确认后，两个合规去向均排除才否定移交。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.delivery_negated_iff` |
+| [第38条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L22) | 原件保管缺口 | 在适用范围内，未数字化或已妥善保管均可排除该缺口。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.originals_gap_negated_iff` |
+| [第39条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L29) | 电子移交通道 | 在适用范围内，两种通道均不成立或安全性不合要求，均可否定合规。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.transport_negated_iff` |
+| [第39条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L36) | 接收检测 | 档案馆接收已确认后，未检测或四项要求中任一项不合格即可否定整体合规。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.reception_negated_iff` |
+| [第39条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L45) | 异地备份的两项依据 | 馆方身份确认后，非电子或非重要可排除本款许可情形。排除办法项下义务还需先核明办法适用。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.backup_negations` |
+| [第39条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L54) | 许可范围已排除时的义务 | 办法适用性尚未证实，即便已排除重要电子档案，义务分量仍未定。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.backup_scope_without_rule` |
+| [第42条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L60) | 信息化检查范围 | 主体、对象已核实后，依据被排除或两类事项均不涉及，才否定本项权限。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.inspection_negated_iff` |
+| [第44条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L69) | 事故报告的兜底事项 | 单位适格且损毁、泄露和其他应报告情形均排除，才否定报告触发。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.incident_negated_iff` |
+| [第45条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L76) | 限期整改缺口 | 双方身份确定后，未发现隐患或已经责令整改都能排除该缺口。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.order_gap_negated_iff` |
+| [第46条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L83) | 举报处理缺口 | 接收者符合任一机关身份后，未接报或已及时依法处理可以排除缺口。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.handling_gap_negated_iff` |
+| [第46条](../CnLaw/Semantics/Administrative/Archives/TransferSecurityEvidence.lean#L91) | 已经接报但办理待查 | 任一机关身份确认且接报后，处理事实未核只能确认处理义务。 | `CnLaw.Semantics.Administrative.Archives.TransferSecurityEvidence.receipt_before_handling` |
+
+沿用原模型对主体和适用范围的限定。第39条的许可来自法律，备份义务另以《电子档案管理办法》第27条适用为前提。第44条查单位事故报告，第46条查机关处理违法举报。否定某一履行缺口不直接证明已履行。
+
+---
+
 ## 机构变动时的档案移交、电子档案接收与安全监督
 
 模块 `CnLaw.Semantics.Administrative.Archives.TransferSecurity`，命名空间 `CnLaw.Semantics.Archives.TransferSecurity`。
@@ -33379,6 +33407,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 **待复核**　第二路径沿用第29条的治理者表述，未将受理机关名称中的营利性另作主体限制。具体适用范围、费用核定与并罚裁量需另核。
 第46条另见全国扫描 `e1244cc168b9`（[PR #380 快照](https://github.com/lean-cn-law/lean-cn-law/pull/380)已有 `CnLaw.Generated.NationalAudit310.all_repealed_citations_verified`）。该批量证明检查目标法的废止时间，未计入本专题登记。
+
+---
+
+## 能源信息义务的逐项排除与拒不改正罚款
+
+[《中华人民共和国能源法》](https://www.nea.gov.cn/2024-11/09/c_1310787187.htm)（2025-01-01 起施行的版本，`cn_07_024`）
+
+模块与命名空间均为 `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence`。
+
+一类信息已公开，另一类仍待查，能否一并排除初始处理？拟罚金额越界与拒不改正未核会得到什么不同结果？
+
+分别核对供应公示、管网公开、价格成本和部门报送。四项中任一成立可以触发处理，但罚款仍按同一项核对拒不改正及金额，不能借用其他项的违法事实。 以下定理直接调用[原模型](../CnLaw/Semantics/Ecology/Energy/Disclosure.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第36条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L15) | 供应企业公示和查询 | 主体不符，或完整公示和公共查询均已落实，才排除该项违反。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.supply_negated_iff` |
+| [第43条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L22) | 管网信息 | 运营主体不符，或接入和输送能力信息、运行情况都已按规定公开，才排除该项违反。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.network_negated_iff` |
+| [第45条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L29) | 价格成本数据 | 无该项义务或已提供且及时、真实、准确，才能排除该项违反。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.costs_negated_iff` |
+| [第65条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L37) | 两类报送对象 | 每一类都须查明无报送义务或已按规定报送。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.reporting_negated_iff` |
+| [第65条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L44) | 一方已报而另一方未报 | 能源主管部门已收报时，另一类部门未收报的结论只取决于是否应报该部门。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.second_recipient_controls` |
+| [第72条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L49) | 逐项触发初始处理 | 分别证明四个条目的成立条件，防止同一组事实指向错误条目而总体仍有违反。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.initial_confirmations` |
+| [第72条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L63) | 逐项排除初始处理 | 供应、管网、成本、报送四类分别核对，不因其他项未明而改变本项排除条件。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.initial_negations` |
+| [第72条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L77) | 拟罚款的否定条件 | 低于十万元、高于二十万元、该项违反被排除或拒不改正被否定，任一足够。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.fine_negated_iff` |
+| [第72条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L87) | 违法待核且拒不改正已确认 | 金额在法定幅度内且拒不改正已确认时，罚款判断保留对应违法事实的三态。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.fine_tracks_own_ground` |
+| [第72条](../CnLaw/Semantics/Ecology/Energy/DisclosureEvidence.lean#L94) | 供应与管网不能互代 | 供应未公示但管网两类信息均公开时，同一金额、同样拒不改正，两项判断不同。 | `CnLaw.Semantics.Ecology.Energy.DisclosureEvidence.supplier_cannot_supply_network_ground` |
+
+报送对象和数据质量沿用原模型的外部认定。第72条只核通常罚款幅度，按整数分计算，包含十万元和二十万元两个端点。不判断处罚机关选择、裁量或一般法减免。
 
 ---
 
