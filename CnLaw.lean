@@ -662,6 +662,7 @@ import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsFabricated
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DeclarationOfDeath
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DuressRevocableWindow
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.GoodSamaritanImmunity
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.LimitedCapacityRatification
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PeriodEndDayAdjust
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.PrescriptionEnumLists
