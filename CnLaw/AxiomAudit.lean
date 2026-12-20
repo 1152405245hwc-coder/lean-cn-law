@@ -20425,6 +20425,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.shared_date
 #print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.single_basis
 #print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration.termination_before_filing
+-- CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.checked_without_decision
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.late_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_application_right
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_checked_evidence
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_processing
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.no_unique_date
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.order_open
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.refusal_excluded
+#print axioms CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence.termination_separates_filing
 -- CnLaw.Semantics.Economic.Taxation.DomesticAnnualFinalTax
 #print axioms CnLaw.Semantics.DomesticAnnualFinalTax.exact_result
 #print axioms CnLaw.Semantics.DomesticAnnualFinalTax.signed_balance_identity

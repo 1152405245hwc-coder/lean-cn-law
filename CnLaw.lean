@@ -1289,6 +1289,7 @@ import CnLaw.Semantics.Economic.Taxation.BusinessIncome
 import CnLaw.Semantics.Economic.Taxation.ComprehensiveIncomeReconciliation
 import CnLaw.Semantics.Economic.Taxation.DeedTaxRateBand
 import CnLaw.Semantics.Economic.Taxation.DeedTaxRegistration
+import CnLaw.Semantics.Economic.Taxation.DeedTaxRegistrationEvidence
 import CnLaw.Semantics.Economic.Taxation.DomesticAnnualFinalTax
 import CnLaw.Semantics.Economic.Taxation.DomesticAnnualSettlement
 import CnLaw.Semantics.Economic.Taxation.DomesticAnnualTaxBase
