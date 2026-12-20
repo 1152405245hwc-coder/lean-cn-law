@@ -271,6 +271,7 @@ import CnLaw.Semantics.Administrative.FrontierHealthQuarantine.PortResponse
 import CnLaw.Semantics.Administrative.HigherEducation.Establishment
 import CnLaw.Semantics.Administrative.HigherEducation.Governance
 import CnLaw.Semantics.Administrative.HigherEducation.StudentRights
+import CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence
 import CnLaw.Semantics.Administrative.Highway.HighwayFine
 import CnLaw.Semantics.Administrative.IdentityCard.Procedures
 import CnLaw.Semantics.Administrative.InfectiousDisease.Construction

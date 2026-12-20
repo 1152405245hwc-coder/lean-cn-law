@@ -2502,6 +2502,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.HigherEducation.StudentRights.campus_request_before_receipt
 #print axioms CnLaw.Semantics.HigherEducation.StudentRights.campus_self_study_standard
 #print axioms CnLaw.Semantics.HigherEducation.StudentRights.campus_unknown_issuer
+-- CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.aid_provision_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.aid_request_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.association_activity_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.award_group_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.certificate_plan_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.coursework_failure_dominates
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.degree_request_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.graduation_negated_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.issuer_split_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.one_unresolved_reading_iff
+#print axioms CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence.participation_negated_iff
 -- CnLaw.Semantics.Administrative.Highway.HighwayFine
 #print axioms CnLaw.Semantics.HighwayFine.above_zero_ceiling_iff
 #print axioms CnLaw.Semantics.HighwayFine.boundary_witnesses
