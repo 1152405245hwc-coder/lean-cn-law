@@ -14278,6 +14278,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CriminalApplicability.old_measure_and_evasion
 #print axioms CnLaw.Semantics.CriminalApplicability.same_day_requires_order
 #print axioms CnLaw.Semantics.CriminalApplicability.senior_boundary
+-- CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_diminished_iff
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_intermittent_edges
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_intermittent_iff
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_intoxicated_edges
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_intoxicated_iff
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_measures_exact
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_measures_iff
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_no_liability_exact
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_no_liability_iff
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art18_no_liability_undetermined_edges
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_blind_undetermined_edges
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_edges
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_eligible_exact
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_eligible_iff
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_leniency_exact
+#print axioms CnLaw.Semantics.CriminalCapacityLeniency.art19_leniency_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 #print axioms CnLaw.Semantics.CriminalPrincipalScope.empty_iff
 #print axioms CnLaw.Semantics.CriminalPrincipalScope.excluded_scope

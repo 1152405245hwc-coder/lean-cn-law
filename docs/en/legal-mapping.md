@@ -36066,6 +36066,31 @@ Each check covers only the conditions shown. Article 25 inspection approval does
 
 ---
 
+## Criminal Law Arts. 18–19: criminal capacity and leniency for specific subjects
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Articles 18–19: no criminal liability for a mentally ill person who cannot recognize or control their conduct and is confirmed through statutory procedure, custody/medical care and compulsory medical treatment, liability of an intermittent mentally ill person in a lucid period, liability and leniency for partial capacity, liability of an intoxicated person, and discretionary leniency for a deaf-mute or blind person.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency` · namespace `CnLaw.Semantics.CriminalCapacityLeniency`.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 18(1) | A mentally ill person who at the time of the act cannot recognize or control their conduct, confirmed through statutory procedure, bears no criminal liability; mental illness, incapacity to recognize or control, and statutory confirmation must all hold. | `art18_no_liability_iff`, `art18_no_liability_exact`, `art18_no_liability_undetermined_edges` |
+| Article 18(1) second sentence | Where criminal liability is excluded, the family or guardian shall be ordered to keep strict custody and provide medical care; where necessary, the government provides compulsory medical treatment. | `art18_measures_iff`, `art18_measures_exact` |
+| Article 18(2) | An intermittent mentally ill person who commits a crime in a normal mental state bears criminal liability; both elements must hold. | `art18_intermittent_iff`, `art18_intermittent_edges` |
+| Article 18(3) | A mentally ill person who has not completely lost the capacity to recognize or control their conduct bears criminal liability, and may receive lighter or mitigated punishment; leniency is discretionary, not mandatory. | `art18_diminished_iff` |
+| Article 18(4) | An intoxicated person who commits a crime bears criminal liability; intoxication itself neither excludes nor mitigates liability under this paragraph. | `art18_intoxicated_iff`, `art18_intoxicated_edges` |
+| Article 19 | A deaf-mute or blind person who commits a crime may receive lighter, mitigated punishment or exemption; all three are discretionary permissions. “Deaf-mute” is treated as requiring both deafness and muteness; either deaf-mute status or blindness suffices for this class. | `art19_eligible_iff`, `art19_eligible_exact`, `art19_leniency_iff`, `art19_leniency_exact`, `art19_blind_undetermined_edges`, `art19_edges` |
+
+**Outside this module.** Psychiatric diagnosis, forensic assessment of capacity at the time of the act, the specific statutory confirmation procedure, degrees of “not completely lost” capacity, intermittent status and lucid timing, degree of intoxication and the relation between pathological intoxication and mental illness, compulsory medical treatment procedure, the determination of deaf-muteness or blindness and visual disability grading, and individual sentencing ranges are external norms, assessments and facts.
+
+**Scope note.** The model separates “shall bear criminal liability” from discretionary permissions to impose lighter, mitigated punishment or exemption; “may” is not written as “shall”. Article 18(1)'s “cannot recognize” and “cannot control” are modelled as alternative conditions; Article 19's “deaf and mute” is modelled as a conjunctive requirement, while whether deafness alone or muteness alone falls within the article is left for external review. None of these are stated as legislative defects.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency`; `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module; `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/CapacityLeniency.lean --check-downstream` kills 14/14 exhaustive mutants (0 survived); `#print axioms` for its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-capacity-leniency.json`](../../data/semantic_coverage/criminal-capacity-leniency.json).
+
+---
+
 ## Family shares and repayment on confiscation of all property (Criminal Law Arts. 59–60)
 
 `CriminalConfiscation.allocate` implements both paragraphs of Article 59 and Article 60 of the [Criminal Law as amended in 2023, effective 1 March 2024](https://czt.ln.gov.cn/czt/attachDir/2026/05/2026050715041524122.pdf). Ownership is settled and amounts use integer fen. At finality the offender lawfully owns CNY 200,000. The family owns or is entitled to a separate CNY 100,000, all excluded. Reserving CNY 30,000 for the offender and dependent family members leaves CNY 170,000. Paying a qualifying CNY 50,000 debt first leaves CNY 120,000 for confiscation (`sample_allocation`).
