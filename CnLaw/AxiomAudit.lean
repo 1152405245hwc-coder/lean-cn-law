@@ -19767,6 +19767,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.reserves_missing
 #print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.short_design
 #print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditions.tailings_without_loss
+-- CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.continuous_use_excluded_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.depth_opens_pending_claim
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.gas_excluded_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.gas_pending_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.mine_excluded_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.mine_with_records_excluded_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.provincial_ground_excluded_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.records_failed_iff
+#print axioms CnLaw.Semantics.Economic.ResourceTax.ReliefConditionsEvidence.reserve_failed_iff
 -- CnLaw.Semantics.Economic.RuralRevitalization.Culture
 #print axioms CnLaw.Semantics.Economic.RuralRevitalization.Culture.article29Paragraph1_characterization
 #print axioms CnLaw.Semantics.Economic.RuralRevitalization.Culture.article29Paragraph1_established
