@@ -10293,6 +10293,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Insurance.TransferRisk.unrelated_accident
 #print axioms CnLaw.Semantics.Insurance.TransferRisk.voyage_boundary
 #print axioms CnLaw.Semantics.Insurance.TransferRisk.voyage_change
+-- CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.cargo_exception_resolves_defence
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.notice_duty_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.notice_failure_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_defence_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_increase_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_notice_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.risk_termination_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.termination_bar_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.transfer_defence_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.transfer_increase_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.transfer_termination_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Insurance.TransferRiskEvidence.voyage_separates_options
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.AudiovisualCopyright
 #print axioms CnLaw.Semantics.AudiovisualCopyright.agreement_and_separate
 #print axioms CnLaw.Semantics.AudiovisualCopyright.negated_iff
@@ -15703,6 +15716,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.request_iff
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.scope_iff
 #print axioms CnLaw.Semantics.Economic.Audit.MaterialRequests.verify_without_resubmission
+-- CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.bar_excluded
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.bar_preserves_obstruction
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.cooperation_excluded
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.correction_excluded
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.inspection_excluded
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.refusal_tracks_sufficiency
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.request_excluded
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.scope_excluded
+#print axioms CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence.separate_verification
 -- CnLaw.Semantics.Economic.Audit.Procedure
 #print axioms CnLaw.Semantics.Economic.Audit.Procedure.application_independent
 #print axioms CnLaw.Semantics.Economic.Audit.Procedure.approval_split
