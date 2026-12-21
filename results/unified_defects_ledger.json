@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 741,
+    "total_deduplicated": 742,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 725,
-    "candidate_with_lean_proof": 515,
+    "candidate_to_review_total": 726,
+    "candidate_with_lean_proof": 516,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 531,
+    "total_with_lean_proof": 532,
     "review_progress_pct": 2.16,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 53,
+      "deep_semantics_exposed": 54,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 816,
+    "raw_total_before_dedup": 817,
     "deduplicated_merged_count": 75,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 47,
+      "deep_semantics_exposed": 48,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 53,
-    "deep_semantics_exposed_new_unique": 25
+    "deep_semantics_exposed_scanned": 54,
+    "deep_semantics_exposed_new_unique": 26
   },
   "by_department": [
     {
@@ -107,10 +107,10 @@
       "slug": "economic",
       "issue_number": 445,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
-      "total": 168,
+      "total": 169,
       "confirmed": 2,
-      "candidate_to_review": 166,
-      "candidate_with_lean_proof": 121,
+      "candidate_to_review": 167,
+      "candidate_with_lean_proof": 122,
       "candidate_doctrinal_only": 45
     },
     {
@@ -12341,6 +12341,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%B3%E7%A8%8E%E6%B3%95%E3%80%8B%E7%AC%AC47%E6%9D%A1%E3%80%81%E7%AC%AC48%E6%9D%A1%20%2852ff87e7a885%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:623e478f214a",
+      "primary_id": "623e478f214a",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "农业技术推广法",
+      "articles": [
+        14
+      ],
+      "citation_zh": "《农业技术推广法》第14条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "显性解释分歧定理（反隐藏冲突）：在自治县/民族乡/连片特困地区，经省级批准聘用中专学历人员， 但未通过县级以上专业技术水平考核时，读法 A 认定符合聘用条件（.estab…",
+      "summary_zh": "显性解释分歧定理（反隐藏冲突）：在自治县/民族乡/连片特困地区，经省级批准聘用中专学历人员， 但未通过县级以上专业技术水平考核时，读法 A 认定符合聘用条件（.established），读法 B 认定不符合（.negated）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "特例是否豁免县级以上考核",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability.special_area_exam_waiver_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "623e478f214a"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E4%B8%9A%E6%8A%80%E6%9C%AF%E6%8E%A8%E5%B9%BF%E6%B3%95%E3%80%8B%E7%AC%AC14%E6%9D%A1%20%28623e478f214a%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/AgriculturalTechExtension/StaffingAndLiability.lean"
     },
     {
       "id": "deep_semantics_exposed:378d4f982423",

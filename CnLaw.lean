@@ -1056,6 +1056,7 @@ import CnLaw.Semantics.Economic.AgriProductQuality.Penalties
 import CnLaw.Semantics.Economic.AgriProductQuality.SafetyControls
 import CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse
 import CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies
+import CnLaw.Semantics.Economic.AgriculturalTechExtension.StaffingAndLiability
 import CnLaw.Semantics.Economic.Agriculture.FarmerBurdens
 import CnLaw.Semantics.Economic.AnimalEpidemic.ControlAuthority
 import CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability
