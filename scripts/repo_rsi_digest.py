@@ -1905,7 +1905,14 @@ _AUDIT_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED)(?
 _AUDIT_UNVERIFIED = re.compile(r"(?<![A-Z0-9a-z])UNVERIFIED(?![A-Z0-9a-z])")
 _AUDIT_ANY_CONFLICT = re.compile(r"(?<![A-Z0-9a-z])(?:BLOCK|FAIL|CHANGES_REQUIRED|UNVERIFIED)(?![A-Z0-9a-z])")
 _AUDIT_TOP_BULLET = re.compile(r"^- \*\*([^*]+)\*\*(?:：[ \t]*|:[ \t]+|[ \t]+)(.*)$")
-_AUDIT_ANY_BULLET = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+\*\*([^*]+)\*\*(?:[:：][ \t]*|[ \t]+)(.*)$")
+# Scan the entire suffix for objections, even when the separator isn't
+# recognized by the item grammar. Only _AUDIT_TOP_BULLET can supply a pass.
+_AUDIT_BOLD_KEY = re.compile(
+    r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+(?:\*\*[^*]+\*\*|__(?:(?!__).)+__)"
+)
+# A formatted key followed by a separator is an item, even if it cannot
+# supply a positive audit. Keep ordinary emphasized prose out of this rule.
+_AUDIT_ANY_BULLET = re.compile(_AUDIT_BOLD_KEY.pattern + r"(?=[\W_]).*")
 _AUDIT_LIST_START = re.compile(r"^ {0,3}(?:[-*+]|\d+[.)])[ \t]+(.*)$")
 _V2_STATUS_MAP: dict[str, str] = {
     "PASS": "PASS",
@@ -1916,13 +1923,27 @@ _V2_STATUS_MAP: dict[str, str] = {
     "未核实": "UNVERIFIED",
 }
 _AUDIT_V2_STATUS = re.compile(
-    r"^(?:\*\*|__)?(PASS|BLOCK|UNVERIFIED|通过|阻塞|未核实)(?:\*\*|__)?(?:([ \t\u3000—–\-:：。，,/／|｜\x00].*)|)$"
+    r"^(?:\*\*|__)?(PASS|BLOCK|UNVERIFIED|通过|阻塞|未核实)(?:\*\*|__)?(?:([ \t\u3000—–\-:：。，,/／|｜（(\x00].*)|)$"
 )
 _AUDIT_SLASH_BLOCK = re.compile(
     r"^[/／|｜ \t\u3000\x00]*(?:\*\*|__)?(?:BLOCK|FAIL|CHANGES_REQUIRED|阻塞)(?:\*\*|__)?(?![A-Za-z0-9])"
 )
 _AUDIT_SLASH_UNVERIFIED = re.compile(
     r"^[/／|｜ \t\u3000\x00]*(?:\*\*|__)?(?:UNVERIFIED|未核实)(?:\*\*|__)?(?![A-Za-z0-9])"
+)
+# Markdown emphasis delimits a status even when adjacent to other words.
+# Only suppress a token after a clear local denial, never across clauses.
+_AUDIT_ZH_STATUS = re.compile(r"(?<![^\W_])(阻塞|未核实)(?![^\W_])")
+_AUDIT_ZH_DENIAL = re.compile(r"(?:不存在|未发现|没有|已排除|(?<!有)无|非)$")
+# Quotes and inline filenames do not end a clause. Split before removing
+# spaces so sentence-final periods and dots inside a name stay distinct.
+_AUDIT_ZH_CLAUSE_BREAK = re.compile(r"[，。；！？,;!?]|\.(?![a-zA-Z0-9])")
+# Modal phrases scope over the clause, regardless of the verification verb.
+# A lone negative character needs a local predicate: it can also be part
+# of an unrelated word (不同, 疑点) elsewhere in an affirmative rationale.
+_AUDIT_ZH_QUALIFIER = re.compile(
+    r"无法|无从|没法|不能|未能|尚未|并未|未曾|难以|未必|不敢|不可|不足以|是否|存疑|尚待|有待"
+    r"|(?:[非不未没难否]|不是|没有)(?:确认|核实|验证|认定|断言|确定|证明|证实|说明|保证|判定)?$"
 )
 _AUDIT_V2_SCOPE = re.compile(r"^\*\*(?:Scope|审查范围)\*\*[:：][ \t]*(.*)$")
 _AUDIT_V2_SCOPE_SPLIT = re.compile(r"[,，、]")
@@ -2058,32 +2079,97 @@ def _strip_list_nested_hidden(text: str) -> tuple[str, bool, bool]:
     return ("\n".join(out), has_example, incomplete)
 
 
-def _scan_visible_bullet_objections(lines: list[str]) -> tuple[bool, bool, bool]:
-    """Return ``(has_block, has_unverified, has_noncanonical)`` across visible list bullets."""
-    has_block = has_unverified = has_noncanonical = False
-    for line in lines:
-        mb = _AUDIT_ANY_BULLET.fullmatch(line)
-        if not mb:
+def _bullet_objection(text: str) -> str | None:
+    """Scan all visible status tokens. A denial applies to one token only."""
+    ms = _AUDIT_V2_STATUS.match(text)
+    status = _V2_STATUS_MAP[ms.group(1)] if ms else None
+    lead = (ms.group(2) or "").lstrip(" \t\u3000\x00") if ms else ""
+    slash = status == "PASS" and lead[:1] in {"/", "／", "|", "｜"}
+    if status == "BLOCK" or _AUDIT_CONFLICT.search(text) or (slash and _AUDIT_SLASH_BLOCK.match(lead)):
+        return "BLOCK"
+    unverified = bool(
+        status == "UNVERIFIED" or _AUDIT_UNVERIFIED.search(text)
+        or (slash and _AUDIT_SLASH_UNVERIFIED.match(lead))
+    )
+    # Search only the gap since the last token, even in a long list.
+    start = 0
+    for match in _AUDIT_ZH_STATUS.finditer(text):
+        clause = _AUDIT_ZH_CLAUSE_BREAK.split(text[start:match.start()])[-1]
+        prefix = re.sub(r"[\s*_]+", "", clause)
+        start = match.end()
+        denial = _AUDIT_ZH_DENIAL.search(prefix)
+        if denial:
+            context = prefix[:denial.start()].rstrip("：“‘「『（【《:('\"[")
+            if not _AUDIT_ZH_QUALIFIER.search(context):
+                continue
+        if match.group(1) == "阻塞":
+            return "BLOCK"
+        unverified = True
+    return "UNVERIFIED" if unverified else None
+
+
+_AUDIT_NEXT_BLOCK = re.compile(r"^(?:(?:[-*+]|\d+[.)]|#{1,6})(?:[ \t]|$)|>|\|.*\|)")
+
+
+def _bullet_text(lines: list[str], index: int, rest: str, content_indent: int) -> str:
+    """Join visible prose for objections only. Positive evidence stays line-based."""
+    parts = [rest]
+    blank = False
+    for i in range(index + 1, len(lines)):
+        line = lines[i].expandtabs(4)
+        text = line.lstrip(" ")
+        if not text:
+            blank = True
             continue
-        rest = mb.group(2).strip()
-        ms = _AUDIT_V2_STATUS.match(rest)
-        status = _V2_STATUS_MAP[ms.group(1)] if ms else None
-        tail = (ms.group(2) or "") if ms else ""
-        lead = tail.lstrip(" \t\u3000\x00")
-        if status == "BLOCK":
-            has_block = True
-        elif status == "UNVERIFIED":
-            has_unverified = True
-        elif status == "PASS" and lead[:1] in {"/", "／", "|", "｜"}:
-            if _AUDIT_CONFLICT.search(tail) or _AUDIT_SLASH_BLOCK.match(lead):
-                has_block = True
-            elif _AUDIT_UNVERIFIED.search(tail) or _AUDIT_SLASH_UNVERIFIED.match(lead):
-                has_unverified = True
-        elif _AUDIT_CONFLICT.search(rest):
-            has_block = True
-        elif _AUDIT_UNVERIFIED.search(rest):
-            has_unverified = True
-        if not _AUDIT_TOP_BULLET.fullmatch(line):
+        if (
+            _AUDIT_NEXT_BLOCK.match(text) or _AUDIT_VERDICT.match(text) or _AUDIT_SIGNATURE.fullmatch(text)
+            or text in _AUDIT_V2_MICRO_RSI or text.startswith(_V2_SCOPE_PREFIXES + _V2_HIGH_IMPACT_PREFIXES)
+        ):
+            break
+        if blank:
+            # After a blank, lazy continuation ends. A new paragraph must
+            # belong to this item and not be an indented code example.
+            if not content_indent <= len(line) - len(text) < content_indent + 4:
+                break
+            parts.append("。")
+            blank = False
+        parts.append(text)
+    return " ".join(parts).lstrip(" \t\u3000:：")
+
+
+def _scan_visible_bullet_objections(lines: list[str]) -> tuple[bool, bool, bool]:
+    """Return (block, unverified, noncanonical) independently of positive evidence."""
+    has_block = has_unverified = has_noncanonical = False
+    # A blank followed by four extra spaces starts code at the current
+    # list depth. Ignore even bold-looking keys until the code ends.
+    indents = [0]
+    after_blank_or_code = False
+    for index, line in enumerate(lines):
+        expanded = line.expandtabs(4)
+        text = expanded.lstrip(" ")
+        if not text:
+            after_blank_or_code = True
+            continue
+        indent = len(expanded) - len(text)
+        # Less-indented prose can still continue the same list paragraph.
+        if after_blank_or_code or _AUDIT_NEXT_BLOCK.match(text):
+            while indent < indents[-1]:
+                indents.pop()
+        if after_blank_or_code and indent >= indents[-1] + 4:
+            continue
+        after_blank_or_code = False
+        marker = _AUDIT_LIST_START.match(text)
+        if not marker:
+            continue
+        indents.append(indent + marker.start(1))
+        key = _AUDIT_BOLD_KEY.match(line)
+        if not key:
+            continue
+        rest = _bullet_text(lines, index, line[key.end():], indents[-1])
+        objection = _bullet_objection(rest)
+        has_block |= objection == "BLOCK"
+        has_unverified |= objection == "UNVERIFIED"
+        if _AUDIT_ANY_BULLET.fullmatch(line) and not _AUDIT_TOP_BULLET.fullmatch(line):
             has_noncanonical = True
     return (has_block, has_unverified, has_noncanonical)
 
@@ -2144,8 +2230,8 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
     if incomplete:
         return (None, None, False)
 
-    lines = [line.lstrip("\x00").rstrip(" \t\x00") for line in visible.split("\n")]
-    lines = [line for line in lines if line.strip()]
+    visible_lines = [line.lstrip("\x00").rstrip(" \t\x00") for line in visible.split("\n")]
+    lines = [line for line in visible_lines if line.strip()]
     if lines and _AUDIT_SIGNATURE.fullmatch(lines[-1]):
         lines.pop()
     verdicts = [line for line in lines if _AUDIT_VERDICT.match(line)]
@@ -2170,38 +2256,14 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
             audit_lines = body_lines
             micro_lines = []
 
-        has_block = has_unverified = duplicate_item = bad_pass = False
+        # Check both sections before interpreting any item as positive evidence.
+        has_block, has_unverified, _ = _scan_visible_bullet_objections(visible_lines)
+        duplicate_item = bad_pass = False
         for line in micro_lines:
             stripped = line.lstrip(" \t")
-            if stripped.startswith(_V2_SCOPE_PREFIXES) or stripped.startswith(_V2_HIGH_IMPACT_PREFIXES):
+            if (stripped.startswith(_V2_SCOPE_PREFIXES) or stripped.startswith(_V2_HIGH_IMPACT_PREFIXES)
+                    or _AUDIT_ANY_BULLET.fullmatch(line)):
                 invalid = True
-            else:
-                mb = _AUDIT_ANY_BULLET.fullmatch(line)
-                if mb and _V2_KEY_ALIASES.get(mb.group(1).strip()) in _V2_ALL_KEYS:
-                    invalid = True
-                    ms = _AUDIT_V2_STATUS.match(mb.group(2).strip())
-                    if ms:
-                        st = _V2_STATUS_MAP[ms.group(1)]
-                        tail = ms.group(2) or ""
-                        lead = tail.lstrip(" \t\u3000\x00")
-                        if st == "BLOCK":
-                            has_block = True
-                        elif st == "UNVERIFIED":
-                            has_unverified = True
-                        elif st == "PASS":
-                            if lead[:1] in {"/", "／", "|", "｜"}:
-                                if _AUDIT_CONFLICT.search(tail) or _AUDIT_SLASH_BLOCK.match(lead):
-                                    has_block = True
-                                elif _AUDIT_UNVERIFIED.search(tail) or _AUDIT_SLASH_UNVERIFIED.match(lead):
-                                    has_unverified = True
-                            elif _AUDIT_CONFLICT.search(tail):
-                                has_block = True
-                            elif _AUDIT_UNVERIFIED.search(tail):
-                                has_unverified = True
-                    elif _AUDIT_CONFLICT.search(mb.group(2)):
-                        has_block = True
-                    elif _AUDIT_UNVERIFIED.search(mb.group(2)):
-                        has_unverified = True
 
         scope_values: list[str] = []
         hi_values: list[str] = []
@@ -2223,55 +2285,33 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
             elif stripped.startswith(_V2_DISALLOWED_HEADERS):
                 invalid = True
             elif _AUDIT_ANY_BULLET.fullmatch(line) or stripped.startswith(("- **", "* **", "+ **")):
-                mb_any = _AUDIT_ANY_BULLET.fullmatch(line)
                 mb_top = _AUDIT_TOP_BULLET.fullmatch(line)
-                if not mb_any:
-                    if _AUDIT_CONFLICT.search(stripped):
-                        has_block = True
-                    elif _AUDIT_UNVERIFIED.search(stripped):
-                        has_unverified = True
+                if not mb_top:
+                    # Explicit objections on noncanonical items were scanned above.
+                    # Preserve the fallback for malformed or unclosed bold labels.
+                    if not _AUDIT_BOLD_KEY.match(line):
+                        objection = _bullet_objection(stripped)
+                        has_block |= objection == "BLOCK"
+                        has_unverified |= objection == "UNVERIFIED"
                     invalid = True
                     continue
-                if not mb_top:
-                    # Indented or non-'-' list markers cannot supply positive evidence,
-                    # but still propagate explicit BLOCK/UNVERIFIED objections.
-                    invalid = True
-                raw_key = mb_any.group(1).strip()
-                key = _V2_KEY_ALIASES.get(raw_key)
-                rest = mb_any.group(2).strip()
+                key = _V2_KEY_ALIASES.get(mb_top.group(1).strip())
+                rest = mb_top.group(2).strip()
                 ms = _AUDIT_V2_STATUS.match(rest)
                 if not ms:
-                    if _AUDIT_CONFLICT.search(rest):
-                        has_block = True
-                    elif _AUDIT_UNVERIFIED.search(rest):
-                        has_unverified = True
                     invalid = True
                     continue
                 status = _V2_STATUS_MAP[ms.group(1)]
-                tail = ms.group(2) or ""
-                if status == "BLOCK":
-                    has_block = True
-                elif status == "UNVERIFIED":
-                    has_unverified = True
-                elif status == "PASS":
+                if status == "PASS":
+                    tail = ms.group(2) or ""
                     lead = tail.lstrip(" \t\u3000\x00")
-                    if lead[:1] in {"/", "／", "|", "｜"}:
-                        if _AUDIT_CONFLICT.search(tail) or _AUDIT_SLASH_BLOCK.match(lead):
-                            has_block = True
-                        elif _AUDIT_UNVERIFIED.search(tail) or _AUDIT_SLASH_UNVERIFIED.match(lead):
-                            has_unverified = True
-                        bad_pass = True
-                    elif _AUDIT_CONFLICT.search(tail):
-                        has_block = True
-                    elif _AUDIT_UNVERIFIED.search(tail):
-                        has_unverified = True
-                    elif not _has_non_empty_rationale(tail):
+                    if lead[:1] in {"/", "／", "|", "｜"} or not _has_non_empty_rationale(tail):
                         bad_pass = True
                 if key is None:
                     invalid = True
                 elif key in items:
                     duplicate_item = True
-                elif mb_top:
+                else:
                     items[key] = status
 
         if has_block:
@@ -2315,8 +2355,7 @@ def _audit_details(body: str, head: str) -> tuple[str | None, str | None, bool]:
         return ("", "v2", False)
 
     if proto == "v1":
-        body_lines = lines[1:-1] if (len(lines) >= 2 and lines[-1] in verdicts) else lines[1:]
-        v1_has_block, v1_has_unverified, v1_has_noncanonical_bullet = _scan_visible_bullet_objections(body_lines)
+        v1_has_block, v1_has_unverified, v1_has_noncanonical_bullet = _scan_visible_bullet_objections(visible_lines)
         if v1_has_block:
             return ("CHANGES_REQUIRED", "v1", False)
         if v1_has_unverified:
