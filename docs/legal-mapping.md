@@ -8342,6 +8342,53 @@ Lean · `CnLaw.Semantics.CivilCommercial.CollectiveEconomy.Membership`
 
 ---
 
+## 商业银行客户业务与工作人员行为
+
+[《中华人民共和国商业银行法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_35aff5bda2374572b8eb87cafcd1541a.html)（cn_03_008）于 2015-08-29 第二次修正并公布，[修改决定](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=7111)自 2015-10-01 施行。2026-12-19 核对，检索 2026-08-28 以后公布的决定，未见本法新修订通过或废止。
+
+模块 `CnLaw.Semantics.CivilCommercial.CommercialBank.CustomerBusiness`，命名空间 `CnLaw.Semantics.CommercialBank.CustomerBusiness`。
+
+市场监管总局正文所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/商业银行法` 一致。第52条统领句末官网用半角冒号，镜像用全角冒号，辅引止于冒号前。仅核下表规则。
+
+| 条款 | 如何判断，哪些事实会改变结果 | 定理 |
+| --- | --- | --- |
+| 47 | 商业银行吸存或放贷时，违规提高或降低利率、使用其他不正当手段，任一路径即可触及禁止。调息本身不足。若同一次调息既报提高又报降低，结果待核。 | `bank_solicitation_paths` |
+| 48(1) | 同一企业事业单位同时持有的基本账户跨行合计。与允许开立一个相对，两个以上含两个。1 个未达，2、3 个均达，数量未知则待核。只判数量。 | `bank_basic_count`、`bank_basic_edges` |
+| 48(2) | 任何单位或个人将单位资金以个人名义开户存储即触及禁止。即使单位只有一个基本账户，仍须另查这一行为。 | `bank_personal_deposit`、`bank_account_independence` |
+| 49 | 分查营业时间是否方便客户、是否公告、是否在公告时段营业、是否擅停或擅缩。公告未获证实时，第三项待核，第四项仍可据证判断。 | `bank_hours_components` |
+| 51 | 按国家有关规定逐类核对财务会计报表、业务合同和其他资料。任一类有遗漏即不满足。核实没有应存项目才可按无遗漏处理，范围、期限与保存方式另查。 | `bank_records_complete` |
+| 52(1)(3) | 工作人员违规且徇私，向亲属或朋友放贷或提供担保。只知违规为朋友担保，徇私未明，结果待核。其余各项未建模。 | `bank_staff_favoritism` |
+| 53 | 工作人员泄露任职期间知悉的国家秘密或商业秘密。时间限制修饰知悉，离职后主体是否适用另核。银行依规保存资料与工作人员泄露其中的商业秘密可以同时成立。 | `bank_secret_disclosure`、`bank_retention_and_leak` |
+| 47–49、51–53 | 各入口先核主体和材料是否相容。主体不符、未核或材料冲突均不作个案判断。 | `bank_unresolved_scope` |
+
+一次只查同一对象和行为。除调息方向冲突由模型直接识别外，输入方须核对材料相容性。违规、不正当、擅自、徇私及秘密属性均依外部证据认定。必要条件明确不满足即可否定，择一条件已有一项满足即可肯定，其余证据不足时保留待核。否定只排除所查条件，不推出免责或交易有效。上述对照不认定立法缺陷。
+
+---
+
+## 商业银行何时开始接管，谁负责组织或监督清算？
+
+模块 `CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit`，命名空间 `CnLaw.Semantics.CommercialBank.TakeoverAndExit`。
+
+[《中华人民共和国商业银行法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_35aff5bda2374572b8eb87cafcd1541a.html)（cn_03_008）于2015-08-29第二次修正并公布，2015-10-01起施行。所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/商业银行法` 一致。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)记载2015年修正。截至2026-12-19，未检出2026-08-28之后通过的本法修废决定。
+
+这里的监管机构指国务院银行业监督管理机构。接管条件成立只说明可以接管。即使已经接管，也不能单凭接管认定银行终止。
+
+| 条款 | 核验边界 | 证明 |
+| --- | --- | --- |
+| 第64条第1款 | 信用危机已发生或可能发生，且严重影响存款人利益，监管机构才具备本款接管条件。可能性未核定不能当作已证实的风险。 | `bank_takeover_conditions`、`bank_takeover_wrong_parties` |
+| 第66条第1、2款 | 接管组织行使经营管理权的起点取决定实施日。相差 −1、0、1 日依次为未到、已到、已到。日差缺失则未定。 | `bank_takeover_day`、`bank_takeover_missing`、`bank_takeover_adjacent` |
+| 第69条第1款 | 因分立、合并或章程事由需要解散，银行即须向监管机构申请，附理由及清偿计划。尚未获批时，申请义务仍可成立，解散所需的批准条件尚未满足。 | `bank_dissolution_application`、`bank_dissolution_unverified` |
+| 第69条第2款 | 单独考察解散路径，实际解散触发监管机构监督清算的职责，也构成终止事由。不能从批准推定已经解散。 | `bank_exit_dissolution_effect` |
+| 第70条 | 监管机构依法及时组织成立清算组，须查银行被撤销且原因为吊销经营许可证。银行已被撤销、原因未明时，终止有据，该项组织职责仍待核。 | `bank_exit_revocation`、`bank_exit_distinct_triggers` |
+| 第71条第1款 | 不能支付到期债务与监管同意须并存。即使两项齐备，法院组织成立清算组仍取决于实际破产宣告。仅有此路径时，终止事由也随宣告变化。 | `bank_exit_declaration`、`bank_exit_declaration_effect`、`bank_exit_other_parties` |
+| 第72条 | 结合前三条分别规定的清算路径，将“和”理解为列举。任一事由成立即有终止依据。全部否定才排除，其他情形待核。 | `bank_exit_alternatives`、`bank_exit_unknown_bank` |
+
+各项判断针对同一商业银行。主体不符或未确认时，个案输出未定。事实冲突时，输入者将有争议的事实标为未定。合取中已否定的必要条件、析取中已证实的任一事由仍能决定结果。第66条输入为观察日减实施日的整数日差，只判断起点是否已到。
+
+本专题不判断接管是否仍在持续、申请材料是否已提交、宣告效力、清偿金额或顺位、法人消灭日期。第71条第2款未建模。证明范围限表中判断，未认定法律缺陷。
+
+---
+
 ## 《民法典》第957条：行纪委托物两路提存资格（#1532）
 
 [官方全文](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_573d6ef5018b46b6a4e1f31ca085a710.html)（2020年5月28日通过，2021年1月1日起施行）与 `corpus/civil_code_contracts.md` 第957条两款逐字核对。模型为 [`CommissionDeposit.lean`](../CnLaw/Semantics/CivilCommercial/Contracts/CommissionDeposit.lean)，25条公开定理逐一登记公理审计；仅作现行规则核验，不新增缺陷登记或修法建议。
@@ -21792,6 +21839,98 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+## 公开发行证券时的保荐、文件报送与再次发债限制
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing`，命名空间 `CnLaw.Semantics.SecuritiesIssuance.PublicFinancing`。
+
+[《中华人民共和国证券法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212252/content.html)（`cn_03_013`）于[2019-12-28修订公布，2020-03-01施行](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)。本专题引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。2026-12-19检索，未见2026-08-28后通过的修订、修改或废止决定。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 10(1) | 股票和可转债看是否依法承销。其他证券看法律、行政法规是否规定保荐，即使不承销也可能须聘证券公司。种类不明待核。 | `securities_sponsor_routes`, `securities_sponsor_unknown` |
+| 11(1)–(3) | 设立股份有限公司公开发行股票，依法聘请才追加发行保荐书，法律、行政法规要求设立报批才追加批准文件。保荐书已报仍可能缺批准文件。 | `securities_formation_files`, `securities_formation_omission` |
+| 13(1)–(2) | 公司公开发行新股，依法承销须报机构名称和有关协议。应聘却未聘时，聘请义务仍成立，按实际依法聘请触发的保荐书义务未触发，缺协议仍算缺承销材料。 | `securities_share_files`, `securities_underwriting_without_appointment` |
+| 15(1)(2) | 公开发债时，最近三年可分配利润合计与一年利息的3倍相比。足以包含相等，合计少1分不满足，相等或多1分满足。利润或利息缺数待核。 | `securities_interest_exact`, `securities_interest_neighbors`, `securities_interest_missing` |
+| 16(1)–(2) | 申请公开发债，向法定机关报齐营业执照、章程、募集办法和适用的其他文件才算基础文件齐全。依法聘请后另查保荐书。 | `securities_bond_filing_components`, `securities_bond_base_complete` |
+| 17(1)(1)–(2) | 已公开发行的公司债券或其他债务中，任一违约或延迟支付本息仍在继续，即禁止再次公开发债。违法变更公开发债募集资金用途也单独触发禁令。两项均排除才可否定本条禁令。 | `securities_repeat_bond_barred`, `securities_repeat_bond_clear` |
+| 15, 17 | 即使每年可分配利润恰等于一年利息，违法变更用途仍阻止再次公开发债。 | `securities_profit_cannot_cure` |
+| 10, 11, 13, 16, 17 | 主体或场景不符、未核或资料矛盾，范围内判断一律待核。第15条同一边界见上列缺数定理。 | `securities_scope_unconfirmed` |
+
+第9条的公开发行分类沿用已有专题的分工，由调用方先核定。对同一发行事项，调用方须核实主体、场景和资料一致性，再分别提供成立、否定或待核的事实。追加文件分别输出义务是否触发、应报而缺件是否成立。已报送不会消除义务的触发依据。第16条第1款第4项只有在确认无其他要求或已全部报齐时才满足。
+
+利润用有符号整数分，利息用非负整数分，不舍入平均数。第17条按事件记录继续状态，已终止记否，空表表示已核实无事件，排查未尽须加待核项。违法变更用途由外部认定，不套用第1项的继续要求。这里只查所列条件，不判定全部文件、发行资格、注册结果或责任，未由这些对照推断立法缺陷。
+
+---
+
+## 上市公司收购中，公告和发出要约分别在何时成为义务？
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers`，命名空间 `CnLaw.Semantics.SecuritiesLaw.TakeoverOffers`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（cn_03_013）于2019-12-28修订公布，2020-03-01施行。所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。2026-12-19检索，未检出2026-08-28后通过的修废决定。[2026-11-06修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+收购人已向两处书面报告，能否在公告前履行协议？第71条仍禁止履行。即使公告迟至第4日，公告后该禁令也不再阻却履行，迟延的事实仍在。协议公告与第66条的收购报告书公告分别核验。
+
+| 条款 | 从事实到结论 | 证明 |
+|---|---|---|
+| 71(2) | 从达成协议起，分别核对向国务院证券监督管理机构和证券交易所书面报告及公告的完成时间。当天记0，第2、3日均在三日内，第4日逾期。任一步已迟即否定整体按期，否则缺记录待核。起算和顺延外核。 | `takeover_disclosure_clock` `takeover_disclosure_complete` `takeover_disclosure_late` `takeover_notice_neighbors` |
+| 71(3) | 在拟履行时查协议是否已经公告。先后不明则待核，公告后仍须另查其他履行条件。 | `takeover_performance_order` |
+| 73(1) | 协议收购人单独或共同收购的去重股数，以已发行有表决权股份为分母。达到含30%，继续收购且无规定豁免才须向所有股东发出全部或部分要约。每10k股比较3k股及上下各1股，k为正整数。 | `takeover_offer_required` `takeover_offer_excluded` `takeover_thirty_neighbors` |
+| 73(1) | 分母为0或分子超过分母，整项待核。比例缺失时，已确认停止收购或豁免仍足以排除本款触发。 | `takeover_invalid_counts` `takeover_missing_counts` |
+| 66(1), 73(2) | 依第65条发出要约或依第73条第1款转为要约收购，均须公告收购报告书。仅有应发义务不能证明已发。只核这两条路径，不确定公告相对发出要约的具体时点。 | `takeover_report_routes` `takeover_duty_before_issue` |
+| 65(2) | 部分要约须预先约定比例收购。股东承诺出售数严格超过预定数才触发。对任意正预定数核验少1股、相等、多1股。预定数为0或缺数时，部分要约的超额判断待核，约定义务仍单列。 | `takeover_partial_clause` `takeover_excess_unknown` `takeover_partial_excess` `takeover_partial_neighbors` |
+| 68(1) | 承诺期内禁止撤销。需要变更时须及时公告并列明具体事项。没有变更需要也可能仍禁止撤销。 | `takeover_revocation_notice` |
+| 69(1)–(2) | 同一要约下逐对比较。不同种类股份允许不同条件，同类股份条件不同则违反同类平等要求。条件相同时，即使种类待核也能排除这一差别。 | `takeover_class_comparison` |
+
+主体或场景未确认或不符，返回未决。证据冲突的事实按未核定录入。否定只限所查条件。豁免资格、交易归属、股份种类和公告事实均须外核。本专题不审报告书内容、变更禁项、零股分配或其他交易限制。上述对照没有证明法律缺陷。
+
+---
+
+## 证券法上的交易禁令与损失赔偿
+
+模块 `CnLaw.Semantics.CivilCommercial.Securities.TradingControls`，命名空间 `CnLaw.Semantics.Securities.TradingControls`。
+
+[《中华人民共和国证券法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212252/content.html)（cn_03_013）于2019-12-28修订通过并公布，2020-03-01施行。[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)列为现行有效。2026-12-19检索，未检出2026-08-28后通过的修改或废止决定。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+每次核对同一行为，否定仅排除所查路径。证据缺失或冲突时，相应事实按未定输入；只有影响结果时才保留未定。第54、57、59条未确认适格主体时均不下结论。违规依据、因果关系及开放标准由外部核定。不计算罚款或赔偿额。
+
+| 条款 | 判断与边界 | 证明 |
+| --- | --- | --- |
+| 54(1) | 前五类机构的从业人员及监管部门、行业协会工作人员中，至少一类身份须获确认。因职务便利取得并利用内幕信息以外的未公开信息，且违反规定时，相关交易、明示或暗示他人交易任一即可。只查禁令。 | `securities_staff_scope`、`securities_privileged_paths` |
+| 55(1)(4) | 不以成交为目的，频繁或大量申报并撤销。影响或意图影响价格或交易量均可。即使价量未变，已知大量申报且有影响交易量的意图时，仍须核实撤销。频繁、大量由外部核定。 | `securities_withdrawal_test`、`securities_intent_without_effect` |
+| 56(1), 56(4) | 编造或传播虚假或误导性信息并扰乱市场。仅传播有误导性但非虚假的信息也可能触发。禁令成立后，赔偿仍取决于该行为是否给投资者造成损失。 | `securities_disruption_test`、`securities_investor_claim`、`securities_misleading_loss` |
+| 57(1)(4), 57(2) | 证券公司或其从业人员为牟取佣金，诱使客户进行不必要的证券买卖。将该项视为列明的损害客户利益行为，无须已收佣金。赔偿另查因此造成的客户损失。同一主体同时确认为公司和自然人从业者时，两项均未定。 | `securities_commission_test`、`securities_commission_unverified` |
+| 58(1) | 分别核对双方违反规定的依据。借方须使用该账户交易。若借贷及出借方违规依据成立而未交易，末尾限定共用时出借路径不成立，仅限定借用时成立。交易待核时，前者未定，后者仍成立。 | `securities_account_sides`、`securities_loan_without_trade`、`securities_account_disagreement` |
+| 59(2) | 确认投资者身份后，对财政资金、银行信贷资金分别核实买卖证券使用的资金与违规依据。任一来源两项都成立即可，不能将一种资金的使用同另一种的违规依据拼接。 | `securities_funding_test` |
+
+### 第58条待法学复核
+
+并列动词支持共用句末的交易限定，紧邻关系支持仅限定借用。[《证券登记结算管理办法》](https://www.gov.cn/zhengce/zhengceku/2022-05/22/5691733/files/6c1f0b32e56c49c6921beb113aac851a.pdf#page=7)（2022-06-20施行文本）第23条沿用同一表述，第25条另管证券公司向他人提供投资者账户的行为。[证监会江西监管局案例](https://www.csrc.gov.cn/jiangxi/c105770/c7452444/content.shtml)中借方实际交易。这些材料未解决仅出借而未交易的场景。证明只区分两种文义假设，不能据此认定有权解释冲突或立法缺陷。
+
+---
+
+## 证券承销中的签约、销售处置与期限
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement`，命名空间 `CnLaw.Semantics.SecuritiesUnderwriting.Placement`。
+
+[《中华人民共和国证券法》](https://www.csrc.gov.cn/qinghai/c105502/c7422317/7422317/files/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%B3%95%282019%E4%BF%AE%E8%AE%A2%29.pdf#page=7)（cn_03_013）于 2019-12-28 修订公布，2020-03-01 施行。[证监会法规库](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?body=&navbarId=3&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335)列为现行有效。2026-12-19 检索未见 2026-08-28 后通过的新修订或废止决定，[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+下表按条、款、项定位。只核同一次发行、同一时点的事实。第 9 条公开发行分类由既有专题处理。发行人身份不符或未核时，签约义务和选任权均待核。第 26 条单独判断只查本句条件，第 27 条合并判断另查输入是否矛盾。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 26.1 | 发行人向不特定对象发行，且法律或行政法规要求证券公司承销，才触发本句签约义务。仅确认对象不特定、强制承销依据待核时，签约义务待核。 | `underwriting_contract_trigger` |
+| 27 | 公开发行的发行人依法自主选择承销证券公司。即使第26条第1款的签约条件不成立，选任权仍可成立。若同时输入对象不特定和明确非公开，合并判断两项均待核。 | `underwriting_public_choice`、`underwriting_issuer_guard` |
+| 28.1.1–28.1.7 | 逐项查当事人信息、证券及价格、期限及起止日期、付款、费用和结算、违约责任、其他规定事项。每项须覆盖该项全部内容。前六项齐备时，第七项未查明则待核，确认无其他适用要求则齐备。任一项明确缺漏即不齐备。 | `underwriting_contents_complete`、`underwriting_contents_missing` |
+| 29.1 | 承销证券的证券公司须核查公开发行募集文件的真实性、准确性和完整性。发现虚假记载、误导性陈述或重大遗漏之一即禁售。销售情况待核时，立即停销与纠正待核，已销售时两项均触发。 | `underwriting_sales_ban`、`underwriting_sales_sequence` |
+| 28–29 | 无法确认行为人是承销证券的证券公司时，协议内容与销售义务均待核。 | `underwriting_company_guard` |
+| 30 | 对象不特定且聘请承销团才查组成。只有主承销证券公司、明确缺少参与承销证券公司时，两类角色不齐。 | `underwriting_syndicate_scope`、`underwriting_syndicate_roles` |
+| 31.1 | “不得超过”包含上限。代销、包销均按核定日数比较，0、89、90 日未超，91 日超限，日数未知则待核。0 日只检验上限。 | `underwriting_duration_classification`、`underwriting_duration_endpoints` |
+| 31.2 | 期内均须保证先售认购人。代销查为本公司预留，包销查同一批证券的预先购入及留存。仅预购、明确未留存时，包销这项禁令的违反不成立。未确认在期内时不评价自留。 | `underwriting_priority_modes`、`underwriting_priority_scope` |
+
+承销方式、强制承销依据、具体协议各项内容和期限日数由外部核定。模型不计算起止日期，不判断协议是否签署、核查是否履行、文件瑕疵是否客观存在或是否应赔偿。第 26 条第 2、3 款和第 29 条第 2、3 款未建模。待核表示证据不足或不在本次判断范围内，不能据此认定法律存在空白。
+
+---
+
 ## 保证金账户的优先受偿与余额浮动
 
 [《最高人民法院关于适用〈中华人民共和国民法典〉有关担保制度的解释》](https://www.court.gov.cn/zixun/xiangqing/282721.html)（法释〔2020〕28号，2021 年 1 月 1 日起施行）第七十条对应 `corpus/civil_code_security_interp.md` 和 `CnLaw.Semantics.SecurityDeposit`。`sources_exist` 核对三款位置。假定债权人已主张就账户内款项优先受偿。事实不全时传入 `none`，由 `assess` 返回待核。
@@ -24828,6 +24967,28 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 药品经营中，来源例外能否免除验收和禁售要求？
+
+模块 `CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks`，命名空间 `CnLaw.Semantics.DrugAdministration.DistributionChecks`。
+
+[《中华人民共和国药品管理法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_b73ec9dabb2d468281d6c994b4bcdaf8.html)（`cn_04_007`）于 [2019-08-26 修订公布](https://wb.flk.npc.gov.cn/flfg/PDF/fbb725e9ab904c55b3d46cb9085bf8ed.pdf)，2019-12-01 施行。2026-12-19 核对，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/药品管理法` 一致。检索全国人大网及政府网站，未发现 2026-08-28 后通过的本法修订或修改决定。
+
+第55条的例外只涉及购进来源。企业对同一批药品仍须独立核查第56条。以下只评价所列义务和条件。单项事实缺证或证据冲突记为待核，必要条件已明确不成立时可以否定合取结果。
+
+| 条款 | 情形与结论 | 证明 |
+| --- | --- | --- |
+| 53(2) | 连锁总部既须建立统一质量管理制度，又须管理所属零售企业。已建制而监管履行待查，第二项仍待核。 | `drug_chain_both_duties`、`drug_chain_oversight_independent` |
+| 55(1) | 持有人、生产企业、经营企业、医疗机构购进药品时，供货方可为持有人或具相应生产或经营资格的企业。仅未实施审批管理的中药材例外。审批管理情况待查时，合格来源仍可排除本条违反，来源要求是否适用另判。 | `drug_source_breach`、`drug_source_limits`、`drug_source_unknown_approval` |
+| 56(1) | 经营企业须建立并执行进货检查验收制度，验明合格证明及其他标识。否认建制却肯定执行同一制度，履行待核。药品不符合规定要求时，即使查验齐全或符合第55条例外，仍禁止购进和销售。 | `drug_receipt_performance`、`drug_receipt_prohibition`、`drug_herb_exception_still_barred` |
+| 57(1) | 经营企业须有真实、完整的购销记录。已有真实记录但内容不全，仍不满足首句。否认记录存在却肯定真实或完整，结果待核。完整性须依后句及适用规定另核，不逐字段验证。 | `drug_record_standards`、`drug_record_conflict` |
+| 58(1) | 经营企业遇原处方有配伍禁忌或超剂量，应拒配。另查例外条件，须确有必要，且处方医师在调配前更正或重新签字。仅有事后补签不能满足先后要求。必要性待核时，事先重签也不能确认例外成立。 | `drug_original_refusal`、`drug_prescriber_exception`、`drug_resigning_needs_necessity` |
+| 59(2) | 经营企业入库、出库各查有无应查未查。入库已查而出库未查，仅出库漏查。尚未出库不能认定出库漏查。 | `drug_stock_omissions`、`drug_stock_exit_independent` |
+| 53、56–59 | 相应主体或业务未确认，包括明确不属该范围，均不评价该主体。第55条在四类身份均未获肯定时也保留未决。 | `drug_distribution_outside` |
+
+第58条的两个输出分别针对原处方与后续处理。风险、必要性、医师身份及先后均由外部核定。例外成立不等于必须调配，也不代替处方核对。各项结果均不裁断整体经营许可或处罚。
+
+---
+
 ## 药品管理法第98、100、121条：假劣药认定与检验结论载明
 
 [《中华人民共和国药品管理法》](https://flk.npc.gov.cn/)（2019年8月26日修订，2019年12月1日施行，`cn_04_007`；核对日期 2026-12-15）。
@@ -24893,6 +25054,28 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 [《药品网络销售监督管理办法》](https://www.samr.gov.cn/cms_files/filemanager/samr/www/samrnew/samrgkml/nsjg/fgs/202209/W020220901560054930904.pdf#page=3)第 9 条对向个人网售处方药规定处方来源和实名要求。仅凭处方属性无法推出第 61 条禁售，未触及该款也不能推出可以网售。[《药品管理法实施条例》](https://www.mee.gov.cn/zcwj/gwywj/202601/t20260128_1142757.shtml)（2026-05-15 施行）第 46、59 条另涉高风险药品网络零售限制及制剂调剂审批，本模块未判断这些条件。
 
 增加赔偿仅列两种请求数额，不累加、不自动择高，不含损失赔偿。同一行为人、同一药品按同一认知时点核对，身份和明知由外部认定。请求条件未证实时两路均不报价。[最高人民法院食品药品惩罚性赔偿司法解释](https://www.court.gov.cn/zixun/xiangqing/440841.html)第 3、9–11 条涉及代购、请求权选择、生活消费及抗辩，个案适用另查。上述边界不作立法缺陷认定。
+
+---
+
+## 药品定价、购销与广告发布
+
+模块 `CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising`，命名空间 `CnLaw.Semantics.DrugAdministration.PricingAndAdvertising`。
+
+[《中华人民共和国药品管理法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_b73ec9dabb2d468281d6c994b4bcdaf8.html)（`cn_04_007`）于[2019-08-26 修订公布，2019-12-01 施行](https://wb.flk.npc.gov.cn/flfg/PDF/fbb725e9ab904c55b3d46cb9085bf8ed.pdf#page=1)。2026-12-19 核对市场监管总局正文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/药品管理法` 一致。检索 2026-08-28 以后的修改决定，未发现另有通过的新版本。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 85(1–2) | 市场调节价决定第1款定价原则及合理价格供药义务是否触发。即使不实行市场调节价，第2款仍分别查是否未制定、未标明零售价。 | `drug_pricing_routes` |
+| 86(1) | 向药品价格主管部门依法提供实际购销价格和购销数量缺一即有缺口。已提供价格而数量待核，结果待核。两项齐全也不推断其他资料齐全。 | `drug_price_data_gap` |
+| 87(1) | 医疗机构向患者提供所用药品价格清单和按规定如实公示常用药品价格分别核查。即使第86条两项已报且已给清单，未公示仍单独显示缺漏。 | `drug_disclosure_independent`, `drug_medical_reporting_channels` |
+| 88(1) | 同一笔药品购销中的利益往来，给予或收受任一成立，且利益属回扣或其他不正当利益，即满足行为与利益条件。每条记录限一次单向转移的一项利益。若同一方同时被记为给付方和收受方，或同一利益同时被记为回扣和回扣以外的不正当利益，保留要件结果，主体结论待核。 | `drug_trade_benefit`, `drug_trade_consistency` |
+| 89(1) | 核对广告主所在地省级人民政府确定的广告审查机关在发布前的批准。药品广告未经批准即禁止发布，实际发布才触及该禁令。批准待核且已发布时，两项均待核。 | `drug_ad_release_stages`, `drug_ad_no_prior_approval` |
+| 90(2) | 同一药品广告表述须涉及功效或安全性，并构成断言或保证。即使输入已批准，安全性保证仍命中内容禁令。 | `drug_claim_elements`, `drug_claim_excluded`, `drug_approval_content_separate` |
+| 90(3) | 非药品广告涉及药品宣传即命中本款。已有此类宣传但广告类别待核时，结果待核。 | `drug_promotion_class` |
+
+第85、86条和第88条第1款逐款列出药品上市许可持有人、药品生产企业、药品经营企业和医疗机构。任一身份确认即可。无一身份确认时，或第87条主体未确认为医疗机构时，模型不作结论。同一事实未查清或证据矛盾时填未定。必要条件已否或备选条件之一已成立时，其他未知项不妨碍该组判断。
+
+身份、履行情况、利益性质、有效批准和广告表述均由外部核实。已批准广告含安全性保证是合成检验场景。模型不判处罚或发布许可，不评价暴利等行为、合理用药管理、第88条第2款、第90条第1款及第2款推荐证明部分。
 
 ---
 
@@ -25414,6 +25597,31 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 食品进货查验、餐饮加工与消毒餐饮具交付
+
+模块 `CnLaw.Semantics.Administrative.FoodSafety.CateringChecks`，命名空间 `CnLaw.Semantics.FoodSafety.CateringChecks`。
+
+[《中华人民共和国食品安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html)（`cn_04_052`）于2025-09-12第三次修正并公布，[修改决定](https://wjw.yantai.gov.cn/art/2025/9/18/art_5683_2903928.html)自2025-12-01施行。2026-12-19核查，未检出2026-08-28以后通过的新修订。下列8处引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/食品安全法` 及市场监管总局正文一致。
+
+| 条款 | 事实与判断边界 | 定理 |
+| --- | --- | --- |
+| 53(1) | 食品经营者采购食品，须查验供货者许可证，并查验食品出厂检验合格证或其他合格证明。已查其他证明，许可证查验不明，结果待核。 | `food_incoming_documents` |
+| 53(3) | 实行统一配送的食品经营企业可由总部统一查验并记录。即使符合此条件，漏查许可证仍不满足第1款。 | `food_head_office_no_substitution` |
+| 54(1) | 食品经营者是否定期检查库存单独核对。变质或超过保质期均须及时清理。一项成立，另一项待核也触发。 | `food_stock_clearance` |
+| 55(1) | 餐饮服务提供者须制定并实施原料控制要求。两项都做到，仍不得采购不符合食品安全标准的食品原料。 | `catering_control_and_purchase` |
+| 55(2) | 餐饮服务提供者在加工中须检查待加工食品及原料。即使漏检，已发现第34条第6项所指情形仍不得加工或使用。另核该时点后是否仍加工或使用。 | `catering_discovery_independent` |
+| 56(2) | 餐饮服务提供者使用餐饮具时，清洗、消毒缺一即禁用。另核是否委托了不符合本法条件的对象。选对集中消毒单位也不能证明已经消毒。 | `catering_use_prohibition`、`catering_contractor_gap` |
+| 57(1) | 集中用餐单位食堂从供餐单位订餐，核对供餐方是否为取得相应食品生产经营许可的企业，另查食堂是否按要求查验所订食品。 | `catering_meal_source_and_check` |
+| 58(2) | 餐饮具集中消毒服务单位逐批检验。合格早于出厂才满足顺序要求，同时或晚于均不满足。确认无合格结论也不满足，顺序缺证则待核。随附消毒合格证明单独判断。 | `catering_batch_strict_order`、`catering_batch_adjacent`、`catering_batch_missing_order` |
+| 56(2)、58(2) | 先合格后出厂却漏附证明时，顺序符合、随证不符合。使用时只确认已清洗，消毒情况待核，使用禁令也待核。 | `catering_dispatch_not_use` |
+| 53–58 | 每次只查同一主体和业务。主体或场景明确不符、尚未核实时，该入口的个案输出均待核。 | `catering_scope_unresolved` |
+
+仅核表中选段。第54条的“超过”取严格超过，恰好届满不单独触发该条件。保质期状态、发现的转致情形、许可及受托资格均由外部核定。第58条以从0开始的事件序号表示先后。固定合格序号为1，出厂序号为0、1、2时依次为不满足、不满足、满足。同序须确证同时，时间记录精度不够时按缺证处理。
+
+未触发所查禁令不代表全面许可。模型不计算保存期限，不判断包装标注、处罚或赔偿。上述对照用于识别误读，未据此认定法律缺陷。
+
+---
+
 ## 食品销售许可、召回、复检与事故响应
 
 [《中华人民共和国食品安全法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202603/t20260325_4565776.html)（`cn_04_052`）于2025-09-12第三次修正，[自2025-12-01施行](https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202509/t20250916_1413570.html)。模块 `CnLaw.Semantics.Administrative.FoodSafety.Control`，命名空间 `CnLaw.Semantics.FoodSafety.Control`。下表仅列建模部分。11处引文均与官方网页、仓库固定镜像逐字核对一致。
@@ -25432,6 +25640,45 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 每次核同一事项。身份、因果、收悉、及时性及主管机关判断须外部核实。不同身份分别查，某项条件不成立不能推出免责。普通程序输入自收悉至申请依法计入的工作日数，起算日是否计入和调休须先核准。快检用同一时间轴上的精确秒值，申请早于收悉或时刻缺失时未决。两项上限按“内”包含本数处理，不推算日历日期。
 
 [食品经营许可和备案管理办法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_91a91c26ae464a2f898952d5b84f62c6.html)第4、5条另有规定。混合经营须先核定“仅销售”的范围，既有许可等免另行备案情形另查。[食品安全抽样检验管理办法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2025/art_dec8874a13a64e12b0d49ff8b3ff0bd6.html)第30–32条还涉及书面申请、不予复检和利害关系，合限不保证受理。[食品安全法实施条例](https://fgs.moa.gov.cn/flfg/202002/t20200217_6337174.htm)第42条另定复检费用预付和负担，第56、57条区分事故单位先行控制和监管部门接报处置。模型不据第87条推断复检免费，也不以监管部门接报作为事故单位先行控制的前提。
+
+---
+
+## 食品逐批检验与检验报告签章
+
+模块 `CnLaw.Semantics.Administrative.FoodSafety.InspectionReports`，命名空间 `CnLaw.Semantics.FoodSafety.InspectionReports`。
+
+[《中华人民共和国食品安全法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202603/t20260325_4565776.html)（`cn_04_052`）于2025-09-12第三次修正并公布，[自2025-12-01施行](https://www.cqrd.gov.cn/web/article/1418179770213404672/web/content_1418179770213404672.html)。2026-12-19核对，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/食品安全法` 一致。2026-08-28后检索到[市场监管总局对修订草案征求意见的反馈](https://www.samr.gov.cn/hd/zjdc/jgfk/art/2026/art_a2ebfc33cfb64200a0079de176c18e8b.html)，未检出已通过的新版本。
+
+| 条款 | 适用条件与判断边界 | 定理 |
+| --- | --- | --- |
+| 81(1) | 婴幼儿配方食品生产企业的每一出厂批次都须受检。已检不消除要求，确认未检才认定漏检，受检情况不明则漏检待核。 | `formula_batch_omission` |
+| 84(1) | 无特别规定时，食品检验机构须在开始检验前依法取得资质认定。另法适用或是否适用待查时，一般规则不给出准入结论。 | `food_recognition_timing` |
+| 85(1) | 实施检验的人须经机构指定并独立进行检验。只要确认有一项欠缺，即使另一项待核也不满足本款。 | `food_inspector_independence` |
+| 86(1) | 报告须有机构公章。检验人可签名、盖章或两者兼有，均不能替代公章。只核形式。 | `food_report_signatures` |
+| 89(1) | 食品生产企业对自产食品可自检，也可委托符合本法规定的机构。拟受托机构不合规不影响自检途径。即使两种途径都可用，第81条所涉批次仍可能漏检。 | `food_producer_route_limits`、`formula_routes_without_testing` |
+| 90(1) | 食品添加剂的机构检验分查实施方式和报告签章。检验人未独立实施时，即使报告形式齐备，实施方式仍不合要求。 | `additive_inspection_components`、`additive_form_without_independence` |
+| 81、84–86、89、90 | 各项分别核定主体与事项。主体不符、范围未明或范围证据矛盾时，该项返回未决。 | `food_inspection_scope_pending` |
+
+第89条所需的机构整体合规由外部核定，不能只凭第84条的事先认定推知。模型不判断报告效力、责任或另法内容。未知事实保留未决，其他事实已足以确定该项结果时除外。
+
+---
+
+## 食品标签、上市销售与食品推荐
+
+模块 `CnLaw.Semantics.Administrative.FoodSafety.LabelSales`，命名空间 `CnLaw.Semantics.FoodSafety.LabelSales`。
+
+[《中华人民共和国食品安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html)（`cn_04_052`）于2025-09-12第三次修正，[自2025-12-01施行](https://www.moe.gov.cn/jyb_xwfb/s6052/moe_838/202509/t20250916_1413570.html)。2026-12-19逐字核对市场监管总局正文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/食品安全法` 一致。下表仅列所建模的要件。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 67(2)–(3) | 专供婴幼儿或其他特定人群的主辅食品只列主要营养成分、漏列含量，满足第2款缺项条件。个案另查同一事项有无食品安全国家标准特别规定。有则采用外部按该标准核定的结果，无则用第2款，适用依据未明则待核。 | `nutrition_omission`、`nutrition_standard_priority` |
+| 68 | 食品经营者销售散装食品，在所查容器、外包装位置已标生产批号和保质期，即使没标生产日期也通过这两项检查。缺保质期则仍有缺项。其他信息与位置是否合规另查。 | `bulk_label_gap` |
+| 70 | 食品添加剂须有标签、说明书和包装。任一确定缺失即有缺项，即使另一项尚未核实。只查首句。 | `additive_media_gap` |
+| 71(3) | 食品或食品添加剂与标签、说明书任一内容不符即触发本款禁售。添加剂缺说明书，标签相符时，说明书无法比对，禁售条件待核。改为标签不符则触发禁售。 | `food_mismatch_bar`、`additive_absence_vs_mismatch` |
+| 72 | 对食品经营者的同一次销售，逐项核对警示标志、警示说明和注意事项。标签是否标出决定该项要求是否适用。销售方式符合警示标志仍可能违反注意事项。 | `food_notice_effect`、`food_notices_coexist` |
+| 73(2) | 仅查末句。消费者组织向消费者推荐食品，即使不收费，采用其他牟利方式仍在禁止之列。两种方式均明确不存在才排除该次推荐的这一条件。 | `consumer_food_promotion` |
+
+每次核对同一产品和交易。相互冲突的证据由外部核实，不能确定的事实记为待核。第67条第2款单列条文条件，个案判断须先确认适用对象。第72条把销售方式与所查要求的内容单独比较，第73条把拟用或实际采用的方式与是否已经推荐分开核实。否定结果只排除所查条件，不判定处罚或赔偿。
 
 ---
 
@@ -35149,6 +35396,24 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 行政诉讼中谁来证明损害，法院能否调取和使用证据？
+
+模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.EvidenceControl`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.EvidenceControl`。
+
+[《中华人民共和国行政诉讼法》](https://www.stats.gov.cn/gk/tjfg/xgfxfg/202503/t20250306_1958903.html)（`cn_09_002`）2017-06-27 第二次修正，2017-07-01 施行。国家统计局所载下列引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/行政诉讼法` 一致。
+
+| 条.款 | 判断边界 | 证明 |
+| --- | --- | --- |
+| 33.2、43.3 | 即使法庭审查属实，以非法手段取得的证据仍不得作为定案根据。取得手段未明且已审查属实，两项检查的综合结果待核。 | `factual_basis_checks` `illegality_blocks_basis` `factual_basis_pending` |
+| 38.2 | 行政赔偿、补偿案件中，原告无法就损害举证且原因在被告，才转由被告承担举证责任。原因排除则仍由原告举证。 | `damage_shift_test` `damage_shift_unresolved` |
+| 39 | 法院可要求当事人提供或补充证据。仅要求补充也在范围内，对象身份未明时该项授权待核。 | `party_demand_scope` |
+| 40 | 法院向有关行政机关、其他组织或公民调取证据时，若为证明行政行为合法，且被告作出行为时未收集该证据，则禁止调取。即使法院可以要求当事人补证，这项禁令仍成立。 | `legality_collection_bar` `judicial_collection_scope` `supplement_without_collection` |
+| 42 | 可能灭失或以后难以取得，任一风险即可。拟申请人的诉讼参加人身份未明时，申请资格待核，法院仍可主动保全。 | `preservation_motion_scope` `preservation_court_scope` `preservation_without_verified_applicant` |
+
+每次核对同一项证据。举证不能与归因分别核实。记录同时称原告能举证、被告导致其无法举证时，双方责任分配均待核。法院的权限只就所引条文判断，超出授权范围不推断其他依据下也无权。调取目的、原有收集情况、风险、真实性及取证手段由外部核实。两项定案检查均通过，仍不能推出法院必须采纳。
+
+---
+
 ## 行政诉讼中的复议后起诉、立案补正与上一级救济
 
 [《中华人民共和国行政诉讼法》](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_58ff765df1624075b6da5507fe438b38.html)（cn_09_002），[2017-06-27 修正，2017-07-01 施行](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=3&secFutrsLawId=746126805381630242)。2026-12-17 核对，所用六条与仓库固定镜像一致。
@@ -35169,6 +35434,55 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 [最高人民法院行政诉讼法解释](https://www.court.gov.cn/zixun/xiangqing/80342.html)（2018-02-08 施行）第53、55–57、64、67条区分尚不能判断、补正、复议程序与被告识别。[登记立案规定](https://www.court.gov.cn/fabu/xiangqing/14175.html)（2015-05-01 施行）第7条明确按期补正的起算点。[起诉期限解释](https://www.court.gov.cn/zixun/xiangqing/498801.html)（2026-05-01 施行）第1、6条要求另核期限。应告未告转查前述解释第64条第1款的知悉起算与1年上限，本专题不计算该期限。
 
 按同一当事人和同一轮审查输入依法计入日数，外部核实起算、扣除、顺延及主体资格。复议进行中、拒绝补正、补正后仍不符合条件及不予立案裁定的上诉另核。第52条未另设统一天数，应处理时点按具体程序核定。上一级可自行立案审理或指定其他下级法院，模型不替法院选择。未发现足以主张立法缺陷的依据，逐条原文与规则的独立对照及法学复核待开展。
+
+---
+
+## 行政诉讼应向哪家法院起诉，受移送法院有异议怎么办？
+
+模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.Jurisdiction`。
+
+[《中华人民共和国行政诉讼法》](https://wb.flk.npc.gov.cn/flfg/PDF/23d1a3847d2440d88dda4ccc34f39ef2.pdf#page=3)（`cn_09_002`）第二次修正于 2017-06-27 [公布](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=3&secFutrsLawId=746126805381630242)，自 2017-07-01 施行。[2026-08-28 现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列此版。至 2026-12-19 检索未见此后通过的新修正或修订。全国人大常委会公报第 538 页所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/行政诉讼法` 一致。
+
+| 条款 | 同案中的事实和判断 | 定理 |
+| --- | --- | --- |
+| 18.1 | 原机关所在地独立成立。仅有复议机关所在地联系时，还须经过复议。 | `venue_review_basis` |
+| 19 | 对限制人身自由的行政强制措施不服起诉，原告或被告所在地任一联系即可。仅一地已证实时，另一地待核不影响结果。 | `venue_liberty_alternatives` |
+| 20 | 须因不动产起诉且该院在不动产所在地。即使原机关和复议机关均在该地，也不能替代不动产所在地要件。 | `venue_property_pair`, `venue_distinct_grounds` |
+| 21 | 有权法院共 2 家、只向 1 家起诉时，原告有选择权。向至少 2 家有权法院起诉时，由最先立案者管辖。证明另核对了 3 家的情形。院数缺失时利用已知下界。 | `venue_two_counts`, `venue_partial_counts`, `venue_inconsistent_register`, `venue_one_two_three` |
+| 22 | 受理后发现无权，首次应移送有权院。受移送院应受理，认为无权则须报上级指定且不得自行再移送。受移送身份未核时，已受理且认为无权仍不足以选择路径。 | `venue_initial_transfer`, `venue_recipient_duties`, `venue_no_second_transfer` |
+| 23.1 | 有管辖权但因特殊原因不能行使，由上级指定，无须另有争议。 | `venue_special_inability` |
+| 23.2 | 法院间有争议应先协商，协商不成才报共同上级指定。协商结果未核时，报请待核。 | `venue_common_superior`, `venue_consultation_before_referral` |
+| 24.1 | 下级管辖的一审行政案件，上级有权审理。 | `venue_superior_power` |
+| 24.2 | 同一案件中，下级认为需要上级审理或指定管辖即可报请决定。两种需要均否时，本款报请依据不成立，上级审理权仍在。 | `venue_lower_request`, `venue_independent_hearing` |
+
+第 18 至 20 条逐院核对各项地域联系。级别、跨区安排（第 18 条第 2 款）、特别规则的适用和最终有权法院名单另核。同一法院有多项联系也只算 1 家。依[最高人民法院适用本法的解释](https://www.court.gov.cn/zixun/xiangqing/80342.html)（2018-02-08 施行）第 8、9 条，原告所在地可包括被限制人身自由地，因不动产起诉须核对行政行为导致的物权变动，已登记看登记簿，未登记看实际所在地。这些认定及同一事实下合并挑战多种措施的适用均由外部核实。
+
+第 21 条两处“两个以上”均含 2。将有权法院分为已向其起诉和其余两组，分别计数。最先递状不保证最先立案，次序不清时暂不确定管辖法院。若已确认某院最先立案，即使第一组总数不详，也至少有 1 家，再有 1 家其余有权法院即足以确认选择权。
+
+事实分成立、否定、待核。否定只针对该项依据。起诉所及有权法院数为 0 却确认其中一家最先立案，或否认法院间争议却确认该争议协商不成，相关一对输出均待核。这是证据处理约定。义务触发不证明已经履行，报请许可也不决定上级如何处理。
+
+---
+
+## 行政许可争议的受案范围、级别管辖与庭审保障
+
+模块 `CnLaw.Semantics.Procedural.AdministrativeLitigation.LicensingJurisdiction`，命名空间 `CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction`。
+
+[《中华人民共和国行政诉讼法》](https://wb.flk.npc.gov.cn/flfg/PDF/23d1a3847d2440d88dda4ccc34f39ef2.pdf)（`cn_09_002`）于 2017-06-27 第二次修正，[2017-07-01 施行](https://www.court.gov.cn/zixun/xiangqing/478981.html)。2026-12-19 核对[官方全文](https://gdca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_58ff765df1624075b6da5507fe438b38.html)，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/行政诉讼法` 一致。检索未见 2026-08-28 后通过的新修订。
+
+| 条款项 | 如何核对 | 定理 |
+| --- | --- | --- |
+| 12.1.3 | 公民、法人或者其他组织申请许可后遭拒或法定期内未获答复，任一即符合本项。不服其他许可决定可单独成立。否认申请却确认对该申请拒绝或逾期未答复，整组记录待核。 | `licence_ground_yes`、`licence_ground_no`、`licence_inconsistent_application` |
+| 13.1.4 | 分别输出最终裁决排除事由和许可事由能否通过这一项审查。固定行为种类相符，法律依据从否定变为未核、再到成立时，已成立的许可事由依次通过、待核、不通过。 | `licence_finality_results`、`licence_silence_finality` |
+| 15.1.2、15.1.3 | 海关处理或在中院辖区内属重大、复杂案件，各自足以成立中院管辖依据。 | `licence_intermediate_routes` |
+| 16 | 高院另查本辖区和该层级的重大、复杂标准。 | `licence_higher_limits` |
+| 14 | 第一审行政案件仅在特别依据均否定时按基层一般规则分流。中院和高院依据可以同时检出。两者均否定时，其他特别依据未查清仍待核。 | `licence_basic_residual`、`licence_concurrent_grounds`、`licence_basic_pending` |
+| 3.3 | 被诉行政机关负责人不能出庭才转入委托相应工作人员出庭的义务。已委托消除未委托状态，不能证明实际到庭。主体错误或未核时各项待核。 | `licence_appearance_switch`、`licence_wrong_capacity` |
+| 9.2 | 少数民族聚居或多民族共同居住即触发法院使用当地民族通用语言、文字的义务。分别检查审理和发布法律文书时有无遗漏。 | `licence_language_dual` |
+| 9.3 | 即使两类地区条件均不成立，法院仍须为不通晓当地民族通用语言、文字的诉讼参与人提供翻译。另查是否应提供而未提供。 | `licence_translation_gap`、`licence_translation_independent` |
+
+各阶段分别核对。同一申请可先逾期后遭拒。期限是否届满由外部核定。矛盾记录待核是证据处理约定。通过所选受案条项不能推出立案，管辖判断另以第一审行政案件为对象。第 15 条第 1、4 项及其他特别依据由外部核定。模型不在多个依据间指定法院。
+
+[最高人民法院适用本法的解释](https://www.court.gov.cn/zixun/xiangqing/80342.html)第 2、5 条供核定法律层级和中院辖区重大、复杂标准。[负责人出庭应诉规定](https://www.court.gov.cn/zixun/xiangqing/238121.html)第 8、9 条供核定不能出庭及证明材料。仅作输入核查指引。合成对照不主张现实案件存在最终裁决或管辖冲突。独立原文与规则对照、法学复核待开展。
 
 ---
 
