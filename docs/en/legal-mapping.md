@@ -7487,6 +7487,25 @@ Reviewers must establish eligibility, jurisdiction, suitability, the notice inte
 
 ---
 
+## Withdrawal from an election committee and voting by proxy
+
+Module `CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts`, namespace `CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts`.
+
+The [Organic Law of the Urban Residents' Committees](https://sfj.gz.gov.cn/ztlm/fzxc/xfks/content/post_10879159.html) (`cn_02_016`) was revised on 2025-10-28 and took effect on 2026-01-01 under Article 50. The Guangzhou justice bureau text and paragraph locations in Constitutional.S016 were checked on 2026-12-21. This model uses the revised edition in `residentsFamily`.
+
+When a close relative is nominated, an election committee member must withdraw from that committee. If someone later asks the member to vote by proxy, Article 19(4) asks whether the proxy personally is a candidate. The relative's nomination alone does not trigger that prohibition.
+
+| Provision | Rule and boundary | Theorems |
+| --- | --- | --- |
+| Art. 15(3) | For an election committee member, nomination of the member or a close relative triggers the duty to withdraw. Actual withdrawal is a separate question. | `withdrawal_iff` |
+| Art. 18 | Nomination by the community Party organization and joint nomination by at least ten voters are independent routes. Even where the route qualifies, any of four bars suffices. These cover expulsion from the Party, criminal punishment, using criminal gangs for illegal activity, and organizing or taking part in unlawful religious or cult activities. | `nomination_source_iff`, `candidate_bar_iff` |
+| Art. 19(4) | A voter away during the election authorizes another community voter in writing. A third principal reaches the cap. A fourth exceeds it. A proxy who is a candidate or an election by residents' delegates rules out proxy voting even when the count is missing. | `proxy_conditions_iff`, `relative_and_proxy_boundary` |
+| Art. 19(4) | For an existing proxy arrangement, check both parties against the lists published by the election committee. | `publication_iff` |
+
+Count distinct persons in the same election. Verify kinship, nominations, actual candidate status and voter qualification separately. Missing evidence leaves the conclusion open unless another fact settles it. Positive recommendation criteria, candidate numbers and meetings under Article 18 remain outside scope. Article 14 distinguishes household representatives from residents' delegates. Household representatives' eligibility, local election rules and overall election validity require separate review.
+
+---
+
 ## One seat in a further direct election: when can two candidates meet the floor and tie?
 
 The [Electoral Law of the National People's Congress and Local People's Congresses](https://www.jsrd.gov.cn/zt/d_xxrdhjxj/flwj/202610/t20261008_1363205.shtml) was amended for the seventh time on 17 October 2020, [effective 18 October](https://wb.flk.npc.gov.cn/flfg/PDF/806564dfba8d4e23bf132d25a01035fe.pdf). The [tally module](../../CnLaw/Semantics/Constitutional/Election/SingleSeat.lean) uses namespace `CnLaw.Semantics.SingleSeatElection`. The theorem `source_locations` checks paragraph locations in the national skeleton `Constitutional.S002`.
@@ -32962,6 +32981,32 @@ Module `CnLaw.Semantics.Economic.CertifiedPublicAccountant.Amendment2026` · nam
 
 ---
 
+## Origin findings, interim tariff rates and refund deadlines
+
+[Statutory text](https://www.mof.gov.cn/jrttts/202404/t20240429_3933790.htm) (edition effective 2024-12-01, `cn_05_066`)
+
+Module and namespace: `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence`.
+
+The proofs separate an affirmative finding of unclear origin from an unresolved inquiry. They distinguish an unverified interim rate from an absent one and test the separate clocks for a refund.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 11](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L14) | A special rule controls. Without it a failed candidate requires both failure of the wholly obtained route and failure of the multi-origin route. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.origin_failure` |
+| [Art. 12](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L23) | All three grounds must fail to exclude this rate. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.mfn_excluded` |
+| [Art. 12](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L28) | Either a failed scope test or a failed compliance test defeats the corresponding route independently. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agreement_failures` |
+| [Art. 12](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L33) | An affirmative finding of unclear origin or a known origin outside the first three paragraphs is necessary and sufficient. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_available` |
+| [Art. 12](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L38) | Only a known origin within the covered territories rules out ordinary eligibility. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_excluded` |
+| [Art. 13](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L42) | With unverified interim data only the ordinary route returns a rate. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.interim_unknown` |
+| [Art. 13](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L52) | A reduction requires a lower interim rate or, if absent, a lower most-favoured-nation rate. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.treaty_reduction` |
+| [Art. 13](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L59) | When the interim rate is higher it replaces the MFN and export rates but leaves preferential and treaty rates unchanged. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.higher_interim` |
+| [Art. 51](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L66) | Failure of written form or more than three years since payment excludes this application. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.filing_failure` |
+| [Art. 51](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L72) | Either confirmed delay beyond thirty days from acceptance suffices even when the other date is missing. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agency_failure` |
+| [Art. 51](../../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L81) | Only an established excess beyond three months from receipt defeats this handling deadline. | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.handling_failure` |
+
+Rates have a common positive denominator and zero is a valid rate. The refund model presupposes an eligible taxpayer and overpayment. The inputs count legal periods from the stated triggers, without computing any amount due.
+
+---
+
 ## Customs duty rates, collection and remedies
 
 [Tariff Law of the PRC](https://www.mof.gov.cn/jrttts/202404/t20240429_3933790.htm) · cn_05_066 · adopted 2024-04-26 · effective 2024-12-01 · [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=22). The selected text matches the pinned mirror.
@@ -36207,6 +36252,26 @@ A tourist in danger may request assistance while also having a duty to cooperate
 | 9, 11, 12, 13, 15, 16 | Without confirmed status, the corresponding assessment remains open. For example, uncertain outbound status cannot clear either conduct check. | `traveller_scope_unresolved` |
 
 Status includes applicability of the law. Facts are assessed externally, with unresolved conflicting evidence recorded as unknown. A negative result concerns only the condition tested. Article 13 covers only resources and ecology here. Article 15 paragraph 1 disclosure and warning duties are outside this model. An actual warning breach is assessed externally. The form and share of responsibility and any sanction require separate analysis.
+
+---
+
+## Can a domestic lessor rely on the general service rule for real estate abroad?
+
+[Value Added Tax Law of the People's Republic of China](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html) (`cn_05_067`, adopted 2024-12-25, effective 2026-01-01), Articles 3, 4 and 6. Determine domestic consumption of services and intangibles separately under Article 4 of the [implementing regulations](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html).
+
+Consider two paid transactions by one domestic supplier, neither excluded by Article 6. A lease of foreign real estate follows the location of the property. The lessor's domestic status cannot make that transaction domestic. For another service within Article 4 item 4, a domestic seller suffices even if consumption is abroad. Tax relief is a separate question.
+
+Module `CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies`, namespace `CnLaw.Semantics.ValueAddedTax.DomesticSupplies`.
+
+| Provision | Facts and result | Theorems |
+|---|---|---|
+| 4, items 1–4 | The four transaction categories correspond to items 1 to 4. Classify the transaction first, then evaluate the relevant facts. Check dispatch or location for goods. Only location matters for sales and leases of real estate and transfers of natural resource use rights. Check issuance or seller for financial products, and consumption or seller for remaining services and intangibles. Either confirmed alternative suffices. Both must be negative to rule out domestic status. | `fixed_location`, `alternative_places` |
+| 6, items 1–4 | Employee services for wages from the employer, administrative or public institution fees or government funds, lawful expropriation or requisition compensation and deposit interest are excluded. One confirmed ground suffices. With none confirmed and some unresolved, exclusion is pending. | `exclusion_yes`, `exclusion_no`, `exclusion_pending` |
+| 3 paragraphs 1 and 2 with 4 and 6 | Given a classified transfer or service, check consideration, domestic status and exclusions. Wage services are excluded even if location is unknown. A paid domestic service with only wage status unresolved remains pending. | `ordinary_yes`, `ordinary_no`, `ordinary_pending`, `overseas_lease_vs_service`, `wages_override` |
+
+The model checks ordinary sales under Articles 3, 4 and 6 only. A positive result leaves special exclusions to be checked separately. For example, asset transfers in a restructuring meeting all four conditions in Section II(1) of [Ministry of Finance and State Taxation Administration Announcement No. 13 of 2026](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247494/content.html) fall outside VAT. The model cannot determine final taxability.
+
+First classify the unit's or individual's transfer of ownership of goods or real estate, provision of a service or transfer of ownership or use of an intangible, and identify the applicable location rule. Unknown classification cannot default to general services. A negative answer leaves imports and Article 5 deemed transactions to separate review. Rates, exemptions, withholding and tax due are outside scope.
 
 ---
 

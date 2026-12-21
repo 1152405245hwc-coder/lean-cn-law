@@ -15389,6 +15389,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ResidentsCommittee.Governance.turnout_unusable
 #print axioms CnLaw.Semantics.ResidentsCommittee.Governance.two_thirds
 #print axioms CnLaw.Semantics.ResidentsCommittee.Governance.vacancy_route
+-- CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts
+#print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.candidate_bar_iff
+#print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.nomination_source_iff
+#print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.proxy_conditions_iff
+#print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.publication_iff
+#print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.relative_and_proxy_boundary
+#print axioms CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts.withdrawal_iff
 -- CnLaw.Semantics.Constitutional.StandingSupervision.Motions
 #print axioms CnLaw.Semantics.StandingSupervision.admission_iff
 #print axioms CnLaw.Semantics.StandingSupervision.ballot_iff
@@ -17536,6 +17543,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CustomsDuty.Collection.security_iff
 #print axioms CnLaw.Semantics.CustomsDuty.Collection.treaty_switch
 #print axioms CnLaw.Semantics.CustomsDuty.Collection.unresolved_review
+-- CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agency_failure
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agreement_failures
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.filing_failure
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.handling_failure
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.higher_interim
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.interim_unknown
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.mfn_excluded
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_available
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_excluded
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.origin_failure
+#print axioms CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.treaty_reduction
 -- CnLaw.Semantics.Economic.Cybersecurity.Operations
 #print axioms CnLaw.Semantics.Cybersecurity.Operations.annual_count
 #print axioms CnLaw.Semantics.Cybersecurity.Operations.annual_edges
@@ -23367,6 +23386,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_stewardship_checks
 #print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_trade_routes
 #print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_warning_independent
+-- CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.alternative_places
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.exclusion_no
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.exclusion_pending
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.exclusion_yes
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.fixed_location
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.ordinary_no
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.ordinary_pending
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.ordinary_yes
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.overseas_lease_vs_service
+#print axioms CnLaw.Semantics.ValueAddedTax.DomesticSupplies.wages_override
 -- CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.checked_proof_iff
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.coincident_locations

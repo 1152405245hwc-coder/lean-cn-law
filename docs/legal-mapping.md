@@ -7515,6 +7515,25 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 居民选举委员会成员退出与委托投票
+
+模块 `CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts`，命名空间 `CnLaw.Semantics.Constitutional.ResidentsCommittee.ProxyConflicts`。
+
+[《中华人民共和国城市居民委员会组织法》](https://sfj.gz.gov.cn/ztlm/fzxc/xfks/content/post_10879159.html)（`cn_02_016`）于 2025-10-28 修订，依第50条自 2026-01-01 施行。2026-12-21 核对广州市司法局转载全文及全国库 Constitutional.S016 的款位，沿用 `residentsFamily` 的修订版。
+
+若一名居民选举委员会成员的近亲属被提名，成员须退出该委员会。此后有人想书面委托他投票，第19条第4款的候选人禁令看受托人本人是否为候选人。仅凭亲属获提名，不能断定他本人受这一禁令约束。
+
+| 条款 | 核验范围和边界 | 定理 |
+| --- | --- | --- |
+| 第15条第3款 | 先核居民选举委员会成员身份。本人或近亲属任一被提名即触发退出义务，是否已经退出另核。 | `withdrawal_iff` |
+| 第18条 | 社区党组织提名和至少 10 名选民联名各自足够。即使提名来源符合规定，被开除党籍、因犯罪受过刑事处罚、利用黑恶势力从事非法活动、组织或参加非法宗教或邪教活动中任一项成立，仍不得作为候选人。 | `nomination_source_iff`、`candidate_bar_iff` |
+| 第19条第4款 | 选举期间外出的选民书面委托本社区其他选民。受托人已接受两人委托时，新增一人恰达上限。若已有三人则不得再增加。受托人本人是候选人或者采用居民代表选举方式时，即使人数未知也可排除委托。 | `proxy_conditions_iff`、`relative_and_proxy_boundary` |
+| 第19条第4款 | 对已经成立的一组委托，逐一核对双方是否都列入居民选举委员会公布的名单。 | `publication_iff` |
+
+按同一场选举的不同人员计数。近亲属关系、提名、正式候选人身份和选民资格分别由外部核实。缺证时保留未定，除非其他事实足以决定相应结论。未核验第18条正面推荐标准、候选人名额及见面安排。第14条的每户派代表与居民代表选举分开处理，户代表是否具有相应选民身份仍须核实。具体地方办法和选举效力另核。
+
+---
+
 ## 县乡另行选举一席，什么时候两人都达线却分不出高低？
 
 [《中华人民共和国全国人民代表大会和地方各级人民代表大会选举法》](https://www.jsrd.gov.cn/zt/d_xxrdhjxj/flwj/202610/t20261008_1363205.shtml)于 2020 年 10 月 17 日第七次修正，[10 月 18 日起施行](https://wb.flk.npc.gov.cn/flfg/PDF/806564dfba8d4e23bf132d25a01035fe.pdf)。[计票模块](../CnLaw/Semantics/Constitutional/Election/SingleSeat.lean)使用命名空间 `CnLaw.Semantics.SingleSeatElection`。`source_locations` 核对全国层 `Constitutional.S002` 的款位。
@@ -30785,6 +30804,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 关税原产地认定、暂定税率与退税时限的证据边界
+
+[《中华人民共和国关税法》](https://www.mof.gov.cn/jrttts/202404/t20240429_3933790.htm)（2024-12-01 起施行的版本，`cn_05_066`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence`。
+
+没有查到原产地资料，和已经认定原产地不明，对普通税率有何区别？查实日缺失，但通知已超过三十日，能否判断海关按期办结这两项工作？
+
+分开检验原产地候选、税率资格与税率数值。区分暂定税率未核、确认不存在和确有数值。退税申请、查实并通知、办理手续各自保留独立起点。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第11条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L14) | 否定候选地 | 特别规则优先。无另规且非完全获得时，还须排除多地生产，或已确认多地生产并排除最后实质改变地。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.origin_failure` |
+| [第12条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L23) | 最惠国资格 | 三个来源均被否，才排除最惠国资格。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.mfn_excluded` |
+| [第12条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L28) | 协定与特惠 | 各自只需排除适用范围或规定条件之一，不能从一种资格直接推出另一种。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agreement_failures` |
+| [第12条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L33) | 普通税率资格 | 已经认定原产地不明，或已知原产地且在前三款地域以外，才确认本项。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_available` |
+| [第12条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L38) | 排除普通税率 | 只有原产地已知且不在前三款地域以外，才能排除普通税率。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.ordinary_excluded` |
+| [第13条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L42) | 暂定税率记录未核 | 未核时普通税率可确定，协定、最惠国、特惠和出口税率均待核。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.interim_unknown` |
+| [第13条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L52) | 协定税率严格降低 | 低于协定税率的比较对象在有暂定税率时为暂定税率，确认无暂定时才为最惠国税率。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.treaty_reduction` |
+| [第13条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L59) | 暂定税率更高 | 暂定税率严格高于基础数值时，最惠国和出口路径替代原值，特惠与协定路径保留原值。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.higher_interim` |
+| [第51条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L66) | 申请未满足 | 非书面或自缴款起超过三年，均排除本项申请条件。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.filing_failure` |
+| [第51条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L72) | 查实或通知逾期 | 从受理起任一行为确认超过三十日即不满足，即使另一个日期待核。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.agency_failure` |
+| [第51条](../CnLaw/Semantics/Economic/CustomsDuty/CollectionEvidence.lean#L81) | 办理手续超期 | 仅自收到通知起的办理用时超过三个月，才排除办理时限条件。 | `CnLaw.Semantics.Economic.CustomsDuty.CollectionEvidence.handling_failure` |
+
+限模型列明的原产地事实与税率类型。税率比较使用共同正分母，零税率是有效数值。退税假定主体及多缴事实已确认，以依法计入的年月日为输入，不推断实际应退金额。
+
+---
+
 ## 关税税率选择、征收程序与争议救济
 
 [《中华人民共和国关税法》](https://www.mof.gov.cn/jrttts/202404/t20240429_3933790.htm) · cn_05_066 · 2024-04-26 通过，2024-12-01 施行。参见[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=22)。所选条文与固定镜像一致。
@@ -34054,6 +34101,26 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 9、11、12、13、15、16 | 对应主体身份未确证时，该主体的判断待核。例如出境身份未明，不能据此确认两项禁令均未违反。 | `traveller_scope_unresolved` |
 
 主体资格包括本法适用性。事实由外部核定，证据冲突未解时将该事实记为待核。否定仅指所检查的条件不成立。第 13 条只取资源和生态两项，第 15 条第 1 款的告知和警示义务不在本次范围内，实际违反警示规定由外部核定。责任形式、份额和处罚另查。
+
+---
+
+## 境内销售方出租境外房产，能否直接按一般服务认定境内交易？
+
+[《中华人民共和国增值税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html)（`cn_05_067`，2024-12-25 通过，2026-01-01 施行）第3、4、6条。服务和无形资产的境内消费按[实施条例](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5246349/content.html)第4条另行核实。
+
+模块 `CnLaw.Semantics.Economic.ValueAddedTax.DomesticSupplies`，命名空间 `CnLaw.Semantics.ValueAddedTax.DomesticSupplies`。
+
+同一家境内企业有两笔有偿业务，均不涉及第6条。出租境外房产看不动产所在地，不能因出租人在境内就判为境内交易。对于第4条第4项适用的另一笔服务，即使消费在境外，境内销售方这一条件也足以成立境内联系。是否享有税收优惠还要另查。
+
+| 条款 | 事实与判断 | 定理 |
+|---|---|---|
+| 4 第1至4项 | 四种交易类别分别对应原文第一至四项。先核实类别，再判断有关地点和主体证据。货物查起运地或所在地。不动产销售、租赁及自然资源使用权转让只看标的所在地。金融商品查发行或销售方。其余服务及无形资产查消费或销售方。二选一时有一项确认就成立，均否才排除。 | `fixed_location`, `alternative_places` |
+| 6 第1至4项 | 同一笔给付属于员工为雇主提供服务所获工资薪金、行政事业性收费或政府性基金、依法征收征用补偿、存款利息任一类，即不征税。无一确认但仍有待查项时，本条适用待核。 | `exclusion_yes`, `exclusion_no`, `exclusion_pending` |
+| 3 第1、2款，结合4、6 | 对已分类的转让或服务，查有偿、境内及排除事项。工资薪金服务可直接排除，即使地点仍不明。对有偿境内服务，若只剩工资性质未明，结论待核。 | `ordinary_yes`, `ordinary_no`, `ordinary_pending`, `overseas_lease_vs_service`, `wages_override` |
+
+仅核第3、4、6条的普通销售条件。即使境内有偿销售不涉及第6条的四类排除事由，仍须另查特别不征税规定。例如，符合[财政部、税务总局公告2026年第13号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5247494/content.html)第二条第（一）项全部四项条件的资产重组，涉及的资产转让不征收增值税。不能据此模型直接认定最终应税。
+
+单位或个人是否转让货物、不动产的所有权，提供服务，或转让无形资产所有权、使用权，及所属地点规则，须先由外部核实。类别未定不能默认归入一般服务。否定普通销售后仍须另查进口和第5条视同交易。本专题不判断税率、免税、扣缴或实际税额。
 
 ---
 
