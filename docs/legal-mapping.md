@@ -23718,6 +23718,26 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+## 受托人暂时不能请求报酬，还能就垫付的费用优先受偿吗？
+
+[《中华人民共和国信托法》](https://www.shanghai.gov.cn/nw4198/20200813/0001-4198_206.html)（cn_03_016）于 2001-04-28 公布，2001-10-01 施行。核对日为 2026-12-21。
+
+模块 `CnLaw.Semantics.CivilCommercial.Trust.Compensation`，命名空间 `CnLaw.Semantics.Trust.Compensation`
+
+受托人已有报酬约定，因违背管理职责造成信托财产损失，尚未恢复原状或赔偿。他还用个人资金垫付了一笔独立的、正常处理信托事务所需的费用。第36条暂时禁止请求报酬，第37条仍允许就该笔费用对信托财产优先受偿。若垫付的其实是该失职行为造成的对外债务，结果随之改变。
+
+| 条款 | 判断和对照 | 定理 |
+| --- | --- | --- |
+| 第35条 | 文件没有约定给付时，经信托当事人协商达成的有效补充约定可以提供依据。两者均无则不得收取。已有依据也要另有调整合意才能增减数额。 | `art35_basis`、`art35_adjustment` |
+| 第36条 | 违反目的处分单列。违背管理职责或处理不当须分别核查是否造成信托财产损失。结合第22条第1款，恢复原状或赔偿任一完整实现，均可解除本次事由的限制。解除限制不产生报酬约定。 | `art36_bar`、`art36_request` |
+| 第37条第1、2款 | 依次核对信托财产承担、固有财产承担和先付优先受偿。正常费用由信托财产承担。虽已先付，但对外债务是否由失职或处理不当造成仍待核，三项均待核。受托人自身损失未查出归责事由时，不能反推出由信托财产承担。 | `art37_expense`、`art37_own_loss`、`art37_debt`、`art37_priority`、`art37_separate_advance` |
+
+每次核对同一受托人的一项请求和一笔已分类的负担。约定效力、因果关系、实际先付和对应补救须另查。任一已确定的禁止事由未补救时，即使报酬约定待核，也不能据此请求。没有先付就不产生本条优先权，即使债务成因待核也一样。
+
+限普通信托，未计算金额、履行期或多项请求的受偿顺序。终止后的留置和请求对象见[终止后的权利归属与清算](mapping/civil-commercial/trust-termination-transfer.md)。本专题不判断特别监管要求或个案最终给付。
+
+---
+
 [《中华人民共和国信托法》](https://www.shanghai.gov.cn/nw4198/20200813/0001-4198_206.html)于 2001 年 4 月 28 日通过，2001 年 10 月 1 日施行。核验第 22、23 条和第 49 条第 2 款。模块 `CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies`，定理前缀 `CnLaw.Semantics.Trust.DispositionRemedies`。
 
 同一信托、同一受托人、同一项行为分别核对三条救济路径。第 22 条第 1 款前段允许委托人要求受托人恢复原状或赔偿，有相应处分时可申请法院撤销该处分。后段按受让人逐人判断返还或赔偿义务，不以已有撤销裁定为前提。明知要核对接受时的实际认知，仅应知或事后才知均不足。各项依据成立不表示法院一定支持，也不判断实际履行、赔偿数额或多项给付能否并用。
@@ -30482,6 +30502,34 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 **混合决定的检验。** 同一决定涉及两类收支，按字面可同时满足两款。条例58.1列明审计法第18、19条及条例第19条的监督依据，条例59将可提请裁决的决定排除在其他决定之外。模型按整项决定核对。属于前述范围时走政府裁决，确定不属于时走复议或诉讼。监督依据未知，或对应的收支内容未获确认时，两个综合判断都未决。需复核的是混合文书中各事项能否分别构成决定。模型不自动拆分，也不据此认定立法缺陷。
 
 条例第35、37条的查询和封存手续、封存期限、第58条的裁决期限及个案受理不在证明范围。条例使用待登记标识。逐条原文与规则的独立机器对照和法学复核尚待开展。
+
+---
+
+## 银行监管审批、整改解除与人身财产措施的适用边界
+
+[《中华人民共和国银行业监督管理法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=12539)（2007-01-01 起施行的版本，`cn_05_035`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence`。
+
+尚无验收日期，能否以整改报告日计算解除措施是否超期？出境损失条件不成立时，司法财产限制的申请条件是否也随之排除？
+
+在监管适用范围已核实的前提下，区分设立与变更、审批与备案、书面形式与时限。分别刻画解除、接管及两种限制措施的否定条件，检验风险和逾期两条路径。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第17条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L14) | 排除股东审查路径 | 须先排除设立，再排除变更或确认两个比例均不足。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.review_excluded` |
+| [第18条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L24) | 审批备案分流 | 仅已指定的程序缺失才被否定，另一程序履行不能替代。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.procedure_failure` |
+| [第22条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L31) | 三档决定时限 | 按事项选六个月、三个月或三十日，只有对应档的实测用时超限才否定按时。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_decision` |
+| [第22条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L38) | 书面与说明理由 | 非书面即不满足，已知不批准且未说明理由也足以排除。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.form_failure` |
+| [第37条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L43) | 风险读法分歧 | 已违规、批准且未逾期时，风险一成一否恰使累积读法否定而择一读法成立。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.risk_split` |
+| [第37条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L49) | 逾期未改独立触发 | 已违规、批准且逾期未改时，两种读法均无需继续确认风险。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.overdue_suffices` |
+| [第37条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L54) | 解除义务不成立 | 未采取措施、未完成验收或未符合审慎要求均可否定本项解除义务。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.release_excluded` |
+| [第37条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L59) | 三日解除超期 | 措施、验收完毕与合规均成立，且自验收完毕超过三日，才能明确否定按期解除。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_release` |
+| [第38条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L69) | 信用危机路径 | 现实和可能危机均被排除，或严重影响条件被排除，才否定共同介入条件。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.takeover_excluded` |
+| [第40条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L74) | 共同门槛 | 期间、责任身份或批准被否才排除申请司法财产限制，出境损失不参与。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.property_excluded` |
+| [第40条](../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L79) | 出境损失额外门槛 | 共同条件成立而重大损失被否，恰使出境条件被排除但财产申请条件成立。 | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.exit_only_failure` |
+
+只判断各项条件，不推导实际接管、出境限制或司法裁定。比例比较、报告与验收事实、审批权限和日期换算均由外部确认。第三十七条并列风险分别保留累积与择一读法。
 
 ---
 

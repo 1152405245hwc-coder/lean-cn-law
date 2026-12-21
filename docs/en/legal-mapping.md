@@ -25731,6 +25731,26 @@ Suppose the roster lists A and B and the instrument assigns separate tasks. A th
 
 ---
 
+## May a trustee recover an advance while a fee claim is barred?
+
+The [Trust Law of the PRC](https://www.shanghai.gov.cn/nw4198/20200813/0001-4198_206.html) (cn_03_016) was promulgated on 2001-04-28 and took effect on 2001-10-01. Text checked on 2026-12-21.
+
+Module `CnLaw.Semantics.CivilCommercial.Trust.Compensation`, namespace `CnLaw.Semantics.Trust.Compensation`
+
+A trustee has an agreed fee but has caused loss to the trust property through a breach of management duties. Neither restoration nor compensation has occurred. The trustee has separately advanced personal funds for an ordinary trust expense. Article 36 bars the fee demand while Article 37 still gives priority for that expense against the trust property. The result changes if the payment settled a debt to a third party caused by that breach.
+
+| Provision | Rule and comparison | Theorems |
+| --- | --- | --- |
+| Art. 35 | Where the instrument is silent, a valid supplementary agreement reached by the parties may supply the fee basis. Neither agreement means no fee. Adjusting an existing fee requires separate consent. | `art35_basis`, `art35_adjustment` |
+| Art. 36 | Disposition contrary to the trust purpose stands alone. Breach of management duties and improper handling each require a causal link to loss. Reading Art. 22(1) together with Art. 36, full restoration or compensation removes the bar for that incident. Removing the bar creates no fee agreement. | `art36_bar`, `art36_request` |
+| Art. 37(1)–(2) | The three results concern the trust property, personal property and priority for an advance. Ordinary expenses fall on the trust property. For an advanced third-party debt whose connection to misconduct remains unresolved, all three results remain open. Failure to establish misconduct for a trustee’s own loss does not place that loss on the trust property. | `art37_expense`, `art37_own_loss`, `art37_debt`, `art37_priority`, `art37_separate_advance` |
+
+Assess one demand and one classified item for the same trustee. The validity of agreements, causation, personal payment and corresponding remedies require independent findings. A known unresolved breach triggering the bar defeats the demand even when the fee agreement remains uncertain. Without an advance, priority is unavailable even if the cause of the debt remains open.
+
+The model covers ordinary trusts and leaves amounts, due dates and competing priorities open. See [entitlement and accounting after termination](mapping/civil-commercial/trust-termination-transfer.md) for retention and the addressee of the claim. Special regulatory rules and final payment in an individual case remain outside scope.
+
+---
+
 The [Trust Law of the People’s Republic of China](https://www.shanghai.gov.cn/nw4198/20200813/0001-4198_206.html) was adopted on 28 April 2001 and took effect on 1 October 2001. This model covers Articles 22, 23 and 49(2). The module is `CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies`. The theorem prefix is `CnLaw.Semantics.Trust.DispositionRemedies`.
 
 For one trust, trustee and incident, Article 22(1) distinguishes three remedies. The settlor may seek restoration or compensation from the trustee and may ask a court to revoke a corresponding disposition. Each transferee’s duty to return the property or compensate is assessed separately without requiring a prior revocation order. Actual knowledge at acceptance matters. Constructive knowledge alone or learning later is insufficient. The model leaves court outcomes, performance, amounts and concurrent recoveries open.
@@ -32657,6 +32677,32 @@ Module and namespace `CnLaw.Semantics.Economic.Audit.Procedure`. Assess one act 
 **Mixed decisions.** Both textual conditions may hold. Regulation 58.1 identifies supervision under Law articles 18 and 19 and regulation 19. Regulation 59 excludes decisions eligible for adjudication from the residual route. For a single mixed decision, inclusion leads to government adjudication and confirmed exclusion to reconsideration or litigation. An unknown basis or unconfirmed corresponding subject matter leaves both combined results undetermined. Whether parts of one document constitute separate decisions needs legal review. The model neither splits them automatically nor establishes a legislative defect.
 
 The proofs omit inquiry and sealing formalities under regulations 35 and 37, sealing periods, adjudication deadlines under regulation 58 and individual admissibility. The regulations use a pending identifier. Independent machine comparison against extracted norms and legal review remain pending.
+
+---
+
+## Evidence needed to rule out banking supervisory powers
+
+[Statutory text](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=12539) (edition effective 2007-01-01, `cn_05_035`)
+
+Module and namespace: `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence`.
+
+These proofs distinguish establishment from a change of ownership, approval from filing and written form from timeliness. They identify the missing or adverse facts that matter to supervisory intervention.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 17](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L14) | Formation must be excluded. Either no change occurred or both percentages are below the threshold. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.review_excluded` |
+| [Art. 18](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L24) | Only failure on the selected route counts. Completing the other route cannot cure it. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.procedure_failure` |
+| [Art. 22](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L31) | Failure requires an observed excess in the relevant six-month, three-month or thirty-day class. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_decision` |
+| [Art. 22](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L38) | A nonwritten decision or known refusal without reasons defeats the form requirement. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.form_failure` |
+| [Art. 37](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L43) | For an approved response to a breach before default, opposite risk findings separate both readings. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.risk_split` |
+| [Art. 37](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L49) | An approved response to a breach left uncorrected past the deadline needs no further risk finding. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.overdue_suffices` |
+| [Art. 37](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L54) | A missing measure, unfinished acceptance or failed compliance rules out this release duty. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.release_excluded` |
+| [Art. 37](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L59) | Only an existing measure, completed acceptance, compliance and more than three days establish lateness. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_release` |
+| [Art. 38](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L69) | Both actual and potential crises must be ruled out unless the serious impact condition fails. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.takeover_excluded` |
+| [Art. 40](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L74) | The judicial property request depends on the period, responsibility and approval, independently of exit loss. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.property_excluded` |
+| [Art. 40](../../CnLaw/Semantics/Economic/BankingSupervision/InterventionEvidence.lean#L79) | Only a failed loss test with all common conditions met gives this divergence. | `CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.exit_only_failure` |
+
+Jurisdiction is assumed. Comparisons, acceptance dates, approvals and the counting of time are inputs. The alternative readings of the risk clause are kept separate. No actual intervention or court order follows.
 
 ---
 

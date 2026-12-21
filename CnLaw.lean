@@ -901,6 +901,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.TrafficRecovery
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficVictimReservation
 import CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer
 import CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
+import CnLaw.Semantics.CivilCommercial.Trust.Compensation
 import CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies
 import CnLaw.Semantics.CivilCommercial.Trust.Termination
 import CnLaw.Semantics.CivilCommercial.Trust.TrustEnforcement
@@ -1167,6 +1168,7 @@ import CnLaw.Semantics.Economic.Audit.MaterialRequestsEvidence
 import CnLaw.Semantics.Economic.Audit.Organization
 import CnLaw.Semantics.Economic.Audit.Procedure
 import CnLaw.Semantics.Economic.BankingSupervision.Intervention
+import CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence
 import CnLaw.Semantics.Economic.Budget.Compilation
 import CnLaw.Semantics.Economic.Budget.DraftReview
 import CnLaw.Semantics.Economic.Budget.FinalAccounts

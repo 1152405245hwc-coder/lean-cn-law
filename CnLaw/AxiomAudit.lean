@@ -13784,6 +13784,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Trust.CoTrustees.separate_with_external_effect
 #print axioms CnLaw.Semantics.Trust.CoTrustees.two_members
 #print axioms CnLaw.Semantics.Trust.CoTrustees.unknown_terms
+-- CnLaw.Semantics.CivilCommercial.Trust.Compensation
+#print axioms CnLaw.Semantics.Trust.Compensation.art35_adjustment
+#print axioms CnLaw.Semantics.Trust.Compensation.art35_basis
+#print axioms CnLaw.Semantics.Trust.Compensation.art36_bar
+#print axioms CnLaw.Semantics.Trust.Compensation.art36_request
+#print axioms CnLaw.Semantics.Trust.Compensation.art37_debt
+#print axioms CnLaw.Semantics.Trust.Compensation.art37_expense
+#print axioms CnLaw.Semantics.Trust.Compensation.art37_own_loss
+#print axioms CnLaw.Semantics.Trust.Compensation.art37_priority
+#print axioms CnLaw.Semantics.Trust.Compensation.art37_separate_advance
 -- CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies
 #print axioms CnLaw.Semantics.Trust.DispositionRemedies.common_effect_iff
 #print axioms CnLaw.Semantics.Trust.DispositionRemedies.earlier_notice
@@ -17291,6 +17301,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BankingSupervision.Intervention.team_requirements
 #print axioms CnLaw.Semantics.BankingSupervision.Intervention.unknown_team
 #print axioms CnLaw.Semantics.BankingSupervision.Intervention.written_refusal
+-- CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.exit_only_failure
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.form_failure
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_decision
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.late_release
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.overdue_suffices
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.procedure_failure
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.property_excluded
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.release_excluded
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.review_excluded
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.risk_split
+#print axioms CnLaw.Semantics.Economic.BankingSupervision.InterventionEvidence.takeover_excluded
 -- CnLaw.Semantics.Economic.Budget.Compilation
 #print axioms CnLaw.Semantics.Budget.Compilation.budget_both_sides
 #print axioms CnLaw.Semantics.Budget.Compilation.budget_capital_requirements
