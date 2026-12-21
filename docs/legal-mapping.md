@@ -5926,6 +5926,34 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 公务、教学和公共服务用语用字要求的否定与待核
+
+[《中华人民共和国国家通用语言文字法》](https://edu.sh.gov.cn/yywz_zcfg_flfg/20260320/109b01d724c64609af1dcae8c8510a68.html)（2026-01-01 起施行的版本，`cn_02_036`）
+
+模块与命名空间均为 `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence`。
+
+电台需要使用外语播音，审批记录还没调到，能否断言审批欠缺？公共标示上规范汉字的使用情况与主次证据互相冲突时，应当怎样处理？
+
+逐项核对公务例外、教学与教材、出版注释、播音审批、标示用字、数字载体和岗位培训。区分要求是否触发、缺项能否证实和证据冲突需要复核三类问题。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第10条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L15) | 公务另有规定 | 机关、公务和特别规定三项都获证，才否定直接按一般条款提出要求。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.default_displaced_iff` |
+| [第11条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L20) | 教学范围 | 机构两类均排除或教学用途被否定，即可否定教学组合，教材证据不影响此列。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.instruction_excluded_iff` |
+| [第11条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L26) | 教材范围 | 教材列另查该机构是否使用所问教材，教学用途证据不能代替教材使用事实。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.textbook_excluded_iff` |
+| [第12条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L32) | 出版注释 | 非中文出版物或不需要使用外国语言文字时，本款注释要求的触发条件为否。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.annotation_excluded_iff` |
+| [第13条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L36) | 外语播音审批 | 两类播音主体都排除或无外语播音需要时否定审批要求，批准结果不改变要求。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.approval_excluded_iff` |
+| [第13条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L42) | 能否认定审批欠缺 | 无审批要求或已批准均能排除欠缺，仅查不到批准记录不能等同欠缺。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_excluded_iff` |
+| [第13条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L48) | 审批记录待补 | 已确认须审批时，审批事实待核严格对应欠缺事实待核。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_pending_iff` |
+| [第14条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L55) | 标示并用范围 | 标示各类均排除，或公共服务需要、外文使用、同时使用中文任一被否定，即可排除并用要求。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.joint_display_excluded_iff` |
+| [第14条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L64) | 规范汉字使用与主次 | 并用要求已触发且证据不冲突时，未使用规范汉字或未以规范汉字为主即可否定合并履行。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.display_failed_iff` |
+| [第17条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L72) | 数字载体排除 | 排除产品后，还须排除所有平台类别或同时排除政府主办与公共服务，才能否定载体范围。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.digital_scope_excluded_iff` |
+| [第21条](../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L80) | 培训条件 | 五种身份都被排除或所查等级已达标时否定培训条件，普通话工作岗位证据不替代身份认定。 | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.training_excluded_iff` |
+
+沿用各条已有模型。否定只针对对应要件组合，不能从“未证实审批欠缺”推定已获批准。第14条将未用规范汉字却以之为主的矛盾输入留待复核，这是模型的证据处理约定。
+
+---
+
 ## 国家通用语言文字法 · 不同场合的用语用字要求
 
 同样需要使用外语，中文出版物要核对注释，电台播音要核对批准。公共服务招牌还要看两种文字是否同时使用、规范汉字是否居主位。
@@ -8164,6 +8192,31 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 **期间与办理口径**。第 107 条转引民法通则，现行期间计算参照民法典第 201、203、1260 条中适用的规定。连续日序不计起算当日，允许当日即作答或提示。假日、营业截止时点及合法顺延由外部核定。依司法解释第 62 条区分法律与不抵触时可参照的央行规章。对照[人民银行《支付结算办法》银发〔1997〕393 号](https://www.pbc.gov.cn/zhifujiesuansi/128525/128535/128617/3008410/index.html)第 32、35、37、44、81、84、85、126、128、255 条。经委托收款银行或票据交换系统提示的，核实向开户银行提交日。第 126 条对逾期支票规定开户银行不予受理、付款人不予付款，不能将第 91 条的权限输出当作银行办理指令，也不能据此推定实际拒付。另有特别规定、电子票据、不可抗力中止及历史过渡案件另核。
 
 **外部核实事项**。另按[《票据管理实施办法》](https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40d3cbfc05fe)（国家法律法规数据库，2011 年 1 月 8 日修订）第 12、17、22、23、26–28 条核对保证资格、签章、约定支付密码、保证记载位置、提示日和拒绝证明。依该办法第 23 条，为出票人、付款人或承兑人保证应记于正面，为背书人保证应记于背面或粘单。《支付结算办法》第 35 条亦区分出票人、承兑人与背书人的保证位置。其他地址邮寄不能径用第 66 条第 3 款，是否有效通知另核。票据法第 47 条仅补人名和日期，不能据此认定记载位置合规。商业汇票另对照[《商业汇票承兑、贴现与再贴现管理办法》](https://www.pbc.gov.cn/tiaofasi/144941/144957/4715325/index.html)（中国人民银行、中国银保监会令〔2022〕第 4 号，2023 年 1 月 1 日起施行）第 2–4 条，电子及供应链票据另行处理。
+
+---
+
+## 涉外支票的提示期限与追索期限分别适用哪地法律？
+
+[《中华人民共和国票据法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5211816/content.html)（cn_03_009），2004-08-28 修正施行。2026-12-21 对照[最高人民法院国际商事法庭公布文本](https://cicc.court.gov.cn/html/1/380/385/12912.html)核查。
+
+模块 `CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw`，命名空间 `CnLaw.Semantics.Bills.ChoiceOfLaw`
+
+一张支票在中国境内出票，在境外背书，约定的付款地又不同。假设相关事项均没有优先适用的不同条约规定。即使当事人协议对出票记载事项选用付款地法，追索期限仍取出票地法，提示期限取付款地法，背书行为则取背书行为地法。
+
+| 条文 | 核查方法 | 定理 |
+| --- | --- | --- |
+| 第94条 | 至少一项有关行为在境内，至少一项在境外。只查到境内行为且其余地点尚未核实时，保留待核。 | `art94_places` |
+| 第95条第1款 | 分争点核对我国缔结或参加的相关条约。不同规定未被保留时优先用该规定。我国对该条款声明保留时，回到本法相应规则。 | `art95_treaty`、`art95_statute`、`art95_override` |
+| 第96条 | 债务人的能力原则上取本国法。如果本国法下无或限制行为能力，且行为地法下有完全行为能力，改用行为地法。前项成立而后项待核时，两条依据都待核。 | `art96_exception`、`art96_pending` |
+| 第97条 | 汇票、本票、支票的出票记载均有出票地法这一依据。仅支票可经协议另取付款地法。协议待核仅影响后一项。 | `art97_entries`、`art97_reservation` |
+| 第98条 | 背书、承兑、付款、保证分别取该次行为地法。 | `art98_place_of_act` |
+| 第99条 | 追索权的行使期限取出票地法。 | `art99_recourse` |
+| 第100条 | 提示期限、拒绝证明方式、出具拒绝证明的期限均取付款地法。 | `art100_presentation_and_proof` |
+| 第101条 | 失票人请求保全票据权利的程序取付款地法。 | `art101_preservation` |
+
+第96条依次列本国法、行为地法的依据。其余事项依次列出票地法、行为地法、付款地法的依据。第97条的两项肯定表示法定通常依据和协议选择依据均存在，不推定同时适用两套法律。条约另有优先规定时，这些本法依据都不成立，条约选何地仍须另查。
+
+票据行为地点、相关条约的适用范围和保留、协议效力、外国法内容与能力评价均由外部核实。限第96至101条已有明文规定的事项，不处理第95条第2款国际惯例、多项条约竞合、具体期限长短或票据实体效力。适用条约的衔接另见[最高人民法院相关解释第1条](https://www.court.gov.cn/fabu/xiangqing/421922.html)。
 
 ---
 
@@ -39288,6 +39341,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - `invited_iff` 仅认邀请先行调解的法院。`local_courts`、`level_exclusive` 对自行调解按双方各自住所、标的物及各参与调解组织所在地匹配基层法院，应由中院管辖时改用相应中院。地域对应关系和级别由外部核定。共同申请至多个有管辖权的法院时，`first_filing_controls` 使用已核实的最先立案法院，单院申请填 `none`。
 - `refusal_iff` 与 `exclusion_both_stages` 覆盖第 355 条两款。排除事由可并存，包括超出法院受理范围、受申请法院无管辖权、请求确认婚姻或亲子或收养等身份关系无效、有效或解除、适用其他特别程序或公示催告或破产程序、涉及物权或知识产权确权。管辖由模型计算，其余由外部认定。
 - 第 353、354、356、357 条的申请形式、材料、核实与撤回另核。对已受理并进入裁定阶段的案件，`dismissal_iff`、`review_outcomes`、`enforcement_iff` 结合申请条件与法院审查结论（含第 358 条）区分驳回、确认有效及对方可申请执行。第 206 条驳回后的调解变更、另达协议或起诉不在模型内。
+
+---
+
+## 人民调解中的邀请、预防、报告与工作记录
+
+模块 `CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse`，命名空间 `CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse`。
+
+[《中华人民共和国人民调解法》](https://fgw.sh.gov.cn/ys-gjmy-1.2.3.2.5-h5/20240314/f25a0ec5dab049308e6fbd1ea066478e.html)（`cn_09_009`）于 2010-08-28 通过并公布，自 2011-01-01 施行。2026-12-21 核对上海市发展改革委转载全文及全国库 Procedural.S009 的款位，沿用 `mediationFamily` 中的 2010 年版本。
+
+调解员先及时向无关单位反映情况，随后才向当地公安机关报告，第二次已经迟延。若查明只有这两次报告，在已触发报告义务的前提下，可认定该义务未履行。若尚不能排除另有报告，结论待核。两次报告各满足一个条件不能相互补足。
+
+| 条款 | 适用条件与后果 | 定理 |
+| --- | --- | --- |
+| 第20条第1款 | 两方纠纷中，调解员因调解需要邀请有关社会组织的人员，须事先取得两方同意。受邀人与该组织的关系和组织与事项的关联分别核实。其他邀请途径另核。 | `invitation_iff` |
+| 第25条 | 调解员发现激化可能即应采取针对性预防措施。可能引起治安或刑事案件时应及时报告。前一情形成立且两类案件风险均已排除时，只触发预防义务。 | `risk_duties_iff` |
+| 第25条 | 逐份核对是否及时、是否报给当地公安机关或其他有关部门。清单未核全时，一份符合的报告足以证明履行，只有不符合的报告还不能否定履行。 | `reporting_evidence_iff`、`separate_reports` |
+| 第25条 | 预防和报告分开检查。有义务且缺少相应行动已获证实，才认定未履行。已采取预防措施不会消除报告义务。 | `omissions_iff` |
+| 第27条 | 分别核调解员是否作成工作记录、调解委员会是否已将调解登记和工作记录立卷归档。查档确认工作记录未归档，即使调解登记已归档、工作记录是否作成尚未查明，两项也应分别返回未定和否。 | `record_stages` |
+
+只核已经开展的调解。风险、措施的针对性、各次报告的及时性和收件方由外部核实，在已能评价是否及时的时点检查。完整清单为空表示查明确无报告，清单不全且为空表示缺证。模型不指定报告时限，也不评价全部档案、调解协议书等其他材料或法律责任。
+
+同一份真实工作记录已经归档，足以证明作成。若同时有确未作成的证据，两项冲突证据都待核。此时调解登记本身若已确定未归档，仍可单独否定两份材料均已归档。
 
 ---
 

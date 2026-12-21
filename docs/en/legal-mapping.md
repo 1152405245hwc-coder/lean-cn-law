@@ -5902,6 +5902,32 @@ Questions 3, 6, 7 and 9 of the [joint implementation guidance (II)](https://www.
 
 ---
 
+## Negative and unresolved findings on language use across sectors
+
+[Statutory text](https://edu.sh.gov.cn/yywz_zcfg_flfg/20260320/109b01d724c64609af1dcae8c8510a68.html) (edition effective 2026-01-01, `cn_02_036`)
+
+Module and namespace: `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence`.
+
+An absent approval record may reflect incomplete evidence. These proofs distinguish a confirmed exception, an excluded trigger and an unresolved finding across public administration, education, publishing, broadcasting, signs, digital media and professional training.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L15) | Only an established state organ, official use and a special legal provision displace the default in this test. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.default_displaced_iff` |
+| [Art. 11](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L20) | The teaching test is negative if both institution types are excluded or instruction is ruled out, independently of textbooks. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.instruction_excluded_iff` |
+| [Art. 11](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L26) | The textbook test checks actual use of the material separately from the instructional setting. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.textbook_excluded_iff` |
+| [Art. 12](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L32) | The annotation trigger fails if the publication is not in Chinese or foreign language or script is unnecessary. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.annotation_excluded_iff` |
+| [Art. 13](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L36) | Excluding both station types or the need for foreign-language broadcasting rules out the approval trigger. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.approval_excluded_iff` |
+| [Art. 13](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L42) | A missing-approval finding is negative if the requirement is excluded or approval is confirmed. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_excluded_iff` |
+| [Art. 13](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L48) | With the requirement established, an unresolved approval is exactly an unresolved finding of absence. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_pending_iff` |
+| [Art. 14](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L55) | The joint-use rule is excluded when no covered display type applies or any required use condition fails. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.joint_display_excluded_iff` |
+| [Art. 14](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L64) | Once the rule applies, absence or lack of primacy defeats compliance unless the two findings contradict each other. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.display_failed_iff` |
+| [Art. 17](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L72) | Excluding products is necessary. Either all platform categories or both public connections must also be excluded. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.digital_scope_excluded_iff` |
+| [Art. 21](../../CnLaw/Semantics/Constitutional/CommonLanguage/SectorStandardsEvidence.lean#L80) | Training is excluded when all five roles are ruled out or the relevant grade is met, regardless of the working language. | `CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.training_excluded_iff` |
+
+Each negative answer refers to a particular combination of facts. It cannot establish overall compliance. The model defers contradictory evidence on whether standard Chinese characters both appear and predominate.
+
+---
+
 ## National common language and script · Requirements by setting
 
 A Chinese-language publication needing foreign text calls for an annotation check. A foreign-language broadcast calls for an approval check. A public service sign raises separate questions about concurrent use and the prominence of standard Chinese characters.
@@ -8136,6 +8162,31 @@ These checks cover ordinary domestic paper instruments. We compared the [Negotia
 **Periods and bank processing**. Article 107 refers to the former General Principles of Civil Law. See Civil Code Articles 201, 203 and 1260 for current application. Consecutive day counts exclude the start day but allow action that day. Verify holidays, business cutoffs and extensions externally. Under SPC Article 62, consistent central bank rules may guide application. Compare the [PBOC Measures for Payment and Settlement, Yin Fa No. 393 of 1997](https://www.pbc.gov.cn/zhifujiesuansi/128525/128535/128617/3008410/index.html), Articles 32, 35, 37, 44, 81, 84–85, 126, 128 and 255. For collection through a bank or clearing system, verify submission to the holder’s bank. Article 126 directs that bank to decline late processing and the drawee to withhold payment. The Article 91 permission neither instructs a bank how to process a cheque nor establishes actual refusal. Review special rules, electronic instruments, force majeure suspension and transitional cases separately.
 
 **External checks**. Compare Articles 12, 17, 22–23 and 26–28 of the [Measures for Implementation of Negotiable Instrument Administration](https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40d3cbfc05fe) (National Database of Laws and Regulations, as revised on 8 January 2011). Check guarantor eligibility, signatures, agreed payment passwords, location, presentation date and proof of dishonour. Guarantees for the drawer, drawee or acceptor go on the face. Those for an endorser go on the back or an allonge. Article 35 of the PBOC measures also distinguishes the endorser from the drawer and acceptor for placement. Mailing to another address requires separate assessment outside the Article 66(3) presumption. The Article 47 defaults cannot establish proper placement. See also Articles 2–4 of the [Measures for the Administration of Acceptance, Discount and Rediscount of Commercial Bills](https://www.pbc.gov.cn/tiaofasi/144941/144957/4715325/index.html) (PBOC and CBIRC Order No. 4 of 2022, effective 1 January 2023). Electronic and supply-chain bills require separate treatment.
+
+---
+
+## Which laws govern presentment and recourse periods for a cross-border cheque?
+
+The [Negotiable Instruments Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5211816/content.html) (cn_03_009) was amended with effect from 2004-08-28. Checked against the [China International Commercial Court text](https://cicc.court.gov.cn/html/1/380/385/12912.html) on 2026-12-21.
+
+Module `CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw`, namespace `CnLaw.Semantics.Bills.ChoiceOfLaw`
+
+A cheque is issued in China, endorsed abroad and payable in a third place. Assume no differing treaty provision takes priority on any of these questions. Even if the parties select the law of the place of payment for entries at issue, the recourse period follows the place of issue, the presentment period follows the place of payment and endorsement follows the place of that act.
+
+| Provision | Test | Theorems |
+| --- | --- | --- |
+| Art. 94 | At least one relevant act must occur inside China and one outside. Evidence of a domestic act alone leaves the result open if other locations are unresolved. | `art94_places` |
+| Art. 95(1) | Check a relevant treaty concluded or joined by China for each question. A differing provision takes priority unless China reserved that provision, in which case the statutory rule remains available. | `art95_treaty`, `art95_statute`, `art95_override` |
+| Art. 96 | The debtor’s national law governs capacity unless it gives no or limited capacity and the law of the place of the act gives full capacity. If the first condition holds and the second is open, both grounds remain open. | `art96_exception`, `art96_pending` |
+| Art. 97 | The law of the place of issue is the default for entries on drafts, promissory notes and cheques. Only a cheque admits the agreed alternative of the place of payment. Uncertainty about the agreement affects only the alternative. | `art97_entries`, `art97_reservation` |
+| Art. 98 | Endorsement, acceptance, payment and guarantee each follow the law of the place of that act. | `art98_place_of_act` |
+| Art. 99 | The period to exercise recourse follows the place of issue. | `art99_recourse` |
+| Art. 100 | Presentment periods, the form of proof of dishonour and the time to issue that proof follow the place of payment. | `art100_presentation_and_proof` |
+| Art. 101 | The procedure to preserve rights after loss of the instrument follows the place of payment. | `art101_preservation` |
+
+Article 96 reports national law and the law of the place of the act, in that order. The other questions report grounds based on the places of issue, act and payment. Two positive grounds under Article 97 identify the default and the agreed alternative without applying both laws cumulatively. An overriding treaty provision displaces all these statutory grounds. Its own choice of law remains to be determined.
+
+Locations, treaty scope and reservations, validity of the agreement, foreign law and capacity assessments require independent verification. The model covers matters expressly addressed in Articles 96–101. It leaves international usage under Article 95(2), competing treaties, actual time limits and substantive validity open. See also [Article 1 of the Supreme People’s Court interpretation on treaty application](https://www.court.gov.cn/fabu/xiangqing/421922.html).
 
 ---
 
@@ -41430,6 +41481,28 @@ Articles 25, 27 and 30 of the [Supreme People’s Court interpretation](https://
 - `invited_iff` selects only the court that invited preliminary mediation. For independent mediation, `local_courts` and `level_exclusive` select basic courts for either party’s domicile, the property or any participating organization, switching to corresponding intermediate courts when required. Territorial mappings and the required level are verified inputs. For joint filings in multiple competent courts, `first_filing_controls` uses the court verified to have docketed first. Use `none` for a single filing.
 - `refusal_iff` and `exclusion_both_stages` cover both paragraphs of art. 355. Concurrent grounds include matters outside the courts’ remit, lack of jurisdiction, requests to determine invalidity, validity or dissolution of personal status such as marriage, parentage or adoption, other special proceedings, public notice proceedings, bankruptcy and determinations of title to property or intellectual property. The model computes jurisdiction and takes the remaining findings as inputs.
 - Filing form, materials, verification and withdrawal under arts. 353–354 and 356–357 require separate assessment. For accepted cases reaching a ruling, `dismissal_iff`, `review_outcomes` and `enforcement_iff` combine prerequisites with the court’s compliance assessment including art. 358 to distinguish dismissal, confirmation of validity and the other party’s ability to seek enforcement. Further mediation to modify or replace the agreement and litigation following dismissal under art. 206 are outside the model.
+
+---
+
+## Invitations, prevention, reporting and records in people's mediation
+
+Module `CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse`, namespace `CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse`.
+
+The [People's Mediation Law](https://fgw.sh.gov.cn/ys-gjmy-1.2.3.2.5-h5/20240314/f25a0ec5dab049308e6fbd1ea066478e.html) (`cn_09_009`) was adopted and promulgated on 2010-08-28 and took effect on 2011-01-01. The text published by the Shanghai Development and Reform Commission and the paragraph locations in Procedural.S009 were checked on 2026-12-21. The model uses the 2010 edition in `mediationFamily`.
+
+A mediator promptly contacts an unrelated body, then reports to the local police too late. If the duty arose and these were the only reports, it was unmet. If there may be further reports, the result remains open. Timeliness and the proper recipient must coincide in a single report.
+
+| Provision | Rule and boundary | Theorems |
+| --- | --- | --- |
+| Art. 20(1) | In a two-party dispute, inviting a person from a relevant social organization requires a mediation need and prior consent from both parties. Affiliation and the organization's relevance are checked independently. Other invitation grounds are outside scope. | `invitation_iff` |
+| Art. 25 | A mediator who detects possible escalation must take targeted precautions. A risk of a public security or criminal case triggers reporting. Where escalation is possible and both case risks are ruled out, only prevention is required. | `risk_duties_iff` |
+| Art. 25 | Check each report for timeliness and delivery to local police or another relevant department. One qualifying report suffices even in a partial list. A partial list of deficient reports cannot establish nonperformance. | `reporting_evidence_iff`, `separate_reports` |
+| Art. 25 | Check omissions separately. Each requires a duty and evidence of a failure to act. Taking precautions does not discharge the reporting duty. | `omissions_iff` |
+| Art. 27 | Check whether the mediator made the work record and whether the committee filed both the registration and the work record. If registration is filed but the work record is confirmed missing from the file and its creation remains uncertain, the outputs are undetermined and negative respectively. | `record_stages` |
+
+Mediation must already have begun. Assess risks, the suitability of precautions, recipients and timeliness externally at a point when timeliness can be evaluated. An empty complete list means no report was made. An empty partial list means evidence is missing. The model sets no fixed deadline and does not assess the whole archive, agreements, other materials or liability.
+
+Filing an authentic work record establishes its creation. If other evidence rules out creation, both conflicting facts remain unresolved. A confirmed failure to file the registration still rules out complete filing of the pair.
 
 ---
 

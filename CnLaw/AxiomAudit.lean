@@ -5622,6 +5622,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BillLimitationPeriods.art18_non_drawer_acceptor_no_restitution
 #print axioms CnLaw.Semantics.BillLimitationPeriods.art18_payment_conservation
 #print axioms CnLaw.Semantics.BillLimitationPeriods.art18_restitution_concrete
+-- CnLaw.Semantics.CivilCommercial.Bills.ChoiceOfLaw
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art100_presentation_and_proof
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art101_preservation
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art94_places
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art95_override
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art95_statute
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art95_treaty
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art96_exception
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art96_pending
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art97_entries
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art97_reservation
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art98_place_of_act
+#print axioms CnLaw.Semantics.Bills.ChoiceOfLaw.art99_recourse
 -- CnLaw.Semantics.CivilCommercial.Bills.RecourseSettlement
 #print axioms CnLaw.Semantics.BillSettlement.additional_targets
 #print axioms CnLaw.Semantics.BillSettlement.combined_loss_iff
@@ -13959,6 +13972,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommonLanguage.SectorStandards.teaching_scope
 #print axioms CnLaw.Semantics.CommonLanguage.SectorStandards.textbook_scope
 #print axioms CnLaw.Semantics.CommonLanguage.SectorStandards.training_scope
+-- CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.annotation_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.approval_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.default_displaced_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.digital_scope_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.display_failed_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.instruction_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.joint_display_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.missing_approval_pending_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.textbook_excluded_iff
+#print axioms CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence.training_excluded_iff
 -- CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability
 #print axioms CnLaw.Semantics.CommonLanguage.art29Disposition_iff
 #print axioms CnLaw.Semantics.CommonLanguage.art29_30_concurrence_disagreement
@@ -24998,6 +25023,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.PeopleMediation.Personnel.severity_conflict
 #print axioms CnLaw.Semantics.PeopleMediation.Personnel.severity_pending
 #print axioms CnLaw.Semantics.PeopleMediation.Personnel.term_exact
+-- CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.invitation_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.omissions_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.record_stages
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.reporting_evidence_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.risk_duties_iff
+#print axioms CnLaw.Semantics.Procedural.PeopleMediation.RiskResponse.separate_reports
 -- CnLaw.Semantics.Procedural.PeopleMediation.VoluntaryProcess
 #print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.access_before_failure
 #print axioms CnLaw.Semantics.PeopleMediation.VoluntaryProcess.before_acceptance
