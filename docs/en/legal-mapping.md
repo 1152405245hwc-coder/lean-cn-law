@@ -14633,6 +14633,32 @@ Excluded: Article 828 dangerous-goods rules, other refusal grounds, compensation
 
 ---
 
+## Fund meetings with incomplete evidence about voting rights
+
+[Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f70635e95c74402c878c9f9a0a362c16.html) (edition effective 2015-04-24, `cn_03_018`)
+
+Module and namespace: `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence`.
+
+The tests separate invalid share records from actual shortfalls and track which condition controls a second meeting. They also isolate the effect of an unknown resolution type.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 83](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L14) | An actual shortfall requires ten times the represented units to be below the total. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.below_tenth` |
+| [Art. 83](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L19) | A shortfall at either stage, different business or an earlier call defeats the self-call route. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.self_call_excluded` |
+| [Art. 84](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L24) | Late or incomplete notice fails separately from the ban on voting on an unannounced item. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.notice_failures` |
+| [Art. 84](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L30) | A late notice does not settle whether the item was announced. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.late_pending` |
+| [Art. 86](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L35) | Only ordered calendar endpoints can establish that a day is outside the permitted window. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.outside_window` |
+| [Art. 86](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L47) | An established first quorum, failed window or different agenda suffices to defeat the second call. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.repeat_excluded` |
+| [Art. 86](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L54) | The second meeting fails if the call fails or attendance is strictly below one third. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.second_excluded` |
+| [Art. 86](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L62) | With the same agenda on the valid upper endpoint, invalid first attendance leaves the repeat call open even when new attendance is insufficient. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_first` |
+| [Art. 85](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L71) | No represented votes or more ayes than represented rights leaves any threshold unresolved. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_votes` |
+| [Art. 86](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L75) | Below half always fails on valid data. A special resolution also fails below two thirds. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.vote_excluded` |
+| [Art. 86](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L80) | At exactly half of a positive even count the result is the negation of the special-resolution status. | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.at_half` |
+
+Share counts are for a single public fund. Proxy authority, double counting, calendar arithmetic and treatment of the three-month date must be checked separately. No conclusion on validity of the resolution follows.
+
+---
+
 ## Securities Investment Fund Law · Meetings of holders of publicly offered fund units
 
 Chapter IX of the [version amended and effective on 24 April 2015](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f70635e95c74402c878c9f9a0a362c16.html) concerns publicly offered funds. Registry ID `cn_03_018`. [Model and quotations](../../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeeting.lean) in `CnLaw.Semantics.SecuritiesFunds.HolderMeeting`. Each check is independent. Vote counts cannot establish compliance with convening procedures or the validity of a resolution.
@@ -39989,6 +40015,25 @@ Synthetic tests compare mesh sizes 39 and 40 against 40 units and juvenile share
 **Legal review pending**　[National audit item 46](../../reports/national_300_semantic_audit/07_ecological_environment.md#L573) (`10ebf933f47e`) asks who sets the cap. Art. 45(3) does not list juvenile shares. A [Fujian powers and responsibilities list](https://bb.fujian.gov.cn/xxgk/wjgk/202108/W020210825571046661231.pdf#page=5) cites Art. 35(2) of the provincial implementing measures on same-species weight. With 15 kg of juveniles and a hypothetical cap of 1/4, a denominator of 100 kg is within bounds while 50 kg exceeds the cap. Check waters, species, measurement basis and continuing validity locally. No nationwide threshold or legislative defect is inferred.
 
 **Backfill**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771), `CnLaw.Semantics.Administrative.FixedFines.Ecology`, Art. 76(1), prefix `CnLaw.Semantics.FixedFine.Fishery`. Unapproved fishing for listed targets or in a reserve carries CNY 10,000–200,000 or, in serious cases, CNY 200,000–2,000,000. Registered `admissible_iff`, `edges1`, `edges2`, `common_positive_iff` without changing the model.
+
+---
+
+## Must a felling permit be issued promptly when the annual quota is exactly met?
+
+Module `CnLaw.Semantics.Ecology.ForestLaw.FellingPermit`, namespace `CnLaw.Semantics.Ecology.ForestLaw.FellingPermit`.
+
+The [Forest Law of the People’s Republic of China](https://www.forestry.gov.cn/c/www/gklcfl/300102.jhtml) (`cn_07_002`) was revised on 2019-12-28 and took effect on 2020-07-01. [Part VII of the amendment of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) changed only Article 25 and Article 74(3). The three articles below remain unchanged.
+
+Suppose 50 units out of 100 have been used and another 50 are proposed. Technical compliance still leaves Article 60 to check. If the only relevant event was a forest fire last year, prompt issuance is required when preventive and corrective measures were taken. Confirmed inaction bars issuance. Missing evidence leaves both conclusions open. A request for 51 units would exceed the quota and independently bar issuance.
+
+| Provision | Test | Proofs |
+| --- | --- | --- |
+| Article 58, second sentence | Compare area and stock volume separately with the applicable limits set by the forestry authority at or above provincial level. Equality on both triggers no extra filing. Either excess requires survey and design documents for the felling area. A missing pair leaves the result open unless the other exceeds its limit. | `survey_trigger`, `survey_exclusion` |
+| Article 59 | Add quantities for the same year and quota. Even a zero increment leaves an existing excess above the limit. | `quota_boundary`, `quota_missing`, `excess_blocks` |
+| Article 60(1)–(4) | Assess the full forest closure criterion externally. Check last year’s felling together with failure to complete required reforestation. A major excessive felling case, forest fire or forestry pest disaster last year requires a separate check of responsive measures. Other legally specified prohibitions remain relevant. | `bar_trigger`, `bar_exclusion`, `fire_at_limit` |
+| Articles 59–60 | Test prohibition and the duty of prompt issuance separately. A prohibition prevails. If all bars are ruled out but technical compliance fails, both conclusions are negative. | `prohibition_test`, `timely_test` |
+
+Applications must fall within the licensing requirement. The additional filing duty is separate from review for issuance. Use exact nonnegative integer units within each comparison. Pass `none` for missing or incompatible figures. Conflicting or missing evidence remains unresolved unless independent grounds settle the question. Technical compliance, forest closure and the adequacy of measures require external findings. Exemptions, file completeness, actual issuance and any fixed time for prompt action are outside scope.
 
 ---
 

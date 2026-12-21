@@ -832,6 +832,7 @@ import CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders
 import CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls
 import CnLaw.Semantics.CivilCommercial.SecuritiesFunds.AdjustmentPeriods
 import CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeeting
+import CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence
 import CnLaw.Semantics.CivilCommercial.SecuritiesFunds.InvestmentLimits
 import CnLaw.Semantics.CivilCommercial.SecuritiesFunds.ProhibitedActs
 import CnLaw.Semantics.CivilCommercial.SecuritiesFunds.PublicOffering
@@ -1127,6 +1128,7 @@ import CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits
 import CnLaw.Semantics.Ecology.Fisheries.Catch
 import CnLaw.Semantics.Ecology.Fisheries.Licensing
 import CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence
+import CnLaw.Semantics.Ecology.ForestLaw.FellingPermit
 import CnLaw.Semantics.Ecology.IslandProtection.PlanningAndWorks
 import CnLaw.Semantics.Ecology.IslandProtection.UninhabitedIslands
 import CnLaw.Semantics.Ecology.LandManagement.PenaltyTriggers

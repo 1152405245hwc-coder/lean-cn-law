@@ -12543,6 +12543,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SecuritiesFunds.HolderMeeting.two_tenths
 #print axioms CnLaw.Semantics.SecuritiesFunds.HolderMeeting.unknown_type_iff
 #print axioms CnLaw.Semantics.SecuritiesFunds.HolderMeeting.window_iff
+-- CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.at_half
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.below_tenth
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_first
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_votes
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.late_pending
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.notice_failures
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.outside_window
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.repeat_excluded
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.second_excluded
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.self_call_excluded
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.vote_excluded
 -- CnLaw.Semantics.CivilCommercial.SecuritiesFunds.InvestmentLimits
 #print axioms CnLaw.Semantics.SecuritiesFunds.InvestmentLimits.aggregate_can_exceed
 #print axioms CnLaw.Semantics.SecuritiesFunds.InvestmentLimits.aggregate_can_exceed_witness
@@ -16524,6 +16536,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.missing_nationality_pending
 #print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.outside_zone_excluded_iff
 #print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.terms_failed_iff
+-- CnLaw.Semantics.Ecology.ForestLaw.FellingPermit
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.bar_exclusion
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.bar_trigger
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.excess_blocks
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.fire_at_limit
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.prohibition_test
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.quota_boundary
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.quota_missing
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.survey_exclusion
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.survey_trigger
+#print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.timely_test
 -- CnLaw.Semantics.Ecology.IslandProtection.PlanningAndWorks
 #print axioms CnLaw.Semantics.IslandProtection.PlanningAndWorks.application_iff
 #print axioms CnLaw.Semantics.IslandProtection.PlanningAndWorks.approval_does_not_displace_ban

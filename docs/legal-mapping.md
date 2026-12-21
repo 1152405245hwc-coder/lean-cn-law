@@ -13924,6 +13924,34 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 基金持有人大会的无效分母、重召窗口与特别表决门槛
+
+[《中华人民共和国证券投资基金法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f70635e95c74402c878c9f9a0a362c16.html)（2015-04-24 起施行的版本，`cn_03_018`）
+
+模块与命名空间均为 `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence`。
+
+首次会议的出席份额大于总份额，能否据此认定出席不足并重新召集？赞成票恰好占一半时，事项性质待核会怎样影响结果？
+
+分开检验自行召集、公告、再次召集与投票。分母无效不能证明份额不足。首次出席情况待核时，重新召集的时间、议题和再次出席比例仍可各自排除一条路径。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第83条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L14) | 十分之一不足 | 只有代表份额的十倍仍小于总份额时才明确不足。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.below_tenth` |
+| [第83条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L19) | 自行召集权 | 两处比例任一不足、非同一事项或已有人召集，均可排除这项权利。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.self_call_excluded` |
+| [第84条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L24) | 公告与事项禁令 | 迟于法定提前期或内容不全排除合格公告。只有已公告该事项才排除未公告禁令。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.notice_failures` |
+| [第84条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L30) | 迟延公告 | 不满三十天时，事项公告证据待核仍须单独保留。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.late_pending` |
+| [第86条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L35) | 重新召集期间 | 三个月和六个月界点次序正确时，过早、过晚或下界当日被明确排除才可否定。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.outside_window` |
+| [第86条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L47) | 排除重新召集 | 首次有效达标、窗口不符或事项不同各自足够。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.repeat_excluded` |
+| [第86条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L54) | 再次出席不足 | 重召依据被排除或出席份额严格不足三分之一，才明确不能依此开会。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.second_excluded` |
+| [第86条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L62) | 首次出席记录矛盾 | 出席数超过总数且重召上界当日议题相同，再次出席不足只排除第二项。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_first` |
+| [第85条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L71) | 出席票数有效性 | 出席分母为零或赞成票超过出席表决权时，任一事项均待核。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.invalid_votes` |
+| [第86条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L75) | 表决未达标 | 有效票数下，未到半数，或特别事项未到三分之二，才明确未通过。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.vote_excluded` |
+| [第86条](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeetingEvidence.lean#L80) | 恰好半数 | 在正偶数份额下，恰好一半赞成时是否过关恰与特别事项状态相反。 | `CnLaw.Semantics.CivilCommercial.SecuritiesFunds.HolderMeetingEvidence.at_half` |
+
+限同一公募基金和同一计量口径。代理权、份额去重、何时满三个月及边界当日能否计入另核。仅判断各项门槛，未推导决议效力。
+
+---
+
 ## 证券投资基金法 · 公募基金份额持有人大会
 
 依据[2015年4月24日修正施行本](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f70635e95c74402c878c9f9a0a362c16.html)第九章，限公开募集基金。全国骨架 `cn_03_018`。[模型与引文](../CnLaw/Semantics/CivilCommercial/SecuritiesFunds/HolderMeeting.lean)位于 `CnLaw.Semantics.SecuritiesFunds.HolderMeeting`。每项独立核对，不从票数推定召集程序或决议效力。
@@ -37863,6 +37891,25 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 **待法学复核**　[全国审计第46项](../reports/national_300_semantic_audit/07_ecological_environment.md#L573)（`10ebf933f47e`）涉及幼鱼比例的制定依据。第45条第3款未列明幼鱼比例。[福建省权责清单](https://bb.fujian.gov.cn/xxgk/wjgk/202108/W020210825571046661231.pdf#page=5)引述当地实施办法第35条第2款，提供按同品种重量核算的地方线索。固定幼鱼15千克、假设上限1/4，分母100千克时未超，50千克时超。须另核适用水域、物种、计量口径和配套规定的时效，不将地方标准推广至全国，不据此认定立法缺陷。
 
 **补登记**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 的 `CnLaw.Semantics.Administrative.FixedFines.Ecology` 第76条第1款，前缀 `CnLaw.Semantics.FixedFine.Fishery`。未经批准捕捞指定对象或在保护区内捕捞，普通档1万至20万元、严重档20万至200万元。补录 `admissible_iff`、`edges1`、`edges2`、`common_positive_iff`，保留原模型。
+
+---
+
+## 采伐量恰好用满年限额，能否及时领证？
+
+模块 `CnLaw.Semantics.Ecology.ForestLaw.FellingPermit`，命名空间 `CnLaw.Semantics.Ecology.ForestLaw.FellingPermit`。
+
+[《中华人民共和国森林法》](https://www.forestry.gov.cn/c/www/gklcfl/300102.jhtml)（`cn_07_002`）于 2019-12-28 修订，自 2020-07-01 施行。[2026-11-06 修改决定第七部分](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)只改第 25 条和第 74 条第三款，以下三条沿用原文。
+
+例如，年限额 100，已经占用 50，拟增 50。即使符合技术规程，仍须查第 60 条。假设只涉及上年度森林火灾，已采取预防和改进措施时应及时核发，确认未采取时不得核发，缺证时两项结论都待核。若拟增 51，超限本身已足以禁发。
+
+| 条款 | 如何复核 | 证明 |
+| --- | --- | --- |
+| 第 58 条第二句 | 面积、蓄积量各和省级以上林业主管部门适用的门槛比较。两项恰好相等不触发加交，任一项超过即须另交伐区调查设计材料。缺一组数据而另一项未超过，结论待核。 | `survey_trigger`、`survey_exclusion` |
+| 第 59 条 | 按同一年度、同一核算范围相加。即便本次新增量为零，已超限时也不能按剩余额度为零处理。 | `quota_boundary`、`quota_missing`、`excess_blocks` |
+| 第 60 条第一至四项 | 第一项按封山育林的完整要件外核。第二项须上年度采伐后未按规定完成更新造林。第三项核上年度重大滥伐案件、森林火灾、林业有害生物灾害中至少一项及对应措施。第四项保留其他依法规定的禁伐情形。 | `bar_trigger`、`bar_exclusion`、`fire_at_limit` |
+| 第 59、60 条 | 分别计算不得核发和应当及时核发。禁止事由优先。全部排除后若技术规程不符，两项均不成立。 | `prohibition_test`、`timely_test` |
+
+对象限依法需要申领采伐许可证的申请。材料义务与进入核发审查后的判断分开。面积、蓄积量和年度额度分别按可精确比较的非负整数单位输入，同组口径不明传 `none`。缺证或证据冲突记待核，其他独立事由仍可决定结果。技术合规、封山育林情形及措施是否符合要求由外部核实。不判断免证、材料齐备、实际发证或“及时”的天数。
 
 ---
 
