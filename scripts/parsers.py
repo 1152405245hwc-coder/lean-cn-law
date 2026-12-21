@@ -572,7 +572,7 @@ def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
     return sorted(
         (p for p in dir_path.glob("第*条*.md")
          if p.is_file() and (p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem))),
-        key=lambda p: (0, *article_parts(parse_article_label(p.stem)), "")
+        key=lambda p: (0, *article_sort_key(parse_article_label(p.stem)))
         if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
     )
 
@@ -666,7 +666,7 @@ def parse_china_law_dir(
         )
         art.open_texture = detect_open_texture(art.full_text)
         articles.append(art)
-    return sorted(articles, key=lambda art: article_parts(art.article_no))
+    return sorted(articles, key=lambda art: article_sort_key(art.article_no))
 
 
 # Regexes for Chinese statutory cross-references
