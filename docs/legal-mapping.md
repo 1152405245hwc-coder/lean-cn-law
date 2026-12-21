@@ -25689,6 +25689,34 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 文物出境禁令、展览审批层级和复出境查验
+
+[《中华人民共和国文物保护法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_65ed6618f18940419446ca4e4b23b5bf.html)（2025-03-01 起施行的版本，`cn_04_004`）
+
+模块与命名空间均为 `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence`。
+
+一级文物恰占展品总数的20%，应当查哪份批文？一级文物件数不变，只少一件普通展品，结论如何改变？
+
+同时核对120件（套）和20%两项门槛。一级文物为1至120件（套）时，恰占五分之一仍查国务院文物行政部门批文，总数减少一件（套）就改查国务院批文。两条路径都要另核审核登记。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第77条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L14) | 禁令的排除 | 归类不冲突时，三类均不属、依法出展、特殊需要且获国务院批准，任一项足以排除本条禁令。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.embargo_excluded_iff` |
+| [第77条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L30) | 仅获特殊需要批文 | 已知国有、排除非国有珍贵文物和依法出展，获批仍须核特殊需要本身。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.special_need_after_approval` |
+| [第78条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L36) | 一般出境 | 审核允许、随后发证、指定口岸、海关申报、凭证放行中任一环节确认不符即否定手续齐备。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.ordinary_exit_defect_iff` |
+| [第78条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L41) | 申报仍待查 | 其他四环节均符合时，申报证据单独决定该项手续判断。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.declaration_still_required` |
+| [第79条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L45) | 无需上报国务院 | 总数为正、一级文物数不超过总数，且件数和占比均未超过门槛。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.department_route_iff` |
+| [第79条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L53) | 占比恰为五分之一 | 一级文物为1至120件（套），无一级孤品和易损品，查审核登记与部门批文。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.at_share_limit` |
+| [第79条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L59) | 减少一件普通展品 | 同一件数区间内，固定一级文物数，只减少一件（套）普通展品，改查审核登记和国务院批文。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.one_fewer_other_exhibit` |
+| [第79条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L65) | 件数单独超限 | 一级文物超过120件（套）时，即使恰占五分之一也查国务院批文。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.count_overrides_equal_share` |
+| [第79条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L71) | 禁展品与批文 | 一级文物数为正且清单有效时，一级孤品、一级易损品、审核登记不符或所需批文不符均可否定手续。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.exhibition_defect_iff` |
+| [第80条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L93) | 临时进境后复出境 | 原机构、查验无误、随后发证和凭证放行，任一项确认不符即否定手续齐备。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.reexport_defect_iff` |
+| [第80条](../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L98) | 核对原机构 | 已查验无误、发证并凭证放行，仍须单独核对是否原审核登记机构。 | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.examiner_identity_controls` |
+
+数量标准据[文物保护法实施条例](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_081f41d0e8f04f768377b457f4a323a4.html)（2017-10-07修订）第48条第2款。同批展品须按相同单位计数。第79条这里仅核出境一程的指定条件，不涵盖条例第49条所列此前未在国内正式展出等其他情形。排除第77条禁令不代表海关已经放行。
+
+---
+
 ## 文物保护单位核定、馆藏交换与出入境手续
 
 模块 `CnLaw.Semantics.Administrative.CulturalRelics.Permissions`，命名空间 `CnLaw.Semantics.CulturalRelics.Permissions`。
@@ -27275,6 +27303,35 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 已收押金却漏约数额，即使约定了返还时间和扣减情形，也会提示缺项。同笔押金若记录为未收却已扣，应先复核事实。模型仍提示约定外无正当理由的扣减，不能据矛盾记录认定违法。
 
 届满部分复用[租赁期限与返还模型](mapping/civil-commercial/lease-expiry.md)，限有效合同，另订新约及独立返还事由另查。不推定押金返还日，不把合理时间折成固定天数。专题末尾的算例可随 Lean 文件重放。
+
+---
+
+## 居民身份证发放期限、查验事由与信息泄露责任
+
+[《中华人民共和国居民身份证法》](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/203777/index.html)（2012-01-01 起施行的版本，`cn_04_042`）
+
+模块与命名空间均为 `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence`。
+
+第75日发证，延长期未知、只延长了14日和声称延长了31日，能否作出相同判断？工作人员泄露信息是否构罪尚待认定时，民事责任条件能否单独判断？
+
+按提交登记表后已核定的日数判断发放期限，分开查验地点、查验事由与查验权限。对第19条第1款的工作人员，分别证明刑事、非犯罪处罚和致害民事责任路径何时可以排除。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第12条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L14) | 临时证申请 | 不在办证期间或没有急需，任一项查明即可排除本款申请条件。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.temporary_ineligible_iff` |
+| [第12条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L18) | 已知延长日数 | 超过90日，或超过60日且地区、适当性或有效延长日数有一项明确不符，即否定及时发放。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_with_length_iff` |
+| [第12条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L30) | 延长日数未知 | 第61至90日内，地区或适当性明确不符仍可判逾期。超过90日不再依赖这两项。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_without_length_iff` |
+| [第12条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L41) | 记录延长超限 | 声称延长超过30日，与未核定延长日数在本发放时限判断中同值。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.excessive_extension_unusable` |
+| [第15条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L45) | 查验地点 | 五类交通场所均排除，且重大活动期间或规定场所至少一项不符，才能排除地点条件。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.venue_excluded_iff` |
+| [第15条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L51) | 查验事由 | 须排除其他法律事由，并且确认无需查明身份或前四类情形都已排除。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.grounds_excluded_iff` |
+| [第15条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L58) | 警察查验权限 | 身份确认后，不依法履职、未先出示执法证件或事由已排除，均否定本款许可。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.inspection_excluded_iff` |
+| [第19条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L63) | 信息来源 | 主体确认后，两种来源均排除、并非证载个人信息或未泄露，任一项足以排除行为。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.breach_excluded_iff` |
+| [第19条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L70) | 刑事路径 | 主体已确认时，行为已排除或确认不构罪，刑事路径不成立。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.criminal_route_excluded_iff` |
+| [第19条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L76) | 非犯罪处罚 | 主体已确认时，行为已排除或确认构罪，均排除本款非犯罪处罚路径。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.noncriminal_route_excluded_iff` |
+| [第19条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L82) | 致害民事责任 | 主体已确认时，排除行为或排除致害均否定该路径。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.civil_route_excluded_iff` |
+| [第19条](../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L88) | 尚未认定犯罪 | 行为成立但构罪待查时，前两条路径均待定，民事路径单独取决于致害认定。 | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.harm_independent_of_classification` |
+
+沿用模型的处理方式，超过30日的延长量不自动截为30日。第15条只核第1款的查验许可，不能据此扣押。第19条不含单位行为，犯罪认定和损害因果关系由外部查明，不作处罚或赔偿计算。
 
 ---
 
@@ -30992,6 +31049,24 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 **机构改革**　[2023年机构改革方案](https://app.www.gov.cn/govdata/gov/202303/16/498041/article.html)在原银保监会基础上组建国家金融监督管理总局，划入人民银行对金融控股公司等金融集团的日常监管职责、有关金融消费者保护职责。模型保留法定机关称谓，按事发时分工核实收件机关，不推定全部职权转移。
 
 **既有证明**　`MarketDuties.Supervision` 已处理第28至30条。商业银行整月贷款有货币政策需要时12个月合限，13个月超限。对政府财政透支、向地方政府或各级政府部门贷款均受禁。本次仅细化其中非银行贷款例外。第45条罚款仍见 `FixedFines.Economic`。逐条原文—规则机器核验（NormVerify）缺少该版本唯一已审快照，以上证明不代表整条核验完成，也未认定立法缺陷。
+
+---
+
+## 境外所得税抵免，先用当年额度还是先补以前年度？
+
+[《中华人民共和国企业所得税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193018/content.html)（`cn_05_040`，2018-12-29 第二次修正并施行）第23、24条。按[财税〔2009〕125号](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203574/content.html)第九项所述据实抵免，限额归集及间接持股认定须结合[财税〔2017〕84号](https://shanxi.chinatax.gov.cn/zcfg/detail/sx-11400-3815-1697969)另核。
+
+模块 `CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit`，命名空间 `CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit`。
+
+当年的抵免限额为100分，企业直接缴纳60分，另有符合条件的间接负担39分。同一限额下，即使以前年度还剩15分没有抵补，本年也最多补1分。若这笔余额来自五个纳税年度前，仍可用这1分。来自六个年度前就不可用。
+
+| 条款 | 场景与判断 | 定理 |
+|---|---|---|
+| 23 第1、2项 | 对已核为来源于且发生在境外的应税所得，已有符合规定的境外完税事实。居民可进入限额审查。非居民还须设有境内机构、场所且与该所得有实际联系。若身份未定而两个附加条件均成立，两种身份的结论相同。 | `direct_yes`, `direct_no`, `direct_pending` |
+| 24 | 仅核居民企业从外国企业分得的境外权益性投资收益。直接或间接控制有一个成立即满足控制条件。另一种控制待核不改变结果。只归集外国企业实缴税中由该收益实际负担的部分。 | `indirect_yes`, `indirect_no`, `indirect_pending` |
+| 23，结合24 | 当年直接税额与间接负担合用一个限额。新超额和旧额抵补分列。只有第1至5个后续纳税年度、旧额为正且当年抵免后仍有余额，才有正的可抵补额。 | `current_and_excess`, `prior_in_window`, `prior_outside`, `prior_positive`, `shared_ceiling`, `last_year_fen` |
+
+资格按确认、否定、待核分开。金额计算单独接受已核定的非负整数分，不能把待核税额当零。假定足额使用、只有一笔旧额，纳税年度间隔由外部核定，0代表同一年度。未计算所得来源、持股层级、分摊额、限额本身、多笔余额次序、简易办法或协定待遇。
 
 ---
 

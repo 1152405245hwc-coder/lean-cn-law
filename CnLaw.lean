@@ -218,6 +218,7 @@ import CnLaw.Semantics.Administrative.Cryptography.CommercialOversight
 import CnLaw.Semantics.Administrative.Cryptography.Regulation
 import CnLaw.Semantics.Administrative.CulturalRelics.Discovery
 import CnLaw.Semantics.Administrative.CulturalRelics.Permissions
+import CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence
 import CnLaw.Semantics.Administrative.CulturalRelics.Protection
 import CnLaw.Semantics.Administrative.Customs.Clearance
 import CnLaw.Semantics.Administrative.Customs.Guarantee
@@ -288,6 +289,7 @@ import CnLaw.Semantics.Administrative.HigherEducation.StudentRightsEvidence
 import CnLaw.Semantics.Administrative.Highway.HighwayFine
 import CnLaw.Semantics.Administrative.HousingRental.Operations
 import CnLaw.Semantics.Administrative.IdentityCard.Procedures
+import CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence
 import CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 import CnLaw.Semantics.Administrative.InfectiousDisease.Control
 import CnLaw.Semantics.Administrative.InfectiousDisease.Response
@@ -1207,6 +1209,7 @@ import CnLaw.Semantics.Economic.ECommerceDuties.Transactions
 import CnLaw.Semantics.Economic.ElectricPower.Billing
 import CnLaw.Semantics.Economic.ElectricPower.Supply
 import CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessment
+import CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit
 import CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties
 import CnLaw.Semantics.Economic.ExportControl.Licensing
 import CnLaw.Semantics.Economic.ExpressDelivery.Service

@@ -1504,6 +1504,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CulturalRelics.Permissions.share_edges
 #print axioms CnLaw.Semantics.CulturalRelics.Permissions.showExit_review_and_selected_approval
 #print axioms CnLaw.Semantics.CulturalRelics.Permissions.uncertain_manifest
+-- CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.at_share_limit
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.count_overrides_equal_share
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.declaration_still_required
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.department_route_iff
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.embargo_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.examiner_identity_controls
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.exhibition_defect_iff
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.one_fewer_other_exhibit
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.ordinary_exit_defect_iff
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.reexport_defect_iff
+#print axioms CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.special_need_after_approval
 -- CnLaw.Semantics.Administrative.CulturalRelics.Protection
 #print axioms CnLaw.Semantics.CulturalRelics.Protection.agreement_scope
 #print axioms CnLaw.Semantics.CulturalRelics.Protection.anniversary_edges
@@ -2730,6 +2742,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.IdentityCard.Procedures.unknown_extension
 #print axioms CnLaw.Semantics.IdentityCard.Procedures.venue_iff
 #print axioms CnLaw.Semantics.IdentityCard.Procedures.window_limits
+-- CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.breach_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.civil_route_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.criminal_route_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.excessive_extension_unusable
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.grounds_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.harm_independent_of_classification
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.inspection_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_with_length_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_without_length_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.noncriminal_route_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.temporary_ineligible_iff
+#print axioms CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.venue_excluded_iff
 -- CnLaw.Semantics.Administrative.InfectiousDisease.Construction
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.breach_iff
 #print axioms CnLaw.Semantics.InfectiousDisease.Construction.duties_iff
@@ -17938,6 +17963,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.settlement_limits
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.shared_cap
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.unclassified_iff
+-- CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.current_and_excess
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_no
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_pending
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_yes
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.indirect_no
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.indirect_pending
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.indirect_yes
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.last_year_fen
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.prior_in_window
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.prior_outside
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.prior_positive
+#print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.shared_ceiling
 -- CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties
 #print axioms CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.collusion_iff
 #print axioms CnLaw.Semantics.Economic.EnterpriseValuation.AppraisalDuties.distinct_breaches

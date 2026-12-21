@@ -27843,6 +27843,32 @@ Art. 37(1) is credited to [PR #1771](https://github.com/lean-cn-law/lean-cn-law/
 
 ---
 
+## Cultural relics leaving China: prohibition, exhibition approval and re-export
+
+[Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_65ed6618f18940419446ca4e4b23b5bf.html) (edition effective 2025-03-01, `cn_04_004`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence`.
+
+For one to 120 Grade I items or sets, a share of exactly one fifth calls for the approval of the State Council department responsible for cultural relics. Removing one other exhibit switches the required document to State Council approval. Both routes still require review and registration.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 77](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L14) | With consistent ownership, the prohibition is negated by exclusion from all categories, a lawful exhibition or an approved special need. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.embargo_excluded_iff` |
+| [Art. 77](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L30) | For a state-owned item outside a lawful exhibition, approval still leaves the special-need finding decisive. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.special_need_after_approval` |
+| [Art. 78](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L36) | A confirmed failure at any of five steps defeats the ordinary exit test. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.ordinary_exit_defect_iff` |
+| [Art. 78](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L41) | With all other steps confirmed, a pending declaration remains pending despite a recorded release. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.declaration_still_required` |
+| [Art. 79](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L45) | No escalation requires a valid manifest and both count and share at or below the cutoffs. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.department_route_iff` |
+| [Art. 79](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L53) | At precisely one fifth with one to 120 Grade I items and no forbidden exhibits, review and departmental approval both matter. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.at_share_limit` |
+| [Art. 79](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L59) | Removing one other exhibit switches to State Council approval while preserving review and registration. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.one_fewer_other_exhibit` |
+| [Art. 79](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L65) | More than 120 Grade I items require State Council approval even at exactly one fifth. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.count_overrides_equal_share` |
+| [Art. 79](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L71) | On a valid manifest with Grade I items, either prohibited class, failed review or a missing required approval defeats the test. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.exhibition_defect_iff` |
+| [Art. 80](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L93) | The re-export test fails on a different examiner, an adverse verification or a defect in issue or release. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.reexport_defect_iff` |
+| [Art. 80](../../CnLaw/Semantics/Administrative/CulturalRelics/PermissionsEvidence.lean#L98) | Successful verification, issue and release do not resolve the identity of the original examiner. | `CnLaw.Semantics.Administrative.CulturalRelics.PermissionsEvidence.examiner_identity_controls` |
+
+Counts use consistent units within one manifest under [Article 48(2) of the implementing regulations](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_081f41d0e8f04f768377b457f4a323a4.html) as amended on 7 October 2017. Article 79 covers selected outbound steps only. Further restrictions, including prior public exhibition in China under Article 49 of the regulations, require separate review. An exception under Article 77 does not establish customs clearance.
+
+---
+
 ## Cultural relics — site designation, collection exchanges and border procedures
 
 Module `CnLaw.Semantics.Administrative.CulturalRelics.Permissions`, namespace `CnLaw.Semantics.CulturalRelics.Permissions`.
@@ -29446,6 +29472,33 @@ Check the contemporary State Council Gazettes, original orders and corrections b
 If the lessor collected a deposit, specifying the return time and deduction grounds still leaves a gap if the amount is missing. If records show a deduction from a deposit never collected, verify both entries before drawing any legal conclusion. The model still flags an unjustified deduction outside the agreed cases.
 
 The [expiry model](mapping/civil-commercial/lease-expiry.md) assumes a valid lease and excludes separate new agreements and independent grounds for return. No default refund date or fixed period to vacate is inferred. The examples at the end of the module replay with Lean.
+
+---
+
+## Resident identity cards: issue deadlines, inspection grounds and disclosure liability
+
+[Statutory text](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/203777/index.html) (edition effective 2012-01-01, `cn_04_042`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence`.
+
+The tests distinguish an unknown extension from an insufficient one and from a reported extension above the cap. Separate checks cover the location, statutory grounds and authority to inspect. For staff disclosures, the criminal, non-criminal and civil routes are tested independently.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 12](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L14) | Lack of urgency or confirmation that no application is pending defeats the temporary card test. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.temporary_ineligible_iff` |
+| [Art. 12](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L18) | A day beyond 90 always fails. After day 60, an ineligible region, improper extension or insufficient extension within the cap also defeats timeliness. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_with_length_iff` |
+| [Art. 12](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L30) | An unknown extension cannot rescue a negative finding on region or propriety after day 60, or a date beyond day 90. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.late_without_length_iff` |
+| [Art. 12](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L41) | A length over the cap has the same effect as an unknown length on the timeliness test alone. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.excessive_extension_unusable` |
+| [Art. 15](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L45) | All five transport locations must be excluded and the event or designation test must fail to exclude the venue. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.venue_excluded_iff` |
+| [Art. 15](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L51) | Excluding all grounds requires excluding the separate statutory route plus either lack of need or failure of every listed situation. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.grounds_excluded_iff` |
+| [Art. 15](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L58) | For a confirmed officer, a failure of duty, prior identification or statutory grounds defeats permission. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.inspection_excluded_iff` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L63) | For covered staff, both acquisition routes must fail to exclude the source. Non-card data or no leak independently defeats the test. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.breach_excluded_iff` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L70) | For covered staff, a negated breach or a finding of no crime excludes the criminal route. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.criminal_route_excluded_iff` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L76) | For covered staff, a negated breach or a confirmed crime excludes the non-criminal route. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.noncriminal_route_excluded_iff` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L82) | For covered staff, either no breach or no resulting harm excludes this civil route. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.civil_route_excluded_iff` |
+| [Art. 19](../../CnLaw/Semantics/Administrative/IdentityCard/ProceduresEvidence.lean#L88) | Once the breach is confirmed, unresolved criminal status leaves both sanction routes pending while civil liability tracks harm. | `CnLaw.Semantics.Administrative.IdentityCard.ProceduresEvidence.harm_independent_of_classification` |
+
+An extension above 30 days is not truncated. Article 15 concerns inspection under paragraph 1 and confers no seizure authority here. Article 19 covers staff only. Criminal classification and causation are inputs. No fine or compensation is calculated.
 
 ---
 
@@ -33155,6 +33208,24 @@ Module `CnLaw.Semantics.Economic.CentralBank.PolicyAndInspection` · namespace `
 **Institutional changes.** Under the [2023 reform plan](https://app.www.gov.cn/govdata/gov/202303/16/498041/article.html), the National Financial Regulatory Administration was formed on the basis of the former banking and insurance regulator. It took over the central bank’s routine supervision of financial groups including financial holding companies and certain financial consumer protection functions. Verify the competent recipient at the relevant time. The model retains the statutory role and does not infer wholesale transfer of powers.
 
 **Related work.** `MarketDuties.Supervision` covers Articles 28–30. Its whole-month test admits 12 months given monetary policy need and bars 13. Government fiscal overdrafts and loans to local governments or government departments remain barred. Only the non-bank exception is refined here. Article 45 penalties remain in `FixedFines.Economic`. The source comparison tool (NormVerify) lacks a unique reviewed snapshot for this edition. These proofs do not establish full article coverage or a legislative defect.
+
+---
+
+## Foreign tax credits and the order of use
+
+[Enterprise Income Tax Law of the People's Republic of China](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193018/content.html) (`cn_05_040`, second amendment effective 2018-12-29), Articles 23 and 24. The calculation uses the ordinary method in point 9 of [Cai Shui 2009 No. 125](https://fgk.chinatax.gov.cn/zcfgk/c102416/c5203574/content.html). Check grouping of limits and ownership separately under [Cai Shui 2017 No. 84](https://shanxi.chinatax.gov.cn/zcfg/detail/sx-11400-3815-1697969).
+
+Module `CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit`, namespace `CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit`.
+
+With a ceiling of 100 fen, current direct tax of 60 and an eligible indirect burden of 39, only 1 fen is available for a prior balance of 15 under the same ceiling. A balance from five tax years ago can use that 1 fen. A balance from six tax years ago cannot.
+
+| Provision | Question and result | Theorems |
+|---|---|---|
+| 23, items 1 and 2 | For confirmed taxable income sourced and arising abroad with qualifying foreign tax paid, a resident proceeds to the ceiling test. A nonresident also needs a Chinese establishment or place of business and an effective connection to the income. If both additional facts hold, residence uncertainty does not change the result. | `direct_yes`, `direct_no`, `direct_pending` |
+| 24 | A resident enterprise must receive foreign equity income from a foreign enterprise it directly or indirectly controls. One confirmed form of control suffices even if the other is unknown. Count only the share of actual foreign tax borne by that income. | `indirect_yes`, `indirect_no`, `indirect_pending` |
+| 23 with 24 | Direct and indirect amounts share a ceiling. Report current excess and use of prior excess separately. A positive prior credit requires a positive balance, remaining room after current tax and a year within years 1 through 5 following the source year. | `current_and_excess`, `prior_in_window`, `prior_outside`, `prior_positive`, `shared_ceiling`, `last_year_fen` |
+
+Eligibility distinguishes confirmed, negative and unknown facts. Arithmetic takes separately verified nonnegative amounts in fen. An unknown amount cannot be entered as zero. The calculation assumes full use, one prior balance and an externally established tax-year difference, with zero denoting the same year. Sourcing, ownership tiers, attribution, computing the ceiling, priority among multiple balances, simplified methods and treaty benefits are outside scope.
 
 ---
 
