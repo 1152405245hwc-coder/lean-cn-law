@@ -21306,6 +21306,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiry.referral_iff
 #print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiry.refund_iff
 #print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiry.routes_exclusive
+-- CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.chapter_negated_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.civil_route_bounds
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.inquiry_bounds
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.inquiry_without_refund_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.lapse_negated_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.limit_bar_negated_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.no_route_with_unknown_scope_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.ordinary_exemption_negated_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.recorded_exemption_negated_iff
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.refund_bounds
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.remittance_inquiry_bounds
+#print axioms CnLaw.Semantics.Economic.PostalServices.LossAndInquiryEvidence.reply_window_and_referral
 -- CnLaw.Semantics.Economic.Price.PriceExecution
 #print axioms CnLaw.Semantics.PriceExecution.both_lifted
 #print axioms CnLaw.Semantics.PriceExecution.cap_after_thaw
