@@ -1646,6 +1646,7 @@ import CnLaw.Semantics.Social.CareAndAccess.Donations
 import CnLaw.Semantics.Social.CareAndAccess.Participation
 import CnLaw.Semantics.Social.CareAndAccess.Work
 import CnLaw.Semantics.Social.Charity.DonationAgreement
+import CnLaw.Semantics.Social.Charity.DonationAgreementEvidence
 import CnLaw.Semantics.Social.Charity.FoundationSpending
 import CnLaw.Semantics.Social.Charity.Fundraising
 import CnLaw.Semantics.Social.Charity.Governance

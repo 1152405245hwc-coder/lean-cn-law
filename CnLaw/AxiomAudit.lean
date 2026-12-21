@@ -25282,6 +25282,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Charity.DonationAgreement.uncertain_signature
 #print axioms CnLaw.Semantics.Charity.DonationAgreement.unresolved_refusal
 #print axioms CnLaw.Semantics.Charity.DonationAgreement.written_alone
+-- CnLaw.Semantics.Social.Charity.DonationAgreementEvidence
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.change_conditions
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.demand_negated_iff
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.designation_conditions
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.donor_remedy_conditions
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.hardship_negated_iff
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.payment_order_negated_iff
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.pending_refusal_with_other_dispute
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.refusal_remedy_negated_iff
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.separate_procedures
+#print axioms CnLaw.Semantics.Social.Charity.DonationAgreementEvidence.signature_conditions
 -- CnLaw.Semantics.Social.Charity.FoundationSpending
 #print axioms CnLaw.Semantics.FoundationSpending.average_only_iff
 #print axioms CnLaw.Semantics.FoundationSpending.average_only_requires_drop
