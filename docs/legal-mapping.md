@@ -31174,6 +31174,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 证券信息何时须披露，异议由谁公开
+
+模块 `CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties`，命名空间 `CnLaw.Semantics.Securities.DisclosureDuties`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（cn_03_013）于 2019-12-28 修订公布，2020-03-01 施行。[证监会法规库](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335)列为现行有效。2026-12-19 核对，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索未见 2026-08-28 后通过的新修订。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 78.3 | 证券同时在境内境外公开发行、交易，义务人在境外披露该信息，触发境内同步披露。身份未确认时待核。 | `securities_domestic_trigger`、`securities_unverified_obligor` |
+| 82.4 | 董事、监事、高级管理人员任一职务与证券发行文件、定期报告任一类别相配即在范围内。无法保证内容真实、准确、完整或有异议，均须在书面确认意见中发表意见并说明理由。 | `securities_opinion_scope`、`securities_explain_either` |
+| 82.4 | 上述意见已提出，发行人应披露。发行人不予披露时可直接申请披露。未确认适用范围，三项均待核。明确未提出却称发行人拒绝披露该意见，后两项待核，仍单判说明义务。 | `securities_opinion_conflict`、`securities_opinion_outside`、`securities_direct_application`、`securities_opinion_evidence` |
+| 83.1 | 向所有投资者同时披露与禁止提前泄露分别核查。对每项，法律或行政法规有适用的特别规定即排除该项一般规则，不据此许可泄露。 | `securities_access_exceptions` |
+| 83.2 | 任何单位或个人提前获知依法须披露的信息，在依法披露前须保密。已依法披露即结束本款保密期间。 | `securities_secrecy_window` |
+| 84.1 | 先核信息无需依法披露且与投资者价值判断和投资决策有关，再核不与依法披露的信息冲突、不误导投资者。即使两项限制均满足，须披露信息仍不能转为自愿披露，提前获知者仍受第83条第2款约束。 | `securities_voluntary_limits`、`securities_required_before_release` |
+| 86.1 | 交易场所网站与合格媒体须同时满足渠道要求。另核发布时公司住所、交易场所两处均置备供公众查阅。两处置备齐全仍不能补足网站缺失。 | `securities_publication_pair`、`securities_missing_site` |
+| 87.2 | 证券交易场所组织该证券交易且所查行为属于相应义务人的披露行为，即须监督并督促依法及时、准确披露，无须先证明违规。 | `securities_venue_scope` |
+
+按同一证券、信息和时点核定。事实分为成立、否定和待核。相互冲突的证据按待核输入。合取中明确否定一项即可否定，析取中明确成立一项即可成立。主体或适用范围未获确认时，个案判断待核。否定仅限所查要件。
+
+第82条将已有意见可供披露作为程序事实，不要求报告人先证明理由充分。发行人是否已拒绝须另核，暂未见披露不能自动认定拒绝。第86条逐处核对与实际发布同步的置备，发布时点无法确定时相应事实待核。媒体资格及特别规定的适用由外部核实。只核表列规则，不判断赔偿、处罚、申请结果或整章合规。尚待独立原文对照和法学复核，未提出立法缺陷。
+
+---
+
 ## 种子法：假、劣种子认定、并处罚款与吊证
 
 [《中华人民共和国种子法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_3c122cd0aad3449ba5db0d64302f43c4.html)（`cn_05_031`）2021-12-24 第三次修正，[修正决定自 2022-03-01 施行](https://www.forestry.gov.cn/c/www/gkzcfgdt/105300.jhtml)。第48条及第74、75条第1款与 `lexifina/china-law@8cfb75cf` 逐款核对，合并分项换行后文字、标点一致。模块与命名空间为 `CnLaw.Semantics.Economic.SeedLaw.Quality`。
@@ -34861,6 +34884,32 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 主体、任务、事实一致性、审批层级、危险、涉嫌用途和法定计时由外部核定。未确认适用的判断保持未决。已知条件足以决定合取或析取时，其他事实可以仍未知。一次整改按同一时点核对，先拒绝后整改分时输入。若同时报拒绝和整改后仍有隐患，后续权限未决。第 30 条若同时报涉嫌用于同一行为且确认无关，综合权限未决，无关对象禁令仍单列。
 
 各项只检查表列条件。第 25 条查验批准不证明后续手续齐备。第 27 条口头传唤的手续判断不推定免除其他审批，强制传唤只核行为条件。第 31 条未列举的措施不自动取得授权。第 35 条不判断当前能否继续执行。未对个案、其他法律依据或整条机器对照作结论。
+
+---
+
+## 《刑法》第二十七至二十九条：从犯、胁从犯与教唆犯的处罚边界
+
+[《中华人民共和国刑法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html)（2023-12-29 修正，2024-03-01 施行，`cn_08_001`）第二十七条至第二十九条：从犯的认定与“应当从轻、减轻处罚或者免除处罚”、胁从犯的“应当减轻处罚或者免除处罚”、教唆犯按共同犯罪中的作用处罚、教唆不满十八周岁的人犯罪应当从重，以及被教唆的人没有犯被教唆的罪时可以从轻或者减轻处罚。
+
+模块 `CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability` · 命名空间 `CnLaw.Semantics.CriminalAccompliceLiability` · 与既有 `CnLaw.Semantics.CriminalPrincipalScope`（第二十五、二十六、九十七条）互补，不重复。
+
+| 条款 | 前提、结果与边界 | 证明 |
+| --- | --- | --- |
+| 第二十七条第一款 | 共同犯罪中起次要或者辅助作用的，是从犯；共同犯罪前提或作用要件任一不成立，即不成立从犯。 | `art27_accessory_iff` |
+| 第二十七条第二款 | 从犯成立时，从轻、减轻处罚或者免除处罚三者均在“应当”选择的法定范围内；不是同时适用，由法院在该三项中选择。 | `art27_range_iff`, `art27_range_exact`, `art27_disposition_undetermined_exact`, `art27_range_edges` |
+| 第二十七条与第二十八条竞合 | 同时被胁迫参加犯罪并起次要、辅助作用时，第二十七条法定范围包含从轻，第二十八条仅列减轻、免除而不含从轻；两条范围在“从轻”上严格不同。 | `art27_art28_range_comparison` |
+| 第二十八条 | 被胁迫参加犯罪的，是胁从犯情形；应当根据犯罪情节在减轻处罚或者免除处罚之间选择，第二十八条未列从轻处罚。 | `art28_coerced_iff`, `art28_disposition_iff`, `art28_disposition_exact`, `art28_disposition_undetermined_exact` |
+| 第二十九条第一款 | 教唆他人犯罪的，按照其在共同犯罪中所起的作用处罚；教唆不满十八周岁的人犯罪的，应当从重处罚。被教唆人年满十八周岁不适用从重，十七周岁仍属不满十八周岁。 | `art29_instigator_iff`, `art29_minor_aggravation_iff`, `art29_age_boundary`, `art29_minor_aggravation_undetermined_edges` |
+| 第二十九条第二款 | 被教唆的人没有犯被教唆的罪的，对于教唆犯，可以从轻或者减轻处罚；从轻、减轻均为裁量许可，不是必须。 | `art29_no_crime_iff`, `art29_no_crime_exact`, `art29_no_crime_negated_iff` |
+| 第二十九条从重与从宽并存 | 教唆不满十八周岁的人犯罪且被教唆人没有犯被教唆的罪时，从重处罚与可以从轻、减轻的许可可以同时成立；法条未规定二者自动抵消。 | `art29_aggravation_and_leniency_coexist` |
+
+**未纳入本模块。** 第二十五条共同犯罪、第二十六条主犯与犯罪集团首要分子的归责范围（既有 `CriminalPrincipalScope` 已单独建模）；刑事责任年龄、被教唆人责任能力、共同犯罪中作用大小的具体认定、教唆犯与主犯/从犯身份的最终归类、被教唆人犯罪未完成形态、具体刑罚幅度与裁量、以及第二十九条从重与从宽情节竞合时的适用顺序，均由外部事实或法学解释核定。
+
+**适用说明。** 本模块只表达第二十七至二十九条的法定条件、选项与竞合差异，不把“可以从轻或者减轻”写成“应当”，也不把第二十八条的“应当减轻处罚或者免除处罚”扩张为包含从轻。教唆犯“按照他在共同犯罪中所起的作用处罚”作为量刑原则保留为外部作用认定，不假定教唆犯固定按主犯或从犯处罚。以上不认定为立法缺陷。
+
+**验证。** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability`；`python scripts/check_semantics_conformance.py --base origin/main`（本模块 0 项架构问题）；`python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AccompliceLiability.lean --check-downstream`（抽样与全量 19/19 变异均被拦截，0 存活）；公开定理 `#print axioms` 仅依赖 `propext`、`Classical.choice`、`Quot.sound`。
+
+**法源引文核验。** 本模块全部引文逐字核对自 `corpus/criminal_law_general.md`；全国覆盖登记见 [`data/semantic_coverage/criminal-accomplice-liability.json`](../data/semantic_coverage/criminal-accomplice-liability.json)。
 
 ---
 

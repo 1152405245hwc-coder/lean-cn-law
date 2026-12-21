@@ -14637,6 +14637,25 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Counterespionage.Measures.unlisted_evidence
 #print axioms CnLaw.Semantics.Counterespionage.Measures.unrelated_object
 #print axioms CnLaw.Semantics.Counterespionage.Measures.withdrawal_steps
+-- CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_accessory_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_art28_range_comparison
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_disposition_undetermined_exact
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_range_edges
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_range_exact
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art27_range_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art28_coerced_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art28_disposition_exact
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art28_disposition_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art28_disposition_undetermined_exact
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_age_boundary
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_aggravation_and_leniency_coexist
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_instigator_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_minor_aggravation_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_minor_aggravation_undetermined_edges
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_no_crime_exact
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_no_crime_iff
+#print axioms CnLaw.Semantics.CriminalAccompliceLiability.art29_no_crime_negated_iff
 -- CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 #print axioms CnLaw.Semantics.CriminalApplicability.age_bands
 #print axioms CnLaw.Semantics.CriminalApplicability.birthday_boundaries
@@ -16580,6 +16599,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommercialBankFines.floor_monotone
 #print axioms CnLaw.Semantics.CommercialBankFines.multiple_range
 #print axioms CnLaw.Semantics.CommercialBankFines.range_nonempty
+-- CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_access_exceptions
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_direct_application
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_domestic_trigger
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_explain_either
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_missing_site
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_conflict
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_evidence
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_outside
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_opinion_scope
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_publication_pair
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_required_before_release
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_secrecy_window
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_unverified_obligor
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_venue_scope
+#print axioms CnLaw.Semantics.Securities.DisclosureDuties.securities_voluntary_limits
 -- CnLaw.Semantics.Economic.FinancialRegulation.Futures.SupervisionMeasures
 #print axioms CnLaw.Semantics.FuturesSupervision.analogy_diverges
 #print axioms CnLaw.Semantics.FuturesSupervision.application_diverges

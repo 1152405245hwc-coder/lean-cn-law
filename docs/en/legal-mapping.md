@@ -33339,6 +33339,29 @@ The proposal, actual increase, bundle coverage, counting basis, risk and severit
 
 ---
 
+## When securities information must be disclosed and who publishes objections
+
+Module `CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties`, namespace `CnLaw.Semantics.Securities.DisclosureDuties`.
+
+The [Securities Law of the People’s Republic of China](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html) (cn_03_013) was revised and promulgated on 2019-12-28 and effective from 2020-03-01. The [securities regulator’s database](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335) lists it as effective. On 2026-12-19 the quoted text matched the pinned mirror `lexifina/china-law@8cfb75cf/法律/证券法`. No later revision adopted after 2026-08-28 was found.
+
+| Provision | Test and limits | Theorems |
+| --- | --- | --- |
+| 78.3 | A confirmed obligor must disclose the same information domestically at the same time when it discloses abroad for securities publicly offered and traded concurrently at home and abroad. Unconfirmed status leaves the result open. | `securities_domestic_trigger`, `securities_unverified_obligor` |
+| 82.4 | Any director, supervisor or senior executive qualifies for either an issuance document or a periodic report. Inability to assure truthfulness, accuracy and completeness or an objection requires a reasoned opinion in the written confirmation. | `securities_opinion_scope`, `securities_explain_either` |
+| 82.4 | The issuer must disclose the opinion once presented. Refusal permits a direct application. Unconfirmed scope leaves all three results open. A reported refusal despite confirmed absence of an opinion leaves the last two open while the duty to give reasons is assessed separately. | `securities_opinion_conflict`, `securities_opinion_outside`, `securities_direct_application`, `securities_opinion_evidence` |
+| 83.1 | Check simultaneous disclosure to all investors and the ban on advance leaks independently. An applicable exception under a law or administrative regulation displaces the corresponding general rule without establishing permission to leak. | `securities_access_exceptions` |
+| 83.2 | Any entity or person learning mandatory information in advance must keep it confidential until lawful disclosure. | `securities_secrecy_window` |
+| 84.1 | Voluntary disclosure requires nonmandatory information relevant to valuation and investment decisions. Check separately for conflict with lawfully disclosed information and misleading content. Even if both are absent, mandatory information stays outside this route and advance knowledge remains subject to Article 83(2). | `securities_voluntary_limits`, `securities_required_before_release` |
+| 86.1 | Both the venue website and qualifying media are required. Separately check public access at the company domicile and trading venue at publication. Availability at both locations cannot cure missing website publication. | `securities_publication_pair`, `securities_missing_site` |
+| 87.2 | A trading venue must supervise disclosure by the relevant obligor for securities it organizes trading in and press for lawful, timely and accurate disclosure. No prior finding of breach is required. | `securities_venue_scope` |
+
+Use the same security, information and time throughout. Facts can be established, negated or unresolved. Enter conflicting evidence as unresolved. One negative defeats a conjunction and one positive suffices for a disjunction. Unconfirmed subject status or scope leaves the individual assessment open. A negative concerns only the tested conditions.
+
+Article 82 treats presentation of the opinion as a procedural fact without requiring prior proof that the reasons suffice. Check refusal independently. Silence alone does not establish refusal. Article 86 tests availability at each location at actual publication. Unknown timing leaves the corresponding fact open. Media qualifications and applicability of special rules require external verification. The tests do not determine damages, penalties, application outcomes or chapter-wide compliance. Independent source comparison and legal review remain pending. No legislative defect is claimed.
+
+---
+
 ## Seed Law — classification, fines and licence revocation
 
 [PRC Seed Law](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_3c122cd0aad3449ba5db0d64302f43c4.html) (`cn_05_031`), third amendment of 2021-12-24, [effective 2022-03-01](https://www.forestry.gov.cn/c/www/gkzcfgdt/105300.jhtml). Article 48 and paragraph 1 of Articles 74 and 75 match `lexifina/china-law@8cfb75cf` in wording and punctuation after joining item lines. Module and namespace: `CnLaw.Semantics.Economic.SeedLaw.Quality`.
@@ -37017,6 +37040,32 @@ Does complexity also qualify suspected criminal conduct? The first reading requi
 External findings cover actors, assignments, consistency, approval level, danger, suspected use and legally counted time. Unconfirmed applicability stays unresolved. A known fact may settle a conjunction or disjunction even with other facts unknown. Assess correction at one point in time and enter successive refusal and correction separately. Simultaneous reports of refusal and residual risk after correction leave further authority unresolved. Under Article 30, simultaneous claims of suspected use and confirmed irrelevance to the same conduct leave authority unresolved while preserving the separate prohibition.
 
 Each check covers only the conditions shown. Article 25 inspection approval does not establish subsequent formalities. Article 27 infers no exemption from other approvals for oral summonses and checks only the conduct grounds for compulsory summonses. Unlisted Article 31 measures gain no automatic authorization. Article 35 does not decide continued enforcement. The model makes no finding on individual cases, other legal grounds or whole-article machine verification.
+
+---
+
+## Criminal Law Arts. 27–29: accessories, coerced offenders and instigators
+
+The [Criminal Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212248/content.html) (amended 2023-12-29, effective 2024-03-01, `cn_08_001`), Articles 27–29: accessory status and the mandatory range of lighter/mitigated punishment or exemption, the coerced offender's mitigated punishment or exemption, an instigator's punishment by role in the joint crime, mandatory heavier punishment for instigating a person under 18, and discretionary lighter/mitigated punishment where the instigated person did not commit the instigated crime.
+
+Module `CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability` · namespace `CnLaw.Semantics.CriminalAccompliceLiability` · complements the existing `CnLaw.Semantics.CriminalPrincipalScope` (Articles 25, 26 and 97) without duplicating it.
+
+| Provision | Conditions, consequences and limits | Proofs |
+| --- | --- | --- |
+| Article 27(1) | A person who plays a secondary or auxiliary role in a joint crime is an accessory; failure of either the joint-crime premise or the role element defeats accessory status. | `art27_accessory_iff` |
+| Article 27(2) | For an accessory, lighter punishment, mitigated punishment and exemption are all within the mandatory statutory range; they are alternatives to choose among, not cumulative. | `art27_range_iff`, `art27_range_exact`, `art27_disposition_undetermined_exact`, `art27_range_edges` |
+| Articles 27 and 28 overlap | Where a person is both coerced into the crime and plays a secondary or auxiliary role, Article 27 includes lighter punishment while Article 28 lists only mitigated punishment and exemption; the two ranges differ strictly on lighter punishment. | `art27_art28_range_comparison` |
+| Article 28 | A person coerced into participating in a crime is a coerced offender; punishment shall be mitigated or exempted according to the circumstances, and Article 28 does not list lighter punishment. | `art28_coerced_iff`, `art28_disposition_iff`, `art28_disposition_exact`, `art28_disposition_undetermined_exact` |
+| Article 29(1) | An instigator is punished according to their role in the joint crime; instigating a person under 18 requires heavier punishment. Age 18 does not trigger it; age 17 does. | `art29_instigator_iff`, `art29_minor_aggravation_iff`, `art29_age_boundary`, `art29_minor_aggravation_undetermined_edges` |
+| Article 29(2) | Where the instigated person did not commit the instigated crime, the instigator may receive lighter or mitigated punishment; both are discretionary permissions, not mandatory. | `art29_no_crime_iff`, `art29_no_crime_exact`, `art29_no_crime_negated_iff` |
+| Article 29 aggravation and leniency coexist | Where an instigator instigates a person under 18 who does not commit the instigated crime, mandatory heavier punishment and discretionary lighter/mitigated punishment can both be established; the statute does not state that they cancel each other. | `art29_aggravation_and_leniency_coexist` |
+
+**Outside this module.** Article 25 joint crime, Article 26 principal offenders and crime-group leaders (covered by `CriminalPrincipalScope`); age of criminal responsibility, capacity of the instigated person, concrete assessment of roles, final classification of an instigator as principal or accessory, inchoate stages of the instigated crime, specific sentencing ranges, and the ordering of aggravating and mitigating factors under Article 29 are external facts or legal interpretation.
+
+**Scope note.** The module states only the statutory conditions, options and overlap differences in Articles 27–29; it does not turn “may receive lighter or mitigated punishment” into “shall”, nor expand Article 28's mitigated punishment or exemption into lighter punishment. The instigator's “punished according to their role in the joint crime” is kept as an external role assessment and does not assume instigators are always principals or accessories. None of these are stated as legislative defects.
+
+**Verification.** `lake build CnLaw.Semantics.Criminal.GeneralProvisions.AccompliceLiability`; `python scripts/check_semantics_conformance.py --base origin/main` reports 0 structural issues for this module; `python scripts/semantic_mutation_check.py --file CnLaw/Semantics/Criminal/GeneralProvisions/AccompliceLiability.lean --check-downstream` kills 19/19 sampled and exhaustive mutants (0 survived); `#print axioms` for its public theorems uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+**Citation check.** All quotations were checked verbatim against `corpus/criminal_law_general.md`; national coverage entries are in [`data/semantic_coverage/criminal-accomplice-liability.json`](../../data/semantic_coverage/criminal-accomplice-liability.json).
 
 ---
 
