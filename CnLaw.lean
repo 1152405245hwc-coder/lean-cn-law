@@ -1704,6 +1704,7 @@ import CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention
 import CnLaw.Semantics.Social.JuvenileEducation.Placement
 import CnLaw.Semantics.Social.JuvenileReentry.Protection
 import CnLaw.Semantics.Social.Labor.LaborDisputeInterpCore
+import CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
 import CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays
 import CnLaw.Semantics.Social.LaborContract.AffiliatePayment
 import CnLaw.Semantics.Social.LaborContract.AnnualLeave

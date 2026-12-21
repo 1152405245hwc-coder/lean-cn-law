@@ -26198,6 +26198,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.art40_breach_penalty_does_not_extinguish_continued_performance
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.labor_dispute_interp_integrated_concrete
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.sources_exist
+-- CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.breach_exact
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.duty_exact
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.missed_exact
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.no_assignment_still_missed
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.outside_iff
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.pending_evidence
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.prohibition_exact
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.unknown_age_iff
+#print axioms CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards.young_iff
 -- CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays
 #print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_split_conservation
 #print axioms CnLaw.Semantics.AbortionLeaveDays.art7_2_concrete_tiers_and_none
