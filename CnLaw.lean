@@ -1030,6 +1030,7 @@ import CnLaw.Semantics.Constitutional.MartialLaw.Lifting
 import CnLaw.Semantics.Constitutional.MartialLaw.Measures
 import CnLaw.Semantics.Constitutional.MeritMedal.Regulation
 import CnLaw.Semantics.Constitutional.NationalAnthem.Performance
+import CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence
 import CnLaw.Semantics.Constitutional.NationalDefense.Compensation
 import CnLaw.Semantics.Constitutional.NationalDefense.Duties
 import CnLaw.Semantics.Constitutional.NationalDefense.Readiness
@@ -1151,6 +1152,7 @@ import CnLaw.Semantics.Economic.AnimalEpidemic.QuarantineLiability
 import CnLaw.Semantics.Economic.AnimalHusbandry.BreedingLicense
 import CnLaw.Semantics.Economic.AnimalHusbandry.ResourcesAndFarms
 import CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine
+import CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence
 import CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze
 import CnLaw.Semantics.Economic.ArtificialIntelligence.GenerativeAIService
 import CnLaw.Semantics.Economic.AssetAppraisal.Practice
@@ -1947,6 +1949,7 @@ import CnLaw.Semantics.Social.WorkInjury.WorkActivity
 import CnLaw.Semantics.Social.WorkerRetirement.Separation
 import CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights
 import CnLaw.Semantics.Social.WorkplaceSafety.HazardResponse
+import CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence
 import CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports
 import CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection
 import CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry

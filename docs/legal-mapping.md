@@ -6952,6 +6952,32 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 国歌法中应奏场合、漏奏与版本选择的证据边界
+
+[《中华人民共和国国歌法》](https://www.hmo.gov.cn/2026/08/21/ARTID1HoXzfgwQOKqL1VtN7c260821.shtml)（2017-10-01 起施行的版本，`cn_02_042`）
+
+模块与命名空间均为 `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence`。
+
+升旗仪式中，已经查明奏唱却没有查清版本，与连是否奏唱都不清楚，分别能排除哪些违反？
+
+第4条的九项事由须逐一排除，才能否定应奏义务。对实际奏唱另核词谱、形式和版本。只证明何时违反，会漏掉把版本不明当作选版无误，或在奏唱情况不明时直接排除漏奏的错误。 以下定理直接调用[原模型](../CnLaw/Semantics/Constitutional/NationalAnthem/Performance.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L14) | 全部应奏事由排除 | 第一项看会议类别与开闭幕阶段，第五项看机关参与及仪式性质，其他各项含兜底也须排除。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.required_negated_iff` |
+| [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L26) | 漏奏排除 | 已经奏唱，或者全部应奏事由已排除。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff` |
+| [第4条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L31) | 只排除开幕和闭幕 | 两阶段均不适用时，无论人大或政协会议身份如何，改动会议类别不影响其余应奏依据。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda` |
+| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L40) | 排除奏唱形式违反 | 未奏唱，或歌词、曲谱均符合且形式无损尊严。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff` |
+| [第6条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L46) | 歌词不符已查明 | 即便曲谱和形式另待认定，歌词不符时是否违反与实际奏唱状态一致。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L50) | 排除第一款选版违反 | 非应奏场合、确未奏唱、用了标准曲谱、用了官方录音，任一足够。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L57) | 无奏唱记录 | 升旗仪式已确认，但是否奏唱和所用曲谱均不明，未用官方录音。漏奏和选版违反都待核。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L68) | 已奏，录音身份待核 | 升旗时已奏且未用标准曲谱。排除漏奏，选版违反随录音证据在三态间变化。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising` |
+| [第10条](../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L79) | 选版与尊严判断分开 | 实际使用标准演奏曲谱足以排除选版违反，仍可能以有损尊严的形式奏唱。 | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner` |
+
+同一场合下判断。重大性、等列及兜底事由、尊严和版本身份均由外部核定。第10条第1款沿用至少一种版本即可的解释。未处理特殊场合的其他规则、提供版本的职责或处罚。
+
+---
+
 ## 国歌法 · 应奏场合、奏唱形式与版本选择
 
 [《中华人民共和国国歌法》及主席令第七十五号](https://www.hmo.gov.cn/2026/08/21/ARTID1HoXzfgwQOKqL1VtN7c260821.shtml)。法律于 2017-09-01 通过、公布，2017-10-01 施行。全国目录 `cn_02_042`。模块 `CnLaw.Semantics.Constitutional.NationalAnthem.Performance`，定理前缀 `CnLaw.Semantics.NationalAnthem`。
@@ -31750,6 +31776,35 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 畜牧法中销售附证、标识禁令与运输检查的否定条件
+
+[《中华人民共和国畜牧法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_a0ccfd3dfa904c05833fbf9733c0f62d.html)（2023-03-01 起施行的版本，`cn_05_037`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence`。
+
+检疫证明已经缺少，标识是否依法必备却未查明，销售联查的两项结论应当怎样分别记录？
+
+随附文件、标识禁令和检查依据各自采信不同的事实。只核对成立条件，会漏掉把标识要求未明误判为禁令不适用的情况。下表还区分进口材料互相矛盾、销售范围未确认与应备材料确定缺少。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantine.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第32条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L14) | 持证与说明文件 | 持证且未证实相冲突的无证事由，或未证实持证但法定无证事由与说明齐备，才通过材料检查。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_established_iff` |
+| [第32条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L20) | 申请材料不符 | 确认无证，且法定原因被排除或说明文件明确未提供，才判不符。持证记录冲突时待核。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_negated_iff` |
+| [第32条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L25) | 首次进口的评估 | 技术要求不符即否。仅以未作评估为由否定，还须确认首次进口。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.import_checks_negated_iff` |
+| [第30条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L30) | 种畜禽随附文件 | 合格证明或检疫证明任缺其一即否。仅缺系谱时还须确认属于种畜。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_negated_iff` |
+| [第33条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L36) | 商品代仔畜、雏禽销售 | 先确认销售范围。五项中任一已证实未交付才否，适用范围未确认时保留待核。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.buyer_delivery_negated_iff` |
+| [第63条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L47) | 交易标准 | 质量安全与技术要求分别核查，任一不符就不能通过，二者均符合才通过。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.trade_standards_outcomes` |
+| [第63条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L54) | 标识禁令 | 应加而未加时禁令成立。无此要求或已有标识时排除本项禁令。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.mark_ban_outcomes` |
+| [第63条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L61) | 联查结果不同 | 已知无标识且要求待核，缺检疫证明使文件不符，但标识禁令仍待核，与其他文件状况无关。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_fail_while_ban_pending` |
+| [第64条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L66) | 运输照护 | 防疫、安全、空间、饲喂、饮水五项任一明确不符即否。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.transport_negated_iff` |
+| [第64条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L71) | 检查依据 | 仅在已确认属于该类检查且同时排除法律和行政法规依据时，依据检查才为否。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.inspection_negated_iff` |
+| [第51条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L76) | 蜂群凭证运输 | 限定在已确认的国内转地放蜂运输中，凭证结果才随凭证事实取肯定或否定。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.bee_paper_outcomes` |
+| [第51条](../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L83) | 有效期与重复检疫 | 须确认适用范围和凭规定证明运输，并确认不在有效期内，才排除该项重复检疫禁令。 | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.repeat_ban_negated_iff` |
+
+每个判断限于对应环节。标识禁令被排除不能推出交易整体合法。蜂群运输未确认凭规定格式证明时，模型保留重复检疫禁令为待核，不据此允许再次检疫。
+
+---
+
 ## 畜牧法 · 种畜禽进口、交易凭证与运输检查
 
 模块 `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine`，命名空间 `CnLaw.Semantics.AnimalHusbandry.TradeQuarantine`。
@@ -36522,6 +36577,37 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 每次只查同一主体关系、事件与时点。主体不符或不明时结果未定。单项证据冲突按未定输入，已知事实足以决定合取或析取时仍可作答。否定仅限所问条件。高危归类、指令性质、及时性、损害因果和剩余民事赔偿权均须外部核定。
 
 只查表中分句。第 52 条第 2 款的减免责协议、第 54 条的批评检举控告及不利待遇、第 57 条其他作业义务、第 60 条其他工会职权均未建模。不判合同效力、赔偿额、处罚或其他处置依据。
+
+---
+
+## 安全生产法中隐患报告、恢复作业与停电通知的证据边界
+
+[《中华人民共和国安全生产法》](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml)（2021-09-01 起施行的版本，`cn_06_016`）
+
+模块与命名空间均为 `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence`。
+
+停电前缺少通知时间记录与查明只提前了23小时，能否作同一判断？紧急例外能否弥补没有书面通知供电单位的缺口？
+
+分查隐患报告、撤人和暂停命令、恢复条件及停电措施。明确何时已有反证，何时仍须查证。只证明停电条件何时齐备，仍可能误把通知时间不明判作提前量不足，或把机关权限未明当作已经排除个案适用。 以下定理直接调用[原模型](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponse.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第46条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L14) | 内部报告 | 管理人员身份已确认，未发现问题或能够处理，才排除本项报告义务。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.internal_negated_iff` |
+| [第46条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L19) | 向主管部门报告 | 在管理人员范围内，隐患非重大、未按前款报告、负责人及时处理，任一排除此款路径。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.escalation_negated_iff` |
+| [第59条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L26) | 立即报告义务 | 已确认从业人员、发现隐患或其他不安全因素即触发。两种发现均被排除才否定义务。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_trigger` |
+| [第59条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L34) | 触发并立即报告 | 两项发现均无或两条报告途径均未使用，均排除触发且履行的合并判断。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_report_result` |
+| [第59条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L43) | 报告去向尚未核实 | 已发现其他不安全因素，未向负责人报告，现场安全生产管理人员是否收到立即报告的证据只影响第二项。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.site_report_changes_performance` |
+| [第65条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L48) | 撤人及暂时停产停业或停用 | 机关适格后，排除重大事故隐患或确认能保证安全，均排除此项组合命令。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.orders_negated_iff` |
+| [第65条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L53) | 恢复条件与矛盾证据 | 明确未获同意即可否定。尚未排除隐患却声称已获排除后同意，留待核查。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.resumption_negated_iff` |
+| [第65条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L59) | 适用范围未确认 | 机关权限或恢复条款的范围未确认时，对应判断保留待核，不据其他事实推断适用。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.unresolved_order_and_resumption_scope` |
+| [第70条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L70) | 启动条件与书面通知 | 机关及决定已核实后，拒不执行、现实危险、保证安全、主要负责人批准中任一被否定均排除启动。未书面通知另影响第二项。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.power_negated_iff` |
+| [第70条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L82) | 包含书面通知的确认条件 | 五项实质及程序事实须在机关适格、决定合法的基础上同时满足。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.supplier_notice_iff` |
+| [第70条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L91) | 提前量不足 | 须排除紧急例外且已查明不足24小时，时长不明本身不够。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.advance_negated_iff` |
+| [第70条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L96) | 停电合并判断 | 机关和决定已核实后，启动要件不齐、缺书面通知、提前量不足，任一已被证实即排除。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.cutoff_negated_iff` |
+| [第70条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L106) | 通知时长缺证 | 时长不明时，全部启动要件和供电单位书面通知均已核实，且确有紧急情形，才可确认本条停电条件齐备。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.missing_hours_iff` |
+| [第70条](../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L116) | 紧急例外的限度 | 启动条件齐备时，紧急情形仅免提前量，最终结果仍取决于供电单位书面通知的证据。 | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.urgent_cutoff_tracks_supplier_notice` |
+
+沿用2021年修正本的条号与同一事件口径。人员身份、机关权限、重大隐患、现实危险和紧急情形须分别核实。第65条仅查第一款第三项所列组合命令和恢复条件。第70条仅查停止供电，书面通知面向供电单位，提前通知面向生产经营单位。时长按完整小时计，未提前为零。未判其他执法措施、处罚或免责。
 
 ---
 

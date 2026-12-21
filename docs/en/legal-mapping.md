@@ -6928,6 +6928,30 @@ For example, a retired military cadre who enlisted on 6 July 1937, held a provin
 
 ---
 
+## Evidence for mandatory occasions, omissions and choice of anthem version
+
+[Official text in Chinese](https://www.hmo.gov.cn/2026/08/21/ARTID1HoXzfgwQOKqL1VtN7c260821.shtml) · version effective 2017-10-01 · `cn_02_042`
+
+Module and namespace are both `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence`.
+
+At a flag raising, uncertainty about the version differs from uncertainty about whether the anthem was performed. Ruling out a duty requires excluding all nine grounds. The proofs also distinguish omissions, manner and choice of version when affirmative tests alone would leave the treatment of missing evidence open. The proofs use the [existing model](../../CnLaw/Semantics/Constitutional/NationalAnthem/Performance.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L14) | Exclude every ground, including the residual one. Test meeting type and stage separately, and agency involvement and ceremony type separately. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.required_negated_iff` |
+| [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L26) | Performance or the exclusion of all grounds rules out omission. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff` |
+| [Art. 4](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L31) | Outside both opening and closing, meeting type cannot change the effect of the other grounds. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda` |
+| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L40) | Exclude performance or confirm both lyrics and score and rule out harm to dignity. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff` |
+| [Art. 6](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L46) | A confirmed lyrics mismatch makes the result track performance for every score and dignity assessment. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L50) | No duty, no performance, a standard score or an official recording each excludes a version breach. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L57) | At a flag raising, unknown performance and score with no official recording leave both omission and version breach unresolved. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L68) | Performance at a flag raising excludes omission. Without a standard score the status of the official recording decides the version issue. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising` |
+| [Art. 10](../../CnLaw/Semantics/Constitutional/NationalAnthem/PerformanceEvidence.lean#L79) | Using the standard score excludes a version breach even when the manner of performance harms dignity. | `CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner` |
+
+One occasion is assessed. Significance, comparable and residual grounds, dignity and version identity are external facts. Article 10(1) accepts at least one of the two versions under the existing reading. Special rules, duties to supply versions and sanctions are outside scope.
+
+---
+
 ## National Anthem Law · Required occasions, manner of performance and choice of version
 
 [National Anthem Law of the PRC and Presidential Order No. 75](https://www.hmo.gov.cn/2026/08/21/ARTID1HoXzfgwQOKqL1VtN7c260821.shtml). The law was adopted and promulgated on 2017-09-01 and took effect on 2017-10-01. National ID `cn_02_042`. Module `CnLaw.Semantics.Constitutional.NationalAnthem.Performance`. Theorem prefix `CnLaw.Semantics.NationalAnthem`.
@@ -33925,6 +33949,33 @@ These checks do not decide individual permit validity, sanctions or legislative 
 
 ---
 
+## When sale documentation fails, a marking ban is excluded or a transport check lacks a basis
+
+[Official text in Chinese](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_a0ccfd3dfa904c05833fbf9733c0f62d.html) · version effective 2023-03-01 · `cn_05_037`
+
+Module and namespace are both `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence`.
+
+Missing quarantine papers can settle the documentation check while a marking requirement is still unresolved. Positive cases alone cannot distinguish an open question about the ban from an excluded ban. Each proof concerns the evidence at one stage of the transaction. The proofs use the [existing model](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantine.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 32](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L14) | A licence with no established conflict suffices. Otherwise the statutory reason and explanation suffice if possession of the licence has not been established. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_established_iff` |
+| [Art. 32](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L20) | A negative finding requires confirmed lack of a licence and a disproved reason or missing explanation. Conflicting licence records remain open. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_negated_iff` |
+| [Art. 32](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L25) | Failure of technical standards suffices. Absence of assessment alone requires a confirmed first import. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.import_checks_negated_iff` |
+| [Art. 30](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L30) | Either missing certificate is decisive. Missing pedigree alone counts only for confirmed breeding livestock. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_negated_iff` |
+| [Art. 33](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L36) | A confirmed sale within scope fails delivery exactly when at least one of the five items is known to be absent. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.buyer_delivery_negated_iff` |
+| [Art. 63](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L47) | Both quality and technical requirements must hold. Either known failure is conclusive. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.trade_standards_outcomes` |
+| [Art. 63](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L54) | The ban applies when the required mark is absent. A mark or absence of a marking requirement defeats this ban. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.mark_ban_outcomes` |
+| [Art. 63](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L61) | No quarantine certificate fails the papers check. If a mark is absent but the marking requirement is unresolved, the ban remains open for all other paper inputs. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_fail_while_ban_pending` |
+| [Art. 64](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L66) | A known failure in disease prevention, safety, space, feeding or water suffices for a negative transport check. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.transport_negated_iff` |
+| [Art. 64](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L71) | A check within scope lacks a basis only when both statutory and administrative regulation grounds are ruled out. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.inspection_negated_iff` |
+| [Art. 51](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L76) | Only confirmed domestic migratory beekeeping transport yields a positive or negative certificate result. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.bee_paper_outcomes` |
+| [Art. 51](../../CnLaw/Semantics/Economic/AnimalHusbandry/TradeQuarantineEvidence.lean#L83) | Ruling out the repeat quarantine ban requires covered transport, use of the specified certificate and a confirmed failure of validity. | `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.repeat_ban_negated_iff` |
+
+Ruling out a particular ban gives no general clearance to trade. For domestic bee transport, failure to confirm use of the specified certificate leaves the repeat inspection ban open and does not authorise another inspection.
+
+---
+
 ## Breeding stock imports, sale documents and transport inspections
 
 Module `CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantine`, namespace `CnLaw.Semantics.AnimalHusbandry.TradeQuarantine`.
@@ -38678,6 +38729,35 @@ The [Work Safety Law of the People’s Republic of China](https://www.mem.gov.cn
 Each check concerns the same parties, event and point in time. An inapplicable or uncertain party leaves the result open. Conflicting evidence on a fact is recorded as unknown. Other facts can still settle a conjunction or disjunction. Negative results concern only the condition tested. Risk classification, the nature of an order, timeliness, causation of harm and remaining civil entitlement require external findings.
 
 Coverage is limited to the clauses identified above. It excludes liability waivers or reductions under Article 52(2), criticism, reporting, accusations and retaliation under Article 54, other duties under Article 57 and other union powers under Article 60. It does not decide contract validity, compensation amounts, sanctions or other grounds for intervention.
+
+---
+
+## Evidence for hazard reporting, resumption and notices before a power cutoff
+
+[Official text in Chinese](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml) · version effective 2021-09-01 · `cn_06_016`
+
+Module and namespace are both `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence`.
+
+Missing notice records differ from a known 23-hour lead. Positive criteria alone would let uncertainty count as a confirmed shortfall. The proofs separate hazard reporting, orders, resumption and the two notices for a power cutoff. The proofs use the [existing model](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponse.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 46](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L14) | For a confirmed safety manager, no problem found or ability to handle it excludes this reporting duty. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.internal_negated_iff` |
+| [Art. 46](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L19) | For a manager this route is excluded by no major hazard, no prior report or timely handling. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.escalation_negated_iff` |
+| [Art. 59](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L26) | A worker must report either kind of finding. Only exclusion of both defeats the trigger within scope. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_trigger` |
+| [Art. 59](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L34) | Within scope, exclude the combined result if neither finding exists or neither reporting route was used. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_report_result` |
+| [Art. 59](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L43) | An unsafe factor triggers the duty. With no report to the unit head, the combined result follows the on-site reporting evidence. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.site_report_changes_performance` |
+| [Art. 65](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L48) | After competence is confirmed, no major hazard or assured safety defeats this combined trigger. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.orders_negated_iff` |
+| [Art. 65](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L53) | A confirmed lack of approval defeats resumption. Claimed post-removal approval while the hazard persists remains unresolved. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.resumption_negated_iff` |
+| [Art. 65](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L59) | Unconfirmed competence or coverage leaves the respective order or resumption check unresolved. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.unresolved_order_and_resumption_scope` |
+| [Art. 70](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L70) | Within scope, refusal, real risk, safety and approval are necessary. No written supplier notice also defeats the second result. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.power_negated_iff` |
+| [Art. 70](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L82) | A competent authority and lawful order require five further facts through written notice for a positive combined result. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.supplier_notice_iff` |
+| [Art. 70](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L91) | The lead fails only with no emergency and a known interval below 24 hours. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.advance_negated_iff` |
+| [Art. 70](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L96) | With scope confirmed, a failed substantive condition, no written notice or insufficient lead rules out the combined test. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.cutoff_negated_iff` |
+| [Art. 70](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L106) | When the interval is unknown, a positive result requires urgency and all underlying conditions including written supplier notice. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.missing_hours_iff` |
+| [Art. 70](../../CnLaw/Semantics/Social/WorkplaceSafety/HazardResponseEvidence.lean#L116) | Urgency excuses only the lead. With all other elements present, the result still tracks written supplier notice. | `CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.urgent_cutoff_tracks_supplier_notice` |
+
+The checks follow the 2021 text and one event. Verify identity, competence, major hazards, real risk and urgency separately. Article 65 covers only the combined orders and resumption in paragraph 1, item 3. Article 70 covers power only. The supplier receives written notice and the operator receives advance notice. Count whole hours, using zero for no lead time. Other enforcement, penalties and exemptions from liability remain outside scope.
 
 ---
 

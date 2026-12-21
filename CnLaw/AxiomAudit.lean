@@ -14923,6 +14923,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.NationalAnthem.recording_unknown
 #print axioms CnLaw.Semantics.NationalAnthem.required_iff
 #print axioms CnLaw.Semantics.NationalAnthem.versionBreach_iff
+-- CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.lyrics_mismatch_tracks_performance
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.manner_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.missing_performance_evidence
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.omission_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.ordinary_agenda
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.recording_decides_at_flag_raising
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.required_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.standard_score_does_not_excuse_manner
+#print axioms CnLaw.Semantics.Constitutional.NationalAnthem.PerformanceEvidence.version_negated_iff
 -- CnLaw.Semantics.Constitutional.NationalDefense.Compensation
 #print axioms CnLaw.Semantics.NationalDefense.cause_pending
 #print axioms CnLaw.Semantics.NationalDefense.duty_iff
@@ -17053,6 +17063,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.transport_iff
 #print axioms CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.uncertain_paper
 #print axioms CnLaw.Semantics.AnimalHusbandry.TradeQuarantine.unlicensed_documents
+-- CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_established_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.application_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.bee_paper_outcomes
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.buyer_delivery_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.import_checks_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.inspection_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.mark_ban_outcomes
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_fail_while_ban_pending
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.papers_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.repeat_ban_negated_iff
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.trade_standards_outcomes
+#print axioms CnLaw.Semantics.Economic.AnimalHusbandry.TradeQuarantineEvidence.transport_negated_iff
 -- CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze
 #print axioms CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.approval_needed
 #print axioms CnLaw.Semantics.Economic.AntiMoneyLaundering.DiligenceAndFreeze.attribution
@@ -29376,6 +29399,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.stop_protection
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.unsafe_major
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.urgent_limit
+-- CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.advance_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.cutoff_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.escalation_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.internal_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.missing_hours_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.orders_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.power_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.resumption_negated_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.site_report_changes_performance
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.supplier_notice_iff
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.unresolved_order_and_resumption_scope
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.urgent_cutoff_tracks_supplier_notice
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_report_result
+#print axioms CnLaw.Semantics.Social.WorkplaceSafety.HazardResponseEvidence.worker_trigger
 -- CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_discovery_duty
 #print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_identity_unresolved
