@@ -5445,6 +5445,36 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_solicitation_paths
 #print axioms CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_staff_favoritism
 #print axioms CnLaw.Semantics.CommercialBank.CustomerBusiness.bank_unresolved_scope
+-- CnLaw.Semantics.CivilCommercial.CommercialBank.Establishment
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_approval_insufficient
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_bans
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_capital_edges
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_capital_exact
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_capital_missing
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_floors
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_initial_complete
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_initial_missing
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_initial_open
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_licensing_path
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_name_scope
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_prerequisites
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_prudence
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_edges
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_invalid
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_missing
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_share_result
+#print axioms CnLaw.Semantics.CommercialBank.Establishment.bankEntry_unmet
+-- CnLaw.Semantics.CivilCommercial.CommercialBank.LendingChecks
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_approval_controls
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_contract_gap_tests
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_credit_liability_tests
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_exception_with_credit_bar
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_forced_demand_tests
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_interest_gap_pending_default
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_loan_terms_complete
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_related_bar_tests
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_security_exception_tests
+#print axioms CnLaw.Semantics.CommercialBank.LendingChecks.bank_timely_components
 -- CnLaw.Semantics.CivilCommercial.CommercialBank.TakeoverAndExit
 #print axioms CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_dissolution_application
 #print axioms CnLaw.Semantics.CommercialBank.TakeoverAndExit.bank_dissolution_unverified
@@ -9597,6 +9627,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ElectronicSignature.Reliability.statutory_iff
 #print axioms CnLaw.Semantics.ElectronicSignature.Reliability.statutory_suffices
 #print axioms CnLaw.Semantics.ElectronicSignature.Reliability.unrelated_loss
+-- CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_board_pair
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_charter_checks
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_decision_scope
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_distribution_cases
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_exchange_limit
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_independent_authorities
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_manager_checks
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_manager_neighbors
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_naming_by_identity
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_nonmember_split
+#print axioms CnLaw.Semantics.ExchangeGovernance.secex_participant_limit
 -- CnLaw.Semantics.CivilCommercial.Family.AdoptionAgeGap
 #print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_adoptee_age_none_undetermined
 #print axioms CnLaw.Semantics.AdoptionAgeGap.art1098_adopter_age_none_undetermined
@@ -11830,6 +11872,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.RuralLand.TransferRemedies.statute46_iff
 #print axioms CnLaw.Semantics.RuralLand.TransferRemedies.statutory_iff
 #print axioms CnLaw.Semantics.RuralLand.TransferRemedies.statutory_implies_measures
+-- CnLaw.Semantics.CivilCommercial.Securities.OfferingAndTransfer
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.agency_failure_test
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.agency_missing_counts
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.agency_seventy_neighbors
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.delivery_does_not_lift_lockup
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.exchange_listing_split
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.failed_issue_refund_balance
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.national_venue_approval
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.placement_ratio_exact
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.premium_pricing_omission
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.regional_equity_market_split
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.sale_issuance_delivery
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.statutory_lockup_test
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.underwriting_filing_both
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.underwriting_method_pending
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.unsuccessful_still_files
+#print axioms CnLaw.Semantics.Securities.OfferingAndTransfer.venue_unknown_kind
 -- CnLaw.Semantics.CivilCommercial.Securities.TradingControls
 #print axioms CnLaw.Semantics.Securities.TradingControls.securities_account_disagreement
 #print axioms CnLaw.Semantics.Securities.TradingControls.securities_account_sides
@@ -11979,6 +12038,22 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.safeguard_violation_iff
 #print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.sources_live
 #print axioms CnLaw.Semantics.SecuritiesFunds.PublicOffering.special_iff
+-- CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_fifty_boundary
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_individual_exit
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_initial_authority
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_initial_threshold
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_mediation_status
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_missing_count
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_partial_mandate_pending
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_proof_burden
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_proof_failure
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_proof_without_request
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_refusal_status
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_registration_status
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_solicitation_status
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_trustee_acceptance
+#print axioms CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_trustee_representation
 -- CnLaw.Semantics.CivilCommercial.SecuritiesIssuance.PublicFinancing
 #print axioms CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_bond_base_complete
 #print axioms CnLaw.Semantics.SecuritiesIssuance.PublicFinancing.securities_bond_filing_components
@@ -12014,6 +12089,34 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_report_routes
 #print axioms CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_revocation_notice
 #print axioms CnLaw.Semantics.SecuritiesLaw.TakeoverOffers.takeover_thirty_neighbors
+-- CnLaw.Semantics.CivilCommercial.SecuritiesTakeover.OfferAndReorganization
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_custodyPlan_criteria
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_delisting_trigger
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_expiry_before_completion
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_formChange_criteria
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_length_edges
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_length_range
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_missing_days
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_purchase_request
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_remaining_holder
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_reorganizationNotice_criteria
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_replacement_criteria
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_saleBan_criteria
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_short_offer_sale
+#print axioms CnLaw.Semantics.SecuritiesTakeover.takeover_split_suffices
+-- CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.employee_equity_permission
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.employee_sale_independent
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.exchange_method_routes
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_bar_scope
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_dates_missing
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_six_month_interval
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_terminal_days
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.issue_window_invalid
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.security_form_routes
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.trading_fee_combined
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.trading_fee_publicity
+#print axioms CnLaw.Semantics.CivilCommercial.SecuritiesTrading.ExchangeSafeguards.trading_secret_disclosure
 -- CnLaw.Semantics.CivilCommercial.SecuritiesUnderwriting.Placement
 #print axioms CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_company_guard
 #print axioms CnLaw.Semantics.SecuritiesUnderwriting.Placement.underwriting_contents_complete
@@ -16313,6 +16416,62 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BankingSupervision.Intervention.team_requirements
 #print axioms CnLaw.Semantics.BankingSupervision.Intervention.unknown_team
 #print axioms CnLaw.Semantics.BankingSupervision.Intervention.written_refusal
+-- CnLaw.Semantics.Economic.Budget.Compilation
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_both_sides
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_capital_requirements
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_empty_roster
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_four_books
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_fund_bases
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_fund_pooling
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_insurance_dimensions
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_insurance_joint
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_known_omission
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_same_project_contrast
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_three_links
+#print axioms CnLaw.Semantics.Budget.Compilation.budget_unit_roster
+-- CnLaw.Semantics.Economic.Budget.DraftReview
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_axes_vs_depth
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_both_axes
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_detail_failure_iff
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_detail_sufficient_iff
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_general_transfer
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_measure_steps
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_measure_trigger
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_review_coverage
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_review_finds_omission
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_shortfall_edges
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_shortfall_exact
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_shortfall_missing
+#print axioms CnLaw.Semantics.Budget.DraftReview.draft_special_transfer
+-- CnLaw.Semantics.Economic.Budget.FinalAccounts
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.accounts_drafted_not_yet_approved
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.central_accounts_decision
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.central_accounts_drafting
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.central_accounts_stages
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.city_accounts_committee
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.city_accounts_substitute
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.city_accounts_unknown_body
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.county_accounts_stages
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.local_accounts_decision
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.local_accounts_drafting
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.township_accounts_decision
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.township_accounts_no_transfer
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.township_accounts_permission
+#print axioms CnLaw.Semantics.Budget.FinalAccounts.township_accounts_retained
+-- CnLaw.Semantics.Economic.Budget.Oversight
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_annual_edges
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_annual_missing
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_annual_route
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_finance_recipients
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_finance_top
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_investigation_cooperation
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_investigation_grounds
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_local_reach
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_regular_reporting
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_reply_negative
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_reply_trigger
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_town_reach
+#print axioms CnLaw.Semantics.Budget.Oversight.budget_window_partition
 -- CnLaw.Semantics.Economic.Budget.Process
 #print axioms CnLaw.Semantics.Budget.Process.adjustment_iff
 #print axioms CnLaw.Semantics.Budget.Process.approval_routes
@@ -16333,6 +16492,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Budget.Process.revision_missing
 #print axioms CnLaw.Semantics.Budget.Process.transfer_exception
 #print axioms CnLaw.Semantics.Budget.Process.transfer_limits
+-- CnLaw.Semantics.Economic.Budget.TreasuryExecution
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.budget_account_actor
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.budget_account_basis
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.budget_collection_test
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.budget_disbursement_test
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.budget_late_release
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_collection_before_remittance
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_control_denial
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_decision_alone
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_expense_substitution
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_refund_basis
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_refund_handler
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_refund_overlap
+#print axioms CnLaw.Semantics.Budget.TreasuryExecution.treasury_remittance_breach
 -- CnLaw.Semantics.Economic.CentralBank.PolicyAndInspection
 #print axioms CnLaw.Semantics.CentralBank.PolicyAndInspection.account_limits
 #print axioms CnLaw.Semantics.CentralBank.PolicyAndInspection.approval_iff
@@ -16761,6 +16934,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.BeneficialOwnership.Equity.silent_replacement
 #print axioms CnLaw.Semantics.BeneficialOwnership.Equity.sixteenth_owner
 #print axioms CnLaw.Semantics.BeneficialOwnership.Equity.valid_row_iff
+-- CnLaw.Semantics.Economic.FinancialRegulation.BranchLicensing
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_cap_exact
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_cap_missing
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_cap_neighbors
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_district_test
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_finance_criteria
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_license_conflict
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_license_stages
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_notice_before_registration
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_notice_pending
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_premises_criteria
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_relocation_criteria
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_six_month_neighbors
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_suspension_limit
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_unknown_clock
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_unopened_limit
+#print axioms CnLaw.Semantics.CommercialBank.BranchLicensing.branch_unverified_scope
 -- CnLaw.Semantics.Economic.FinancialRegulation.CommercialBankFines
 #print axioms CnLaw.Semantics.CommercialBankFines.boundary_witnesses
 #print axioms CnLaw.Semantics.CommercialBankFines.ceiling_drop_iff
@@ -20749,6 +20939,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.SMESupport.FundingAndPayment.timing_unknown
 #print axioms CnLaw.Semantics.Economic.SMESupport.FundingAndPayment.unusable_report
 #print axioms CnLaw.Semantics.Economic.SMESupport.FundingAndPayment.zero_reserved
+-- CnLaw.Semantics.Economic.SecuritiesExchange.TradingControls
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_account_restriction_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_cancellation_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_incident_immunity_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_quote_breach_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_restrictions_separate
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_result_protection_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_settlement_impact_controls
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_suspension_power_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_volatility_immunity_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.exchange_volatility_restriction_status
+#print axioms CnLaw.Semantics.SecuritiesExchange.TradingControls.issuer_suspension_abuse_status
 -- CnLaw.Semantics.Economic.SeedLaw.Quality
 #print axioms CnLaw.Semantics.Economic.SeedLaw.Quality.common_fine_iff
 #print axioms CnLaw.Semantics.Economic.SeedLaw.Quality.fake_iff
@@ -21916,6 +22118,31 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Tourism.ContractPerformance.reception_iff
 #print axioms CnLaw.Semantics.Tourism.ContractPerformance.reception_scope
 #print axioms CnLaw.Semantics.Tourism.ContractPerformance.written_complete_iff
+-- CnLaw.Semantics.Economic.Tourism.DevelopmentPlanning
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_alignment_complete
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_alignment_failed
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_below_county_review
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_inspection_tracks
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_local_image
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_own_plan_review
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_planning_directions
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_spatial_review
+#print axioms CnLaw.Semantics.Tourism.DevelopmentPlanning.tourism_special_authority
+-- CnLaw.Semantics.Economic.Tourism.GuideDispatch
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.guide_application_routes
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.guide_registration_not_leader_contract
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.team_guide_advance_only
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.team_guide_fee_tests
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_dispatch_tests
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_escort_criteria
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_inbound_reception
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_indirect_coercion
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_leader_agency_pair
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_leader_missing_condition
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_leader_requirements
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_pressure_criteria
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_private_before_service
+#print axioms CnLaw.Semantics.Tourism.GuideDispatch.tour_purchase_matrix
 -- CnLaw.Semantics.Economic.Tourism.PackageTourContract
 #print axioms CnLaw.Semantics.PackageTourContract.additional_bounds
 #print axioms CnLaw.Semantics.PackageTourContract.additional_fee_boundary
@@ -21969,6 +22196,32 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ScenicEntry.proposal_pending
 #print axioms CnLaw.Semantics.ScenicEntry.separate_duties
 #print axioms CnLaw.Semantics.ScenicEntry.warning_iff
+-- CnLaw.Semantics.Economic.Tourism.TravelInformation
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_actor_unresolved
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_contract_gap
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_group_reminder
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_host_guide_gaps
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_notice_categories
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_notice_encounter
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_notice_renewed
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_privacy_scope
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_sale_dual_record
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_sheet_missing
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_sheet_order
+#print axioms CnLaw.Semantics.Tourism.TravelInformation.travel_sheet_ticks
+-- CnLaw.Semantics.Economic.Tourism.TravellerProtection
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_benefit_routes
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_cooperation_routes
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_crossing_checks
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_danger_alone
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_danger_and_injury
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_rescue_despite_breach
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_responsibility_routes
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_scope_unresolved
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_stay_without_group
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_stewardship_checks
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_trade_routes
+#print axioms CnLaw.Semantics.Tourism.TravellerProtection.traveller_warning_independent
 -- CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.checked_proof_iff
 #print axioms CnLaw.Semantics.Economic.VehicleVesselTax.ReliefAndFiling.coincident_locations
@@ -22123,6 +22376,23 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AdministrativeLitigation.FilingReview.service_days
 #print axioms CnLaw.Semantics.AdministrativeLitigation.FilingReview.upper_duty
 #print axioms CnLaw.Semantics.AdministrativeLitigation.FilingReview.without_receipt
+-- CnLaw.Semantics.Procedural.AdministrativeLitigation.HearingApplications
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.absence_without_application
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_payment_denial
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_payment_scope
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_review_count
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.advance_review_exhausted
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.hearing_absence_conflict
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.hearing_absence_routes
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.litigation_review_missing
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.mediation_case_exception
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.mediation_private_harm
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.mediation_terms_limits
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.public_exception_test
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.recusal_review_count
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.recusal_views_distinct
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.trade_closure_test
+#print axioms CnLaw.Semantics.AdministrativeLitigation.HearingApplications.withdrawal_court_referral
 -- CnLaw.Semantics.Procedural.AdministrativeLitigation.IncidentalReview
 #print axioms CnLaw.Semantics.IncidentalReview.county_example
 #print axioms CnLaw.Semantics.IncidentalReview.deadline_examples
@@ -22144,6 +22414,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.AdministrativeJudgment.outside_iff
 #print axioms CnLaw.AdministrativeJudgment.procedural_iff
 #print axioms CnLaw.AdministrativeJudgment.substantial_damage
+-- CnLaw.Semantics.Procedural.AdministrativeLitigation.JudgmentRelief
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.adverseVariation_limits
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.declaratoryRelief_effects
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.declaratoryRelief_loss_pending
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.dutyOrder_findings
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.duty_payment_separation
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.futileOrder_exclusions
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.futileOrder_grounds
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.futileOrder_overlap
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.nullityClaim_routes
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.paymentOrder_findings
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.variationPower_categories
+#print axioms CnLaw.Semantics.AdministrativeLitigation.JudgmentRelief.variationPower_not_permission_for_harm
 -- CnLaw.Semantics.Procedural.AdministrativeLitigation.Jurisdiction
 #print axioms CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_common_superior
 #print axioms CnLaw.Semantics.AdministrativeLitigation.Jurisdiction.venue_consultation_before_referral
@@ -22178,6 +22461,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_translation_gap
 #print axioms CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_translation_independent
 #print axioms CnLaw.Semantics.AdministrativeLitigation.LicensingJurisdiction.licence_wrong_capacity
+-- CnLaw.Semantics.Procedural.AdministrativeLitigation.PartyRepresentation
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.citizen_agency_stages
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.joinder_blocked
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.joinder_headcount
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.joinder_two_routes
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.kin_suit_criteria
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.mandate_count_range
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.mandate_missing_count
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.mandate_principal_test
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_conflict
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_consent_contrast
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_election_test
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.representative_incomplete
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.third_appeal_scope
+#print axioms CnLaw.Semantics.AdministrativeLitigation.PartyRepresentation.third_judgment_impact
 -- CnLaw.Semantics.Procedural.AdministrativeLitigation.ReconsiderationDefendants
 #print axioms CnLaw.Semantics.ReconsiderationDefendants.advise_first
 #print axioms CnLaw.Semantics.ReconsiderationDefendants.both_reviewed
@@ -22219,6 +22517,16 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.silence_requires_expiry
 #print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.time_and_seats
 #print axioms CnLaw.Semantics.AdministrativeLitigation.SummaryTrack.transfer_iff
+-- CnLaw.Semantics.Procedural.AdministrativeLitigation.TrialSafeguards
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_basis_both
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_debate_denial
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_debate_unconfirmed_party
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_interference_sources
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_national_conditions
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_review_components
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_supervision_not_interference
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_supervision_object
+#print axioms CnLaw.Semantics.AdministrativeLitigation.TrialSafeguards.trial_wrong_object
 -- CnLaw.Semantics.Procedural.Arbitration.ArbitrationAgreement
 #print axioms CnLaw.Semantics.ArbitrationAgreement.court_priority_iff
 #print axioms CnLaw.Semantics.ArbitrationAgreement.failed_iff
@@ -23829,6 +24137,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.school_only
 #print axioms CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.traditional_lapse_iff
 #print axioms CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.window_instead
+-- CnLaw.Semantics.Social.AccidentOversight.RescueAndAccountability
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.inquiry_before_fault
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.inspection_crime_limits
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.inspection_discipline_limits
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.inspection_without_referral
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.obstruction_either_act
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.periodic_local_omissions
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.periodic_scope_limits
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.rescue_after_notice
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.rescue_notice_limits
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.review_abuse_orders
+#print axioms CnLaw.Semantics.AccidentOversight.RescueAndAccountability.review_abuse_personal
 -- CnLaw.Semantics.Social.CareAndAccess.Care
 #print axioms CnLaw.Semantics.CareAndAccess.ChildCare.age_transitions
 #print axioms CnLaw.Semantics.CareAndAccess.ChildCare.temporary_bar
@@ -24084,6 +24404,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.supervisor_iff
 #print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.supporter_iff
 #print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.urge_iff
+-- CnLaw.Semantics.Social.EmergingSafety.Duties
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.central_list_local_designation
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.commissioning_retention_tests
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.emerging_duties_before_assignment
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.emerging_performance_tests
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.safety_commission_and_standard
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.safety_designation_plan
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.safety_designation_trigger
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.safety_list_department_tests
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.safety_list_publicity_tests
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.safety_standard_tests
+#print axioms CnLaw.Semantics.EmergingSafety.Duties.union_consultation_tests
 -- CnLaw.Semantics.Social.Employment.DisabilityEmployment
 #print axioms CnLaw.Semantics.DisabilityEmployment.crossRegionBoundary
 #print axioms CnLaw.Semantics.DisabilityEmployment.doubleIff
@@ -25108,6 +25440,33 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.LaborContractFormation.Terms.scale_transition
 #print axioms CnLaw.Semantics.Social.LaborContractFormation.Terms.uncertain_years
 #print axioms CnLaw.Semantics.Social.LaborContractFormation.Terms.written_window
+-- CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_continuation_path
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_no_pressure_still_pay
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_overtime_checks
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_overtime_outside
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_pay_cent_edges
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_pay_exact
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_pay_pending
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_reference_available
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_reference_inapplicable
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_remainder_path
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_separate_performance
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_succession_outside
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_successor_check
+#print axioms CnLaw.Semantics.Social.LaborContractPerformance.ContinuityAndPay.lcp_work_pay_trigger
+-- CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_adjustment_exact
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_comparator_switch
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_continuity_independent
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_details_exact
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_documents_exact
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_documents_pending
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_fee_attribution
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_internal_method
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_local_exact
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_local_reference
+#print axioms CnLaw.Semantics.Social.LaborDispatch.WorkerSafeguards.dispatch_split_exact
 -- CnLaw.Semantics.Social.LaborDisputes.AddedClaim
 #print axioms CnLaw.Semantics.LaborAddedClaim.arbitration_notice_iff
 #print axioms CnLaw.Semantics.LaborAddedClaim.hear_together_iff
@@ -25186,6 +25545,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborPaymentOrder.positive_amount_irrelevant
 #print axioms CnLaw.Semantics.LaborPaymentOrder.same_wage_arrears_20000
 #print axioms CnLaw.Semantics.LaborPaymentOrder.zero_pending
+-- CnLaw.Semantics.Social.LaborHiring.EntryAndStandards
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_ban_alternatives
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_contract_scope
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_copy_distribution
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_dispute_fallback
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_dispute_sequence
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_execution_test
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_initial_wage
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_inquiry_limits
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_pay_alignment
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_pay_before_failure
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_roster_gap
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_start_vs_execution
+#print axioms CnLaw.Semantics.Social.LaborHiring.EntryAndStandards.hiring_unverified_scope
 -- CnLaw.Semantics.Social.LaborInspection.Investigation
 #print axioms CnLaw.Semantics.LaborInspectionInvestigation.beyond_ninety
 #print axioms CnLaw.Semantics.LaborInspectionInvestigation.endpoints
@@ -25213,6 +25586,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.LaborInspectionPeriod.oneOff_start
 #print axioms CnLaw.Semantics.LaborInspectionPeriod.unresolved_after_lastDay_needsReview
 #print axioms CnLaw.Semantics.LaborInspectionPeriod.unresolved_start
+-- CnLaw.Semantics.Social.LaborLiability.Compensation
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_before_exit
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_exit
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_omission
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_certificate_unverified
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_contractor_joint
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_exit_conflict
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_incident_evidence
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_invalidity_fault
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_party_unresolved
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_prior_contract
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_recruit_conflict
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_recruit_exclusion
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_recruit_joint
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_text_damage
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_text_orders
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_worker_matching_loss
+#print axioms CnLaw.Semantics.Social.LaborLiability.Compensation.labor_worker_no_splicing
 -- CnLaw.Semantics.Social.LegalAid.AidReview
 #print axioms CnLaw.Semantics.AidReview.channel_iff
 #print axioms CnLaw.Semantics.AidReview.cutoff
@@ -26808,6 +27199,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ReturnInsurance.terminated_months
 #print axioms CnLaw.Semantics.ReturnInsurance.unknown_arrangement
 #print axioms CnLaw.Semantics.ReturnInsurance.unknown_status
+-- CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_concurrent_rights
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_contract_scope
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_cycle_exact
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_hour_edges
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_missing_hours
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_notice_effects
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_oral_and_trial
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_pattern_exact
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_pay_edges
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_rate_exact
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_rate_missing
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.part_time_unknown_week
+#print axioms CnLaw.Semantics.Social.SpecialEmployment.DispatchAndPartTime.self_dispatch_conditions
 -- CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.correction_iff
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.display_iff
@@ -26822,6 +27227,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.product_iff
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.system_separate
 #print axioms CnLaw.Semantics.Social.SpecialEquipment.ImportAndSale.warning_translation
+-- CnLaw.Semantics.Social.SpecialEquipment.SafetyDuties
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_care_scope
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_execution_failure
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_inspection_missing
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_receipt_controls_duty
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_report_routes
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_routine_survives
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_staffing_checks
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_standards_both
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_systems_not_standards
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_systems_scope
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_training_not_qualification
+#print axioms CnLaw.Semantics.SpecialEquipment.SafetyDuties.equipment_work_requirements
 -- CnLaw.Semantics.Social.SpecialEquipment.UseSafety
 #print axioms CnLaw.Semantics.SpecialEquipment.UseSafety.application_boundary
 #print axioms CnLaw.Semantics.SpecialEquipment.UseSafety.change_barrier_iff
@@ -27631,6 +28049,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkerRetirement.Separation.separation_move_iff
 #print axioms CnLaw.Semantics.WorkerRetirement.Separation.transition_cases
 #print axioms CnLaw.Semantics.WorkerRetirement.Separation.unresolved_routes
+-- CnLaw.Semantics.Social.WorkerSafeguards.WorkplaceRights
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.accident_treatment_gap
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.injury_cover_both
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.liability_cover_gap
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.management_refusal_components
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.on_shift_refusal
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.residual_accident_claim
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.union_advice_pending
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.union_evacuation_stages
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.unsafe_order_refusal
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.worker_contract_contents
+#print axioms CnLaw.Semantics.WorkerSafeguards.WorkplaceRights.worker_record_and_payment
 -- CnLaw.Semantics.Social.WorkplaceSafety.HazardResponse
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.advance_iff
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.cutoff_iff
@@ -27650,6 +28080,51 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.stop_protection
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.unsafe_major
 #print axioms CnLaw.Semantics.WorkplaceSafety.HazardResponse.urgent_limit
+-- CnLaw.Semantics.Social.WorkplaceSafety.InspectionReports
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_discovery_duty
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.committee_identity_unresolved
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.complaint_referral_conditions
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.complaint_written_after_check
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.fatal_report_organizer
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.inspection_roles_unconfirmed
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.inspection_transfer_triggers
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.joint_inspection_referral_split
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.ordinary_hazard_no_reward
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.public_safety_grounds
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.referral_and_death_review
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.refusal_steps_missing
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.safety_reward_routes
+#print axioms CnLaw.Semantics.WorkplaceSafety.InspectionReports.transfer_without_receipt
+-- CnLaw.Semantics.Social.WorkplaceSafety.SiteProtection
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.escape_route_requirements
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.funded_but_unsupplied
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.gas_alarm_outside
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.gas_alarm_pending_trigger
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.gas_alarm_shortfall
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.gas_alarm_trigger
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_conflict
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_nonmember
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_obligations
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_single_unit
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_threshold
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.joint_work_unverified_count
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.protective_equipment_checks
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.safety_budget_purposes
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.shared_area_minimum
+#print axioms CnLaw.Semantics.WorkplaceSafety.SiteProtection.worker_notice_contents
+-- CnLaw.Semantics.Social.WorkplaceSafety.TrainingAndEntry
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.combined_training_bar
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.combined_training_unresolved
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.equipment_training_no_substitute
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.innovation_training_omission
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.innovation_training_scope
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.innovation_training_trigger
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.safety_competence_evidence
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.special_work_bar
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.training_plan_evidence
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.training_record_evidence
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.training_roles_distinct
+#print axioms CnLaw.Semantics.WorkplaceSafety.TrainingAndEntry.worker_training_bar
 
 -- === CnLaw.Examples ===
 -- CnLaw.Examples.ExceptionCases
