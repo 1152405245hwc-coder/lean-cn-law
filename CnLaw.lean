@@ -292,6 +292,7 @@ import CnLaw.Semantics.Administrative.MentalHealth.Treatment
 import CnLaw.Semantics.Administrative.Meteorology.AssessmentSubjects
 import CnLaw.Semantics.Administrative.Meteorology.Media
 import CnLaw.Semantics.Administrative.Meteorology.Services
+import CnLaw.Semantics.Administrative.MilitaryFacilities.ProtectionAndApprovals
 import CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettlement
 import CnLaw.Semantics.Administrative.Museum.Penalties
 import CnLaw.Semantics.Administrative.NationalIntelligence.NationalIntelligence
