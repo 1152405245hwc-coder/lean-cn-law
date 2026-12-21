@@ -4401,6 +4401,14 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.ReconsiderationCorrection.sources_live
 #print axioms CnLaw.Semantics.ReconsiderationCorrection.submitted_never_automatically_abandoned
 #print axioms CnLaw.Semantics.ReconsiderationCorrection.trigger_iff
+-- CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.assessment_iff
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.different_people_do_not_combine
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.exception_iff
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.incomplete_file
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.limits
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.on_time_iff
+#print axioms CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault.sixth_day_materials
 -- CnLaw.Semantics.Administrative.Reconsideration.Fine
 #print axioms CnLaw.Semantics.ReconsiderationFine.dismiss_iff
 #print axioms CnLaw.Semantics.ReconsiderationFine.exception_effect_iff
@@ -13687,6 +13695,28 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.MultipleTortfeasors.requires_multiple
 #print axioms CnLaw.Semantics.MultipleTortfeasors.separate_acts_fallback
 #print axioms CnLaw.Semantics.MultipleTortfeasors.uncertainty_boundary
+-- CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1255_rolling_suffices
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1255_stack_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1255_stack_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_actor_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_actor_independent
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_actor_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_manager_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_manager_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1256_proof_effect
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1257_other_cause
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1257_personal_proof
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1257_tree_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1257_tree_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_facility_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_facility_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_one_proof
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_other_facility
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_other_work
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_separate_proofs
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_work_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards.art1258_work_negated_iff
 -- CnLaw.Semantics.CivilCommercial.Tort.OnlineInfringeNoticeLoop
 #print axioms CnLaw.Semantics.OnlineInfringeNoticeLoop.art1195_1197_damage_and_notice_concrete
 #print axioms CnLaw.Semantics.OnlineInfringeNoticeLoop.art1195_damage_conservation
@@ -16547,6 +16577,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.survey_exclusion
 #print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.survey_trigger
 #print axioms CnLaw.Semantics.Ecology.ForestLaw.FellingPermit.timely_test
+-- CnLaw.Semantics.Ecology.Grassland.ContractAdjustment
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.adjustment_test
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.approvals_differ
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.leap_day_limit
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.missing_dates
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.outside_test
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.priority_survives_outside_approval
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.priority_test
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.term_test
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.term_unresolved
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.transfer_test
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.vote_boundary
+#print axioms CnLaw.Semantics.Ecology.Grassland.ContractAdjustment.vote_unresolved
 -- CnLaw.Semantics.Ecology.IslandProtection.PlanningAndWorks
 #print axioms CnLaw.Semantics.IslandProtection.PlanningAndWorks.application_iff
 #print axioms CnLaw.Semantics.IslandProtection.PlanningAndWorks.approval_does_not_displace_ban

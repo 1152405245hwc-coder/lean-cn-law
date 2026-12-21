@@ -8563,6 +8563,43 @@ The model considers medical and funeral expenses alongside other expenses that m
 
 ---
 
+## Harm caused by objects and the burden of proof under Civil Code Articles 1255–1258
+
+A truck spills gravel on a public road. The gravel obstructs passage and injures a cyclist. If the road manager proves that it fulfilled its duties, does that also release the person who spilled the gravel? Article 1256 addresses the two parties separately. The manager’s proof changes only the second outcome.
+
+The [Civil Code of the PRC](https://www.court.gov.cn/zixun/xiangqing/233181.html) was adopted on 2020-05-28 and took effect on 2021-01-01 (`cn_03_001`). [Chinese text](../../corpus/civil_code_tort.md#L283-L291) · [Lean model](../../CnLaw/Semantics/CivilCommercial/Tort/ObjectHazards.lean) · [Coverage entries](../../data/semantic_coverage/civil-tort-object-hazards.json) · [中文](../mapping/civil-commercial/civil-tort-object-hazards.md)
+
+Module `CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards` · namespace `CnLaw.Semantics.CivilCommercial.Tort.ObjectHazards`.
+
+| Provision | Party and conditions | Proofs |
+| --- | --- | --- |
+| Article 1255 | If stacked objects collapse, roll or slide and cause harm, the person who stacked them bears tort liability unless that person can prove absence of fault. Once rolling caused harm, uncertainty about collapse or sliding makes no difference. | `art1255_stack_iff`, `art1255_stack_negated_iff`, `art1255_rolling_suffices` |
+| Article 1256, first sentence | A person who piles, dumps or spills items on a public road bears liability if the items obstruct passage and cause harm. | `art1256_actor_iff`, `art1256_actor_negated_iff` |
+| Article 1256, second sentence | Given the same incident, the road manager bears corresponding liability if unable to prove compliance with applicable duties, including clearance, protection and warning. Assess these duties in the circumstances of the case. | `art1256_manager_iff`, `art1256_manager_negated_iff`, `art1256_actor_independent`, `art1256_proof_effect` |
+| Article 1257 | For harm caused by a tree breaking or falling, fruit falling or another covered event, assess each person’s status as owner or manager and that person’s proof of absence of fault. | `art1257_tree_iff`, `art1257_tree_negated_iff`, `art1257_other_cause`, `art1257_personal_proof` |
+| Article 1258, paragraph 1 | When excavation, repair or installation of underground facilities or other covered work in a public place or on a road causes harm, the contractor must prove both conspicuous signs and safety measures to defeat liability on that ground. | `art1258_work_iff`, `art1258_work_negated_iff`, `art1258_one_proof`, `art1258_other_work` |
+| Article 1258, paragraph 2 | When a manhole or another covered underground facility causes harm, its manager bears liability if unable to prove proper performance of management duties. This inquiry does not require a finding of construction work. | `art1258_facility_iff`, `art1258_facility_negated_iff`, `art1258_other_facility`, `art1258_separate_proofs` |
+
+### Two examples in which only the evidence changes
+
+Assume the facts of the gravel incident are established. In a separate case, excavation on a road causes injury and the contractor proves it posted conspicuous signs. Vary the road manager’s proof of compliance in the first case and the contractor’s proof of safety measures in the second.
+
+| Remaining evidence in each case | Person who spilled the gravel | Road manager | Contractor |
+| --- | --- | --- | --- |
+| Sufficient proof | Liable | Liability negated | Liability negated |
+| Awaiting assessment | Liable | Undetermined | Undetermined |
+| Proof failed after assessment | Liable | Liable to the corresponding extent | Liable |
+
+If both safeguards await assessment, the contractor’s liability remains undetermined. Once proof of either safeguard fails, proof of both is impossible even if the other is still under review. If the injury also involves a manhole, separately examine whether it caused harm and whether its manager can prove compliance.
+
+### Scope
+
+Each causal input concerns the same injury. Articles 1257 and 1258 leave room for unlisted events, work and facilities. When no listed example applies, leave the other ground undetermined until assessed. A listed cause that is already established suffices even if another possible cause remains unresolved.
+
+A negative result rules out only the specified liability under the provision. The model leaves evidence assessment, shares of compensation, joint and several liability and alternative grounds of recovery open.
+
+---
+
 ## Who is liable after a motor vehicle changes hands?
 
 A transfers and delivers a vehicle to B, who then transfers and delivers it to C. Neither transfer is registered. The vehicle is later involved in an accident causing harm for which the vehicle’s side is responsible. What must the injured person establish when seeking compensation from C? What changes if the vehicle already met the mandatory scrapping standard at both transfers and the claimant seeks joint and several liability against A, B and C?
@@ -31365,6 +31402,30 @@ The model leaves open whether an agency with direct power may also apply to cour
 
 ---
 
+## Can a third party's evidence change the consequences of a late filing in administrative reconsideration?
+
+The [Administrative Reconsideration Law of the PRC](https://nmca.miit.gov.cn/zwgk/zcwj/flfg/art/2023/art_e4342b49054a41edad6ce7e045b14405.html) (cn_04_036) was revised on 2023-09-01 and took effect on 2024-01-01.
+
+Module `CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault`, namespace `CnLaw.Semantics.Administrative.Reconsideration.EvidenceDefault`.
+
+The record distinguishes confirmed absence, a verified filing with its elapsed count, and unresolved evidence. These are evidence states used for the calculation.
+
+After receipt of the application copy, the respondent answers in writing on working day five and completes the materials on day six. Both are timely in ordinary proceedings. The materials are late in summary proceedings. If the act affects a third party's lawful interests and that person provides evidence, the Article 70 exception prevents the act from being deemed to lack evidence and grounds. The materials remain late.
+
+| Provision | Test | Theorem |
+|---|---|---|
+| Articles 48, 54(1) and 88(2) | Ten working days for ordinary proceedings and five for summary proceedings, from receipt of the copy of the application or application record. Statutory holidays are excluded. | `limits`, `on_time_iff` |
+| Article 70 | Articles 48 and 54 join two duties with “and”. On this reading, missing either deadline constitutes default even if the other record remains unresolved. | `assessment_iff` |
+| Article 70 exception, read with Article 16(1) | Both conditions must concern the same person. One person's affected lawful interests and another's provision of evidence cannot be combined when each lacks the other condition. | `exception_iff`, `different_people_do_not_combine` |
+| Article 70 exception | An incomplete list without a confirmed match leaves the exception unresolved. One confirmed match suffices even if the list remains incomplete. | `incomplete_file` |
+| Articles 48, 54 and 70 | A day-five answer with day-six materials leaves the materials late in summary proceedings. The exception blocks the deeming rule without changing the delay. | `sixth_day_materials` |
+
+The [summary procedure model](mapping/administrative/reconsideration-summary.md) covers dispatch, response and decision periods. Here the reply period has expired and the procedure has remained unchanged. Working days are counted externally. Confirmed nonfiling and unknown records remain distinct. If both filings were timely, the deeming rule does not apply even with unresolved third-party facts.
+
+Articles 41 and 47 of the [Implementing Regulations](https://xzfy.moj.gov.cn/c/2026-05-13/523605.shtml) (State Council Order 836, effective 2026-07-01) address response content and exclusion of evidence in specific circumstances. Check these separately when applicable. If evidence may not qualify under Article 70, keep that fact unresolved. The model does not select a remedy or determine ultimate legality or disciplinary liability.
+
+---
+
 ## When does withdrawal after settlement bar a repeat application?
 
 Module `CnLaw.Semantics.Administrative.Reconsideration.Settlement`, namespace `CnLaw.Semantics.ReconsiderationSettlement`.
@@ -40034,6 +40095,28 @@ Suppose 50 units out of 100 have been used and another 50 are proposed. Technica
 | Articles 59–60 | Test prohibition and the duty of prompt issuance separately. A prohibition prevails. If all bars are ruled out but technical compliance fails, both conclusions are negative. | `prohibition_test`, `timely_test` |
 
 Applications must fall within the licensing requirement. The additional filing duty is separate from review for issuance. Use exact nonnegative integer units within each comparison. Pass `none` for missing or incompatible figures. Conflicting or missing evidence remains unresolved unless independent grounds settle the question. Technical compliance, forest closure and the adequacy of measures require external findings. Exemptions, file completeness, actual issuance and any fixed time for prompt action are outside scope.
+
+---
+
+## Who must approve a grassland contract proposal after two thirds of the representatives agree?
+
+Module `CnLaw.Semantics.Ecology.Grassland.ContractAdjustment`, namespace `CnLaw.Semantics.Ecology.Grassland.ContractAdjustment`.
+
+The [Grassland Law of the People’s Republic of China](https://www.forestry.gov.cn/c/www/gkbmgz/300097.jhtml) (`cn_07_003`) is cited in the version [amended and effective on 2021-04-29](https://www.caac.gov.cn/XXGK/XXGK/FLFG/202106/t20210602_207794.html). [Part VIII of the amendment of 2026-11-06](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F) changed only Article 17(2). The provisions below remain unchanged.
+
+Suppose six out of nine representatives agree and the township approves. An award to an outsider meets the voting and approval requirements listed in Article 13(3). For an adjustment during the contract term, even a necessary and appropriate individual adjustment still needs approval by the county grassland authority. Each proposal needs its own evidence.
+
+| Provision | Test | Proofs |
+| --- | --- | --- |
+| Article 13(2)–(3) | Count all eligible members of the villagers’ or herders’ meeting and all representatives separately. For ten eligible voters, six fall short and seven suffice. A zero denominator, excess votes or missing evidence leaves that route unresolved. Either route can pass without pooling votes. | `vote_boundary`, `vote_unresolved` |
+| Article 13(2)–(3) | Adjustment during the term is generally prohibited. The exception requires individual necessity, sufficient votes and both approvals. For an outside award, paragraph 3 specifies sufficient votes and township approval. | `adjustment_test`, `outside_test`, `approvals_differ` |
+| Article 14(1), final sentence | The original contractor has priority on expiry under equal conditions. This right can coexist with satisfaction of the outside award procedure. | `priority_test`, `priority_survives_outside_approval` |
+| Article 15(1)–(3) | Check voluntary transfer, consideration, the transferee’s animal husbandry capacity, consent of the party awarding the contract and the remaining term. Even with dates missing, another confirmed failure can defeat the combined test. | `transfer_test`, `missing_dates` |
+| Article 15(3) | With the same start date, both terms may end on 2024-02-29. Extending the transfer to March 1 exceeds that limit. The invalid date 2025-02-29 leaves the comparison open. | `term_test`, `term_unresolved`, `leap_day_limit` |
+
+Outside awards concern collectively owned grassland or state grassland lawfully assigned to the collective economic organization for use. Ownership, outsider status, necessity, approvals, equal conditions and transfer facts require evidence. Missing or conflicting facts remain open unless independent evidence determines the result.
+
+Both terms are measured in whole days with inclusive end dates. The transfer starts no earlier than the original contract. If the contract has already expired by the preceding day, no term remains. Invalid dates, reversed transfer dates or missing dates leave the duration unresolved. Contract validity, completeness of written terms, automatic renewal and performance of ongoing conservation and use duties are outside scope.
 
 ---
 
