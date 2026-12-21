@@ -28119,6 +28119,33 @@ Externally verified facts and approvals use three-valued `FactStatus` so unknown
 
 ---
 
+## Gaps in evidence for degree-awarding authority, review and withdrawal
+
+[Statutory text](https://jyt.fujian.gov.cn/jyyw/jyt/202404/t20240427_6440527.htm) (edition effective 2025-01-01, `cn_04_079`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence`.
+
+Nine common prerequisites feed separate institutional routes. The proofs distinguish an excluded ground from missing evidence for expert review, public objections, autonomous additions and the withdrawal of two distinct qualifications.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 12](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L15) | A negative common test requires a known failure in at least one of the nine checks, including other legal conditions. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.prerequisites_excluded_iff` |
+| [Art. 13](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L23) | Both university routes require the common tests and undergraduate education. Only the graduate route also tests graduate education. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.university_routes_excluded` |
+| [Art. 13](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L30) | For research institutions, missing undergraduate provision defeats only the joint reading. Common or graduate-level failures defeat both. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.research_route_excluded_iff` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L35) | A negative bachelor route requires a failed provincial approval or subsequent national filing. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.bachelor_procedure_excluded_iff` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L40) | Master and doctoral routes use distinct reviewing bodies. Both require expert review and onward submission. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.postgraduate_failures` |
+| [Art. 15](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L47) | Absence of a timely objection or evidence that a review was organized rules out omission even if either period is unknown. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.omission_excluded_iff` |
+| [Art. 15](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L53) | With a timely objection, uncertainty about omission tracks uncertainty about whether review was organized. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.contested_review_pending_iff` |
+| [Art. 15](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L58) | Both time tests are negative exactly when the decision exceeds 90 days and notice falls short of 10 working days, with both counts known. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.both_periods_failed_iff` |
+| [Art. 16](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L65) | For a confirmed awarding unit, permission and omission of a required submission have separate negative conditions. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomous_failures` |
+| [Art. 34](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L72) | For the original authority and an approved object, absence of the quality failure or of seriousness excludes this withdrawal ground. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.awarding_withdrawal_excluded_iff` |
+| [Art. 34](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L80) | For the national committee and an autonomous unit, both training failure and serious management problems must be excluded. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomy_withdrawal_excluded_iff` |
+| [Art. 35](../../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L88) | Once ownership is confirmed, absence of both needs or a wrong recipient defeats the petition route. | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.point_petition_excluded_iff` |
+
+These tests concern institutions and degree programs. They preserve both readings for research institutions and concurrent rectification. Counted days and working days are supplied externally. No individual degree or final withdrawal decision is inferred.
+
+---
+
 ## Who approves degree authorization and when can it be withdrawn?
 
 Module `CnLaw.Semantics.Administrative.Degree.Authorization`, namespace `CnLaw.Semantics.Administrative.Degree.Authorization`.
@@ -35587,6 +35614,33 @@ Quoted text was checked verbatim against the repository's fixed mirror norm laye
 
 ---
 
+## Evidence for rural land protection, village mergers and urban settlement
+
+[Statutory text](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=88908) (edition effective 2021-06-01, `cn_05_060`)
+
+Module and namespace: `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence`.
+
+Articles 14, 38, 51, 55, 61 and 67 distinguish evidence that rules out a condition from missing evidence. For village mergers, the first result tests either defect. The second tests a counterfactual requiring both.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 14](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L15) | Either an excluded source category or an excluded destination rules out conversion from agricultural to construction land. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.construction_excluded_iff` |
+| [Art. 14](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L20) | A negative finding requires a non-cultivated source or exclusion of forest, garden and every residual agricultural use. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.conversion_excluded_iff` |
+| [Art. 14](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L26) | An area decrease or confirmed lack of quality improvement defeats the combined target, even when the other input is missing. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.preservation_failed_iff` |
+| [Art. 38](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L36) | A negative finding on construction of housing, occupation of cultivated land or illegality rules out this conduct. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.housing_excluded_iff` |
+| [Art. 51](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L41) | The conduct test is negative exactly if no merger occurred or neither defect occurred. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_conduct_excluded_iff` |
+| [Art. 51](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L47) | In scope, either an override of farmers’ wishes or a procedural violation establishes the first result. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_triggered_iff` |
+| [Art. 51](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L53) | A negative first result requires both defects to be excluded within scope. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_excluded_iff` |
+| [Art. 51](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L59) | The counterfactual second result requires a covered actor and local merger with both defects established. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_iff` |
+| [Art. 51](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L65) | Within scope a single excluded defect rules out the counterfactual, even if the other defect remains unresolved. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_excluded_iff` |
+| [Art. 55](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L71) | Ruling out prohibited settlement conditions requires scope and exclusion of demands to relinquish any listed or residual right. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.settlement_excluded_iff` |
+| [Art. 61](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L78) | Failure to increase requires valid shares over a common positive denominator and a non-increasing numerator. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.investment_not_increased_iff` |
+| [Art. 67](../../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L84) | An excluded land category, absence of all qualifying planned uses or missing registration defeats parcel eligibility. | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.parcel_excluded_iff` |
+
+The merger model covers county or township governments acting locally. The settlement model covers local governments at or above county level. Land conversion controls do not determine legality. The caller verifies residual uses and rights and comparable ratios. Parcel eligibility alone cannot establish transaction validity.
+
+---
+
 ## Rural land use, village consolidation and urban household registration
 
 [Law of the People’s Republic of China on the Promotion of Rural Revitalization](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=88908) (`cn_05_060`, adopted and promulgated on 2021-04-29, effective from 2021-06-01). Checked on 2026-12-17 against the text marked in force by the Ministry of Commerce. The quoted passages match the repository’s pinned copy.
@@ -37640,6 +37694,29 @@ Articles 2 and 9 of the [Supreme People’s Court provisions on administrative c
 | Sources | Check the stay, correction and disposition references independently. | `provision_locations` |
 
 Unresolved timing and evidence remain open unless an established sufficient ground or failed prerequisite settles the issue. The model decides neither resumption, injury status nor benefit amounts.
+
+---
+
+## Do work injury benefits stop while a worker awaits an assessment?
+
+[Social Insurance Law of the People's Republic of China](https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1723.html), Articles 36(1), 37 and 43, amended 2018-12-29, `cn_06_020`.
+
+Module `CnLaw.Semantics.Social.WorkInjury.BenefitStages` · Namespace `CnLaw.Semantics.Social.WorkInjury.BenefitStages`
+
+A worker with an occupational disease has obtained work injury recognition and awaits a work capacity assessment. The Article 36 conditions for work injury benefits hold. There is no finding of loss of capacity to support disability benefits yet. Waiting alone gives no Article 43 ground to stop benefits. Refusing assessment would trigger such a ground even though the finding is still absent.
+
+| Provision | Question and boundary | Theorems |
+| --- | --- | --- |
+| Article 37 | Check intentional crime, intoxication or drug use, self-harm or suicide, and other grounds under laws or administrative regulations. Each must have caused the worker's injury or death at work. Any one suffices to bar recognition. An existing positive decision then calls for review. | `exclusion_exact`, `conflict_exact`, `contrary_record` |
+| Article 36(1) | Both a work-related accident injury and an occupational disease require recognition. Disability benefits also require an assessment confirming loss of work capacity. | `basic_exact`, `disability_exact` |
+| Article 43 | For a worker with a recognized injury, any one of loss of eligibility, refusal of assessment or refusal of treatment triggers cessation. Missing records alone do not establish refusal. | `cessation_exact`, `waiting_vs_refusing`, `missing_record` |
+
+For the same worker and assessment, check whether an assessment has confirmed loss of capacity and whether the worker refused assessment. Both findings use three-valued evidence. Refusal means that this assessment did not take place because the worker refused it. Confirmation of either finding requires ruling out the other. Resolve inconsistent records first. Waiting without refusal and a finding of no loss both give two negative results. Partial evidence can leave either finding open.
+
+- Refusal has been ruled out but the finding is unknown. If the other grounds are absent, cessation is ruled out while disability benefits may remain unresolved.
+- There is no finding confirming loss but refusal remains unknown. A necessary condition for disability benefits is missing while cessation may remain unresolved.
+
+Causation, the effect of recognition, assessment records and grounds for cessation require independent evidence. Use the relevant assessment at each stage. An Article 37 conflict calls for review before any payment decision and has no power to revoke recognition. Absence of an exclusion cannot establish recognition. Amounts, reinstatement dates and procedures are outside scope.
 
 ---
 

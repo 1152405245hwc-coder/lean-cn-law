@@ -229,6 +229,7 @@ import CnLaw.Semantics.Administrative.DefenseTransport.Mobilization
 import CnLaw.Semantics.Administrative.DefenseTransport.ProjectProcedures
 import CnLaw.Semantics.Administrative.DefenseTransport.ReservesAndLiability
 import CnLaw.Semantics.Administrative.Degree.Authorization
+import CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence
 import CnLaw.Semantics.Administrative.Degree.GrantingProcedure
 import CnLaw.Semantics.Administrative.Degree.ReviewRoutes
 import CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority
@@ -1401,6 +1402,7 @@ import CnLaw.Semantics.Economic.RuralRevitalization.GeneralProvisions
 import CnLaw.Semantics.Economic.RuralRevitalization.GovernanceIntegration
 import CnLaw.Semantics.Economic.RuralRevitalization.IndustryIncome
 import CnLaw.Semantics.Economic.RuralRevitalization.LandUse
+import CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence
 import CnLaw.Semantics.Economic.RuralRevitalization.Organization
 import CnLaw.Semantics.Economic.RuralRevitalization.Reporting
 import CnLaw.Semantics.Economic.RuralRevitalization.SeedTechnology
@@ -1943,6 +1945,7 @@ import CnLaw.Semantics.Social.WomenRightsProtection.Safeguards
 import CnLaw.Semantics.Social.WomenRightsRemedies.DivisionAndRelief
 import CnLaw.Semantics.Social.WorkInjury.AdministrativeProceedings
 import CnLaw.Semantics.Social.WorkInjury.Assessment
+import CnLaw.Semantics.Social.WorkInjury.BenefitStages
 import CnLaw.Semantics.Social.WorkInjury.CommuteRevision
 import CnLaw.Semantics.Social.WorkInjury.DeathLumpSum
 import CnLaw.Semantics.Social.WorkInjury.DecisionPeriod

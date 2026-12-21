@@ -25965,6 +25965,35 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 学位授予资格申请、复核与撤销中的证据缺口
+
+[《中华人民共和国学位法》](https://jyt.fujian.gov.cn/jyyw/jyt/202404/t20240427_6440527.htm)（2025-01-01 起施行的版本，`cn_04_079`）
+
+模块与命名空间均为 `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence`。
+
+申请单位少一项必备条件与该项材料尚待查证，会得到同一个判断吗？公示期收到异议但复核记录未调到，又能否直接认定漏办复核？
+
+从九项共同条件追到学士、硕士和博士的不同审批环节。分查公示异议、自主增设点报批和两种资格的撤销事由，明确哪些否定事实足以排除所问条件，哪些缺证仍须保留。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第12条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L15) | 共同资格 | 办学方向、育人任务、需求、规划、师资、设施、其余资源、办学水平及其他法定条件中任一明确不符，才否定合并条件。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.prerequisites_excluded_iff` |
+| [第13条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L23) | 高校两条申请路径 | 共同条件或本科教育不符均排除高校学士与硕博申请依据，研究生教育不符仅额外排除后者。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.university_routes_excluded` |
+| [第13条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L30) | 科研机构读法分歧 | 本科教育被否定只在并查两层教育时独立排除申请，共同条件或研究生教育不符对两种读法都有效。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.research_route_excluded_iff` |
+| [第14条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L35) | 学士审批和备案 | 省级审批或其后报国务院学位委员会备案缺一，即可否定这条完整程序。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.bachelor_procedure_excluded_iff` |
+| [第14条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L40) | 硕博审核主体分开 | 硕士查省级审核，博士查国务院教育行政部门审核，两者另查专家评审与审核后报批。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.postgraduate_failures` |
+| [第15条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L47) | 排除复核遗漏 | 没有公示期内异议或已经组织复核都排除遗漏，决议或公示计数未核也可判断。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.omission_excluded_iff` |
+| [第15条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L53) | 异议已证实 | 在公示期内有异议时，是否遗漏复核待核当且仅当是否组织复核还未查明。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.contested_review_pending_iff` |
+| [第15条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L58) | 两个期间同时不合要求 | 决议超九十日且公示不足十个工作日时，两个期间均不合要求，任一缺数都不能作双否定。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.both_periods_failed_iff` |
+| [第16条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L65) | 自主审核许可与实际报批 | 单位身份成立后，条件或批准不符排除许可依据。未实际增设或已报批才排除应报未报。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomous_failures` |
+| [第34条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L72) | 撤销授予资格 | 原审批机关、已批准对象均确认后，质量问题或严重程度任一明确否定即可排除本款撤销依据。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.awarding_withdrawal_excluded_iff` |
+| [第34条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L80) | 撤销自主审核资格 | 国务院学位委员会与自主审核主体身份已核实，培养不达标和严重管理问题必须同时排除才否定该依据。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomy_withdrawal_excluded_iff` |
+| [第35条](../CnLaw/Semantics/Administrative/Degree/AuthorizationEvidence.lean#L88) | 授予点撤销申请 | 归属确定后，学科和专业需要均被排除，或接收方并非原审批单位，才否定此申请路径。 | `CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.point_petition_excluded_iff` |
+
+只核单位和学位授予点的程序或处理依据。第13条保留科研机构是否同时需要本科教育的两种试算，第34条保留严重时是否并行整改的两种读法。期限使用原模型已核定的计入日数和公示工作日数，不计算日期或个人学位效力。
+
+---
+
 ## 学位授予资格由谁审批，何时撤销
 
 模块 `CnLaw.Semantics.Administrative.Degree.Authorization`，命名空间 `CnLaw.Semantics.Administrative.Degree.Authorization`。
@@ -33442,6 +33471,35 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 耕地保护、村庄撤并与落户条件的否定证据
+
+[《中华人民共和国乡村振兴促进法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=88908)（2021-06-01 起施行的版本，`cn_05_060`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence`。
+
+只查实村庄撤并程序违法，农民意愿还未查清，禁令是否已经触发？三项明列权利都没有被要求退出，能否据此排除落户附加条件？
+
+第14、38、51、55、61、67条分别检查土地转换、耕地保护目标、建房、村庄撤并、进城落户、投入比例和地块资格。撤并沿用现有模型的解释，首列按意愿或程序任一违反判断，次列用两项同时违反的假设作对照。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第14条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L15) | 农用地转建设用地 | 原地类非农用地或去向非建设用地，即可排除该项转换。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.construction_excluded_iff` |
+| [第14条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L20) | 耕地改作其他农用地 | 来源确非耕地，或林地、园地与其余转入用途全被排除，才排除此项管制。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.conversion_excluded_iff` |
+| [第14条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L26) | 耕地总量与质量 | 同口径面积减少或质量确认未提高，任一项即使另一项待核也足以否定双目标。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.preservation_failed_iff` |
+| [第38条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L36) | 违法占用耕地建房 | 建房、占用耕地、违法性中任一确定为否，才排除该行为特征。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.housing_excluded_iff` |
+| [第51条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L41) | 撤并行为 | 确认没有撤并，或意愿与程序两项违反都已排除，才否定行为层面的禁令条件。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_conduct_excluded_iff` |
+| [第51条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L47) | 任一违反 | 首列肯定要求主体、本地撤并成立，违背意愿与程序违法只需确证一项。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_triggered_iff` |
+| [第51条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L53) | 两项排除 | 首列为否要求主体、本地撤并成立且两项违反均已排除。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_excluded_iff` |
+| [第51条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L59) | 假设两项俱违 | 对照列只在主体、本地撤并与两项违反全部确证时肯定。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_iff` |
+| [第51条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L65) | 假设中的单项排除 | 对照列只要在范围内排除一项违反就为否，即使另一项待查。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_excluded_iff` |
+| [第55条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L71) | 进城落户 | 主体和落户场景已核，明列三权与其余权利都未被要求退出，才排除此项禁令。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.settlement_excluded_iff` |
+| [第61条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L78) | 投入比例未提高 | 两期按同一正分母精确计量，比例有效且后期不高于前期才为否。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.investment_not_increased_iff` |
+| [第67条](../CnLaw/Semantics/Economic/RuralRevitalization/LandUseEvidence.lean#L84) | 地块资格 | 地类不符、三类经营用途全被排除、未依法登记，任一足以否定地块条件。 | `CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.parcel_excluded_iff` |
+
+模型限定撤并主体为县级或乡镇政府，落户主体为县级以上地方政府。超出这两项判断的适用范围时保留未定。转用涉及管制不能单独推出占地违法。用途、权利兜底项和两期比例是否同口径需外部核实。地块条件不决定具体交易的效力。
+
+---
+
 ## 乡村用地、村庄撤并与进城落户
 
 [《中华人民共和国乡村振兴促进法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=88908)（`cn_05_060`，2021-04-29 通过并公布，2021-06-01 施行）。2026-12-17 核对商务部法规库现行有效文本，所引片段与仓库固定镜像一致。
@@ -35511,6 +35569,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 法源定位 | 分别核实中止、更正权限和裁判规则。 | `provision_locations` |
 
 先后不明、举证不足时保留未定，已知的充分事由或确定欠缺的必要条件仍可决定相应结果。模型不决定恢复审理时间、是否构成工伤或待遇数额。
+
+---
+
+## 工伤职工还在等鉴定，是否要停止享受待遇？
+
+[《中华人民共和国社会保险法》](https://jiangsu.chinatax.gov.cn/art/2018/12/29/art_23636_1723.html)第36条第1款、第37、43条，2018-12-29 修正，`cn_06_020`。
+
+模块 `CnLaw.Semantics.Social.WorkInjury.BenefitStages` · 命名空间 `CnLaw.Semantics.Social.WorkInjury.BenefitStages`
+
+一名患职业病的职工已获工伤认定，仍在等待劳动能力鉴定。第36条的工伤保险待遇条件已经满足，目前还没有支持伤残待遇的鉴定结论。单纯等待不触发第43条的停止事由。若改为拒不接受鉴定，同样没有伤残结论，停止事由却已成立。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 第37条 | 故意犯罪、醉酒或吸毒、自残或自杀、法律或行政法规规定的其他情形，逐项核实是否导致本人在工作中伤亡。任一确认即有不予认定事由。若同时查到肯定认定，提示复核。 | `exclusion_exact`、`conflict_exact`、`contrary_record` |
+| 第36条第1款 | 因工事故伤害、职业病两条路径均须经工伤认定。伤残待遇还须经鉴定确认丧失劳动能力。 | `basic_exact`、`disability_exact` |
+| 第43条 | 限工伤职工。丧失待遇条件、拒不接受鉴定或拒绝治疗任一成立即触发停止事由。仅仅找不到记录不能推定拒绝。 | `cessation_exact`、`waiting_vs_refusing`、`missing_record` |
+
+对同一职工的同次鉴定分别核实两件事。其一，是否已经鉴定确认丧失劳动能力；其二，是否拒不接受鉴定。两项均用三态证据。拒不接受指本次因拒绝而未受鉴定。任一项确认，另一项须已排除，记录矛盾时应先核实。未拒绝且仍在等待与已鉴定确认未丧失，两项都为否。若证据不全，可分别保留未定。
+
+- 已排除拒绝但结论待查。若其他停止事由均否，可排除第43条停止事由，伤残待遇仍可能待定。
+- 确认没有丧失劳动能力的鉴定结论但拒绝与否待查。此时缺少伤残待遇的必要条件，停止事由仍可能待定。
+
+因果关系、认定效力、鉴定记录及停止事由须独立取证。初次待遇和后续停止应分别使用对应时点的鉴定记录。第37条的冲突提示不撤销既有认定，出现冲突须复核后再作给付判断。未发现第37条排除事由也不能代替工伤认定。此处不核定金额、恢复待遇时间或程序。
 
 ---
 

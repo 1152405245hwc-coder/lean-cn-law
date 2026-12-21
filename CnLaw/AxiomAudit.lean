@@ -1698,6 +1698,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Degree.Authorization.degree_unclassified_applicant
 #print axioms CnLaw.Semantics.Administrative.Degree.Authorization.degree_university_routes
 #print axioms CnLaw.Semantics.Administrative.Degree.Authorization.degree_withdrawal_authorities
+-- CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomous_failures
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.autonomy_withdrawal_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.awarding_withdrawal_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.bachelor_procedure_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.both_periods_failed_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.contested_review_pending_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.omission_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.point_petition_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.postgraduate_failures
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.prerequisites_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.research_route_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Degree.AuthorizationEvidence.university_routes_excluded
 -- CnLaw.Semantics.Administrative.Degree.GrantingProcedure
 #print axioms CnLaw.Semantics.Administrative.Degree.GrantingProcedure.bachelor_decision_iff
 #print axioms CnLaw.Semantics.Administrative.Degree.GrantingProcedure.bachelor_iff
@@ -22054,6 +22067,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.RuralRevitalization.LandUse.settlement_scope
 #print axioms CnLaw.Semantics.RuralRevitalization.LandUse.share_edges
 #print axioms CnLaw.Semantics.RuralRevitalization.LandUse.targets_iff
+-- CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.both_defects_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.construction_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.conversion_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.housing_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.investment_not_increased_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_conduct_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.merger_triggered_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.parcel_excluded_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.preservation_failed_iff
+#print axioms CnLaw.Semantics.Economic.RuralRevitalization.LandUseEvidence.settlement_excluded_iff
 -- CnLaw.Semantics.Economic.RuralRevitalization.Organization
 #print axioms CnLaw.Semantics.Economic.RuralRevitalization.Organization.article41Paragraph1_characterization
 #print axioms CnLaw.Semantics.Economic.RuralRevitalization.Organization.article41Paragraph1_established
@@ -29381,6 +29407,15 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.review_iff
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.review_pending_iff
 #print axioms CnLaw.Semantics.WorkInjuryAssessment.source_paragraphs
+-- CnLaw.Semantics.Social.WorkInjury.BenefitStages
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.basic_exact
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.cessation_exact
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.conflict_exact
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.contrary_record
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.disability_exact
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.exclusion_exact
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.missing_record
+#print axioms CnLaw.Semantics.Social.WorkInjury.BenefitStages.waiting_vs_refusing
 -- CnLaw.Semantics.Social.WorkInjury.CommuteRevision
 #print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.amended_formula
 #print axioms CnLaw.Semantics.WorkInjuryCommuteRevision.evidence_exact
