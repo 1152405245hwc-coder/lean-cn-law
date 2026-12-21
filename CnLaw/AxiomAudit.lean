@@ -13373,6 +13373,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1246_safety_violation_proven_intent_mitigated_only
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1247_prohibited_dangerous_unconditional_strict
 #print axioms CnLaw.Semantics.AnimalLiabilityLadder.art1247_prohibited_full_loss_payable
+-- CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1180_common_cause
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1180_equal_amount_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1180_equal_amount_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_already_paid
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_expense_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_expense_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_independent_claims
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_other_expense
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_payment_status
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_relative_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_relative_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_succession_required
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_successor_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims.art1181_successor_negated_iff
 -- CnLaw.Semantics.CivilCommercial.Tort.EcologicalPunitiveDamages
 #print axioms CnLaw.Semantics.EcologicalPunitiveDamages.allocateArt10_concrete_shortfall
 #print axioms CnLaw.Semantics.EcologicalPunitiveDamages.allocateArt10_exact_nonpunitive

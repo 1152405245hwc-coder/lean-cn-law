@@ -874,6 +874,7 @@ import CnLaw.Semantics.CivilCommercial.Succession.WillDisposition
 import CnLaw.Semantics.CivilCommercial.Succession.WillFormalityRequirements
 import CnLaw.Semantics.CivilCommercial.Succession.WillPriority
 import CnLaw.Semantics.CivilCommercial.Tort.AnimalLiabilityLadder
+import CnLaw.Semantics.CivilCommercial.Tort.DeathCompensationClaims
 import CnLaw.Semantics.CivilCommercial.Tort.EcologicalPunitiveDamages
 import CnLaw.Semantics.CivilCommercial.Tort.EcologicalTortConcurrent
 import CnLaw.Semantics.CivilCommercial.Tort.EmergencySelfHelp
