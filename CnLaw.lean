@@ -231,6 +231,7 @@ import CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority
 import CnLaw.Semantics.Administrative.DiplomaticService.PromotionBenefits
 import CnLaw.Semantics.Administrative.DriverPoints.Education
 import CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion
+import CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy
 import CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess
 import CnLaw.Semantics.Administrative.DrugControl.Definitions
 import CnLaw.Semantics.Administrative.DrugControl.Precursors

@@ -1747,6 +1747,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.substandardDrug_iff
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.violations98_production_iff
 #print axioms CnLaw.Semantics.DrugAdministrationInspection.violations98_unapproved_iff
+-- CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_absence_test
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_initial_refusal
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_intake_bar
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_intake_checks
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_later_route
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_outside_scope
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_permit_matrix
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_review_missing
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_review_present
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_setting_fit
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_signature_alone
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_staffing_routes
+#print axioms CnLaw.Semantics.DrugAdministration.InstitutionalPharmacy.pharmacy_storage_both
 -- CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess
 #print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.amounts
 #print axioms CnLaw.Semantics.DrugAdministration.MarketAccess.claim_iff
