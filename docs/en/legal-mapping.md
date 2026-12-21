@@ -28432,6 +28432,34 @@ Reviewers supply roles, performance, benefit classification, valid approval and 
 
 ---
 
+## Evidence for seismic monitoring, field command and temporary resettlement
+
+[Statutory text](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201606/t20160602_780690.html) (edition effective 2009-05-01, `cn_04_033`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence`.
+
+Articles 24, 48, 51 and 59–61 cover project safeguards, the basis for declaring an emergency period, field command, temporary resettlement and the return of land. A working group requires a separate finding of need. Reclamation must precede return where the duty applies.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 24](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L15) | A known project category and failure to avoid harm to either protected interest defeat the combined check. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.avoidance_failed_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L22) | The additional interference protection route is excluded if the national key project or unavoidable harm condition fails, or installation is infeasible. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.addition_excluded_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L28) | The replacement route is excluded if a common prerequisite fails or additional protection is feasible. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.replacement_excluded_iff` |
+| [Art. 48](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L34) | Within jurisdiction the basis fails exactly if no forecast opinion was released or the declaration disregards the forecast. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.declaration_excluded_iff` |
+| [Art. 51](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L40) | A known grade below the highest level excludes the field command requirement in this paragraph. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.field_excluded_iff` |
+| [Art. 51](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L48) | A lower grade or a confirmed lack of need excludes the working group requirement. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.group_excluded_iff` |
+| [Art. 59](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L56) | The joint prerequisite requires both a need for temporary resettlement and confirmed safety. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.placement_ready_iff` |
+| [Art. 59](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L61) | A finding of no need or a failed safety check defeats the joint prerequisite. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.placement_failed_iff` |
+| [Art. 60](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L66) | Siting passes only with convenient access, support for recovery and exclusion of both hazard types. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.site_ready_iff` |
+| [Art. 60](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L73) | Failure of either convenience condition or confirmation of either hazard rules out the site despite missing evidence elsewhere. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.site_failed_iff` |
+| [Art. 61](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L80) | Non-expiry or conversion to permanent use excludes the return duty in this sentence. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.handback_not_due_iff` |
+| [Art. 61](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L85) | The combined result fails on non-expiry, permanent use, failure to return land to its original user or lack of prior reclamation. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.handback_combined_failed_iff` |
+| [Art. 61](../../CnLaw/Semantics/Administrative/EarthquakeEmergency/ResponseEvidence.lean#L91) | After expiry and return without conversion, only the second result changes with evidence of prior reclamation. | `CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.return_requires_prior_reclamation` |
+
+Project category, unavoidable harm, disaster grade, jurisdiction and expiry require external findings. The tests do not establish an actual declaration or overall site safety. The second land result combines applicability and performance. A negative answer alone cannot establish a breach.
+
+---
+
 ## Who is responsible from seismic monitoring to reconstruction?
 
 The [Law of the People's Republic of China on Protecting Against and Mitigating Earthquake Disasters](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201606/t20160602_780690.html) (national identifier `cn_04_033`) was revised on 2008-12-27 and took effect on 2009-05-01. See the [National People's Congress list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=12). The quoted statutory passages match both the Beijing government text and the repository mirror. Module `CnLaw.Semantics.Administrative.EarthquakeEmergency.Response`.
@@ -30732,6 +30760,34 @@ Use the same period and matter. An incorrect or unverified role leaves performan
 
 ---
 
+## Evidence for inclusive preschool status, fee regulation and funding shortfalls
+
+[Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html) (edition effective 2025-06-01, `cn_04_080`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence`.
+
+The tests separate an application for inclusive status from the duty to provide services and the basis for government-guided prices. They trace adoption and implementation of funding standards into correction and discipline while checking fee-setting authority, cost inquiries and annual reporting separately.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 23](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L15) | The service trigger is negative only if both provider categories are ruled out. Conflicting positive identities stay unresolved. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.service_excluded_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L21) | A wrong applicant type or a wrong recipient defeats the application route independently of the standard setter. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.application_excluded_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L25) | This basis for government-guided prices is excluded exactly when inclusive private status is ruled out. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.guidance_excluded_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L31) | A positive service duty and a negative guided-price basis coincide exactly for a public provider with inclusive private status excluded. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.public_service_without_private_guidance` |
+| [Art. 63](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L37) | Both public alternatives must fail, or the private subsidy must fail at adoption or implementation, for the combined test to be negative. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.funding_failed_iff` |
+| [Art. 68](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L44) | A confirmed for-profit private kindergarten is the only excluded type in this test. Unknown type stays open. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.price_scope_excluded_iff` |
+| [Art. 68](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L50) | Only a government of a city divided into districts with a confirmed lack of delegation receives a negative fee-setting authority result. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.price_authority_excluded_iff` |
+| [Art. 68](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L56) | For a known type, the cost inquiry lacks grounds when the provider is not for profit or either market pricing or necessity is ruled out. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.investigation_ground_excluded_iff` |
+| [Art. 68](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L61) | The actor-specific finding is negative only with confirmed competence and excluded grounds. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.investigator_excluded_iff` |
+| [Art. 70](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L70) | For either private type, failure of the annual audit or submission of its audited report defeats combined performance. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.annual_failed_iff` |
+| [Art. 75](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L77) | A negative correction ground requires confirmed attribution and an established funding combination. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.correction_excluded_iff` |
+| [Art. 75](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L82) | Once attribution is confirmed, compliance, lack of seriousness or excluded personal responsibility defeats this discipline ground. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.discipline_excluded_iff` |
+| [Art. 75](../../CnLaw/Semantics/Administrative/Preschool/FundingAndFeesEvidence.lean#L87) | With a complete public operating standard and unresolved implementation of an adopted subsidy, correction stays open while a non-serious case excludes discipline. | `CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.subsidy_pending_without_seriousness` |
+
+Only the funding standards in the first sentence of Article 63(2) feed the ground in Article 75(1)(4). The model defers inconsistent status or uncertain responsibility. It neither sets fees nor determines an actual sanction.
+
+---
+
 ## Inclusive status, fees and oversight of preschool funding
 
 Module `CnLaw.Semantics.Administrative.Preschool.FundingAndFees`, namespace `CnLaw.Semantics.Administrative.Preschool.FundingAndFees`.
@@ -32216,6 +32272,32 @@ Both “under” thresholds are strict. Supply completed years at proposed engag
 ### Review question for name-only advertising
 
 [Article 60 of the Medical Device Regulation](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_70607fc4160041a383e68ff6bfb2826f.html) requires prior review and an approval number and provides for review rules. [SAMR Order 21](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_4ca076ac0eeb4a9e9204e0cee26e359b.html) took effect on 2020-03-01. Article 34 repealed the old device review measures. Article 23 dispenses with content review for ads promoting only the product name. For drugs, devices and health foods, compare an unreviewed ad under the general wording alone and with that provision applied. Only the first test flags missing review for a name alone. Both flag it for additional promotional content. If the content scope is unknown, the second result stays open. Foods for special medical purposes fall outside this comparison. The model leaves the governing rule and approval number requirements for legal review. It establishes no legislative defect.
+
+---
+
+## Missing evidence in produce handling and labelling
+
+[Statutory text](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_f5a0c2c6c3724a6aad91645043b012ce.html) (edition effective 2023-01-01, `cn_05_038`)
+
+Module and namespace: `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence`.
+
+Articles 33, 35, 38, 43 and 44 separate failed checks from incomplete evidence. The equipment result tracks compliance. The mixing result tracks whether prohibited conduct occurred.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 33](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L15) | A confirmed operator fails the check if and only if a listed or additional applicable requirement has failed. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.cold_check_failed_iff` |
+| [Art. 35](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L23) | Equipment passes precisely when every category is both safe and harmless, even if mixing is unresolved. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.gear_passed_iff` |
+| [Art. 35](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L30) | A confirmed failure of either property for any category is necessary and sufficient for a failed equipment check. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.gear_failed_iff` |
+| [Art. 35](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L37) | Prohibited mixing is ruled out exactly when both joint storage and joint transport are ruled out. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.mixing_excluded_iff` |
+| [Art. 35](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L42) | If no safety or harmlessness check has failed, one unresolved safety check leaves equipment pending while storage with toxic or harmful substances establishes prohibited mixing. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.gear_pending_with_storage` |
+| [Art. 38](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L54) | Failure requires a covered seller, an established requirement and failure of both applicable routes. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.presale_failed_iff` |
+| [Art. 38](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L64) | The listed particulars fail the completeness check exactly when at least one is known to be missing. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.particulars_failed_iff` |
+| [Art. 38](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L70) | An omission is excluded exactly by confirmed non-use or proper naming of the additive. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.additive_omission_excluded_iff` |
+| [Art. 38](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L75) | A pending origin leaves the particulars unresolved even when failure to name an additive is established. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.origin_pending_additive_missing` |
+| [Art. 43](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L92) | The omission is excluded precisely by a negative finding on GM status or by compliant labelling. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.bio_omission_excluded_iff` |
+| [Art. 44](../../CnLaw/Semantics/Economic/AgriProductQuality/OriginLabelingEvidence.lean#L97) | The omission is ruled out precisely when quarantine is unnecessary or both attachments are present. | `CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.quarantine_omission_excluded_iff` |
+
+The caller verifies which packaging, labelling and quarantine rules apply. A pending result may reflect an out-of-scope actor. The six listed particulars do not exhaust all requirements. No result decides release of the lot, actual contamination or sanctions.
 
 ---
 

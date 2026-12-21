@@ -1954,6 +1954,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EarthquakeEmergency.Response.unknown_grade
 #print axioms CnLaw.Semantics.EarthquakeEmergency.Response.unknown_project
 #print axioms CnLaw.Semantics.EarthquakeEmergency.Response.window_edges
+-- CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.addition_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.avoidance_failed_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.declaration_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.field_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.group_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.handback_combined_failed_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.handback_not_due_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.placement_failed_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.placement_ready_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.replacement_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.return_requires_prior_reclamation
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.site_failed_iff
+#print axioms CnLaw.Semantics.Administrative.EarthquakeEmergency.ResponseEvidence.site_ready_iff
 -- CnLaw.Semantics.Administrative.EarthquakeMitigation.SeismicAssessment
 #print axioms CnLaw.Semantics.EarthquakeMitigation.assessment_excluded_iff
 #print axioms CnLaw.Semantics.EarthquakeMitigation.assessment_iff
@@ -3749,6 +3763,20 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFees.split_steps
 #print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFees.subsidy_pivotal
 #print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFees.unknown_garden
+-- CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.annual_failed_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.application_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.correction_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.discipline_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.funding_failed_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.guidance_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.investigation_ground_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.investigator_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.price_authority_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.price_scope_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.public_service_without_private_guidance
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.service_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Preschool.FundingAndFeesEvidence.subsidy_pending_without_seriousness
 -- CnLaw.Semantics.Administrative.Preschool.Operation
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.bar_iff
 #print axioms CnLaw.Semantics.Administrative.Preschool.Operation.conflicting_kind
@@ -16910,6 +16938,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_quarantine_omission_iff
 #print axioms CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_special_labels_independent
 #print axioms CnLaw.Semantics.AgriProductQuality.OriginLabeling.produce_special_labels_pending
+-- CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.additive_omission_excluded_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.bio_omission_excluded_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.cold_check_failed_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.gear_failed_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.gear_passed_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.gear_pending_with_storage
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.mixing_excluded_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.origin_pending_additive_missing
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.particulars_failed_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.presale_failed_iff
+#print axioms CnLaw.Semantics.Economic.AgriProductQuality.OriginLabelingEvidence.quarantine_omission_excluded_iff
 -- CnLaw.Semantics.Economic.AgriProductQuality.Penalties
 #print axioms CnLaw.Semantics.AgriProductQuality.Penalties.art36_item4_comparison_iff
 #print axioms CnLaw.Semantics.AgriProductQuality.Penalties.art36_item4_literal_rejects_art72_min
