@@ -664,6 +664,7 @@ import CnLaw.Semantics.CivilCommercial.Family.VisitationRightEnforcement
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.AgencyAfterDeath
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilCodeTimeEffect
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.CivilTimeLimits
+import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsFabricated
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DeclarationOfDeath
 import CnLaw.Semantics.CivilCommercial.GeneralProvisions.DuressRevocableWindow

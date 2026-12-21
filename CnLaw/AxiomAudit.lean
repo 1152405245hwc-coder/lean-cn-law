@@ -9833,6 +9833,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilTimeLimits.request_window
 #print axioms CnLaw.Semantics.CivilTimeLimits.timely_demand_restarts
 #print axioms CnLaw.Semantics.CivilTimeLimits.waiver_defeats_timely_request
+-- CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsAndTerms
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art158_conditional_edges
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art158_conditional_effect_exact
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art158_conditional_effect_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art158_conditional_effect_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art160_term_edges
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art160_term_effect_exact
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art160_term_effect_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.art160_term_effect_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.condition_kinds_exact
+#print axioms CnLaw.Semantics.CivilCommercial.ConditionsAndTerms.term_kinds_exact
 -- CnLaw.Semantics.CivilCommercial.GeneralProvisions.ConditionsFabricated
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_actual_unfulfilled_iff_day_none
 #print axioms CnLaw.Semantics.ConditionsFabricated.art159_benefit_none_not_zero
