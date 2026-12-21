@@ -11265,6 +11265,32 @@ Supply legally counted days from the relevant trigger to the actual meeting or n
 
 ---
 
+## Evidence for blocked withdrawals, expulsion and year-end settlement in cooperatives
+
+[Official text in Chinese](https://nyncw.sh.gov.cn/fl/20190621/0009-117708.html) · version effective 2018-07-01 · `cn_03_021`
+
+Module and namespace are both `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence`.
+
+The proofs separate defects in a withdrawal application from statutory bars to processing. Expulsion requires grounds, a vote and an opportunity to speak. The end of the financial year governs termination, with separate findings for five settlement items. The proofs use the [existing model](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExit.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 25](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L15) | A special charter controls its full route. Under ordinary rules, an unknown member type fails timing only when both deadlines were missed. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_negated_iff` |
+| [Art. 25](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L28) | Under a special charter verify its complete route. Otherwise an unresolved category needs both deadlines met as well as proper written delivery. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_established_iff` |
+| [Art. 51](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L41) | A failed application, qualifying dissolution or court acceptance of a bankruptcy petition each bars processing. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.processing_negated_iff` |
+| [Art. 51](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L48) | Unsettled charter applicability leaves processing open without a bar. Qualifying dissolution still blocks it. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.dissolution_before_notice_resolution` |
+| [Art. 26](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L58) | A ground and an affirmative vote by either competent assembly still require an opportunity to speak. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_established_iff` |
+| [Art. 26](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L67) | No ground, neither assembly approving, or no opportunity to speak defeats this test. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_negated_iff` |
+| [Art. 26](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L76) | Termination is excluded before year end or when both withdrawal and expulsion are excluded. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.year_end_conditions` |
+| [Art. 27](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L85) | A later contract or either a charter or agreed exception excludes this continuation rule. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.continuation_negated_iff` |
+| [Art. 28](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L92) | Each item needs termination and its own account or pre-termination facts. Other items cannot establish it. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_confirmations` |
+| [Art. 28](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L102) | No termination excludes all five items. With termination unresolved each item needs an independent exclusion. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_negations` |
+| [Art. 28](../../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L112) | Given withdrawal, every item is excluded before year end and tracks its own evidence at year end regardless of expulsion. | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.withdrawal_settlement_transition` |
+
+Ordinary cooperatives only. The original model takes calendar deadlines and charter coverage as external facts. Dissolution refers to Article 48 paragraph one. Procedure does not establish actual departure, expulsion or external debt liability.
+
+---
+
 ## Leaving a farmers’ specialized cooperative
 
 [Law on Farmers’ Specialized Cooperatives](https://nyncw.sh.gov.cn/fl/20190621/0009-117708.html) · cn_03_021 · effective 2018-07-01 · checked 2026-12-15
@@ -31231,6 +31257,31 @@ Article 48 concerns reporting the engagement, distinct from submitting appraisal
 
 ---
 
+## When both the excess discharge duty and temporary relief are ruled out
+
+[Official text in Chinese](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193032/content.html) · version effective 2025-10-28 · `cn_05_049`
+
+Module and namespace are both `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence`.
+
+With no comparison against the applicable standard, both outcomes can remain open. A known failure of a shared condition rules out both routes. Proofs of the positive cases alone would permit missing measurements to count as exclusions. The proofs use the [existing model](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 2](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L14) | Taxpayer status fails exactly when territory, operator status or direct discharge is ruled out. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.taxpayer_negated_iff` |
+| [Art. 4](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L19) | To rule out both routes, exclude delivery to the specified site and exclude either handling of solid waste or compliance of the facility. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.indirect_negated_iff` |
+| [Art. 5](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L24) | The handling duty fails if and only if handling is disproved or the operation complies. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.improper_negated_iff` |
+| [Art. 5](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L29) | An excluded facility, excluded release, or a reading at or below the limit rules out the excess duty. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_negated_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L37) | Relief under this item fails exactly on a shared exclusion or a reading above the limit. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.relief_negated_iff` |
+| [Art. 5](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L45) | Both outcomes are ruled out exactly when a shared condition fails, regardless of the comparison. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_excluded_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L54) | Both remain pending exactly when neither shared condition fails and the comparison is missing. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_pending_iff` |
+| [Art. 12](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L62) | With facility status pending and release still possible, an above-limit reading excludes relief but leaves the excess duty open. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_with_unresolved_facility` |
+| [Art. 26](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L67) | A failure of territory, operator status, direct discharge or causation excludes this basis of liability. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.damage_negated_iff` |
+| [Art. 26](../../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L72) | Disproving previously unresolved causation changes the outcome from pending to excluded exactly when no taxpayer condition has failed. | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.causation_changes_outcome_iff` |
+
+Direct discharge needs separate evidence if neither Article 4 route applies. A tax determination under other provisions remains open when both outlet routes fail. Facility standards and compliance of the actual handling are separate inputs. The proofs do not resolve conflicting assessments.
+
+---
+
 ## Indirect discharge, excess emissions and temporary environmental tax relief
 
 [Environmental Protection Tax Law of the PRC](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193032/content.html) (second amendment of 2025-10-28, `cn_05_049`). Module and namespace `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge`.
@@ -35030,6 +35081,33 @@ A company issues 1 billion units. At 100 fen per unit and A of 125 billion fen, 
 Starting with all four checks satisfied, `transfer` proves that for any transfer within the donor balance, keeping all other portfolios fixed, only the recipient’s resulting 5% test determines continued success. For two portfolios within their limits, `two_portfolios` proves the aggregate issuance test holds and reaching its ceiling requires equal holdings. With three portfolios holding 5, 5 and 1 units out of 100, every portfolio passes while their sum exceeds the ceiling. The checks serve distinct purposes. No legislative defect is inferred.
 
 In `CnLaw.Semantics.NssfConcentration`, `before_iff`, `invalid_iff` and `assessed_iff` characterize the three outcomes. `all_checks_iff` gives necessary and sufficient conditions for all four checks.
+
+---
+
+## Contrary evidence, inquiry deadlines and employment protection in occupational disease diagnosis
+
+[Official text in Chinese](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250902_4189399.html) · version effective 2018-12-29 · `cn_06_015`
+
+Module and namespace are both `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence`.
+
+A positive diagnosis can rule out an omission while evidence about the causal link remains open. Proofs of the positive branches alone would allow unresolved contrary evidence to count as established or a missing duration to count as a missed deadline. The proofs use the [existing model](../../CnLaw/Semantics/Social/OccupationalDisease/Diagnosis.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 44](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L14) | Disqualification suffices. Exclusion on location alone requires ruling out the employer, registration and habitual residence locations. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.venue_negated_iff` |
+| [Art. 46](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L19) | Confirmed absence of contrary evidence triggers this ground. Confirmed presence defeats it. Uncertainty settles neither branch. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.diagnosis_ground` |
+| [Art. 46](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L24) | The omission is excluded exactly when contrary evidence is established or the diagnosis has already been made. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.omission_negated_iff` |
+| [Art. 46](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L29) | A confirmed failure of physician participation, qualification or signature, institutional review or seal defeats the certificate check. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.certificate_negated_iff` |
+| [Art. 47](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L34) | The inquiry option tracks need. A disproved need or absent request defeats the duty to organise an inquiry. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.inquiry_and_organisation` |
+| [Art. 47](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L39) | Organisation requires need, request and at most ten counted days. A missing duration alone cannot prove failure. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.organisation_deadline` |
+| [Art. 48](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L48) | Exclude the dispute and both failures of supply due to dissolution or bankruptcy to rule out referral. Receipt is a separate input. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.referral_and_receipt` |
+| [Art. 48](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L54) | Receipt and at most thirty counted days establish timely determination. Nonreceipt or a longer duration excludes that combination. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.determination_deadline` |
+| [Art. 48](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L63) | With both duties triggered, equal durations from 11 through 30 days fail the inquiry deadline but satisfy the determination deadline. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.deadlines_diverge` |
+| [Art. 55](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L69) | The ban is excluded exactly when suspected status fails or both diagnosis and observation periods are ruled out. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.bar_negated_iff` |
+| [Art. 55](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L74) | An excluded ban or confirmed absence of both employer actions rules out a breach of this provision. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.prohibited_acts_negated_iff` |
+| [Art. 55](../../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L80) | For a suspected patient under observation, the ban applies without a breach when neither action occurred, whatever the diagnosis period status. | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.observation_without_action` |
+
+The model uses the 2018 text. Professionals assess evidence against the necessary link between occupational hazards and clinical manifestations. Durations are supplied externally. Failure of a combined duty and timing check need not mean lateness. Exclusion of one employment protection does not authorise termination.
 
 ---
 

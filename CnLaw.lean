@@ -630,6 +630,7 @@ import CnLaw.Semantics.CivilCommercial.Contracts.WorkRetention
 import CnLaw.Semantics.CivilCommercial.Cooperative.Governance
 import CnLaw.Semantics.CivilCommercial.Cooperative.MemberVoting
 import CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExit
+import CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence
 import CnLaw.Semantics.CivilCommercial.Cooperative.Surplus
 import CnLaw.Semantics.CivilCommercial.ElectronicSignature.Certification
 import CnLaw.Semantics.CivilCommercial.ElectronicSignature.DataMessage
@@ -1307,6 +1308,7 @@ import CnLaw.Semantics.Economic.Taxation.DomesticAnnualTaxRows
 import CnLaw.Semantics.Economic.Taxation.EarlyRetirementTax
 import CnLaw.Semantics.Economic.Taxation.EnterpriseAnnuityDeduction
 import CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge
+import CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence
 import CnLaw.Semantics.Economic.Taxation.FiveYearLossCarryforward
 import CnLaw.Semantics.Economic.Taxation.IncomeTax
 import CnLaw.Semantics.Economic.Taxation.IndividualIncomeTaxExempt
@@ -1639,6 +1641,7 @@ import CnLaw.Semantics.Social.MilitaryInsurance.Transfer
 import CnLaw.Semantics.Social.MineSafety.Production
 import CnLaw.Semantics.Social.MinorsProtection.Safeguards
 import CnLaw.Semantics.Social.OccupationalDisease.Diagnosis
+import CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence
 import CnLaw.Semantics.Social.OccupationalDisease.PreventionDiagnosis
 import CnLaw.Semantics.Social.Pension.AccountAbroad
 import CnLaw.Semantics.Social.Pension.AnnuityAccountFee

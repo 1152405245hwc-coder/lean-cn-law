@@ -10878,6 +10878,34 @@ Lean 模块：
 
 ---
 
+## 合作社退社受阻、除名程序与年终结算的证据条件
+
+[《中华人民共和国农民专业合作社法》](https://nyncw.sh.gov.cn/fl/20190621/0009-117708.html)（2018-07-01 起施行的版本，`cn_03_021`）
+
+模块与命名空间均为 `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence`。
+
+退社申请受哪套规则约束还不清楚时，哪些事实足以阻却办理？年度终了与除名程序各自影响哪些结果？
+
+将申请不合要求与法定禁止办理分开。除名核查事由、表决和陈述机会，成员资格终止另看年度终点。五项内部结算各有独立的否定条件。 以下定理直接调用[原模型](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExit.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第25条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L15) | 申请不合要求 | 适用特别规定时核完整章程方案。普通规则下书面、送交和分类期限独立判断，成员类别未明时两期限都错过才因期限否定。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_negated_iff` |
+| [第25条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L28) | 申请符合要求 | 特别规定适用时整体验证章程方案。普通规则下类别未核时，书面、送交与两种期限都须通过。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_established_iff` |
+| [第51条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L41) | 无法办理退社 | 申请被否、法定解散、法院已受理破产申请三者任一足够，不能仅凭申请待核否定办理。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.processing_negated_iff` |
+| [第51条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L48) | 章程适用尚未核定 | 没有法定阻却时申请待核，发生法定解散即不能办理。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.dissolution_before_notice_resolution` |
+| [第26条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L58) | 除名程序的肯定条件 | 至少一项事由和一种有权会议表决通过，还须提供陈述机会。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_established_iff` |
+| [第26条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L67) | 除名程序的否定条件 | 事由全无、两会均未通过或未给陈述机会，任一可排除程序符合。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_negated_iff` |
+| [第26条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L76) | 会计年度终了 | 未到年终或退社与除名均被排除才能否定这一终止结果。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.year_end_conditions` |
+| [第27条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L85) | 既有合同继续履行 | 并非终止前合同，或章程、另行约定中有一种例外成立，即排除本项继续履行要求。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.continuation_negated_iff` |
+| [第28条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L92) | 结算项目分别成立 | 每一项目都需要资格已终止、相应账户或终止前财务事实成立，不能凭另一项确认。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_confirmations` |
+| [第28条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L102) | 五项内部结算 | 资格终止被否定则五项均排除。终止未定时，每项只能由自身范围被否而排除。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_negations` |
+| [第28条](../CnLaw/Semantics/CivilCommercial/Cooperative/MembershipExitEvidence.lean#L112) | 年终前后的对照 | 已退社时，不论除名状态如何，年终前五项全否，年终时各自按原事实核定。 | `CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.withdrawal_settlement_transition` |
+
+适用于普通农民专业合作社。沿用原模型的会计年度、三个月和六个月期限核定结果及章程适用范围。第51条所指解散限第48条第一款情形。程序判断不代替实际退社、除名或对外债务认定。
+
+---
+
 ## 农民专业合作社的退出与内部结算
 
 [《中华人民共和国农民专业合作社法》](https://nyncw.sh.gov.cn/fl/20190621/0009-117708.html) · cn_03_021 · 施行日 2018-07-01 · 核对日 2026-12-15
@@ -29046,6 +29074,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 环境保护税法中超标缴税与达标暂免何时同时被排除
+
+[《中华人民共和国环境保护税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193032/content.html)（2025-10-28 起施行的版本，`cn_05_049`）
+
+模块与命名空间均为 `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence`。
+
+检测结果缺失时，能否直接排除超标缴税和达标暂免？若已查明不属于法定处理场所，两项判断又如何变化？
+
+以同一处理场所排放相应应税污染物为单位。单凭两项成立条件，无法排除将检测结果缺失误作两项均不适用。这里分别证明两项否定条件和同时待核的边界，并核对上游排放、固废处理及损害因果关系。 以下定理直接调用[原模型](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischarge.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第2条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L14) | 纳税人身份 | 地域、经营主体或直接排放任一项明确不符，即排除本条身份。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.taxpayer_negated_iff` |
+| [第4条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L19) | 两种非直接排放情形 | 已排除向法定场所交付，还要排除固废贮存处置或排除设施达标，才能否定两条路径。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.indirect_negated_iff` |
+| [第5条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L24) | 固废操作 | 未发生贮存处置，或行为已证实符合标准，均可排除本款不合规缴税。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.improper_negated_iff` |
+| [第5条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L29) | 超标义务 | 主体或相应排放已否，或检测低于、等于限值，即排除超标路径。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_negated_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L37) | 相应污染物暂免 | 场所或相应排放已否，或确定超过适用标准，排除这一项暂免。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.relief_negated_iff` |
+| [第5条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L45) | 同时排除 | 两项均被排除，恰好说明有共同前提明确不符。单靠排放比较结果无法同时排除两项。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_excluded_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L54) | 同时待核 | 恰在共同前提均未被否定且排放比较缺失时，两项同时待核。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_pending_iff` |
+| [第12条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L62) | 资格待核但已测出超标 | 排放未被排除时，超标使暂免明确不适用，场所资格待核仍使超标义务待核。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_with_unresolved_facility` |
+| [第26条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L67) | 损害责任 | 直接排放纳税人的地域、主体、排放或造成损害的事实任一被排除，本条责任依据即被排除。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.damage_negated_iff` |
+| [第26条](../CnLaw/Semantics/Economic/Taxation/EnvironmentalTaxDischargeEvidence.lean#L72) | 补证因果关系 | 把因果关系从待核改成否定，责任依据恰在地域、主体与直接排放均未被否定时从待核转为排除。 | `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.causation_changes_outcome_iff` |
+
+第 4 条两项均未命中时，仍需另证直接排放。第 5 条和第 12 条只比较指定处理场所的两条路径，均被排除时仍需另查一般规则。设施达标和贮存、处置行为达标分别取证，本文不处理二者冲突的税款核定。
+
+---
+
 ## 区分环保税的非直接排放、超标缴税和达标暂免
 
 [《中华人民共和国环境保护税法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193032/content.html)（2025-10-28 第二次修正，`cn_05_049`）。模块及命名空间为 `CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge`。
@@ -32860,6 +32915,35 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 `transfer` 证明从四项均通过的状态出发，任意其他组合不变、调拨量不超过转出持仓时，结果只取决于接收后是否超过 5%。`two_portfolios` 证明两个组合均达标时汇总必在发行上限内，触顶时两者必等量。三个组合各持 5、5、1 份、发行 100 份时，逐项达标仍合计超限。这体现不同约束的作用，不构成立法瑕疵认定。
 
 `CnLaw.Semantics.NssfConcentration` 中的 `before_iff`、`invalid_iff`、`assessed_iff` 分别刻画三类返回值，`all_checks_iff` 给出四项均通过的充要条件。
+
+---
+
+## 职业病诊断中的反证、调查期限与用工保护
+
+[《中华人民共和国职业病防治法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202509/t20250902_4189399.html)（2018-12-29 起施行的版本，`cn_06_015`）
+
+模块与命名空间均为 `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence`。
+
+已有肯定诊断但反证还在核实时，能否说医疗机构漏作了诊断？现场调查组织与资料判定的期间又从哪一步分别判断？
+
+分开核对肯定诊断义务和未履行状态、提请调查和收到申请、保护期和解除终止行为。只证明各项何时成立，仍可能把反证未查清误作已有反证，或把日数缺失误作超期。 以下定理直接调用[原模型](../CnLaw/Semantics/Social/OccupationalDisease/Diagnosis.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第44条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L14) | 诊断机构 | 机构不具备资格即否。仅凭地点排除时，须同时排除用人单位所在地、户籍地与经常居住地。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.venue_negated_iff` |
+| [第46条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L19) | 应作肯定诊断的条件 | 查明没有反证才触发本款明文条件，查明有反证则排除这一依据。反证待核时不能任选其一。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.diagnosis_ground` |
+| [第46条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L24) | 是否漏作肯定诊断 | 有反证或已作肯定诊断均排除本项遗漏。义务依据和是否已履行分别取证。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.omission_negated_iff` |
+| [第46条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L29) | 诊断证明书 | 执业医师未参与、缺资格、未签署，或机构未审核、未盖章，任一明确缺项即否。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.certificate_negated_iff` |
+| [第47条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L34) | 自行调查与部门组织 | 需要了解情况即可选择自行调查。无需了解或未向部门提出时，排除本项组织义务。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.inquiry_and_organisation` |
+| [第47条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L39) | 十日内组织 | 需了解且已提出，组织用时已知且不超十日才成立。前提已否或用时确定超十日才否定。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.organisation_deadline` |
+| [第48条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L48) | 提请与收件 | 资料异议、因解散无人提供、因破产无人提供均排除，才否定提请义务。部门收到申请另核。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.referral_and_receipt` |
+| [第48条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L54) | 收件后三十日判定 | 收到申请且用时不超三十日才成立。未收到或用时已超过三十日可排除该组合。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.determination_deadline` |
+| [第48条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L63) | 两种时限相反 | 在各自义务均已触发时，同样计入十一至三十日，现场调查组织超期而收件后判定仍及时。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.deadlines_diverge` |
+| [第55条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L69) | 保护期间 | 排除疑似身份，或同时排除诊断与医学观察两段期间，才否定禁令触发。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.bar_negated_iff` |
+| [第55条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L74) | 行为是否触及禁令 | 禁令不适用，或解除与终止均未发生，均排除本条下的行为命中。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.prohibited_acts_negated_iff` |
+| [第55条](../CnLaw/Semantics/Social/OccupationalDisease/DiagnosisEvidence.lean#L80) | 保护已生效，行为未发生 | 疑似病人已在医学观察期，无论诊断期状态如何，若没有解除或终止，禁令成立但行为未触及。 | `CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.observation_without_action` |
+
+限原模型引用的 2018 年修正文本。反证涉及职业病危害因素与临床表现的必然联系，由专业人员核定。计入日数由外部提供，期限判断同时包含义务已触发这一前提，否定该判断不一概表示逾期。未命中本条解约禁令也不授权解约。
 
 ---
 

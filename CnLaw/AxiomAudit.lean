@@ -9352,6 +9352,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Cooperative.MembershipExit.special_controls
 #print axioms CnLaw.Semantics.Cooperative.MembershipExit.unresolved_petition
 #print axioms CnLaw.Semantics.Cooperative.MembershipExit.vote_alone
+-- CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_confirmations
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.allocation_negations
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_established_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.application_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.continuation_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.dissolution_before_notice_resolution
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.processing_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_established_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.removal_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.withdrawal_settlement_transition
+#print axioms CnLaw.Semantics.CivilCommercial.Cooperative.MembershipExitEvidence.year_end_conditions
 -- CnLaw.Semantics.CivilCommercial.Cooperative.Surplus
 #print axioms CnLaw.Semantics.CooperativeSurplus.allocate_none_iff
 #print axioms CnLaw.Semantics.CooperativeSurplus.allocation_exact
@@ -20643,6 +20655,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.taxpayer_iff
 #print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.unresolved_handling
 #print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischarge.unresolved_storage_site
+-- CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_excluded_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.both_pending_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.causation_changes_outcome_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.damage_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.excess_with_unresolved_facility
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.improper_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.indirect_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.relief_negated_iff
+#print axioms CnLaw.Semantics.Economic.Taxation.EnvironmentalTaxDischargeEvidence.taxpayer_negated_iff
 -- CnLaw.Semantics.Economic.Taxation.FiveYearLossCarryforward
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.cross_year_example
 #print axioms CnLaw.Semantics.FiveYearLossCarryforward.full_available_offset
@@ -25056,6 +25079,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.OccupationalDisease.Diagnosis.referral_not_diagnosis
 #print axioms CnLaw.Semantics.Social.OccupationalDisease.Diagnosis.unknown_evidence
 #print axioms CnLaw.Semantics.Social.OccupationalDisease.Diagnosis.venue_iff
+-- CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.bar_negated_iff
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.certificate_negated_iff
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.deadlines_diverge
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.determination_deadline
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.diagnosis_ground
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.inquiry_and_organisation
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.observation_without_action
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.omission_negated_iff
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.organisation_deadline
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.prohibited_acts_negated_iff
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.referral_and_receipt
+#print axioms CnLaw.Semantics.Social.OccupationalDisease.DiagnosisEvidence.venue_negated_iff
 -- CnLaw.Semantics.Social.OccupationalDisease.PreventionDiagnosis
 #print axioms CnLaw.Semantics.OccupationalDisease.acute_care_cost_borne_by_employer
 #print axioms CnLaw.Semantics.OccupationalDisease.acute_care_cost_unknown_propagates
