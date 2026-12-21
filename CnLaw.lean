@@ -296,6 +296,7 @@ import CnLaw.Semantics.Administrative.MilitaryService.ConscriptionAndNcoResettle
 import CnLaw.Semantics.Administrative.Museum.Penalties
 import CnLaw.Semantics.Administrative.NationalIntelligence.NationalIntelligence
 import CnLaw.Semantics.Administrative.Notarization.EffectsAndReview
+import CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence
 import CnLaw.Semantics.Administrative.Notarization.Issuance
 import CnLaw.Semantics.Administrative.Notarization.Practice
 import CnLaw.Semantics.Administrative.NuclearSafety.Licensing

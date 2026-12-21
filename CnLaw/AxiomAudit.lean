@@ -2932,6 +2932,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Notarization.EffectsAndReview.undertaking_required
 #print axioms CnLaw.Semantics.Notarization.EffectsAndReview.unresolved_content
 #print axioms CnLaw.Semantics.Notarization.EffectsAndReview.wrong_office
+-- CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.both_remedies_pending_iff
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.correction_only_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.direct_suit_bounds
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.duty_does_not_supply_ruling
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.enforcement_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.form_referral_bounds
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.refusal_duty_bounds
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.reliance_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.review_request_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.revocation_bounds
+#print axioms CnLaw.Semantics.Administrative.Notarization.EffectsAndReviewEvidence.service_negated_iff
 -- CnLaw.Semantics.Administrative.Notarization.Issuance
 #print axioms CnLaw.Semantics.NotarizationIssuance.arbitrarily_long_ledger
 #print axioms CnLaw.Semantics.NotarizationIssuance.concurrent_iff
