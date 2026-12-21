@@ -8460,6 +8460,50 @@ Module `CnLaw.Semantics.CivilCommercial.GeneralProvisions.InvalidConsequences` �
 
 ---
 
+## Who is liable after a motor vehicle changes hands?
+
+A transfers and delivers a vehicle to B, who then transfers and delivers it to C. Neither transfer is registered. The vehicle is later involved in an accident causing harm for which the vehicle’s side is responsible. What must the injured person establish when seeking compensation from C? What changes if the vehicle already met the mandatory scrapping standard at both transfers and the claimant seeks joint and several liability against A, B and C?
+
+Module `CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer` · namespace `CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer`.
+[Lean model](../../CnLaw/Semantics/CivilCommercial/Tort/VehicleTransfer.lean) · [Civil Code coverage](../../data/semantic_coverage/civil-tort-vehicle-transfer.json) · [中文](../mapping/civil-commercial/civil-tort-vehicle-transfer.md)
+
+### Liability for a transfer and claims after successive transfers
+
+| Provision | Question tested | Proofs |
+| --- | --- | --- |
+| Civil Code Art. 1210 | The transferee is liable if the vehicle has been transferred and delivered without registration of the transfer, the accident caused harm and responsibility lies on the vehicle’s side. A signed agreement alone leaves delivery unresolved. | `transferee_iff`, `transferee_negated_iff` |
+| Civil Code Art. 1214 | Transfer of a vehicle assembled from parts or one that already meets the scrapping standard gives rise to joint and several liability of the transferor and transferee when an accident causes harm. The text does not repeat the delivery, registration or vehicle-side responsibility conditions of Art. 1210. | `joint_iff`, `joint_negated_iff`, `joint_independent`, `registration_boundary` |
+| Tort Liability Interpretation I, Art. 20 | In the Art. 1214 setting, the court rejects an exemption plea by a transferor or transferee claiming both that they did not know and that they could not reasonably have been expected to know of the vehicle’s condition. The test concerns the grounds pleaded. Alleging lack of actual knowledge alone does not establish an exemption. | `reject_iff`, `reject_negated_iff`, `plea_boundary` |
+| Road Traffic Accident Interpretation, Art. 2 | After repeated unregistered transfers, where an accident causes harm attributable to the vehicle’s side, does the claim seek compensation from the transferee of the last transfer accompanied by delivery? | `last_iff`, `last_negated_iff` |
+| Same interpretation, Art. 4 | After repeated transfers and an accident causing harm, is the vehicle assembled from parts, subject to mandatory scrapping or otherwise legally barred from use on the road? Does the claim seek joint and several liability against all transferors and transferees? The residual category applies only to this test. | `all_joint_iff`, `all_joint_negated_iff`, `other_prohibition` |
+| Comparing Arts. 2 and 4 | Vary the parties named and the relief sought independently. Registration or a finding excluding responsibility on the vehicle’s side defeats the Art. 2 route while Art. 4 retains its own conditions. | `requests_independent`, `target_boundary`, `registered_or_no_side` |
+
+### Comparing the two claims
+
+Use the opening facts and assess each claim separately. Assume a compensation claim against C and a joint and several liability claim against A, B and C, subject to the changes below. “No” rules out only the stated ground.
+
+| Vehicle and parties named | Art. 2 claim against C | Art. 4 claim against all parties |
+| --- | --- | --- |
+| All three vehicle categories excluded | Yes | No |
+| Assembly and scrapping excluded, other legal prohibition unresolved | Yes | Pending |
+| Scrapping standard met at both transfers | Yes | Yes |
+| Same, but delivery to C unresolved while repeated transfers and full party coverage remain established | Pending | Yes |
+| Scrapping standard met at both transfers and delivery to C confirmed, but only B and C named in the joint claim | Yes | No |
+
+Concurrent positive results do not authorize double recovery. The model does not decide priority, recourse or amounts.
+
+Each rule characterizes both positive and negative results. The remaining cases are pending. A missing necessary condition defeats that route even if other facts are unresolved. One established vehicle category suffices. The validity and sequence of transfers, delivery, vehicle condition, legal restrictions, harm and responsibility require external findings. A change in the vehicle’s condition between transfers requires separate assessment of each transaction and its legal effects.
+
+### Sources and temporal scope
+
+- The [Civil Code of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_60fb3863b7364b759123a42d1df568ca.html) was adopted on 2020-05-28 and took effect on 2021-01-01. [Articles 1210 and 1214](../../corpus/civil_code_tort.md#L145-L153)
+- The [Supreme People’s Court interpretation on road traffic accident damages](https://www.court.gov.cn/zixun/xiangqing/282621.html) was amended on 2020-12-23 under Fa Shi [2020] No. 17, effective 2021-01-01. [Articles 2 and 4](../../corpus/traffic_accident_interp1.md#L23-L27)
+- The [Supreme People’s Court Interpretation I on the Tort Liability Book](https://www.court.gov.cn/fabu/xiangqing/443891.html) was adopted on 2023-12-18 and took effect on 2024-09-27 under Fa Shi [2024] No. 12. [Article 20](../../corpus/civil_code_tort_interp1.md#L75)
+
+First determine temporal applicability under Article 26 of each interpretation. The model does not select editions for retrials.
+
+---
+
 ## Civil Code Arts. 147, 148 and 151: material mistake, party fraud and manifest unfairness as grounds for revocation
 
 The [Civil Code of the PRC](https://www.npc.gov.cn/npc/c30834/202006/75ba6483b8344591abd07917e1d25cc8.shtml) (adopted 2020-05-28, effective 2021-01-01, `cn_03_001`), Articles 147, 148 and 151: material mistake, fraud by one party, and manifest unfairness as grounds for revocation. Third-party fraud (Article 149), duress (Article 150) and revocation periods (Article 152) are covered by the existing `ThirdPartyFraudVoidable`, `DuressRevocableWindow` and `CivilTimeLimits` modules and are not duplicated here.
@@ -36351,6 +36395,33 @@ Module and namespace `CnLaw.Semantics.Social.AccessibilityConstruction.Facilitie
 Article 18 does not rank owners and managers. Without an agreement, the model identifies an individual only if that person is the sole default candidate. Multiple candidates without an agreement or conflicting evidence of designation leave attribution unresolved. This is an evidentiary limit. Planning and responsibility are assessed separately.
 
 Facts can be established, negated or unresolved. Actor-specific performance remains unresolved outside the specified role. Assess space sufficiency, feasibility, lawful cooperation, emergency readiness and timeliness externally. Articles 29 and 37 list formats without deciding which combination suffices. The model neither adjudicates individual products nor imposes penalties.
+
+---
+
+## Evidence for accessibility duties, assessment and corrective action
+
+[Statutory text](https://hljca.miit.gov.cn/zwgk/zcwj/flfg/art/2023/art_08620fa0fb4d49db976e2de574f50130.html) (edition effective 2023-09-01, `cn_06_029`)
+
+Module and namespace: `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence`.
+
+The first paragraph of Article 32 links funding and service type to a two-part progress test. The remaining proofs separate technical review, departmental assessment, government reporting and two successive enforcement decisions.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 32](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L15) | Scope is negative exactly when public funding for creation is ruled out or all three service types are excluded. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.scope_excluded_iff` |
+| [Art. 32](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L20) | A negative assessment requires confirmed scope and a negative finding on at least one of the two standards. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.progress_failed_iff` |
+| [Art. 32](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L29) | If funding remains unknown, the progress assessment is deferred for every service profile. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.progress_awaits_funding` |
+| [Art. 51](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L33) | An identified shortfall is necessary and sufficient for a negative result even on an incomplete list. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.floor_failed_iff` |
+| [Art. 51](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L37) | With no identified shortfall, an unconfirmed inventory keeps the result open. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.floor_requires_complete_inventory` |
+| [Art. 60](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L44) | For a covered local department, failure of any of commissioning, disclosure or public oversight defeats the combined test. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.assessment_failed_iff` |
+| [Art. 61](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L50) | Only covered governments receive a negative finding for absence of the disclosure system or regular reports. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.reports_failed_iff` |
+| [Art. 66](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L56) | A negative ground requires a confirmed duty and an explicit finding against unlawful failure. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.ground_excluded_iff` |
+| [Art. 66](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L62) | A negative basis requires confirmed competence, a confirmed duty and an explicit finding against unlawful failure. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.order_basis_excluded_iff` |
+| [Art. 66](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L90) | The criticism stage remains open until the basis for a corrective order is confirmed. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.criticism_awaits_basis` |
+| [Art. 66](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L98) | A negative criticism finding requires an established order basis, no impossible expiry, and a known failure of a later condition. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.criticism_excluded_iff` |
+| [Art. 66](../../CnLaw/Semantics/Social/AccessibilityOversight/DigitalAccessEvidence.lean#L115) | Once the basis, order and expiry are established, failure to correct determines the full three-way result. | `CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.criticism_tracks_noncorrection` |
+
+Progress is assessed for the relevant stage. A technical test alone cannot establish a violation. Authority, a valid order, expiry and failure to correct require separate evidence. A negative answer concerns only the specified test.
 
 ---
 

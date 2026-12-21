@@ -898,6 +898,7 @@ import CnLaw.Semantics.CivilCommercial.Tort.TrafficCompensationOrder
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficPropertyCompulsory
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficRecovery
 import CnLaw.Semantics.CivilCommercial.Tort.TrafficVictimReservation
+import CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer
 import CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
 import CnLaw.Semantics.CivilCommercial.Trust.DispositionRemedies
 import CnLaw.Semantics.CivilCommercial.Trust.Termination
@@ -1640,6 +1641,7 @@ import CnLaw.Semantics.Shared.StatutoryTimePeriodBridge
 import CnLaw.Semantics.Shared.StatutoryVoting
 import CnLaw.Semantics.Social.AccessibilityConstruction.FacilitiesAndInformation
 import CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess
+import CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence
 import CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam
 import CnLaw.Semantics.Social.AccidentOversight.RescueAndAccountability
 import CnLaw.Semantics.Social.CareAndAccess.Care

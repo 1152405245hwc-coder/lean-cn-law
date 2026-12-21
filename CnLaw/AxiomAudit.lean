@@ -13737,6 +13737,24 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.TrafficVictimReservation.outstanding_notice_independent_of_reservation
 #print axioms CnLaw.Semantics.TrafficVictimReservation.split_filing_does_not_select_article19
 #print axioms CnLaw.Semantics.TrafficVictimReservation.unresolved_waiver_stays_unresolved
+-- CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.all_joint_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.all_joint_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.joint_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.joint_independent
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.joint_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.last_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.last_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.other_prohibition
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.plea_boundary
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.registered_or_no_side
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.registration_boundary
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.reject_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.reject_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.requests_independent
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.target_boundary
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.transferee_iff
+#print axioms CnLaw.Semantics.CivilCommercial.Tort.VehicleTransfer.transferee_negated_iff
 -- CnLaw.Semantics.CivilCommercial.Trust.CoTrustees
 #print axioms CnLaw.Semantics.Trust.CoTrustees.agency_iff
 #print axioms CnLaw.Semantics.Trust.CoTrustees.assignment_pending
@@ -25252,6 +25270,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.local_floor_complete
 #print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.local_floor_no_offset
 #print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccess.progressive_dual_test
+-- CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.assessment_failed_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.criticism_awaits_basis
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.criticism_excluded_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.criticism_tracks_noncorrection
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.floor_failed_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.floor_requires_complete_inventory
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.ground_excluded_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.order_basis_excluded_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.progress_awaits_funding
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.progress_failed_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.reports_failed_iff
+#print axioms CnLaw.Semantics.Social.AccessibilityOversight.DigitalAccessEvidence.scope_excluded_iff
 -- CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam
 #print axioms CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.accommodation_iff
 #print axioms CnLaw.Semantics.Social.AccessibleServices.ServiceAndExam.baseline_iff
