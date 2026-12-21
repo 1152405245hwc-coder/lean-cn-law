@@ -6693,6 +6693,50 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 地方人大审议、调查与代表履职保障
+
+模块 `CnLaw.Semantics.Constitutional.LocalOrganization.DeputyOversight`，命名空间 `CnLaw.Semantics.LocalOrganization.DeputyOversight`。
+
+[《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》](https://rd.yj.gov.cn/col/col1339764/art/2026/art_76f0d21e9956457486ce3d09fb00405c.html)（`cn_02_001`）于 2022-03-11 第六次修正，[2022-03-12 施行](https://www.court.gov.cn/zixun/xiangqing/350581.html)。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法` 一致。核对日为 2026-12-19。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)列此版本，检索 2026-08-28 以后的修改决定未发现本法有新修订。
+
+| 条款 | 可复核的边界 | 证明 |
+| --- | --- | --- |
+| 23(1) | 审议议案时，代表可以询问有关地方国家机关。即使已有询问权，尚未提出询问时也未触发该机关派人说明的义务。 | `deputy_inquiry_stages` |
+| 35(1)(2) | 专门委员会拟向本级人大主席团或常委会提案。事项属本级人大或常委会任一方职权即可，但与该专门委员会无关时仍不符合要求。只查事项范围。 | `special_committee_motion_scope` |
+| 36(1)–(2) | 县级以上含县级。组织特定问题调查委员会，主席团可独立提议。代表书面联名以本级全体代表为分母，十分之一以上含本数，按不同代表计。全体 100 人时，9 人不足，10、11 人足够。全体 101 人时至少要 11 人。 | `investigation_written_count`、`investigation_tenth_neighbors` |
+| 36(2) | 总数为零、联名数超过总数或缺少人数时，联名根据待核，主席团已提议仍足以确认提议根据。还须主席团提请、全体会议随后决定组织。 | `investigation_unverified_count`、`investigation_decision_steps` |
+| 39(1) | 只查地方人大代表在人大会议上的发言或表决，各自不受法律追究。会中行为未明则待核。未命中该组合不能据此追究责任。 | `deputy_meeting_acts`、`deputy_missing_act` |
+| 40(1) | 对县级以上地方人大代表，逐项查逮捕或刑事审判所需许可。会中查本级主席团，闭会查本级常委会。会期未明且两机关许可情况不同时待核。取得许可也不能单独证明措施合法。 | `deputy_permission_by_session` |
+| 40(1) | 因现行犯被拘留另触发执行拘留的公安机关立即报告义务。向该级主席团或常委会任一方立即报告即可。两方均未立即报告才确认该义务未履行。是否立即由外部核实。 | `deputy_detention_reporting` |
+| 41(1) | 将出席人大会议与执行代表职务理解为并列场合。闭会期间执行代表职务也可满足场合条件，仍须核实往返旅费需要。未计算金额或判断其他便利、补贴。 | `deputy_travel_need` |
+| 各条 | 主体不符或未核实时，各入口均返回待核。 | `oversight_unverified_capacity` |
+
+相互冲突的同一事实按待核输入。其他事实中，已知不满足的必要条件可排除该路径，独立充分的根据可确认该条件。全体会议是否决定由外部核实，未重复判断会议人数或表决效力。这里的询问不涉及质询案，特定问题调查也不判断罢免案处理。
+
+---
+
+## 地方人大会议由谁主持，人事决定还需哪些手续
+
+模块 `CnLaw.Semantics.Constitutional.LocalCongress.SessionOfficers`，命名空间 `CnLaw.Semantics.LocalOrganization.SessionOfficers`。
+
+[《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》](https://wb.flk.npc.gov.cn/flfg/PDF/44f2b4433377411b91c4ea4e29ef34df.pdf#page=3)（`cn_02_001`）于2022-03-11第六次修正并公布，[自2022-03-12施行](https://www.sdcourt.gov.cn/jningweisfy/385991/385992/8327509/index.html)。2026-12-19核对全国人大常委会公报第274–275页，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法` 一致。检索2026-08-28以后修改决定，未见本法新修正。
+
+| 条款项 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 11(1)(6) | 县级以上地方人大选出本级检察长即须报批。报送、上一级检察长提请、该级人大常委会批准均须具备，次序颠倒也不齐备。 | `chief_election_steps`、`chief_review_incomplete`、`chief_election_outside` |
+| 12(1)(6)、18(1) | 乡、民族乡、镇人大选本级主席或副主席。即使由本级人大选出，非本级代表仍不符合。区划或职务不明则待核。 | `township_elector_and_deputy`、`township_election_missing` |
+| 13 | 只核县级以上地方人大罢免由它选出的检察长。原选举归属未确认则待核。罢免须另行报批，单有批准记录不能补足本次提请。 | `chief_removal_scope`、`chief_removal_fresh_submission` |
+| 15 | 县级以上含县级。召集者须是人大常委会且属本级。层级范围未确认，召集与两种主持均待核。 | `local_convener_identity`、`local_session_scope` |
+| 17(1)–(3) | 预备会议由本级人大常委会主持，每届首次还须是上届。已知为本级常委会但非上届、首次与否不明时待核。大会由主席团主持。 | `preparatory_first_session`、`local_chairs_distinct` |
+| 18(1) | 乡级人大须设主席。副主席可不设，设时含两端。设主席时副主席职数为0、1、2均合限，3超限。职数未知且明确未设主席仍不符合。 | `township_plan_scope`、`township_plan_limit`、`township_plan_edges`、`township_plan_unknown` |
+| 18(2) | 两职均不得兼任国家行政机关职务。兼任触发向本级人大辞去本人相应职务的义务。履行后原义务曾触发，待履行状态消失。 | `township_resignation_pending`、`township_resignation_missing` |
+
+每次核同一案件或会议。具体机关身份、代表资格、实际行为和先后顺序由外部核定。事实分成立、否定、未定，证据相互冲突的事实填未定。适用范围不明或不符时不下个案结论。范围内若已有必要条件明确不成立，其余事实未定也不能使组合成立。
+
+第11、13条的第二项输出表示事由已发生且本次报批齐备。事由未发生时该项为否，不能据此认定违反程序。第17条只核明示主持条件，不判断机构存续。第18条查拟设职数，不以实际缺员代替设置方案。未判断任免效力、辞职是否获接受或自动去职。会议人数、联名门槛和任期由既有专题另核。本表只登记所列问题，不主张整条均已验证。
+
+---
+
 ## 地方人大会议中，联名、出席和赞成分别需要多少人？
 
 [《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》](https://wb.flk.npc.gov.cn/flfg/PDF/44f2b4433377411b91c4ea4e29ef34df.pdf)（`cn_02_001`）于 2022-03-11 第六次修正，[2022-03-12 施行](https://www.court.gov.cn/zixun/xiangqing/350581.html)。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)列此版本。所引分句与公报、固定镜像一致。
@@ -6714,6 +6758,31 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 以本级会议、代表资格、适格职位或受质询机关已核实为适用范围。范围外不据此判断。未核实层级或计数传空值，总数为零、部分超过总数或赞成超过出席时，相应计数待核。书面等事实可为未定，必要条件已明确不满足时即可否定该项组合。否认主席团提议却确认全会同意该提议的记录待核。
 
 第 22 条的议程决定仍属主席团。第 31 条第 5 款另有审议后提请全体会议表决的路径。调查路径由下次会议据报告审议决定，模型只核启动调查的条件，不推断罢免结果。第 27 条正副职差额、委员比例与第 29 条另行选举另查。第 25 条算例说明分母误用会改变结果，未据此认定法律缺陷。
+
+---
+
+## 地方人大常委会换届、联名提出议案与质询案及人事程序
+
+模块 `CnLaw.Semantics.Constitutional.LocalOrganization.StandingBusiness`，命名空间 `CnLaw.Semantics.LocalOrganization.StandingBusiness`。
+
+[《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》](https://wb.flk.npc.gov.cn/flfg/PDF/44f2b4433377411b91c4ea4e29ef34df.pdf)（`cn_02_001`）于 2022-03-11 第六次修正并公布，[2022-03-12 施行](https://www.court.gov.cn/zixun/xiangqing/350581.html)。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)列此版本。2026-12-19 核对公报及[新华社受权发布文本](https://www.xinhuanet.com/politics/2022-03/12/c_1128462891.htm)，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法` 一致。检索未见 2026-08-28 后通过的修改或废止决定。
+
+| 条款项 | 判断范围与边界 | 定理 |
+| --- | --- | --- |
+| 48 | 任期随本级人大。任期已满、下届本级人大尚未选出新常委会时，原常委会仍行权。新常委会选出即结束，选出情况不明则待核。 | `standing_handover_status`, `standing_holdover_iff` |
+| 52.3 | 本级常委会组成人员联名，县级至少 3 人，省、自治区、直辖市、自治州、设区的市至少 5 人。“以上”含本数。层级未分清时，2 人不足，3、4 人待核，5、6 人达标。 | `standing_joint_bands`, `standing_joint_neighbors`, `standing_joint_bad_counts` |
+| 52.3 | 议案还须属本级常委会职权。主任会议可直接决定是否提请审议。选择先交有关专门委员会的路径时，作决定前须完成审议并提出报告。达标不保证提请。 | `standing_motion_conditions`, `standing_review_order` |
+| 53.1 | 质询案适用相同联名人数，另须在常委会会议期间书面提出，写明对象、问题和内容。受质询机关是否在本款范围内另核。县级 3 人会外提出，即使文书齐备也不符合会期要求。 | `standing_inquiry_conditions` |
+| 52.3、53.1 | 总数为 0 或联名多于在任总数，两类提出判断均待核。单纯缺数时，若其他必要条件已明确不满足，仍可否定该路径，否则待核。 | `standing_inconsistent_filings`, `standing_missing_signatures` |
+| 54.2.3 | 主任会议对议案、决定草案或决议草案暂不交付表决时须提出下一步处理意见。已提出意见会消除待办状态，仍保留触发记录。 | `standing_deferred_followup` |
+| 55 | 主任因健康不能工作或缺位即有推选事由。常委会须从副主任中推选 1 人，0 人和 2 人均不合。符合条件的代理在主任恢复健康或人大选出新主任时结束。 | `standing_deputy_count`, `standing_deputy_neighbors`, `standing_proxy_selection`, `standing_proxy_endpoints` |
+| 56.2 | 代表资格审查委员会主任委员、副主任委员和委员的人选须为常委会组成人员，由主任会议提名。提名合格而常委会任命待核时，只确认前一步。 | `standing_credentials_stages` |
+| 52.3、56.2 | 否认审议却确认审议后报告，或否认提名却确认提名后任命，相应程序待核。 | `standing_conflicting_sequence` |
+| 48、52–56 | 适用主体、事项或记录一致性未确认时，各程序入口均返回未决。单独的人数检查不认定主体资格。 | `standing_unverified_scope` |
+
+联名人数按本级不同在任组成人员计，层级未分清限于已知属于两档之一。质询对象须另核为本级人民政府及其工作部门、监察委员会、人民法院或人民检察院。时间顺序由外部记录核定。代理的起始事由和此后终止事件分别取证。未决表示事实不足、记录冲突或超出范围，否定只针对所核条件。
+
+本专题不判断第 51 条会议出席和表决票数，不推断质询答复、个人任期、免职效力或法律责任。上述边界未显示有依据的竞争解释或立法缺陷。
 
 ---
 
@@ -7714,6 +7783,47 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 仅剩约定禁转时，`money_cannotInvoke` 证明任何正整数分金额的金钱债权均不得以该约定对抗受让人，即使善意待核。受让人明知约定且已认定非善意，受让 10 万元货款债权（10,000,000 分）仍受保护。换成原本可转让的交货请求权，同一受让人不受第 2 款保护，善意受让人则受保护，善意待核时保留判断。善意由外部核定。`faith_changes_result_iff` 证明只有此类仅受约定限制的非金钱债权才会随善意状态改变结果。
 
 不受保护不等于转让无效。不得对抗受让人也不免除可能的违约责任。第 546 条通知效力另见 `DebtAssignmentNotice`。本专题不登记缺陷。
+
+---
+
+## 委托拍卖中谁要说明瑕疵，撤回时费用如何确定？
+
+模块 `CnLaw.Semantics.CivilCommercial.Auction.Entrustment`，命名空间 `CnLaw.Semantics.Auction.Entrustment`。
+
+[《中华人民共和国拍卖法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b0cc21115c3545a58f3c27cdea7912b3.html)（`cn_03_011`）于 1996-07-05 通过，1997-01-01 起施行。本专题采用 2015-04-24 公布施行的[第二次修正文本](https://www.hnziyang.gov.cn/jc_zy/63/82/content_15877.html)。模型引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/拍卖法` 一致。2026-12-19 核对[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)并检索 2026-08-28 以后的修改决定，未发现已通过的新版。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+| 条款 | 事实变化及结果 | 定理 |
+| --- | --- | --- |
+| 18.1、18.2 | 拍卖人可要求委托人说明来源和瑕疵。另查拍卖人有无向竞买人遗漏应说明的瑕疵，说明情况不明时遗漏也待核。 | `auction_request_both_matters`、`auction_bidder_omission_cases` |
+| 19 | 物品已经由委托人交付拍卖才触发本条保管义务。仅知是物品，交付待核时不能确定。 | `auction_custody_trigger` |
+| 20 | 接受委托后未经同意，禁令适用。即使禁令适用，未委托其他拍卖人拍卖也未违反该禁令。已经转委托但同意与否不明时，两项均待核。 | `auction_delegation_bar`、`auction_delegation_breach` |
+| 21 | 拍卖人按本人要求为其身份保密。委托人提出要求，买受人是否要求未知，拍卖人对买受人的保密义务仍待核。 | `auction_secrecy_personal` |
+| 27、18.2 | 委托人须向拍卖人说明来源和瑕疵，无须等候询问。两项都已说明，拍卖人仍可能向竞买人遗漏瑕疵。 | `auction_principal_disclosure_cases`、`auction_disclosure_directions` |
+| 29 前句 | 拟撤回与拍卖开始的事件序号差为 −1 时在许可范围内，0 和 1 均在范围外。先后不明时待核。 | `auction_withdrawal_strict`、`auction_withdrawal_edges` |
+| 29 后句 | 构成撤回才触发向拍卖人支付费用的义务。有约定按约定，确无约定才适用为拍卖支出的合理费用。约定未查明时，义务仍成立，两种计费依据均待核。 | `auction_withdrawal_fee_cases`、`auction_withdrawal_basis_known`、`auction_withdrawal_not_payment` |
+
+每次只核同一标的。主体不符或身份待核，相关判断均待核。其余事实区分成立、否定、未定，证据冲突未解决时按未定输入。第 20 条的同意按转委托时点核实，排除本条禁令不能证明合同有效。第 29 条的序号只表示先后。仅有逾时撤回尝试且效力不明时，撤回事实输入未定。费用模型不计算金额，不推定已经支付，也不处理第 57 条的佣金。
+
+---
+
+## 《中华人民共和国拍卖法》拍前展示、应价与成交文书
+
+模块 `CnLaw.Semantics.CivilCommercial.Auction.SaleProcedure`，命名空间 `CnLaw.Semantics.Auction.SaleProcedure`。
+
+[市场监管总局全文](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d43e5c5380444abb9b2e4522e2e6fbcf.html)（`cn_03_011`）第48至53条所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/拍卖法` 一致。原法自1997-01-01施行，[第二次修正决定](https://auc.mofcom.gov.cn/auc_new/news/xwfb/2015/4/1431675702452.htm)于2015-04-24公布并施行。2026-12-19核对[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=8)及后续修法信息，未检出更新版本。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 48 | 拍卖人拍前展示1日不足，2、3日达到时长要求。还须提供查看条件及有关资料。日数待核时，任一项明确缺失即不满足，否则待核。 | `auction_display_known`、`auction_display_missing`、`auction_display_margin` |
+| 49 | 拍卖师须在拍前宣布规则和注意事项。漏一项即不满足，仅知一项已宣布、另一项待核时仍待核。 | `auction_briefing_both` |
+| 50.1、50.2 | 无保留价须拍前说明。有保留价时，最高应价低1分则该应价不生效且拍卖师应停止该标的拍卖。相等或高1分均不触发这两项后果。 | `auction_reserve_routes`、`auction_below_effects`、`auction_reserve_cent` |
+| 51 | 最高应价未受第50条阻却，且拍卖师落槌或以其他公开表示买定的方式确认，才在本模型中成交。未达价即使落槌也不成交，记录人仍须签名。 | `auction_sale_conditions`、`auction_sale_negative`、`auction_hammer_short` |
+| 52 | 成交后买受人与拍卖人均应签署成交确认书。等于保留价且经其他公开方式确认时，买受人还须签拍卖笔录。 | `auction_certificate_roles`、`auction_public_at_reserve` |
+| 53 | 进行拍卖即由拍卖人制作笔录，拍卖师与记录人签名。买受人仅在成交时追加签名。已公开确认但正保留价下应价金额待核，买受人的签名义务待核，拍卖师仍须签名。 | `auction_minutes_roles`、`auction_missing_price` |
+
+逐场逐标的核对。拍前计入日数由外部核实，未展示计0日。展示与宣布分别检查履行，不从程序欠缺直接推导成交无效。第50至52条的应价判断以确有最高应价为场景，金额为非负整数分。有无保留价待核、已设但金额待核、明确未设分开处理。零保留价仅作算术边界，即使应价金额未知也不可能低于0分。无人应价时可直接按未成交查询第53条。
+
+签名按身份查询，只判断本条是否要求该身份签署。成交确认书的签署不作为成交前提。其他公开确认是否成立、错误落槌的责任、代理权限和实际签署另核。未认定立法缺陷，逐条原文与规则的独立对照及法学复核待开展。
 
 ---
 
@@ -12239,6 +12349,30 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 证券交易中的委托、交收与交易所保障
+
+模块 `CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards`，命名空间 `CnLaw.Semantics.CivilCommercial.ExchangeTrading.OrdersAndSafeguards`。
+
+[《中华人民共和国证券法》原文](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`）于2019-12-28修订公布，2020-03-01施行。[证监会法规库](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335)列为现行有效。2026-12-19检索未见2026-08-28后通过的修废决定。经网页逐款核对，表内引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+| 条款 | 所查事实与结论 | 定理 |
+| --- | --- | --- |
+| 106 | 投资者须与同一证券公司签约、实名开户并委托该公司。书面、电话、自助终端、网络均未使用时，其他方式是否合格且实际用于委托仍须核定。 | `mandate_channels_complete`、`mandate_unlisted_route` |
+| 107(1) | 证券公司为投资者开户即须按规定核对身份信息。是否已经核对不明时，义务确定，漏核待查。 | `opening_check_omission` |
+| 107(2) | 证券公司把投资者账户提供给他人使用就命中禁令，无须证明他人已成交。 | `broker_account_supply_test` |
+| 107(3) | 另查投资者交易时是否未使用实名开立的账户。已有实名账户不能证明本次用了它。 | `investor_traded_without_real_name` |
+| 108 | 证券公司是否依委托、按规则申报并参与场内集中交易，与是否有成交结果据以承担相应清算交收责任分开判断。 | `broker_execution_and_result` |
+| 108 | 有交收依据时，证券登记结算机构须按规则与证券公司完成证券和资金两方面的清算交收。即使两项齐备，为客户办理证券登记过户仍可能待办。 | `clearing_legs_outstanding`、`clearing_transfer_outstanding` |
+| 114(3) | 对交易所已收存的风险基金，分别查未存入开户银行专门账户和擅用。即使已专户存放，实际使用而权限不明时，擅用仍待核。 | `fund_deposit_and_unauthorized_use` |
+| 115(2) | 在所交易未遵守依法制定的适用业务规则，构成所查违规。纪律处分与其他自律管理措施都未采取才认定违规尚未处置，任一路径已采取不消除违规事实。 | `exchange_rule_breach`、`exchange_response_missing` |
+| 116 | 交易所负责人或其他从业人员执行交易相关职务，本人或亲属任一方有利害关系即须回避。身份不符或未明时仍查关系，回避义务未定。 | `recusal_unverified_role`、`exchange_recusal_conditions` |
+
+同一订单逐步核对。证据不足或冲突的事实记为未定，其他已知事实可能独立决定结果。主体不符或未明时不对该主体下结论。其他委托方式是否合格、成交结果能否作为交收依据、使用权限、适用规则及亲属范围均由外部核实。
+
+第108条不判断成交效力、暂缓交收或逾期责任。第114条不计算提取比例，第115条不判断规则报批或选择具体措施，第116条不判断是否实际回避。待核事实不作为立法缺陷。
+
+---
+
 ## 保理抗辩、通知及多重保理优先顺序
 
 [《中华人民共和国民法典》](https://ipc.court.gov.cn/zh-cn/news/view-371.html)
@@ -14040,6 +14174,33 @@ Lean · `CnLaw.Semantics.CivilCommercial.Partnership.LimitedPartnerTerms`
 - 第 68 条第 1 款限制执行事务和对外代表。第 2 款八项仅排除执行事务的认定。在企业中的利益受到侵害等条件须逐项查明。第七项中，执行事务合伙人怠于行权时可以督促其行权，起诉分支还须以自己名义、为了本企业利益。`excluded_iff` 未命中时不推定为执行事务。
 - 第 76 条第 1 款的 `external_iff` 要求该笔交易的第三人有理由相信该有限合伙人为普通合伙人并与其交易。第 2 款的 `compensation_iff` 要求未经授权、以企业名义与他人交易并因此使企业或其他合伙人受损。两款可同时触发。
 - `assess` 返回逐笔的对外责任和内部赔偿标志。同号多条交易记录返回未决。完整记录中无该笔交易时两项均否。每笔交易须单独记录，即使另有列举行为。模型不认定授权效力、身份变更、交易效力或赔偿金额。
+
+---
+
+## 上市公司收购中，何时限制交易，何时允许股东退出？
+
+模块 `CnLaw.Semantics.CivilCommercial.ListedAcquisition.OfferAndExit`，命名空间 `CnLaw.Semantics.ListedAcquisition.OfferAndExit`。
+
+[《中华人民共和国证券法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202111/t20211124_2544351.html)（`cn_03_013`）于2019-12-28修订公布，2020-03-01施行。所引六条与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。2026-12-19检索官方公开资料，未检出2026-08-28后通过的修废决定。
+
+每次核查同一收购的一个阶段。方式可以随阶段改变。约定日数合限不能证明交易时仍在收购期内。未核实或证据冲突的事实记为未定，主体不符时不判其个案责任。
+
+| 条款 | 条件与效果 | 定理 |
+|---|---|---|
+| 62 | 投资者可以选用要约或协议方式。其他方式须另核合法性，方式不明或其他方式的合法性未查清时待核。 | `acquisition_route_scope` |
+| 67 | 约定期限不得少于30日或超过60日，两端均含本数。29、61日不合限，30、31、59、60日合限。未查明日数时待核。 | `offer_days_range` `offer_days_neighbors` |
+| 70 | 仅在要约阶段确认收购人身份后判断。期内不得卖出目标股票，买入另查形式与条件。期外本条禁令不触发，期间不明且买入两项均符合时，卖出待核，两种买入读法均不触发。 | `takeover_bans_scope` `takeover_bans_active` `takeover_bans_timing` |
+| 70 | 两项偏离均查明时，恰有一项偏离才会使期内买入结论不同。只改变形式而未超出条件即可验证。 | `takeover_purchase_divergence` `takeover_single_departure` |
+| 72 | 协议双方可临时委托证券登记结算机构保管协议转让的股票，并把资金存放于指定银行。只核整套可选安排。缺一项不能据此认定单项违法。 | `takeover_custody_package` |
+| 74(1) | 期限届满且股权分布不符合交易所上市要求，交易所应依法终止上市。其余仍持股者有同条件出售权，收购人应承购。要约条件不明只使拟售条件的比对待核。 | `takeover_delisting_trigger` `takeover_residual_right` |
+| 74(2) | 收购完成且不再具备股份有限公司条件才触发变更企业形式义务。退市时仍具备公司形态条件，便不触发该义务。 | `takeover_conversion_trigger` `takeover_delist_without_conversion` |
+| 75 | 收购人所持目标股票在完成后18个公历月内限售。缺日期、无效日期、完成日及此前均待核。验证末日前后各1日和末日，2022-08-31完成，2024-02-29仍在窗口内，2024-03-01已在窗口外。 | `takeover_lock_missing` `takeover_lock_invalid` `takeover_lock_window` `takeover_lock_neighbors` |
+
+### 待法学复核的问题与适用边界
+
+第70条用“和”连接形式与条件。若分别禁止两种偏离，可防止收购人只改形式绕开要约。若两项共同修饰一次买入，须同时偏离才触发。两种候选均保留。[证监会公布的《上市公司收购管理办法》](https://www.csrc.gov.cn/csrc/c106256/c1653983/content.shtml)（2020年修订文本）第38条沿用这一表述，期间从公告后写到届满前。尚未据此确定唯一读法，也未认定立法缺陷。
+
+模型只检查本法列出的条件。个案还须核对该办法第37条竞争要约例外、第44条收购完成前报告书规定的合理行权期间、第74条同一实际控制人控制的不同主体间转让及其第六章要求。第75条按不计完成日、末月对应日计入、无对应日取月末计算，未处理顺延。窗口外不推定可自由转让。
 
 ---
 
@@ -20677,6 +20838,32 @@ JG4-S1未在该批六个配套典型案例中找到直接对应的反向案例�
 
 ---
 
+## 文物拍卖前，标的、手续和企业条件怎样分别核对？
+
+模块 `CnLaw.Semantics.CivilCommercial.Auction.RelicAuction`，命名空间 `CnLaw.Semantics.Auction.RelicAuction`。
+
+[《中华人民共和国拍卖法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b0cc21115c3545a58f3c27cdea7912b3.html)（`cn_03_011`）自 1997-01-01 施行。[第二次修正决定](https://auc.mofcom.gov.cn/auc_new/news/xwfb/2015/4/1431675702452.htm)于 2015-04-24 公布施行。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=8)民法商法第 11 项列明该版。2026-12-19 检索未见 2026-08-28 后通过的修改或废止决定。
+
+所引片段经市场监管总局正文核对，与固定镜像 `lexifina/china-law@8cfb75cf/法律/拍卖法` 一致。第12条引导句末尾官网用半角冒号，镜像用全角冒号，模型引至“条件”二字。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 6 | 委托人非所有人，依法有处分权也可满足权源要求。两项均否才不满足。 | `auction_title_routes` |
+| 7 | 法律或行政法规任一禁止买卖即不得作为标的。即使权源成立，只有两类禁售均排除才通过两条检查。 | `auction_subject_limits` |
+| 8(1) | 法律或国务院规定任一要求转让审批，即触发拍前办理义务。拍卖时才办不算拍前办妥。 | `auction_transfer_timing` |
+| 8(2) | 委托拍卖的文物须经拍卖人住所地文物行政管理部门拍前依法鉴定、许可。已办一般审批，仍可能缺许可。 | `auction_relic_omissions`, `auction_approval_no_substitute` |
+| 10 | 企业法人须依拍卖法和公司法设立并从事拍卖活动，才符合拍卖人定义。 | `auction_enterprise_identity` |
+| 12(1)(1)–(6) | 企业申请许可须满足六项。注册资本至少100万元。名称、组织机构、住所、章程和两类适配人员逐项查，还须核实业务规则、拍卖业发展规定及其他法定条件。 | `auction_application_complete`, `auction_application_shortfall`, `auction_application_fen` |
+| 13 | 经营文物拍卖的拍卖企业须有至少1000万元注册资本和专业人员。资本在100万元至不足1000万元之间，即使满足第12条也过不了第13条。 | `auction_relic_requirements`, `auction_relic_scope`, `auction_relic_fen`, `auction_capital_interval` |
+
+每次核对同一物品或财产权利。第8条两款各自返回义务和拍前手续欠缺情况。办理时间、机关与手续合法性一并外核。转让审批与文物手续可以分别取证，模型不认定一份文件能否同时证明两者。
+
+第12、13条的“以上”均含本数。用人民币分检查0、1、门槛及上下各1分。金额缺失或证据冲突无法核定时，该项未定。其他必要条件已明确欠缺时，合取仍不成立。第13条分别输出两项条件的合并结果和适用于该企业的判断。拍卖企业身份或经营文物拍卖未获肯定时，后者未定。第10条身份检查不代替第13条的经营事实核定。
+
+本专题不裁断许可授予、交易效力或责任，也不推定符合其他文物管理规范。反例针对把一般条件当作充分条件的误读，未据此认定法律缺陷。
+
+---
+
 ## 重整期间谁行使财产管理和营业经营职权？
 
 [《中华人民共和国企业破产法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_d60b9e67b65240e4a739143cca5b57a6.html)（2006 年 8 月 27 日通过，2007 年 6 月 1 日起施行）第 72 至 74 条对应 `corpus/enterprise_bankruptcy_law.md` 和 `CnLaw.Semantics.ReorganizationManagement`。`provisions_live` 核对四处款位。以法院裁定债务人重整之日起至重整程序终止为重整期间，期间外 `allocate` 返回 `none`（`outside_iff`）。
@@ -21885,6 +22072,27 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+## 证券公司按期申领许可证后能否立即经营？
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls`，命名空间 `CnLaw.Semantics.SecuritiesCompany.BusinessControls`。
+
+[《中华人民共和国证券法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5212252/content.html)（`cn_03_013`）于2019-12-28修订公布，2020-03-01施行。[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)列为现行有效。2026-12-19检索未见2026-08-28后通过的新修订或废止决定。[2026-11-06修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。经网页工具逐字核对国家税务总局全文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 118(2) | 任何单位和个人未经国务院证券监督管理机构批准，以证券公司名义开展证券业务，才命中本款禁令。只用名义、未开展业务时不命中。 | `securities_name_ban_cases` |
+| 119(3) | 已向该机构申请经营证券业务许可证的，从领取营业执照起核算。“十五日内”含本数，第14、15日合限，第16日逾期，缺日数待核。 | `securities_filing_day_cases`、`securities_filing_missing`、`securities_filing_endpoints` |
+| 119(3)、120(1)第5项及引句 | 第15日按期申请，未领证即经营仍命中禁令。经营融资融券须持证且该项获核准，其他业务核准不能代替。 | `securities_unlicensed_cases`、`securities_margin_entry_cases`、`securities_timely_but_unlicensed` |
+| 123(2) | 股东或股东的关联人任一关系成立即纳入。对该对象，客户身份、融资融券属性、符合规定全部成立才解除该笔融资禁令。任一明确为否仍禁止，其余待核。另行担保仍禁止。 | `securities_related_recipient`、`securities_related_exclusion`、`securities_separate_guarantee`、`securities_related_outside` |
+| 128(2) | 经纪、承销、自营、做市、资产管理任意两类不同业务须分办。类别不明时义务待核，已知未混合仍可排除这次混合操作。同类只排除跨类组合。 | `securities_business_pairs`、`securities_business_missing`、`securities_separation_outside` |
+| 129(3) | 即使自营与其他列明业务没有混合，借出本公司自营账户给他人使用仍命中禁令。 | `securities_account_cases`、`securities_unmixed_account_loan` |
+
+每项判断分别核同一主体和事项。除第118条外，主体不符或身份未核均返回未定。证据矛盾时对相应事实输入未定。日数由外部核定起算、顺延及先后关系，缺值不代表未申请。模型只查表列条件，不判整体合法性、处罚或其他款项。
+
+[《证券公司融资融券业务管理办法》](https://www.csrc.gov.cn/csrc/c106256/c1654005/content.shtml)第12条第2、4款另有限制信用账户开立及界定股东范围的规定。依第53条，该办法自2015-07-01公布之日起施行。办理时须另核适用规则，不把公司的关联人与股东的关联人等同。模型不推定开户资格，也不判断某项担保是否属于融资融券交易的一部分。
+
+---
+
 ## 证券交易所的设立、组织与集中交易准入
 
 模块 `CnLaw.Semantics.CivilCommercial.ExchangeGovernance.OrganizationAndAccess`，命名空间 `CnLaw.Semantics.ExchangeGovernance`。
@@ -22082,6 +22290,27 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 | 31.2 | 期内均须保证先售认购人。代销查为本公司预留，包销查同一批证券的预先购入及留存。仅预购、明确未留存时，包销这项禁令的违反不成立。未确认在期内时不评价自留。 | `underwriting_priority_modes`、`underwriting_priority_scope` |
 
 承销方式、强制承销依据、具体协议各项内容和期限日数由外部核定。模型不计算起止日期，不判断协议是否签署、核查是否履行、文件瑕疵是否客观存在或是否应赔偿。第 26 条第 2、3 款和第 29 条第 2、3 款未建模。待核表示证据不足或不在本次判断范围内，不能据此认定法律存在空白。
+
+---
+
+## 证券交易场所、实名委托与交易所自律处置
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesTrading.VenueAndOrders`，命名空间 `CnLaw.Semantics.SecuritiesTrading.VenueAndOrders`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`）于2019-12-28修订公布，2020-03-01施行。[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)列为现行有效。2026-12-19核对所引款文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索未见2026-08-28后通过的修废决定。[证监会网站所载修法动向](https://www.csrc.gov.cn/xiamen/c105636/c7671104/content.shtml)仍属规划研究。
+
+| 条款 | 要件与结论 | 定理 |
+| --- | --- | --- |
+| 97.1 | 交易所具备本条分层主体资格。其他全国性场所另须国务院批准，批准未核则待定。无法归入任一类时也待定。只核主体，不判断分层因素或要求必须分层。 | `tier_approval_scope`, `tier_unclassified` |
+| 98.1 | 先核区域性股权市场是否按国务院规定设立，再查证券是否属非公开发行。发行和转让分开核对。即使发行时已提供场所和设施，转让时只提供场所，转让环节仍不齐备。 | `regional_service_pair` |
+| 106.1 | 投资者向同一证券公司委托买卖，签订证券交易委托协议和实名开户缺一不可。仅核这两项手续，委托方式另查。 | `order_formalities_both` |
+| 107.1 | 证券公司为投资者开户即负核对身份信息的义务。核对情况不明时，是否漏核仍待查。 | `broker_review_omission` |
+| 107.3 | 手续齐全仍可能使用另一非实名账户交易。单独核对实际用账，不推断出借。 | `trading_account_independence` |
+| 108.1 | 对证券公司已提交的场内集中交易申报，分别查投资者委托和交易规则。合规申报未必成交，申报违规也不抹去成交事实。只记录清算交收的成交基础。 | `floor_order_requirements`, `broker_fill_separate` |
+| 115.2 | 在交易所交易且业务规则依法制定，遵守义务即确定。是否违反未明时，自律处置依据待核。若申报所涉正是该规则，有委托仍不能抵消违规。 | `exchange_rule_trigger`, `exchange_breach_pending`, `floor_breach_link` |
+| 115.2 | 违反已核实后，纪律处分或其他自律管理措施任一查实即可确认交易所有处置记录。两者均否才确认无此记录，不判断可否并用。 | `exchange_response_alternatives` |
+
+场景按同一笔业务、相应主体分别取证。主体不符或证据矛盾时，相应判断留待核实。并列必要条件中一项明确为否即可否定组合，另一项未知仍保留其未知状态。第98条服务范围之外不推定禁止。第107条第2款、登记结算机构的履行和第115条第1款的报批程序均未建模。上述判断不决定交易效力、赔偿或具体处分。
 
 ---
 
@@ -28000,6 +28229,28 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 上路前要查什么，驾驶证何时仍须审验
+
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.DriverSafety`，命名空间 `CnLaw.Semantics.RoadTraffic.DriverSafety`。
+
+[《中华人民共和国道路交通安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html)（`cn_04_044`）[第三次修正决定](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_655fd17913dd49aab919b09fbca2c795.html)于 2021-04-29 公布并施行。2026-12-19 核对市场监管总局所载文本，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/道路交通安全法` 一致。检索全国人大网和政府网站，未见 2026-08-28 后通过的新修订。
+
+每行只判断所列条件。材料缺失或矛盾时，相应事实未定。必要条件有一项明确不成立，合取即不成立。独立禁止事由有一项成立，其他事由未查清也不影响该禁止。
+
+| 条款（条、款） | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 18(1) | 拟上路的非机动车依法应登记且事前未经公安机关交通管理部门登记，才有本款障碍。当地规定决定应登记范围。登记未核实时，已知应登记也不能断言未登记。 | `nonmotor_registration_barrier` |
+| 19(2) | 普通申请须符合国务院公安部门规定的条件并考试合格，公安机关交通管理部门才按本款发给相应类别驾驶证。仅考试合格不足。 | `ordinary_driver_issue_conditions` |
+| 19(3) | 境外持证人符合规定条件且经公安机关交通管理部门考核合格，可以获发中国驾驶证。考核未定时，持证和符合条件仍不足以确认许可。 | `foreign_driver_issue_conditions` |
+| 21(1) | 驾驶人上路前是否认真检查机动车安全技术性能与车辆隐患分判。即使检查完毕，安全设施不全、机件不达标或其他安全隐患仍可独立触发禁驾。 | `predrive_vehicle_risk_test`、`predrive_inspection_independent` |
+| 22(2) | 饮酒、服用国家管制的精神药品或麻醉药品、妨碍安全驾驶的疾病、影响安全驾驶的过度疲劳分别足以禁驾。车况安全也不能消除疲劳禁驾。 | `driver_impairment_bar_test`、`inspected_vehicle_driver_bar` |
+| 23(1) | 本期依法已到期且公安机关交通管理部门尚未审验，审验仍待履行。到期状态由外部依据法律、行政法规及已生效延期核定。 | `licence_review_outstanding` |
+| 24(2) | 驾驶人守法且一年内无累积记分才具备本句延期条件。即使两项均成立，已经到期且未审验时，审验仍待履行。 | `licence_extension_eligibility` |
+
+一年内无累积记分按适用办法外核，不计算起止日。模型不认定已发证、已批准延期、整体通行资格或处罚。上述反例针对把不同条件混同的推论，未发现足以认定规范冲突或解释分歧的依据。
+
+---
+
 ## 科研诚信记录、科技伦理审查与违规处理
 
 [《中华人民共和国科学技术进步法》](https://www.most.gov.cn/xxgk/xinxifenlei/fdzdgknr/fgzc/flfg/202201/t20220118_179043.html)（2021-12-24 修订，2022-01-01 施行，`cn_04_019`）。模块 `CnLaw.Semantics.Administrative.SciTechProgress.IntegrityEthics`，命名空间 `CnLaw.Semantics.SciTechProgress.IntegrityEthics`。科技部公布文本所引各款与固定镜像 `lexifina/china-law@8cfb75cf/法律/科学技术进步法` 一致。
@@ -28459,6 +28710,50 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 两组边界输入共用同一受阻路段、车道条件和借道事实，仅机动车是否遇到该次借道不同。Z3 搜索第一组输入，Lean 复核两组的借道许可与减速让行义务。该对照的结论限于第 70 条第 2 款的对应规则。路口优先关系和规则之间的合并评价需要相应法源与事实。[Lean 边界见证](../CnLaw/Semantics/Administrative/RoadTraffic/Borrowing.lean)
 
 全国目录仅登记[道交法第57条](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/fl/205308/index.html)中车道可用时的义务。条例第70条第2款未在全国法律目录中单列。无非机动车道的分支及优先关系留待后续核验。复现命令为 `python -m unittest discover -s scripts/tests -p test_traffic_borrowing.py` 和 `lake build CnLaw.Semantics.Administrative.RoadTraffic.Borrowing`.
+
+---
+
+## 交通执法中的罚款收据、扣车保管与责任
+
+模块 `CnLaw.Semantics.Administrative.TrafficEnforcement.OfficerLiability`，命名空间 `CnLaw.Semantics.TrafficEnforcement.OfficerLiability`。
+
+[《中华人民共和国道路交通安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html)（`cn_04_044`）。[第三次修正决定](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_655fd17913dd49aab919b09fbca2c795.html)于 2021-04-29 公布并施行。2026-12-19 核对的引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/道路交通安全法` 一致。
+
+| 条款项 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 108.3 | 向当事人收缴罚款时，未出具财政部门统一制发的罚款收据，才有本句拒缴理由。出具情况不清则待核。 | `traffic_receipt_refusal_cases` |
+| 112.2 | 交管部门对被扣车辆的保管不善与违规使用分别判断。即使妥善保管，使用仍违反禁令。保管场景未确认时两项均待核。 | `traffic_custody_independent`、`traffic_custody_outside` |
+| 115.1.8 | 交警本人使用且车辆系依法扣留，才成立这项处分事由。即使部门和本人使用均已确认，扣留合法性待核时，本项仍待核。 | `traffic_lawful_hold_ground`、`traffic_use_without_proven_lawfulness` |
+| 115.1.9 | 交警当场收款，未开收据或未如实填额，任一即足。若统一收据已出具但金额失实，第108条未出具这一理由不成立，本项仍成立。 | `traffic_spot_receipt_alternatives`、`traffic_false_amount_with_receipt` |
+| 116.1 | 须另核交警是否处于依第115条给予处分的程序中。决定作出前可以停止执行职务，作出后本句窗口关闭。 | `traffic_predecision_stop` |
+| 117.1 | 只核交警滥用职权。该行为还须构成犯罪，犯罪认定待核时不能仅凭已查明的滥用职权追究本分支刑责。 | `traffic_abuse_crime_required` |
+| 118.1 | 沿第115条第1款第8项核验。处分事由成立后，赔偿仍取决于该次使用是否给当事人造成损失。否认使用却又确认使用致损时，赔偿待核。 | `traffic_vehicle_loss_required`、`traffic_ground_before_loss_review`、`traffic_conflicting_use_evidence` |
+
+每次只核同一主体的一件事。主体不符或身份未核时，结果待核。否定只排除所查事由。填额真实性指开具时所填金额是否属实，未开具时即使金额情况未知也足以成立该项事由。
+
+仅核表列分支，不从行为直接推定已进入处分程序，不判断禁闭、刑罚或赔偿分担。致损事实须指向该次使用，赔偿判断不以已有处分决定为前提。
+
+---
+
+## 扣车后何时应退还，哪些处罚可以当场决定？
+
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures`，命名空间 `CnLaw.Semantics.RoadTraffic.VehicleMeasures`。
+
+[《中华人民共和国道路交通安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html)（`cn_04_044`）第三次修正由[主席令第81号](https://yjglj.beijing.gov.cn/art/2021/4/29/art_9858_27506.html)于2021-04-29公布，当日施行。2026-12-19核对，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/道路交通安全法` 一致。检索2026-08-28以后的修法信息，[北京市人大常委会2026-11-17报道](https://www.bjrd.gov.cn/xwzx/fzlt/202611/t20261117_4948735.html)记载草案初审后征求意见，未检出新版通过公告。
+
+| 条款 | 核验条件与边界 | 定理 |
+| --- | --- | --- |
+| 95(1) | 机动车上路，缺牌或其余标志、随车证件缺失事由任一成立，公安机关交通管理部门应扣车并通知。其余事由合并核定。实际依本条扣车后，提供相应牌证、标志或补办手续即可触发及时退还义务。 | `traffic_hold_notice_test`, `traffic_return_95_test` |
+| 96(4) | 实际依本条扣车后，提供相应合法证明或补办相应手续即可。对照两案均未补办，若一案材料齐备、另一案待核，前者应及时退还，后者待核。 | `traffic_return_96_test`, `traffic_distinct_release_evidence` |
+| 97(1) | 非法安装警报器或标志灯具，任一成立即触发公安机关交通管理部门强制拆除、收缴并处罚款。以上、以下均含本数，金额为200至2000元。 | `traffic_equipment_measures`, `traffic_equipment_fine_bounds` |
+| 98(1) | 所有人或管理人未按规定投保机动车第三者责任强制保险，公安机关交通管理部门扣车。复查时已依规投保，原扣车依据不再支持继续扣留。原未投保已确定而补投不明，继续扣留依据待核。 | `traffic_insurance_subject`, `traffic_insurance_recheck` |
+| 100(1)–(2) | 驾驶拼装或已达报废标准的机动车上路，公安机关交通管理部门应收缴并强制报废。对该次驾驶人并处罚款和吊销驾驶证。身份待核不改变车辆判断。 | `traffic_scrapping_ground`, `traffic_driver_link` |
+| 107(1) | 只查交通警察对道路交通违法行为人单处罚款的情形。200元以下含本数，可当场决定并出具决定书。19999、20000、20001分依次符合、符合、超限。零值或缺值待核。 | `traffic_spot_amount_domain`, `traffic_spot_scope`, `traffic_spot_missing`, `traffic_spot_positive` |
+| 97(1) / 107(1) | 两项金额条件仅在20000分相交。能否单处罚款须另核，不能由交点推定。 | `traffic_equipment_spot_intersection` |
+
+每次只查一个依据。否定仅表示该条件不成立。扣车依据不符或未明时，退车判断待核。主体不符或未明时，投保扣车、驾驶人处罚和当场决定各自待核。模型不判断其他扣留依据、实际执行、保险罚款、出售车辆、警告或决定书内容。
+
+单处罚款是程序核验的场景约定。参照[《道路交通安全违法行为处理程序规定》第43条](https://www.gov.cn/gbgl/55a6e5a654ef414fa29fc5042dc3dd2a/files/5de4ee8170ae41958b5ae75f27734948.pdf#page=46)，吊销驾驶证应适用一般程序。因此第100条即使拟罚200元，也不能只看金额。模型独立核算金额，对并处情形返回未决，未实现一般程序判断。
 
 ---
 
@@ -31729,6 +32024,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 证券经纪业务中的客户委托、交易禁令与记录保存
+
+模块 `CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders`，命名空间 `CnLaw.Semantics.SecuritiesBrokerage.ClientOrders`。
+
+[《中华人民共和国证券法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202111/t20211124_2544351.html)（`cn_03_013`）于 2019-12-28 修订公布，2020-03-01 施行。2026-12-19 核对北京市政府标注有效的全文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索未见 2026-08-28 后通过的修废决定。
+
+| 条款 | 核验问题与边界 | 证明 |
+| --- | --- | --- |
+| 131(1) | 客户交易结算资金已存商业银行，但未以客户名义单独立户，仍不满足要求。 | `broker_custody_joint_test` |
+| 132(1) | 证券公司办理经纪业务时，分开核查是否置备统一委托书供使用，以及是否因其他委托方式须作记录。未置备也可能同时负有记录义务。 | `broker_intake_scope` |
+| 132(2) | 客户证券买卖委托记录须保存在证券公司。地点待核不影响保存义务。 | `broker_record_location` |
+| 133(1) | 限成交报告。证券公司接受委托后，未成交不触发按规定制作并交付报告单的义务，成交待核则触发与否待定。 | `broker_report_after_fill` |
+| 134(2) | 核查证券公司是否允许他人以本公司名义参与，以及允许的方式是否为直接参与集中交易。两者均成立才命中，无须已经成交。 | `broker_name_direct_access` |
+| 135(1) | 证券公司承诺客户证券买卖收益或承诺赔偿损失，任一即命中禁令。只查明一项未承诺，另一项待核，结论仍待核。 | `broker_promise_either` |
+| 136(2) | 证券公司从业人员私下接洽但未接受客户买卖证券委托，未命中该禁令。私下接受即命中，不以成交为条件。 | `broker_employee_private_order` |
+| 137(2) | 仅核委托记录的保存安排。“不得少于”包含本数。按安排覆盖的完整公历年数比较，19 年不足，20、21 年达下限，期限缺失待核。 | `broker_record_floor`, `broker_term_missing`, `broker_retention_neighbors` |
+| 132(1–2), 133(1), 137(2) | 同一笔已受托业务采用其他委托方式，未成交，安排保存 19 年。须作记录并保存，无成交报告义务，期限不足。单改成交事实只改变报告义务。 | `broker_order_outside_scope`, `broker_order_unknown_term`, `broker_fill_changes_report_only` |
+
+各判断分别输入主体和场景是否适用。不符或未核时，该判断返回待核。证据冲突须在输入时将相应事实标为待核。合取或析取中，其他已核事实仍可能单独决定结果。只核表列义务与禁令，不计算届满日，不据此准许销毁、判定责任或认定法律缺陷。
+
+---
+
 ## 证券信息何时须披露，异议由谁公开
 
 模块 `CnLaw.Semantics.Economic.FinancialRegulation.DisclosureDuties`，命名空间 `CnLaw.Semantics.Securities.DisclosureDuties`。
@@ -32280,6 +32597,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 移交旅游投诉后，还须告知谁？
+
+模块 `CnLaw.Semantics.Economic.Tourism.ComplaintHandling`，命名空间 `CnLaw.Semantics.Tourism.ComplaintHandling`。
+
+[《中华人民共和国旅游法》](https://lyfw.mct.gov.cn/site/special/details?id=1599)（`cn_05_045`）于 2018-10-26 第二次修正，[修改决定](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_595519)自公布之日起施行。2026-12-19 核对下列引文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/旅游法` 一致。检索未见 2026-08-28 后通过的新版本。
+
+受理机构把投诉及时移交有关部门，仍须告知投诉者。部门发现违法后移交职责外事项，另有书面通知要求。两项判断分别取证，不能用一张移交记录推定两项告知均已完成。
+
+| 条款 | 核验范围和边界 | 证明 |
+| --- | --- | --- |
+| 87 | 依法检查中，有关单位或个人已提供文件、资料，却未如实说明，两项积极要求未同时满足。不判断拒绝、阻碍或隐瞒。 | `tourism_inspection_pair` |
+| 88 | 县级以上人民政府旅游主管部门和有关部门在检查或处理举报、投诉时发现违反本法的行为，事项在职责外，须及时书面通知并移交有关部门查处。仅核该分支，不指定书面通知对象。 | `tourism_referral_pair` |
+| 91 第 2 句 | 统一受理机构接诉后，及时处理或及时移交任一成立即满足途径要求。另查告知投诉者，告知未明则即使已移交，整体履行仍未定。 | `tourism_complaint_route`、`tourism_complaint_notice`、`tourism_transfer_not_enough` |
+| 92 第 1 款第 3 项 | 旅游者与旅游经营者发生纠纷，查双方是否达成涵盖该纠纷的仲裁协议。协议效力及仲裁受理另查。 | `tourism_agreement_basis` |
+| 93 | 对同一类纠纷，消费者协会、旅游投诉受理机构或有关调解组织主持调解，均须双方自愿。即使投诉处理和告知均完成，经营者明确不同意时仍不具备自愿基础。 | `tourism_voluntary_mediation`、`tourism_handling_without_consent` |
+| 94 | 旅游者一方人数众多且有共同请求才满足本条推选条件。即使两项齐备，仲裁协议未明时协议基础仍未定。仅核共同门槛，不判代表人权限。 | `tourism_representative_conditions`、`tourism_representative_vs_agreement` |
+
+主体或场景不符、未明时返回未定。适用场景内，必要条件一项明确不满足即可否定组合条件，其余证据不足的情况保留未定。否定只针对所查要件，不推导免责或处罚。检查合法性、部门职责、及时性、人数众多和共同请求由外部核实。证据矛盾须先标为未定。未据此认定法律缺陷。
+
+配套规则另查[《旅游投诉处理办法》](https://zwgk.mct.gov.cn/zfxxgkml/zcfg/bmgz/202602/t20260211_964700.html)（第 32 条规定自 2026-03-15 施行）。第 4 条涉及投诉处理机构发现涉嫌违法的情形。第 13 条规定，4 人以上以同一事由投诉同一被投诉人，构成共同投诉，可推选 1 至 3 名代表人。该人数标准限于共同投诉，本模型不将其套用到旅游法第 94 条的协商、调解、仲裁、诉讼。
+
+---
+
 ## 包价旅游合同从订立到求偿
 
 [《中华人民共和国旅游法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html) · `cn_05_045` · [2018 年修正版](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=20)，2018-10-26 施行。所用引文与固定镜像一致。
@@ -32353,6 +32693,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - 第（一）项及前提。仅当不可抗力或旅行社、履行辅助人已尽合理注意仍不能避免的事件影响行程时适用。不能继续履行，双方均可解除。尚可继续但不能完全履行，旅行社经说明可在合理范围内变更。模型将明确拒绝单列为旅游者可解除的分支，拒绝时不按变更结算。未拒绝不推定已同意。见 `agency_iff`、`tourist_iff`、`change_iff`。
 - 第（二）项。实际解除后，组团社按逐笔实付金额扣除其中不可退部分，收款人限地接社或履行辅助人。以分录入不重复的账目。`refund_iff` 证明退款与合格扣项之和等于已收团费。`rejected_iff` 拒绝无权解除、变更、任一可退额超过实付或合格扣项超团费的输入，不裁判超额部分。实际变更另用 `adjustment_balance` 核对旅游者承担的增加额与应退的减少额。
 - 第（三）（四）项。危及人身或财产安全时旅行社须采取安全措施，费用双方分担。造成滞留时旅行社须安置，新增食宿由旅游者承担，新增返程由双方分担。`safety_iff` 和 `stranded_iff` 允许两项同时触发，费用为零仍保留义务。按成因分账，分担仅记录总额。排除第65、66条一般必要费用结算和第68条归责返程规则。
+
+---
+
+## 旅游安全预防、应急救助与受助费用
+
+模块 `CnLaw.Semantics.Economic.Tourism.SafetyResponse`，命名空间 `CnLaw.Semantics.Tourism.SafetyResponse`。
+
+[《中华人民共和国旅游法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html)（`cn_05_045`）第77至82条选款。[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)于2018-10-26公布并施行。2026-12-19核对，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/旅游法` 一致。检索全国人大网及政府网站，未查到2026-08-28以后通过的新修订或废止决定。
+
+一场旅游安全事故发生后，如果还不能确定是否构成突发事件，经营者的应急义务已经触发，当地救援主体在第78条下的义务仍待核。下表只核所列条件，主体资格、管辖和事件定性由外部核实。主体不符、未核或适用范围证据矛盾时，个案判断未定。独立的事件、地点条件仍可单查。
+
+| 条款 | 核查事项与边界 | 证明 |
+| --- | --- | --- |
+| 77(2) | 县级以上人民政府（含县级）及其有关部门须在突发事件监测和评估中都将旅游安全作为重要内容。只在监测中落实、评估中明确遗漏，结果为否。 | `tourism_review_both` |
+| 78(2) | 突发事件发生后，当地人民政府及其有关部门和机构须开展救援并协助返程。出发地无需另行指定。若非出发地，须旅游者指定且地点合理。合理性待核不阻断两项义务。 | `tourism_return_routes`、`tourism_local_response_pair` |
+| 79(2) 前段 | 经营者对直接服务旅游者的从业人员负经常性应急救助技能培训义务。已培训不消除适用依据，频次是否符合要求须另核。 | `tourism_training_gap` |
+| 80(1) 统领句 | 对已核属本条的事项，经营者须事先明示。说明或警示任一即可。迟到的明示警示不能补足另一次含糊的事先通知。逐次判断，不判事项归类或整体履行。 | `tourism_notice_requirements`、`tourism_notice_unverified` |
+| 81(1) | 突发事件或旅游安全事故任一发生，分别核查经营者是否立即采取必要救助和处置措施、依法报告、妥善安排。即使排除突发事件，事故仍足以触发。已处置不抵销漏报。 | `tourism_event_alternatives`、`tourism_response_checks`、`tourism_accident_split` |
+| 82(2) | 中国出境旅游者在境外陷入困境，可向我国驻当地机构请求其职责内的协助和保护。职责范围未明时，单凭困境不能确认该项请求依据。 | `tourism_overseas_limits` |
+| 82(3) | 接受相关组织或机构救助后，只核应由个人承担的费用。即使有权请求，尚未受助也不触发本款支付义务。已受助但分担未定，支付判断未定。 | `tourism_expense_conditions`、`tourism_request_before_aid` |
+
+培训和应急各项缺口均须义务已触发且相应履行明确欠缺。缺口为否也可能因义务未触发。这里不认定免责，不设报告时限，不计算费用，也不推断事故与突发事件在现实中必然互斥。
 
 ---
 
@@ -32775,6 +33137,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 集体合同的订立、生效、报酬底线与工会救济
+
+模块 `CnLaw.Semantics.Social.CollectiveAgreements.FormationAndEffect`，命名空间 `CnLaw.Semantics.CollectiveAgreements.FormationAndEffect`。
+
+[《中华人民共和国劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（`cn_06_018`）[2012-12-28 修正公布，2013-07-01 施行](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html)。2026-12-19 检索全国人大网和政府网站，未检出 2026-08-28 后通过的本法修改决定。第 51 至 56 条所引文字已逐字核对两处官方全文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/劳动合同法` 一致。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 51.1 | 提交和讨论通过须对应同一主体。职工代表大会与全体职工任一路完整即可，分别只完成一环不能拼成通过。 | `collective_draft_routes` |
+| 51.2 | 已建会查本单位工会代表。未建会须有上级工会指导且由劳动者推举的代表订立。未建会却记载本单位工会签约，或建会情况不明，均待核。 | `collective_rep_selection` |
+| 52 | 劳动安全卫生、女职工权益保护、工资调整机制各可作为专项，仍核第 51 条第 2 款代表方式。其他事项的归属另核。双方身份未确认时待核。 | `collective_special_listed`, `collective_special_open` |
+| 53 | 限行业性合同。建筑业、采矿业、餐饮服务业仍须符合县级以下区域条件，其他行业另核归属。单列客观范围，工会和企业方面代表身份均确认后才对双方给出判断。 | `collective_industry_listed`, `collective_industry_open` |
+| 54.1 | 从劳动行政部门收件起，以日终为观察点。无异议时满 14 日尚未满足，满 15 日满足。首次异议在第 15 日仍属期内，第 16 日已在期外。起算不明、异议日期在未来或届满后记录不明均待核。 | `collective_first_objection`, `collective_silence_record`, `collective_silence_boundary` |
+| 55 | 同项目、同周期，以整数分分别比较集体约定与当地政府最低标准、个人约定与集体约定。相等达标。个人恰达当地底线，仍可能低于集体标准 1 分。缺少集体数值时两项待核，缺少任一外侧数值只影响相应比较。 | `collective_pay_comparisons`, `collective_pay_missing`, `collective_pay_one_fen` |
+| 56 | 工会要求承担责任须单位违约且侵害职工劳动权益。申请仲裁、提起诉讼的本条共同条件是履行争议经协商未果。前一组成立、履行争议已确认而协商结果未知，后一组仍待核。工会身份未确认则两项待核。 | `collective_union_claims`, `collective_actor_unverified` |
+
+各行分别判断，否定只表示相应条件不满足。并列必要条件中有一项已否即可否定，其余缺证且不能确定结论时待核。第 52、53 条的“等”保留开放范围。外部核定区域归属、法定日序和异议是否依法提出，收件当日记 0。第 54 条只核无异议生效路径。
+
+[《集体合同规定》](https://rsj.sh.gov.cn/trlzyhshbzbgz_17256/20200617/t0035_1388371.html)第 36、45、47、55 条提供表决、异议送达、生效及仲裁背景。表决人数见既有模块 `CnLaw.Semantics.Social.LaborContract.CollectiveContractVote`。本专题不计算票数、报送和送达期限，不判断区域性合同、约束对象、非金额劳动条件或诉讼受理。对两层报酬约定分别比较，不推断低于法定底线的条款实际生效。未据此认定法律缺陷。
+
+---
+
 ## 残疾学生的教育支持、分学段接收与拒收救济
 
 [《中华人民共和国残疾人保障法》](https://www.longyang.gov.cn/info/3549/8431939.htm)（2018-10-26 修正并施行，`cn_06_004`）。模块及命名空间 `CnLaw.Semantics.Social.DisabilityEducation.AdmissionAndRelief`。
@@ -32868,6 +33252,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 72 第 2 款及两款对照 | 结算支付周期按核定日数比较，0 表示当日结清，14、15 日均在限内，16 日超限。小时标准达标不能抵消超期。 | `part_time_cycle_exact`、`part_time_pay_edges` |
 
 第 68 条的“一般”不直接决定个案身份。平均期间、订约先后、履行影响与实际终止须独立查明。第 67、69 至 72 条的主体不符或身份未明时，个案输出待核。相互冲突的证据按该事实未核定输入。模型不判断合同整体效力、其他赔偿或行政处罚。
+
+---
+
+## 劳务派遣的岗位限制、退回与监督检查
+
+模块 `CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection`，命名空间 `CnLaw.Semantics.Social.DispatchOversight.PostsAndInspection`。
+
+[《中华人民共和国劳动合同法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（cn_06_018）[2012-12-28 修正公布，2013-07-01 起施行](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201307/t20130701_780700.html)。2026-12-19 检索未见 2026-08-28 后通过新修订。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。市场监管总局全文所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/劳动合同法` 一致。第 74 条统领句末官网用半角冒号，镜像用全角冒号，引文止于该标点前。
+
+岗位存续 7 个月，仍可能因辅助性符合岗位要求。查明岗位符合，也不妨碍依法检查派遣双方。下表各项分别判断，证据缺失或矛盾的事实填待核。只要另一条独立路径已经成立，就能确定该项有依据。
+
+| 条款项 | 核验范围与边界 | Lean 证明 |
+| --- | --- | --- |
+| 65.2 | 限已确认的派遣关系。第 39 条与第 40 条第 1、2 项指向不同事由，按列举理解，任一成立即支持用工单位退回。三者均否只排除本款依据。有依据且实际退回，才报告另核的派遣单位解除条件，否则解除判断待核。 | `dispatch_return_grounds`、`dispatch_release_after_return` |
+| 66.2 | 看岗位存续期，按自然月有余进一。“不超过”含本数，5、6 个月符合临时性，7 个月不符，期限缺证待核。 | `dispatch_post_duration`、`dispatch_post_edges` |
+| 66.1–2 | 辅助岗位须非主营且服务主营。替代岗位须处于原劳动者因脱产学习、休假等不能工作的特定期间且可由他人替代。三类任一成立即可，超过 6 个月仍可走辅助路径。 | `dispatch_post_pairs`、`dispatch_post_alternatives`、`dispatch_long_auxiliary` |
+| 73.2 | 地方劳动行政部门须达到县级（含）且事项在本行政区域内。 | `dispatch_local_limits` |
+| 74.1.3 | 上述主体及范围确认后，派遣单位、用工单位各自遵守派遣规定的情况均可查。无需先证明违法。其他主体或超出范围时，本项检查判断待核。 | `dispatch_inspection_both` |
+| 75.1 | 确认属于上述检查事项且正在检查，材料与劳动合同或集体合同任一有关即可查阅。两者均无关才否定材料关联，检查前提未确认则查阅权待核。 | `dispatch_document_links`、`dispatch_access_pending` |
+| 76 | 建设、卫生、安全生产监督管理及另经核实的其他有关主管部门，均须满足县级以上和职责范围要求。仅凭“等”无法确认主体，监督范围待核。本项不判断查阅权。 | `dispatch_sector_competence`、`dispatch_other_sector` |
+
+第 65 条转引事由与解除条件均由外部核定。另见[《劳务派遣暂行规定》](https://rst.xinjiang.gov.cn/xjrst/c112673/202203/6ec49cf36a7c4bacbc549c5079bd24a0.shtml)（第 29 条规定自 2014-03-01 施行）第 3、4、12、13 条。辅助岗位确定程序、派遣比例及其他退回依据和限制均另查。第 75 条仅核查阅材料，实地检查、配合义务与执法程序未建模。
 
 ---
 
@@ -34083,6 +34489,27 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 建设项目投用前，设计报审能否替代安全设施验收？
+
+模块 `CnLaw.Semantics.Social.ProjectSafety.FacilityCommissioning`，命名空间 `CnLaw.Semantics.ProjectSafety.FacilityCommissioning`。
+
+[《中华人民共和国安全生产法》](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml)（`cn_06_016`）[2021-06-10 公布的修正决定](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/fl_01/202106/t20210616_388646.shtml)自 2021-09-01 施行。[2026-11-06 修改决定第二部分](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)自公布之日起施行，仅改本法第 8 条第 1 款，与所引条款无关。2026-12-19 核对应急管理部文本，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/安全生产法` 一致。
+
+设计已报审的装卸危险物品建设项目，若竣工后拟投用时尚未验收合格，仍欠缺投用条件。下表只核列明的义务和缺项，不判断整体许可或处罚。
+
+| 条款 | 适用条件与判断 | 定理 |
+| --- | --- | --- |
+| 32(1) | 矿山、金属冶炼、生产危险物品、储存危险物品、装卸危险物品五类建设项目中，任一归属成立就应按国家有关规定进行安全评价。全部排除才否定本条触发。 | `project_evaluation_scope` |
+| 33(2) | 同一范围内，安全设施设计须按国家有关规定报经有关部门审查。已报审只消除未报这一缺项，不能推知批准。 | `facility_review_pending` |
+| 34(2) | 竣工项目拟投产或使用时，由建设单位负责组织安全设施验收。另查投用前是否已经验收合格。只知设计已报审，仍不能确定验收结果。 | `facility_commissioning_conditions`, `facility_prior_acceptance` |
+| 35(1) | 对有较大危险因素的生产经营场所及有关设施、设备逐处核对。场所已设明显警示标志，相关设备未设，设备处仍有缺项。 | `facility_warning_local` |
+| 37(1) | 危险物品容器和运输工具按用途归类。海洋石油开采及矿山井下特种设备另须涉及人身安全且危险性较大。专业生产、检测检验机构具备专业资质、检测检验合格缺一不可。安全使用证或安全标志有其一即可满足凭证要求。适用且缺项才肯定投用前缺项。 | `facility_device_scope`, `facility_device_prerequisites`, `facility_device_shortfall` |
+| 49(3) | 项目范围同第 32 条。施工单位向单位分包工程，受分包单位相应资质条件未核时，禁止情形待核，查明不具备时才肯定。未判断转包和非法转让资质。 | `facility_subcontract_bar`, `facility_subcontract_unknown` |
+
+每次只查同一项目、点位或设备。类别、危险程度、资质和验收先后由外部核实。证据矛盾或未查明的单项填未定。设有主体判断时，身份不符或不明，个案结果未定。否定仅针对所查条件。所引条款未给危险程度设数值门槛。
+
+---
+
 ## 人身安全保护令的申请方式、管辖、裁定期限与复议
 
 [《中华人民共和国反家庭暴力法》](https://www.szgm.gov.cn/xxgk/qbmbscxxgkml/qtgzb_118011/xxgk/zcfg_118017/gjsszcfg_118018/content/post_4536164.html)（2015-12-27 通过，2016-03-01 施行，`cn_06_023`）。模块及命名空间 `CnLaw.Semantics.Social.ProtectionOrders.FilingAndReview`。
@@ -34198,6 +34625,28 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 安全生产监督检查中，何时取缔、撤销批准或报告拒签？
+
+模块 `CnLaw.Semantics.Social.SafetyInspection.FieldDuties`，命名空间 `CnLaw.Semantics.SafetyInspection.FieldDuties`。
+
+[《中华人民共和国安全生产法》](https://www.mem.gov.cn/fw/flfgbz/fg/202107/t20210716_416558.shtml)（`cn_06_016`），[2021-06-10 修正内容自 2021-09-01 施行](https://www.mem.gov.cn/hd/gzly/lyhf/202110/t20211013_399934.shtml)。[2026-11-06 修改决定](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html)自公布之日起施行，仅改动本法第 8 条第 1 款，与所引条文无关。2026-12-19 核对应急管理部正文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/安全生产法` 一致。
+
+| 条款 | 规则与边界 | 证明 |
+| --- | --- | --- |
+| 62(2) | 应急管理部门须按分类分级要求制定年度监督检查计划并依计划检查。即便未依计划检查，只要发现事故隐患，仍应及时处理。 | `annual_hazard_independence` |
+| 63(1) | 单位欠缺适用的批准或验收合格条件且擅自开展活动，负责行政审批的部门发现或接到举报后应立即取缔。仅收到举报而准入欠缺待核时，即使已查明擅自开展活动，取缔仍待核。部门称已发现违法事实但准入欠缺或擅自活动被否定时，取缔待核。 | `suppression_notice_routes`、`suppression_report_unverified`、`suppression_conflicting_discovery` |
+| 63(1) | 单位曾依法取得批准，负责行政审批的部门发现其不再具备安全生产条件，应撤销原批准。发现事实待核时，不能单凭原批准确定撤销义务。 | `approval_loss_trigger` |
+| 66(1) | 检查人员依法履职时，生产经营单位应配合。拒绝或阻挠任一成立即违反禁令。两者均无也不能证明已积极配合。 | `lawful_cooperation_test` |
+| 67(2) | 安全生产监督检查人员执行检查任务时须出示有效行政执法证件。仅持有有效证件、未出示，未履行。出示有效证件也不能单独确定第 66 条的依法履职。 | `credential_display_test`、`credentials_alone_insufficient` |
+| 68(1) | 被检查单位负责人拒签后，检查人员须记录拒签情况并向负有安全生产监督管理职责的部门报告。只记录未报告，未全部履行。缺签名本身不证明拒签。 | `signature_refusal_test` |
+| 69(1) | 监管部门原则上联合检查。确需分别检查时，改查互通情况的义务与履行。必要性未核定时三项均待核，实际分开不能证明必要性。 | `separate_inspections_routes` |
+| 66–68 | 依法履职、执行任务或负责人拒签分别为否或未定时，各自义务保留该状态，对应违反或履行待核。 | `inspection_conditional_assessment` |
+| 62–63, 66–69 | 各条分别核定主体和关系。主体不符或未明，该项全部输出未定。 | `inspection_subject_unconfirmed` |
+
+每次判断限同一事项、同一阶段。未核定或证据冲突的事实输入未定。否定仅针对所查条件。适用的准入要求和履职合法性由外部核定。本专题不判处罚、接报调查、实际处理是否及时、保密、通常签字程序或移送。第 65 条检查职权见[隐患处置专题](mapping/social/workplace-safety-duties.md)。
+
+---
+
 ## 科学技术普及法第49、50、55、57条：科普优惠与利益追回
 
 [《中华人民共和国科学技术普及法》](https://flk.npc.gov.cn/)（2024年12月25日修订施行，`cn_06_017`；核对日期 2026-12-15）。
@@ -34294,6 +34743,71 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 - **国家 98 天底线不减损与合法地方多样性**：`zero_infants_returns_none`、`all_six_provinces_never_regress_below_national_floor`、`compliant_birth_strictly_exceeds_national_floor`、`noncompliant_birth_keeps_national_floor` 与 `six_provinces_pass_national_floor_filing_review` 联合证明：在全部六省市与江苏双口径下，任一有效分娩均严格不低于国家第 7 条基础产假（符合法规 1–3 孩生育至少高出 30 天；即使非合规生育也完整保留国家 98 天底线），并在 `LocalUltraViresContract` 下统一归类为《人口与计划生育法》第 25 条授权范围内的合法地方政策差异（`constructiveLeave`）。
 - **同事实横向分化、时际过渡与特区废止对齐**：`same_fact_first_child_maternity_divergence`、`same_fact_second_child_zhejiang_leads`、`same_fact_difficult_birth_guangdong_shenzhen_advantage`、`same_fact_marriage_leave_divergence`、`same_fact_paternity_and_parental_divergence`、`parental_leave_three_year_age_boundary`、`shenzhen_aligns_with_guangdong_after_repeal`、`zhejiang_marriage_leave_2024_effective_boundary` 与 `zhejiang_marriage_art9_transitional_catchup` 精确刻画六地天数与计算口径分化、三周岁边界、深圳废止特区旧规后自 2023-07-01 起与广东完全对齐，以及《浙江省婚假规定》2024-09-27 生效前适用闸门与第 9 条“施行前登记结婚未满一年可补足至 13 天”过渡规则。
 - **反隐藏规范留白与适用边界**：`zhejiang_fourth_child_extension_gap` 如实保留浙江第 22 条第 1 款未列举四孩及以上延长天数的法定文本空白（返回 `none`，属地方条例待明示口径，不损及国家 98 天底线）；`jiangsu_statute_vs_implementing_plan_gap` 显性区分江苏地方性法规底线（+30 天、育儿假留白）与党委政府《实施方案》（+60 天、育儿假 10 天）。育儿假按单名未满 3 周岁子女的条文基准建模，多孩是否叠加（如上海沪府规〔2022〕18 号第 3 条按子女数累计、广东/江苏实务口径不叠加）及北京第 19 条第 2、4 款经单位同意另增 1–3 个月或配偶间调配假期均留作外部实务口径，不混入法定刚性底线。
+
+---
+
+## 特种设备事故发生后，谁须救援、整改或承担责任？
+
+模块 `CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse`，命名空间 `CnLaw.Semantics.Social.SpecialEquipment.AccidentResponse`。
+
+[《中华人民共和国特种设备安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html)（`cn_06_022`）于 2013-06-29 通过并公布，2014-01-01 施行。2026-12-19 核对市场监管总局全文，检索全国人大网和政府网站，未检出 2026-08-28 后通过的修改或废止决定。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/特种设备安全法` 一致。第 89、94 条列项前总局页面用半角冒号，镜像用全角冒号，两段引文均止于冒号前。
+
+| 条款（项） | 核验范围与边界 | 定理 |
+| --- | --- | --- |
+| 70(3) | 与事故相关的单位或人员迟报、谎报或瞒报，任一即触犯报告禁令。隐匿或毁灭证据、故意破坏现场另查，报告正常也可能违反后一禁令。 | `equipment_report_facts`、`equipment_evidence_split` |
+| 71 | 事故发生地政府接报即须依法启动预案、采取应急处置措施、组织应急救援。启动预案后若尚未采取措施，即使救援情况未核，也有待办事项。全部完成仍保留义务已触发的判断。 | `equipment_rescue_pending`、`equipment_rescue_receipt` |
+| 73(2) | 事故责任单位须落实整改以预防同类事故。无损害也要整改，若事故造成损害，整改完成仍有赔偿依据。不核赔付或金额。 | `equipment_rectification_independent`、`equipment_responsibility_unverified` |
+| 89(1)(1–2) | 事故时不立即组织抢救、调查处理期间擅离职守或逃匿、迟报、谎报、瞒报，任一即可满足行为条件。另核特种设备事故、单位主要负责人身份和归属。附加处分还要求其属于国家工作人员，不计算罚款。 | `equipment_principal_grounds`、`equipment_principal_discipline` |
+| 94(1)(11–12) | 对监管部门及其工作人员，除迟报、谎报、瞒报外，单独漏报或妨碍救援、调查处理也能触发上级机关责令改正。处分另查直接负责的主管人员或其他直接责任人员身份。 | `equipment_regulator_grounds`、`equipment_regulator_orders`、`equipment_omission_distinction` |
+| 98 | 违反本法后，分别核验治安违法与犯罪。犯罪已核、治安定性未知时，刑事追责条件成立，治安处罚条件待核。同一行为两种定性都肯定时，保留两项独立条件，另将两项处置判断均留待复核。 | `equipment_referral_routes`、`equipment_referral_conditions` |
+
+每次查同一事故，各主体单独取证。身份或归属不符、未核或证据矛盾时，主体相关判断待定。行为条件仍可单独核对。否定仅限表中所列事由。第 73 条不处理调查报告备案。
+
+例如，仅漏报且已排除迟报、谎报、瞒报及其他所查行为时，第 94 条的改正事由成立，第 89 条的附加处分事由不成立。是否同时构成瞒报须另核。列举差异不足以认定立法缺陷。第 98 条暂缓判断是模型的复核安排，不推导并罚、优先顺序或最终处罚。
+
+---
+
+## 锅炉检验、检验检测准入与严重事故隐患通报
+
+模块 `CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties`，命名空间 `CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties`。
+
+[《中华人民共和国特种设备安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html)（cn_06_022）于 2013-06-29 通过并公布，2014-01-01 施行。2026-12-19 核对市场监管总局全文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/特种设备安全法` 一致。第 50 条引导句末官网用半角冒号，镜像用全角冒号，引文止于冒号前。检索全国人大网等官方来源，未检出 2026-08-28 后通过的修订或废止决定。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+每次核查同一业务和时点。主体或业务不属所查范围、适用性未明时，模型不作判断。矛盾证据在输入前归为未定。并列必要条件有一项明确不符即可判不满足，其余情形有待核项则未定。技术规范内容、核准范围、“及时”和“立即”是否满足均由外部核定，不设统一时长。
+
+| 条款 | 判断与边界 | 证明 |
+| --- | --- | --- |
+| 44.1–2 | 锅炉使用单位须按安全技术规范处理水（介）质并接受定期检验。清洗者须按规范清洗并接受监督检验。使用单位自行清洗时，即使两项作业都合规，接受定期检验也不能补足缺少的监督检验。 | `boiler_use_evidence`、`boiler_cleaning_evidence`、`boiler_inspections_independent` |
+| 50.1 | 从事法定监督或定期检验的机构，以及为生产、经营、使用提供检测服务的机构，须在工作前取得主管部门核准。第（一）至（三）项还要求人员适配、仪器和设备均适配、管理和责任制度均健全。已有核准但缺责任制度，仍未满足全部条件。 | `inspection_agency_entry` |
+| 51.1 | 拟从业人员须在工作前经考核并取得相应资格。即使机构具备全部条件，另一个拟上岗者经考核但取证未明，个人准入仍待核。 | `inspection_practitioner_entry`、`inspection_entry_separation` |
+| 51.2 | “以上”含本数。按同一时点实际执业的不同机构计数，0、1 家未命中同时执业禁令，2、3 家及更多命中。人数或历次任职数不能替代机构数。机构数未知则未定。未核变更手续及处罚。 | `inspection_concurrency_count`、`inspection_concurrency_unknown`、`inspection_concurrency_edges` |
+| 52.1 | 检验、检测工作须同时遵守法律、行政法规和安全技术规范。即使满足前两项，违反技术规范仍不合规。未核第 2 款服务质量。 | `inspection_work_standards` |
+| 53.2 | 逐一核查机构或人员。在检验、检测中发现严重事故隐患，同时触发及时告知相关单位和立即向主管部门报告两项义务。已告知但未立即报告，只命中报告缺项。未发现则两项均不触发。发现事实未明时，已履行的一项可排除缺项，履行未明或未履行的一项仍待核。 | `inspection_hazard_outcomes`、`inspection_hazard_channels` |
+| 54.1 | 生产、经营、使用单位须按规范向检验、检测机构及其人员提供相关资料和必要条件。只交资料不足，两项齐备也不能证明检验方遵守技术规范。资料真实性责任另核。 | `inspection_unit_cooperation`、`inspection_cooperation_limits` |
+
+以上只核所列要件，不据此授予从业许可或认定立法缺陷。抽取规则与模型的独立对照及法学复核待完成。
+
+---
+
+## 特种设备出租前后的安全条件与义务分配
+
+模块 `CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety`，命名空间 `CnLaw.Semantics.Social.SpecialEquipment.LeasingSafety`。
+
+[《中华人民共和国特种设备安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html)（`cn_06_022`），2013-06-29 通过并公布，2014-01-01 施行。2026-12-19 核对市场监管总局文本，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/特种设备安全法` 一致。检索未发现 2026-08-28 后通过的修订或修改决定。
+
+| 条.款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 22.1 | 其他单位承接电梯安装、改造或修理，须有制造单位委托和相应许可。即使受托人无证，已委托的制造单位漏做安全指导、监控、按规范校验或调试中任一项，仍会检出缺项。 | `lift_contractor_route`, `lift_maker_omission` |
+| 26.1 | 同一缺陷须因生产原因造成、危及安全且具有同一性，才同时触发生产单位立即停产和主动召回义务。无需先有行政命令。 | `equipment_recall_trigger` |
+| 28.1 | 无许可生产、国家明令淘汰、已经报废、未按规范维保、未经检验或检验不合格，任一项足以禁止出租单位出租。 | `unsafe_lease_grounds` |
+| 29.1、28.1 | 出租期间分别查使用管理与维保。某项另有法律规定或有效约定即排除该项默认由出租单位承担的规则。即使另约维保，维保不合规仍禁租。 | `lessor_default_exceptions`, `maintenance_agreement_no_waiver` |
+| 32.1、32.2 | 使用单位应选用取得许可生产并经检验合格的设备。淘汰、报废各自独立触发禁用。 | `equipment_use_requirements`, `equipment_use_prohibitions` |
+| 28.1、32.1、32.2 | 排除全部禁租事由等价于满足使用的两项正面条件、排除两项禁用事由且维保合规。即使许可和检验均满足，淘汰仍同时禁租、禁用。 | `equipment_lease_use_bridge`, `phased_out_even_if_passed` |
+| 34.1 | 使用单位已建岗位责任、隐患治理、应急救援三类制度仍需制定操作规程。“等”保留其他制度要求。 | `equipment_management_minimum` |
+
+各判断按表列主体和活动分别适用。某一事实证据不足或相互矛盾时输入未定。仅缺检验记录不能断定未经检验。确认未检或检验不合格时，检验合格条件均为否。已有独立禁租事由时，其余事实未定不影响禁租。
+
+跨条只比同一时点的设备条件。模型不指定替代义务人，不裁判约定效力、处罚或整体安全性，也不核制造单位自行施工、行政责令召回及实际安全运行。
 
 ---
 
@@ -35157,6 +35671,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 公共机构用能与节能目录的不同作用
+
+模块 `CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport`，命名空间 `CnLaw.Semantics.Ecology.EnergyCatalogues.ProcurementAndSupport`。
+
+[《中华人民共和国节约能源法》](https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673623.shtml)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)自2018-10-26公布施行。[2026-08-28现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列明该版。2026-12-19检索此后修改、废止决定，未发现新版通过或废止。所引条款逐款核对生态环境部网页，与固定镜像 `lexifina/china-law@8cfb75cf/法律/节约能源法` 一致。
+
+| 条.款 | 条件与边界 | 证明 |
+| --- | --- | --- |
+| 50.1 | 公共机构加强管理与用能系统运行达标分别核实。只证实达标，管理情况未知，整体待核。 | `energy_system_duties` |
+| 50.2 | 分别检查按规定审计和依结果采取能效措施。审计程序有瑕疵仍可能有结果。未确认结果时，措施一项待核，审计判断不变。 | `energy_audit_sequence`、`energy_audit_subject` |
+| 51.1 | 公共机构拟采购用能产品或设备，分别查采购名录和国家明令淘汰。假设两项同时成立，保留优先依据和禁令，但不能落实优先。淘汰情况未知，已入录对象的优先顺位待核。 | `energy_purchase_scope`、`energy_listed_but_banned` |
+| 51.2 | 省级计入，省级以下不满足层级要求。政府采购监督管理部门须会同同级有关部门制定并公布名录。仅制定未公布，机关组合可以符合，程序仍不齐。 | `energy_procurement_authority`、`energy_procurement_evidence`、`energy_procurement_levels` |
+| 56 | 国务院管理节能工作的部门须会同国务院科技主管部门发布政策大纲。只确认牵头和发布，会同情况不明，程序待核。 | `energy_outline_team` |
+| 58.1 | 同一牵头部门须会同国务院有关部门制定并公布节能技术、节能产品推广目录。大纲已发布不能补足目录未公布。 | `energy_promotion_procedure`、`energy_outline_vs_roll` |
+| 61.1 | 生产或使用任一即可。节能技术或产品须列入第58条推广目录且需要支持。仅使用已入录产品，支持需要不明时待核，明确无需支持时不满足本款条件。 | `energy_support_routes`、`energy_support_exclusions`、`energy_cross_catalogue` |
+| 64 | 在第51条第2款的编制主体组合下，获证产品或设备应优先列入。编制时不要求已公布。即使获证，实际入录未知时仍不能确认第51条的优先采购依据。 | `energy_inclusion_stage`、`energy_certificate_not_listing` |
+
+各项均查同一对象、同一事项。单项缺证或证据冲突记未定。必要条件有一项明确为否就不满足，替代条件有一项成立即可。公共机构身份未确立时，第50条和第51条第1款不作个案判断。第51条第2款、第56条、第58条第1款只核程序要件，第64条编制主体组合未确立时，优先列入判断未定。未核审计期限、政策指导效果、项目组织、财政补贴或个案税额。
+
+[财库〔2019〕9号第1、2、6点](https://www.mof.gov.cn/gkml/caizhengwengao/wg201901/2019wg03/201907/t20190709_3293044.htm)自2019-04-01执行，改用品目清单和认证证书区分优先采购与强制采购。模型由外部核定法定名录状态，不将品目或证书单独换算为入录，不据此签发采购许可。入录与淘汰并存仅为合成检验，未认定现实冲突。
+
+---
+
 ## 能源信息义务的逐项排除与拒不改正罚款
 
 [《中华人民共和国能源法》](https://www.nea.gov.cn/2024-11/09/c_1310787187.htm)（2025-01-01 起施行的版本，`cn_07_024`）
@@ -35206,6 +35743,31 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 用能产品的标识、认证与企业内部用能
+
+[《中华人民共和国节约能源法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)于 2018-10-26 公布并施行。2026-12-19 核对市场监管总局全文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/节约能源法` 一致。检索 2026-08-28 后的修法决定，未发现本法新版或废止决定。[生态环境法典第 1242 条](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2026/art_e81fe47c6817477da98d33f96fdd11a3.html)列明的废止法律不含本法。
+
+模块 `CnLaw.Semantics.Ecology.EnergySaving.ProductAndUnitDuties`，命名空间 `CnLaw.Semantics.EnergySaving.ProductAndUnitDuties`。
+
+企业销售自己的用能产品，又在内部使用能源。认证能否替代能效标识？哪些内部义务取决于企业身份？各项按同一时点分别判断，身份可兼有。肯定和否定只针对表中所问条件，证据不足或冲突的单项事实记为未定。合取中一项明确为否即为否，析取中一项成立即成立。
+
+| 条款 | 核验边界 | 证明 |
+| --- | --- | --- |
+| 19(1) | 生产者或进口商对目录内产品负有义务。标注、说明、按规定向两部门共同授权的机构备案缺一不可。包装物和说明书任选一处说明即可。义务未确认时，履行待核。 | `energy_label_roles`、`energy_label_performance`、`energy_label_unconfirmed` |
+| 19(2) | 应标而未标即禁售。应标状态待核且未标时，禁售条件待核。该判断不要求销售者同时是生产者或进口商。 | `energy_unmarked_sale` |
+| 20(1) | 生产者或销售者可自愿申请。申请须符合规定，机构须获法定认可并从事该认证。仅有进口商身份不足。 | `energy_certification_route` |
+| 20(1) | 使用前须认证合格并随后获证。产品本体和包装物有明文依据，说明书未列入。认证未通过却称已获证时返回未定。 | `energy_certificate_location`、`energy_conflicting_certificate` |
+| 19(2), 20(1) | 同一产品已获证且可在包装物上使用认证标志，若应标而未标能效标识，仍触发禁售。 | `energy_certified_still_barred` |
+| 24(1) | 只查节能计划和节能技术措施的制定与实施。任一项只制定未实施，合并履行即为否。 | `energy_measures_joint` |
+| 25(1) | 分别输出目标责任制建立情况和对指定集体或个人的奖励义务。未建立制度仍须奖励取得节能成绩者。 | `energy_reward_independent` |
+| 26(1) | 节能教育和岗位节能培训均须定期开展。教育已定期开展而岗位培训待核，合并结果待核。 | `energy_training_both` |
+| 24–26 | 用能单位身份未确认时，三条的履行和奖励判断均待核。 | `energy_unit_unconfirmed` |
+| 28(1) | 能源生产经营单位向本单位职工无偿供能才命中第一项。任何单位实行能源消费包费制均命中第二项。特殊身份未确认仅使第一项待核，单位身份未确认则两项待核。 | `energy_supply_bars`、`energy_flat_rate_general`、`energy_supply_unconfirmed` |
+
+目录适用、应标状态、申请与备案合规性、获证次序、节能成绩、定期开展和包费制性质均从外部核定。第 19 条第 2 款仅查禁售句，第 20 条仅查第 1 款的申请及真实标志使用依据。未列明的位置不能据此直接判为违法。第 24 条不推断实际降耗，第 25 条不判断奖励是否已发放。未确认包括明确不属该主体和身份待查，两者均不作履行评价。未据这些边界认定法律缺陷或解释冲突。
+
+---
+
 ## 固定资产投资项目与重点用能单位的节能管理
 
 [《中华人民共和国节约能源法》](https://www.mee.gov.cn/ywgz/fgbz/fl/201811/t20181114_673623.shtml)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)自2018-10-26施行。2026-12-17逐段核对生态环境部网页，所引本法文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/节约能源法` 一致。检索2026-08-28以来的修改决定，未发现本法另行修订或废止。[2026-11-06修改十五部法律的决定](https://www.sh.msa.gov.cn/hsfg/content.jspx?cid=5FF7C5BF513041BEE0630B4F0AC65B5F)未涉及本法。
@@ -35226,6 +35788,49 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 82 | 未按规定报送或内容不实，应责令限期改正。罚款条件还须实际责令且逾期未改。无责令却记录逾期时，罚款条件未定，仍单查限改事由。 | `response_steps`、`inaccurate_report`、`fine_conditions` |
 
 合成例中，项目达标但应审未审，仍受规章程序限制。两项依据可并行，未据此认定法律冲突。按同一项目、同一单位分别核实证据，冲突的单项证据传未定。第52条的单位总量用非负整数分子和正整数分母表示，不套用项目审查门槛。重点身份未确证时，不评价第53、55条履行和第82条责任。其他报送瑕疵与不实内容另行取证，不逐项判断报告内容、计算期限或裁定罚额。第35、36、37、79、80条见[建筑节能专题](mapping/ecology/building-efficiency.md)。
+
+---
+
+## 节能规划、交通运输监管与公共机构履责
+
+模块 `CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties`，命名空间 `CnLaw.Semantics.Ecology.EnergyPlanning.SectorDuties`。
+
+[《中华人民共和国节约能源法》](https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/flfggz/fl/202004/t20200415_3727784.htm)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)自2018-10-26公布之日起施行修正文本。2026-12-19核对北京市发展和改革委员会所载文本，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/节约能源法` 一致。检索2026-08-28以后的决定，未见本法另行修改、修订或废止。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 34.2–3 | 县级以上地方建设主管部门在辖区内负监管职责。已编制但未会同同级节能部门，编制程序不满足要求。规划是否包括既有建筑节能改造计划另查。 | `building_energy_plan_checks`、`building_energy_solo_draft` |
+| 41.1–2 | 逐个交通运输领域核对国务院有关交通运输主管部门的职责。监管依据成立时，已制定规划但国务院节能部门参与情况不明，会同制定仍待核。 | `transport_energy_competence`、`transport_energy_joint_requirement` |
+| 46.1–2 | 营运车船不符合适用燃料消耗量限值标准时不得用于营运。是否达标未明，禁令未决，主管部门的检测监管职责仍可确定。达标不等于取得营运许可。 | `carrier_fuel_bar_and_oversight`、`carrier_fuel_unknown_test` |
+| 47.2 | 国家机关、事业单位、团体组织任一类别与财政性资金使用须同时成立。部分使用即可。同一口径同时认定全部和部分使用，资格未决。 | `energy_public_body_criteria`、`energy_partial_funding` |
+| 48 | 国务院或县级以上地方政府机关事务管理机构会同同级有关部门制定、组织实施本级规划，两项分别查。一般建筑规划列有改造计划，不能替代本规划中的公共机构既有建筑节能改造计划。 | `institution_energy_plan_scope`、`distinct_energy_retrofits`、`energy_office_affiliation` |
+| 49.1 | 确认公共机构资格后，分别核年度目标、实施方案、计量、监测和报告。实际报送、上年度能源消费状况、本级政府机关事务管理机构三项须同时满足。部分使用财政性资金的事业单位送错机构，其他四项评价不变。 | `energy_annual_outside`、`energy_annual_components`、`energy_partial_wrong_recipient` |
+| 49.2 | 同一层级范围内，机关事务管理机构按管理权限会同同级有关部门制定本级定额。财政部门制定支出标准须依据该定额。缺少会同，即使财政部门实际采用该定额，两环节也未全部满足。 | `energy_quota_two_roles`、`energy_quota_missing_peer` |
+
+模型区分职责范围和履行情况。主体或事项不符、范围未明时，对该主体的履行评价保留未决。同一机关事务管理机构同时被认定隶属中央和地方时，规划和定额两处对该机构的评价均未决。报送要件中一项明确不满足，其他项未知也不能使本次报送合格。
+
+辖区、适用的燃料消耗标准、会同事实和报告年度均由外部核定。定额核查针对送核的本级定额与支出标准，草案可显示依据，但不能证明标准已制定。证明不判断文件效力、迟延、处罚或具体标准制定机关。
+
+---
+
+## 节能监管、地方标准与用能限制
+
+模块 `CnLaw.Semantics.Ecology.EnergyStandards.SupervisionAndLimits`，命名空间 `CnLaw.Semantics.EnergyStandards`。
+
+[《中华人民共和国节约能源法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html)（`cn_07_011`）按[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)自公布日 2018-10-26 施行。2026-12-19 核对市场监管总局网页，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/节约能源法` 一致。[有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列至 2018 年修正。检索 2026-08-28 后的修改决定，未发现新版通过或废止。[2026-11-06 修改十五部法律的决定](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html)未涉及本法。
+
+条款以“条.款”标注。各行只核所列问题。事实不明或证据冲突记待核，某项禁令未命中不表示取得许可。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 10.2 | 县级以上地方政府有关部门只对职责内事项负责。未接受同级节能主管部门指导不消灭职责。主体不符或未明时两项待核，职责未确认时不评价接受指导情况。 | `energy_local_mandate` |
+| 12.2 | 履行节能监管职责且相对人为监管对象时即禁止收费。未收与是否收费不明分别使实际违反为否、待核。实际履职须单独查明。 | `energy_fee_conditions` |
+| 13.4 | 省级地方节能标准严于适用的强制性国家标准、行业标准且本法无特别规定时，须由省级政府报经国务院批准。仅报未获批不算完成。确认未报却记载该次获批，完成情况待核。 | `energy_approval_exception` · `energy_submission_result` |
+| 14.2 | 省级建设主管部门根据本地实际，严于国家标准或行业标准之一即可满足该款制定条件。已制定后分查向国务院标准化主管部门和建设主管部门备案，两处缺一即未齐。一般报批例外已确认时，仍可能少一处备案。 | `energy_building_basis` · `energy_dual_filing` · `energy_special_filing` |
+| 16.2 | 对适用限额的生产单位，用同一单位、共同正分母的分子比较实际单位产品能耗和限额。恰等与低1均未超过，高1才超过。限额为0时自然数减法止于0。缺值或不可比时两项待核。超限已知而部门权限未确认时，只确定超限，责令限期治理仍待核。 | `energy_quota_comparison` · `energy_quota_neighbors` · `energy_quota_missing` |
+| 17.1 | 生产、进口、销售用能产品或设备的禁令以明令淘汰或强制能效不达标为由。使用禁令只列明令淘汰的用能设备和生产工艺。设备不达标但淘汰状态未知时，前者成立，后者待核。类别未知则两项待核，兼具属性逐类核。 | `energy_object_bars` · `energy_equipment_split` · `energy_category_missing` |
+
+第13条的比较基准、本法是否另有规定均由外部核定。第14条的备案事实不自动证明第13条例外成立。第16条不设具体治理天数，第17条的设备能效另查，不能用生产单位超限替代。这里没有认定立法缺陷。
 
 ---
 
