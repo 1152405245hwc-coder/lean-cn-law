@@ -2905,6 +2905,13 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Lawyer.Practice.separate_limits
 #print axioms CnLaw.Semantics.Lawyer.Practice.specialist_iff
 #print axioms CnLaw.Semantics.Lawyer.Practice.witness_route
+-- CnLaw.Semantics.Administrative.Licensing.HearingRoutes
+#print axioms CnLaw.Semantics.Administrative.Licensing.HearingRoutes.duties_iff
+#print axioms CnLaw.Semantics.Administrative.Licensing.HearingRoutes.public_route_iff
+#print axioms CnLaw.Semantics.Administrative.Licensing.HearingRoutes.request_and_notice_boundaries
+#print axioms CnLaw.Semantics.Administrative.Licensing.HearingRoutes.timely_iff
+#print axioms CnLaw.Semantics.Administrative.Licensing.HearingRoutes.timing_exact
+#print axioms CnLaw.Semantics.Administrative.Licensing.HearingRoutes.workdays_exact
 -- CnLaw.Semantics.Administrative.Licensing.Intake
 #print axioms CnLaw.Semantics.LicenseIntake.acceptance_origin
 #print axioms CnLaw.Semantics.LicenseIntake.awaiting_iff
@@ -3523,6 +3530,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Passport.Issuance.temporary_iff
 #print axioms CnLaw.Semantics.Passport.Issuance.unknown_end
 #print axioms CnLaw.Semantics.Passport.Issuance.unknown_start
+-- CnLaw.Semantics.Administrative.Passport.IssuanceEvidence
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.combined_pending_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.completion_clock_alone
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.damage_requires_unusability
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.employment_return_clock
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.expired_with_end_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.invalidity_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.missing_does_not_replace_declaration
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_declaration_ground_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_replacement_ground_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.temporary_excluded_iff
+#print axioms CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.unresolved_without_end_iff
 -- CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 #print axioms CnLaw.Semantics.CivilAirDefense.Peacetime.approval_without_performance
 #print axioms CnLaw.Semantics.CivilAirDefense.Peacetime.budget_split

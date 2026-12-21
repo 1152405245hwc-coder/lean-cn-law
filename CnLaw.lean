@@ -299,6 +299,7 @@ import CnLaw.Semantics.Administrative.IntangibleHeritage.Transmission
 import CnLaw.Semantics.Administrative.Lawyer.FirmFormation
 import CnLaw.Semantics.Administrative.Lawyer.FirmFormationEvidence
 import CnLaw.Semantics.Administrative.Lawyer.Practice
+import CnLaw.Semantics.Administrative.Licensing.HearingRoutes
 import CnLaw.Semantics.Administrative.Licensing.Intake
 import CnLaw.Semantics.Administrative.Licensing.LicenseRevocation
 import CnLaw.Semantics.Administrative.Licensing.LicenseWithdrawal
@@ -331,6 +332,7 @@ import CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties
 import CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle
 import CnLaw.Semantics.Administrative.OverseasDiplomaticPersonnel.Posting
 import CnLaw.Semantics.Administrative.Passport.Issuance
+import CnLaw.Semantics.Administrative.Passport.IssuanceEvidence
 import CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 import CnLaw.Semantics.Administrative.PeoplePolice.Appointment
 import CnLaw.Semantics.Administrative.PeoplePolice.Powers

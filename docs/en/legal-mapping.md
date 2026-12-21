@@ -27041,6 +27041,31 @@ The list is exhaustive. An empty list means no other persons after checking. Rep
 
 ---
 
+## Must the authority hold a licensing hearing if the applicant requests it on day six?
+
+The [Administrative Licensing Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_3f97055b34d241dbaba5d4a81757901f.html) (cn_04_043) took effect on 2004-07-01. This model uses the revision effective 2019-04-23.
+
+Module `CnLaw.Semantics.Administrative.Licensing.HearingRoutes`, namespace `CnLaw.Semantics.Administrative.Licensing.HearingRoutes`.
+
+The record distinguishes confirmed absence, a verified filing with its elapsed count, and unresolved evidence. These are evidence states used for the calculation.
+
+If a law, regulation or rule already requires a hearing, the authority must still announce and hold it. In another case, the licence directly affects substantial interests between the applicant and another person. The applicant requests a hearing on day six, but the interested party requests one on day five from their own notice. The latter triggers the duty to organize a hearing within twenty days.
+
+| Provision | Separate checks | Theorem |
+|---|---|---|
+| Article 46 | Apart from express mandates, a major matter involving the public interest triggers announcement and a hearing when the authority considers a hearing necessary. | `public_route_iff` |
+| Article 47(1) | Check the five-day period for each person. Confirmed absence of a request to date is distinct from an unresolved record and does not establish loss of the right. | `timely_iff` |
+| Articles 46 and 47(1) | Directly affected substantial interests require advice of hearing rights before the decision. Either person's timely request then triggers the twenty-day duty. Concurrent grounds do not imply two hearings. | `duties_iff` |
+| Article 82 | Deduct verified nonworking days including statutory holidays for the authority. Missing records or exclusions exceeding elapsed days give an unresolved result. Equal counts give zero. | `workdays_exact` |
+| Articles 47(1) and 48(1)(i) | Twenty-two days less two meets the organization limit. Eight days of notice less two leaves six working days, short of seven. Announcing the schedule separately depends on necessity. | `timing_exact` |
+| Articles 46–48 | A second person filing on day five can trigger the duty despite a day-six request. Organization time and notice lead time are checked separately. | `request_and_notice_boundaries` |
+
+The model covers one applicant and one interested party. A confirmed route suffices even if the other is unresolved. Supply each request interval counted from that person's notice under the applicable rule. Uncertain notice, chronology or counting rules stay unresolved. Article 82 governs the authority's periods here.
+
+Timing checks concern an Article 47 duty already triggered, a hearing already organized and notice already given to one required recipient. The endpoints, adjusted calendar and inclusion of time and place in the notice are verified externally. Failure to notify, costs, remaining procedures and validity of the final decision require separate review.
+
+---
+
 ## Administrative penalties, grounds for non-imposition and decision procedures
 
 [Administrative Penalty Law of the People's Republic of China](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html) (national identifier `cn_04_026`). The [NPC list of laws in force](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=11) records the 2021 revision. Revised on 2021-01-22, effective 2021-07-15 under Article 86. The relevant provisions in the fixed mirror match the text published by the Ministry of Industry and Information Technology.
@@ -30522,6 +30547,32 @@ The [Nuclear Safety Law of the People’s Republic of China](https://www.mee.gov
 Each inquiry concerns the same matter and checks identity, conduct and objective conditions separately. An inapplicable or unconfirmed actor receives no performance finding. Unresolved conflicting evidence is recorded as unknown. One confirmed failure defeats a conjunction and one established alternative suffices for a disjunction. Otherwise insufficient evidence leaves the result open.
 
 An existing topic handles the Article 43 licensing exemption. These checks do not establish actual delivery, closure, transfer or release from responsibility. They set no day limit for timely delivery and do not infer permanent retention from present storage. Suitability, technical compliance, accounting rules and use of funds require external evidence. Article 48(2) covers only the first sentence, without deciding cost allocation or rulemaking authority. The comparisons test potential modeling errors and establish no legislative defect.
+
+---
+
+## Passport replacement, cancellation and two time-limited grounds for refusal
+
+[Statutory text](https://www.nia.gov.cn/n741440/n741547/c1014017/content.html) (edition effective 2007-01-01, `cn_04_048`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence`.
+
+A lost passport can support an application and trigger a duty to declare it void before anyone verifies the actual declaration. Separate clocks run from completion of a criminal sentence and return after deportation. Current grounds for refusal are checked independently.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 11](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L15) | All alternatives must fail. The damage route fails when either damage or inability to use the passport is excluded. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_replacement_ground_iff` |
+| [Art. 11](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L23) | For a damaged passport with no other grounds, inability to use it determines all three outcomes. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.damage_requires_unusability` |
+| [Art. 16](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L28) | Lost, stolen, loss of nationality and other supported grounds must all be excluded to negate the declaration ground. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.no_declaration_ground_iff` |
+| [Art. 16](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L33) | All four grounds, including an actual declaration, must be excluded to negate paragraph 2. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.invalidity_excluded_iff` |
+| [Art. 16](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L38) | Loss or theft supports both an application and a declaration. With other invalidity grounds excluded, the actual declaration alone controls the invalidity test. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.missing_does_not_replace_declaration` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L45) | With valid dates in order and no individual end date, the period after the six-month limit through the three-year limit remains unresolved. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.unresolved_without_end_iff` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L53) | A supplied end date must be valid, within the statutory range and strictly earlier than the check date to establish expiry. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.expired_with_end_iff` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L61) | Each route needs either an excluded event or an expired period. Both routes must fail to exclude the temporary bar. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.temporary_excluded_iff` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L68) | With a qualifying criminal punishment and no qualifying returns, only the completion clock matters. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.completion_clock_alone` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L74) | With the punishment ground excluded, return for illegal employment selects the return clock regardless of the two other return grounds. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.employment_return_clock` |
+| [Art. 13](../../CnLaw/Semantics/Administrative/Passport/IssuanceEvidence.lean#L80) | The combined result is pending when neither ground is established and at least one is unresolved. | `CnLaw.Semantics.Administrative.Passport.IssuanceEvidence.combined_pending_iff` |
+
+Article 11 concerns grounds to apply. Article 16 covers the stated grounds for invalidity. The Article 14 model uses inclusive calendar periods and one event of each type. The individual end date is external. Clearing these refusal tests does not establish a duty to issue a passport.
 
 ---
 
