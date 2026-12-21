@@ -991,6 +991,7 @@ import CnLaw.Semantics.Criminal.GeneralProvisions.Applicability
 import CnLaw.Semantics.Criminal.GeneralProvisions.CapacityLeniency
 import CnLaw.Semantics.Criminal.GeneralProvisions.CriminalPrincipalScope
 import CnLaw.Semantics.Criminal.GeneralProvisions.Inchoate
+import CnLaw.Semantics.Criminal.GeneralProvisions.SpatialJurisdiction
 import CnLaw.Semantics.Criminal.GeneralProvisions.SurrenderAndMerit
 import CnLaw.Semantics.Criminal.Sentencing.CommutationParole
 import CnLaw.Semantics.Criminal.Sentencing.CriminalConfiscation
