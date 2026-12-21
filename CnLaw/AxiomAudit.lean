@@ -16512,6 +16512,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Fisheries.Licensing.special_levels
 #print axioms CnLaw.Semantics.Fisheries.Licensing.vessel_requirements
 #print axioms CnLaw.Semantics.Fisheries.Licensing.zone_iff
+-- CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.early_application_excluded_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.eligibility_failed_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.eligibility_passed_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.foreign_breach_excluded_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.inspection_breach_excluded_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issuer_insufficient_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issuer_sufficient_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.local_check_failed_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.missing_nationality_pending
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.outside_zone_excluded_iff
+#print axioms CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.terms_failed_iff
 -- CnLaw.Semantics.Ecology.IslandProtection.PlanningAndWorks
 #print axioms CnLaw.Semantics.IslandProtection.PlanningAndWorks.application_iff
 #print axioms CnLaw.Semantics.IslandProtection.PlanningAndWorks.approval_does_not_displace_ban
@@ -25736,6 +25748,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.supporter_evidence
 #print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.yield_despite_default
 #print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndRelief.yield_eq_contracted_land
+-- CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.change_application_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.change_refusal_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.contact_lapse_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.contact_trigger_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.cultivation_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.delegation_changes_only_performance
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.education_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.excessive_labor_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.interference_negated_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.refusal_negated_in_scope_iff
+#print axioms CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.sibling_obligation_negated_iff
 -- CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance
 #print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.asset_iff
 #print axioms CnLaw.Semantics.Social.ElderSupport.HousingAndPerformance.delegation_iff

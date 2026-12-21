@@ -35027,6 +35027,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 家庭赡养、婚姻变化与调解中批评教育的证据界限
+
+[《中华人民共和国老年人权益保障法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_3c63a2ea4deb48c3810cfe7390a591e8.html)（2018-12-29 起施行的版本，`cn_06_012`）
+
+模块与命名空间均为 `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence`。
+
+家庭成员关系还没有核清，能否认定联系义务不成立？已经查实住房纠纷，能否直接断定须对家庭成员进行批评教育？
+
+分别检验主体资格、义务是否触发、履行是否欠缺。主体未经确认时保留待核，进入适用范围后再判断哪些反证足以排除所查条件。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第17条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L14) | 委托耕种 | 赡养人身份确定后，非承包田地或两种耕种方式皆被排除，才否定本项。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.cultivation_negated_iff` |
+| [第17条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L20) | 收益与履行分开 | 承包田地确定、未亲耕时，耕种履行随委托证据变化，收益归属不变。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.delegation_changes_only_performance` |
+| [第18条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L25) | 联系义务范围 | 仅在家庭成员身份成立且分开居住被否定时，排除本款联系义务。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.contact_trigger_negated_iff` |
+| [第18条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L29) | 经常联系 | 家庭成员未分居或确有经常联系，均排除本款所查的履行欠缺。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.contact_lapse_negated_iff` |
+| [第19条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L34) | 拒养理由 | 须已确认赡养人身份，且放弃继承和其他理由下的拒养均被排除。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.refusal_negated_in_scope_iff` |
+| [第19条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L42) | 力不能及的劳动 | 对已确认的赡养人，无要求或劳动未超出能力均可排除所查禁止行为。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.excessive_labor_negated_iff` |
+| [第21条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L47) | 婚后生活干涉 | 已确认亲属身份时，事项不属婚后生活或干涉被排除，才否定本项。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.interference_negated_iff` |
+| [第21条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L52) | 婚姻关系变化 | 已有义务且未发生婚变，排除本款的婚变情形。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.change_application_negated_iff` |
+| [第21条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L56) | 因婚变拒养 | 原义务和婚变均须确认，才能根据拒养反证排除这一禁止行为。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.change_refusal_negated_iff` |
+| [第23条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L61) | 成年弟妹的扶养 | 弟妹身份确认后，曾受扶养、成年、能力、兄姐无赡养人中任一被否定即排除。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.sibling_obligation_negated_iff` |
+| [第75条](../CnLaw/Semantics/Social/ElderFamily/SupportAndReliefEvidence.lean#L72) | 调解中的批评教育 | 已确认家庭关系和适格纠纷时，未在调解或没有过错均可否定该义务的触发。 | `CnLaw.Semantics.Social.ElderFamily.SupportAndReliefEvidence.education_negated_iff` |
+
+限已确认的老年人与同一家庭关系。婚姻变化一项为否，只表明没有查实的变化可适用该项规则，不能据此推定赡养义务消灭。经常联系、负担能力和过错均须另核。
+
+---
+
 ## 赡养人拒养时，弟妹是否必须扶养，老年人能否直接起诉？
 
 模块 `CnLaw.Semantics.Social.ElderFamily.SupportAndRelief`，命名空间 `CnLaw.Semantics.Social.ElderFamily.SupportAndRelief`。
@@ -37762,6 +37790,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 | 17.1 | 生产、进口、销售用能产品或设备的禁令以明令淘汰或强制能效不达标为由。使用禁令只列明令淘汰的用能设备和生产工艺。设备不达标但淘汰状态未知时，前者成立，后者待核。类别未知则两项待核，兼具属性逐类核。 | `energy_object_bars` · `energy_equipment_split` · `energy_category_missing` |
 
 第13条的比较基准、本法是否另有规定均由外部核定。第14条的备案事实不自动证明第13条例外成立。第16条不设具体治理天数，第17条的设备能效另查，不能用生产单位超限替代。这里没有认定立法缺陷。
+
+---
+
+## 捕捞发证、持证作业与船检顺序的否定条件
+
+[《中华人民共和国渔业法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202609/t20260908_1165306.shtml)（2026-05-01 起施行的版本，`cn_07_004`）
+
+模块与命名空间均为 `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence`。
+
+用船情况未查清而缺少船证，是否足以否定许可条件？地方发证时，若与上级限额不符，申请材料仍待查会改变判断吗？
+
+第31至36条区分船网工具指标、发证层级、他国管辖海域批准、许可条件、地方限额、证载要求、核定航区与下水前检验。无船例外只涉及船证。无证和发证情况未查明分别处理。
+
+| 条文 | 场景 | 核验边界 | Lean 定理 |
+| --- | --- | --- | --- |
+| [第31条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L15) | 船网工具指标 | 确认无需指标或申请检验前已取得指标，才排除此项顺序违反。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.early_application_excluded_iff` |
+| [第32条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L20) | 发证层级不足 | 确无证、县级证遇规定渔场或公海、省级证遇公海，恰好穷尽层级检查为否的情形。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issuer_insufficient_iff` |
+| [第32条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L31) | 发证层级足够 | 中央证满足本项，省级证须排除公海，县级证还须排除规定渔场。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.issuer_sufficient_iff` |
+| [第32条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L42) | 他国管辖海域 | 排除在他国管辖海域作业或确认已获法定批准，才排除此项违反。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.foreign_breach_excluded_iff` |
+| [第33条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L47) | 许可条件齐备 | 确认不用船或三证齐备，另须渔具、方法和其他条件全部符合。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.eligibility_passed_iff` |
+| [第33条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L57) | 许可条件欠缺 | 船证欠缺只有确认用船时才足以否定。渔具、方法或其他条件不符均可独立否定。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.eligibility_failed_iff` |
+| [第33条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L67) | 地方发证限额 | 上级限额不符独立否定地方检查，不依赖用船或材料能否查清。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.local_check_failed_iff` |
+| [第33条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L76) | 用船待查 | 用船待查、国籍证书确认欠缺、其余非船证条件满足时，许可条件待核，限额不符仍否定地方检查。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.missing_nationality_pending` |
+| [第34条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L83) | 证载要求 | 含其他证载要求在内，任一项确认违反就否定本项符合性，反之亦然。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.terms_failed_iff` |
+| [第35条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L89) | 核定航区 | 航行、作业两方面均确认未越区才排除这项违反。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.outside_zone_excluded_iff` |
+| [第36条](../CnLaw/Semantics/Ecology/Fisheries/LicensingEvidence.lean#L94) | 下水或作业前检验 | 至少命中一类船舶且事前已经检验合格，才否定检验顺序违反。 | `CnLaw.Semantics.Ecology.Fisheries.LicensingEvidence.inspection_breach_excluded_iff` |
+
+捕捞许可检查限于应持证作业，个人娱乐性垂钓或手工采集零星获得水产品的情形须先按第32条第6款排除。其他许可条件、渔场和海域归属、限额与检验事实由外部核实。合格判断只涵盖各项所问条件，不决定具体权限、批准或处罚。
 
 ---
 
