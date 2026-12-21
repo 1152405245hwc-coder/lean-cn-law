@@ -6669,6 +6669,27 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 地方政府与街道办事处可以依据谁的交办办理工作？
+
+模块 `CnLaw.Semantics.Constitutional.LocalOrganization.AssignmentsAndCoordination`，命名空间 `CnLaw.Semantics.LocalOrganization.AssignmentsAndCoordination`。
+
+[《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》](https://www.xinhuanet.com/politics/2022-03/12/c_1128462891.htm)（`cn_02_001`）于 2022-03-11 第六次修正，[2022-03-12 施行](https://www.court.gov.cn/zixun/xiangqing/350581.html)。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf)列此版。2026-12-19 检索 2026-08-28 以后的修改决定，未见本法新修订。[2026-11-06 修改十五部法律的决定](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html)未涉及本法。所引原文与固定镜像 `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法` 一致。
+
+| 条款 | 核验条件与边界 | 证明 |
+| --- | --- | --- |
+| 73(1)(11) | 县级以上含县级。事项须属本条其他事项，交办方须为上级国家行政机关，还要确有交办。承办主体不符或未核时待定。 | `county_assignment_test`、`county_actor_unverified` |
+| 76(1)(7) | 乡、民族乡、镇政府办理本条其他事项须核上级人民政府交办。分别考察县与镇，若只确认上级国家行政机关身份，其余条件成立，县的依据成立，镇的依据待核。 | `township_assignment_test`、`assignment_origin_contrast` |
+| 80(1) | 县级以上地方政府拟共同建立区域协同发展工作机制，须核国家区域发展战略依据、地方实际需要、共同建立及跨行政区划。未核第二款的上级政府职责。 | `regional_mechanism_test` |
+| 81 | 县级以上地方政府拟设指挥协调机制，要查事件重大性、应对需要和跨部门安排。同一县内可以满足这些条件，同时不满足第80条的跨区划条件。 | `emergency_mechanism_test`、`local_emergency_without_crossing` |
+| 86 首分句 | 街道办事处在辖区内办理派出它的政府交办的工作。公共服务、公共管理、公共安全明列，其他工作须另核是否纳入。仅有交办不能替代派出关系。 | `street_assignment_test`、`street_assignment_actor`、`street_assignment_limits` |
+| 88 | 乡、民族乡、镇政府和街道办事处根据实际情况建立居民列席有关会议的制度。核对实际情况依据、居民身份及会议关联。没有交办也可满足本条。 | `resident_attendance_test`、`street_attendance_without_assignment` |
+
+每次核对一条职权或授权依据。先在外部核实机关、层级、隶属关系及事项分类。主体不符、身份缺证或记录矛盾时，主体输入留空，结果待定。主体符合后，必要条件有一项明确不成立即否定该路径，全部成立才肯定，其余待定。第86条工作类别未知时，不能用其他工作的归入证据替代分类。
+
+模型不判断工作是否完成、机制是否必须或已经建立、街道执法权限或居民个人列席权。第73、76条只查末项，其他列举职权另核。[政府组成、决策与机构设置专题](https://github.com/lean-cn-law/lean-cn-law/pull/2854)处理第70、72、77、78、79、83、85条。
+
+---
+
 ## 地方政府的组成、决策与机构设置
 
 模块 `CnLaw.Semantics.Constitutional.LocalOrganization.GovernmentStructure`，命名空间 `CnLaw.Semantics.LocalOrganization.GovernmentStructure`。
@@ -6712,6 +6733,27 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 | 各条 | 主体不符或未核实时，各入口均返回待核。 | `oversight_unverified_capacity` |
 
 相互冲突的同一事实按待核输入。其他事实中，已知不满足的必要条件可排除该路径，独立充分的根据可确认该条件。全体会议是否决定由外部核实，未重复判断会议人数或表决效力。这里的询问不涉及质询案，特定问题调查也不判断罢免案处理。
+
+---
+
+## 地方人大监督中，谁能提议调查，哪些报告须分别核实？
+
+模块 `CnLaw.Semantics.Constitutional.LocalOrganization.Oversight`，命名空间 `CnLaw.Semantics.LocalOrganization.Oversight`。
+
+[《中华人民共和国地方各级人民代表大会和地方各级人民政府组织法》](https://www.hnrd.gov.cn/content/2022/03/15/11012496.html)（`cn_02_001`）于 2022-03-11 第六次修正并公布，[2022-03-12 施行](https://www.court.gov.cn/zixun/xiangqing/350581.html)。2026-12-19 核对湖南人大网全文，所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/地方各级人民代表大会和地方各级人民政府组织法` 一致。检索 2026-08-28 后的修改决定，未见本法新修订。
+
+| 条.款 | 核验边界 | 证明 |
+| --- | --- | --- |
+| 57.1 | 代表资格审查委员会须审查代表选举是否符合法律规定。只核选举材料而未查合法性，不能认定完成该项审查。 | `credentials_review_scope` |
+| 58.1 | 主任会议未提议时，书面联名人数至少为全体常委会组成人员的五分之一，非整数向上取整。全体 25 人时，4 人不足，5 人和 6 人均足。主任会议提议情况不明时，足额联名仍成立。 | `inquiry_written_fifth`, `inquiry_unverified_chair`, `inquiry_adjacent_counts` |
+| 58.1 | 主任会议可独立提议。缺数、总数为零或联名数超过总数时，仅联名途径未定。提议成立后仍须全体会议决定组织，明确未同意时两步合看不成立。 | `inquiry_chair_independent`, `inquiry_missing_counts`, `inquiry_inconsistent_counts` |
+| 58.3 | 调查委员会应向本级常委会提出报告。已报但拟议决议未依据该报告时，报告义务已履行，决议依据不成立。作决议属可选。 | `inquiry_resolution_basis` |
+| 59.3 | 市辖区、不设区的市的人大常委会在街道设立工作机构后，分别核联系辖区代表和向常委会报告。可以已联系而未报告。 | `street_contact_and_report` |
+| 60.1 | 对县级以上地方人大常委会工作机构，核联系代表机制是否已建立并健全。即使有一次联系记录，缺少机制证据仍未定。 | `liaison_mechanism_test`, `street_contact_without_mechanism` |
+| 66.1 | 地方政府已公开信息时，依法、及时、准确缺一不可。已知不准确即不满足，其他两项成立而准确性未知则未定。 | `local_disclosure_criteria` |
+| 69.1 | 地方政府在县级以上且本级人大闭会时须向本级常委会报告。县级包括在内。已经报告仍触发义务，但不再属于尚未报告。公开信息不能替代报告证据。 | `recess_reporting_trigger`, `recess_reporting_outstanding` |
+
+主体身份与材料一致性由外部核定，适用性未确认时返回未定。调查提议只计同一特定问题、同一本级常委会的不同成员书面联名。表中各项分别取证，不从提议推定调查委员会已经成立，也不从合法性审查推定选举合法。机制是否健全、公开是否及时须另行评价。未核人选、其他街道职责、一般报告关系或逾期责任。未发现有依据的竞争解释或立法缺陷。
 
 ---
 
@@ -7783,6 +7825,58 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 仅剩约定禁转时，`money_cannotInvoke` 证明任何正整数分金额的金钱债权均不得以该约定对抗受让人，即使善意待核。受让人明知约定且已认定非善意，受让 10 万元货款债权（10,000,000 分）仍受保护。换成原本可转让的交货请求权，同一受让人不受第 2 款保护，善意受让人则受保护，善意待核时保留判断。善意由外部核定。`faith_changes_result_iff` 证明只有此类仅受约定限制的非金钱债权才会随善意状态改变结果。
 
 不受保护不等于转让无效。不得对抗受让人也不免除可能的违约责任。第 546 条通知效力另见 `DebtAssignmentNotice`。本专题不登记缺陷。
+
+---
+
+## 拍卖应价何时失去约束力，再拍后由谁补差
+
+模块 `CnLaw.Semantics.CivilCommercial.Auction.BidAndResale`，命名空间 `CnLaw.Semantics.Auction.BidAndResale`。
+
+[《中华人民共和国拍卖法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b0cc21115c3545a58f3c27cdea7912b3.html)（cn_03_011）于2015-04-24第二次修正，[修改决定](https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201508/t20150813_781236.html)自公布日起施行。2026-12-19核对市场监管总局正文，所引各款与固定镜像 `lexifina/china-law@8cfb75cf/法律/拍卖法` 一致。查阅[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)并检索2026-08-28以后的修改决定，未查到更新版本。
+
+| 条款 | 改变结论的事实 | 定理 |
+| --- | --- | --- |
+| 31 | 约定由委托人移交且已经成交，委托人才负本条向买受人移交的义务。实际履行另核。 | `auction_transfer_trigger` |
+| 32 | 公民、法人或其他组织须参加竞购。已确认不属三类与类别未核分开处理。未参加时，即使类别未知也不符合定义。 | `auction_bidder_scope` |
+| 36 | 应价时即禁止撤回。逐对比较后续应价，低1分或同价均不触发失效。高1分还须出自另一竞买人，身份未明则待核。 | `auction_offer_effect`, `auction_offer_neighbors` |
+| 38 | 竞买人须以最高应价购得标的。即使参加竞购并报出最高价，未购得仍不构成买受人。 | `auction_buyer_scope`, `auction_participant_to_buyer` |
+| 39.1 | 买受人应按约付款。未按约付款时有违约责任路径，拍卖人再拍还须征得委托人同意。同意待核时只有再拍路径待核。 | `auction_default_routes` |
+| 39.2 | 实际再拍后，原买受人负担首次双方应付佣金。缺少可比价格时补差待核。提供再拍成交价对却否认再拍或再拍未明时，两项均待核。 | `auction_resale_missing`, `auction_resale_unconfirmed`, `auction_resale_duties` |
+| 39.2 | 已再拍且两价确定时，补差额加再拍价等于两价较高者。再拍价低1分补1分，同价或高1分补0分。 | `auction_shortfall_exact`, `auction_shortfall_neighbors` |
+| 40.2 | 未按约受领且该笔保管费用由此产生，买受人才负担该笔费用。 | `auction_storage_causation` |
+| 40.1–2 | 未能按约取得时，买受人可向拍卖人或委托人要求承担违约责任。请求权不以保管费成立为条件，也不决定责任归属。 | `auction_claim_independent` |
+| 38 | 联查第39、40条时，先核是否为竞买人并以最高应价购得。任一不成立或未明，个案待核。两项均成立才分别判断付款、再拍、请求和保管费。 | `auction_review_unresolved`, `auction_review_routes` |
+
+表中小数点后表示款次。各项以同一标的和相应角色为对象。主体不明时先核身份，证据冲突的类别按未知输入。除身份定义和联查入口外，表中结论均以角色成立为前提。金额用整数分，未核定的应价不填零。逐对判断不能排除另有更高应价。
+
+第39条分别核对可选路径和实际再拍。仅有同意不能证明已再拍。首次佣金数额另核，不重复第57条的佣金标准。模型不判断救济能否并用、再拍程序瑕疵的后果或最终责任，未据此主张法律缺陷。
+
+---
+
+## 拍卖违法行为的责任主体与罚款基数
+
+模块 `CnLaw.Semantics.CivilCommercial.Auction.Enforcement`，命名空间 `CnLaw.Semantics.Auction.Enforcement`。
+
+[《中华人民共和国拍卖法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b0cc21115c3545a58f3c27cdea7912b3.html)（`cn_03_011`）原法自1997-01-01施行。[第二次修正决定](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/201508/t20150813_781236.html)于2015-04-24公布并施行。[2026-08-28现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列明该版。2026-12-19检索未见此后通过的新修订或废止决定。所用引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/拍卖法` 一致。
+
+| 条文 | 事实、后果与边界 | 定理 |
+| --- | --- | --- |
+| 60 | 实际经营且未经许可，触发取缔、没收违法所得和可并处罚款。所得核为零时，取缔条件仍成立，任何正额均超出倍数区间。所得待核时，数额判断待定。 | `auction_permit_test`, `auction_zero_gains` |
+| 62 | 拍卖人或其工作人员亲自竞买或委托代买，任一组合成立即触发对拍卖人的警告和可罚条件。情节严重才触发吊销营业执照。工作人员委托代买已证、严重性待核时，警告条件成立，吊销待定。 | `auction_insider_routes`, `auction_revocation_test` |
+| 63 | 拍卖人须自己组织该场拍卖且拍卖自己的物品或财产权利，才触发没收拍卖所得。仅有自有标的，组织者待核，结论待定。 | `auction_own_asset_test` |
+| 64 | 委托人亲自竞买或委托代买均可触发罚款裁量。成交价的30%是含本数上限。成交价3分时，拟罚1分已超限。未成交不填零。 | `auction_principal_routes`, `auction_price_ceiling`, `auction_price_neighbors` |
+| 65 | 仅首句。竞买人之间或竞买人与拍卖人之间恶意串通，且同一行为给他人造成损害，才触发拍卖无效及依法赔偿。损害待核时，即使恶意串通已证，两项共同条件仍待定。 | `auction_collusion_harm` |
+| 66 | 拍卖人须向同一方实际收取且所用比例违规，才满足可罚条件。只向委托人收取，只有买受人的报价比例违规，条件不成立。 | `auction_collection_test` |
+| 60、62、66 | 第60条取违法所得，第62、66条取拍卖佣金。按“以上”“以下”含本数，1至5倍均含端点。正基数两端各检验相邻1分。 | `auction_multiple_exact`, `auction_multiple_neighbors` |
+| 60、62、64、66 | 基数缺失时，对任何拟罚金额都保留数额未决。 | `auction_missing_bases` |
+
+### 如何读结果
+
+每次核同一事件。第11、22、23、30、37条和第四章第四节所涉适用范围由外部核实。主体不符、身份待核或证据冲突时，将适用范围标为否或未定，责任判断返回未定。范围已确认时，必要条件有一项明确为否即可否定该项触发，任选条件有一项成立即满足该组要求。其余证据不足的情形保留未定。否定本条触发不推导全面免责。
+
+金额以整数分输入，数额检验独立于责任判断。第64条用交叉相乘保留不足1分的界限。零基数只作算术比较。数额合限不表示应当处罚。第66条的佣金基数须另核，不以超收额代入。第57条已有佣金专题，第66条不重算返还额。第63、64条不重复全国审计的流拍算例。第65条后句的罚款要件未建模。
+
+[《拍卖监督管理办法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_d526ba7ddd9a4f978e73ca0b2abb3c63.html)第11、12、14条涉及市场监督管理部门执法，第15条规定自2017-11-01施行。模型沿用法律原文，不判个案管辖、裁量结果或实际执行。以上为规则在所述前提下的证明，未据此认定立法缺陷。
 
 ---
 
@@ -22072,6 +22166,27 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+## 证券开户、交收与证券服务中的客户保护
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.ClientProtection`，命名空间 `CnLaw.Semantics.SecuritiesSettlement.ClientProtection`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（cn_03_013）于2019-12-28修订公布，2020-03-01施行。[证监会法规库](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?navbarId=1&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335)列为现行有效。2026-12-19核对市场监管总局刊载文本，所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索全国人大网和政府网站，未检出2026-08-28后通过的本法修废决定。[2026-11-06修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+每次核对同一笔业务。主体或适用场景未获确认（包括明确不符）时，对该人的判断待核。其余事实分成立、否定、待核。必要条件已否定或备选条件已有一项成立时，其他未知事实不影响该项结论。下列各行只覆盖所述判断。
+
+| 条款 | 哪些事实会改变结果 | 公开定理 |
+| --- | --- | --- |
+| 第157条第1款首句 | 投资者委托证券公司交易即须通过证券公司向登记结算机构申请开户。已如此申请时，义务曾触发，申请环节无缺漏。未判断实际开户。 | `sec_account_route` |
+| 第158条第2款 | 登记结算机构提供净额结算时，须要求结算参与人按货银对付原则足额交付证券和资金，并提供交收担保。即使担保要求待核，已知未要求足额交付资金就足以认定要求不全。实际履行另查。 | `sec_delivery_content`、`sec_net_duty` |
+| 第159条 | 登记结算机构按业务规则收取的结算资金或证券须存入专门清算交收账户，禁止强制执行。拟议用途须按业务规则、交易已成交且用于该交易清算交收。未成交则用途越界，执行禁令仍在。 | `sec_use_limits`、`sec_asset_protection` |
+| 第160条第2款 | 逐项区分业务。证券投资咨询须经国务院证券监督管理机构核准，未经核准不得提供相关服务。其他证券服务须向该机构和国务院有关主管部门备案，少报一方即有缺漏。 | `sec_advice_entry`、`sec_filing_gap` |
+| 第161条第1款第2项及第2款 | 咨询机构及其从业人员从事证券服务时，与委托人约定分享证券投资收益或分担损失，任一即触及禁令。由此给投资者造成损失才沿该项赔偿。其他项另查。 | `sec_sharing_terms`、`sec_sharing_liability`、`sec_sharing_no_damage` |
+| 第163条第1款第二句 | 证券服务机构制作、出具的文件有虚假记载、误导性陈述或重大遗漏，致他人损失时，与委托人承担连带赔偿责任。能证明无过错则排除该责任，举证结果待核则责任待核。 | `sec_document_defects`、`sec_document_joint`、`sec_no_fault_proof` |
+
+主体、业务、收取是否合规、文件是否属于第163条首句、遗漏的重大性、因果关系和举证结果均由外部核定。单一资产同时认作资金与证券，或已否定所查行为或瑕疵却又肯定其致损，相关综合判断均待核。这是处理证据矛盾的约定。第163条的例外不移用于第161条。未计算赔偿金额，未判断其他请求权或认定法律缺陷。
+
+---
+
 ## 证券公司按期申领许可证后能否立即经营？
 
 模块 `CnLaw.Semantics.CivilCommercial.SecuritiesCompany.BusinessControls`，命名空间 `CnLaw.Semantics.SecuritiesCompany.BusinessControls`。
@@ -22090,6 +22205,29 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 每项判断分别核同一主体和事项。除第118条外，主体不符或身份未核均返回未定。证据矛盾时对相应事实输入未定。日数由外部核定起算、顺延及先后关系，缺值不代表未申请。模型只查表列条件，不判整体合法性、处罚或其他款项。
 
 [《证券公司融资融券业务管理办法》](https://www.csrc.gov.cn/csrc/c106256/c1654005/content.shtml)第12条第2、4款另有限制信用账户开立及界定股东范围的规定。依第53条，该办法自2015-07-01公布之日起施行。办理时须另核适用规则，不把公司的关联人与股东的关联人等同。模型不推定开户资格，也不判断某项担保是否属于融资融券交易的一部分。
+
+---
+
+## 证券经纪委托、成交报告与记录保存
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesBrokerage.CustomerOrders`，命名空间 `CnLaw.Semantics.SecuritiesBrokerage.CustomerOrders`。
+
+[《中华人民共和国证券法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)（`cn_03_013`）2019-12-28修订公布，2020-03-01施行。所引分句经[证监会公布的全文][pdf]核对，与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+| 条款 | 可核验的判断 | 证明 |
+| --- | --- | --- |
+| 132(1) | 证券公司办理经纪业务，采用其他委托方式且未作记录才命中本句遗漏。已记录时，即使方式未明也排除此项。 | `broker_record_omission_iff` |
+| 132(2), 133(1) | 公司已接受客户买卖委托，即使未成交也须保存委托记录。另列记录是否实际存于公司。成交后才须按规定制单交付客户，成交待核时仅报告义务待核。 | `broker_unfilled_custody`, `broker_order_scope` |
+| 133(2) | 确认交易及结果的对账单须记载真实且账实相符。余额一致、记载真实性待核时，合并判断待核。 | `broker_statement_checks` |
+| 134(2) | 公司允许他人以公司名义直接参与证券集中交易即命中禁令。只查所允安排，无需证明成交。 | `broker_direct_access_iff` |
+| 135 | 公司对客户证券买卖作出收益或赔损承诺，任一即足，另一项待核不影响判断。 | `broker_customer_promise_iff` |
+| 136(2) | 从业人员私下接受客户买卖证券委托即命中。仅有私下接触，是否接受待核，结论仍待核。 | `broker_private_order_iff` |
+| 132(1), 133(2), 134(2), 135, 136(2) | 各项主体或适用场景未获确认时，相关检查均未定。 | `broker_unverified_capacity` |
+| 137(2), 132(2) | 委托记录适用保存下限。“不得少于”包括本数。拟定期限含19、20、21个完整公历年时依次为不足、达标、达标。年数缺失或客户委托场景未确认则未定。 | `broker_retention_years`, `broker_term_unknown` |
+
+主体、业务场景及各项事实由外部核定，同一事实证据矛盾时按未定输入。否定仅排除所查条件。各条分开判断，不从私下受托推定公司已接受委托。未计算起止日期，也不判断报告履行、销毁权限、公司归责或处罚。
+
+[pdf]: https://www.csrc.gov.cn/qinghai/c105502/c7422317/7422317/files/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%B3%95%282019%E4%BF%AE%E8%AE%A2%29.pdf
 
 ---
 
@@ -22134,6 +22272,54 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 每次只核同一主体的一项事实记录。第 38、39 条的“其他”指所查方式或形式本身属于有依据的另一类。两类同时肯定，或第 41 条把同一主体同时记为机构和工作人员，均退回核实。适用身份未确认时不作个案结论。已知足以决定结果的事实不因其他证据缺失而失效。
 
 第 40 条第 3 款按“本公司”同时限定两类证券处理，只核持有和卖出。第 42 条的月末及假日处理是计算约定。第 2 款文件不公开的情形已有专题审计，不在本次证明内。未命中单项禁令不能推出交易合法。
+
+---
+
+## 证券公司整改后，何时必须解除限制？
+
+模块 `CnLaw.Semantics.CivilCommercial.Securities.FirmSupervision`，命名空间 `CnLaw.Semantics.Securities.FirmSupervision`。
+
+[《中华人民共和国证券法》](https://www.csrc.gov.cn/qinghai/c105502/c7422317/7422317/files/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%AF%81%E5%88%B8%E6%B3%95%282019%E4%BF%AE%E8%AE%A2%29.pdf#page=28)（`cn_03_013`）于 2019-12-28 修订公布，2020-03-01 施行。[证监会法规库](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?body=&navbarId=3&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335)列为现行有效。2026-12-19 检索全国人大网和政府网站，未检出 2026-08-28 后通过的修废决定。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+监管机构指国务院证券监督管理机构。每次只查同一公司、同一事项。下表中，主体不符、场景未确认或证据矛盾时，个案结论待核。其余条件按成立、否定、待核区分。必要条件有一项明确为否即不满足，任选条件有一项成立就足够。否定仅限所查要件，不推论免责。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 137(1) | 建立制度后，仍须确保客户能查本人账户信息、委托记录、交易记录，以及与接受服务或购买产品有关的其他重要信息。服务和产品分别检查，确认某类无适用信息才可按该类满足处理。 | `broker_query_complete`、`broker_query_gap`、`broker_unverified_scope` |
+| 138(2) | 公司、主要股东、实际控制人任一身份成立，向监管机构报送或提供的资料都须真实、准确、完整。其余两项成立而准确性未核，结论待核。 | `broker_submission_roles` |
+| 139(1) 首句 | 监管机构认为必要时，可委托会计师事务所或资产评估机构对财务状况、内部控制状况或资产价值进行审计或评估。逐个受托对象、逐事项判断，不认定执业资质或实际委托。 | `broker_commission_scope` |
+| 140(2) | 公司整改后应向监管机构交报告。已交时，报告义务曾触发，未交状态为否。尚未验收时，即使报告已交，解除义务仍未触发。 | `broker_report_status`、`broker_filing_before_acceptance` |
+| 140(2) | 对前款已采取的有关限制措施，监管机构验收完毕且治理结构、合规管理、风险控制指标全部合规才应解除。任一项不合规均不足。 | `broker_lift_trigger`、`broker_lift_blocked` |
+| 140(2) | 义务触发后，从验收完毕起至实际解除，将“三日内”理解为包含第 3 日，计入 0、2、3 日及时，4 日逾期。义务未确认、未解除、时序冲突或计日未核均不判及时性。 | `broker_lift_clock`、`broker_lift_missing`、`broker_lift_days` |
+| 141(1) | 证券公司股东虚假出资或抽逃出资，监管机构应责令限期改正，并可责令转让所持公司股权。两项触发条件相同，只有前者是义务。 | `broker_capital_orders` |
+| 142(1) | 董事、监事或高级管理人员失职，致使公司存在重大违法违规行为或重大风险，监管机构可责令公司更换。仅有风险不足以认定因果。已否定失职却肯定失职致害时待核。 | `broker_replacement_roles`、`broker_replacement_conflict` |
+
+主体身份、信息重要性、监管必要性、合规评价、因果和重大性均由外部核定。日数采用已核定的法定计入日数，同日为 0，不推算日历和顺延。第 140 条第 1 款措施范围由外部确认，第 141 条第 2 款限制股东权利另查。上述证明不判定具体处分，也未据此认定立法缺陷。
+
+---
+
+## 证券监管调查中的拒绝权、公开义务与案件移送
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesInvestigation.InspectionAndReferral`，命名空间 `CnLaw.Semantics.SecuritiesInvestigation.InspectionAndReferral`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`）2019-12-28 修订公布，2020-03-01 施行。[证监会法规库](https://neris.csrc.gov.cn/falvfagui/rdqsHeader/mainbody?body=&navbarId=3&secFutrsLawId=0fc431a2a10b47909beef058f6ac3335)列为现行有效。2026-12-19 核对下列引句，与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索未见 2026-08-28 后通过的新修订或废止决定。
+
+监管机构指国务院证券监督管理机构。逐次核对同一事项，主体不符、身份未明或输入矛盾时，调用方将适用范围标为否或未定，个案判断均返回未定。客观手续单独计算。单项缺证保留未定，除非其他事实足以决定结果。否定仅排除所查路径。
+
+| 条.款 | 条件与后果 | 定理 |
+| --- | --- | --- |
+| 171.2 | 监管机构已决定中止或终止调查，任一决定即触发按规定公开相关信息的义务。仅申请不能证明已决定。 | `securities_decision_publicity` |
+| 172.1 | 0、1 人不足，2、3 人均满足人数要求。人数未知时，材料明确欠缺仍足以拒绝，材料齐全则待核。 | `securities_formalities_status`, `securities_standalone_status`, `securities_staff_levels` |
+| 172.1 | 被检查、调查的单位或个人可因人数不足或出示手续不全拒绝。两项均合格才排除本条理由。 | `securities_refusal_ground` |
+| 173.1 | 其余依法履职条件成立且第172条手续齐全，才据此要求不得拒绝。足员且已出示其他执法文书，未示证件时，两种读法使拒绝权与不得拒绝的判断同时反转。 | `securities_no_refusal_status`, `securities_document_readings` |
+| 174.2 | 对已作出的决定，既依据调查结果又针对证券违法行为作出处罚，才触发这项公开义务。仅有调查结果不足。 | `securities_penalty_publicity` |
+| 175.2 | 依法履职时，监督检查或调查任一正在进行，有关部门即应配合。另核部门身份，不套用被调查人的身份。 | `securities_department_duty` |
+| 177.2 | 向境外提供证券业务相关文件资料，缺监管机构或国务院有关主管部门任一方同意，即不得擅自提供。一方同意、另一方待核时仍待核。 | `securities_overseas_consent`, `securities_overseas_pending` |
+| 178.1 | 监管机构依法履职中发现证券违法涉嫌犯罪，移送司法机关。发现公职人员涉嫌职务违法或职务犯罪，移送监察机关。两项条件可同时成立，公职身份待核不妨碍判断前项。 | `securities_judicial_referral`, `securities_supervisory_referral`, `securities_concurrent_grounds` |
+
+第172条的“其他执法文书”与通知书同属文书，按同类替代读法仍须出示合法证件。若把“或者”前的证件和通知书视为一组，其他文书就可单独满足出示条件。后一读法仅作句法对照。[《中华人民共和国行政处罚法》第55条](https://zjzd.stats.gov.cn/tjfz/flfg/art/2022/art_fa8953bdc2d74de883f0a19469ae592a.html)在其适用范围内独立要求出示执法证件，支持前一读法。其他场景的适用依据待法学复核，未据此认定立法缺陷。
+
+第173条只查拒绝，不判断阻碍或隐瞒。第177条仅查第2款后句，双方同意不代表取得全部出境许可。第178条不决定移送顺序、次数或罪责。未推断任何义务已履行。独立的原文与规则对照待核。
 
 ---
 
@@ -22204,6 +22390,26 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+## 证券登记结算机构的设立、运营与解散
+
+[《中华人民共和国证券法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)（`cn_03_013`）于 2019-12-28 修订公布，2020-03-01 施行。2026-12-19 核对商务部法规库的现行有效文本，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索全国人大网和政府网站，未见 2026-08-28 后通过新的修改决定。
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesSettlement.SettlementInstitutions`，命名空间 `CnLaw.Semantics.SecuritiesSettlement.SettlementInstitutions`。
+
+每次核同一事项。设立综合判断、文件和解散检查均先核主体与材料一致性，未确认则待核。场所规则只判断证券的交易范围及相应义务或委托依据。资格、审批和履行事实由外部核实。下表不判断法人资格、合同效力、解散完成或处罚。
+
+| 条款项 | 规则与边界 | 定理 |
+|---|---|---|
+| 145.2 | 拟设证券登记结算机构即使具备全部条件，仍须国务院证券监督管理机构批准。批准待核且条件齐备，综合判断待核。 | `settlement_formation_verdict` |
+| 146.1.1–3 | 自有资金不少于人民币二亿元，含本数。以分计，19,999,999,999 不足，20,000,000,000 和 20,000,000,001 达标。必需场所、设施和监管机构规定的其他条件均须满足。金额未知时，任一其他条件明确不具备则条件不齐，否则待核。 | `settlement_capital_test`、`settlement_capital_neighbors`、`settlement_missing_funds` |
+| 148.1 | “和”列举场所，结合第150条第1款的“或者”，证券在证券交易所或国务院批准的其他全国性证券交易场所任一类交易，登记结算即须全国集中统一运营。 | `settlement_venue_union` |
+| 148.2 | 两类交易都排除时，可委托证券登记结算机构，也可委托依法从事相应业务的其他机构。后一资格未明只影响后一途径。场所范围待核时，不能直接援用本款。 | `settlement_outside_routes` |
+| 149.1 | 仅核首句。机构须依法制定章程和业务规则，两者均须经国务院证券监督管理机构批准。只有章程获批，业务规则确定未获批，整体不满足。 | `settlement_document_checks` |
+| 150.1 | 全部存管义务与集中运营要求同时触发。即使只在一类场所交易，部分存管仍有缺口，不能援用第148条第2款委托。已全部存管时缺口消失，义务仍在。 | `settlement_custody_alignment`、`settlement_one_market` |
+| 156.1 | 机构申请解散须经国务院证券监督管理机构批准。已申请但批准待核，要求成立、缺口待核。否认申请却确认该申请获批，两项均待核。 | `settlement_exit_review` |
+
+---
+
 ## 上市公司收购中，公告和发出要约分别在何时成为义务？
 
 模块 `CnLaw.Semantics.CivilCommercial.SecuritiesLaw.TakeoverOffers`，命名空间 `CnLaw.Semantics.SecuritiesLaw.TakeoverOffers`。
@@ -22267,6 +22473,28 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 ### 第58条待法学复核
 
 并列动词支持共用句末的交易限定，紧邻关系支持仅限定借用。[《证券登记结算管理办法》](https://www.gov.cn/zhengce/zhengceku/2022-05/22/5691733/files/6c1f0b32e56c49c6921beb113aac851a.pdf#page=7)（2022-06-20施行文本）第23条沿用同一表述，第25条另管证券公司向他人提供投资者账户的行为。[证监会江西监管局案例](https://www.csrc.gov.cn/jiangxi/c105770/c7452444/content.shtml)中借方实际交易。这些材料未解决仅出借而未交易的场景。证明只区分两种文义假设，不能据此认定有权解释冲突或立法缺陷。
+
+---
+
+## 证券交易违法的罚款幅度与直接责任人员
+
+模块 `CnLaw.Semantics.CivilCommercial.SecuritiesTradingPenalties.FineBands`，命名空间 `CnLaw.Semantics.SecuritiesTradingPenalties`。
+
+[《中华人民共和国证券法》](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)（cn_03_013）于2019-12-28修订公布，2020-03-01施行。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=8)列至2019年修订。2026-12-19检索未见2026-08-28后通过的新修订或废止决定。商务部转载的全国人大网文本中，所引8段与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。
+
+同一违法行为，先核对主体、转致规定和证据一致性。第190、198条单列下表中的影响或履行缺陷，第191至194条将相应违法事实整体交由外部核定。适用前提不成立、待核或材料矛盾时，不给出相应罚款幅度，不能推断免责。人员查询另须核定所查者是直接负责的主管人员或其他直接责任人员。
+
+| 条款 | 核验边界（金额单位为万元） | 证明 |
+| --- | --- | --- |
+| 190 | 违反转致规定采用程序化交易，影响交易所系统安全或正常交易秩序之一即足。二者均否才否定影响，其余待核。行为人50至500，人员10至100。 | `securities_program_impact`、`securities_program_bands` |
+| 191(1) | 知情人或非法获取者违法从事内幕交易，所得门槛50。单位违法的人员另罚20至200，即使单位所得待核仍可查人员幅度。 | `securities_insider_scale`、`securities_insider_staff` |
+| 192 | 违法操纵市场，所得门槛100。单位违法的人员另罚50至500。 | `securities_manipulation_scale`、`securities_manipulation_staff` |
+| 193(1) | 违法编造、传播虚假信息或者误导性信息并扰乱市场，所得门槛20。 | `securities_misinformation_scale` |
+| 194 | 证券公司及其从业人员违法损害客户利益，所得门槛10。 | `securities_clientharm_scale` |
+| 191至194的上述各档 | 无所得按已核定0分处理，所得待核不给幅度。门槛前1分用固定档，等值改用倍数档，再增1分则下限增1分、上限增10分。 | `securities_gain_missing`、`securities_gain_switch` |
+| 198 | 证券公司完全未履行适当性义务，或已履行但不合规定，任一足够。同一具体义务两项都肯定视为记录矛盾，均否才否定缺陷，未肯定且未排尽则待核。公司10至100，人员只给上限20。 | `securities_suitability_failure`、`securities_suitability_bands` |
+
+按本条组文义，“以上”“以下”含本数，“不足”不含本数。以整数分计算，固定档为门槛的1至10倍，倍数档为违法所得的1至10倍。因此切换时上下限相接。上述范围不决定实际罚款，未处理第191条从重及第2款转引、第193条其他款、没收、警告或许可处置。第45、53、55至57、88条仅说明转致关系，本专题不判断这些条文是否违反。
 
 ---
 
@@ -24151,6 +24379,51 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 行政处罚执行中的票据、救济与监督
+
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.ExecutionSafeguards`，命名空间 `CnLaw.Semantics.AdministrativePenalty.ExecutionSafeguards`。
+
+[《中华人民共和国行政处罚法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b19dcd23188b43bead02bf3a04c316b1.html)（`cn_04_026`）于2021-01-22修订公布，依第86条自2021-07-15施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)截至2026-08-28列此版。2026-12-19检索全国人大网和政府网站，未检出此后通过的修订、修改或废止决定。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/行政处罚法` 一致。
+
+复议期间，行政处罚可以仍在执行，同时当日不计加处罚款。判断前者要查有无法律例外，判断后者要查这一天是否落在救济期间。
+
+| 条款 | 核验范围与边界 | 证明 |
+| --- | --- | --- |
+| 70 | 行政机关或其执法人员实际当场收缴罚款即负出具义务。已向当事人出具省级政府财政部门统一制发的专用票据，即使国务院财政部门来源未核，也足以认定履行。 | `penalty_receipt_performance`、`penalty_receipt_one_source` |
+| 73(1) | 不服决定的当事人申请复议或提起诉讼，排除法律另有规定后适用不停止执行的一般规则。例外成立时另查具体效果。 | `penalty_execution_default` |
+| 73(3) | 当日处于当事人申请的复议或提起的诉讼期间之一即排除计算。仅有申请记录不能证明当日仍在期间内。 | `penalty_pause_union`、`penalty_review_coexistence` |
+| 74(1) | 依法没收的非法财物应依法销毁时，排除一般处置义务。否则按国家规定公开拍卖或按国家有关规定处理均可。两途径均未采用才肯定有义务而尚未履行，不判逾期。 | `penalty_property_routes`、`penalty_destruction_exception`、`penalty_disposal_outstanding` |
+| 75(2) | 公民、法人或其他组织就行政机关实施处罚申诉或检举，行政机关均应认真审查。是否发现错误未明，审查义务仍成立，该途径的主动改正义务待核。未匹配主体时两项均待核。 | `penalty_unknown_informant`、`penalty_oversight_triggers`、`penalty_review_before_correction` |
+| 84 | 外国人、无国籍人、外国组织在我国领域内违法且应受行政处罚，法律无另行规定时据此适用本法。主体不明或范围外均待核，不能据此免责。 | `penalty_unmatched_party`、`penalty_foreign_basis` |
+| 85 | 本法规定的2、3、5、7日计工作日，排除法定节假日。日历缺失或冲突时待核。4、6日等未列期间不由此推定为自然日。 | `penalty_short_days_exact`、`penalty_unlisted_days`、`penalty_calendar_credit` |
+
+按同一事项分别取证，矛盾证据记为未核。一个充分条件已成立时，另一途径未核不妨碍判断。第70条只查义务和履行，拒缴条件见 `OnSiteFine`。第73条不判限制人身自由处罚的暂缓执行，不重复 `LateSurcharge` 的金额计算。第85条用内核日历分类，不算起止日，也不重算 `Hearing` 的听证期限。第86条只作版本依据。
+
+---
+
+## 行政处罚中的调查取证、决定书与送达
+
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.InvestigationAndNotice`，命名空间 `CnLaw.Semantics.AdministrativePenalty.InvestigationAndNotice`。
+
+[《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（`cn_04_026`）于 2021-01-22 修订公布，依第 86 条自 2021-07-15 施行。[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=87972)标为现行有效。2026-12-19 核对，工信部全文中的下列引句与固定镜像 `lexifina/china-law@8cfb75cf/法律/中华人民共和国行政处罚法` 一致。检索 2026-08-28 以后的修改决定，未见本法有新修订通过。
+
+调查是义务时，检查就一定获准吗？即使行政机关必须调查，如果检查没有必要，第 54 条的检查许可条件仍不成立。下表按程序分别核对，成立、否定和未定仅针对所列问题。
+
+| 条款 | 场景与可检验的边界 | 定理 |
+| --- | --- | --- |
+| 52 第 1 款 | 已当场决定，当事人拒签才触发注明义务。已经注明消除遗漏，义务仍曾发生。未签收本身不能证明拒签。 | `onsite_refusal_omission` |
+| 52 第 2 款 | 执法人员签名或盖章，任一即可满足签章要求。 | `onsite_officer_alternatives` |
+| 54 第 1 款 | 行政机关发现应罚行为，且不属第 51 条可以当场作出的例外，必须全面、客观、公正地调查并收集有关证据。例外看资格，不能只看是否实际当场决定。普通程序中检查另须必要且符合法律、法规。 | `penalty_inquiry_exception`、`penalty_inspection_conditions`、`inquiry_without_inspection` |
+| 55 第 1 款 | 调查或检查时，当事人或有关人员有权要求出示执法证件。是否出示未核时，拒绝权待核。确未出示即可拒绝接受，无须先提出要求。未判断主动出示义务的履行或阻挠行为。 | `penalty_credential_rights` |
+| 56 | 证据可能灭失或以后难以取得，另经行政机关负责人事前批准，才可先行登记保存。一项风险成立即足以满足风险条件，另一项未核不妨碍判断。 | `preservation_risk_and_approval` |
+| 56 | 已保存并已作出处理决定，按实际保存至决定依法计入的日数核对上限。“内”包含本数，6、7 日合限，8 日超限，缺计数待核。依第 85 条按工作日理解，起算和节假日由外部核定。合限不证明已及时处理。 | `preservation_counted_days`、`preservation_missing_count`、`preservation_adjacent_days` |
+| 59 第 1 款第 4 项、第 2 款 | 普通程序处罚决定书应载明履行方式和期限。两项齐备仍须盖决定机关印章。当场决定书的执法人员签名规则不能替代此要求。 | `ordinary_performance_and_seal`、`penalty_distinct_marks` |
+| 61 第 2 款 | 行政机关选择传真、电子邮件等方式，须当事人同意并签订确认书。只有同意且签订情况未核时，许可条件待核。 | `penalty_service_dual_consent` |
+
+每项判断以表中主体和程序已核准为适用范围。相互矛盾或缺证的事实记为未定。例外成立不禁止调查，许可成立不代表已经实施。第 59 条其余记载事项、第 61 条第 1 款送达期限及公告送达问题均不在结论内。未推断处罚效力或认定法律缺陷。
+
+---
+
 ## 行政处罚由哪个机关管辖（`CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyJurisdiction.lean`）
 
 [《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)第 22–25 条，2021 年 1 月 22 日修订，依第 86 条自 2021 年 7 月 15 日施行。库内原文见 `corpus/administrative_penalty_law/第022条.md` 至 `第025条.md`。
@@ -24198,6 +24471,30 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 
 ---
 
+## 行政处罚调查中的程序要求、处罚效力与公开纠错
+
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.ProcedureSafeguards`，命名空间 `CnLaw.Semantics.AdministrativePenalty.ProcedureSafeguards`。
+
+[《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)（`cn_04_026`）于2021-01-22修订公布，2021-07-15施行。[北京市国防动员办公室公布的版本](https://gdb.beijing.gov.cn/rf_zwgk/2024zcwj/2024_flfg/202406/t20240603_3701571.html)标注现行有效。2026-12-19 核对工信部全文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/行政处罚法` 一致。检索2026-08-28以后的修改决定，未查到本法有新修订通过。
+
+| 条款 | 判断及边界 | 定理 |
+| --- | --- | --- |
+| 38(1–2) | 无依据或实施主体不具行政主体资格，任一足以致处罚无效。违反法定程序还须同时重大且明显。 | `penalty_invalidity_grounds` |
+| 40 后句 | 将违法事实不清和全案证据不足分别输入。仅一项确定成立、另一项确定不成立时，两种读法对禁止处罚给出相反结果。 | `penalty_bar_readings_diverge`、`penalty_bar_outcomes` |
+| 42(1) | 资格与一般人数违规分查。无法律例外时，1人不足，2人、3人均达人数要求。0人不能满足由合资格人员实施的要求。人数未知时，已知有人不合资格仍可否定资格合规。 | `penalty_staffing_count`、`penalty_staffing_threshold`、`penalty_staffing_missing` |
+| 42(1)、38(2) | 仅1名合资格人员、法律无例外，且处罚有依据、实施主体适格时，人数违规仍须另查是否重大且明显。 | `penalty_understaffed_effect` |
+| 43(1–2) | 直接利害关系单独足够，其他关系还须可能影响公正执法。回避义务看客观情况，申请权看当事人认识，两者可以不同。 | `penalty_recusal_tests`、`penalty_recusal_belief` |
+| 43(3) | 当事人已申请时，查行政机关是否依法审查、是否已由负责人决定。决定前不停止调查，决定后本句不要求停查。 | `penalty_recusal_process`、`penalty_investigation_pending` |
+| 46(2–3) | 单件证据须经查证属实且排除非法取得。即使通过这两项检查，也不能推出全案证据充分。 | `penalty_record_conditions` |
+| 48(1–2) | 一定社会影响触发依法公开义务。实际已公开又被依法变更、撤销、确认违法或确认无效，才触发本款撤回信息和公开说明理由的义务。 | `penalty_disclosure_triggers` |
+| 48(2) | 两项义务分别计算。第2、3个工作日完成合期，第4个工作日逾期。缺一项完成日数只让该项待核。 | `penalty_correction_days`、`penalty_correction_threshold`、`penalty_correction_missing` |
+
+第40条的待复核问题是顿号如何连接两项。结合前句查明事实的要求，可分别检验每项障碍。若将后句理解为描述同一举证缺陷的两个累计条件，结果会改变。两种读法均待核，未认定实务中存在分歧。比如事实不清已确定、证据是否不足待核时，前者禁止处罚，后者待核。未触发某项禁止也不能推出允许处罚。
+
+每次核对同案的行政处罚，未知保留待核，已足以决定结果的事实仍起作用。第42条法律另有规定时只排除一般人数违规，特别规则另查。第48条不从第38条事由推定已经确认无效。依第85条理解工作日，不含法定节假日。外部核定每次法定结果至两项实际完成时的计入日数，不推算日期，也不据完成日数缺失判断逾期。未作整条机器对照或法学定性。
+
+---
+
 ## 行政处罚法第二十八条的没收与退赔
 
 [《中华人民共和国行政处罚法》](https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2022/art_76d37c09bd594d67b80ec2aa6fababcc.html)于 2021 年 1 月 22 日修订，依第八十六条自 2021 年 7 月 15 日施行。[第二十八条两款](../corpus/administrative_penalty_law/第028条.md)对应 `CnLaw/Semantics/Administrative/AdministrativePenalty/AdministrativePenaltyProceeds.lean`。
@@ -24222,6 +24519,29 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 `hearing_changes_review_iff` 证明，其他事实固定时，经过听证恰在直接关系上述重大权益且第①③④项均不成立时新增审核义务。`third_party_hearing_boundary` 只保留第三人重大权益这一因素，覆盖任意集体讨论事由及三种审核状态。听证权告知或提出申请本身不代表已经过听证。
 
 重大性、复杂性、听证程序是否已经过及其他法律法规的适用由外部认定。`procedures_iff` 只检查两项程序各自满足与否。人员资格另行核验，不推断资格欠缺的效力后果、其他程序是否履行或处罚整体是否合法。
+
+---
+
+## 行政处罚的设定、援引与实施权限
+
+模块 `CnLaw.Semantics.Administrative.AdministrativePenalty.SettingAuthority`，命名空间 `CnLaw.Semantics.AdministrativePenalty.SettingAuthority`。
+
+[《中华人民共和国行政处罚法》](https://www.samr.gov.cn/zfjcj/tzgg/art/2023/art_b19dcd23188b43bead02bf3a04c316b1.html)（`cn_04_026`）于2021-01-22修订公布，依第86条自2021-07-15施行。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=11)列明该版。2026-12-19检索全国人大网和政府网站，未查到2026-08-28以后通过的本法修改或废止决定。所引分句逐款核对市场监管总局全文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/行政处罚法` 一致。
+
+| 条款 | 核验边界 | 定理 |
+| --- | --- | --- |
+| 5(3) | 未经公布的规定不得作为处罚依据。即使已公布，其他规范性文件仍不得设定处罚。 | `penalty_publication_and_form` |
+| 10(2) | 只有法律可以设定限制人身自由的处罚。法规即便不受第16条的一般禁止，也受这一限制。 | `penalty_liberty_reservation_iff`、`penalty_regulation_still_reserved` |
+| 11(1)、11(3) | 行政法规为实施法律补充设定处罚，要求法律对该行为未规定处罚，且不得限制人身自由。实施目的未明而法律已有规定时，补充路径仍可排除。 | `penalty_administrative_supplement_iff` |
+| 12(1)、12(3) | 地方性法规还要核对行政法规。任一上位层级已有处罚规定即排除补充路径。两层均无规定、实施目的成立且不限制人身自由时，吊销营业执照通过第11条所查实体条件，却不通过第12条。 | `penalty_local_supplement_iff`、`penalty_licence_split` |
+| 16 | 同一规范性文件排除法律、法规、规章三类后，才确认一般设定禁令。恰有一类肯定则该禁令不适用，多类同时肯定或尚不能分类时待核。 | `penalty_form_bar_iff` |
+| 17 | 行政机关须有处罚权且本次实施在法定职权内。行政机关身份未核定或明确不符时，本条判断未决。 | `penalty_ordinary_power_iff` |
+| 18(2) | 国务院或省、自治区、直辖市人民政府可决定由一个行政机关行使有关行政机关的处罚权。核对决定内容后仍不能推定已作决定。地方政府的其他区划不在名单内。地方政府缺区划、国务院误配地方区划或机关标识无法归类时待核。 | `penalty_council_concentration`、`penalty_local_concentration`、`penalty_concentration_identity` |
+| 18(3) | 限制人身自由的处罚权只能由公安机关或法律规定的其他机关行使。两类身份同时肯定时待核。即便是公安机关，第17条的具体职权仍须另查。 | `penalty_liberty_executor_iff`、`penalty_police_scope` |
+
+每次核对同一行为和拟设处罚组合。公布情况、文件类别、上位规范有无处罚规定、实施目的、机关身份、职权和拟决定内容由外部核定。未核定事实保留未定，已足以否定必要条件的事实仍起作用。第5、10、16条输出相应禁止是否成立，其他判断输出所查条件是否满足。
+
+第11、12条第3款仅取首句。已有处罚规定时，能否依第2款作具体规定须另核。听取意见、书面说明和备案说明也须分别核实。规章设定权限见[第13、14条专题](mapping/administrative/administrative-penalty-decision-rules.md)。本专题不推断个案处罚效力或责任。两类法规的种类限制有明文依据，未据此认定法律缺陷。
 
 ---
 
@@ -25267,6 +25587,26 @@ https://www.court.gov.cn/zixun/xiangqing/419382.html
 当前记分为零，也满足第25条“未满12分”的数值条件。其他列明条件均满足时，`mayApply` 返回肯定，`zero_balance` 证明任意已知的周期实扣总和、单次标准下，可扣上界都为零。单凭这个肯定结果无法认定办理资格。[深圳市公安局2026年5月30日的答复](https://ga.sz.gov.cn/gkmlpt/content/12/12813/post_12813050.html)要求本周期已有记分，明确不能预存分值。该答复仅作办理口径参照。
 
 `online_negated_iff`、`onsite_negated_iff`、`service_negated_iff` 和 `application_negated_iff` 逐项说明何时足以否定，与肯定条件共同确定其余待核情形。已参加网上学习满30分钟、考试结果待核时保留待核，考试不合格才因此否定。若只学了29分钟，即使考试结果未知也可确定时长不足。
+
+---
+
+## 驾驶证到期审验、记分处置与延长资格
+
+模块 `CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints`，命名空间 `CnLaw.Semantics.Administrative.DriverSafety.ReviewAndPoints`。
+
+[《中华人民共和国道路交通安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html)（`cn_04_044`）[第三次修正决定](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_655fd17913dd49aab919b09fbca2c795.html)于2021-04-29公布施行。[2026-08-28现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)仍列此版。至2026-12-19检索未见后续修废决定，[修订草案](https://www.bjrd.gov.cn/xwzx/fzlt/202611/t20261117_4948735.html)不作依据。所引正文与固定镜像 `lexifina/china-law@8cfb75cf/法律/道路交通安全法` 一致。
+
+| 条款 | 法定条件与核验边界 | 证明 |
+| --- | --- | --- |
+| 23 | 公安机关交通管理部门对本期应审且已到期的驾驶证实施审验。已实施时义务曾触发，待办消除。履行不明时待办未定。 | `licence_review_due`、`licence_review_outstanding` |
+| 24(1) 第二句 | 达到含等于。规定分值前一分未达，恰好达到或再多一分均触发扣留、教育和重新考试。本句发还还须本次考试合格。 | `licence_points_reached`、`licence_points_edges` |
+| 24(1) 第二句 | 任一分值缺失或门槛为零，两项待核。未达却报本次满分考试合格，保留未达判断，发还待核。 | `licence_below_limit`、`licence_points_missing` |
+| 24(2) 首句 | 守法且一年内无累积记分才可延长。守法且未查得记分时，连续核清11个月仍待核，12、13个月均足。月数不明也不能抹去已查明的窗内记分。 | `licence_extension_record`、`licence_extension_months`、`licence_extension_missing` |
+| 23、24(2) | 本期原定日应审且仅有此延期途径。未延期仍应审，延期不明则待核。已报延期却无法确认资格，到期义务待核。 | `licence_extension_not_automatic` |
+
+限同一机动车驾驶人和驾驶证。主体未核或事实矛盾时相应输入待核。应审范围和时点由外部核定。[《机动车驾驶证申领和使用规定》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202412/t20241231_3978134.html)第72条第3款对所列车型规定周期免审，不能将免审等同于延期。观察窗起止另核，按同一终点连续覆盖的完整公历月衡量证据，仅查窗内记分，不能用清分后的余额替代记录。
+
+[《道路交通安全违法行为记分管理办法》](https://jtgl.beijing.gov.cn/jgj/jgxx/flfg/gabgz/11186803/index.html)第3条规定满分12分，第23条另涉及满分学习、罚款缴纳和同时暂扣时的发还时间。两部规章仅供衔接。模型不决定个案领证日、行政处罚或第24条第2款的具体办法制定权限。
 
 ---
 
@@ -27129,6 +27469,29 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 核事故应急准备、报告与调查分工
+
+模块 `CnLaw.Semantics.Administrative.NuclearSafety.EmergencyResponse`，命名空间 `CnLaw.Semantics.NuclearSafety.EmergencyResponse`。
+
+[《中华人民共和国核安全法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202110/t20211028_958223.shtml)（`cn_04_066`）于[2017-09-01通过并公布](https://www.caea.gov.cn/n6760401/n6760402/c6827752/content.html)，依第94条自2018-01-01施行。[2026-08-28现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列2017年通过本。2026-12-19检索未见此后废止或通过新修法。生态环境部公布的所引条文与固定镜像 `lexifina/china-law@8cfb75cf/法律/核安全法` 一致。
+
+| 条款 | 改变判断的事实 | 证明 |
+| --- | --- | --- |
+| 56(1) | 营运单位按预案配备设备、培训应急工作人员并演练。设备和培训齐备时，演练未核则待核，确认未演练则三项未齐。 | `nuclear_readiness_components` |
+| 58(2) | 核事故发生即须立即报告核设施状况。场外应急响应行动建议另看需要，需要未明不影响报告义务。 | `nuclear_advice_trigger` |
+| 58(2) | 须立即向国务院核工业主管部门、核安全监督管理部门和省级政府指定部门报告。漏报一处即未齐。营运单位身份或事故发生未获确认时，不评价报告履行。 | `nuclear_immediate_reports`、`nuclear_report_scope` |
+| 59(3) | 依救援工作要求核具体支援。即使无需场外建议，仍可能应支援而未支援。已实施则该项不再欠缺。 | `nuclear_support_outstanding`、`nuclear_support_without_advice` |
+| 60(1) | 国务院核工业主管部门或省级政府指定部门任一身份成立即可匹配发布主体。仅有接报的监管职能不足。 | `nuclear_publisher_match`、`nuclear_report_not_publication` |
+| 61(2)–(3) | 国务院可负责两类调查处理。对其他主体，核事故本身查国务院授权的部门，场外应急行动查国务院指定的机构。前者已证、后者待核时，只有前者匹配，后者仍待核。 | `nuclear_accident_investigator`、`nuclear_offsite_investigator`、`nuclear_inquiry_separation` |
+| 62 | 逐一查核材料、放射性废物运输所经的省级区域。当地场外核事故应急预案或辐射应急预案任一纳入即满足，两者都纳入也满足。 | `nuclear_route_obligation`、`nuclear_route_coverage` |
+| 62 | 运输核事故由发生地省级人民政府负责响应。运输途经本地、事故发生在外地时，本地仍须纳入预案，单凭途经不触发本句响应责任。 | `nuclear_transport_site`、`nuclear_transit_elsewhere` |
+
+每次核同一事项。缺证或证据冲突未解的事实记待核。并列必备条件有一项明确不满足即可判缺，择一条件有一项成立即可匹配。营运单位或省级人民政府身份未确认时，相应义务判断待核。第60、61条的否定仅表示未匹配所列身份。
+
+是否立即、是否需要建议、救援要求、授权及指定关系均由外部核实。兼运时逐类核对。第58条只查报告与建议，未评价应急响应措施及后果减轻情况。模型不裁断处罚、其他职权或救援成效。上述分工差异不足以认定法律缺陷。
+
+---
+
 ## 《核安全法》全法 94 条处置盘点总表（cn_04_066）
 
 本表为《核安全法》（`cn_04_066`，94 条/181 款）全法条文处置盘点，按组归类：A 可计算数值/期限 5 条、B 定义谓词 2 条、C 罚则与责任转致 18 条、D 许可与义务 2 条、E 原则/组织/定性 67 条，计数 5 + 2 + 18 + 2 + 67 = 94，与全法条数闭合；本专题实际深核的条文全部落在 A、B、C、D 四组（其中第 92 条为军工、军事核安全范围衔接条款，仅有结构标注、非罚则），E 组为标注不深核的其余原则、组织与定性条款。
@@ -27168,6 +27531,51 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 [生态环境部令第8号](https://www.mee.gov.cn/gzk/gz/202112/t20211214_964042.shtml)自2019-10-01施行。以下仅为适用背景，限第2条所涉民用核动力厂、研究堆和核燃料循环设施。第7条第3款允许在规定条件下经同意补交初步安全分析报告中的调试大纲内容，不能仅因这部分待补就认定整份报告未交。第8条允许特定情形下合并申请并同时出具意见书和建造许可证，模型不强加两份文件的先后顺序。
 
 第26条规定建造许可证最长10年。规章第28条对届满未完工且不属例外者要求届满30日前办延期手续，符合例外者仍须备案。法律第27条要求首次装投料前申请运行，规章第9条另明确取得运行许可证后方可装投料。运行许可证有效期为设计寿期，第28条要求届满需继续运行者提前5年申请，审查批准后方可继续。期限见既有 `NuclearSafetyTimeline`、`NuclearSafetyCore` 和全国行政法审计，未重复登记。
+
+---
+
+## 核设施营运中的安全义务
+
+模块 `CnLaw.Semantics.Administrative.NuclearSafety.OperationalDuties`，命名空间 `CnLaw.Semantics.NuclearSafety.OperationalDuties`。
+
+[《中华人民共和国核安全法》](https://www.caea.gov.cn/n6760401/n6760402/c6827752/content.html)（`cn_04_066`）于2017-09-01通过并公布，自2018-01-01施行。[现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)截至2026-08-28列2017年通过本。2026-12-19检索全国人大网及政府网站，未查到目录日后通过的修改或废止决定。下列引文经国家原子能机构全文核对，与固定镜像 `lexifina/china-law@8cfb75cf/法律/核安全法` 一致。
+
+每次核对同一单位、同一事项。身份不符或未查明时，履行情况待核。适用范围确立后，必要条件有一项明确欠缺即未满足，全部证实才满足，其余待核。单项证据冲突由输入端标为待核。第17条另处理两项记录之间的矛盾。
+
+| 条款 | 如何判断 | 证明 |
+| --- | --- | --- |
+| 17 | 营运单位或向其提供设备、工程、服务等的单位，均查质量保证体系的建立与实施。其他供给关系须有依据。仅建立而未实施不满足。未建立却记录已实施时待核。未评价质量和性能结果。 | `nuclear17_assurance`、`nuclear17_conflict` |
+| 18 | 对同一人、期间、剂量种类，按相同精度换算成整数份。超过才越限，等于及低1份合限，高1份越限。实测值或适用限值缺失时比较待核。 | `nuclear18_comparison`、`nuclear18_edges`、`nuclear18_missing` |
+| 18 | 另查严格控制和合理、可行、尽可能低的水平。恰好合限且严格控制时，综合判断仍取决于优化水平。具体限值与优化认定由外部提供。 | `nuclear18_control`、`nuclear18_limit_alone` |
+| 19 | 分查周围环境核素种类、浓度及流出物核素总量的监测，与已有结果定期报送国务院及所在地省级环境保护主管部门的情况。监测齐备但只向中央报告，报送要求仍未满足。频次另核，不评价报告内容完整性。 | `nuclear19_monitoring`、`nuclear19_reporting` |
+| 20(1)、20(2) | 按国家规定核对计划、核安全教育、技能培训及考核。另查是否提供相应劳动防护和职业健康检查。考核成绩和健康结果不在判断内。 | `nuclear20_training`、`nuclear20_care` |
+| 35(2)、35(3) | 有报告信息时，国务院有关部门须有反馈制度、及时处理并实现共享。及时性另核。即使三项齐备，仍须查营运单位自己的反馈体系。 | `nuclear35_department`、`nuclear35_distinct_systems` |
+| 37(2) | 营运单位或核安全设备制造、安装、无损检验单位，按岗位与核设施安全专业技术的关联判定持证聘用要求。仅在要求成立时核对该人选的聘用和相应证书。培训齐备、已聘但证书待核，履行仍待核。 | `nuclear37_work_scope`、`nuclear37_hire`、`nuclear37_training_no_substitute` |
+
+这些判断只覆盖所列义务，不能推出处罚或免责。培训与持证、部门制度与营运单位体系分别取证。上述对照没有显示法条冲突。
+
+---
+
+## 核设施营运单位与供应单位的责任及安全保障
+
+模块 `CnLaw.Semantics.Administrative.NuclearSafety.OperatorDuties`，命名空间 `CnLaw.Semantics.NuclearSafety.OperatorDuties`。
+
+[《中华人民共和国核安全法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202110/t20211028_958223.shtml)（`cn_04_066`）于 2017-09-01 通过，自 2018-01-01 施行。[截至 2026-08-28 的现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)行政法第 61 项列通过本。2026-12-19 检索后续修改决定，未发现新版本。下列引文已逐段核对生态环境部全文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/核安全法` 一致。
+
+| 条款 | 核查对象与边界 | 定理 |
+| --- | --- | --- |
+| 5(1–2) | 营运单位负全面责任。向其提供设备、工程或服务，任一关系成立即可识别相应责任主体。其他供给须另核，双重身份可并存。 | `nuclear_responsibility_routes` |
+| 9(3) | 营运或供应身份有一项已确认，即核积极培育和建设，以及生产、经营、科研、管理各适用环节的融入。服务单位漏掉科研环节，其他均满足仍不合要求。 | `nuclear_culture_all_stages` |
+| 10(3) | 与核安全有关的科研机构等单位也须持续开发先进、可靠的核安全技术并充分利用先进科技成果。仅有科研机构身份时可评价这两项，第 9 条第 3 款履行仍待定。 | `nuclear_technology_two_tasks`、`nuclear_research_only` |
+| 12(2) | 营运单位须建立和完善保卫制度并采取措施，防范核设施、核材料遭破坏、损害和盗窃。制度齐备但未采取措施仍不满足。同一制度从未建立却已完善，记录冲突，暂缓判断。 | `nuclear_protection_requirements`、`nuclear_protection_conflict` |
+| 15(1) | 安全运行能力与六项条件须同时满足。分别核体系与制度、两类人员数量及资格、评价与资源配置和财务能力、技术支撑与持续改进、应急响应与核损害赔偿财务保障、其他法定条件。其余均满足时，赔偿保障未核则待定，确认欠缺则不满足。 | `nuclear_capacity_complete`、`nuclear_capacity_shortfall`、`nuclear_capacity_financial_boundary` |
+| 16(1) | 营运单位须按法律、行政法规和标准设置纵深防御体系，并有效防范技术原因、人为原因、自然灾害造成的威胁。其余均满足但自然灾害防范效果未核，整体待定。 | `nuclear_defence_all_origins` |
+| 16(2) | 分别返回定期安全评价、接受国务院核安全监督管理部门审查的履行情况。已评价、接受审查待核时保留这一区别，不推定审查通过。 | `nuclear_periodic_independent` |
+| 12(2), 15(1), 16(1–2) | 即使供给关系明确，只要营运身份未确认，这些营运单位专属要求的履行均待定。 | `nuclear_supplier_scope` |
+
+第 5 条输出两类责任的身份依据，某一依据不成立不表示免责。其余判断核对同一单位、设施和期间的履行或能力。主体不符或尚未确认时不评价。单项缺证或证据有争议时填未定。除表中明确的矛盾记录外，并列必需条件有一项已否定即可否定整体，全部确认才肯定，其余待定。
+
+第 15 条第 1 款第 1 至 6 项分别取证。各项中的复合要求由外部逐项核实后汇总，第 5 项拆为两项输入。第 6 项须确认法律、行政法规没有其他适用条件或这些条件已全部满足。模型不自定人员数量、评价周期或技术标准，不从能力推定已实际评价，也不裁定许可、处罚或赔偿。
 
 ---
 
@@ -27228,6 +27636,32 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 **跨法对照（生态环境法典第 642、1203 条，2026-08-15 施行）：**《生态环境法典》第 1242 条（骨架 `CnLawNational/N/Ecology/S001/Part017.lean` i_2072）已废止《放射性污染防治法》。与第 43 条许可/豁免直接相关的现行法典条款：第 642 条第 1 款（i_1074）规定「设立专门从事放射性废物贮存、处理、处置的单位，应当经国务院生态环境主管部门审查批准，取得许可证；仅贮存、处理本单位产生的放射性废物的，无需取得许可证」；第 642 条第 2、3 款（i_1075、i_1076）禁止无证或不按证从事、禁止委托无证单位；第 1203 条第 1、2 款（i_2021、i_2022）对未经许可或未按许可证从事贮存、处理和处置放射性废物活动，由省级以上人民政府生态环境主管部门没收违法所得并处罚款。待复核处的差异有三：**（1）主体范围**——第 43 条第 2 款许可义务主体为「专门从事……的单位」、第 3 款豁免限「核设施营运单位」，而法典第 642 条的豁免表述为「仅贮存、处理本单位产生的放射性废物的」，未限定核设施营运单位，文字上主体范围更宽；**（2）活动动词**——两法豁免均只列「贮存、处理」而不含「处置」，法典第 642 条的许可义务同样列「贮存、处理、处置」，与第 43 条第 2 款一致；**（3）主管机关**——第 43 条为「国务院核安全监督管理部门」，法典第 642 条为「国务院生态环境主管部门」、第 1203 条执法主体为「省级以上人民政府生态环境主管部门」。两法主管机关不同，何者适用于核设施配套建设的废物处理、贮存设施，须结合两部法律的适用范围与特别规定复核；本模块只建模第 43 条，不判定跨法适用顺序，也不据此主张立法缺陷。
 
 **建模边界：**活动枚举封闭为处理/贮存/处置三动词，全部事实参数（专门从事、营运单位身份、配套设施利用、本单位废物）均由外部认定。第 3 款豁免的只是第四十三条项下的申请许可义务；第 44 条及时送交处置单位处置、第 48 条缴纳乏燃料处理处置费用等许可外独立义务不受影响，仅作边界声明、不在本模块建模。
+
+---
+
+## 放射性废物何时送交、设施何时关闭、监护何时移交
+
+模块 `CnLaw.Semantics.Administrative.NuclearSafety.WasteLifecycle`，命名空间 `CnLaw.Semantics.NuclearSafety.WasteLifecycle`。
+
+[《中华人民共和国核安全法》](https://www.mee.gov.cn/ywgz/fgbz/fl/202110/t20211028_958223.shtml)（cn_04_066）2017-09-01通过并公布，2018-01-01施行。2026-12-19核对生态环境部所载正文，所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/核安全法` 一致。检索未见2026-08-28后通过的修废决定。[2026-11-06修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+| 条款 | 适用条件和边界 | 证明 |
+| --- | --- | --- |
+| 41 | 核设施营运单位、放射性废物处理处置单位具备任一身份即可核对。减量化、无害化和永久安全须分别确认。即使前两项成立，永久安全证据不足时整体仍待核。 | `waste41_protection` |
+| 44(1) | 营运单位产生放射性固体废物或不能经净化排放的放射性废液，即须处理。转固后稳定性待核，即使已标准化，也只能确认处理义务，尚不能确认及时送交处置单位的阶段已到。 | `waste44_delivery_stages` |
+| 44(2) | 自产放射性废气须处理。排放前已处理但未达到国家放射性污染防治标准，本款前提仍未满足。 | `waste44_gas_checks` |
+| 45(1) | 处置单位接收后须按国家放射性污染防治标准处置。接收已确认、处置尚未进行时，义务已触发，履行条件未满足。 | `waste45_receipt` |
+| 45(2) | 分别核对建档并如实记录、建档并永久保存。来源、数量、特征、存放位置齐全，其他有关事项待核，不能认定记录完整。其他事项须确认无适用项或均已如实记录。 | `waste45_archive` |
+| 46(2) | 设计服役期届满、达到设计容量、有关条件重大变化且不适宜继续处置、法律或行政法规规定的其他关闭情形，任一项即同时触发依法办理关闭手续和在划定区域设置永久性标记。其余三项排除时，重大变化后仍适宜继续处置则不触发，适宜性不明则待核。 | `waste46_closure_duties`, `waste46_suitability` |
+| 47(1) | 关闭前，处置单位应编制安全监护计划并报国务院核安全监督管理部门批准。只编制未报请，程序不齐。报请不能证明已批准。 | `waste47_before_closure` |
+| 47(2) | 计划须列明责任人及其责任、费用、措施和期限。只写责任人姓名、漏写其责任，即使其他内容齐备也不满足要求。 | `waste47_plan_contents` |
+| 47(3) | 关闭触发处置单位按获批计划监护的义务。计划已批，国务院核安全监督管理部门尚未会同国务院有关部门批准移交，向省级人民政府移交的批准前提仍未满足。 | `waste47_custody_stages`, `waste47_no_transfer_approval` |
+| 48(1) | 营运单位按规定缴纳乏燃料处理处置费用后，漏列生产成本仍不符合本款。 | `waste48_fuel_cost` |
+| 48(2) | 营运单位须预提核设施退役费用和放射性废物处置费用。另按整体核对列入投资概算、生产成本和专用要求。两项均预提但挪作他用仍不符合。 | `waste48_reserve_controls` |
+
+按同一事项分别核实主体、行为和客观状态。主体不符或身份待核时不评价其履行。证据冲突未解的事实填未定。合取中有一项明确不满足即可否定，择一条件有一项成立即可肯定。其余证据不足时保留未定。
+
+第43条许可豁免由既有专题处理。这里不认定实际送交、关闭、移交或责任终止，不为“及时”设天数，不从目前仍保存推断永久保存。适宜性、技术达标、费用归集依据和专用情况须外部核实。第48条第2款只核首句，不决定费用分摊或具体办法的制定权限。上述对照检验模型误读风险，未据此认定法律缺陷。
 
 ---
 
@@ -27521,6 +27955,49 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 
 ---
 
+## 学前教育入园支持与残疾儿童入园争议评估
+
+模块 `CnLaw.Semantics.Administrative.Preschool.AdmissionSupport`，命名空间 `CnLaw.Semantics.Administrative.Preschool.AdmissionSupport`。[源码](../CnLaw/Semantics/Administrative/Preschool/AdmissionSupport.lean)。
+
+[《中华人民共和国学前教育法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html)（`cn_04_080`）于2024-11-08通过并公布，自2025-06-01施行。[2026-08-28现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列为2024年通过。2026-12-19检索全国人大网及政府网站，未检出目录日期后通过的本法修改或废止决定。表内所引段落已对照市场监管总局全文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/学前教育法` 一致。
+
+| 条款 | 哪些事实改变判断 | 证明 |
+| --- | --- | --- |
+| 6(3) | 适龄儿童属于家庭经济困难儿童、孤儿、残疾儿童、农村留守儿童中任一类，即属国家普惠保障对象。四类均否而其他依据待核时，仍待核。 | `preschool_guarantee_scope`、`preschool_guarantee_exclusion` |
+| 8(3) | 属地县政府已制定规划并统筹建设，若未统筹运行，三项要求仍未全部履行。 | `preschool_county_planning` |
+| 9(1) | 县级及以上人民政府教育行政部门均须负责管理和业务指导。同一机关同时被标为县本级和更高层级时，履行待核。 | `preschool_management_levels` |
+| 14(1) | 实施学前教育时，倾听后仍须了解该儿童的意见并平等对待。未由此推导必须采纳意见。 | `preschool_voice_checks` |
+| 16(1) | 父母或其他监护人依法抚养和教育的履行可单独判断。适龄待核时，只暂缓评价为接受学前教育提供必要条件这一项。 | `preschool_family_identity`、`preschool_home_obligations` |
+| 17(2) | 核实父母或其他监护人与幼儿园之间关于残疾儿童入园的争议。上级部门即使履行一般管理和指导职责，也不能据此认定其履行本款县级部门职责。 | `preschool_dispute_parties`、`preschool_handling_route`、`preschool_higher_authority` |
+| 17(2) | 县级教育行政部门须会同卫生健康行政部门等单位组织全面评估。查身体状况、接受教育和适应幼儿园生活三方面是否评估，另核其余会同和评估要求。评估完成而解决情况待查时，后者仍待核。 | `preschool_review_complete`、`preschool_review_missing`、`preschool_resolution_independent` |
+
+每次查同一事项。单项证据冲突或缺失记为待核。主体不符时不评价履行。同一人同时被确认为父母和其他监护人时，家庭义务履行和争议处理均待核。属地、适龄、其他适用依据、全面性和妥善解决由外部核定。第17条第2款分别输出处理义务是否触发、评估履行和解决履行，不预设评估结论，也不据此作入园决定。
+
+[公共服务专题](../CnLaw/Semantics/Administrative/PublicServices/Education.lean)已区分第15条入园测试与第17条接收、争议处理。这里仅深化第17条第2款的当事人、机关与履行判断。
+
+---
+
+## 学前儿童参加活动时的服务、保护与监督
+
+模块 `CnLaw.Semantics.Administrative.Preschool.ChildServices`，命名空间 `CnLaw.Semantics.Administrative.Preschool.ChildServices`。
+
+[《中华人民共和国学前教育法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html)（cn_04_080）于2024-11-08通过并公布，[自2025-06-01施行](https://www.court.gov.cn/xinshidai/xiangqing/447001.html)。2026-12-19核对，所引分句与固定镜像 `lexifina/china-law@8cfb75cf/法律/学前教育法` 一致。检索未发现2026-08-28后通过的本法修废决定。
+
+| 条款 | 适用条件和边界 | 证明 |
+| --- | --- | --- |
+| 第18条 | 列举机构、其他公共文化服务机构或爱国主义教育基地均须提供适合学前儿童身心发展的公益性教育服务，并按有关规定免费开放。免费开放不能补足公益性。 | `preschool_service_results` · `preschool_free_access_insufficient` |
+| 第19条 | 任何单位或个人组织学前儿童参加商业、竞赛或其他活动，违背身心发展规律或不符合年龄特点，任一项成立即命中禁令。两项都否定时，商业性质本身不足以触发禁止。 | `preschool_activity_prohibition` · `preschool_suitable_activity` |
+| 第20条第2款 | 分别查家庭、幼儿园对网络和电子产品的使用指导与时间控制。已教儿童正确合理使用网络，仍可能未控制时间。不设分钟数。 | `preschool_digital_duties` · `preschool_digital_complete` |
+| 第21条第2款 | 任何单位或个人收集、使用、提供、公开或以其他方式处理学前儿童个人信息，分别查处理事实、父母或其他监护人的有效同意和有关法律法规遵守情况。其他方式单独成立也须查后两项。 | `preschool_information_results` · `preschool_other_processing` |
+| 第27条第2款 | 县级人民政府教育行政部门可委托乡镇中心幼儿园对本乡镇其他园开展业务指导等工作。固定两方身份和业务指导，改为指导本园便不符合对象条件。其他工作须另核是否属于本款。 | `preschool_guidance_scope` · `preschool_guidance_target` |
+| 第33条第2款 | 家长委员会可就重大事项决策或涉及儿童切身利益的事项提出意见建议，可监督保育教育或日常管理。日常管理事项涉及儿童切身利益时两权并存，意见权不推出决定权。 | `preschool_committee_powers` · `preschool_committee_overlap` |
+
+主体未确认属于规定范围时，履行或权限判断未决。未查明的事实保留未定，合取有一项明确为否即可否定，析取有一项确证即可成立。第19条将其他活动作为剩余类，与商业或竞赛类同时确证时待核。第20条同一主体同时认定为家庭和幼儿园、第27条同园却标为外乡镇，也返回未决。这些是证据处理约定。
+
+第21条未确认处理时，两项履行情况均未决。同意的有效性和其他法律法规的适用由外部核定。第27条不推定委托已经发生，第33条只核权限，不核设立义务。各项否定仅针对所查条件，不判免责、处罚或立法缺陷。
+
+---
+
 ## 学前教育法第25、26、29至31条 · 配套园建设、法人登记与变更终止
 
 [法律原文](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html)（cn_04_080），2024-11-08 通过，2025-06-01 施行，2026-12-16 核对。
@@ -27540,6 +28017,29 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 核验以各阶段适用对象已确定为前提，合并字段须满足该项全部要求。同步、普惠性、当地覆盖率、人员及设施达标、有关规定要求的时间和全部安置情况由外部核定。已查明无其他适用设立条件时，第29条第八项满足，尚未核实时则待定。
 
 第30条只核三件事都有记录时的顺序，事件序号须区分同日先后。顺序不清应补证，不从条件满足推定许可或登记有效。第31条不设全国统一提前天数。不含军队幼儿园和附设幼儿班的特殊适用问题。另参照[国务院办公厅配套幼儿园治理通知](https://www.moe.gov.cn/jyb_xxgk/moe_1777/moe_1778/201901/t20190122_367640.html)区分建设、移交与办园环节，未引入专项治理时限。
+
+---
+
+## 学前教育财政投入与监督公开
+
+模块 `CnLaw.Semantics.Administrative.Preschool.FiscalOversight`，命名空间 `CnLaw.Semantics.Administrative.Preschool.FiscalOversight`。[源码](../CnLaw/Semantics/Administrative/Preschool/FiscalOversight.lean)
+
+[《中华人民共和国学前教育法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_f87d2d6e02044a51a8298ef377cbe81b.html)（`cn_04_080`）于 2024-11-08 通过并公布，自 2025-06-01 起施行。下列引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/学前教育法` 一致。2026-12-19 核对市场监管总局全文和[截至 2026-08-28 的现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)，另检索后续修改决定，未查到新版或废止决定。
+
+预算列入齐备，能否据此认定投入比例合理？督导报告已经公开，能否据此认定财政投入信息已经更新？这两组问题都要分别查证。每行只判断所列要求是否共同满足，不能据此推断整条履行或追究责任。
+
+| 条款 | 核验对象与边界 | 证明 |
+| --- | --- | --- |
+| 60(2) | 各级人民政府优化投入支出结构、加大投入、保持同级合理占比。即使增投，占比明确不合理仍不满足。 | `preschool_effort_test`、`preschool_raise_alone` |
+| 61(1) | 补助经费按事权和支出责任划分，分别列入中央和地方各级预算。核整体安排，不要求同一笔重复列支。三项齐备时第60条占比仍可待核。 | `preschool_budget_test`、`preschool_budget_without_ratio` |
+| 71(1) | 县级以上人民政府及其有关部门须建立健全预算管理和审计监督制度。仅具备前者不够。 | `preschool_controls_test` |
+| 72(1) | 只查县级人民政府教育行政部门定期向社会公布并更新政府学前教育财政投入信息。互联网是可用方式之一。 | `preschool_notice_test` |
+| 73(1) | 对县级以上人民政府教育督导机构的督导报告，分别核向社会公开及定期要求，不指定实际发布者。 | `preschool_report_test` |
+| 74(1) | 只查省级人民政府教育行政部门将各类园纳入评估及向社会公布结果。未移用第73条的定期要求。 | `preschool_assessment_test` |
+| 71–73 | 县级以上包含县级。第72条只写县级，高于县级时该项履行评价未定。低于县级或层级不明时，三项均未定。 | `preschool_county_routes`, `preschool_level_missing` |
+| 72–74 | 督导报告定期公开、投入信息漏更新、评估结果公布情况不明可以并存。 | `preschool_disclosures_distinct` |
+
+核对同一期间和事项。主体身份不符或未核实时，相应履行评价未定。单项缺证或证据冲突记未定。适用范围内，任一必要条件明确不满足即判组合不满足，全部确认才判满足，其余未定。合理占比和定期标准从外部核定，不设统一百分比或天数。未核转移支付、分担机制、其他信息类别及评估标准制定等事项。
 
 ---
 
@@ -28732,6 +29232,27 @@ orderedBoth 表示县级以上地方人民政府已责令限期拆除并恢复�
 每次只核同一主体的一件事。主体不符或身份未核时，结果待核。否定只排除所查事由。填额真实性指开具时所填金额是否属实，未开具时即使金额情况未知也足以成立该项事由。
 
 仅核表列分支，不从行为直接推定已进入处分程序，不判断禁闭、刑罚或赔偿分担。致损事实须指向该次使用，赔偿判断不以已有处分决定为前提。
+
+---
+
+## 交通警察何时应当回避，轻微违法何时可以放行
+
+模块 `CnLaw.Semantics.Administrative.RoadTraffic.EnforcementSafeguards`，命名空间 `CnLaw.Semantics.RoadTraffic.EnforcementSafeguards`。
+
+[《中华人民共和国道路交通安全法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html)（`cn_04_044`）于 2021-04-29 第三次修正，[修改决定](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_655fd17913dd49aab919b09fbca2c795.html)自公布之日起施行。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/道路交通安全法` 一致。2026-12-19 检索全国人大及政府公开资料，未发现 2026-08-28 后通过的新版本。
+
+| 条款 | 核验场景与结论 | 证明 |
+| --- | --- | --- |
+| 78(2) | 考核不合格即禁止上岗。未上岗时，禁令已适用但尚未违反。考核结果未核定时，禁令是否适用待定。 | `traffic_posting_prohibition`、`traffic_posting_breach`、`traffic_unposted_ban` |
+| 80 | 实际执勤时逐项核实着装、标志、证件、警容、举止和指挥。任一项不符即未全部符合。即使六项全符合，也可能因考核不合格而违反上岗禁令。 | `traffic_duty_standards`、`traffic_failed_but_equipped` |
+| 83(1.1–1.3) | 办案交警是当事人或当事人近亲属，或本人、其近亲属与本案有利害关系，均应回避。仅有其他关系时，是否可能影响公正决定结果。风险未明则待核，无此风险则本项不成立。 | `traffic_recusal_required`、`traffic_recusal_negative`、`traffic_other_relation_only` |
+| 85(2) | 职责明确的机关收到检举或控告之一即须及时查处。另一种是否收到未明，不影响这项义务。 | `traffic_complaint_receipt` |
+| 86(1) | 单位向交管部门直接或变相下达罚款指标均触犯禁令。交管部门以罚款数额考核交警另判。可以有变相指标而没有按金额考核。 | `traffic_quota_forms`、`traffic_appraisal_independent` |
+| 87(1–2) | 违法应及时纠正。主体和违法行为均已确认，才判断轻微情形。情节轻微但影响通行时，纠正义务仍在，不能据本句放行。 | `traffic_correction_trigger`、`traffic_release_scope`、`traffic_minor_route` |
+| 87(2) | 情节轻微且未影响通行，放行前须已指出违法行为并给予口头警告。已指出而警告待核时，程序适用已确定，放行条件仍待核。 | `traffic_release_steps`、`traffic_warning_pending` |
+| 78、80、83、85–87 | 分别代入主体不符或身份未明，相关判断待核。第86条两组主体关系分别核实。 | `traffic_actor_unverified` |
+
+第83条按同一案件核实，近亲属范围及关系对公正的潜在影响由外部判断。第85条只核查处义务，不以举报内容查实为前提，也不设固定日数。第87条分别核实两项行为在放行前是否完成，不判定两者之间的先后、是否实际放行或其他处罚。否定某项条件只排除相应依据，不能推出免责。
 
 ---
 
@@ -30640,6 +31161,97 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 公路建设项目的报批、承接单位与现场保障
+
+模块 `CnLaw.Semantics.Economic.HighwayConstruction.ProjectSafeguards`，命名空间 `CnLaw.Semantics.HighwayConstruction`。
+
+[《中华人民共和国公路法》](https://jtj.wuhan.gov.cn/bsfw/yjscjzt/djys/zcjj/202508/t20250819_2635037.shtml)（`cn_05_026`）自 1998-01-01 施行。采用 2017-11-04 公布、2017-11-05 施行的[第五次修正文本所据决定](https://www.caac.gov.cn/XXGK/XXGK/FLFG/201712/t20171211_47957.html)。所引分句逐字核对武汉市交通运输局全文，与固定镜像 `lexifina/china-law@8cfb75cf/法律/公路法` 一致。检索至 2026-12-19，[2026-09-07 公开征求意见的草案](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202609/t20260908_539404.html)未用作法源。[2026-11-06 修改十五部法律的决定](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html)未修改本法，未检出其后通过的新版本。
+
+逐项核对同一项目。缺证或证据矛盾的事实记为未定。合取中一项明确不符合就足以否定，择一条件中一项成立就足以肯定。下表只回答各行问题，不判断项目整体合法性、处罚或免责。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 23 | 按国家有关规定分别核实法人负责、招标投标、工程监理三项制度。其余两项符合而监理待核，整体待核。具体招标方式另核。 | `highway_systems_test` |
+| 24 第1、2款 | 对建设单位所选的勘查设计、施工、工程监理单位查相应资格，对实际承担工作的单位另查国家规定的资质证书。可行性研究单位也须持证，选任资格一项未决。选任和承接分别核实，各自未确认时仅该项未决。未审查合同内容。 | `highway_feasibility_certificate`, `highway_selected_roles`, `highway_unverified_contractor` |
+| 25 | 查是否按国务院交通主管部门规定报请、受报者是否为地方人民政府交通主管部门、是否达到县级、是否获其批准。“以上”含县级。其余均符合而批准待核，仍未定。项目管辖及层级由外部核定。 | `highway_approval_test` |
+| 26 第2款 | 分别对设计、施工和工程监理单位核实承担关系。已承担时，质量保证体系健全仍不能替代落实岗位责任制。不由第24条称谓推定设计身份，不推定工程质量。 | `highway_quality_controls`, `highway_quality_outside` |
+| 28 | 在已辨明的四类地上，荒山、荒地可进使用或取料分支，河滩、滩涂只进取料分支。按原文另核权属、建设需要和是否为挖砂、采石或取土。针对同一事项，须在阻挠或收费前依法办理才触发对任何单位和个人禁止阻挠及非法收费的共同条件。未触发不等于允许收费。 | `highway_site_trigger`, `highway_extraction_timing` |
+| 30 第1款 | 环境保护、文物古迹保护和防止水土流失须分别落实于设计和施工。设计全部符合而施工未满足文物保护要求，两项结果一肯定一否定。 | `highway_dual_protection` |
+| 30 第2款 | 规划中贯彻国防要求且建设未严格遵循规划，才确认本款所指偏离。是否贯彻待核且已知偏离时，结论未定。 | `highway_defence_deviation` |
+
+具体国家规定、权属和技术标准需结合项目证据核实。以上对照展示误读会改变的结果，未据此认定法律缺陷。
+
+---
+
+## 公路使用限制与监督检查义务
+
+模块 `CnLaw.Semantics.Economic.HighwayInspection.RoadUseAndOversight`，命名空间 `CnLaw.Semantics.HighwayInspection`。
+
+[《中华人民共和国公路法》](https://jtj.wuhan.gov.cn/bsfw/yjscjzt/djys/zcjj/202508/t20250819_2635037.shtml)（`cn_05_026`）于 2017-11-04 第五次修正，[本版自 2017-11-05 施行](https://kjs.mof.gov.cn/gongzuodongtai/201711/t20171106_2744313.htm)。2026-12-19 核对，武汉市交通运输局公布的所引条款与固定镜像 `lexifina/china-law@8cfb75cf/法律/公路法` 一致。检索未见 2026-08-28 后通过的新修订，[2026-11-06 修改十五部法律的决定](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html)未涉及《中华人民共和国公路法》。
+
+每次核同一事件。身份或所属关系不符、未明时，针对该主体的判断未定。试车用途、标志设置范围仍可单独判断。事实冲突或证据不足的项目记为未定。并列义务先查是否触发，再逐项查欠缺，只有义务已触发且相应履行明确为否，才确认该项欠缺。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 51 | 机动车制造厂和其他单位把公路作为试车场地且目的为检验机动车制动性能，才命中本条禁令。普通行车制动不足以认定试车。 | `highway_brake_scope` |
+| 53 | 造成公路损坏时，责任者须及时向公路管理机构报告，并接受该机构现场调查。已及时报告而尚无调查机会，报告无欠缺，接受调查情况待核。 | `highway_damage_response`, `highway_responsibility_unverified` |
+| 54 | 单位或个人在公路用地内设置非公路标志，须查设置时有无批准。县级以上含县级。有权的县级地方人民政府交通主管部门已批准，即使更高层级批准情况未知，也不命中未批禁令。两级均无批准才确认为未批。 | `highway_sign_prohibition`, `highway_sign_scope` |
+| 55 | 在公路上增设平面交叉道口，按国家有关规定取得批准与按国家规定的技术标准建设分别核验。即使建设达标，缺少批准仍是独立欠缺。 | `highway_crossing_requirements` |
+| 71(3) | 公路监督检查人员执行公务须佩戴标志、持证上岗。已佩戴标志而未持证，只有持证一项欠缺。 | `highway_inspector_credentials`, `highway_inspector_unverified` |
+| 72 | 交通主管部门、公路管理机构须加强对所属检查人员执法行为的监督检查。违法未核不影响该监督义务。违法成立时，及时纠正与依法处理分别核验，纠正不代替处理。 | `highway_oversight_duties`, `highway_oversight_affiliation` |
+| 71(3), 72 | 持证欠缺与违法认定分开输入。在执法行为已明、违法待核时，监督义务成立，纠正和处理义务是否触发待核。 | `highway_credentials_and_oversight` |
+
+责任主体按所查行为核定，损害结果另查。及时性、权限和违法认定由外部核实。第 71 条仅核第 3 款，第 72 条仅核执法监督与违法后的两项要求。未判断检查整体合法性、管理教育、处罚或免责。
+
+---
+
+## 公路建设和养护中的通行安全与用地责任
+
+模块 `CnLaw.Semantics.Economic.HighwayMaintenance.WorkZoneSafety`，命名空间 `CnLaw.Semantics.HighwayMaintenance`。
+
+[《中华人民共和国公路法》](https://www.beijing.gov.cn/zhengce/zhengcefagui/qtwj/202307/t20230721_3204633.html)（`cn_05_026`）第五次修正于 2017-11-04 公布，[修改决定](https://kjs.mof.gov.cn/gongzuodongtai/201711/t20171106_2744313.htm)自 2017-11-05 施行。所引各段与固定镜像 `lexifina/china-law@8cfb75cf/法律/公路法` 一致。2026-12-19 检索时查到[修正草案征求意见的报道](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202609/t20260908_539404.html)，未查到 2026-08-28 后通过的新版本。
+
+| 条款 | 适用条件和可以核验的结论 | 定理 |
+| --- | --- | --- |
+| 31 | 逐处检查公路建设单位对铁路、水利、电力、邮电和其他设施的两项义务。影响正常使用但未事先取得有关部门同意，即使损坏后已作相应经济补偿，仍欠事先同意。修复达到原技术标准或给予相应经济补偿，任一路径足以满足损坏补救要求。 | `highway_prior_gap`、`highway_damage_gap` |
+| 32 第一句 | 改建时，施工单位须在路段两端各设明显的施工标志和安全标志。四处检查中任一明确缺失即不齐备。 | `highway_both_ends` |
+| 34 | 县级以上地方人民政府确定公路用地时，从两侧边沟（含截水沟、坡脚护坡道）外缘分别量取。另一侧合限时，999 毫米不足，1000、1001 毫米合限。一侧未知、另一侧不足仍能判不合限，否则待核。 | `highway_strip_threshold`、`highway_width_pair`、`highway_width_missing`、`highway_width_edge` |
+| 35 | 公路管理机构须遵守国务院交通主管部门规定的技术规范和操作规程。过程两项均符合，仍须核实公路是否经常处于良好技术状态，才能确认三项均符合。 | `highway_upkeep_checks` |
+| 39 第2款前段 | 公路养护车辆须正在作业且不影响过往车辆通行，行驶路线和方向才可不受公路标志、标线限制。 | `highway_route_limits` |
+| 39 第3款转引 32 | 养护施工影响车辆或行人任一方通行即适用两端设标要求。只影响行人时，作业车可满足路线例外，施工单位仍可能因末端缺安全标志而未履行设标义务。 | `highway_sign_trigger`、`highway_missing_signs`、`highway_pedestrian_only` |
+| 41 | 公路用地内的山坡或荒地由公路管理机构负责水土保持。即使两侧宽度合限，某处山坡是否位于用地范围内仍须另核。 | `highway_terrain_scope`、`highway_width_not_boundary` |
+
+每次核对同一设施、路段或地块。按条文指定的主体判断客观条件，主体身份不符或未核时不据此判断个人或单位责任。事实缺证或证据冲突记作未定。宽度只取精确毫米值，起算点或数值未明时不取整。未触发某项义务和已经履行都可能使“欠缺”不成立。
+
+第32条的绕行、临时道路及第39条的标志服、作业车辆标志和过往车辆避让另查。本文不推断通行许可、处罚或立法缺陷。逐条原文与规则的独立对照和法学复核尚待开展。
+
+---
+
+## 公路规划由谁编制、向谁报批，何时备案？
+
+模块 `CnLaw.Semantics.Economic.HighwayPlanning.PlanReview`，命名空间 `CnLaw.Semantics.HighwayPlanning`。
+
+[《中华人民共和国公路法》][law]（`cn_05_026`），2017-11-04 公布修正，2017-11-05 施行。第11至16条引文与固定镜像 `lexifina/china-law@8cfb75cf/法律/公路法` 一致。核至 2026-12-19，未检出后续修正通过或废止。[2026-09-07 征求意见稿][draft]未作为法源，[2026-11-06 修改十五部法律的决定][decision]未涉及本法。
+
+| 条款 | 核验条件与边界 | 定理 |
+| --- | --- | --- |
+| 11(2) | 同一企业或其他单位须建设、养护并管理道路。即使不专供本单位运输，主要为其服务也足够。 | `highway_dedicated_criteria` |
+| 12 | 分别核编制是否依据经济社会发展和国防建设需要，以及是否与城市建设发展规划和其他运输方式发展规划协调。前者齐备不能补足后者。 | `highway_plan_basis` |
+| 13 | 用地规划符合土地利用总体规划，当年建设用地仍可能漏列年度计划。未查明是否属当年用地且未列入时，漏列待核。 | `highway_land_checks` |
+| 14(3)–(5) | 县道由县级交通主管部门会同同级有关部门编制，本级政府审定后报上一级政府批准。乡道由乡、民族乡或镇政府编制，县级交通主管部门协助，报县级政府批准。依相应程序获批才触发向批准机关的上一级政府交通主管部门备案的义务。已备案仍可确认义务曾触发。 | `highway_county_filing`, `highway_township_filing`, `highway_filing_outstanding` |
+| 15(1) | 依第11条第1款衔接。专用性质未确认时不评价。主管单位编制，先经上级主管部门审定，再报县级以上政府交通主管部门审核。只核报审手续。 | `highway_dedicated_submission`, `highway_dedicated_scope` |
+| 15(2) | 对专用公路规划，县级以上政府交通主管部门发现与国道、省道、县道或乡道任一规划不协调，即应提出修改意见。部门资格未确认时待核。未判一般协调义务的履行或后续修改。 | `highway_opinion_trigger`, `highway_opinion_authority` |
+| 16(1) | 国道局部调整查原编制机关决定，重大修改查原编制机关提出方案并报国务院批准。两项分别输出。两类同时成立、均否或任一未知时，综合评价未定。 | `highway_national_requirements`, `highway_national_routes`, `highway_national_unclassified` |
+| 16(2) | 省道、县道、乡道规划已获批且需要修改时，查原编制机关提案并报原批准机关批准。触发条件未确认时不评价履行。 | `highway_local_revision_trigger`, `highway_local_revision_steps` |
+
+每次核同一道路、同一规划和同一次程序。路类、机构身份、先后次序及“主要”“重大”等事实由外部核定。单项证据矛盾或缺失记未定。合取中一项明确不成立即可否定，析取中一项成立即可肯定。第14条按已知路类选用相应程序，未判其他款。第16条的分类处理是证据约定，未认定法定分类穷尽或互斥。报批不代表已经取得批准，不评价规划效力。未主张法律缺陷，独立原文与规则对照及法学复核待开展。
+
+[law]: https://jtj.wuhan.gov.cn/bsfw/yjscjzt/djys/zcjj/202508/t20250819_2635037.shtml
+[draft]: https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202609/t20260908_539404.html
+[decision]: https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html
+
+---
+
 ## 涉路施工、车辆通行与路政权限
 
 [《中华人民共和国公路法》](https://jtj.wuhan.gov.cn/bsfw/yjscjzt/djys/zcjj/202508/t20250819_2635037.shtml) · cn_05_026 · 本版自2017-11-05施行。[《公路安全保护条例》](https://xxgk.mot.gov.cn/jigou/fgs/202006/t20200623_3307992.html)自2011-07-01施行。
@@ -32095,6 +32707,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 证券持股变动、内幕信息与公司报告
+
+模块 `CnLaw.Semantics.Economic.FinancialRegulation.HoldingsAndDisclosure`，命名空间 `CnLaw.Semantics.HoldingsAndDisclosure`。
+
+[《中华人民共和国证券法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_725883cb6dda4fdf965a3d14358e279f.html)（`cn_03_013`）于 2019-12-28 修订公布，2020-03-01 施行。[商务部法规库](https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=69345)列为现行有效。2026-12-19 通过网页工具逐字核对市场监管总局文本，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/证券法` 一致。检索未见 2026-08-28 后通过的新修订或废止决定。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)不涉及本法。
+
+| 条（款）（项） | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 53(1) | 知情人和非法获取者任一身份成立，买卖、泄露、建议他人买卖三项禁令共同取决于是否仍在公开前。两种身份均未证实时不作个案判断。 | `insider_bar_scope` |
+| 53(3) | 内幕交易行为、投资者损失及因果关系分别核实。任一明确为否，要件不齐。若同时肯定因果关系却否认行为或损失，个案赔偿结论未决。 | `insider_loss_test`, `insider_causation_conflict` |
+| 63(1) | 限同一上市公司、分母不变的一次交易所增持。按本人或共同持有的去重股数计算。达到包括恰好和越过 5%，从线下增至差一股仍未达到，已在线上起步不算首次上穿。 | `voting_crossing_exact`、`voting_share_neighbors` |
+| 63(1) | 触发后三日内须向监管机构、交易所书面报告，通知公司并公告。无例外时第 2、3 日禁再交易，第 4 日该项限制已过。例外不消除原披露义务。持股缺失、分母为零、持股超限或股数倒退时两项待核。仅日数未知时，已确认的例外仍可排除本项禁令。 | `crossing_ban_window`、`crossing_missing_evidence`、`crossing_third_day` |
+| 64(1)(1–2) | 对依第 63 条作出的公告，持股人名称、住所和股票名称、数额四栏须齐备。缺一栏即不齐，其余齐备而一栏待核则未决。未判断第 3、4 项。 | `holdings_notice_complete`、`holdings_notice_incomplete` |
+| 79(1)(1) | 上市公司、公司债券上市交易的公司、股票在国务院批准的其他全国性证券交易场所交易的公司，任一身份即纳入。年度财务会计报告须经符合本法规定的会计师事务所审计。主体未确认时审计结论待核。 | `annual_issuer_range`、`annual_audit_result` |
+| 80(1), (2)(5) | 上市公司或上述其他全国性场所的股票交易公司发生重大亏损、重大损失或其他重大事件，可能较大影响股票交易价格且投资者尚未得知时，触发立即报送临时报告并公告的义务。 | `stock_report_scope`、`stock_report_triggers` |
+| 81(1), (2)(2) | 公司债券上市交易时，评级变化不限于下调。评级变化或其他重大事件还须结合债券交易价格影响可能性及投资者知悉情况。只有债券上市且股票不在上述场所交易时，可同时触发定期报告和债券临时报告要求，股票报告主体条件不成立。 | `bond_report_result`、`bond_only_disclosure` |
+
+第 53 条第 2 款的收购转致另查。第 63 条以已发行有表决权股份为分母，协议和其他安排下的共同持有范围、起算、顺延及监管例外由外部核定。日数从事实发生起依法计入，0 表示发生当时。三日内含第三日。只查首次上穿，不推断其后变动、表决权限制或实际履行。
+
+第 79 条只查主体和年度审计，不计算报告期限。第 80、81 条分别向国务院证券监督管理机构和证券交易场所报送并公告。未列入模型的重大事件由外部核定，不能因所选事由不成立就否定其他事由。已知投资者得知时，即使影响待核，所查临时报告条件也不满足。投资者知悉和内幕信息公开分别取证。未核定或证据冲突的单项事实记为未决。以上均为分项判断，未认定法律缺陷。
+
+---
+
 ## 种子法：假、劣种子认定、并处罚款与吊证
 
 [《中华人民共和国种子法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_3c122cd0aad3449ba5db0d64302f43c4.html)（`cn_05_031`）2021-12-24 第三次修正，[修正决定自 2022-03-01 施行](https://www.forestry.gov.cn/c/www/gkzcfgdt/105300.jhtml)。第48条及第74、75条第1款与 `lexifina/china-law@8cfb75cf` 逐款核对，合并分项换行后文字、标点一致。模块与命名空间为 `CnLaw.Semantics.Economic.SeedLaw.Quality`。
@@ -32407,6 +33042,71 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 关联交易调整与欠税财产保障
+
+模块 `CnLaw.Semantics.Economic.TaxCollection.PropertySafeguards`，命名空间 `CnLaw.Semantics.TaxCollection.PropertySafeguards`。
+
+[《中华人民共和国税收征收管理法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html)（`cn_05_012`）按 2015-04-24 公布施行的[修正决定](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html)核对。所引主法文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/税收征收管理法` 一致。截至 2026-12-19，查到 2026-11-06 初审后[公开征求意见的修订草案](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html)，未查到新版通过。
+
+| 条款 | 适用事实和结果 | 定理 |
+| --- | --- | --- |
+| 36 | 关联交易须按独立企业往来定价。即使没有减税效果，义务仍在。合理调整另须偏离定价且因此减少应税收入或所得额。否认偏离又确认由此减少时，调整权待核。 | `taxPricing_adjustment`, `taxPricing_duty` |
+| 41 | 所指保全或强制执行权中，任一由法定税务机关以外的单位或个人行使即触发禁令。法定机关身份本身不能证明措施合法。 | `taxReserved_prohibition` |
+| 46 | 欠税纳税人以自身财产设保，应向对应抵押权人或质权人说明。即使欠税未核，该权利人也可请求税务机关提供相关情况。 | `taxSecurity_disclosure`, `taxSecurity_inquiry` |
+| 47 | 税务机关扣押须开收据，查封须开清单。分别判断义务与应开未开。两种措施都有而只开清单时，仍缺收据。 | `taxDocuments_receipt`, `taxDocuments_inventory`, `taxDocuments_actor` |
+| 49 | 处分自身不动产或大额资产前须报告的欠税门槛为 50000 元。49999.99 元未达，50000 元和 50000.01 元均达到。金额未核且资产属于其一时，义务待核。 | `taxDebt_threshold`, `taxDisposal_duty`, `taxDisposal_missingAmount` |
+| 49 | 义务成立时，首次报告与处分同时或在后均未满足要求。无时间证据且确定未报，构成漏报。否认报告却有时间记录，履行待核。能证明事前报告即可排除漏报。 | `taxDisposal_order`, `taxDisposal_noTime`, `taxDisposal_omission`, `taxDisposal_actor` |
+| 50.2 | 税务机关依法行使代位权或撤销权，不因此免除尚未履行的纳税义务和应负法律责任。两者各自核定，责任未明不影响对已知未履行义务的判断。 | `taxNonRelease_effects`, `taxNonRelease_actor` |
+
+[《中华人民共和国税收征收管理法实施细则》](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195082/content.html)第 113 条规定自 2002-10-15 施行，采用 2016-02-06 修订文本。第 77 条限定欠税额，第 108 条明确含本数。金额以分计，大额资产另行认定。按已发生的处分核查，首次向税务机关报告的时点减去处分时点，负值才在先。时间记录本身可证明报告发生，前提是没有相反的明确证据。
+
+第 36 条主体限企业或外国企业在中国境内设立的从事生产、经营的机构、场所。逐笔核实主体和因果关系。除第 41 条专门判断外部主体禁令外，所问主体资格不符或未核时，该主体的结论待定。第 46 条按对应担保权已设立判断，未判断登记效力或机关答复。第 50 条第 1 款转引旧《合同法》的问题已有全国审计记录，本次只以依法行权为外部事实，不判断行权条件、受偿或其他消灭事由。未触发不免除规则不能推出免责。
+
+---
+
+## 征管违法后，哪些责任可以同时触发？
+
+模块 `CnLaw.Semantics.Economic.TaxCollection.EnforcementLiability`，命名空间 `CnLaw.Semantics.TaxCollection.EnforcementLiability`。
+
+[《中华人民共和国税收征收管理法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html) · `cn_05_012` · [2015-04-24 公布施行的修正文本](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html)。所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/税收征收管理法` 一致。2026-12-19 核查 2026-08-28 以后的修法进展，查到 [2026-11-06 公布征求意见的修订草案](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html)，未查到新修订版已通过。
+
+| 条款 | 要件与后果 | 证明 |
+| --- | --- | --- |
+| 77(2) | 税务人员徇私舞弊，依法应移交司法机关追究刑责而未移交，且情节严重，才触发本款刑责规定。其余条件成立时，未移交但义务未明，结果未定。 | `tax_referral_omission`、`tax_referral_missing_duty` |
+| 78 | 对须经税务机关委托才有权征收者，未经依法委托实际征收，触发责令退还财物及行政处分或行政处罚。赔偿取决于是否由此损害他人合法权益，刑责另查。否认征收却肯定该次征收致损，四项均未定。 | `tax_collection_without_mandate`、`tax_collection_conflicting_loss`、`tax_collection_loss_independent` |
+| 79 | 税务机关或税务人员查封或扣押纳税人个人或其所扶养家属维持生活必需的住房或用品，即触发责令退还和行政处分。犯罪未定时，这两项仍成立。 | `tax_seizure_remedies`、`tax_seizure_pending_crime` |
+| 80 | 税务人员与纳税人或扣缴义务人勾结，还须唆使或协助对方实施本条所列行为。逐一核对第63、65、66条的转引。对方只实施第一种行为，帮助只指向未实施的第二种行为，且无其他参与时，不能拼成要件。 | `tax_collusion_links`、`tax_collusion_no_splicing` |
+| 81 | 税务人员利用职务便利，收受或索取纳税人、扣缴义务人财物，或者谋取其他不正当利益。即使未收到财物，索取也能满足行为条件。 | `tax_benefit_branches`、`tax_demand_without_receipt` |
+| 82(2) | 税务人员滥用职权且故意刁难纳税人或扣缴义务人，同时触发调离税收工作岗位和行政处分。无需另证税款损失。 | `tax_obstruction_dual_duty` |
+| 77–82 | 逐条核对主体。身份不符或未明，该条各项输出均未定。 | `tax_liability_actor_scope` |
+
+第80、81条的行为要件满足后，构成犯罪时进入刑责分支，尚不构成犯罪时进入处分分支。犯罪评价未定时，两项均未定。由此不能排除其他规范下的处分。
+
+每次核对同一事件。移交义务、情节严重、是否须经委托、财物是否属于生活必需、损失因果及犯罪评价均须外部核定。同一事实的证据冲突填未定。否定只说明相应触发条件不满足。模型不选择具体处罚、不确定受处分个人，也不判断命令是否履行。第80条仅使用转引位置，第82条只核第2款。
+
+---
+
+## 税务执法中谁须回避，谁须为检举人保密？
+
+模块 `CnLaw.Semantics.Economic.TaxCollection.EnforcementOversight`，命名空间 `CnLaw.Semantics.TaxCollection.EnforcementOversight`。
+
+[《中华人民共和国税收征收管理法》](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5195081/content.html)（`cn_05_012`）[第三次修正决定](https://slhp.ezhou.gov.cn/zwgk/zc/qt/202110/t20211022_434577.html)于 2015-04-24 公布施行。国家税务总局标注全文有效，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/税收征收管理法` 一致。截至 2026-12-19，查到 2026-11-06 [修订草案初审后公开征求意见](https://www.chinatax.gov.cn/chinatax/n810219/n810780/c5253346/content.html)，未查到新版通过。
+
+| 条款 | 核验问题与边界 | 定理 |
+| --- | --- | --- |
+| 第5条第4款 | 对任何单位或个人，税务机关执行职务且执行合法才触发禁止阻挠的规定。即使存在阻挠，合法性未明时能否据此认定违反禁令仍未定。 | `tax_obstruction_conditions` |
+| 第8条第5款 | 纳税人或扣缴义务人可控告和检举税务机关或税务人员的违法违纪行为。双方身份各确认一种即可，违法与违纪任一成立即有依据。身份符合且两类行为均否才否定该项依据。 | `tax_complaint_parties`、`tax_complaint_negative` |
+| 第9条第3款、第8条第5款 | 只核滥用职权多征税款。确认税务人员身份、多征和导致多征的职权滥用后，扣缴义务人可据此控告和检举。只有多征事实时，职权滥用仍待查。 | `tax_excess_abuse`、`tax_excess_complaint` |
+| 第10条第2款 | 确认税务机关上下级关系后，下级执法活动即属监督对象。上级已依法监督时，义务成立，尚未履行这一判断为否。 | `tax_supervision_outcomes` |
+| 第12条 | 税务人员征收税款或查处税收违法案件时，与纳税人、扣缴义务人或案件本身有利害关系即须回避。只查处且仅与案件有利害关系也须回避。两类工作均否或三种关系均否才排除本条触发。 | `tax_recusal_trigger`、`tax_recusal_negative` |
+| 第13条第1款、第8条第5款 | 对属于第13条的检举，收件或负责查处的机关各自须保密。未确认检举人具有第8条所列身份，收件机关仍须保密。是否泄密另查，两种机关身份均否时只否定角色条件，泄密判断未定。 | `tax_reporter_confidentiality`、`tax_reporter_before_verification` |
+
+每次只核同一事件。身份、合法性、利害关系及实际行为由外部查明，证据冲突的事实填未定。第8、9、10、12条所需主体身份不符或未明时，个案判断未定。否定只涉及表中条件。控告检举权的依据不构成受理前须先查实的要求，提出异议本身也不能证明阻挠。
+
+第12条将两类工作并列理解，参见同法第85条的“征收税款或者查处税收违法案件”和[实施细则第8条](https://fgk.chinatax.gov.cn/zcfgk/c100010/c5195082/content.html)列举的具体业务及关系。两处仅供解释参照。本专题不判断其他回避事由、检举奖励、处罚或免责。
+
+---
+
 ## 招标投标法实施条例中的金额、主体和期限
 
 本组采用司法部[《中华人民共和国招标投标法实施条例》](https://xzfg.moj.gov.cn/mobile/law/detail?LawID=339)（国务院令第 613 号，2012 年 2 月 1 日起施行，2019 年 3 月 2 日第三次修订文本）。本节按经济法中的市场监管规则核验六个问题，仅适用该版本。适用范围已核定，排除特别行业规定和第 83 条所指另有规定的政府采购货物、服务招标。文件均在 `CnLaw/Semantics/Economic/MarketRegulation/` 下。
@@ -32576,6 +33276,29 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 第12条按同一笔本金一次缴清计算。起算和顺延由外部核准，末日编号为15，之后连续计滞纳日。本金以分输入，滞纳金保留到万分之一分，不决定实收舍入。例中10000分在第17日缴清，滞纳2日，计10分。
 
 第17条以应缴日为起点，输入至海关实施补征或追征的非负日差。起算日是否计入、假日规则及日历须另核。例中不计首日、不顺延，从2023-03-01起经过367日，补征已超期，违规追征仍在期内。违规因果未明时，此例的追征权限未决。追征滞纳金另以依法实施追征及核定日数为输入，不自动与第12条累加。未确认应税身份或负责人资格时，不据此推定免责。
+
+---
+
+## 旅行社只接待、不组织旅游活动时，哪些要求仍然适用？
+
+模块 `CnLaw.Semantics.Economic.Tourism.AgencyOperations`，命名空间 `CnLaw.Semantics.Tourism.AgencyOperations`。
+
+[《中华人民共和国旅游法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html)（`cn_05_045`）自 2013-10-01 施行。[第二次修正决定](https://www.guide.gov.cn/zwgk/fdzdgknr/flfg/gjfg/content_595519)于 2018-10-26 公布并施行。2026-12-19 核对，第29至34条所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/旅游法` 一致。检索未见 2026-08-28 后通过的新版本。
+
+同一家旅行社只接待旅游者，仍不得安排参观或参与受禁止的项目或活动。仅凭接待不能触发第34条以组织旅游活动为前提的采购义务。以下各行分别核对，取得许可不能代替经营行为检查。
+
+| 条款 | 要核实的事实与结论边界 | 证明 |
+| --- | --- | --- |
+| 29 第1款第1至5项、第2款 | 逐类检查经营事实及相应许可。仅经营边境旅游也要取得相应许可，持有出境许可不能替代。境内、入境、其他旅游业务不触发本款特别要求。分类不明不能直接归入其他业务。具体许可条件另核。 | `agency_permit_scope`、`agency_permit_missing` |
+| 30 | 出租或出借许可证任一事实成立即命中禁令。其他形式转让须另核非法性。三者均否才排除本条所查行为。 | `agency_transfer_routes` |
+| 31 | 分开核对按规定交纳保证金和拟用款目的。旅游者权益损害赔偿无须有人身危险。仅拟垫付紧急救助费用时，人身安全是否遇险未明，用途待核。符合用途不等于可以立即划款。 | `agency_deposit_purpose`、`agency_rescue_uncertain` |
+| 32 前段 | 已发布的信息有招徕或组织目的即须真实、准确。内容真实但不准确仍不符，准确性未查明时不能据此认定不符。未另判虚假宣传、误导。 | `agency_publication_duty`、`agency_accuracy_matters` |
+| 33 | 旅行社及其从业人员均受约束。组织或接待时，须有参观或参与安排，且同一对象属于禁令范围。是否违反我国法律、法规和社会公德由外部整体核定。单一行为人同时被认作机构及其工作人员时待核。 | `agency_arrangement_test`、`agency_staff_scope` |
+| 34 | 组织旅游活动即负选用合格供应商的义务。逐笔核产品或服务，已订购且供应商不合格才确认该项不符。资质未明且已经订购时，义务确定，是否不符待核。 | `agency_procurement_test` |
+| 33、34 | 仅接待且已作禁止安排时，无论是否订购、供应商是否合格，第33条禁令均被违反，第34条所查义务未触发。 | `agency_reception_only` |
+| 29至34 | 逐次核同一主体。旅行社身份不符或未明时不作旅行社评价，第33条另查从业人员身份。 | `agency_role_guard` |
+
+证据矛盾的事实记为未定。其他已查明事实足以决定结果时仍给出结论。否定仅限所查条件，不据此判定免责、合同效力或处罚。上述差别来自各条明示的主体和行为范围，未据此认定法律缺陷。
 
 ---
 
@@ -34979,6 +35702,27 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 
 ---
 
+## 侵害妇女权益后，何时责令改正，何时追究个人责任？
+
+模块 `CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability`，命名空间 `CnLaw.Semantics.Social.WomenAccountability.CorrectionAndLiability`。
+
+[《中华人民共和国妇女权益保障法》](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html)（`cn_06_007`）于 2022-10-30 修订公布，2023-01-01 施行。2026-12-19 核对所引条款，与固定镜像 `lexifina/china-law@8cfb75cf/法律/妇女权益保障法` 一致。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=23)列明该版。检索 2026-08-28 以来的修改决定，未发现新修订或废止。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。
+
+| 条款 | 事实与后果 | 定理 |
+| --- | --- | --- |
+| 79.1 | 报告义务适用且事实上未报告，才对直接负责的主管人员和其他直接责任人员依法处分。未能确认个人责任类别，结论未定。 | `women_report_personal`, `women_report_unassigned` |
+| 80.2 | 学校或用人单位违法未采取必要防治措施，由此侵害妇女权益或造成恶劣社会影响，上级机关或主管部门应责令改正。对直接责任人另查拒不改正或情节严重。没有拒不改正且严重程度未明时，改正要求可以成立，处分仍待核。 | `women_prevention_results`, `women_prevention_escalation`, `women_prevention_unknown`, `women_prevention_contrast` |
+| 81.1 | 住宿经营者违法未履行报告或其他所引义务，须并处罚款。先查并罚要求，再查该要求成立且拟罚数额合规。以上、以下含本数，区间为 1000000 至 5000000 分。核验 0、1 分及两端各自上下 1 分。 | `women_lodging_band`, `women_lodging_edges`, `women_lodging_scope` |
+| 82.1 | 违法贬低损害妇女人格不限于大众传播媒介。对公安、网信、文化旅游、广播电视、新闻出版及其他有关部门，分别查改正和行政处罚职权。只核实前者时，处罚待核。 | `women_dignity_powers`, `women_dignity_unclassified` |
+| 84.2 | 国家机关及其工作人员未依法履职，未及时制止侵害或未给受害妇女必要帮助，还须由此造成严重后果。仅有失职不足以确认直接责任人处分。 | `women_official_harm`, `women_official_scope` |
+| 85.1 | 违反本法侵害妇女合法权益时，分别查其他法律法规的行政处罚规定、所致财产损失或人身损害、犯罪构成。人身损害已证即可满足民事损害条件，行政处罚转致和刑事追究仍各依其据。 | `women_parallel_grounds`, `women_parallel_injury` |
+
+第79、81条所引第22条第2款、第26条的义务由外部核定。第81条只检验并罚要求及金额，警告、停业整顿和证照处罚的选择另核。第80条第2款的拒不改正须另查先前要求和拒绝，不能把应当责令改正当作已经责令。
+
+按同一事件核查。证据冲突或缺失的事实记为未定。合取中明确为否的条件、析取中明确成立的条件仍能决定结果。身份无法归类或职权未获确认时，相应主体的处理结论未定。否定仅限所查条件，不推论全面免责。未发现足以认定解释冲突或立法缺陷的依据。独立原文对照和法学复核待做。
+
+---
+
 ## 女职工同工同酬、孕产保护和合同期满续延
 
 [《中华人民共和国妇女权益保障法》](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html)（2022-10-30 修订，2023-01-01 施行，`cn_06_007`）。模块及命名空间 `CnLaw.Semantics.Social.WomenAtWork.EqualityAndExpiry`。
@@ -34995,6 +35739,69 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 最后一行依据[劳动合同法](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)（2012年修正，2013-07-01施行，`cn_06_018`）第42条第4项及第45条。按同一时点核定劳动合同仍在履行且届满的事实。第45条续延至相应情形消失，不把该条自动用于聘用合同或服务协议。只核其中三期事由，其余事由另查，工伤转介不自行处理。两法给出的保护范围不同，不能由一个依据消失径直推断可以终止。
 
 以已核实的女职工和用人单位为前提。客观期间与具体处分的原因分开取证，“等”须另核适用范围。不得把一般到期本身循环作为依法终止的例外。未计算假期天数、最终终止日或赔偿，未处理第48条第3款退休歧视。合成对照未作独立 Norm 检验。
+
+---
+
+## 妇女的家庭财产权、监护与抚养
+
+模块 `CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren`，命名空间 `CnLaw.Semantics.Social.WomenFamilyRights.PropertyAndChildren`。
+
+[《中华人民共和国妇女权益保障法》](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html)（`cn_06_007`）于[2022-10-30 修订公布，2023-01-01 施行](https://wb.flk.npc.gov.cn/flfg/PDF/7beea84685184f02979044b09caf7844.pdf#page=1)。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=23)列有该版。2026-12-19 检索，未发现 2026-08-28 后通过的新修订。下列引文所在款与固定镜像 `lexifina/china-law@8cfb75cf/法律/妇女权益保障法` 一致。
+
+| 条款 | 核验场景与边界 | 定理 |
+| --- | --- | --- |
+| 55(2) | 申请本款不动产登记即触发列明义务。登记簿已列全享有权利的家庭成员，权属证书漏列一人，仍有缺漏。 | `rural_listing_gap` |
+| 55(2) | 征收补偿安置或征用补偿协议须列入享有相关权益的妇女并记载权益内容。已列名而内容未核时，前一项无缺漏，后一项待核。 | `rural_compensation_gaps` |
+| 58(2) | 对丧偶妇女依法处分本人继承的财产，分别核查处分是否受保护、组织或个人是否干涉该处分。干涉未核不影响已确认的处分权。 | `widow_protected_act` |
+| 59 | 丧偶儿媳对公婆尽主要赡养义务即具第一顺序资格。子女代位继承只影响两者是否并存。身份不符或未核时，两项均未决。 | `widow_rank_independent`、`widow_relation_unconfirmed` |
+| 58(2), 59 | 即使上述资格和代位继承并存，仍须查明她是否继承了拟处分的具体财产。 | `widow_rank_before_disposition` |
+| 66(2) | 女方要求在权属证书上署名，两类财产均须夫妻共同所有。只有动产还须能联名登记。仅核署名请求权，不判断更正或异议登记。 | `spousal_name_scope`、`spousal_name_asset_split` |
+| 70(2) | 对未成年子女，父亲死亡、无监护能力或因其他情形不能担任监护人，任一成立即禁止干涉母亲监护权。其他情形须核实不能担任。 | `maternal_guardian_bar` |
+| 71 | 离婚处理未成年子女抚养问题时，女方丧失生育能力并提出抚养要求，还须符合最有利于未成年子女的条件，才应优先考虑该要求。 | `maternal_priority_limits` |
+| 70(2), 71 | 父亲无监护能力时，母亲的监护权受保护。其余抚养要件已满足但子女利益未核时，优先考虑仍未决。 | `maternal_guardianship_vs_priority` |
+
+每次只核同一事件和对象。事实未核或证据冲突时，该事实记为未决。其他事实已足以决定结果的，仍可作出判断。否定只针对所问条件，不能据此推定允许干涉。主要赡养、依法处分及子女利益由外部核定。模型不分配遗产，也不决定子女由谁直接抚养。
+
+---
+
+## 妇女人身与人格侵害及投诉处理
+
+模块 `CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints`，命名空间 `CnLaw.Semantics.Social.WomenPersonalRights.InjuryAndComplaints`。
+
+[《中华人民共和国妇女权益保障法》](https://wb.flk.npc.gov.cn/flfg/PDF/7beea84685184f02979044b09caf7844.pdf)（`cn_06_007`）于 2022-10-30 修订公布，2023-01-01 施行。[现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=23)列明本版。2026-12-19 检索未见 2026-08-28 后通过的新修订或修改决定。[2026-11-06 修改十五部法律的决定](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261108_541570.html)未涉及本法。所引公报文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/妇女权益保障法` 一致。
+
+| 条（款） | 适用条件与核验边界 | 定理 |
+| --- | --- | --- |
+| 17(1) | 对涉及侵害妇女权益的申诉、控告或检举，有关部门须查清事实并负责处理，无须先正式受理。查清后未处理仍有缺项。即使部门履责，组织或个人压制或打击报复仍触犯禁令。 | `petition_filing_trigger`, `petition_response_components` |
+| 19(1) | 非法拘禁独立触发禁令。其他非法手段造成自由受限即可，无须完全剥夺。另查是否搜身及搜身是否非法，不能从自由受限推定非法搜身。 | `liberty_interference_conditions`, `liberty_search_independent` |
+| 20(1) | 侮辱、诽谤是例示。即使两者都排除，损害妇女人格尊严已确定时，仍要看该行为是否属于其他涵盖方式。方式成立而损害待核，结论待核。 | `dignity_injury_conditions`, `dignity_other_means` |
+| 22(1) | 被拐卖或被绑架任一情形即可，分别检查收买和阻碍解救。妇女被绑架，行为人未收买但阻碍解救，只有后一禁令命中。 | `trafficking_rescue_branches`, `rescue_obstruction_without_purchase` |
+| 23(2) | 有关单位或国家机关接到性骚扰投诉即须及时处理并书面告知处理结果。即使尚未查实性骚扰，也要处理。及时处理后只作口头告知，仍缺书面告知。 | `harassment_receipt_trigger`, `harassment_receipt_duties`, `harassment_inconsistent_receipt`, `harassment_written_result` |
+| 28(3) | 逐一核对九种明列形式及其他适用形式。使用妇女肖像、未经本人同意且无法律例外才命中该句禁令。网络使用未经同意，例外待核时结论待核。 | `portrait_use_conditions`, `portrait_exception_pending` |
+
+每次核同一事项。各事实分成立、否定、未决，证据冲突记入相应事实的未决状态。已足以决定结果的事实不受无关未知项影响。第17条部门身份不符或未核，部门义务与履行缺项均未决，仍单查干预。第23条接收方身份不符或未核，三项均未决。另按主体和收件事实单查义务。若否认收件却确认就这次投诉及时处理或书面告知，综合核验三项均未决。履行缺项在可评价时核定，不能仅凭暂未取得材料就认定未履行。
+
+第17条不处理批评建议，第22条限收买与阻碍解救，第23条只核接诉义务，第28条只核肖像使用。非法性、损害因果、其他方式的涵盖范围、及时性及例外适用由外部核定。未命中某项禁令不表示行为合法。模型不裁断处罚或赔偿，未据此认定立法缺陷。
+
+---
+
+## 妇女权益保障中的职责分工与意见参与
+
+模块 `CnLaw.Semantics.Social.WomenParticipation.PlanningAndConsultation`，命名空间 `CnLaw.Semantics.WomenParticipation`。
+
+[《中华人民共和国妇女权益保障法》](https://gzca.miit.gov.cn/zwgk/zcwj/zcfg/art/2022/art_47b4c78a8f52484587e1b198c52fa909.html)（`cn_06_007`）于 [2022-10-30 修订公布，2023-01-01 施行](https://wb.flk.npc.gov.cn/flfg/PDF/7beea84685184f02979044b09caf7844.pdf)。[2026-08-28 现行有效法律目录](https://www.samr.gov.cn/fgs/sjdt/art/2026/art_93a4fbac2ce14ab6baab60b0cd452ef4.html)列明该版。2026-12-19 检索全国人大及政府网站，未见此后通过的新修订或修改决定。所引官方文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/妇女权益保障法` 一致。
+
+以下仅核所列款中的具体问题。事实缺证或证据冲突记为未定。必要条件中有一项明确不成立即可否定该组合。对主体另设核验的，身份未确认时不判个案。某一缺项未成立不代表全面履职或免责。
+
+| 条款 | 适用条件与边界 | 定理 |
+| --- | --- | --- |
+| 3(4) | 人民政府有关部门的任务取决于所属政府是否达到县级、事项是否在职责内。县级包括在内。部门身份不明或不符，两项均待核。层级不明或不足时，仍查层级与职责条件，但不判履行缺项。 | `department_remit_test`、`department_identity_pending` |
+| 5(2–3) | 县级以上地方人民政府须根据中国妇女发展纲要制定并组织实施本地区规划，还须将其纳入国民经济和社会发展规划。三项齐备，仍可能漏列经费。预算另查县级以上人民政府是否将所需经费列入本级预算，主体和层级按各款分别核实。 | `district_plan_components`、`planning_scope_pending`、`planning_budget_independent` |
+| 6(2) | 工会、共产主义青年团、残疾人联合会及另经核定的其他群团组织，只有在工作范围内且未做好维护工作才确认缺项。其他主体资格不符或未明时待核。 | `group_work_open_scope`、`group_work_uncertain` |
+| 8(1) | 有关机关制定或修改法律、法规、规章或其他规范性文件，涉及妇女权益即须听取妇联意见、充分考虑妇女特殊权益。必要性只影响男女平等评估。机关或程序不符、程序或文件未分类时，两项触发判断均待核。 | `consultation_two_routes`、`consultation_unknown_route`、`consultation_outside` |
+| 8(1) | 另在主体、程序、文件类别已核实的范围内查三项履行。涉及妇女权益，未听取意见、已充分考虑、未评估且评估必要性未明时，依次为有缺项、无该缺项、待核。 | `consultation_distinct_steps` |
+| 9(1) | 国家定期调查和分析须覆盖妇女发展状况与权益保障。即便已发布有关信息，缺少任何一方面的分析仍不齐备。周期由外部核定，不推算发布期限，不评价制度和指标体系。 | `statistics_separate_publication` |
+| 13(2) | 妇女和妇女组织均可向各级国家机关提出妇女权益保障方面的意见或建议。类别未核时待定。即使提议权成立，制定文件的机关仍可能漏听妇联意见。提议权本身不能推出采纳义务。 | `women_proposal_channels`、`women_proposal_unclassified`、`women_proposals_and_hearing` |
 
 ---
 
@@ -36057,6 +36864,33 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 每次核对高原范围内同一事项。界址、管控符合性、主体与分工、措施及时性和批准范围由外部证据确定。证据不足或冲突的事实记未定。某个必要条件明确不成立时，仍可否定该项合取条件。指定机关或建设单位身份未确认时，不判其履行情况。
 
 仅核表中条件。第34条未据以推算闭矿后的修复期限，第38条的避让对象不能扩为全部生态保护红线。第36条逐灾种核验限于明列项，第33条其他江河能否纳入另核。第40条按无对应批准而自行实施理解擅自，不推定批准可以跨行为使用。未发现足以认定规范冲突的依据。处罚另见[法律责任专题](mapping/ecology/qinghai-tibet-plateau.md)。
+
+---
+
+## 节能技术推广与公共机构采购
+
+模块 `CnLaw.Semantics.Ecology.PublicEnergy.TechnologyAndProcurement`，命名空间 `CnLaw.Semantics.PublicEnergy.TechnologyAndProcurement`。
+
+[《中华人民共和国节约能源法》](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/tzsbs/art/2023/art_0cfc85aa82984eb2b10a5c8b63368bf0.html)（`cn_07_011`）[第二次修正决定](https://swj.beijing.gov.cn/swdt/tzgg/201912/t20191218_1276859.html)于2018-10-26公布并施行。[全国人大现行有效法律目录](https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf#page=26)列至2018年修正。2026-12-19 核对市场监管总局正文，所引文字与固定镜像 `lexifina/china-law@8cfb75cf/法律/节约能源法` 一致。检索2026-08-28以来的修改决定，未发现另有修订或废止。[2026-11-06修改十五部法律的决定](https://www.hengqin.gov.cn/lab/flfg/fl/content/post_3959294.html)未涉及本法。
+
+推广目录已经公布，能否直接认定某产品应优先采购？两个目录的主管部门、程序与证明对象不同。下表只核所列环节，主体资格另核，证据不足保留未定。
+
+| 条款 | 判断与边界 | 定理 |
+| --- | --- | --- |
+| 50(2) | 公共机构按规定审计后，仍须据结果采取提高能效的措施。已采取措施却无此依据，后一项不满足。否认采取措施却确认其依据时，后一项待核。 | `energy_audit_followup` |
+| 51(1) | 公共机构采购用能产品或设备时，优先条款的列名条件与国家明令淘汰禁令分别判断。假设两项均成立，禁令仍在。 | `public_energy_purchase_scope`、`listed_equipment_still_barred` |
+| 50(2)、51(1) | 公共机构身份被否定或未查清时，审计及采购判断均待核，不推断免责。 | `public_energy_unresolved` |
+| 51(2) | 省级以上（含省级）政府的政府采购监督管理部门须会同同级有关部门制定并公布名录。已共同制定不能证明共同公布。 | `procurement_list_authority` |
+| 56(1) | 国务院管理节能工作的部门发布技术政策大纲，须会同国务院科技主管部门。发布已证、会同未核时，程序仍待核。 | `energy_outline_cooperation` |
+| 57(1) | 县级以上政府（含县级）把节能技术研发列为科技投入重点，与支持科研单位和企业开展应用研究分开核验。只支持一类不满足两类要求。 | `energy_research_support` |
+| 58(1) | 国务院管理节能工作的部门会同国务院有关部门制定并公布推广目录。两环节分别查节能技术和节能产品。已共同发布大纲，仍可能缺产品目录公布。 | `energy_promotion_steps`、`outline_without_catalogue_publication` |
+| 51(1)、58(1) | 两类推广目录工作均完成，候选产品的政府采购列名仍可待核。 | `promotion_not_procurement` |
+| 59(1) | 县级以上政府须兼顾因地制宜、多能互补、综合利用、讲求效益，加强农业和农村节能工作并增加相关推广应用投入。任一项明确未满足，整体即不满足。 | `rural_energy_requirements`、`rural_energy_shortfall` |
+| 57(1)、59(1) | 其他条件具备时，农村节能技术和产品推广投入是否增加单独决定第59条第1款的结果。研发列为重点不能替代增资。 | `rural_energy_funding` |
+
+[财库〔2019〕9号](https://www.mof.gov.cn/gkml/caizhengwengao/wg201901/2019wg03/201907/t20190709_3293044.htm)第1、2、6点规定，自2019-04-01起按品目清单和认证证书执行优先采购、强制采购。列名条件须结合适用规则另核，不能只查旧清单。模型不决定强制采购、中标或处罚。列名与淘汰同时成立仅为合成情形，未证实实际冲突。
+
+资金比较基期、统计范围、四项原则是否落实由外部核定。不设最低增幅，不要求技术和产品分别增资，也不判单个企业可否获得资助。
 
 ---
 
