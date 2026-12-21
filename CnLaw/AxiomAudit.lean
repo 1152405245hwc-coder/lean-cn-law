@@ -10742,6 +10742,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.unpublished_vs_unknown
 #print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.unresolved_nonuse
 #print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellation.with_just_cause
+-- CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_established_iff
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.duration_does_not_establish_filing_date
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.invalidity_scope
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.no_manifest_unfairness
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.prior_contract_and_return
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.publication_day_switch
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_established_iff
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_negated_iff
+#print axioms CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.unchallenged_negated_iff
 -- CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkChallenges
 #print axioms CnLaw.Semantics.TrademarkChallenges.applicable_request_iff
 #print axioms CnLaw.Semantics.TrademarkChallenges.bad_calendar
@@ -13982,6 +13993,17 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Procuratorate.Personnel.selected_assistant_not_automatically_appointed
 #print axioms CnLaw.Semantics.Procuratorate.Personnel.spp_personnel_routes
 #print axioms CnLaw.Semantics.Procuratorate.Personnel.spp_personnel_scope_unresolved
+-- CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.branch_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.independent_quota_failures
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_chief_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_nonchief_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.national_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.quota_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.replacement_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.report_and_approval_gap
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.selection_negated_iff
+#print axioms CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.unresolved_first_appointment
 -- CnLaw.Semantics.Constitutional.PublicOffice.Assembly
 #print axioms CnLaw.Semantics.PublicOffice.DeputyStatus.restore_iff
 #print axioms CnLaw.Semantics.PublicOffice.DeputyStatus.rights_boundary
@@ -15329,6 +15351,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.WetlandRestoration.Plan.rescue_without_priority
 #print axioms CnLaw.Semantics.WetlandRestoration.Plan.review_iff
 #print axioms CnLaw.Semantics.WetlandRestoration.Plan.strictly_before
+-- CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.aftercare_exclusions
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.consultation_negated_iff
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.grade_exclusions
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.implementation_negated_iff
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.listing_and_national_exclusion
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_iff
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_without_publication
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.plan_outcomes
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.priority_with_rescue_pending
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.restoration_exclusions
+#print axioms CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.review_negated_iff
 -- CnLaw.Semantics.Ecology.WildlifeProtection.Permits
 #print axioms CnLaw.Semantics.WildlifeProtection.Permits.application_split
 #print axioms CnLaw.Semantics.WildlifeProtection.Permits.aquatic_split

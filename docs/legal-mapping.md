@@ -7195,6 +7195,33 @@ A100000 第27行（A107030 已核实的当年抵扣额）须不超过第24行减
 
 ---
 
+## 人民检察院组织法中任免程序、员额管理与初任审核的否定条件
+
+[《中华人民共和国人民检察院组织法》](https://www.luzhounx.jcy.gov.cn/fzxc/202011/t20201115_3027390.shtml)（2019-01-01 起施行的版本，`cn_02_004`）
+
+模块与命名空间均为 `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence`。
+
+一份地方检察长任免材料缺少上级批准记录，能否认定程序不齐？如果已经查明没有报请，判断如何变化？
+
+把院别和职务的适用范围与各项程序分别核对。原有成立条件无法单独区分资料待核与已确认缺少必要步骤。这里还分别核对最高检与地方员额管理、任职条件与初任审核，防止从一项结果推断另一项。 以下定理直接调用[原模型](../CnLaw/Semantics/Constitutional/Procuratorate/Personnel.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第37条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L14) | 最高检任免 | 范围已核，检察长查全国人大选举或罢免，另三职查提请及常委会任免。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.national_negated_iff` |
+| [第38条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L22) | 通常地方院检察长 | 范围已核后，本级人大、报请、上级检察长提请、相应常委会批准任一被否定即不齐。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_chief_negated_iff` |
+| [第38条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L29) | 通常地方院其他三职 | 只查本级提请与常委会任免，不把上级批准带入这三职。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_nonchief_negated_iff` |
+| [第38条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L35) | 分院四职 | 分院范围已核后，省级检察长未提请或同级常委会未任免，均足以否定。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.branch_negated_iff` |
+| [第38条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L41) | 未报请与报请待核 | 本级人大程序已核，上级提请与批准未明。未报请足以否定，报请不明只能待核。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.report_and_approval_gap` |
+| [第39条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L48) | 撤换权限的边界 | 权限和下级关系已确认后，单就检察员职务或没有本级检察长建议，均不能援用第二款。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.replacement_negated_iff` |
+| [第41条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L54) | 两组员额材料 | 最高检的商议、确定与地方总量控制、动态管理分查，各自在范围确认后才可否定。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.quota_negated_iff` |
+| [第41条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L63) | 地方总量控制未落实 | 地方总量控制已否定，即使动态管理待核，也不影响最高检单独合格的结论。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.independent_quota_failures` |
+| [第42条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L68) | 资格与初任审核 | 资格或其他条件欠缺即否定第一项。只有初任且明确未经审核才否定第二项。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.selection_negated_iff` |
+| [第42条](../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L74) | 初任身份未确认 | 尚不清楚是否初任。明确未审时第二项待核，已审时成立，均不改变资格项。 | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.unresolved_first_appointment` |
+
+每次只查一项职务，院别、机关权限、上下级关系、步骤顺序、材料真实性及其他法定任职条件由外部核实。范围未确认时沿用原模型的待核处理。第39条只查第二款授权，第41条不计算员额数，第42条只查第一款前两句。结果不推定任免效力。
+
+---
+
 ## 检察人员任免、撤换与助理转任
 
 模块 `CnLaw.Semantics.Constitutional.Procuratorate.Personnel`，命名空间 `CnLaw.Semantics.Procuratorate.Personnel`。
@@ -22389,6 +22416,33 @@ https://github.com/orgs/lean-cn-law/projects/1/views/1?pane=issue&itemId=3396929
 
 ---
 
+## 商标法中撤销申请事由、终止公告与无效宣告的证据边界
+
+[《中华人民共和国商标法》](https://www.cnipa.gov.cn/art/2019/7/30/art_95_28179.html)（2019-11-01 起施行的版本，`cn_03_002`）
+
+模块与命名空间均为 `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence`。
+
+商标已连续三年未使用，能否据此确认申请时点已到？撤销已经生效却查不到公告日期，能否直接排除专用权终止？
+
+按一件国内注册商标的一项核定商品分查。申请时点与连续未使用时长分别核实。只列终止的肯定条件会遗漏把公告日期不明当作尚未公告的错误。宣告无效另查专用权、既有合同及相应费用的返还。 以下定理直接调用[原模型](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellation.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第49条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L14) | 任一申请事由成立 | 通用名称独立成立，或申请时点已到且无正当理由、查明连续未使用满三年。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_established_iff` |
+| [第49条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L22) | 申请事由均已排除 | 须先排除通用名称，再确认时点未到、有正当理由、已知时长不足三年中的至少一项。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_negated_iff` |
+| [第49条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L30) | 二年和三年的区别 | 无正当理由时，二年只剩通用名称路径。满三年后申请时点仍未核实，不能据时长认定时点已到。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.duration_does_not_establish_filing_date` |
+| [第55条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L36) | 届满且未救济这一路径 | 期限未满或已就相应决定申请复审或起诉，均排除此款生效路径。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.unchallenged_negated_iff` |
+| [第55条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L41) | 终止的肯定条件 | 生效撤销及于该商品，已公告且已知公告日不晚于查询日。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_established_iff` |
+| [第55条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L47) | 终止的否定条件 | 撤销不及该商品、尚未公告、查询日早于已知公告日，任一足够。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_negated_iff` |
+| [第55条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L53) | 公告日相邻两日 | 公告已查实。前一日尚不终止，当日结论随撤销是否及于该商品而定。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.publication_day_switch` |
+| [第47条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L58) | 视为自始不存在 | 无效宣告生效且及于该商品才成立，任一条件被否定即排除。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.invalidity_scope` |
+| [第47条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L63) | 既有合同与返还 | 宣告前履行决定合同不受追溯这一项。未履行或不返还并未明显违反公平原则，即排除本款返还路径。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.prior_contract_and_return` |
+| [第47条](../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L68) | 不返还未明显违反公平原则 | 即使合同是否已履行仍待核，也可单独排除第三款返还事由。 | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.no_manifest_unfairness` |
+
+限2019年修正本，不适用2027年1月1日起施行的修订法。按2014年修订的《商标法实施条例》第66条第3款，申请时点单看注册公告日起满三年后这一要求。连续整年、正当理由、许可使用、救济期限和生效范围另核。公告事实与日序号须相容。合同分支以宣告无效已生效和一笔已付转让费或使用费为前提，未处理恶意致损赔偿、其他请求权或返还比例。
+
+---
+
 ## 商标法 · 申请撤销、专用权终止与宣告无效
 
 [《中华人民共和国商标法》](https://www.cnipa.gov.cn/art/2019/7/30/art_95_28179.html)（`cn_03_002`）2019年第四次修正，2019-11-01 起施行。另核对[《中华人民共和国商标法实施条例》](https://www.cnipa.gov.cn/art/2014/4/29/art_525_145963.html)（2014-05-01 起施行，待登记键 `trademark-implementation-2014`）。限适用上述版本的国内注册，排除国际注册及[2027-01-01 起施行的修订法](https://www.cnipa.gov.cn/art/2026/6/26/art_3685_206934.html)。
@@ -34421,6 +34475,34 @@ Lean · `CnLaw.Semantics.Economic.Construction.JointContracting`
 [《节约用水条例》](https://www.mohurd.gov.cn/gongkai/fdzdgknr/zfhcxjsbwj/gkzhudongfalvfagui/gkzhudongfagui/art/2024/art_18379_777174.html)（2024-05-01 施行）第19条使用“同时投入使用”，第47条转致水法。请复核非生产项目如何认定“同时投产”与擅自投入使用。模型分别核定，不从不同步推断擅自使用。国家要求、机关职权、一般免责与具体裁量另核。未认定立法缺陷。
 
 **补登记**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) 第67条第1款共8条定理，见[定额罚款映射](mapping/administrative/fine-bands.md)。在 `CnLaw.Semantics.FixedFine` 下，`WaterOutletBothMissing` 和 `WaterOutletAnyMissing` 各有 `admissible_iff`、`edges1`，`WaterOutlet` 有 `both_pending`、`disagreement_iff`、`proposal_difference_iff`、`agreement_at_extremes`。共同前提成立时，仅拆除或仅恢复原状可区分两种候选读法。事实可行性、解释采纳与其他规范竞合仍待复核。
+
+---
+
+## 湿地修复方案审批与后期管理的证据边界
+
+[《中华人民共和国湿地保护法》](https://www.forestry.gov.cn/c/www/gkbmgz/300024.jhtml)（2022-06-01 起施行的版本，`cn_07_020`）
+
+模块与命名空间均为 `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence`。
+
+已确认修复方案获批，某一部门的征求意见时间却查不到。什么时候应保留待核，什么时候其他已知事实足以排除手续齐备？
+
+核对重要湿地分级与方案编制、红树林修复、批准前征求意见及完成后的各项要求。仅证明何时满足程序，无法区分尚未查明先后顺序和已经查明征求过晚。 以下定理直接调用[原模型](../CnLaw/Semantics/Ecology/WetlandRestoration/Plan.lean)。
+
+| 法条与证明 | 情形 | 判断依据 | 定理 |
+| --- | --- | --- | --- |
+| [第14条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L14) | 分级 | 两级重要湿地身份都排除，才排除重要属性。任一级确认，就排除一般属性。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.grade_exclusions` |
+| [第34条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L22) | 列入重要名录与国家级优先 | 前一义务随红树林身份而定。后一义务还可因不符合国家重要湿地标准而排除。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.listing_and_national_exclusion` |
+| [第40条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L27) | 两类红树林修复 | 排除红树林身份可排除本条两项要求。其余情形中，四类区位均排除才否定优先修复，严重退化已否才排除抢救性修复。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.restoration_exclusions` |
+| [第40条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L34) | 优先修复与抢救性修复异值 | 海洋灾害高风险区红树林，严重退化待核，不论其他区位如何，优先修复已触发，抢救性修复待核。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.priority_with_rescue_pending` |
+| [第42条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L40) | 编制义务与遗漏 | 任一级确认触发编制义务，两级均排除才否定义务。方案已编制可以独立排除遗漏。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.plan_outcomes` |
+| [第42条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L49) | 先后顺序 | 明确未征求，或两个序位都已知且征求不早于批准，才判本项不符。缺少序位本身不足以否定。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.consultation_negated_iff` |
+| [第42条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L55) | 完整报批手续 | 报送或批准主体不符、其他有关部门的要求不满足、或任一明列领域漏征或迟征，任一即可排除手续齐备。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.review_negated_iff` |
+| [第43条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L64) | 按批准方案实施 | 方案未获批准或实施不符，均排除按批准方案修复。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.implementation_negated_iff` |
+| [第43条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L69) | 完成后的三项判断 | 未完成则三项组合均否。其余情况下，验收主体、合格、公开，管理和监测，以及评估需要分别决定各项能否被排除。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.aftercare_exclusions` |
+| [第43条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L78) | 管理监测齐备 | 管理监测组合成立须已完成修复、加强管理且有动态监测，不要求先确定评估需要。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_iff` |
+| [第43条](../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L83) | 三项结果可分别取值 | 已完成且管理监测齐备但未公开时，验收公开为否、管理监测为是，评估义务仍随需要而定。 | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_without_publication` |
+
+限已核定为湿地的同一对象。审批核查针对已有批准记录的项目，两个序位相同表示确证同时发生。手续欠缺不直接推定批准无效。修复完成后，验收公开、管理监测和后期评估需要分别取证。
 
 ---
 

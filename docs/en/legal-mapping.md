@@ -7171,6 +7171,31 @@ Article 32 remains in `PublicOffice.Deliberation` under `higher_only_iff`, `majo
 
 ---
 
+## When appointment procedures, quota management and initial review fail their statutory checks
+
+[Official text in Chinese](https://www.luzhounx.jcy.gov.cn/fzxc/202011/t20201115_3027390.shtml) · version effective 2019-01-01 · `cn_02_004`
+
+Module and namespace are both `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence`.
+
+Missing records of approval differ from a confirmed failure to report a local chief appointment. The negative tests separate scope from procedural steps. They also separate national and local quota checks and distinguish eligibility from professional review at first appointment. The proofs use the [existing model](../../CnLaw/Semantics/Constitutional/Procuratorate/Personnel.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 37](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L14) | Within scope, the chief requires congressional action. Each other post requires a proposal and a standing committee decision. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.national_negated_iff` |
+| [Art. 38](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L22) | Within local scope, failure at any of four steps from congress to superior approval suffices. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_chief_negated_iff` |
+| [Art. 38](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L29) | The other three local posts use the local proposal and decision independently of the approval record. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.local_nonchief_negated_iff` |
+| [Art. 38](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L35) | For all four branch posts in scope, a missing statutory step defeats the route once its absence is confirmed. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.branch_negated_iff` |
+| [Art. 38](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L41) | After congressional action, unknown superior steps leave an unverified report open. Confirmed non-reporting defeats the chain. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.report_and_approval_gap` |
+| [Art. 39](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L48) | Within the proper hierarchy, the ordinary procurator post or confirmed lack of advice excludes this power. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.replacement_negated_iff` |
+| [Art. 41](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L54) | Apply the scope test separately to consultation and determination nationally and to total control and dynamic management locally. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.quota_negated_iff` |
+| [Art. 41](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L63) | Failure of local total control leaves a positive national result intact regardless of dynamic management. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.independent_quota_failures` |
+| [Art. 42](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L68) | Either missing qualification defeats eligibility. Only a confirmed first appointment without review fails the second check. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.selection_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Constitutional/Procuratorate/PersonnelEvidence.lean#L74) | With first-appointment status unresolved, no review leaves the check open and completed review satisfies it. Eligibility stays independent. | `CnLaw.Semantics.Constitutional.Procuratorate.PersonnelEvidence.unresolved_first_appointment` |
+
+Each check concerns one post. Jurisdiction, institutional level, sequence, evidence and other statutory qualifications are external. Unconfirmed scope leaves the check unresolved. Article 39 concerns paragraph 2 only. Article 41 gives no quota numbers here. Article 42 covers the first two sentences of paragraph 1. No appointment validity follows.
+
+---
+
 ## Appointment, replacement and the transition from assistant to procurator
 
 Module `CnLaw.Semantics.Constitutional.Procuratorate.Personnel`, namespace `CnLaw.Semantics.Procuratorate.Personnel`.
@@ -24414,6 +24439,31 @@ Compare CNIPA's [2019 amendment](https://www.cnipa.gov.cn/art/2019/7/30/art_95_2
 
 ---
 
+## Evidence for revocation grounds, publication and trademark invalidity
+
+[Official text in Chinese](https://www.cnipa.gov.cn/art/2019/7/30/art_95_28179.html) · version effective 2019-11-01 · `cn_03_002`
+
+Module and namespace are both `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence`.
+
+For one approved item of goods under a domestic registration, three years of non-use and the filing date are separate facts. Positive conditions alone would allow an unknown publication date to be treated as no publication. Invalidation, earlier performance and fee recovery are distinct checks. The proofs use the [existing model](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellation.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 49](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L14) | Generic status suffices. The alternative requires an open filing period, no justification and at least three complete years of non-use. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_established_iff` |
+| [Art. 49](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L22) | Exclude generic status and confirm premature filing, justification or a known period below three years. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.application_negated_iff` |
+| [Art. 49](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L30) | At two years only generic status remains. At three years an unknown filing date still cannot establish the non-use route. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.duration_does_not_establish_filing_date` |
+| [Art. 55](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L36) | An unexpired period or use of the applicable remedy excludes finality by lapse without challenge. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.unchallenged_negated_iff` |
+| [Art. 55](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L41) | Effective revocation covers the goods, publication is confirmed and its known date is on or before the query date. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_established_iff` |
+| [Art. 55](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L47) | No relevant revocation, no publication or a query before a known publication date excludes termination by this route. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.termination_negated_iff` |
+| [Art. 55](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L53) | The day before publication rules out termination. On publication day the result tracks coverage of the goods. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.publication_day_switch` |
+| [Art. 47](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L58) | Invalidity must be effective and cover the item. A negative on either defeats the effect from the start. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.invalidity_scope` |
+| [Art. 47](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L63) | Earlier performance determines protection against retroactivity. No prior performance or no manifest unfairness rules out this repayment ground. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.prior_contract_and_return` |
+| [Art. 47](../../CnLaw/Semantics/CivilCommercial/IntellectualProperty/TrademarkCancellationEvidence.lean#L68) | Once manifest unfairness is excluded, the fee claim fails under paragraph 3 even if performance is unresolved. | `CnLaw.Semantics.CivilCommercial.IntellectualProperty.TrademarkCancellationEvidence.no_manifest_unfairness` |
+
+The 2019 version applies. The revision effective 1 January 2027 is excluded. Article 66(3) of the 2014 Implementing Regulations requires the non-use application after three years from registration publication. Whole years, justification, licensed use, remedies and scope are verified externally. Publication and day indices must agree. Contract checks assume effective invalidity and one transfer or licence fee already paid. Bad-faith damages, other claims and the fraction repayable are outside scope.
+
+---
+
 ## Trademark Law · Revocation applications, termination and invalidity
 
 The [Trademark Law of the PRC](https://www.cnipa.gov.cn/art/2019/7/30/art_95_28179.html) (`cn_03_002`, fourth amendment effective 2019-11-01) is read with its [Implementing Regulations](https://www.cnipa.gov.cn/art/2014/4/29/art_525_145963.html) (effective 2014-05-01, pending key `trademark-implementation-2014`). The model covers domestic registrations governed by these versions. International registrations and the [revision effective 2027-01-01](https://www.cnipa.gov.cn/art/2026/6/26/art_3685_206934.html) are excluded.
@@ -36581,6 +36631,32 @@ Module and namespace `CnLaw.Semantics.Ecology.WasteRecovery.Duties`. Each assess
 The [Water Conservation Regulation](https://www.mohurd.gov.cn/gongkai/fdzdgknr/zfhcxjsbwj/gkzhudongfalvfagui/gkzhudongfagui/art/2024/art_18379_777174.html) (effective 2024-05-01) refers to concurrent entry into use in Art. 19 and refers penalties to the Water Law in Art. 47. Review how concurrent production and unauthorized use apply to non-production projects. The model assesses these separately. National requirements, agency competence, general defenses and discretion require separate review. No legislative defect is asserted.
 
 **Prior work registered here**　[PR #1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) supplied eight Art. 67(1) theorems. See the [fixed fine mapping](mapping/administrative/fine-bands.md). Under `CnLaw.Semantics.FixedFine`, both `WaterOutletBothMissing` and `WaterOutletAnyMissing` contain `admissible_iff` and `edges1`. `WaterOutlet` contains `both_pending`, `disagreement_iff`, `proposal_difference_iff` and `agreement_at_extremes`. Given the shared prerequisites, removal alone or restoration alone distinguishes the two candidate readings. Feasibility, adoption and interaction with other rules remain open.
+
+---
+
+## Evidence for wetland restoration plans, approval and follow-up duties
+
+[Official text in Chinese](https://www.forestry.gov.cn/c/www/gkbmgz/300024.jhtml) · version effective 2022-06-01 · `cn_07_020`
+
+Module and namespace are both `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence`.
+
+An approval record may lack the date of consultation. A proof of procedural compliance alone cannot distinguish unknown order from a confirmed late consultation. The checks also separate wetland grade, restoration priorities and three follow-up outcomes. The proofs use the [existing model](../../CnLaw/Semantics/Ecology/WetlandRestoration/Plan.lean) directly.
+
+| Article and proof | Test and boundary | Theorem |
+| --- | --- | --- |
+| [Art. 14](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L14) | Exclude both grades to rule out importance. Either confirmed grade rules out ordinary status. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.grade_exclusions` |
+| [Art. 34](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L22) | The listing duty tracks mangrove status. Failure of the national standard can independently exclude priority for the national list. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.listing_and_national_exclusion` |
+| [Art. 40](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L27) | Excluding mangrove status defeats both routes. Otherwise priority fails only when all four locations fail, and rescue fails only when severe degradation is ruled out. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.restoration_exclusions` |
+| [Art. 40](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L34) | At a confirmed high marine risk mangrove site, priority holds even when severe degradation and thus rescue are still unresolved. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.priority_with_rescue_pending` |
+| [Art. 42](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L40) | Either grade triggers planning. Excluding both defeats the duty. A completed plan independently excludes omission. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.plan_outcomes` |
+| [Art. 42](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L49) | Failure means a known omission or two known positions showing consultation at or after approval. A missing position alone is insufficient. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.consultation_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L55) | An incorrect submission or approval authority, failed residual consultation check, or a missed or late consultation in any named sector defeats the procedure check. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.review_negated_iff` |
+| [Art. 43](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L64) | The implementation check fails exactly when approval or adherence to the plan is disproved. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.implementation_negated_iff` |
+| [Art. 43](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L69) | Noncompletion defeats all three combinations. Otherwise acceptance authority, passing and publication affect the first, management and monitoring the second, and evaluation need the third. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.aftercare_exclusions` |
+| [Art. 43](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L78) | A positive oversight check requires completion, management and monitoring regardless of evaluation need. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_iff` |
+| [Art. 43](../../CnLaw/Semantics/Ecology/WetlandRestoration/PlanEvidence.lean#L83) | After completion with management and monitoring confirmed, nondisclosure defeats the first check, the second holds, and the third follows need. | `CnLaw.Semantics.Ecology.WetlandRestoration.PlanEvidence.oversight_without_publication` |
+
+Wetland status is assumed. Procedure checks concern existing approvals for one project. Equal positions mean confirmed simultaneity. A failed check does not decide validity. Acceptance and disclosure, management and monitoring, and a need for evaluation require separate evidence.
 
 ---
 
