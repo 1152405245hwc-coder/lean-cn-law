@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -409,5 +410,563 @@ example :
       [(25, "2"), (25, "2"), (25, "3"), (26, "1"), (28, "1"), (29, "1"),
        (29, "1"), (54, "1"), (59, "2"), (60, "1"), (60, "2"), (26, "1"),
        (60, "2.1"), (60, "2.2")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第25、26、28、29、54、59、60条） -/
+
+/-- 第25条第1款：供电企业在批准的供电营业区内向用户供电。 -/
+@[legal_model, legal_non_action] inductive Art25p1Clause where
+  | supplyInApprovedArea
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25p1Scope : LegalModel (List Art25p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 25) "1"
+    "供电企业在批准的供电营业区内向用户供电。").literalModel
+    "供电企业在批准的供电营业区内向用户供电。"
+    "对应第25条第1款。"
+    [.supplyInApprovedArea]
+
+@[legal_model] def art25p1Mapping : LegalModel.EnumerationMapping art25p1Scope :=
+  art25p1Scope.mapSingle "供电企业在批准的供电营业区内向用户供电。"
+
+@[norm_projection] def art25p1Projection :
+    LegalModel.EnumerationProjection art25p1Scope :=
+  art25p1Mapping.statement .duty "供电企业"
+    (decode := art25p1Mapping.decodeExact
+      "在批准的供电营业区内向用户供电"
+      "供电企业在批准的供电营业区内向用户供电。")
+    (prerequisites := ["在批准的供电营业区内"])
+
+/-- 第25条第2款前句：供电营业区的划分应当考虑电网结构和供电合理性等因素。 -/
+@[legal_model, legal_non_action] inductive Art25p2aClause where
+  | considerGridAndReasonableness
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25p2aScope : LegalModel (List Art25p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 25) "2"
+    "供电营业区的划分，应当考虑电网的结构和供电合理性等因素。").literalModel
+    "供电营业区的划分应当考虑电网的结构和供电合理性等因素。"
+    "对应第25条第2款前句。"
+    [.considerGridAndReasonableness]
+
+@[legal_model] def art25p2aMapping : LegalModel.EnumerationMapping art25p2aScope :=
+  art25p2aScope.mapSingle "供电营业区的划分，应当考虑电网的结构和供电合理性等因素。"
+
+@[norm_projection] def art25p2aProjection :
+    LegalModel.EnumerationProjection art25p2aScope :=
+  art25p2aMapping.statement .duty "供电营业区的划分"
+    (decode := art25p2aMapping.decodeExact
+      "应当考虑电网的结构和供电合理性等因素"
+      "供电营业区的划分，应当考虑电网的结构和供电合理性等因素。")
+
+/-- 第25条第2款后句：一个供电营业区内只设立一个供电营业机构。 -/
+@[legal_model, legal_non_action] inductive Art25p2bClause where
+  | singleOfficePerArea
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25p2bScope : LegalModel (List Art25p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 25) "2"
+    "一个供电营业区内只设立一个供电营业机构。").literalModel
+    "一个供电营业区内只设立一个供电营业机构。"
+    "对应第25条第2款后句。"
+    [.singleOfficePerArea]
+
+@[legal_model] def art25p2bMapping : LegalModel.EnumerationMapping art25p2bScope :=
+  art25p2bScope.mapSingle "一个供电营业区内只设立一个供电营业机构。"
+
+@[norm_projection] def art25p2bProjection :
+    LegalModel.EnumerationProjection art25p2bScope :=
+  art25p2bMapping.statement .prohibition "供电营业区"
+    (decode := art25p2bMapping.decodeExact
+      "一个供电营业区内只设立一个供电营业机构"
+      "一个供电营业区内只设立一个供电营业机构。")
+
+/-- 第25条第3款前句：供电营业区设立变更申请、联审批准与发证（上游抽取省略「依据职责和管理权限」，该限定另作无投影字符映射，第25条诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art25p3aClause where
+  | applyForSupplyArea
+  | jointReviewAndLicense
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25p3aScope : LegalModel (List Art25p3aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 25) "3"
+    "供电营业区的设立、变更，由供电企业提出申请，电力管理部门依据职责和管理权限，会同同级有关部门审查批准后，发给《电力业务许可证》。").literalModel
+    "供电营业区设立变更由供电企业申请，经电力管理部门会同同级有关部门审查批准后发证（不含上游抽取省略的权限限定）。"
+    "仅核对第25条第3款前句上游抽取已提取的申请、联审批准与发证部分；「依据职责和管理权限」单独映射且不附投影。"
+    [.applyForSupplyArea, .jointReviewAndLicense]
+
+@[legal_model] def art25p3aMapping : LegalModel.EnumerationMapping art25p3aScope :=
+  art25p3aScope.mapAtoms
+    [("供电营业区的设立、变更，由供电企业提出申请，电力管理部门", .applyForSupplyArea),
+     ("会同同级有关部门审查批准后，发给《电力业务许可证》。", .jointReviewAndLicense)]
+
+theorem art25p3aMapping_decode_pinned :
+    art25p3aMapping.decode "供电营业区的设立、变更，由供电企业提出申请，电力管理部门" = some [.applyForSupplyArea] ∧
+    art25p3aMapping.decode "会同同级有关部门审查批准后，发给《电力业务许可证》。" = some [.jointReviewAndLicense] := by
+  decide
+
+
+@[norm_projection] def art25p3aProjection :
+    LegalModel.EnumerationProjection art25p3aScope :=
+  art25p3aMapping.statement .procedure "供电企业"
+    (decode := fun text => do
+      guard (text == "提出申请，电力管理部门会同同级有关部门审查批准后发给《电力业务许可证》")
+      let a ← art25p3aMapping.decode "供电营业区的设立、变更，由供电企业提出申请，电力管理部门"
+      let b ← art25p3aMapping.decode "会同同级有关部门审查批准后，发给《电力业务许可证》。"
+      return a ++ b)
+    (prerequisites := ["供电营业区的设立、变更"])
+
+/-- 第25条第3款前句权限限定字符映射（上游抽取省略「依据职责和管理权限」，不附投影以防止支撑整条完整结论）。 -/
+@[legal_model, legal_non_action] inductive Art25p3aCompetenceGapClause where
+  | departmentCompetenceQualification
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25p3aCompetenceGapScope : LegalModel (List Art25p3aCompetenceGapClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 25) "3"
+    "依据职责和管理权限").literalModel
+    "电力管理部门审查批准供电营业区设立变更须依据职责和管理权限。"
+    "仅补齐第25条第3款前句上游抽取省略的权限限定原文字符映射，待复核且不计完整核验。"
+    [.departmentCompetenceQualification]
+
+@[legal_model] def art25p3aCompetenceGapMapping :
+    LegalModel.EnumerationMapping art25p3aCompetenceGapScope :=
+  art25p3aCompetenceGapScope.mapSingle "依据职责和管理权限"
+
+/-- 第25条第3款后句：国务院电力管理部门制定供电营业区设立变更具体办法。 -/
+@[legal_model, legal_non_action] inductive Art25p3bClause where
+  | formulateSupplyAreaRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25p3bScope : LegalModel (List Art25p3bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 25) "3"
+    "供电营业区设立、变更的具体办法，由国务院电力管理部门制定。").literalModel
+    "供电营业区设立、变更的具体办法由国务院电力管理部门制定。"
+    "对应第25条第3款后句。"
+    [.formulateSupplyAreaRules]
+
+@[legal_model] def art25p3bMapping : LegalModel.EnumerationMapping art25p3bScope :=
+  art25p3bScope.mapSingle "供电营业区设立、变更的具体办法，由国务院电力管理部门制定。"
+
+@[norm_projection] def art25p3bProjection :
+    LegalModel.EnumerationProjection art25p3bScope :=
+  art25p3bMapping.statement .authority "国务院电力管理部门"
+    (decode := art25p3bMapping.decodeExact
+      "制定供电营业区设立、变更的具体办法"
+      "供电营业区设立、变更的具体办法，由国务院电力管理部门制定。")
+
+/-- 第26条第1款前句：供电营业机构对本营业区内用户负按国家规定供电义务。 -/
+@[legal_model, legal_non_action] inductive Art26p1aClause where
+  | supplyUsersByStateRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1aScope : LegalModel (List Art26p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 26) "1"
+    "供电营业区内的供电营业机构，对本营业区内的用户有按照国家规定供电的义务").literalModel
+    "供电营业区内的供电营业机构对本营业区内用户负按照国家规定供电的义务。"
+    "对应第26条第1款前句。"
+    [.supplyUsersByStateRules]
+
+@[legal_model] def art26p1aMapping : LegalModel.EnumerationMapping art26p1aScope :=
+  art26p1aScope.mapSingle "供电营业区内的供电营业机构，对本营业区内的用户有按照国家规定供电的义务"
+
+@[norm_projection] def art26p1aProjection :
+    LegalModel.EnumerationProjection art26p1aScope :=
+  art26p1aMapping.statement .duty "供电营业机构"
+    (decode := art26p1aMapping.decodeExact
+      "按照国家规定供电"
+      "供电营业区内的供电营业机构，对本营业区内的用户有按照国家规定供电的义务")
+    (prerequisites := ["对本营业区内的用户"])
+
+/-- 第26条第1款后句：不得违反国家规定对营业区内申请用电单位和个人拒绝供电。 -/
+@[legal_model, legal_non_action] inductive Art26p1bClause where
+  | banUnlawfulRefusalToSupply
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1bScope : LegalModel (List Art26p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 26) "1"
+    "不得违反国家规定对其营业区内申请用电的单位和个人拒绝供电。").literalModel
+    "不得违反国家规定对其营业区内申请用电的单位和个人拒绝供电。"
+    "对应第26条第1款后句。"
+    [.banUnlawfulRefusalToSupply]
+
+@[legal_model] def art26p1bMapping : LegalModel.EnumerationMapping art26p1bScope :=
+  art26p1bScope.mapSingle "不得违反国家规定对其营业区内申请用电的单位和个人拒绝供电。"
+
+@[norm_projection] def art26p1bProjection :
+    LegalModel.EnumerationProjection art26p1bScope :=
+  art26p1bMapping.statement .prohibition "供电营业机构"
+    (decode := art26p1bMapping.decodeExact
+      "不得违反国家规定对其营业区内申请用电的单位和个人拒绝供电"
+      "不得违反国家规定对其营业区内申请用电的单位和个人拒绝供电。")
+
+/-- 第26条第2款：申请新装、临时、增容、变更和终止用电依照规定程序办理手续。 -/
+@[legal_model, legal_non_action] inductive Art26p2Clause where
+  | followApplicationProcedures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p2Scope : LegalModel (List Art26p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 26) "2"
+    "申请新装用电、临时用电、增加用电容量、变更用电和终止用电，应当依照规定的程序办理手续。").literalModel
+    "申请新装、临时、增容、变更和终止用电应当依照规定的程序办理手续。"
+    "对应第26条第2款。"
+    [.followApplicationProcedures]
+
+@[legal_model] def art26p2Mapping : LegalModel.EnumerationMapping art26p2Scope :=
+  art26p2Scope.mapSingle "申请新装用电、临时用电、增加用电容量、变更用电和终止用电，应当依照规定的程序办理手续。"
+
+@[norm_projection] def art26p2Projection :
+    LegalModel.EnumerationProjection art26p2Scope :=
+  art26p2Mapping.statement .duty "申请用电的单位和个人"
+    (decode := art26p2Mapping.decodeExact
+      "依照规定的程序办理手续"
+      "申请新装用电、临时用电、增加用电容量、变更用电和终止用电，应当依照规定的程序办理手续。")
+    (prerequisites := ["申请新装用电、临时用电、增加用电容量、变更用电和终止用电"])
+
+/-- 第26条第3款：供电企业在营业场所公告程序制度收费标准并提供用户须知资料。 -/
+@[legal_model, legal_non_action] inductive Art26p3Clause where
+  | publishProceduresAndUserGuide
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p3Scope : LegalModel (List Art26p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 26) "3"
+    "供电企业应当在其营业场所公告用电的程序、制度和收费标准，并提供用户须知资料。").literalModel
+    "供电企业应当在营业场所公告用电程序、制度和收费标准并提供用户须知资料。"
+    "对应第26条第3款。"
+    [.publishProceduresAndUserGuide]
+
+@[legal_model] def art26p3Mapping : LegalModel.EnumerationMapping art26p3Scope :=
+  art26p3Scope.mapSingle "供电企业应当在其营业场所公告用电的程序、制度和收费标准，并提供用户须知资料。"
+
+@[norm_projection] def art26p3Projection :
+    LegalModel.EnumerationProjection art26p3Scope :=
+  art26p3Mapping.statement .duty "供电企业"
+    (decode := art26p3Mapping.decodeExact
+      "在其营业场所公告用电的程序、制度和收费标准，并提供用户须知资料"
+      "供电企业应当在其营业场所公告用电的程序、制度和收费标准，并提供用户须知资料。")
+
+/-- 第28条第1款前句：供电企业保证供给用户的供电质量符合国家标准。 -/
+@[legal_model, legal_non_action] inductive Art28p1aClause where
+  | guaranteeNationalPowerQuality
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28p1aScope : LegalModel (List Art28p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 28) "1"
+    "供电企业应当保证供给用户的供电质量符合国家标准。").literalModel
+    "供电企业应当保证供给用户的供电质量符合国家标准。"
+    "对应第28条第1款前句。"
+    [.guaranteeNationalPowerQuality]
+
+@[legal_model] def art28p1aMapping : LegalModel.EnumerationMapping art28p1aScope :=
+  art28p1aScope.mapSingle "供电企业应当保证供给用户的供电质量符合国家标准。"
+
+@[norm_projection] def art28p1aProjection :
+    LegalModel.EnumerationProjection art28p1aScope :=
+  art28p1aMapping.statement .duty "供电企业"
+    (decode := art28p1aMapping.decodeExact
+      "保证供给用户的供电质量符合国家标准"
+      "供电企业应当保证供给用户的供电质量符合国家标准。")
+
+/-- 第28条第1款后句：对公用供电设施引起的供电质量问题及时处理。 -/
+@[legal_model, legal_non_action] inductive Art28p1bClause where
+  | handlePublicFacilityQualityIssues
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28p1bScope : LegalModel (List Art28p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 28) "1"
+    "对公用供电设施引起的供电质量问题，应当及时处理。").literalModel
+    "对公用供电设施引起的供电质量问题应当及时处理。"
+    "对应第28条第1款后句。"
+    [.handlePublicFacilityQualityIssues]
+
+@[legal_model] def art28p1bMapping : LegalModel.EnumerationMapping art28p1bScope :=
+  art28p1bScope.mapSingle "对公用供电设施引起的供电质量问题，应当及时处理。"
+
+@[norm_projection] def art28p1bProjection :
+    LegalModel.EnumerationProjection art28p1bScope :=
+  art28p1bMapping.statement .duty "供电企业"
+    (decode := art28p1bMapping.decodeExact
+      "及时处理公用供电设施引起的供电质量问题"
+      "对公用供电设施引起的供电质量问题，应当及时处理。")
+    (prerequisites := ["对公用供电设施引起的供电质量问题"])
+
+/-- 第28条第2款：用户对供电质量有特殊要求时根据必要性和电网可能提供相应电力。 -/
+@[legal_model, legal_non_action] inductive Art28p2Clause where
+  | meetSpecialQualityRequirements
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28p2Scope : LegalModel (List Art28p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 28) "2"
+    "用户对供电质量有特殊要求的，供电企业应当根据其必要性和电网的可能，提供相应的电力。").literalModel
+    "用户对供电质量有特殊要求时供电企业根据必要性和电网可能提供相应电力。"
+    "对应第28条第2款。"
+    [.meetSpecialQualityRequirements]
+
+@[legal_model] def art28p2Mapping : LegalModel.EnumerationMapping art28p2Scope :=
+  art28p2Scope.mapSingle "用户对供电质量有特殊要求的，供电企业应当根据其必要性和电网的可能，提供相应的电力。"
+
+@[norm_projection] def art28p2Projection :
+    LegalModel.EnumerationProjection art28p2Scope :=
+  art28p2Mapping.statement .duty "供电企业"
+    (decode := art28p2Mapping.decodeExact
+      "根据必要性和电网的可能，提供相应的电力"
+      "用户对供电质量有特殊要求的，供电企业应当根据其必要性和电网的可能，提供相应的电力。")
+    (prerequisites := ["用户对供电质量有特殊要求"])
+
+/-- 第29条第1款前句：发电、供电系统正常时连续供电不得中断。 -/
+@[legal_model, legal_non_action] inductive Art29p1aClause where
+  | supplyContinuouslyWhenNormal
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1aScope : LegalModel (List Art29p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 29) "1"
+    "供电企业在发电、供电系统正常的情况下，应当连续向用户供电，不得中断。").literalModel
+    "供电企业在发电、供电系统正常的情况下应当连续向用户供电不得中断。"
+    "对应第29条第1款前句。"
+    [.supplyContinuouslyWhenNormal]
+
+@[legal_model] def art29p1aMapping : LegalModel.EnumerationMapping art29p1aScope :=
+  art29p1aScope.mapSingle "供电企业在发电、供电系统正常的情况下，应当连续向用户供电，不得中断。"
+
+@[norm_projection] def art29p1aProjection :
+    LegalModel.EnumerationProjection art29p1aScope :=
+  art29p1aMapping.statement .duty "供电企业"
+    (decode := art29p1aMapping.decodeExact
+      "连续向用户供电，不得中断"
+      "供电企业在发电、供电系统正常的情况下，应当连续向用户供电，不得中断。")
+    (prerequisites := ["发电、供电系统正常"])
+
+/-- 第29条第1款后句：因检修、依法限电或用户违法用电需要中断供电时事先通知用户。 -/
+@[legal_model, legal_non_action] inductive Art29p1bClause where
+  | notifyBeforePlannedInterruption
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1bScope : LegalModel (List Art29p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 29) "1"
+    "因供电设施检修、依法限电或者用户违法用电等原因，需要中断供电时，供电企业应当按照国家有关规定事先通知用户。").literalModel
+    "因检修、依法限电或用户违法用电等原因需要中断供电时供电企业按规定事先通知用户。"
+    "对应第29条第1款后句。"
+    [.notifyBeforePlannedInterruption]
+
+@[legal_model] def art29p1bMapping : LegalModel.EnumerationMapping art29p1bScope :=
+  art29p1bScope.mapSingle
+    "因供电设施检修、依法限电或者用户违法用电等原因，需要中断供电时，供电企业应当按照国家有关规定事先通知用户。"
+
+@[norm_projection] def art29p1bProjection :
+    LegalModel.EnumerationProjection art29p1bScope :=
+  art29p1bMapping.statement .duty "供电企业"
+    (decode := art29p1bMapping.decodeExact
+      "按照国家有关规定事先通知用户"
+      "因供电设施检修、依法限电或者用户违法用电等原因，需要中断供电时，供电企业应当按照国家有关规定事先通知用户。")
+    (prerequisites := ["因供电设施检修、依法限电或者用户违法用电等原因需要中断供电"])
+    (proceduralTiming := some "事先")
+
+/-- 第29条第2款前句：用户对中断供电有异议可向电力管理部门投诉。 -/
+@[legal_model, legal_non_action] inductive Art29p2aClause where
+  | complainAboutInterruption
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p2aScope : LegalModel (List Art29p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 29) "2"
+    "用户对供电企业中断供电有异议的，可以向电力管理部门投诉").literalModel
+    "用户对供电企业中断供电有异议可以向电力管理部门投诉。"
+    "对应第29条第2款前句。"
+    [.complainAboutInterruption]
+
+@[legal_model] def art29p2aMapping : LegalModel.EnumerationMapping art29p2aScope :=
+  art29p2aScope.mapSingle "用户对供电企业中断供电有异议的，可以向电力管理部门投诉"
+
+@[norm_projection] def art29p2aProjection :
+    LegalModel.EnumerationProjection art29p2aScope :=
+  art29p2aMapping.statement .right "用户"
+    (decode := art29p2aMapping.decodeExact
+      "向电力管理部门投诉"
+      "用户对供电企业中断供电有异议的，可以向电力管理部门投诉")
+    (prerequisites := ["对供电企业中断供电有异议"])
+
+/-- 第29条第2款后句：受理投诉的电力管理部门依法处理。 -/
+@[legal_model, legal_non_action] inductive Art29p2bClause where
+  | handleInterruptionComplaint
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p2bScope : LegalModel (List Art29p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 29) "2"
+    "受理投诉的电力管理部门应当依法处理。").literalModel
+    "受理投诉的电力管理部门应当依法处理。"
+    "对应第29条第2款后句。"
+    [.handleInterruptionComplaint]
+
+@[legal_model] def art29p2bMapping : LegalModel.EnumerationMapping art29p2bScope :=
+  art29p2bScope.mapSingle "受理投诉的电力管理部门应当依法处理。"
+
+@[norm_projection] def art29p2bProjection :
+    LegalModel.EnumerationProjection art29p2bScope :=
+  art29p2bMapping.statement .duty "受理投诉的电力管理部门"
+    (decode := art29p2bMapping.decodeExact
+      "依法处理投诉"
+      "受理投诉的电力管理部门应当依法处理。")
+
+/-- 第54条第1款：电力设施保护区内危及安全作业须经批准并采取安全措施。 -/
+@[legal_model, legal_non_action] inductive Art54p1Clause where
+  | obtainApprovalAndSafetyMeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art54p1Scope : LegalModel (List Art54p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 54) "1"
+    "任何单位和个人需要在依法划定的电力设施保护区内进行可能危及电力设施安全的作业时，应当经电力管理部门批准并采取安全措施后，方可进行作业。").literalModel
+    "电力设施保护区内可能危及安全的作业须经电力管理部门批准并采取安全措施后方可进行。"
+    "对应第54条第1款。"
+    [.obtainApprovalAndSafetyMeasures]
+
+@[legal_model] def art54p1Mapping : LegalModel.EnumerationMapping art54p1Scope :=
+  art54p1Scope.mapSingle
+    "任何单位和个人需要在依法划定的电力设施保护区内进行可能危及电力设施安全的作业时，应当经电力管理部门批准并采取安全措施后，方可进行作业。"
+
+@[norm_projection] def art54p1Projection :
+    LegalModel.EnumerationProjection art54p1Scope :=
+  art54p1Mapping.statement .procedure "需要在依法划定的电力设施保护区内进行可能危及电力设施安全的作业的单位和个人"
+    (decode := art54p1Mapping.decodeExact
+      "应当经电力管理部门批准并采取安全措施后，方可进行作业"
+      "任何单位和个人需要在依法划定的电力设施保护区内进行可能危及电力设施安全的作业时，应当经电力管理部门批准并采取安全措施后，方可进行作业。")
+    (prerequisites := ["在依法划定的电力设施保护区内进行可能危及电力设施安全的作业"])
+
+/-- 第59条第1款：违反供用电合同给对方造成损失依法承担赔偿责任。 -/
+@[legal_model, legal_non_action] inductive Art59p1Clause where
+  | compensateSupplyContractBreach
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p1Scope : LegalModel (List Art59p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 59) "1"
+    "电力企业或者用户违反供用电合同，给对方造成损失的，应当依法承担赔偿责任。").literalModel
+    "电力企业或者用户违反供用电合同给对方造成损失应当依法承担赔偿责任。"
+    "对应第59条第1款。"
+    [.compensateSupplyContractBreach]
+
+@[legal_model] def art59p1Mapping : LegalModel.EnumerationMapping art59p1Scope :=
+  art59p1Scope.mapSingle "电力企业或者用户违反供用电合同，给对方造成损失的，应当依法承担赔偿责任。"
+
+@[norm_projection] def art59p1Projection :
+    LegalModel.EnumerationProjection art59p1Scope :=
+  art59p1Mapping.statement .penalty "电力企业或者用户"
+    (decode := art59p1Mapping.decodeExact
+      "依法承担赔偿责任"
+      "电力企业或者用户违反供用电合同，给对方造成损失的，应当依法承担赔偿责任。")
+    (prerequisites := ["违反供用电合同，给对方造成损失"])
+
+/-- 第59条第2款：未保证供电质量或未事先通知中断供电致损赔偿责任。 -/
+@[legal_model, legal_non_action] inductive Art59p2Clause where
+  | compensateQualityOrNoticeLoss
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p2Scope : LegalModel (List Art59p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 59) "2"
+    "电力企业违反本法第二十八条、第二十九条第一款的规定，未保证供电质量或者未事先通知用户中断供电，给用户造成损失的，应当依法承担赔偿责任。").literalModel
+    "电力企业违反第28条、第29条第1款规定给用户造成损失依法承担赔偿责任。"
+    "对应第59条第2款。"
+    [.compensateQualityOrNoticeLoss]
+
+@[legal_model] def art59p2Mapping : LegalModel.EnumerationMapping art59p2Scope :=
+  art59p2Scope.mapSingle
+    "电力企业违反本法第二十八条、第二十九条第一款的规定，未保证供电质量或者未事先通知用户中断供电，给用户造成损失的，应当依法承担赔偿责任。"
+
+@[norm_projection] def art59p2Projection :
+    LegalModel.EnumerationProjection art59p2Scope :=
+  art59p2Mapping.statement .penalty "电力企业"
+    (decode := art59p2Mapping.decodeExact
+      "依法承担赔偿责任"
+      "电力企业违反本法第二十八条、第二十九条第一款的规定，未保证供电质量或者未事先通知用户中断供电，给用户造成损失的，应当依法承担赔偿责任。")
+    (prerequisites := ["违反本法第二十八条、第二十九条第一款的规定，未保证供电质量或者未事先通知用户中断供电，给用户造成损失"])
+
+/-- 第60条第1款：因电力运行事故给用户或第三人造成损害的赔偿责任。 -/
+@[legal_model, legal_non_action] inductive Art60p1Clause where
+  | compensatePowerAccidentHarm
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60p1Scope : LegalModel (List Art60p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 60) "1"
+    "因电力运行事故给用户或者第三人造成损害的，电力企业应当依法承担赔偿责任。").literalModel
+    "因电力运行事故给用户或者第三人造成损害的电力企业依法承担赔偿责任。"
+    "对应第60条第1款。"
+    [.compensatePowerAccidentHarm]
+
+@[legal_model] def art60p1Mapping : LegalModel.EnumerationMapping art60p1Scope :=
+  art60p1Scope.mapSingle "因电力运行事故给用户或者第三人造成损害的，电力企业应当依法承担赔偿责任。"
+
+@[norm_projection] def art60p1Projection :
+    LegalModel.EnumerationProjection art60p1Scope :=
+  art60p1Mapping.statement .penalty "电力企业"
+    (decode := art60p1Mapping.decodeExact
+      "依法承担赔偿责任"
+      "因电力运行事故给用户或者第三人造成损害的，电力企业应当依法承担赔偿责任。")
+    (prerequisites := ["因电力运行事故给用户或者第三人造成损害"])
+
+/-- 第60条第2款：电力运行事故免责事由统领句（上游抽取省略两项列举原文，诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art60p2Clause where
+  | exemptAccidentLiability
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60p2Scope : LegalModel (List Art60p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 60) "2"
+    "电力运行事故由下列原因之一造成的，电力企业不承担赔偿责任：").literalModel
+    "电力运行事故由不可抗力或用户自身过错之一造成的电力企业不承担赔偿责任。"
+    "对应第60条第2款统领句抽取记录。"
+    [.exemptAccidentLiability]
+
+@[legal_model] def art60p2Mapping : LegalModel.EnumerationMapping art60p2Scope :=
+  art60p2Scope.mapSingle "电力运行事故由下列原因之一造成的，电力企业不承担赔偿责任："
+
+@[norm_projection] def art60p2Projection :
+    LegalModel.EnumerationProjection art60p2Scope :=
+  art60p2Mapping.statement .exemption "电力企业"
+    (decode := art60p2Mapping.decodeExact
+      "不承担赔偿责任"
+      "电力运行事故由下列原因之一造成的，电力企业不承担赔偿责任：")
+    (prerequisites := ["电力运行事故由不可抗力或用户自身的过错之一造成"])
+    (exceptions := ["不可抗力", "用户自身的过错"])
+
+/-- 第60条第2款两项列举原文完整字符映射。 -/
+@[legal_model, legal_non_action] inductive Art60p2ItemLabel where
+  | item1 | item2
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60p2Item1Scope : LegalModel (List Art60p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 60) "2.1"
+    "（一）不可抗力；").literalModel
+    "第60条第2款第1项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item1]
+
+@[legal_model] def art60p2Item1Mapping : LegalModel.EnumerationMapping art60p2Item1Scope :=
+  art60p2Item1Scope.mapSingleExplicit "（一）不可抗力；" [.item1]
+
+@[legal_model] def art60p2Item2Scope : LegalModel (List Art60p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 60) "2.2"
+    "（二）用户自身的过错。").literalModel
+    "第60条第2款第2项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item2]
+
+@[legal_model] def art60p2Item2Mapping : LegalModel.EnumerationMapping art60p2Item2Scope :=
+  art60p2Item2Scope.mapSingleExplicit "（二）用户自身的过错。" [.item2]
+
+/-- 第60条第3款：因用户或第三人过错给电力企业或其他用户造成损害的赔偿责任。 -/
+@[legal_model, legal_non_action] inductive Art60p3Clause where
+  | compensateUserOrThirdPartyFault
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60p3Scope : LegalModel (List Art60p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_025", "2018-12-29"⟩ (.ordinary 60) "3"
+    "因用户或者第三人的过错给电力企业或者其他用户造成损害的，该用户或者第三人应当依法承担赔偿责任。").literalModel
+    "因用户或者第三人过错给电力企业或其他用户造成损害的依法承担赔偿责任。"
+    "对应第60条第3款。"
+    [.compensateUserOrThirdPartyFault]
+
+@[legal_model] def art60p3Mapping : LegalModel.EnumerationMapping art60p3Scope :=
+  art60p3Scope.mapSingle "因用户或者第三人的过错给电力企业或者其他用户造成损害的，该用户或者第三人应当依法承担赔偿责任。"
+
+@[norm_projection] def art60p3Projection :
+    LegalModel.EnumerationProjection art60p3Scope :=
+  art60p3Mapping.statement .penalty "用户或者第三人"
+    (decode := art60p3Mapping.decodeExact
+      "依法承担赔偿责任"
+      "因用户或者第三人的过错给电力企业或者其他用户造成损害的，该用户或者第三人应当依法承担赔偿责任。")
+    (prerequisites := ["因用户或者第三人的过错给电力企业或者其他用户造成损害"])
 
 end CnLaw.Semantics.ElectricPower.Supply

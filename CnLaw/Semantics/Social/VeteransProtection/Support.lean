@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -17,7 +18,7 @@ open CnLaw CnLaw.Organization
 /-- 相同日序基准下，首末日均为已核定可以报到的日期。缺日不代表逾期。 -/
 @[legal_model] def reporting : LegalModel
     (FactStatus → FactStatus → FactStatus → Option (Nat × Nat) → Option Nat → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 14 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 14 "1"
          "退役军人应当在规定时间内，持军队出具的退役证明到安置地人民政府退役军人工作主管部门报到。"
      methods := [.literal]
      conclusion := "核对退役军人是否在适用期间持军队退役证明向安置地主管部门报到。"
@@ -66,7 +67,7 @@ theorem report_unresolved (v p r : FactStatus) (w : Option (Nat × Nat)) (d : Op
 
 /-- 已接收却未发证这一事实组合。接收和发证均指安置地主管部门。 -/
 @[legal_model] def cardPending : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 15 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 15 "1"
          "安置地人民政府退役军人工作主管部门在接收退役军人时，向退役军人发放退役军人优待证。"
      methods := [.literal]
      conclusion := "以实际接收退役军人为发证节点，不能从报到手续反推接收。"
@@ -80,7 +81,7 @@ theorem pending_iff (r i : FactStatus) :
 
 /-- 部队交档与接收部门后续处理分别核对。 -/
 @[legal_model] def fileTransfer : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 16 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 16 "1"
          "军人所在部队在军人退役时，应当及时将其人事档案移交安置地人民政府退役军人工作主管部门。"
      methods := [.literal]
      conclusion := "交档须核对退役时所在部队、移交目的地及及时性。"
@@ -92,7 +93,7 @@ theorem pending_iff (r i : FactStatus) :
 
 @[legal_model] def fileHandling : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 16 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 16 "2"
          "安置地人民政府退役军人工作主管部门应当按照国家人事档案管理有关规定，接收、保管并向有关单位移交退役军人人事档案。"
      methods := [.literal]
      conclusion := "分别核实主管部门依规接收、保管及向有关单位移交，全部确认才能肯定全程。"
@@ -129,7 +130,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def staffUnits : LegalModel (List Employer) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "1"
          "机关、群团组织、事业单位"
      methods := [.literal]
      conclusion := "三类单位承担编制保障。"
@@ -142,7 +143,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
                 ("事业单位", [.institution])] }
 
 @[legal_model] def staffRoutes : LegalModel (List Placement) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "1"
          "转业军官、安排工作的军士和义务兵"
      methods := [.literal]
      conclusion := "转业限定军官，安排工作同时修饰军士和义务兵。"
@@ -154,7 +155,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
                 ("安排工作的军士和义务兵", [.nco, .conscript])] }
 
 @[legal_model] def contractUnits : LegalModel (List Employer) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "2"
          "国有企业"
      methods := [.literal]
      conclusion := "劳动合同与相应待遇保障由国有企业承担。"
@@ -165,7 +166,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
   { entries := [("国有企业", [.stateEnterprise])] }
 
 @[legal_model] def contractRoutes : LegalModel (List Placement) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "2"
          "转业军官、安排工作的军士和义务兵"
      methods := [.literal]
      conclusion := "国有企业分支同样保留身份与安置方式的配对。"
@@ -184,7 +185,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
   | _, _ => .undetermined
 
 @[legal_model] def staffing : LegalModel (Option Employer → Option Placement → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "1"
          "机关、群团组织、事业单位接收安置转业军官、安排工作的军士和义务兵的，应当按照国家有关规定给予编制保障。"
      methods := [.literal]
      conclusion := "前三类单位实际接收相应安置对象时，依规定给予编制保障。"
@@ -193,7 +194,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
    placementBasis staffUnits.expected staffRoutes.expected⟩
 
 @[legal_model] def contracting : LegalModel (Option Employer → Option Placement → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "2"
          "国有企业接收安置转业军官、安排工作的军士和义务兵的，应当按照国家规定与其签订劳动合同，保障相应待遇。"
      methods := [.literal]
      conclusion := "国有企业接收本款对象时应签订劳动合同并保障相应待遇。"
@@ -207,7 +208,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def retainedRoutes : LegalModel (List Route) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "3"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "3"
          "转业和安排工作的退役军人"
      methods := [.literal]
      conclusion := "两种安置方式择一即可。"
@@ -220,7 +221,7 @@ theorem separate_records (d : Nat) (issued : FactStatus) :
 
 /-- 第三款独立查转业或安排工作，不把前两款配对另加为条件。 -/
 @[legal_model] def retention : LegalModel (Option Employer → Option Route → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 26 "3"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 26 "3"
          "前两款规定的用人单位依法裁减人员时，应当优先留用接收安置的转业和安排工作的退役军人。"
      supporting := [⟨staffing.reading.source, .relatedProvision, "第一款单位。"⟩,
                     ⟨contracting.reading.source, .relatedProvision, "第二款单位。"⟩]
@@ -265,7 +266,7 @@ example (u : Option Employer) (a c : FactStatus) :
   cases u <;> rfl
 
 @[legal_model] def recruiters : LegalModel (List Employer) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 42 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 42 "1"
          "机关、群团组织、事业单位和国有企业"
      methods := [.literal]
      conclusion := "招录与招聘均限这四类单位。"
@@ -284,7 +285,7 @@ example (u : Option Employer) (a c : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def criteria : LegalModel (List Criterion) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 42 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 42 "1"
          "年龄和学历条件"
      methods := [.literal]
      conclusion := "只将年龄与学历列为可适当放宽的条件。"
@@ -298,7 +299,7 @@ example (u : Option Employer) (a c : FactStatus) :
 /-- 第一项给出可适当放宽的范围，第二项核对优先招录、招聘。 -/
 @[legal_model] def hiring : LegalModel
     (Option Employer → FactStatus → FactStatus → FactStatus → Option (List Criterion) × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 42 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 42 "1"
          "机关、群团组织、事业单位和国有企业在招录或者招聘人员时，对退役军人的年龄和学历条件可以适当放宽，同等条件下优先招录、招聘退役军人。"
      methods := [.literal]
      conclusion := "同等条件限制优先，适当放宽的许可另行判断。"
@@ -329,7 +330,7 @@ theorem hiring_unknown (u : Option Employer) (v r e : FactStatus) :
 /-- 同一精确时间单位，不取整。保留已核定的服役工龄和累计工龄两个结果。 -/
 @[legal_model] def seniority : LegalModel
     (FactStatus → Option Nat → Option Nat → Option Nat × Option Nat) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 44 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 44 "1"
          "退役军人服现役年限计算为工龄，退役后与所在单位工作年限累计计算。"
      methods := [.literal]
      conclusion := "先计入服现役年限，再与退役后所在单位工作年限相加。"
@@ -357,7 +358,7 @@ theorem credit_zero (s : Nat) :
 
 /-- 第78条只核取消相关待遇与追缴非法所得的共同事由。 -/
 @[legal_model] def fraud : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 78 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 78 "1"
          "退役军人弄虚作假骗取退役相关待遇的，由县级以上地方人民政府退役军人工作主管部门取消相关待遇，追缴非法所得，"
      methods := [.literal]
      conclusion := "退役军人弄虚作假且借此取得相关待遇，触发县级以上地方主管部门取消和追缴。"
@@ -386,7 +387,7 @@ theorem fraud_evidence (v : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def measures : LegalModel (List Decision) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 79 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 79 "1"
          "中止、降低或者取消其退役相关待遇"
      methods := [.literal]
      conclusion := "三种处理结果并列，不从违法犯罪直接选定一种。"
@@ -399,7 +400,7 @@ theorem fraud_evidence (v : FactStatus) :
                 ("取消", [.cancellation])] }
 
 @[legal_model] def reviewable : LegalModel (List Decision) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 79 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 79 "2"
          "中止、降低或者取消其退役相关待遇的决定"
      methods := [.literal]
      conclusion := "三种决定均在本款救济范围。"
@@ -414,7 +415,7 @@ theorem fraud_evidence (v : FactStatus) :
 /-- 只核特定处理种类的依据，不把实际作出的决定当成其合法依据。 -/
 @[legal_model] def treatment : LegalModel
     (FactStatus → FactStatus → (Decision → FactStatus) → Decision → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 79 "1"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 79 "1"
          "退役军人违法犯罪的，由省级人民政府退役军人工作主管部门按照国家有关规定中止、降低或者取消其退役相关待遇，报国务院退役军人工作主管部门备案。"
      methods := [.literal]
      conclusion := "省级主管部门处理须有违法犯罪事实并按国家有关规定核对具体种类。"
@@ -431,7 +432,7 @@ theorem fraud_evidence (v : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def remedies : LegalModel (List Remedy) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 79 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 79 "2"
          "可以依法申请行政复议或者提起行政诉讼"
      methods := [.literal]
      conclusion := "复议和诉讼分别是法定救济途径。"
@@ -445,7 +446,7 @@ theorem fraud_evidence (v : FactStatus) :
 /-- 是否进入可依法申请行政复议或者提起行政诉讼的情形。 -/
 @[legal_model] def challenge : LegalModel
     (FactStatus → FactStatus → Option Decision → FactStatus → Remedy → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_06_026", "2021-01-01"⟩ 79 "2"
+  ⟨{ source := .inEdition ⟨"cn_06_026", "2020-11-11"⟩ 79 "2"
          "退役军人对省级人民政府退役军人工作主管部门作出的中止、降低或者取消其退役相关待遇的决定不服的，可以依法申请行政复议或者提起行政诉讼。"
      methods := [.literal]
      conclusion := "退役军人不服省级主管部门已作的列明决定即可依法寻求两种救济之一，无须先证成实体依据。"
@@ -527,5 +528,413 @@ example :
      challenge.reading.source.provision].all
       (fun s => decide (s.article = 79 ∧ s.paragraph = "2")) = true := by
   decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第14、15、16、26、42、44、78、79条） -/
+
+/-- 第14条第1款：退役军人在规定时间内持退役证明报到。 -/
+@[legal_model, legal_non_action] inductive Art14p1Clause where
+  | reportWithCertificate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p1Scope : LegalModel (List Art14p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 14) "1"
+    "退役军人应当在规定时间内，持军队出具的退役证明到安置地人民政府退役军人工作主管部门报到。").literalModel
+    "退役军人应当在规定时间内持军队出具的退役证明向安置地主管部门报到。"
+    "对应第14条第1款。"
+    [.reportWithCertificate]
+
+@[legal_model] def art14p1Mapping : LegalModel.EnumerationMapping art14p1Scope :=
+  art14p1Scope.mapSingle "退役军人应当在规定时间内，持军队出具的退役证明到安置地人民政府退役军人工作主管部门报到。"
+
+@[norm_projection] def art14p1Projection :
+    LegalModel.EnumerationProjection art14p1Scope :=
+  art14p1Mapping.statement .duty "退役军人"
+    (decode := art14p1Mapping.decodeExact
+      "持军队出具的退役证明到安置地人民政府退役军人工作主管部门报到"
+      "退役军人应当在规定时间内，持军队出具的退役证明到安置地人民政府退役军人工作主管部门报到。")
+    (proceduralTiming := some "规定时间内")
+
+/-- 第15条第1款：安置地主管部门接收退役军人时发放优待证。 -/
+@[legal_model, legal_non_action] inductive Art15p1Clause where
+  | issuePreferentialCard
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1Scope : LegalModel (List Art15p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 15) "1"
+    "安置地人民政府退役军人工作主管部门在接收退役军人时，向退役军人发放退役军人优待证。").literalModel
+    "安置地主管部门在接收退役军人时向退役军人发放退役军人优待证。"
+    "对应第15条第1款。"
+    [.issuePreferentialCard]
+
+@[legal_model] def art15p1Mapping : LegalModel.EnumerationMapping art15p1Scope :=
+  art15p1Scope.mapSingle "安置地人民政府退役军人工作主管部门在接收退役军人时，向退役军人发放退役军人优待证。"
+
+@[norm_projection] def art15p1Projection :
+    LegalModel.EnumerationProjection art15p1Scope :=
+  art15p1Mapping.statement .duty "安置地人民政府退役军人工作主管部门"
+    (decode := art15p1Mapping.decodeExact
+      "向退役军人发放退役军人优待证"
+      "安置地人民政府退役军人工作主管部门在接收退役军人时，向退役军人发放退役军人优待证。")
+    (prerequisites := ["接收退役军人时"])
+
+/-- 第15条第2款：退役军人优待证管理使用办法制定（上游抽取省略「全国统一制发、统一编号」，该规范要件另作无投影字符映射，第15条诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art15p2Clause where
+  | preferentialCardSubject
+  | formulateCardRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p2Scope : LegalModel (List Art15p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 15) "2"
+    "退役军人优待证全国统一制发、统一编号，管理使用办法由国务院退役军人工作主管部门会同有关部门制定。").literalModel
+    "退役军人优待证管理使用办法由国务院退役军人工作主管部门会同有关部门制定（不含上游抽取省略的全国统一制发与统一编号要件）。"
+    "仅核对第15条第2款上游抽取已提取的办法制定部分；「全国统一制发、统一编号」单独映射且不附投影。"
+    [.preferentialCardSubject, .formulateCardRules]
+
+@[legal_model] def art15p2Mapping : LegalModel.EnumerationMapping art15p2Scope :=
+  art15p2Scope.mapAtoms
+    [("退役军人优待证", .preferentialCardSubject),
+     ("管理使用办法由国务院退役军人工作主管部门会同有关部门制定。", .formulateCardRules)]
+
+theorem art15p2Mapping_decode_pinned :
+    art15p2Mapping.decode "退役军人优待证" = some [.preferentialCardSubject] ∧
+    art15p2Mapping.decode "管理使用办法由国务院退役军人工作主管部门会同有关部门制定。" = some [.formulateCardRules] := by
+  decide
+
+
+@[norm_projection] def art15p2Projection :
+    LegalModel.EnumerationProjection art15p2Scope :=
+  art15p2Mapping.statement .other "国务院退役军人工作主管部门会同有关部门"
+    (decode := fun text => do
+      guard (text == "制定退役军人优待证管理使用办法")
+      let a ← art15p2Mapping.decode "退役军人优待证"
+      let b ← art15p2Mapping.decode "管理使用办法由国务院退役军人工作主管部门会同有关部门制定。"
+      return a ++ b)
+
+/-- 第15条第2款全国统一制发编号字符映射（上游抽取省略，不附投影以防止支撑整条完整结论）。 -/
+@[legal_model, legal_non_action] inductive Art15p2UnifiedGapClause where
+  | nationwideUnifiedIssuanceAndNumbering
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p2UnifiedGapScope : LegalModel (List Art15p2UnifiedGapClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 15) "2"
+    "全国统一制发、统一编号").literalModel
+    "退役军人优待证实行全国统一制发、统一编号。"
+    "仅补齐第15条第2款上游抽取省略的全国统一制发编号原文字符映射，待复核且不计完整核验。"
+    [.nationwideUnifiedIssuanceAndNumbering]
+
+@[legal_model] def art15p2UnifiedGapMapping :
+    LegalModel.EnumerationMapping art15p2UnifiedGapScope :=
+  art15p2UnifiedGapScope.mapSingle "全国统一制发、统一编号"
+
+/-- 第16条第1款：军人所在部队在军人退役时及时移交人事档案。 -/
+@[legal_model, legal_non_action] inductive Art16p1Clause where
+  | transferPersonnelFileTimely
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p1Scope : LegalModel (List Art16p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 16) "1"
+    "军人所在部队在军人退役时，应当及时将其人事档案移交安置地人民政府退役军人工作主管部门。").literalModel
+    "军人所在部队在军人退役时应当及时将人事档案移交安置地主管部门。"
+    "对应第16条第1款。"
+    [.transferPersonnelFileTimely]
+
+@[legal_model] def art16p1Mapping : LegalModel.EnumerationMapping art16p1Scope :=
+  art16p1Scope.mapSingle "军人所在部队在军人退役时，应当及时将其人事档案移交安置地人民政府退役军人工作主管部门。"
+
+@[norm_projection] def art16p1Projection :
+    LegalModel.EnumerationProjection art16p1Scope :=
+  art16p1Mapping.statement .duty "军人所在部队"
+    (decode := art16p1Mapping.decodeExact
+      "及时将退役军人人事档案移交安置地人民政府退役军人工作主管部门"
+      "军人所在部队在军人退役时，应当及时将其人事档案移交安置地人民政府退役军人工作主管部门。")
+    (prerequisites := ["军人退役时"])
+    (proceduralTiming := some "及时")
+
+/-- 第16条第2款：安置地主管部门接收、保管并向有关单位移交人事档案（上游抽取省略「按照国家人事档案管理有关规定」，该依规限定另作无投影字符映射，第16条诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art16p2Clause where
+  | settlementDeptDutySubject
+  | receiveKeepForwardPersonnelFile
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p2Scope : LegalModel (List Art16p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 16) "2"
+    "安置地人民政府退役军人工作主管部门应当按照国家人事档案管理有关规定，接收、保管并向有关单位移交退役军人人事档案。").literalModel
+    "安置地主管部门接收、保管并向有关单位移交退役军人人事档案（不含上游抽取省略的国家人事档案管理有关规定限定）。"
+    "仅核对第16条第2款上游抽取已提取的接收、保管与移交动作；「按照国家人事档案管理有关规定」单独映射且不附投影。"
+    [.settlementDeptDutySubject, .receiveKeepForwardPersonnelFile]
+
+@[legal_model] def art16p2Mapping : LegalModel.EnumerationMapping art16p2Scope :=
+  art16p2Scope.mapAtoms
+    [("安置地人民政府退役军人工作主管部门应当", .settlementDeptDutySubject),
+     ("接收、保管并向有关单位移交退役军人人事档案。", .receiveKeepForwardPersonnelFile)]
+
+theorem art16p2Mapping_decode_pinned :
+    art16p2Mapping.decode "安置地人民政府退役军人工作主管部门应当" = some [.settlementDeptDutySubject] ∧
+    art16p2Mapping.decode "接收、保管并向有关单位移交退役军人人事档案。" = some [.receiveKeepForwardPersonnelFile] := by
+  decide
+
+
+@[norm_projection] def art16p2Projection :
+    LegalModel.EnumerationProjection art16p2Scope :=
+  art16p2Mapping.statement .duty "安置地人民政府退役军人工作主管部门"
+    (decode := fun text => do
+      guard (text == "接收、保管并向有关单位移交退役军人人事档案")
+      let a ← art16p2Mapping.decode "安置地人民政府退役军人工作主管部门应当"
+      let b ← art16p2Mapping.decode "接收、保管并向有关单位移交退役军人人事档案。"
+      return a ++ b)
+
+/-- 第16条第2款依规限定字符映射（上游抽取省略「按照国家人事档案管理有关规定」，不附投影以防止支撑整条完整结论）。 -/
+@[legal_model, legal_non_action] inductive Art16p2RulesGapClause where
+  | followNationalPersonnelFileRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16p2RulesGapScope : LegalModel (List Art16p2RulesGapClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 16) "2"
+    "按照国家人事档案管理有关规定").literalModel
+    "安置地主管部门处理退役军人人事档案须按照国家人事档案管理有关规定。"
+    "仅补齐第16条第2款上游抽取省略的依规限定原文字符映射，待复核且不计完整核验。"
+    [.followNationalPersonnelFileRules]
+
+@[legal_model] def art16p2RulesGapMapping :
+    LegalModel.EnumerationMapping art16p2RulesGapScope :=
+  art16p2RulesGapScope.mapSingle "按照国家人事档案管理有关规定"
+
+/-- 第26条第1款：机关、群团组织、事业单位接收安置给予编制保障。 -/
+@[legal_model, legal_non_action] inductive Art26p1Clause where
+  | guaranteeHeadcount
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p1Scope : LegalModel (List Art26p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 26) "1"
+    "机关、群团组织、事业单位接收安置转业军官、安排工作的军士和义务兵的，应当按照国家有关规定给予编制保障。").literalModel
+    "机关、群团组织、事业单位接收安置转业军官、安排工作的军士和义务兵应当给予编制保障。"
+    "对应第26条第1款。"
+    [.guaranteeHeadcount]
+
+@[legal_model] def art26p1Mapping : LegalModel.EnumerationMapping art26p1Scope :=
+  art26p1Scope.mapSingle
+    "机关、群团组织、事业单位接收安置转业军官、安排工作的军士和义务兵的，应当按照国家有关规定给予编制保障。"
+
+@[norm_projection] def art26p1Projection :
+    LegalModel.EnumerationProjection art26p1Scope :=
+  art26p1Mapping.statement .duty "机关、群团组织、事业单位"
+    (decode := art26p1Mapping.decodeExact
+      "按照国家有关规定给予编制保障"
+      "机关、群团组织、事业单位接收安置转业军官、安排工作的军士和义务兵的，应当按照国家有关规定给予编制保障。")
+    (prerequisites := ["接收安置转业军官、安排工作的军士和义务兵"])
+
+/-- 第26条第2款：国有企业接收安置签订劳动合同并保障相应待遇。 -/
+@[legal_model, legal_non_action] inductive Art26p2Clause where
+  | signContractAndEnsureBenefits
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p2Scope : LegalModel (List Art26p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 26) "2"
+    "国有企业接收安置转业军官、安排工作的军士和义务兵的，应当按照国家规定与其签订劳动合同，保障相应待遇。").literalModel
+    "国有企业接收安置转业军官、安排工作的军士和义务兵应当签订劳动合同并保障相应待遇。"
+    "对应第26条第2款。"
+    [.signContractAndEnsureBenefits]
+
+@[legal_model] def art26p2Mapping : LegalModel.EnumerationMapping art26p2Scope :=
+  art26p2Scope.mapSingle
+    "国有企业接收安置转业军官、安排工作的军士和义务兵的，应当按照国家规定与其签订劳动合同，保障相应待遇。"
+
+@[norm_projection] def art26p2Projection :
+    LegalModel.EnumerationProjection art26p2Scope :=
+  art26p2Mapping.statement .duty "国有企业"
+    (decode := art26p2Mapping.decodeExact
+      "按照国家规定与其签订劳动合同，保障相应待遇"
+      "国有企业接收安置转业军官、安排工作的军士和义务兵的，应当按照国家规定与其签订劳动合同，保障相应待遇。")
+    (prerequisites := ["接收安置转业军官、安排工作的军士和义务兵"])
+
+/-- 第26条第3款：前两款用人单位依法裁员时优先留用转业和安排工作的退役军人。 -/
+@[legal_model, legal_non_action] inductive Art26p3Clause where
+  | retainVeteransInLayoffs
+  deriving DecidableEq, Repr
+
+@[legal_model] def art26p3Scope : LegalModel (List Art26p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 26) "3"
+    "前两款规定的用人单位依法裁减人员时，应当优先留用接收安置的转业和安排工作的退役军人。").literalModel
+    "前两款用人单位依法裁员时应当优先留用接收安置的转业和安排工作的退役军人。"
+    "对应第26条第3款。"
+    [.retainVeteransInLayoffs]
+
+@[legal_model] def art26p3Mapping : LegalModel.EnumerationMapping art26p3Scope :=
+  art26p3Scope.mapSingle
+    "前两款规定的用人单位依法裁减人员时，应当优先留用接收安置的转业和安排工作的退役军人。"
+
+@[norm_projection] def art26p3Projection :
+    LegalModel.EnumerationProjection art26p3Scope :=
+  art26p3Mapping.statement .duty "前两款规定的用人单位"
+    (decode := art26p3Mapping.decodeExact
+      "优先留用接收安置的转业和安排工作的退役军人"
+      "前两款规定的用人单位依法裁减人员时，应当优先留用接收安置的转业和安排工作的退役军人。")
+    (prerequisites := ["依法裁减人员"])
+
+/-- 第42条第1款前句：机关、群团组织、事业单位和国有企业招录招聘放宽条件与优先录用。 -/
+@[legal_model, legal_non_action] inductive Art42p1aClause where
+  | relaxConditionsAndPreferVeterans
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42p1aScope : LegalModel (List Art42p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 42) "1"
+    "机关、群团组织、事业单位和国有企业在招录或者招聘人员时，对退役军人的年龄和学历条件可以适当放宽，同等条件下优先招录、招聘退役军人。").literalModel
+    "招录招聘人员时对退役军人年龄学历可适当放宽且同等条件优先招录招聘。"
+    "对应第42条第1款第1句。"
+    [.relaxConditionsAndPreferVeterans]
+
+@[legal_model] def art42p1aMapping : LegalModel.EnumerationMapping art42p1aScope :=
+  art42p1aScope.mapSingle
+    "机关、群团组织、事业单位和国有企业在招录或者招聘人员时，对退役军人的年龄和学历条件可以适当放宽，同等条件下优先招录、招聘退役军人。"
+
+@[norm_projection] def art42p1aProjection :
+    LegalModel.EnumerationProjection art42p1aScope :=
+  art42p1aMapping.statement .permission "机关、群团组织、事业单位和国有企业"
+    (decode := art42p1aMapping.decodeExact
+      "对退役军人的年龄和学历条件可以适当放宽，同等条件下优先招录、招聘退役军人"
+      "机关、群团组织、事业单位和国有企业在招录或者招聘人员时，对退役军人的年龄和学历条件可以适当放宽，同等条件下优先招录、招聘退役军人。")
+    (prerequisites := ["招录或者招聘人员时"])
+
+/-- 第42条第1款后句：退役军士和义务兵服现役经历视为基层工作经历。 -/
+@[legal_model, legal_non_action] inductive Art42p1bClause where
+  | treatServiceAsGrassrootsExperience
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42p1bScope : LegalModel (List Art42p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 42) "1"
+    "退役的军士和义务兵服现役经历视为基层工作经历。").literalModel
+    "退役的军士和义务兵服现役经历视为基层工作经历。"
+    "对应第42条第1款第2句。"
+    [.treatServiceAsGrassrootsExperience]
+
+@[legal_model] def art42p1bMapping : LegalModel.EnumerationMapping art42p1bScope :=
+  art42p1bScope.mapSingle "退役的军士和义务兵服现役经历视为基层工作经历。"
+
+@[norm_projection] def art42p1bProjection :
+    LegalModel.EnumerationProjection art42p1bScope :=
+  art42p1bMapping.statement .composition "退役的军士和义务兵"
+    (decode := art42p1bMapping.decodeExact
+      "服现役经历视为基层工作经历"
+      "退役的军士和义务兵服现役经历视为基层工作经历。")
+
+/-- 第42条第2款：入伍前原单位人员退役后选择复职复工权利。 -/
+@[legal_model, legal_non_action] inductive Art42p2Clause where
+  | chooseReinstatementAfterService
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42p2Scope : LegalModel (List Art42p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 42) "2"
+    "退役的军士和义务兵入伍前是机关、群团组织、事业单位或者国有企业人员的，退役后可以选择复职复工。").literalModel
+    "入伍前是机关、群团组织、事业单位或国有企业人员的军士和义务兵退役后可选择复职复工。"
+    "对应第42条第2款。"
+    [.chooseReinstatementAfterService]
+
+@[legal_model] def art42p2Mapping : LegalModel.EnumerationMapping art42p2Scope :=
+  art42p2Scope.mapSingle
+    "退役的军士和义务兵入伍前是机关、群团组织、事业单位或者国有企业人员的，退役后可以选择复职复工。"
+
+@[norm_projection] def art42p2Projection :
+    LegalModel.EnumerationProjection art42p2Scope :=
+  art42p2Mapping.statement .right "退役的军士和义务兵"
+    (decode := art42p2Mapping.decodeExact
+      "可以选择复职复工"
+      "退役的军士和义务兵入伍前是机关、群团组织、事业单位或者国有企业人员的，退役后可以选择复职复工。")
+    (prerequisites := ["入伍前是机关、群团组织、事业单位或者国有企业人员"])
+    (proceduralTiming := some "退役后")
+
+/-- 第44条第1款：退役军人服现役年限计算为工龄并累计计算。 -/
+@[legal_model, legal_non_action] inductive Art44p1Clause where
+  | accumulateServiceAsSeniority
+  deriving DecidableEq, Repr
+
+@[legal_model] def art44p1Scope : LegalModel (List Art44p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 44) "1"
+    "退役军人服现役年限计算为工龄，退役后与所在单位工作年限累计计算。").literalModel
+    "退役军人服现役年限计算为工龄，退役后与所在单位工作年限累计计算。"
+    "对应第44条第1款。"
+    [.accumulateServiceAsSeniority]
+
+@[legal_model] def art44p1Mapping : LegalModel.EnumerationMapping art44p1Scope :=
+  art44p1Scope.mapSingle "退役军人服现役年限计算为工龄，退役后与所在单位工作年限累计计算。"
+
+@[norm_projection] def art44p1Projection :
+    LegalModel.EnumerationProjection art44p1Scope :=
+  art44p1Mapping.statement .composition "退役军人"
+    (decode := art44p1Mapping.decodeExact
+      "服现役年限计算为工龄，退役后与所在单位工作年限累计计算"
+      "退役军人服现役年限计算为工龄，退役后与所在单位工作年限累计计算。")
+    (proceduralTiming := some "退役后")
+
+/-- 第78条第1款：弄虚作假骗取退役相关待遇的取消追缴与处分。 -/
+@[legal_model, legal_non_action] inductive Art78p1Clause where
+  | cancelRecoverAndDisciplineFraud
+  deriving DecidableEq, Repr
+
+@[legal_model] def art78p1Scope : LegalModel (List Art78p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 78) "1"
+    "退役军人弄虚作假骗取退役相关待遇的，由县级以上地方人民政府退役军人工作主管部门取消相关待遇，追缴非法所得，并由其所在单位或者有关部门依法给予处分。").literalModel
+    "退役军人弄虚作假骗取相关待遇的取消待遇、追缴非法所得并依法给予处分。"
+    "对应第78条第1款。"
+    [.cancelRecoverAndDisciplineFraud]
+
+@[legal_model] def art78p1Mapping : LegalModel.EnumerationMapping art78p1Scope :=
+  art78p1Scope.mapSingle
+    "退役军人弄虚作假骗取退役相关待遇的，由县级以上地方人民政府退役军人工作主管部门取消相关待遇，追缴非法所得，并由其所在单位或者有关部门依法给予处分。"
+
+@[norm_projection] def art78p1Projection :
+    LegalModel.EnumerationProjection art78p1Scope :=
+  art78p1Mapping.statement .penalty "弄虚作假骗取退役相关待遇的退役军人"
+    (decode := art78p1Mapping.decodeExact
+      "由县级以上地方人民政府退役军人工作主管部门取消相关待遇，追缴非法所得，并由其所在单位或者有关部门依法给予处分"
+      "退役军人弄虚作假骗取退役相关待遇的，由县级以上地方人民政府退役军人工作主管部门取消相关待遇，追缴非法所得，并由其所在单位或者有关部门依法给予处分。")
+    (prerequisites := ["弄虚作假骗取退役相关待遇"])
+
+/-- 第79条第1款：退役军人违法犯罪的省级待遇中止降低取消与报备。 -/
+@[legal_model, legal_non_action] inductive Art79p1Clause where
+  | adjustBenefitsForUnlawfulAct
+  deriving DecidableEq, Repr
+
+@[legal_model] def art79p1Scope : LegalModel (List Art79p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 79) "1"
+    "退役军人违法犯罪的，由省级人民政府退役军人工作主管部门按照国家有关规定中止、降低或者取消其退役相关待遇，报国务院退役军人工作主管部门备案。").literalModel
+    "退役军人违法犯罪由省级主管部门中止、降低或取消待遇并报国务院主管部门备案。"
+    "对应第79条第1款。"
+    [.adjustBenefitsForUnlawfulAct]
+
+@[legal_model] def art79p1Mapping : LegalModel.EnumerationMapping art79p1Scope :=
+  art79p1Scope.mapSingle
+    "退役军人违法犯罪的，由省级人民政府退役军人工作主管部门按照国家有关规定中止、降低或者取消其退役相关待遇，报国务院退役军人工作主管部门备案。"
+
+@[norm_projection] def art79p1Projection :
+    LegalModel.EnumerationProjection art79p1Scope :=
+  art79p1Mapping.statement .penalty "违法犯罪的退役军人"
+    (decode := art79p1Mapping.decodeExact
+      "由省级人民政府退役军人工作主管部门按照国家有关规定中止、降低或者取消其退役相关待遇，报国务院退役军人工作主管部门备案"
+      "退役军人违法犯罪的，由省级人民政府退役军人工作主管部门按照国家有关规定中止、降低或者取消其退役相关待遇，报国务院退役军人工作主管部门备案。")
+    (prerequisites := ["退役军人违法犯罪"])
+
+/-- 第79条第2款：不服省级待遇处理决定的行政复议与行政诉讼救济权。 -/
+@[legal_model, legal_non_action] inductive Art79p2Clause where
+  | seekAdministrativeReviewOrSuit
+  deriving DecidableEq, Repr
+
+@[legal_model] def art79p2Scope : LegalModel (List Art79p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_026", "2020-11-11"⟩ (.ordinary 79) "2"
+    "退役军人对省级人民政府退役军人工作主管部门作出的中止、降低或者取消其退役相关待遇的决定不服的，可以依法申请行政复议或者提起行政诉讼。").literalModel
+    "退役军人不服省级主管部门待遇处理决定可以依法申请行政复议或者提起行政诉讼。"
+    "对应第79条第2款。"
+    [.seekAdministrativeReviewOrSuit]
+
+@[legal_model] def art79p2Mapping : LegalModel.EnumerationMapping art79p2Scope :=
+  art79p2Scope.mapSingle
+    "退役军人对省级人民政府退役军人工作主管部门作出的中止、降低或者取消其退役相关待遇的决定不服的，可以依法申请行政复议或者提起行政诉讼。"
+
+@[norm_projection] def art79p2Projection :
+    LegalModel.EnumerationProjection art79p2Scope :=
+  art79p2Mapping.statement .right "退役军人"
+    (decode := art79p2Mapping.decodeExact
+      "对省级人民政府退役军人工作主管部门作出的中止、降低或者取消其退役相关待遇的决定不服的，可以依法申请行政复议或者提起行政诉讼"
+      "退役军人对省级人民政府退役军人工作主管部门作出的中止、降低或者取消其退役相关待遇的决定不服的，可以依法申请行政复议或者提起行政诉讼。")
+    (prerequisites := ["对省级人民政府退役军人工作主管部门作出的中止、降低或者取消其退役相关待遇的决定不服"])
 
 end CnLaw.Semantics.VeteransProtection.Support
