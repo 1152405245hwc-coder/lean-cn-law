@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -27,7 +28,7 @@ private theorem either (a b : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def boards : LegalModel (List Board) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_009", "2017-05-08", 8, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_009", "2017-02-24", 8, "1"⟩,
         "各级红十字会设立理事会、监事会。"⟩
      methods := [.literal]
      conclusion := "理事会、监事会均须设立。"
@@ -360,5 +361,397 @@ example :
         (fun r => (r.supporting.take 2).map (fun s => position s.source)) =
       [[(27, "1.1"), (27, "1.2")], [(27, "1.1"), (27, "1.2")]] := by
   exact ⟨rfl, rfl⟩
+
+/-! ## 逐条原文—规则机器核验投影（第 8、11 至 16、27 条） -/
+
+/-- 本模块《红十字会法》组织、职责、标志保护与法律责任各规范分句类别。 -/
+@[legal_model, legal_non_action] inductive RedCrossRescueNormClause where
+  | art8p1CouncilAndSupervisors
+  | art8p2CouncilElectionAndExecution
+  | art8p3ExecutiveCommitteeDefinition
+  | art8p4SupervisorsElectionAndOversight
+  | art11DutiesIntro
+  | art12PriorityPassageRight
+  | art13NoObstructionOfDuties
+  | art14p1EmblemSpecification
+  | art14p2EmblemFunctions
+  | art14p3ProtectiveUseDefinition
+  | art14p3ProtectiveUseRules
+  | art14p4IndicativeUseDefinition
+  | art14p4IndicativeUseRules
+  | art15MilitaryMedicalUseCompliance
+  | art16LegalProtectionRight
+  | art16NoProfiteeringOrAbuse
+  | art27p1ThirdPartyLiabilityIntro
+  | art27p2InsiderLiabilityReferral
+  deriving DecidableEq, Repr
+
+/-- 第 11 条红十字会九项法定职责。 -/
+@[legal_model, legal_non_action] inductive Art11DutyItem where
+  | rescueAndRelief
+  | firstAidTraining
+  | bloodAndOrganDonation
+  | volunteerAndYouth
+  | internationalRelief
+  | genevaPromotion
+  | governmentEntrustment
+  | genevaCompliance
+  | otherHumanitarianAssist
+  deriving DecidableEq, Repr
+
+/-- 第 27 条第 1 款六项侵害红十字会标志、名誉、财产及履职的违法情形。 -/
+@[legal_model, legal_non_action] inductive Art27LiabilityItem where
+  | emblemAbuse
+  | emblemProfiteering
+  | falseInfoReputation
+  | propertyInfringement
+  | dutyObstruction
+  | otherStatutoryCircumstances
+  deriving DecidableEq, Repr
+
+@[legal_source] def art8p1FullSource : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_009", "2017-02-24", .ordinary 8, "1"⟩
+  quotation := "各级红十字会设立理事会、监事会。理事会、监事会由会员代表大会选举产生，向会员代表大会负责并报告工作，接受其监督。"
+
+@[legal_model] def art8p1Clause : LegalModel (List RedCrossRescueNormClause) :=
+  art8p1FullSource.literalModel
+    "各级红十字会设立理事会、监事会，由会员代表大会选举产生并向其负责、报告工作、接受监督。"
+    "仅核对第 8 条第 1 款的两会设立与治理关系义务。"
+    [.art8p1CouncilAndSupervisors]
+
+@[legal_model] def art8p1Mapping : LegalModel.EnumerationMapping art8p1Clause :=
+  art8p1Clause.mapSingleExplicit
+    "各级红十字会设立理事会、监事会。理事会、监事会由会员代表大会选举产生，向会员代表大会负责并报告工作，接受其监督"
+    [.art8p1CouncilAndSupervisors]
+
+@[norm_projection] def art8p1Projection : LegalModel.EnumerationProjection art8p1Clause :=
+  art8p1Mapping.statement .duty "各级红十字会"
+    (decode := art8p1Mapping.decodeExact
+      "设立理事会、监事会。理事会、监事会由会员代表大会选举产生，向会员代表大会负责并报告工作，接受其监督"
+      "各级红十字会设立理事会、监事会。理事会、监事会由会员代表大会选举产生，向会员代表大会负责并报告工作，接受其监督")
+
+@[legal_source] def art8p2Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_009", "2017-02-24", .ordinary 8, "2"⟩
+  quotation := "理事会民主选举产生会长和副会长。理事会执行会员代表大会的决议。"
+
+@[legal_model] def art8p2Clause : LegalModel (List RedCrossRescueNormClause) :=
+  art8p2Source.literalModel
+    "理事会民主选举产生会长和副会长，并执行会员代表大会的决议。"
+    "仅核对第 8 条第 2 款的理事会选举与执行程序。"
+    [.art8p2CouncilElectionAndExecution]
+
+@[legal_model] def art8p2Mapping : LegalModel.EnumerationMapping art8p2Clause :=
+  art8p2Clause.mapSingleExplicit "理事会民主选举产生会长和副会长。理事会执行会员代表大会的决议" [.art8p2CouncilElectionAndExecution]
+
+@[norm_projection] def art8p2Projection : LegalModel.EnumerationProjection art8p2Clause :=
+  art8p2Mapping.statement .procedure "理事会"
+    (decode := art8p2Mapping.decodeExact
+      "民主选举产生会长和副会长。理事会执行会员代表大会的决议"
+      "理事会民主选举产生会长和副会长。理事会执行会员代表大会的决议")
+
+@[legal_source] def art8p3Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_009", "2017-02-24", .ordinary 8, "3"⟩
+  quotation := "执行委员会是理事会的常设执行机构，其人员组成由理事会决定，向理事会负责并报告工作。"
+
+@[legal_model] def art8p3Clause : LegalModel (List RedCrossRescueNormClause) :=
+  art8p3Source.literalModel
+    "执行委员会是理事会的常设执行机构，人员组成由理事会决定并向理事会负责和报告工作。"
+    "仅核对第 8 条第 3 款的执行委员会定位定义。"
+    [.art8p3ExecutiveCommitteeDefinition]
+
+@[legal_model] def art8p3Mapping : LegalModel.EnumerationMapping art8p3Clause :=
+  art8p3Clause.mapSingleExplicit "执行委员会是理事会的常设执行机构，其人员组成由理事会决定，向理事会负责并报告工作" [.art8p3ExecutiveCommitteeDefinition]
+
+@[norm_projection] def art8p3Projection : LegalModel.EnumerationProjection art8p3Clause :=
+  art8p3Mapping.statement .composition "执行委员会"
+    (decode := art8p3Mapping.decodeExact
+      "是理事会的常设执行机构，其人员组成由理事会决定，向理事会负责并报告工作"
+      "执行委员会是理事会的常设执行机构，其人员组成由理事会决定，向理事会负责并报告工作")
+
+@[legal_source] def art8p4Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_009", "2017-02-24", .ordinary 8, "4"⟩
+  quotation := "监事会民主推选产生监事长和副监事长。理事会、执行委员会工作受监事会监督。"
+
+@[legal_model] def art8p4Clause : LegalModel (List RedCrossRescueNormClause) :=
+  art8p4Source.literalModel
+    "监事会民主推选产生监事长和副监事长，监督理事会、执行委员会工作。"
+    "仅核对第 8 条第 4 款的监事会推选与监督程序。"
+    [.art8p4SupervisorsElectionAndOversight]
+
+@[legal_model] def art8p4Mapping : LegalModel.EnumerationMapping art8p4Clause :=
+  art8p4Clause.mapSingleExplicit "监事会民主推选产生监事长和副监事长。理事会、执行委员会工作受监事会监督" [.art8p4SupervisorsElectionAndOversight]
+
+@[norm_projection] def art8p4Projection : LegalModel.EnumerationProjection art8p4Clause :=
+  art8p4Mapping.statement .procedure "监事会"
+    (decode := art8p4Mapping.decodeExact
+      "民主推选产生监事长和副监事长。理事会、执行委员会工作受监事会监督"
+      "监事会民主推选产生监事长和副监事长。理事会、执行委员会工作受监事会监督")
+
+@[legal_model] def art11IntroClause : LegalModel (List RedCrossRescueNormClause) :=
+  (boards.reading.source.atPosition (.ordinary 11) "1" "红十字会履行下列职责：").literalModel
+    "红十字会履行第 11 条列举的九项法定职责。"
+    "仅核对第 11 条第 1 款的职责统领句。"
+    [.art11DutiesIntro]
+
+@[legal_model] def art11IntroMapping : LegalModel.EnumerationMapping art11IntroClause :=
+  art11IntroClause.mapSingleExplicit "红十字会履行下列职责：" [.art11DutiesIntro]
+
+@[norm_projection] def art11IntroProjection : LegalModel.EnumerationProjection art11IntroClause :=
+  art11IntroMapping.statement .duty "红十字会"
+    (decode := art11IntroMapping.decodeExact
+      "履行下列职责：开展救援、救灾的相关工作，建立红十字应急救援体系；开展应急救护培训，普及应急救护、防灾避险和卫生健康知识，组织志愿者参与现场救护；参与、推动无偿献血、遗体和人体器官捐献工作，参与开展造血干细胞捐献的相关工作；组织开展红十字志愿服务、红十字青少年工作；参加国际人道主义救援工作；宣传国际红十字和红新月运动的基本原则和日内瓦公约及其附加议定书；依照国际红十字和红新月运动的基本原则，完成人民政府委托事宜；依照日内瓦公约及其附加议定书的有关规定开展工作；协助人民政府开展与其职责相关的其他人道主义服务活动"
+      "红十字会履行下列职责：")
+
+@[legal_model] def art11Items : LegalModel (List Art11DutyItem) :=
+  (boards.reading.source.atPosition (.ordinary 11) "1"
+    "（一）开展救援、救灾的相关工作，建立红十字应急救援体系。在战争、武装冲突和自然灾害、事故灾难、公共卫生事件等突发事件中，对伤病人员和其他受害者提供紧急救援和人道救助；\n（二）开展应急救护培训，普及应急救护、防灾避险和卫生健康知识，组织志愿者参与现场救护；\n（三）参与、推动无偿献血、遗体和人体器官捐献工作，参与开展造血干细胞捐献的相关工作；\n（四）组织开展红十字志愿服务、红十字青少年工作；\n（五）参加国际人道主义救援工作；\n（六）宣传国际红十字和红新月运动的基本原则和日内瓦公约及其附加议定书；\n（七）依照国际红十字和红新月运动的基本原则，完成人民政府委托事宜；\n（八）依照日内瓦公约及其附加议定书的有关规定开展工作；\n（九）协助人民政府开展与其职责相关的其他人道主义服务活动。").literalModel
+    "第 11 条列举的九项红十字会职责。"
+    "逐项覆盖第 11 条第 1 款九项列举原文。"
+    [.rescueAndRelief, .firstAidTraining, .bloodAndOrganDonation, .volunteerAndYouth,
+     .internationalRelief, .genevaPromotion, .governmentEntrustment, .genevaCompliance,
+     .otherHumanitarianAssist]
+
+@[legal_model] def art11ItemsMapping : LegalModel.EnumerationMapping art11Items :=
+  art11Items.mapAtoms
+    [("开展救援、救灾的相关工作，建立红十字应急救援体系。在战争、武装冲突和自然灾害、事故灾难、公共卫生事件等突发事件中，对伤病人员和其他受害者提供紧急救援和人道救助", .rescueAndRelief),
+     ("开展应急救护培训，普及应急救护、防灾避险和卫生健康知识，组织志愿者参与现场救护", .firstAidTraining),
+     ("参与、推动无偿献血、遗体和人体器官捐献工作，参与开展造血干细胞捐献的相关工作", .bloodAndOrganDonation),
+     ("组织开展红十字志愿服务、红十字青少年工作", .volunteerAndYouth),
+     ("参加国际人道主义救援工作", .internationalRelief),
+     ("宣传国际红十字和红新月运动的基本原则和日内瓦公约及其附加议定书", .genevaPromotion),
+     ("依照国际红十字和红新月运动的基本原则，完成人民政府委托事宜", .governmentEntrustment),
+     ("依照日内瓦公约及其附加议定书的有关规定开展工作", .genevaCompliance),
+     ("协助人民政府开展与其职责相关的其他人道主义服务活动", .otherHumanitarianAssist)]
+
+@[legal_model] def art12Clause : LegalModel (List RedCrossRescueNormClause) :=
+  priority.reading.source.literalModel
+    "突发事件中执行救援、救助任务并标有红十字标志的人员、物资和交通工具有优先通行权。"
+    "仅核对第 12 条第 1 款的优先通行权。"
+    [.art12PriorityPassageRight]
+
+@[legal_model] def art12Mapping : LegalModel.EnumerationMapping art12Clause :=
+  art12Clause.mapSingleExplicit
+    "在战争、武装冲突和自然灾害、事故灾难、公共卫生事件等突发事件中，执行救援、救助任务并标有红十字标志的人员、物资和交通工具有优先通行的权利"
+    [.art12PriorityPassageRight]
+
+@[norm_projection] def art12Projection : LegalModel.EnumerationProjection art12Clause :=
+  art12Mapping.statement .right "执行救援、救助任务并标有红十字标志的人员、物资和交通工具"
+    (decode := art12Mapping.decodeExact
+      "有优先通行的权利"
+      "在战争、武装冲突和自然灾害、事故灾难、公共卫生事件等突发事件中，执行救援、救助任务并标有红十字标志的人员、物资和交通工具有优先通行的权利")
+    (prerequisites := ["在战争、武装冲突和自然灾害、事故灾难、公共卫生事件等突发事件中"])
+
+@[legal_model] def art13Clause : LegalModel (List RedCrossRescueNormClause) :=
+  obstruction.reading.source.literalModel
+    "任何组织和个人不得阻碍红十字会工作人员依法履行救援、救助、救护职责。"
+    "仅核对第 13 条第 1 款的不得阻碍履职禁令。"
+    [.art13NoObstructionOfDuties]
+
+@[legal_model] def art13Mapping : LegalModel.EnumerationMapping art13Clause :=
+  art13Clause.mapSingleExplicit "任何组织和个人不得阻碍红十字会工作人员依法履行救援、救助、救护职责" [.art13NoObstructionOfDuties]
+
+@[norm_projection] def art13Projection : LegalModel.EnumerationProjection art13Clause :=
+  art13Mapping.statement .prohibition "任何组织和个人"
+    (decode := art13Mapping.decodeExact
+      "不得阻碍红十字会工作人员依法履行救援、救助、救护职责"
+      "任何组织和个人不得阻碍红十字会工作人员依法履行救援、救助、救护职责")
+    (prerequisites := ["红十字会工作人员依法履行救援、救助、救护职责"])
+
+@[legal_source] def art14p1Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_009", "2017-02-24", .ordinary 14, "1"⟩
+  quotation := "中国红十字会使用白底红十字标志。"
+
+@[legal_model] def art14p1Clause : LegalModel (List RedCrossRescueNormClause) :=
+  art14p1Source.literalModel
+    "中国红十字会使用白底红十字标志。"
+    "仅核对第 14 条第 1 款的标志式样规定。"
+    [.art14p1EmblemSpecification]
+
+@[legal_model] def art14p1Mapping : LegalModel.EnumerationMapping art14p1Clause :=
+  art14p1Clause.mapSingleExplicit "中国红十字会使用白底红十字标志" [.art14p1EmblemSpecification]
+
+@[norm_projection] def art14p1Projection : LegalModel.EnumerationProjection art14p1Clause :=
+  art14p1Mapping.statement .other "中国红十字会"
+    (decode := art14p1Mapping.decodeExact "使用白底红十字标志" "中国红十字会使用白底红十字标志")
+
+@[legal_source] def art14p2Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_009", "2017-02-24", .ordinary 14, "2"⟩
+  quotation := "红十字标志具有保护作用和标明作用。"
+
+@[legal_model] def art14p2Clause : LegalModel (List RedCrossRescueNormClause) :=
+  art14p2Source.literalModel
+    "红十字标志具有保护作用和标明作用。"
+    "仅核对第 14 条第 2 款的标志双作用界定。"
+    [.art14p2EmblemFunctions]
+
+@[legal_model] def art14p2Mapping : LegalModel.EnumerationMapping art14p2Clause :=
+  art14p2Clause.mapSingleExplicit "红十字标志具有保护作用和标明作用" [.art14p2EmblemFunctions]
+
+@[norm_projection] def art14p2Projection : LegalModel.EnumerationProjection art14p2Clause :=
+  art14p2Mapping.statement .composition "红十字标志"
+    (decode := art14p2Mapping.decodeExact "具有保护作用和标明作用" "红十字标志具有保护作用和标明作用")
+
+@[legal_model] def art14p3DefClause : LegalModel (List RedCrossRescueNormClause) :=
+  protectiveObject.reading.source.literalModel
+    "红十字标志的保护使用，是标示在战争、武装冲突中必须受到尊重和保护的人员和设备、设施。"
+    "仅核对第 14 条第 3 款前句的保护使用定义。"
+    [.art14p3ProtectiveUseDefinition]
+
+@[legal_model] def art14p3DefMapping : LegalModel.EnumerationMapping art14p3DefClause :=
+  art14p3DefClause.mapSingleExplicit "红十字标志的保护使用，是标示在战争、武装冲突中必须受到尊重和保护的人员和设备、设施" [.art14p3ProtectiveUseDefinition]
+
+@[norm_projection] def art14p3DefProjection : LegalModel.EnumerationProjection art14p3DefClause :=
+  art14p3DefMapping.statement .composition "红十字标志的保护使用"
+    (decode := art14p3DefMapping.decodeExact
+      "是标示在战争、武装冲突中必须受到尊重和保护的人员和设备、设施"
+      "红十字标志的保护使用，是标示在战争、武装冲突中必须受到尊重和保护的人员和设备、设施")
+
+@[legal_model] def art14p3RulesClause : LegalModel (List RedCrossRescueNormClause) :=
+  (boards.reading.source.atPosition (.ordinary 14) "3"
+    "其使用办法，依照日内瓦公约及其附加议定书的有关规定执行。").literalModel
+    "红十字标志保护使用的办法依照日内瓦公约及其附加议定书的有关规定执行。"
+    "仅核对第 14 条第 3 款后句的保护使用办法依据。"
+    [.art14p3ProtectiveUseRules]
+
+@[legal_model] def art14p3RulesMapping : LegalModel.EnumerationMapping art14p3RulesClause :=
+  art14p3RulesClause.mapSingleExplicit "其使用办法，依照日内瓦公约及其附加议定书的有关规定执行" [.art14p3ProtectiveUseRules]
+
+@[norm_projection] def art14p3RulesProjection : LegalModel.EnumerationProjection art14p3RulesClause :=
+  art14p3RulesMapping.statement .procedure "红十字标志的保护使用"
+    (decode := art14p3RulesMapping.decodeExact
+      "使用办法依照日内瓦公约及其附加议定书的有关规定执行"
+      "其使用办法，依照日内瓦公约及其附加议定书的有关规定执行")
+
+@[legal_model] def art14p4DefClause : LegalModel (List RedCrossRescueNormClause) :=
+  indicativeObject.reading.source.literalModel
+    "红十字标志的标明使用，是标示与红十字活动有关的人或者物。"
+    "仅核对第 14 条第 4 款前句的标明使用定义。"
+    [.art14p4IndicativeUseDefinition]
+
+@[legal_model] def art14p4DefMapping : LegalModel.EnumerationMapping art14p4DefClause :=
+  art14p4DefClause.mapSingleExplicit "红十字标志的标明使用，是标示与红十字活动有关的人或者物" [.art14p4IndicativeUseDefinition]
+
+@[norm_projection] def art14p4DefProjection : LegalModel.EnumerationProjection art14p4DefClause :=
+  art14p4DefMapping.statement .composition "红十字标志的标明使用"
+    (decode := art14p4DefMapping.decodeExact
+      "是标示与红十字活动有关的人或者物"
+      "红十字标志的标明使用，是标示与红十字活动有关的人或者物")
+
+@[legal_model] def art14p4RulesClause : LegalModel (List RedCrossRescueNormClause) :=
+  (boards.reading.source.atPosition (.ordinary 14) "4"
+    "其使用办法，由国务院和中央军事委员会依据本法规定。").literalModel
+    "红十字标志标明使用的办法由国务院和中央军事委员会依据本法规定。"
+    "仅核对第 14 条第 4 款后句的标明使用办法制定依据。"
+    [.art14p4IndicativeUseRules]
+
+@[legal_model] def art14p4RulesMapping : LegalModel.EnumerationMapping art14p4RulesClause :=
+  art14p4RulesClause.mapSingleExplicit "其使用办法，由国务院和中央军事委员会依据本法规定" [.art14p4IndicativeUseRules]
+
+@[norm_projection] def art14p4RulesProjection : LegalModel.EnumerationProjection art14p4RulesClause :=
+  art14p4RulesMapping.statement .procedure "国务院和中央军事委员会"
+    (decode := art14p4RulesMapping.decodeExact
+      "依据本法规定制定红十字标志标明使用的办法"
+      "其使用办法，由国务院和中央军事委员会依据本法规定")
+
+@[legal_model] def art15Clause : LegalModel (List RedCrossRescueNormClause) :=
+  militaryUse.reading.source.literalModel
+    "国家武装力量的医疗卫生机构使用红十字标志应当符合日内瓦公约及其附加议定书的有关规定。"
+    "仅核对第 15 条第 1 款的武装力量医疗卫生机构用标义务。"
+    [.art15MilitaryMedicalUseCompliance]
+
+@[legal_model] def art15Mapping : LegalModel.EnumerationMapping art15Clause :=
+  art15Clause.mapSingleExplicit "国家武装力量的医疗卫生机构使用红十字标志，应当符合日内瓦公约及其附加议定书的有关规定" [.art15MilitaryMedicalUseCompliance]
+
+@[norm_projection] def art15Projection : LegalModel.EnumerationProjection art15Clause :=
+  art15Mapping.statement .duty "国家武装力量的医疗卫生机构"
+    (decode := art15Mapping.decodeExact
+      "使用红十字标志应当符合日内瓦公约及其附加议定书的有关规定"
+      "国家武装力量的医疗卫生机构使用红十字标志，应当符合日内瓦公约及其附加议定书的有关规定")
+    (prerequisites := ["使用红十字标志"])
+
+@[legal_model] def art16ProtectionClause : LegalModel (List RedCrossRescueNormClause) :=
+  (boards.reading.source.atPosition (.ordinary 16) "1" "红十字标志和名称受法律保护。").literalModel
+    "红十字标志和名称受法律保护。"
+    "仅核对第 16 条第 1 款前句的法律保护条款。"
+    [.art16LegalProtectionRight]
+
+@[legal_model] def art16ProtectionMapping : LegalModel.EnumerationMapping art16ProtectionClause :=
+  art16ProtectionClause.mapSingleExplicit "红十字标志和名称受法律保护" [.art16LegalProtectionRight]
+
+@[norm_projection] def art16ProtectionProjection : LegalModel.EnumerationProjection art16ProtectionClause :=
+  art16ProtectionMapping.statement .right "红十字标志和名称"
+    (decode := art16ProtectionMapping.decodeExact "受法律保护" "红十字标志和名称受法律保护")
+
+@[legal_model] def art16ProhibitionClause : LegalModel (List RedCrossRescueNormClause) :=
+  prohibited.reading.source.literalModel
+    "禁止利用红十字标志和名称牟利，禁止以任何形式冒用、滥用、篡改红十字标志和名称。"
+    "仅核对第 16 条第 1 款后句的标志和名称禁令。"
+    [.art16NoProfiteeringOrAbuse]
+
+@[legal_model] def art16ProhibitionMapping : LegalModel.EnumerationMapping art16ProhibitionClause :=
+  art16ProhibitionClause.mapSingleExplicit "禁止利用红十字标志和名称牟利，禁止以任何形式冒用、滥用、篡改红十字标志和名称" [.art16NoProfiteeringOrAbuse]
+
+@[norm_projection] def art16ProhibitionProjection : LegalModel.EnumerationProjection art16ProhibitionClause :=
+  art16ProhibitionMapping.statement .prohibition "任何组织和个人"
+    (decode := art16ProhibitionMapping.decodeExact
+      "禁止利用红十字标志和名称牟利"
+      "禁止利用红十字标志和名称牟利，禁止以任何形式冒用、滥用、篡改红十字标志和名称")
+
+@[legal_model] def art27p1IntroClause : LegalModel (List RedCrossRescueNormClause) :=
+  grounds.reading.source.literalModel
+    "自然人、法人或者其他组织有法定情形之一的，依法承担民事、治安管理处罚或刑事责任。"
+    "仅核对第 27 条第 1 款的法律责任统领句。"
+    [.art27p1ThirdPartyLiabilityIntro]
+
+@[legal_model] def art27p1IntroMapping : LegalModel.EnumerationMapping art27p1IntroClause :=
+  art27p1IntroClause.mapSingleExplicit
+    "自然人、法人或者其他组织有下列情形之一，造成损害的，依法承担民事责任；构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任："
+    [.art27p1ThirdPartyLiabilityIntro]
+
+@[norm_projection] def art27p1IntroProjection : LegalModel.EnumerationProjection art27p1IntroClause :=
+  art27p1IntroMapping.statement .penalty "自然人、法人或者其他组织"
+    (decode := art27p1IntroMapping.decodeExact
+      "造成损害的，依法承担民事责任；构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任"
+      "自然人、法人或者其他组织有下列情形之一，造成损害的，依法承担民事责任；构成违反治安管理行为的，依法给予治安管理处罚；构成犯罪的，依法追究刑事责任：")
+    (prerequisites := [
+      "冒用、滥用、篡改红十字标志和名称的",
+      "利用红十字标志和名称牟利的",
+      "制造、发布、传播虚假信息，损害红十字会名誉的",
+      "盗窃、损毁或者以其他方式侵害红十字会财产的",
+      "阻碍红十字会工作人员依法履行救援、救助、救护职责的",
+      "法律、法规规定的其他情形"])
+
+@[legal_model] def art27p1Items : LegalModel (List Art27LiabilityItem) :=
+  (boards.reading.source.atPosition (.ordinary 27) "1"
+    "（一）冒用、滥用、篡改红十字标志和名称的；\n（二）利用红十字标志和名称牟利的；\n（三）制造、发布、传播虚假信息，损害红十字会名誉的；\n（四）盗窃、损毁或者以其他方式侵害红十字会财产的；\n（五）阻碍红十字会工作人员依法履行救援、救助、救护职责的；\n（六）法律、法规规定的其他情形。").literalModel
+    "第 27 条第 1 款列举的六项违法情形。"
+    "逐项覆盖第 27 条第 1 款六项列举原文。"
+    [.emblemAbuse, .emblemProfiteering, .falseInfoReputation, .propertyInfringement,
+     .dutyObstruction, .otherStatutoryCircumstances]
+
+@[legal_model] def art27p1ItemsMapping : LegalModel.EnumerationMapping art27p1Items :=
+  art27p1Items.mapAtoms
+    [("冒用、滥用、篡改红十字标志和名称的", .emblemAbuse),
+     ("利用红十字标志和名称牟利的", .emblemProfiteering),
+     ("制造、发布、传播虚假信息，损害红十字会名誉的", .falseInfoReputation),
+     ("盗窃、损毁或者以其他方式侵害红十字会财产的", .propertyInfringement),
+     ("阻碍红十字会工作人员依法履行救援、救助、救护职责的", .dutyObstruction),
+     ("法律、法规规定的其他情形", .otherStatutoryCircumstances)]
+
+@[legal_model] def art27p2Clause : LegalModel (List RedCrossRescueNormClause) :=
+  referral.reading.source.literalModel
+    "红十字会及其工作人员有前款第一项、第二项所列行为的，按照前款规定处罚。"
+    "仅核对第 27 条第 2 款的红十字会内部人员准用罚则。"
+    [.art27p2InsiderLiabilityReferral]
+
+@[legal_model] def art27p2Mapping : LegalModel.EnumerationMapping art27p2Clause :=
+  art27p2Clause.mapSingleExplicit "红十字会及其工作人员有前款第一项、第二项所列行为的，按照前款规定处罚" [.art27p2InsiderLiabilityReferral]
+
+@[norm_projection] def art27p2Projection : LegalModel.EnumerationProjection art27p2Clause :=
+  art27p2Mapping.statement .penalty "红十字会及其工作人员"
+    (decode := art27p2Mapping.decodeExact
+      "按照前款规定处罚"
+      "红十字会及其工作人员有前款第一项、第二项所列行为的，按照前款规定处罚")
+    (prerequisites := ["有前款第一项、第二项所列行为的"])
 
 end CnLaw.Semantics.Social.RedCrossSociety.Rescue
