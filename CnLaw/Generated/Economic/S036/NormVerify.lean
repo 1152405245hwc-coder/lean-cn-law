@@ -13,9 +13,31 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.snapshot_cn_05_036 CnLawNational.S.Economic.S036.statute "2018-10-26"
 #guard CnLawNational.S.Economic.S036.sha256 == "fd4c2b5cdc6e6afd547c48da5388ce44d694e33dfb060566b94663940f7fd044"
 
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",1,0,"1","为了鼓励、扶持农民和农业生产经营组织使用先进适用的农业机械，促进农业机械化，建设现代农业，制定本法。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,50]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",2,0,"1","本法所称农业机械化，是指运用先进适用的农业机械装备农业，改善农业生产经营条件，不断提高农业的生产技术水平和经济效益、生态效益的过程。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,66]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",2,0,"2","本法所称农业机械，是指用于农业生产及其产品初加工等相关农事活动的机械、设备。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,38]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",3,0,"1","县级以上人民政府应当把推进农业机械化纳入国民经济和社会发展计划，采取财政支持和实施国家规定的税收优惠政策以及金融扶持等措施，逐步提高对农业机械化的资金投入，充分发挥市场机制的作用，按照因地制宜、经济有效、保障安全、保护环境的原则，促进农业机械化的发展。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,126]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",4,0,"1","任何单位和个人不得强迫农民和农业生产经营组织购买其指定的农业机械产品。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,34]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",4,0,"1","国家引导、支持农民和农业生产经营组织自主选择先进适用的农业机械。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,31]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",5,0,"1","国家采取措施，开展农业机械化科技知识的宣传和教育，培养农业机械化专业人才，推进农业机械化信息服务，提高农业机械化水平。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,59]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",6,0,"1","国务院农业行政主管部门和其他负责农业机械化有关工作的部门，按照各自的职责分工，密切配合，共同做好农业机械化促进工作。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,58]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",6,0,"2","县级以上地方人民政府主管农业机械化工作的部门和其他有关部门，按照各自的职责分工，密切配合，共同做好本行政区域的农业机械化促进工作。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,65]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",7,0,"1","省级以上人民政府及其有关部门应当组织有关单位采取技术攻关、试验、示范等措施，促进基础性、关键性、公益性农业机械科学研究和先进适用的农业机械的推广应用。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,75]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",8,0,"1","国家支持有关科研机构和院校加强农业机械化科学技术研究，根据不同的农业生产条件和农民需求，研究开发先进适用的农业机械；支持农业机械科研、教学与生产、推广相结合，促进农业机械与农业生产技术的发展要求相适应。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,101]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",9,0,"1","国家支持农业机械生产者开发先进适用的农业机械，采用先进技术、先进工艺和先进材料，提高农业机械产品的质量和技术水平，降低生产成本，提供系列化、标准化、多功能和质量优良、节约能源、价格合理的农业机械产品。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,100]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",10,0,"1","国家支持引进、利用先进的农业机械、关键零配件和技术，鼓励引进外资从事农业机械的研究、开发、生产和经营。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.GeneralAndResearch"],"spans":[[0,51]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",14,0,"1","农业机械产品不符合质量要求的，农业机械生产者、销售者应当负责修理、更换、退货；给农业机械使用者造成农业生产损失或者其他损失的，应当依法赔偿损失。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,71]],"unmappedClauses":[]}
 
@@ -83,9 +105,17 @@ def NormSemanticsPilot.snapshot_cn_05_036 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",28,0,"2","燃油补贴应当向直接从事农业机械作业的农民和农业生产经营组织发放。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies"],"spans":[[0,31]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",30,0,"1","违反本法第十五条规定的，依照产品质量法的有关规定予以处罚；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement"],"spans":[[0,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",31,0,"1","农业机械驾驶、操作人员违反国家规定的安全操作规程，违章作业的，责令改正，依照有关法律、行政法规的规定予以处罚；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement"],"spans":[[0,70]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",32,0,"1","农业机械试验鉴定机构在鉴定工作中不按照规定为农业机械生产者、销售者进行鉴定，或者伪造鉴定结果、出具虚假证明，给农业机械使用者造成损失的，依法承担赔偿责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse"],"spans":[[0,76]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",33,0,"1","国务院农业行政主管部门和县级以上地方人民政府主管农业机械化工作的部门违反本法规定，强制或者变相强制农业机械生产者、销售者对其生产、销售的农业机械产品进行鉴定的，由上级主管机关或者监察机关责令限期改正，并对直接负责的主管人员和其他直接责任人员给予行政处分。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement"],"spans":[[0,127]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",34,0,"1","违反本法第二十七条、第二十八条规定，截留、挪用有关补贴资金的，由上级主管机关责令限期归还被截留、挪用的资金，没收非法所得，并由上级主管机关、监察机关或者所在单位对直接负责的主管人员和其他直接责任人员给予行政处分；构成犯罪的，依法追究刑事责任。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.Subsidies"],"spans":[[0,120]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_05_036","2018-10-26",35,0,"1","本法自2004年11月1日起施行。"],"owners":["CnLaw.Semantics.Economic.AgriculturalMechanization.LiabilityAndCommencement"],"spans":[[0,17]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse","key":["cn_05_036","2018-10-26",4,0,"1","任何单位和个人不得强迫农民和农业生产经营组织购买其指定的农业机械产品。","List CnLaw.Semantics.Economic.AgriculturalMechanization.QualityAndUse.AgriMechQualityClause","enumeration"]}
 
