@@ -84,6 +84,7 @@ import CnLaw.Generated.DatedReferenceData
 import CnLaw.Generated.Ecology.EcologicalPunitiveInterp
 import CnLaw.Generated.Ecology.EcologicalTortInterp
 import CnLaw.Generated.Economic.BeneficialOwnershipMeasures
+import CnLaw.Generated.Economic.CacCrossBorderFlows2024
 import CnLaw.Generated.Economic.IitTransitionNotice
 import CnLaw.Generated.Economic.IncomeTaxImpl
 import CnLaw.Generated.Economic.IncomeTaxLaw

@@ -524,6 +524,8 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Generated.beneficial_ownership_measures_numbering_ok
 #print axioms CnLaw.Generated.bride_price_rules_increasing_ok
 #print axioms CnLaw.Generated.bride_price_rules_numbering_ok
+#print axioms CnLaw.Generated.cac_cross_border_flows_2024_increasing_ok
+#print axioms CnLaw.Generated.cac_cross_border_flows_2024_numbering_ok
 #print axioms CnLaw.Generated.child_labor_prohibition_increasing_ok
 #print axioms CnLaw.Generated.child_labor_prohibition_numbering_ok
 #print axioms CnLaw.Generated.civil_code_contract_general_interp_increasing_ok
