@@ -89,4 +89,35 @@
     "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
     "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_equipment_spot_intersection"
   }
+  ,
+  {
+    "law_id": "cn_04_044",
+    "article": "92",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.load_hold_until_clearance"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "97",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_device_independence"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_sale_scrap_grounds"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "100",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_sale_without_road_use"
+  },
+  {
+    "law_id": "cn_04_044",
+    "article": "107",
+    "module": "CnLaw.Semantics.Administrative.RoadTraffic.VehicleMeasures",
+    "theorem": "CnLaw.Semantics.RoadTraffic.VehicleMeasures.traffic_spot_complete"
+  }
 ]

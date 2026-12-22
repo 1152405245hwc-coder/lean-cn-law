@@ -3,7 +3,7 @@ import CnLaw.Kernel.Organization
 
 /-!
 # 《中华人民共和国道路交通安全法》车辆处置与当场决定
-2021-04-29 第三次修正并施行。第95、96、97、98、100、107条的特定判断。
+2021-04-29 第三次修正并施行。第92、95、96、97、98、100、107条的特定判断。
 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_79dc72ea621f4a9b8adec327abf5d0e1.html
 
 每次只查同一车辆的一项依据。扣留义务与实际扣留分开取证，退还只针对该项依据。
@@ -265,5 +265,147 @@ example :
        ((100, "2"), [ (100, "1") ]),
        ((107, "1"), []),
        ((107, "1"), [])] := rfl
+
+@[legal_model] def loadHold :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 92 "3"
+        "有前两款行为的，由公安机关交通管理部门扣留机动车至违法状态消除。"
+     methods := [.literal]
+     supporting := [⟨.inEdition ⟨"cn_04_044", "2021-04-29"⟩ 92 "1"
+        "公路客运车辆载客超过额定乘员的，处二百元以上五百元以下罚款；超过额定乘员百分之二十或者违反规定载货的，处五百元以上二千元以下罚款。", .relatedProvision, "公路客运车辆行为。"⟩,
+       ⟨.inEdition ⟨"cn_04_044", "2021-04-29"⟩ 92 "2"
+        "货运机动车超过核定载质量的，处二百元以上五百元以下罚款；超过核定载质量百分之三十或者违反规定载客的，处五百元以上二千元以下罚款。", .relatedProvision, "货运机动车行为。"⟩]
+     conclusion := "两款行为任一成立即有扣留依据，违法状态消除时该依据终止。"
+     scopeNote := "按同一车次核定两款行为，消除指所涉违法状态全部消除。"
+     externalFacts := ["客运超员或违规载货、货运超载或违规载客是否发生，至核查时是否已消除。"] },
+    fun passenger freight cleared => (passenger.or freight).and cleared.not⟩
+
+theorem load_hold_until_clearance (p f c : FactStatus) :
+    (loadHold.expected p f c = .established ↔
+      (p = .established ∨ f = .established) ∧ c = .negated) ∧
+    (loadHold.expected p f c = .negated ↔
+      (p = .negated ∧ f = .negated) ∨ c = .established) := by
+  cases p <;> cases f <;> cases c <;> decide
+
+example :
+    loadHold.expected .established .negated .negated = .established ∧
+    loadHold.expected .established .negated .undetermined = .undetermined ∧
+    loadHold.expected .established .negated .established = .negated ∧
+    loadHold.expected .negated .established .negated = .established := by decide
+
+-- 未确认本条实际扣车时不评价退还。两种材料分别核实。
+example :
+    returnDocuments.expected .negated .established .negated = .undetermined ∧
+    returnEvidence.expected .undetermined .negated .negated = .undetermined ∧
+    returnDocuments.expected .established .established .negated = .established ∧
+    returnEvidence.expected .established .undetermined .negated = .undetermined := by decide
+
+@[legal_model, legal_non_action] inductive Device where
+  | siren
+  | signalLamp
+  deriving DecidableEq, Repr
+
+@[legal_model] def devices :
+    LegalModel (List Device) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 97 "1"
+        "警报器、标志灯具"
+     methods := [.literal]
+     conclusion := "按设备分别审查非法安装。"
+     scopeNote := "只取拆除对象。"
+     externalFacts := ["设备种类由外部核实。"] },
+    [.siren, .signalLamp]⟩
+
+@[legal_model] def deviceTerms : LegalModel.EnumerationMapping devices :=
+  { entries := [("警报器", [.siren]), ("标志灯具", [.signalLamp])] }
+
+@[legal_model] def removeDevice :
+    LegalModel (Device → (Device → FactStatus) → (Device → FactStatus) → FactStatus) :=
+  ⟨{ source := removeEquipment.reading.source
+     methods := [.literal]
+     conclusion := "非法安装哪种设备就强制拆除并收缴该设备。"
+     scopeNote := "逐类核查。已安装而是否允许安装待核时，拆除依据未定。"
+     externalFacts := ["各类设备是否实际安装，以及该车安装该类设备是否合法。"] },
+    fun kind installed lawful => (installed kind).and (lawful kind).not⟩
+
+/-- 每类设备只看本类安装事实和法律评价，另一类取任意值。 -/
+theorem traffic_device_independence (k : Device) (i l : Device → FactStatus) :
+    (removeDevice.expected k i l = .established ↔
+      i k = .established ∧ l k = .negated) ∧
+    (removeDevice.expected k i l = .negated ↔
+      i k = .negated ∨ l k = .established) := by
+  change ((i k).and (l k).not = .established ↔ _) ∧ ((i k).and (l k).not = .negated ↔ _)
+  cases i k <;> cases l k <;> decide
+
+example :
+    let installed : Device → FactStatus := fun _ => .established
+    let lawful : Device → FactStatus := fun | .siren => .negated | .signalLamp => .undetermined
+    devices.expected.map (fun k => removeDevice.expected k installed lawful) =
+      [.established, .undetermined] ∧
+    removeEquipment.expected (removeDevice.expected .siren installed lawful)
+      (removeDevice.expected .signalLamp installed lawful) = .established := by
+  constructor <;> rfl
+
+@[legal_model] def saleScrap :
+    LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_04_044", "2021-04-29"⟩ 100 "3"
+        "出售已达到报废标准的机动车的，没收违法所得，处销售金额等额的罚款，对该机动车依照本条第一款的规定处理。"
+     methods := [.literal, .systematic]
+     supporting := [⟨scrapVehicle.reading.source, .relatedProvision, "收缴和强制报废。"⟩]
+     conclusion := "出售已达报废标准的车辆也须收缴、强制报废，无须另证上路。"
+     scopeNote := "按转引第一款处置方式的读法建模，转引范围待法学复核，不把拼装单独作为第三款条件。"
+     externalFacts := ["是否出售、出售时是否已达报废标准。"] },
+    fun sold expired => sold.and expired⟩
+
+theorem traffic_sale_scrap_grounds (s e : FactStatus) :
+    (saleScrap.expected s e = .established ↔ s = .established ∧ e = .established) ∧
+    (saleScrap.expected s e = .negated ↔ s = .negated ∨ e = .negated) := by
+  cases s <;> cases e <;> decide
+
+theorem traffic_sale_without_road_use (a : FactStatus) :
+    scrapVehicle.expected .negated a .established = .negated ∧
+    saleScrap.expected .established .established = .established := by
+  cases a <;> decide
+
+example :
+    saleScrap.expected .established .undetermined = .undetermined ∧
+    saleScrap.expected .established .negated = .negated ∧
+    scrapVehicle.expected .established .established .negated = .established := by decide
+
+/-- 金额独立核定。只有主体与单处罚款场景都成立，才能采用金额结论。 -/
+theorem traffic_spot_complete (p k : FactStatus) (f : Option Nat) :
+    let result : FactStatus := match f with
+      | none | some 0 => .undetermined
+      | some (n + 1) => if n < 20000 then .established else .negated
+    spotAmount.expected f = result ∧
+    spotFine.expected p k f =
+      if p = .established ∧ k = .established then result else .undetermined := by
+  intro result
+  have amount : spotAmount.expected f = result := by
+    cases f with
+    | none => rfl
+    | some n =>
+      cases n with
+      | zero => rfl
+      | succ n => exact traffic_spot_positive n
+  refine ⟨amount, ?_⟩
+  rw [← amount]
+  change (if p.and k = .established then spotAmount.expected f else .undetermined) = _
+  simp only [FactStatus.and_eq_established_iff]
+
+-- 已补投时，已核实主体的两项结果不同。主体待核时不能径行判否。
+example (o m : FactStatus) :
+    insuranceHold.expected o m .established .established =
+      if o = .established ∨ m = .established then (.established, .negated)
+      else (.undetermined, .undetermined) := by
+  change (if o.or m = .established then (FactStatus.established, FactStatus.negated)
+    else (.undetermined, .undetermined)) = _
+  simp only [FactStatus.or_eq_established_iff]
+
+example :
+    [loadHold.reading, devices.reading, removeDevice.reading, saleScrap.reading].map
+      (fun r => (r.source.provision.article, r.source.provision.paragraph,
+        r.supporting.map (fun x => (x.source.provision.article, x.source.provision.paragraph)))) =
+    [(92, "3", [(92, "1"), (92, "2")]), (97, "1", []),
+     (97, "1", []), (100, "3", [(100, "1")])] := rfl
 
 end CnLaw.Semantics.RoadTraffic.VehicleMeasures
