@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -50,7 +51,7 @@ excluded 为办法第19条排除的主体。people 是当前仍处理的自然�
 
 /-- 第52条的数量留给网信部门规定。这里仅核对第12条第一款的指定要求。 -/
 @[legal_model] def designation : LegalModel (Facts → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_05_064", "2021-11-01"⟩ 52 "1"
+  ⟨{ source := .inEdition ⟨"cn_05_064", "2021-08-20"⟩ 52 "1"
        "处理个人信息达到国家网信部门规定数量的个人信息处理者应当指定个人信息保护负责人，负责对个人信息处理活动以及采取的保护措施等进行监督。"
      supporting := [⟨scope.reading.source.atPosition 12 "1"
        "处理100万人以上个人信息的个人信息处理者应当指定个人信息保护负责人，负责个人信息处理者的个人信息保护合规审计工作。",
@@ -307,5 +308,63 @@ example :
     scope.reading.supporting.map (·.source.provision.article) = [19] ∧
     designation.reading.supporting.map (·.source.provision.article) = [12] ∧
     duties.reading.supporting.map (·.source.provision.article) = [52, 4, 37] := by decide
+
+/-! ## NormVerify 法条对照投影（第52、54条） -/
+
+@[legal_model, legal_non_action] inductive PeriodicAuditNormClause where
+  | art52p1DesignateProtectionOfficer
+  | art52p2PublishAndReportOfficerContact
+  | art54p1PeriodicComplianceAudit
+  deriving DecidableEq
+
+@[legal_model] def art52p1Model : LegalModel (List PeriodicAuditNormClause) :=
+  designation.reading.source.literalModel
+    "处理个人信息达到国家网信部门规定数量的个人信息处理者应当指定个人信息保护负责人。"
+    "仅核对第52条第1款。"
+    [.art52p1DesignateProtectionOfficer]
+
+@[legal_model] def art52p1Mapping : LegalModel.EnumerationMapping art52p1Model :=
+  art52p1Model.mapSingleExplicit "处理个人信息达到国家网信部门规定数量的个人信息处理者应当指定个人信息保护负责人，负责对个人信息处理活动以及采取的保护措施等进行监督"
+  [.art52p1DesignateProtectionOfficer]
+
+@[norm_projection] def art52p1Projection : LegalModel.EnumerationProjection art52p1Model :=
+  art52p1Mapping.statement .duty "处理个人信息达到国家网信部门规定数量的个人信息处理者"
+    (decode := art52p1Mapping.decodeExact
+      "指定个人信息保护负责人，负责对个人信息处理活动以及采取的保护措施等进行监督"
+      "处理个人信息达到国家网信部门规定数量的个人信息处理者应当指定个人信息保护负责人，负责对个人信息处理活动以及采取的保护措施等进行监督")
+    (prerequisites := ["处理个人信息达到国家网信部门规定数量"])
+
+@[legal_model] def art52p2Model : LegalModel (List PeriodicAuditNormClause) :=
+  (designation.reading.source.atPosition 52 "2"
+    "个人信息处理者应当公开个人信息保护负责人的联系方式，并将个人信息保护负责人的姓名、联系方式等报送履行个人信息保护职责的部门。").literalModel
+    "个人信息处理者应当公开个人信息保护负责人联系方式并报送履行个人信息保护职责的部门。"
+    "仅核对第52条第2款。"
+    [.art52p2PublishAndReportOfficerContact]
+
+@[legal_model] def art52p2Mapping : LegalModel.EnumerationMapping art52p2Model :=
+  art52p2Model.mapSingleExplicit "个人信息处理者应当公开个人信息保护负责人的联系方式，并将个人信息保护负责人的姓名、联系方式等报送履行个人信息保护职责的部门"
+  [.art52p2PublishAndReportOfficerContact]
+
+@[norm_projection] def art52p2Projection : LegalModel.EnumerationProjection art52p2Model :=
+  art52p2Mapping.statement .duty "个人信息处理者"
+    (decode := art52p2Mapping.decodeExact
+      "公开个人信息保护负责人的联系方式，并将个人信息保护负责人的姓名、联系方式等报送履行个人信息保护职责的部门"
+      "个人信息处理者应当公开个人信息保护负责人的联系方式，并将个人信息保护负责人的姓名、联系方式等报送履行个人信息保护职责的部门")
+
+@[legal_model] def art54p1Model : LegalModel (List PeriodicAuditNormClause) :=
+  duties.reading.source.literalModel
+    "个人信息处理者应当定期对其处理个人信息遵守法律、行政法规的情况进行合规审计。"
+    "仅核对第54条第1款。"
+    [.art54p1PeriodicComplianceAudit]
+
+@[legal_model] def art54p1Mapping : LegalModel.EnumerationMapping art54p1Model :=
+  art54p1Model.mapSingleExplicit "个人信息处理者应当定期对其处理个人信息遵守法律、行政法规的情况进行合规审计" [.art54p1PeriodicComplianceAudit]
+
+@[norm_projection] def art54p1Projection : LegalModel.EnumerationProjection art54p1Model :=
+  art54p1Mapping.statement .duty "个人信息处理者"
+    (decode := art54p1Mapping.decodeExact
+      "定期对其处理个人信息遵守法律、行政法规的情况进行合规审计"
+      "个人信息处理者应当定期对其处理个人信息遵守法律、行政法规的情况进行合规审计")
+    (proceduralTiming := some "定期")
 
 end CnLaw.Semantics.PersonalInformation.PeriodicAudit
