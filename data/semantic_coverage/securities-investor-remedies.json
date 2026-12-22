@@ -88,5 +88,11 @@
     "article": "95",
     "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
     "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_individual_exit"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "90",
+    "module": "CnLaw.Semantics.CivilCommercial.SecuritiesInvestorProtection.DisputeRemedies",
+    "theorem": "CnLaw.Semantics.SecuritiesInvestorProtection.DisputeRemedies.securities_solicitation_loss_status"
   }
 ]
