@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -353,5 +354,574 @@ example :
     [(7, "1.4"), (11, "1.5"), (11, "1.5"), (11, "2"), (13, "2"), (25, "1"),
      (37, "1.1"), (37, "1.2"), (37, "1.3"), (37, "1"), (37, "1"), (37, "1"),
      (37, "2"), (37, "2"), (38, "1")] := by decide
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 7、11、13、25、37、38 条） -/
+
+/-- 第 7、11、13、25、37、38 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive RightsDutiesNormClause where
+  | art7p1Intro
+  | art7p1Item1Teaching
+  | art7p1Item2Research
+  | art7p1Item3StudentGuidance
+  | art7p1Item4SalaryLeave
+  | art7p1Item5DemocraticMgmt
+  | art7p1Item6Training
+  | art11p1Intro
+  | art11p1Item1Kindergarten
+  | art11p1Item2Primary
+  | art11p1Item3JuniorHigh
+  | art11p1Item4SeniorHigh
+  | art11p1Item4PracticeRules
+  | art11p1Item5HigherEd
+  | art11p1Item6AdultEd
+  | art11p2ExamDuty
+  | art11p2ExamSystem
+  | art13p1PrimarySecondary
+  | art13p1Vocational
+  | art13p1HigherEd
+  | art13p2RecognitionDuty
+  | art13p3Probation
+  | art25p1AverageSalary
+  | art25p1PromotionSystem
+  | art37p1DisciplineIntro
+  | art37p1Item1TaskLoss
+  | art37p1Item2CorporalPunishment
+  | art37p1Item3AdverseConduct
+  | art37p2CriminalLiability
+  | art38p1LocalGovOrder
+  | art38p2MisappropriationPremise
+  | art38p2SuperiorOrder
+  | art38p2CriminalLiability
+  deriving DecidableEq
+
+-- 第 7 条（全款及 6 项）
+@[legal_model] def art7p1IntroModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1"
+    "教师享有下列权利：").literalModel
+    "第 7 条第 1 款统领句确立教师依法享有下列六项法定权利。"
+    "仅核对第 7 条第 1 款统领句。"
+    [.art7p1Intro]
+
+@[legal_model] def art7p1IntroMapping : LegalModel.EnumerationMapping art7p1IntroModel :=
+  art7p1IntroModel.mapSingleExplicit "教师享有下列权利：" [.art7p1Intro]
+
+@[norm_projection] def art7p1IntroProjection : LegalModel.EnumerationProjection art7p1IntroModel :=
+  art7p1IntroMapping.intro .right "教师" "享有下列权利："
+
+@[legal_model] def art7p1Item1Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1.1"
+    "（一）进行教育教学活动，开展教育教学改革和实验；").literalModel
+    "教师享有进行教育教学活动并开展教育教学改革和实验的权利。"
+    "仅核对第 7 条第 1 款第 1 项。"
+    [.art7p1Item1Teaching]
+
+@[legal_model] def art7p1Item1Mapping : LegalModel.EnumerationMapping art7p1Item1Model :=
+  art7p1Item1Model.mapSingleExplicit "进行教育教学活动，开展教育教学改革和实验" [.art7p1Item1Teaching]
+
+@[norm_projection] def art7p1Item1Projection : LegalModel.EnumerationProjection art7p1Item1Model :=
+  art7p1Item1Mapping.statement .right "教师"
+
+@[legal_model] def art7p1Item2Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1.2"
+    "（二）从事科学研究、学术交流，参加专业的学术团体，在学术活动中充分发表意见；").literalModel
+    "教师享有从事科学研究、学术交流、参加专业学术团体并在学术活动中充分发表意见的权利。"
+    "仅核对第 7 条第 1 款第 2 项。"
+    [.art7p1Item2Research]
+
+@[legal_model] def art7p1Item2Mapping : LegalModel.EnumerationMapping art7p1Item2Model :=
+  art7p1Item2Model.mapSingleExplicit "从事科学研究、学术交流，参加专业的学术团体，在学术活动中充分发表意见" [.art7p1Item2Research]
+
+@[norm_projection] def art7p1Item2Projection : LegalModel.EnumerationProjection art7p1Item2Model :=
+  art7p1Item2Mapping.statement .right "教师"
+
+@[legal_model] def art7p1Item3Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1.3"
+    "（三）指导学生的学习和发展，评定学生的品行和学业成绩；").literalModel
+    "教师享有指导学生学习和发展、评定学生品行和学业成绩的权利。"
+    "仅核对第 7 条第 1 款第 3 项。"
+    [.art7p1Item3StudentGuidance]
+
+@[legal_model] def art7p1Item3Mapping : LegalModel.EnumerationMapping art7p1Item3Model :=
+  art7p1Item3Model.mapSingleExplicit "指导学生的学习和发展，评定学生的品行和学业成绩" [.art7p1Item3StudentGuidance]
+
+@[norm_projection] def art7p1Item3Projection : LegalModel.EnumerationProjection art7p1Item3Model :=
+  art7p1Item3Mapping.statement .right "教师"
+
+@[legal_model] def art7p1Item4Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1.4"
+    "（四）按时获取工资报酬，享受国家规定的福利待遇以及寒暑假期的带薪休假；").literalModel
+    "教师享有按时获取工资报酬、享受国家规定福利待遇及寒暑假带薪休假的权利。"
+    "仅核对第 7 条第 1 款第 4 项。"
+    [.art7p1Item4SalaryLeave]
+
+@[legal_model] def art7p1Item4Mapping : LegalModel.EnumerationMapping art7p1Item4Model :=
+  art7p1Item4Model.mapSingleExplicit "按时获取工资报酬，享受国家规定的福利待遇以及寒暑假期的带薪休假" [.art7p1Item4SalaryLeave]
+
+@[norm_projection] def art7p1Item4Projection : LegalModel.EnumerationProjection art7p1Item4Model :=
+  art7p1Item4Mapping.statement .right "教师"
+    (proceduralTiming := some "按时")
+
+@[legal_model] def art7p1Item5Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1.5"
+    "（五）对学校教育教学、管理工作和教育行政部门的工作提出意见和建议，通过教职工代表大会或者其他形式，参与学校的民主管理；").literalModel
+    "教师享有提出意见建议并通过教职工代表大会或其他形式参与学校民主管理的权利。"
+    "仅核对第 7 条第 1 款第 5 项。"
+    [.art7p1Item5DemocraticMgmt]
+
+@[legal_model] def art7p1Item5Mapping : LegalModel.EnumerationMapping art7p1Item5Model :=
+  art7p1Item5Model.mapSingleExplicit
+    "对学校教育教学、管理工作和教育行政部门的工作提出意见和建议，通过教职工代表大会或者其他形式，参与学校的民主管理"
+    [.art7p1Item5DemocraticMgmt]
+
+@[norm_projection] def art7p1Item5Projection : LegalModel.EnumerationProjection art7p1Item5Model :=
+  art7p1Item5Mapping.statement .right "教师"
+
+@[legal_model] def art7p1Item6Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 7 "1.6"
+    "（六）参加进修或者其他方式的培训。").literalModel
+    "教师享有参加进修或者其他方式培训的权利。"
+    "仅核对第 7 条第 1 款第 6 项。"
+    [.art7p1Item6Training]
+
+@[legal_model] def art7p1Item6Mapping : LegalModel.EnumerationMapping art7p1Item6Model :=
+  art7p1Item6Model.mapSingleExplicit "参加进修或者其他方式的培训" [.art7p1Item6Training]
+
+@[norm_projection] def art7p1Item6Projection : LegalModel.EnumerationProjection art7p1Item6Model :=
+  art7p1Item6Mapping.statement .right "教师"
+
+-- 第 11 条（全两款及 6 项；上游抽取未覆盖第 1 款导语，本地仍完整映射）
+@[legal_model] def art11p1IntroModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1"
+    "取得教师资格应当具备的相应学历是：").literalModel
+    "第 11 条第 1 款导语引出各类教师资格应当具备的相应学历要求。"
+    "仅核对第 11 条第 1 款导语。"
+    [.art11p1Intro]
+
+@[legal_model] def art11p1IntroMapping : LegalModel.EnumerationMapping art11p1IntroModel :=
+  art11p1IntroModel.mapSingleExplicit "取得教师资格应当具备的相应学历是" [.art11p1Intro]
+
+@[legal_model] def art11p1Item1Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1.1"
+    "（一）取得幼儿园教师资格，应当具备幼儿师范学校毕业及其以上学历；").literalModel
+    "取得幼儿园教师资格应当具备幼儿师范学校毕业及其以上学历。"
+    "仅核对第 11 条第 1 款第 1 项。"
+    [.art11p1Item1Kindergarten]
+
+@[legal_model] def art11p1Item1Mapping : LegalModel.EnumerationMapping art11p1Item1Model :=
+  art11p1Item1Model.mapSingleExplicit "取得幼儿园教师资格，应当具备幼儿师范学校毕业及其以上学历" [.art11p1Item1Kindergarten]
+
+@[norm_projection] def art11p1Item1Projection : LegalModel.EnumerationProjection art11p1Item1Model :=
+  art11p1Item1Mapping.statement .duty "取得教师资格的公民"
+    (decode := art11p1Item1Mapping.decodeExact "应当具备幼儿师范学校毕业及其以上学历"
+      "取得幼儿园教师资格，应当具备幼儿师范学校毕业及其以上学历")
+    (prerequisites := ["取得幼儿园教师资格"])
+
+@[legal_model] def art11p1Item2Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1.2"
+    "（二）取得小学教师资格，应当具备中等师范学校毕业及其以上学历；").literalModel
+    "取得小学教师资格应当具备中等师范学校毕业及其以上学历。"
+    "仅核对第 11 条第 1 款第 2 项。"
+    [.art11p1Item2Primary]
+
+@[legal_model] def art11p1Item2Mapping : LegalModel.EnumerationMapping art11p1Item2Model :=
+  art11p1Item2Model.mapSingleExplicit "取得小学教师资格，应当具备中等师范学校毕业及其以上学历" [.art11p1Item2Primary]
+
+@[norm_projection] def art11p1Item2Projection : LegalModel.EnumerationProjection art11p1Item2Model :=
+  art11p1Item2Mapping.statement .duty "取得教师资格的公民"
+    (decode := art11p1Item2Mapping.decodeExact "应当具备中等师范学校毕业及其以上学历"
+      "取得小学教师资格，应当具备中等师范学校毕业及其以上学历")
+    (prerequisites := ["取得小学教师资格"])
+
+@[legal_model] def art11p1Item3Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1.3"
+    "（三）取得初级中学教师、初级职业学校文化、专业课教师资格，应当具备高等师范专科学校或者其他大学专科毕业及其以上学历；").literalModel
+    "取得初级中学及初级职业学校文化、专业课教师资格应当具备专科毕业及其以上学历。"
+    "仅核对第 11 条第 1 款第 3 项。"
+    [.art11p1Item3JuniorHigh]
+
+@[legal_model] def art11p1Item3Mapping : LegalModel.EnumerationMapping art11p1Item3Model :=
+  art11p1Item3Model.mapSingleExplicit
+    "取得初级中学教师、初级职业学校文化、专业课教师资格，应当具备高等师范专科学校或者其他大学专科毕业及其以上学历"
+    [.art11p1Item3JuniorHigh]
+
+@[norm_projection] def art11p1Item3Projection : LegalModel.EnumerationProjection art11p1Item3Model :=
+  art11p1Item3Mapping.statement .duty "取得教师资格的公民"
+    (decode := art11p1Item3Mapping.decodeExact
+      "应当具备高等师范专科学校或者其他大学专科毕业及其以上学历"
+      "取得初级中学教师、初级职业学校文化、专业课教师资格，应当具备高等师范专科学校或者其他大学专科毕业及其以上学历")
+    (prerequisites := ["取得初级中学教师、初级职业学校文化、专业课教师资格"])
+
+@[legal_model] def art11p1Item4Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1.4"
+    "（四）取得高级中学教师资格和中等专业学校、技工学校、职业高中文化课、专业课教师资格，应当具备高等师范院校本科或者其他大学本科毕业及其以上学历；").literalModel
+    "取得高级中学及中等专业、技工、职业高中文化课与专业课教师资格应当具备本科毕业及其以上学历。"
+    "仅核对第 11 条第 1 款第 4 项前句。"
+    [.art11p1Item4SeniorHigh]
+
+@[legal_model] def art11p1Item4Mapping : LegalModel.EnumerationMapping art11p1Item4Model :=
+  art11p1Item4Model.mapSingleExplicit
+    "取得高级中学教师资格和中等专业学校、技工学校、职业高中文化课、专业课教师资格，应当具备高等师范院校本科或者其他大学本科毕业及其以上学历"
+    [.art11p1Item4SeniorHigh]
+
+@[norm_projection] def art11p1Item4Projection : LegalModel.EnumerationProjection art11p1Item4Model :=
+  art11p1Item4Mapping.statement .duty "取得教师资格的公民"
+    (decode := art11p1Item4Mapping.decodeExact
+      "应当具备高等师范院校本科或者其他大学本科毕业及其以上学历"
+      "取得高级中学教师资格和中等专业学校、技工学校、职业高中文化课、专业课教师资格，应当具备高等师范院校本科或者其他大学本科毕业及其以上学历")
+    (prerequisites := ["取得高级中学教师资格和中等专业学校、技工学校、职业高中文化课、专业课教师资格"])
+
+@[legal_model] def art11p1Item4RulesModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1"
+    "取得中等专业学校、技工学校和职业高中学生实习指导教师资格应当具备的学历，由国务院教育行政部门规定；").literalModel
+    "中等专业、技工学校和职业高中学生实习指导教师资格学历由国务院教育行政部门规定。"
+    "仅核对第 11 条第 1 款第 4 项后句。"
+    [.art11p1Item4PracticeRules]
+
+@[legal_model] def art11p1Item4RulesMapping : LegalModel.EnumerationMapping art11p1Item4RulesModel :=
+  art11p1Item4RulesModel.mapSingleExplicit
+    "取得中等专业学校、技工学校和职业高中学生实习指导教师资格应当具备的学历，由国务院教育行政部门规定"
+    [.art11p1Item4PracticeRules]
+
+@[norm_projection] def art11p1Item4RulesProjection :
+    LegalModel.EnumerationProjection art11p1Item4RulesModel :=
+  art11p1Item4RulesMapping.statement .authority "国务院教育行政部门"
+    (decode := art11p1Item4RulesMapping.decodeExact
+      "规定取得中等专业学校、技工学校和职业高中学生实习指导教师资格应当具备的学历"
+      "取得中等专业学校、技工学校和职业高中学生实习指导教师资格应当具备的学历，由国务院教育行政部门规定")
+
+@[legal_model] def art11p1Item5Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1.5"
+    "（五）取得高等学校教师资格，应当具备研究生或者大学本科毕业学历；").literalModel
+    "取得高等学校教师资格应当具备研究生或者大学本科毕业学历。"
+    "仅核对第 11 条第 1 款第 5 项。"
+    [.art11p1Item5HigherEd]
+
+@[legal_model] def art11p1Item5Mapping : LegalModel.EnumerationMapping art11p1Item5Model :=
+  art11p1Item5Model.mapSingleExplicit "取得高等学校教师资格，应当具备研究生或者大学本科毕业学历" [.art11p1Item5HigherEd]
+
+@[norm_projection] def art11p1Item5Projection : LegalModel.EnumerationProjection art11p1Item5Model :=
+  art11p1Item5Mapping.statement .duty "取得教师资格的公民"
+    (decode := art11p1Item5Mapping.decodeExact "应当具备研究生或者大学本科毕业学历"
+      "取得高等学校教师资格，应当具备研究生或者大学本科毕业学历")
+    (prerequisites := ["取得高等学校教师资格"])
+
+@[legal_model] def art11p1Item6Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "1.6"
+    "（六）取得成人教育教师资格，应当按照成人教育的层次、类别，分别具备高等、中等学校毕业及其以上学历。").literalModel
+    "取得成人教育教师资格应当按成人教育层次类别具备相应高等或中等学校毕业及以上学历。"
+    "仅核对第 11 条第 1 款第 6 项。"
+    [.art11p1Item6AdultEd]
+
+@[legal_model] def art11p1Item6Mapping : LegalModel.EnumerationMapping art11p1Item6Model :=
+  art11p1Item6Model.mapSingleExplicit
+    "取得成人教育教师资格，应当按照成人教育的层次、类别，分别具备高等、中等学校毕业及其以上学历"
+    [.art11p1Item6AdultEd]
+
+@[norm_projection] def art11p1Item6Projection : LegalModel.EnumerationProjection art11p1Item6Model :=
+  art11p1Item6Mapping.statement .duty "取得教师资格的公民"
+    (decode := art11p1Item6Mapping.decodeExact
+      "应当按照成人教育的层次、类别，分别具备高等、中等学校毕业及其以上学历"
+      "取得成人教育教师资格，应当按照成人教育的层次、类别，分别具备高等、中等学校毕业及其以上学历")
+    (prerequisites := ["取得成人教育教师资格"])
+
+@[legal_model] def art11p2ExamModel : LegalModel (List RightsDutiesNormClause) :=
+  examRequired.reading.source.literalModel
+    "不具备本法规定学历的公民申请获取教师资格必须通过国家教师资格考试。"
+    "仅核对第 11 条第 2 款第一句。"
+    [.art11p2ExamDuty]
+
+@[legal_model] def art11p2ExamMapping : LegalModel.EnumerationMapping art11p2ExamModel :=
+  art11p2ExamModel.mapSingleExplicit "不具备本法规定的教师资格学历的公民，申请获取教师资格，必须通过国家教师资格考试" [.art11p2ExamDuty]
+
+@[norm_projection] def art11p2ExamProjection : LegalModel.EnumerationProjection art11p2ExamModel :=
+  art11p2ExamMapping.statement .duty "不具备本法规定的教师资格学历的公民"
+    (decode := art11p2ExamMapping.decodeExact "必须通过国家教师资格考试"
+      "不具备本法规定的教师资格学历的公民，申请获取教师资格，必须通过国家教师资格考试")
+    (prerequisites := ["申请获取教师资格"])
+
+@[legal_model] def art11p2SystemModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 11 "2"
+    "国家教师资格考试制度由国务院规定。").literalModel
+    "国家教师资格考试制度由国务院规定。"
+    "仅核对第 11 条第 2 款第二句。"
+    [.art11p2ExamSystem]
+
+@[legal_model] def art11p2SystemMapping : LegalModel.EnumerationMapping art11p2SystemModel :=
+  art11p2SystemModel.mapSingleExplicit "国家教师资格考试制度由国务院规定" [.art11p2ExamSystem]
+
+@[norm_projection] def art11p2SystemProjection : LegalModel.EnumerationProjection art11p2SystemModel :=
+  art11p2SystemMapping.statement .authority "国务院"
+    (decode := art11p2SystemMapping.decodeExact "规定国家教师资格考试制度"
+      "国家教师资格考试制度由国务院规定")
+
+-- 第 13 条（全三款）
+@[legal_model] def art13p1PrimaryModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 13 "1"
+    "中小学教师资格由县级以上地方人民政府教育行政部门认定。").literalModel
+    "中小学教师资格由县级以上地方人民政府教育行政部门认定。"
+    "仅核对第 13 条第 1 款第一句。"
+    [.art13p1PrimarySecondary]
+
+@[legal_model] def art13p1PrimaryMapping : LegalModel.EnumerationMapping art13p1PrimaryModel :=
+  art13p1PrimaryModel.mapSingleExplicit
+    "中小学教师资格由县级以上地方人民政府教育行政部门认定"
+    [.art13p1PrimarySecondary]
+
+@[norm_projection] def art13p1PrimaryProjection : LegalModel.EnumerationProjection art13p1PrimaryModel :=
+  art13p1PrimaryMapping.statement .authority "县级以上地方人民政府教育行政部门"
+    (decode := art13p1PrimaryMapping.decodeExact "认定中小学教师资格"
+      "中小学教师资格由县级以上地方人民政府教育行政部门认定")
+    (territorialScope := some "中小学教师资格")
+
+@[legal_model] def art13p1VocationalModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 13 "1"
+    "中等专业学校、技工学校的教师资格由县级以上地方人民政府教育行政部门组织有关主管部门认定。").literalModel
+    "中等专业学校和技工学校教师资格由县级以上地方人民政府教育行政部门组织有关主管部门认定。"
+    "仅核对第 13 条第 1 款第二句。"
+    [.art13p1Vocational]
+
+@[legal_model] def art13p1VocationalMapping : LegalModel.EnumerationMapping art13p1VocationalModel :=
+  art13p1VocationalModel.mapSingleExplicit
+    "中等专业学校、技工学校的教师资格由县级以上地方人民政府教育行政部门组织有关主管部门认定"
+    [.art13p1Vocational]
+
+@[norm_projection] def art13p1VocationalProjection :
+    LegalModel.EnumerationProjection art13p1VocationalModel :=
+  art13p1VocationalMapping.statement .authority "县级以上地方人民政府教育行政部门"
+    (decode := art13p1VocationalMapping.decodeExact "组织有关主管部门认定中等专业学校、技工学校的教师资格"
+      "中等专业学校、技工学校的教师资格由县级以上地方人民政府教育行政部门组织有关主管部门认定")
+    (territorialScope := some "中等专业学校、技工学校的教师资格")
+
+@[legal_model] def art13p1HigherEdModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 13 "1"
+    "普通高等学校的教师资格由国务院或者省、自治区、直辖市教育行政部门或者由其委托的学校认定。").literalModel
+    "普通高等学校教师资格由国务院或省级教育行政部门或其委托的学校认定。"
+    "仅核对第 13 条第 1 款第三句。"
+    [.art13p1HigherEd]
+
+@[legal_model] def art13p1HigherEdMapping : LegalModel.EnumerationMapping art13p1HigherEdModel :=
+  art13p1HigherEdModel.mapSingleExplicit
+    "普通高等学校的教师资格由国务院或者省、自治区、直辖市教育行政部门或者由其委托的学校认定"
+    [.art13p1HigherEd]
+
+@[norm_projection] def art13p1HigherEdProjection :
+    LegalModel.EnumerationProjection art13p1HigherEdModel :=
+  art13p1HigherEdMapping.statement .authority "国务院或者省、自治区、直辖市教育行政部门或者由其委托的学校"
+    (decode := art13p1HigherEdMapping.decodeExact "认定普通高等学校的教师资格"
+      "普通高等学校的教师资格由国务院或者省、自治区、直辖市教育行政部门或者由其委托的学校认定")
+    (territorialScope := some "普通高等学校的教师资格")
+
+/-- 独立锚定第 13 条第 1 款同一县级以上地方教育行政部门下中小学直接认定与中专、技工学校组织有关主管部门认定的逐条解码结果，
+确保仅互换 `art13p1PrimarySecondary` 与 `art13p1Vocational` 时在映射与解码处均被拒绝；高校认定分支保持原样。 -/
+theorem art13p1_accreditation_decode_pinned :
+    art13p1PrimaryProjection.decode "认定中小学教师资格" =
+      some [.art13p1PrimarySecondary] ∧
+    art13p1VocationalProjection.decode "组织有关主管部门认定中等专业学校、技工学校的教师资格" =
+      some [.art13p1Vocational] ∧
+    art13p1HigherEdProjection.decode "认定普通高等学校的教师资格" =
+      some [.art13p1HigherEd] ∧
+    art13p1PrimaryProjection.decode "组织有关主管部门认定中等专业学校、技工学校的教师资格" = none ∧
+    art13p1VocationalProjection.decode "认定中小学教师资格" = none := by
+  simp [art13p1PrimaryProjection, art13p1VocationalProjection, art13p1HigherEdProjection,
+    art13p1PrimaryMapping, art13p1VocationalMapping, art13p1HigherEdMapping,
+    art13p1HigherEdModel, LegalModel.literal, LawSource.SourceText.literalModel,
+    LegalModel.EnumerationMapping.statement, LegalModel.EnumerationProjection.statement,
+    LegalModel.EnumerationMapping.decodeExact, LegalModel.EnumerationMapping.decode,
+    LegalModel.mapSingleExplicit, LegalModel.EnumerationMapping.singleExplicit, guard]
+
+@[legal_model] def art13p2Model : LegalModel (List RightsDutiesNormClause) :=
+  recognition.reading.source.literalModel
+    "具备学历或考试合格的公民要求认定时，有关部门应当依法定条件予以认定。"
+    "仅核对第 13 条第 2 款。"
+    [.art13p2RecognitionDuty]
+
+@[legal_model] def art13p2Mapping : LegalModel.EnumerationMapping art13p2Model :=
+  art13p2Model.mapSingleExplicit
+    "具备本法规定的学历或者经国家教师资格考试合格的公民，要求有关部门认定其教师资格的，有关部门应当依照本法规定的条件予以认定"
+    [.art13p2RecognitionDuty]
+
+@[norm_projection] def art13p2Projection : LegalModel.EnumerationProjection art13p2Model :=
+  art13p2Mapping.statement .duty "有关部门"
+    (decode := art13p2Mapping.decodeExact "依照本法规定的条件予以认定教师资格"
+      "具备本法规定的学历或者经国家教师资格考试合格的公民，要求有关部门认定其教师资格的，有关部门应当依照本法规定的条件予以认定")
+    (prerequisites := ["具备本法规定的学历或者经国家教师资格考试合格的公民要求有关部门认定其教师资格"])
+
+@[legal_model] def art13p3Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 13 "3"
+    "取得教师资格的人员首次任教时，应当有试用期。").literalModel
+    "取得教师资格的人员首次任教时应当有试用期。"
+    "仅核对第 13 条第 3 款。"
+    [.art13p3Probation]
+
+@[legal_model] def art13p3Mapping : LegalModel.EnumerationMapping art13p3Model :=
+  art13p3Model.mapSingleExplicit "取得教师资格的人员首次任教时，应当有试用期" [.art13p3Probation]
+
+@[norm_projection] def art13p3Projection : LegalModel.EnumerationProjection art13p3Model :=
+  art13p3Mapping.statement .duty "取得教师资格的人员"
+    (decode := art13p3Mapping.decodeExact "首次任教时应当有试用期"
+      "取得教师资格的人员首次任教时，应当有试用期")
+    (prerequisites := ["首次任教"])
+    (proceduralTiming := some "首次任教时")
+
+-- 第 25 条（全一款）
+@[legal_model] def art25p1SalaryModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 25 "1"
+    "教师的平均工资水平应当不低于或者高于国家公务员的平均工资水平，并逐步提高。").literalModel
+    "教师平均工资水平应当不低于或者高于国家公务员平均工资水平并逐步提高。"
+    "仅核对第 25 条第 1 款第一句。"
+    [.art25p1AverageSalary]
+
+@[legal_model] def art25p1SalaryMapping : LegalModel.EnumerationMapping art25p1SalaryModel :=
+  art25p1SalaryModel.mapSingleExplicit "教师的平均工资水平应当不低于或者高于国家公务员的平均工资水平，并逐步提高" [.art25p1AverageSalary]
+
+@[norm_projection] def art25p1SalaryProjection : LegalModel.EnumerationProjection art25p1SalaryModel :=
+  art25p1SalaryMapping.statement .duty "国家"
+    (decode := art25p1SalaryMapping.decodeExact
+      "保障教师的平均工资水平不低于或者高于国家公务员的平均工资水平，并逐步提高"
+      "教师的平均工资水平应当不低于或者高于国家公务员的平均工资水平，并逐步提高")
+
+@[legal_model] def art25p1PromotionModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 25 "1"
+    "建立正常晋级增薪制度，具体办法由国务院规定。").literalModel
+    "建立正常晋级增薪制度，具体办法由国务院规定。"
+    "仅核对第 25 条第 1 款第二句。"
+    [.art25p1PromotionSystem]
+
+@[legal_model] def art25p1PromotionMapping : LegalModel.EnumerationMapping art25p1PromotionModel :=
+  art25p1PromotionModel.mapSingleExplicit "建立正常晋级增薪制度，具体办法由国务院规定" [.art25p1PromotionSystem]
+
+@[norm_projection] def art25p1PromotionProjection :
+    LegalModel.EnumerationProjection art25p1PromotionModel :=
+  art25p1PromotionMapping.statement .duty "国家"
+    (decode := art25p1PromotionMapping.decodeExact "建立正常晋级增薪制度"
+      "建立正常晋级增薪制度，具体办法由国务院规定")
+
+-- 第 37 条（全两款；上游抽取截断第 1 款三项正文，本地由 `listedTerms` 完整映射三项）
+@[legal_model] def art37p1IntroModel : LegalModel (List RightsDutiesNormClause) :=
+  grounds.reading.source.literalModel
+    "教师有第 37 条第 1 款所列情形之一的，由所在学校、其他教育机构或者教育行政部门给予行政处分或者解聘。"
+    "仅核对第 37 条第 1 款统领句。"
+    [.art37p1DisciplineIntro]
+
+@[legal_model] def art37p1IntroMapping : LegalModel.EnumerationMapping art37p1IntroModel :=
+  art37p1IntroModel.mapSingleExplicit "教师有下列情形之一的，由所在学校、其他教育机构或者教育行政部门给予行政处分或者解聘" [.art37p1DisciplineIntro]
+
+@[norm_projection] def art37p1IntroProjection : LegalModel.EnumerationProjection art37p1IntroModel :=
+  art37p1IntroMapping.statement .penalty "教师"
+    (decode := art37p1IntroMapping.decodeExact
+      "由所在学校、其他教育机构或者教育行政部门给予行政处分或者解聘"
+      "教师有下列情形之一的，由所在学校、其他教育机构或者教育行政部门给予行政处分或者解聘")
+    (prerequisites := [
+      "故意不完成教育教学任务给教育教学工作造成损失的",
+      "体罚学生，经教育不改的",
+      "品行不良、侮辱学生，影响恶劣的"])
+
+@[legal_model] def art37p1Item1Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 37 "1.1"
+    "（一）故意不完成教育教学任务给教育教学工作造成损失的；").literalModel
+    "第 37 条第 1 款第 1 项处分或解聘事由：故意不完成教育教学任务给教育教学工作造成损失。"
+    "仅核对第 37 条第 1 款第 1 项上游抽取截断原文。"
+    [.art37p1Item1TaskLoss]
+
+@[legal_model] def art37p1Item1Mapping : LegalModel.EnumerationMapping art37p1Item1Model :=
+  art37p1Item1Model.mapSingleExplicit "故意不完成教育教学任务给教育教学工作造成损失的" [.art37p1Item1TaskLoss]
+
+@[legal_model] def art37p1Item2Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 37 "1.2"
+    "（二）体罚学生，经教育不改的；").literalModel
+    "第 37 条第 1 款第 2 项处分或解聘事由：体罚学生，经教育不改。"
+    "仅核对第 37 条第 1 款第 2 项上游抽取截断原文。"
+    [.art37p1Item2CorporalPunishment]
+
+@[legal_model] def art37p1Item2Mapping : LegalModel.EnumerationMapping art37p1Item2Model :=
+  art37p1Item2Model.mapSingleExplicit "体罚学生，经教育不改的" [.art37p1Item2CorporalPunishment]
+
+@[legal_model] def art37p1Item3Model : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 37 "1.3"
+    "（三）品行不良、侮辱学生，影响恶劣的。").literalModel
+    "第 37 条第 1 款第 3 项处分或解聘事由：品行不良、侮辱学生，影响恶劣。"
+    "仅核对第 37 条第 1 款第 3 项上游抽取截断原文。"
+    [.art37p1Item3AdverseConduct]
+
+@[legal_model] def art37p1Item3Mapping : LegalModel.EnumerationMapping art37p1Item3Model :=
+  art37p1Item3Model.mapSingleExplicit "品行不良、侮辱学生，影响恶劣的" [.art37p1Item3AdverseConduct]
+
+@[legal_model] def art37p2Model : LegalModel (List RightsDutiesNormClause) :=
+  criminal.reading.source.literalModel
+    "教师有第 37 条第 1 款第 2、3 项情形之一且情节严重构成犯罪的，依法追究刑事责任。"
+    "仅核对第 37 条第 2 款。"
+    [.art37p2CriminalLiability]
+
+@[legal_model] def art37p2Mapping : LegalModel.EnumerationMapping art37p2Model :=
+  art37p2Model.mapSingleExplicit "教师有前款第（二）项、第（三）项所列情形之一，情节严重，构成犯罪的，依法追究刑事责任" [.art37p2CriminalLiability]
+
+@[norm_projection] def art37p2Projection : LegalModel.EnumerationProjection art37p2Model :=
+  art37p2Mapping.statement .penalty "教师"
+    (decode := art37p2Mapping.decodeExact "依法追究刑事责任"
+      "教师有前款第（二）项、第（三）项所列情形之一，情节严重，构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["有前款第（二）项、第（三）项所列情形之一", "情节严重", "构成犯罪"])
+
+-- 第 38 条（全两款；上游抽取截断第 2 款前半条件句，本地仍完整映射）
+@[legal_model] def art38p1Model : LegalModel (List RightsDutiesNormClause) :=
+  correction.reading.source.literalModel
+    "地方人民政府对违反本法规定拖欠工资或侵犯教师其他合法权益的应当责令限期改正。"
+    "仅核对第 38 条第 1 款。"
+    [.art38p1LocalGovOrder]
+
+@[legal_model] def art38p1Mapping : LegalModel.EnumerationMapping art38p1Model :=
+  art38p1Model.mapSingleExplicit "地方人民政府对违反本法规定，拖欠教师工资或者侵犯教师其他合法权益的，应当责令其限期改正" [.art38p1LocalGovOrder]
+
+@[norm_projection] def art38p1Projection : LegalModel.EnumerationProjection art38p1Model :=
+  art38p1Mapping.statement .duty "地方人民政府"
+    (decode := art38p1Mapping.decodeExact "责令其限期改正"
+      "地方人民政府对违反本法规定，拖欠教师工资或者侵犯教师其他合法权益的，应当责令其限期改正")
+    (prerequisites := ["违反本法规定，拖欠教师工资或者侵犯教师其他合法权益"])
+    (proceduralTiming := some "限期")
+
+@[legal_model] def art38p2PremiseModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 38 "2"
+    "违反国家财政制度、财务制度，挪用国家财政用于教育的经费，严重妨碍教育教学工作，拖欠教师工资，损害教师合法权益的，").literalModel
+    "第 38 条第 2 款挪用教育经费并拖欠工资损害教师合法权益的前提条件。"
+    "仅核对第 38 条第 2 款上游抽取截断的条件分句。"
+    [.art38p2MisappropriationPremise]
+
+@[legal_model] def art38p2PremiseMapping : LegalModel.EnumerationMapping art38p2PremiseModel :=
+  art38p2PremiseModel.mapSingleExplicit
+    "违反国家财政制度、财务制度，挪用国家财政用于教育的经费，严重妨碍教育教学工作，拖欠教师工资，损害教师合法权益的"
+    [.art38p2MisappropriationPremise]
+
+@[legal_model] def art38p2OrderModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 38 "2"
+    "由上级机关责令限期归还被挪用的经费，并对直接责任人员给予行政处分").literalModel
+    "上级机关责令限期归还被挪用经费并对直接责任人员给予行政处分。"
+    "仅核对第 38 条第 2 款行政处理分句。"
+    [.art38p2SuperiorOrder]
+
+@[legal_model] def art38p2OrderMapping : LegalModel.EnumerationMapping art38p2OrderModel :=
+  art38p2OrderModel.mapSingleExplicit "由上级机关责令限期归还被挪用的经费，并对直接责任人员给予行政处分" [.art38p2SuperiorOrder]
+
+@[norm_projection] def art38p2OrderProjection : LegalModel.EnumerationProjection art38p2OrderModel :=
+  art38p2OrderMapping.statement .penalty "上级机关"
+    (decode := art38p2OrderMapping.decodeExact "责令限期归还被挪用的经费，并对直接责任人员给予行政处分"
+      "由上级机关责令限期归还被挪用的经费，并对直接责任人员给予行政处分")
+    (prerequisites := ["违反国家财政制度、财务制度，挪用国家财政用于教育的经费，严重妨碍教育教学工作，拖欠教师工资，损害教师合法权益"])
+    (proceduralTiming := some "限期")
+
+@[legal_model] def art38p2CriminalModel : LegalModel (List RightsDutiesNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_020", "2009-08-27"⟩ 38 "2"
+    "情节严重，构成犯罪的，依法追究刑事责任。").literalModel
+    "挪用教育经费情节严重构成犯罪的，依法追究刑事责任。"
+    "仅核对第 38 条第 2 款刑事责任分句。"
+    [.art38p2CriminalLiability]
+
+@[legal_model] def art38p2CriminalMapping : LegalModel.EnumerationMapping art38p2CriminalModel :=
+  art38p2CriminalModel.mapSingleExplicit "情节严重，构成犯罪的，依法追究刑事责任" [.art38p2CriminalLiability]
+
+@[norm_projection] def art38p2CriminalProjection :
+    LegalModel.EnumerationProjection art38p2CriminalModel :=
+  art38p2CriminalMapping.statement .penalty "直接责任人员"
+    (decode := art38p2CriminalMapping.decodeExact "依法追究刑事责任"
+      "情节严重，构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["情节严重", "构成犯罪"])
 
 end CnLaw.Semantics.Teachers.RightsDuties

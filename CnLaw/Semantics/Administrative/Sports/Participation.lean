@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -17,7 +18,7 @@ open CnLaw CnLaw.Organization
 
 /-- 学校按国家规定开齐开足与课时被占用各自取证。 -/
 @[legal_model] def classes : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 26 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 26 "1"
         "学校必须按照国家有关规定开齐开足体育课，确保体育课时不被占用。"
      methods := [.literal]
      conclusion := "须同时开齐开足、没有占课，不能以课外锻炼抵销占课。"
@@ -33,7 +34,7 @@ theorem classes_iff (full occupied : FactStatus) :
 /-- 另列时长结果，避免计划缺失掩盖已达时长。按整秒计，未知不填零。 -/
 @[legal_model] def exercise :
     LegalModel (FactStatus → FactStatus → Option Nat → FactStatus × FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 27 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 27 "1"
         "学校应当将在校内开展的学生课外体育活动纳入教学计划，与体育课教学内容相衔接，保障学生在校期间每天参加不少于一小时体育锻炼。"
      methods := [.literal]
      conclusion := "不少于含一小时本数。纳入计划、内容衔接和每日保障须同时满足。"
@@ -72,15 +73,15 @@ example : classes.expected .established .established = .negated ∧
   deriving DecidableEq
 
 @[legal_model] def disputes : LegalModel (List Dispute) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 92 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1"
         "当事人可以根据仲裁协议、体育组织章程、体育赛事规则等，对下列纠纷申请体育仲裁："
      methods := [.literal]
      supporting := [
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 92 "1.1"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1.1"
         "（一）对体育社会组织、运动员管理单位、体育赛事活动组织者按照兴奋剂管理或者其他管理规定作出的取消参赛资格、取消比赛成绩、禁赛等处理决定不服发生的纠纷；", .relatedProvision, "第1项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 92 "1.2"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1.2"
         "（二）因运动员注册、交流发生的纠纷；", .relatedProvision, "第2项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 92 "1.3"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1.3"
         "（三）在竞技体育活动中发生的其他纠纷。", .relatedProvision, "第3项独立列举。"⟩]
      conclusion := "三项择一。第一项含兴奋剂及其他管理规定，第二项注册或交流均可。"
      scopeNote := "只列纠纷类型，申请依据中的等不封闭。处理决定也不限于三例。" },
@@ -99,7 +100,7 @@ example : classes.expected .established .established = .negated ∧
   deriving DecidableEq
 
 @[legal_model] def exclusions : LegalModel (List Exclusion) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 92 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "2"
         "《中华人民共和国仲裁法》规定的可仲裁纠纷和《中华人民共和国劳动争议调解仲裁法》规定的劳动争议，不属于体育仲裁范围。"
      methods := [.literal]
      conclusion := "两类各自排除，无须同时属于两类。"
@@ -158,7 +159,7 @@ example : screening.expected (fun k => if k = .registrationOrTransfer then .esta
 有机制时核其是否及时处理，避免同时输入“没有机制”和“已及时处理”。 -/
 @[legal_model] def internalRoute :
     LegalModel (FactStatus → Option (Option FactStatus) → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 95 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 95 "2"
         "体育组织没有内部纠纷解决机制或者内部纠纷解决机制未及时处理纠纷的，当事人可以申请体育仲裁。"
      methods := [.systematic]
      supporting := [⟨screening.reading.source, .relatedProvision, "另查第92条两款。"⟩]
@@ -188,7 +189,7 @@ theorem unknown_mechanism (e : FactStatus) :
 /-- 单次收件。只有对所列决定或内部结果不服才按此条查期限。 -/
 @[legal_model] def challengeTime :
     LegalModel (FactStatus → FactStatus → Option Nat → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 96 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 96 "1"
         "对体育社会组织、运动员管理单位、体育赛事活动组织者的处理决定或者内部纠纷解决机制处理结果不服的，当事人自收到处理决定或者纠纷处理结果之日起二十一日内申请体育仲裁。"
      methods := [.literal]
      conclusion := "任一类不服触发期间，计入第21日仍在期内。"
@@ -228,21 +229,21 @@ theorem challenge_edges (d r : FactStatus) (h : d.or r = .established) :
   deriving DecidableEq
 
 @[legal_model] def grounds : LegalModel (List Ground) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1"
         "有下列情形之一的，当事人可以自收到仲裁裁决书之日起三十日内向体育仲裁委员会所在地的中级人民法院申请撤销裁决："
      methods := [.literal]
      supporting := [
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1.1"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.1"
         "（一）适用法律、法规确有错误的；", .relatedProvision, "第1项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1.2"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.2"
         "（二）裁决的事项不属于体育仲裁受理范围的；", .relatedProvision, "第2项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1.3"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.3"
         "（三）仲裁庭的组成或者仲裁的程序违反有关规定，足以影响公正裁决的；", .relatedProvision, "第3项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1.4"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.4"
         "（四）裁决所根据的证据是伪造的；", .relatedProvision, "第4项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1.5"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.5"
         "（五）对方当事人隐瞒了足以影响公正裁决的证据的；", .relatedProvision, "第5项独立列举。"⟩,
-       ⟨.inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "1.6"
+       ⟨.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.6"
         "（六）仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。", .relatedProvision, "第6项独立列举。"⟩]
      conclusion := "六项中任何一项均可构成申请事由。"
      scopeNote := "仅列第一款事由，未判断法院是否核实。" },
@@ -336,7 +337,7 @@ theorem missing_award_time (f : AwardFacts) (c : FactStatus) :
 
 /-- 法院进入实体审查时，输入合议庭审查核实的事实，另查法院对公共利益的认定。 -/
 @[legal_model] def mustVacate : LegalModel (AwardFacts → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_04_025", "2023-01-01"⟩ 98 "2"
+  ⟨{ source := .inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "2"
         "人民法院经组成合议庭审查核实裁决有前款规定情形之一的，或者认定裁决违背社会公共利益的，应当裁定撤销。"
      methods := [.literal, .systematic]
      supporting := [⟨grounds.reading.source, .relatedProvision, "前款六项经合议庭审查核实。"⟩]
@@ -375,5 +376,292 @@ example :
       (fun s => (s.provision.article, s.provision.paragraph)) =
     [(92, "1.1"), (92, "1.2"), (92, "1.3"), (98, "1.1"), (98, "1.2"), (98, "1.3"),
       (98, "1.4"), (98, "1.5"), (98, "1.6")] := by rfl
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 26、27、92、95、96、98 条） -/
+
+/-- 第 26、27、92、95、96、98 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive SportsParticipationNormClause where
+  | art26p1r0
+  | art26p2r0
+  | art27p1r0
+  | art27p2r0
+  | art92p1r0
+  | art92p2r0
+  | art92p1i1TruncItem
+  | art92p1i2TruncItem
+  | art92p1i3TruncItem
+  | art95p1r0
+  | art95p2r0
+  | art96p1r0
+  | art98p1r0
+  | art98p2r0
+  | art98p3r0
+  | art98p1i1TruncItem
+  | art98p1i2TruncItem
+  | art98p1i3TruncItem
+  | art98p1i4TruncItem
+  | art98p1i5TruncItem
+  | art98p1i6TruncItem
+  deriving DecidableEq
+
+-- 第 26 条
+@[legal_model] def nvart26p1r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 26 "1" "学校必须按照国家有关规定开齐开足体育课，确保体育课时不被占用。").literalModel
+    "第 26 条第 1 款/项规范（记录 0）。"
+    "仅核对第 26 条第 1 款/项对应规范。"
+    [.art26p1r0]
+
+@[legal_model] def nvart26p1r0Mapping : LegalModel.EnumerationMapping nvart26p1r0Model :=
+  nvart26p1r0Model.mapSingleExplicit "学校必须按照国家有关规定开齐开足体育课，确保体育课时不被占用" [.art26p1r0]
+
+@[norm_projection] def nvart26p1r0Projection : LegalModel.EnumerationProjection nvart26p1r0Model :=
+  nvart26p1r0Mapping.statement .duty "学校"
+    (decode := nvart26p1r0Mapping.decodeExact "按照国家有关规定开齐开足体育课，确保体育课时不被占用" "学校必须按照国家有关规定开齐开足体育课，确保体育课时不被占用")
+
+@[legal_model] def nvart26p2r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 26 "2" "学校应当在体育课教学时，组织病残等特殊体质学生参加适合其特点的体育活动。").literalModel
+    "第 26 条第 2 款/项规范（记录 0）。"
+    "仅核对第 26 条第 2 款/项对应规范。"
+    [.art26p2r0]
+
+@[legal_model] def nvart26p2r0Mapping : LegalModel.EnumerationMapping nvart26p2r0Model :=
+  nvart26p2r0Model.mapSingleExplicit "学校应当在体育课教学时，组织病残等特殊体质学生参加适合其特点的体育活动" [.art26p2r0]
+
+@[norm_projection] def nvart26p2r0Projection : LegalModel.EnumerationProjection nvart26p2r0Model :=
+  nvart26p2r0Mapping.statement .duty "学校"
+    (decode := nvart26p2r0Mapping.decodeExact "在体育课教学时，组织病残等特殊体质学生参加适合其特点的体育活动" "学校应当在体育课教学时，组织病残等特殊体质学生参加适合其特点的体育活动")
+    (proceduralTiming := some "体育课教学时")
+
+-- 第 27 条
+@[legal_model] def nvart27p1r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 27 "1" "学校应当将在校内开展的学生课外体育活动纳入教学计划，与体育课教学内容相衔接，保障学生在校期间每天参加不少于一小时体育锻炼。").literalModel
+    "第 27 条第 1 款/项规范（记录 0）。"
+    "仅核对第 27 条第 1 款/项对应规范。"
+    [.art27p1r0]
+
+@[legal_model] def nvart27p1r0Mapping : LegalModel.EnumerationMapping nvart27p1r0Model :=
+  nvart27p1r0Model.mapSingleExplicit "学校应当将在校内开展的学生课外体育活动纳入教学计划，与体育课教学内容相衔接，保障学生在校期间每天参加不少于一小时体育锻炼" [.art27p1r0]
+
+@[norm_projection] def nvart27p1r0Projection : LegalModel.EnumerationProjection nvart27p1r0Model :=
+  nvart27p1r0Mapping.statement .duty "学校"
+    (decode := nvart27p1r0Mapping.decodeExact "将在校内开展的学生课外体育活动纳入教学计划，与体育课教学内容相衔接，保障学生在校期间每天参加不少于一小时体育锻炼" "学校应当将在校内开展的学生课外体育活动纳入教学计划，与体育课教学内容相衔接，保障学生在校期间每天参加不少于一小时体育锻炼")
+    (proceduralTiming := some "在校期间每天")
+    (quantityConstraint := some "不少于一小时")
+
+@[legal_model] def nvart27p2r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 27 "2" "鼓励学校组建运动队、俱乐部等体育训练组织，开展多种形式的课余体育训练，有条件的可组建高水平运动队，培养竞技体育后备人才。").literalModel
+    "第 27 条第 2 款/项规范（记录 0）。"
+    "仅核对第 27 条第 2 款/项对应规范。"
+    [.art27p2r0]
+
+@[legal_model] def nvart27p2r0Mapping : LegalModel.EnumerationMapping nvart27p2r0Model :=
+  nvart27p2r0Model.mapSingleExplicit "鼓励学校组建运动队、俱乐部等体育训练组织，开展多种形式的课余体育训练，有条件的可组建高水平运动队，培养竞技体育后备人才" [.art27p2r0]
+
+@[norm_projection] def nvart27p2r0Projection : LegalModel.EnumerationProjection nvart27p2r0Model :=
+  nvart27p2r0Mapping.statement .permission "学校"
+    (decode := nvart27p2r0Mapping.decodeExact "组建运动队、俱乐部等体育训练组织，开展多种形式的课余体育训练，有条件的可组建高水平运动队，培养竞技体育后备人才" "鼓励学校组建运动队、俱乐部等体育训练组织，开展多种形式的课余体育训练，有条件的可组建高水平运动队，培养竞技体育后备人才")
+    (prerequisites := ["有条件的"])
+
+-- 第 92 条
+@[legal_model] def nvart92p1r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1" "当事人可以根据仲裁协议、体育组织章程、体育赛事规则等，对下列纠纷申请体育仲裁：").literalModel
+    "第 92 条第 1 款/项规范（记录 0）。"
+    "仅核对第 92 条第 1 款/项对应规范。"
+    [.art92p1r0]
+
+@[legal_model] def nvart92p1r0Mapping : LegalModel.EnumerationMapping nvart92p1r0Model :=
+  nvart92p1r0Model.mapSingleExplicit "当事人可以根据仲裁协议、体育组织章程、体育赛事规则等，对下列纠纷申请体育仲裁" [.art92p1r0]
+
+@[norm_projection] def nvart92p1r0Projection : LegalModel.EnumerationProjection nvart92p1r0Model :=
+  nvart92p1r0Mapping.statement .permission "当事人"
+    (decode := nvart92p1r0Mapping.decodeExact "可以根据仲裁协议、体育组织章程、体育赛事规则等，对下列纠纷申请体育仲裁" "当事人可以根据仲裁协议、体育组织章程、体育赛事规则等，对下列纠纷申请体育仲裁")
+    (territorialScope := some "对体育社会组织、运动员管理单位、体育赛事活动组织者按照兴奋剂管理或者其他管理规定作出的取消参赛资格、取消比赛成绩、禁赛等处理决定不服发生的纠纷；因运动员注册、交流发生的纠纷；在竞技体育活动中发生的其他纠纷")
+
+@[legal_model] def nvart92p2r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "2" "《中华人民共和国仲裁法》规定的可仲裁纠纷和《中华人民共和国劳动争议调解仲裁法》规定的劳动争议，不属于体育仲裁范围。").literalModel
+    "第 92 条第 2 款/项规范（记录 0）。"
+    "仅核对第 92 条第 2 款/项对应规范。"
+    [.art92p2r0]
+
+@[legal_model] def nvart92p2r0Mapping : LegalModel.EnumerationMapping nvart92p2r0Model :=
+  nvart92p2r0Model.mapSingleExplicit "《中华人民共和国仲裁法》规定的可仲裁纠纷和《中华人民共和国劳动争议调解仲裁法》规定的劳动争议，不属于体育仲裁范围" [.art92p2r0]
+
+@[norm_projection] def nvart92p2r0Projection : LegalModel.EnumerationProjection nvart92p2r0Model :=
+  nvart92p2r0Mapping.statement .exemption "体育仲裁"
+
+@[legal_model] def nvart92p1i1TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1.1" "（一）对体育社会组织、运动员管理单位、体育赛事活动组织者按照兴奋剂管理或者其他管理规定作出的取消参赛资格、取消比赛成绩、禁赛等处理决定不服发生的纠纷；").literalModel
+    "第 92 条第 1.1 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 92 条第 1.1 项上游抽取截断正文。"
+    [.art92p1i1TruncItem]
+
+@[legal_model] def nvart92p1i1TruncItemMapping : LegalModel.EnumerationMapping nvart92p1i1TruncItemModel :=
+  nvart92p1i1TruncItemModel.mapSingleExplicit "对体育社会组织、运动员管理单位、体育赛事活动组织者按照兴奋剂管理或者其他管理规定作出的取消参赛资格、取消比赛成绩、禁赛等处理决定不服发生的纠纷"
+  [.art92p1i1TruncItem]
+
+@[legal_model] def nvart92p1i2TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1.2" "（二）因运动员注册、交流发生的纠纷；").literalModel
+    "第 92 条第 1.2 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 92 条第 1.2 项上游抽取截断正文。"
+    [.art92p1i2TruncItem]
+
+@[legal_model] def nvart92p1i2TruncItemMapping : LegalModel.EnumerationMapping nvart92p1i2TruncItemModel :=
+  nvart92p1i2TruncItemModel.mapSingleExplicit "因运动员注册、交流发生的纠纷" [.art92p1i2TruncItem]
+
+@[legal_model] def nvart92p1i3TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 92 "1.3" "（三）在竞技体育活动中发生的其他纠纷。").literalModel
+    "第 92 条第 1.3 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 92 条第 1.3 项上游抽取截断正文。"
+    [.art92p1i3TruncItem]
+
+@[legal_model] def nvart92p1i3TruncItemMapping : LegalModel.EnumerationMapping nvart92p1i3TruncItemModel :=
+  nvart92p1i3TruncItemModel.mapSingleExplicit "在竞技体育活动中发生的其他纠纷" [.art92p1i3TruncItem]
+
+-- 第 95 条
+@[legal_model] def nvart95p1r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 95 "1" "鼓励体育组织建立内部纠纷解决机制，公平、公正、高效地解决纠纷。").literalModel
+    "第 95 条第 1 款/项规范（记录 0）。"
+    "仅核对第 95 条第 1 款/项对应规范。"
+    [.art95p1r0]
+
+@[legal_model] def nvart95p1r0Mapping : LegalModel.EnumerationMapping nvart95p1r0Model :=
+  nvart95p1r0Model.mapSingleExplicit "鼓励体育组织建立内部纠纷解决机制，公平、公正、高效地解决纠纷" [.art95p1r0]
+
+@[norm_projection] def nvart95p1r0Projection : LegalModel.EnumerationProjection nvart95p1r0Model :=
+  nvart95p1r0Mapping.statement .purpose "体育组织"
+    (decode := nvart95p1r0Mapping.decodeExact "鼓励建立内部纠纷解决机制，公平、公正、高效地解决纠纷" "鼓励体育组织建立内部纠纷解决机制，公平、公正、高效地解决纠纷")
+
+@[legal_model] def nvart95p2r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 95 "2" "体育组织没有内部纠纷解决机制或者内部纠纷解决机制未及时处理纠纷的，当事人可以申请体育仲裁。").literalModel
+    "第 95 条第 2 款/项规范（记录 0）。"
+    "仅核对第 95 条第 2 款/项对应规范。"
+    [.art95p2r0]
+
+@[legal_model] def nvart95p2r0Mapping : LegalModel.EnumerationMapping nvart95p2r0Model :=
+  nvart95p2r0Model.mapSingleExplicit "体育组织没有内部纠纷解决机制或者内部纠纷解决机制未及时处理纠纷的，当事人可以申请体育仲裁" [.art95p2r0]
+
+@[norm_projection] def nvart95p2r0Projection : LegalModel.EnumerationProjection nvart95p2r0Model :=
+  nvart95p2r0Mapping.statement .permission "当事人"
+    (decode := nvart95p2r0Mapping.decodeExact "可以申请体育仲裁" "体育组织没有内部纠纷解决机制或者内部纠纷解决机制未及时处理纠纷的，当事人可以申请体育仲裁")
+    (prerequisites := ["体育组织没有内部纠纷解决机制或者内部纠纷解决机制未及时处理纠纷"])
+
+-- 第 96 条
+@[legal_model] def nvart96p1r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 96 "1" "对体育社会组织、运动员管理单位、体育赛事活动组织者的处理决定或者内部纠纷解决机制处理结果不服的，当事人自收到处理决定或者纠纷处理结果之日起二十一日内申请体育仲裁。").literalModel
+    "第 96 条第 1 款/项规范（记录 0）。"
+    "仅核对第 96 条第 1 款/项对应规范。"
+    [.art96p1r0]
+
+@[legal_model] def nvart96p1r0Mapping : LegalModel.EnumerationMapping nvart96p1r0Model :=
+  nvart96p1r0Model.mapSingleExplicit "对体育社会组织、运动员管理单位、体育赛事活动组织者的处理决定或者内部纠纷解决机制处理结果不服的，当事人自收到处理决定或者纠纷处理结果之日起二十一日内申请体育仲裁"
+  [.art96p1r0]
+
+@[norm_projection] def nvart96p1r0Projection : LegalModel.EnumerationProjection nvart96p1r0Model :=
+  nvart96p1r0Mapping.statement .procedure "当事人"
+    (decode := nvart96p1r0Mapping.decodeExact "对处理决定或者内部纠纷解决机制处理结果不服的，自收到处理决定或者纠纷处理结果之日起二十一日内申请体育仲裁" "对体育社会组织、运动员管理单位、体育赛事活动组织者的处理决定或者内部纠纷解决机制处理结果不服的，当事人自收到处理决定或者纠纷处理结果之日起二十一日内申请体育仲裁")
+    (prerequisites := ["对体育社会组织、运动员管理单位、体育赛事活动组织者的处理决定或者内部纠纷解决机制处理结果不服"])
+    (proceduralTiming := some "自收到处理决定或者纠纷处理结果之日起二十一日内")
+    (quantityConstraint := some "二十一日")
+
+-- 第 98 条
+@[legal_model] def nvart98p1r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1" "有下列情形之一的，当事人可以自收到仲裁裁决书之日起三十日内向体育仲裁委员会所在地的中级人民法院申请撤销裁决:").literalModel
+    "第 98 条第 1 款/项规范（记录 0）。"
+    "仅核对第 98 条第 1 款/项对应规范。"
+    [.art98p1r0]
+
+@[legal_model] def nvart98p1r0Mapping : LegalModel.EnumerationMapping nvart98p1r0Model :=
+  nvart98p1r0Model.mapSingleExplicit "有下列情形之一的，当事人可以自收到仲裁裁决书之日起三十日内向体育仲裁委员会所在地的中级人民法院申请撤销裁决" [.art98p1r0]
+
+@[norm_projection] def nvart98p1r0Projection : LegalModel.EnumerationProjection nvart98p1r0Model :=
+  nvart98p1r0Mapping.statement .permission "当事人"
+    (decode := nvart98p1r0Mapping.decodeExact "向体育仲裁委员会所在地的中级人民法院申请撤销裁决" "有下列情形之一的，当事人可以自收到仲裁裁决书之日起三十日内向体育仲裁委员会所在地的中级人民法院申请撤销裁决")
+    (prerequisites := ["有法定情形之一的"])
+    (proceduralTiming := some "自收到仲裁裁决书之日起三十日内")
+    (quantityConstraint := some "三十日")
+
+@[legal_model] def nvart98p2r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "2" "人民法院经组成合议庭审查核实裁决有前款规定情形之一的，或者认定裁决违背社会公共利益的，应当裁定撤销。").literalModel
+    "第 98 条第 2 款/项规范（记录 0）。"
+    "仅核对第 98 条第 2 款/项对应规范。"
+    [.art98p2r0]
+
+@[legal_model] def nvart98p2r0Mapping : LegalModel.EnumerationMapping nvart98p2r0Model :=
+  nvart98p2r0Model.mapSingleExplicit "人民法院经组成合议庭审查核实裁决有前款规定情形之一的，或者认定裁决违背社会公共利益的，应当裁定撤销" [.art98p2r0]
+
+@[norm_projection] def nvart98p2r0Projection : LegalModel.EnumerationProjection nvart98p2r0Model :=
+  nvart98p2r0Mapping.statement .authority "人民法院"
+    (decode := nvart98p2r0Mapping.decodeExact "裁定撤销裁决" "人民法院经组成合议庭审查核实裁决有前款规定情形之一的，或者认定裁决违背社会公共利益的，应当裁定撤销")
+    (prerequisites := ["经组成合议庭审查核实裁决有前款规定情形之一的", "或者认定裁决违背社会公共利益的"])
+
+@[legal_model] def nvart98p3r0Model : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "3" "人民法院受理撤销裁决的申请后，认为可以由仲裁庭重新仲裁的，通知仲裁庭在一定期限内重新仲裁，并裁定中止撤销程序。仲裁庭拒绝重新仲裁的，人民法院应当裁定恢复撤销程序。").literalModel
+    "第 98 条第 3 款/项规范（记录 0）。"
+    "仅核对第 98 条第 3 款/项对应规范。"
+    [.art98p3r0]
+
+@[legal_model] def nvart98p3r0Mapping : LegalModel.EnumerationMapping nvart98p3r0Model :=
+  nvart98p3r0Model.mapSingleExplicit "人民法院受理撤销裁决的申请后，认为可以由仲裁庭重新仲裁的，通知仲裁庭在一定期限内重新仲裁，并裁定中止撤销程序。仲裁庭拒绝重新仲裁的，人民法院应当裁定恢复撤销程序"
+  [.art98p3r0]
+
+@[norm_projection] def nvart98p3r0Projection : LegalModel.EnumerationProjection nvart98p3r0Model :=
+  nvart98p3r0Mapping.statement .procedure "人民法院"
+    (decode := nvart98p3r0Mapping.decodeExact "通知仲裁庭在一定期限内重新仲裁，并裁定中止撤销程序；仲裁庭拒绝重新仲裁的，裁定恢复撤销程序" "人民法院受理撤销裁决的申请后，认为可以由仲裁庭重新仲裁的，通知仲裁庭在一定期限内重新仲裁，并裁定中止撤销程序。仲裁庭拒绝重新仲裁的，人民法院应当裁定恢复撤销程序")
+    (prerequisites := ["受理撤销裁决的申请后", "认为可以由仲裁庭重新仲裁"])
+
+@[legal_model] def nvart98p1i1TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.1" "（一）适用法律、法规确有错误的；").literalModel
+    "第 98 条第 1.1 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 98 条第 1.1 项上游抽取截断正文。"
+    [.art98p1i1TruncItem]
+
+@[legal_model] def nvart98p1i1TruncItemMapping : LegalModel.EnumerationMapping nvart98p1i1TruncItemModel :=
+  nvart98p1i1TruncItemModel.mapSingleExplicit "适用法律、法规确有错误的" [.art98p1i1TruncItem]
+
+@[legal_model] def nvart98p1i2TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.2" "（二）裁决的事项不属于体育仲裁受理范围的；").literalModel
+    "第 98 条第 1.2 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 98 条第 1.2 项上游抽取截断正文。"
+    [.art98p1i2TruncItem]
+
+@[legal_model] def nvart98p1i2TruncItemMapping : LegalModel.EnumerationMapping nvart98p1i2TruncItemModel :=
+  nvart98p1i2TruncItemModel.mapSingleExplicit "裁决的事项不属于体育仲裁受理范围的" [.art98p1i2TruncItem]
+
+@[legal_model] def nvart98p1i3TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.3" "（三）仲裁庭的组成或者仲裁的程序违反有关规定，足以影响公正裁决的；").literalModel
+    "第 98 条第 1.3 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 98 条第 1.3 项上游抽取截断正文。"
+    [.art98p1i3TruncItem]
+
+@[legal_model] def nvart98p1i3TruncItemMapping : LegalModel.EnumerationMapping nvart98p1i3TruncItemModel :=
+  nvart98p1i3TruncItemModel.mapSingleExplicit "仲裁庭的组成或者仲裁的程序违反有关规定，足以影响公正裁决的" [.art98p1i3TruncItem]
+
+@[legal_model] def nvart98p1i4TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.4" "（四）裁决所根据的证据是伪造的；").literalModel
+    "第 98 条第 1.4 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 98 条第 1.4 项上游抽取截断正文。"
+    [.art98p1i4TruncItem]
+
+@[legal_model] def nvart98p1i4TruncItemMapping : LegalModel.EnumerationMapping nvart98p1i4TruncItemModel :=
+  nvart98p1i4TruncItemModel.mapSingleExplicit "裁决所根据的证据是伪造的" [.art98p1i4TruncItem]
+
+@[legal_model] def nvart98p1i5TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.5" "（五）对方当事人隐瞒了足以影响公正裁决的证据的；").literalModel
+    "第 98 条第 1.5 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 98 条第 1.5 项上游抽取截断正文。"
+    [.art98p1i5TruncItem]
+
+@[legal_model] def nvart98p1i5TruncItemMapping : LegalModel.EnumerationMapping nvart98p1i5TruncItemModel :=
+  nvart98p1i5TruncItemModel.mapSingleExplicit "对方当事人隐瞒了足以影响公正裁决的证据的" [.art98p1i5TruncItem]
+
+@[legal_model] def nvart98p1i6TruncItemModel : LegalModel (List SportsParticipationNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_025", "2022-06-24"⟩ 98 "1.6" "（六）仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的。").literalModel
+    "第 98 条第 1.6 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 98 条第 1.6 项上游抽取截断正文。"
+    [.art98p1i6TruncItem]
+
+@[legal_model] def nvart98p1i6TruncItemMapping : LegalModel.EnumerationMapping nvart98p1i6TruncItemModel :=
+  nvart98p1i6TruncItemModel.mapSingleExplicit "仲裁员在仲裁该案时有索贿受贿、徇私舞弊、枉法裁决行为的" [.art98p1i6TruncItem]
 
 end CnLaw.Semantics.Sports.Participation
