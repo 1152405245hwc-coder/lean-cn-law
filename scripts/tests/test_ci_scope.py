@@ -490,7 +490,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertLess(national.index(audit), national.index("actions/cache/save@"))
         for step in (core + national).split("      - name:"):
             if any(key in step for key in ("elan", "actions/cache", "lake_cache_key", "--stage core-proofs",
-                                           "--stage departments", "--stage national", "check_semantics_conformance")):
+                                           "--stage departments", "--stage national", "check_semantics_conformance",
+                                           "verify_coverage.py")):
                 self.assertIn("if: steps.changes.outputs.docs_only != 'true'", step)
 
     def test_browser_probe_skip_is_wired_into_both_lanes_and_doc_regressions(self):

@@ -249,9 +249,30 @@ def collect_native_theorems(
     return sorted(public), by_file, set(audited)
 
 
+# Fixed-tree classification and live execution must select the same replay.
+PROPERTY_REPLAY_PATHS = (
+    "tests/judgments/PropertyOvercharge.lean",
+    "Tests/Judgments/PropertyOvercharge.lean",
+)
+
+
 def judgment_replays() -> list[pathlib.Path]:
     directory = ROOT / "scripts" / "judgments"
-    return sorted((p for p in directory.glob("*.lean") if p.is_file()), key=lambda p: p.name)
+    # Path equality need not match the volume's case sensitivity.
+    property_files = [ROOT / rel for rel in PROPERTY_REPLAY_PATHS if (ROOT / rel).is_file()]
+    if len(property_files) > 1:
+        current, legacy = property_files
+        if not current.samefile(legacy):
+            raise RuntimeError("Duplicate PropertyOvercharge.lean replay paths")
+        # A sibling fixture can determine the spelling of tests/ on disk.
+        # The replay directory itself distinguishes Judgments from judgments.
+        property_files = [
+            path for path in property_files if path.parent.name in os.listdir(path.parent.parent)
+        ]
+        if len(property_files) != 1:
+            raise RuntimeError("Ambiguous PropertyOvercharge.lean replay paths")
+    candidates = [*directory.glob("*.lean"), *property_files]
+    return sorted((p for p in candidates if p.is_file()), key=lambda p: p.name)
 
 
 def run_judgment_replays(replays: list[pathlib.Path]) -> None:

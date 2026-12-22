@@ -313,6 +313,15 @@ jobs:
           fi
           CHECKS
 
+      - name: Verify independent-layer coverage, Pairing build & axiom audit (core layer)
+        if: steps.changes.outputs.docs_only != 'true'
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/verify_coverage.py --audit-independent --layer core --check-test-discovery --run-triggered --base "$(git rev-parse HEAD^1)"
+          else
+            python3 scripts/verify_coverage.py --audit-independent --layer core --check-test-discovery --run-triggered --no-base
+          fi
+
       - name: Require all early checks before saving or passing
         if: steps.changes.outputs.docs_only != 'true' && !cancelled()
         env:
@@ -479,6 +488,10 @@ jobs:
           python3 scripts/verify_all.py --stage national
           python3 scripts/verify_all.py --stage norm-verify
           CHECKS
+
+      - name: Verify independent-layer national tools build & axiom audit
+        if: steps.changes.outputs.docs_only != 'true'
+        run: python3 scripts/verify_coverage.py --audit-independent --layer national --no-base
 
       - name: Require national offline regressions before saving or passing
         if: steps.changes.outputs.docs_only != 'true' && !cancelled()
