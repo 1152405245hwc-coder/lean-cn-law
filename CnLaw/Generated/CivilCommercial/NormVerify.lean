@@ -44,7 +44,19 @@ def NormSemanticsPilot.civilCode : CnLawNormVerify.Snapshot :=
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.civilCode CnLawNational.S.CivilCommercial.S001.statute "2021-01-01"
 #guard CnLawNational.S.CivilCommercial.S001.sha256 == "326230a203be22abd8c7f14235a117b80018bbdb9f97288c69f5c0345b9cdbe5"
 
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"1","监护人有下列情形之一的，人民法院根据有关个人或者组织的申请，撤销其监护人资格，安排必要的临时监护措施，并按照最有利于被监护人的原则依法指定监护人："],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,72]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"1.1","（一）实施严重损害被监护人身心健康的行为；"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[3,20]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"1.2","（二）怠于履行监护职责，或者无法履行监护职责且拒绝将监护职责部分或者全部委托给他人，导致被监护人处于危困状态；"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[3,54]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"1.3","（三）实施严重侵害被监护人合法权益的其他行为。"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[3,22]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"2","学校、医疗机构、妇女联合会"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,2],[3,7],[8,13]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"2","本条规定的有关个人、组织包括：其他依法具有监护资格的人，居民委员会、村民委员会、学校、医疗机构、妇女联合会、残疾人联合会、未成年人保护组织、依法设立的老年人组织、民政部门等。"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,86]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",36,0,"3","前款规定的个人和民政部门以外的组织未及时向人民法院申请撤销监护人资格的，民政部门应当向人民法院申请。"],"owners":["CnLaw.Semantics.Social.FamilyViolence.Protection"],"spans":[[0,49]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_03_001","2020-05-28",612,0,"1","出卖人就交付的标的物，负有保证第三人对该标的物不享有任何权利的义务，但是法律另有规定的除外。"],"owners":["CnLaw.Semantics.CivilCommercial.Contracts.SaleTitleDefense"],"spans":[[0,10],[11,33],[34,45]],"unmappedClauses":[]}
 

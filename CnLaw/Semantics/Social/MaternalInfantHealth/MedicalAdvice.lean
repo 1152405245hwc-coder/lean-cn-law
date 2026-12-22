@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -29,17 +30,17 @@ private theorem either (a b : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def diseases : LegalModel (List Disease) :=
-  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-05"⟩ 8 "1"
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1"
        "婚前医学检查包括对下列疾病的检查:"
      methods := [.literal]
      conclusion := "逐项检查三类疾病，不能用某类结果阴性代替其他项目。"
      scopeNote := "只核明列内容，不排除其他检查。"
      supporting := [
-       ⟨LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-05"⟩ 8 "1.1"
+       ⟨LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1.1"
          "（一）严重遗传性疾病；", .relatedProvision, "第一类。"⟩,
-       ⟨LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-05"⟩ 8 "1.2"
+       ⟨LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1.2"
          "（二）指定传染病；", .relatedProvision, "第二类。"⟩,
-       ⟨LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-05"⟩ 8 "1.3"
+       ⟨LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1.3"
          "（三）有关精神病。", .relatedProvision, "第三类。"⟩] },
    [.hereditary, .infectious, .mental]⟩
 
@@ -293,5 +294,238 @@ example :
       (fun s => (s.source.provision.article, s.source.provision.paragraph)) =
     [(8, "1.1"), (8, "1.2"), (8, "1.3"), (18, "1.1"), (18, "1.2"), (18, "1.3")] := by
   rfl
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 8、9、16、17、18、19 条） -/
+
+/-- 第 8、9、16、17、18、19 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive MedicalAdviceNormClause where
+  | art8p1r0
+  | art8p1i1r1
+  | art8p1i2r2
+  | art8p1i3r3
+  | art8p2r0
+  | art9p1r0
+  | art9p1r1
+  | art16p1r0
+  | art16p1r1
+  | art17p1r0
+  | art18p1r0
+  | art18p1i1TruncItem
+  | art18p1i2TruncItem
+  | art18p1i3TruncItem
+  | art19p1r0
+  | art19p2r0
+  deriving DecidableEq
+
+-- 第 8 条
+@[legal_model] def nvart8p1r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1" "婚前医学检查包括对下列疾病的检查:").literalModel
+    "第 8 条第 1 款/项规范（记录 0）。"
+    "仅核对第 8 条第 1 款/项对应规范。"
+    [.art8p1r0]
+
+@[legal_model] def nvart8p1r0Mapping : LegalModel.EnumerationMapping nvart8p1r0Model :=
+  nvart8p1r0Model.mapSingleExplicit "婚前医学检查包括对下列疾病的检查" [.art8p1r0]
+
+@[norm_projection] def nvart8p1r0Projection : LegalModel.EnumerationProjection nvart8p1r0Model :=
+  nvart8p1r0Mapping.statement .composition "婚前医学检查"
+    (decode := nvart8p1r0Mapping.decodeExact "包括对严重遗传性疾病、指定传染病、有关精神病的检查" "婚前医学检查包括对下列疾病的检查")
+
+@[legal_model] def nvart8p1i1r1Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1.1" "（一）严重遗传性疾病；").literalModel
+    "第 8 条第 1.1 款/项规范（记录 1）。"
+    "仅核对第 8 条第 1.1 款/项对应规范。"
+    [.art8p1i1r1]
+
+@[legal_model] def nvart8p1i1r1Mapping : LegalModel.EnumerationMapping nvart8p1i1r1Model :=
+  nvart8p1i1r1Model.mapSingleExplicit "严重遗传性疾病" [.art8p1i1r1]
+
+@[norm_projection] def nvart8p1i1r1Projection : LegalModel.EnumerationProjection nvart8p1i1r1Model :=
+  nvart8p1i1r1Mapping.statement .composition "严重遗传性疾病"
+    (decode := nvart8p1i1r1Mapping.decodeExact "属于婚前医学检查的疾病种类之一" "严重遗传性疾病")
+
+@[legal_model] def nvart8p1i2r2Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1.2" "（二）指定传染病；").literalModel
+    "第 8 条第 1.2 款/项规范（记录 2）。"
+    "仅核对第 8 条第 1.2 款/项对应规范。"
+    [.art8p1i2r2]
+
+@[legal_model] def nvart8p1i2r2Mapping : LegalModel.EnumerationMapping nvart8p1i2r2Model :=
+  nvart8p1i2r2Model.mapSingleExplicit "指定传染病" [.art8p1i2r2]
+
+@[norm_projection] def nvart8p1i2r2Projection : LegalModel.EnumerationProjection nvart8p1i2r2Model :=
+  nvart8p1i2r2Mapping.statement .composition "指定传染病"
+    (decode := nvart8p1i2r2Mapping.decodeExact "属于婚前医学检查的疾病种类之一" "指定传染病")
+
+@[legal_model] def nvart8p1i3r3Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "1.3" "（三）有关精神病。").literalModel
+    "第 8 条第 1.3 款/项规范（记录 3）。"
+    "仅核对第 8 条第 1.3 款/项对应规范。"
+    [.art8p1i3r3]
+
+@[legal_model] def nvart8p1i3r3Mapping : LegalModel.EnumerationMapping nvart8p1i3r3Model :=
+  nvart8p1i3r3Model.mapSingleExplicit "有关精神病" [.art8p1i3r3]
+
+@[norm_projection] def nvart8p1i3r3Projection : LegalModel.EnumerationProjection nvart8p1i3r3Model :=
+  nvart8p1i3r3Mapping.statement .composition "有关精神病"
+    (decode := nvart8p1i3r3Mapping.decodeExact "属于婚前医学检查的疾病种类之一" "有关精神病")
+
+@[legal_model] def nvart8p2r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 8 "2" "经婚前医学检查，医疗保健机构应当出具婚前医学检查证明。").literalModel
+    "第 8 条第 2 款/项规范（记录 0）。"
+    "仅核对第 8 条第 2 款/项对应规范。"
+    [.art8p2r0]
+
+@[legal_model] def nvart8p2r0Mapping : LegalModel.EnumerationMapping nvart8p2r0Model :=
+  nvart8p2r0Model.mapSingleExplicit "经婚前医学检查，医疗保健机构应当出具婚前医学检查证明" [.art8p2r0]
+
+@[norm_projection] def nvart8p2r0Projection : LegalModel.EnumerationProjection nvart8p2r0Model :=
+  nvart8p2r0Mapping.statement .duty "医疗保健机构"
+    (decode := nvart8p2r0Mapping.decodeExact "出具婚前医学检查证明" "经婚前医学检查，医疗保健机构应当出具婚前医学检查证明")
+    (prerequisites := ["经婚前医学检查"])
+
+-- 第 9 条
+@[legal_model] def nvart9p1r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 9 "1" "经婚前医学检查，对患指定传染病在传染期内或者有关精神病在发病期内的，医师应当提出医学意见；").literalModel
+    "第 9 条第 1 款/项规范（记录 0）。"
+    "仅核对第 9 条第 1 款/项对应规范。"
+    [.art9p1r0]
+
+@[legal_model] def nvart9p1r0Mapping : LegalModel.EnumerationMapping nvart9p1r0Model :=
+  nvart9p1r0Model.mapSingleExplicit "经婚前医学检查，对患指定传染病在传染期内或者有关精神病在发病期内的，医师应当提出医学意见" [.art9p1r0]
+
+@[norm_projection] def nvart9p1r0Projection : LegalModel.EnumerationProjection nvart9p1r0Model :=
+  nvart9p1r0Mapping.statement .duty "医师"
+    (decode := nvart9p1r0Mapping.decodeExact "提出医学意见" "经婚前医学检查，对患指定传染病在传染期内或者有关精神病在发病期内的，医师应当提出医学意见")
+    (prerequisites := ["经婚前医学检查，对患指定传染病在传染期内或者有关精神病在发病期内的"])
+
+@[legal_model] def nvart9p1r1Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 9 "1" "准备结婚的男女双方应当暂缓结婚。").literalModel
+    "第 9 条第 1 款/项规范（记录 1）。"
+    "仅核对第 9 条第 1 款/项对应规范。"
+    [.art9p1r1]
+
+@[legal_model] def nvart9p1r1Mapping : LegalModel.EnumerationMapping nvart9p1r1Model :=
+  nvart9p1r1Model.mapSingleExplicit "准备结婚的男女双方应当暂缓结婚" [.art9p1r1]
+
+@[norm_projection] def nvart9p1r1Projection : LegalModel.EnumerationProjection nvart9p1r1Model :=
+  nvart9p1r1Mapping.statement .duty "准备结婚的男女双方"
+    (decode := nvart9p1r1Mapping.decodeExact "暂缓结婚" "准备结婚的男女双方应当暂缓结婚")
+    (prerequisites := ["患指定传染病在传染期内或者有关精神病在发病期内"])
+
+-- 第 16 条
+@[legal_model] def nvart16p1r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 16 "1" "医师发现或者怀疑患严重遗传性疾病的育龄夫妻，应当提出医学意见。").literalModel
+    "第 16 条第 1 款/项规范（记录 0）。"
+    "仅核对第 16 条第 1 款/项对应规范。"
+    [.art16p1r0]
+
+@[legal_model] def nvart16p1r0Mapping : LegalModel.EnumerationMapping nvart16p1r0Model :=
+  nvart16p1r0Model.mapSingleExplicit "医师发现或者怀疑患严重遗传性疾病的育龄夫妻，应当提出医学意见" [.art16p1r0]
+
+@[norm_projection] def nvart16p1r0Projection : LegalModel.EnumerationProjection nvart16p1r0Model :=
+  nvart16p1r0Mapping.statement .duty "医师"
+    (decode := nvart16p1r0Mapping.decodeExact "提出医学意见" "医师发现或者怀疑患严重遗传性疾病的育龄夫妻，应当提出医学意见")
+    (prerequisites := ["发现或者怀疑患严重遗传性疾病的育龄夫妻"])
+
+@[legal_model] def nvart16p1r1Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 16 "1" "育龄夫妻应当根据医师的医学意见采取相应的措施。").literalModel
+    "第 16 条第 1 款/项规范（记录 1）。"
+    "仅核对第 16 条第 1 款/项对应规范。"
+    [.art16p1r1]
+
+@[legal_model] def nvart16p1r1Mapping : LegalModel.EnumerationMapping nvart16p1r1Model :=
+  nvart16p1r1Model.mapSingleExplicit "育龄夫妻应当根据医师的医学意见采取相应的措施" [.art16p1r1]
+
+@[norm_projection] def nvart16p1r1Projection : LegalModel.EnumerationProjection nvart16p1r1Model :=
+  nvart16p1r1Mapping.statement .duty "育龄夫妻"
+    (decode := nvart16p1r1Mapping.decodeExact "根据医师的医学意见采取相应的措施" "育龄夫妻应当根据医师的医学意见采取相应的措施")
+
+-- 第 17 条
+@[legal_model] def nvart17p1r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 17 "1" "经产前检查，医师发现或者怀疑胎儿异常的，应当对孕妇进行产前诊断。").literalModel
+    "第 17 条第 1 款/项规范（记录 0）。"
+    "仅核对第 17 条第 1 款/项对应规范。"
+    [.art17p1r0]
+
+@[legal_model] def nvart17p1r0Mapping : LegalModel.EnumerationMapping nvart17p1r0Model :=
+  nvart17p1r0Model.mapSingleExplicit "经产前检查，医师发现或者怀疑胎儿异常的，应当对孕妇进行产前诊断" [.art17p1r0]
+
+@[norm_projection] def nvart17p1r0Projection : LegalModel.EnumerationProjection nvart17p1r0Model :=
+  nvart17p1r0Mapping.statement .duty "医师"
+    (decode := nvart17p1r0Mapping.decodeExact "对孕妇进行产前诊断" "经产前检查，医师发现或者怀疑胎儿异常的，应当对孕妇进行产前诊断")
+    (prerequisites := ["经产前检查，发现或者怀疑胎儿异常"])
+
+-- 第 18 条
+@[legal_model] def nvart18p1r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 18 "1" "经产前诊断，有下列情形之一的，医师应当向夫妻双方说明情况，并提出终止妊娠的医学意见:").literalModel
+    "第 18 条第 1 款/项规范（记录 0）。"
+    "仅核对第 18 条第 1 款/项对应规范。"
+    [.art18p1r0]
+
+@[legal_model] def nvart18p1r0Mapping : LegalModel.EnumerationMapping nvart18p1r0Model :=
+  nvart18p1r0Model.mapSingleExplicit "经产前诊断，有下列情形之一的，医师应当向夫妻双方说明情况，并提出终止妊娠的医学意见" [.art18p1r0]
+
+@[norm_projection] def nvart18p1r0Projection : LegalModel.EnumerationProjection nvart18p1r0Model :=
+  nvart18p1r0Mapping.statement .duty "医师"
+    (decode := nvart18p1r0Mapping.decodeExact "向夫妻双方说明情况，并提出终止妊娠的医学意见" "经产前诊断，有下列情形之一的，医师应当向夫妻双方说明情况，并提出终止妊娠的医学意见")
+    (prerequisites := ["经产前诊断，有下列情形之一的：胎儿患严重遗传性疾病；胎儿有严重缺陷；因患严重疾病，继续妊娠可能危及孕妇生命安全或者严重危害孕妇健康"])
+
+@[legal_model] def nvart18p1i1TruncItemModel : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 18 "1.1" "（一）胎儿患严重遗传性疾病的；").literalModel
+    "第 18 条第 1.1 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 18 条第 1.1 项上游抽取截断正文。"
+    [.art18p1i1TruncItem]
+
+@[legal_model] def nvart18p1i1TruncItemMapping : LegalModel.EnumerationMapping nvart18p1i1TruncItemModel :=
+  nvart18p1i1TruncItemModel.mapSingleExplicit "胎儿患严重遗传性疾病的" [.art18p1i1TruncItem]
+
+@[legal_model] def nvart18p1i2TruncItemModel : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 18 "1.2" "（二）胎儿有严重缺陷的；").literalModel
+    "第 18 条第 1.2 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 18 条第 1.2 项上游抽取截断正文。"
+    [.art18p1i2TruncItem]
+
+@[legal_model] def nvart18p1i2TruncItemMapping : LegalModel.EnumerationMapping nvart18p1i2TruncItemModel :=
+  nvart18p1i2TruncItemModel.mapSingleExplicit "胎儿有严重缺陷的" [.art18p1i2TruncItem]
+
+@[legal_model] def nvart18p1i3TruncItemModel : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 18 "1.3" "（三）因患严重疾病，继续妊娠可能危及孕妇生命安全或者严重危害孕妇健康的。").literalModel
+    "第 18 条第 1.3 项上游抽取截断原文的本地完整映射。"
+    "仅核对第 18 条第 1.3 项上游抽取截断正文。"
+    [.art18p1i3TruncItem]
+
+@[legal_model] def nvart18p1i3TruncItemMapping : LegalModel.EnumerationMapping nvart18p1i3TruncItemModel :=
+  nvart18p1i3TruncItemModel.mapSingleExplicit "因患严重疾病，继续妊娠可能危及孕妇生命安全或者严重危害孕妇健康的" [.art18p1i3TruncItem]
+
+-- 第 19 条
+@[legal_model] def nvart19p1r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 19 "1" "依照本法规定施行终止妊娠或者结扎手术，应当经本人同意，并签署意见。本人无行为能力的，应当经其监护人同意，并签署意见。").literalModel
+    "第 19 条第 1 款/项规范（记录 0）。"
+    "仅核对第 19 条第 1 款/项对应规范。"
+    [.art19p1r0]
+
+@[legal_model] def nvart19p1r0Mapping : LegalModel.EnumerationMapping nvart19p1r0Model :=
+  nvart19p1r0Model.mapSingleExplicit "依照本法规定施行终止妊娠或者结扎手术，应当经本人同意，并签署意见。本人无行为能力的，应当经其监护人同意，并签署意见" [.art19p1r0]
+
+@[norm_projection] def nvart19p1r0Projection : LegalModel.EnumerationProjection nvart19p1r0Model :=
+  nvart19p1r0Mapping.statement .procedure "本人或监护人"
+    (decode := nvart19p1r0Mapping.decodeExact "施行终止妊娠或者结扎手术应当经本人同意并签署意见；本人无行为能力的，应当经其监护人同意并签署意见" "依照本法规定施行终止妊娠或者结扎手术，应当经本人同意，并签署意见。本人无行为能力的，应当经其监护人同意，并签署意见")
+    (prerequisites := ["依照本法规定施行终止妊娠或者结扎手术"])
+
+@[legal_model] def nvart19p2r0Model : LegalModel (List MedicalAdviceNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_011", "2017-11-04"⟩ 19 "2" "依照本法规定施行终止妊娠或者结扎手术的，接受免费服务。").literalModel
+    "第 19 条第 2 款/项规范（记录 0）。"
+    "仅核对第 19 条第 2 款/项对应规范。"
+    [.art19p2r0]
+
+@[legal_model] def nvart19p2r0Mapping : LegalModel.EnumerationMapping nvart19p2r0Model :=
+  nvart19p2r0Model.mapSingleExplicit "依照本法规定施行终止妊娠或者结扎手术的，接受免费服务" [.art19p2r0]
+
+@[norm_projection] def nvart19p2r0Projection : LegalModel.EnumerationProjection nvart19p2r0Model :=
+  nvart19p2r0Mapping.statement .right "接受终止妊娠或者结扎手术的当事人"
+    (decode := nvart19p2r0Mapping.decodeExact "接受免费服务" "依照本法规定施行终止妊娠或者结扎手术的，接受免费服务")
+    (prerequisites := ["依照本法规定施行终止妊娠或者结扎手术"])
 
 end CnLaw.Semantics.Social.MaternalInfantHealth.MedicalAdvice
