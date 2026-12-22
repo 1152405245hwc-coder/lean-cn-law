@@ -10,6 +10,7 @@
 | 56(2) | 财政部门拟为特定专用资金设户。法律明文与国务院批准有其一即可，但仍须符合国务院规定。主体未确认则待核。 | `budget_account_basis`、`budget_account_actor` |
 | 57(1) | 财政部门拨付须符合法律、行政法规和国务院财政部门的规定，并且及时、足额。即使征收合规，拨付迟延仍不合要求。 | `budget_disbursement_test`、`budget_late_release` |
 | 59(4) | 任何部门、单位或个人未经本级政府财政部门同意，且法律、行政法规均无例外时，本款排除对已入库库款的支配权。有例外只能排除此项否定推论。 | `treasury_control_denial` |
+| 59(4) | 明确未入库时，本句针对已入库库款的禁令不成立，不能由此推得授权。已入库沿用原判定。入库待核时，同意或任一例外已证实则排除此禁令，否则待核。 | `treasury_control_deposit` |
 | 60(1) | 资金已入库，法律、行政法规或国务院决定任一要求退付，即满足首句客观条件。财政部门或其授权机构办理。国务院决定本身不替代第59条的同意或例外。 | `treasury_refund_basis`、`treasury_refund_handler`、`treasury_decision_alone` |
 | 60(1) | 应由财政支出安排且实际退库才构成此项违反。合成测试中，即使国务院决定要求退付，前述违反仍成立，经办义务待核。 | `treasury_expense_substitution`、`treasury_refund_overlap` |
 | 63(1) | 部门、单位截留或动用应上缴的预算收入，任一行为即触及禁令。征收环节合规仍可发生动用。 | `treasury_remittance_breach`、`treasury_collection_before_remittance` |

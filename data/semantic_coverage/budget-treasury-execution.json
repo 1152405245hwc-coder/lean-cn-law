@@ -76,5 +76,11 @@
     "article": "63",
     "module": "CnLaw.Semantics.Economic.Budget.TreasuryExecution",
     "theorem": "CnLaw.Semantics.Budget.TreasuryExecution.treasury_collection_before_remittance"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "59",
+    "module": "CnLaw.Semantics.Economic.Budget.TreasuryExecution",
+    "theorem": "CnLaw.Semantics.Budget.TreasuryExecution.treasury_control_deposit"
   }
 ]

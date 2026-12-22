@@ -106,6 +106,34 @@ theorem treasury_control_denial (c l r : FactStatus) :
       else .undetermined := by
   cases c <;> cases l <;> cases r <;> decide
 
+/-- 只问第59条第4款对已入库库款的限制是否适用。排除该限制不授予支配权。 -/
+@[legal_model] def controlBarForFunds :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := controlBar.reading.source
+     methods := [.literal]
+     conclusion := "明确未入库则本句限制不成立。已入库时沿用库款支配判断。"
+     scopeNote := "仅核本句对已入库库款的限制。入库待核且同意或例外尚未证实时，结论待核。"
+     externalFacts := ["是否已入国库、本级政府财政部门同意、法律另有规定、行政法规另有规定。"] },
+   fun deposited consent statute regulation =>
+     deposited.and (controlBar.expected consent statute regulation)⟩
+
+theorem treasury_control_deposit (d c l r : FactStatus) :
+    controlBarForFunds.expected d c l r =
+      if d = .established then controlBar.expected c l r
+      else if d = .negated ∨ controlBar.expected c l r = .negated then .negated
+      else .undetermined := by
+  dsimp only [controlBarForFunds]
+  generalize controlBar.expected c l r = bar
+  cases d <;> cases bar <;> decide
+
+example :
+    controlBarForFunds.expected .established .negated .negated .negated = .established ∧
+    controlBarForFunds.expected .established .undetermined .negated .negated = .undetermined ∧
+    controlBarForFunds.expected .negated .negated .negated .negated = .negated ∧
+    controlBarForFunds.expected .undetermined .negated .negated .negated = .undetermined ∧
+    controlBarForFunds.expected .undetermined .negated .negated .established = .negated := by
+  decide
+
 /-- 已入库且任一适用依据要求退付，满足首句客观条件。 -/
 @[legal_model] def refundGround :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
