@@ -2070,6 +2070,12 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EmergencyCoercion.rejection_requires_release
 #print axioms CnLaw.Semantics.EmergencyCoercion.return_bound
 #print axioms CnLaw.Semantics.EmergencyCoercion.return_iff
+-- CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits
+#print axioms CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.consequences_iff
+#print axioms CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.immediate_decision_and_night_execution
+#print axioms CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.immediate_grounds
+#print axioms CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.time_breach_iff
+#print axioms CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits.utility_breach_iff
 -- CnLaw.Semantics.Administrative.Enforcement.SubstitutePerformance
 #print axioms CnLaw.Semantics.SubstitutePerformance.duties_discharged_iff
 #print axioms CnLaw.Semantics.SubstitutePerformance.holiday_invariant
@@ -18046,6 +18052,18 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.settlement_limits
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.shared_cap
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.AnnualAssessment.unclassified_iff
+-- CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.annual_failure
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.carry_excluded
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.donation_gate
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.expiry_without_prohibition
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.extension_excluded
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.fresh_zero
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.monthly_failure
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.partly_used
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.quarter_failure
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.settlement_failure
+#print axioms CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.single_year
 -- CnLaw.Semantics.Economic.EnterpriseIncomeTax.ForeignCredit
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.current_and_excess
 #print axioms CnLaw.Semantics.EnterpriseIncomeTax.ForeignCredit.direct_no

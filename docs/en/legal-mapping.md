@@ -27688,6 +27688,26 @@ Classification of other goods and sufficiency of alternatives under Article 47 r
 
 ---
 
+## Does an immediate enforcement decision allow nighttime execution?
+
+The [Administrative Compulsion Law of the PRC](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_c5b6bfc45a5e45ca91b4a1ad2a1d2d93.html) (cn_04_057) was adopted on 2011-06-30 and took effect on 2012-01-01. The agency has the requisite enforcement power.
+
+Module `CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits`, namespace `CnLaw.Semantics.Administrative.Enforcement.ExecutionLimits`.
+
+Evidence of signs of asset concealment during the demand period can justify an immediate decision under Article 37(3). Nighttime execution still requires a separate check for urgency at the time of execution. Even in an emergency, cutting off household electricity to compel compliance falls under Article 43(2).
+
+| Provision | Facts and result | Theorem |
+|---|---|---|
+| Article 37(3) | During the demand period, evidence of signs of either transfer or concealment suffices. If both are ruled out, this paragraph gives no authority even if the timing remains uncertain. | `immediate_grounds` |
+| Article 43(1) | The restriction covers nights and statutory holidays. Urgency lifts this restriction. For known nighttime execution with urgency unresolved, the breach remains unresolved. | `time_breach_iff` |
+| Article 43(2) | Cutting off water, electricity, heating or gas, or another independently established comparable measure, must target residential life and seek to compel performance. A power cut alone does not suffice. | `utility_breach_iff` |
+| Article 61(4)–(5) | Either breach in the same event requires the superior agency or relevant department to order correction. Discipline of a particular person also requires direct supervisory or other direct responsibility. | `consequences_iff` |
+| Articles 37, 43 and 61 | Authority to decide immediately and nighttime urgency are separate. Urgency does not excuse household electricity cuts to compel compliance. | `immediate_decision_and_night_execution` |
+
+Each result can be established, ruled out or unresolved. A proven method violation with personal responsibility unresolved requires correction while individual discipline remains unresolved. Ruling out both grounds leaves other grounds, the particular sanction and its implementation outside this inquiry.
+
+---
+
 ## Commercial cryptography in procurement, foreign trade and regulatory oversight
 
 Module `CnLaw.Semantics.Administrative.Cryptography.CommercialOversight`, namespace `CnLaw.Semantics.Cryptography.CommercialOversight`.
@@ -33736,6 +33756,32 @@ New module `CnLaw.Semantics.Economic.ElectricPower.Billing`, theorem namespace `
 | 62(2), backfill | [#1771](https://github.com/lean-cn-law/lean-cn-law/pull/1771) checked the mandatory fine for officially phased-out equipment and technology in power construction. Range 1 to 5,000,000 fen, with 0 an omission. | `CnLaw.Semantics.FixedFine.ElectricityEquipment.admissible_iff`, `edges1` |
 
 Article 44(2) points to separate measures for locally financed projects. Articles 17 and 84 of the [Electricity Supply Business Rules](https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=20347), effective 2024-06-01, provide context on non-grid suppliers and metering. The model derives no surcharge exception from departmental rules. Legal review should address overlap with listed acts and calculation of unlawful collections. No legislative defect is claimed.
+
+---
+
+## Enterprise income tax carryovers and filing deadlines
+
+[Statutory text](https://fgk.chinatax.gov.cn/zcfgk/c100009/c5193018/content.html) (edition effective 2018-12-29, `cn_05_040`)
+
+Module and namespace: `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence`.
+
+Separate a prohibition on deductions from expiry of the carryover period and exhaustion of the cap. The proofs also distinguish a failed qualification from missing evidence and an unknown filing cycle from a missed deadline.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 9](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L14) | The new allocation vanishes exactly when no new amount is claimed or the cap is exhausted. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.fresh_zero` |
+| [Art. 9](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L19) | A positive but partial allocation requires prior claims below the cap and combined claims above it. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.partly_used` |
+| [Art. 10](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L25) | Eligibility defeats this prohibition. Carryover also requires a subsequent year within three years. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.donation_gate` |
+| [Art. 9](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L31) | Ineligibility, the original year or more than three elapsed years rules out this carryover. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.carry_excluded` |
+| [Art. 10](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L37) | Expiry excludes carryover without establishing that the donation is prohibited. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.expiry_without_prohibition` |
+| [Art. 18](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L43) | Exclusion in years six through ten requires ruling out every eligible qualification year. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.extension_excluded` |
+| [Art. 18](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L62) | For a 2013 loss only the 2018 qualification can affect a use in years six to ten. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.single_year` |
+| [Art. 54](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L68) | Only an observed monthly delay beyond fifteen days fails the monthly deadline. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.monthly_failure` |
+| [Art. 54](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L72) | The quarterly route uses only the days following quarter end. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.quarter_failure` |
+| [Art. 54](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L76) | Completion in the sixth or a later month fails the ordinary annual deadline. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.annual_failure` |
+| [Art. 55](../../CnLaw/Semantics/Economic/EnterpriseIncomeTax/AnnualAssessmentEvidence.lean#L80) | The status selects sixty days or five months. Neither applies by default if cessation is unresolved. | `CnLaw.Semantics.Economic.EnterpriseIncomeTax.AnnualAssessmentEvidence.settlement_failure` |
+
+Profit, qualifying donations and unused amounts are supplied under the existing model. The ten-year route covers only the stated preferential policy. The tests check deadlines, leaving payment, extensions and special exceptions outside scope.
 
 ---
 
