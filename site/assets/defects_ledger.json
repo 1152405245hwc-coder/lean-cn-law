@@ -11,35 +11,35 @@
     }
   },
   "summary": {
-    "total_deduplicated": 744,
+    "total_deduplicated": 769,
     "confirmed_total": 16,
     "confirmed_by_taxonomy": {
       "legislativeDefect": 4,
       "interpretiveGap": 7,
       "constructiveLeave": 5
     },
-    "candidate_to_review_total": 728,
-    "candidate_with_lean_proof": 518,
+    "candidate_to_review_total": 753,
+    "candidate_with_lean_proof": 543,
     "candidate_doctrinal_only": 210,
-    "total_with_lean_proof": 534,
-    "review_progress_pct": 2.15,
+    "total_with_lean_proof": 559,
+    "review_progress_pct": 2.08,
     "raw_channel_counts": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 36,
       "national_static_300": 137,
-      "deep_semantics_exposed": 56,
+      "deep_semantics_exposed": 85,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
-    "raw_total_before_dedup": 819,
-    "deduplicated_merged_count": 75,
+    "raw_total_before_dedup": 848,
+    "deduplicated_merged_count": 79,
     "channel_dedup_presence": {
       "core_deep_audit": 22,
       "national_semantic_300": 393,
       "national_z3_300": 32,
       "national_static_300": 134,
-      "deep_semantics_exposed": 50,
+      "deep_semantics_exposed": 77,
       "admin_regs_z3": 95,
       "ji_static_audit": 80
     },
@@ -49,8 +49,8 @@
     "admin_regs_z3_proved_raw": 95,
     "ji_static_proved_raw": 71,
     "ji_static_mechanical_raw": 9,
-    "deep_semantics_exposed_scanned": 56,
-    "deep_semantics_exposed_new_unique": 28
+    "deep_semantics_exposed_scanned": 85,
+    "deep_semantics_exposed_new_unique": 53
   },
   "by_department": [
     {
@@ -71,10 +71,10 @@
       "slug": "constitutional-related",
       "issue_number": 442,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
-      "total": 45,
+      "total": 49,
       "confirmed": 0,
-      "candidate_to_review": 45,
-      "candidate_with_lean_proof": 40,
+      "candidate_to_review": 49,
+      "candidate_with_lean_proof": 44,
       "candidate_doctrinal_only": 5
     },
     {
@@ -83,10 +83,10 @@
       "slug": "civil-commercial",
       "issue_number": 443,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
-      "total": 183,
+      "total": 188,
       "confirmed": 11,
-      "candidate_to_review": 172,
-      "candidate_with_lean_proof": 103,
+      "candidate_to_review": 177,
+      "candidate_with_lean_proof": 108,
       "candidate_doctrinal_only": 69
     },
     {
@@ -95,10 +95,10 @@
       "slug": "administrative",
       "issue_number": 444,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
-      "total": 164,
+      "total": 166,
       "confirmed": 0,
-      "candidate_to_review": 164,
-      "candidate_with_lean_proof": 118,
+      "candidate_to_review": 166,
+      "candidate_with_lean_proof": 120,
       "candidate_doctrinal_only": 46
     },
     {
@@ -107,10 +107,10 @@
       "slug": "economic",
       "issue_number": 445,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
-      "total": 169,
+      "total": 173,
       "confirmed": 2,
-      "candidate_to_review": 167,
-      "candidate_with_lean_proof": 122,
+      "candidate_to_review": 171,
+      "candidate_with_lean_proof": 126,
       "candidate_doctrinal_only": 45
     },
     {
@@ -119,10 +119,10 @@
       "slug": "social",
       "issue_number": 446,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
-      "total": 37,
+      "total": 39,
       "confirmed": 3,
-      "candidate_to_review": 34,
-      "candidate_with_lean_proof": 25,
+      "candidate_to_review": 36,
+      "candidate_with_lean_proof": 27,
       "candidate_doctrinal_only": 9
     },
     {
@@ -131,10 +131,10 @@
       "slug": "ecological-environment",
       "issue_number": 447,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
-      "total": 76,
+      "total": 82,
       "confirmed": 0,
-      "candidate_to_review": 76,
-      "candidate_with_lean_proof": 51,
+      "candidate_to_review": 82,
+      "candidate_with_lean_proof": 57,
       "candidate_doctrinal_only": 25
     },
     {
@@ -143,10 +143,10 @@
       "slug": "criminal",
       "issue_number": 448,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/448",
-      "total": 17,
+      "total": 18,
       "confirmed": 0,
-      "candidate_to_review": 17,
-      "candidate_with_lean_proof": 15,
+      "candidate_to_review": 18,
+      "candidate_with_lean_proof": 16,
       "candidate_doctrinal_only": 2
     },
     {
@@ -155,10 +155,10 @@
       "slug": "procedural",
       "issue_number": 449,
       "issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/449",
-      "total": 52,
+      "total": 53,
       "confirmed": 0,
-      "candidate_to_review": 52,
-      "candidate_with_lean_proof": 43,
+      "candidate_to_review": 53,
+      "candidate_with_lean_proof": 44,
       "candidate_doctrinal_only": 9
     }
   ],
@@ -405,10 +405,12 @@
       "lean_file": "CnLaw/Semantics/CivilCommercial/Company/Basic.lean",
       "lean_files": [
         "CnLaw/Semantics/CivilCommercial/Company/Basic.lean",
+        "CnLaw/Semantics/CivilCommercial/Company/GeneralProvisions.lean",
         "CnLaw/Findings/NationalAudit/CivilCommercial.lean"
       ],
       "lean_theorems": [
         "CnLaw.Findings.NationalAudit.CivilCommercial.company_art15_one_person_llc_guarantee_unsat",
+        "CnLaw.Semantics.CivilCommercial.CompanyLawGeneralAndGovernance.GeneralProvisions.art15_all_interested_recusal_deadlock",
         "CnLaw.Semantics.CompanyLaw.art15_empty_eligible_impossible"
       ],
       "source_channels": [
@@ -428,6 +430,10 @@
         {
           "channel": "deep_semantics_exposed",
           "id": "62a316a07693"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "8ab8728300fb"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%AC%E5%8F%B8%E6%B3%95%E3%80%8B%E7%AC%AC%E5%8D%81%E4%BA%94%E6%9D%A1%E7%AC%AC%E4%B8%89%E6%AC%BE%EF%BC%88%E8%81%94%E5%8A%A8%E3%80%8A%E6%B0%91%E6%B3%95%E5%85%B8%E6%8B%85%E4%BF%9D%E5%88%B6%E5%BA%A6%E8%A7%A3%E9%87%8A%E3%80%8B%E7%AC%AC%E5%8D%81%E6%9D%A1%EF%BC%89%20%287656e5a94321%29",
@@ -561,9 +567,11 @@
       "lean_file": "CnLaw/Semantics/CivilCommercial/Company/Basic.lean",
       "lean_files": [
         "CnLaw/Semantics/CivilCommercial/Company/Basic.lean",
+        "CnLaw/Semantics/CivilCommercial/Company/LegalLiabilityAndSupplementary.lean",
         "CnLaw/Findings/NationalZ3Discoveries.lean"
       ],
       "lean_theorems": [
+        "CnLaw.Semantics.CivilCommercial.CompanyLawPart2.LegalLiabilityAndSupplementary.art252_serious_penalty_inversion_cliff",
         "CnLaw.Semantics.CompanyLaw.art252_ceiling_inversion",
         "CnLaw.Semantics.CompanyLaw.art252_disjoint_penalty_inversion",
         "CnLaw.Semantics.NationalZ3Discoveries.company_art252_complete_interval_inversion_witness",
@@ -592,6 +600,10 @@
         {
           "channel": "deep_semantics_exposed",
           "id": "39dd3280e996"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "d0e8ce5ddf46"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%AC%E5%8F%B8%E6%B3%95%E3%80%8B%E7%AC%AC%E4%BA%8C%E7%99%BE%E4%BA%94%E5%8D%81%E4%BA%8C%E6%9D%A1%20%28d96e747381f7%29",
@@ -1224,6 +1236,138 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%80%89%E4%B8%BE%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%8E%BF%E7%BA%A7%E4%BB%A5%E4%B8%8A%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E7%9A%84%E5%8A%9E%E6%B3%95%E3%80%8B%E7%AC%AC18%E6%9D%A1%E3%80%81%E7%AC%AC19%E6%9D%A1%E3%80%81%E7%AC%AC20%E6%9D%A1%20%289a37cbf1e3f2%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Constitutional.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:12a044662dd0",
+      "primary_id": "12a044662dd0",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法",
+      "articles": [
+        29
+      ],
+      "citation_zh": "《中国人民解放军选举全国人民代表大会和县级以上地方各级人民代表大会代表的办法》第29条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "deadlock_or_contradiction",
+      "topic_label_zh": "逻辑矛盾、程序死锁或顺位循环",
+      "topic_label_en": "Logical Contradiction, Deadlock, or Cycle",
+      "priority": "high",
+      "title_zh": "第 29 条全称门槛刻画、分母分化与平票否决定理： 全称刻画直接选举与间接选举的通过充要条件，同时给出 100 名选民中 60 人参投得 31 票的分母分化见证与任意 k…",
+      "summary_zh": "第 29 条全称门槛刻画、分母分化与平票否决定理： 全称刻画直接选举与间接选举的通过充要条件，同时给出 100 名选民中 60 人参投得 31 票的分母分化见证与任意 k > 0 平票否决。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "选举日的十五日以前 / 七日以前",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/PlaElection/NominationAndVoting.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/PlaElection/NominationAndVoting.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Constitutional.PlaElection.NominationAndVoting.art29_direct_vs_indirect_divergence_and_tie_deadlock"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "12a044662dd0"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E5%86%9B%E9%80%89%E4%B8%BE%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%8E%BF%E7%BA%A7%E4%BB%A5%E4%B8%8A%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E7%9A%84%E5%8A%9E%E6%B3%95%E3%80%8B%E7%AC%AC29%E6%9D%A1%20%2812a044662dd0%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/PlaElection/NominationAndVoting.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:a8862198ac88",
+      "primary_id": "a8862198ac88",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "全国人民代表大会和地方各级人民代表大会代表法",
+      "articles": [
+        2
+      ],
+      "citation_zh": "《全国人民代表大会和地方各级人民代表大会代表法》第2条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "任期起止多解释分歧定理：当下届第一次会议晚于公历五年周年召开（例如 2023-03-05 至 2028-03-10，查 2028-03-06）， 事件止点读法与公历五年读…",
+      "summary_zh": "任期起止多解释分歧定理：当下届第一次会议晚于公历五年周年召开（例如 2023-03-05 至 2028-03-10，查 2028-03-06）， 事件止点读法与公历五年读法在共同有效域上严格分歧（DisagreeOn）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "从本届第一次会议开始到下届第一次会议为止",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/Deputies/DeputiesFoundations.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/Deputies/DeputiesFoundations.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesFoundations.art2_term_readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "a8862198ac88"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E6%B3%95%E3%80%8B%E7%AC%AC2%E6%9D%A1%20%28a8862198ac88%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/Deputies/DeputiesFoundations.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:9ab95d10f733",
+      "primary_id": "9ab95d10f733",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "全国人民代表大会和地方各级人民代表大会代表法",
+      "articles": [
+        51
+      ],
+      "citation_zh": "《全国人民代表大会和地方各级人民代表大会代表法》第51条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第51条第2款延期主体解释分歧定理（限全国《代表法》文本本身）：当建议“涉及面广、处理难度大”但未经交办机关核准，于交办后第4个月答复时， 承办机关自判读法认定按期，交办…",
+      "summary_zh": "第51条第2款延期主体解释分歧定理（限全国《代表法》文本本身）：当建议“涉及面广、处理难度大”但未经交办机关核准，于交办后第4个月答复时， 承办机关自判读法认定按期，交办机关核准读法认定逾期，两读法严格分歧（DisagreeOn）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "委员长会议/主任会议通过 + 通报 + 公布",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/Deputies/DeputiesGuaranteesSupervision.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/Deputies/DeputiesGuaranteesSupervision.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Constitutional.DeputiesAndRegionalAutonomy.DeputiesGuaranteesSupervision.art51_extension_authority_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "9ab95d10f733"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%85%A8%E5%9B%BD%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E5%92%8C%E5%9C%B0%E6%96%B9%E5%90%84%E7%BA%A7%E4%BA%BA%E6%B0%91%E4%BB%A3%E8%A1%A8%E5%A4%A7%E4%BC%9A%E4%BB%A3%E8%A1%A8%E6%B3%95%E3%80%8B%E7%AC%AC51%E6%9D%A1%20%289ab95d10f733%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/Deputies/DeputiesGuaranteesSupervision.lean"
     },
     {
       "id": "national_semantic_300:3445ae7e141a",
@@ -2486,6 +2630,51 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Constitutional.lean"
     },
     {
+      "id": "deep_semantics_exposed:526a99daf7d9",
+      "primary_id": "526a99daf7d9",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "香港特别行政区维护国家安全法",
+      "articles": [
+        20,
+        21
+      ],
+      "citation_zh": "《香港特别行政区维护国家安全法》第20条、第21条",
+      "department": "宪法相关法",
+      "department_en": "Constitutional-Related Law",
+      "topic_class": "arithmetic_or_penalty_inversion",
+      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
+      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
+      "priority": "high",
+      "title_zh": "跨条文法定刑端点对照定理（第 20 条第 2 款 vs 第 21 条）： 1. 煽动/资助情节严重（第 21 条）法定最低刑 5 年严格高于实行分裂国家罪“积极参加”（第…",
+      "summary_zh": "跨条文法定刑端点对照定理（第 20 条第 2 款 vs 第 21 条）： 1. 煽动/资助情节严重（第 21 条）法定最低刑 5 年严格高于实行分裂国家罪“积极参加”（第 20 条第 2 款）最低刑 3 年（两档 5–10 年与 3–10 年存在交集，端点差不推出个案必然倒挂）； 2. 煽动/资助情节较轻（第 21 条）法定最高刑 5 年严格高于实行分裂国家罪“其他参加”（第 20 条第 2 款）最高刑 3 年。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Constitutional/HongKongNationalSecurity/OffencesAndPenalties.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Constitutional/HongKongNationalSecurity/OffencesAndPenalties.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Constitutional.HongKongNationalSecurity.OffencesAndPenalties.art20_art21_sentencing_floor_and_ceiling_inversion"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "526a99daf7d9"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/442",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E9%A6%99%E6%B8%AF%E7%89%B9%E5%88%AB%E8%A1%8C%E6%94%BF%E5%8C%BA%E7%BB%B4%E6%8A%A4%E5%9B%BD%E5%AE%B6%E5%AE%89%E5%85%A8%E6%B3%95%E3%80%8B%E7%AC%AC20%E6%9D%A1%E3%80%81%E7%AC%AC21%E6%9D%A1%20%28526a99daf7d9%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Constitutional/HongKongNationalSecurity/OffencesAndPenalties.lean"
+    },
+    {
       "id": "admin_regs_z3:0e74159fe768",
       "primary_id": "0e74159fe768",
       "review_bucket": "candidate_to_review",
@@ -2867,11 +3056,13 @@
       "quote": "并处违法所得一倍以上五倍以下的罚款；没有违法所得或者违法所得不足五万元的，处五万元以上三十万元以下的罚款。",
       "official_url": "https://github.com/lexifina/china-law/blob/8cfb75cfc5f3fb8a27e225d57c8d5203f5c9c90f/法律/保险法/第159条.md",
       "has_lean_proof": true,
-      "lean_file": "CnLaw/Findings/NationalSweepDiscoveries.lean",
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Insurance/LegalLiabilityPart1.lean",
       "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Insurance/LegalLiabilityPart1.lean",
         "CnLaw/Findings/NationalSweepDiscoveries.lean"
       ],
       "lean_theorems": [
+        "CnLaw.Semantics.CivilCommercial.InsuranceLawDisjoint.LegalLiabilityPart1.art159_non_monotonic_fine_ceiling_cliff",
         "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_ceiling_inversion_witness",
         "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_inversion_band",
         "CnLaw.Semantics.NationalSweepDiscoveries.insurance_art159_patchA_monotone",
@@ -2879,7 +3070,8 @@
       ],
       "source_channels": [
         "national_semantic_300",
-        "national_z3_300"
+        "national_z3_300",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
@@ -2889,12 +3081,16 @@
         {
           "channel": "national_z3_300",
           "id": "e7d0c899d5f8"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "966225f4be72"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%BF%9D%E9%99%A9%E6%B3%95%E3%80%8B%E7%AC%AC159%E6%9D%A1%20%2884c069e2e307%29",
-      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalSweepDiscoveries.lean"
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Insurance/LegalLiabilityPart1.lean"
     },
     {
       "id": "admin_regs_z3:1b920dd8fe22",
@@ -3565,6 +3761,50 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/CivilCommercial.lean"
     },
     {
+      "id": "deep_semantics_exposed:df9512e68970",
+      "primary_id": "df9512e68970",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "农村集体经济组织法",
+      "articles": [
+        42
+      ],
+      "citation_zh": "《农村集体经济组织法》第42条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "threshold_or_boundary_gap",
+      "topic_label_zh": "临界点真空或边界重叠",
+      "topic_label_en": "Threshold Gap or Overlap",
+      "priority": "high",
+      "title_zh": "反隐藏冲突核心缺陷定理（总账线索 fb163c0d6415）： 由于第 40 条仅授权“可以”量化而未设强制义务，对任意拥有 k ≥ 1 名成员且尚未量化（全部份额为 0…",
+      "summary_zh": "反隐藏冲突核心缺陷定理（总账线索 fb163c0d6415）： 由于第 40 条仅授权“可以”量化而未设强制义务，对任意拥有 k ≥ 1 名成员且尚未量化（全部份额为 0）的组织， 只要当年存在任意正的可分配收益（reserveFen < annualIncomeFen），第 42 条字面分配恒返回 none，无法计算出任何成员的可分配金额。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "组织未行使第 40 条任意性量化权（份额和为零）时，第 42 条字面分配分母为零而无法执行",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectivePropertyAndDistribution.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectivePropertyAndDistribution.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectivePropertyAndDistribution.art42_unquantified_zero_denominator_gap"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "df9512e68970"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95%E3%80%8B%E7%AC%AC42%E6%9D%A1%20%28df9512e68970%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectivePropertyAndDistribution.lean"
+    },
+    {
       "id": "national_semantic_300:ca75a9afa105",
       "primary_id": "ca75a9afa105",
       "review_bucket": "candidate_to_review",
@@ -3587,27 +3827,122 @@
       "quote": "十名以上具有完全民事行为能力的农村集体经济组织成员可以书面请求监事会或者监事向人民法院提起诉讼。",
       "official_url": "",
       "has_lean_proof": true,
-      "lean_file": "CnLaw/Findings/NationalAudit/CivilCommercial.lean",
+      "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectiveSupportAndRemedies.lean",
       "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectiveSupportAndRemedies.lean",
         "CnLaw/Findings/NationalAudit/CivilCommercial.lean"
       ],
       "lean_theorems": [
         "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art60_patched_always_satisfiable",
-        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art60_small_org_unsat"
+        "CnLaw.Findings.NationalAudit.CivilCommercial.ruralCollective_art60_small_org_unsat",
+        "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CollectiveSupportAndRemedies.art60_small_org_deadlock"
       ],
       "source_channels": [
-        "national_semantic_300"
+        "national_semantic_300",
+        "deep_semantics_exposed"
       ],
       "source_ids": [
         {
           "channel": "national_semantic_300",
           "id": "ca75a9afa105"
+        },
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "e53b66a144db"
         }
       ],
       "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E6%9D%91%E9%9B%86%E4%BD%93%E7%BB%8F%E6%B5%8E%E7%BB%84%E7%BB%87%E6%B3%95%E3%80%8B%E7%AC%AC60%E6%9D%A1%20%28ca75a9afa105%29",
-      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/CivilCommercial.lean"
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CollectiveSupportAndRemedies.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:cd45782205d1",
+      "primary_id": "cd45782205d1",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "农民专业合作社法",
+      "articles": [
+        19
+      ],
+      "citation_zh": "《农民专业合作社法》第19条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "解释分歧证明（待法学复核）：对年满十六周岁未满十八周岁非以自己劳动收入为主要生活来源的限制民事行为能力公民， 第 19 条第 1 款字面读法认可其具备“民事行为能力”，而…",
+      "summary_zh": "解释分歧证明（待法学复核）：对年满十六周岁未满十八周岁非以自己劳动收入为主要生活来源的限制民事行为能力公民， 第 19 条第 1 款字面读法认可其具备“民事行为能力”，而“完全民事行为能力”限缩读法予以否定。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "10% 与 51 人取大值之严格参考口径",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art19_limitedCapacity_citizen_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "cd45782205d1"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E6%B0%91%E4%B8%93%E4%B8%9A%E5%90%88%E4%BD%9C%E7%A4%BE%E6%B3%95%E3%80%8B%E7%AC%AC19%E6%9D%A1%20%28cd45782205d1%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:a32942f9ef5f",
+      "primary_id": "a32942f9ef5f",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "农民专业合作社法",
+      "articles": [
+        32
+      ],
+      "citation_zh": "《农民专业合作社法》第32条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第 32 条第 2 款 600 人与 609 人复验及双口径分歧定理： - n = 600 与 n = 609 均可设立代表大会，无例外法定最低人数均为 51，10% 向…",
+      "summary_zh": "第 32 条第 2 款 600 人与 609 人复验及双口径分歧定理： - n = 600 与 n = 609 均可设立代表大会，无例外法定最低人数均为 51，10% 向下取整参考人数均为 60， 取大值严格参考口径均为 60，且 floorOverridesTenPercent = false； - 600 人选 59 名代表（及 609 人选 59 名代表）均满足法定 51 人底线（literalStatutoryFloorMet = true）， 但不满足 max (n / 10) 51 严格参考口径（strictMaxGuidelineMet = false），两项 unverified 候选读法构成非空真 Interpretation.DisagreeOn。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "10% 与 51 人取大值之严格参考口径",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.CivilCommercial.RuralCollectiveAndCooperatives.CooperativeMembersAndGovernance.art32_600_and_609_floor_vs_guideline_verification"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "a32942f9ef5f"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%86%9C%E6%B0%91%E4%B8%93%E4%B8%9A%E5%90%88%E4%BD%9C%E7%A4%BE%E6%B3%95%E3%80%8B%E7%AC%AC32%E6%9D%A1%20%28a32942f9ef5f%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/RuralCollectiveAndCooperatives/CooperativeMembersAndGovernance.lean"
     },
     {
       "id": "national_semantic_300:8c6028280338",
@@ -3809,6 +4144,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%95%86%E4%B8%9A%E9%93%B6%E8%A1%8C%E6%B3%95%E3%80%8B%E7%AC%AC79%E6%9D%A1%20%28b70f215efcf9%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalZ3Discoveries.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:b911e37caaf5",
+      "primary_id": "b911e37caaf5",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "商标法",
+      "articles": [
+        12
+      ],
+      "citation_zh": "《商标法》第12条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "arithmetic_or_penalty_inversion",
+      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
+      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
+      "priority": "high",
+      "title_zh": "重大纯内核反例定理（《规范商标申请注册行为若干规定》第 12 条罚则上限非单调倒挂）： 1. 全称倒挂区间定理：对任意正违法所得 g 满足 0 < g 且 3 * g <…",
+      "summary_zh": "重大纯内核反例定理（《规范商标申请注册行为若干规定》第 12 条罚则上限非单调倒挂）： 1. 全称倒挂区间定理：对任意正违法所得 g 满足 0 < g 且 3 * g < 1,000,000 （即 0.01 元 至 3,333.33 元，横跨 1 分 至 333,333 分 全部 333,333 个整数分点）， 有违法所得时的法定罚款上限严格低于无违法所得时的 10,000 元（1,000,000 分）上限！ 2. 具体实证反例： - 无违法所得（0 元）：罚款上限 = 10,000 元（1,000,000 分）； - 违法所得 0.01 元（1 分）：罚款上限骤降至 0.03 元（3 分），倒挂幅度逾 33 万倍； - 违法所得 1,000 元（100,000 分）：罚款上限仅为 3,000 元（300,000 分），反而比无违法所得轻 7,000 元！",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "有违法所得的，可以处违法所得三倍最高不超过三万元的罚款；没有违法所得的，可以处一万元以下的罚款",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/TrademarkLaw/ProtectionAndLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/TrademarkLaw/ProtectionAndLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.CivilCommercial.TrademarkLaw.ProtectionAndLiability.samr_order17_art12_fine_ceiling_inversion_universal"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "b911e37caaf5"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%95%86%E6%A0%87%E6%B3%95%E3%80%8B%E7%AC%AC12%E6%9D%A1%20%28b911e37caaf5%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/TrademarkLaw/ProtectionAndLiability.lean"
     },
     {
       "id": "national_semantic_300:427da2cbf41c",
@@ -5604,6 +5983,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%95%86%E6%B3%95%E3%80%8B%E7%AC%AC189%E6%9D%A1%E3%80%81%E7%AC%AC190%E6%9D%A1%E3%80%81%E7%AC%AC192%E6%9D%A1%20%28c26304359f8d%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/CivilCommercial.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:b6b04414360b",
+      "primary_id": "b6b04414360b",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "海商法",
+      "articles": [
+        219
+      ],
+      "citation_zh": "《海商法》第219条",
+      "department": "民法商法",
+      "department_en": "Civil & Commercial Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "分歧见证：财产限额 1000，人身伤亡差额 500，港口工程 600，其余请求 0",
+      "summary_zh": "分歧见证：财产限额 1000，人身伤亡差额 500，港口工程 600，其余请求 0。 读法甲按 500 : 600 给人身差额 454；读法乙先扣 600，余额 400 全归人身差额。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/CivilCommercial/Maritime/Limitation.lean",
+      "lean_files": [
+        "CnLaw/Semantics/CivilCommercial/Maritime/Limitation.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Maritime.Limitation.readings_diverge"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "b6b04414360b"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/443",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%95%86%E6%B3%95%E3%80%8B%E7%AC%AC219%E6%9D%A1%20%28b6b04414360b%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/CivilCommercial/Maritime/Limitation.lean"
     },
     {
       "id": "national_semantic_300:4ec24114cbd0",
@@ -8241,6 +8664,51 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Administrative.lean"
     },
     {
+      "id": "deep_semantics_exposed:2396f196327b",
+      "primary_id": "2396f196327b",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "护照法",
+      "articles": [
+        17,
+        73
+      ],
+      "citation_zh": "《护照法》第17条、第73条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "纯内核跨法多解释分歧定理（cn_04_048 第17条 × cn_04_058 第73条）： 1. 在“骗取中国护照且情节严重（尚不构成犯罪）”适用域上，两现行开放解释严…",
+      "summary_zh": "纯内核跨法多解释分歧定理（cn_04_048 第17条 × cn_04_058 第73条）： 1. 在“骗取中国护照且情节严重（尚不构成犯罪）”适用域上，两现行开放解释严格 DisagreeOn； 2. 既无法得出“跨解释稳健地可处拘留或超5,000元罚款”，也无法得出“跨解释稳健地仅限5,000元以下罚款”。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "弄虚作假骗取护照且情节严重",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/ExitEntryAndPassport/PassportAdministration.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/ExitEntryAndPassport/PassportAdministration.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Administrative.ExitEntryAndPassport.PassportAdministration.art17_vs_art73_cross_law_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "2396f196327b"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%8A%A4%E7%85%A7%E6%B3%95%E3%80%8B%E7%AC%AC17%E6%9D%A1%E3%80%81%E7%AC%AC73%E6%9D%A1%20%282396f196327b%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/ExitEntryAndPassport/PassportAdministration.lean"
+    },
+    {
       "id": "national_semantic_300:61ef340a68b7",
       "primary_id": "61ef340a68b7",
       "review_bucket": "candidate_to_review",
@@ -9526,6 +9994,51 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E4%B8%8A%E8%88%AA%E8%A1%8C%E8%AD%A6%E5%91%8A%E5%92%8C%E8%88%AA%E8%A1%8C%E9%80%9A%E5%91%8A%E7%AE%A1%E7%90%86%E8%A7%84%E5%AE%9A%E3%80%8B%EF%BC%881993-02-01%EF%BC%89%E7%AC%AC21%E6%9D%A1%E7%AC%AC1%E6%AC%BE%20%C3%97%20%E3%80%8A%E8%A1%8C%E6%94%BF%E5%A4%8D%E8%AE%AE%E6%B3%95%E3%80%8B%EF%BC%882024-01-01%EF%BC%89%E7%AC%AC20%E6%9D%A1%20%2851767c42fd94%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/AdminRegsZ3Discoveries.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:af44ad9b52a4",
+      "primary_id": "af44ad9b52a4",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "海关法",
+      "articles": [
+        82,
+        84
+      ],
+      "citation_zh": "《海关法》第82条、第84条",
+      "department": "行政法",
+      "department_en": "Administrative Law",
+      "topic_class": "arithmetic_or_penalty_inversion",
+      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
+      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
+      "priority": "high",
+      "title_zh": "第 84 条 vs 第 82 条第 2 款非刑事走私“帮助犯必处罚款 vs 正犯裁量罚款”罚则倒挂定理： 在均尚不构成犯罪的行政处罚情形下： - 第 82 条第 2 款对…",
+      "summary_zh": "第 84 条 vs 第 82 条第 2 款非刑事走私“帮助犯必处罚款 vs 正犯裁量罚款”罚则倒挂定理： 在均尚不构成犯罪的行政处罚情形下： - 第 82 条第 2 款对实施走私的正犯仅规定“可以并处罚款”（mandatoryFine = .negated）； - 第 84 条对与走私人通谋提供运输、保管等便利的帮助犯却规定强制“并处罚款”（mandatoryFine = .established）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "依法应当缴纳税款的货物、物品",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Administrative/CustomsLaw/SupervisionAndLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Administrative/CustomsLaw/SupervisionAndLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Administrative.CustomsLaw.SupervisionAndLiability.art84_vs_art82_mandatory_fine_inversion"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "af44ad9b52a4"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/444",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%85%B3%E6%B3%95%E3%80%8B%E7%AC%AC82%E6%9D%A1%E3%80%81%E7%AC%AC84%E6%9D%A1%20%28af44ad9b52a4%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Administrative/CustomsLaw/SupervisionAndLiability.lean"
     },
     {
       "id": "national_semantic_300:69c52abac8a7",
@@ -11534,6 +12047,138 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%AA%E4%BA%BA%E6%89%80%E5%BE%97%E7%A8%8E%E6%B3%95%E3%80%8B%E7%AC%AC12%E6%9D%A1%E3%80%81%E7%AC%AC13%E6%9D%A1%20%28ad494fb3174a%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:af118436b50e",
+      "primary_id": "af118436b50e",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "中国人民银行法",
+      "articles": [
+        29
+      ],
+      "citation_zh": "《中国人民银行法》第29条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "多解释分歧定理（反隐藏冲突）：当央行在国债发行当日通过过桥商业银行买入新发国债时， 形式渠道读法（依第 23(1.5) 条公开市场买卖许可）与经济实质读法（依第 29 条…",
+      "summary_zh": "多解释分歧定理（反隐藏冲突）：当央行在国债发行当日通过过桥商业银行买入新发国债时， 形式渠道读法（依第 23(1.5) 条公开市场买卖许可）与经济实质读法（依第 29 条视为变相直接认购禁止）给出相反真值结论。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCCurrencyAndPolicy.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCCurrencyAndPolicy.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCCurrencyAndPolicy.art29_issuance_day_intermediary_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "af118436b50e"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95%E3%80%8B%E7%AC%AC29%E6%9D%A1%20%28af118436b50e%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCCurrencyAndPolicy.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:86561910152d",
+      "primary_id": "86561910152d",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "中国人民银行法",
+      "articles": [
+        43
+      ],
+      "citation_zh": "《中国人民银行法》第43条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "多解释分歧定理（反隐藏冲突）：当行为人不知情而购买伪造或变造的人民币（尚不构成犯罪）时， 第 43 条两种候选读法对是否触发公安机关行政处罚得出相反结论",
+      "summary_zh": "多解释分歧定理（反隐藏冲突）：当行为人不知情而购买伪造或变造的人民币（尚不构成犯罪）时， 第 43 条两种候选读法对是否触发公安机关行政处罚得出相反结论。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art43_unwitting_purchase_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "86561910152d"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95%E3%80%8B%E7%AC%AC43%E6%9D%A1%20%2886561910152d%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCLiability.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:be739d8f80a2",
+      "primary_id": "be739d8f80a2",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "中国人民银行法",
+      "articles": [
+        46
+      ],
+      "citation_zh": "《中国人民银行法》第46条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "arithmetic_or_penalty_inversion",
+      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
+      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
+      "priority": "high",
+      "title_zh": "核心算术断崖定理（反隐藏冲突）：第 46 条在违法所得 50 万元（50,000,000 分）分界处： 1. 罚款下限完全连续：49,999,999 分与 50,000,…",
+      "summary_zh": "核心算术断崖定理（反隐藏冲突）：第 46 条在违法所得 50 万元（50,000,000 分）分界处： 1. 罚款下限完全连续：49,999,999 分与 50,000,000 分的下限均为 50,000,000 分（50 万元）； 2. 罚款上限存在 +50,000,000 分（+50 万元）非连续跃升：违法所得增加 1 分钱（499,999.99 元 → 500,000.00 元）， 法定最高罚款额从 200,000,000 分（200 万元）骤增至 250,000,000 分（250 万元）； 3. 而在区间 (400,000 元, 500,000 元) 内，5 倍违法所得本已高于 200 万元，但低档固定上限将其封顶于 200 万元。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.PBOCLiability.art46_upper_bound_500k_cliff"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "be739d8f80a2"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E4%B8%AD%E5%9B%BD%E4%BA%BA%E6%B0%91%E9%93%B6%E8%A1%8C%E6%B3%95%E3%80%8B%E7%AC%AC46%E6%9D%A1%20%28be739d8f80a2%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/PBOCLiability.lean"
     },
     {
       "id": "national_semantic_300:120d84ea6217",
@@ -16380,6 +17025,50 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Economic.lean"
     },
     {
+      "id": "deep_semantics_exposed:3c6edac62dd0",
+      "primary_id": "3c6edac62dd0",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "银行业监督管理法",
+      "articles": [
+        28
+      ],
+      "citation_zh": "《银行业监督管理法》第28条",
+      "department": "经济法",
+      "department_en": "Economic Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "多解释分歧定理（第 28 条第 2 款顿号触发门槛）：当突发事件已确立“可能引发系统性银行业风险”， 但“严重影响社会稳定”已被否定时，累积读法与择一读法对是否触发立即向…",
+      "summary_zh": "多解释分歧定理（第 28 条第 2 款顿号触发门槛）：当突发事件已确立“可能引发系统性银行业风险”， 但“严重影响社会稳定”已被否定时，累积读法与择一读法对是否触发立即向负责人报告义务给出相反结论。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "可能引发系统性风险、严重影响社会稳定",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/BankingSupervisionDuties.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/BankingSupervisionDuties.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Economic.CentralBankAndBankingSupervision.BankingSupervisionDuties.art28_emergency_trigger_dunhao_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "3c6edac62dd0"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/445",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E9%93%B6%E8%A1%8C%E4%B8%9A%E7%9B%91%E7%9D%A3%E7%AE%A1%E7%90%86%E6%B3%95%E3%80%8B%E7%AC%AC28%E6%9D%A1%20%283c6edac62dd0%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Economic/CentralBankAndBankingSupervision/BankingSupervisionDuties.lean"
+    },
+    {
       "id": "deep_semantics_exposed:d0502d427e78",
       "primary_id": "d0502d427e78",
       "review_bucket": "candidate_to_review",
@@ -17113,6 +17802,50 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Social.lean"
     },
     {
+      "id": "deep_semantics_exposed:6fed667a3dde",
+      "primary_id": "6fed667a3dde",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "慈善法",
+      "articles": [
+        16
+      ],
+      "citation_zh": "《慈善法》第16条",
+      "department": "社会法",
+      "department_en": "Social Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "证成第 16 条第（二）项在缓刑考验期内的跨解释分歧（DisagreeOn）及闰年公历五年精确边界",
+      "summary_zh": "证成第 16 条第（二）项在缓刑考验期内的跨解释分歧（DisagreeOn）及闰年公历五年精确边界。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Social/CharityLaw/GeneralScope.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Social/CharityLaw/GeneralScope.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Social.CharityLaw.GeneralScope.art16_probation_divergence_and_leap_calendar"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "6fed667a3dde"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%85%88%E5%96%84%E6%B3%95%E3%80%8B%E7%AC%AC16%E6%9D%A1%20%286fed667a3dde%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/CharityLaw/GeneralScope.lean"
+    },
+    {
       "id": "national_semantic_300:0eeff64a2626",
       "primary_id": "0eeff64a2626",
       "review_bucket": "candidate_to_review",
@@ -17155,6 +17888,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%85%88%E5%96%84%E6%B3%95%E3%80%8B%E7%AC%AC16%E6%9D%A1%20%280eeff64a2626%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Social.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:e8856a24ae5b",
+      "primary_id": "e8856a24ae5b",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "慈善法",
+      "articles": [
+        18
+      ],
+      "citation_zh": "《慈善法》第18条",
+      "department": "社会法",
+      "department_en": "Social Law",
+      "topic_class": "deadlock_or_contradiction",
+      "topic_label_zh": "逻辑矛盾、程序死锁或顺位循环",
+      "topic_label_en": "Logical Contradiction, Deadlock, or Cycle",
+      "priority": "high",
+      "title_zh": "全称反例定理（复核线索 e7129b60f5b0）：只要存在正额剩余财产（remainingFen > 0）且合格受让慈善组织集合为空， 无论章程是否规定、民政部门是否主…",
+      "summary_zh": "全称反例定理（复核线索 e7129b60f5b0）：只要存在正额剩余财产（remainingFen > 0）且合格受让慈善组织集合为空， 无论章程是否规定、民政部门是否主持或公告，第 18 条第 3 款字面模型恒返回 false（处置死锁）；而补充一般公益兜底后存在闭环出口。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Social/CharityLaw/GeneralScope.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Social/CharityLaw/GeneralScope.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Social.CharityLaw.GeneralScope.art18_empty_recipient_deadlock"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "e8856a24ae5b"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%85%88%E5%96%84%E6%B3%95%E3%80%8B%E7%AC%AC18%E6%9D%A1%20%28e8856a24ae5b%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Social/CharityLaw/GeneralScope.lean"
     },
     {
       "id": "national_semantic_300:ef5a6e5e51ca",
@@ -17571,6 +18348,94 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/446",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E9%A2%84%E9%98%B2%E6%9C%AA%E6%88%90%E5%B9%B4%E4%BA%BA%E7%8A%AF%E7%BD%AA%E6%B3%95%E3%80%8B%E7%AC%AC45%E6%9D%A1%E3%80%81%E7%AC%AC46%E6%9D%A1%E3%80%81%E7%AC%AC59%E6%9D%A1%20%285ae682b033f3%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Social.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:a13ed3fc63bb",
+      "primary_id": "a13ed3fc63bb",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "AllocationAndConservation",
+      "articles": [
+        48
+      ],
+      "citation_zh": "《AllocationAndConservation》第48条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第48条双分量全称等式、候选分歧及普通独立塘库无分歧对照： 1. 对任意布尔参数与输入事实锁定第1分量许可缴费义务与第2分量合规性（消除合规分量恒真退化）； 2. 在河道…",
+      "summary_zh": "第48条双分量全称等式、候选分歧及普通独立塘库无分歧对照： 1. 对任意布尔参数与输入事实锁定第1分量许可缴费义务与第2分量合规性（消除合规分量恒真退化）； 2. 在河道拦蓄水库属直接江河取水前提下证成两项候选解释分歧； 3. 当普通独立塘库三类直接自然水源均否时，两读法一致返回 (.negated, .established)，不产生分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/WaterLaw/AllocationAndConservation.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/WaterLaw/AllocationAndConservation.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.WaterLaw.AllocationAndConservation.art48_withdrawal_permit_eq"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "a13ed3fc63bb"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8AAllocationAndConservation%E3%80%8B%E7%AC%AC48%E6%9D%A1%20%28a13ed3fc63bb%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/WaterLaw/AllocationAndConservation.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:1da28e4cbbde",
+      "primary_id": "1da28e4cbbde",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "Protection",
+      "articles": [
+        34
+      ],
+      "citation_zh": "《Protection》第34条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第34条双分量全称等式与双候选解释分歧定理： 独立锁定第1款禁令违法与第2款（含水行政/流域同意与环评审批双要件）完整三态输出，并证成两项候选解释同事实分歧",
+      "summary_zh": "第34条双分量全称等式与双候选解释分歧定理： 独立锁定第1款禁令违法与第2款（含水行政/流域同意与环评审批双要件）完整三态输出，并证成两项候选解释同事实分歧。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/WaterLaw/Protection.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/WaterLaw/Protection.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.WaterLaw.Protection.art34_outlet_rules_eq"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "1da28e4cbbde"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8AProtection%E3%80%8B%E7%AC%AC34%E6%9D%A1%20%281da28e4cbbde%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/WaterLaw/Protection.lean"
     },
     {
       "id": "admin_regs_z3:76a9d0f34384",
@@ -18333,6 +19198,51 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Ecological.lean"
     },
     {
+      "id": "deep_semantics_exposed:401130f4e22a",
+      "primary_id": "401130f4e22a",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "海岛保护法",
+      "articles": [
+        42,
+        54
+      ],
+      "citation_zh": "《海岛保护法》第42条、第54条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "threshold_or_boundary_gap",
+      "topic_label_zh": "临界点真空或边界重叠",
+      "topic_label_en": "Threshold Gap or Overlap",
+      "priority": "high",
+      "title_zh": "反隐藏缺口与多解释分歧定理（对应全国审计线索 1ba9bc295722）： 企业用车辆堵住码头阻碍执法人员登岛检查（出示证件、未口头拒绝、未弄虚作假、未拒交资料）， 1.…",
+      "summary_zh": "反隐藏缺口与多解释分歧定理（对应全国审计线索 1ba9bc295722）： 企业用车辆堵住码头阻碍执法人员登岛检查（出示证件、未口头拒绝、未弄虚作假、未拒交资料）， 1. 明确违反第42条第2款； 2. 在第54条严格文义下不触发第54条罚款（negated）； 3. 严格文义读法与涵摄读法在此具体场景下严格分歧（Interpretation.DisagreeOn）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "拒绝监督检查、弄虚作假、不提供资料",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/IslandProtection/IslandSpecialProtectionAndLiability.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/IslandProtection/IslandSpecialProtectionAndLiability.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.IslandProtection.IslandSpecialProtectionAndLiability.art42_art54_obstruction_gap_and_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "401130f4e22a"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B5%B7%E5%B2%9B%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8B%E7%AC%AC42%E6%9D%A1%E3%80%81%E7%AC%AC54%E6%9D%A1%20%28401130f4e22a%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/IslandProtection/IslandSpecialProtectionAndLiability.lean"
+    },
+    {
       "id": "national_semantic_300:bc8e2b96f43b",
       "primary_id": "bc8e2b96f43b",
       "review_bucket": "candidate_to_review",
@@ -18508,6 +19418,95 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B7%B1%E6%B5%B7%E6%B5%B7%E5%BA%95%E5%8C%BA%E5%9F%9F%E8%B5%84%E6%BA%90%E5%8B%98%E6%8E%A2%E5%BC%80%E5%8F%91%E6%B3%95%E3%80%8B%E7%AC%AC11%E6%9D%A1%E3%80%81%E7%AC%AC26%E6%9D%A1%20%28bbc3eb2d43ea%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Ecological.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:2eb85d50c618",
+      "primary_id": "2eb85d50c618",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "渔业法",
+      "articles": [
+        7,
+        30
+      ],
+      "citation_zh": "《渔业法》第7条、第30条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "deadlock_or_contradiction",
+      "topic_label_zh": "逻辑矛盾、程序死锁或顺位循环",
+      "topic_label_en": "Logical Contradiction, Deadlock, or Cycle",
+      "priority": "high",
+      "title_zh": "反隐藏死锁与体系对照定理二（对应全国审计线索 32fa566d7b56）： 1. 跨省重要河流A省主张100吨、B省主张200吨协商不成时：共同协商读法无解（none）…",
+      "summary_zh": "反隐藏死锁与体系对照定理二（对应全国审计线索 32fa566d7b56）： 1. 跨省重要河流A省主张100吨、B省主张200吨协商不成时：共同协商读法无解（none），单方确定读法出现双限额冲突（100 ≠ 200）；两省一致（如均为100吨或任意 q）时共同协商读法返回 some q； 2. 对任意 qA ≠ qB 均成立死锁与冲突，全称锁定相等与不等全部两分支； 3. 同一部《渔业法》第7条第3款在跨行政区域内陆渔业管理协商不成时明确给出 .superiorFisheriesDeptFallback（上一级渔业渔政主管部门）兜底，证明第30条第2款存在显著体系缺位（本条未设裁决机关，不等同于整个法律体系完全无行政协调机制）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "条内直接写明总量确定主体（三态，特殊种类为 `.undetermined` 待核配套规定）",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/Fisheries/FisheriesQuotaAndCapture.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/Fisheries/FisheriesQuotaAndCapture.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.Fisheries.FisheriesQuotaAndCapture.art30_cross_provincial_deadlock_and_art7_contrast"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "2eb85d50c618"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B8%94%E4%B8%9A%E6%B3%95%E3%80%8B%E7%AC%AC7%E6%9D%A1%E3%80%81%E7%AC%AC30%E6%9D%A1%20%282eb85d50c618%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/Fisheries/FisheriesQuotaAndCapture.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:f6766b66f30c",
+      "primary_id": "f6766b66f30c",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "渔业法",
+      "articles": [
+        7
+      ],
+      "citation_zh": "《渔业法》第7条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "deadlock_or_contradiction",
+      "topic_label_zh": "逻辑矛盾、程序死锁或顺位循环",
+      "topic_label_en": "Logical Contradiction, Deadlock, or Cycle",
+      "priority": "high",
+      "title_zh": "《渔业法》第7条存在形式化证成的规则冲突或数值边界问题",
+      "summary_zh": "《渔业法》第7条存在形式化证成的规则冲突或数值边界问题。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "水产苗种生产者 + 从事水产养殖的单位",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/Fisheries/FisheriesGovernanceAndAquaculture.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/Fisheries/FisheriesGovernanceAndAquaculture.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.Fisheries.FisheriesGovernanceAndAquaculture.art7_cross_region_deadlock_has_superior_fallback"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "f6766b66f30c"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E6%B8%94%E4%B8%9A%E6%B3%95%E3%80%8B%E7%AC%AC7%E6%9D%A1%20%28f6766b66f30c%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/Fisheries/FisheriesGovernanceAndAquaculture.lean"
     },
     {
       "id": "national_static_300:bf2d1254fb34",
@@ -19121,6 +20120,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E8%8D%89%E5%8E%9F%E6%B3%95%E3%80%8B%E7%AC%AC69%E6%9D%A1%20%28a9c42e810ddf%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/Ecological.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:88f3c7b86311",
+      "primary_id": "88f3c7b86311",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "行政强制法",
+      "articles": [
+        65
+      ],
+      "citation_zh": "《行政强制法》第65条",
+      "department": "生态环境法",
+      "department_en": "Ecological & Environmental Law",
+      "topic_class": "arithmetic_or_penalty_inversion",
+      "topic_label_zh": "罚则/税费/量刑数值倒挂或断崖",
+      "topic_label_en": "Arithmetic / Penalty Inversion or Cliff",
+      "priority": "high",
+      "title_zh": "核验第65条第2款 vs 第3款轻重倒挂： 在链式字面读法下，行为人未经同意擅自修建（第2款）但按期补办或按期拆除时，对任意金额均不触发罚款； 而行为人已获同意但未按要求…",
+      "summary_zh": "核验第65条第2款 vs 第3款轻重倒挂： 在链式字面读法下，行为人未经同意擅自修建（第2款）但按期补办或按期拆除时，对任意金额均不触发罚款； 而行为人已获同意但未按要求修建（第3款）时，无论是否按期改正，1万元（1000000分）以上10万元以下罚款均直接触发。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Ecology/WaterLaw/LiabilityAndSupplementary.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Ecology/WaterLaw/LiabilityAndSupplementary.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Ecology.WaterLaw.LiabilityAndSupplementary.art65_p2_vs_p3_penalty_inversion_under_chained_reading"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "88f3c7b86311"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/447",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E8%A1%8C%E6%94%BF%E5%BC%BA%E5%88%B6%E6%B3%95%E3%80%8B%E7%AC%AC65%E6%9D%A1%20%2888f3c7b86311%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Ecology/WaterLaw/LiabilityAndSupplementary.lean"
     },
     {
       "id": "national_semantic_300:90c2842c963d",
@@ -20116,6 +21159,50 @@
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalSweepDiscoveries.lean"
     },
     {
+      "id": "deep_semantics_exposed:d1575e1d93da",
+      "primary_id": "d1575e1d93da",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "反有组织犯罪法",
+      "articles": [
+        69
+      ],
+      "citation_zh": "《反有组织犯罪法》第69条",
+      "department": "刑法",
+      "department_en": "Criminal Law",
+      "topic_class": "obligation_or_ambiguity_gap",
+      "topic_label_zh": "权利义务、解释口径或救济空白",
+      "topic_label_en": "Obligation, Ambiguity, or Remedy Gap",
+      "priority": "high",
+      "title_zh": "第69条两档交界、强制并处罚款切换、被害人返还优先与“司法机关”解释分歧定理： 1. 10 日拘留与 1 万元罚款同时满足一般档与较重档；0 元罚款在一般档合法，在较重档…",
+      "summary_zh": "第69条两档交界、强制并处罚款切换、被害人返还优先与“司法机关”解释分歧定理： 1. 10 日拘留与 1 万元罚款同时满足一般档与较重档；0 元罚款在一般档合法，在较重档违法（999,999 分亦违法）； 2. 违法所得返还被害人后余额与返还额之和守恒，超额返还申报返回 none； 3. 面对公安机关第26条核查拒绝提供证据，狭义与广义“司法机关”读法得出相反结论。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Criminal/CounterEspionageAndOrganizedCrime/OrganizedCrimeOfficialLiabilityAndCooperation.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Criminal/CounterEspionageAndOrganizedCrime/OrganizedCrimeOfficialLiabilityAndCooperation.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Criminal.CounterEspionageAndOrganizedCrime.OrganizedCrimeOfficialLiabilityAndCooperation.art69_tiers_restitution_and_judicial_organ_divergence"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "d1575e1d93da"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/448",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/448",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8F%8D%E6%9C%89%E7%BB%84%E7%BB%87%E7%8A%AF%E7%BD%AA%E6%B3%95%E3%80%8B%E7%AC%AC69%E6%9D%A1%20%28d1575e1d93da%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Criminal/CounterEspionageAndOrganizedCrime/OrganizedCrimeOfficialLiabilityAndCooperation.lean"
+    },
+    {
       "id": "ji_static_audit:7d834725c70b",
       "primary_id": "7d834725c70b",
       "review_bucket": "candidate_to_review",
@@ -20781,6 +21868,50 @@
       "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/449",
       "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%88%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95%E3%80%8B%E7%AC%AC268%E6%9D%A1%20%28433a7671df60%29",
       "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Findings/NationalAudit/CriminalProcedural.lean"
+    },
+    {
+      "id": "deep_semantics_exposed:139ded4c55ae",
+      "primary_id": "139ded4c55ae",
+      "review_bucket": "candidate_to_review",
+      "taxonomy": null,
+      "law": "劳动争议调解仲裁法",
+      "articles": [
+        47
+      ],
+      "citation_zh": "《劳动争议调解仲裁法》第47条",
+      "department": "诉讼与非诉讼程序法",
+      "department_en": "Procedural Law",
+      "topic_class": "threshold_or_boundary_gap",
+      "topic_label_zh": "临界点真空或边界重叠",
+      "topic_label_en": "Threshold Gap or Overlap",
+      "priority": "high",
+      "title_zh": "跨条结构张力见证（待法学复核，interpretiveGap 线索，非立法技术漏洞夸大）： 单就本法第47、48、49、51条文本而言，终局裁决自作出之日起即发生法律效力…",
+      "summary_zh": "跨条结构张力见证（待法学复核，interpretiveGap 线索，非立法技术漏洞夸大）： 单就本法第47、48、49、51条文本而言，终局裁决自作出之日起即发生法律效力（第47条），若履行期满未履行即具备 第51条申请强制执行前提；与此同时，在收到裁决书后第10日，第48条仍赋予劳动者15日内起诉权、第49条仍赋予用人单位 30日内向中院申请撤裁权，本法正文未明文规定三线并行时的中止执行或审理顺位（实务中由《最高人民法院关于审理劳动争议案件适用法律问题的解释（一）》第21、25条填补）。",
+      "summary_en": "",
+      "counterexample_zh": "",
+      "quote": "不超过当地月最低工资标准十二个月金额",
+      "official_url": "",
+      "has_lean_proof": true,
+      "lean_file": "CnLaw/Semantics/Procedural/LaborDisputeArbitration/AwardsRemediesAndSupplementary.lean",
+      "lean_files": [
+        "CnLaw/Semantics/Procedural/LaborDisputeArbitration/AwardsRemediesAndSupplementary.lean"
+      ],
+      "lean_theorems": [
+        "CnLaw.Semantics.Procedural.LaborDisputeArbitration.AwardsRemediesAndSupplementary.art47_48_49_51_concurrent_remedy_tension"
+      ],
+      "source_channels": [
+        "deep_semantics_exposed"
+      ],
+      "source_ids": [
+        {
+          "channel": "deep_semantics_exposed",
+          "id": "139ded4c55ae"
+        }
+      ],
+      "review_url": "https://github.com/lean-cn-law/lean-cn-law/issues/449",
+      "department_issue_url": "https://github.com/lean-cn-law/lean-cn-law/issues/449",
+      "review_form_url": "https://github.com/lean-cn-law/lean-cn-law/issues/new?template=legal_review.yml&title=%5B%E6%B3%95%E5%AD%A6%E5%A4%8D%E6%A0%B8%5D%20%E3%80%8A%E5%8A%B3%E5%8A%A8%E4%BA%89%E8%AE%AE%E8%B0%83%E8%A7%A3%E4%BB%B2%E8%A3%81%E6%B3%95%E3%80%8B%E7%AC%AC47%E6%9D%A1%20%28139ded4c55ae%29",
+      "lean_file_url": "https://github.com/lean-cn-law/lean-cn-law/blob/main/CnLaw/Semantics/Procedural/LaborDisputeArbitration/AwardsRemediesAndSupplementary.lean"
     },
     {
       "id": "national_semantic_300:12bed7eb0cfe",
