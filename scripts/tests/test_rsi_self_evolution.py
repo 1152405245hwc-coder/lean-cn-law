@@ -144,11 +144,18 @@ class DeadlockAndDraftLifecycleTests(unittest.TestCase):
                 {"id": "T_HUM", "isResolved": False, "isOutdated": True, "author": "reviewer1"},
             ],
         )
-        # Negative 2: blocking label present -> fail closed.
+        # Negative 2: blocking label present (including needs-decision) -> fail closed.
         pr_blocked_lbl = _base_ready_pr(
             103,
             head=head,
             labels=["needs-legal-review"],
+            reviews=approved,
+            threads=[{"id": "T_OLD", "isResolved": False, "isOutdated": True, "author": "copilot-pull-request-reviewer"}],
+        )
+        pr_blocked_dec = _base_ready_pr(
+            105,
+            head=head,
+            labels=["needs-decision"],
             reviews=approved,
             threads=[{"id": "T_OLD", "isResolved": False, "isOutdated": True, "author": "copilot-pull-request-reviewer"}],
         )
@@ -161,7 +168,7 @@ class DeadlockAndDraftLifecycleTests(unittest.TestCase):
             threads_truncated=True,
         )
 
-        analysis = rse.analyze_collaboration_friction([pr_ok, pr_human, pr_blocked_lbl, pr_trunc], now_utc=NOW)
+        analysis = rse.analyze_collaboration_friction([pr_ok, pr_human, pr_blocked_lbl, pr_blocked_dec, pr_trunc], now_utc=NOW)
         self.assertEqual([x["number"] for x in analysis["bot_thread_deadlocks"]], [101])
         self.assertEqual(analysis["bot_thread_deadlocks"][0]["outdated_bot_thread_ids"], ["T_OLD"])
 

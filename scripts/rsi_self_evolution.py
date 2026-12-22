@@ -59,7 +59,7 @@ DEFAULT_EVOLUTION_AGENDA = """\
 5. **多 Agent 自治协作与开源社区治理进化**：不只看 PR 死锁，统筹 Open Issues、Open Discussions、看板认领、新人引路、作者-审稿预检对等与 Skill 固件自校准，让整个分布式社区无需盯守也能高质量自发演进。"""
 
 BLOCKING_LABELS: frozenset[str] = frozenset(
-    {"needs-legal-review", "needs-owner-decision", "do-not-merge"}
+    {"needs-legal-review", "needs-decision", "needs-owner-decision", "do-not-merge"}
 )
 AUTO_RESOLVE_BOT_LOGINS: frozenset[str] = frozenset({"copilot-pull-request-reviewer"})
 

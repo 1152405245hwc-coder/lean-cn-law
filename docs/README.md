@@ -2,7 +2,7 @@
 
 本页为 `lean-cn-law` 文档体系的唯一入口索引，按“长期宪法 → 协作手册 → 动态路线图与状态 → 核心验证报告 → 部门法分片与专题笔记”五层组织，严格隔离长期准则与动态阶段数据。[English Index](en/README.md)
 
-> **零代码 3 分钟参与法学复核**：律师、法官与法学院师生无需编程，直接前往 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) · [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**3 分钟自然语言 + AI 参与指南**](../CONTRIBUTING.md) · [**官方 Agent Skills 套件**](../.agents/skills/README.md) · [**`legal-review` 待复核队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions 讨论区**](https://github.com/lean-cn-law/lean-cn-law/discussions)。
+> **零代码 3 分钟参与法学复核**：律师、法官与法学院师生无需编程，直接前往 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) · [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html) · [**3 分钟自然语言 + AI 参与指南**](../CONTRIBUTING.md) · [**官方 Agent Skills 套件**](../.agents/skills/README.md) · [**`kind:legal-review` 待复核队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review) · [**GitHub Projects 认领看板**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions 讨论区**](https://github.com/lean-cn-law/lean-cn-law/discussions)。
 
 ---
 

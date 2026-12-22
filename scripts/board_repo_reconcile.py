@@ -24,11 +24,14 @@ from repo_rsi_digest import (
     API_BASE,
     DEFAULT_REPO,
     DEPT_LABELS,
+    KIND_BUG,
+    KIND_CORPUS,
+    KIND_DEFECT,
+    KIND_FORMALIZATION,
+    KIND_INFRA,
+    KIND_LABELS,
+    KIND_LEGAL_REVIEW,
     LABEL_LEGAL_REVIEW,
-    TRACK_CROSS,
-    TRACK_LABELS,
-    TRACK_LEAN,
-    TRACK_LEGAL,
     _gh_request,
     _resolve_github_token,
 )
@@ -41,7 +44,7 @@ STATUS_LEGAL = "Legal Review / 待法学复核"
 
 CARD_TYPE = {"Issue": "ISSUE", "DraftIssue": "DRAFT_ISSUE", "PullRequest": "PULL_REQUEST"}
 ACTIONS = ("suggest_done", "manual_review", "no_action")
-AXIS_PREFIXES = ("dept:", "track:")
+AXIS_PREFIXES = ("dept:", "kind:")
 UNKNOWN_COMMIT = ("not_resolved", "not_fetched", "absent_locally", "no", "no_sha", "mixed",
                   "external_reference")
 # `repo_rsi_digest._gh_request` only converts HTTPError and URLError into RuntimeError, so a socket
@@ -102,16 +105,19 @@ _DEPT_CN = {
     "刑法": "dept:criminal",
     "诉讼与非诉讼程序法": "dept:procedural",
 }
-_SKILL_CN = {
-    "Lean Engineering": TRACK_LEAN,
-    "Legal Review": TRACK_LEGAL,
-    "Cross-Disciplinary": TRACK_CROSS,
+_SKILL_CN: dict[str, frozenset[str]] = {
+    "Lean Engineering": frozenset({KIND_INFRA, KIND_BUG}),
+    "Legal Review": frozenset({KIND_LEGAL_REVIEW}),
+    "Cross-Disciplinary": frozenset({KIND_FORMALIZATION, KIND_DEFECT, KIND_CORPUS}),
 }
 
 # A renamed repository label must not silently read as "the card and the repository agree".
-_DRIFT = (set(_DEPT_CN.values()) - set(DEPT_LABELS)) | (set(_SKILL_CN.values()) - set(TRACK_LABELS))
+_DRIFT = (
+    (set(_DEPT_CN.values()) - set(DEPT_LABELS))
+    | ({lbl for vals in _SKILL_CN.values() for lbl in vals} - set(KIND_LABELS))
+)
 if _DRIFT:
-    raise ValueError(f"department/track tables drifted from repo_rsi_digest: {sorted(_DRIFT)}")
+    raise ValueError(f"department/kind tables drifted from repo_rsi_digest: {sorted(_DRIFT)}")
 
 _QUERY = """query($owner:String!, $board:Int!, $cursor:String) {
   organization(login: $owner) {
@@ -508,7 +514,12 @@ def _verdict(pr: dict[str, Any], check: Callable[[str], str]) -> tuple[str, str]
     return seen[0], ""
 
 
-def _agreement(card_value: str | None, labels: list[str], table: dict[str, str], prefix: str) -> str:
+def _agreement(
+    card_value: str | None,
+    labels: list[str],
+    table: dict[str, str | frozenset[str]],
+    prefix: str,
+) -> str:
     """Compare one board single-select against the repository labels on the same axis."""
     present = {lbl for lbl in labels if lbl.startswith(prefix)}
     if not card_value or not present:
@@ -516,7 +527,9 @@ def _agreement(card_value: str | None, labels: list[str], table: dict[str, str],
     expected = table.get(card_value)
     if expected is None:
         return "no_counterpart"  # a board option the repository has no label for, e.g. Domain Lead
-    return "agree" if expected in present else "conflict"
+    if isinstance(expected, str):
+        return "agree" if expected in present else "conflict"
+    return "agree" if (present & expected) else "conflict"
 
 
 def _axis_fields(node: dict[str, Any], repo_labels: list[str]) -> dict[str, Any]:
@@ -527,7 +540,7 @@ def _axis_fields(node: dict[str, Any], repo_labels: list[str]) -> dict[str, Any]
     """
     out: dict[str, Any] = {"axis_conflicts": []}
     for axis, field, table, prefix in (("department", "department", _DEPT_CN, "dept:"),
-                                       ("skill_track", "skillTrack", _SKILL_CN, "track:")):
+                                       ("skill_track", "skillTrack", _SKILL_CN, "kind:")):
         value = _one(node, field)
         out[f"{axis}_field"] = value
         out[f"{axis}_agrees"] = _agreement(value, repo_labels, table, prefix)
@@ -599,7 +612,7 @@ def reconcile(nodes: list[dict[str, Any]], pulls: dict[int, dict[str, Any]],
         pr = state.get(target) if target is not None else None
         from_pull = bool(pr and pr.get("pull_request") and pr.get("resolved"))
         # Two questions, two label sources. Axis agreement needs one authoritative repository label per
-        # axis, so the resolved pull request comes first (that is where the triage bot writes dept:/track:)
+        # axis, so the resolved pull request comes first (that is where the triage bot writes dept:/kind:)
         # and the card's own labels only stand in when the pull request carries none.
         own_labels = _label_names(content.get("labels")) if content["__typename"] in ("Issue", "PullRequest") else []
         repo_labels = (list(pr.get("labels") or []) if from_pull else []) or own_labels  # type: ignore[union-attr]
@@ -743,7 +756,7 @@ def report(rows: list[dict[str, Any]], *, show_all: bool = False, base_anchor: s
         f" no_pr_reference={prefixes.get('no_pr_reference', 0)}"
         f" multi_pr={prefixes.get('multi_pr', 0)}"
         f" prefix_conflicts_with_body={prefixes.get('prefix_conflicts_with_body', 0)}",
-        f"cards mirroring a dept:/track: label on the board itself: {mirrored}",
+        f"cards mirroring a dept:/kind: label on the board itself: {mirrored}",
     ]
     for axis, key in (("Department", "department_agrees"), ("Skill Track", "skill_track_agrees")):
         counts = Counter(row[key] for row in rows)

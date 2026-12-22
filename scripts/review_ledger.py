@@ -314,7 +314,7 @@ def is_standalone_legal_review_issue(issue, umbrella_issues=UMBRELLA_ISSUES):
         (lbl.get("name", "") if isinstance(lbl, dict) else str(lbl)).strip().lower()
         for lbl in (issue.get("labels") or [])
     }
-    if "legal-review" in labels:
+    if labels & {"kind:legal-review", "legal-review"}:
         return True
     title = str(issue.get("title") or "").lstrip()
     return title.startswith("[法学复核]")

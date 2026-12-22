@@ -2,7 +2,7 @@ name: PR Governance
 
 # Trusted-metadata PR governance, replacing the Verify workflow_run
 # subscription that used to live in triage-and-label.yml. On each non-draft PR
-# event it applies missing dept:/track:/escalation labels, refreshes the
+# event it applies missing dept:/kind:/high-impact/escalation labels, refreshes the
 # `merge-gate` commit status and maintains one warning comment about other open
 # PRs covering the same statute or overlapping files.
 #

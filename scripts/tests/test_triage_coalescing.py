@@ -30,7 +30,7 @@ class TriageCoalescingTests(unittest.TestCase):
             pr(7),
             pr(8),
             pr(9, draft=True),
-            pr(10, labels=[{"name": "track:lean-engineering"}]),
+            pr(10, labels=[{"name": "kind:infra"}]),
         ]
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "event.json"

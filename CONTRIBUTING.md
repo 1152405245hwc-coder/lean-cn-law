@@ -17,7 +17,7 @@
 社区法学复核**完全平等，不设任何人工等级或头衔区分**，一律以官方规范依据与法理说理为准。所有去重后的漏洞与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），按复核进度分为两类：
 
 - **复查已有结论**：审阅 [`docs/findings-for-public.md`](docs/findings-for-public.md) 与 [`docs/amendment-proposals.md`](docs/amendment-proposals.md)，对已定性结论作对抗复核，检查是否遗漏新近生效的司法解释、部门规章或指导性案例；
-- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律条文语义初筛分册总览](reports/national_300_semantic_audit/README.md) 与 [全国法律数值与边界自动排查报告](reports/national_300_z3_audit.md)）。
+- **核对机器初筛的线索**：直接打开在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html) 按八大法律部门与“是否已附 Lean 4 数学证明”一键筛选，或前往长期维护的 [**`kind:legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review) 与 [**`needs-legal-review` 队列**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aneeds-legal-review)（含 [全国 300 部法律条文语义初筛分册总览](reports/national_300_semantic_audit/README.md) 与 [全国法律数值与边界自动排查报告](reports/national_300_z3_audit.md)）。
 
 下面任意一点都值得单独反馈。
 1. **语境与解释核查**：是否已有现行司法解释、行政法规、部门规章、登记规范或指导性案例填补或澄清该情形？

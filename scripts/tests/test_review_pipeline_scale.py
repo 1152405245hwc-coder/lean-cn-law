@@ -345,11 +345,11 @@ class ReviewLedgerPendingAndIngestTests(unittest.TestCase):
                         "comments": 0,
                         "html_url": f"{repo_web}/issues/2151",
                     },
-                    # Multi-comment standalone legal-review issue (#2349).
+                    # Multi-comment standalone legal-review issue (#2349) using new kind:legal-review label.
                     {
                         "number": 2349,
                         "title": "海商法候选线索法学复核",
-                        "labels": [{"name": "legal-review"}],
+                        "labels": [{"name": "kind:legal-review"}],
                         "comments": 2,
                         "html_url": f"{repo_web}/issues/2349",
                     },

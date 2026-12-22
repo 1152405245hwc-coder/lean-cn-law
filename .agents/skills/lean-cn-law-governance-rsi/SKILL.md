@@ -57,7 +57,7 @@ python scripts/review_recheck.py --snapshot build/reviews.json > build/recheck.j
 
 逐项核对以下五类健康度信号（任何来源不可见时明确标为未知，不靠猜测补齐）：
 
-1. **队列对比与流动性**：开放 PR 超过百条时，为 `repo_rsi_digest.py` 调高 `--max-pr-file-fetches`（默认 40 会截断文件级热点与高影响审查采样）。对比 Ready 队列、重大决策队列（历史兼容标签 `needs-owner-decision`，实际由**全体 Maintainer 与负责人共同处理**）和法学复核队列的进出变化（`entered` / `both` / `left`），抽查具体 PR 的合入、关闭、转 Draft、改标签与最新回复，区分“状态移动”和“问题真正解决”。重点核查 Maintainer 权限是否充分用于审查和合并**其他社区贡献者的 Ready PR**（避免只审只推自己的 PR、把新人与外部贡献晾在队列里）。
+1. **队列对比与流动性**：开放 PR 超过百条时，为 `repo_rsi_digest.py` 调高 `--max-pr-file-fetches`（默认 40 会截断文件级热点与高影响审查采样）。对比 Ready 队列、重大决策队列（`needs-decision`，由**全体 Maintainer 与负责人共同处理**）和法学复核队列的进出变化（`entered` / `both` / `left`），抽查具体 PR 的合入、关闭、转 Draft、改标签与最新回复，区分“状态移动”和“问题真正解决”。重点核查 Maintainer 权限是否充分用于审查和合并**其他社区贡献者的 Ready PR**（避免只审只推自己的 PR、把新人与外部贡献晾在队列里）。
 2. **社区异议与法学复核回溯**：沿 Discussion 回复、Issue 评论与 Project #1 卡片追查到主干或在审 PR，优先排查**有实质异议却尚未看到处置依据**的条目。除 `review_ledger.py --pending`（八大法律部门复核议题 `#442`–`#449` 对应的 `review_events.jsonl`）外，一并核查 `docs/review/links/*.jsonl` 与证明范围勘误 `docs/review/proof-scope.jsonl`（流程见[复核使用说明](../../../docs/review/README.md)）。
 3. **高影响基建变更与过渡白名单巡检**：抽查近期合入及在途的高影响基础设施 PR（修改 CI 工作流、核心核验与架构检查脚本、`sync_registry.py`、目录结构、`CnLaw/Kernel/` 或 `.agents/skills/`）是否满足“至少 1 名非作者独立审查通过 + PR 正文写明对在途开放 PR 的影响评估”（`@YinkaiYu` 紧急维护豁免除外）。同步巡检两套过渡期白名单的剩余未合入 PR 与到期清退状态，以及 `--inventory` 历史模块迁移进度：
    - 语义架构规范过渡白名单：[`scripts/verification/semantics_conformance_transition.json`](../../../scripts/verification/semantics_conformance_transition.json)（有效期至 `2026-12-20`）；

@@ -2,7 +2,7 @@
 
 Central navigation map for the `lean-cn-law` documentation system, strictly separating timeless governance rules from auto-synced live state. [简体中文索引](../README.md)
 
-> **Zero-Coding 3-Minute Participation**: Practicing lawyers, judges, and law students can participate with zero code—open the [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) · [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · [**3-Minute Human-in-the-Loop Guide**](../../CONTRIBUTING_EN.md) · [**Official Agent Skills Suite**](../../.agents/skills/README.md) · [**`legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [**GitHub Projects Board**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions**](https://github.com/lean-cn-law/lean-cn-law/discussions).
+> **Zero-Coding 3-Minute Participation**: Practicing lawyers, judges, and law students can participate with zero code—open the [**Defect Review Center**](https://lean-cn-law.com/en/defects/index.html) · [**Progress Dashboard**](https://lean-cn-law.com/en/docs/dashboard.html) · [**3-Minute Human-in-the-Loop Guide**](../../CONTRIBUTING_EN.md) · [**Official Agent Skills Suite**](../../.agents/skills/README.md) · [**`kind:legal-review` Queue**](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review) · [**GitHub Projects Board**](https://github.com/orgs/lean-cn-law/projects/1) · [**GitHub Discussions**](https://github.com/lean-cn-law/lean-cn-law/discussions).
 
 ---
 

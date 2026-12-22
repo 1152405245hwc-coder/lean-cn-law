@@ -83,10 +83,10 @@ class MergeGateTests(unittest.TestCase):
     def test_status_depends_only_on_blocking_labels(self):
         self.assertEqual(pg.merge_gate_status([]), ("success", "No blocking labels"))
         self.assertEqual(
-            pg.merge_gate_status(["dept:civil-commercial"]),
+            pg.merge_gate_status(["dept:civil-commercial", "kind:legal-review", "high-impact"]),
             ("success", "No blocking labels"),
         )
-        for label in ("needs-legal-review", "needs-owner-decision", "do-not-merge"):
+        for label in ("needs-legal-review", "needs-decision", "needs-owner-decision", "do-not-merge"):
             with self.subTest(label=label):
                 self.assertEqual(
                     pg.merge_gate_status([label]),
@@ -393,7 +393,7 @@ class GovernOrchestrationTests(unittest.TestCase):
         self.assertTrue(dup.call_args.kwargs["dry_run"])
 
     def test_bot_branch_skips_duplicate_check_and_never_mutates_labels(self):
-        pr = make_pr(ref="bot/sync-status", labels=["track:lean-engineering"])
+        pr = make_pr(ref="bot/sync-status", labels=["kind:infra"])
         with patch.object(pg, "_gh_request", return_value=(pr, {})), \
                 patch.object(pg, "fetch_pr_files", return_value=file_rows(["scripts/x.py"])), \
                 patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
@@ -555,7 +555,7 @@ class ReconcileMergeGateTests(unittest.TestCase):
                 gate.assert_not_called()
 
     def test_dry_run_previews_once_without_reread(self):
-        pr = make_pr(labels=["needs-owner-decision"])
+        pr = make_pr(labels=["needs-decision"])
         with patch.object(pg, "_gh_request", return_value=(pr, {})) as request, \
                 patch.object(pg, "fetch_open_pull_rows", return_value=[]), \
                 patch.object(pg, "post_merge_gate") as gate:

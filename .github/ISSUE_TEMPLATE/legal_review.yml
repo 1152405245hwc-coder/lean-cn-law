@@ -1,13 +1,13 @@
 name: "⚖️ 法条忠实性与法学复核（Doctrinal Legal Review）"
 description: "零代码门槛：指出仓库中的误报、条文翻译遗漏、已被司法解释填补的情形，或某项结论其实属于立法有意留白"
 title: "[法学复核] "
-labels: ["legal-review"]
+labels: ["kind:legal-review"]
 body:
   - type: markdown
     attributes:
       value: |
         欢迎律师、法官、法学研究者与法学院师生用纯自然语言对仓库结论把关！您完全不需要懂 Lean 4 或编程。
-        如需对全国 300 部法律条文复核队列逐条评论，也可直接前往 [`legal-review` 队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) 或在线 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)。
+        如需对全国 300 部法律条文复核队列逐条评论，也可直接前往 [`kind:legal-review` 队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review) 或在线 [《疑似漏洞复核中心》](https://lean-cn-law.com/defects/index.html)。
   - type: input
     id: target
     attributes:

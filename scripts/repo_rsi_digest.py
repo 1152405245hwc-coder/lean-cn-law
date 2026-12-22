@@ -7,7 +7,7 @@ Two primary modes:
 1. Owner 3-minute RSI Governance Digest (default):
    Inspects open PRs/Issues, recent merged PRs (default last 24h), file-hotspot
    churn across PRs, single-article claim/PR spam ratios, and high-priority
-   `needs-owner-decision` / `needs-legal-review` queues to output a concise
+   `needs-decision` / `needs-legal-review` queues to output a concise
    Markdown digest (and optional JSON summary).
 
    Examples:
@@ -18,15 +18,16 @@ Two primary modes:
 2. GitHub Event Auto-Triage (`--triage-event` / `--triage-item`):
    Used by `.github/workflows/triage-and-label.yml` with built-in GITHUB_TOKEN.
    Parses YAML Issue Forms and paginated PR changed-file lists to non-destructively
-   apply missing `dept:*`, `track:*`, `needs-owner-decision`, and `needs-legal-review`
-   labels without ever overwriting manual maintainer edits.
+   apply missing `dept:*`, `kind:*`, `high-impact`, `needs-decision`, and
+   `needs-legal-review` labels without ever overwriting manual maintainer edits.
 
 3. PR Governance (`--governance-event` / `--governance-item` / `--merge-gate-backfill`):
    Used by `.github/workflows/pr-governance.yml` with built-in GITHUB_TOKEN.
    Applies the same path-based labels on PR events, keeps the `merge-gate` commit
-   status in sync with blocking labels (`needs-legal-review`, `needs-owner-decision`,
-   `do-not-merge`) and maintains one idempotent warning comment about other open
-   PRs covering the same statute or overlapping files.
+   status in sync with blocking labels (`needs-legal-review`, `needs-decision`,
+   `do-not-merge`, plus fail-closed legacy `needs-owner-decision`) and maintains
+   one idempotent warning comment about other open PRs covering the same statute
+   or overlapping files.
 """
 
 from __future__ import annotations
@@ -69,21 +70,107 @@ INDEX_DEPT_LABELS = {
 }
 DEPT_LABELS: tuple[str, ...] = tuple(dict.fromkeys(INDEX_DEPT_LABELS.values()))
 
-# Standardized specialty tracks (#1616)
-TRACK_LEAN = "track:lean-engineering"
-TRACK_LEGAL = "track:legal-review"
-TRACK_CROSS = "track:cross-disciplinary"
-TRACK_LABELS: tuple[str, ...] = (TRACK_LEAN, TRACK_LEGAL, TRACK_CROSS)
+# Standardized orthogonal work-type labels (`kind:*`)
+KIND_CORPUS = "kind:corpus"
+KIND_FORMALIZATION = "kind:formalization"
+KIND_DEFECT = "kind:defect"
+KIND_LEGAL_REVIEW = "kind:legal-review"
+KIND_INFRA = "kind:infra"
+KIND_BUG = "kind:bug"
+KIND_LABELS: tuple[str, ...] = (
+    KIND_CORPUS,
+    KIND_FORMALIZATION,
+    KIND_DEFECT,
+    KIND_LEGAL_REVIEW,
+    KIND_INFRA,
+    KIND_BUG,
+)
 
-# High-signal governance / triage labels
-LABEL_OWNER_DECISION = "needs-owner-decision"
+# High-signal governance, priority, and entry labels
+LABEL_DECISION = "needs-decision"
+LEGACY_OWNER_DECISION = "needs-owner-decision"
+LABEL_OWNER_DECISION = LABEL_DECISION
 LABEL_LEGAL_REVIEW = "needs-legal-review"
-LABEL_GOOD_FIRST_REVIEW = "good-first-review"
 LABEL_DO_NOT_MERGE = "do-not-merge"
+LABEL_HIGH_IMPACT = "high-impact"
+LABEL_GOOD_FIRST_REVIEW = "good-first-review"
 BLOCKING_LABELS: tuple[str, ...] = (
     LABEL_LEGAL_REVIEW,
-    LABEL_OWNER_DECISION,
+    LABEL_DECISION,
     LABEL_DO_NOT_MERGE,
+)
+# Fail-closed backward compatibility while transitioning from `needs-owner-decision`
+LEGACY_BLOCKING_LABELS: tuple[str, ...] = (LEGACY_OWNER_DECISION,)
+
+# Canonical 19-label orthogonal taxonomy (single source of truth for docs & migration)
+REPO_LABEL_SPECS: tuple[dict[str, str], ...] = (
+    # Axis 1: Blocking gates & priority attention (4)
+    {
+        "name": LABEL_LEGAL_REVIEW,
+        "color": "B60205",
+        "description": "硬阻塞：涉及实质法理定性、条文口径分歧或漏洞归类，需法学背景维护者裁断",
+    },
+    {
+        "name": LABEL_DECISION,
+        "color": "5319E7",
+        "description": "硬阻塞：涉及方向路线、核心门禁、公开定性或兼容承诺，需维护者与负责人团队共决",
+    },
+    {
+        "name": LABEL_DO_NOT_MERGE,
+        "color": "D93F0B",
+        "description": "硬阻塞：人工明确暂停合入，须解决原帖恢复条件并移除本标签后再合并",
+    },
+    {
+        "name": LABEL_HIGH_IMPACT,
+        "color": "FBCA04",
+        "description": "高影响基建：改动内核、CI、核心门禁或官方 Skill，须走非作者独立审查并优先合入",
+    },
+    # Axis 2: Eight PRC legal departments (8)
+    {"name": "dept:constitutional", "color": "C5DEF5", "description": "部门法：宪法及宪法相关法"},
+    {"name": "dept:civil-commercial", "color": "BFDADC", "description": "部门法：民法商法"},
+    {"name": "dept:administrative", "color": "D4C5F9", "description": "部门法：行政法"},
+    {"name": "dept:economic", "color": "C2E0C6", "description": "部门法：经济法"},
+    {"name": "dept:social", "color": "FEF2C0", "description": "部门法：社会法"},
+    {"name": "dept:ecological", "color": "BFE5BF", "description": "部门法：生态环境法"},
+    {"name": "dept:criminal", "color": "F9D0C4", "description": "部门法：刑法"},
+    {"name": "dept:procedural", "color": "E9D8FD", "description": "部门法：诉讼与非诉讼程序法"},
+    # Axis 3: Work type (6)
+    {
+        "name": KIND_CORPUS,
+        "color": "0E8A16",
+        "description": "工作类型：官方语料收录、校对与版本索引",
+    },
+    {
+        "name": KIND_FORMALIZATION,
+        "color": "1D76DB",
+        "description": "工作类型：法条 Lean 4 语义建模、证明与 NormVerify 逐条核验",
+    },
+    {
+        "name": KIND_DEFECT,
+        "color": "E11D48",
+        "description": "工作类型：高价值法律漏洞反例、跨法冲突与修法建议",
+    },
+    {
+        "name": KIND_LEGAL_REVIEW,
+        "color": "006B75",
+        "description": "工作类型：零代码法学复核、条文解读与实务案例校准",
+    },
+    {
+        "name": KIND_INFRA,
+        "color": "475569",
+        "description": "工作类型：Lean 内核、CI 验证引擎、自动化脚本、文档站点与治理基建",
+    },
+    {
+        "name": KIND_BUG,
+        "color": "DC2626",
+        "description": "工作类型：明确的编译、脚本、CI 或站点工程故障",
+    },
+    # Axis 4: Contributor entry (1)
+    {
+        "name": LABEL_GOOD_FIRST_REVIEW,
+        "color": "7057FF",
+        "description": "新手入口：边界清晰、适合法学或社区新贡献者首次上手的复核任务",
+    },
 )
 MERGE_GATE_CONTEXT = "merge-gate"
 DUPLICATE_COMMENT_MARKER = "<!-- pr-governance:duplicates -->"
@@ -179,8 +266,8 @@ CONSTITUTIONAL_PATHS: frozenset[str] = frozenset(
 )
 
 # High-impact infrastructure paths governed by Governance Symmetry (#1999)
-# Kept separate from CONSTITUTIONAL_PATHS so routine infra PRs do not auto-spam
-# `needs-owner-decision` while remaining auditable for non-author convergence.
+# Kept separate from CONSTITUTIONAL_PATHS so routine infra PRs get `high-impact`
+# without auto-spamming `needs-decision`, while remaining auditable for non-author convergence.
 HIGH_IMPACT_INFRA_EXACT: frozenset[str] = frozenset(
     {
         "ARCHITECTURE.md",
@@ -419,7 +506,7 @@ _DEFECT_OR_INFRA_TITLE_RE = re.compile(
 )
 _OWNER_DECISION_RE = re.compile(
     r"\b(?:AGENTS\.md|GOVERNANCE\.md|CODEOWNERS|docs/decisions\.md|docs/(?:en/)?ROADMAP\.md|LICENSE)\b"
-    r"|needs-owner-decision|owner\s*决策|维护者决策|宪法性|治理架构决策|\[决策\]",
+    r"|needs-decision|needs-owner-decision|owner\s*决策|维护者决策|宪法性|治理架构决策|\[决策\]",
     re.IGNORECASE,
 )
 _WECHAT_QR_RE = re.compile(r"微信群二维码|WeChat\s*QR", re.IGNORECASE)
@@ -529,6 +616,19 @@ def infer_department_from_text(text: str) -> list[str]:
     return sorted(keyword_hits)
 
 
+def _has_decision_label(labels: set[str] | list[str]) -> bool:
+    return LABEL_DECISION in labels or LEGACY_OWNER_DECISION in labels
+
+
+def _has_pr_legal_escalation(labels: set[str] | list[str]) -> bool:
+    # `kind:legal-review` is an orthogonal work-type tag and must not block merge after sign-off.
+    return LABEL_LEGAL_REVIEW in labels or "legal-review" in labels
+
+
+def _has_issue_legal_queue_label(labels: set[str] | list[str]) -> bool:
+    return LABEL_LEGAL_REVIEW in labels or KIND_LEGAL_REVIEW in labels or "legal-review" in labels
+
+
 def classify_issue(
     title: str,
     body: str,
@@ -536,15 +636,71 @@ def classify_issue(
 ) -> list[str]:
     """Compute missing triage labels to ADD to an Issue (non-destructive)."""
     existing = set(existing_labels)
-    if _WECHAT_QR_RE.search(title or ""):
+    clean_title = (title or "").strip()
+    if _WECHAT_QR_RE.search(clean_title):
         return []
 
     to_add: set[str] = set()
     sections = parse_issue_form_sections(body or "")
+    is_radar = clean_title.startswith("[RSI Radar]")
 
-    # 1. Department (`dept:*`) — only add when issue does not already carry a manual dept:* label
+    # 1. Work Type (`kind:*`) — only add when no kind:* label is already present
+    has_kind = any(lbl in KIND_LABELS for lbl in existing)
+    if not has_kind:
+        if is_radar:
+            to_add.add(KIND_INFRA)
+        elif (
+            "bug" in existing
+            or clean_title.startswith("[技术故障]")
+            or bool(re.match(r"^(?:fix|bug)(?:\(|:|\s)", clean_title, re.IGNORECASE))
+        ):
+            to_add.add(KIND_BUG)
+        elif "defect-lead" in existing or clean_title.startswith("[漏洞线索]"):
+            to_add.add(KIND_DEFECT)
+        elif (
+            "legal-review" in existing
+            or clean_title.startswith("[法学复核")
+            or clean_title.startswith("[复核")
+        ):
+            to_add.add(KIND_LEGAL_REVIEW)
+        elif "statute-track" in existing or clean_title.startswith("[专题赛道]"):
+            to_add.add(KIND_FORMALIZATION)
+        elif "architecture" in existing or clean_title.startswith(
+            ("[架构跟踪]", "[工程跟踪]", "[指标与门户]", "[跟踪]", "[研究跟踪]", "[社区讨论]", "[Research Track]", "[M3.")
+        ):
+            to_add.add(KIND_INFRA)
+        else:
+            combined = f"{clean_title}\n{body}"
+            has_corpus_kw = bool(re.search(r"语料收录|语料校对|语料镜像|\bcorpus/", combined, re.IGNORECASE))
+            has_defect_kw = bool(re.search(r"漏洞线索|算术断崖|跨法冲突|修法建议", combined))
+            has_legal_kw = bool(re.search(r"法学复核|条文定性|司法解释|指导性案例|实务意见|法理", combined))
+            has_form_kw = bool(re.search(r"形式化|专题赛道|成文法|\bNormVerify\b", combined, re.IGNORECASE))
+            has_infra_kw = bool(
+                re.search(
+                    r"\b(?:lean\s*4?|lake|z3|ci|workflow|parser|kernel|axiom|script)\b|内核|编译器|流水线|工作流|路线图|门户|指标",
+                    combined,
+                    re.IGNORECASE,
+                )
+            )
+            if has_corpus_kw and not has_form_kw:
+                to_add.add(KIND_CORPUS)
+            elif has_defect_kw:
+                to_add.add(KIND_DEFECT)
+            elif has_legal_kw:
+                to_add.add(KIND_LEGAL_REVIEW)
+            elif has_form_kw:
+                to_add.add(KIND_FORMALIZATION)
+            elif has_infra_kw:
+                to_add.add(KIND_INFRA)
+
+    # 2. Department (`dept:*`) — only add when issue does not already carry a manual dept:* label
+    effective_labels = existing | to_add
+    is_meta_or_infra = is_radar or (
+        bool(effective_labels & {KIND_INFRA, KIND_BUG})
+        and not bool(effective_labels & {KIND_DEFECT, KIND_LEGAL_REVIEW, KIND_FORMALIZATION, KIND_CORPUS})
+    )
     has_dept = any(lbl.startswith("dept:") for lbl in existing)
-    if not has_dept:
+    if not has_dept and not is_radar:
         dept_field = ""
         for heading, val in sections.items():
             if "所属法律部门" in heading or "Legal Department" in heading:
@@ -565,46 +721,26 @@ def classify_issue(
                     or "涉及的官方成文法" in heading
                 ):
                     target_text += "\n" + val
-            inferred = infer_department_from_text(target_text or f"{title}\n{body}")
+            if target_text:
+                inferred = infer_department_from_text(target_text)
+            elif is_meta_or_infra:
+                # Avoid bogus dept:* from incidental statute examples inside long engineering/meta bodies.
+                inferred = infer_department_from_text(clean_title)
+            else:
+                inferred = infer_department_from_text(f"{clean_title}\n{body}")
             if len(inferred) == 1:
                 to_add.add(inferred[0])
 
-    # 2. Specialty Track (`track:*`) — only add if no track:* label is already present
-    has_track = any(lbl in TRACK_LABELS for lbl in existing)
-    if not has_track:
-        if "architecture" in existing or "bug" in existing or (title or "").startswith("[技术故障]"):
-            to_add.add(TRACK_LEAN)
-        elif "legal-review" in existing or (title or "").startswith("[法学复核]"):
-            to_add.add(TRACK_LEGAL)
-        elif (
-            "defect-lead" in existing
-            or "statute-track" in existing
-            or (title or "").startswith("[漏洞线索]")
-            or (title or "").startswith("[专题赛道]")
-        ):
-            to_add.add(TRACK_CROSS)
-        else:
-            combined = f"{title}\n{body}"
-            has_lean_kw = bool(
-                re.search(r"\b(?:lean\s*4?|lake|z3|ci|workflow|parser|kernel|axiom|script)\b|内核|编译器|流水线|工作流", combined, re.IGNORECASE)
-            )
-            has_legal_kw = bool(
-                re.search(r"法学复核|条文定性|司法解释|指导性案例|实务意见|法理|修法建议|漏洞线索|成文法", combined)
-            )
-            if has_lean_kw and has_legal_kw:
-                to_add.add(TRACK_CROSS)
-            elif has_lean_kw:
-                to_add.add(TRACK_LEAN)
-            elif has_legal_kw:
-                to_add.add(TRACK_LEGAL)
-
     # 3. High-signal escalation labels
-    if "legal-review" in existing or "defect-lead" in existing:
+    if (
+        existing & {KIND_LEGAL_REVIEW, KIND_DEFECT, "legal-review", "defect-lead"}
+        and LABEL_GOOD_FIRST_REVIEW not in existing
+    ):
         if LABEL_LEGAL_REVIEW not in existing:
             to_add.add(LABEL_LEGAL_REVIEW)
-    if _OWNER_DECISION_RE.search(f"{title}\n{body}"):
-        if LABEL_OWNER_DECISION not in existing:
-            to_add.add(LABEL_OWNER_DECISION)
+    if not is_radar and _OWNER_DECISION_RE.search(f"{clean_title}\n{body}"):
+        if not _has_decision_label(existing):
+            to_add.add(LABEL_DECISION)
 
     return sorted(to_add - existing)
 
@@ -633,57 +769,98 @@ def classify_pr(
         if 1 <= len(depts) <= 3:
             to_add.update(depts)
 
-    # 2. Track label (`track:*`): add only when PR has no existing track:* label
-    has_track = any(lbl in TRACK_LABELS for lbl in existing)
-    if not has_track:
-        touches_semantics_or_findings = any(
-            (f.startswith("CnLaw/Semantics/") and not f.startswith("CnLaw/Semantics/Shared/"))
-            or f.startswith("CnLaw/Findings/")
-            or f.startswith("CnLawNational/")
+    # 2. Work-type label (`kind:*`): add only when PR has no existing kind:* label
+    has_kind = any(lbl in KIND_LABELS for lbl in existing)
+    if not has_kind:
+        touches_defect = any(
+            f.startswith("CnLaw/Findings/")
             or f.startswith("data/defect_findings/")
-            or f.startswith("data/semantic_coverage/")
-            or f.startswith("corpus/")
+            or f.startswith("results/by-family/")
+            or f in {
+                "docs/amendment-proposals.md",
+                "docs/en/amendment-proposals.md",
+                "results/faults.csv",
+                "results/faults.json",
+            }
             for f in norm_files
         )
-        touches_engineering = any(
+        touches_formalization = any(
+            (f.startswith("CnLaw/Semantics/") and not f.startswith("CnLaw/Semantics/Shared/"))
+            or f.startswith("CnLawNational/")
+            or f.startswith("CnLaw/Examples/")
+            or f.startswith("scripts/norm_verify_registrations/")
+            or f.startswith("data/semantic_coverage/")
+            for f in norm_files
+        )
+        touches_corpus = any(f.startswith("corpus/") for f in norm_files)
+        touches_infra = any(
             f.startswith("CnLaw/Kernel/")
+            or f.startswith("CnLawNormVerify/")
             or f.startswith("CnLaw/Semantics/Shared/")
             or f.startswith("CnLaw/Generated/")
-            or f.startswith("CnLaw/Examples/")
-            or f.startswith("scripts/")
+            or (f.startswith("scripts/") and not f.startswith("scripts/norm_verify_registrations/"))
             or f.startswith(".github/")
+            or f.startswith(".agents/")
             or f.startswith("site/")
-            or f in {"lakefile.toml", "lean-toolchain", "lake-manifest.json", "Main.lean", "CnLaw.lean"}
-            or f.endswith(".lean")
+            or f in CONSTITUTIONAL_PATHS
+            or f in HIGH_IMPACT_INFRA_EXACT
+            or f in {
+                "lakefile.toml",
+                "lean-toolchain",
+                "lake-manifest.json",
+                "Main.lean",
+                "CnLaw.lean",
+                "README.md",
+                "README_EN.md",
+                "CONTRIBUTING.md",
+                "CONTRIBUTING_EN.md",
+                "CHANGELOG.md",
+            }
             for f in norm_files
         )
-        touches_legal_docs = any(
-            f.startswith("reports/")
+        touches_legal_review = any(
+            f.startswith("reports/national_300_semantic_audit/")
+            or f.startswith("reports/expert_review_packets/")
+            or f.startswith("docs/review/")
+            or f.startswith("docs/en/review/")
             or f.startswith("docs/mapping/")
             or f.startswith("docs/en/mapping/")
             or f.startswith("docs/topics/")
             or f.startswith("docs/en/topics/")
+            or f.startswith("reports/")
             or f in {
-                "docs/amendment-proposals.md",
-                "docs/en/amendment-proposals.md",
                 "docs/findings-for-public.md",
                 "docs/en/findings-for-public.md",
                 "docs/legal-mapping.md",
                 "docs/en/legal-mapping.md",
+                "docs/guiding-case-calibration.md",
+                "docs/en/guiding-case-calibration.md",
+                "docs/interpretation-crosscheck.md",
+                "docs/en/interpretation-crosscheck.md",
             }
             for f in norm_files
         )
 
-        if touches_semantics_or_findings or (touches_engineering and touches_legal_docs):
-            to_add.add(TRACK_CROSS)
-        elif touches_engineering:
-            to_add.add(TRACK_LEAN)
-        elif touches_legal_docs or any(f.startswith("docs/") for f in norm_files):
-            to_add.add(TRACK_LEGAL)
+        if touches_defect:
+            to_add.add(KIND_DEFECT)
+        elif touches_formalization:
+            to_add.add(KIND_FORMALIZATION)
+        elif touches_corpus:
+            to_add.add(KIND_CORPUS)
+        elif touches_infra:
+            to_add.add(KIND_INFRA)
+        elif touches_legal_review:
+            to_add.add(KIND_LEGAL_REVIEW)
+        else:
+            to_add.add(KIND_INFRA)
 
-    # 3. High-signal governance / legal-review escalation labels
+    # 3. Priority & high-signal governance / legal-review escalation labels
+    if any(is_high_impact_infra_path(f) for f in norm_files):
+        to_add.add(LABEL_HIGH_IMPACT)
+
     if any(f in CONSTITUTIONAL_PATHS for f in norm_files):
-        to_add.add(LABEL_OWNER_DECISION)
+        if not _has_decision_label(existing):
+            to_add.add(LABEL_DECISION)
 
     if any(
         f in HIGH_SIGNAL_LEGAL_EXACT
@@ -708,7 +885,10 @@ def is_single_article_claim_issue(issue: dict[str, Any]) -> bool:
     }
     if "claim-legacy" in labels:
         return True
-    if labels & {"legal-review", "defect-lead", "architecture", "statute-track", "bug"}:
+    if labels & (
+        set(KIND_LABELS)
+        | {"legal-review", "defect-lead", "architecture", "statute-track", "bug"}
+    ):
         return False
     title = str(issue.get("title", ""))
     if _BATCH_SCOPE_RE.search(title):
@@ -933,9 +1113,9 @@ def review_stage(pr: dict[str, Any]) -> str:
     if pr.get("checks") != "SUCCESS":
         return "Check CI"
     labels = _extract_label_names(pr)
-    if LABEL_OWNER_DECISION in labels:
+    if _has_decision_label(labels):
         return "Owner decision"
-    if LABEL_LEGAL_REVIEW in labels or "legal-review" in labels:
+    if _has_pr_legal_escalation(labels):
         return "Legal review"
     if pr.get("approved_head"):
         return "Recheck before merge"
@@ -1290,9 +1470,8 @@ def classify_backlog_triage(
 
         labels = set(_extract_label_names(pr))
         no_escalation_label = not (
-            LABEL_OWNER_DECISION in labels
-            or LABEL_LEGAL_REVIEW in labels
-            or "legal-review" in labels
+            _has_decision_label(labels)
+            or _has_pr_legal_escalation(labels)
             or LABEL_DO_NOT_MERGE in labels
         )
 
@@ -1495,9 +1674,9 @@ def compute_rsi_metrics(
             issue_label_counter[lbl] += 1
         if is_single_article_claim_issue(issue):
             single_issue_count += 1
-        if LABEL_OWNER_DECISION in labels:
+        if _has_decision_label(labels):
             owner_items.append({"kind": "Issue", **issue})
-        if LABEL_LEGAL_REVIEW in labels or "legal-review" in labels:
+        if _has_issue_legal_queue_label(labels):
             legal_items.append({"kind": "Issue", **issue})
 
     ready_count = 0
@@ -1555,9 +1734,9 @@ def compute_rsi_metrics(
             single_pr_count += 1
         for fpath in pr.get("files", []):
             hotspot_counter[fpath] += 1
-        if LABEL_OWNER_DECISION in labels:
+        if _has_decision_label(labels):
             owner_items.append({"kind": "PR", **pr})
-        if LABEL_LEGAL_REVIEW in labels or "legal-review" in labels:
+        if _has_pr_legal_escalation(labels):
             legal_items.append({"kind": "PR", **pr})
 
     for pr in merged_recent:
@@ -1779,7 +1958,7 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
         f"| Single-Article PR Ratio | {metrics.single_article_pr_count}/{metrics.open_prs_total} | {metrics.single_article_pr_ratio:.1%} |",
         f"| Known Hotspot Touches | {metrics.known_hotspot_hits} | Sampled files across open + {metrics.window_hours}h merged PRs |",
         "",
-        f"## 2. Shared Maintainer & Lead Decisions (`{LABEL_OWNER_DECISION}`: {len(metrics.owner_decision_items)})",
+        f"## 2. Shared Maintainer & Lead Decisions (`{LABEL_DECISION}`: {len(metrics.owner_decision_items)})",
         "",
     ]
 
@@ -1798,7 +1977,7 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
     lines.extend(
         [
             "",
-            f"## 3. High-Priority Legal Review Queue (`{LABEL_LEGAL_REVIEW}` / `legal-review`: {len(metrics.legal_review_items)})",
+            f"## 3. High-Priority Legal Review Queue (`{LABEL_LEGAL_REVIEW}` / `{KIND_LEGAL_REVIEW}`: {len(metrics.legal_review_items)})",
             "",
         ]
     )
@@ -1860,7 +2039,7 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
             f"- **`author_revised_waiting_rereview` ({len(b2)})**: Ready `CHANGES_REQUESTED` PRs with a newer HEAD commit (`committedDate`) waiting >{REREVIEW_WAIT_HOURS}h for re-review — {_pr_links(b2)}",
             f"- **`external_fork_awaiting_ci` ({len(b3)})**: Ready cross-repo PRs with `action_required` or missing check runs awaiting security diff review and CI approval — {_pr_links(b3)}",
             f"- **`stale_conflicting_or_expiring` ({len(b4)})**: Ready conflicting PRs stale >{STALE_CONFLICT_HOURS}h since latest commit/update ({len(metrics.stale_conflicting_prs)}) and transition-window PRs expiring within {TRANSITION_EXPIRY_WARNING_DAYS}d ({expiring_unique_count}) — {_pr_links(b4)}",
-            f"- **`stale_blocked_ready_for_relay` ({len(b5)})**: Maintainer verification candidates — Ready PRs blocked for > {STALE_RELAY_HOURS}h by current-HEAD unanswered `CHANGES_REQUESTED`, confirmed required-CI failure (`checks_detail=FAILURE`), or a conflict first observed on this HEAD. Requires complete PR conversation comments and review bodies, no subsequent author commit or reply, and no visible author schedule. Check inline replies separately. Excludes `needs-legal-review`/`needs-owner-decision`/`do-not-merge`. Verify live state before relaying via `maintainer-finish.md` — {_pr_links(b5)}",
+            f"- **`stale_blocked_ready_for_relay` ({len(b5)})**: Maintainer verification candidates — Ready PRs blocked for > {STALE_RELAY_HOURS}h by current-HEAD unanswered `CHANGES_REQUESTED`, confirmed required-CI failure (`checks_detail=FAILURE`), or a conflict first observed on this HEAD. Requires complete PR conversation comments and review bodies, no subsequent author commit or reply, and no visible author schedule. Check inline replies separately. Excludes `{LABEL_LEGAL_REVIEW}`/`{LABEL_DECISION}`/`{LABEL_DO_NOT_MERGE}`. Verify live state before relaying via `maintainer-finish.md` — {_pr_links(b5)}",
             f"- **`stale_unreserved_draft_for_relay` ({len(b6)})**: Maintainer verification candidates — Unreserved Draft PRs idle > {STALE_RELAY_HOURS}h with complete PR conversation comments and review bodies (`comments_complete=True`, excluding drafts reserved in title, visible body, labels, or non-bot comments, and drafts with missing or paginated comment evidence); check inline replies separately and verify live state before relaying via `maintainer-finish.md` — {_pr_links(b6)}",
         ]
     )
@@ -2247,7 +2426,7 @@ def run_triage_event(
         for pr in prs:
             if pr.get("draft"):
                 continue
-            if set(_extract_label_names(pr)) & set(TRACK_LABELS):
+            if set(_extract_label_names(pr)) & set(KIND_LABELS):
                 continue
             added.extend(run_triage_item(repo, int(pr["number"]), token, dry_run=dry_run))
         return added
@@ -2329,7 +2508,7 @@ def find_statute_ids(text: str) -> dict[str, str]:
 
 def merge_gate_status(labels: list[str] | set[str]) -> tuple[str, str]:
     present = set(labels)
-    blocking = [label for label in BLOCKING_LABELS if label in present]
+    blocking = [label for label in (*BLOCKING_LABELS, *LEGACY_BLOCKING_LABELS) if label in present]
     if blocking:
         return "failure", "Blocked by label: " + ", ".join(blocking)
     return "success", "No blocking labels"

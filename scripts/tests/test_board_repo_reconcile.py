@@ -586,7 +586,7 @@ class LegalHoldSources(unittest.TestCase):
         row = one(node, {1756: pull(1756)})
         self.assertIn("board_mirror_needs_legal_review", row["hold_reason"])
         self.assertEqual(row["recommended_action"], "no_action")
-        self.assertEqual(row["mirrored_labels"], [], "the mirror is not a dept:/track: label")
+        self.assertEqual(row["mirrored_labels"], [], "the mirror is not a dept:/kind: label")
 
 
 class NestedConnectionTruncation(unittest.TestCase):
@@ -1021,12 +1021,12 @@ class AxisMirror(unittest.TestCase):
         # would only prove the card is internally consistent.
         node = card(1, "DraftIssue", title="[PR #1756] x", body="", dept="民法商法",
                     track="Cross-Disciplinary", board_labels=["dept:civil-commercial",
-                                                              "track:cross-disciplinary"])
+                                                              "kind:formalization"])
         row = one(node, {1756: pull(1756)})
         self.assertEqual(row["department_agrees"], "uncomparable")
         self.assertEqual(row["skill_track_agrees"], "uncomparable")
         self.assertEqual(sorted(row["mirrored_labels"]),
-                         ["dept:civil-commercial", "track:cross-disciplinary"])
+                         ["dept:civil-commercial", "kind:formalization"])
 
     def test_an_issue_card_is_checked_against_its_own_repository_labels(self):
         node = card(1, "Issue", title="认领", body="", number=1778, dept="刑法", labels=["dept:criminal"])
@@ -1046,13 +1046,20 @@ class AxisMirror(unittest.TestCase):
                          "conflict")
 
     def test_track_uses_the_shared_constants(self):
-        node = card(1, "DraftIssue", title="[PR #1756] x", body="", track="Lean Engineering")
-        row = one(node, {1756: pull(1756, labels=[rec.TRACK_LEAN])})
-        self.assertEqual(row["skill_track_agrees"], "agree")
+        for kind_lbl in (rec.KIND_INFRA, rec.KIND_BUG):
+            with self.subTest(kind_lbl=kind_lbl):
+                node = card(1, "DraftIssue", title="[PR #1756] x", body="", track="Lean Engineering")
+                row = one(node, {1756: pull(1756, labels=[kind_lbl])})
+                self.assertEqual(row["skill_track_agrees"], "agree")
+        for kind_lbl in (rec.KIND_FORMALIZATION, rec.KIND_DEFECT, rec.KIND_CORPUS):
+            with self.subTest(kind_lbl=kind_lbl):
+                node = card(1, "DraftIssue", title="[PR #1756] x", body="", track="Cross-Disciplinary")
+                row = one(node, {1756: pull(1756, labels=[kind_lbl])})
+                self.assertEqual(row["skill_track_agrees"], "agree")
 
     def test_a_board_option_without_a_repository_label_is_not_a_conflict(self):
         node = card(1, "DraftIssue", title="[PR #1756] x", body="", track="Domain Lead")
-        row = one(node, {1756: pull(1756, labels=[rec.TRACK_LEAN])})
+        row = one(node, {1756: pull(1756, labels=[rec.KIND_INFRA])})
         self.assertEqual(row["skill_track_agrees"], "no_counterpart")
         self.assertEqual(row["skill_track_field"], "Domain Lead")
 
@@ -1112,13 +1119,13 @@ class ReportShape(unittest.TestCase):
     def test_an_axis_conflict_alone_is_listed_and_quoted(self):
         extra = rows([card(5, "DraftIssue", title="[PR #1717] 已落地", body="", status=rec.STATUS_DONE,
                            track="Lean Engineering")],
-                     {1717: pull(1717, merge="h" * 40, labels=[rec.TRACK_CROSS])})
+                     {1717: pull(1717, merge="h" * 40, labels=[rec.KIND_FORMALIZATION])})
         self.assertEqual(extra[0]["recommended_action"], "no_action")
         text = rec.report(self.rows + extra)
         self.assertIn("listed cards: 4", text)
         line = next(ln for ln in text.splitlines() if "#1717" in ln)
         self.assertIn("[no_action]", line)
-        self.assertIn("skill_track: card Lean Engineering vs repository track:cross-disciplinary", line)
+        self.assertIn("skill_track: card Lean Engineering vs repository kind:formalization", line)
 
 
 if __name__ == "__main__":

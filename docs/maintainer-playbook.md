@@ -53,7 +53,7 @@
 
 1. **超时静默 PR（含未保留 Draft）6 小时维护者接力收尾原则**
    - **明确标注保留或活跃中的 `Draft` 仍受严格尊重**：凡标题、正文、标签或非机器人评论中明确标明负控测试、开发中请勿接管或前置依赖等待的 `Draft` PR，以及 6 小时内仍有作者提交或回复的 `Draft` PR，严禁擅自转 Ready、接管或合入；发现规范偏差时在评论区一次性给出具体建议即可。
-   - **超过 6 小时无动静且经核实仍阻塞时主动接力改好再送审**：面对仓库高频并发节奏，凡处于修改请求（`CHANGES_REQUESTED` / `CHANGES_REQUIRED`）、已确认失败的必需 CI（排除排队或运行中的非终态检查）或合并冲突状态的 Ready PR，或未声明保留的 `Draft` PR，若自阻塞实际发生或上次作者动静起**超过 6 小时**无作者新提交也无评论回复（且未留明确排期），维护者及其授权 Agent 经核实实时状态后应按[维护者接力代修与送审规范](../.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md)直接接手升级至当前最新标准（不论原始实现粗细、严禁 `force-push`、完整保留原作者署名，未保留草稿核验后转为 `Ready for review`），随后交由**未参与本次代修的独立审查者**复核收敛并及时合入。挂有 `needs-legal-review`、`needs-owner-decision` 或 `do-not-merge` 时可先补齐工程与证明底座，实质法学定性、方向取舍与解除暂停仍留给对应维护者拍板。
+   - **超过 6 小时无动静且经核实仍阻塞时主动接力改好再送审**：面对仓库高频并发节奏，凡处于修改请求（`CHANGES_REQUESTED` / `CHANGES_REQUIRED`）、已确认失败的必需 CI（排除排队或运行中的非终态检查）或合并冲突状态的 Ready PR，或未声明保留的 `Draft` PR，若自阻塞实际发生或上次作者动静起**超过 6 小时**无作者新提交也无评论回复（且未留明确排期），维护者及其授权 Agent 经核实实时状态后应按[维护者接力代修与送审规范](../.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md)直接接手升级至当前最新标准（不论原始实现粗细、严禁 `force-push`、完整保留原作者署名，未保留草稿核验后转为 `Ready for review`），随后交由**未参与本次代修的独立审查者**复核收敛并及时合入。挂有 `needs-legal-review`、`needs-decision` 或 `do-not-merge` 时可先补齐工程与证明底座，实质法学定性、方向取舍与解除暂停仍留给对应维护者拍板。
 2. **开发 PR 与公众报告严格分离、保持批量粒度与热点隔离**
    - 面向语料收录、语义建模与技术文档的常规开发 PR（改动 `corpus/`、`CnLaw/`、`scripts/`、`docs/mapping/` 等）**不得顺带撰写或改动图文公众报告**（`site/public/`）。公众科普长文应使用独立 PR 或 Issue 协同打磨，确保技术核验进度不被文字排版阻滞。
    - **按法/按章合批与零冲突隔离**：引导贡献者将同一法律、同一章节或同一专题的规则合批为一个专题 PR 或 Stacked PR（除非系证成独立法定缺陷或定向修补）；任务认领引导至 [GitHub Projects](https://github.com/orgs/lean-cn-law/projects/1) 与 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，不新开单条认领 Issue；专题 PR 只写自身模块与 `docs/{,en/}mapping/<dept>/` 分片，不手改全仓自动生成文件，按第四节完成本地全量核验，合入后由自动化刷新生成文件。
@@ -168,14 +168,15 @@ python scripts/preview_merge.py branch-a branch-b
    - **法学伙伴协作（按需呼叫部门团队）**：日常语义路径移出 `CODEOWNERS` 后，遇到法条版本与适用前提、但书例外、实务口径分歧、缺陷归类或公开定性争议等需要法学判断的争点时，在 PR 评论或关联 Issue 显式 `@` 对应部门团队，并写清争点、涉及条文与期望首次反馈时间；团队名单、跨部门兜底（`@lean-cn-law/legal-review`）与超时跟进规则见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。受邀部门团队应及时首次回应（确认承接人与预计反馈时间）；超过约定时间无回应时，由审查者或维护者回帖跟进或协调搭档，不默认视为同意。
 
 2. **高信噪比分流纪律（自动打标与稀缺注意力保护）**
-   - `.github/workflows/pr-governance.yml` 部署后直接响应非草稿 PR 事件（仅用内置 `GITHUB_TOKEN`、从受信任 `main` 稀疏检出脚本、绝不检出或执行 PR 代码），按修改路径补齐 `dept:*` 与专业轨道标签（`track:lean-engineering`、`track:legal-review`、`track:cross-disciplinary`）、维护带隐藏标记的跨 PR 撞题预警评论，并刷新 `merge-gate` 提交状态；`bot/` 分支不自动加标签。`.github/workflows/triage-and-label.yml` 保留新 Issue 标签（解析 YAML 表单部门下拉项）、定时对账、草稿提醒与项目归档；
+   - `.github/workflows/pr-governance.yml` 直接响应非草稿 PR 事件（仅用内置 `GITHUB_TOKEN`、从受信任 `main` 稀疏检出脚本、绝不检出或执行 PR 代码），按修改路径自动补齐正交标签——八大部门（`dept:*`）、六类工作类型（`kind:corpus`、`kind:formalization`、`kind:defect`、`kind:legal-review`、`kind:infra`、`kind:bug`）与高影响标记（`high-impact`），维护带隐藏标记的跨 PR 撞题预警评论，并刷新 `merge-gate` 提交状态；`bot/` 分支不自动加标签。`.github/workflows/triage-and-label.yml` 负责新 Issue 标签（解析 YAML 表单部门下拉项）、定时对账、草稿提醒与项目归档；
    - `.github/workflows/triage-and-label.yml` 在上游每小时第 17、47 分钟（UTC）另行检查组织看板 Project #1。归档作业只按 `Status` 选择 `Done / 已完成`，覆盖所有赛道的草稿卡、Issue 和 PR。归档保留字段，可从看板归档页恢复。恢复后若需留在看板上，请在下一轮前更改状态。
    - 启用前用有看板读取权限的 GitHub CLI 运行 `python scripts/archive_project_done.py` 预览。维护者在仓库 Actions secrets 中配置专用的 `PROJECT_ARCHIVE_TOKEN`，授予该组织 Projects 读写权限。未配置时跳过归档。停用时移除该密钥，不影响打标。
-   - 严守四类高信噪比人工标签边界：
-     - **`needs-owner-decision`**：（兼容既有自动化脚本保留的原标签名）**仅**用于需**全体 Maintainer 与负责人共同拍板**的战略方向、跨模块架构、公开定性调整、接口兼容性或发布取舍，由相关维护者与负责人直接达成共识并写入 [`docs/decisions.md`](decisions.md)，而非把事项单点丢给某一位特定 Owner；
-     - **`needs-legal-review`**：精准标记需要法学专业人士介入裁断的口径分歧与待定性候选；
-     - **`do-not-merge`**：人工暂停合入，用于等待法学复核、作者答复或争议裁断等场景。解除标签前须在 PR 评论说明依据并确认阻塞已消除。
-     - **`good-first-review`**：标记边界清晰、适合新加入法学或工程贡献者首次练手的复核条目。
+   - 全仓标签收敛为 **19 个正交标签**（四轴分工，拒绝同义堆叠），并严守高信噪比门禁与优先级标签边界：
+     - **`needs-decision`**：硬阻塞，**仅**用于需**全体 Maintainer 与负责人共同拍板**的战略方向、跨模块架构、公开定性调整、接口兼容性或发布取舍，由相关维护者与负责人共决并写入 [`docs/decisions.md`](decisions.md)（自动化脚本同步兼容旧名 `needs-owner-decision`）；
+     - **`needs-legal-review`**：硬阻塞，精准标记需要法学专业人士介入裁断的实质口径分歧与待定性候选；
+     - **`do-not-merge`**：硬阻塞，人工暂停合入，用于等待法学复核、作者答复或争议裁断等场景。解除标签前须在 PR 评论说明依据并确认阻塞已消除；
+     - **`high-impact`**：非阻塞高优先级信号，由自动化根据高影响基建路径（内核、CI、核心门禁与官方 Skill）自动标记，提醒维护者优先安排非作者独立审查并及时合入；
+     - **`good-first-review`**：新手入口，标记边界清晰、适合新加入法学或社区贡献者首次上手的复核任务。
 
    **暂停与恢复合入**：已启用 Auto-Merge 的 PR，在贴阻塞标签前须先停用并确认提交未变；具体命令、工作流部署前后的 `merge-gate` 核对与恢复合入条件见[审查 Skill](../.agents/skills/lean-cn-law-pr-review/SKILL.md)第 5 步。
 

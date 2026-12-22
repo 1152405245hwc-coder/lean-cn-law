@@ -125,10 +125,10 @@
 
 | 适合角色 | 立即可认领的高价值方向 | 长期入口与产出位置 |
 |---|---|---|
-| **法学研究者 / 律师 / 法学院师生** | **全国 300 部法律语义对照排查线索分部门复核（零代码门槛，评论区直接参与）**：逐条复核双模型交叉复筛留存的待核线索，核对配套司法解释并给出三类定性（立法技术瑕疵 / 待补解释空白 / 立法有意留白） | [`legal-review` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1) · [分册总览](../reports/national_300_semantic_audit/README.md) · [3 分钟零代码参与指南](../CONTRIBUTING.md) |
-| **法学 × Lean 联合贡献者** | **两高司法解释深度形式化与案例反演校准**：选取民商、刑法、劳动、破产、行政诉讼高频司法解释按章/按专题合批建模，并用指导性案例/脱敏裁判文书在所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块编写反演校准证明（存量回放见 `scripts/judgments/`） | [`statute-track` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Astatute-track) · [指导性案例校准指南](guiding-case-calibration.md) · [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) |
+| **法学研究者 / 律师 / 法学院师生** | **全国 300 部法律语义对照排查线索分部门复核（零代码门槛，评论区直接参与）**：逐条复核双模型交叉复筛留存的待核线索，核对配套司法解释并给出三类定性（立法技术瑕疵 / 待补解释空白 / 立法有意留白） | [`kind:legal-review` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review) · [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1) · [分册总览](../reports/national_300_semantic_audit/README.md) · [3 分钟零代码参与指南](../CONTRIBUTING.md) |
+| **法学 × Lean 联合贡献者** | **两高司法解释深度形式化与案例反演校准**：选取民商、刑法、劳动、破产、行政诉讼高频司法解释按章/按专题合批建模，并用指导性案例/脱敏裁判文书在所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块编写反演校准证明（存量回放见 `scripts/judgments/`） | [`kind:formalization` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Aformalization) · [指导性案例校准指南](guiding-case-calibration.md) · [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) |
 | **地方规则与合规实务贡献者** | **部门规章与跨省市地方性法规专题对照**：围绕劳动社保、税费征收、市场准入、交通保险等专题，将多省市地方配套规则与上位全国性法律放入同一契约横向比对 | [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) · 参照已合入的京/沪/深规则模块与 `CnLaw/Kernel/InterpretiveAuthority.lean` |
-| **形式化与软件工程贡献者** | **Z3 数值求解、行政法规扩展与金标准精度评测**：基于已导出的 6,937 条数值/罚则目录扩展自动断崖求解，将静态核查与结构骨架推广至更多国务院行政法规，并完善 `Norm` IR 精度/召回率评测基准 | [`architecture` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aarchitecture) · [`results/national_300_norms/`](../results/national_300_norms/) · [`scripts/build_national_skeleton.py`](../scripts/build_national_skeleton.py) |
+| **形式化与软件工程贡献者** | **Z3 数值求解、行政法规扩展与金标准精度评测**：基于已导出的 6,937 条数值/罚则目录扩展自动断崖求解，将静态核查与结构骨架推广至更多国务院行政法规，并完善 `Norm` IR 精度/召回率评测基准 | [`kind:infra` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Ainfra) · [`results/national_300_norms/`](../results/national_300_norms/) · [`scripts/build_national_skeleton.py`](../scripts/build_national_skeleton.py) |
 
 ### 第三阶段演进子里程碑（M3.1 → M3.8，广度铺底、四轨纵深与全量逐条核验）
 
@@ -219,7 +219,7 @@
 | **14. 民事程序与多元解纷** | 民事诉讼法、仲裁法、人民调解法、涉外民事关系法律适用法 | 专属管辖与协议管辖优先级、举证/上诉/再审期限与涉外准据法冲突规则 |
 | **15. 地方实施与跨地区比较** | 地方立法条例、同一全国性法律在多省市的配套实施法规 | 固定日期与同一组事实，比对地方配套法规与上位法授权边界 |
 
-**认领方式**：基础设施贡献者可在 [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1) 与 [`architecture` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aarchitecture) 认领 **M3.1–M3.4** 批量流水线与编译器任务；法学与领域贡献者可在 [`legal-review` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review)、[`statute-track` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Astatute-track) 或上述 15 条赛道按章/按专题合批推进（架构讨论前往 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，请勿为单条条文开设认领 Issue）。最新实时指标见 [项目状态页](STATUS.md)。
+**认领方式**：基础设施贡献者可在 [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1) 与 [`kind:infra` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Ainfra) 认领 **M3.1–M3.4** 批量流水线与编译器任务；法学与领域贡献者可在 [`kind:legal-review` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Alegal-review)、[`kind:formalization` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Akind%3Aformalization) 或上述 15 条赛道按章/按专题合批推进（架构讨论前往 [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions)，请勿为单条条文开设认领 Issue）。最新实时指标见 [项目状态页](STATUS.md)。
 
 ---
 

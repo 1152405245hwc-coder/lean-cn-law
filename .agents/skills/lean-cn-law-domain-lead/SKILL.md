@@ -36,7 +36,7 @@ description: "部门法与单部法律负责人日常统筹（处理本部门 Is
    - 在 Project #1 为每张卡片补全 `Department`、`Track`、`Skill Track`（`Legal Review` / `Lean Engineering` / `Cross-Disciplinary` / `Domain Lead`）与清晰的验收边界，并主动配置 `Assignees`（命令行参考 [`docs/developer-guide.md`](../../../docs/developer-guide.md)「GitHub Projects CLI」）。
 3. **周期跟进与防卡顿**：
    - 定期巡检本部门 `In Progress / 进行中` 卡片与关联开放 PR：对超过 6 小时无作者跟进的阻塞 Ready PR 或未明确声明保留的静默 `Draft` PR，直接协调或交由维护者按[维护者 6 小时接力代修规范](../lean-cn-law-pr-repair/maintainer-finish.md)接力补齐、转 Ready 并送独立复审合入（明确标注保留或仍在活跃推进的 `Draft` 绝不强行接管）；对无关联 PR 且超过 7–14 天无进展的看板认领卡，先礼貌询问并在确认无暇继续后释放 `Assignees` 回退为 `Todo / 待认领`。待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后再更新为 `Done / 已完成`（注意 `triage-and-label.yml` 的 `archive-done` 任务每 30 分钟会自动归档 `Done` 卡片，勿在仍有未决复核项时提前置为 `Done`）；
-   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性、跨部门路线方向或需维护者团队共同裁断的重大事项贴上 `needs-owner-decision`（兼容既有标签名，由全体 Maintainer 与负责人共同决策，而非单点丢给某一位 Owner）；
+   - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性、跨部门路线方向或需维护者团队共同裁断的重大事项贴上 `needs-decision`（由全体 Maintainer 与负责人共同决策，而非单点丢给某一位 Owner）；
    - **新人欢迎与分阶段正反馈（按需加载）**：当社区成员在本部门完成认领、复核或 PR 时，按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 对应阶段在对话中给予回执与共治引导（绝不写入源码、PR 审查结论或第三节《致资深法学顾问书面评审简报》）。
 4. **月度轮换与无损交接**：
    - 负责人如需轮换或休假，由 AI 一键生成 1 页《部门月度交接备忘》（含：已完成专题与合并 PR、在审 PR 与阻塞点、待复核 Top 10 高优线索、下一月优先拆解清单），发至本部门 Discussion 或部门复核置顶回复完成平滑交接。

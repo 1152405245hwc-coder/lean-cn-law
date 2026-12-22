@@ -51,7 +51,7 @@ description: "法学复核、误报纠偏、争点核查与实务案例检验。
     - 刑法：`08_criminal.md`（公开复核议题 `#448`）
     - 诉讼与非诉讼程序法：`09_procedural.md`（公开复核议题 `#449`）
   - **数值边界、失效引用与跨规范排查报告**：全国法律数值边界排查（[`reports/national_300_z3_audit.md`](../../../reports/national_300_z3_audit.md)）、国务院行政法规数值边界排查（[`reports/admin_regs_z3_audit.md`](../../../reports/admin_regs_z3_audit.md)）、全国法律与两高司法解释引用/名称核查（[`reports/national_310_static_audit.md`](../../../reports/national_310_static_audit.md)、[`reports/ji_static_audit.md`](../../../reports/ji_static_audit.md)、[`reports/edition_links.md`](../../../reports/edition_links.md)）、法定定义分歧评审包（[`reports/expert_review_packets/`](../../../reports/expert_review_packets/)）与实务案例反查记录（[`reports/practice-review/README.md`](../../../reports/practice-review/README.md)）。
-  - **GitHub 实时待核列表**：带 `legal-review`、`needs-legal-review`、`defect-lead` 标签的开放 Issue，以及 [Project #1 任务看板](https://github.com/orgs/lean-cn-law/projects/1) 的 `Legal Review` 栏目。
+  - **GitHub 实时待核列表**：带 `kind:legal-review`、`needs-legal-review`、`kind:defect` 标签的开放 Issue，以及 [Project #1 任务看板](https://github.com/orgs/lean-cn-law/projects/1) 的 `Legal Review` 栏目。
 
 ## 四、一屏交付（面向人类复核者）
 
