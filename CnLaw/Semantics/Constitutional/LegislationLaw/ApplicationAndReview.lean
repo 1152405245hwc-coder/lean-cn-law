@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitutional.Legislation.Editions
 import CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
@@ -724,5 +725,833 @@ theorem art118_supervision_regulation_filing_and_review_gap
     art112RefusalRevocationRoute.expected .supervisionRegulation false = none ∧
     art111ActiveReviewScope.expected true .supervisionRegulation = .undetermined := by
   cases actor <;> cases who <;> exact ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-! ## NormVerify 逐条类型化对照投影（第98至116条）
+
+本节使用 `CnLaw.Kernel.LegalModel.Builders` 为第五章适用与备案审查全部十九条
+（含与 `CompetenceReview`、`Conflict` 互补的第104至106条，共 51 条
+`CnLawNational.N.Constitutional.S035` 记录）建立逐条 `LegalModel`、`EnumerationMapping`
+与 `@[norm_projection]`。第98条首句、第107条第1至5项、第108条第1款统领句以及第112条第2、3款前部
+因上游 `S035` 引文截断或跨主体列举限制，仅作原文忠实映射而不构造虚假结构化投影。
+-/
+
+/-- 第98至107条位阶效力、不溯及既往、冲突裁决与撤销情形 NormVerify 要素枚举。 -/
+@[legal_model, legal_non_action] inductive AppReviewStage1NormClause where
+  | art98ConstitutionSupremeOmitted
+  | art98NoNormMayConflictConstitution
+  | art99LawAboveAdminLocalRules
+  | art99AdminAboveLocalRules
+  | art100LocalRegAboveSameLowerRules
+  | art100ProvincialRuleAboveMunicipalRule
+  | art101AutonomousAdaptationPriority
+  | art101SezAdaptationPriority
+  | art102RulesEqualForceInRemit
+  | art103SameOrganSpecialAndNewPriority
+  | art104NonRetroactivityAndBeneficialException
+  | art105NpcscLawConflictAdjudication
+  | art105StateCouncilAdminConflictAdjudication
+  | art106LocalRuleConflictIntro
+  | art106Item1SameOrgan
+  | art106Item2LocalVsDeptRule
+  | art106Item3BetweenRules
+  | art106P2DelegatedVsLaw
+  | art107RevocationGroundsIntro
+  | art107Item1UltraVires
+  | art107Item2LowerViolatesHigher
+  | art107Item3AdjudicatedRuleConflict
+  | art107Item4InappropriateRule
+  | art107Item5ProceduralViolation
+  deriving DecidableEq, Repr
+
+/-- 第108至116条撤销权限、三十日备案、审查启动、纠错终止、反馈与清理 NormVerify 要素枚举。 -/
+@[legal_model, legal_non_action] inductive AppReviewStage2NormClause where
+  | art108IntroUnextracted
+  | art108Item1NpcPower
+  | art108Item2NpcscPower
+  | art108Item3StateCouncilPower
+  | art108Item4ProvincialPcPower
+  | art108Item5LocalNpcscPower
+  | art108Item6ProvincialGovPower
+  | art108Item7DelegatingOrganPower
+  | art109ThirtyDayFilingIntro
+  | art109Item1AdminRegFiling
+  | art109Item2ProvincialLocalRegFiling
+  | art109Item2MunicipalLocalRegFiling
+  | art109Item3AutonomousRegFiling
+  | art109Item3AdaptationExplanation
+  | art109Item4RulesStateCouncilFiling
+  | art109Item4LocalRuleSameLevelNpcscFiling
+  | art109Item4MunicipalRuleProvincialFiling
+  | art109Item5DelegatedRegFiling
+  | art109Item5SpecialZoneAdaptationExplain
+  | art110P1SixOrgansRequest
+  | art110P1RequestReviewProcedure
+  | art110P2CitizenOtherSuggestion
+  | art110P2SuggestionReviewProcedure
+  | art111P1NpcscActiveSpecialReview
+  | art111P2StateCouncilActiveSpecialReview
+  | art112P1WrittenReviewAndJointMeeting
+  | art112P1TwoMonthFeedbackDuty
+  | art112P2PrefixUnextracted
+  | art112P2ModificationTerminatesReview
+  | art112P3PrefixUnextracted
+  | art112P3RefusalRevocationMotion
+  | art113FeedbackToSuggestorDuty
+  | art113PublicDisclosurePermission
+  | art114OtherFilingOrganProcedure
+  | art115LinkageAndTransferDuty
+  | art116NormCleanupDuty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art98SupremeUnextracted : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 98) "1" "宪法具有最高的法律效力，")
+    "第98条首句宪法具有最高法律效力（上游 `S035` 引文截断，仅作原文忠实映射）。" "不构造虚假投影。"
+    [.art98ConstitutionSupremeOmitted]
+@[legal_model] def art98SupremeUnextractedMapping : LegalModel.EnumerationMapping art98SupremeUnextracted :=
+  art98SupremeUnextracted.mapSingle "宪法具有最高的法律效力"
+
+@[legal_model] def art98NoConflictNorm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 98) "1"
+      "一切法律、行政法规、地方性法规、自治条例和单行条例、规章都不得同宪法相抵触。")
+    "第98条后句一切规范性文件不得同宪法相抵触禁令。" "对应 `S035` 第98条第1款。" [.art98NoNormMayConflictConstitution]
+@[legal_model] def art98NoConflictNormMapping : LegalModel.EnumerationMapping art98NoConflictNorm :=
+  art98NoConflictNorm.mapSingle "一切法律、行政法规、地方性法规、自治条例和单行条例、规章都不得同宪法相抵触"
+@[norm_projection] def art98NoConflictNormProjection : LegalModel.EnumerationProjection art98NoConflictNorm :=
+  art98NoConflictNormMapping.statement .prohibition "一切法律、行政法规、地方性法规、自治条例和单行条例、规章"
+    (decode := art98NoConflictNormMapping.decodeWrapped "一切法律、行政法规、地方性法规、自治条例和单行条例、规章都" "")
+
+@[legal_model] def art99P1Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 99) "1" "法律的效力高于行政法规、地方性法规、规章。")
+    "第99条第1款法律效力高于行政法规、地方性法规、规章。" "对应 `S035` 第99条第1款。" [.art99LawAboveAdminLocalRules]
+@[legal_model] def art99P1NormMapping : LegalModel.EnumerationMapping art99P1Norm :=
+  art99P1Norm.mapSingle "法律的效力高于行政法规、地方性法规、规章"
+@[norm_projection] def art99P1NormProjection : LegalModel.EnumerationProjection art99P1Norm :=
+  art99P1NormMapping.statement .effect "法律"
+    (decode := art99P1NormMapping.decodeWrapped "法律的" "")
+
+@[legal_model] def art99P2Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 99) "2" "行政法规的效力高于地方性法规、规章。")
+    "第99条第2款行政法规效力高于地方性法规、规章。" "对应 `S035` 第99条第2款。" [.art99AdminAboveLocalRules]
+@[legal_model] def art99P2NormMapping : LegalModel.EnumerationMapping art99P2Norm :=
+  art99P2Norm.mapSingle "行政法规的效力高于地方性法规、规章"
+@[norm_projection] def art99P2NormProjection : LegalModel.EnumerationProjection art99P2Norm :=
+  art99P2NormMapping.statement .effect "行政法规"
+    (decode := art99P2NormMapping.decodeWrapped "行政法规的" "")
+
+@[legal_model] def art100P1Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 100) "1" "地方性法规的效力高于本级和下级地方政府规章。")
+    "第100条第1款地方性法规效力高于本级和下级地方政府规章。" "对应 `S035` 第100条第1款。"
+    [.art100LocalRegAboveSameLowerRules]
+@[legal_model] def art100P1NormMapping : LegalModel.EnumerationMapping art100P1Norm :=
+  art100P1Norm.mapSingle "地方性法规的效力高于本级和下级地方政府规章"
+@[norm_projection] def art100P1NormProjection : LegalModel.EnumerationProjection art100P1Norm :=
+  art100P1NormMapping.statement .effect "地方性法规"
+    (decode := art100P1NormMapping.decodeWrapped "地方性法规的" "")
+
+@[legal_model] def art100P2Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 100) "2"
+      "省、自治区的人民政府制定的规章的效力高于本行政区域内的设区的市、自治州的人民政府制定的规章。")
+    "第100条第2款省级政府规章效力高于辖区内设区的市、自治州政府规章。" "对应 `S035` 第100条第2款。"
+    [.art100ProvincialRuleAboveMunicipalRule]
+@[legal_model] def art100P2NormMapping : LegalModel.EnumerationMapping art100P2Norm :=
+  art100P2Norm.mapSingle "省、自治区的人民政府制定的规章的效力高于本行政区域内的设区的市、自治州的人民政府制定的规章"
+@[norm_projection] def art100P2NormProjection : LegalModel.EnumerationProjection art100P2Norm :=
+  art100P2NormMapping.statement .effect "省、自治区的人民政府制定的规章"
+    (decode := art100P2NormMapping.decodeWrapped "省、自治区的人民政府制定的规章的" "")
+
+@[legal_model] def art101P1Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 101) "1"
+      "自治条例和单行条例依法对法律、行政法规、地方性法规作变通规定的，在本自治地方适用自治条例和单行条例的规定。")
+    "第101条第1款依法变通的自治条例和单行条例在本自治地方优先适用。" "对应 `S035` 第101条第1款。"
+    [.art101AutonomousAdaptationPriority]
+@[legal_model] def art101P1NormMapping : LegalModel.EnumerationMapping art101P1Norm :=
+  art101P1Norm.mapSingle "自治条例和单行条例依法对法律、行政法规、地方性法规作变通规定的，在本自治地方适用自治条例和单行条例的规定"
+@[norm_projection] def art101P1NormProjection : LegalModel.EnumerationProjection art101P1Norm :=
+  art101P1NormMapping.statement .effect "自治条例和单行条例"
+    (prerequisites := ["依法对法律、行政法规、地方性法规作变通规定"])
+    (territorialScope := some "本自治地方")
+    (decode := art101P1NormMapping.decodeWrapped "自治条例和单行条例依法对法律、行政法规、地方性法规作变通规定的，" "")
+
+@[legal_model] def art101P2Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 101) "2"
+      "经济特区法规根据授权对法律、行政法规、地方性法规作变通规定的，在本经济特区适用经济特区法规的规定。")
+    "第101条第2款授权变通的经济特区法规在本经济特区优先适用。" "对应 `S035` 第101条第2款。"
+    [.art101SezAdaptationPriority]
+@[legal_model] def art101P2NormMapping : LegalModel.EnumerationMapping art101P2Norm :=
+  art101P2Norm.mapSingle "经济特区法规根据授权对法律、行政法规、地方性法规作变通规定的，在本经济特区适用经济特区法规的规定"
+@[norm_projection] def art101P2NormProjection : LegalModel.EnumerationProjection art101P2Norm :=
+  art101P2NormMapping.statement .effect "经济特区法规"
+    (prerequisites := ["根据授权对法律、行政法规、地方性法规作变通规定"])
+    (territorialScope := some "本经济特区")
+    (decode := art101P2NormMapping.decodeWrapped "经济特区法规根据授权对法律、行政法规、地方性法规作变通规定的，" "")
+
+@[legal_model] def art102Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 102) "1"
+      "部门规章之间、部门规章与地方政府规章之间具有同等效力，在各自的权限范围内施行。")
+    "第102条部门规章之间及部门规章与地方政府规章同等效力并在各自权限范围内施行。" "对应 `S035` 第102条第1款。"
+    [.art102RulesEqualForceInRemit]
+@[legal_model] def art102NormMapping : LegalModel.EnumerationMapping art102Norm :=
+  art102Norm.mapSingle "部门规章之间、部门规章与地方政府规章之间具有同等效力，在各自的权限范围内施行"
+@[norm_projection] def art102NormProjection : LegalModel.EnumerationProjection art102Norm :=
+  art102NormMapping.statement .effect "部门规章之间、部门规章与地方政府规章之间"
+    (territorialScope := some "各自的权限范围内")
+    (decode := art102NormMapping.decodeWrapped "部门规章之间、部门规章与地方政府规章之间" "")
+
+@[legal_model] def art103Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 103) "1"
+      "同一机关制定的法律、行政法规、地方性法规、自治条例和单行条例、规章，特别规定与一般规定不一致的，适用特别规定；新的规定与旧的规定不一致的，适用新的规定。")
+    "第103条同一机关制定规范特别法优于一般法、新法优于旧法规则。" "对应 `S035` 第103条第1款。"
+    [.art103SameOrganSpecialAndNewPriority]
+@[legal_model] def art103NormMapping : LegalModel.EnumerationMapping art103Norm :=
+  art103Norm.mapSingle
+    "同一机关制定的法律、行政法规、地方性法规、自治条例和单行条例、规章，特别规定与一般规定不一致的，适用特别规定；新的规定与旧的规定不一致的，适用新的规定"
+@[norm_projection] def art103NormProjection : LegalModel.EnumerationProjection art103Norm :=
+  art103NormMapping.statement .effect "同一机关制定的法律、行政法规、地方性法规、自治条例和单行条例、规章"
+    (prerequisites := ["特别规定与一般规定不一致", "新的规定与旧的规定不一致"])
+    (decode := art103NormMapping.decodeWrapped "同一机关制定的法律、行政法规、地方性法规、自治条例和单行条例、规章，" "")
+
+@[legal_model] def art104Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 104) "1"
+      "法律、行政法规、地方性法规、自治条例和单行条例、规章不溯及既往，但为了更好地保护公民、法人和其他组织的权利和利益而作的特别规定除外。")
+    "第104条法不溯及既往原则与有利溯及特别规定例外。" "对应 `S035` 第104条第1款。"
+    [.art104NonRetroactivityAndBeneficialException]
+@[legal_model] def art104NormMapping : LegalModel.EnumerationMapping art104Norm :=
+  art104Norm.mapSingle "法律、行政法规、地方性法规、自治条例和单行条例、规章不溯及既往，但为了更好地保护公民、法人和其他组织的权利和利益而作的特别规定除外"
+@[norm_projection] def art104NormProjection : LegalModel.EnumerationProjection art104Norm :=
+  art104NormMapping.statement .effect "法律、行政法规、地方性法规、自治条例和单行条例、规章"
+    (exceptions := ["为了更好地保护公民、法人和其他组织的权利和利益而作的特别规定"])
+    (decode := art104NormMapping.decodeWrapped
+      "法律、行政法规、地方性法规、自治条例和单行条例、规章" "，但为了更好地保护公民、法人和其他组织的权利和利益而作的特别规定除外")
+
+@[legal_model] def art105P1Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 105) "1"
+      "法律之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决。")
+    "第105条第1款法律之间新一般与旧特别不一致由全国人大常委会裁决。" "对应 `S035` 第105条第1款。"
+    [.art105NpcscLawConflictAdjudication]
+@[legal_model] def art105P1NormMapping : LegalModel.EnumerationMapping art105P1Norm :=
+  art105P1Norm.mapSingle "法律之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决"
+@[norm_projection] def art105P1NormProjection : LegalModel.EnumerationProjection art105P1Norm :=
+  art105P1NormMapping.statement .authority "全国人民代表大会常务委员会"
+    (prerequisites := ["法律之间对同一事项的新的一般规定与旧的特别规定不一致", "不能确定如何适用"])
+    (decode := art105P1NormMapping.decodeExact
+      "裁决法律之间对同一事项的新的一般规定与旧的特别规定不一致且不能确定如何适用的问题"
+      "法律之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决")
+
+@[legal_model] def art105P2Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 105) "2"
+      "行政法规之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由国务院裁决。")
+    "第105条第2款行政法规之间新一般与旧特别不一致由国务院裁决。" "对应 `S035` 第105条第2款。"
+    [.art105StateCouncilAdminConflictAdjudication]
+@[legal_model] def art105P2NormMapping : LegalModel.EnumerationMapping art105P2Norm :=
+  art105P2Norm.mapSingle "行政法规之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由国务院裁决"
+@[norm_projection] def art105P2NormProjection : LegalModel.EnumerationProjection art105P2Norm :=
+  art105P2NormMapping.statement .authority "国务院"
+    (prerequisites := ["行政法规之间对同一事项的新的一般规定与旧的特别规定不一致", "不能确定如何适用"])
+    (decode := art105P2NormMapping.decodeExact
+      "裁决行政法规之间对同一事项的新的一般规定与旧的特别规定不一致且不能确定如何适用的问题"
+      "行政法规之间对同一事项的新的一般规定与旧的特别规定不一致，不能确定如何适用时，由国务院裁决")
+
+@[legal_model] def art106P1IntroNorm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 106) "1"
+      "地方性法规、规章之间不一致时，由有关机关依照下列规定的权限作出裁决：")
+    "第106条第1款地方性法规、规章冲突裁决权限统领句。" "对应 `S035` 第106条第1款第1条记录。"
+    [.art106LocalRuleConflictIntro]
+@[legal_model] def art106P1IntroNormMapping : LegalModel.EnumerationMapping art106P1IntroNorm :=
+  art106P1IntroNorm.mapSingle "地方性法规、规章之间不一致时，由有关机关依照下列规定的权限作出裁决："
+@[norm_projection] def art106P1IntroNormProjection : LegalModel.EnumerationProjection art106P1IntroNorm :=
+  art106P1IntroNormMapping.statement .authority "有关机关"
+    (prerequisites := ["地方性法规、规章之间不一致"])
+    (decode := art106P1IntroNormMapping.decodeExact
+      "依照下列规定的权限对地方性法规、规章之间的不一致作出裁决"
+      "地方性法规、规章之间不一致时，由有关机关依照下列规定的权限作出裁决：")
+
+@[legal_model] def art106P1Item1Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 106) "1.1"
+      "（一）同一机关制定的新的一般规定与旧的特别规定不一致时，由制定机关裁决；")
+    "第106条第1款第1项同一机关新一般与旧特别不一致由制定机关裁决。" "对应 `S035` 第106条第1款第2条记录。"
+    [.art106Item1SameOrgan]
+@[legal_model] def art106P1Item1NormMapping : LegalModel.EnumerationMapping art106P1Item1Norm :=
+  art106P1Item1Norm.mapSingle "同一机关制定的新的一般规定与旧的特别规定不一致时，由制定机关裁决"
+@[norm_projection] def art106P1Item1NormProjection : LegalModel.EnumerationProjection art106P1Item1Norm :=
+  art106P1Item1NormMapping.statement .authority "制定机关"
+    (prerequisites := ["同一机关制定的新的一般规定与旧的特别规定不一致"])
+    (decode := art106P1Item1NormMapping.decodeExact
+      "裁决同一机关制定的新的一般规定与旧的特别规定不一致的情形"
+      "同一机关制定的新的一般规定与旧的特别规定不一致时，由制定机关裁决")
+
+@[legal_model] def art106P1Item2Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 106) "1.2"
+      "（二）地方性法规与部门规章之间对同一事项的规定不一致，不能确定如何适用时，由国务院提出意见，国务院认为应当适用地方性法规的，应当决定在该地方适用地方性法规的规定；认为应当适用部门规章的，应当提请全国人民代表大会常务委员会裁决；")
+    "第106条第1款第2项地方性法规与部门规章冲突的国务院意见分流机制。" "对应 `S035` 第106条第1款第3条记录。"
+    [.art106Item2LocalVsDeptRule]
+@[legal_model] def art106P1Item2NormMapping : LegalModel.EnumerationMapping art106P1Item2Norm :=
+  art106P1Item2Norm.mapSingle
+    "地方性法规与部门规章之间对同一事项的规定不一致，不能确定如何适用时，由国务院提出意见，国务院认为应当适用地方性法规的，应当决定在该地方适用地方性法规的规定；认为应当适用部门规章的，应当提请全国人民代表大会常务委员会裁决"
+@[norm_projection] def art106P1Item2NormProjection : LegalModel.EnumerationProjection art106P1Item2Norm :=
+  art106P1Item2NormMapping.statement .authority "国务院"
+    (prerequisites := ["地方性法规与部门规章之间对同一事项的规定不一致", "不能确定如何适用"])
+    (decode := art106P1Item2NormMapping.decodeExact
+      "对地方性法规与部门规章之间对同一事项的规定不一致提出意见；认为应当适用地方性法规的，决定在该地方适用地方性法规的规定；认为应当适用部门规章的，提请全国人民代表大会常务委员会裁决"
+      "地方性法规与部门规章之间对同一事项的规定不一致，不能确定如何适用时，由国务院提出意见，国务院认为应当适用地方性法规的，应当决定在该地方适用地方性法规的规定；认为应当适用部门规章的，应当提请全国人民代表大会常务委员会裁决")
+
+@[legal_model] def art106P1Item3Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 106) "1.3"
+      "（三）部门规章之间、部门规章与地方政府规章之间对同一事项的规定不一致时，由国务院裁决。")
+    "第106条第1款第3项规章之间不一致由国务院裁决。" "对应 `S035` 第106条第1款第4条记录。"
+    [.art106Item3BetweenRules]
+@[legal_model] def art106P1Item3NormMapping : LegalModel.EnumerationMapping art106P1Item3Norm :=
+  art106P1Item3Norm.mapSingle "部门规章之间、部门规章与地方政府规章之间对同一事项的规定不一致时，由国务院裁决"
+@[norm_projection] def art106P1Item3NormProjection : LegalModel.EnumerationProjection art106P1Item3Norm :=
+  art106P1Item3NormMapping.statement .authority "国务院"
+    (prerequisites := ["部门规章之间、部门规章与地方政府规章之间对同一事项的规定不一致"])
+    (decode := art106P1Item3NormMapping.decodeExact
+      "裁决部门规章之间、部门规章与地方政府规章之间对同一事项的规定不一致的情形"
+      "部门规章之间、部门规章与地方政府规章之间对同一事项的规定不一致时，由国务院裁决")
+
+@[legal_model] def art106P2Norm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 106) "2"
+      "根据授权制定的法规与法律规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决。")
+    "第106条第2款授权法规与法律不一致由全国人大常委会裁决。" "对应 `S035` 第106条第2款。"
+    [.art106P2DelegatedVsLaw]
+@[legal_model] def art106P2NormMapping : LegalModel.EnumerationMapping art106P2Norm :=
+  art106P2Norm.mapSingle "根据授权制定的法规与法律规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决"
+@[norm_projection] def art106P2NormProjection : LegalModel.EnumerationProjection art106P2Norm :=
+  art106P2NormMapping.statement .authority "全国人民代表大会常务委员会"
+    (prerequisites := ["根据授权制定的法规与法律规定不一致", "不能确定如何适用"])
+    (decode := art106P2NormMapping.decodeExact
+      "裁决根据授权制定的法规与法律规定不一致且不能确定如何适用的问题"
+      "根据授权制定的法规与法律规定不一致，不能确定如何适用时，由全国人民代表大会常务委员会裁决")
+
+@[legal_model] def art107IntroNorm : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 107) "1"
+      "法律、行政法规、地方性法规、自治条例和单行条例、规章有下列情形之一的，由有关机关依照本法第一百零八条规定的权限予以改变或者撤销：")
+    "第107条改变或者撤销法定情形统领句（上游 `S035` 引文截断至统领句，五项正文另见 1.1–1.5）。"
+    "对应 `S035` 第107条第1款。"
+    [.art107RevocationGroundsIntro]
+@[legal_model] def art107IntroNormMapping : LegalModel.EnumerationMapping art107IntroNorm :=
+  art107IntroNorm.mapSingle "法律、行政法规、地方性法规、自治条例和单行条例、规章有下列情形之一的，由有关机关依照本法第一百零八条规定的权限予以改变或者撤销："
+@[norm_projection] def art107IntroNormProjection : LegalModel.EnumerationProjection art107IntroNorm :=
+  art107IntroNormMapping.statement .authority "有关机关"
+    (prerequisites := ["法律、行政法规、地方性法规、自治条例和单行条例、规章有本法规定的情形之一"])
+    (decode := art107IntroNormMapping.decodeExact
+      "依照本法第一百零八条规定的权限对法律、行政法规、地方性法规、自治条例和单行条例、规章予以改变或者撤销"
+      "法律、行政法规、地方性法规、自治条例和单行条例、规章有下列情形之一的，由有关机关依照本法第一百零八条规定的权限予以改变或者撤销：")
+
+@[legal_model] def art107Item1Unextracted : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal (legislationFamily.source .amended2023 (.ordinary 107) "1.1" "（一）超越权限的；")
+    "第107条第1项超越权限（上游 `S035` 引文截断，仅作原文映射）。" "不构造虚假投影。" [.art107Item1UltraVires]
+@[legal_model] def art107Item1UnextractedMapping : LegalModel.EnumerationMapping art107Item1Unextracted :=
+  art107Item1Unextracted.mapSingle "超越权限的"
+
+@[legal_model] def art107Item2Unextracted : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal (legislationFamily.source .amended2023 (.ordinary 107) "1.2" "（二）下位法违反上位法规定的；")
+    "第107条第2项下位法违反上位法规定（上游 `S035` 引文截断，仅作原文映射）。" "不构造虚假投影。" [.art107Item2LowerViolatesHigher]
+@[legal_model] def art107Item2UnextractedMapping : LegalModel.EnumerationMapping art107Item2Unextracted :=
+  art107Item2Unextracted.mapSingle "下位法违反上位法规定的"
+
+@[legal_model] def art107Item3Unextracted : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal (legislationFamily.source .amended2023 (.ordinary 107) "1.3" "（三）规章之间对同一事项的规定不一致，经裁决应当改变或者撤销一方的规定的；")
+    "第107条第3项规章冲突经裁决改变撤销（上游 `S035` 引文截断，仅作原文映射）。" "不构造虚假投影。" [.art107Item3AdjudicatedRuleConflict]
+@[legal_model] def art107Item3UnextractedMapping : LegalModel.EnumerationMapping art107Item3Unextracted :=
+  art107Item3Unextracted.mapSingle "规章之间对同一事项的规定不一致，经裁决应当改变或者撤销一方的规定的"
+
+@[legal_model] def art107Item4Unextracted : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal (legislationFamily.source .amended2023 (.ordinary 107) "1.4" "（四）规章的规定被认为不适当，应当予以改变或者撤销的；")
+    "第107条第4项规章不适当（上游 `S035` 引文截断，仅作原文映射）。" "不构造虚假投影。" [.art107Item4InappropriateRule]
+@[legal_model] def art107Item4UnextractedMapping : LegalModel.EnumerationMapping art107Item4Unextracted :=
+  art107Item4Unextracted.mapSingle "规章的规定被认为不适当，应当予以改变或者撤销的"
+
+@[legal_model] def art107Item5Unextracted : LegalModel (List AppReviewStage1NormClause) :=
+  LegalModel.literal (legislationFamily.source .amended2023 (.ordinary 107) "1.5" "（五）违背法定程序的。")
+    "第107条第5项违背法定程序（上游 `S035` 引文截断，仅作原文映射）。" "不构造虚假投影。" [.art107Item5ProceduralViolation]
+@[legal_model] def art107Item5UnextractedMapping : LegalModel.EnumerationMapping art107Item5Unextracted :=
+  art107Item5Unextracted.mapSingle "违背法定程序的"
+
+@[legal_model] def art108IntroUnextracted : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1"
+      "改变或者撤销法律、行政法规、地方性法规、自治条例和单行条例、规章的权限是：")
+    "第108条第1款权限列举统领句（七项分属七类不同主体，故不适用单一主体 `introductionSuffix`）。" "仅作原文忠实映射。"
+    [.art108IntroUnextracted]
+@[legal_model] def art108IntroUnextractedMapping : LegalModel.EnumerationMapping art108IntroUnextracted :=
+  art108IntroUnextracted.mapSingle "改变或者撤销法律、行政法规、地方性法规、自治条例和单行条例、规章的权限是："
+
+@[legal_model] def art108Item1Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.1"
+      "（一）全国人民代表大会有权改变或者撤销它的常务委员会制定的不适当的法律，有权撤销全国人民代表大会常务委员会批准的违背宪法和本法第八十五条第二款规定的自治条例和单行条例；")
+    "第108条第1项全国人大改变撤销权。" "对应 `S035` 第108条第1款第1条记录。" [.art108Item1NpcPower]
+@[legal_model] def art108Item1NormMapping : LegalModel.EnumerationMapping art108Item1Norm :=
+  art108Item1Norm.mapSingle
+    "全国人民代表大会有权改变或者撤销它的常务委员会制定的不适当的法律，有权撤销全国人民代表大会常务委员会批准的违背宪法和本法第八十五条第二款规定的自治条例和单行条例"
+@[norm_projection] def art108Item1NormProjection : LegalModel.EnumerationProjection art108Item1Norm :=
+  art108Item1NormMapping.statement .authority "全国人民代表大会"
+    (decode := art108Item1NormMapping.decodeWrapped "全国人民代表大会" "")
+
+@[legal_model] def art108Item2Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.2"
+      "（二）全国人民代表大会常务委员会有权撤销同宪法和法律相抵触的行政法规，有权撤销同宪法、法律和行政法规相抵触的地方性法规，有权撤销省、自治区、直辖市的人民代表大会常务委员会批准的违背宪法和本法第八十五条第二款规定的自治条例和单行条例；")
+    "第108条第2项全国人大常委会撤销权。" "对应 `S035` 第108条第1款第2条记录。" [.art108Item2NpcscPower]
+@[legal_model] def art108Item2NormMapping : LegalModel.EnumerationMapping art108Item2Norm :=
+  art108Item2Norm.mapSingle
+    "全国人民代表大会常务委员会有权撤销同宪法和法律相抵触的行政法规，有权撤销同宪法、法律和行政法规相抵触的地方性法规，有权撤销省、自治区、直辖市的人民代表大会常务委员会批准的违背宪法和本法第八十五条第二款规定的自治条例和单行条例"
+@[norm_projection] def art108Item2NormProjection : LegalModel.EnumerationProjection art108Item2Norm :=
+  art108Item2NormMapping.statement .authority "全国人民代表大会常务委员会"
+    (decode := art108Item2NormMapping.decodeWrapped "全国人民代表大会常务委员会" "")
+
+@[legal_model] def art108Item3Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.3"
+      "（三）国务院有权改变或者撤销不适当的部门规章和地方政府规章；")
+    "第108条第3项国务院改变撤销规章权。" "对应 `S035` 第108条第1款第3条记录。" [.art108Item3StateCouncilPower]
+@[legal_model] def art108Item3NormMapping : LegalModel.EnumerationMapping art108Item3Norm :=
+  art108Item3Norm.mapSingle "国务院有权改变或者撤销不适当的部门规章和地方政府规章"
+@[norm_projection] def art108Item3NormProjection : LegalModel.EnumerationProjection art108Item3Norm :=
+  art108Item3NormMapping.statement .authority "国务院"
+    (decode := art108Item3NormMapping.decodeWrapped "国务院" "")
+
+@[legal_model] def art108Item4Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.4"
+      "（四）省、自治区、直辖市的人民代表大会有权改变或者撤销它的常务委员会制定的和批准的不适当的地方性法规；")
+    "第108条第4项省级人大改变撤销常委会制定和批准地方性法规权。" "对应 `S035` 第108条第1款第4条记录。"
+    [.art108Item4ProvincialPcPower]
+@[legal_model] def art108Item4NormMapping : LegalModel.EnumerationMapping art108Item4Norm :=
+  art108Item4Norm.mapSingle "省、自治区、直辖市的人民代表大会有权改变或者撤销它的常务委员会制定的和批准的不适当的地方性法规"
+@[norm_projection] def art108Item4NormProjection : LegalModel.EnumerationProjection art108Item4Norm :=
+  art108Item4NormMapping.statement .authority "省、自治区、直辖市的人民代表大会"
+    (decode := art108Item4NormMapping.decodeWrapped "省、自治区、直辖市的人民代表大会" "")
+
+@[legal_model] def art108Item5Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.5"
+      "（五）地方人民代表大会常务委员会有权撤销本级人民政府制定的不适当的规章；")
+    "第108条第5项地方人大常委会撤销本级政府规章权。" "对应 `S035` 第108条第1款第5条记录。" [.art108Item5LocalNpcscPower]
+@[legal_model] def art108Item5NormMapping : LegalModel.EnumerationMapping art108Item5Norm :=
+  art108Item5Norm.mapSingle "地方人民代表大会常务委员会有权撤销本级人民政府制定的不适当的规章"
+@[norm_projection] def art108Item5NormProjection : LegalModel.EnumerationProjection art108Item5Norm :=
+  art108Item5NormMapping.statement .authority "地方人民代表大会常务委员会"
+    (decode := art108Item5NormMapping.decodeWrapped "地方人民代表大会常务委员会" "")
+
+@[legal_model] def art108Item6Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.6"
+      "（六）省、自治区的人民政府有权改变或者撤销下一级人民政府制定的不适当的规章；")
+    "第108条第6项省、自治区政府改变撤销下一级政府规章权。" "对应 `S035` 第108条第1款第6条记录。"
+    [.art108Item6ProvincialGovPower]
+@[legal_model] def art108Item6NormMapping : LegalModel.EnumerationMapping art108Item6Norm :=
+  art108Item6Norm.mapSingle "省、自治区的人民政府有权改变或者撤销下一级人民政府制定的不适当的规章"
+@[norm_projection] def art108Item6NormProjection : LegalModel.EnumerationProjection art108Item6Norm :=
+  art108Item6NormMapping.statement .authority "省、自治区的人民政府"
+    (decode := art108Item6NormMapping.decodeWrapped "省、自治区的人民政府" "")
+
+@[legal_model] def art108Item7Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 108) "1.7"
+      "（七）授权机关有权撤销被授权机关制定的超越授权范围或者违背授权目的的法规，必要时可以撤销授权。")
+    "第108条第7项授权机关撤销越权法规及必要时撤销授权权。" "对应 `S035` 第108条第1款第7条记录。"
+    [.art108Item7DelegatingOrganPower]
+@[legal_model] def art108Item7NormMapping : LegalModel.EnumerationMapping art108Item7Norm :=
+  art108Item7Norm.mapSingle "授权机关有权撤销被授权机关制定的超越授权范围或者违背授权目的的法规，必要时可以撤销授权"
+@[norm_projection] def art108Item7NormProjection : LegalModel.EnumerationProjection art108Item7Norm :=
+  art108Item7NormMapping.statement .authority "授权机关"
+    (decode := art108Item7NormMapping.decodeWrapped "授权机关" "")
+
+/-- 第109条统领句抽取记录对照（保留与第2、3项省级人大常委会转报主体的对照边界）：
+按法定原文，公布后三十日内报备并不将全部报送主体统一归为制定机关：省级自行制定的地方性法规由省级机关报备，
+而第2项后句设区的市、自治州地方性法规以及第3项前句自治州、自治县自治条例和单行条例，分别法定由
+“省、自治区的人民代表大会常务委员会”和“省、自治区、直辖市的人民代表大会常务委员会”报送备案
+（见下方 `art109Item2MunNormProjection` 与 `art109Item3FilingNormProjection`）。上游
+`CnLawNational.N.Constitutional.S035/Part002.lean` 第109条第1款第1条记录沿用概括主体
+“行政法规、地方性法规、自治条例和单行条例、规章的制定机关”，故下方 `art109IntroNormProjection`
+仅限定为对上游 `S035` 统领抽取记录的字段比对回归，**不证明**各项具体由谁履行转报义务。
+另注：本条5处编号项首句使用项路径 `1.1`–`1.5`，第2至5项的5处续句使用款路径 `1` 对齐上游记录。 -/
+@[legal_model] def art109IntroNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1"
+      "行政法规、地方性法规、自治条例和单行条例、规章应当在公布后的三十日内依照下列规定报有关机关备案：")
+    "第109条公布后三十日内报送备案统领义务（具体转报主体依各项分列，市州及自治州县条例由省级人大常委会报送）。"
+    "仅限对上游 `S035` 第109条第1款第1条统领抽取记录的字段比对；上游概括主体不涵盖第2、3项省级常委会转报，本投影不证明实际转报主体一致。"
+    [.art109ThirtyDayFilingIntro]
+@[legal_model] def art109IntroNormMapping : LegalModel.EnumerationMapping art109IntroNorm :=
+  art109IntroNorm.mapSingle "行政法规、地方性法规、自治条例和单行条例、规章应当在公布后的三十日内依照下列规定报有关机关备案："
+@[norm_projection] def art109IntroNormProjection : LegalModel.EnumerationProjection art109IntroNorm :=
+  art109IntroNormMapping.statement .duty "行政法规、地方性法规、自治条例和单行条例、规章的制定机关"
+    (proceduralTiming := some "公布后的三十日内")
+    (quantityConstraint := some "三十日")
+    (decode := art109IntroNormMapping.decodeExact
+      "在公布后的三十日内依照规定报有关机关备案"
+      "行政法规、地方性法规、自治条例和单行条例、规章应当在公布后的三十日内依照下列规定报有关机关备案：")
+
+@[legal_model] def art109Item1Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1.1" "（一）行政法规报全国人民代表大会常务委员会备案；")
+    "第109条第1项行政法规报全国人大常委会备案。" "对应 `S035` 第109条第1款第2条记录。" [.art109Item1AdminRegFiling]
+@[legal_model] def art109Item1NormMapping : LegalModel.EnumerationMapping art109Item1Norm :=
+  art109Item1Norm.mapSingle "行政法规报全国人民代表大会常务委员会备案"
+@[norm_projection] def art109Item1NormProjection : LegalModel.EnumerationProjection art109Item1Norm :=
+  art109Item1NormMapping.statement .procedure "行政法规的制定机关"
+    (decode := art109Item1NormMapping.decodeWrapped "行政法规" "")
+
+@[legal_model] def art109Item2ProvNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1.2"
+      "（二）省、自治区、直辖市的人民代表大会及其常务委员会制定的地方性法规，报全国人民代表大会常务委员会和国务院备案；")
+    "第109条第2项前句省级地方性法规双备案。" "对应 `S035` 第109条第1款第3条记录。" [.art109Item2ProvincialLocalRegFiling]
+@[legal_model] def art109Item2ProvNormMapping : LegalModel.EnumerationMapping art109Item2ProvNorm :=
+  art109Item2ProvNorm.mapSingle "省、自治区、直辖市的人民代表大会及其常务委员会制定的地方性法规，报全国人民代表大会常务委员会和国务院备案"
+@[norm_projection] def art109Item2ProvNormProjection : LegalModel.EnumerationProjection art109Item2ProvNorm :=
+  art109Item2ProvNormMapping.statement .procedure "省、自治区、直辖市的人民代表大会及其常务委员会"
+    (decode := art109Item2ProvNormMapping.decodeExact
+      "将其制定的地方性法规报全国人民代表大会常务委员会和国务院备案"
+      "省、自治区、直辖市的人民代表大会及其常务委员会制定的地方性法规，报全国人民代表大会常务委员会和国务院备案")
+
+@[legal_model] def art109Item2MunNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1"
+      "设区的市、自治州的人民代表大会及其常务委员会制定的地方性法规，由省、自治区的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案；")
+    "第109条第2项后句市州地方性法规经省级人大常委会转报双备案。" "对应 `S035` 第109条第1款第4条记录。"
+    [.art109Item2MunicipalLocalRegFiling]
+@[legal_model] def art109Item2MunNormMapping : LegalModel.EnumerationMapping art109Item2MunNorm :=
+  art109Item2MunNorm.mapSingle
+    "设区的市、自治州的人民代表大会及其常务委员会制定的地方性法规，由省、自治区的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案"
+@[norm_projection] def art109Item2MunNormProjection : LegalModel.EnumerationProjection art109Item2MunNorm :=
+  art109Item2MunNormMapping.statement .procedure "省、自治区的人民代表大会常务委员会"
+    (decode := art109Item2MunNormMapping.decodeExact
+      "将设区的市、自治州的人民代表大会及其常务委员会制定的地方性法规报全国人民代表大会常务委员会和国务院备案"
+      "设区的市、自治州的人民代表大会及其常务委员会制定的地方性法规，由省、自治区的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案")
+
+@[legal_model] def art109Item3FilingNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1.3"
+      "（三）自治州、自治县的人民代表大会制定的自治条例和单行条例，由省、自治区、直辖市的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案；")
+    "第109条第3项前句自治州、自治县自治条例与单行条例经省级人大常委会转报双备案。" "对应 `S035` 第109条第1款第5条记录。"
+    [.art109Item3AutonomousRegFiling]
+@[legal_model] def art109Item3FilingNormMapping : LegalModel.EnumerationMapping art109Item3FilingNorm :=
+  art109Item3FilingNorm.mapSingle
+    "自治州、自治县的人民代表大会制定的自治条例和单行条例，由省、自治区、直辖市的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案"
+@[norm_projection] def art109Item3FilingNormProjection : LegalModel.EnumerationProjection art109Item3FilingNorm :=
+  art109Item3FilingNormMapping.statement .procedure "省、自治区、直辖市的人民代表大会常务委员会"
+    (decode := art109Item3FilingNormMapping.decodeExact
+      "将自治州、自治县的人民代表大会制定的自治条例和单行条例报全国人民代表大会常务委员会和国务院备案"
+      "自治州、自治县的人民代表大会制定的自治条例和单行条例，由省、自治区、直辖市的人民代表大会常务委员会报全国人民代表大会常务委员会和国务院备案")
+
+@[legal_model] def art109Item3ExplainNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1"
+      "自治条例、单行条例报送备案时，应当说明对法律、行政法规、地方性法规作出变通的情况；")
+    "第109条第3项后句自治条例单行条例报备说明变通情况义务。" "对应 `S035` 第109条第1款第6条记录。"
+    [.art109Item3AdaptationExplanation]
+@[legal_model] def art109Item3ExplainNormMapping : LegalModel.EnumerationMapping art109Item3ExplainNorm :=
+  art109Item3ExplainNorm.mapSingle "自治条例、单行条例报送备案时，应当说明对法律、行政法规、地方性法规作出变通的情况"
+@[norm_projection] def art109Item3ExplainNormProjection : LegalModel.EnumerationProjection art109Item3ExplainNorm :=
+  art109Item3ExplainNormMapping.statement .duty "报送自治条例、单行条例备案的机关"
+    (prerequisites := ["报送自治条例、单行条例备案时"])
+    (proceduralTiming := some "报送备案时")
+    (decode := art109Item3ExplainNormMapping.decodeWrapped "自治条例、单行条例报送备案时，应当" "")
+
+@[legal_model] def art109Item4ScNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1.4" "（四）部门规章和地方政府规章报国务院备案；")
+    "第109条第4项第1句部门规章和地方政府规章报国务院备案。" "对应 `S035` 第109条第1款第7条记录。"
+    [.art109Item4RulesStateCouncilFiling]
+@[legal_model] def art109Item4ScNormMapping : LegalModel.EnumerationMapping art109Item4ScNorm :=
+  art109Item4ScNorm.mapSingle "部门规章和地方政府规章报国务院备案"
+@[norm_projection] def art109Item4ScNormProjection : LegalModel.EnumerationProjection art109Item4ScNorm :=
+  art109Item4ScNormMapping.statement .procedure "部门规章和地方政府规章的制定机关"
+    (decode := art109Item4ScNormMapping.decodeWrapped "部门规章和地方政府规章" "")
+
+@[legal_model] def art109Item4LocalNpcscNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1" "地方政府规章应当同时报本级人民代表大会常务委员会备案；")
+    "第109条第4项第2句地方政府规章同时报本级人大常委会备案。" "对应 `S035` 第109条第1款第8条记录。"
+    [.art109Item4LocalRuleSameLevelNpcscFiling]
+@[legal_model] def art109Item4LocalNpcscNormMapping : LegalModel.EnumerationMapping art109Item4LocalNpcscNorm :=
+  art109Item4LocalNpcscNorm.mapSingle "地方政府规章应当同时报本级人民代表大会常务委员会备案"
+@[norm_projection] def art109Item4LocalNpcscNormProjection : LegalModel.EnumerationProjection art109Item4LocalNpcscNorm :=
+  art109Item4LocalNpcscNormMapping.statement .procedure "地方政府规章的制定机关"
+    (decode := art109Item4LocalNpcscNormMapping.decodeWrapped "地方政府规章应当" "")
+
+@[legal_model] def art109Item4MunProvNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1"
+      "设区的市、自治州的人民政府制定的规章应当同时报省、自治区的人民代表大会常务委员会和人民政府备案；")
+    "第109条第4项第3句市州政府规章同时报省级人大常委会和政府备案。" "对应 `S035` 第109条第1款第9条记录。"
+    [.art109Item4MunicipalRuleProvincialFiling]
+@[legal_model] def art109Item4MunProvNormMapping : LegalModel.EnumerationMapping art109Item4MunProvNorm :=
+  art109Item4MunProvNorm.mapSingle "设区的市、自治州的人民政府制定的规章应当同时报省、自治区的人民代表大会常务委员会和人民政府备案"
+@[norm_projection] def art109Item4MunProvNormProjection : LegalModel.EnumerationProjection art109Item4MunProvNorm :=
+  art109Item4MunProvNormMapping.statement .procedure "设区的市、自治州的人民政府"
+    (decode := art109Item4MunProvNormMapping.decodeExact
+      "将其制定的规章同时报省、自治区的人民代表大会常务委员会和人民政府备案"
+      "设区的市、自治州的人民政府制定的规章应当同时报省、自治区的人民代表大会常务委员会和人民政府备案")
+
+@[legal_model] def art109Item5DelegatedNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1.5" "（五）根据授权制定的法规应当报授权决定规定的机关备案；")
+    "第109条第5项前句授权法规报授权决定规定机关备案。" "对应 `S035` 第109条第1款第10条记录。"
+    [.art109Item5DelegatedRegFiling]
+@[legal_model] def art109Item5DelegatedNormMapping : LegalModel.EnumerationMapping art109Item5DelegatedNorm :=
+  art109Item5DelegatedNorm.mapSingle "根据授权制定的法规应当报授权决定规定的机关备案"
+@[norm_projection] def art109Item5DelegatedNormProjection : LegalModel.EnumerationProjection art109Item5DelegatedNorm :=
+  art109Item5DelegatedNormMapping.statement .procedure "根据授权制定的法规的制定机关"
+    (decode := art109Item5DelegatedNormMapping.decodeWrapped "根据授权制定的法规应当" "")
+
+@[legal_model] def art109Item5SpecialExplainNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 109) "1"
+      "经济特区法规、浦东新区法规、海南自由贸易港法规报送备案时，应当说明变通的情况。")
+    "第109条第5项后句经济特区、浦东新区、海南自贸港法规报备说明变通情况义务。" "对应 `S035` 第109条第1款第11条记录。"
+    [.art109Item5SpecialZoneAdaptationExplain]
+@[legal_model] def art109Item5SpecialExplainNormMapping : LegalModel.EnumerationMapping art109Item5SpecialExplainNorm :=
+  art109Item5SpecialExplainNorm.mapSingle "经济特区法规、浦东新区法规、海南自由贸易港法规报送备案时，应当说明变通的情况"
+@[norm_projection] def art109Item5SpecialExplainNormProjection : LegalModel.EnumerationProjection art109Item5SpecialExplainNorm :=
+  art109Item5SpecialExplainNormMapping.statement .duty "经济特区法规、浦东新区法规、海南自由贸易港法规的制定机关"
+    (prerequisites := ["报送经济特区法规、浦东新区法规、海南自由贸易港法规备案时"])
+    (proceduralTiming := some "报送备案时")
+    (decode := art109Item5SpecialExplainNormMapping.decodeExact
+      "报送备案时说明变通的情况" "经济特区法规、浦东新区法规、海南自由贸易港法规报送备案时，应当说明变通的情况")
+
+@[legal_model] def art110P1RequestNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 110) "1"
+      "国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院和各省、自治区、直辖市的人民代表大会常务委员会认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以向全国人民代表大会常务委员会书面提出进行审查的要求")
+    "第110条第1款前句六类机关书面提出审查要求权。" "对应 `S035` 第110条第1款第1条记录。" [.art110P1SixOrgansRequest]
+@[legal_model] def art110P1RequestNormMapping : LegalModel.EnumerationMapping art110P1RequestNorm :=
+  art110P1RequestNorm.mapSingle
+    "国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院和各省、自治区、直辖市的人民代表大会常务委员会认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以向全国人民代表大会常务委员会书面提出进行审查的要求"
+@[norm_projection] def art110P1RequestNormProjection : LegalModel.EnumerationProjection art110P1RequestNorm :=
+  art110P1RequestNormMapping.statement .right
+    "国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院和各省、自治区、直辖市的人民代表大会常务委员会"
+    (prerequisites := ["认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题"])
+    (decode := art110P1RequestNormMapping.decodeWrapped
+      "国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院和各省、自治区、直辖市的人民代表大会常务委员会认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以" "")
+
+@[legal_model] def art110P1ReviewNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 110) "1"
+      "由全国人民代表大会有关的专门委员会和常务委员会工作机构进行审查、提出意见。")
+    "第110条第1款后句专门委员会与工作机构审查要求处理程序。" "对应 `S035` 第110条第1款第2条记录。"
+    [.art110P1RequestReviewProcedure]
+@[legal_model] def art110P1ReviewNormMapping : LegalModel.EnumerationMapping art110P1ReviewNorm :=
+  art110P1ReviewNorm.mapSingle "由全国人民代表大会有关的专门委员会和常务委员会工作机构进行审查、提出意见"
+@[norm_projection] def art110P1ReviewNormProjection : LegalModel.EnumerationProjection art110P1ReviewNorm :=
+  art110P1ReviewNormMapping.statement .procedure "全国人民代表大会有关的专门委员会和常务委员会工作机构"
+    (prerequisites := ["收到审查要求"])
+    (decode := art110P1ReviewNormMapping.decodeWrapped "由全国人民代表大会有关的专门委员会和常务委员会工作机构" "")
+
+@[legal_model] def art110P2SuggestNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 110) "2"
+      "前款规定以外的其他国家机关和社会团体、企业事业组织以及公民认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触的，可以向全国人民代表大会常务委员会书面提出进行审查的建议")
+    "第110条第2款前句其他国家机关、社会团体、企事业组织与公民审查建议权。" "对应 `S035` 第110条第2款第1条记录。"
+    [.art110P2CitizenOtherSuggestion]
+@[legal_model] def art110P2SuggestNormMapping : LegalModel.EnumerationMapping art110P2SuggestNorm :=
+  art110P2SuggestNorm.mapSingle
+    "前款规定以外的其他国家机关和社会团体、企业事业组织以及公民认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触的，可以向全国人民代表大会常务委员会书面提出进行审查的建议"
+@[norm_projection] def art110P2SuggestNormProjection : LegalModel.EnumerationProjection art110P2SuggestNorm :=
+  art110P2SuggestNormMapping.statement .right "前款规定以外的其他国家机关和社会团体、企业事业组织以及公民"
+    (prerequisites := ["认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触"])
+    (decode := art110P2SuggestNormMapping.decodeWrapped
+      "前款规定以外的其他国家机关和社会团体、企业事业组织以及公民认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触的，可以" "")
+
+@[legal_model] def art110P2ReviewNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 110) "2"
+      "由常务委员会工作机构进行审查；必要时，送有关的专门委员会进行审查、提出意见。")
+    "第110条第2款后句工作机构审查及必要时送专门委员会审查程序。" "对应 `S035` 第110条第2款第2条记录。"
+    [.art110P2SuggestionReviewProcedure]
+@[legal_model] def art110P2ReviewNormMapping : LegalModel.EnumerationMapping art110P2ReviewNorm :=
+  art110P2ReviewNorm.mapSingle "由常务委员会工作机构进行审查；必要时，送有关的专门委员会进行审查、提出意见"
+@[norm_projection] def art110P2ReviewNormProjection : LegalModel.EnumerationProjection art110P2ReviewNorm :=
+  art110P2ReviewNormMapping.statement .procedure "常务委员会工作机构"
+    (prerequisites := ["收到审查建议"])
+    (proceduralTiming := some "必要时")
+    (decode := art110P2ReviewNormMapping.decodeWrapped "由常务委员会工作机构" "")
+
+@[legal_model] def art111P1Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 111) "1"
+      "全国人民代表大会专门委员会、常务委员会工作机构可以对报送备案的行政法规、地方性法规、自治条例和单行条例等进行主动审查，并可以根据需要进行专项审查。")
+    "第111条第1款全国人大专门委员会、工作机构主动审查与专项审查权限。" "对应 `S035` 第111条第1款。"
+    [.art111P1NpcscActiveSpecialReview]
+@[legal_model] def art111P1NormMapping : LegalModel.EnumerationMapping art111P1Norm :=
+  art111P1Norm.mapSingle
+    "全国人民代表大会专门委员会、常务委员会工作机构可以对报送备案的行政法规、地方性法规、自治条例和单行条例等进行主动审查，并可以根据需要进行专项审查"
+@[norm_projection] def art111P1NormProjection : LegalModel.EnumerationProjection art111P1Norm :=
+  art111P1NormMapping.statement .authority "全国人民代表大会专门委员会、常务委员会工作机构"
+    (decode := art111P1NormMapping.decodeWrapped "全国人民代表大会专门委员会、常务委员会工作机构可以" "")
+
+@[legal_model] def art111P2Norm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 111) "2"
+      "国务院备案审查工作机构可以对报送备案的地方性法规、自治条例和单行条例，部门规章和省、自治区、直辖市的人民政府制定的规章进行主动审查，并可以根据需要进行专项审查。")
+    "第111条第2款国务院备案审查工作机构主动审查与专项审查权限。" "对应 `S035` 第111条第2款。"
+    [.art111P2StateCouncilActiveSpecialReview]
+@[legal_model] def art111P2NormMapping : LegalModel.EnumerationMapping art111P2Norm :=
+  art111P2Norm.mapSingle
+    "国务院备案审查工作机构可以对报送备案的地方性法规、自治条例和单行条例，部门规章和省、自治区、直辖市的人民政府制定的规章进行主动审查，并可以根据需要进行专项审查"
+@[norm_projection] def art111P2NormProjection : LegalModel.EnumerationProjection art111P2Norm :=
+  art111P2NormMapping.statement .authority "国务院备案审查工作机构"
+    (decode := art111P2NormMapping.decodeWrapped "国务院备案审查工作机构可以" "")
+
+@[legal_model] def art112P1OpinionNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 112) "1"
+      "全国人民代表大会专门委员会、常务委员会工作机构在审查中认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以向制定机关提出书面审查意见；也可以由宪法和法律委员会与有关的专门委员会、常务委员会工作机构召开联合审查会议，要求制定机关到会说明情况，再向制定机关提出书面审查意见。")
+    "第112条第1款前句书面审查意见与联合审查会议权限。" "对应 `S035` 第112条第1款第1条记录。"
+    [.art112P1WrittenReviewAndJointMeeting]
+@[legal_model] def art112P1OpinionNormMapping : LegalModel.EnumerationMapping art112P1OpinionNorm :=
+  art112P1OpinionNorm.mapSingle
+    "全国人民代表大会专门委员会、常务委员会工作机构在审查中认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以向制定机关提出书面审查意见；也可以由宪法和法律委员会与有关的专门委员会、常务委员会工作机构召开联合审查会议，要求制定机关到会说明情况，再向制定机关提出书面审查意见"
+@[norm_projection] def art112P1OpinionNormProjection : LegalModel.EnumerationProjection art112P1OpinionNorm :=
+  art112P1OpinionNormMapping.statement .authority "全国人民代表大会专门委员会、常务委员会工作机构"
+    (prerequisites := ["在审查中认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题"])
+    (decode := art112P1OpinionNormMapping.decodeWrapped
+      "全国人民代表大会专门委员会、常务委员会工作机构在审查中认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题的，可以" "")
+
+@[legal_model] def art112P1FeedbackNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 112) "1"
+      "制定机关应当在两个月内研究提出是否修改或者废止的意见，并向全国人民代表大会宪法和法律委员会、有关的专门委员会或者常务委员会工作机构反馈。")
+    "第112条第1款后句制定机关两个月内研究提出修废意见并反馈义务。" "对应 `S035` 第112条第1款第2条记录。"
+    [.art112P1TwoMonthFeedbackDuty]
+@[legal_model] def art112P1FeedbackNormMapping : LegalModel.EnumerationMapping art112P1FeedbackNorm :=
+  art112P1FeedbackNorm.mapSingle
+    "制定机关应当在两个月内研究提出是否修改或者废止的意见，并向全国人民代表大会宪法和法律委员会、有关的专门委员会或者常务委员会工作机构反馈"
+@[norm_projection] def art112P1FeedbackNormProjection : LegalModel.EnumerationProjection art112P1FeedbackNorm :=
+  art112P1FeedbackNormMapping.statement .duty "制定机关"
+    (prerequisites := ["收到书面审查意见"])
+    (proceduralTiming := some "两个月内")
+    (quantityConstraint := some "两个月")
+    (decode := art112P1FeedbackNormMapping.decodeWrapped "制定机关应当" "")
+
+@[legal_model] def art112P2PrefixUnextracted : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 112) "2"
+      "全国人民代表大会宪法和法律委员会、有关的专门委员会、常务委员会工作机构根据前款规定，向制定机关提出审查意见，")
+    "第112条第2款前部提出审查意见前提（上游 `S035` 引文截断，仅作原文忠实映射）。" "不构造虚假投影。"
+    [.art112P2PrefixUnextracted]
+@[legal_model] def art112P2PrefixUnextractedMapping : LegalModel.EnumerationMapping art112P2PrefixUnextracted :=
+  art112P2PrefixUnextracted.mapSingle "全国人民代表大会宪法和法律委员会、有关的专门委员会、常务委员会工作机构根据前款规定，向制定机关提出审查意见"
+
+@[legal_model] def art112P2TerminateNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 112) "2"
+      "制定机关按照所提意见对行政法规、地方性法规、自治条例和单行条例进行修改或者废止的，审查终止。")
+    "第112条第2款制定机关按意见修改废止后审查终止效果。" "对应 `S035` 第112条第2款。"
+    [.art112P2ModificationTerminatesReview]
+@[legal_model] def art112P2TerminateNormMapping : LegalModel.EnumerationMapping art112P2TerminateNorm :=
+  art112P2TerminateNorm.mapSingle "制定机关按照所提意见对行政法规、地方性法规、自治条例和单行条例进行修改或者废止的，审查终止"
+@[norm_projection] def art112P2TerminateNormProjection : LegalModel.EnumerationProjection art112P2TerminateNorm :=
+  art112P2TerminateNormMapping.statement .effect "全国人民代表大会宪法和法律委员会、有关的专门委员会、常务委员会工作机构"
+    (prerequisites := ["制定机关按照所提意见对行政法规、地方性法规、自治条例和单行条例进行修改或者废止"])
+    (decode := art112P2TerminateNormMapping.decodeWrapped
+      "制定机关按照所提意见对行政法规、地方性法规、自治条例和单行条例进行修改或者废止的，" "")
+
+@[legal_model] def art112P3PrefixUnextracted : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 112) "3"
+      "全国人民代表大会宪法和法律委员会、有关的专门委员会、常务委员会工作机构经审查认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题需要修改或者废止，而制定机关不予修改或者废止的，")
+    "第112条第3款前部审查认定抵触且拒不修废前提（上游 `S035` 引文截断，仅作原文忠实映射）。" "不构造虚假投影。"
+    [.art112P3PrefixUnextracted]
+@[legal_model] def art112P3PrefixUnextractedMapping : LegalModel.EnumerationMapping art112P3PrefixUnextracted :=
+  art112P3PrefixUnextracted.mapSingle
+    "全国人民代表大会宪法和法律委员会、有关的专门委员会、常务委员会工作机构经审查认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题需要修改或者废止，而制定机关不予修改或者废止的"
+
+@[legal_model] def art112P3RevokeMotionNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 112) "3"
+      "应当向委员长会议提出予以撤销的议案、建议，由委员长会议决定提请常务委员会会议审议决定。")
+    "第112条第3款后部提出撤销议案建议并提请常委会审议决定程序。" "对应 `S035` 第112条第3款。"
+    [.art112P3RefusalRevocationMotion]
+@[legal_model] def art112P3RevokeMotionNormMapping : LegalModel.EnumerationMapping art112P3RevokeMotionNorm :=
+  art112P3RevokeMotionNorm.mapSingle "应当向委员长会议提出予以撤销的议案、建议，由委员长会议决定提请常务委员会会议审议决定"
+@[norm_projection] def art112P3RevokeMotionNormProjection : LegalModel.EnumerationProjection art112P3RevokeMotionNorm :=
+  art112P3RevokeMotionNormMapping.statement .procedure "全国人民代表大会宪法和法律委员会、有关的专门委员会、常务委员会工作机构"
+    (prerequisites := ["经审查认为行政法规、地方性法规、自治条例和单行条例同宪法或者法律相抵触，或者存在合宪性、合法性问题需要修改或者废止，而制定机关不予修改或者废止"])
+    (decode := art112P3RevokeMotionNormMapping.decodeWrapped "应当" "")
+
+@[legal_model] def art113FeedbackNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 113) "1"
+      "全国人民代表大会有关的专门委员会、常务委员会工作机构应当按照规定要求，将审查情况向提出审查建议的国家机关、社会团体、企业事业组织以及公民反馈")
+    "第113条前句向审查建议人反馈审查情况义务。" "对应 `S035` 第113条第1款第1条记录。" [.art113FeedbackToSuggestorDuty]
+@[legal_model] def art113FeedbackNormMapping : LegalModel.EnumerationMapping art113FeedbackNorm :=
+  art113FeedbackNorm.mapSingle
+    "全国人民代表大会有关的专门委员会、常务委员会工作机构应当按照规定要求，将审查情况向提出审查建议的国家机关、社会团体、企业事业组织以及公民反馈"
+@[norm_projection] def art113FeedbackNormProjection : LegalModel.EnumerationProjection art113FeedbackNorm :=
+  art113FeedbackNormMapping.statement .duty "全国人民代表大会有关的专门委员会、常务委员会工作机构"
+    (decode := art113FeedbackNormMapping.decodeWrapped "全国人民代表大会有关的专门委员会、常务委员会工作机构应当" "")
+
+@[legal_model] def art113PublicNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 113) "1" "并可以向社会公开。")
+    "第113条后句向社会公开审查情况许可。" "对应 `S035` 第113条第1款第2条记录。" [.art113PublicDisclosurePermission]
+@[legal_model] def art113PublicNormMapping : LegalModel.EnumerationMapping art113PublicNorm :=
+  art113PublicNorm.mapSingle "并可以向社会公开"
+@[norm_projection] def art113PublicNormProjection : LegalModel.EnumerationProjection art113PublicNorm :=
+  art113PublicNormMapping.statement .permission "全国人民代表大会有关的专门委员会、常务委员会工作机构"
+    (decode := art113PublicNormMapping.decodeExact "向社会公开审查情况" "并可以向社会公开")
+
+@[legal_model] def art114OtherOrganNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 114) "1"
+      "其他接受备案的机关对报送备案的地方性法规、自治条例和单行条例、规章的审查程序，按照维护法制统一的原则，由接受备案的机关规定。")
+    "第114条其他接受备案机关审查程序规定权限。" "对应 `S035` 第114条第1款。" [.art114OtherFilingOrganProcedure]
+@[legal_model] def art114OtherOrganNormMapping : LegalModel.EnumerationMapping art114OtherOrganNorm :=
+  art114OtherOrganNorm.mapSingle
+    "其他接受备案的机关对报送备案的地方性法规、自治条例和单行条例、规章的审查程序，按照维护法制统一的原则，由接受备案的机关规定"
+@[norm_projection] def art114OtherOrganNormProjection : LegalModel.EnumerationProjection art114OtherOrganNorm :=
+  art114OtherOrganNormMapping.statement .authority "其他接受备案的机关"
+    (prerequisites := ["按照维护法制统一的原则"])
+    (decode := art114OtherOrganNormMapping.decodeExact
+      "规定对报送备案的地方性法规、自治条例和单行条例、规章的审查程序"
+      "其他接受备案的机关对报送备案的地方性法规、自治条例和单行条例、规章的审查程序，按照维护法制统一的原则，由接受备案的机关规定")
+
+@[legal_model] def art115TransferNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 115) "1"
+      "备案审查机关应当建立健全备案审查衔接联动机制，对应当由其他机关处理的审查要求或者审查建议，及时移送有关机关处理。")
+    "第115条备案审查衔接联动机制与及时移送有关机关处理义务。" "对应 `S035` 第115条第1款。" [.art115LinkageAndTransferDuty]
+@[legal_model] def art115TransferNormMapping : LegalModel.EnumerationMapping art115TransferNorm :=
+  art115TransferNorm.mapSingle "备案审查机关应当建立健全备案审查衔接联动机制，对应当由其他机关处理的审查要求或者审查建议，及时移送有关机关处理"
+@[norm_projection] def art115TransferNormProjection : LegalModel.EnumerationProjection art115TransferNorm :=
+  art115TransferNormMapping.statement .duty "备案审查机关"
+    (proceduralTiming := some "及时")
+    (decode := art115TransferNormMapping.decodeWrapped "备案审查机关应当" "")
+
+@[legal_model] def art116CleanupNorm : LegalModel (List AppReviewStage2NormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 116) "1"
+      "对法律、行政法规、地方性法规、自治条例和单行条例、规章和其他规范性文件，制定机关根据维护法制统一的原则和改革发展的需要进行清理。")
+    "第116条制定机关定期清理各类规范性文件义务。" "对应 `S035` 第116条第1款。" [.art116NormCleanupDuty]
+@[legal_model] def art116CleanupNormMapping : LegalModel.EnumerationMapping art116CleanupNorm :=
+  art116CleanupNorm.mapSingle "对法律、行政法规、地方性法规、自治条例和单行条例、规章和其他规范性文件，制定机关根据维护法制统一的原则和改革发展的需要进行清理"
+@[norm_projection] def art116CleanupNormProjection : LegalModel.EnumerationProjection art116CleanupNorm :=
+  art116CleanupNormMapping.statement .duty "制定机关"
+    (decode := art116CleanupNormMapping.decodeExact
+      "根据维护法制统一的原则和改革发展的需要对法律、行政法规、地方性法规、自治条例和单行条例、规章和其他规范性文件进行清理"
+      "对法律、行政法规、地方性法规、自治条例和单行条例、规章和其他规范性文件，制定机关根据维护法制统一的原则和改革发展的需要进行清理")
 
 end CnLaw.Semantics.Constitutional.LegislationLaw.ApplicationAndReview
