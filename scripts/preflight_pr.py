@@ -64,6 +64,101 @@ _LEGAL_MODEL_RE = re.compile(r"@\[[^\]]*\blegal_model\b[^\]]*\]")
 _LEGAL_AUX_RE = re.compile(r"@\[[^\]]*\blegal_auxiliary\b[^\]]*\]")
 _YUAN_PARAM_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*(?:Yuan|yuan)\b")
 
+_NORMVERIFY_REPORT_DIAG_RE = re.compile(
+    r"^(?:ERROR|FAIL|UNREGISTERED|MISSING_EDITION)\b|"
+    r"\bunregistered edition\b|\bfamily[- ]required\b|\bmapped=0\b|\bmapped=(\d+)\s*[,/ ]\s*material=(\d+)\b",
+    re.I,
+)
+_BATCH_MAX_STATUTES_WARN = 4
+_BATCH_MAX_COVERAGE_ROWS_WARN = 60
+
+
+def is_normverify_input_path(rel: str) -> bool:
+    """Return True when a committed path affects NormVerify discovery, projections, or generated outputs."""
+    return (
+        (rel.startswith("CnLaw/Semantics/") and rel.endswith(".lean"))
+        or (rel.startswith("CnLaw/Generated/") and rel.endswith("/NormVerify.lean"))
+        or rel == "CnLaw/Generated/NormVerify.lean"
+        or rel == "scripts/norm_verify_registrations.json"
+        or (rel.startswith("scripts/norm_verify_registrations/") and rel.endswith(".json"))
+        or (rel.startswith("CnLawNormVerify/") and rel.endswith(".lean"))
+    )
+
+
+def parse_norm_verify_report_diagnostics(output: str) -> list[str]:
+    """Extract actionable NormVerify report diagnostics so authors fail-fast before pushing."""
+    issues: list[str] = []
+    for raw_line in output.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        m = _NORMVERIFY_REPORT_DIAG_RE.search(line)
+        if not m:
+            continue
+        if m.group(1) is not None and m.group(2) is not None:
+            if int(m.group(1)) >= int(m.group(2)):
+                continue
+        issues.append(line[:220])
+    return issues
+
+
+def check_author_reviewer_parity(root: Path, all_paths: list[str]) -> CheckResult:
+    """Surface batch-size risk and exact adversarial self-attack items matching pr-review."""
+    warnings: list[str] = []
+    changed_cov = [
+        p for p in all_paths
+        if p.startswith("data/semantic_coverage/") and p.endswith(".json") and (root / p).is_file()
+    ]
+    statutes: set[str] = set()
+    total_rows = 0
+    for rel in changed_cov:
+        try:
+            rows = json.loads((root / rel).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(rows, list):
+            continue
+        total_rows += len(rows)
+        for row in rows:
+            if isinstance(row, dict) and row.get("law_id"):
+                statutes.add(str(row["law_id"]))
+
+    if len(statutes) >= _BATCH_MAX_STATUTES_WARN or total_rows >= _BATCH_MAX_COVERAGE_ROWS_WARN:
+        warnings.append(
+            f"Large modeling batch ({len(statutes)} statute(s), {total_rows} coverage row(s)): "
+            "One-Shot sweet spot is 1 statute or 1-2 adjacent chapters (~15-50 articles) to avoid multi-round rework."
+        )
+
+    applicable_tracks: list[str] = []
+    if any(p.startswith(("scripts/", ".github/workflows/")) for p in all_paths):
+        applicable_tracks.append(
+            "Engineering/Automation parity: test negative inputs, missing/duplicate keys, reserved/global path-ownership "
+            "collisions, and zero-write non-zero exit before pushing."
+        )
+    if any(p in ("docs/ROADMAP.md", "docs/en/ROADMAP.md") for p in all_paths):
+        applicable_tracks.append(
+            "Docs/Roadmap parity: keep live volatile stock counts in STATUS.md or dynamic scripts, never hardcode moving snapshots."
+        )
+    if any(p.startswith(("CnLaw/Semantics/", "CnLaw/Findings/")) and p.endswith(".lean") for p in all_paths):
+        applicable_tracks.append(
+            "Semantics/Lean parity: verify statutory edition/effective date, positive vs negative witnesses, "
+            "date ordering (sent <= received), and FactStatus/tuple locks via --fail-on-survived."
+        )
+
+    if warnings:
+        return CheckResult(
+            "author_reviewer_parity",
+            "WARN",
+            f"{len(warnings)} batch-scope risk(s); {len(applicable_tracks)} parity track(s) active",
+            warnings + applicable_tracks,
+        )
+    detail = (
+        f"Batch scope clean; {len(applicable_tracks)} adversarial self-attack track(s) active"
+        if applicable_tracks
+        else "Batch scope clean"
+    )
+    return CheckResult("author_reviewer_parity", "PASS", detail, applicable_tracks)
+
 
 @dataclasses.dataclass
 class CheckResult:
@@ -426,6 +521,10 @@ def run_preflight(
         p for p in changes["committed"]
         if p.startswith("CnLaw/Semantics/") and p.endswith(".lean") and (root / p).is_file()
     ]
+    committed_nv_inputs = [
+        p for p in changes["committed"]
+        if is_normverify_input_path(p) and (root / p).is_file()
+    ]
     changed_cov = [
         p for p in all_paths
         if p.startswith("data/semantic_coverage/") and p.endswith(".json") and (root / p).is_file()
@@ -435,6 +534,7 @@ def run_preflight(
     results.append(check_hygiene(root, changes, allow_hotspots=allow_hotspots, base_sha=base_sha))
     results.append(scan_static_pitfalls(root, all_paths))
     results.append(check_article_dedup_and_quality(root, base_sha, all_paths))
+    results.append(check_author_reviewer_parity(root, all_paths))
     results.append(CheckResult(**scan_mapping_semantics(root, changes["mapping"])))
     if semantic_evidence is not None:
         results.append(check_semantic_evidence(root, base_sha, semantic_evidence))
@@ -485,7 +585,7 @@ def run_preflight(
             )
         )
 
-    # 5. Semantics architecture conformance & NormVerify read-only checks (on committed base..HEAD)
+    # 5. Semantics architecture conformance & NormVerify read-only parity checks (on committed base..HEAD)
     if committed_sem:
         rc_conf, _ = _run_subprocess([py, "scripts/check_semantics_conformance.py", "--base", base_sha], root)
         results.append(
@@ -495,23 +595,37 @@ def run_preflight(
                 "check_semantics_conformance.py passed" if rc_conf == 0 else f"Failed (exit {rc_conf})",
             )
         )
+    else:
+        results.append(CheckResult("semantics_conformance", "SKIP", "No committed CnLaw/Semantics/*.lean changes"))
+
+    if committed_nv_inputs:
         nv_rc = 0
+        nv_diag_items: list[str] = []
         for flags in (
-            ["--check"],
+            ["--check", "--base", base_sha],
             ["--required-base", base_sha],
             ["--require-complete-base", base_sha],
         ):
             step_rc, _ = _run_subprocess([py, "scripts/build_norm_verify.py", *flags], root)
             nv_rc = nv_rc or step_rc
+        rep_rc, rep_out = _run_subprocess(
+            [py, "scripts/build_norm_verify.py", "--report", "--coverage-base", base_sha],
+            root,
+        )
+        nv_diag_items = parse_norm_verify_report_diagnostics(rep_out)
+        nv_rc = nv_rc or rep_rc or (1 if nv_diag_items else 0)
         results.append(
             CheckResult(
                 "norm_verify",
                 "PASS" if nv_rc == 0 else "FAIL",
-                "NormVerify read-only checks passed" if nv_rc == 0 else f"Failed (exit {nv_rc})",
+                "NormVerify read-only & report diagnostic parity checks passed"
+                if nv_rc == 0
+                else f"Failed (exit {nv_rc}, {len(nv_diag_items)} report diagnostic(s))",
+                nv_diag_items[:12],
             )
         )
     else:
-        results.append(CheckResult("semantics_conformance", "SKIP", "No committed CnLaw/Semantics/*.lean changes"))
+        results.append(CheckResult("norm_verify", "SKIP", "No committed NormVerify input changes"))
 
     # 6. Human readability & optional PR draft cold-reader linter
     rc_hr, _ = _run_subprocess([py, "-m", "unittest", "scripts.tests.test_human_readability"], root)

@@ -1,0 +1,67 @@
+name: RSI Self-Diagnosis & Draft Hygiene
+
+# Self-contained repository self-improvement loop (every 6 hours):
+# - Checks out trusted `main` only (never PR head/merge refs).
+# - Harvests `流程改进建议` / `Micro-RSI` bullets from open PRs into one rolling
+#   `[RSI Radar]` control-tower Issue so recurring friction is promoted into
+#   infra PRs rather than lost in comments.
+# - Automatically resolves strictly outdated `@copilot-pull-request-reviewer`
+#   threads on HEAD-approved, double-green, zero-blocking-label Ready PRs.
+# - Enforces the 12-hour warning / 24-hour closure lifecycle (with 12h grace
+#   after warning, preserving branches) on unreserved Drafts.
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply GitHub mutations (false = read-only dry-run)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: rsi-self-diagnosis
+  cancel-in-progress: true
+
+jobs:
+  self-diagnosis:
+    if: github.repository == 'lean-cn-law/lean-cn-law'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run self-contained RSI radar and safe deadlock hygiene
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_APPLY: ${{ github.event.inputs.apply }}
+        run: |
+          set -euo pipefail
+          args=(
+            --repo "$GITHUB_REPOSITORY"
+            --summary-md "$GITHUB_STEP_SUMMARY"
+            --update-radar-issue
+            --resolve-outdated-bot-threads
+            --enforce-stale-drafts
+          )
+          if [[ "$EVENT_NAME" == "schedule" || "$INPUT_APPLY" == "true" ]]; then
+            args+=(--apply)
+          fi
+          python3 scripts/rsi_self_evolution.py "${args[@]}"
