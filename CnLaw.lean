@@ -1007,6 +1007,10 @@ import CnLaw.Semantics.Constitutional.JudgeSelection.Recusal
 import CnLaw.Semantics.Constitutional.JudicialOffice.EntryAndDeparture
 import CnLaw.Semantics.Constitutional.LandBorders.BorderManagement
 import CnLaw.Semantics.Constitutional.LandBorders.BorderViolations
+import CnLaw.Semantics.Constitutional.LegalPublicity.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.LegalPublicity.OfficialsAndYouth
+import CnLaw.Semantics.Constitutional.LegalPublicity.SafeguardsAndMedia
+import CnLaw.Semantics.Constitutional.LegalPublicity.SocialEducation
 import CnLaw.Semantics.Constitutional.LegalPublicity.SupervisionAndLiability
 import CnLaw.Semantics.Constitutional.Legislation.AdministrativeRegulations
 import CnLaw.Semantics.Constitutional.Legislation.Authority
@@ -1087,6 +1091,8 @@ import CnLaw.Semantics.Constitutional.StandingSupervision.Reports
 import CnLaw.Semantics.Constitutional.StateCompensation.Discretion
 import CnLaw.Semantics.Constitutional.StateCompensation.StateCompensationProperty
 import CnLaw.Semantics.Constitutional.StateCompensationProcedure.Remedies
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.DepartmentsAndGovernance
+import CnLaw.Semantics.Constitutional.StateCouncilOrg.OrganizationAndMeetings
 import CnLaw.Semantics.Constitutional.StateHonors.Revocation
 import CnLaw.Semantics.Constitutional.Supervisors.Office
 import CnLaw.Semantics.Constitutional.Supervisors.Oversight
