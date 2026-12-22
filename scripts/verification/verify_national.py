@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from verification.check_semantics_conformance import module_build_batches  # noqa: E402
 from sync_registry import AUDIT_DIRECTIVE_RE, scan_public_theorems_in_source  # noqa: E402
 from verify import (  # noqa: E402
+    inventory_request_file,
     lean_cmd,
     lean_file_path,
     run_cmd,
@@ -102,13 +103,17 @@ def parse_audit_file(audit_path: pathlib.Path) -> set[str]:
 
 def collect_native_national_theorems(modules: list[str]) -> tuple[list[str], set[str]]:
     """Query Lean's native parser & compiled environment for every public theorem and audit command."""
-    module_names = "#[" + ", ".join(f"`{m}" for m in modules) + "]"
-    root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
-    audit_literal = json.dumps(lean_file_path(ROOT / "CnLawNational" / "AxiomAudit.lean"), ensure_ascii=False)
-    result = run_native_inventory_query(
-        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[]",
-        modules,
-    )
+    payload = {
+        "root": lean_file_path(ROOT),
+        "modules": modules,
+        "audit": lean_file_path(ROOT / "CnLawNational" / "AxiomAudit.lean"),
+        "replays": [],
+    }
+    with inventory_request_file(payload) as req_literal:
+        result = run_native_inventory_query(
+            f"run_cmd CnLawAudit.collectInventoryFile {req_literal}",
+            modules,
+        )
     if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
         raise RuntimeError("Native Lean inventory returned invalid theorem records for CnLawNational.")
     public: list[str] = []

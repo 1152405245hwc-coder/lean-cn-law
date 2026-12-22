@@ -16,7 +16,9 @@ Runs:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+import contextlib
 import json
 import os
 import pathlib
@@ -24,6 +26,7 @@ import re
 import shlex
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -227,17 +230,29 @@ def read_active_audit_declarations(audit_path: pathlib.Path) -> set[str]:
     return set(result)
 
 
+@contextlib.contextmanager
+def inventory_request_file(payload: object) -> Iterator[str]:
+    """Write a JSON request payload to a temp file and yield its Lean string literal path."""
+    with tempfile.TemporaryDirectory(prefix="cnlaw-inventory-req-") as tmp:
+        req_path = pathlib.Path(tmp) / "request.json"
+        req_path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8", newline="\n")
+        yield json.dumps(lean_file_path(req_path), ensure_ascii=False)
+
+
 def collect_native_theorems(
     modules: list[str], replays: list[pathlib.Path] | None = None,
 ) -> tuple[list[str], dict[str, set[str]], set[str]]:
-    module_names = "#[" + ", ".join(f"`{module}" for module in modules) + "]"
-    root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
-    audit_literal = json.dumps(lean_file_path(ROOT / "CnLaw" / "AxiomAudit.lean"), ensure_ascii=False)
-    replay_paths = ", ".join(json.dumps(lean_file_path(p), ensure_ascii=False) for p in replays or [])
-    result = run_native_inventory_query(
-        f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[{replay_paths}]",
-        modules,
-    )
+    payload = {
+        "root": lean_file_path(ROOT),
+        "modules": modules,
+        "audit": lean_file_path(ROOT / "CnLaw" / "AxiomAudit.lean"),
+        "replays": [lean_file_path(p) for p in (replays or [])],
+    }
+    with inventory_request_file(payload) as req_literal:
+        result = run_native_inventory_query(
+            f"run_cmd CnLawAudit.collectInventoryFile {req_literal}",
+            modules,
+        )
     if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
         raise RuntimeError("Native Lean inventory returned invalid theorem records.")
     by_file: dict[str, set[str]] = {module.replace(".", "/") + ".lean": set() for module in modules}
@@ -529,29 +544,29 @@ def verify_normverify_axiom_audit(root: pathlib.Path = ROOT) -> None:
     public_theorems: set[str] = set()
     for batch in inventory_batches:
         batch_set = set(batch)
-        mod_array = "#[" + ", ".join(f"`{m}" for m in batch) + "]"
-        query = (
-            "run_cmd do\n"
-            "  let env ← Lean.getEnv\n"
-            f"  let targets : Array Lean.Name := {mod_array}\n"
-            "  for mod in targets do\n"
-            "    unless env.header.moduleNames.contains mod do\n"
-            "      Lean.throwError \"NormVerify module was not imported: {mod}\"\n"
-            "  let mut entries : Array Lean.Json := #[]\n"
-            "  for (name, ci) in env.constants.toList do\n"
-            "    if let some idx := env.getModuleIdxFor? name then\n"
-            "      let mod := env.header.moduleNames[idx.toNat]!\n"
-            "      if targets.contains mod then\n"
-            "        if (match ci with | .axiomInfo _ => true | _ => false) then\n"
-            "          Lean.throwError \"Custom axiom forbidden in NormVerify module {mod}: {name}\"\n"
-            "        if ci.isTheorem && !Lean.isPrivateName name && !env.isProjectionFn name then\n"
-            "          if (← Lean.findDeclarationRangesCore? name).isSome then\n"
-            "            entries := entries.push <| Lean.Json.mkObj [\n"
-            "              (\"name\", Lean.toJson name.toString),\n"
-            "              (\"module\", Lean.toJson mod.toString)]\n"
-            "  liftIO <| IO.println <| Lean.Json.compress <| Lean.Json.mkObj [(\"theorems\", Lean.toJson entries)]"
-        )
-        result = run_native_inventory_query(query, batch)
+        with inventory_request_file(batch) as batch_literal:
+            query = (
+                "run_cmd do\n"
+                "  let env ← Lean.getEnv\n"
+                f"  let targets ← liftIO <| CnLawAudit.readModuleNamesFile {batch_literal}\n"
+                "  for mod in targets do\n"
+                "    unless env.header.moduleNames.contains mod do\n"
+                "      Lean.throwError \"NormVerify module was not imported: {mod}\"\n"
+                "  let mut entries : Array Lean.Json := #[]\n"
+                "  for (name, ci) in env.constants.toList do\n"
+                "    if let some idx := env.getModuleIdxFor? name then\n"
+                "      let mod := env.header.moduleNames[idx.toNat]!\n"
+                "      if targets.contains mod then\n"
+                "        if (match ci with | .axiomInfo _ => true | _ => false) then\n"
+                "          Lean.throwError \"Custom axiom forbidden in NormVerify module {mod}: {name}\"\n"
+                "        if ci.isTheorem && !Lean.isPrivateName name && !env.isProjectionFn name then\n"
+                "          if (← Lean.findDeclarationRangesCore? name).isSome then\n"
+                "            entries := entries.push <| Lean.Json.mkObj [\n"
+                "              (\"name\", Lean.toJson name.toString),\n"
+                "              (\"module\", Lean.toJson mod.toString)]\n"
+                "  liftIO <| IO.println <| Lean.Json.compress <| Lean.Json.mkObj [(\"theorems\", Lean.toJson entries)]"
+            )
+            result = run_native_inventory_query(query, batch)
         if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
             raise RuntimeError("Native Lean inventory returned invalid NormVerify theorem records.")
         for record in result["theorems"]:

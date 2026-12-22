@@ -228,6 +228,74 @@ def collectInventory (root : System.FilePath) (modules : Array Name)
     ("ignored_without_range", toJson ignoredWithoutRange)]
   liftIO <| IO.println result.compress
 
+private def parseModuleName (raw : String) : Except String Name := do
+  if raw.isEmpty then
+    throw "Empty module name in JSON request"
+  let parts := raw.splitOn "."
+  if parts.any String.isEmpty then
+    throw s!"Malformed module name in JSON request: {raw}"
+  return parts.foldl (fun acc part => Name.str acc part) .anonymous
+
+/-- Read an array of dot-separated Lean module names from a JSON request file. -/
+def readModuleNamesFile (reqPath : System.FilePath) : IO (Array Name) := do
+  let raw ← IO.FS.readFile reqPath
+  let payload ← match Json.parse raw with
+    | .ok j => pure j
+    | .error err => throw <| IO.userError s!"Invalid JSON module list: {err}"
+  let entries ← match payload.getArr? with
+    | .ok arr => pure arr
+    | .error err => throw <| IO.userError s!"Expected JSON array of module names: {err}"
+  let mut names : Array Name := #[]
+  for entry in entries do
+    let s ← match entry.getStr? with
+      | .ok v => pure v
+      | .error err => throw <| IO.userError s!"Expected string module name: {err}"
+    match parseModuleName s with
+    | .ok name => names := names.push name
+    | .error err => throw <| IO.userError err
+  return names
+
+/-- File-backed wrapper around `collectInventory` so arbitrarily large module lists
+    never embed giant `#[...]` syntax literals that exceed Lean elaboration recursion depth. -/
+def collectInventoryFile (reqPath : System.FilePath) : CommandElabM Unit := do
+  let raw ← liftIO <| IO.FS.readFile reqPath
+  let payload ← match Json.parse raw with
+    | .ok j => pure j
+    | .error err => throwError "Invalid JSON request for collectInventoryFile: {err}"
+  let rootStr ← match payload.getObjValAs? String "root" with
+    | .ok s => pure s
+    | .error err => throwError "Missing 'root' in collectInventoryFile request: {err}"
+  let auditStr ← match payload.getObjValAs? String "audit" with
+    | .ok s => pure s
+    | .error err => throwError "Missing 'audit' in collectInventoryFile request: {err}"
+  let moduleJson ← match payload.getObjVal? "modules" with
+    | .ok v => pure v
+    | .error err => throwError "Missing 'modules' in collectInventoryFile request: {err}"
+  let moduleArr ← match moduleJson.getArr? with
+    | .ok arr => pure arr
+    | .error err => throwError "Expected 'modules' array in collectInventoryFile request: {err}"
+  let mut modules : Array Name := #[]
+  for entry in moduleArr do
+    let s ← match entry.getStr? with
+      | .ok v => pure v
+      | .error err => throwError "Expected string module name in collectInventoryFile: {err}"
+    match parseModuleName s with
+    | .ok name => modules := modules.push name
+    | .error err => throwError "{err}"
+  let mut replayPaths : Array System.FilePath := #[]
+  match payload.getObjVal? "replays" with
+  | .error _ => pure ()
+  | .ok replayJson =>
+    let replayArr ← match replayJson.getArr? with
+      | .ok arr => pure arr
+      | .error err => throwError "Expected 'replays' array in collectInventoryFile request: {err}"
+    for entry in replayArr do
+      let s ← match entry.getStr? with
+        | .ok v => pure v
+        | .error err => throwError "Expected string replay path in collectInventoryFile: {err}"
+      replayPaths := replayPaths.push (System.FilePath.mk s)
+  collectInventory (System.FilePath.mk rootStr) modules (System.FilePath.mk auditStr) replayPaths
+
 private def allowedKernelAxioms : Array Name :=
   #[``propext, ``Classical.choice, ``Quot.sound]
 
