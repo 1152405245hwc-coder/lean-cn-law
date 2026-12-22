@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -80,7 +81,7 @@ theorem factStatus_not_established_iff (a : FactStatus) :
 
 @[legal_model] def article74 :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → TriggerSix) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 74 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 74 "1"
         "买卖或者以其他形式非法转让土地的，由县级以上人民政府自然资源主管部门没收违法所得；对违反土地利用总体规划擅自将农用地改为建设用地的，限期拆除在非法转让的土地上新建的建筑物和其他设施，恢复土地原状，对符合土地利用总体规划的，没收在非法转让的土地上新建的建筑物和其他设施；可以并处罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任。"
      methods := [.literal]
      conclusion := "买卖或者以其他形式非法转让土地时，触发没收违法所得、可以并处罚款与对直接负责的主管人员和其他直接责任人员依法给予处分；违反土地利用总体规划擅自将农用地改为建设用地的，另触发限期拆除新建建筑物和其他设施、恢复土地原状，符合土地利用总体规划的，另触发没收新建建筑物和其他设施；该行为构成犯罪的，另触发依法追究刑事责任。"
@@ -130,7 +131,7 @@ theorem article74_characterization (illegalTransfer : FactStatus) (violatesPlanF
 
 @[legal_model] def article75 :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → TriggerTriple) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 75 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 75 "1"
         "违反本法规定，占用耕地建窑、建坟或者擅自在耕地上建房、挖砂、采石、采矿、取土等，破坏种植条件的，或者因开发土地造成土地荒漠化、盐渍化的，由县级以上人民政府自然资源主管部门、农业农村主管部门等按照职责责令限期改正或者治理，可以并处罚款；构成犯罪的，依法追究刑事责任。"
      methods := [.literal]
      conclusion := "占用耕地建窑、建坟或者擅自在耕地上建房、挖砂、采石、采矿、取土等并破坏种植条件，或者因开发土地造成土地荒漠化、盐渍化时，触发责令限期改正或者治理与可以并处罚款；该行为构成犯罪的，另触发依法追究刑事责任。"
@@ -165,7 +166,7 @@ theorem article75_characterization (kilnOnCultivatedLand : FactStatus) (graveOnC
 
 @[legal_model] def article76 :
     LegalModel (FactStatus → FactStatus → TriggerTriple) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 76 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 76 "1"
         "违反本法规定，拒不履行土地复垦义务的，由县级以上人民政府自然资源主管部门责令限期改正；逾期不改正的，责令缴纳复垦费，专项用于土地复垦，可以处以罚款。"
      methods := [.literal]
      conclusion := "拒不履行土地复垦义务时，触发责令限期改正；逾期不改正的，另触发责令缴纳复垦费与可以处以罚款。"
@@ -200,7 +201,7 @@ theorem article76_characterization (refusesReclamationDuty : FactStatus) (overdu
 
 @[legal_model] def article77Paragraph1 :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → TriggerSix) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 77 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 77 "1"
         "未经批准或者采取欺骗手段骗取批准，非法占用土地的，由县级以上人民政府自然资源主管部门责令退还非法占用的土地，对违反土地利用总体规划擅自将农用地改为建设用地的，限期拆除在非法占用的土地上新建的建筑物和其他设施，恢复土地原状，对符合土地利用总体规划的，没收在非法占用的土地上新建的建筑物和其他设施，可以并处罚款；对非法占用土地单位的直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任。"
      methods := [.literal]
      conclusion := "未经批准或者采取欺骗手段骗取批准非法占用土地时，触发责令退还非法占用的土地、可以并处罚款与对非法占用土地单位的直接负责的主管人员和其他直接责任人员依法给予处分；违反土地利用总体规划擅自将农用地改为建设用地的，另触发限期拆除新建建筑物和其他设施、恢复土地原状，符合土地利用总体规划的，另触发没收新建建筑物和其他设施；该行为构成犯罪的，另触发依法追究刑事责任。"
@@ -250,7 +251,7 @@ theorem article77Paragraph1_characterization (withoutApproval : FactStatus) (fra
 
 @[legal_model] def article77Paragraph2 :
     LegalModel (FactStatus → TriggerSingle) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 77 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 77 "2"
         "超过批准的数量占用土地，多占的土地以非法占用土地论处。"
      methods := [.literal]
      conclusion := "超过批准的数量占用土地时，触发多占的土地以非法占用土地论处。"
@@ -275,7 +276,7 @@ theorem article77Paragraph2_characterization (exceedsApprovedQuantity : FactStat
 
 @[legal_model] def article78Paragraph1 :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → TriggerPair) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 78 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 78 "1"
         "农村村民未经批准或者采取欺骗手段骗取批准，非法占用土地建住宅的，由县级以上人民政府农业农村主管部门责令退还非法占用的土地，限期拆除在非法占用的土地上新建的房屋。"
      methods := [.literal]
      conclusion := "农村村民未经批准或者采取欺骗手段骗取批准，非法占用土地建住宅时，触发责令退还非法占用的土地与限期拆除新建的房屋。"
@@ -305,7 +306,7 @@ theorem article78Paragraph1_characterization (ruralVillager : FactStatus) (witho
 
 @[legal_model] def article78Paragraph2 :
     LegalModel (FactStatus → TriggerSingle) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 78 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 78 "2"
         "超过省、自治区、直辖市规定的标准，多占的土地以非法占用土地论处。"
      methods := [.literal]
      conclusion := "超过省、自治区、直辖市规定的标准时，触发多占的土地以非法占用土地论处。"
@@ -330,7 +331,7 @@ theorem article78Paragraph2_characterization (exceedsProvincialStandard : FactSt
 
 @[legal_model] def article79Paragraph1 :
     LegalModel (FactStatus → FactStatus → TriggerSingle) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 79 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 79 "1"
         "非法批准、使用的土地应当收回，有关当事人拒不归还的，以非法占用土地论处。"
      methods := [.literal]
      conclusion := "非法批准、使用的土地应当收回而有关当事人拒不归还时，触发以非法占用土地论处。"
@@ -355,7 +356,7 @@ theorem article79Paragraph1_characterization (illegallyApprovedUsedLandToRecover
 
 @[legal_model] def article79Paragraph2 :
     LegalModel (FactStatus → FactStatus → TriggerSingle) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 79 "2"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 79 "2"
         "非法批准征收、使用土地，对当事人造成损失的，依法应当承担赔偿责任。"
      methods := [.literal]
      conclusion := "非法批准征收、使用土地并对当事人造成损失时，触发依法应当承担赔偿责任。"
@@ -380,7 +381,7 @@ theorem article79Paragraph2_characterization (illegalApprovalOfExpropriationOrUs
 
 @[legal_model] def article80 :
     LegalModel (FactStatus → FactStatus → FactStatus → TriggerPair) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 80 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 80 "1"
         "侵占、挪用被征收土地单位的征地补偿费用和其他有关费用，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，依法给予处分。"
      methods := [.literal]
      conclusion := "侵占、挪用被征收土地单位的征地补偿费用和其他有关费用构成犯罪时，触发依法追究刑事责任；尚不构成犯罪时，触发依法给予处分。"
@@ -410,7 +411,7 @@ theorem article80_characterization (embezzlesCompensationFees : FactStatus) (mis
 
 @[legal_model] def article81 :
     LegalModel (FactStatus → FactStatus → FactStatus → TriggerPair) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 81 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 81 "1"
         "依法收回国有土地使用权当事人拒不交出土地的，临时使用土地期满拒不归还的，或者不按照批准的用途使用国有土地的，由县级以上人民政府自然资源主管部门责令交还土地，处以罚款。"
      methods := [.literal]
      conclusion := "依法收回国有土地使用权当事人拒不交出土地、临时使用土地期满拒不归还，或者不按照批准的用途使用国有土地任一确立时，触发责令交还土地与处以罚款。"
@@ -440,7 +441,7 @@ theorem article81_characterization (refusesToSurrenderRecoveredStateLand : FactS
 
 @[legal_model] def article82 :
     LegalModel (FactStatus → FactStatus → TriggerTriple) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 82 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 82 "1"
         "擅自将农民集体所有的土地通过出让、转让使用权或者出租等方式用于非农业建设，或者违反本法规定，将集体经营性建设用地通过出让、出租等方式交由单位或者个人使用的，由县级以上人民政府自然资源主管部门责令限期改正，没收违法所得，并处罚款。"
      methods := [.literal]
      conclusion := "擅自将农民集体所有的土地通过出让、转让使用权或者出租等方式用于非农业建设，或者违反本法规定将集体经营性建设用地通过出让、出租等方式交由单位或者个人使用任一确立时，触发责令限期改正、没收违法所得与并处罚款。"
@@ -475,7 +476,7 @@ theorem article82_characterization (collectiveLandTransferredForNonAgriculturalC
 
 @[legal_model] def article84 :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → TriggerPair) :=
-  ⟨{ source := .inEdition ⟨"cn_07_006", "2020-01-01"⟩ 84 "1"
+  ⟨{ source := .inEdition ⟨"cn_07_006", "2019-08-26"⟩ 84 "1"
         "自然资源主管部门、农业农村主管部门的工作人员玩忽职守、滥用职权、徇私舞弊，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，依法给予处分。"
      methods := [.literal]
      conclusion := "自然资源主管部门、农业农村主管部门的工作人员玩忽职守、滥用职权或者徇私舞弊构成犯罪时，触发依法追究刑事责任；尚不构成犯罪时，触发依法给予处分。"
@@ -503,5 +504,234 @@ theorem article84_characterization (departmentStaff : FactStatus) (derelictionOf
         ((departmentStaff = .established ∧ ((derelictionOfDuty = .established ∨ abuseOfPower = .established) ∨ favoritismAndFraud = .established)) ∧ crimeConstituted = .negated)) := by
   simp [article84, factStatus_or_established_iff, factStatus_and_established_iff, factStatus_not_established_iff]
 
+
+/-! ## 逐条原文—规则机器核验投影（第74至82、84条） -/
+
+/-- 第74至82、84条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive LandPenaltyClause where
+  | art74Para1IllegalTransferPenalty
+  | art75Para1CultivatedLandDestructionPenalty
+  | art76Para1RefuseReclamationPenalty
+  | art77Para1IllegalOccupationPenalty
+  | art77Para2ExcessOccupationAsIllegal
+  | art78Para1VillagerHousingOccupation
+  | art78Para2ExceedStandardAsIllegal
+  | art79Para1InvalidApprovalAndSanction
+  | art79Para1RecoverAndRefuseReturn
+  | art79Para2IllegalApprovalCompensation
+  | art80Para1EmbezzleCompensationPenalty
+  | art81Para1StateLandReturnAndFine
+  | art82Para1CollectiveLandTransferPenalty
+  | art84Para1StaffDerelictionPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art74ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article74.reading.source.literalModel
+    "买卖或以其他形式非法转让土地的，没收违法所得、按规划拆除或没收建筑物设施，可并处罚款、处分并追究刑责。"
+    "仅核对第74条全文。"
+    [.art74Para1IllegalTransferPenalty]
+@[legal_model] def art74ClauseMap : LegalModel.EnumerationMapping art74ClauseModel :=
+  art74ClauseModel.mapSingleExplicit
+    "买卖或者以其他形式非法转让土地的，由县级以上人民政府自然资源主管部门没收违法所得；对违反土地利用总体规划擅自将农用地改为建设用地的，限期拆除在非法转让的土地上新建的建筑物和其他设施，恢复土地原状，对符合土地利用总体规划的，没收在非法转让的土地上新建的建筑物和其他设施；可以并处罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任"
+    [.art74Para1IllegalTransferPenalty]
+@[norm_projection] def art74Projection : LegalModel.EnumerationProjection art74ClauseModel :=
+  art74ClauseMap.statement .penalty "县级以上人民政府自然资源主管部门"
+    (decode := art74ClauseMap.decodeExact
+      "没收违法所得；限期拆除新建建筑物和其他设施、恢复土地原状；没收新建建筑物和其他设施；可以并处罚款；对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的追究刑事责任"
+      "买卖或者以其他形式非法转让土地的，由县级以上人民政府自然资源主管部门没收违法所得；对违反土地利用总体规划擅自将农用地改为建设用地的，限期拆除在非法转让的土地上新建的建筑物和其他设施，恢复土地原状，对符合土地利用总体规划的，没收在非法转让的土地上新建的建筑物和其他设施；可以并处罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["买卖或者以其他形式非法转让土地"])
+
+@[legal_model] def art75ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article75.reading.source.literalModel
+    "破坏耕地种植条件或造成土地荒漠化、盐渍化的，责令限期改正或治理、可并处罚款并追究刑责。"
+    "仅核对第75条全文。"
+    [.art75Para1CultivatedLandDestructionPenalty]
+@[legal_model] def art75ClauseMap : LegalModel.EnumerationMapping art75ClauseModel :=
+  art75ClauseModel.mapSingleExplicit
+    "违反本法规定，占用耕地建窑、建坟或者擅自在耕地上建房、挖砂、采石、采矿、取土等，破坏种植条件的，或者因开发土地造成土地荒漠化、盐渍化的，由县级以上人民政府自然资源主管部门、农业农村主管部门等按照职责责令限期改正或者治理，可以并处罚款；构成犯罪的，依法追究刑事责任"
+    [.art75Para1CultivatedLandDestructionPenalty]
+@[norm_projection] def art75Projection : LegalModel.EnumerationProjection art75ClauseModel :=
+  art75ClauseMap.statement .penalty "县级以上人民政府自然资源主管部门、农业农村主管部门等"
+    (decode := art75ClauseMap.decodeExact
+      "按照职责责令限期改正或者治理，可以并处罚款；构成犯罪的，依法追究刑事责任"
+      "违反本法规定，占用耕地建窑、建坟或者擅自在耕地上建房、挖砂、采石、采矿、取土等，破坏种植条件的，或者因开发土地造成土地荒漠化、盐渍化的，由县级以上人民政府自然资源主管部门、农业农村主管部门等按照职责责令限期改正或者治理，可以并处罚款；构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["违反本法规定，占用耕地建窑、建坟或者擅自在耕地上建房、挖砂、采石、采矿、取土等，破坏种植条件的，或者因开发土地造成土地荒漠化、盐渍化的"])
+
+@[legal_model] def art76ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article76.reading.source.literalModel
+    "拒不履行土地复垦义务的责令限期改正，逾期不改正的责令缴纳复垦费并可处以罚款。"
+    "仅核对第76条全文。"
+    [.art76Para1RefuseReclamationPenalty]
+@[legal_model] def art76ClauseMap : LegalModel.EnumerationMapping art76ClauseModel :=
+  art76ClauseModel.mapSingleExplicit
+    "违反本法规定，拒不履行土地复垦义务的，由县级以上人民政府自然资源主管部门责令限期改正；逾期不改正的，责令缴纳复垦费，专项用于土地复垦，可以处以罚款"
+    [.art76Para1RefuseReclamationPenalty]
+@[norm_projection] def art76Projection : LegalModel.EnumerationProjection art76ClauseModel :=
+  art76ClauseMap.statement .penalty "县级以上人民政府自然资源主管部门"
+    (decode := art76ClauseMap.decodeExact
+      "责令限期改正；逾期不改正的，责令缴纳复垦费，专项用于土地复垦，可以处以罚款"
+      "违反本法规定，拒不履行土地复垦义务的，由县级以上人民政府自然资源主管部门责令限期改正；逾期不改正的，责令缴纳复垦费，专项用于土地复垦，可以处以罚款")
+    (prerequisites := ["违反本法规定，拒不履行土地复垦义务"])
+    (proceduralTiming := some "逾期不改正")
+
+@[legal_model] def art77Para1ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article77Paragraph1.reading.source.literalModel
+    "未经批准或骗取批准非法占用土地的，责令退还、按规划拆除或没收建筑物设施，可并处罚款、处分并追究刑责。"
+    "仅核对第77条第1款全文。"
+    [.art77Para1IllegalOccupationPenalty]
+@[legal_model] def art77Para1ClauseMap : LegalModel.EnumerationMapping art77Para1ClauseModel :=
+  art77Para1ClauseModel.mapSingleExplicit
+    "未经批准或者采取欺骗手段骗取批准，非法占用土地的，由县级以上人民政府自然资源主管部门责令退还非法占用的土地，对违反土地利用总体规划擅自将农用地改为建设用地的，限期拆除在非法占用的土地上新建的建筑物和其他设施，恢复土地原状，对符合土地利用总体规划的，没收在非法占用的土地上新建的建筑物和其他设施，可以并处罚款；对非法占用土地单位的直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任"
+    [.art77Para1IllegalOccupationPenalty]
+@[norm_projection] def art77Para1Projection : LegalModel.EnumerationProjection art77Para1ClauseModel :=
+  art77Para1ClauseMap.statement .penalty "县级以上人民政府自然资源主管部门"
+    (decode := art77Para1ClauseMap.decodeExact
+      "责令退还非法占用的土地；限期拆除新建建筑物和其他设施、恢复土地原状；没收新建建筑物和其他设施；可以并处罚款；对直接负责的主管人员和其他直接责任人员依法给予处分；构成犯罪的追究刑事责任"
+      "未经批准或者采取欺骗手段骗取批准，非法占用土地的，由县级以上人民政府自然资源主管部门责令退还非法占用的土地，对违反土地利用总体规划擅自将农用地改为建设用地的，限期拆除在非法占用的土地上新建的建筑物和其他设施，恢复土地原状，对符合土地利用总体规划的，没收在非法占用的土地上新建的建筑物和其他设施，可以并处罚款；对非法占用土地单位的直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["未经批准或者采取欺骗手段骗取批准，非法占用土地"])
+
+@[legal_model] def art77Para2ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article77Paragraph2.reading.source.literalModel
+    "超过批准的数量占用土地的，多占的土地以非法占用土地论处。"
+    "仅核对第77条第2款全文。"
+    [.art77Para2ExcessOccupationAsIllegal]
+@[legal_model] def art77Para2ClauseMap : LegalModel.EnumerationMapping art77Para2ClauseModel :=
+  art77Para2ClauseModel.mapSingleExplicit "超过批准的数量占用土地，多占的土地以非法占用土地论处" [.art77Para2ExcessOccupationAsIllegal]
+@[norm_projection] def art77Para2Projection : LegalModel.EnumerationProjection art77Para2ClauseModel :=
+  art77Para2ClauseMap.statement .penalty "超过批准数量占用土地的单位或个人"
+    (decode := art77Para2ClauseMap.decodeExact
+      "多占的土地以非法占用土地论处"
+      "超过批准的数量占用土地，多占的土地以非法占用土地论处")
+    (prerequisites := ["超过批准的数量占用土地"])
+
+@[legal_model] def art78Para1ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article78Paragraph1.reading.source.literalModel
+    "农村村民非法占用土地建住宅的，由农业农村主管部门责令退还土地并限期拆除新建房屋。"
+    "仅核对第78条第1款全文。"
+    [.art78Para1VillagerHousingOccupation]
+@[legal_model] def art78Para1ClauseMap : LegalModel.EnumerationMapping art78Para1ClauseModel :=
+  art78Para1ClauseModel.mapSingleExplicit
+    "农村村民未经批准或者采取欺骗手段骗取批准，非法占用土地建住宅的，由县级以上人民政府农业农村主管部门责令退还非法占用的土地，限期拆除在非法占用的土地上新建的房屋"
+    [.art78Para1VillagerHousingOccupation]
+@[norm_projection] def art78Para1Projection : LegalModel.EnumerationProjection art78Para1ClauseModel :=
+  art78Para1ClauseMap.statement .penalty "县级以上人民政府农业农村主管部门"
+    (decode := art78Para1ClauseMap.decodeExact
+      "责令退还非法占用的土地，限期拆除在非法占用的土地上新建的房屋"
+      "农村村民未经批准或者采取欺骗手段骗取批准，非法占用土地建住宅的，由县级以上人民政府农业农村主管部门责令退还非法占用的土地，限期拆除在非法占用的土地上新建的房屋")
+    (prerequisites := ["农村村民未经批准或者采取欺骗手段骗取批准，非法占用土地建住宅"])
+
+@[legal_model] def art78Para2ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article78Paragraph2.reading.source.literalModel
+    "超过省级规定标准的，多占的土地以非法占用土地论处。"
+    "仅核对第78条第2款全文。"
+    [.art78Para2ExceedStandardAsIllegal]
+@[legal_model] def art78Para2ClauseMap : LegalModel.EnumerationMapping art78Para2ClauseModel :=
+  art78Para2ClauseModel.mapSingleExplicit "超过省、自治区、直辖市规定的标准，多占的土地以非法占用土地论处" [.art78Para2ExceedStandardAsIllegal]
+@[norm_projection] def art78Para2Projection : LegalModel.EnumerationProjection art78Para2ClauseModel :=
+  art78Para2ClauseMap.statement .penalty "超过省、自治区、直辖市规定标准多占土地的单位或个人"
+    (decode := art78Para2ClauseMap.decodeExact
+      "多占的土地以非法占用土地论处"
+      "超过省、自治区、直辖市规定的标准，多占的土地以非法占用土地论处")
+    (prerequisites := ["超过省、自治区、直辖市规定的标准多占土地"])
+
+@[legal_model] def art79Para1ApprovalInvalidModel : LegalModel (List LandPenaltyClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_006", "2019-08-26"⟩ 79 "1"
+    "无权批准征收、使用土地的单位或者个人非法批准占用土地的，超越批准权限非法批准占用土地的，不按照土地利用总体规划确定的用途批准用地的，或者违反法律规定的程序批准占用、征收土地的，其批准文件无效，对非法批准征收、使用土地的直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任。非法批准、使用的土地应当收回，有关当事人拒不归还的，以非法占用土地论处。").literalModel
+    "无权、越权、违规划或违程序非法批准用地的批准文件无效，依法处分责任人员并追究刑责。"
+    "补齐第79条第1款第1句全文映射（上游规范抽取仅覆盖该款第2句）。"
+    [.art79Para1InvalidApprovalAndSanction]
+@[legal_model] def art79Para1ApprovalInvalidMap : LegalModel.EnumerationMapping art79Para1ApprovalInvalidModel :=
+  art79Para1ApprovalInvalidModel.mapSingleExplicit
+    "无权批准征收、使用土地的单位或者个人非法批准占用土地的，超越批准权限非法批准占用土地的，不按照土地利用总体规划确定的用途批准用地的，或者违反法律规定的程序批准占用、征收土地的，其批准文件无效，对非法批准征收、使用土地的直接负责的主管人员和其他直接责任人员，依法给予处分；构成犯罪的，依法追究刑事责任"
+    [.art79Para1InvalidApprovalAndSanction]
+
+@[legal_model] def art79Para1ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article79Paragraph1.reading.source.literalModel
+    "非法批准、使用的土地应当收回，有关当事人拒不归还的以非法占用土地论处。"
+    "仅核对第79条第1款第2句。"
+    [.art79Para1RecoverAndRefuseReturn]
+@[legal_model] def art79Para1ClauseMap : LegalModel.EnumerationMapping art79Para1ClauseModel :=
+  art79Para1ClauseModel.mapSingleExplicit "非法批准、使用的土地应当收回，有关当事人拒不归还的，以非法占用土地论处" [.art79Para1RecoverAndRefuseReturn]
+@[norm_projection] def art79Para1Projection : LegalModel.EnumerationProjection art79Para1ClauseModel :=
+  art79Para1ClauseMap.statement .duty "有关当事人"
+    (prerequisites := ["非法批准、使用的土地"])
+
+@[legal_model] def art79Para2ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article79Paragraph2.reading.source.literalModel
+    "非法批准征收、使用土地对当事人造成损失的依法应当承担赔偿责任。"
+    "仅核对第79条第2款全文。"
+    [.art79Para2IllegalApprovalCompensation]
+@[legal_model] def art79Para2ClauseMap : LegalModel.EnumerationMapping art79Para2ClauseModel :=
+  art79Para2ClauseModel.mapSingleExplicit "非法批准征收、使用土地，对当事人造成损失的，依法应当承担赔偿责任" [.art79Para2IllegalApprovalCompensation]
+@[norm_projection] def art79Para2Projection : LegalModel.EnumerationProjection art79Para2ClauseModel :=
+  art79Para2ClauseMap.statement .penalty "非法批准征收、使用土地的责任主体"
+    (decode := art79Para2ClauseMap.decodeExact
+      "依法应当承担赔偿责任"
+      "非法批准征收、使用土地，对当事人造成损失的，依法应当承担赔偿责任")
+    (prerequisites := ["非法批准征收、使用土地", "对当事人造成损失"])
+
+@[legal_model] def art80ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article80.reading.source.literalModel
+    "侵占、挪用征地补偿费用和其他有关费用，构成犯罪的追究刑责，尚不构成犯罪的依法处分。"
+    "仅核对第80条全文。"
+    [.art80Para1EmbezzleCompensationPenalty]
+@[legal_model] def art80ClauseMap : LegalModel.EnumerationMapping art80ClauseModel :=
+  art80ClauseModel.mapSingleExplicit
+    "侵占、挪用被征收土地单位的征地补偿费用和其他有关费用，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，依法给予处分"
+    [.art80Para1EmbezzleCompensationPenalty]
+@[norm_projection] def art80Projection : LegalModel.EnumerationProjection art80ClauseModel :=
+  art80ClauseMap.statement .penalty "侵占、挪用被征收土地单位的征地补偿费用和其他有关费用的人员"
+    (decode := art80ClauseMap.decodeExact
+      "构成犯罪的依法追究刑事责任；尚不构成犯罪的依法给予处分"
+      "侵占、挪用被征收土地单位的征地补偿费用和其他有关费用，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，依法给予处分")
+    (prerequisites := ["侵占、挪用被征收土地单位的征地补偿费用和其他有关费用"])
+
+@[legal_model] def art81ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article81.reading.source.literalModel
+    "拒不交出收回的国有土地、临时用地期满拒不归还或不按批准用途使用国有土地的，责令交还并处罚款。"
+    "仅核对第81条全文。"
+    [.art81Para1StateLandReturnAndFine]
+@[legal_model] def art81ClauseMap : LegalModel.EnumerationMapping art81ClauseModel :=
+  art81ClauseModel.mapSingleExplicit
+    "依法收回国有土地使用权当事人拒不交出土地的，临时使用土地期满拒不归还的，或者不按照批准的用途使用国有土地的，由县级以上人民政府自然资源主管部门责令交还土地，处以罚款"
+    [.art81Para1StateLandReturnAndFine]
+@[norm_projection] def art81Projection : LegalModel.EnumerationProjection art81ClauseModel :=
+  art81ClauseMap.statement .penalty "县级以上人民政府自然资源主管部门"
+    (decode := art81ClauseMap.decodeExact
+      "责令交还土地，处以罚款"
+      "依法收回国有土地使用权当事人拒不交出土地的，临时使用土地期满拒不归还的，或者不按照批准的用途使用国有土地的，由县级以上人民政府自然资源主管部门责令交还土地，处以罚款")
+    (prerequisites := ["依法收回国有土地使用权当事人拒不交出土地的，临时使用土地期满拒不归还的，或者不按照批准的用途使用国有土地的"])
+
+@[legal_model] def art82ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article82.reading.source.literalModel
+    "擅自将农民集体土地用于非农建设或违法交由他人使用集体经营性建设用地的，责令限期改正、没收违法所得并处罚款。"
+    "仅核对第82条全文。"
+    [.art82Para1CollectiveLandTransferPenalty]
+@[legal_model] def art82ClauseMap : LegalModel.EnumerationMapping art82ClauseModel :=
+  art82ClauseModel.mapSingleExplicit
+    "擅自将农民集体所有的土地通过出让、转让使用权或者出租等方式用于非农业建设，或者违反本法规定，将集体经营性建设用地通过出让、出租等方式交由单位或者个人使用的，由县级以上人民政府自然资源主管部门责令限期改正，没收违法所得，并处罚款"
+    [.art82Para1CollectiveLandTransferPenalty]
+@[norm_projection] def art82Projection : LegalModel.EnumerationProjection art82ClauseModel :=
+  art82ClauseMap.statement .penalty "县级以上人民政府自然资源主管部门"
+    (decode := art82ClauseMap.decodeExact
+      "责令限期改正，没收违法所得，并处罚款"
+      "擅自将农民集体所有的土地通过出让、转让使用权或者出租等方式用于非农业建设，或者违反本法规定，将集体经营性建设用地通过出让、出租等方式交由单位或者个人使用的，由县级以上人民政府自然资源主管部门责令限期改正，没收违法所得，并处罚款")
+    (prerequisites := ["擅自将农民集体所有的土地通过出让、转让使用权或者出租等方式用于非农业建设，或者违反本法规定，将集体经营性建设用地通过出让、出租等方式交由单位或者个人使用"])
+
+@[legal_model] def art84ClauseModel : LegalModel (List LandPenaltyClause) :=
+  article84.reading.source.literalModel
+    "自然资源、农业农村主管部门工作人员玩忽职守、滥用职权、徇私舞弊，构成犯罪追究刑责，尚不构成犯罪依法处分。"
+    "仅核对第84条全文。"
+    [.art84Para1StaffDerelictionPenalty]
+@[legal_model] def art84ClauseMap : LegalModel.EnumerationMapping art84ClauseModel :=
+  art84ClauseModel.mapSingleExplicit
+    "自然资源主管部门、农业农村主管部门的工作人员玩忽职守、滥用职权、徇私舞弊，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，依法给予处分"
+    [.art84Para1StaffDerelictionPenalty]
+@[norm_projection] def art84Projection : LegalModel.EnumerationProjection art84ClauseModel :=
+  art84ClauseMap.statement .penalty "自然资源主管部门、农业农村主管部门的工作人员"
+    (decode := art84ClauseMap.decodeExact
+      "构成犯罪的依法追究刑事责任；尚不构成犯罪的依法给予处分"
+      "自然资源主管部门、农业农村主管部门的工作人员玩忽职守、滥用职权、徇私舞弊，构成犯罪的，依法追究刑事责任；尚不构成犯罪的，依法给予处分")
+    (prerequisites := ["玩忽职守、滥用职权、徇私舞弊"])
 
 end CnLaw.Semantics.Ecology.LandManagement.PenaltyTriggers
