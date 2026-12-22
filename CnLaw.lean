@@ -242,6 +242,7 @@ import CnLaw.Semantics.Administrative.DrugAdministration.DistributionChecks
 import CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion
 import CnLaw.Semantics.Administrative.DrugAdministration.InstitutionalPharmacy
 import CnLaw.Semantics.Administrative.DrugAdministration.MarketAccess
+import CnLaw.Semantics.Administrative.DrugAdministration.PenaltyTiers
 import CnLaw.Semantics.Administrative.DrugAdministration.PricingAndAdvertising
 import CnLaw.Semantics.Administrative.DrugControl.Definitions
 import CnLaw.Semantics.Administrative.DrugControl.Precursors
