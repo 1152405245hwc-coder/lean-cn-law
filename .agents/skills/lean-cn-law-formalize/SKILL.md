@@ -88,9 +88,10 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
   - 英文：`docs/en/mapping/<dept>/<topic>.md`
   - `<dept>` 对应目录：`constitutional`、`civil-commercial`、`administrative`、`economic`、`social`、`ecology`、`criminal`、`procedural`、`cross-department`。
 - **全国法律专题登记**：按[贡献指南](../../../CONTRIBUTING.md)与 [`docs/decisions.md`](../../../docs/decisions.md) 确立的实质建模准入红线（拒绝仅照搬单句固定罚款的浅层占位模型），将明确法源、条款与实质公开定理登记在 `data/semantic_coverage/<topic>.json`，执行 `python scripts/semantic_coverage.py` 并区分本次新建与补录。
-- **独立专题笔记（按需）**：`docs/topics/<dept>/<topic>.md` 与 `docs/en/topics/<dept>/<topic>.md`。
+- **独立专题笔记（按需）**：`docs/topics/<dept>/<topic>.md` 与 `docs/en/topics/<dept>/<topic>.md`（无需手改 `docs/{,en/}README.md` 的 `<!-- topic-notes:start/end -->` 自动索引块）。
+- **新增法规/规章语料登记（零冲突分片）**：将官方原文放 `corpus/<id>.md`，在 `corpus/manifest.d/<id>.json` 新建单法分片（免改 `corpus/manifest.json` 与 `scripts/build_skeleton.py` `MODULE_NAMES`），并运行 `python scripts/build_skeleton.py --only <id>` 仅生成该法独立骨架文件。
 - **判例校准与回放位置**：历史 `scripts/judgments/*.lean` 仅作存量回归保留（只允许删除式迁出，CI 增量门禁拒绝新增或改写 `scripts/**/*.lean`，见 [`scripts/README.md`](../../../scripts/README.md)）；新的指导性案例校准或回放证明应直接放在所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块中。
-- **严禁在专题 PR 中手改全局自动生成热点与自动同步标记区块**（唯一清单与校验脚本见 [`scripts/generated_hotspots.py`](../../../scripts/generated_hotspots.py)，已接入 CI `verify_all.py --stage topic` 硬拦截；混合文档标记块外的人工正文编辑放行，标记块内禁止手改；新增法律 NormVerify 注册写分片 `scripts/norm_verify_registrations/<law_id>.json` 并只提交所属单法叶模块，疑似缺陷发现写分片 `data/defect_findings/<shard>.json`）。
+- **严禁在专题 PR 中手改全局自动生成热点与自动同步标记区块**（唯一清单与校验脚本见 [`scripts/generated_hotspots.py`](../../../scripts/generated_hotspots.py)，已接入 CI `verify_all.py --stage topic` 硬拦截，覆盖全部全局骨架聚合产物、`corpus/manifest.json` 新增追加与 `docs/{,en/}README.md` 专题索引块；混合文档标记块外的人工正文编辑放行，标记块内禁止手改；新增法律 NormVerify 注册写分片 `scripts/norm_verify_registrations/<law_id>.json` 并只提交所属单法叶模块，疑似缺陷发现写分片 `data/defect_findings/<shard>.json`）。
 
 ## 四、本地全量核验与提交前自检
 

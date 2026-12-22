@@ -403,11 +403,13 @@ def _detect_onboarded_laws(
                     if hashlib.sha256(target.read_bytes()).hexdigest() == expected_sha:
                         onboarded.add(lid)
 
-    # 3. Complete statute mappings in corpus/manifest.json (single-file, per-article dir, or multi-book union)
+    # 3. Complete statute mappings in corpus/manifest.json (+ corpus/manifest.d/*.json)
     manifest_path = corpus_dir / "manifest.json"
     if manifest_path.is_file():
         try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            from corpus_manifest import load_corpus_manifest
+
+            manifest = load_corpus_manifest(corpus_dir.parent)
         except (OSError, ValueError):
             manifest = {}
 

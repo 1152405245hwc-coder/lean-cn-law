@@ -1520,11 +1520,13 @@ def extract_verified_article_texts(
             root, statute, wanted_set, wanted_paras=wanted_para_set
         )
 
-    # 2. Check corpus/manifest.json entries (for both national laws & sub-national regulations/interpretations)
+    # 2. Check corpus/manifest.json (+ corpus/manifest.d/*.json) entries (for both national laws & sub-national regulations/interpretations)
     if manifest_cache is None:
         manifest_path = root / "corpus" / "manifest.json"
         if manifest_path.is_file():
-            m_doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+            from corpus_manifest import load_corpus_manifest
+
+            m_doc = load_corpus_manifest(root)
             manifest_entries = list(m_doc.get("corpora", []))
         else:
             manifest_entries = []
@@ -1854,7 +1856,9 @@ def load_and_validate_defect_shards(
         if manifest_cache is None:
             mpath = root / "corpus" / "manifest.json"
             if mpath.is_file():
-                manifest_cache = list(json.loads(mpath.read_text(encoding="utf-8")).get("corpora", []))
+                from corpus_manifest import load_corpus_manifest
+
+                manifest_cache = list(load_corpus_manifest(root).get("corpora", []))
             else:
                 manifest_cache = []
         return manifest_cache

@@ -378,7 +378,9 @@ def _build_law_token_map(sources: dict[str, dict], root: Path | None = None) -> 
                 token_map.setdefault(cid, set()).add(lid)
                 token_map.setdefault(f"editionRef_{cid}", set()).add(lid)
     if manifest_path.is_file():
-        for entry in json.loads(manifest_path.read_text(encoding="utf-8")).get("corpora", ()):
+        from corpus_manifest import load_corpus_manifest
+
+        for entry in load_corpus_manifest(resolved_root).get("corpora", ()):
             cid = entry.get("id")
             title = entry.get("title_zh")
             if cid and title and title in title_to_laws:
@@ -676,7 +678,9 @@ def attach_reviewed_law_aliases(sources: dict[str, dict], *, corpora=None, index
 
     root = ROOT if root is None else Path(root)
     if corpora is None:
-        corpora = json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))["corpora"]
+        from corpus_manifest import load_corpus_manifest
+
+        corpora = load_corpus_manifest(root)["corpora"]
     if links is None:
         links = json.loads((root / "corpus/catalog/sources.json").read_text(encoding="utf-8")).get("law_identity_links", [])
     index = load_national_index(root) if index is None else index
@@ -773,7 +777,12 @@ def _derive_shard_edition(law: str, complete_text: dict | None, root: Path) -> s
     if isinstance(complete_text, dict) and complete_text.get("manifest"):
         manifest_path = (root / complete_text["manifest"]).resolve()
         if manifest_path.is_file():
-            raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if complete_text["manifest"] == "corpus/manifest.json":
+                from corpus_manifest import load_corpus_manifest
+
+                raw = load_corpus_manifest(root)
+            else:
+                raw = json.loads(manifest_path.read_text(encoding="utf-8"))
             if "corpus_id" in complete_text or "corpus_ids" in complete_text:
                 ids = ([complete_text["corpus_id"]] if "corpus_id" in complete_text
                        else list(complete_text.get("corpus_ids") or ()))
@@ -1059,7 +1068,11 @@ def _complete_source_articles_inline(source: dict, root: Path) -> list:
             raise ValueError("Invalid corpus_id(s) in complete_text")
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate corpus_ids in complete_text")
-        corpora = {c["id"]: c for c in json.loads(manifest.read_text(encoding="utf-8")).get("corpora", ())}
+        from corpus_manifest import load_corpus_manifest
+
+        raw = (load_corpus_manifest(root) if text["manifest"] == "corpus/manifest.json"
+               else json.loads(manifest.read_text(encoding="utf-8")))
+        corpora = {c["id"]: c for c in raw.get("corpora", ())}
         index_by_law = {m["law_id"]: m for m in load_national_index(root)}
         meta = index_by_law.get(source["law"])
         if meta is None:

@@ -33,7 +33,7 @@ from typing import Any
 
 import practice_portal
 from law_departments import DEPARTMENT_NAMES
-from topic_base import TopicBaseError, read_base_file as _git_show_optional
+from topic_base import TopicBaseError, topic_merge_base, read_base_file as _git_show_optional
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,6 +45,8 @@ PORTAL_PROGRESS_START = "<!-- portal-progress:start -->"
 PORTAL_PROGRESS_END = "<!-- portal-progress:end -->"
 MAPPING_SHARDS_START = "<!-- mapping-shards:start -->"
 MAPPING_SHARDS_END = "<!-- mapping-shards:end -->"
+TOPIC_NOTES_START = "<!-- topic-notes:start -->"
+TOPIC_NOTES_END = "<!-- topic-notes:end -->"
 SHARD_PART_RE = re.compile(r"^Part\d{3}\.lean$")
 
 # Single source of truth aligned with scripts/law_departments.py (official PRC taxonomy:
@@ -693,6 +695,50 @@ def render_legal_mapping(root: Path = ROOT, *, lang: str) -> str:
     return replace_mapping_shards_block(base, assembled, rel)
 
 
+def render_topic_notes_block(root: Path = ROOT, *, lang: str) -> str:
+    """Collect and deterministically render per-department topic notes under docs/{,en/}topics/."""
+    topics_dir = root / ("docs/topics" if lang == "zh" else "docs/en/topics")
+    if not topics_dir.is_dir():
+        return ""
+
+    labels = {slug: (zh, en) for slug, zh, en in MAPPING_DEPARTMENTS}
+    known_slugs = [slug for slug, _, _ in MAPPING_DEPARTMENTS]
+    extra_slugs = sorted(
+        p.name for p in topics_dir.iterdir() if p.is_dir() and p.name not in labels
+    )
+
+    lines: list[str] = []
+    for slug in known_slugs + extra_slugs:
+        sub_dir = topics_dir / slug
+        if not sub_dir.is_dir():
+            continue
+        files = sorted(
+            p for p in sub_dir.glob("*.md") if p.is_file() and p.name != "README.md"
+        )
+        if not files:
+            continue
+        zh_label, en_label = labels.get(slug, (slug, slug))
+        if lang == "zh":
+            links = "、".join(f"[`{p.name}`](topics/{slug}/{p.name})" for p in files)
+            lines.append(f"- **{zh_label}专题**（`docs/topics/{slug}/`）：{links}")
+        else:
+            links = ", ".join(f"[`{p.name}`](topics/{slug}/{p.name})" for p in files)
+            lines.append(f"- **{en_label}** (`docs/en/topics/{slug}/`): {links}")
+    return "\n".join(lines)
+
+
+def render_docs_readme(root: Path = ROOT, *, lang: str) -> str:
+    """Render docs/{,en/}README.md with auto-synced per-department topic notes."""
+    rel = "docs/README.md" if lang == "zh" else "docs/en/README.md"
+    path = root / rel
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    block = render_topic_notes_block(root, lang=lang)
+    if TOPIC_NOTES_START in text or TOPIC_NOTES_END in text:
+        return replace_marker_block(text, TOPIC_NOTES_START, TOPIC_NOTES_END, block, rel)
+    base = text.rstrip("\n") + f"\n{TOPIC_NOTES_START}\n{TOPIC_NOTES_END}\n"
+    return replace_marker_block(base, TOPIC_NOTES_START, TOPIC_NOTES_END, block, rel)
+
+
 _STATUTE_PART_SUFFIX_RE = re.compile(r"（(?:第[^）]*(?:编|部分|条)[^）]*|附则)）$")
 
 
@@ -749,7 +795,9 @@ def normverify_article_detail(metrics: dict, lang: str) -> str:
 
 def collect_live_metrics(root: Path = ROOT) -> dict[str, Any]:
     """Read authoritative counts from manifest, audit reports, results, and Lean source tree."""
-    manifest = json.loads((root / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    from corpus_manifest import load_corpus_manifest
+
+    manifest = load_corpus_manifest(root)
     audit = json.loads((root / "reports" / "skeleton_audit.json").read_text(encoding="utf-8"))
     summary = json.loads((root / "results" / "summary.json").read_text(encoding="utf-8"))
 
@@ -1542,6 +1590,13 @@ def _mapping_block(text: str, rel: str) -> str | None:
     return split_block(text, MAPPING_SHARDS_START, MAPPING_SHARDS_END, rel)[1]
 
 
+def _topic_notes_block(text: str, rel: str) -> str | None:
+    """Legacy docs README may predate both markers. A single marker is always invalid."""
+    if TOPIC_NOTES_START not in text and TOPIC_NOTES_END not in text:
+        return None
+    return split_block(text, TOPIC_NOTES_START, TOPIC_NOTES_END, rel)[1]
+
+
 def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     """Verify generated registries, AxiomAudit, sharded mappings, and dashboard snapshots in isolation.
 
@@ -1550,6 +1605,11 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
     each global generated file/block must either stay unchanged from base or match a complete fresh
     regeneration.
     """
+    if base and (root / ".git").exists():
+        try:
+            base = topic_merge_base(root, base)
+        except TopicBaseError as exc:
+            raise TopicBaseError(f"Cannot check CnLaw.lean and registry snapshots: {exc}") from exc
     validate_semantics_reachability(root)
     expected_imports = render_cnlaw_root(root)
     if render_cnlaw_root(root) != expected_imports:
@@ -1583,6 +1643,31 @@ def check_topic(root: Path = ROOT, *, base: str | None = None) -> int:
             if cur_block != prev_block:
                 raise ValueError(
                     f"Restore base mapping-shards block in {rel} or regenerate with --sync-mapping"
+                )
+
+    for rel, lang in (("docs/README.md", "zh"), ("docs/en/README.md", "en")):
+        readme_path = root / rel
+        if not readme_path.exists():
+            if base is not None and (root / ".git").exists() and _git_show_optional(root, base, rel) is not None:
+                raise FileNotFoundError(f"Missing generated target: {rel}")
+            continue
+        cur_text = readme_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+        expected_readme = render_docs_readme(root, lang=lang)
+        if replace_marker_block(
+            expected_readme,
+            TOPIC_NOTES_START,
+            TOPIC_NOTES_END,
+            render_topic_notes_block(root, lang=lang),
+            rel,
+        ) != expected_readme:
+            raise ValueError(f"Non-deterministic topic-notes index assembly for {rel}")
+        cur_block = _topic_notes_block(cur_text, rel)
+        prev_text = _git_show_optional(root, base, rel) if base is not None else None
+        if base is not None and cur_block != _topic_notes_block(expected_readme, rel):
+            prev_block = _topic_notes_block((prev_text or "").replace("\r\n", "\n"), rel)
+            if cur_block != prev_block:
+                raise ValueError(
+                    f"Restore base topic-notes block in {rel} or regenerate with --sync-mapping"
                 )
 
     metrics = collect_live_metrics(root)
@@ -1630,6 +1715,9 @@ def run_sync(
     if sync_mapping:
         for rel, lang in (("docs/legal-mapping.md", "zh"), ("docs/en/legal-mapping.md", "en")):
             ok &= sync_file(root / rel, render_legal_mapping(root, lang=lang), check=check)
+        for rel, lang in (("docs/README.md", "zh"), ("docs/en/README.md", "en")):
+            if (root / rel).exists():
+                ok &= sync_file(root / rel, render_docs_readme(root, lang=lang), check=check)
 
     if sync_status:
         for rel, text in render_snapshots(root, collect_live_metrics(root)).items():

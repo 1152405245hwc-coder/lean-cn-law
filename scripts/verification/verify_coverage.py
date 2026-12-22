@@ -180,6 +180,7 @@ EXPLICIT_E2E_TESTS: dict[str, dict[str, object]] = {
             "scripts/civil_sources.py",
             "scripts/civil_structure.py",
             "scripts/corpus_checksums.py",
+            "scripts/corpus_manifest.py",
             "scripts/court_sources.py",
             "scripts/dated_references.py",
             "scripts/law_departments.py",

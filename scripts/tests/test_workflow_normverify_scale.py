@@ -203,9 +203,10 @@ class WorkflowNormVerifyScaleTests(unittest.TestCase):
             self.assertIn("missing advisory header", res_bad_header.stderr)
             bad_header.write_text(ADVISORY_HEADER + "import CnLawNormVerify\n", encoding="utf-8", newline="\n")
 
-            # 3. Non-NormVerify generated file, over-nested path, and Semantics file all fail closed.
+            # 3. Unlisted generated statute file, over-nested NormVerify path, and Semantics file all fail closed.
             for forbidden in (
-                "CnLaw/Generated/SkeletonProofs.lean",
+                "CnLaw/Generated/Unauthorized.lean",
+                "CnLaw/Generated/Administrative/SomeStatute.lean",
                 "CnLaw/Generated/Dept/Sub/Extra/NormVerify.lean",
                 "CnLaw/Semantics/CivilCommercial/Demo.lean",
             ):

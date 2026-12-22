@@ -129,8 +129,7 @@ def check_hygiene(
             errors.append(f"{rel}: unexpected CR/CRLF line ending (must be LF)")
 
     # 3. Two-class generated hotspot isolation (Class A pure generated & Class B marker blocks).
-    if not allow_hotspots:
-        errors.extend(check_generated_hotspot_isolation(root, base_sha, all_paths))
+    errors.extend(check_generated_hotspot_isolation(root, base_sha, all_paths, allow_hotspots=allow_hotspots))
 
     # 4. Bilingual mapping shard symmetry (allows joint removal, catches one-sided add or delete).
     checked_mapping_pairs: set[str] = set()
@@ -443,8 +442,11 @@ def run_preflight(
     py = sys.executable
 
     # 3. verify_all (full or fast topic subset)
+    hotspot_args = ["--allow-hotspots"] if allow_hotspots else []
     if fast:
-        rc1, _ = _run_subprocess([py, "scripts/verify_all.py", "--stage", "topic", "--base", base_sha], root)
+        rc1, _ = _run_subprocess(
+            [py, "scripts/verify_all.py", "--stage", "topic", "--base", base_sha, *hotspot_args], root
+        )
         rc2, _ = _run_subprocess([py, "scripts/check_time_period_hygiene.py", "--check-topic", "--base", base_sha], root)
         rc = rc1 or rc2
         results.append(
@@ -455,7 +457,7 @@ def run_preflight(
             )
         )
     else:
-        rc, _ = _run_subprocess([py, "scripts/verify_all.py", "--base", base_sha], root)
+        rc, _ = _run_subprocess([py, "scripts/verify_all.py", "--base", base_sha, *hotspot_args], root)
         results.append(
             CheckResult(
                 "verify_all",

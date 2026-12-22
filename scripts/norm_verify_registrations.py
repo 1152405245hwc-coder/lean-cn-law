@@ -129,7 +129,9 @@ def _derive_pinned_edition(shard: dict, law: str, root: Path, where: str) -> str
         if manifest_rel == "corpus/manifest.json":
             m_path = root / "corpus/manifest.json"
             if m_path.is_file():
-                m_data = json.loads(m_path.read_text(encoding="utf-8"))
+                from corpus_manifest import load_corpus_manifest
+
+                m_data = load_corpus_manifest(root)
                 by_id = {e.get("id"): e for e in m_data.get("corpora", [])}
                 cids = (
                     [ct["corpus_id"]]
@@ -720,7 +722,9 @@ def _load_manifest_corpora_articles(
             f"corpus/manifest.json complete_text for {source['law']} requires current snapshot sha256 {meta['sha256']}"
         )
 
-    manifest_data = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=_unique_json_object)
+    from corpus_manifest import load_corpus_manifest
+
+    manifest_data = load_corpus_manifest(resolved_root)
     by_id: dict[str, dict] = {}
     for entry in manifest_data.get("corpora", []):
         cid = entry.get("id")
@@ -945,7 +949,9 @@ def _build_law_token_map(sources: list[dict], root: Path) -> dict[str, set[str]]
 
     manifest_path = root / "corpus/manifest.json"
     if manifest_path.is_file():
-        m_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        from corpus_manifest import load_corpus_manifest
+
+        m_data = load_corpus_manifest(root)
         for bucket in ("corpora", "historical_editions"):
             for entry in m_data.get(bucket, []):
                 cid = entry.get("id")

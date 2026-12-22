@@ -481,11 +481,13 @@ def _module_leaf_files(root: Path, mod_name: str) -> list[Path]:
 
 
 def _build_corpus_lookup(root: Path) -> dict[str, list[dict[str, Any]]]:
-    """Index local `corpus/manifest.json` entries by `china_law_path` and `title_zh`."""
+    """Index local `corpus/manifest.json` (+ `corpus/manifest.d/*.json`) entries by `china_law_path` and `title_zh`."""
     manifest_path = root / "corpus" / "manifest.json"
     if not manifest_path.is_file():
         return {}
-    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    from corpus_manifest import load_corpus_manifest
+
+    data = load_corpus_manifest(root)
     by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for entry in data.get("corpora", []):
         if entry.get("norm_level") not in ("nationalLaw", "constitution"):

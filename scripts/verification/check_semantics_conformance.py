@@ -243,6 +243,13 @@ def registered_law_catalog_inputs(root: Path = ROOT) -> str:
                     pairs.append(row)
 
     add_source("corpus/manifest.json", "id", "corpora", "historical_editions")
+    from corpus_manifest import iter_manifest_shards
+
+    for _, _, entry in iter_manifest_shards(root):
+        row = (entry["id"].strip(), entry["title_zh"].strip())
+        if row not in seen:
+            seen.add(row)
+            pairs.append(row)
     add_source("reports/national_300_skeleton_index.json", "law_id", "statutes")
     q = lambda x: json.dumps(x, ensure_ascii=False)
     rendered = [f"({q(lid)}, {q(title)})" for lid, title in pairs]

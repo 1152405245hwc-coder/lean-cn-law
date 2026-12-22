@@ -138,8 +138,9 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
 def verify_corpus_checksums() -> None:
     from corpus_checksums import read_verified_corpus
+    from corpus_manifest import load_corpus_manifest
 
-    manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    manifest = load_corpus_manifest(ROOT)
     corpora = manifest.get("corpora", [])
     texts = corpora + manifest.get("historical_editions", [])
     verified_directories = {}
@@ -625,6 +626,21 @@ def verify_generated_examples() -> None:
     print("Verified all four retirement appendices against the Lean retirement formulas.")
 
 
+def verify_live_skeleton_proofs() -> None:
+    """Verify freshly merged SkeletonProofs in Lean when sharded corpus PRs leave global SkeletonProofs.lean at base."""
+    import build_skeleton
+
+    built = build_skeleton.build_all_outputs(ROOT)
+    skel_path = ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"
+    expected = build_skeleton._normalize_output_text(built["outputs"][skel_path])
+    current = skel_path.read_text(encoding="utf-8").replace("\r\n", "\n") if skel_path.is_file() else ""
+    if current == expected:
+        return
+    print("Global SkeletonProofs.lean differs from live merged manifest; verifying fresh SkeletonProofs in Lean kernel...")
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=expected, display_output=False)
+    print("Verified live merged SkeletonProofs in Lean 4 kernel.")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Unified end-to-end verification suite for lean-cn-law.")
     parser.add_argument(
@@ -649,7 +665,10 @@ def main(argv: list[str] | None = None) -> int:
         run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     else:
         print("scripts/tests delegated to required isolated CI regression workers.")
-    run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
+    if args.strict_audit_manifest:
+        run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
+    else:
+        run_cmd([sys.executable, "scripts/build_skeleton.py", "--check-topic"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     from draft_replay import render as render_draft, replay as replay_draft
@@ -666,6 +685,7 @@ def main(argv: list[str] | None = None) -> int:
     check_no_sorry_or_custom_axiom(replays)
     modules = project_lean_modules()
     build_project_modules(modules)
+    verify_live_skeleton_proofs()
     # Keep local verification sequential. The CI examples use stdin, no
     # output modules, and none depend on the inventory helper's Lake target.
     if args.external_regressions:
