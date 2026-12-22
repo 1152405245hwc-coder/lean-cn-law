@@ -304,6 +304,23 @@ python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.
 
 `Item.read` 默认为 `true`，未读占位须显式填 `false`。已读记录允许 `rules = []`。判定只核对给定清单和标记，无法确认实际阅读、目标清单或规则抽取是否完整，也无法判断法学正确性。可运行 `lake build CnLaw.Kernel.Norm` 核验 `Coverage.readComplete_examples` 中的两款算例。
 
+### 按日复核引用的证据缺口
+
+在仓库根目录运行以下命令，检查《劳动合同法实施条例》第 6 条第 1 款中能逐字定位且目标可在至少一版库内原文找到的整条及款级引用。带项、目限定的引用组略过，同一款中独立出现的整条及款级引用仍纳入查询。来源 ID 来自语料清单，`--suffix` 可指定插入条的后缀。
+
+```sh
+python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --article 6 --paragraph 1 --as-of 2013-07-01
+```
+
+工具以来源版本的生效日作为起点，按库内事件将引用线索比对到查询日。日期窗口包含生效日，止于终止日之前。在这个例子中，改查 `2013-06-30` 时，2007 年版第 82 条仍在库内登记的窗口内，`gaps` 为空。到 `2013-07-01`，修法事件登记了第 57、63、66、92 条的映射。第 82 条虽能在两版定位，仍需补核跨版本对应，结果为 `target_edition_unresolved`，`missing` 为 `provision_mapping`。输出也列出同款的第 47 条引用及其缺口。[来源原文](../corpus/labor_contract_law_impl.md#L23) · [修法事件](../corpus/edition_events.json)
+
+只有旧版保留被引用的条号时，查询仍会检查旧版位置和修法映射。正文标有解析器支持的文号（例如 `（法释〔2020〕26号）`）时，按文号精确匹配语料清单。无法匹配到唯一版本的文号会作为待查线索。
+
+- `target_edition_unresolved` 表示起点版本、起点条文或沿革映射仍需补证。查看 `missing`、`parsed_target`、`editions` 和 `events` 定位缺项与已有证据。沿修法映射找到的原文位置和版本窗口按顺序列在 `trace` 中。涉及其他规范时，`events` 也附上该路径所涉版本的事件。
+- `date_evidence_missing` 表示已定位到历史版本及位置，但库内尚无该版终止日期。查看 `endpoint`、`position` 和 `effective_date`。当前版沿用已有的起始日期和明确登记的终止依据，普通条款可以没有局部废止记录。
+
+成功时标准输出为一个 UTF-8 JSON 对象，包含查询日、带 SHA-256 的来源位置和 `gaps` 数组。每条缺口的 `status_zh` 为「待查」，`reason_zh` 给出中文原因，程序可使用 `code` 和 `missing` 判断缺项。非法日期、找不到来源位置和语料校验失败从标准错误报告，退出码为 2。命令离线运行，`--root` 可指向测试语料根目录。空数组只表示本次范围内没有报告证据缺口。版本和条号用于定位复核线索，个案适用与法律效力仍需依据原文和过渡规则判断。
+
 ---
 
 ## 六、反隐藏冲突、术语相对性与官方 Agent Skills 集成

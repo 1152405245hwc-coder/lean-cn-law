@@ -88,6 +88,22 @@
 - **第一层次：基础形式化与全网体检（第 0–2 层）**：覆盖全国性法律全集的自动化语料镜像、零大模型文本与引用核查及 Lean 4 骨架（`CnLawNational.S`）、全量霍菲尔德 `Norm` IR 编译（`CnLawNational.N`）、双模型语义对照排查与 Z3 批量数值求解，先实现 100% 广度体检与结构化索引；
 - **第二层次：逐条深度形式化（第 3 层）**：聚焦高信号候选与重点部门法、两高司法解释、指导性案例及地方配套规范，在 `CnLaw/Semantics/<Dept>/` 中编写可执行 Lean 4 语义模型、遵守**反隐藏冲突铁律**与**法律术语相对性**、证成漏洞反例与全称修法补丁定理。
 
+### 第三阶段验收清单与当前瓶颈引导（Phase 3 Exit Criteria & Priority Routing）
+
+为了把社区算力、法学判断与审稿吞吐集中到真正决定阶段完成的未决目标上，下表列出第三阶段通往 `v1.0` 仍待完成的核心里程碑与明确验收标准（实时核验数字统一见[项目状态页](STATUS.md)与[在线详细进度仪表盘](https://lean-cn-law.com/docs/dashboard.html)）：
+
+| 里程碑 / 轨道 | 优先梯队 | 明确完成标准（Definition of Done） | 当前主要瓶颈与最高杠杆切入口 |
+|---|---|---|---|
+| **全国 300 部现行法律首次实质语义覆盖** | **第一梯队** | 2026 年 3 月基线全部 300 部现行全国性法律均在 `data/semantic_coverage/` 完成至少一组实质多要件 Lean 4 建模与双语映射登记（严守实质准入红线） | 运行 `python scripts/semantic_coverage.py --uncovered` 并对照开放 PR 清理余项；**已覆盖法律的多轮深化倡议按同法同章、共享前提与可独立审阅的规模合批提交（只提醒、不限制投稿）**，减少碎片化微 PR 挤占审稿队列 |
+| **第一层使命：待复核线索法学定性与修法补丁闭环（M3.5）** | **第一梯队** | [疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)与分部门队列（#442–#449）中的高优先级线索完成人工法学定性（立法技术瑕疵 / 待补解释空白 / 立法有意留白 / 误报归档），确认的真瑕疵全部补齐纯内核反例与全称修法补丁证明 | **全仓最稀缺瓶颈是人工法学定性回填与真瑕疵转化**，而非单纯扩增普通正面模型数量；欢迎零代码直接按部门认领复核 |
+| **M3.5 两高司法解释与指导性案例校准扩面** | **第二梯队** | 公司法、破产法、刑法及民刑程序高频司法解释接入可执行模型，并持续扩展覆盖八大部门的指导性案例/脱敏裁判文书实务校准（新证明置于所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/`） | 优先补齐高频商事、刑事与程序法司法解释及实务校准闭环，防止脱离司法解释的假阳性（参见[司法解释联核清单](interpretation-crosscheck.md)与[指导性案例校准指南](guiding-case-calibration.md)） |
+| **M3.3 1,800 款规范要件专家盲标与金标准重算** | **第二梯队** | 围绕同一 1,800 款核心样本完成两名法学专家独立双标与分歧裁定，并通过 `--reviewed` 完整性校验重算六字段精确率与召回率 | 工程导出与计分接口已就绪（`--blind` / `--reviewed`），当前需分批组织法学师生与实务人员独立双标（详见[规范要件评测指南](element-evaluation.md)） |
+| **M3.6 高频部门规章与跨省市地方备案审查对照** | **第二梯队** | 财税公告、金融监管、人社医保、市场监管登记规范及物业、数据、行政处罚裁量基准等专题形成跨省市横向比较与《立法法》备案审查模型 | 优先高规则密度、强数值计算的财税/金融/合规专题，按专题批量建模并复用[地方备案审查契约](local-filing-review.md) |
+| **M3.4 逐条立法史与多版本回归证明** | **第二梯队** | 将相邻版本对比从单门槛数值扩展至条文拆并、条件改写、例外与跨条引用，核查历史公布原件并推广至更多行政法规与全国性法律 | 需历史法规原件核对与多条件双版本回归建模协同推进（详见[行政法规版本回归说明](admin-version-regression.md)） |
+| **第四阶段（`v1.0`）：衍生应用子仓与首篇计算法学论文** | **并行冲刺** | 在独立衍生组织仓库发布可调用的确定性 MCP / Skill、合同与诉讼路径核验原型；在固定语义化版本快照上完成首篇学术论文全量复现实验并由维护者共识定稿 | 依赖第一、二梯队沉淀的高精度经复核结论与稳定内核接口，主仓保持纯验证与学术中立 |
+
+> **贡献分流倡议**：欢迎优先认领**第一、二梯队**未完成项；深化已覆盖全国性法律倡议按同法同章、共享前提与可独立审阅的规模合批提交（只提醒、不限制投稿，详见[贡献指南优先方向与合批指引](../CONTRIBUTING.md)）；新增静态检查、门禁或评测基建建议先关联具体 Issue、讨论或复现瓶颈并核查开放 PR，凡影响在途 PR 的强制检查须提供有界过渡窗口（决策依据见[`docs/decisions.md`](decisions.md)）。
+
 ### 疑似问题两阶段复核漏斗（已人工复核确认 vs. 机器筛出待人工复核）
 
 为避免重点法规精证、全国法与行政法规数值/文本核查、两高司法解释核查与专题建模暴露冲突等自动化来源相互割裂，全仓所有去重缺陷与线索统一归口于在线 [**《疑似漏洞复核中心》**](https://lean-cn-law.com/defects/index.html)（实时覆盖矩阵见 [**详细进度仪表盘**](https://lean-cn-law.com/docs/dashboard.html)），严格划分为**两个清晰状态**：
@@ -109,7 +125,7 @@
 | 适合角色 | 立即可认领的高价值方向 | 长期入口与产出位置 |
 |---|---|---|
 | **法学研究者 / 律师 / 法学院师生** | **全国 300 部法律语义对照排查线索分部门复核（零代码门槛，评论区直接参与）**：逐条复核双模型交叉复筛留存的待核线索，核对配套司法解释并给出三类定性（立法技术瑕疵 / 待补解释空白 / 立法有意留白） | [`legal-review` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Alegal-review) · [GitHub Projects 认领看板](https://github.com/orgs/lean-cn-law/projects/1) · [分册总览](../reports/national_300_semantic_audit/README.md) · [3 分钟零代码参与指南](../CONTRIBUTING.md) |
-| **法学 × Lean 联合贡献者** | **两高司法解释深度形式化与案例反演校准**：选取民商、刑法、劳动、破产、行政诉讼高频司法解释按章/按专题合批建模，并用指导性案例/脱敏裁判文书在 `scripts/judgments/` 编写反演校准脚本 | [`statute-track` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Astatute-track) · [`scripts/judgments/`](../scripts/judgments/) · [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) |
+| **法学 × Lean 联合贡献者** | **两高司法解释深度形式化与案例反演校准**：选取民商、刑法、劳动、破产、行政诉讼高频司法解释按章/按专题合批建模，并用指导性案例/脱敏裁判文书在所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/` 模块编写反演校准证明（存量回放见 `scripts/judgments/`） | [`statute-track` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Astatute-track) · [指导性案例校准指南](guiding-case-calibration.md) · [`docs/interpretation-crosscheck.md`](interpretation-crosscheck.md) |
 | **地方规则与合规实务贡献者** | **部门规章与跨省市地方性法规专题对照**：围绕劳动社保、税费征收、市场准入、交通保险等专题，将多省市地方配套规则与上位全国性法律放入同一契约横向比对 | [GitHub Discussions](https://github.com/lean-cn-law/lean-cn-law/discussions) · 参照已合入的京/沪/深规则模块与 `CnLaw/Kernel/InterpretiveAuthority.lean` |
 | **形式化与软件工程贡献者** | **Z3 数值求解、行政法规扩展与金标准精度评测**：基于已导出的 6,937 条数值/罚则目录扩展自动断崖求解，将静态核查与结构骨架推广至更多国务院行政法规，并完善 `Norm` IR 精度/召回率评测基准 | [`architecture` 标签队列](https://github.com/lean-cn-law/lean-cn-law/issues?q=is%3Aissue+is%3Aopen+label%3Aarchitecture) · [`results/national_300_norms/`](../results/national_300_norms/) · [`scripts/build_national_skeleton.py`](../scripts/build_national_skeleton.py) |
 

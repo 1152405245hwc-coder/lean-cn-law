@@ -1129,6 +1129,8 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 "author_revised_waiting_rereview": [201],
                 "external_fork_awaiting_ci": [251, 252],
                 "stale_conflicting_or_expiring": [101, 253, 301, 303, 304],
+                "stale_blocked_ready_for_relay": [],
+                "stale_unreserved_draft_for_relay": [],
             },
         )
         self.assertEqual(metrics.stale_conflicting_prs, [253, 304])
@@ -1143,6 +1145,8 @@ class RSIBacklogTriageTests(unittest.TestCase):
         self.assertTrue(any("waiting >12h for re-review" in r for r in metrics.recommendations))
         self.assertTrue(any("await security diff review and CI approval" in r for r in metrics.recommendations))
         self.assertTrue(any("approaching expiry" in r for r in metrics.recommendations))
+        self.assertFalse(any("blocked Ready PR(s)" in r for r in metrics.recommendations))
+        self.assertFalse(any("unreserved Draft PR(s)" in r for r in metrics.recommendations))
 
         md = rsi.render_rsi_markdown(metrics)
         self.assertIn("## 6. Actionable PR Backlog Triage", md)
@@ -1150,6 +1154,8 @@ class RSIBacklogTriageTests(unittest.TestCase):
         self.assertIn("`author_revised_waiting_rereview` (1)", md)
         self.assertIn("`external_fork_awaiting_ci` (2)", md)
         self.assertIn("`stale_conflicting_or_expiring` (5)", md)
+        self.assertIn("`stale_blocked_ready_for_relay` (0)", md)
+        self.assertIn("`stale_unreserved_draft_for_relay` (0)", md)
         self.assertIn("expired 1d ago", md)
         self.assertIn("4d left", md)
         self.assertIn("### Ready PR Concentration by Author", md)
@@ -1221,6 +1227,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 "mergeable": "MERGEABLE",
                 "reviewDecision": None,
                 "isCrossRepository": True,
+                "maintainerCanModify": True,
                 "createdAt": "2026-12-16T01:00:00Z",
                 "updatedAt": "2026-12-16T02:00:00Z",
                 "author": {"login": "ext1"},
@@ -1239,6 +1246,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
                 "mergeable": "UNKNOWN",
                 "reviewDecision": None,
                 "isCrossRepository": True,
+                "maintainerCanModify": True,
                 "createdAt": "2026-12-16T01:00:00Z",
                 "updatedAt": "2026-12-16T02:00:00Z",
                 "author": {"login": "ext2"},
@@ -1305,6 +1313,7 @@ class RSIBacklogTriageTests(unittest.TestCase):
             snap = rsi.fetch_live_snapshot(rsi.DEFAULT_REPO, "test-token", max_pr_file_fetches=0)
         by_num = {pr["number"]: pr for pr in snap["open_prs"]}
         self.assertEqual(by_num[501]["checks_detail"], "MISSING")
+        self.assertTrue(by_num[501]["maintainer_can_modify"])
         self.assertEqual(by_num[502]["checks_detail"], "ACTION_REQUIRED")
         self.assertEqual(by_num[503]["head_revised_at"], "2026-12-15T04:00:00Z")
         self.assertTrue(by_num[503]["stale_changes_requested_only"])
@@ -1448,8 +1457,846 @@ class RSIBacklogTriageTests(unittest.TestCase):
                         }
                     )
 
+    def test_six_hour_maintainer_relay_buckets_and_draft_reservations(self) -> None:
+        now = datetime(2026, 12, 19, 12, 0, 0, tzinfo=timezone.utc)
+        snap = {
+            "repo": "other/repo",
+            "generated_at": "2026-12-19T12:00:00Z",
+            "transition_windows": [
+                {
+                    "name": "test_window",
+                    "expires_on": "2026-12-30",
+                    "grandfathered_prs": [900],
+                    "excluded_negative_controls": [410],
+                }
+            ],
+            "open_prs": [
+                # 401: Ready current-HEAD CR 6h00m01s (strictly > 6h) -> positive
+                {
+                    "number": 401, "draft": False, "author": "newcomer1", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "earliest_unanswered_cr_at": "2026-12-19T05:59:59Z",
+                    "latest_changes_requested_at": "2026-12-19T05:59:59Z", "labels": [],
+                },
+                # 402: Ready current-HEAD CR exact 6h00m00s (not strictly > 6h) -> boundary negative
+                {
+                    "number": 402, "draft": False, "author": "newcomer2", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "earliest_unanswered_cr_at": "2026-12-19T06:00:00Z",
+                    "latest_changes_requested_at": "2026-12-19T06:00:00Z", "labels": [],
+                },
+                # 403: Ready confirmed required-CI FAILURE settled > 6h ago even after approval -> positive
+                {
+                    "number": 403, "draft": False, "author": "newcomer3", "mergeable": "MERGEABLE",
+                    "checks": "RECHECK", "checks_detail": "FAILURE", "approved_head": True,
+                    "head_revised_at": "2026-12-19T04:00:00Z",
+                    "ci_failed_at": "2026-12-19T05:00:00Z", "labels": [],
+                },
+                # 404: Ready unanswered CR > 6h with needs-legal-review -> excluded
+                {
+                    "number": 404, "draft": False, "author": "newcomer4", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "earliest_unanswered_cr_at": "2026-12-18T12:00:00Z",
+                    "latest_changes_requested_at": "2026-12-18T12:00:00Z", "labels": ["needs-legal-review"],
+                },
+                # 405: Unreserved Draft idle 6h00m01s (strictly > 6h) with complete empty comments -> positive
+                {
+                    "number": 405, "draft": True, "author": "newcomer5",
+                    "title": "feat(labor): 核验试用期工资边界",
+                    "updated_at": "2026-12-19T05:59:59Z", "comments": [], "labels": [],
+                },
+                # 406: Unreserved Draft idle exact 6h00m00s (not strictly > 6h) -> boundary negative
+                {
+                    "number": 406, "draft": True, "author": "newcomer6",
+                    "title": "feat(labor): 核验加班工资",
+                    "updated_at": "2026-12-19T06:00:00Z", "comments": [], "labels": [],
+                },
+                # 407: Draft reserved via Chinese title marker (负控) -> negative
+                {
+                    "number": 407, "draft": True, "author": "maint1",
+                    "title": "test: 负控验证门禁行为",
+                    "updated_at": "2026-12-18T00:00:00Z", "labels": [],
+                },
+                # 408: Draft reserved via English WIP marker -> negative
+                {
+                    "number": 408, "draft": True, "author": "maint2",
+                    "title": "WIP: refactor semantics pipeline",
+                    "updated_at": "2026-12-18T00:00:00Z", "labels": [],
+                },
+                # 409: Draft reserved via body flag (draft_reserved=True) -> negative
+                {
+                    "number": 409, "draft": True, "author": "maint3",
+                    "title": "feat(tax): 增值税专题", "draft_reserved": True,
+                    "updated_at": "2026-12-18T00:00:00Z", "labels": [],
+                },
+                # 410: Draft in transition manifest excluded_negative_controls -> negative
+                {
+                    "number": 410, "draft": True, "author": "maint4",
+                    "title": "test(gate): control sample",
+                    "updated_at": "2026-12-18T00:00:00Z", "labels": [],
+                },
+                # 411: Draft with old head commit (>24h) but recent comment/update (1h ago) -> negative
+                {
+                    "number": 411, "draft": True, "author": "newcomer7",
+                    "title": "feat(civil): 担保顺位",
+                    "head_revised_at": "2026-12-18T00:00:00Z",
+                    "updated_at": "2026-12-19T11:00:00Z", "labels": [],
+                },
+                # 412: Second reviewer re-requested changes 1h ago on same old commit whose first CR was 20h ago -> positive!
+                {
+                    "number": 412, "draft": False, "author": "newcomer8", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "head_revised_at": "2026-12-18T10:00:00Z",
+                    "earliest_unanswered_cr_at": "2026-12-18T16:00:00Z",
+                    "latest_changes_requested_at": "2026-12-19T11:00:00Z", "labels": [],
+                },
+                # 415: Ready with running/queued CI (checks_detail=OTHER), commit 7h ago -> MUST NOT enter relay!
+                {
+                    "number": 415, "draft": False, "author": "newcomer9", "mergeable": "MERGEABLE",
+                    "checks": "RECHECK", "checks_detail": "OTHER",
+                    "head_revised_at": "2026-12-19T05:00:00Z", "labels": [],
+                },
+                # 416: Ready confirmed CI FAILURE, commit 10h ago but CI queued 8h and failed only 2h ago -> negative!
+                {
+                    "number": 416, "draft": False, "author": "newcomer10", "mergeable": "MERGEABLE",
+                    "checks": "RECHECK", "checks_detail": "FAILURE",
+                    "head_revised_at": "2026-12-19T02:00:00Z",
+                    "ci_failed_at": "2026-12-19T10:00:00Z", "labels": [],
+                },
+                # 417: Ready confirmed CI FAILURE missing ci_failed_at -> fail-closed negative!
+                {
+                    "number": 417, "draft": False, "author": "newcomer11", "mergeable": "MERGEABLE",
+                    "checks": "RECHECK", "checks_detail": "FAILURE",
+                    "head_revised_at": "2026-12-19T02:00:00Z", "labels": [],
+                },
+                # 418: Ready CR 10h ago, author replied 1h ago with schedule -> negative!
+                {
+                    "number": 418, "draft": False, "author": "newcomer12", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "head_revised_at": "2026-12-19T00:00:00Z",
+                    "earliest_unanswered_cr_at": "2026-12-19T02:00:00Z",
+                    "latest_changes_requested_at": "2026-12-19T02:00:00Z",
+                    "latest_author_comment_at": "2026-12-19T11:00:00Z",
+                    "author_schedule_declared": True, "labels": [],
+                },
+                # 419: Ready CR 12h ago, author replied 8h ago after CR (waiting on reviewer) -> negative!
+                {
+                    "number": 419, "draft": False, "author": "newcomer13", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "head_revised_at": "2026-12-18T22:00:00Z",
+                    "earliest_unanswered_cr_at": "2026-12-19T00:00:00Z",
+                    "latest_changes_requested_at": "2026-12-19T00:00:00Z",
+                    "latest_author_comment_at": "2026-12-19T04:00:00Z", "labels": [],
+                },
+                # 4191: Ready CR with only cross-version latest_changes_requested_at (no earliest_unanswered_cr_at) -> negative!
+                {
+                    "number": 4191, "draft": False, "author": "newcomer13b", "mergeable": "MERGEABLE",
+                    "checks": "SUCCESS", "changes_requested": True, "stale_changes_requested_only": False,
+                    "head_revised_at": "2026-12-18T22:00:00Z",
+                    "latest_changes_requested_at": "2026-12-19T05:00:00Z", "labels": [],
+                },
+                # 420: Ready conflicting with first-observed >6h but author replied 2h ago -> negative!
+                {
+                    "number": 420, "draft": False, "author": "newcomer14", "mergeable": "CONFLICTING",
+                    "checks": "SUCCESS", "head_revised_at": "2026-12-19T02:00:00Z",
+                    "conflict_observed_at": "2026-12-19T03:00:00Z",
+                    "head_sha": "1" * 40, "conflict_observed_head_sha": "1" * 40,
+                    "latest_author_comment_at": "2026-12-19T10:00:00Z", "labels": [],
+                },
+                # 421: Ready conflicting, head 12h ago (00:00) and conflict arose 1m ago (updated 11:59),
+                # NO conflict_observed_at -> MUST stay in conflict reminder only, NOT relay!
+                {
+                    "number": 421, "draft": False, "author": "newcomer15", "mergeable": "CONFLICTING",
+                    "checks": "SUCCESS", "head_revised_at": "2026-12-19T00:00:00Z",
+                    "updated_at": "2026-12-19T11:59:00Z", "labels": [],
+                },
+                # 4211: Ready conflicting with explicit conflict_observed_at >6h matching current HEAD -> positive!
+                {
+                    "number": 4211, "draft": False, "author": "newcomer15b", "mergeable": "CONFLICTING",
+                    "checks": "SUCCESS", "head_sha": "1" * 40, "head_revised_at": "2026-12-19T00:00:00Z",
+                    "conflict_observed_at": "2026-12-19T05:00:00Z",
+                    "conflict_observed_head_sha": "1" * 40, "labels": [],
+                },
+                # 4212: Ready conflicting whose conflict_observed_head_sha belonged to an OLD commit -> negative!
+                {
+                    "number": 4212, "draft": False, "author": "newcomer15c", "mergeable": "CONFLICTING",
+                    "checks": "SUCCESS", "head_sha": "2" * 40, "head_revised_at": "2026-12-19T00:00:00Z",
+                    "conflict_observed_at": "2026-12-19T05:00:00Z",
+                    "conflict_observed_head_sha": "1" * 40, "labels": [],
+                },
+                # 422: Draft idle 10d, ONLY reserved in a human comment -> negative!
+                {
+                    "number": 422, "draft": True, "author": "maint5",
+                    "title": "feat(env): 水污染防治法",
+                    "updated_at": "2026-12-09T00:00:00Z",
+                    "comments": [
+                        {
+                            "body": "本 PR 仍在重构中，请勿接管。",
+                            "createdAt": "2026-12-09T00:00:00Z",
+                            "author": {"login": "maint5", "__typename": "User"},
+                        }
+                    ],
+                    "labels": [],
+                },
+                # 423: Draft idle 10h, only comment is bot nudge quoting opt-out keywords -> MUST NOT self-exempt (positive)!
+                {
+                    "number": 423, "draft": True, "author": "newcomer16",
+                    "title": "feat(env): 大气污染防治法",
+                    "updated_at": "2026-12-19T02:00:00Z",
+                    "comments": [
+                        {
+                            "body": (
+                                "<!-- lean-cn-law-draft-nudge:v1 sha=deadbeef -->\n"
+                                "只需注明 `保留草稿`、`请勿接管`、`WIP`、`DO NOT MERGE` 即可。"
+                            ),
+                            "createdAt": "2026-12-19T02:00:00Z",
+                            "author": {"login": "github-actions", "__typename": "Bot"},
+                        }
+                    ],
+                    "labels": [],
+                },
+                # 424: Draft idle 10h with truncated comment history (comments_complete=False) -> fail-closed negative!
+                {
+                    "number": 424, "draft": True, "author": "newcomer17",
+                    "title": "feat(env): 噪声污染防治法",
+                    "updated_at": "2026-12-19T02:00:00Z",
+                    "comments_complete": False,
+                    "labels": [],
+                },
+                # 425: Draft idle 10h with MISSING comments node (comments_complete=None / REST fallback) -> fail-closed negative!
+                {
+                    "number": 425, "draft": True, "author": "newcomer18",
+                    "title": "feat(env): 海洋环境保护法",
+                    "updated_at": "2026-12-19T02:00:00Z",
+                    "labels": [],
+                },
+            ],
+        }
+        # These Ready fixtures isolate blocker timing from missing comment evidence.
+        for pr in snap["open_prs"]:
+            if not pr["draft"]:
+                pr["comments"] = []
+        metrics = rsi.compute_rsi_metrics(snap, now=now)
+        self.assertEqual(metrics.backlog_triage["stale_blocked_ready_for_relay"], [401, 403, 412, 4211])
+        self.assertEqual(metrics.backlog_triage["stale_unreserved_draft_for_relay"], [405, 423])
+        self.assertTrue(any("blocked Ready PR(s) have had no author update for >6h" in r for r in metrics.recommendations))
+        self.assertTrue(any("unreserved Draft PR(s) have been idle >6h" in r for r in metrics.recommendations))
+        md_relay = rsi.render_rsi_markdown(metrics)
+        self.assertIn("`stale_blocked_ready_for_relay` (4)", md_relay)
+        self.assertIn("`stale_unreserved_draft_for_relay` (2)", md_relay)
+        self.assertIn("blocked for > 6h", md_relay)
+        self.assertIn("idle > 6h", md_relay)
+        template_body = (Path(__file__).resolve().parents[2] / ".github" / "PULL_REQUEST_TEMPLATE.md").read_text(encoding="utf-8")
+        self.assertFalse(
+            rsi._is_reserved_draft({"number": 413, "title": "feat: normal topic PR", "body": template_body}, set()),
+            "PULL_REQUEST_TEMPLATE.md must not trigger _is_reserved_draft via visible keywords",
+        )
+        self.assertTrue(
+            rsi._is_reserved_draft({"number": 414, "title": "feat: normal topic PR", "body": "", "labels": ["keep-draft"]}, set()),
+            "Label-marked keep-draft PRs (string list) must be treated as reserved drafts",
+        )
+        self.assertTrue(
+            rsi._is_reserved_draft(
+                {"number": 414, "title": "feat: normal topic PR", "body": "", "labels": [{"name": "keep-draft"}]},
+                set(),
+            ),
+            "Label-marked keep-draft PRs (object list) must be treated as reserved drafts",
+        )
+
+    def test_snapshot_review_history_protects_relay_candidates(self) -> None:
+        now = datetime(2026, 12, 19, 12, tzinfo=timezone.utc)
+        original = {
+            "author": "alice", "comments": [], "comments_complete": True,
+            "updated_at": "2026-12-19T05:59:59Z", "head_revised_at": "2026-12-19T02:00:00Z",
+        }
+        review = {
+            "author": {"login": "bob"}, "state": "COMMENTED",
+            "body": "请勿接管", "submittedAt": "2026-12-19T04:00:00Z",
+        }
+        reply = dict(review, author={"login": "Alice"}, body="收到", submittedAt="2026-12-19T11:00:00Z")
+        for extra, drafts, ready in (
+            ({}, [405], [500]),
+            ({"reviews": []}, [405], [500]),
+            ({"reviews": [review]}, [], [500]),
+            ({"reviews": [dict(review, state="PENDING")]}, [405], [500]),
+            ({"reviews": [dict(review, author={"__typename": "Bot"})]}, [405], [500]),
+            ({"reviews": [dict(review, body="<!-- 请勿接管 -->")]}, [405], [500]),
+            ({"reviews": [dict(review, body="明晚我来改")]}, [405], [500]),
+            ({"reviews": [reply]}, [], []),
+            ({"reviews": [{"user": {"login": "alice"}, "body": "收到", "state": "COMMENTED",
+                           "submitted_at": "2026-12-19T11:00:00Z"}]}, [], []),
+            ({"reviews": [{"user": {"login": "worker[bot]"}, "body": "请勿接管",
+                           "state": "COMMENTED"}]}, [405], [500]),
+            ({"reviews": [dict(reply, body="明晚我来改", submittedAt="2026-12-19T03:00:00Z")]}, [], []),
+            ({"reviews": [dict(reply, body="明晚我来改", submittedAt="2026-12-19T01:00:00Z")]}, [405], [500]),
+            ({"reviews": {"nodes": [review], "pageInfo": {"hasPreviousPage": False}}}, [], [500]),
+            ({"reviews": {"nodes": [], "pageInfo": {"hasPreviousPage": True}}}, [], []),
+            ({"reviews": {"nodes": [], "pageInfo": {"hasPreviousPage": False}, "totalCount": 1}}, [], []),
+            ({"reviews": None}, [], []),
+            ({"reviews_complete": False, "reviews": []}, [], []),
+            ({"reviews": {"nodes": [], "pageInfo": {"hasPreviousPage": False, "hasNextPage": True}}}, [], []),
+            ({"reviews": [{}]}, [], []),
+            ({"comments": [{}]}, [], []),
+            ({"reviews": [dict(reply, submittedAt=None)]}, [], []),
+            ({"comments": [{"author": {"login": "alice"}, "body": "明晚我来改"}]}, [], []),
+            ({"comments_complete": False, "reviews": []}, [], []),
+        ):
+            with self.subTest(extra=extra):
+                fields = {**original, **extra}
+                pulls = [
+                    dict(fields, number=405, draft=True),
+                    dict(fields, number=500, draft=False, checks_detail="FAILURE",
+                         ci_failed_at="2026-12-19T05:00:00Z"),
+                ]
+                triage, _, _ = rsi.classify_backlog_triage(pulls, ref_now=now)
+                self.assertEqual(triage["stale_unreserved_draft_for_relay"], drafts)
+                self.assertEqual(triage["stale_blocked_ready_for_relay"], ready)
+
+    def test_ready_relay_requires_complete_comments_and_a_bound_conflict(self) -> None:
+        now = datetime(2026, 12, 19, 12, tzinfo=timezone.utc)
+        start = "2026-12-19T05:59:59Z"
+        exact_6h = "2026-12-19T06:00:00Z"
+        sha = "a" * 40
+        conflict = {"mergeable": "CONFLICTING", "head_sha": sha, "conflict_observed_at": start}
+
+        def candidates(fields: dict) -> list[int]:
+            triage, _, _ = rsi.classify_backlog_triage([{"number": 600, **fields}], ref_now=now)
+            return triage["stale_blocked_ready_for_relay"]
+
+        for blocker, exact_blocker in (
+            (
+                {"changes_requested": True, "earliest_unanswered_cr_at": start},
+                {"changes_requested": True, "earliest_unanswered_cr_at": exact_6h},
+            ),
+            (
+                {"checks_detail": "FAILURE", "ci_failed_at": start},
+                {"checks_detail": "FAILURE", "ci_failed_at": exact_6h},
+            ),
+            (
+                {**conflict, "conflict_observed_head_sha": sha},
+                {"mergeable": "CONFLICTING", "head_sha": sha, "conflict_observed_at": exact_6h, "conflict_observed_head_sha": sha},
+            ),
+        ):
+            with self.subTest(blocker=blocker):
+                complete = {**blocker, "comments": []}
+                self.assertEqual(candidates(complete), [600])
+                self.assertEqual(candidates({**exact_blocker, "comments": []}), [])
+                self.assertEqual(candidates(blocker), [])
+                self.assertEqual(candidates({**complete, "comments_complete": False}), [])
+                self.assertEqual(candidates({**complete, "body": "明晚我来改"}), [])
+                self.assertEqual(candidates({**complete, "body": "<!-- 明晚我来改 -->"}), [600])
+                self.assertEqual(candidates({**complete, "labels": ["needs-owner-decision"]}), [])
+                self.assertEqual(candidates({**complete, "labels": ["do-not-merge"]}), [])
+                self.assertEqual(candidates({**blocker, "comments": {"pageInfo": {"hasPreviousPage": False}}}), [])
+        # Author comment at exact 6h (06:00:00Z) is still within <= 6h active window, so NOT eligible
+        self.assertEqual(
+            candidates({
+                "checks_detail": "FAILURE", "ci_failed_at": "2026-12-19T04:00:00Z",
+                "latest_author_comment_at": exact_6h, "comments": [],
+            }),
+            [],
+        )
+        self.assertEqual(candidates({**conflict, "comments": []}), [])
+        self.assertEqual(candidates({**conflict, "comments": [], "head_sha": "abc", "conflict_observed_head_sha": "abc"}), [])
+
+    def test_relay_checks_detail_completeness_and_review_metadata_comments(self) -> None:
+        now = datetime(2026, 12, 19, 12, 0, 0, tzinfo=timezone.utc)
+        all_details = (
+            "SUCCESS", "FAILURE", "ACTION_REQUIRED", "MISSING", "OTHER", "UNKNOWN",
+            "PENDING", "QUEUED", "IN_PROGRESS", "RUNNING", "CANCELLED", "TIMED_OUT", "ERROR", "",
+        )
+        for detail in all_details:
+            with self.subTest(checks_detail=detail):
+                snap = {
+                    "repo": "other/repo",
+                    "generated_at": "2026-12-19T12:00:00Z",
+                    "open_prs": [
+                        {
+                            "number": 500, "draft": False, "author": "alice", "mergeable": "MERGEABLE", "comments": [],
+                            "checks": "SUCCESS" if detail == "SUCCESS" else "RECHECK",
+                            "checks_detail": detail,
+                            "head_revised_at": "2026-12-19T02:00:00Z",
+                            "ci_failed_at": "2026-12-19T05:00:00Z",
+                            "labels": [],
+                        }
+                    ],
+                }
+                metrics = rsi.compute_rsi_metrics(snap, now=now)
+                expected = [500] if detail == "FAILURE" else []
+                self.assertEqual(metrics.backlog_triage["stale_blocked_ready_for_relay"], expected)
+
+        # End-to-end _review_metadata extraction: ci_failed_at, comment reservation, bot exclusion,
+        # author schedule, and CR -> author reply -> newer CR clock reset.
+        head = "a" * 40
+        node = {
+            "number": 501,
+            "headRefOid": head,
+            "mergeable": "MERGEABLE",
+            "reviewDecision": "CHANGES_REQUESTED",
+            "isCrossRepository": True,
+            "maintainerCanModify": True,
+            "createdAt": "2026-12-18T00:00:00Z",
+            "updatedAt": "2026-12-19T10:00:00Z",
+            "author": {"login": "alice"},
+            "latestOpinionatedReviews": {
+                "pageInfo": {"hasNextPage": False},
+                "nodes": [
+                    {
+                        "state": "CHANGES_REQUESTED",
+                        "submittedAt": "2026-12-18T10:00:00Z",
+                        "author": {"login": "rev1", "__typename": "User"},
+                        "commit": {"oid": head},
+                    },
+                    {
+                        "state": "CHANGES_REQUESTED",
+                        "submittedAt": "2026-12-19T10:00:00Z",
+                        "author": {"login": "rev2", "__typename": "User"},
+                        "commit": {"oid": head},
+                    },
+                ],
+            },
+            "reviews": {
+                "pageInfo": {"hasPreviousPage": False},
+                "nodes": [
+                    {
+                        "state": "CHANGES_REQUESTED",
+                        "body": "fix proof",
+                        "submittedAt": "2026-12-18T10:00:00Z",
+                        "author": {"login": "rev1", "__typename": "User"},
+                        "commit": {"oid": head},
+                    },
+                    {
+                        "state": "CHANGES_REQUESTED",
+                        "body": "still needs boundary",
+                        "submittedAt": "2026-12-19T10:00:00Z",
+                        "author": {"login": "rev2", "__typename": "User"},
+                        "commit": {"oid": head},
+                    },
+                ],
+            },
+            "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+            "comments": {
+                "pageInfo": {"hasPreviousPage": False},
+                "nodes": [
+                    {
+                        "body": "<!-- lean-cn-law-draft-nudge:v1 sha=aaaaaaaa -->\n保留草稿 请勿接管 WIP",
+                        "createdAt": "2026-12-18T12:00:00Z",
+                        "author": {"login": "github-actions", "__typename": "Bot"},
+                    },
+                    {
+                        "body": "收到，我明晚继续修改，暂请勿接管。",
+                        "createdAt": "2026-12-19T04:00:00Z",
+                        "author": {"login": "alice", "__typename": "User"},
+                    },
+                ],
+            },
+            "commits": {
+                "nodes": [
+                    {
+                        "commit": {
+                            "oid": head,
+                            "committedDate": "2026-12-18T08:00:00Z",
+                            "statusCheckRollup": {
+                                "state": "FAILURE",
+                                "contexts": {
+                                    "pageInfo": {"hasNextPage": False},
+                                    "nodes": [
+                                        {
+                                            "name": "verify",
+                                            "status": "COMPLETED",
+                                            "conclusion": "SUCCESS",
+                                            "completedAt": "2026-12-19T05:00:00Z",
+                                        },
+                                        {
+                                            "name": "verify-national",
+                                            "status": "COMPLETED",
+                                            "conclusion": "FAILURE",
+                                            "completedAt": "2026-12-19T05:05:00Z",
+                                        },
+                                    ],
+                                },
+                            },
+                        }
+                    }
+                ]
+            },
+        }
+        meta = rsi._review_metadata(node, files=[], files_complete=True)
+        self.assertEqual(meta["checks_detail"], "FAILURE")
+        self.assertEqual(meta["ci_failed_at"], "2026-12-19T05:05:00Z")
+        self.assertEqual(meta["latest_author_comment_at"], "2026-12-19T04:00:00Z")
+        self.assertEqual(meta["earliest_unanswered_cr_at"], "2026-12-19T10:00:00Z")
+        self.assertTrue(meta["author_schedule_declared"])
+        self.assertTrue(meta["draft_reserved"])
+        self.assertTrue(meta["comments_complete"])
+
+        # A compact live export must not certify silence when an author reply is undated.
+        for field, clock in (("comments", "createdAt"), ("reviews", "submittedAt")):
+            partial = json.loads(json.dumps(node))
+            partial["comments"]["nodes"] = []
+            partial[field]["nodes"].append({
+                "author": {"login": "alice", "__typename": "User"}, "body": "收到",
+                "state": "COMMENTED", clock: "2026-12-19T11:00:00",
+            })
+            incomplete = rsi._review_metadata(partial, files=[], files_complete=True)
+            self.assertFalse(incomplete["comments_complete"])
+            self.assertNotIn("earliest_unanswered_cr_at", incomplete)
+
+        # A truncated reply history can hide a schedule even for a settled CI failure.
+        for field in ("comments", "reviews"):
+            partial = json.loads(json.dumps(node))
+            partial["comments"]["nodes"] = []
+            partial[field]["pageInfo"]["hasPreviousPage"] = True
+            incomplete = rsi._review_metadata(partial, files=[], files_complete=True)
+            self.assertFalse(incomplete["comments_complete"])
+            self.assertEqual(incomplete["checks_detail"], "FAILURE")
+            triage, _, _ = rsi.classify_backlog_triage([{"number": 501, **incomplete}], ref_now=now)
+            self.assertEqual(triage["stale_blocked_ready_for_relay"], [])
+
+        # Stale-SHA CR vs current-HEAD CR attribution controls:
+        # Commit B pushed at 00:00, late CR against OLD commit A arrives at 05:00, replayed at 12:00.
+        old_sha = "b" * 40
+        new_sha = "c" * 40
+        stale_cr_node = {
+            "number": 502,
+            "headRefOid": new_sha,
+            "mergeable": "MERGEABLE",
+            "reviewDecision": "CHANGES_REQUESTED",
+            "createdAt": "2026-12-18T00:00:00Z",
+            "updatedAt": "2026-12-19T05:00:00Z",
+            "author": {"login": "alice"},
+            "latestOpinionatedReviews": {
+                "pageInfo": {"hasNextPage": False},
+                "nodes": [
+                    {
+                        "state": "CHANGES_REQUESTED",
+                        "submittedAt": "2026-12-19T05:00:00Z",
+                        "author": {"login": "rev1", "__typename": "User"},
+                        "commit": {"oid": old_sha},
+                    }
+                ],
+            },
+            "reviews": {
+                "pageInfo": {"hasPreviousPage": False},
+                "nodes": [
+                    {
+                        "state": "CHANGES_REQUESTED",
+                        "body": "old commit feedback",
+                        "submittedAt": "2026-12-19T05:00:00Z",
+                        "author": {"login": "rev1", "__typename": "User"},
+                        "commit": {"oid": old_sha},
+                    }
+                ],
+            },
+            "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+            "comments": {"pageInfo": {"hasPreviousPage": False}, "nodes": []},
+            "commits": {
+                "nodes": [
+                    {
+                        "commit": {
+                            "oid": new_sha,
+                            "committedDate": "2026-12-19T00:00:00Z",
+                            "statusCheckRollup": {
+                                "state": "SUCCESS",
+                                "contexts": {
+                                    "pageInfo": {"hasNextPage": False},
+                                    "nodes": [
+                                        {"name": "verify", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                                        {"name": "verify-national", "status": "COMPLETED", "conclusion": "SUCCESS"},
+                                    ],
+                                },
+                            },
+                        }
+                    }
+                ]
+            },
+        }
+        stale_meta = rsi._review_metadata(stale_cr_node, files=[], files_complete=True)
+        self.assertTrue(stale_meta["stale_changes_requested_only"])
+        self.assertNotIn("earliest_unanswered_cr_at", stale_meta)
+        stale_metrics = rsi.compute_rsi_metrics(
+            {
+                "repo": "other/repo",
+                "generated_at": "2026-12-19T12:00:00Z",
+                "open_prs": [{"number": 502, "draft": False, "author": "alice", "labels": [], **stale_meta}],
+            },
+            now=now,
+        )
+        self.assertEqual(stale_metrics.backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # Same 05:00 CR bound to current commit B -> enters relay at 12:00 (7h > 6h)!
+        current_cr_node = json.loads(json.dumps(stale_cr_node))
+        current_cr_node["number"] = 503
+        current_cr_node["latestOpinionatedReviews"]["nodes"][0]["commit"]["oid"] = new_sha
+        current_cr_node["reviews"]["nodes"][0]["commit"]["oid"] = new_sha
+        current_meta = rsi._review_metadata(current_cr_node, files=[], files_complete=True)
+        self.assertFalse(current_meta["stale_changes_requested_only"])
+        self.assertEqual(current_meta["earliest_unanswered_cr_at"], "2026-12-19T05:00:00Z")
+        current_metrics = rsi.compute_rsi_metrics(
+            {
+                "repo": "other/repo",
+                "generated_at": "2026-12-19T12:00:00Z",
+                "open_prs": [{"number": 503, "draft": False, "author": "alice", "labels": [], **current_meta}],
+            },
+            now=now,
+        )
+        self.assertEqual(current_metrics.backlog_triage["stale_blocked_ready_for_relay"], [503])
+
+        # Missing comments node in _review_metadata MUST emit comments_complete=False and stay out of Draft relay.
+        no_comments_node = json.loads(json.dumps(stale_cr_node))
+        no_comments_node.pop("comments")
+        no_comments_meta = rsi._review_metadata(no_comments_node, files=[], files_complete=True)
+        self.assertFalse(no_comments_meta["comments_complete"])
+        draft_no_comments = rsi.compute_rsi_metrics(
+            {
+                "repo": "other/repo",
+                "generated_at": "2026-12-19T12:00:00Z",
+                "open_prs": [
+                    {
+                        "number": 504,
+                        "draft": True,
+                        "author": "alice",
+                        "title": "feat: unverified draft",
+                        "labels": [],
+                        **no_comments_meta,
+                    }
+                ],
+            },
+            now=now,
+        )
+        self.assertEqual(draft_no_comments.backlog_triage["stale_unreserved_draft_for_relay"], [])
+
+        # Mixed old-SHA CR (01:00) + current-HEAD CR (10:00) at 12:00: only current-HEAD CR (2h < 6h) is timed.
+        mixed_node = json.loads(json.dumps(current_cr_node))
+        mixed_node["number"] = 505
+        mixed_node["latestOpinionatedReviews"]["nodes"] = [
+            {
+                "state": "CHANGES_REQUESTED",
+                "submittedAt": "2026-12-19T01:00:00Z",
+                "author": {"login": "rev1", "__typename": "User"},
+                "commit": {"oid": old_sha},
+            },
+            {
+                "state": "CHANGES_REQUESTED",
+                "submittedAt": "2026-12-19T10:00:00Z",
+                "author": {"login": "rev2", "__typename": "User"},
+                "commit": {"oid": new_sha},
+            },
+        ]
+        mixed_meta = rsi._review_metadata(mixed_node, files=[], files_complete=True)
+        self.assertEqual(mixed_meta["earliest_unanswered_cr_at"], "2026-12-19T10:00:00Z")
+        mixed_metrics = rsi.compute_rsi_metrics(
+            {
+                "repo": "other/repo",
+                "generated_at": "2026-12-19T12:00:00Z",
+                "open_prs": [{"number": 505, "draft": False, "author": "alice", "labels": [], **mixed_meta}],
+            },
+            now=now,
+        )
+        self.assertEqual(mixed_metrics.backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # Mixed answered current-HEAD CR (01:00, answered by author at 03:00) + newer stale-SHA CR (05:00):
+        # MUST NOT fall back to cross-version `latest_changes_requested_at` via fetch_live_snapshot -> classify!
+        def _live_node_from(num: int, gql_node: dict, body: str = "") -> dict:
+            rest_pr = {
+                "number": num,
+                "title": f"feat: pr {num}",
+                "draft": False,
+                "body": body,
+                "created_at": "2026-12-18T00:00:00Z",
+                "updated_at": "2026-12-19T05:00:00Z",
+                "user": {"login": "alice"},
+                "html_url": f"https://github.com/other/repo/pull/{num}",
+                "labels": [],
+                "head": {"sha": new_sha, "repo": {"full_name": "other/repo"}},
+            }
+            with (
+                patch.object(rsi, "_gh_paginate", side_effect=[[rest_pr], [], []]),
+                patch.object(rsi, "_fetch_open_pr_nodes", return_value={(num, new_sha): gql_node}),
+                patch.object(rsi, "fetch_pr_files", return_value=[]),
+            ):
+                snap = rsi.fetch_live_snapshot("other/repo", "")
+            snap["generated_at"] = "2026-12-19T12:00:00Z"
+            return snap
+
+        # A visible schedule must survive the live snapshot without retaining raw body text.
+        for body, expected in (("明晚我来改", []), ("<!-- 明晚我来改 -->", [503])):
+            live = _live_node_from(503, current_cr_node, body)
+            item = live["open_prs"][0]
+            self.assertNotIn("body", item)
+            self.assertEqual(item["earliest_unanswered_cr_at"], "2026-12-19T05:00:00Z")
+            self.assertEqual(rsi.compute_rsi_metrics(live, now=now).backlog_triage["stale_blocked_ready_for_relay"], expected)
+
+        # 507: baseline — Commit B at 00:00, Reviewer 1 CR on B at 01:00, Author reply at 03:00 -> NOT in relay
+        answered_cur_node = json.loads(json.dumps(current_cr_node))
+        answered_cur_node["number"] = 507
+        answered_cur_node["latestOpinionatedReviews"]["nodes"] = [
+            {
+                "state": "CHANGES_REQUESTED",
+                "submittedAt": "2026-12-19T01:00:00Z",
+                "author": {"login": "rev1", "__typename": "User"},
+                "commit": {"oid": new_sha},
+            }
+        ]
+        answered_cur_node["reviews"]["nodes"] = [
+            {
+                "state": "CHANGES_REQUESTED",
+                "body": "current head CR",
+                "submittedAt": "2026-12-19T01:00:00Z",
+                "author": {"login": "rev1", "__typename": "User"},
+                "commit": {"oid": new_sha},
+            }
+        ]
+        answered_cur_node["comments"]["nodes"] = [
+            {
+                "body": "已回复并说明处理方案",
+                "createdAt": "2026-12-19T03:00:00Z",
+                "author": {"login": "alice", "__typename": "User"},
+            }
+        ]
+        snap_507 = _live_node_from(507, answered_cur_node)
+        self.assertNotIn("earliest_unanswered_cr_at", snap_507["open_prs"][0])
+        self.assertEqual(rsi.compute_rsi_metrics(snap_507, now=now).backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # 508: add Reviewer 2 CR on old Commit A at 05:00 -> STILL NOT in relay (must not fall back to 05:00!)
+        mixed_answered_node = json.loads(json.dumps(answered_cur_node))
+        mixed_answered_node["number"] = 508
+        mixed_answered_node["latestOpinionatedReviews"]["nodes"].append(
+            {
+                "state": "CHANGES_REQUESTED",
+                "submittedAt": "2026-12-19T05:00:00Z",
+                "author": {"login": "rev2", "__typename": "User"},
+                "commit": {"oid": old_sha},
+            }
+        )
+        mixed_answered_node["reviews"]["nodes"].append(
+            {
+                "state": "CHANGES_REQUESTED",
+                "body": "late review on old commit A",
+                "submittedAt": "2026-12-19T05:00:00Z",
+                "author": {"login": "rev2", "__typename": "User"},
+                "commit": {"oid": old_sha},
+            }
+        )
+        snap_508 = _live_node_from(508, mixed_answered_node)
+        self.assertFalse(snap_508["open_prs"][0].get("stale_changes_requested_only", False))
+        self.assertNotIn("earliest_unanswered_cr_at", snap_508["open_prs"][0])
+        self.assertEqual(rsi.compute_rsi_metrics(snap_508, now=now).backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # 509: CR missing commit OID -> cannot confirm current HEAD attribution -> NOT in relay
+        missing_oid_node = json.loads(json.dumps(current_cr_node))
+        missing_oid_node["number"] = 509
+        missing_oid_node["latestOpinionatedReviews"]["nodes"][0]["commit"] = None
+        missing_oid_node["reviews"]["nodes"][0]["commit"] = None
+        snap_509 = _live_node_from(509, missing_oid_node)
+        self.assertNotIn("earliest_unanswered_cr_at", snap_509["open_prs"][0])
+        self.assertEqual(rsi.compute_rsi_metrics(snap_509, now=now).backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # 510: only stale-SHA CR visible AND reviews pagination incomplete -> NOT in relay
+        trunc_reviews_node = json.loads(json.dumps(stale_cr_node))
+        trunc_reviews_node["number"] = 510
+        trunc_reviews_node["latestOpinionatedReviews"]["pageInfo"]["hasNextPage"] = True
+        snap_510 = _live_node_from(510, trunc_reviews_node)
+        self.assertNotIn("earliest_unanswered_cr_at", snap_510["open_prs"][0])
+        self.assertEqual(rsi.compute_rsi_metrics(snap_510, now=now).backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # 511: current-HEAD CR > 6h but comments page truncated -> author reply may be hidden -> NOT in relay
+        trunc_comments_node = json.loads(json.dumps(current_cr_node))
+        trunc_comments_node["number"] = 511
+        trunc_comments_node["comments"]["pageInfo"]["hasPreviousPage"] = True
+        snap_511 = _live_node_from(511, trunc_comments_node)
+        self.assertNotIn("earliest_unanswered_cr_at", snap_511["open_prs"][0])
+        self.assertEqual(rsi.compute_rsi_metrics(snap_511, now=now).backlog_triage["stale_blocked_ready_for_relay"], [])
+
+        # REST fallback (no GraphQL node / missing token) MUST emit comments_complete=False
+        # and keep unverified Drafts out of stale_unreserved_draft_for_relay.
+        rest_open_prs = [
+            {
+                "number": 506,
+                "title": "feat: draft without graphql node",
+                "draft": True,
+                "body": "",
+                "created_at": "2026-12-18T00:00:00Z",
+                "updated_at": "2026-12-18T01:00:00Z",
+                "user": {"login": "alice"},
+                "html_url": "https://github.com/other/repo/pull/506",
+                "labels": [],
+                "head": {"sha": new_sha, "repo": {"full_name": "other/repo"}},
+            }
+        ]
+        with (
+            patch.object(rsi, "_gh_paginate", side_effect=[rest_open_prs, [], []]),
+            patch.object(rsi, "_fetch_open_pr_nodes", return_value={}),
+            patch.object(rsi, "fetch_pr_files", return_value=[]),
+        ):
+            live_snap = rsi.fetch_live_snapshot("other/repo", "")
+        self.assertEqual(len(live_snap["open_prs"]), 1)
+        self.assertIs(live_snap["open_prs"][0]["comments_complete"], False)
+        live_metrics = rsi.compute_rsi_metrics(live_snap, now=now)
+        self.assertEqual(live_metrics.backlog_triage["stale_unreserved_draft_for_relay"], [])
+
+    def test_live_draft_reservations_are_independent_of_author_activity(self) -> None:
+        now = datetime(2026, 12, 19, 12, tzinfo=timezone.utc)
+        sha = "a" * 40
+        at = "2026-12-19T04:00:00Z"
+        rest = {
+            "number": 42, "title": "feat: topic", "draft": True, "labels": [],
+            "user": {"login": "alice"}, "updated_at": at, "created_at": at,
+            "head": {"sha": sha, "repo": {"full_name": "other/repo"}},
+            "html_url": "https://github.com/other/repo/pull/42",
+        }
+        human = {"login": "bob", "__typename": "User"}
+        bot = {"login": "bot", "__typename": "Bot"}
+        author = {"login": "Alice", "__typename": "User"}
+        for actor, state, body, reserved, scheduled in (
+            (human, "COMMENTED", "请勿接管", True, False),
+            (human, "CHANGES_REQUESTED", "keep-draft", True, False),
+            (human, "COMMENTED", "明晚我来改", False, False),
+            (human, "PENDING", "请勿接管", False, False),
+            (human, "COMMENTED", "<!-- 请勿接管 -->", False, False),
+            (human, "COMMENTED", "<!-- lean-cn-law-draft-nudge:v1 sha=abc --> WIP", False, False),
+            (bot, "COMMENTED", "请勿接管", False, False),
+            (author, "COMMENTED", "明晚我来改", False, True),
+            (author, "COMMENTED", "请勿接管", True, True),
+        ):
+            with self.subTest(actor=actor, state=state, body=body):
+                review = {"author": actor, "state": state, "body": body, "submittedAt": at,
+                          "commit": {"oid": sha}}
+                node = {
+                    "author": rest["user"], "headRefOid": sha, "mergeable": "MERGEABLE",
+                    "reviewDecision": None,
+                    "latestOpinionatedReviews": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                    "comments": {"pageInfo": {"hasPreviousPage": False}, "nodes": []},
+                    "reviews": {"pageInfo": {"hasPreviousPage": False}, "nodes": [review]},
+                    "reviewThreads": {"pageInfo": {"hasNextPage": False}, "nodes": []},
+                    "commits": {"nodes": [{"commit": {"oid": sha, "committedDate": at}}]},
+                }
+                with (
+                    patch.object(rsi, "_gh_paginate", side_effect=[[rest], [], []]),
+                    patch.object(rsi, "_fetch_open_pr_nodes", return_value={(42, sha): node}),
+                    patch.object(rsi, "fetch_pr_files", return_value=[]),
+                ):
+                    snap = rsi.fetch_live_snapshot("other/repo", "")
+                snap["generated_at"] = "2026-12-19T12:00:00Z"
+                item = snap["open_prs"][0]
+                self.assertTrue(item["comments_complete"])
+                self.assertEqual(item.get("draft_reserved", False), reserved)
+                self.assertEqual(item.get("author_schedule_declared", False), scheduled)
+                self.assertEqual(item.get("latest_author_comment_at"), at if actor == author else None)
+                triage = rsi.compute_rsi_metrics(snap, now=now).backlog_triage
+                self.assertEqual(triage["stale_unreserved_draft_for_relay"], [] if reserved or scheduled else [42])
+
     def test_invalid_pr_triage_timestamps_fail_closed(self) -> None:
-        for field in ("head_revised_at", "latest_changes_requested_at", "updated_at", "created_at"):
+        for field in (
+            "head_revised_at",
+            "latest_changes_requested_at",
+            "earliest_unanswered_cr_at",
+            "ci_failed_at",
+            "conflict_observed_at",
+            "latest_author_comment_at",
+            "updated_at",
+            "created_at",
+        ):
             with self.subTest(field=field):
                 snap = {
                     "repo": "other/repo",

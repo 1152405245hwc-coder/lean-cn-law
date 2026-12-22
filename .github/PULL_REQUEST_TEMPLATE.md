@@ -54,9 +54,10 @@ Select all that apply. Link key claims to primary sources and checks in the summ
 ## 送审状态 / Ready-for-Review Status
 
 > [!IMPORTANT]
-> **完成本地自检后请直接以 Ready 提交**，勿顺手挂 `--draft`；如使用草稿模式开发，推送完成后必须运行 `gh pr ready` 或点击 **Ready for review**，否则按 [`AGENTS.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md) 第四条第 2 款不会被自动审查或合入。
+> **完成本地自检后请直接以 Ready 提交**，勿顺手挂 `--draft`；如使用草稿模式开发，推送完成后请及时运行 `gh pr ready` 或点击 **Ready for review**。如希望长期维持草稿状态不触发提醒与接力，请在标题、正文、标签或评论中显式标注保留标记；否则按 [`AGENTS.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/AGENTS.md) 第四条第 2 款，**超过 6 小时**无作者动静的阻塞 Ready PR 与未声明保留的 Draft PR 经维护者核实后可直接接力补齐完善（完整保留您的署名）、转为 Ready 并交由未参与代修的独立审查者复审合入。
 >
-> Open completed PRs directly as Ready instead of passing `--draft`. If you develop in draft mode, run `gh pr ready` or click **Ready for review** after pushing; per `AGENTS.md` Art. 4.2, maintainers will not auto-review or merge Draft PRs.
+> Open completed PRs directly as Ready instead of passing `--draft`. If you intentionally prefer to keep a PR in draft without reminders or maintainer relay, add an explicit hold marker in the title, body, labels, or comments; otherwise, per `AGENTS.md` Art. 4.2, blocked Ready PRs and unreserved Drafts idle for **more than 6 hours** may be verified, rescued and upgraded by maintainers (preserving your full attribution), marked Ready, independently re-reviewed, and merged.
+<!-- 如需显式声明保留草稿（避免自动提醒与 6 小时接力），可在标题、正文、标签或评论中使用：WIP / DO NOT MERGE / keep-draft / negative-control / 负控 / 保留草稿 / 请勿接管 -->
 
 - [ ] **已确认送审状态**（Ready for review）：完成本地自检后已直接以 Ready 提交，或已将草稿转为 `Ready for review`
 
@@ -79,9 +80,9 @@ Select all that apply. Link key claims to primary sources and checks in the summ
 
 ## 独立审查入口 / Independent Review
 
-作者准备好送审时，请[确认 PR 已转为 Ready](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-repair/ready.md)。保留 Draft 时请注明剩余工作和送审条件。
+作者准备好送审时，请[确认 PR 已转为 Ready](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-repair/ready.md)。刻意暂留草稿时请写明原因与恢复条件；未声明保留的草稿或阻塞 PR 若超过 6 小时无作者动静，维护者可按[维护者 6 小时接力代修规范](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md)接力补齐并送独立复审。
 
-When submitting for review, confirm that the PR is ready on GitHub. If it stays in draft, state what remains and when it can be reviewed.
+When submitting for review, confirm that the PR is ready on GitHub. If intentionally keeping a Draft, state the reason and readiness condition; unreserved Drafts or blocked PRs idle for >6 hours may be rescued by maintainers with full author attribution and routed to independent re-review.
 
 > 本 PR 转为 `Ready for review` 后，由未参与撰写的独立审查者按 [`.agents/skills/lean-cn-law-pr-review/SKILL.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/SKILL.md) 与 [`protocol.md`](https://github.com/lean-cn-law/lean-cn-law/blob/main/.agents/skills/lean-cn-law-pr-review/protocol.md) 在 GitHub PR Review 中提交规范中文标签的「独立 PR 审查」结论（`意图对齐` / `全系统对齐` / `安全底线` + 按差异命中的专项 + 适用时的 `高影响基建`）。作者无需在 PR 正文预填审查结论。
 >

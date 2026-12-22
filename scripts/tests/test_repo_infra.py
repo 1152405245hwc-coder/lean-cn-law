@@ -192,12 +192,42 @@ class RepoInfraTests(unittest.TestCase):
             self.assertRegex(fm, r"(?m)^description:\s*.+$")
             self.assertIn(f"{skill}/SKILL.md", readme)
 
+    def test_maintainer_playbooks_have_runnable_preview_commands(self) -> None:
+        import repo_rsi_digest
+
+        # Check the commands for the workflow shipped with this checkout.
+        deployed = (ROOT / ".github/workflows/pr-governance.yml").is_file()
+        modes = ("--governance-item", "--merge-gate-backfill") if deployed else ("--triage-item",)
+        parser = repo_rsi_digest.build_arg_parser()
+        for folder in (ROOT / "docs", ROOT / "docs/en"):
+            manual = (folder / "maintainer-playbook.md").read_text(encoding="utf-8")
+            examples = re.findall(r"`python3? scripts/repo_rsi_digest\.py ([^`\n]+)`", manual)
+            for mode in modes:
+                with self.subTest(folder=folder.name, mode=mode):
+                    previews = [shlex.split(s) for s in examples if mode in s and "--dry-run" in s]
+                    self.assertTrue(previews)
+                    for argv in previews:
+                        args = parser.parse_args(["42" if arg in {"编号", "NUMBER"} else arg for arg in argv])
+                        self.assertTrue(args.dry_run)
+                        if mode == "--merge-gate-backfill":
+                            self.assertTrue(args.merge_gate_backfill)
+                        elif mode == "--governance-item":
+                            self.assertEqual(args.governance_item, 42)
+                        else:
+                            self.assertEqual(args.triage_item, 42)
+
     def test_author_repair_route_and_pr_verification_commands(self) -> None:
         rel = ".agents/skills/lean-cn-law-pr-repair/SKILL.md"
         self.assertIn(f"]({rel})", (ROOT / "AGENTS.md").read_text(encoding="utf-8"))
         skill = (ROOT / rel).read_text(encoding="utf-8")
         self.assertTrue(skill.endswith("\n"))
         self.assertIn("../lean-cn-law-pr-review/SKILL.md", skill)
+        self.assertIn("maintainer-finish.md", skill)
+        relay_doc = ROOT / ".agents/skills/lean-cn-law-pr-repair/maintainer-finish.md"
+        self.assertTrue(relay_doc.is_file(), "Missing maintainer-finish.md relay protocol")
+        relay_raw = relay_doc.read_bytes()
+        self.assertFalse(relay_raw.startswith(b"\xef\xbb\xbf"))
+        self.assertNotIn(b"\r\n", relay_raw)
         commands = [shlex.split(line) for line in skill.splitlines() if line.startswith(("python ", "python3 "))]
         checks = [cmd for cmd in commands if cmd[1:2] == ["scripts/verify_all.py"]]
         self.assertTrue(any("--stage" not in cmd for cmd in checks), "Missing full pre-commit verification")

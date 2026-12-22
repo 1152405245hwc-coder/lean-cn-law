@@ -125,7 +125,40 @@ def _record_author_display(display_map: dict[str, str], key: str, candidate: str
 # Actionable PR backlog triage thresholds and transition-window manifests
 REREVIEW_WAIT_HOURS = 12
 STALE_CONFLICT_HOURS = 24
+STALE_RELAY_HOURS = 6
 TRANSITION_EXPIRY_WARNING_DAYS = 7
+_HTML_COMMENT_RE = re.compile(r"<!--[\s\S]*?-->")
+_NUDGE_MARKER_PREFIX = "<!-- lean-cn-law-draft-nudge:v1"
+_BOT_COMMENT_LOGINS: frozenset[str] = IGNORED_BOT_LOGINS | frozenset(
+    {
+        "dependabot",
+        "dependabot[bot]",
+        "renovate",
+        "renovate[bot]",
+    }
+)
+# Shared with the reminder. Require a live dependency declaration, not just a PR reference.
+DRAFT_DEPENDENCY_RE = re.compile(
+    r"(?:(?<!不再)(?<!无需)(?<!不用)(?<!不必)(?<!不)(?<!解除)(?:等待(?:\s*(?:前置(?:依赖)?|上游))?|前置依赖)"
+    r"|(?<!no longer )(?<!not )\b(?:depends\s+on|blocked\s+by|waiting\s+for)\b)"
+    r"\s*(?:PR\s*)?#\d+(?!\d)"
+    r"(?![ \t]*(?:(?:合入|合并)[ \t]*)?(?:[,，(（:：-][ \t]*)?"
+    r"(?:已(?:合入|合并|解除|解决)|(?:already\s+)?(?:merged|resolved)\b))",
+    re.IGNORECASE,
+)
+_DRAFT_RESERVED_RE = re.compile(
+    r"负控|(?<![A-Za-z0-9])negative[\s_-]+control(?![A-Za-z0-9])|请勿接管|勿接管|保留草稿|开发中勿"
+    r"|(?<![A-Za-z0-9])do[\s-]+not[\s-]+(?:take[\s-]*over|(?:mark[\s-]+)?ready|merge)(?![A-Za-z0-9])"
+    r"|(?<![A-Za-z0-9])keep[\s-]+draft(?![A-Za-z0-9])|(?<![A-Za-z0-9])wip(?![A-Za-z0-9])"
+    + "|" + DRAFT_DEPENDENCY_RE.pattern,
+    re.IGNORECASE,
+)
+_AUTHOR_SCHEDULE_RE = re.compile(
+    r"明晚|明天|后天|周末|下周|稍后|晚点|晚些|抽空|有空再|我来改|我来修|我会改|我会修|自己改|自己修|自行处理|请勿接管|勿接管"
+    r"|(?<![A-Za-z0-9])(?:will\s+(?:fix|update|address|revise)|tomorrow|tonight|this\s+weekend|next\s+week|later\s+today"
+    r"|do[\s-]+not[\s-]+take[\s-]*over)(?![A-Za-z0-9])",
+    re.IGNORECASE,
+)
 TRANSITION_WINDOW_FILES: tuple[tuple[str, str], ...] = (
     ("semantics_conformance_transition", "scripts/verification/semantics_conformance_transition.json"),
     ("normverify_transition", "scripts/verification/normverify_transition.json"),
@@ -963,7 +996,7 @@ def _normalize_transition_windows(
                 f"{entry_source}: excluded_negative_controls must be a list of positive integers"
             )
         active_prs = set(raw_grandfathered) - set(raw_excluded)
-        if not active_prs:
+        if not active_prs and not raw_excluded:
             continue
         normalized.append(
             {
@@ -971,6 +1004,7 @@ def _normalize_transition_windows(
                 "expires_on": expires_raw,
                 "expires_date": expires_dt,
                 "prs": active_prs,
+                "excluded": set(raw_excluded),
             }
         )
     return normalized
@@ -1003,6 +1037,159 @@ def _load_transition_windows(snapshot: dict[str, Any], repo: str) -> list[dict[s
     return _normalize_transition_windows(loaded)
 
 
+def _is_bot_comment_actor(actor: Any) -> bool:
+    if not isinstance(actor, dict):
+        return False
+    if str(actor.get("__typename") or "") == "Bot":
+        return True
+    login = str(actor.get("login") or "").strip().casefold()
+    return bool(login) and (login.endswith("[bot]") or login in _BOT_COMMENT_LOGINS)
+
+
+def _iter_pr_comments(raw_comments: Any) -> tuple[list[dict[str, Any]], bool | None]:
+    """Normalize PR comments from GraphQL connection or flat list with completeness flag."""
+    if isinstance(raw_comments, dict):
+        nodes = raw_comments.get("nodes")
+        if not isinstance(nodes, list):
+            return [], False
+        page = raw_comments.get("pageInfo")
+        total = raw_comments.get("totalCount", len(nodes))
+        complete = (
+            isinstance(page, dict) and page.get("hasPreviousPage") is False
+            and page.get("hasNextPage", False) is False
+            and type(total) is int and total == len(nodes)
+        )
+    elif isinstance(raw_comments, list):
+        nodes, complete = raw_comments, True
+    else:
+        return [], None
+
+    comments = []
+    for node in nodes:
+        if not isinstance(node, dict):
+            complete = False
+            continue
+        if "author" not in node and "user" in node:
+            node = {**node, "author": node["user"]}
+        if node.get("state") != "PENDING" and not isinstance(node.get("body"), str):
+            complete = False
+        comments.append(node)
+    return comments, complete
+
+
+def _visible_pr_body(pr: dict[str, Any]) -> str:
+    return _HTML_COMMENT_RE.sub(" ", str(pr.get("body") or ""))
+
+
+def declares_draft_reservation(comment: dict[str, Any]) -> bool:
+    """A visible human comment or submitted review can reserve a Draft in both queues."""
+    if comment.get("state") == "PENDING" or _is_bot_comment_actor(comment.get("author")):
+        return False
+    raw_body = comment.get("body")
+    if not isinstance(raw_body, str) or _NUDGE_MARKER_PREFIX in raw_body:
+        return False
+    visible = _HTML_COMMENT_RE.sub(" ", raw_body)
+    return bool(_DRAFT_RESERVED_RE.search(visible))
+
+
+def _author_times_known(
+    comments: list[dict[str, Any]], reviews: list[dict[str, Any]], author_login: str | None,
+) -> bool:
+    """An undated author reply cannot establish more than six hours of silence."""
+    key = author_login.strip().casefold() if isinstance(author_login, str) else ""
+    for entries, field, alias in ((comments, "createdAt", "created_at"), (reviews, "submittedAt", "submitted_at")):
+        for entry in entries:
+            actor = entry.get("author")
+            if entry.get("state") == "PENDING" or _is_bot_comment_actor(actor):
+                continue
+            login = actor.get("login") if isinstance(actor, dict) else None
+            if not key or not isinstance(login, str) or not login.strip():
+                return False
+            if login.strip().casefold() == key:
+                dt = _parse_iso_dt(entry.get(field) or entry.get(alias))
+                if dt is None or dt.tzinfo is None:
+                    return False
+    return True
+
+
+def _extract_comment_signals(
+    comments: list[dict[str, Any]],
+    author_login: str | None,
+    *,
+    reviews: list[dict[str, Any]] | None = None,
+    head_commit_utc: datetime | None = None,
+) -> tuple[bool, datetime | None, bool]:
+    """Return ``(draft_reserved_in_comments, latest_author_comment_utc, author_schedule_declared)``."""
+    draft_reserved = False
+    author_times: list[datetime] = []
+    schedule_declared = False
+    author_key = author_login.strip().casefold() if isinstance(author_login, str) and author_login.strip() else ""
+
+    for comment in comments:
+        if declares_draft_reservation(comment):
+            draft_reserved = True
+        actor = comment.get("author")
+        if _is_bot_comment_actor(actor):
+            continue
+        raw_body = comment.get("body")
+        if not isinstance(raw_body, str) or _NUDGE_MARKER_PREFIX in raw_body:
+            continue
+        login = str(actor.get("login") or "").strip().casefold() if isinstance(actor, dict) else ""
+        if not author_key or login != author_key:
+            continue
+        dt = _parse_iso_dt(comment.get("createdAt") or comment.get("created_at"))
+        dt_utc = dt.astimezone(timezone.utc) if dt is not None and dt.tzinfo is not None else None
+        if dt_utc is not None:
+            author_times.append(dt_utc)
+        if head_commit_utc is None or (dt_utc is not None and dt_utc >= head_commit_utc):
+            visible = _HTML_COMMENT_RE.sub(" ", raw_body)
+            if _AUTHOR_SCHEDULE_RE.search(visible):
+                schedule_declared = True
+
+    for review in reviews or ():
+        if not isinstance(review, dict) or review.get("state") == "PENDING":
+            continue
+        # Any human can mark a Draft as reserved. Only the PR author can
+        # reset the reply clock or declare their own schedule.
+        if declares_draft_reservation(review):
+            draft_reserved = True
+        actor = review.get("author")
+        if _is_bot_comment_actor(actor):
+            continue
+        login = str(actor.get("login") or "").strip().casefold() if isinstance(actor, dict) else ""
+        if not author_key or login != author_key:
+            continue
+        dt = _parse_iso_dt(review.get("submittedAt") or review.get("submitted_at"))
+        dt_utc = dt.astimezone(timezone.utc) if dt is not None and dt.tzinfo is not None else None
+        if dt_utc is not None:
+            author_times.append(dt_utc)
+        raw_body = review.get("body")
+        if isinstance(raw_body, str) and _NUDGE_MARKER_PREFIX not in raw_body:
+            visible = _HTML_COMMENT_RE.sub(" ", raw_body)
+            if head_commit_utc is None or (dt_utc is not None and dt_utc >= head_commit_utc):
+                if _AUTHOR_SCHEDULE_RE.search(visible):
+                    schedule_declared = True
+
+    latest_author_utc = max(author_times) if author_times else None
+    return (draft_reserved, latest_author_utc, schedule_declared)
+
+
+def _is_reserved_draft(pr: dict[str, Any], excluded_negative_controls: set[int]) -> bool:
+    """Return True when a Draft PR is explicitly reserved (title, visible body, labels, or non-bot comments)."""
+    num = pr.get("number")
+    if type(num) is int and num in excluded_negative_controls:
+        return True
+    if pr.get("draft_reserved") is True:
+        return True
+    label_text = "\n".join(_extract_label_names(pr))
+    visible_body = _visible_pr_body(pr)
+    text = f"{pr.get('title') or ''}\n{visible_body}\n{label_text}"
+    if _DRAFT_RESERVED_RE.search(text):
+        return True
+    comments, _ = _iter_pr_comments(pr.get("comments"))
+    return any(declares_draft_reservation(c) for c in comments)
+
+
 def classify_backlog_triage(
     open_prs: list[dict[str, Any]],
     *,
@@ -1012,11 +1199,16 @@ def classify_backlog_triage(
     """Fail-closed classification of actionable PR backlog bottlenecks."""
     windows = transition_windows or []
     today = ref_now.date()
+    excluded_negative_controls: set[int] = set()
+    for window in windows:
+        excluded_negative_controls.update(window.get("excluded") or ())
 
     converged_blocked_by_stale_cr: list[int] = []
     author_revised_waiting_rereview: list[int] = []
     external_fork_awaiting_ci: list[int] = []
     stale_conflicting_prs: list[int] = []
+    stale_blocked_ready_for_relay: list[int] = []
+    stale_unreserved_draft_for_relay: list[int] = []
     expiring_transition_prs: list[dict[str, Any]] = []
 
     for index, pr in enumerate(open_prs):
@@ -1027,11 +1219,55 @@ def classify_backlog_triage(
             pr.get("latest_changes_requested_at"),
             f"open_prs[{index}].latest_changes_requested_at",
         )
+        earliest_unanswered_cr_dt = _parse_snapshot_timestamp(
+            pr.get("earliest_unanswered_cr_at"),
+            f"open_prs[{index}].earliest_unanswered_cr_at",
+        )
+        ci_failed_dt = _parse_snapshot_timestamp(
+            pr.get("ci_failed_at"),
+            f"open_prs[{index}].ci_failed_at",
+        )
+        conflict_observed_dt = _parse_snapshot_timestamp(
+            pr.get("conflict_observed_at"),
+            f"open_prs[{index}].conflict_observed_at",
+        )
+        latest_author_comment_dt = _parse_snapshot_timestamp(
+            pr.get("latest_author_comment_at"),
+            f"open_prs[{index}].latest_author_comment_at",
+        )
         updated_dt = _parse_snapshot_timestamp(
             pr.get("updated_at"), f"open_prs[{index}].updated_at"
         )
         created_dt = _parse_snapshot_timestamp(
             pr.get("created_at"), f"open_prs[{index}].created_at"
+        )
+
+        # Compact live exports carry the combined flag and derived signals.
+        # Raw history, when supplied, can invalidate but never upgrade that flag.
+        author_login = pr.get("author") or (pr.get("user") or {}).get("login")
+        if isinstance(author_login, dict):
+            author_login = author_login.get("login")
+        comments, comments_complete = _iter_pr_comments(pr.get("comments"))
+        reviews, reviews_complete = _iter_pr_comments(pr.get("reviews"))
+        if "comments" not in pr:
+            comments_complete = pr.get("comments_complete")
+        comments_complete = (
+            comments_complete is True and pr.get("comments_complete", True) is True
+            and ("reviews" not in pr or reviews_complete is True)
+            and pr.get("reviews_complete", True) is True
+            and _author_times_known(comments, reviews, author_login)
+        )
+        inline_reserved, inline_author_comment_dt, inline_schedule = _extract_comment_signals(
+            comments, author_login, reviews=reviews, head_commit_utc=head_revised_dt,
+        )
+        if inline_author_comment_dt is not None and (
+            latest_author_comment_dt is None or inline_author_comment_dt > latest_author_comment_dt
+        ):
+            latest_author_comment_dt = inline_author_comment_dt
+        author_schedule_declared = (
+            bool(pr.get("author_schedule_declared", False))
+            or inline_schedule
+            or bool(_AUTHOR_SCHEDULE_RE.search(_visible_pr_body(pr)))
         )
 
         num = pr.get("number")
@@ -1052,18 +1288,34 @@ def classify_backlog_triage(
                     }
                 )
 
-        if bool(pr.get("draft", False)):
-            continue
-
-        mergeable = str(pr.get("mergeable", "")).upper()
-        mergeable_ok = mergeable in {"MERGEABLE", "TRUE"}
-        checks_ok = pr.get("checks") == "SUCCESS"
         labels = set(_extract_label_names(pr))
         no_escalation_label = not (
             LABEL_OWNER_DECISION in labels
             or LABEL_LEGAL_REVIEW in labels
             or "legal-review" in labels
+            or LABEL_DO_NOT_MERGE in labels
         )
+
+        if bool(pr.get("draft", False)):
+            draft_activity_dt = max(
+                (dt for dt in (head_revised_dt, latest_author_comment_dt, updated_dt) if dt is not None),
+                default=created_dt,
+            )
+            if (
+                no_escalation_label
+                and comments_complete is True
+                and not author_schedule_declared
+                and not inline_reserved
+                and not _is_reserved_draft(pr, excluded_negative_controls)
+                and draft_activity_dt is not None
+                and (ref_now - draft_activity_dt) > timedelta(hours=STALE_RELAY_HOURS)
+            ):
+                stale_unreserved_draft_for_relay.append(num)
+            continue
+
+        mergeable = str(pr.get("mergeable", "")).upper()
+        mergeable_ok = mergeable in {"MERGEABLE", "TRUE"}
+        checks_ok = pr.get("checks") == "SUCCESS"
         # Unknown or partial evidence cannot establish that only an old review blocks this PR.
         threads_ok = (
             pr.get("review_threads_complete") is True
@@ -1118,12 +1370,69 @@ def classify_backlog_triage(
             external_fork_awaiting_ci.append(num)
 
         stale_ref_dt = head_revised_dt or updated_dt or created_dt
+        is_conflicting = mergeable in {"CONFLICTING", "FALSE"}
         if (
-            mergeable in {"CONFLICTING", "FALSE"}
+            is_conflicting
             and stale_ref_dt is not None
             and (ref_now - stale_ref_dt) > timedelta(hours=STALE_CONFLICT_HOURS)
         ):
             stale_conflicting_prs.append(num)
+
+        # Only changes requested explicitly confirmed as unanswered on the current HEAD
+        # qualify for relay timing; never fall back to cross-version `latest_cr_dt`
+        # (mixed stale/current CRs, missing commit OIDs, or incomplete review/comment
+        # pagination stay for manual inspection).
+        stale_cr_flag = pr.get("stale_changes_requested_only") is True
+        relay_cr_dt = earliest_unanswered_cr_dt
+        author_recently_active = (
+            latest_author_comment_dt is not None
+            and (ref_now - latest_author_comment_dt) <= timedelta(hours=STALE_RELAY_HOURS)
+        )
+        unanswered_cr_stale = (
+            not has_head_positive
+            and pr.get("changes_requested") is True
+            and not stale_cr_only
+            and not stale_cr_flag
+            and relay_cr_dt is not None
+            and (head_revised_dt is None or head_revised_dt <= relay_cr_dt)
+            and (latest_author_comment_dt is None or latest_author_comment_dt < relay_cr_dt)
+            and (ref_now - relay_cr_dt) > timedelta(hours=STALE_RELAY_HOURS)
+        )
+        # Only unambiguous settled required-check failure (checks_detail == "FAILURE") with an
+        # explicit failure completion timestamp counts as failing CI; OTHER/PENDING/QUEUED/RUNNING/
+        # CANCELLED/UNKNOWN/MISSING/ACTION_REQUIRED never qualify.
+        failing_ci_stale = (
+            checks_detail == "FAILURE"
+            and ci_failed_dt is not None
+            and (head_revised_dt is None or head_revised_dt <= ci_failed_dt)
+            and (latest_author_comment_dt is None or latest_author_comment_dt < ci_failed_dt)
+            and (ref_now - ci_failed_dt) > timedelta(hours=STALE_RELAY_HOURS)
+        )
+        # Without an explicit first-observed timestamp bound to the current HEAD, merge conflicts
+        # stay in conflict reminders only and never start a 6h relay clock from an older commit time.
+        pr_head_sha = pr.get("head_sha")
+        obs_head_sha = pr.get("conflict_observed_head_sha")
+        conflict_head_matches = (
+            isinstance(pr_head_sha, str)
+            and _AUDIT_HEAD_SHA.fullmatch(pr_head_sha) is not None
+            and pr_head_sha == obs_head_sha
+        )
+        conflicting_stale = (
+            is_conflicting
+            and conflict_observed_dt is not None
+            and conflict_head_matches
+            and (head_revised_dt is None or conflict_observed_dt >= head_revised_dt)
+            and (latest_author_comment_dt is None or latest_author_comment_dt < conflict_observed_dt)
+            and (ref_now - conflict_observed_dt) > timedelta(hours=STALE_RELAY_HOURS)
+        )
+        if (
+            no_escalation_label
+            and comments_complete is True
+            and not author_schedule_declared
+            and not author_recently_active
+            and (unanswered_cr_stale or failing_ci_stale or conflicting_stale)
+        ):
+            stale_blocked_ready_for_relay.append(num)
 
     expiring_transition_prs.sort(
         key=lambda row: (row["days_remaining"], row["number"], row["window"])
@@ -1135,6 +1444,8 @@ def classify_backlog_triage(
         "author_revised_waiting_rereview": sorted(set(author_revised_waiting_rereview)),
         "external_fork_awaiting_ci": sorted(set(external_fork_awaiting_ci)),
         "stale_conflicting_or_expiring": sorted(set(stale_conflicting_sorted) | expiring_nums),
+        "stale_blocked_ready_for_relay": sorted(set(stale_blocked_ready_for_relay)),
+        "stale_unreserved_draft_for_relay": sorted(set(stale_unreserved_draft_for_relay)),
     }
     return triage, stale_conflicting_sorted, expiring_transition_prs
 
@@ -1351,7 +1662,15 @@ def compute_rsi_metrics(
         )
     if stale_conflicting_prs:
         recs.append(
-            f"{len(stale_conflicting_prs)} Ready conflicting PR(s) have been stale >{STALE_CONFLICT_HOURS}h: notify authors to rebase onto latest `main`."
+            f"{len(stale_conflicting_prs)} Ready conflicting PR(s) have been stale >{STALE_CONFLICT_HOURS}h: relay-fix onto latest `main` via `.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md` or notify authors."
+        )
+    if backlog_triage["stale_blocked_ready_for_relay"]:
+        recs.append(
+            f"{len(backlog_triage['stale_blocked_ready_for_relay'])} blocked Ready PR(s) have had no author update for >{STALE_RELAY_HOURS}h: maintainers may verify live state, relay-fix and upgrade via `.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md`, then route to independent re-review."
+        )
+    if backlog_triage["stale_unreserved_draft_for_relay"]:
+        recs.append(
+            f"{len(backlog_triage['stale_unreserved_draft_for_relay'])} unreserved Draft PR(s) have been idle >{STALE_RELAY_HOURS}h: maintainers may verify live state, relay-fix, mark Ready via `.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md`, and route to independent review."
         )
     known_ready_authors = [
         (author, count) for author, count in ready_prs_by_author if author != "unknown"
@@ -1522,11 +1841,15 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
         "author_revised_waiting_rereview": [],
         "external_fork_awaiting_ci": [],
         "stale_conflicting_or_expiring": [],
+        "stale_blocked_ready_for_relay": [],
+        "stale_unreserved_draft_for_relay": [],
     }
     b1 = triage.get("converged_blocked_by_stale_cr", [])
     b2 = triage.get("author_revised_waiting_rereview", [])
     b3 = triage.get("external_fork_awaiting_ci", [])
     b4 = triage.get("stale_conflicting_or_expiring", [])
+    b5 = triage.get("stale_blocked_ready_for_relay", [])
+    b6 = triage.get("stale_unreserved_draft_for_relay", [])
     expiring_unique_count = len({row["number"] for row in metrics.expiring_transition_prs})
     lines.extend(
         [
@@ -1537,6 +1860,8 @@ def render_rsi_markdown(metrics: RSIMetrics) -> str:
             f"- **`author_revised_waiting_rereview` ({len(b2)})**: Ready `CHANGES_REQUESTED` PRs with a newer HEAD commit (`committedDate`) waiting >{REREVIEW_WAIT_HOURS}h for re-review — {_pr_links(b2)}",
             f"- **`external_fork_awaiting_ci` ({len(b3)})**: Ready cross-repo PRs with `action_required` or missing check runs awaiting security diff review and CI approval — {_pr_links(b3)}",
             f"- **`stale_conflicting_or_expiring` ({len(b4)})**: Ready conflicting PRs stale >{STALE_CONFLICT_HOURS}h since latest commit/update ({len(metrics.stale_conflicting_prs)}) and transition-window PRs expiring within {TRANSITION_EXPIRY_WARNING_DAYS}d ({expiring_unique_count}) — {_pr_links(b4)}",
+            f"- **`stale_blocked_ready_for_relay` ({len(b5)})**: Maintainer verification candidates — Ready PRs blocked for > {STALE_RELAY_HOURS}h by current-HEAD unanswered `CHANGES_REQUESTED`, confirmed required-CI failure (`checks_detail=FAILURE`), or a conflict first observed on this HEAD. Requires complete PR conversation comments and review bodies, no subsequent author commit or reply, and no visible author schedule. Check inline replies separately. Excludes `needs-legal-review`/`needs-owner-decision`/`do-not-merge`. Verify live state before relaying via `maintainer-finish.md` — {_pr_links(b5)}",
+            f"- **`stale_unreserved_draft_for_relay` ({len(b6)})**: Maintainer verification candidates — Unreserved Draft PRs idle > {STALE_RELAY_HOURS}h with complete PR conversation comments and review bodies (`comments_complete=True`, excluding drafts reserved in title, visible body, labels, or non-bot comments, and drafts with missing or paginated comment evidence); check inline replies separately and verify live state before relaying via `maintainer-finish.md` — {_pr_links(b6)}",
         ]
     )
     if metrics.expiring_transition_prs:
@@ -2710,7 +3035,7 @@ query($owner:String!, $name:String!, $cursor:String) {
     pullRequests(states:OPEN, first:40, after:$cursor) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        number headRefOid mergeable reviewDecision isCrossRepository createdAt updatedAt author { login }
+        number headRefOid mergeable reviewDecision isCrossRepository maintainerCanModify createdAt updatedAt author { login }
         latestOpinionatedReviews(first:50) {
           pageInfo { hasNextPage }
           nodes { state submittedAt author { login __typename } commit { oid } }
@@ -2723,10 +3048,14 @@ query($owner:String!, $name:String!, $cursor:String) {
           pageInfo { hasNextPage }
           nodes { isResolved }
         }
+        comments(last:50) {
+          pageInfo { hasPreviousPage }
+          nodes { body createdAt author { login __typename } }
+        }
         commits(last:1) { nodes { commit { oid committedDate statusCheckRollup {
           state contexts(first:50) {
             pageInfo { hasNextPage }
-            nodes { ... on CheckRun { name conclusion status } }
+            nodes { ... on CheckRun { name conclusion status completedAt } }
           }
         } } } }
       }
@@ -3370,6 +3699,21 @@ def _required_checks_failed(context_nodes: list[dict[str, Any]]) -> bool:
     )
 
 
+def _extract_ci_failed_at(context_nodes: list[dict[str, Any]]) -> str | None:
+    """Return the settled completion timestamp of a confirmed required-check failure, or None."""
+    required = {"verify", "verify-national"}
+    runs = [c for c in context_nodes if c.get("name") in required]
+    if len(runs) != len(required) or {c["name"] for c in runs} != required:
+        return None
+    completed_times: list[datetime] = []
+    for run in runs:
+        dt = _parse_iso_dt(run.get("completedAt"))
+        if dt is None or dt.tzinfo is None:
+            return None
+        completed_times.append(dt.astimezone(timezone.utc))
+    return max(completed_times).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
 def _review_metadata(
     node: dict[str, Any],
     *,
@@ -3493,9 +3837,66 @@ def _review_metadata(
     )
 
     head_commit_dt = _parse_iso_dt(commit_obj.get("committedDate")) if commit_matches_head else None
-    head_revised_at = (
-        head_commit_dt.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    head_commit_utc = (
+        head_commit_dt.astimezone(timezone.utc)
         if head_commit_dt is not None and head_commit_dt.tzinfo is not None
+        else None
+    )
+    head_revised_at = (
+        head_commit_utc.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        if head_commit_utc is not None
+        else None
+    )
+    ci_failed_at = _extract_ci_failed_at(context_nodes) if checks_detail == "FAILURE" else None
+
+    comment_nodes, comments_complete = _iter_pr_comments(node.get("comments"))
+    # Replies and schedules can also be submitted as reviews.
+    raw_review_nodes, reviews_complete = _iter_pr_comments(node.get("reviews"))
+    comments_complete = (
+        comments_complete is True and reviews_complete is True
+        and _author_times_known(comment_nodes, raw_review_nodes, author)
+    )
+    draft_reserved_in_comments, latest_author_comment_utc, author_schedule_declared = (
+        _extract_comment_signals(
+            comment_nodes,
+            author if isinstance(author, str) else None,
+            reviews=raw_review_nodes,
+            head_commit_utc=head_commit_utc,
+        )
+    )
+    latest_author_comment_at = (
+        latest_author_comment_utc.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        if latest_author_comment_utc is not None
+        else None
+    )
+    current_head_cr_reviews = [
+        r for r in all_cr_reviews
+        if valid_head_oid
+        and _AUDIT_HEAD_SHA.fullmatch(head_oid)
+        and (r.get("commit") or {}).get("oid") == head_oid
+    ]
+    current_head_cr_times: list[datetime] = []
+    current_head_cr_times_complete = bool(current_head_cr_reviews)
+    for r in current_head_cr_reviews:
+        dt = _parse_iso_dt(r.get("submittedAt"))
+        if dt is None or dt.tzinfo is None:
+            current_head_cr_times_complete = False
+            break
+        current_head_cr_times.append(dt.astimezone(timezone.utc))
+
+    unanswered_cr_times = [
+        dt
+        for dt in current_head_cr_times
+        if (head_commit_utc is None or dt >= head_commit_utc)
+        and (latest_author_comment_utc is None or dt > latest_author_comment_utc)
+    ]
+    earliest_unanswered_cr_at = (
+        min(unanswered_cr_times).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        if opinions_complete
+        and comments_complete
+        and commit_matches_head
+        and current_head_cr_times_complete
+        and unanswered_cr_times
         else None
     )
 
@@ -3518,10 +3919,25 @@ def _review_metadata(
     }
     if latest_cr_at is not None:
         meta["latest_changes_requested_at"] = latest_cr_at
+    if earliest_unanswered_cr_at is not None:
+        meta["earliest_unanswered_cr_at"] = earliest_unanswered_cr_at
+    if ci_failed_at is not None:
+        meta["ci_failed_at"] = ci_failed_at
+    if latest_author_comment_at is not None:
+        meta["latest_author_comment_at"] = latest_author_comment_at
+    if author_schedule_declared:
+        meta["author_schedule_declared"] = True
+    if draft_reserved_in_comments:
+        meta["draft_reserved"] = True
+    meta["comments_complete"] = comments_complete is True
+    if valid_head_oid:
+        meta["head_sha"] = head_oid
     if head_revised_at is not None:
         meta["head_revised_at"] = head_revised_at
     if isinstance(node.get("isCrossRepository"), bool):
         meta["is_cross_repository"] = node["isCrossRepository"]
+    if isinstance(node.get("maintainerCanModify"), bool):
+        meta["maintainer_can_modify"] = node["maintainerCanModify"]
     if isinstance(node.get("createdAt"), str):
         meta["created_at"] = node["createdAt"]
     if isinstance(node.get("updatedAt"), str):
@@ -3655,11 +4071,18 @@ def fetch_live_snapshot(
             expected = pr.get("changed_files", changes.count)
             files_complete = changes.count < 3000 and changes.complete_for(expected)
             file_fetches += 1
-        node = pr_nodes.get((pr["number"], (pr.get("head") or {}).get("sha")))
+        head_sha_rest = (pr.get("head") or {}).get("sha")
+        node = pr_nodes.get((pr["number"], head_sha_rest))
         meta = (
             _review_metadata(node, files=files, files_complete=files_complete)
             if node is not None
-            else {"mergeable": "UNKNOWN", "files": files, "files_complete": files_complete}
+            else {
+                "mergeable": "UNKNOWN",
+                "comments_complete": False,
+                "files": files,
+                "files_complete": files_complete,
+                **({"head_sha": head_sha_rest} if isinstance(head_sha_rest, str) and head_sha_rest else {}),
+            }
         )
         rest_extras: dict[str, Any] = {}
         if "created_at" not in meta and isinstance(pr.get("created_at"), str):
@@ -3670,6 +4093,14 @@ def fetch_live_snapshot(
             cross_repo = _infer_rest_cross_repository(pr, repo)
             if cross_repo is not None:
                 rest_extras["is_cross_repository"] = cross_repo
+        if "maintainer_can_modify" not in meta and isinstance(pr.get("maintainer_can_modify"), bool):
+            rest_extras["maintainer_can_modify"] = pr["maintainer_can_modify"]
+        # Snapshot exports omit the raw PR body. Preserve visible author intent before dropping it.
+        visible_body = _visible_pr_body(pr)
+        if _AUTHOR_SCHEDULE_RE.search(visible_body):
+            rest_extras["author_schedule_declared"] = True
+        if bool(pr.get("draft", False)) and _DRAFT_RESERVED_RE.search(visible_body):
+            rest_extras["draft_reserved"] = True
         open_prs_out.append(
             {
                 "number": pr["number"],

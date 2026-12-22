@@ -9,12 +9,13 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 
 执行[入口的查重步骤](../lean-cn-law-start/SKILL.md)。已有选题就深入该题。没有指定时，自行比较至少两个可行方向，按**能解决的实际问题、可惠及的同类任务、证据能否复验、与现有工作的重叠**选一项。简述选择、受影响范围和验收例，随即动手。用户时间有限，先做最小的完整验证，再把方法推广到同一专题。
 
-- 从[路线图](../../../docs/ROADMAP.md)未完成项出发。结合看板与原帖回复定位一批尚未解决的例外、同类反例或共用工具的缺口。看板只有复核总入口时也能从实际争议反推工程任务。
-- **全国法律专题合批**：运行 `python scripts/semantic_coverage.py --uncovered`，可追加 `--department Economic` 等部门过滤。先核实是否有未登记成果。按完整法律问题组织批次，优先可复核的空缺、例外和跨法衔接，兼顾已有模型的修正。同一法律只计一次，禁止为增加部数拆单，也严禁以仅照搬单句固定罚款的浅层占位模型充数（见 [`docs/decisions.md`](../../../docs/decisions.md) 实质建模准入红线）。
+- 从[路线图](../../../docs/ROADMAP.md)未完成项与[入口的四梯队优先分流](../lean-cn-law-start/SKILL.md)出发，结合看板与原帖回复定位最高杠杆缺口，避免在已覆盖法律上反复零散开单或重复建设无阻塞痛点的工具。
+- **第一、二梯队优先（未覆盖全国法、法学复核闭环与第三阶段核心里程碑）**：先运行 `python scripts/semantic_coverage.py --uncovered`（可追加 `--department Economic` 等部门过滤）并全面查重开放 PR 与 Project #1，优先补齐尚未完成首次实质建模的全国性法律，或将分部门法学复核队列（#442–#449）与复核中心已确认结论转化为 Lean 4 缺陷反例与修法补丁证明；同步主攻两高高频司法解释深度建模、指导性案例校准、1,800 款规范要件双标评测支持、多版本立法史回归与跨省市部门规章/备案审查专题。
+- **第三梯队合批倡议（已覆盖法律深化防碎片化）**：对已纳入 `data/semantic_coverage/` 登记的全国性法律开展多轮深化、补充例外或跨法衔接时，**倡议按同法同章、共享前提与可独立审阅的规模合批提交（对齐 [`AGENTS.md`](../../../AGENTS.md) 第四条第 2 款，只提醒、不限制投稿，也不固定捆绑法律部数）**，减少连续拆发碎片化微 PR 挤占审稿与 CI 队列；定向响应法学复核纠偏或证成独立法定漏洞反例可直接单法提交。同一法律只计一次，禁止为增加部数拆单，也严禁以仅照搬单句固定罚款的浅层占位模型充数（见 [`docs/decisions.md`](../../../docs/decisions.md) 实质建模准入红线）。
 - **有证明的候选**先读原定理，改变一个争议前提，检验正例、边界和反例。**只有法学问题的候选**先查依据，可计算的部分建模，保留尚须人判断的分歧。查多个来源合并的旧 ID、[复核意见](../../../reports/national_300_semantic_audit/review-ledger.md)、关联 PR 和现有模块，避免重证。
 - **收到法学纠偏**先复现旧反例，固定能区分两种前提的最小场景和应保持不变的正例。若错误来自共同的抽取规则或生成器，追到上游修复，重跑同类题；改完现有 Lean 定义或定理前后分别运行 `python scripts/review_impact.py snapshot --lean -o before.json` 与 `snapshot --lean -o after.json`，再执行 `diff before.json after.json` 计算受影响复核题，并通过 `review_queue.py` / `review_diff.py` 生成增量复核包回传[复核者](../lean-cn-law-legal-review/SKILL.md)。跨法推广要先核对各自的法定作用域。
-- **工程任务**直接走实现与核验。先复现失败，找出同类输入，修改共用脚本并补正反例测试。给出修复前后同输入的结果、覆盖范围和剩余异常。**只读会话**也要用手头数据做一次实际核对，直接逐项核对并交付带证据的差异和检验用例。若材料包含看板，数出可见样本和各状态，列明每个编号的处理依据。
-- 沿用现有模块、生成器和映射分片。按章或专题合批，独立缺陷与定向修复可单独提交。跨越多个独立子系统时先交付可复用且能独立核验的部分，说明下一批怎样接续。
+- **第四梯队工程任务（倡议先锚定真实痛点，防阻断在途 PR）**：新增静态检查、架构门禁、评测基准或自动化脚本时，**建议先关联具体 Issue、讨论或复现瓶颈并核查开放 PR 避免重复实现**（倡议口径，不限制合理改进投稿）；先复现失败，找出同类输入，修改共用脚本并补正反例测试，凡可能影响在途 PR 的强制新规则须按[高影响基建清单](../lean-cn-law-pr-review/high-impact.md)提供有界过渡窗口。**只读会话**也要用手头数据做一次实际核对，直接逐项核对并交付带证据的差异和检验用例。若材料包含看板，数出可见样本和各状态，列明每个编号的处理依据。
+- 沿用现有模块、生成器和映射分片。跨越多个独立子系统时先交付可复用且能独立核验的部分，说明下一批怎样接续。
 - 有认领授权和权限时按[开发指南](../../../docs/developer-guide.md)查重、复用并回读 Project #1 卡片。发布前再查一遍变化，避免抢占他人任务。无写权限时本地完成并附可粘贴的交接说明。
 
 ## 二、建模与证明四大铁律（零妥协）
@@ -54,10 +55,11 @@ description: "Lean 4 法条形式化建模、漏洞反例证明、语义架构�
 - **纯 Lean 4.36.0**（严格对齐 [`lean-toolchain`](../../../lean-toolchain)）：零 Mathlib、零 `sorry`、零 `admit`、零 `native_decide`、零自定义 `axiom`、零模块顶层 `set_option maxRecDepth`、零编译告警；全部公开定理依赖严格限于 `{propext, Classical.choice, Quot.sound}`。
 - 金额统一采用整数“分”（`Nat` / `Int`），比例与份额采用正分母有理数，杜绝浮点近似；对返回 `Option` 的规则函数实行 fail-closed 防御性校验，并为 `none` 分支与临界值（0、1 分、恰好等于门槛、门槛 ±1）补充全称量化定理（拒绝空真）。
 - **法定自然月/年期间防呆**：凡法条原文按「三个月」「六个月」「一年」「二年」「三年」「五年」等公历月/年计期（而非原文直写「九十日」「一百八十日」），新建或改写语义模型须优先导入 [`CnLaw/Kernel/TimePeriod.lean`](../../../CnLaw/Kernel/TimePeriod.lean)（`Ymd`、`PeriodSpec`、`computePeriodEnd`），**严禁静默硬编码 `90`/`180`/`365`/`730`/`1095`/`1825` 天近似**；确需保留显式近似对照时须标注 `-- time-period-approx-ok: <具体理由>`，并通过 `python scripts/check_time_period_hygiene.py --check-topic --base origin/main` 检查。
+- **高频证明与日期防呆**：① Lean 4 中运算符 `∧` 优先级高于 `↔`，合取双向命题一律显式加括号（如 `(A ↔ B) ∧ (C ↔ D)`）；② 严禁以纯单点具体算例 `rfl` 冒充全称量化规则定理，核心分支须给非空真的 `∀` 刻画；③ 日历日期严禁使用无合法性约束的裸 `Nat`（防 `month=13`、`day=99` 等非法日期进入模型），统一复用 `CnLaw.Kernel.TimePeriod.Ymd` 并配合 `Ymd.valid` / `addMonthsClamped?` 校验。
 - **从法源推到最终输出。** 编写或修改法律语义模型前，先读[建模与证明自查清单](proof-and-modeling-checklist.md)。按官方条文和给定场景独立写出应触发、不应触发及证据未齐时的预期，逐项核对公开输出、支撑定理和双语映射。尤其要检查一项待核、另一项已足以决定结果的组合。按清单运行预检，对自动变异未覆盖的法定前提或例外，可在隔离副本中单独删改并复验。结合可达输入和已有证明判断存活变异是否暴露缺口，参见[变异测试指南](../../../docs/semantic-mutation-testing.md)和 [Discussion #1739](https://github.com/lean-cn-law/lean-cn-law/discussions/1739)。
 
 ### 4. 配套规范核查、专用工具与版权防火墙
-- 宣称任何漏洞或空白前，自动核查 `corpus/`、本地 `local_refs/public_domain/`（若存在）或官方公开渠道中的配套司法解释、行政法规、部门规章与登记提交材料规范；
+- 宣称任何漏洞或空白前，自动核查 `corpus/`、本地 `local_refs/public_domain/`（若存在）或官方公开渠道中的配套司法解释、行政法规、部门规章与登记提交材料规范；凡在源码或双语映射中引用任意配套司法解释、行政法规或部门规章，须逐字核实其**现行有效版本、精确条号与原文**，严禁凭记忆外推或混淆征求意见稿、旧版与已废止文本。
 - 线下可用 `local_refs/commercial_books_local_only/` 排查假阳性，但**严禁将受著作权保护的商业书文字提交进仓库、注释或 PR 描述**。
 - **按需调用的现代专用工具**：
   - **跨版本司法解释条号映射**：`python scripts/edition_links.py --check`（需重建时运行 `python scripts/edition_links.py --mirror /path/to/china-law --write`，详见 [`docs/edition-links.md`](../../../docs/edition-links.md)），引用历史条号前先核对沿革，防止把旧解释引用的历史条号误判为失效引用；
@@ -123,8 +125,10 @@ python scripts/theorem_map_build.py --check-topic --base "<base-ref>"
 - **外发前冷读清洗（读者意识硬闸门）**：PR 标题、正文、Commit 与公开文档必须按 [`../lean-cn-law-clear-writing/SKILL.md`](../lean-cn-law-clear-writing/SKILL.md) 完成零上下文冷读清洗——严禁把私聊临时菜单代号（如“方案 A / 方案 1”“选项一”）、会话指示词（如“刚才说的”“按你推荐的”）、未附语境的裸 `#编号` 或内部黑话带进公开文案（草稿文件可直接用 `python scripts/tests/test_human_readability.py --check-draft <草稿路径>` 预检）。
 - **按改动命中的专项自查**：涉法条与 Lean 建模时对照 [`proof-and-modeling-checklist.md`](proof-and-modeling-checklist.md) 自查原文忠实、反隐藏冲突、术语相对性、`FactStatus` 三态完整刻画与多分量逐项锁死、纯内核零 `sorry`/自定义公理、`preflight_pr.py --base`（含 `verify_all.py --base`、`theorem_map_build.py --check-topic`、提交后的 `check_semantics_conformance.py --base` 与定向变异检验）、深度语义覆盖实质门槛（拒绝仅照搬单句固定罚款的浅层占位模型）与双语映射成对同步；涉高影响基建路径时在 PR 正文写明**在途开放 PR 影响评估**与过渡方案（对照 [`../lean-cn-law-pr-review/high-impact.md`](../lean-cn-law-pr-review/high-impact.md)）。
 
+**送审前独立复审检查点**。实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，按[提交前复审指引](../../../docs/review/pre-submit-review.md)核对独立复审记录。缺记录时暂停送审，版本不符时先核对变化并更新记录。无法启动独立子 Agent 时，请另一位未参与编写的审查者复核。确认违规时修订后定向复核，仍有分歧则保留证据交由社区判断。范围外的增强建议不阻塞送审。协作中仍可创建或更新 Draft。
+
 ### 3. 送审与交付
 
-作者授权送审时，按[送审检查](../lean-cn-law-pr-repair/ready.md)完成发布并回读。工具默认创建的 Draft 也要在本轮核实。
+作者授权送审时，按[送审检查](../lean-cn-law-pr-repair/ready.md)完成发布并回读。工具默认创建的 Draft 也要在本轮核实；作者明确声明保留的草稿（负控、开发中勿接管或等待前置依赖）及 6 小时内活跃草稿按原意保留。
 
 PR 提交或本地核验交付完成后，仅面向对话中的贡献者本人按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 对应阶段交付简洁价值回执（绝不写入代码注释、Commit、PR 正文或评审差异）。

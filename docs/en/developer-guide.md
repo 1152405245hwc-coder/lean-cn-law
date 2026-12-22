@@ -305,6 +305,23 @@ Call `Coverage.readComplete` on its own to check read coverage. It requires `ok`
 
 `Item.read` defaults to `true`, so set it to `false` explicitly for unread placeholders. A read record may have `rules = []`. The check relies on the supplied list and flags. It cannot establish actual reading, completeness of the target list or rule extraction, or legal correctness. Run `lake build CnLaw.Kernel.Norm` to check the two-paragraph examples in `Coverage.readComplete_examples`.
 
+### Reviewing citation evidence gaps by date
+
+Run this command from the repository root to inspect article- and paragraph-level citations in Article 6(1) of the Labor Contract Law Implementation Regulations with a verbatim source location and a target found in at least one corpus edition. The query skips citation groups with item or subitem qualifiers. Separate article- and paragraph-level citations in the same paragraph remain eligible. Use the source edition ID from the corpus manifest and `--suffix` for an inserted article.
+
+```sh
+python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --article 6 --paragraph 1 --as-of 2013-07-01
+```
+
+The review starts at the source edition's effective date and traces the citation through recorded events to the query date. Each window includes its start date and excludes its end date. In this example, querying `2013-06-30` returns an empty `gaps` array because Article 82 of the 2007 edition is still within its recorded window. On `2013-07-01`, the amendment takes effect with recorded mappings for Articles 57, 63, 66, and 92. Both copies of Article 82 can be located, but the result calls for checking their correspondence across editions. Its code is `target_edition_unresolved` and `missing` is `provision_mapping`. The output also includes the gap for the same paragraph's citation to Article 47. [Source text](../../corpus/labor_contract_law_impl.md#L23) · [Legislative events](../../corpus/edition_events.json)
+
+If only an older edition retains the cited article number, the query checks that location and its recorded amendment mapping. When the wording includes a judicial interpretation number in the parser's supported format, such as `（法释〔2020〕26号）`, the query looks for an exact match in the manifest. A number without a unique match is reported for review.
+
+- `target_edition_unresolved` calls for evidence of the starting edition, the cited provision in that edition, or the provision mapping. Use `missing`, `parsed_target`, `editions`, and `events` to locate existing records and see what is missing. The `trace` lists the positions and edition windows reached through amendment mappings in order. When the path crosses instruments, `events` includes the events for those editions.
+- `date_evidence_missing` identifies a historical edition and position whose edition end date is unrecorded. See `endpoint`, `position`, and `effective_date`. A current edition uses its recorded start and any explicit end. Ordinary provisions need no local repeal entry.
+
+On success, standard output contains a UTF-8 JSON object with the review date, the source position pinned by SHA-256, and the `gaps` array. Each gap includes the Chinese status `status_zh` (待查, needs review), an English `reason`, and a Chinese `reason_zh`. Scripts can use `code` and `missing` to identify the gap. Invalid dates, missing source positions, and invalid corpus data produce a message on standard error and exit status 2. The command runs offline. Use `--root` to point it at a test corpus. An empty array indicates no reported gaps within the scope of the query. The positions and editions guide review, while legal effect and temporal application to a case require the official text and transitional rules.
+
 ---
 
 ## 6. No-Hiding Rule, Legal Term Relativity & Official Agent Skills

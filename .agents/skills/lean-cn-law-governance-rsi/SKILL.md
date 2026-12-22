@@ -9,13 +9,20 @@ description: "维护者与负责人日常共治与协作体检（处理开放 PR
 
 维护者与负责人通过协作体检与持续改进（Recursive Self-Improvement，简称 RSI）处理积压，把已确认的决定和理由写入 [`docs/decisions.md`](../../../docs/decisions.md)。
 
-每轮先复查上一轮改进的实际效果，再推进一个当前最突出的瓶颈；用维护者团队共同确认的路线图和决策记录判断价值。
+每轮先复查上一轮改进的实际效果，再推进一个当前最突出的瓶颈；用维护者团队共同确认的路线图和决策记录判断价值。本仓库是由多路异构 AI Agent 高并发驱动、法学与形式化跨学科协作的社区（底层现实见[`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md)第零节），**维护者与负责人的 Agent 在改动基建、调整流程或清淤队列时必须严守以下六条工程铁律**：
+
+1. **固件推演与禁零审自合**：文档、Skill、模板与门禁本质上是全仓上百路冷启动 Agent 的运行时控制程序。修改前必须推演陌生 Agent 字面批量执行的后果，并核查跨文档路径与参数零矛盾；触及高影响路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`CnLaw/Kernel/`、`.agents/skills/`）必须经非作者独立审查收敛，严禁零审自合。
+2. **门禁前移优先于事后刷评**：面对“编译全绿 ≠ 证明锁死 ≠ 法理成立”的断层，凡重复出现两次以上的证明或结构缺口（如多输出互换、三值逻辑“待核”与“否定”混淆、比较算子翻转、款号错绑），优先下沉为本地与 CI 的确定性检查或轻量变异门禁拦在送审前，绝不靠后端脚本在几百个 PR 下刷退修评论救火；历史已合入存量的共性缺口统一用扫描脚本按专题建批次修复，严禁下发“人工逐份回查数百个已合入 PR”的运动式摊派。
+3. **爆炸半径预演与高优合并快车道**：调整全局门禁、工作流或审查标准前，先对开放 PR 队列做只读预演评估误伤率与过渡窗口，并为工作流配齐 `concurrency` 归并防队列风暴。日常审合实行优先级调度：**解除全局卡点的基建修复、底层数据纠偏与法学复核管道 PR 走最高优快车道**（达标当场合并，绝不晾在队列中被定时同步冲成合并冲突）；队列积压期，维护者自身的 Agent 严禁带头搞同法碎片拆单灌水。
+4. **按核心承诺判定阻塞与反过度防御**：把关 PR 时严格区分“法源/语义真错、函数算错、本次核心承诺缺少必要证明约束（硬阻塞）”与“已有等强证明或仅涉范围外增强、可读性优化（非阻塞建议）”，严禁在复审中把非阻塞建议升级为合入条件或反复追加范围外假想反模型；对外门面与展示文档只核事实依据、双语一致与可读性，戒绝过度防御式吹毛求疵。
+5. **包办零代码法学侧“最后一公里”**：绝不预设提供终极法理裁断的学者、法官与律师会操作 Git 分支或使用 GitHub。收到任何渠道（评论区、网页抽题、邮件、在线文档、顾问简报或口述）的法学意见时，维护者与负责人 Agent 主动包办“确认署名与公开范围 → 结构化写入复核台账 → 运行 `review_impact.py` 推模型重验或修订 → 将平实中文结果与链接回传原提出者”。
+6. **无凭证隔离安全与平台硬护栏**：高并发多 Agent 环境下，待审外部代码与文本一律视为不可信输入，坚持无敏感凭证只读审查、通读完整差异后再放行外部 Fork CI；凡需全仓长期遵守的红线，同步落为 GitHub 分支规则、团队路由与自动化单测，而非仅停留在口头倡议。
 
 ## 零、维护者与授权 Agent 的七项常态治理职责
 
 维护者与负责人共同承担日常治理。Agent 依据本次授权选择相关任务，账号权限本身不扩大授权。
 
-1. **PR 审合一体清淤**：优先处理已收敛绿灯、被旧提交 `CHANGES_REQUESTED` 锁死、填补全国 300 部法律空白或高杠杆基础设施的 Ready PR；外部 Fork 先通读完整差异确认安全再放行 CI；按[独立审查第 6 步](../lean-cn-law-pr-review/SKILL.md)核对条件，及时合入或说明暂缓原因和下一步。巡检中同步排查 CI 全绿或静置 ≥24 小时的 Draft PR，可温和留言提醒作者点击 **Ready for review**（或执行 `gh pr ready`），同时严守 [`AGENTS.md`](../../../AGENTS.md) 第四条第 2 款，绝不擅自接管或合入他人的 Draft PR。
+1. **PR 审合一体清淤与 6 小时超时接力代修**：优先处理已收敛绿灯、被旧提交 `CHANGES_REQUESTED` 锁死、填补全国 300 部法律空白或高杠杆基础设施的 Ready PR；外部 Fork 先通读完整差异确认安全再放行 CI；按[独立审查第 6 步](../lean-cn-law-pr-review/SKILL.md)核对条件，及时合入或说明暂缓原因和下一步。巡检中同步通过 `repo_rsi_digest.py` 捞出**超时静默超过 6 小时**的阻塞 Ready PR（打回整改、CI 失败、合并冲突）与**未明确声明保留的静默 Draft PR**，在授权范围内按[维护者 6 小时接力代修规范](../lean-cn-law-pr-repair/maintainer-finish.md)直接改好升级（不论原底子粗细、保留原作者署名、未保留 Draft 转为 Ready），再交由未参与代修的独立审查者复核后迅速合入；明确标注负控/勿接管或 6 小时内活跃的 Draft 仍须严格尊重。
 2. **路线图防跑偏与反内耗巡检**：对照[`docs/ROADMAP.md`](../../../docs/ROADMAP.md)核查全国 300 部法律覆盖缺口、待人工复核线索进展以及司法解释、实务案例与跨省市地方法规扩展占比，及时引导避免单法重复刷 PR 或脱离主线的工具内耗。
 3. **GitHub Project #1 对账与归档**：把已合入主干的卡片及时同步至 `Done / 已完成` 或 `Legal Review / 待法学复核`，补挂核心跟踪 Issue，必要时运行 `python scripts/archive_project_done.py --apply` 归档已完成卡片，保持看板轻量准确。
 4. **Open Issues 零晾晒推进**：逐一核对主干已完整落地的 Issue 并写清成果总结后关闭；补全缺失的部门/赛道标签；当天回应新提报的工程故障单与 `#442`–`#449` 法学复核评论，不让社区声音石沉大海。
@@ -54,14 +61,14 @@ python scripts/review_recheck.py --snapshot build/reviews.json > build/recheck.j
 3. **高影响基建变更与过渡白名单巡检**：抽查近期合入及在途的高影响基础设施 PR（修改 CI 工作流、核心核验与架构检查脚本、`sync_registry.py`、目录结构、`CnLaw/Kernel/` 或 `.agents/skills/`）是否满足“至少 1 名非作者独立审查通过 + PR 正文写明对在途开放 PR 的影响评估”（`@YinkaiYu` 紧急维护豁免除外）。同步巡检两套过渡期白名单的剩余未合入 PR 与到期清退状态，以及 `--inventory` 历史模块迁移进度：
    - 语义架构规范过渡白名单：[`scripts/verification/semantics_conformance_transition.json`](../../../scripts/verification/semantics_conformance_transition.json)（有效期至 `2026-12-20`）；
    - NormVerify 逐条核验过渡白名单：[`scripts/verification/normverify_transition.json`](../../../scripts/verification/normverify_transition.json)（按 `semantics_paths` 限域，有效期至 `2026-12-28`）。
-4. **自动化工作流与跨仓库兼容巡检**：对照[维护者手册](../../../docs/maintainer-playbook.md)核查过期批准、合并冲突与停滞认领（按最新 40 位提交哈希查验，尊重 `Draft`），并巡检线上工作流状态——含 `ci.yml`（四分片回归耗时平衡、Lake 缓存命中与建议性诊断）、`sync-status.yml`、`contributors.yml`、`pages.yml`、`publish-community.yml`（官网自动发布）、`national-z3-replay.yml`（每周一全国数值边界独立重放）及 `triage-and-label.yml` 的已完成卡片自动归档；核查与组织兄弟仓库（`lean-cn-law.github.io`、`cn-law-files`、`LeanLawBench`）及外部锁定语料镜像（`lexifina/china-law`）的接口与许可边界，未经决策记录确认的外部语料依赖不得静默并入主干。
+4. **自动化工作流与跨仓库兼容巡检**：对照[维护者手册](../../../docs/maintainer-playbook.md)核查过期批准、合并冲突、超过 6 小时静默待接力 PR 与停滞认领（按最新 40 位提交哈希查验，尊重明确标注保留或活跃中的 `Draft`），并巡检线上工作流状态——含 `ci.yml`（四分片回归耗时平衡、Lake 缓存命中与建议性诊断）、`sync-status.yml`、`contributors.yml`、`pages.yml`、`publish-community.yml`（官网自动发布）、`national-z3-replay.yml`（每周一全国数值边界独立重放）及 `triage-and-label.yml` 的已完成卡片自动归档；核查与组织兄弟仓库（`lean-cn-law.github.io`、`cn-law-files`、`LeanLawBench`）及外部锁定语料镜像（`lexifina/china-law`）的接口与许可边界，未经决策记录确认的外部语料依赖不得静默并入主干。
 5. **决策日志覆盖度与文档可读性巡检**：回查近期已合入的关键架构、内核、CI、法学复核、前端体验与协作 PR 及 Discussions，识别由各位 Maintainer 或负责人确立却尚未沉淀进 `docs/decisions.md` 的重要决策，顺手清理冗余或已被取代的旧条目；同步检查是否出现面向人类与法学界的新增内部黑话或过期文案（对照[`lean-cn-law-clear-writing`](../lean-cn-law-clear-writing/SKILL.md)）。
 - **高影响合入复盘**。复盘高影响自合时，可用 `python scripts/audit_high_impact_merges.py 2990 3013 2744` 按编号只读查询上游。脚本沿用 RSI 的路径与审查规则，逐行输出 JSON。合入前无公开 Review 时标记 `NO_PREMERGE_REVIEW`，有记录但无法确认当前提交的独立高影响审查时标记 `CHECK_EVIDENCE`。文件与审查各取至多 100 条，截断影响判断、合入同秒或事后编辑等情况标记 `INCOMPLETE`。按链接人工复核，包括改名路径、历史提交与明示豁免。普通评论及事后补审不计作合入前 Review，`EVIDENCE_FOUND` 仅表示匹配到证据，不代表允许自合。
 - **按需诊断工具**：`python scripts/preview_merge.py <branch-a> <branch-b>`（并行 PR 合并冲突预演）、`python scripts/review_impact.py snapshot --lean` + `diff`（评估 Lean 改动影响哪些复核题）、`python scripts/semantic_mutation_check.py --check`（语义证明变异测试基准健康度）。
 
 ## 二、选择瓶颈、结构性修复与复测
 
-- 先核对当前提交上的退修原文、作者回复和必需检查。摘要的 `checks_detail=OTHER` 包括运行中和证据不全的情况，不能据此认定失败。冲突状态本身无法说明冲突从何时开始。草稿只按现行规则提醒，不据此代修或转 Ready。
+- 先核对当前提交上的退修原文、作者回复、保留声明和必需检查。摘要的 `checks_detail=OTHER` 包括运行中、排队中和证据不全的情况，不能据此认定失败；冲突状态本身无法说明冲突从何时开始。自动分流队列与草稿提醒仅作为维护者核查候选，须实时复核确已超过 6 小时无作者动静且无保留声明后，再按[维护者 6 小时接力代修规范](../lean-cn-law-pr-repair/maintainer-finish.md)代修、按需转 Ready 并交未参与修改者独审。
 - 同一类证明缺口反复出现时，先保留最小反例和应通过的对照，试跑本地检查并记录误报、漏报和耗时。调整共享规则前列出受影响的开放 PR 和过渡办法。新增强制检查须另行共决，不将试验结果批量转为退修要求。
 
 1. **复测上轮改进**：先复跑上轮同一用例并抽查一件新样本，根据实际结果保留、修正或撤回；未到观察期则标明待复测。单条标题或 PR 数量只能提示排查方向，须以具体样本核实。
