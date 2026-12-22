@@ -70,5 +70,17 @@
     "article": "82",
     "module": "CnLaw.Semantics.Economic.Tourism.SafetyResponse",
     "theorem": "CnLaw.Semantics.Tourism.SafetyResponse.tourism_request_before_aid"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "75",
+    "module": "CnLaw.Semantics.Economic.Tourism.SafetyResponse",
+    "theorem": "CnLaw.Semantics.Tourism.SafetyResponse.tourism_lodging_duties"
+  },
+  {
+    "law_id": "cn_05_045",
+    "article": "80",
+    "module": "CnLaw.Semantics.Economic.Tourism.SafetyResponse",
+    "theorem": "CnLaw.Semantics.Tourism.SafetyResponse.tourism_notice_categories"
   }
 ]

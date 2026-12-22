@@ -2,9 +2,9 @@ import CnLaw.Semantics.Economic.Tourism.ScenicEntry
 import CnLaw.Kernel.Organization
 
 /-!
-# 《中华人民共和国旅游法》第77至82条选款：旅游安全预防与应急救助
+# 《中华人民共和国旅游法》第75、77至82条选款：旅游安全预防与应急救助
 
-2018-10-26 第二次修正文本。先核公共监测与返程，再核经营者培训、告知和应急，
+2018-10-26 第二次修正文本。先核团队住宿中断和公共监测与返程，再核经营者培训、告知和应急，
 最后区分境外请求与受助后的个人费用。每次限同一主体、同一事项和同一核查时点。
 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_55b4bbc9a30547a9912e7ed61ffa7e20.html
 -/
@@ -15,6 +15,33 @@ open CnLaw CnLaw.Organization
 /-- 主体或核查对象不符、未核或证据矛盾时不作个案结论。范围内的否定只针对所问条件。 -/
 @[legal_model] def withinScope (scope result : FactStatus) : FactStatus :=
   if scope = .established then result else .undetermined
+
+/-- 两项致因都要求实际导致不能供宿。输出依次为替代住宿及承担增加费用、协助安排。 -/
+@[legal_model] def interruption :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
+  ⟨{ source := ScenicEntry.family.source .v2018 75 "1"
+       "住宿经营者应当按照旅游服务合同的约定为团队旅游者提供住宿服务。住宿经营者未能按照旅游服务合同提供服务的，应当为旅游者提供不低于原定标准的住宿服务，因此增加的费用由住宿经营者承担；但由于不可抗力、政府因公共利益需要采取措施造成不能提供服务的，住宿经营者应当协助安排旅游者住宿。"
+     methods := [.literal]
+     conclusion := "未按约供宿时，任一但书原因成立转为协助安排，两因均排除才适用一般规则。"
+     scopeNote := "限住宿经营者与团队旅游者的旅游服务合同。履行与致因证据冲突时留待核实，不判其他责任。"
+     externalFacts := ["主体和合同范围、是否未按约供宿、不可抗力及政府因公共利益需要采取措施各自的因果关系。"] },
+   fun scope failed force measure =>
+     let special := force.or measure
+     let result : FactStatus × FactStatus :=
+       if failed = .established then (special.not, special)
+       else if failed = .negated ∧ special ≠ .established then (.negated, .negated)
+       else (.undetermined, .undetermined)
+     (withinScope scope result.1, withinScope scope result.2)⟩
+
+theorem tourism_lodging_duties (s f a b : FactStatus) :
+    interruption.expected s f a b =
+      if s ≠ .established ∨ f = .undetermined then (.undetermined, .undetermined)
+      else if a = .established ∨ b = .established then
+        if f = .negated then (.undetermined, .undetermined) else (.negated, .established)
+      else if f = .negated then (.negated, .negated)
+      else if a = .negated ∧ b = .negated then (.established, .negated)
+      else (.undetermined, .undetermined) := by
+  cases s <;> cases f <;> cases a <;> cases b <;> decide
 
 /-- 分别核实监测与评估是否把旅游安全作为重要内容。 -/
 @[legal_model] def safetyReview : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
@@ -112,6 +139,53 @@ theorem tourism_notice_requirements (p x a w : FactStatus) :
 theorem tourism_notice_unverified (s p x a w : FactStatus) (h : s ≠ .established) :
     safetyNotice.expected s p x a w = .undetermined := by
   cases s <;> first | rfl | contradiction
+
+/-- 每项对应一个完整法定事项类别，第五项内仍需核定其他危险。 -/
+@[legal_model, legal_non_action] inductive Matter where
+  | use | precautions | closed | unsuitable | otherRisk
+  deriving DecidableEq
+
+@[legal_model] def matters :
+    LegalModel (List Matter) :=
+  ⟨{ source := safetyNotice.reading.source
+     supporting := [
+       ⟨ScenicEntry.family.source .v2018 80 "1.1" "（一）正确使用相关设施、设备的方法；", .relatedProvision, "第1项。"⟩,
+       ⟨ScenicEntry.family.source .v2018 80 "1.2" "（二）必要的安全防范和应急措施；", .relatedProvision, "第2项。"⟩,
+       ⟨ScenicEntry.family.source .v2018 80 "1.3" "（三）未向旅游者开放的经营、服务场所和设施、设备；", .relatedProvision, "第3项。"⟩,
+       ⟨ScenicEntry.family.source .v2018 80 "1.4" "（四）不适宜参加相关活动的群体；", .relatedProvision, "第4项。"⟩,
+       ⟨ScenicEntry.family.source .v2018 80 "1.5" "（五）可能危及旅游者人身、财产安全的其他情形。", .relatedProvision, "第5项。"⟩]
+     methods := [.literal]
+     conclusion := "逐项确定说明或警示的对象，保留第五项兜底。"
+     scopeNote := "按事项分类，不断言每次活动都存在全部风险。"
+     externalFacts := ["活动中具体事项及可能危险。"] },
+   [.use, .precautions, .closed, .unsuitable, .otherRisk]⟩
+
+@[legal_model] def matterMap : LegalModel.EnumerationMapping matters where
+  entries := [
+    ("正确使用相关设施、设备的方法", [.use]),
+    ("必要的安全防范和应急措施", [.precautions]),
+    ("未向旅游者开放的经营、服务场所和设施、设备", [.closed]),
+    ("不适宜参加相关活动的群体", [.unsuitable]),
+    ("可能危及旅游者人身、财产安全的其他情形", [.otherRisk])]
+
+/-- 逐类核查。单次通知用 safetyNotice 核定，该类全部适用事项的覆盖情况另查。 -/
+@[legal_model] def omissions :
+    LegalModel (FactStatus → (Matter → FactStatus) → (Matter → FactStatus) →
+      List (Matter × FactStatus)) :=
+  ⟨{ source := safetyNotice.reading.source
+     supporting := matters.reading.supporting
+     methods := [.literal]
+     conclusion := "该类有适用事项且确认未全部合格通知，才认定该类有缺漏。"
+     scopeNote := "限同一旅游经营者、旅游者和活动。一次未合格不排除另有合格通知。"
+     externalFacts := ["主体和活动范围、各类有无适用事项、该类全部适用事项是否均获合格通知。"] },
+   fun scope applies adequate =>
+     matters.expected.map fun m => (m, withinScope scope ((applies m).and (adequate m).not))⟩
+
+theorem tourism_notice_categories (s : FactStatus) (a q : Matter → FactStatus) :
+    omissions.expected s a q =
+      [Matter.use, .precautions, .closed, .unsuitable, .otherRisk].map fun m =>
+        (m, if s = .established then (a m).and (q m).not else .undetermined) := by
+  cases s <;> rfl
 
 /-- 第81条的共同事件条件，独立于谁是经营者、措施是否到位。 -/
 @[legal_model] def responseEvent : LegalModel (FactStatus → FactStatus → FactStatus) :=
@@ -214,6 +288,54 @@ example : (localResponse.expected .established .established .negated .establishe
 example : operatorResponse.expected .established .undetermined .established
     .established .negated .undetermined =
     ⟨.established, .negated, .established, .undetermined⟩ := rfl
+
+example : interruption.expected .established .established .negated .negated =
+    (.established, .negated) := rfl
+
+example : interruption.expected .established .established .established .undetermined =
+    (.negated, .established) := rfl
+
+example : interruption.expected .established .established .negated .undetermined =
+    (.undetermined, .undetermined) := rfl
+
+example : interruption.expected .established .negated .negated .established =
+    (.undetermined, .undetermined) := rfl
+
+example : safetyReview.expected .established .established .negated = .negated := rfl
+
+example (s x : FactStatus) :
+    withinScope s x = (if s = .established then x else .undetermined) := rfl
+
+example (s p x q y : FactStatus) :
+    (safetyNotice.expected s p x .established .negated).or
+      (safetyNotice.expected s q y .negated .established) =
+    withinScope s ((p.and x).or (q.and y)) := by
+  cases s <;> cases p <;> cases x <;> cases q <;> cases y <;> decide
+
+example : omissions.expected .established (fun _ => .established)
+    (fun m => if m = .closed then .negated else .undetermined) =
+    [(.use, .undetermined), (.precautions, .undetermined), (.closed, .established),
+     (.unsuitable, .undetermined), (.otherRisk, .undetermined)] := rfl
+
+example (s b d : FactStatus) :
+    overseasRequest.expected s b d .established = withinScope s (b.and d) := by
+  cases s <;> cases b <;> cases d <;> decide
+
+example (o c r : FactStatus) :
+    responseEvent.expected .undetermined .established = .established ∧
+    (localResponse.expected .established .undetermined o c r).1 = .undetermined := ⟨rfl, rfl⟩
+
+example (k p : FactStatus) :
+    overseasRequest.expected .established .established .established k = k ∧
+    rescueExpense.expected .established .negated p = .negated := by
+  cases k <;> cases p <;> decide
+
+example :
+    let pos := fun (s : LawSource.SourceText) => (s.provision.article, s.provision.paragraph)
+    let items := [(80, "1.1"), (80, "1.2"), (80, "1.3"), (80, "1.4"), (80, "1.5")]
+    [interruption.reading, matters.reading, omissions.reading].map
+      (fun r => (pos r.source, r.supporting.map (fun x => pos x.source))) =
+    [((75, "1"), []), ((80, "1"), items), ((80, "1"), items)] := rfl
 
 -- 按正文顺序固定主引与辅引位置。共用原文的不同判断分别检查。
 example :
