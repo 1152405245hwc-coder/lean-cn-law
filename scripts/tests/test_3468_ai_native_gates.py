@@ -106,7 +106,7 @@ class TwoClassHotspotIsolationTests(unittest.TestCase):
                         self.assertEqual("--allow-hotspots" in commands[0], allow)
 
     def test_hotspot_class_sets_and_backward_compatibility(self) -> None:
-        self.assertEqual(len(generated_hotspots.CLASS_A_GENERATED_HOTSPOTS), 36)
+        self.assertEqual(len(generated_hotspots.CLASS_A_GENERATED_HOTSPOTS), 37)
         self.assertEqual(len(generated_hotspots.CLASS_B_MARKER_HOTSPOTS), 10)
         self.assertEqual(
             generated_hotspots.CLASS_A_GENERATED_HOTSPOTS & generated_hotspots.CLASS_B_MIXED_HOTSPOTS,
@@ -122,6 +122,7 @@ class TwoClassHotspotIsolationTests(unittest.TestCase):
             "CnLaw/Generated/SkeletonProofs.lean",
             "CnLaw/Generated/CorpusDigests.lean",
             "reports/skeleton_audit.json",
+            "reports/outdated_references.json",
             "results/faults.json",
             "results/unified_defects_ledger.json",
             "site/assets/theorem-map/progress-data.js",

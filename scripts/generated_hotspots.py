@@ -54,6 +54,7 @@ CLASS_A_GENERATED_HOTSPOTS: frozenset[str] = frozenset(
         "reports/citation_index.json",
         "reports/skeleton_audit.json",
         "reports/civil_structure_refs.json",
+        "reports/outdated_references.json",
         "results/SCHEMA.md",
         "results/faults.csv",
         "results/faults.json",
@@ -95,6 +96,9 @@ CLASS_A_GENERATOR_SCRIPTS: dict[str, frozenset[str]] = {
     "reports/citation_index.json": SKELETON_GENERATOR_SCRIPTS,
     "reports/skeleton_audit.json": SKELETON_GENERATOR_SCRIPTS,
     "reports/civil_structure_refs.json": SKELETON_GENERATOR_SCRIPTS,
+    "reports/outdated_references.json": frozenset(
+        {"scripts/scan_outdated_references.py", "scripts/corpus_manifest.py"}
+    ),
     "results/SCHEMA.md": SKELETON_GENERATOR_SCRIPTS,
     "results/faults.csv": SKELETON_GENERATOR_SCRIPTS,
     "results/faults.json": SKELETON_GENERATOR_SCRIPTS,
