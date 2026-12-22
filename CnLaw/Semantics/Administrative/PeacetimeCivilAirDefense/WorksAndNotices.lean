@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 
 /-!
@@ -300,5 +301,234 @@ example (l : Level) :
     budgetRefs.referent (localGovernmentType, l) = some (.organizationType localGovernmentType) ∧
     organizerRefs.referent (localGovernmentType, l) = some (.organizationType localGovernmentType) :=
   ⟨rfl, rfl⟩
+
+/-! ## 逐条原文—规则机器核验投影（第 4、5、25、26、27、28、35 条） -/
+
+/-- 第 4、5、25、26、27、28、35 条各规范分句的语义枚举。 -/
+@[legal_model, legal_non_action] inductive PeacetimeClause where
+  | art4p1JointFunding
+  | art4p2BudgetInclusion
+  | art4p3UnitCostDuty
+  | art5p1PreferentialTreatment
+  | art5p2EncourageInvestment
+  | art5p2InvestorUseAndProceeds
+  | art25p1AuthoritySupervision
+  | art25p2PublicWorksMaintenance
+  | art25p3UnitMaintenance
+  | art26p1EncouragePeacetimeUse
+  | art26p1NoDefenseImpairment
+  | art27p1NoHarmfulWork
+  | art27p1NoWasteDischarge
+  | art27p1NoHazardousStorage
+  | art28p1NoUnauthorizedDemolition
+  | art28p1ApprovedDemolitionProcedure
+  | art35p1CommFacilitiesGoodCondition
+  | art35p2HostedFacilityDuty
+  | art35p3TestAlarmAuthority
+  | art35p3FiveDayAdvanceNotice
+  deriving DecidableEq, Repr
+
+@[legal_model] def art4p1Model : LegalModel (List PeacetimeClause) :=
+  (budgets.reading.source.atPosition 4 "1" "人民防空经费由国家和社会共同负担。").literalModel
+    "人民防空经费由国家和社会共同负担。" "仅第 4 条第 1 款。" [.art4p1JointFunding]
+@[legal_model] def art4p1Map : LegalModel.EnumerationMapping art4p1Model :=
+  art4p1Model.mapSingleExplicit "人民防空经费由国家和社会共同负担" [.art4p1JointFunding]
+@[norm_projection] def art4p1Projection : LegalModel.EnumerationProjection art4p1Model :=
+  art4p1Map.statement .other "国家和社会"
+    (decode := art4p1Map.decodeExact "共同负担人民防空经费" "人民防空经费由国家和社会共同负担")
+
+@[legal_model] def art4p2Model : LegalModel (List PeacetimeClause) :=
+  budgets.reading.source.literalModel
+    "中央和县级以上地方各级人民政府负担的人民防空经费分别列入中央预算和地方各级预算。"
+    "仅第 4 条第 2 款。" [.art4p2BudgetInclusion]
+@[legal_model] def art4p2Map : LegalModel.EnumerationMapping art4p2Model :=
+  art4p2Model.mapSingleExplicit "中央负担的人民防空经费，列入中央预算；县级以上地方各级人民政府负担的人民防空经费，列入地方各级预算" [.art4p2BudgetInclusion]
+@[norm_projection] def art4p2Projection : LegalModel.EnumerationProjection art4p2Model :=
+  art4p2Map.statement .duty "中央和县级以上地方各级人民政府"
+    (decode := art4p2Map.decodeExact "将负担的人民防空经费列入中央预算或地方各级预算"
+      "中央负担的人民防空经费，列入中央预算；县级以上地方各级人民政府负担的人民防空经费，列入地方各级预算")
+
+@[legal_model] def art4p3Model : LegalModel (List PeacetimeClause) :=
+  (budgets.reading.source.atPosition 4 "3" "有关单位应当按照国家规定负担人民防空费用。").literalModel
+    "有关单位应当按照国家规定负担人民防空费用。" "仅第 4 条第 3 款。" [.art4p3UnitCostDuty]
+@[legal_model] def art4p3Map : LegalModel.EnumerationMapping art4p3Model :=
+  art4p3Model.mapSingleExplicit "有关单位应当按照国家规定负担人民防空费用" [.art4p3UnitCostDuty]
+@[norm_projection] def art4p3Projection : LegalModel.EnumerationProjection art4p3Model :=
+  art4p3Map.statement .duty "有关单位"
+    (decode := art4p3Map.decodeExact "按照国家规定负担人民防空费用" "有关单位应当按照国家规定负担人民防空费用")
+
+@[legal_model] def art5p1Model : LegalModel (List PeacetimeClause) :=
+  (budgets.reading.source.atPosition 5 "1" "国家对人民防空设施建设按照有关规定给予优惠。").literalModel
+    "国家对人民防空设施建设按有关规定给予优惠。" "仅第 5 条第 1 款。" [.art5p1PreferentialTreatment]
+@[legal_model] def art5p1Map : LegalModel.EnumerationMapping art5p1Model :=
+  art5p1Model.mapSingleExplicit "国家对人民防空设施建设按照有关规定给予优惠" [.art5p1PreferentialTreatment]
+@[norm_projection] def art5p1Projection : LegalModel.EnumerationProjection art5p1Model :=
+  art5p1Map.statement .other "国家"
+    (decode := art5p1Map.decodeExact "对人民防空设施建设按照有关规定给予优惠"
+      "国家对人民防空设施建设按照有关规定给予优惠")
+
+@[legal_model] def art5p2EncourageModel : LegalModel (List PeacetimeClause) :=
+  (budgets.reading.source.atPosition 5 "2"
+    "国家鼓励、支持企业事业组织、社会团体和个人，通过多种途径，投资进行人民防空工程建设；").literalModel
+    "国家鼓励、支持多主体多途径投资人民防空工程建设。" "仅第 5 条第 2 款前句。" [.art5p2EncourageInvestment]
+@[legal_model] def art5p2EncourageMap : LegalModel.EnumerationMapping art5p2EncourageModel :=
+  art5p2EncourageModel.mapSingleExplicit "国家鼓励、支持企业事业组织、社会团体和个人，通过多种途径，投资进行人民防空工程建设" [.art5p2EncourageInvestment]
+
+@[legal_model] def art5p2RightsModel : LegalModel (List PeacetimeClause) :=
+  investorRights.reading.source.literalModel
+    "人民防空工程平时由投资者使用管理，收益归投资者所有。" "仅第 5 条第 2 款后句。" [.art5p2InvestorUseAndProceeds]
+@[legal_model] def art5p2RightsMap : LegalModel.EnumerationMapping art5p2RightsModel :=
+  art5p2RightsModel.mapSingleExplicit "人民防空工程平时由投资者使用管理，收益归投资者所有" [.art5p2InvestorUseAndProceeds]
+@[norm_projection] def art5p2RightsProjection : LegalModel.EnumerationProjection art5p2RightsModel :=
+  art5p2RightsMap.statement .right "投资者"
+    (decode := art5p2RightsMap.decodeExact "人民防空工程平时由投资者使用管理，收益归投资者所有"
+      "人民防空工程平时由投资者使用管理，收益归投资者所有")
+    (prerequisites := ["通过多种途径投资进行人民防空工程建设"])
+    (proceduralTiming := some "平时")
+
+@[legal_model] def art25p1Model : LegalModel (List PeacetimeClause) :=
+  (upkeep.reading.source.atPosition 25 "1" "人民防空主管部门对人民防空工程的维护管理进行监督检查。").literalModel
+    "人民防空主管部门对人防工程维护管理进行监督检查。" "仅第 25 条第 1 款。" [.art25p1AuthoritySupervision]
+@[legal_model] def art25p1Map : LegalModel.EnumerationMapping art25p1Model :=
+  art25p1Model.mapSingleExplicit "人民防空主管部门对人民防空工程的维护管理进行监督检查" [.art25p1AuthoritySupervision]
+@[norm_projection] def art25p1Projection : LegalModel.EnumerationProjection art25p1Model :=
+  art25p1Map.statement .authority "人民防空主管部门"
+    (decode := art25p1Map.decodeExact "对人民防空工程的维护管理进行监督检查"
+      "人民防空主管部门对人民防空工程的维护管理进行监督检查")
+
+@[legal_model] def art25p2Model : LegalModel (List PeacetimeClause) :=
+  (upkeep.reading.source.atPosition 25 "2" "公用的人民防空工程的维护管理由人民防空主管部门负责。").literalModel
+    "公用的人民防空工程维护管理由人民防空主管部门负责。" "仅第 25 条第 2 款。" [.art25p2PublicWorksMaintenance]
+@[legal_model] def art25p2Map : LegalModel.EnumerationMapping art25p2Model :=
+  art25p2Model.mapSingleExplicit "公用的人民防空工程的维护管理由人民防空主管部门负责" [.art25p2PublicWorksMaintenance]
+@[norm_projection] def art25p2Projection : LegalModel.EnumerationProjection art25p2Model :=
+  art25p2Map.statement .duty "人民防空主管部门"
+    (decode := art25p2Map.decodeExact "负责公用的人民防空工程的维护管理"
+      "公用的人民防空工程的维护管理由人民防空主管部门负责")
+
+@[legal_model] def art25p3Model : LegalModel (List PeacetimeClause) :=
+  upkeep.reading.source.literalModel
+    "有关单位按照国家规定对已修建或使用的人防工程维护管理并保持良好使用状态。" "仅第 25 条第 3 款。" [.art25p3UnitMaintenance]
+@[legal_model] def art25p3Map : LegalModel.EnumerationMapping art25p3Model :=
+  art25p3Model.mapSingleExplicit "有关单位应当按照国家规定对已经修建或者使用的人民防空工程进行维护管理，使其保持良好使用状态" [.art25p3UnitMaintenance]
+@[norm_projection] def art25p3Projection : LegalModel.EnumerationProjection art25p3Model :=
+  art25p3Map.statement .duty "有关单位"
+    (decode := art25p3Map.decodeExact "按照国家规定对已经修建或者使用的人民防空工程进行维护管理，使其保持良好使用状态"
+      "有关单位应当按照国家规定对已经修建或者使用的人民防空工程进行维护管理，使其保持良好使用状态")
+
+@[legal_model] def art26p1EncourageModel : LegalModel (List PeacetimeClause) :=
+  (impaired.reading.source.atPosition 26 "1" "国家鼓励平时利用人民防空工程为经济建设和人民生活服务。").literalModel
+    "国家鼓励平时利用人防工程服务经济建设和人民生活。" "仅第 26 条前句。" [.art26p1EncouragePeacetimeUse]
+@[legal_model] def art26p1EncourageMap : LegalModel.EnumerationMapping art26p1EncourageModel :=
+  art26p1EncourageModel.mapSingleExplicit "国家鼓励平时利用人民防空工程为经济建设和人民生活服务" [.art26p1EncouragePeacetimeUse]
+@[norm_projection] def art26p1EncourageProjection : LegalModel.EnumerationProjection art26p1EncourageModel :=
+  art26p1EncourageMap.statement .permission "国家"
+    (decode := art26p1EncourageMap.decodeExact "鼓励平时利用人民防空工程为经济建设和人民生活服务"
+      "国家鼓励平时利用人民防空工程为经济建设和人民生活服务")
+    (proceduralTiming := some "平时")
+
+@[legal_model] def art26p1LimitModel : LegalModel (List PeacetimeClause) :=
+  impaired.reading.source.literalModel
+    "平时利用人民防空工程不得影响其防空效能。" "仅第 26 条后句。" [.art26p1NoDefenseImpairment]
+@[legal_model] def art26p1LimitMap : LegalModel.EnumerationMapping art26p1LimitModel :=
+  art26p1LimitModel.mapSingleExplicit "平时利用人民防空工程，不得影响其防空效能" [.art26p1NoDefenseImpairment]
+@[norm_projection] def art26p1LimitProjection : LegalModel.EnumerationProjection art26p1LimitModel :=
+  art26p1LimitMap.statement .prohibition "任何组织或者个人"
+    (decode := art26p1LimitMap.decodeExact "不得影响人民防空工程的防空效能"
+      "平时利用人民防空工程，不得影响其防空效能")
+    (prerequisites := ["平时利用人民防空工程"])
+
+@[legal_model] def art27p1WorkModel : LegalModel (List PeacetimeClause) :=
+  prohibitedWork.reading.source.literalModel
+    "禁止进行影响人防工程使用或降低防护能力的作业。" "仅第 27 条第一分句。" [.art27p1NoHarmfulWork]
+@[legal_model] def art27p1WorkMap : LegalModel.EnumerationMapping art27p1WorkModel :=
+  art27p1WorkModel.mapSingleExplicit "任何组织或者个人不得进行影响人民防空工程使用或者降低人民防空工程防护能力的作业" [.art27p1NoHarmfulWork]
+@[norm_projection] def art27p1WorkProjection : LegalModel.EnumerationProjection art27p1WorkModel :=
+  art27p1WorkMap.statement .prohibition "任何组织或者个人"
+    (decode := art27p1WorkMap.decodeExact "不得进行影响人民防空工程使用或者降低人民防空工程防护能力的作业"
+      "任何组织或者个人不得进行影响人民防空工程使用或者降低人民防空工程防护能力的作业")
+
+@[legal_model] def art27p1WasteModel : LegalModel (List PeacetimeClause) :=
+  (prohibitedWork.reading.source.atPosition 27 "1" "不得向人民防空工程内排入废水、废气和倾倒废弃物").literalModel
+    "禁止向人防工程内排入废水、废气和倾倒废弃物。" "仅第 27 条第二分句。" [.art27p1NoWasteDischarge]
+@[legal_model] def art27p1WasteMap : LegalModel.EnumerationMapping art27p1WasteModel :=
+  art27p1WasteModel.mapSingleExplicit "不得向人民防空工程内排入废水、废气和倾倒废弃物" [.art27p1NoWasteDischarge]
+@[norm_projection] def art27p1WasteProjection : LegalModel.EnumerationProjection art27p1WasteModel :=
+  art27p1WasteMap.statement .prohibition "任何组织或者个人"
+    (decode := art27p1WasteMap.decodeExact "不得向人民防空工程内排入废水、废气和倾倒废弃物"
+      "不得向人民防空工程内排入废水、废气和倾倒废弃物")
+
+@[legal_model] def art27p1HazardModel : LegalModel (List PeacetimeClause) :=
+  (prohibitedWork.reading.source.atPosition 27 "1" "不得在人民防空工程内生产、储存爆炸、剧毒、易燃、放射性和腐蚀性物品。").literalModel
+    "禁止在人防工程内生产、储存爆炸、剧毒、易燃、放射性和腐蚀性物品。" "仅第 27 条第三分句。" [.art27p1NoHazardousStorage]
+@[legal_model] def art27p1HazardMap : LegalModel.EnumerationMapping art27p1HazardModel :=
+  art27p1HazardModel.mapSingleExplicit "不得在人民防空工程内生产、储存爆炸、剧毒、易燃、放射性和腐蚀性物品" [.art27p1NoHazardousStorage]
+@[norm_projection] def art27p1HazardProjection : LegalModel.EnumerationProjection art27p1HazardModel :=
+  art27p1HazardMap.statement .prohibition "任何组织或者个人"
+    (decode := art27p1HazardMap.decodeExact "不得在人民防空工程内生产、储存爆炸、剧毒、易燃、放射性和腐蚀性物品"
+      "不得在人民防空工程内生产、储存爆炸、剧毒、易燃、放射性和腐蚀性物品")
+
+@[legal_model] def art28p1BanModel : LegalModel (List PeacetimeClause) :=
+  (removal.reading.source.atPosition 28 "1" "任何组织或者个人不得擅自拆除本法第二十一条规定的人民防空工程").literalModel
+    "禁止任何组织或个人擅自拆除第 21 条规定的人防工程。" "仅第 28 条前句。" [.art28p1NoUnauthorizedDemolition]
+@[legal_model] def art28p1BanMap : LegalModel.EnumerationMapping art28p1BanModel :=
+  art28p1BanModel.mapSingleExplicit "任何组织或者个人不得擅自拆除本法第二十一条规定的人民防空工程" [.art28p1NoUnauthorizedDemolition]
+@[norm_projection] def art28p1BanProjection : LegalModel.EnumerationProjection art28p1BanModel :=
+  art28p1BanMap.statement .prohibition "任何组织或者个人"
+    (decode := art28p1BanMap.decodeExact "不得擅自拆除本法第二十一条规定的人民防空工程"
+      "任何组织或者个人不得擅自拆除本法第二十一条规定的人民防空工程")
+
+@[legal_model] def art28p1ApproveModel : LegalModel (List PeacetimeClause) :=
+  (removal.reading.source.atPosition 28 "1" "确需拆除的，必须报经人民防空主管部门批准，并由拆除单位负责补建或者补偿。").literalModel
+    "确需拆除必须报经人防主管部门批准并由拆除单位补建或补偿。" "仅第 28 条后句。" [.art28p1ApprovedDemolitionProcedure]
+@[legal_model] def art28p1ApproveMap : LegalModel.EnumerationMapping art28p1ApproveModel :=
+  art28p1ApproveModel.mapSingleExplicit "确需拆除的，必须报经人民防空主管部门批准，并由拆除单位负责补建或者补偿" [.art28p1ApprovedDemolitionProcedure]
+@[norm_projection] def art28p1ApproveProjection : LegalModel.EnumerationProjection art28p1ApproveModel :=
+  art28p1ApproveMap.statement .procedure "拆除单位"
+    (decode := art28p1ApproveMap.decodeExact "确需拆除的，必须报经人民防空主管部门批准，并由拆除单位负责补建或者补偿"
+      "确需拆除的，必须报经人民防空主管部门批准，并由拆除单位负责补建或者补偿")
+    (prerequisites := ["确需拆除"])
+
+@[legal_model] def art35p1Model : LegalModel (List PeacetimeClause) :=
+  (facility.reading.source.atPosition 35 "1" "人民防空通信、警报设施必须保持良好使用状态。").literalModel
+    "人防通信、警报设施必须保持良好使用状态。" "仅第 35 条第 1 款。" [.art35p1CommFacilitiesGoodCondition]
+@[legal_model] def art35p1Map : LegalModel.EnumerationMapping art35p1Model :=
+  art35p1Model.mapSingleExplicit "人民防空通信、警报设施必须保持良好使用状态" [.art35p1CommFacilitiesGoodCondition]
+@[norm_projection] def art35p1Projection : LegalModel.EnumerationProjection art35p1Model :=
+  art35p1Map.statement .duty "人民防空通信、警报设施的管理单位"
+    (decode := art35p1Map.decodeExact "必须保持人民防空通信、警报设施良好使用状态"
+      "人民防空通信、警报设施必须保持良好使用状态")
+
+@[legal_model] def art35p2Model : LegalModel (List PeacetimeClause) :=
+  facility.reading.source.literalModel
+    "设置在有关单位的警报设施由所在单位维护管理且不得擅自拆除。" "仅第 35 条第 2 款。" [.art35p2HostedFacilityDuty]
+@[legal_model] def art35p2Map : LegalModel.EnumerationMapping art35p2Model :=
+  art35p2Model.mapSingleExplicit "设置在有关单位的人民防空警报设施，由其所在单位维护管理，不得擅自拆除" [.art35p2HostedFacilityDuty]
+@[norm_projection] def art35p2Projection : LegalModel.EnumerationProjection art35p2Model :=
+  art35p2Map.statement .duty "所在单位"
+    (decode := art35p2Map.decodeExact "对设置在本单位的人民防空警报设施进行维护管理，不得擅自拆除"
+      "设置在有关单位的人民防空警报设施，由其所在单位维护管理，不得擅自拆除")
+
+@[legal_model] def art35p3AlarmModel : LegalModel (List PeacetimeClause) :=
+  organizers.reading.source.literalModel
+    "县级以上地方各级人民政府根据需要可以组织试鸣防空警报。" "仅第 35 条第 3 款前句。" [.art35p3TestAlarmAuthority]
+@[legal_model] def art35p3AlarmMap : LegalModel.EnumerationMapping art35p3AlarmModel :=
+  art35p3AlarmModel.mapSingleExplicit "县级以上地方各级人民政府根据需要可以组织试鸣防空警报" [.art35p3TestAlarmAuthority]
+@[norm_projection] def art35p3AlarmProjection : LegalModel.EnumerationProjection art35p3AlarmModel :=
+  art35p3AlarmMap.statement .authority "县级以上地方各级人民政府"
+    (decode := art35p3AlarmMap.decodeExact "根据需要组织试鸣防空警报"
+      "县级以上地方各级人民政府根据需要可以组织试鸣防空警报")
+    (prerequisites := ["根据需要"])
+
+@[legal_model] def art35p3NoticeModel : LegalModel (List PeacetimeClause) :=
+  notice.reading.source.literalModel
+    "并在试鸣的五日以前发布公告。" "仅第 35 条第 3 款后句。" [.art35p3FiveDayAdvanceNotice]
+@[legal_model] def art35p3NoticeMap : LegalModel.EnumerationMapping art35p3NoticeModel :=
+  art35p3NoticeModel.mapSingleExplicit "并在试鸣的五日以前发布公告" [.art35p3FiveDayAdvanceNotice]
+@[norm_projection] def art35p3NoticeProjection : LegalModel.EnumerationProjection art35p3NoticeModel :=
+  art35p3NoticeMap.statement .procedure "县级以上地方各级人民政府"
+    (decode := art35p3NoticeMap.decodeExact "在试鸣的五日以前发布公告" "并在试鸣的五日以前发布公告")
+    (prerequisites := ["组织试鸣防空警报"])
+    (proceduralTiming := some "试鸣的五日以前")
 
 end CnLaw.Semantics.CivilAirDefense.Peacetime
