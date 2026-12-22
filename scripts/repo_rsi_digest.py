@@ -112,6 +112,7 @@ TRANSITION_EXPIRY_WARNING_DAYS = 7
 TRANSITION_WINDOW_FILES: tuple[tuple[str, str], ...] = (
     ("semantics_conformance_transition", "scripts/verification/semantics_conformance_transition.json"),
     ("normverify_transition", "scripts/verification/normverify_transition.json"),
+    ("complete_text_transition", "scripts/verification/complete_text_transition.json"),
 )
 
 # Constitutional / governance paths that require owner attention
@@ -133,8 +134,15 @@ CONSTITUTIONAL_PATHS: frozenset[str] = frozenset(
 HIGH_IMPACT_INFRA_EXACT: frozenset[str] = frozenset(
     {
         "ARCHITECTURE.md",
+        "CnLawNormVerify.lean",
         "scripts/sync_registry.py",
         "scripts/audit_high_impact_merges.py",
+        "scripts/generation/build_norm_verify.py",
+        "scripts/build_norm_verify.py",
+        "scripts/norm_verify_registrations.py",
+        "scripts/onboard_national_source.py",
+        "scripts/build_defect_ledger.py",
+        "scripts/defect_findings.py",
     }
 )
 HIGH_IMPACT_INFRA_PREFIXES: tuple[str, ...] = (
@@ -143,6 +151,7 @@ HIGH_IMPACT_INFRA_PREFIXES: tuple[str, ...] = (
     "scripts/check_",
     "scripts/verification/",
     "CnLaw/Kernel/",
+    "CnLawNormVerify/",
     ".agents/skills/",
 )
 
@@ -160,6 +169,12 @@ KNOWN_HOTSPOT_FILES: frozenset[str] = frozenset(
     {
         "CnLaw.lean",
         "CnLaw/AxiomAudit.lean",
+        "CnLaw/Generated/NormVerify.lean",
+        "reports/norm_verify_article_conclusions.json",
+        "scripts/norm_verify_registrations.json",
+        "results/faults.json",
+        "results/national_300_semantic_audit/proof_index_part_a.json",
+        "results/national_300_semantic_audit/proof_index_part_b.json",
         "results/unified_defects_ledger.json",
         "docs/legal-mapping.md",
         "docs/en/legal-mapping.md",
@@ -211,6 +226,14 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/en/topics/constitutional/", "dept:constitutional"),
     ("reports/national_300_semantic_audit/01_", "dept:constitutional"),
     ("reports/national_300_semantic_audit/02_", "dept:constitutional"),
+    ("scripts/norm_verify_registrations/cn_01_", "dept:constitutional"),
+    ("scripts/norm_verify_registrations/cn_02_", "dept:constitutional"),
+    ("corpus/national/cn_01_", "dept:constitutional"),
+    ("corpus/national/cn_02_", "dept:constitutional"),
+    ("data/defect_findings/cn_01_", "dept:constitutional"),
+    ("data/defect_findings/cn_02_", "dept:constitutional"),
+    ("data/semantic_coverage/cn_01_", "dept:constitutional"),
+    ("data/semantic_coverage/cn_02_", "dept:constitutional"),
     ("CnLaw/Semantics/CivilCommercial/", "dept:civil-commercial"),
     ("CnLaw/Generated/CivilCommercial/", "dept:civil-commercial"),
     ("docs/mapping/civil-commercial/", "dept:civil-commercial"),
@@ -218,6 +241,10 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/civil-commercial/", "dept:civil-commercial"),
     ("docs/en/topics/civil-commercial/", "dept:civil-commercial"),
     ("reports/national_300_semantic_audit/03_", "dept:civil-commercial"),
+    ("scripts/norm_verify_registrations/cn_03_", "dept:civil-commercial"),
+    ("corpus/national/cn_03_", "dept:civil-commercial"),
+    ("data/defect_findings/cn_03_", "dept:civil-commercial"),
+    ("data/semantic_coverage/cn_03_", "dept:civil-commercial"),
     ("CnLaw/Semantics/Administrative/", "dept:administrative"),
     ("CnLaw/Generated/Administrative/", "dept:administrative"),
     ("docs/mapping/administrative/", "dept:administrative"),
@@ -225,6 +252,10 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/administrative/", "dept:administrative"),
     ("docs/en/topics/administrative/", "dept:administrative"),
     ("reports/national_300_semantic_audit/04_", "dept:administrative"),
+    ("scripts/norm_verify_registrations/cn_04_", "dept:administrative"),
+    ("corpus/national/cn_04_", "dept:administrative"),
+    ("data/defect_findings/cn_04_", "dept:administrative"),
+    ("data/semantic_coverage/cn_04_", "dept:administrative"),
     ("CnLaw/Semantics/Economic/", "dept:economic"),
     ("CnLaw/Generated/Economic/", "dept:economic"),
     ("docs/mapping/economic/", "dept:economic"),
@@ -232,6 +263,10 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/economic/", "dept:economic"),
     ("docs/en/topics/economic/", "dept:economic"),
     ("reports/national_300_semantic_audit/05_", "dept:economic"),
+    ("scripts/norm_verify_registrations/cn_05_", "dept:economic"),
+    ("corpus/national/cn_05_", "dept:economic"),
+    ("data/defect_findings/cn_05_", "dept:economic"),
+    ("data/semantic_coverage/cn_05_", "dept:economic"),
     ("CnLaw/Semantics/Social/", "dept:social"),
     ("CnLaw/Generated/Social/", "dept:social"),
     ("docs/mapping/social/", "dept:social"),
@@ -239,6 +274,10 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/social/", "dept:social"),
     ("docs/en/topics/social/", "dept:social"),
     ("reports/national_300_semantic_audit/06_", "dept:social"),
+    ("scripts/norm_verify_registrations/cn_06_", "dept:social"),
+    ("corpus/national/cn_06_", "dept:social"),
+    ("data/defect_findings/cn_06_", "dept:social"),
+    ("data/semantic_coverage/cn_06_", "dept:social"),
     ("CnLaw/Semantics/Ecology/", "dept:ecological"),
     ("CnLaw/Semantics/Ecological/", "dept:ecological"),
     ("CnLaw/Generated/Ecology/", "dept:ecological"),
@@ -249,6 +288,10 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/ecology/", "dept:ecological"),
     ("docs/en/topics/ecology/", "dept:ecological"),
     ("reports/national_300_semantic_audit/07_", "dept:ecological"),
+    ("scripts/norm_verify_registrations/cn_07_", "dept:ecological"),
+    ("corpus/national/cn_07_", "dept:ecological"),
+    ("data/defect_findings/cn_07_", "dept:ecological"),
+    ("data/semantic_coverage/cn_07_", "dept:ecological"),
     ("CnLaw/Semantics/Criminal/", "dept:criminal"),
     ("CnLaw/Generated/Criminal/", "dept:criminal"),
     ("docs/mapping/criminal/", "dept:criminal"),
@@ -256,6 +299,10 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/criminal/", "dept:criminal"),
     ("docs/en/topics/criminal/", "dept:criminal"),
     ("reports/national_300_semantic_audit/08_", "dept:criminal"),
+    ("scripts/norm_verify_registrations/cn_08_", "dept:criminal"),
+    ("corpus/national/cn_08_", "dept:criminal"),
+    ("data/defect_findings/cn_08_", "dept:criminal"),
+    ("data/semantic_coverage/cn_08_", "dept:criminal"),
     ("CnLaw/Semantics/Procedural/", "dept:procedural"),
     ("CnLaw/Generated/Procedural/", "dept:procedural"),
     ("docs/mapping/procedural/", "dept:procedural"),
@@ -263,12 +310,17 @@ PATH_DEPT_RULES: tuple[tuple[str, str], ...] = (
     ("docs/topics/procedural/", "dept:procedural"),
     ("docs/en/topics/procedural/", "dept:procedural"),
     ("reports/national_300_semantic_audit/09_", "dept:procedural"),
+    ("scripts/norm_verify_registrations/cn_09_", "dept:procedural"),
+    ("corpus/national/cn_09_", "dept:procedural"),
+    ("data/defect_findings/cn_09_", "dept:procedural"),
+    ("data/semantic_coverage/cn_09_", "dept:procedural"),
 )
 
 # High-signal doctrinal paths requiring substantive legal review (#1463 precision guard:
 # explicitly excludes docs/findings-for-public.md which ~90% of routine PRs touch).
 HIGH_SIGNAL_LEGAL_PREFIXES: tuple[str, ...] = (
     "CnLaw/Findings/",
+    "data/defect_findings/",
     "results/by-family/",
     "reports/national_300_semantic_audit/",
     "reports/expert_review_packets/",
@@ -538,6 +590,7 @@ def classify_pr(
             (f.startswith("CnLaw/Semantics/") and not f.startswith("CnLaw/Semantics/Shared/"))
             or f.startswith("CnLaw/Findings/")
             or f.startswith("CnLawNational/")
+            or f.startswith("data/defect_findings/")
             or f.startswith("data/semantic_coverage/")
             or f.startswith("corpus/")
             for f in norm_files

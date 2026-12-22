@@ -33,6 +33,17 @@
 - **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地。
 - **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)
 
+## 2026-12-18 · 四类零冲突分片目录、全量条文四层覆盖矩阵、跨来源复核定性联动与在途 PR 有界过渡保护
+
+- **主导/共识**：社区维护者与并行工程架构共识（针对百余在途 PR 合并热点、全国 300 部法律逐条机器核验扩展与法学复核入账瓶颈的系统治理；按职责分由三个文件零重叠、可独立合入的并行 PR 协同落地）
+- **决定**：
+  1. **确立四类零冲突分片目录并隔离全局生成热点**：将全国法律逐条原文—规则机器核验（NormVerify）登记、逐条官方语料全文、深度语义建模覆盖登记与新增疑似缺陷线索统一收归按单部法律或专题隔离的四类分片目录——`scripts/norm_verify_registrations/*.json`、`corpus/national/<law_id>/source.json`、`data/semantic_coverage/*.json` 与 `data/defect_findings/*.json`；专题 PR 无需也不得手改 `CnLaw/Generated/NormVerify.lean`、`results/unified_defects_ledger.json` 等全局汇总文件（统一由合入后同步流水线自动重算），并由内核与核验工具姊妹 PR 在 `verify.py` 中对 `CnLawNormVerify` 及各法律独立生成的 `NormVerify.lean` 公开定理执行全量标准公理白名单审计。
+  2. **全国 300 部法律 23,258 条现行条文四层覆盖矩阵**（由疑似缺陷分片与法学复核联动 [PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731) 交付）：以 `scripts/article_coverage_matrix.py` 统一盘点每一条现行有效条文在“官方全文入库校验、深度语义建模与规则密度分层、逐条原文—规则机器核验、疑似缺陷证明与人工复核”四个正交维度的真实进展，严格锚定主干已合入证据，拒绝薄壳占位冲量。
+  3. **跨全部发现来源的分片法学复核定性联动**（由疑似缺陷分片与法学复核联动 [PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731) 交付）：打通 `docs/review/links/*.jsonl`（配合零代码网页导出与 `scripts/review_ledger.py --ingest-notes`）向 `scripts/build_review.py` 与 `scripts/build_defect_ledger.py` 的统一处置通道；凡经独立人工法学复核并采纳定性的条目，在具备纯内核形式化证明时跨全部发现来源（含 `data/defect_findings/*.json` 分片）自动晋升为已人工复核确认状态（按立法技术瑕疵、待补解释空白与立法有意留白三类定性分别记账，绝不将有意留白或解释空白混同为立法技术瑕疵），确认为模型前提偏差或误报的条目自动结案退场并单独计入已排除误报统计。
+  4. **新接入全文法律对在途开放 PR 的有界过渡保护**：以 `scripts/verification/complete_text_transition.json` 为单一事实源，对首批新接入完整条文对照的 13 部非宪法法律，为快照时队列中已开出的 22 个在途社区 PR（15 个待审 Ready PR 与 7 个草稿 PR，其中公司减资回购建模 PR #2573 与核验接入 PR #2616 已率先合入主干；严格按 `semantics_paths` 冻结语义文件范围并排除负控 PR #1856、#2074、#2348 及基础设施自改 PR）设立截至 `2026-12-28` 的有界过渡保护窗口，同步登记入 `scripts/repo_rsi_digest.py` 的 7 天到期预警清单，到期自动恢复全量严格门禁并按期清退，确保社区在途贡献变基零误伤。
+- **理由 / 适用范围**：彻底消除多贡献者与多智能体高并发协作下的单文件合并冲突与法学复核入账卡点，在零妥协守护公理审计与条文忠实性的同时保护在途社区贡献。适用于 `CnLawNormVerify/`、`scripts/`、`corpus/national/`、`data/defect_findings/`、`docs/review/links/` 及 CI 核验流水线。
+- **出处**：[Issue #2034](https://github.com/lean-cn-law/lean-cn-law/issues/2034)、[Issue #2634](https://github.com/lean-cn-law/lean-cn-law/issues/2634)、[Discussion #2048](https://github.com/lean-cn-law/lean-cn-law/discussions/2048)、[Discussion #2345](https://github.com/lean-cn-law/lean-cn-law/discussions/2345)、[PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731)
+
 ## 2026-12-17 · 跨学科社区最宽松平等署名原则（恢复 Issue / Discussion / 评论全渠道纳入贡献者墙）
 
 - **主导/共识**：`@YinkaiYu` 明确长期治理原则（回退 [PR #2358](https://github.com/lean-cn-law/lean-cn-law/pull/2358) 对贡献者墙采集范围的收窄并向 `@maix00` 同步说明）
