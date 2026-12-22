@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 
@@ -412,5 +413,445 @@ example : governmentRefs.referent .central =
     some (.organization OrganizationAuthority.stateCouncilOrgId) ∧
     governmentRefs.referent .local = some (.organizationType localGovernmentType) := by
   exact ⟨rfl, rfl⟩
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第20、22、35、36、40、44、46、47、51条） -/
+
+/-- 第20条第1款各级各类学校及其他教育机构科普教育义务。 -/
+@[legal_model, legal_non_action] inductive Art20p1Duty where
+  | schoolQualityEducationSciencePop
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20p1Scope : LegalModel (List Art20p1Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 20) "1"
+    "各级各类学校及其他教育机构，应当把科普作为素质教育的重要内容，加强科学教育，提升师生科学文化素质，支持和组织师生开展多种形式的科普活动。").literalModel
+    "各级各类学校及其他教育机构应当把科普作为素质教育重要内容并组织开展科普活动。"
+    "对应第20条第1款。"
+    [.schoolQualityEducationSciencePop]
+
+@[legal_model] def art20p1Mapping : LegalModel.EnumerationMapping art20p1Scope :=
+  art20p1Scope.mapSingle
+    "各级各类学校及其他教育机构，应当把科普作为素质教育的重要内容，加强科学教育，提升师生科学文化素质，支持和组织师生开展多种形式的科普活动"
+
+@[norm_projection] def art20p1Projection : LegalModel.EnumerationProjection art20p1Scope :=
+  art20p1Mapping.statement .duty "各级各类学校及其他教育机构"
+    (decode := art20p1Mapping.decodeWrapped "各级各类学校及其他教育机构，应当")
+
+/-- 第20条第2款高等学校科普与科研诚信伦理教育义务。 -/
+@[legal_model, legal_non_action] inductive Art20p2Duty where
+  | universitySciencePopAndEthics
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20p2Scope : LegalModel (List Art20p2Duty) :=
+  ⟨university.reading, [.universitySciencePopAndEthics]⟩
+
+@[legal_model] def art20p2Mapping : LegalModel.EnumerationMapping art20p2Scope :=
+  art20p2Scope.mapSingle
+    "高等学校应当发挥科教资源优势，开设科技相关通识课程，开展科研诚信和科技伦理教育，把科普纳入社会服务职能，提供必要保障"
+
+@[norm_projection] def art20p2Projection : LegalModel.EnumerationProjection art20p2Scope :=
+  art20p2Mapping.statement .duty "高等学校"
+    (decode := art20p2Mapping.decodeWrapped "高等学校应当")
+
+/-- 第20条第3款中小学校与特殊教育学校科学教育义务。 -/
+@[legal_model, legal_non_action] inductive Art20p3Duty where
+  | primarySecondaryScienceEducation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20p3Scope : LegalModel (List Art20p3Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 20) "3"
+    "中小学校、特殊教育学校应当利用校内、校外资源，提高科学教育质量，完善科学教育课程和实践活动，激发学生对科学的兴趣，培养科学思维、创新意识和创新能力。").literalModel
+    "中小学校与特殊教育学校应当利用校内外资源提高科学教育质量并培养创新能力。"
+    "对应第20条第3款。"
+    [.primarySecondaryScienceEducation]
+
+@[legal_model] def art20p3Mapping : LegalModel.EnumerationMapping art20p3Scope :=
+  art20p3Scope.mapSingle
+    "中小学校、特殊教育学校应当利用校内、校外资源，提高科学教育质量，完善科学教育课程和实践活动，激发学生对科学的兴趣，培养科学思维、创新意识和创新能力"
+
+@[norm_projection] def art20p3Projection : LegalModel.EnumerationProjection art20p3Scope :=
+  art20p3Mapping.statement .duty "中小学校、特殊教育学校"
+    (decode := art20p3Mapping.decodeWrapped "中小学校、特殊教育学校应当")
+
+/-- 第20条第4款学前教育机构科学启蒙教育义务。 -/
+@[legal_model, legal_non_action] inductive Art20p4Duty where
+  | preschoolScienceEnlightenment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art20p4Scope : LegalModel (List Art20p4Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 20) "4"
+    "学前教育机构应当根据学前儿童年龄特点和身心发展规律，加强科学启蒙教育，培育、保护好奇心和探索意识。").literalModel
+    "学前教育机构应当根据学前儿童年龄特点和身心发展规律加强科学启蒙教育。"
+    "对应第20条第4款。"
+    [.preschoolScienceEnlightenment]
+
+@[legal_model] def art20p4Mapping : LegalModel.EnumerationMapping art20p4Scope :=
+  art20p4Scope.mapSingle
+    "学前教育机构应当根据学前儿童年龄特点和身心发展规律，加强科学启蒙教育，培育、保护好奇心和探索意识"
+
+@[norm_projection] def art20p4Projection : LegalModel.EnumerationProjection art20p4Scope :=
+  art20p4Mapping.statement .duty "学前教育机构"
+    (decode := art20p4Mapping.decodeWrapped "学前教育机构应当")
+
+/-- 第22条科研机构与高校支持和组织开展科普活动并保障运行义务。 -/
+@[legal_model, legal_non_action] inductive Art22Duty where
+  | supportOrganizeAndIntegrateSciencePop
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22DutyScope : LegalModel (List Art22Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 22) "1"
+    "科学研究和技术开发机构、高等学校应当支持和组织科学技术人员、教师开展科普活动，有条件的可以设置专职科普岗位和专门科普场所，使科普成为机构运行的重要内容，为开展科普活动提供必要的支持和保障，促进科技研发、科技成果转化与科普紧密结合。").literalModel
+    "科研机构与高等学校应当支持和组织科技人员与教师开展科普活动并提供必要保障。"
+    "对应第22条整款主职责抽取记录。"
+    [.supportOrganizeAndIntegrateSciencePop]
+
+@[legal_model] def art22DutyMapping : LegalModel.EnumerationMapping art22DutyScope :=
+  art22DutyScope.mapSingle
+    "科学研究和技术开发机构、高等学校应当支持和组织科学技术人员、教师开展科普活动，有条件的可以设置专职科普岗位和专门科普场所，使科普成为机构运行的重要内容，为开展科普活动提供必要的支持和保障，促进科技研发、科技成果转化与科普紧密结合"
+
+@[norm_projection] def art22DutyProjection : LegalModel.EnumerationProjection art22DutyScope :=
+  art22DutyMapping.statement .duty "科学研究和技术开发机构、高等学校"
+    (decode := art22DutyMapping.decodeExact
+      "支持和组织科学技术人员、教师开展科普活动，使科普成为机构运行的重要内容，为开展科普活动提供必要的支持和保障，促进科技研发、科技成果转化与科普紧密结合"
+      "科学研究和技术开发机构、高等学校应当支持和组织科学技术人员、教师开展科普活动，有条件的可以设置专职科普岗位和专门科普场所，使科普成为机构运行的重要内容，为开展科普活动提供必要的支持和保障，促进科技研发、科技成果转化与科普紧密结合")
+
+/-- 第22条有条件设置专职科普岗位和专门科普场所许可。 -/
+@[legal_model, legal_non_action] inductive Art22FacilityPerm where
+  | establishDedicatedPostsAndVenues
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22FacilityScope : LegalModel (List Art22FacilityPerm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 22) "1"
+    "有条件的可以设置专职科普岗位和专门科普场所").literalModel
+    "有条件的科研机构和高等学校可以设置专职科普岗位和专门科普场所。"
+    "对应第22条许可分句。"
+    [.establishDedicatedPostsAndVenues]
+
+@[legal_model] def art22FacilityMapping : LegalModel.EnumerationMapping art22FacilityScope :=
+  art22FacilityScope.mapSingle "有条件的可以设置专职科普岗位和专门科普场所"
+
+@[norm_projection] def art22FacilityProjection :
+    LegalModel.EnumerationProjection art22FacilityScope :=
+  art22FacilityMapping.statement .permission "科学研究和技术开发机构、高等学校"
+    (decode := art22FacilityMapping.decodeWrapped "有条件的可以")
+    (prerequisites := ["有条件的"])
+
+/-- 第35条前段：科普产品、服务和信息应当具有合法性、科学性义务。 -/
+@[legal_model, legal_non_action] inductive Art35QualityDuty where
+  | lawfulAndScientificContent
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35DutyScope : LegalModel (List Art35QualityDuty) :=
+  ⟨contents.reading, [.lawfulAndScientificContent]⟩
+
+@[legal_model] def art35DutyMapping : LegalModel.EnumerationMapping art35DutyScope :=
+  art35DutyScope.mapSingle
+    "组织和个人提供的科普产品和服务、发布的科普信息应当具有合法性、科学性，不得有虚假错误的内容"
+
+@[norm_projection] def art35DutyProjection : LegalModel.EnumerationProjection art35DutyScope :=
+  art35DutyMapping.statement .duty "组织和个人"
+    (decode := art35DutyMapping.decodeWrapped "组织和个人" "，不得有虚假错误的内容")
+
+/-- 第35条后段：不得有虚假错误内容禁令。 -/
+@[legal_model, legal_non_action] inductive Art35NoFalseRule where
+  | noFalseOrErroneousContent
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35NoFalseScope : LegalModel (List Art35NoFalseRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 35) "1"
+    "不得有虚假错误的内容。").literalModel
+    "科普产品、服务和信息不得有虚假错误的内容。"
+    "对应第35条禁止分句。"
+    [.noFalseOrErroneousContent]
+
+@[legal_model] def art35NoFalseMapping : LegalModel.EnumerationMapping art35NoFalseScope :=
+  art35NoFalseScope.mapSingle "不得有虚假错误的内容"
+
+@[norm_projection] def art35NoFalseProjection :
+    LegalModel.EnumerationProjection art35NoFalseScope :=
+  art35NoFalseMapping.statement .prohibition "组织和个人"
+
+/-- 第36条第1款前句：国家加强科普信息发布和传播的监测与评估义务。 -/
+@[legal_model, legal_non_action] inductive Art36p1MonitorDuty where
+  | monitorAndEvaluateInfoSpread
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36p1MonitorScope : LegalModel (List Art36p1MonitorDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 36) "1"
+    "国家加强对科普信息发布和传播的监测与评估。").literalModel
+    "国家加强对科普信息发布和传播的监测与评估。"
+    "对应第36条第1款第1句。"
+    [.monitorAndEvaluateInfoSpread]
+
+@[legal_model] def art36p1MonitorMapping : LegalModel.EnumerationMapping art36p1MonitorScope :=
+  art36p1MonitorScope.mapSingle "国家加强对科普信息发布和传播的监测与评估"
+
+@[norm_projection] def art36p1MonitorProjection :
+    LegalModel.EnumerationProjection art36p1MonitorScope :=
+  art36p1MonitorMapping.statement .duty "国家"
+    (decode := art36p1MonitorMapping.decodeWrapped "国家")
+
+/-- 第36条第1款后句：主管部门按职责分工及时澄清和纠正虚假错误信息义务。 -/
+@[legal_model, legal_non_action] inductive Art36p1ClarifyDuty where
+  | clarifyAndCorrectFalseInfo
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36p1ClarifyScope : LegalModel (List Art36p1ClarifyDuty) :=
+  ⟨clarification.reading, [.clarifyAndCorrectFalseInfo]⟩
+
+@[legal_model] def art36p1ClarifyMapping : LegalModel.EnumerationMapping art36p1ClarifyScope :=
+  art36p1ClarifyScope.mapSingle
+    "对传播范围广、社会危害大的虚假错误信息，科学技术或者有关主管部门应当按照职责分工及时予以澄清和纠正"
+
+@[norm_projection] def art36p1ClarifyProjection :
+    LegalModel.EnumerationProjection art36p1ClarifyScope :=
+  art36p1ClarifyMapping.statement .duty "科学技术或者有关主管部门"
+    (decode := art36p1ClarifyMapping.decodeExact
+      "对传播范围广、社会危害大的虚假错误信息及时予以澄清和纠正"
+      "对传播范围广、社会危害大的虚假错误信息，科学技术或者有关主管部门应当按照职责分工及时予以澄清和纠正")
+    (prerequisites := ["传播范围广、社会危害大的虚假错误信息"])
+    (proceduralTiming := some "及时")
+
+/-- 第36条第2款网络服务提供者发现用户传播虚假错误信息立即处置义务。 -/
+@[legal_model, legal_non_action] inductive Art36p2ContainDuty where
+  | containFalseInfoSpreadImmediately
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36p2Scope : LegalModel (List Art36p2ContainDuty) :=
+  ⟨containment.reading, [.containFalseInfoSpreadImmediately]⟩
+
+@[legal_model] def art36p2Mapping : LegalModel.EnumerationMapping art36p2Scope :=
+  art36p2Scope.mapSingle "网络服务提供者发现用户传播虚假错误信息的，应当立即采取处置措施，防止信息扩散"
+
+@[norm_projection] def art36p2Projection : LegalModel.EnumerationProjection art36p2Scope :=
+  art36p2Mapping.statement .duty "网络服务提供者"
+    (decode := art36p2Mapping.decodeWrapped "网络服务提供者发现用户传播虚假错误信息的，应当")
+    (prerequisites := ["发现用户传播虚假错误信息"])
+    (proceduralTiming := some "立即")
+
+/-- 第40条第1款科学技术人员和教师积极参与和支持科普活动义务。 -/
+@[legal_model, legal_non_action] inductive Art40p1Duty where
+  | participateAndSupportSciencePop
+  deriving DecidableEq, Repr
+
+@[legal_model] def art40p1Scope : LegalModel (List Art40p1Duty) :=
+  ⟨participants.reading, [.participateAndSupportSciencePop]⟩
+
+@[legal_model] def art40p1Mapping : LegalModel.EnumerationMapping art40p1Scope :=
+  art40p1Scope.mapSingle "科学技术人员和教师应当发挥自身优势和专长，积极参与和支持科普活动"
+
+@[norm_projection] def art40p1Projection : LegalModel.EnumerationProjection art40p1Scope :=
+  art40p1Mapping.statement .duty "科学技术人员和教师"
+    (decode := art40p1Mapping.decodeWrapped "科学技术人员和教师应当")
+
+/-- 第40条第2款科技领军人才和团队带头开展科普义务。 -/
+@[legal_model, legal_non_action] inductive Art40p2Duty where
+  | leadSciencePopActivities
+  deriving DecidableEq, Repr
+
+@[legal_model] def art40p2Scope : LegalModel (List Art40p2Duty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 40) "2"
+    "科技领军人才和团队应当发挥表率作用，带头开展科普。").literalModel
+    "科技领军人才和团队应当发挥表率作用，带头开展科普。"
+    "对应第40条第2款。"
+    [.leadSciencePopActivities]
+
+@[legal_model] def art40p2Mapping : LegalModel.EnumerationMapping art40p2Scope :=
+  art40p2Scope.mapSingle "科技领军人才和团队应当发挥表率作用，带头开展科普"
+
+@[norm_projection] def art40p2Projection : LegalModel.EnumerationProjection art40p2Scope :=
+  art40p2Mapping.statement .duty "科技领军人才和团队"
+    (decode := art40p2Mapping.decodeWrapped "科技领军人才和团队应当")
+
+/-- 第40条第3款鼓励和支持老年科学技术人员积极参与科普工作。 -/
+@[legal_model, legal_non_action] inductive Art40p3Purpose where
+  | encourageSeniorScientists
+  deriving DecidableEq, Repr
+
+@[legal_model] def art40p3Scope : LegalModel (List Art40p3Purpose) :=
+  ⟨encouragement.reading, [.encourageSeniorScientists]⟩
+
+@[legal_model] def art40p3Mapping : LegalModel.EnumerationMapping art40p3Scope :=
+  art40p3Scope.mapSingle "鼓励和支持老年科学技术人员积极参与科普工作"
+
+@[norm_projection] def art40p3Projection : LegalModel.EnumerationProjection art40p3Scope :=
+  art40p3Mapping.statement .purpose "国家"
+
+/-- 第44条第1款各级人民政府将科普经费列入本级预算并完善投入保障机制义务。 -/
+@[legal_model, legal_non_action] inductive Art44p1BudgetDuty where
+  | includeSciencePopInBudget
+  deriving DecidableEq, Repr
+
+@[legal_model] def art44p1Scope : LegalModel (List Art44p1BudgetDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 44) "1"
+    "各级人民政府应当将科普经费列入本级预算，完善科普投入经费保障机制，逐步提高科普投入水平，保障科普工作顺利开展。").literalModel
+    "各级人民政府应当将科普经费列入本级预算并逐步提高科普投入水平。"
+    "对应第44条第1款。"
+    [.includeSciencePopInBudget]
+
+@[legal_model] def art44p1Mapping : LegalModel.EnumerationMapping art44p1Scope :=
+  art44p1Scope.mapSingle
+    "各级人民政府应当将科普经费列入本级预算，完善科普投入经费保障机制，逐步提高科普投入水平，保障科普工作顺利开展"
+
+@[norm_projection] def art44p1Projection : LegalModel.EnumerationProjection art44p1Scope :=
+  art44p1Mapping.statement .duty "各级人民政府"
+    (decode := art44p1Mapping.decodeWrapped "各级人民政府应当")
+
+/-- 第44条第2款各级人民政府有关部门根据需要安排经费支持科普工作义务。 -/
+@[legal_model, legal_non_action] inductive Art44p2DeptDuty where
+  | arrangeDepartmentalFunding
+  deriving DecidableEq, Repr
+
+@[legal_model] def art44p2Scope : LegalModel (List Art44p2DeptDuty) :=
+  ⟨department.reading, [.arrangeDepartmentalFunding]⟩
+
+@[legal_model] def art44p2Mapping : LegalModel.EnumerationMapping art44p2Scope :=
+  art44p2Scope.mapSingle "各级人民政府有关部门应当根据需要安排经费支持科普工作"
+
+@[norm_projection] def art44p2Projection : LegalModel.EnumerationProjection art44p2Scope :=
+  art44p2Mapping.statement .duty "各级人民政府有关部门"
+    (decode := art44p2Mapping.decodeWrapped "各级人民政府有关部门应当")
+    (prerequisites := ["根据需要"])
+
+/-- 第46条第1款各级人民政府支持科普场馆设施建设并开展运营绩效评估义务。 -/
+@[legal_model, legal_non_action] inductive Art46p1SupportDuty where
+  | supportVenuesAndEvaluatePerformance
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p1Scope : LegalModel (List Art46p1SupportDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 46) "1"
+    "各级人民政府应当对符合规划的科普场馆、设施建设给予支持，开展财政性资金资助的科普场馆运营绩效评估，保障科普场馆有效运行。").literalModel
+    "各级人民政府应当支持符合规划的科普场馆设施建设并开展财政资助场馆运营绩效评估。"
+    "对应第46条第1款。"
+    [.supportVenuesAndEvaluatePerformance]
+
+@[legal_model] def art46p1Mapping : LegalModel.EnumerationMapping art46p1Scope :=
+  art46p1Scope.mapSingle
+    "各级人民政府应当对符合规划的科普场馆、设施建设给予支持，开展财政性资金资助的科普场馆运营绩效评估，保障科普场馆有效运行"
+
+@[norm_projection] def art46p1Projection : LegalModel.EnumerationProjection art46p1Scope :=
+  art46p1Mapping.statement .duty "各级人民政府"
+    (decode := art46p1Mapping.decodeWrapped "各级人民政府应当")
+    (prerequisites := ["符合规划的科普场馆、设施建设"])
+
+/-- 第46条第2款前段：政府投资建设的科普场馆运行与开放义务。 -/
+@[legal_model, legal_non_action] inductive Art46p2VenueDuty where
+  | operateAndOpenPublicVenue
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p2VenueScope : LegalModel (List Art46p2VenueDuty) :=
+  ⟨venue.reading, [.operateAndOpenPublicVenue]⟩
+
+@[legal_model] def art46p2VenueMapping : LegalModel.EnumerationMapping art46p2VenueScope :=
+  art46p2VenueScope.mapSingle
+    "政府投资建设的科普场馆，应当配备必要的专职人员，常年向公众开放，对青少年实行免费或者优惠，并不得擅自改为他用"
+
+@[norm_projection] def art46p2VenueProjection :
+    LegalModel.EnumerationProjection art46p2VenueScope :=
+  art46p2VenueMapping.statement .duty "政府投资建设的科普场馆"
+    (decode := art46p2VenueMapping.decodeWrapped "政府投资建设的科普场馆，应当")
+    (prerequisites := ["政府投资建设的科普场馆"])
+    (proceduralTiming := some "常年")
+
+/-- 第46条第2款后段：经费困难时政府根据需要予以补贴许可。 -/
+@[legal_model, legal_non_action] inductive Art46p2SubsidyPerm where
+  | subsidizeVenueOperation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p2SubsidyScope : LegalModel (List Art46p2SubsidyPerm) :=
+  ⟨subsidy.reading, [.subsidizeVenueOperation]⟩
+
+@[legal_model] def art46p2SubsidyMapping : LegalModel.EnumerationMapping art46p2SubsidyScope :=
+  art46p2SubsidyScope.mapSingle "经费困难的，政府可以根据需要予以补贴，使其正常运行"
+
+@[norm_projection] def art46p2SubsidyProjection :
+    LegalModel.EnumerationProjection art46p2SubsidyScope :=
+  art46p2SubsidyMapping.statement .permission "政府"
+    (decode := art46p2SubsidyMapping.decodeWrapped "经费困难的，政府")
+    (prerequisites := ["经费困难的政府投资建设的科普场馆"])
+
+/-- 第46条第3款尚无条件建立科普场馆的地方利用现有设施开展科普义务。 -/
+@[legal_model, legal_non_action] inductive Art46p3ExistingDuty where
+  | utilizeExistingFacilitiesForSciencePop
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p3Scope : LegalModel (List Art46p3ExistingDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 46) "3"
+    "尚无条件建立科普场馆的地方，应当利用现有的科技、教育、文化、旅游、医疗卫生、体育、交通运输、应急等设施开展科普，并设立科普画廊、橱窗等。").literalModel
+    "尚无条件建立科普场馆的地方应当利用现有公共设施开展科普并设立科普画廊、橱窗等。"
+    "对应第46条第3款。"
+    [.utilizeExistingFacilitiesForSciencePop]
+
+@[legal_model] def art46p3Mapping : LegalModel.EnumerationMapping art46p3Scope :=
+  art46p3Scope.mapSingle
+    "尚无条件建立科普场馆的地方，应当利用现有的科技、教育、文化、旅游、医疗卫生、体育、交通运输、应急等设施开展科普，并设立科普画廊、橱窗等"
+
+@[norm_projection] def art46p3Projection : LegalModel.EnumerationProjection art46p3Scope :=
+  art46p3Mapping.statement .duty "尚无条件建立科普场馆的地方"
+    (decode := art46p3Mapping.decodeWrapped "尚无条件建立科普场馆的地方，应当")
+    (prerequisites := ["尚无条件建立科普场馆的地方"])
+
+/-- 第47条第1款国家建设完善开放共享的国家科普资源库和公共服务平台义务。 -/
+@[legal_model, legal_non_action] inductive Art47p1PlatformDuty where
+  | buildNationalSciencePopPlatform
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p1Scope : LegalModel (List Art47p1PlatformDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 47) "1"
+    "国家建设完善开放、共享的国家科普资源库和科普资源公共服务平台，推动全社会科普资源共建共享。").literalModel
+    "国家建设完善开放、共享的国家科普资源库和公共服务平台并推动共建共享。"
+    "对应第47条第1款。"
+    [.buildNationalSciencePopPlatform]
+
+@[legal_model] def art47p1Mapping : LegalModel.EnumerationMapping art47p1Scope :=
+  art47p1Scope.mapSingle
+    "国家建设完善开放、共享的国家科普资源库和科普资源公共服务平台，推动全社会科普资源共建共享"
+
+@[norm_projection] def art47p1Projection : LegalModel.EnumerationProjection art47p1Scope :=
+  art47p1Mapping.statement .duty "国家"
+    (decode := art47p1Mapping.decodeWrapped "国家")
+
+/-- 第47条第2款财政设立机构有条件向公众开放科技基础设施和科技资源义务。 -/
+@[legal_model, legal_non_action] inductive Art47p2OpenDuty where
+  | openScienceFacilitiesAndResources
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p2Scope : LegalModel (List Art47p2OpenDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 47) "2"
+    "利用财政性资金设立的科学研究和技术开发机构、高等学校、职业学校，有条件的应当向公众开放科技基础设施和科技资源，为公众了解、认识、参与科学研究活动提供便利。").literalModel
+    "利用财政性资金设立的科研机构、高等学校、职业学校有条件的应当向公众开放科技基础设施和资源。"
+    "对应第47条第2款。"
+    [.openScienceFacilitiesAndResources]
+
+@[legal_model] def art47p2Mapping : LegalModel.EnumerationMapping art47p2Scope :=
+  art47p2Scope.mapSingle
+    "利用财政性资金设立的科学研究和技术开发机构、高等学校、职业学校，有条件的应当向公众开放科技基础设施和科技资源，为公众了解、认识、参与科学研究活动提供便利"
+
+@[norm_projection] def art47p2Projection : LegalModel.EnumerationProjection art47p2Scope :=
+  art47p2Mapping.statement .duty "利用财政性资金设立的科学研究和技术开发机构、高等学校、职业学校"
+    (decode := art47p2Mapping.decodeWrapped
+      "利用财政性资金设立的科学研究和技术开发机构、高等学校、职业学校，有条件的应当")
+    (prerequisites := ["有条件的"])
+
+/-- 第51条财政性资金科技计划项目合理设置科普工作任务义务（涉密项目除外）。 -/
+@[legal_model, legal_non_action] inductive Art51ProjectDuty where
+  | setSciencePopTasksInFundedProjects
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51Scope : LegalModel (List Art51ProjectDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_017", "2024-12-25"⟩ (.ordinary 51) "1"
+    "利用财政性资金设立科学技术计划项目，除涉密项目外，应当结合任务需求，合理设置科普工作任务，充分发挥社会效益。").literalModel
+    "利用财政性资金设立科学技术计划项目除涉密项目外应当结合任务需求合理设置科普工作任务。"
+    "对应第51条。"
+    [.setSciencePopTasksInFundedProjects]
+
+@[legal_model] def art51Mapping : LegalModel.EnumerationMapping art51Scope :=
+  art51Scope.mapSingle
+    "利用财政性资金设立科学技术计划项目，除涉密项目外，应当结合任务需求，合理设置科普工作任务，充分发挥社会效益"
+
+@[norm_projection] def art51Projection : LegalModel.EnumerationProjection art51Scope :=
+  art51Mapping.statement .duty "利用财政性资金设立科学技术计划项目的单位"
+    (decode := art51Mapping.decodeWrapped "利用财政性资金设立科学技术计划项目，除涉密项目外，应当")
+    (prerequisites := ["利用财政性资金设立科学技术计划项目", "非涉密项目"])
+    (exceptions := ["涉密项目"])
 
 end CnLaw.Semantics.SciencePopularization
