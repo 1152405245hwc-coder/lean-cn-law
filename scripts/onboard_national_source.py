@@ -124,8 +124,9 @@ def _read_from_git_mirror(mirror: Path, mirror_path: str, is_unnumbered: bool) -
         raise ValueError(f"Expected china-law commit {COMMIT}, found {head}")
 
     if is_unnumbered:
-        blob = subprocess.check_output([*git, "show", f"{COMMIT}:{mirror_path}"], env=env)
-        return {Path(mirror_path).name: blob}
+        target_spec = mirror_path if mirror_path.endswith(".md") else f"{mirror_path}/全文.md"
+        blob = subprocess.check_output([*git, "show", f"{COMMIT}:{target_spec}"], env=env)
+        return {Path(target_spec).name: blob}
 
     tree = subprocess.check_output([*git, "ls-tree", "-z", f"{COMMIT}:{mirror_path}"], env=env)
     objects: dict[str, bytes] = {}
@@ -137,7 +138,11 @@ def _read_from_git_mirror(mirror: Path, mirror_path: str, is_unnumbered: bool) -
             raise ValueError(f"{mirror_path}: unsupported Git tree entry {name!r}")
         if name == "目录.md":
             continue
-        if name != "README.md" and not statute_catalog.ARTICLE.fullmatch(name):
+        if (
+            name not in {"README.md", "序言.md"}
+            and not statute_catalog.ARTICLE.fullmatch(name)
+            and not re.fullmatch(r"附件\d+\.md", name)
+        ):
             raise ValueError(f"{mirror_path}: unexpected mirror member {name!r}")
         if name in objects:
             raise ValueError(f"{mirror_path}: duplicate mirror member {name!r}")
@@ -174,7 +179,11 @@ def _read_from_input_path(input_path: Path, is_unnumbered: bool) -> dict[str, by
             raise ValueError(f"Unsupported non-regular file in input directory: {entry}")
         if entry.name == "目录.md":
             continue
-        if entry.name != "README.md" and not statute_catalog.ARTICLE.fullmatch(entry.name):
+        if (
+            entry.name not in {"README.md", "序言.md"}
+            and not statute_catalog.ARTICLE.fullmatch(entry.name)
+            and not re.fullmatch(r"附件\d+\.md", entry.name)
+        ):
             raise ValueError(f"Unexpected file in input directory: {entry.name}")
         files[entry.name] = entry.read_bytes()
     return files
@@ -218,9 +227,10 @@ def _read_from_pinned_fetch(
     if meta.get("is_unnumbered_body", False):
         if len(rel_paths) != 1:
             raise ValueError(f"{meta['law_id']}: expected single decision mirror path, got {rel_paths}")
-        data = fetch_one(rel_paths[0])
+        target_rel = rel_paths[0] if rel_paths[0].endswith(".md") else f"{rel_paths[0]}/全文.md"
+        data = fetch_one(target_rel)
         assert data is not None
-        return {Path(rel_paths[0]).name: data}
+        return {Path(target_rel).name: data}
 
     files: dict[str, bytes] = {}
     readme_data = fetch_one(f"{meta['mirror_path']}/README.md", optional=True)
@@ -231,7 +241,65 @@ def _read_from_pinned_fetch(
         data = fetch_one(rel_path)
         assert data is not None
         files[name] = data
+
+    expected_sha = meta.get("sha256")
+
+    def _current_body_digest() -> str:
+        pairs = [
+            (n, hashlib.sha256(b).hexdigest())
+            for n, b in sorted(files.items())
+            if n != "README.md"
+        ]
+        return statute_catalog.instrument_body_digest(pairs)
+
+    if expected_sha and _current_body_digest() != expected_sha:
+        preamble_data = fetch_one(f"{meta['mirror_path']}/序言.md", optional=True)
+        if preamble_data is not None:
+            files["序言.md"] = preamble_data
+        annex_idx = 1
+        while _current_body_digest() != expected_sha and annex_idx <= 20:
+            annex_name = f"附件{annex_idx}.md"
+            annex_data = fetch_one(f"{meta['mirror_path']}/{annex_name}", optional=True)
+            if annex_data is None:
+                break
+            files[annex_name] = annex_data
+            annex_idx += 1
     return dict(sorted(files.items()))
+
+
+def _is_title_only_markdown(raw: bytes) -> bool:
+    """Return True if a Markdown file has no substantive text outside headings/blank lines."""
+    text = raw.decode("utf-8", errors="replace")
+    if "<!-- INFO END -->" in text:
+        text = text.split("<!-- INFO END -->", 1)[1]
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#"):
+            return False
+    return True
+
+
+def find_title_only_markdown_files(files: dict[str, bytes]) -> list[str]:
+    """Return sorted filenames (excluding README.md) that contain only Markdown headings/whitespace."""
+    return sorted(
+        name
+        for name, data in files.items()
+        if name.endswith(".md") and name != "README.md" and _is_title_only_markdown(data)
+    )
+
+
+def find_title_only_corpus_files(root: Path = ROOT) -> list[str]:
+    """Scan onboarded corpus/national/* Markdown body files and return title-only relative paths."""
+    nat_dir = root / "corpus/national"
+    if not nat_dir.is_dir():
+        return []
+    found: list[str] = []
+    for path in sorted(nat_dir.rglob("*.md")):
+        if path.name == "README.md":
+            continue
+        if _is_title_only_markdown(path.read_bytes()):
+            found.append(path.relative_to(root).as_posix())
+    return found
 
 
 def _load_mirror_lock(root: Path) -> dict[str, dict]:
@@ -1069,7 +1137,12 @@ def onboard_statute(
         else:
             _, info_sep, after_info = raw_blob.partition(b"<!-- INFO END -->\n")
             decision_body = after_info if info_sep else raw_blob
-        if hashlib.sha256(decision_body).hexdigest() != meta["sha256"]:
+        decision_sha = hashlib.sha256(decision_body).hexdigest()
+        matches_decision = decision_sha == meta["sha256"] or (
+            not str(meta.get("mirror_path", "")).endswith(".md")
+            and statute_catalog.instrument_body_digest([("全文.md", decision_sha)]) == meta["sha256"]
+        )
+        if not matches_decision:
             raise ValueError(
                 f"{law_id}: decision body SHA-256 mismatch against pinned catalog {meta['sha256']}"
             )
@@ -1107,9 +1180,10 @@ def onboard_statute(
     else:
         pins = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(raw_files.items())}
         body_pairs = [(name, pins[name]) for name in sorted(pins) if name != "README.md"]
-        if len(body_pairs) != meta["article_count"]:
+        article_file_count = sum(1 for name, _ in body_pairs if statute_catalog.ARTICLE.fullmatch(name))
+        if article_file_count != meta["article_count"]:
             raise ValueError(
-                f"{law_id}: article file count {len(body_pairs)} != catalog {meta['article_count']}"
+                f"{law_id}: article file count {article_file_count} != catalog {meta['article_count']}"
             )
         actual_digest = statute_catalog.instrument_body_digest(body_pairs)
         if not official_override and actual_digest != meta["sha256"]:
@@ -1227,14 +1301,21 @@ def onboard_statute(
         expected_article_count=len(articles),
     )
 
+    title_only_files = find_title_only_markdown_files(
+        {rel.name: data for rel, data in files_to_write.items()}
+    )
+
     if dry_run:
-        return {
+        dry_res: dict[str, object] = {
             "law_id": law_id,
             "status": "verified_dry_run",
             "articles": len(articles),
             "edition": resolved_edition,
             "register_existing_only": register_existing_only,
         }
+        if title_only_files:
+            dry_res["title_only_files"] = title_only_files
+        return dry_res
 
     law_dir = resolved_root / "corpus/national" / law_id
     new_law_rel_files = {
@@ -1358,13 +1439,16 @@ def onboard_statute(
             ) from exc
         raise
 
-    return {
+    result: dict[str, object] = {
         "law_id": law_id,
         "status": "registered_existing" if register_existing_only else "onboarded",
         "articles": len(verified_articles),
         "edition": resolved_edition,
         "manifest": complete_ref["manifest"],
     }
+    if title_only_files:
+        result["title_only_files"] = title_only_files
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -1397,7 +1481,15 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     if args.verify_existing:
         count = verify_corpus_national_tree(root)
-        print(f"Verified {count} corpus/national statute(s).")
+        title_only = find_title_only_corpus_files(root)
+        if title_only:
+            print(
+                f"Verified {count} corpus/national statute(s) "
+                f"(note: {len(title_only)} title-only mirror file(s) excluded from complete-text claims: "
+                f"{', '.join(title_only)})."
+            )
+        else:
+            print(f"Verified {count} corpus/national statute(s).")
         return 0
 
     statutes_by_id = norm_verify_registrations._load_national_statutes(root)

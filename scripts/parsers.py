@@ -570,7 +570,8 @@ def parse_unnumbered_decision(law_id: str, path: pathlib.Path, rel_source: str) 
     for i, line in enumerate(lines[markers[0] + 1:], markers[0] + 2):
         if APPENDIX_STOP_RE.match(line):
             break
-        if line.strip():
+        stripped = line.strip()
+        if stripped and not stripped.startswith("#"):
             paras.append(Paragraph(len(paras) + 1, line, line_no=i))
     if not paras:
         raise ValueError(f"No decision body in {path}")

@@ -640,10 +640,15 @@ def _load_dedicated_source_articles(
         parser_name = row.get("parser")
         if meta and meta.get("is_unnumbered_body") and source.get("sha256") == meta["sha256"]:
             # The manifest hashes the entire Markdown file. The national catalog
-            # independently pins the original bytes after the generated header.
+            # independently pins the original bytes after the generated header
+            # (or instrument_body_digest([("全文.md", sha256(body))]) for directory-backed 全文.md bodies).
             _, marker, body = raw.partition(b"\n<!-- INFO END -->\n")
-            if (parser_name != "unnumbered_decision" or not marker
-                    or hashlib.sha256(body).hexdigest() != meta["sha256"]):
+            body_sha = hashlib.sha256(body).hexdigest()
+            matches_catalog = body_sha == meta["sha256"] or (
+                not str(meta.get("mirror_path", "")).endswith(".md")
+                and statute_catalog.instrument_body_digest([("全文.md", body_sha)]) == meta["sha256"]
+            )
+            if parser_name != "unnumbered_decision" or not marker or not matches_catalog:
                 raise ValueError(f"{target}: decision body SHA-256 mismatch against pinned catalog")
         if parser_name in parsers.UNNUMBERED_PARSERS:
             articles = parsers.UNNUMBERED_PARSERS[parser_name](source["law"], target, rel_source)
