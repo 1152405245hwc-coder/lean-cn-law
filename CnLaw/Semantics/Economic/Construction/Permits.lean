@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.TimePeriod
 
@@ -333,5 +334,308 @@ example :
         (x.source.provision.article, x.source.provision.paragraph)) =
       [(7, "1"), (9, "1"), (10, "1"), (10, "2"), (11, "1"), (34, "3"),
        (35, "1"), (35, "2"), (45, "1"), (75, "1")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第7、9至11、34、35、45、75条） -/
+
+@[legal_model, legal_non_action] inductive PermitRuleClause where
+  | art7p1ApplyConstructionPermit
+  | art7p2ExemptApprovedReport
+  | art9StartAndRequestExtension
+  | art9ExtensionLimits
+  | art9PermitAutoLapse
+  | art10p1SuspensionNoticeAndCare
+  | art10p2ResumptionNoticeAndCheck
+  | art11ApprovedReportDuties
+  | art34p1SupervisionScopeDuty
+  | art34p2ObjectiveImpartialDuty
+  | art34p4ForbidTransferBusiness
+  | art35p1BreachCompensation
+  | art35p2CollusionJointLiability
+  | art45EnterpriseSiteSafety
+  | art45GeneralContractorSiteSafety
+  | art45SubcontractorObeySafety
+  | art75WarrantyBreachSanction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art7p1Scope : LegalModel (List PermitRuleClause) :=
+  ⟨permit.reading, [.art7p1ApplyConstructionPermit]⟩
+
+@[legal_model] def art7p1Map : LegalModel.EnumerationMapping art7p1Scope :=
+  art7p1Scope.mapSingleExplicit
+    "建筑工程开工前，建设单位应当按照国家有关规定向工程所在地县级以上人民政府建设行政主管部门申请领取施工许可证；但是，国务院建设行政主管部门确定的限额以下的小型工程除外"
+    [.art7p1ApplyConstructionPermit]
+
+@[norm_projection] def art7p1Proj : LegalModel.EnumerationProjection art7p1Scope :=
+  art7p1Map.statement .duty "建设单位"
+    (decode := art7p1Map.decodeWrapped
+      "建筑工程开工前，建设单位应当按照国家有关规定"
+      "；但是，国务院建设行政主管部门确定的限额以下的小型工程除外")
+    (prerequisites := ["建筑工程开工前"])
+    (exceptions := ["国务院建设行政主管部门确定的限额以下的小型工程"])
+    (territorialScope := some "工程所在地县级以上人民政府建设行政主管部门")
+    (proceduralTiming := some "建筑工程开工前")
+
+@[legal_model] def art7p2Scope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 7) "2"
+    "按照国务院规定的权限和程序批准开工报告的建筑工程，不再领取施工许可证。").literalModel
+    "按照国务院规定的权限和程序批准开工报告的建筑工程，不再领取施工许可证。"
+    "对应第7条第2款获批开工报告免领施工许可证之独立路径。"
+    [.art7p2ExemptApprovedReport]
+
+@[legal_model] def art7p2Map : LegalModel.EnumerationMapping art7p2Scope :=
+  art7p2Scope.mapSingleExplicit "按照国务院规定的权限和程序批准开工报告的建筑工程，不再领取施工许可证" [.art7p2ExemptApprovedReport]
+
+@[norm_projection] def art7p2Proj : LegalModel.EnumerationProjection art7p2Scope :=
+  art7p2Map.statement .exemption "按照国务院规定的权限和程序批准开工报告的建筑工程的建设单位"
+    (decode := art7p2Map.decodeWrapped "按照国务院规定的权限和程序批准开工报告的建筑工程，")
+    (prerequisites := ["按照国务院规定的权限和程序批准开工报告的建筑工程"])
+
+@[legal_model] def art9ExtensionReqScope : LegalModel (List PermitRuleClause) :=
+  ⟨timelyStart.reading, [.art9StartAndRequestExtension]⟩
+
+@[legal_model] def art9ExtensionReqMap : LegalModel.EnumerationMapping art9ExtensionReqScope :=
+  art9ExtensionReqScope.mapSingleExplicit "因故不能按期开工的，应当向发证机关申请延期" [.art9StartAndRequestExtension]
+
+@[legal_model] def art9DutyScope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 9) "1"
+    "建设单位应当自领取施工许可证之日起三个月内开工。").literalModel
+    "建设单位应当自领取施工许可证之日起三个月内开工。"
+    "对应第9条首句三个月内开工义务（中句延期申请义务已由 art9ExtensionReqMap 映射）。"
+    [.art9StartAndRequestExtension]
+
+@[legal_model] def art9DutyMap : LegalModel.EnumerationMapping art9DutyScope :=
+  art9DutyScope.mapSingleExplicit "建设单位应当自领取施工许可证之日起三个月内开工" [.art9StartAndRequestExtension]
+
+@[norm_projection] def art9DutyProj : LegalModel.EnumerationProjection art9DutyScope :=
+  art9DutyMap.statement .duty "建设单位"
+    (decode := art9DutyMap.decodeExact
+      "自领取施工许可证之日起三个月内开工；因故不能按期开工的，向发证机关申请延期"
+      "建设单位应当自领取施工许可证之日起三个月内开工")
+    (prerequisites := ["领取施工许可证"])
+    (proceduralTiming := some "自领取施工许可证之日起三个月内")
+    (quantityConstraint := some "三个月")
+
+@[legal_model] def art9ProcScope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 9) "1"
+    "延期以两次为限，每次不超过三个月。").literalModel
+    "延期以两次为限，每次不超过三个月。"
+    "对应第9条延期次数与单次时限限制。"
+    [.art9ExtensionLimits]
+
+@[legal_model] def art9ProcMap : LegalModel.EnumerationMapping art9ProcScope :=
+  art9ProcScope.mapSingleExplicit "延期以两次为限，每次不超过三个月" [.art9ExtensionLimits]
+
+@[norm_projection] def art9ProcProj : LegalModel.EnumerationProjection art9ProcScope :=
+  art9ProcMap.statement .procedure "建设单位"
+    (prerequisites := ["因故不能按期开工", "申请延期"])
+    (quantityConstraint := some "两次；每次不超过三个月")
+
+@[legal_model] def art9EffectScope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 9) "1"
+    "既不开工又不申请延期或者超过延期时限的，施工许可证自行废止。").literalModel
+    "既不开工又不申请延期或者超过延期时限的，施工许可证自行废止。"
+    "对应第9条施工许可证自行废止法律后果。"
+    [.art9PermitAutoLapse]
+
+@[legal_model] def art9EffectMap : LegalModel.EnumerationMapping art9EffectScope :=
+  art9EffectScope.mapSingleExplicit "既不开工又不申请延期或者超过延期时限的，施工许可证自行废止" [.art9PermitAutoLapse]
+
+@[norm_projection] def art9EffectProj : LegalModel.EnumerationProjection art9EffectScope :=
+  art9EffectMap.statement .effect "建设单位"
+    (decode := art9EffectMap.decodeWrapped "既不开工又不申请延期或者超过延期时限的，")
+    (prerequisites := ["既不开工又不申请延期或者超过延期时限"])
+
+@[legal_model] def art10p1Scope : LegalModel (List PermitRuleClause) :=
+  ⟨timelyNotice.reading, [.art10p1SuspensionNoticeAndCare]⟩
+
+@[legal_model] def art10p1Map : LegalModel.EnumerationMapping art10p1Scope :=
+  art10p1Scope.mapSingleExplicit
+    "在建的建筑工程因故中止施工的，建设单位应当自中止施工之日起一个月内，向发证机关报告，并按照规定做好建筑工程的维护管理工作"
+    [.art10p1SuspensionNoticeAndCare]
+
+@[norm_projection] def art10p1Proj : LegalModel.EnumerationProjection art10p1Scope :=
+  art10p1Map.statement .duty "建设单位"
+    (decode := art10p1Map.decodeWrapped
+      "在建的建筑工程因故中止施工的，建设单位应当自中止施工之日起一个月内，")
+    (prerequisites := ["在建的建筑工程因故中止施工"])
+    (proceduralTiming := some "自中止施工之日起一个月内")
+    (quantityConstraint := some "一个月")
+
+@[legal_model] def art10p2Scope : LegalModel (List PermitRuleClause) :=
+  ⟨resumption.reading, [.art10p2ResumptionNoticeAndCheck]⟩
+
+@[legal_model] def art10p2Map : LegalModel.EnumerationMapping art10p2Scope :=
+  art10p2Scope.mapSingleExplicit
+    "建筑工程恢复施工时，应当向发证机关报告；中止施工满一年的工程恢复施工前，建设单位应当报发证机关核验施工许可证"
+    [.art10p2ResumptionNoticeAndCheck]
+
+@[norm_projection] def art10p2Proj : LegalModel.EnumerationProjection art10p2Scope :=
+  art10p2Map.statement .duty "建设单位"
+    (decode := art10p2Map.decodeExact
+      "向发证机关报告；中止施工满一年的工程恢复施工前，报发证机关核验施工许可证"
+      "建筑工程恢复施工时，应当向发证机关报告；中止施工满一年的工程恢复施工前，建设单位应当报发证机关核验施工许可证")
+    (prerequisites := ["建筑工程恢复施工"])
+    (proceduralTiming := some "恢复施工时；中止施工满一年恢复施工前")
+    (quantityConstraint := some "一年")
+
+@[legal_model] def art11Scope : LegalModel (List PermitRuleClause) :=
+  ⟨approvedReport.reading, [.art11ApprovedReportDuties]⟩
+
+@[legal_model] def art11Map : LegalModel.EnumerationMapping art11Scope :=
+  art11Scope.mapSingleExplicit
+    "按照国务院有关规定批准开工报告的建筑工程，因故不能按期开工或者中止施工的，应当及时向批准机关报告情况。因故不能按期开工超过六个月的，应当重新办理开工报告的批准手续"
+    [.art11ApprovedReportDuties]
+
+@[norm_projection] def art11Proj : LegalModel.EnumerationProjection art11Scope :=
+  art11Map.statement .duty "建设单位"
+    (decode := art11Map.decodeExact
+      "及时向批准机关报告情况；因故不能按期开工超过六个月的，重新办理开工报告的批准手续"
+      "按照国务院有关规定批准开工报告的建筑工程，因故不能按期开工或者中止施工的，应当及时向批准机关报告情况。因故不能按期开工超过六个月的，应当重新办理开工报告的批准手续")
+    (prerequisites := ["按照国务院有关规定批准开工报告的建筑工程", "因故不能按期开工或者中止施工"])
+    (proceduralTiming := some "及时；超过六个月")
+    (quantityConstraint := some "六个月")
+
+@[legal_model] def art34p1Scope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 34) "1"
+    "工程监理单位应当在其资质等级许可的监理范围内，承担工程监理业务。").literalModel
+    "工程监理单位应当在其资质等级许可的监理范围内，承担工程监理业务。"
+    "对应第34条第1款监理业务资质范围要求。"
+    [.art34p1SupervisionScopeDuty]
+
+@[legal_model] def art34p1Map : LegalModel.EnumerationMapping art34p1Scope :=
+  art34p1Scope.mapSingleExplicit "工程监理单位应当在其资质等级许可的监理范围内，承担工程监理业务" [.art34p1SupervisionScopeDuty]
+
+@[norm_projection] def art34p1Proj : LegalModel.EnumerationProjection art34p1Scope :=
+  art34p1Map.statement .duty "工程监理单位"
+    (decode := art34p1Map.decodeWrapped "工程监理单位应当")
+
+@[legal_model] def art34p2Scope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 34) "2"
+    "工程监理单位应当根据建设单位的委托，客观、公正地执行监理任务。").literalModel
+    "工程监理单位应当根据建设单位的委托，客观、公正地执行监理任务。"
+    "对应第34条第2款受托客观公正监理义务。"
+    [.art34p2ObjectiveImpartialDuty]
+
+@[legal_model] def art34p2Map : LegalModel.EnumerationMapping art34p2Scope :=
+  art34p2Scope.mapSingleExplicit "工程监理单位应当根据建设单位的委托，客观、公正地执行监理任务" [.art34p2ObjectiveImpartialDuty]
+
+@[norm_projection] def art34p2Proj : LegalModel.EnumerationProjection art34p2Scope :=
+  art34p2Map.statement .duty "工程监理单位"
+    (decode := art34p2Map.decodeWrapped "工程监理单位应当")
+
+@[legal_model] def art34p3ClauseScope : LegalModel (List Counterparty) :=
+  ⟨parties.reading, [.contractor, .materialSupplier, .componentSupplier, .equipmentSupplier]⟩
+
+@[legal_model] def art34p3ClauseMap : LegalModel.EnumerationMapping art34p3ClauseScope :=
+  art34p3ClauseScope.mapAtoms
+    [("工程监理单位与被监理工程的承包单位", .contractor),
+     ("以及建筑材料", .materialSupplier),
+     ("建筑构配件", .componentSupplier),
+     ("和设备供应单位不得有隶属关系或者其他利害关系", .equipmentSupplier)]
+
+theorem art34p3ClauseMap_decode_pinned :
+    art34p3ClauseMap.decode "工程监理单位与被监理工程的承包单位" = some [.contractor] ∧
+    art34p3ClauseMap.decode "以及建筑材料" = some [.materialSupplier] ∧
+    art34p3ClauseMap.decode "建筑构配件" = some [.componentSupplier] ∧
+    art34p3ClauseMap.decode "和设备供应单位不得有隶属关系或者其他利害关系" = some [.equipmentSupplier] := by
+  simp [art34p3ClauseMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art34p3Proj : LegalModel.EnumerationProjection art34p3ClauseScope :=
+  art34p3ClauseMap.statement .prohibition "工程监理单位"
+    (decode := fun text => do
+      guard (text == "与被监理工程的承包单位以及建筑材料、建筑构配件和设备供应单位有隶属关系或者其他利害关系")
+      return art34p3ClauseScope.expected)
+
+@[legal_model] def art34p4Scope : LegalModel (List PermitRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_029", "2019-04-23"⟩ (.ordinary 34) "4"
+    "工程监理单位不得转让工程监理业务。").literalModel
+    "工程监理单位不得转让工程监理业务。"
+    "对应第34条第4款禁止转让工程监理业务规范。"
+    [.art34p4ForbidTransferBusiness]
+
+@[legal_model] def art34p4Map : LegalModel.EnumerationMapping art34p4Scope :=
+  art34p4Scope.mapSingleExplicit "工程监理单位不得转让工程监理业务" [.art34p4ForbidTransferBusiness]
+
+@[norm_projection] def art34p4Proj : LegalModel.EnumerationProjection art34p4Scope :=
+  art34p4Map.statement .prohibition "工程监理单位"
+    (decode := art34p4Map.decodeWrapped "工程监理单位不得")
+
+@[legal_model] def art35p1Scope : LegalModel (List PermitRuleClause) :=
+  ⟨compensation.reading, [.art35p1BreachCompensation]⟩
+
+@[legal_model] def art35p1Map : LegalModel.EnumerationMapping art35p1Scope :=
+  art35p1Scope.mapSingleExplicit
+    "工程监理单位不按照委托监理合同的约定履行监理义务，对应当监督检查的项目不检查或者不按照规定检查，给建设单位造成损失的，应当承担相应的赔偿责任"
+    [.art35p1BreachCompensation]
+
+@[norm_projection] def art35p1Proj : LegalModel.EnumerationProjection art35p1Scope :=
+  art35p1Map.statement .penalty "工程监理单位"
+    (decode := art35p1Map.decodeWrapped
+      "工程监理单位不按照委托监理合同的约定履行监理义务，对应当监督检查的项目不检查或者不按照规定检查，给建设单位造成损失的，应当")
+    (prerequisites := ["不按照委托监理合同的约定履行监理义务，对应当监督检查的项目不检查或者不按照规定检查，给建设单位造成损失"])
+
+@[legal_model] def art35p2Scope : LegalModel (List PermitRuleClause) :=
+  ⟨joint.reading, [.art35p2CollusionJointLiability]⟩
+
+@[legal_model] def art35p2Map : LegalModel.EnumerationMapping art35p2Scope :=
+  art35p2Scope.mapSingleExplicit
+    "工程监理单位与承包单位串通，为承包单位谋取非法利益，给建设单位造成损失的，应当与承包单位承担连带赔偿责任"
+    [.art35p2CollusionJointLiability]
+
+@[norm_projection] def art35p2Proj : LegalModel.EnumerationProjection art35p2Scope :=
+  art35p2Map.statement .penalty "工程监理单位"
+    (decode := art35p2Map.decodeWrapped
+      "工程监理单位与承包单位串通，为承包单位谋取非法利益，给建设单位造成损失的，应当")
+    (prerequisites := ["与承包单位串通，为承包单位谋取非法利益，给建设单位造成损失"])
+
+@[legal_model] def art45EnterpriseScope : LegalModel (List PermitRuleClause) :=
+  ⟨safety.reading, [.art45EnterpriseSiteSafety]⟩
+
+@[legal_model] def art45EnterpriseMap : LegalModel.EnumerationMapping art45EnterpriseScope :=
+  art45EnterpriseScope.mapSingleExplicit "施工现场安全由建筑施工企业负责" [.art45EnterpriseSiteSafety]
+
+@[norm_projection] def art45EnterpriseProj : LegalModel.EnumerationProjection art45EnterpriseScope :=
+  art45EnterpriseMap.statement .duty "建筑施工企业"
+    (decode := art45EnterpriseMap.decodeExact "负责施工现场安全" "施工现场安全由建筑施工企业负责")
+    (paragraphRelations := [.duty, .duty, .duty])
+
+@[legal_model] def art45GeneralScope : LegalModel (List PermitRuleClause) :=
+  ⟨safety.reading, [.art45GeneralContractorSiteSafety]⟩
+
+@[legal_model] def art45GeneralMap : LegalModel.EnumerationMapping art45GeneralScope :=
+  art45GeneralScope.mapSingleExplicit "实行施工总承包的，由总承包单位负责" [.art45GeneralContractorSiteSafety]
+
+@[norm_projection] def art45GeneralProj : LegalModel.EnumerationProjection art45GeneralScope :=
+  art45GeneralMap.statement .duty "总承包单位"
+    (decode := art45GeneralMap.decodeExact "负责施工现场安全" "实行施工总承包的，由总承包单位负责")
+    (prerequisites := ["实行施工总承包的"])
+    (paragraphRelations := [.duty, .duty, .duty])
+
+@[legal_model] def art45SubScope : LegalModel (List PermitRuleClause) :=
+  ⟨safety.reading, [.art45SubcontractorObeySafety]⟩
+
+@[legal_model] def art45SubMap : LegalModel.EnumerationMapping art45SubScope :=
+  art45SubScope.mapSingleExplicit "分包单位向总承包单位负责，服从总承包单位对施工现场的安全生产管理" [.art45SubcontractorObeySafety]
+
+@[norm_projection] def art45SubProj : LegalModel.EnumerationProjection art45SubScope :=
+  art45SubMap.statement .duty "分包单位"
+    (decode := art45SubMap.decodeWrapped "分包单位")
+    (paragraphRelations := [.duty, .duty, .duty])
+
+@[legal_model] def art75Scope : LegalModel (List PermitRuleClause) :=
+  ⟨warranty.reading, [.art75WarrantyBreachSanction]⟩
+
+@[legal_model] def art75Map : LegalModel.EnumerationMapping art75Scope :=
+  art75Scope.mapSingleExplicit
+    "建筑施工企业违反本法规定，不履行保修义务或者拖延履行保修义务的，责令改正，可以处以罚款，并对在保修期内因屋顶、墙面渗漏、开裂等质量缺陷造成的损失，承担赔偿责任"
+    [.art75WarrantyBreachSanction]
+
+@[norm_projection] def art75Proj : LegalModel.EnumerationProjection art75Scope :=
+  art75Map.statement .penalty "建筑施工企业"
+    (decode := art75Map.decodeWrapped
+      "建筑施工企业违反本法规定，不履行保修义务或者拖延履行保修义务的，")
+    (prerequisites := ["违反本法规定，不履行保修义务或者拖延履行保修义务"])
+    (proceduralTiming := some "保修期内")
 
 end CnLaw.Semantics.Construction.Permits

@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Social.EmploymentPromotion.EqualRecruitment
 
 /-!
@@ -436,5 +437,353 @@ example :
     requirements.reading.supporting.map (fun s =>
         (s.source.provision.article, s.source.provision.paragraph)) =
       [(40, "1.1"), (40, "1.2"), (40, "1.3"), (40, "1.4")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 35、40、47、52、53、56、67 条） -/
+
+/-- 第 35、40、47、52、53、56、67 条规范分句与列举项。 -/
+@[legal_model, legal_non_action] inductive ServicesClause where
+  | art35Para1Stem
+  | art35Item1
+  | art35Item2
+  | art35Item3
+  | art35Item4
+  | art35Item5
+  | art35Item6
+  | art35Para2Quality
+  | art35Para2NoCommercial
+  | art35Para3Budget
+  | art40Para1Stem
+  | art40Item1
+  | art40Item2
+  | art40Item3
+  | art40Item4
+  | art40Para2RegisterThenPermit
+  | art40Para3UnlicensedBan
+  | art40Para4SpecialRules
+  | art47Para1GovtGuide
+  | art47Para2SchoolEnterprise
+  | art47Para3EnterpriseTraining
+  | art52Para1AssistanceSystem
+  | art52Para2Definition
+  | art52Para2ProvincialScope
+  | art53PriorityPlacement
+  | art53PostSubsidy
+  | art56Para1GovtEmployment
+  | art56Para2FamilyApply
+  | art56Para2AgencyOffer
+  | art67EducationFundPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35Para1StemModel : LegalModel (List ServicesClause) :=
+  services.reading.source.literalModel
+    "县级以上人民政府设立公共就业服务机构为劳动者免费提供六类服务。"
+    "仅核对第 35 条第 1 款统领句。"
+    [.art35Para1Stem]
+@[legal_model] def art35Para1StemMap : LegalModel.EnumerationMapping art35Para1StemModel :=
+  art35Para1StemModel.mapSingleExplicit "县级以上人民政府建立健全公共就业服务体系，设立公共就业服务机构，为劳动者免费提供下列服务" [.art35Para1Stem]
+@[norm_projection] def art35Para1StemProjection : LegalModel.EnumerationProjection art35Para1StemModel :=
+  art35Para1StemMap.statement .duty "县级以上人民政府"
+    (decode := art35Para1StemMap.decodeExact
+      "建立健全公共就业服务体系，设立公共就业服务机构，为劳动者免费提供就业政策法规咨询、职业供求信息发布、职业指导和职业介绍、就业援助、就业登记失业登记等事务以及其他公共就业服务"
+      "县级以上人民政府建立健全公共就业服务体系，设立公共就业服务机构，为劳动者免费提供下列服务")
+
+@[legal_model] def art35ItemsModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 35 "1"
+    "县级以上人民政府建立健全公共就业服务体系，设立公共就业服务机构，为劳动者免费提供下列服务：\n（一）就业政策法规咨询；\n（二）职业供求信息、市场工资指导价位信息和职业培训信息发布；\n（三）职业指导和职业介绍；\n（四）对就业困难人员实施就业援助；\n（五）办理就业登记、失业登记等事务；\n（六）其他公共就业服务。").literalModel
+    "第 35 条第 1 款六项列明免费公共就业服务内容。"
+    "核对第 35 条第 1 款全部六项全文。"
+    [.art35Item1, .art35Item2, .art35Item3, .art35Item4, .art35Item5, .art35Item6]
+@[legal_model] def art35ItemsMap : LegalModel.EnumerationMapping art35ItemsModel :=
+  art35ItemsModel.mapAtoms [
+    ("（一）就业政策法规咨询", .art35Item1),
+    ("（二）职业供求信息、市场工资指导价位信息和职业培训信息发布", .art35Item2),
+    ("（三）职业指导和职业介绍", .art35Item3),
+    ("（四）对就业困难人员实施就业援助", .art35Item4),
+    ("（五）办理就业登记、失业登记等事务", .art35Item5),
+    ("（六）其他公共就业服务", .art35Item6)
+  ]
+
+@[legal_model] def art35Para2QualityModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 35 "2" "公共就业服务机构应当不断提高服务的质量和效率").literalModel
+    "公共就业服务机构须不断提高服务的质量和效率。"
+    "仅核对第 35 条第 2 款前半。"
+    [.art35Para2Quality]
+@[legal_model] def art35Para2QualityMap : LegalModel.EnumerationMapping art35Para2QualityModel :=
+  art35Para2QualityModel.mapSingleExplicit "公共就业服务机构应当不断提高服务的质量和效率" [.art35Para2Quality]
+@[norm_projection] def art35Para2QualityProjection : LegalModel.EnumerationProjection art35Para2QualityModel :=
+  art35Para2QualityMap.statement .duty "公共就业服务机构"
+    (decode := art35Para2QualityMap.decodeExact
+      "不断提高服务的质量和效率"
+      "公共就业服务机构应当不断提高服务的质量和效率")
+
+@[legal_model] def art35Para2BanModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 35 "2" "不得从事经营性活动。").literalModel
+    "公共就业服务机构不得从事经营性活动。"
+    "仅核对第 35 条第 2 款后半。"
+    [.art35Para2NoCommercial]
+@[legal_model] def art35Para2BanMap : LegalModel.EnumerationMapping art35Para2BanModel :=
+  art35Para2BanModel.mapSingleExplicit "不得从事经营性活动" [.art35Para2NoCommercial]
+@[norm_projection] def art35Para2BanProjection : LegalModel.EnumerationProjection art35Para2BanModel :=
+  art35Para2BanMap.statement .prohibition "公共就业服务机构"
+    (decode := art35Para2BanMap.decodeExact "从事经营性活动" "不得从事经营性活动")
+
+@[legal_model] def art35Para3Model : LegalModel (List ServicesClause) :=
+  (family.source .v2015 35 "3" "公共就业服务经费纳入同级财政预算。").literalModel
+    "公共就业服务经费纳入同级财政预算。"
+    "仅核对第 35 条第 3 款。"
+    [.art35Para3Budget]
+@[legal_model] def art35Para3Map : LegalModel.EnumerationMapping art35Para3Model :=
+  art35Para3Model.mapSingleExplicit "公共就业服务经费纳入同级财政预算" [.art35Para3Budget]
+@[norm_projection] def art35Para3Projection : LegalModel.EnumerationProjection art35Para3Model :=
+  art35Para3Map.statement .other "各级人民政府"
+    (decode := art35Para3Map.decode)
+
+@[legal_model] def art40Para1StemModel : LegalModel (List ServicesClause) :=
+  requirements.reading.source.literalModel
+    "设立职业中介机构须具备第 40 条第 1 款列明的四项条件。"
+    "仅核对第 40 条第 1 款统领句。"
+    [.art40Para1Stem]
+@[legal_model] def art40Para1StemMap : LegalModel.EnumerationMapping art40Para1StemModel :=
+  art40Para1StemModel.mapSingleExplicit "设立职业中介机构应当具备下列条件" [.art40Para1Stem]
+@[norm_projection] def art40Para1StemProjection : LegalModel.EnumerationProjection art40Para1StemModel :=
+  art40Para1StemMap.statement .duty "设立职业中介机构的申请人"
+    (decode := art40Para1StemMap.decodeExact
+      "具备下列条件：有明确的章程和管理制度；有开展业务必备的固定场所、办公设施和一定数额的开办资金；有一定数量具备相应职业资格的专职工作人员；法律、法规规定的其他条件"
+      "设立职业中介机构应当具备下列条件")
+    (prerequisites := ["设立职业中介机构"])
+
+@[legal_model] def art40ItemsModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 40 "1"
+    "设立职业中介机构应当具备下列条件：\n（一）有明确的章程和管理制度；\n（二）有开展业务必备的固定场所、办公设施和一定数额的开办资金；\n（三）有一定数量具备相应职业资格的专职工作人员；\n（四）法律、法规规定的其他条件。").literalModel
+    "第 40 条第 1 款四项列明设立职业中介机构的条件。"
+    "核对第 40 条第 1 款全部四项全文。"
+    [.art40Item1, .art40Item2, .art40Item3, .art40Item4]
+@[legal_model] def art40ItemsMap : LegalModel.EnumerationMapping art40ItemsModel :=
+  art40ItemsModel.mapAtoms [
+    ("（一）有明确的章程和管理制度", .art40Item1),
+    ("（二）有开展业务必备的固定场所、办公设施和一定数额的开办资金", .art40Item2),
+    ("（三）有一定数量具备相应职业资格的专职工作人员", .art40Item3),
+    ("（四）法律、法规规定的其他条件", .art40Item4)
+  ]
+
+@[legal_model] def art40Para2Model : LegalModel (List ServicesClause) :=
+  sequenceTest.reading.source.literalModel
+    "设立职业中介机构须在工商部门办理登记后向劳动行政部门申请行政许可。"
+    "仅核对第 40 条第 2 款。"
+    [.art40Para2RegisterThenPermit]
+@[legal_model] def art40Para2Map : LegalModel.EnumerationMapping art40Para2Model :=
+  art40Para2Model.mapSingleExplicit "设立职业中介机构应当在工商行政管理部门办理登记后，向劳动行政部门申请行政许可" [.art40Para2RegisterThenPermit]
+@[norm_projection] def art40Para2Projection : LegalModel.EnumerationProjection art40Para2Model :=
+  art40Para2Map.statement .procedure "设立职业中介机构的申请人"
+    (decode := art40Para2Map.decodeExact
+      "在工商行政管理部门办理登记后，向劳动行政部门申请行政许可"
+      "设立职业中介机构应当在工商行政管理部门办理登记后，向劳动行政部门申请行政许可")
+    (prerequisites := ["设立职业中介机构"])
+    (proceduralTiming := some "办理登记后")
+
+@[legal_model] def art40Para3Model : LegalModel (List ServicesClause) :=
+  barred.reading.source.literalModel
+    "未经依法许可和登记的机构不得从事职业中介活动。"
+    "仅核对第 40 条第 3 款。"
+    [.art40Para3UnlicensedBan]
+@[legal_model] def art40Para3Map : LegalModel.EnumerationMapping art40Para3Model :=
+  art40Para3Model.mapSingleExplicit "未经依法许可和登记的机构，不得从事职业中介活动" [.art40Para3UnlicensedBan]
+@[norm_projection] def art40Para3Projection : LegalModel.EnumerationProjection art40Para3Model :=
+  art40Para3Map.statement .prohibition "未经依法许可和登记的机构"
+    (decode := art40Para3Map.decodeExact
+      "从事职业中介活动"
+      "未经依法许可和登记的机构，不得从事职业中介活动")
+
+@[legal_model] def art40Para4Model : LegalModel (List ServicesClause) :=
+  ordinary.reading.source.literalModel
+    "国家对外商投资及境外就业服务职业中介机构另有规定的依照其规定。"
+    "仅核对第 40 条第 4 款。"
+    [.art40Para4SpecialRules]
+@[legal_model] def art40Para4Map : LegalModel.EnumerationMapping art40Para4Model :=
+  art40Para4Model.mapSingleExplicit "国家对外商投资职业中介机构和向劳动者提供境外就业服务的职业中介机构另有规定的，依照其规定" [.art40Para4SpecialRules]
+@[norm_projection] def art40Para4Projection : LegalModel.EnumerationProjection art40Para4Model :=
+  art40Para4Map.statement .exemption "外商投资职业中介机构和向劳动者提供境外就业服务的职业中介机构"
+    (decode := art40Para4Map.decodeExact
+      "国家另有规定的，依照其规定"
+      "国家对外商投资职业中介机构和向劳动者提供境外就业服务的职业中介机构另有规定的，依照其规定")
+    (exceptions := ["国家另有规定"])
+
+@[legal_model] def art47Para1Model : LegalModel (List ServicesClause) :=
+  (family.source .v2015 47 "1"
+    "县级以上地方人民政府和有关部门根据市场需求和产业发展方向，鼓励、指导企业加强职业教育和培训。").literalModel
+    "县级以上地方人民政府和有关部门鼓励、指导企业加强职业教育和培训。"
+    "仅核对第 47 条第 1 款。"
+    [.art47Para1GovtGuide]
+@[legal_model] def art47Para1Map : LegalModel.EnumerationMapping art47Para1Model :=
+  art47Para1Model.mapSingleExplicit "县级以上地方人民政府和有关部门根据市场需求和产业发展方向，鼓励、指导企业加强职业教育和培训" [.art47Para1GovtGuide]
+@[norm_projection] def art47Para1Projection : LegalModel.EnumerationProjection art47Para1Model :=
+  art47Para1Map.statement .duty "县级以上地方人民政府和有关部门"
+    (decode := art47Para1Map.decodeExact
+      "鼓励、指导企业加强职业教育和培训"
+      "县级以上地方人民政府和有关部门根据市场需求和产业发展方向，鼓励、指导企业加强职业教育和培训")
+    (prerequisites := ["根据市场需求和产业发展方向"])
+
+@[legal_model] def art47Para2Model : LegalModel (List ServicesClause) :=
+  (family.source .v2015 47 "2"
+    "职业院校、职业技能培训机构与企业应当密切联系，实行产教结合，为经济建设服务，培养实用人才和熟练劳动者。").literalModel
+    "职业院校、培训机构与企业须密切联系实行产教结合培养人才。"
+    "仅核对第 47 条第 2 款。"
+    [.art47Para2SchoolEnterprise]
+@[legal_model] def art47Para2Map : LegalModel.EnumerationMapping art47Para2Model :=
+  art47Para2Model.mapSingleExplicit "职业院校、职业技能培训机构与企业应当密切联系，实行产教结合，为经济建设服务，培养实用人才和熟练劳动者" [.art47Para2SchoolEnterprise]
+@[norm_projection] def art47Para2Projection : LegalModel.EnumerationProjection art47Para2Model :=
+  art47Para2Map.statement .duty "职业院校、职业技能培训机构与企业"
+    (decode := art47Para2Map.decodeExact
+      "密切联系，实行产教结合，为经济建设服务，培养实用人才和熟练劳动者"
+      "职业院校、职业技能培训机构与企业应当密切联系，实行产教结合，为经济建设服务，培养实用人才和熟练劳动者")
+
+@[legal_model] def art47Para3Model : LegalModel (List ServicesClause) :=
+  trained.reading.source.literalModel
+    "企业须按国家规定提取职工教育经费并开展职业技能和继续教育培训。"
+    "仅核对第 47 条第 3 款。"
+    [.art47Para3EnterpriseTraining]
+@[legal_model] def art47Para3Map : LegalModel.EnumerationMapping art47Para3Model :=
+  art47Para3Model.mapSingleExplicit "企业应当按照国家有关规定提取职工教育经费，对劳动者进行职业技能培训和继续教育培训" [.art47Para3EnterpriseTraining]
+@[norm_projection] def art47Para3Projection : LegalModel.EnumerationProjection art47Para3Model :=
+  art47Para3Map.statement .duty "企业"
+    (decode := art47Para3Map.decodeExact
+      "按照国家有关规定提取职工教育经费，对劳动者进行职业技能培训和继续教育培训"
+      "企业应当按照国家有关规定提取职工教育经费，对劳动者进行职业技能培训和继续教育培训")
+
+@[legal_model] def art52Para1Model : LegalModel (List ServicesClause) :=
+  (family.source .v2015 52 "1"
+    "各级人民政府建立健全就业援助制度，采取税费减免、贷款贴息、社会保险补贴、岗位补贴等办法，通过公益性岗位安置等途径，对就业困难人员实行优先扶持和重点帮助。").literalModel
+    "各级人民政府建立健全就业援助制度对就业困难人员优先扶持和重点帮助。"
+    "仅核对第 52 条第 1 款。"
+    [.art52Para1AssistanceSystem]
+@[legal_model] def art52Para1Map : LegalModel.EnumerationMapping art52Para1Model :=
+  art52Para1Model.mapSingleExplicit
+    "各级人民政府建立健全就业援助制度，采取税费减免、贷款贴息、社会保险补贴、岗位补贴等办法，通过公益性岗位安置等途径，对就业困难人员实行优先扶持和重点帮助"
+    [.art52Para1AssistanceSystem]
+@[norm_projection] def art52Para1Projection : LegalModel.EnumerationProjection art52Para1Model :=
+  art52Para1Map.statement .duty "各级人民政府"
+    (decode := art52Para1Map.decodeExact
+      "建立健全就业援助制度，采取税费减免、贷款贴息、社会保险补贴、岗位补贴等办法，通过公益性岗位安置等途径，对就业困难人员实行优先扶持和重点帮助"
+      "各级人民政府建立健全就业援助制度，采取税费减免、贷款贴息、社会保险补贴、岗位补贴等办法，通过公益性岗位安置等途径，对就业困难人员实行优先扶持和重点帮助")
+
+@[legal_model] def art52Para2DefModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 52 "2"
+    "就业困难人员是指因身体状况、技能水平、家庭因素、失去土地等原因难以实现就业，以及连续失业一定时间仍未能实现就业的人员。").literalModel
+    "界定就业困难人员的两类情形。"
+    "仅核对第 52 条第 2 款前句。"
+    [.art52Para2Definition]
+@[legal_model] def art52Para2DefMap : LegalModel.EnumerationMapping art52Para2DefModel :=
+  art52Para2DefModel.mapSingleExplicit
+    "就业困难人员是指因身体状况、技能水平、家庭因素、失去土地等原因难以实现就业，以及连续失业一定时间仍未能实现就业的人员"
+    [.art52Para2Definition]
+@[norm_projection] def art52Para2DefProjection : LegalModel.EnumerationProjection art52Para2DefModel :=
+  art52Para2DefMap.statement .composition "就业困难人员"
+    (decode := art52Para2DefMap.decodeExact
+      "指因身体状况、技能水平、家庭因素、失去土地等原因难以实现就业，以及连续失业一定时间仍未能实现就业的人员"
+      "就业困难人员是指因身体状况、技能水平、家庭因素、失去土地等原因难以实现就业，以及连续失业一定时间仍未能实现就业的人员")
+
+@[legal_model] def art52Para2ScopeModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 52 "2"
+    "就业困难人员的具体范围，由省、自治区、直辖市人民政府根据本行政区域的实际情况规定。").literalModel
+    "省级人民政府根据本行政区域实际规定就业困难人员具体范围。"
+    "仅核对第 52 条第 2 款后句。"
+    [.art52Para2ProvincialScope]
+@[legal_model] def art52Para2ScopeMap : LegalModel.EnumerationMapping art52Para2ScopeModel :=
+  art52Para2ScopeModel.mapSingleExplicit "就业困难人员的具体范围，由省、自治区、直辖市人民政府根据本行政区域的实际情况规定" [.art52Para2ProvincialScope]
+@[norm_projection] def art52Para2ScopeProjection : LegalModel.EnumerationProjection art52Para2ScopeModel :=
+  art52Para2ScopeMap.statement .authority "省、自治区、直辖市人民政府"
+    (decode := art52Para2ScopeMap.decodeExact
+      "根据本行政区域的实际情况规定就业困难人员的具体范围"
+      "就业困难人员的具体范围，由省、自治区、直辖市人民政府根据本行政区域的实际情况规定")
+
+@[legal_model] def art53PriorityModel : LegalModel (List ServicesClause) :=
+  priority.reading.source.literalModel
+    "政府投资开发的公益性岗位须优先安排符合岗位要求的就业困难人员。"
+    "仅核对第 53 条前句。"
+    [.art53PriorityPlacement]
+@[legal_model] def art53PriorityMap : LegalModel.EnumerationMapping art53PriorityModel :=
+  art53PriorityModel.mapSingleExplicit "政府投资开发的公益性岗位，应当优先安排符合岗位要求的就业困难人员" [.art53PriorityPlacement]
+@[norm_projection] def art53PriorityProjection : LegalModel.EnumerationProjection art53PriorityModel :=
+  art53PriorityMap.statement .duty "政府投资开发的公益性岗位"
+    (decode := art53PriorityMap.decodeExact
+      "应当优先安排符合岗位要求的就业困难人员"
+      "政府投资开发的公益性岗位，应当优先安排符合岗位要求的就业困难人员")
+    (prerequisites := ["符合岗位要求"])
+
+@[legal_model] def art53SubsidyModel : LegalModel (List ServicesClause) :=
+  (family.source .v2015 53 "1" "被安排在公益性岗位工作的，按照国家规定给予岗位补贴。").literalModel
+    "被安排在公益性岗位工作的按国家规定给予岗位补贴。"
+    "仅核对第 53 条后句。"
+    [.art53PostSubsidy]
+@[legal_model] def art53SubsidyMap : LegalModel.EnumerationMapping art53SubsidyModel :=
+  art53SubsidyModel.mapSingleExplicit "被安排在公益性岗位工作的，按照国家规定给予岗位补贴" [.art53PostSubsidy]
+@[norm_projection] def art53SubsidyProjection : LegalModel.EnumerationProjection art53SubsidyModel :=
+  art53SubsidyMap.statement .right "被安排在公益性岗位工作的人员"
+    (decode := art53SubsidyMap.decodeExact
+      "按照国家规定给予岗位补贴"
+      "被安排在公益性岗位工作的，按照国家规定给予岗位补贴")
+    (prerequisites := ["被安排在公益性岗位工作"])
+
+@[legal_model] def art56Para1Model : LegalModel (List ServicesClause) :=
+  (family.source .v2015 56 "1"
+    "县级以上地方人民政府采取多种就业形式，拓宽公益性岗位范围，开发就业岗位，确保城市有就业需求的家庭至少有一人实现就业。").literalModel
+    "县级以上地方人民政府开发就业岗位确保城市有就业需求的家庭至少一人就业。"
+    "仅核对第 56 条第 1 款。"
+    [.art56Para1GovtEmployment]
+@[legal_model] def art56Para1Map : LegalModel.EnumerationMapping art56Para1Model :=
+  art56Para1Model.mapSingleExplicit
+    "县级以上地方人民政府采取多种就业形式，拓宽公益性岗位范围，开发就业岗位，确保城市有就业需求的家庭至少有一人实现就业"
+    [.art56Para1GovtEmployment]
+@[norm_projection] def art56Para1Projection : LegalModel.EnumerationProjection art56Para1Model :=
+  art56Para1Map.statement .duty "县级以上地方人民政府"
+    (decode := art56Para1Map.decodeExact
+      "采取多种就业形式，拓宽公益性岗位范围，开发就业岗位，确保城市有就业需求的家庭至少有一人实现就业"
+      "县级以上地方人民政府采取多种就业形式，拓宽公益性岗位范围，开发就业岗位，确保城市有就业需求的家庭至少有一人实现就业")
+
+@[legal_model] def art56Para2ApplyModel : LegalModel (List ServicesClause) :=
+  application.reading.source.literalModel
+    "法定劳动年龄内家庭人员均失业的城市居民家庭可向街道社区服务机构申请就业援助。"
+    "仅核对第 56 条第 2 款前句。"
+    [.art56Para2FamilyApply]
+@[legal_model] def art56Para2ApplyMap : LegalModel.EnumerationMapping art56Para2ApplyModel :=
+  art56Para2ApplyModel.mapSingleExplicit
+    "法定劳动年龄内的家庭人员均处于失业状况的城市居民家庭，可以向住所地街道、社区公共就业服务机构申请就业援助"
+    [.art56Para2FamilyApply]
+@[norm_projection] def art56Para2ApplyProjection : LegalModel.EnumerationProjection art56Para2ApplyModel :=
+  art56Para2ApplyMap.statement .right "法定劳动年龄内的家庭人员均处于失业状况的城市居民家庭"
+    (decode := art56Para2ApplyMap.decodeExact
+      "可以向住所地街道、社区公共就业服务机构申请就业援助"
+      "法定劳动年龄内的家庭人员均处于失业状况的城市居民家庭，可以向住所地街道、社区公共就业服务机构申请就业援助")
+    (prerequisites := ["法定劳动年龄内的家庭人员均处于失业状况"])
+
+@[legal_model] def art56Para2OfferModel : LegalModel (List ServicesClause) :=
+  offerDuty.reading.source.literalModel
+    "街道、社区公共就业服务机构经确认属实须为该家庭至少一人提供适当岗位。"
+    "仅核对第 56 条第 2 款后句。"
+    [.art56Para2AgencyOffer]
+@[legal_model] def art56Para2OfferMap : LegalModel.EnumerationMapping art56Para2OfferModel :=
+  art56Para2OfferModel.mapSingleExplicit "街道、社区公共就业服务机构经确认属实的，应当为该家庭中至少一人提供适当的就业岗位" [.art56Para2AgencyOffer]
+@[norm_projection] def art56Para2OfferProjection : LegalModel.EnumerationProjection art56Para2OfferModel :=
+  art56Para2OfferMap.statement .duty "街道、社区公共就业服务机构"
+    (decode := art56Para2OfferMap.decodeExact
+      "经确认属实的，应当为该家庭中至少一人提供适当的就业岗位"
+      "街道、社区公共就业服务机构经确认属实的，应当为该家庭中至少一人提供适当的就业岗位")
+    (prerequisites := ["经确认属实"])
+
+@[legal_model] def art67ClauseModel : LegalModel (List ServicesClause) :=
+  correction.reading.source.literalModel
+    "企业未按规定提取或挪用职工教育经费的由劳动行政部门责令改正并依法处罚。"
+    "仅核对第 67 条全文。"
+    [.art67EducationFundPenalty]
+@[legal_model] def art67ClauseMap : LegalModel.EnumerationMapping art67ClauseModel :=
+  art67ClauseModel.mapSingleExplicit
+    "违反本法规定，企业未按照国家规定提取职工教育经费，或者挪用职工教育经费的，由劳动行政部门责令改正，并依法给予处罚"
+    [.art67EducationFundPenalty]
+@[norm_projection] def art67ClauseProjection : LegalModel.EnumerationProjection art67ClauseModel :=
+  art67ClauseMap.statement .penalty "企业"
+    (decode := art67ClauseMap.decodeExact
+      "由劳动行政部门责令改正，并依法给予处罚"
+      "违反本法规定，企业未按照国家规定提取职工教育经费，或者挪用职工教育经费的，由劳动行政部门责令改正，并依法给予处罚")
+    (prerequisites := ["违反本法规定", "未按照国家规定提取职工教育经费", "挪用职工教育经费"])
 
 end CnLaw.Semantics.EmploymentPromotion.Services

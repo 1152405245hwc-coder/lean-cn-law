@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -352,5 +353,444 @@ example :
      waitPeriod.reading.source].map (fun s => (s.provision.article, s.provision.paragraph)) =
       [(15, "2"), (15, "3"), (16, "1"), (16, "2"), (19, "1"), (20, "1"), (21, "1"), (22, "1"),
        (22, "2"), (22, "2"), (22, "3"), (22, "4")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive DeliveryClause where
+  | art15p1PlanPrinciple
+  | art15p2Priority
+  | art15p3Inclusion
+  | art16p1TimelyDelivery
+  | art16p1LiquidatedDamages
+  | art16p2Overdue30Loss
+  | art19p1TrueDeclaration
+  | art19p1CarrierInspect
+  | art19p1MismatchCost
+  | art19p1MatchCostDamage
+  | art19p2BackPay
+  | art19p2Surcharge
+  | art20p1Packing
+  | art20p2PerishableProtection
+  | art21p1TimelyCollection
+  | art21p1StorageFee
+  | art22p1NotifyConsignor
+  | art22p1SellFreight
+  | art22p1RefundSurplus
+  | art22p1TreasuryFreight
+  | art22p2Announce
+  | art22p2SellParcelBaggage
+  | art22p2ClaimSurplus
+  | art22p2TreasuryParcel
+  | art22p3HandoverDangerous
+  | art22p3NoSelfSale
+  | art22p4ShortenPeriod
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 15 "1"
+    "国家铁路和地方铁路根据发展生产、搞活流通的原则，安排货物运输计划。").literalModel
+    "国家铁路和地方铁路根据发展生产、搞活流通的原则安排货物运输计划。"
+    "仅核对第 15 条第 1 款。"
+    [.art15p1PlanPrinciple]
+@[legal_model] def art15p1Map : LegalModel.EnumerationMapping art15p1Model :=
+  art15p1Model.mapSingleExplicit "国家铁路和地方铁路根据发展生产、搞活流通的原则，安排货物运输计划" [.art15p1PlanPrinciple]
+@[norm_projection] def art15p1Projection : LegalModel.EnumerationProjection art15p1Model :=
+  art15p1Map.statement .other "国家铁路和地方铁路"
+    (decode := art15p1Map.decodeExact
+      "根据发展生产、搞活流通的原则，安排货物运输计划"
+      "国家铁路和地方铁路根据发展生产、搞活流通的原则，安排货物运输计划")
+
+@[legal_model] def art15p2Model : LegalModel (List DeliveryClause) :=
+  priority.reading.source.literalModel
+    "对抢险救灾物资和国家规定需要优先运输的其他物资，应予优先运输。"
+    "仅核对第 15 条第 2 款。"
+    [.art15p2Priority]
+@[legal_model] def art15p2Map : LegalModel.EnumerationMapping art15p2Model :=
+  art15p2Model.mapSingleExplicit "对抢险救灾物资和国家规定需要优先运输的其他物资，应予优先运输" [.art15p2Priority]
+@[norm_projection] def art15p2Projection : LegalModel.EnumerationProjection art15p2Model :=
+  art15p2Map.statement .duty "铁路运输企业"
+    (decode := art15p2Map.decodeExact
+      "优先运输抢险救灾物资和国家规定需要优先运输的其他物资"
+      "对抢险救灾物资和国家规定需要优先运输的其他物资，应予优先运输")
+    (prerequisites := ["物资属于抢险救灾物资或国家规定需要优先运输的其他物资"])
+
+@[legal_model] def art15p3Model : LegalModel (List DeliveryClause) :=
+  inclusion.reading.source.literalModel
+    "地方铁路运输的物资需要经由国家铁路运输的，其运输计划应当纳入国家铁路的运输计划。"
+    "仅核对第 15 条第 3 款。"
+    [.art15p3Inclusion]
+@[legal_model] def art15p3Map : LegalModel.EnumerationMapping art15p3Model :=
+  art15p3Model.mapSingleExplicit "地方铁路运输的物资需要经由国家铁路运输的，其运输计划应当纳入国家铁路的运输计划" [.art15p3Inclusion]
+@[norm_projection] def art15p3Projection : LegalModel.EnumerationProjection art15p3Model :=
+  art15p3Map.statement .duty "地方铁路"
+    (decode := art15p3Map.decodeExact
+      "将运输计划纳入国家铁路的运输计划"
+      "地方铁路运输的物资需要经由国家铁路运输的，其运输计划应当纳入国家铁路的运输计划")
+    (prerequisites := ["地方铁路运输的物资需要经由国家铁路运输"])
+
+@[legal_model] def art16p1S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 16 "1"
+    "铁路运输企业应当按照合同约定的期限或者国务院铁路主管部门规定的期限，将货物、包裹、行李运到目的站；").literalModel
+    "铁路运输企业应当按约定或规定期限将货物、包裹、行李运到目的站。"
+    "仅核对第 16 条第 1 款前段。"
+    [.art16p1TimelyDelivery]
+@[legal_model] def art16p1S1Map : LegalModel.EnumerationMapping art16p1S1Model :=
+  art16p1S1Model.mapSingleExplicit "铁路运输企业应当按照合同约定的期限或者国务院铁路主管部门规定的期限，将货物、包裹、行李运到目的站" [.art16p1TimelyDelivery]
+@[norm_projection] def art16p1S1Projection : LegalModel.EnumerationProjection art16p1S1Model :=
+  art16p1S1Map.statement .duty "铁路运输企业"
+    (decode := art16p1S1Map.decodeExact
+      "按照合同约定的期限或者国务院铁路主管部门规定的期限，将货物、包裹、行李运到目的站"
+      "铁路运输企业应当按照合同约定的期限或者国务院铁路主管部门规定的期限，将货物、包裹、行李运到目的站")
+
+@[legal_model] def art16p1S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 16 "1"
+    "逾期运到的，铁路运输企业应当支付违约金。").literalModel
+    "逾期运到的，铁路运输企业应当支付违约金。"
+    "仅核对第 16 条第 1 款后段。"
+    [.art16p1LiquidatedDamages]
+@[legal_model] def art16p1S2Map : LegalModel.EnumerationMapping art16p1S2Model :=
+  art16p1S2Model.mapSingleExplicit "逾期运到的，铁路运输企业应当支付违约金" [.art16p1LiquidatedDamages]
+@[norm_projection] def art16p1S2Projection : LegalModel.EnumerationProjection art16p1S2Model :=
+  art16p1S2Map.statement .duty "铁路运输企业"
+    (decode := art16p1S2Map.decodeExact
+      "支付违约金"
+      "逾期运到的，铁路运输企业应当支付违约金")
+    (prerequisites := ["逾期运到"])
+
+@[legal_model] def art16p2Model : LegalModel (List DeliveryClause) :=
+  lossRequest.reading.source.literalModel
+    "逾期三十日仍未交付货物、包裹、行李的，托运人、收货人或者旅客有权按灭失要求赔偿。"
+    "仅核对第 16 条第 2 款。"
+    [.art16p2Overdue30Loss]
+@[legal_model] def art16p2Map : LegalModel.EnumerationMapping art16p2Model :=
+  art16p2Model.mapSingleExplicit "铁路运输企业逾期三十日仍未将货物、包裹、行李交付收货人或者旅客的，托运人、收货人或者旅客有权按货物、包裹、行李灭失向铁路运输企业要求赔偿"
+  [.art16p2Overdue30Loss]
+@[norm_projection] def art16p2Projection : LegalModel.EnumerationProjection art16p2Model :=
+  art16p2Map.statement .right "托运人、收货人或者旅客"
+    (decode := art16p2Map.decodeExact
+      "按货物、包裹、行李灭失向铁路运输企业要求赔偿"
+      "铁路运输企业逾期三十日仍未将货物、包裹、行李交付收货人或者旅客的，托运人、收货人或者旅客有权按货物、包裹、行李灭失向铁路运输企业要求赔偿")
+    (prerequisites := ["铁路运输企业逾期三十日仍未将货物、包裹、行李交付收货人或者旅客"])
+    (proceduralTiming := some "逾期三十日")
+
+@[legal_model] def art19p1S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 19 "1"
+    "托运人应当如实填报托运单，").literalModel
+    "托运人应当如实填报托运单。"
+    "仅核对第 19 条第 1 款第 1 分句。"
+    [.art19p1TrueDeclaration]
+@[legal_model] def art19p1S1Map : LegalModel.EnumerationMapping art19p1S1Model :=
+  art19p1S1Model.mapSingleExplicit "托运人应当如实填报托运单" [.art19p1TrueDeclaration]
+@[norm_projection] def art19p1S1Projection : LegalModel.EnumerationProjection art19p1S1Model :=
+  art19p1S1Map.statement .duty "托运人"
+    (decode := art19p1S1Map.decodeExact
+      "如实填报托运单"
+      "托运人应当如实填报托运单")
+
+@[legal_model] def art19p1S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 19 "1"
+    "铁路运输企业有权对填报的货物和包裹的品名、重量、数量进行检查。").literalModel
+    "铁路运输企业有权对填报的货物和包裹的品名、重量、数量进行检查。"
+    "仅核对第 19 条第 1 款第 2 分句。"
+    [.art19p1CarrierInspect]
+@[legal_model] def art19p1S2Map : LegalModel.EnumerationMapping art19p1S2Model :=
+  art19p1S2Model.mapSingleExplicit "铁路运输企业有权对填报的货物和包裹的品名、重量、数量进行检查" [.art19p1CarrierInspect]
+@[norm_projection] def art19p1S2Projection : LegalModel.EnumerationProjection art19p1S2Model :=
+  art19p1S2Map.statement .authority "铁路运输企业"
+    (decode := art19p1S2Map.decodeExact
+      "对填报的货物和包裹的品名、重量、数量进行检查"
+      "铁路运输企业有权对填报的货物和包裹的品名、重量、数量进行检查")
+
+@[legal_model] def art19p1S3Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 19 "1"
+    "经检查，申报与实际不符的，检查费用由托运人承担；").literalModel
+    "经检查申报与实际不符的，检查费用由托运人承担。"
+    "仅核对第 19 条第 1 款第 3 分句。"
+    [.art19p1MismatchCost]
+@[legal_model] def art19p1S3Map : LegalModel.EnumerationMapping art19p1S3Model :=
+  art19p1S3Model.mapSingleExplicit "经检查，申报与实际不符的，检查费用由托运人承担" [.art19p1MismatchCost]
+@[norm_projection] def art19p1S3Projection : LegalModel.EnumerationProjection art19p1S3Model :=
+  art19p1S3Map.statement .duty "托运人"
+    (decode := art19p1S3Map.decodeExact
+      "承担检查费用"
+      "经检查，申报与实际不符的，检查费用由托运人承担")
+    (prerequisites := ["经检查，申报与实际不符"])
+
+@[legal_model] def art19p1S4Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 19 "1"
+    "申报与实际相符的，检查费用由铁路运输企业承担，因检查对货物和包裹中的物品造成的损坏由铁路运输企业赔偿。").literalModel
+    "申报与实际相符的，检查费用由铁路运输企业承担，因检查致损的由其赔偿。"
+    "仅核对第 19 条第 1 款第 4 分句。"
+    [.art19p1MatchCostDamage]
+@[legal_model] def art19p1S4Map : LegalModel.EnumerationMapping art19p1S4Model :=
+  art19p1S4Model.mapSingleExplicit "申报与实际相符的，检查费用由铁路运输企业承担，因检查对货物和包裹中的物品造成的损坏由铁路运输企业赔偿" [.art19p1MatchCostDamage]
+@[norm_projection] def art19p1S4Projection : LegalModel.EnumerationProjection art19p1S4Model :=
+  art19p1S4Map.statement .duty "铁路运输企业"
+    (decode := art19p1S4Map.decodeExact
+      "承担检查费用，并赔偿因检查对货物和包裹中的物品造成的损坏"
+      "申报与实际相符的，检查费用由铁路运输企业承担，因检查对货物和包裹中的物品造成的损坏由铁路运输企业赔偿")
+    (prerequisites := ["申报与实际相符"])
+
+@[legal_model] def art19p2S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 19 "2"
+    "托运人因申报不实而少交的运费和其他费用应当补交，").literalModel
+    "托运人因申报不实而少交的运费和其他费用应当补交。"
+    "仅核对第 19 条第 2 款前段。"
+    [.art19p2BackPay]
+@[legal_model] def art19p2S1Map : LegalModel.EnumerationMapping art19p2S1Model :=
+  art19p2S1Model.mapSingleExplicit "托运人因申报不实而少交的运费和其他费用应当补交" [.art19p2BackPay]
+@[norm_projection] def art19p2S1Projection : LegalModel.EnumerationProjection art19p2S1Model :=
+  art19p2S1Map.statement .duty "托运人"
+    (decode := art19p2S1Map.decodeExact
+      "补交因申报不实而少交的运费和其他费用"
+      "托运人因申报不实而少交的运费和其他费用应当补交")
+    (prerequisites := ["申报不实"])
+
+@[legal_model] def art19p2S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 19 "2"
+    "铁路运输企业按照国务院铁路主管部门的规定加收运费和其他费用。").literalModel
+    "铁路运输企业按照国务院铁路主管部门规定加收运费和其他费用。"
+    "仅核对第 19 条第 2 款后段。"
+    [.art19p2Surcharge]
+@[legal_model] def art19p2S2Map : LegalModel.EnumerationMapping art19p2S2Model :=
+  art19p2S2Model.mapSingleExplicit "铁路运输企业按照国务院铁路主管部门的规定加收运费和其他费用" [.art19p2Surcharge]
+@[norm_projection] def art19p2S2Projection : LegalModel.EnumerationProjection art19p2S2Model :=
+  art19p2S2Map.statement .authority "铁路运输企业"
+    (decode := art19p2S2Map.decodeExact
+      "按照国务院铁路主管部门的规定加收运费和其他费用"
+      "铁路运输企业按照国务院铁路主管部门的规定加收运费和其他费用")
+    (prerequisites := ["托运人申报不实"])
+
+@[legal_model] def art20p1Model : LegalModel (List DeliveryClause) :=
+  packing.reading.source.literalModel
+    "托运货物需要包装的，按国家或行业标准包装；无标准的应当妥善包装。"
+    "仅核对第 20 条第 1 款。"
+    [.art20p1Packing]
+@[legal_model] def art20p1Map : LegalModel.EnumerationMapping art20p1Model :=
+  art20p1Model.mapSingleExplicit "托运货物需要包装的，托运人应当按照国家包装标准或者行业包装标准包装；没有国家包装标准或者行业包装标准的，应当妥善包装，使货物在运输途中不因包装原因而受损坏"
+  [.art20p1Packing]
+@[norm_projection] def art20p1Projection : LegalModel.EnumerationProjection art20p1Model :=
+  art20p1Map.statement .duty "托运人"
+    (decode := art20p1Map.decodeExact
+      "按照国家包装标准或者行业包装标准包装；没有国家包装标准或者行业包装标准的，应当妥善包装，使货物在运输途中不因包装原因而受损坏"
+      "托运货物需要包装的，托运人应当按照国家包装标准或者行业包装标准包装；没有国家包装标准或者行业包装标准的，应当妥善包装，使货物在运输途中不因包装原因而受损坏")
+    (prerequisites := ["托运货物需要包装"])
+
+@[legal_model] def art20p2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 20 "2"
+    "铁路运输企业对承运的容易腐烂变质的货物和活动物，应当按照国务院铁路主管部门的规定和合同的约定，采取有效的保护措施。").literalModel
+    "铁路运输企业对容易腐烂变质货物和活动物应当按规定和约定采取有效保护措施。"
+    "仅核对第 20 条第 2 款。"
+    [.art20p2PerishableProtection]
+@[legal_model] def art20p2Map : LegalModel.EnumerationMapping art20p2Model :=
+  art20p2Model.mapSingleExplicit "铁路运输企业对承运的容易腐烂变质的货物和活动物，应当按照国务院铁路主管部门的规定和合同的约定，采取有效的保护措施"
+  [.art20p2PerishableProtection]
+@[norm_projection] def art20p2Projection : LegalModel.EnumerationProjection art20p2Model :=
+  art20p2Map.statement .duty "铁路运输企业"
+    (decode := art20p2Map.decodeExact
+      "按照国务院铁路主管部门的规定和合同的约定，采取有效的保护措施"
+      "铁路运输企业对承运的容易腐烂变质的货物和活动物，应当按照国务院铁路主管部门的规定和合同的约定，采取有效的保护措施")
+    (prerequisites := ["承运的货物是容易腐烂变质的货物和活动物"])
+
+@[legal_model] def art21p1S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 21 "1"
+    "货物、包裹、行李到站后，收货人或者旅客应当按照国务院铁路主管部门规定的期限及时领取，并支付托运人未付或者少付的运费和其他费用；").literalModel
+    "货物、包裹、行李到站后，收货人或旅客应当及时领取并支付未付或少付费用。"
+    "仅核对第 21 条第 1 款前段。"
+    [.art21p1TimelyCollection]
+@[legal_model] def art21p1S1Map : LegalModel.EnumerationMapping art21p1S1Model :=
+  art21p1S1Model.mapSingleExplicit "货物、包裹、行李到站后，收货人或者旅客应当按照国务院铁路主管部门规定的期限及时领取，并支付托运人未付或者少付的运费和其他费用"
+  [.art21p1TimelyCollection]
+@[norm_projection] def art21p1S1Projection : LegalModel.EnumerationProjection art21p1S1Model :=
+  art21p1S1Map.statement .duty "收货人或者旅客"
+    (decode := art21p1S1Map.decodeExact
+      "按照国务院铁路主管部门规定的期限及时领取，并支付托运人未付或者少付的运费和其他费用"
+      "货物、包裹、行李到站后，收货人或者旅客应当按照国务院铁路主管部门规定的期限及时领取，并支付托运人未付或者少付的运费和其他费用")
+    (prerequisites := ["货物、包裹、行李到站"])
+
+@[legal_model] def art21p1S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 21 "1"
+    "逾期领取的，收货人或者旅客应当按照规定交付保管费。").literalModel
+    "逾期领取的，收货人或者旅客应当按照规定交付保管费。"
+    "仅核对第 21 条第 1 款后段。"
+    [.art21p1StorageFee]
+@[legal_model] def art21p1S2Map : LegalModel.EnumerationMapping art21p1S2Model :=
+  art21p1S2Model.mapSingleExplicit "逾期领取的，收货人或者旅客应当按照规定交付保管费" [.art21p1StorageFee]
+@[norm_projection] def art21p1S2Projection : LegalModel.EnumerationProjection art21p1S2Model :=
+  art21p1S2Map.statement .duty "收货人或者旅客"
+    (decode := art21p1S2Map.decodeExact
+      "按照规定交付保管费"
+      "逾期领取的，收货人或者旅客应当按照规定交付保管费")
+    (prerequisites := ["逾期领取"])
+
+@[legal_model] def art22p1S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "1"
+    "自铁路运输企业发出领取货物通知之日起满三十日仍无人领取的货物，或者收货人书面通知铁路运输企业拒绝领取的货物，铁路运输企业应当通知托运人，").literalModel
+    "满三十日无人领取或收货人书面拒领的货物，铁路运输企业应当通知托运人。"
+    "仅核对第 22 条第 1 款第 1 分句。"
+    [.art22p1NotifyConsignor]
+@[legal_model] def art22p1S1Map : LegalModel.EnumerationMapping art22p1S1Model :=
+  art22p1S1Model.mapSingleExplicit "自铁路运输企业发出领取货物通知之日起满三十日仍无人领取的货物，或者收货人书面通知铁路运输企业拒绝领取的货物，铁路运输企业应当通知托运人"
+  [.art22p1NotifyConsignor]
+@[norm_projection] def art22p1S1Projection : LegalModel.EnumerationProjection art22p1S1Model :=
+  art22p1S1Map.statement .duty "铁路运输企业"
+    (decode := art22p1S1Map.decodeExact
+      "通知托运人"
+      "自铁路运输企业发出领取货物通知之日起满三十日仍无人领取的货物，或者收货人书面通知铁路运输企业拒绝领取的货物，铁路运输企业应当通知托运人")
+    (prerequisites := ["自铁路运输企业发出领取货物通知之日起满三十日仍无人领取的货物，或者收货人书面通知铁路运输企业拒绝领取的货物"])
+    (proceduralTiming := some "满三十日")
+
+@[legal_model] def art22p1S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "1"
+    "托运人自接到通知之日起满三十日未作答复的，由铁路运输企业变卖；").literalModel
+    "托运人自接到通知之日起满三十日未作答复的，由铁路运输企业变卖。"
+    "仅核对第 22 条第 1 款第 2 分句。"
+    [.art22p1SellFreight]
+@[legal_model] def art22p1S2Map : LegalModel.EnumerationMapping art22p1S2Model :=
+  art22p1S2Model.mapSingleExplicit "托运人自接到通知之日起满三十日未作答复的，由铁路运输企业变卖" [.art22p1SellFreight]
+@[norm_projection] def art22p1S2Projection : LegalModel.EnumerationProjection art22p1S2Model :=
+  art22p1S2Map.statement .authority "铁路运输企业"
+    (decode := art22p1S2Map.decodeExact
+      "变卖货物"
+      "托运人自接到通知之日起满三十日未作答复的，由铁路运输企业变卖")
+    (prerequisites := ["托运人自接到通知之日起满三十日未作答复"])
+    (proceduralTiming := some "满三十日")
+
+@[legal_model] def art22p1S3Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "1"
+    "所得价款在扣除保管等费用后尚有余款的，应当退还托运人，").literalModel
+    "变卖所得价款扣除保管等费用后尚有余款的，应当退还托运人。"
+    "仅核对第 22 条第 1 款第 3 分句。"
+    [.art22p1RefundSurplus]
+@[legal_model] def art22p1S3Map : LegalModel.EnumerationMapping art22p1S3Model :=
+  art22p1S3Model.mapSingleExplicit "所得价款在扣除保管等费用后尚有余款的，应当退还托运人" [.art22p1RefundSurplus]
+@[norm_projection] def art22p1S3Projection : LegalModel.EnumerationProjection art22p1S3Model :=
+  art22p1S3Map.statement .duty "铁路运输企业"
+    (decode := art22p1S3Map.decodeExact
+      "将所得价款在扣除保管等费用后尚有余款的，应当退还托运人"
+      "所得价款在扣除保管等费用后尚有余款的，应当退还托运人")
+    (prerequisites := ["变卖后所得价款在扣除保管等费用后尚有余款"])
+
+@[legal_model] def art22p1S4Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "1"
+    "无法退还、自变卖之日起一百八十日内托运人又未领回的，上缴国库。").literalModel
+    "无法退还且自变卖之日起一百八十日内托运人又未领回的，上缴国库。"
+    "仅核对第 22 条第 1 款第 4 分句。"
+    [.art22p1TreasuryFreight]
+@[legal_model] def art22p1S4Map : LegalModel.EnumerationMapping art22p1S4Model :=
+  art22p1S4Model.mapSingleExplicit "无法退还、自变卖之日起一百八十日内托运人又未领回的，上缴国库" [.art22p1TreasuryFreight]
+@[norm_projection] def art22p1S4Projection : LegalModel.EnumerationProjection art22p1S4Model :=
+  art22p1S4Map.statement .effect "铁路运输企业"
+    (decode := art22p1S4Map.decodeExact
+      "上缴国库"
+      "无法退还、自变卖之日起一百八十日内托运人又未领回的，上缴国库")
+    (prerequisites := ["无法退还、自变卖之日起一百八十日内托运人又未领回"])
+    (proceduralTiming := some "自变卖之日起一百八十日内")
+
+@[legal_model] def art22p2S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "2"
+    "自铁路运输企业发出领取通知之日起满九十日仍无人领取的包裹或者到站后满九十日仍无人领取的行李，铁路运输企业应当公告，").literalModel
+    "满九十日仍无人领取的包裹或行李，铁路运输企业应当公告。"
+    "仅核对第 22 条第 2 款第 1 分句。"
+    [.art22p2Announce]
+@[legal_model] def art22p2S1Map : LegalModel.EnumerationMapping art22p2S1Model :=
+  art22p2S1Model.mapSingleExplicit "自铁路运输企业发出领取通知之日起满九十日仍无人领取的包裹或者到站后满九十日仍无人领取的行李，铁路运输企业应当公告" [.art22p2Announce]
+@[norm_projection] def art22p2S1Projection : LegalModel.EnumerationProjection art22p2S1Model :=
+  art22p2S1Map.statement .duty "铁路运输企业"
+    (decode := art22p2S1Map.decodeExact
+      "公告"
+      "自铁路运输企业发出领取通知之日起满九十日仍无人领取的包裹或者到站后满九十日仍无人领取的行李，铁路运输企业应当公告")
+    (prerequisites := ["自铁路运输企业发出领取通知之日起满九十日仍无人领取的包裹或者到站后满九十日仍无人领取的行李"])
+    (proceduralTiming := some "满九十日")
+
+@[legal_model] def art22p2S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "2"
+    "公告满九十日仍无人领取的，可以变卖；").literalModel
+    "公告满九十日仍无人领取的，可以变卖。"
+    "仅核对第 22 条第 2 款第 2 分句。"
+    [.art22p2SellParcelBaggage]
+@[legal_model] def art22p2S2Map : LegalModel.EnumerationMapping art22p2S2Model :=
+  art22p2S2Model.mapSingleExplicit "公告满九十日仍无人领取的，可以变卖" [.art22p2SellParcelBaggage]
+@[norm_projection] def art22p2S2Projection : LegalModel.EnumerationProjection art22p2S2Model :=
+  art22p2S2Map.statement .authority "铁路运输企业"
+    (decode := art22p2S2Map.decodeExact
+      "变卖"
+      "公告满九十日仍无人领取的，可以变卖")
+    (prerequisites := ["公告满九十日仍无人领取"])
+    (proceduralTiming := some "公告满九十日")
+
+@[legal_model] def art22p2S3Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "2"
+    "所得价款在扣除保管等费用后尚有余款的，托运人、收货人或者旅客可以自变卖之日起一百八十日内领回，").literalModel
+    "所得价款扣除保管等费用后尚有余款的，托运人、收货人或旅客可自变卖起一百八十日内领回。"
+    "仅核对第 22 条第 2 款第 3 分句。"
+    [.art22p2ClaimSurplus]
+@[legal_model] def art22p2S3Map : LegalModel.EnumerationMapping art22p2S3Model :=
+  art22p2S3Model.mapSingleExplicit "所得价款在扣除保管等费用后尚有余款的，托运人、收货人或者旅客可以自变卖之日起一百八十日内领回" [.art22p2ClaimSurplus]
+@[norm_projection] def art22p2S3Projection : LegalModel.EnumerationProjection art22p2S3Model :=
+  art22p2S3Map.statement .right "托运人、收货人或者旅客"
+    (decode := art22p2S3Map.decodeExact
+      "自变卖之日起一百八十日内领回余款"
+      "所得价款在扣除保管等费用后尚有余款的，托运人、收货人或者旅客可以自变卖之日起一百八十日内领回")
+    (prerequisites := ["所得价款在扣除保管等费用后尚有余款"])
+    (proceduralTiming := some "自变卖之日起一百八十日内")
+
+@[legal_model] def art22p2S4Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "2"
+    "逾期不领回的，上缴国库。").literalModel
+    "逾期不领回的，上缴国库。"
+    "仅核对第 22 条第 2 款第 4 分句。"
+    [.art22p2TreasuryParcel]
+@[legal_model] def art22p2S4Map : LegalModel.EnumerationMapping art22p2S4Model :=
+  art22p2S4Model.mapSingleExplicit "逾期不领回的，上缴国库" [.art22p2TreasuryParcel]
+@[norm_projection] def art22p2S4Projection : LegalModel.EnumerationProjection art22p2S4Model :=
+  art22p2S4Map.statement .effect "铁路运输企业"
+    (decode := art22p2S4Map.decodeExact
+      "上缴国库"
+      "逾期不领回的，上缴国库")
+    (prerequisites := ["逾期不领回"])
+
+@[legal_model] def art22p3S1Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "3"
+    "对危险物品和规定限制运输的物品，应当移交公安机关或者有关部门处理，").literalModel
+    "对危险物品和规定限制运输的物品，应当移交公安机关或者有关部门处理。"
+    "仅核对第 22 条第 3 款前段。"
+    [.art22p3HandoverDangerous]
+@[legal_model] def art22p3S1Map : LegalModel.EnumerationMapping art22p3S1Model :=
+  art22p3S1Model.mapSingleExplicit "对危险物品和规定限制运输的物品，应当移交公安机关或者有关部门处理" [.art22p3HandoverDangerous]
+@[norm_projection] def art22p3S1Projection : LegalModel.EnumerationProjection art22p3S1Model :=
+  art22p3S1Map.statement .duty "铁路运输企业"
+    (decode := art22p3S1Map.decodeExact
+      "移交公安机关或者有关部门处理"
+      "对危险物品和规定限制运输的物品，应当移交公安机关或者有关部门处理")
+    (prerequisites := ["危险物品和规定限制运输的物品"])
+
+@[legal_model] def art22p3S2Model : LegalModel (List DeliveryClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_009", "2015-04-24"⟩ 22 "3"
+    "不得自行变卖。").literalModel
+    "不得自行变卖。"
+    "仅核对第 22 条第 3 款后段。"
+    [.art22p3NoSelfSale]
+@[legal_model] def art22p3S2Map : LegalModel.EnumerationMapping art22p3S2Model :=
+  art22p3S2Model.mapSingleExplicit "不得自行变卖" [.art22p3NoSelfSale]
+@[norm_projection] def art22p3S2Projection : LegalModel.EnumerationProjection art22p3S2Model :=
+  art22p3S2Map.statement .prohibition "铁路运输企业"
+    (decode := art22p3S2Map.decodeExact
+      "自行变卖"
+      "不得自行变卖")
+
+@[legal_model] def art22p4Model : LegalModel (List DeliveryClause) :=
+  waitPeriod.reading.source.literalModel
+    "对不宜长期保存的物品，可以按照国务院铁路主管部门的规定缩短处理期限。"
+    "仅核对第 22 条第 4 款。"
+    [.art22p4ShortenPeriod]
+@[legal_model] def art22p4Map : LegalModel.EnumerationMapping art22p4Model :=
+  art22p4Model.mapSingleExplicit "对不宜长期保存的物品，可以按照国务院铁路主管部门的规定缩短处理期限" [.art22p4ShortenPeriod]
+@[norm_projection] def art22p4Projection : LegalModel.EnumerationProjection art22p4Model :=
+  art22p4Map.statement .permission "铁路运输企业"
+    (decode := art22p4Map.decodeExact
+      "按照国务院铁路主管部门的规定缩短处理期限"
+      "对不宜长期保存的物品，可以按照国务院铁路主管部门的规定缩短处理期限")
+    (prerequisites := ["不宜长期保存的物品"])
 
 end CnLaw.Semantics.Economic.Railway.Delivery

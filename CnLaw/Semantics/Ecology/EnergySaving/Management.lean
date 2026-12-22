@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -298,5 +299,428 @@ example :
       [(15,"1"), (68,"2"), (27,"2"), (52,"2.1"), (52,"2.2"), (53,"1"), (55,"1"), (82,"1")] ∧
     review.reading.source.provision.article = 3 ∧
     review.reading.supporting.map (fun s => s.source.provision.article) = [8] := by exact ⟨rfl, rfl, rfl⟩
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第15、27、52、53、55、68、82条） -/
+
+/-- 第15条第1款首句字符映射（补足上游抽取省略的制度总起句，诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art15p1LeadClause where
+  | energyEvaluationReviewSystem
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1LeadScope : LegalModel (List Art15p1LeadClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 15) "1"
+    "国家实行固定资产投资项目节能评估和审查制度。").literalModel
+    "国家实行固定资产投资项目节能评估和审查制度。"
+    "仅补齐第15条第1款首句原文字符映射。"
+    [.energyEvaluationReviewSystem]
+
+@[legal_model] def art15p1LeadMapping : LegalModel.EnumerationMapping art15p1LeadScope :=
+  art15p1LeadScope.mapSingle "国家实行固定资产投资项目节能评估和审查制度。"
+
+/-- 第15条第1款第1抽取记录：不达标项目不得开工建设（上游抽取省略同句后段「已经建成的，不得投入生产、使用。」及首句制度声明，两处缺口均作无投影字符映射，第15条诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art15p1aClause where
+  | banStartNonCompliant
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1aScope : LegalModel (List Art15p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 15) "1"
+    "不符合强制性节能标准的项目，建设单位不得开工建设；已经建成的，不得投入生产、使用。").literalModel
+    "不符合强制性节能标准的项目建设单位不得开工建设（不含上游抽取省略的建成后禁投用分句）。"
+    "仅核对第15条第1款第1抽取记录已提取的不得开工建设部分；「已经建成的，不得投入生产、使用。」单独映射且不附投影。"
+    [.banStartNonCompliant]
+
+@[legal_model] def art15p1aMapping : LegalModel.EnumerationMapping art15p1aScope :=
+  art15p1aScope.mapSingle
+    "不符合强制性节能标准的项目，建设单位不得开工建设；"
+
+@[norm_projection] def art15p1aProjection :
+    LegalModel.EnumerationProjection art15p1aScope :=
+  art15p1aMapping.statement .prohibition "建设单位"
+    (decode := art15p1aMapping.decodeExact
+      "不得开工建设不符合强制性节能标准的项目"
+      "不符合强制性节能标准的项目，建设单位不得开工建设；")
+    (prerequisites := ["项目不符合强制性节能标准"])
+
+/-- 第15条第1款建成后禁投用分句字符映射（上游第1抽取记录省略，不附投影以显性标示该缺口）。 -/
+@[legal_model, legal_non_action] inductive Art15p1aBuiltGapClause where
+  | banOperateCompletedNonCompliant
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1aBuiltGapScope : LegalModel (List Art15p1aBuiltGapClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 15) "1"
+    "已经建成的，不得投入生产、使用。").literalModel
+    "不符合强制性节能标准的项目已经建成的，不得投入生产、使用。"
+    "仅补齐第15条第1款第1抽取记录省略的建成后禁投用分句原文字符映射，待复核且不计完整核验。"
+    [.banOperateCompletedNonCompliant]
+
+@[legal_model] def art15p1aBuiltGapMapping :
+    LegalModel.EnumerationMapping art15p1aBuiltGapScope :=
+  art15p1aBuiltGapScope.mapSingle "已经建成的，不得投入生产、使用。"
+
+/-- 第15条第1款第2抽取记录：政府投资项目不达标不得批准建设。 -/
+@[legal_model, legal_non_action] inductive Art15p1bClause where
+  | banGovProjectApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1bScope : LegalModel (List Art15p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 15) "1"
+    "政府投资项目不符合强制性节能标准的，依法负责项目审批的机关不得批准建设。").literalModel
+    "政府投资项目不符合强制性节能标准的，依法负责项目审批的机关不得批准建设。"
+    "对应第15条第1款第2抽取记录。"
+    [.banGovProjectApproval]
+
+@[legal_model] def art15p1bMapping : LegalModel.EnumerationMapping art15p1bScope :=
+  art15p1bScope.mapSingle
+    "政府投资项目不符合强制性节能标准的，依法负责项目审批的机关不得批准建设。"
+
+@[norm_projection] def art15p1bProjection :
+    LegalModel.EnumerationProjection art15p1bScope :=
+  art15p1bMapping.statement .prohibition "依法负责项目审批的机关"
+    (decode := art15p1bMapping.decodeExact
+      "不得批准建设不符合强制性节能标准的政府投资项目"
+      "政府投资项目不符合强制性节能标准的，依法负责项目审批的机关不得批准建设。")
+    (prerequisites := ["政府投资项目不符合强制性节能标准"])
+
+/-- 第15条第1款第3抽取记录：国务院管理节能工作的部门会同有关部门制定具体办法。 -/
+@[legal_model, legal_non_action] inductive Art15p1cClause where
+  | formulateReviewMeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1cScope : LegalModel (List Art15p1cClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 15) "1"
+    "具体办法由国务院管理节能工作的部门会同国务院有关部门制定。").literalModel
+    "固定资产投资项目节能评估和审查具体办法由国务院管理节能工作的部门会同国务院有关部门制定。"
+    "对应第15条第1款第3抽取记录。"
+    [.formulateReviewMeasures]
+
+@[legal_model] def art15p1cMapping : LegalModel.EnumerationMapping art15p1cScope :=
+  art15p1cScope.mapSingle "具体办法由国务院管理节能工作的部门会同国务院有关部门制定。"
+
+@[norm_projection] def art15p1cProjection :
+    LegalModel.EnumerationProjection art15p1cScope :=
+  art15p1cMapping.statement .procedure "国务院管理节能工作的部门会同国务院有关部门"
+    (decode := art15p1cMapping.decodeExact
+      "制定固定资产投资项目节能评估和审查的具体办法"
+      "具体办法由国务院管理节能工作的部门会同国务院有关部门制定。")
+
+/-- 第27条第1款：用能单位加强能源计量管理与配备使用合格计量器具。 -/
+@[legal_model, legal_non_action] inductive Art27p1Clause where
+  | manageEnergyMetering
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p1Scope : LegalModel (List Art27p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 27) "1"
+    "用能单位应当加强能源计量管理，按照规定配备和使用经依法检定合格的能源计量器具。").literalModel
+    "用能单位应当加强能源计量管理并配备使用经依法检定合格的能源计量器具。"
+    "对应第27条第1款。"
+    [.manageEnergyMetering]
+
+@[legal_model] def art27p1Mapping : LegalModel.EnumerationMapping art27p1Scope :=
+  art27p1Scope.mapSingle "用能单位应当加强能源计量管理，按照规定配备和使用经依法检定合格的能源计量器具。"
+
+@[norm_projection] def art27p1Projection :
+    LegalModel.EnumerationProjection art27p1Scope :=
+  art27p1Mapping.statement .duty "用能单位"
+    (decode := art27p1Mapping.decodeExact
+      "加强能源计量管理，按照规定配备和使用经依法检定合格的能源计量器具"
+      "用能单位应当加强能源计量管理，按照规定配备和使用经依法检定合格的能源计量器具。")
+
+/-- 第27条第2款：用能单位建立能源消费统计分析制度与确保数据真实完整。 -/
+@[legal_model, legal_non_action] inductive Art27p2Clause where
+  | maintainTrueCompleteStats
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p2Scope : LegalModel (List Art27p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 27) "2"
+    "用能单位应当建立能源消费统计和能源利用状况分析制度，对各类能源的消费实行分类计量和统计，并确保能源消费统计数据真实、完整。").literalModel
+    "用能单位应当建立统计分析制度、分类计量统计并确保数据真实完整。"
+    "对应第27条第2款。"
+    [.maintainTrueCompleteStats]
+
+@[legal_model] def art27p2Mapping : LegalModel.EnumerationMapping art27p2Scope :=
+  art27p2Scope.mapSingle
+    "用能单位应当建立能源消费统计和能源利用状况分析制度，对各类能源的消费实行分类计量和统计，并确保能源消费统计数据真实、完整。"
+
+@[norm_projection] def art27p2Projection :
+    LegalModel.EnumerationProjection art27p2Scope :=
+  art27p2Mapping.statement .duty "用能单位"
+    (decode := art27p2Mapping.decodeExact
+      "建立能源消费统计和能源利用状况分析制度，对各类能源的消费实行分类计量和统计，并确保能源消费统计数据真实、完整"
+      "用能单位应当建立能源消费统计和能源利用状况分析制度，对各类能源的消费实行分类计量和统计，并确保能源消费统计数据真实、完整。")
+
+/-- 第52条第1款：国家加强对重点用能单位的节能管理。 -/
+@[legal_model, legal_non_action] inductive Art52p1Clause where
+  | strengthenKeyUnitManagement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art52p1Scope : LegalModel (List Art52p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 52) "1"
+    "国家加强对重点用能单位的节能管理。").literalModel
+    "国家加强对重点用能单位的节能管理。"
+    "对应第52条第1款。"
+    [.strengthenKeyUnitManagement]
+
+@[legal_model] def art52p1Mapping : LegalModel.EnumerationMapping art52p1Scope :=
+  art52p1Scope.mapSingle "国家加强对重点用能单位的节能管理。"
+
+@[norm_projection] def art52p1Projection :
+    LegalModel.EnumerationProjection art52p1Scope :=
+  art52p1Mapping.statement .purpose "国家"
+    (decode := art52p1Mapping.decodeExact
+      "加强对重点用能单位的节能管理"
+      "国家加强对重点用能单位的节能管理。")
+
+/-- 第52条第2款：重点用能单位界定统领句（上游抽取记录省略两项列举原文，诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art52p2Clause where
+  | defineKeyEnergyUnit
+  deriving DecidableEq, Repr
+
+@[legal_model] def art52p2Scope : LegalModel (List Art52p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 52) "2"
+    "下列用能单位为重点用能单位：").literalModel
+    "界定两类重点用能单位的年综合能源消费总量标准。"
+    "对应第52条第2款统领句抽取记录。"
+    [.defineKeyEnergyUnit]
+
+@[legal_model] def art52p2Mapping : LegalModel.EnumerationMapping art52p2Scope :=
+  art52p2Scope.mapSingle "下列用能单位为重点用能单位："
+
+@[norm_projection] def art52p2Projection :
+    LegalModel.EnumerationProjection art52p2Scope :=
+  art52p2Mapping.statement .composition "重点用能单位"
+    (decode := art52p2Mapping.decodeExact
+      "年综合能源消费总量一万吨标准煤以上的用能单位；国务院有关部门或者省、自治区、直辖市人民政府管理节能工作的部门指定的年综合能源消费总量五千吨以上不满一万吨标准煤的用能单位"
+      "下列用能单位为重点用能单位：")
+    (quantityConstraint := some "一万吨标准煤以上；五千吨以上不满一万吨标准煤")
+
+/-- 第52条第2款两项列举原文完整字符映射。 -/
+@[legal_model, legal_non_action] inductive Art52p2ItemLabel where
+  | item1 | item2
+  deriving DecidableEq, Repr
+
+@[legal_model] def art52p2Item1Scope : LegalModel (List Art52p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 52) "2.1"
+    "（一）年综合能源消费总量一万吨标准煤以上的用能单位；").literalModel
+    "第52条第2款第1项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item1]
+
+@[legal_model] def art52p2Item1Mapping : LegalModel.EnumerationMapping art52p2Item1Scope :=
+  art52p2Item1Scope.mapSingleExplicit "（一）年综合能源消费总量一万吨标准煤以上的用能单位；" [.item1]
+
+@[legal_model] def art52p2Item2Scope : LegalModel (List Art52p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 52) "2.2"
+    "（二）国务院有关部门或者省、自治区、直辖市人民政府管理节能工作的部门指定的年综合能源消费总量五千吨以上不满一万吨标准煤的用能单位。").literalModel
+    "第52条第2款第2项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item2]
+
+@[legal_model] def art52p2Item2Mapping : LegalModel.EnumerationMapping art52p2Item2Scope :=
+  art52p2Item2Scope.mapSingleExplicit
+    "（二）国务院有关部门或者省、自治区、直辖市人民政府管理节能工作的部门指定的年综合能源消费总量五千吨以上不满一万吨标准煤的用能单位。"
+    [.item2]
+
+/-- 第52条第3款：国务院管理节能工作的部门会同有关部门制定重点用能单位节能管理办法。 -/
+@[legal_model, legal_non_action] inductive Art52p3Clause where
+  | formulateKeyUnitRules
+  deriving DecidableEq, Repr
+
+@[legal_model] def art52p3Scope : LegalModel (List Art52p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 52) "3"
+    "重点用能单位节能管理办法，由国务院管理节能工作的部门会同国务院有关部门制定。").literalModel
+    "重点用能单位节能管理办法由国务院管理节能工作的部门会同国务院有关部门制定。"
+    "对应第52条第3款。"
+    [.formulateKeyUnitRules]
+
+@[legal_model] def art52p3Mapping : LegalModel.EnumerationMapping art52p3Scope :=
+  art52p3Scope.mapSingle "重点用能单位节能管理办法，由国务院管理节能工作的部门会同国务院有关部门制定。"
+
+@[norm_projection] def art52p3Projection :
+    LegalModel.EnumerationProjection art52p3Scope :=
+  art52p3Mapping.statement .authority "国务院管理节能工作的部门会同国务院有关部门"
+    (decode := art52p3Mapping.decodeExact
+      "制定重点用能单位节能管理办法"
+      "重点用能单位节能管理办法，由国务院管理节能工作的部门会同国务院有关部门制定。")
+
+/-- 第53条第1款前句：重点用能单位每年报送上年度能源利用状况报告（上游抽取省略第2句内容定义，诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art53p1Clause where
+  | submitAnnualEnergyReport
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p1Scope : LegalModel (List Art53p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 53) "1"
+    "重点用能单位应当每年向管理节能工作的部门报送上年度的能源利用状况报告。").literalModel
+    "重点用能单位应当每年向管理节能工作的部门报送上年度的能源利用状况报告。"
+    "对应第53条第1款第1句。"
+    [.submitAnnualEnergyReport]
+
+@[legal_model] def art53p1Mapping : LegalModel.EnumerationMapping art53p1Scope :=
+  art53p1Scope.mapSingle "重点用能单位应当每年向管理节能工作的部门报送上年度的能源利用状况报告。"
+
+@[norm_projection] def art53p1Projection :
+    LegalModel.EnumerationProjection art53p1Scope :=
+  art53p1Mapping.statement .duty "重点用能单位"
+    (decode := art53p1Mapping.decodeExact
+      "每年向管理节能工作的部门报送上年度的能源利用状况报告"
+      "重点用能单位应当每年向管理节能工作的部门报送上年度的能源利用状况报告。")
+    (proceduralTiming := some "每年")
+
+/-- 第53条第1款后句字符映射（补足上游抽取省略的报告内容列举句）。 -/
+@[legal_model, legal_non_action] inductive Art53p1ContentClause where
+  | energyReportContents
+  deriving DecidableEq, Repr
+
+@[legal_model] def art53p1ContentScope : LegalModel (List Art53p1ContentClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 53) "1"
+    "能源利用状况包括能源消费情况、能源利用效率、节能目标完成情况和节能效益分析、节能措施等内容。").literalModel
+    "能源利用状况报告包含的各项内容范围。"
+    "仅补齐第53条第1款后句原文字符映射。"
+    [.energyReportContents]
+
+@[legal_model] def art53p1ContentMapping : LegalModel.EnumerationMapping art53p1ContentScope :=
+  art53p1ContentScope.mapSingle
+    "能源利用状况包括能源消费情况、能源利用效率、节能目标完成情况和节能效益分析、节能措施等内容。"
+
+/-- 第55条第1款：重点用能单位设立能源管理岗位、聘任负责人并备案。 -/
+@[legal_model, legal_non_action] inductive Art55p1Clause where
+  | appointAndFileEnergyManager
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55p1Scope : LegalModel (List Art55p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 55) "1"
+    "重点用能单位应当设立能源管理岗位，在具有节能专业知识、实际经验以及中级以上技术职称的人员中聘任能源管理负责人，并报管理节能工作的部门和有关部门备案。").literalModel
+    "重点用能单位应当设立能源管理岗位、聘任符合资格的能源管理负责人并报有关部门备案。"
+    "对应第55条第1款。"
+    [.appointAndFileEnergyManager]
+
+@[legal_model] def art55p1Mapping : LegalModel.EnumerationMapping art55p1Scope :=
+  art55p1Scope.mapSingle
+    "重点用能单位应当设立能源管理岗位，在具有节能专业知识、实际经验以及中级以上技术职称的人员中聘任能源管理负责人，并报管理节能工作的部门和有关部门备案。"
+
+@[norm_projection] def art55p1Projection :
+    LegalModel.EnumerationProjection art55p1Scope :=
+  art55p1Mapping.statement .duty "重点用能单位"
+    (decode := art55p1Mapping.decodeExact
+      "设立能源管理岗位，在具有节能专业知识、实际经验以及中级以上技术职称的人员中聘任能源管理负责人，并报管理节能工作的部门和有关部门备案"
+      "重点用能单位应当设立能源管理岗位，在具有节能专业知识、实际经验以及中级以上技术职称的人员中聘任能源管理负责人，并报管理节能工作的部门和有关部门备案。")
+
+/-- 第55条第2款：能源管理负责人分析评价、编写报告与组织实施节能改进措施。 -/
+@[legal_model, legal_non_action] inductive Art55p2Clause where
+  | leadEnergyAnalysisAndImprovement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55p2Scope : LegalModel (List Art55p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 55) "2"
+    "能源管理负责人负责组织对本单位用能状况进行分析、评价，组织编写本单位能源利用状况报告，提出本单位节能工作的改进措施并组织实施。").literalModel
+    "能源管理负责人负责分析评价、编写报告并提出和组织实施节能改进措施。"
+    "对应第55条第2款。"
+    [.leadEnergyAnalysisAndImprovement]
+
+@[legal_model] def art55p2Mapping : LegalModel.EnumerationMapping art55p2Scope :=
+  art55p2Scope.mapSingle
+    "能源管理负责人负责组织对本单位用能状况进行分析、评价，组织编写本单位能源利用状况报告，提出本单位节能工作的改进措施并组织实施。"
+
+@[norm_projection] def art55p2Projection :
+    LegalModel.EnumerationProjection art55p2Scope :=
+  art55p2Mapping.statement .duty "能源管理负责人"
+    (decode := art55p2Mapping.decodeExact
+      "组织对本单位用能状况进行分析、评价，组织编写本单位能源利用状况报告，提出本单位节能工作的改进措施并组织实施"
+      "能源管理负责人负责组织对本单位用能状况进行分析、评价，组织编写本单位能源利用状况报告，提出本单位节能工作的改进措施并组织实施。")
+
+/-- 第55条第3款：能源管理负责人应当接受节能培训。 -/
+@[legal_model, legal_non_action] inductive Art55p3Clause where
+  | receiveEnergyTraining
+  deriving DecidableEq, Repr
+
+@[legal_model] def art55p3Scope : LegalModel (List Art55p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 55) "3"
+    "能源管理负责人应当接受节能培训。").literalModel
+    "能源管理负责人应当接受节能培训。"
+    "对应第55条第3款。"
+    [.receiveEnergyTraining]
+
+@[legal_model] def art55p3Mapping : LegalModel.EnumerationMapping art55p3Scope :=
+  art55p3Scope.mapSingle "能源管理负责人应当接受节能培训。"
+
+@[norm_projection] def art55p3Projection :
+    LegalModel.EnumerationProjection art55p3Scope :=
+  art55p3Mapping.statement .duty "能源管理负责人"
+    (decode := art55p3Mapping.decodeExact
+      "接受节能培训"
+      "能源管理负责人应当接受节能培训。")
+
+/-- 第68条第1款：政府投资项目审批机关违法批准建设的人员处分。 -/
+@[legal_model, legal_non_action] inductive Art68p1Clause where
+  | disciplineApprovalOfficials
+  deriving DecidableEq, Repr
+
+@[legal_model] def art68p1Scope : LegalModel (List Art68p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 68) "1"
+    "负责审批政府投资项目的机关违反本法规定，对不符合强制性节能标准的项目予以批准建设的，对直接负责的主管人员和其他直接责任人员依法给予处分。").literalModel
+    "负责审批政府投资项目的机关违法批准不达标项目建设的，对直接责任人员依法给予处分。"
+    "对应第68条第1款。"
+    [.disciplineApprovalOfficials]
+
+@[legal_model] def art68p1Mapping : LegalModel.EnumerationMapping art68p1Scope :=
+  art68p1Scope.mapSingle
+    "负责审批政府投资项目的机关违反本法规定，对不符合强制性节能标准的项目予以批准建设的，对直接负责的主管人员和其他直接责任人员依法给予处分。"
+
+@[norm_projection] def art68p1Projection :
+    LegalModel.EnumerationProjection art68p1Scope :=
+  art68p1Mapping.statement .penalty "负责审批政府投资项目的机关的直接负责的主管人员和其他直接责任人员"
+    (decode := art68p1Mapping.decodeExact
+      "依法给予处分"
+      "负责审批政府投资项目的机关违反本法规定，对不符合强制性节能标准的项目予以批准建设的，对直接负责的主管人员和其他直接责任人员依法给予处分。")
+    (prerequisites := ["违反本法规定，对不符合强制性节能标准的项目予以批准建设"])
+
+/-- 第68条第2款：不达标固定资产投资项目的停建停产限期改造与报请关闭。 -/
+@[legal_model, legal_non_action] inductive Art68p2Clause where
+  | orderStopRetrofitOrClosure
+  deriving DecidableEq, Repr
+
+@[legal_model] def art68p2Scope : LegalModel (List Art68p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 68) "2"
+    "固定资产投资项目建设单位开工建设不符合强制性节能标准的项目或者将该项目投入生产、使用的，由管理节能工作的部门责令停止建设或者停止生产、使用，限期改造；不能改造或者逾期不改造的生产性项目，由管理节能工作的部门报请本级人民政府按照国务院规定的权限责令关闭。").literalModel
+    "建设单位开工或投用不达标项目的责令停止限期改造及生产性项目报请关闭。"
+    "对应第68条第2款。"
+    [.orderStopRetrofitOrClosure]
+
+@[legal_model] def art68p2Mapping : LegalModel.EnumerationMapping art68p2Scope :=
+  art68p2Scope.mapSingle
+    "固定资产投资项目建设单位开工建设不符合强制性节能标准的项目或者将该项目投入生产、使用的，由管理节能工作的部门责令停止建设或者停止生产、使用，限期改造；不能改造或者逾期不改造的生产性项目，由管理节能工作的部门报请本级人民政府按照国务院规定的权限责令关闭。"
+
+@[norm_projection] def art68p2Projection :
+    LegalModel.EnumerationProjection art68p2Scope :=
+  art68p2Mapping.statement .penalty "固定资产投资项目建设单位"
+    (decode := art68p2Mapping.decodeExact
+      "由管理节能工作的部门责令停止建设或者停止生产、使用，限期改造；不能改造或者逾期不改造的生产性项目，由管理节能工作的部门报请本级人民政府按照国务院规定的权限责令关闭"
+      "固定资产投资项目建设单位开工建设不符合强制性节能标准的项目或者将该项目投入生产、使用的，由管理节能工作的部门责令停止建设或者停止生产、使用，限期改造；不能改造或者逾期不改造的生产性项目，由管理节能工作的部门报请本级人民政府按照国务院规定的权限责令关闭。")
+    (prerequisites := ["开工建设不符合强制性节能标准的项目或者将该项目投入生产、使用"])
+
+/-- 第82条第1款：重点用能单位未按规定报送报告或内容不实的责令限期改正与罚款。 -/
+@[legal_model, legal_non_action] inductive Art82p1Clause where
+  | penalizeReportBreach
+  deriving DecidableEq, Repr
+
+@[legal_model] def art82p1Scope : LegalModel (List Art82p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_011", "2018-10-26"⟩ (.ordinary 82) "1"
+    "重点用能单位未按照本法规定报送能源利用状况报告或者报告内容不实的，由管理节能工作的部门责令限期改正；逾期不改正的，处一万元以上五万元以下罚款。").literalModel
+    "重点用能单位未按规定报送报告或报告内容不实的责令限期改正与逾期罚款。"
+    "对应第82条第1款。"
+    [.penalizeReportBreach]
+
+@[legal_model] def art82p1Mapping : LegalModel.EnumerationMapping art82p1Scope :=
+  art82p1Scope.mapSingle
+    "重点用能单位未按照本法规定报送能源利用状况报告或者报告内容不实的，由管理节能工作的部门责令限期改正；逾期不改正的，处一万元以上五万元以下罚款。"
+
+@[norm_projection] def art82p1Projection :
+    LegalModel.EnumerationProjection art82p1Scope :=
+  art82p1Mapping.statement .penalty "未按照本法规定报送能源利用状况报告或者报告内容不实的重点用能单位"
+    (decode := art82p1Mapping.decodeExact
+      "由管理节能工作的部门责令限期改正；逾期不改正的，处一万元以上五万元以下罚款"
+      "重点用能单位未按照本法规定报送能源利用状况报告或者报告内容不实的，由管理节能工作的部门责令限期改正；逾期不改正的，处一万元以上五万元以下罚款。")
+    (prerequisites := ["未按照本法规定报送能源利用状况报告或者报告内容不实"])
+    (proceduralTiming := some "逾期不改正的")
+    (quantityConstraint := some "一万元以上五万元以下罚款")
 
 end CnLaw.Semantics.EnergySaving.Management

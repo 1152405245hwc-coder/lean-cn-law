@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Kernel.TimePeriod
 import CnLaw.Kernel.VotingThreshold
@@ -321,5 +322,433 @@ example :
     [(17,"1"), (18,"1"), (19,"1"), (21,"1"), (21,"2"), (22,"1.1"),
      (36,"1"), (36,"1"), (37,"1"), (38,"1"), (38,"1"), (18,"2"), (22,"1"),
      (26,"2"), (26,"2.2"), (38,"2")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第17、18、19、21、22、36、37、38条） -/
+
+/-- 第17条正式设立民办学校审批期限与书面送达程序。 -/
+@[legal_model, legal_non_action] inductive Art17DecisionProc where
+  | writtenDecisionAndService
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17Scope : LegalModel (List Art17DecisionProc) :=
+  ⟨formalDecision.reading, [.writtenDecisionAndService]⟩
+
+@[legal_model] def art17Mapping : LegalModel.EnumerationMapping art17Scope :=
+  art17Scope.mapSingle
+    "申请正式设立民办学校的，审批机关应当自受理之日起三个月内以书面形式作出是否批准的决定，并送达申请人；其中申请正式设立民办高等学校的，审批机关也可以自受理之日起六个月内以书面形式作出是否批准的决定，并送达申请人"
+
+@[norm_projection] def art17Projection : LegalModel.EnumerationProjection art17Scope :=
+  art17Mapping.statement .procedure "审批机关"
+    (decode := art17Mapping.decodeExact
+      "自受理之日起三个月内以书面形式作出是否批准的决定并送达申请人；正式设立民办高等学校的，可以自受理之日起六个月内作出决定并送达"
+      "申请正式设立民办学校的，审批机关应当自受理之日起三个月内以书面形式作出是否批准的决定，并送达申请人；其中申请正式设立民办高等学校的，审批机关也可以自受理之日起六个月内以书面形式作出是否批准的决定，并送达申请人")
+    (prerequisites := ["申请正式设立民办学校"])
+    (proceduralTiming := some "自受理之日起三个月内；民办高等学校六个月内")
+    (quantityConstraint := some "三个月；六个月")
+
+/-- 第18条第1款发给办学许可证程序。 -/
+@[legal_model, legal_non_action] inductive Art18p1PermitProc where
+  | issueSchoolPermit
+  deriving DecidableEq, Repr
+
+@[legal_model] def art18p1Scope : LegalModel (List Art18p1PermitProc) :=
+  ⟨followUp.reading, [.issueSchoolPermit]⟩
+
+@[legal_model] def art18p1Mapping : LegalModel.EnumerationMapping art18p1Scope :=
+  art18p1Scope.mapSingle "审批机关对批准正式设立的民办学校发给办学许可证"
+
+@[norm_projection] def art18p1Projection : LegalModel.EnumerationProjection art18p1Scope :=
+  art18p1Mapping.statement .procedure "审批机关"
+    (decode := art18p1Mapping.decodeWrapped "审批机关")
+    (prerequisites := ["批准正式设立民办学校"])
+
+/-- 第18条第2款不批准正式设立说明理由程序。 -/
+@[legal_model, legal_non_action] inductive Art18p2ReasonProc where
+  | explainDisapprovalReasons
+  deriving DecidableEq, Repr
+
+@[legal_model] def art18p2Scope : LegalModel (List Art18p2ReasonProc) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 18) "2"
+    "审批机关对不批准正式设立的，应当说明理由。").literalModel
+    "审批机关对不批准正式设立的，应当说明理由。"
+    "对应第18条第2款。"
+    [.explainDisapprovalReasons]
+
+@[legal_model] def art18p2Mapping : LegalModel.EnumerationMapping art18p2Scope :=
+  art18p2Scope.mapSingle "审批机关对不批准正式设立的，应当说明理由"
+
+@[norm_projection] def art18p2Projection : LegalModel.EnumerationProjection art18p2Scope :=
+  art18p2Mapping.statement .procedure "审批机关"
+    (decode := art18p2Mapping.decodeWrapped "审批机关")
+    (prerequisites := ["不批准正式设立民办学校"])
+
+/-- 第19条第1款自主选择设立非营利性或营利性民办学校及义务教育营利禁令。 -/
+@[legal_model, legal_non_action] inductive Art19p1ChoicePerm where
+  | chooseNonProfitOrForProfitSchool
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p1Scope : LegalModel (List Art19p1ChoicePerm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 19) "1"
+    "民办学校的举办者可以自主选择设立非营利性或者营利性民办学校。但是，不得设立实施义务教育的营利性民办学校。").literalModel
+    "举办者可自主选择设立非营利性或营利性民办学校，但不得设立实施义务教育的营利性民办学校。"
+    "对应第19条第1款。"
+    [.chooseNonProfitOrForProfitSchool]
+
+@[legal_model] def art19p1Mapping : LegalModel.EnumerationMapping art19p1Scope :=
+  art19p1Scope.mapSingle
+    "民办学校的举办者可以自主选择设立非营利性或者营利性民办学校。但是，不得设立实施义务教育的营利性民办学校"
+
+@[norm_projection] def art19p1Projection : LegalModel.EnumerationProjection art19p1Scope :=
+  art19p1Mapping.statement .permission "民办学校的举办者"
+    (decode := art19p1Mapping.decodeWrapped
+      "民办学校的举办者可以" "。但是，不得设立实施义务教育的营利性民办学校")
+    (exceptions := ["不得设立实施义务教育的营利性民办学校"])
+
+/-- 第19条第2款非营利性民办学校收益禁止与结余用途。 -/
+@[legal_model, legal_non_action] inductive Art19p2NoProfitRule where
+  | noProceedsAndSurplusReinvested
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p2Scope : LegalModel (List Art19p2NoProfitRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 19) "2"
+    "非营利性民办学校的举办者不得取得办学收益，学校的办学结余全部用于办学。").literalModel
+    "非营利性民办学校举办者不得取得办学收益，办学结余全部用于办学。"
+    "对应第19条第2款。"
+    [.noProceedsAndSurplusReinvested]
+
+@[legal_model] def art19p2Mapping : LegalModel.EnumerationMapping art19p2Scope :=
+  art19p2Scope.mapSingle "非营利性民办学校的举办者不得取得办学收益，学校的办学结余全部用于办学"
+
+@[norm_projection] def art19p2Projection : LegalModel.EnumerationProjection art19p2Scope :=
+  art19p2Mapping.statement .prohibition "非营利性民办学校的举办者"
+    (decode := art19p2Mapping.decodeWrapped "非营利性民办学校的举办者")
+    (prerequisites := ["非营利性民办学校"])
+
+/-- 第19条第3款营利性民办学校收益与结余处理。 -/
+@[legal_model, legal_non_action] inductive Art19p3ProfitPerm where
+  | obtainProceedsAndHandleSurplus
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p3Scope : LegalModel (List Art19p3ProfitPerm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 19) "3"
+    "营利性民办学校的举办者可以取得办学收益，学校的办学结余依照公司法等有关法律、行政法规的规定处理。").literalModel
+    "营利性民办学校举办者可取得办学收益，办学结余依照公司法等有关法律、行政法规处理。"
+    "对应第19条第3款。"
+    [.obtainProceedsAndHandleSurplus]
+
+@[legal_model] def art19p3Mapping : LegalModel.EnumerationMapping art19p3Scope :=
+  art19p3Scope.mapSingle
+    "营利性民办学校的举办者可以取得办学收益，学校的办学结余依照公司法等有关法律、行政法规的规定处理"
+
+@[norm_projection] def art19p3Projection : LegalModel.EnumerationProjection art19p3Scope :=
+  art19p3Mapping.statement .permission "营利性民办学校的举办者"
+    (decode := art19p3Mapping.decodeWrapped "营利性民办学校的举办者")
+    (prerequisites := ["营利性民办学校"])
+
+/-- 第19条第4款法人登记办理义务。 -/
+@[legal_model, legal_non_action] inductive Art19p4RegistrationDuty where
+  | handleLegalPersonRegistration
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p4Scope : LegalModel (List Art19p4RegistrationDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 19) "4"
+    "民办学校取得办学许可证后，进行法人登记，登记机关应当依法予以办理。").literalModel
+    "民办学校取得办学许可证后进行法人登记，登记机关应当依法予以办理。"
+    "对应第19条第4款。"
+    [.handleLegalPersonRegistration]
+
+@[legal_model] def art19p4Mapping : LegalModel.EnumerationMapping art19p4Scope :=
+  art19p4Scope.mapSingle "民办学校取得办学许可证后，进行法人登记，登记机关应当依法予以办理"
+
+@[norm_projection] def art19p4Projection : LegalModel.EnumerationProjection art19p4Scope :=
+  art19p4Mapping.statement .duty "登记机关"
+    (decode := art19p4Mapping.decodeExact
+      "依法予以办理法人登记"
+      "民办学校取得办学许可证后，进行法人登记，登记机关应当依法予以办理")
+    (prerequisites := ["民办学校取得办学许可证后，进行法人登记"])
+
+/-- 第21条第1款理事会/董事会组成人员与五年以上教育教学经验比例要求。 -/
+@[legal_model, legal_non_action] inductive Art21p1BoardDuty where
+  | boardCompositionAndExperienceRatio
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p1Scope : LegalModel (List Art21p1BoardDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 21) "1"
+    "学校理事会或者董事会由举办者或者其代表、校长、教职工代表等人员组成。其中三分之一以上的理事或者董事应当具有五年以上教育教学经验。").literalModel
+    "学校理事会或董事会由法定人员组成，其中三分之一以上成员须具五年以上教育教学经验。"
+    "对应第21条第1款。"
+    [.boardCompositionAndExperienceRatio]
+
+@[legal_model] def art21p1Mapping : LegalModel.EnumerationMapping art21p1Scope :=
+  art21p1Scope.mapSingle
+    "学校理事会或者董事会由举办者或者其代表、校长、教职工代表等人员组成。其中三分之一以上的理事或者董事应当具有五年以上教育教学经验"
+
+@[norm_projection] def art21p1Projection : LegalModel.EnumerationProjection art21p1Scope :=
+  art21p1Mapping.statement .duty "学校理事会或者董事会"
+    (decode := art21p1Mapping.decodeExact
+      "由举办者或者其代表、校长、教职工代表等人员组成，其中三分之一以上的理事或者董事应当具有五年以上教育教学经验"
+      "学校理事会或者董事会由举办者或者其代表、校长、教职工代表等人员组成。其中三分之一以上的理事或者董事应当具有五年以上教育教学经验")
+    (quantityConstraint := some "三分之一以上；五年以上")
+
+/-- 第21条第2款五人以上组成、设理事长/董事长及报审批机关备案义务。 -/
+@[legal_model, legal_non_action] inductive Art21p2SizeDuty where
+  | boardMinSizeChairAndFiling
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p2Scope : LegalModel (List Art21p2SizeDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 21) "2"
+    "学校理事会或者董事会由五人以上组成，设理事长或者董事长一人。理事长、理事或者董事长、董事名单报审批机关备案。").literalModel
+    "学校理事会或董事会由五人以上组成，设理事长或董事长一人，名单报审批机关备案。"
+    "对应第21条第2款。"
+    [.boardMinSizeChairAndFiling]
+
+@[legal_model] def art21p2Mapping : LegalModel.EnumerationMapping art21p2Scope :=
+  art21p2Scope.mapSingle
+    "学校理事会或者董事会由五人以上组成，设理事长或者董事长一人。理事长、理事或者董事长、董事名单报审批机关备案"
+
+@[norm_projection] def art21p2Projection : LegalModel.EnumerationProjection art21p2Scope :=
+  art21p2Mapping.statement .duty "学校理事会或者董事会"
+    (decode := art21p2Mapping.decodeExact
+      "由五人以上组成，设理事长或者董事长一人；理事长、理事或者董事长、董事名单报审批机关备案"
+      "学校理事会或者董事会由五人以上组成，设理事长或者董事长一人。理事长、理事或者董事长、董事名单报审批机关备案")
+    (quantityConstraint := some "五人以上")
+
+/-- 第22条第1款学校理事会或董事会行使法定七项职权（含上游抽取省略七项子目原文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art22p1BoardPower where
+  | exerciseStatutoryBoardPowers
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1Scope : LegalModel (List Art22p1BoardPower) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 22) "1"
+    "学校理事会或者董事会行使下列职权：").literalModel
+    "学校理事会或者董事会行使第22条第1款列举的七项法定职权。"
+    "对应第22条第1款统领句抽取记录；七项具体子目因上游抽取省略引文保留部分覆盖边界。"
+    [.exerciseStatutoryBoardPowers]
+
+@[legal_model] def art22p1Mapping : LegalModel.EnumerationMapping art22p1Scope :=
+  art22p1Scope.mapSingle "学校理事会或者董事会行使下列职权"
+
+@[norm_projection] def art22p1Projection : LegalModel.EnumerationProjection art22p1Scope :=
+  art22p1Mapping.statement .authority "学校理事会或者董事会"
+    (decode := art22p1Mapping.decodeExact
+      "行使聘任和解聘校长、修改章程、制定规章制度、制定发展规划、筹集办学经费、决定教职工编制定额和工资标准、决定学校分立合并终止等职权"
+      "学校理事会或者董事会行使下列职权")
+
+/-- 第22条第1款七项明列职权词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art22p1PowerItem where
+  | appointDismissPrincipal
+  | amendCharterAndRules
+  | planAndAnnualWork
+  | fundraiseAndBudget
+  | staffingAndWages
+  | splitMergeTerminate
+  | otherMajorMatters
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1ItemsScope : LegalModel (List Art22p1PowerItem) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 22) "1"
+    "学校理事会或者董事会行使下列职权：\n（一）聘任和解聘校长；\n（二）修改学校章程和制定学校的规章制度；\n（三）制定发展规划，批准年度工作计划；\n（四）筹集办学经费，审核预算、决算；\n（五）决定教职工的编制定额和工资标准；\n（六）决定学校的分立、合并、终止；\n（七）决定其他重大事项。").literalModel
+    "明列第22条第1款全部七项学校理事会或董事会法定职权。"
+    "与统领句投影共同覆盖第22条第1款全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.appointDismissPrincipal, .amendCharterAndRules, .planAndAnnualWork, .fundraiseAndBudget,
+     .staffingAndWages, .splitMergeTerminate, .otherMajorMatters]
+
+@[legal_model] def art22p1ItemsMapping : LegalModel.EnumerationMapping art22p1ItemsScope :=
+  art22p1ItemsScope.mapAtoms
+    [("聘任和解聘校长", .appointDismissPrincipal),
+     ("修改学校章程和制定学校的规章制度", .amendCharterAndRules),
+     ("制定发展规划，批准年度工作计划", .planAndAnnualWork),
+     ("筹集办学经费，审核预算、决算", .fundraiseAndBudget),
+     ("决定教职工的编制定额和工资标准", .staffingAndWages),
+     ("决定学校的分立、合并、终止", .splitMergeTerminate),
+     ("决定其他重大事项", .otherMajorMatters)]
+
+/-- 第22条第2款其他形式决策机构职权参照执行。 -/
+@[legal_model, legal_non_action] inductive Art22p2RefRule where
+  | otherDecisionBodyReference
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p2Scope : LegalModel (List Art22p2RefRule) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 22) "2"
+    "其他形式决策机构的职权参照本条规定执行。").literalModel
+    "其他形式决策机构的职权参照第22条规定执行。"
+    "对应第22条第2款。"
+    [.otherDecisionBodyReference]
+
+@[legal_model] def art22p2Mapping : LegalModel.EnumerationMapping art22p2Scope :=
+  art22p2Scope.mapSingle "其他形式决策机构的职权参照本条规定执行"
+
+@[norm_projection] def art22p2Projection : LegalModel.EnumerationProjection art22p2Scope :=
+  art22p2Mapping.statement .other "其他形式决策机构"
+    (decode := art22p2Mapping.decodeWrapped "其他形式决策机构的")
+
+/-- 第36条民办学校法人财产权。 -/
+@[legal_model, legal_non_action] inductive Art36PropertyRight where
+  | legalPersonPropertyRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36Scope : LegalModel (List Art36PropertyRight) :=
+  ⟨property.reading, [.legalPersonPropertyRight]⟩
+
+@[legal_model] def art36Mapping : LegalModel.EnumerationMapping art36Scope :=
+  art36Scope.mapSingle "民办学校对举办者投入民办学校的资产、国有资产、受赠的财产以及办学积累，享有法人财产权"
+
+@[norm_projection] def art36Projection : LegalModel.EnumerationProjection art36Scope :=
+  art36Mapping.statement .right "民办学校"
+    (decode := art36Mapping.decodeExact
+      "对举办者投入民办学校的资产、国有资产、受赠的财产以及办学积累享有法人财产权"
+      "民办学校对举办者投入民办学校的资产、国有资产、受赠的财产以及办学积累，享有法人财产权")
+
+/-- 第37条第1款前段：民办学校存续期间依法管理和使用所有资产。 -/
+@[legal_model, legal_non_action] inductive Art37p1ManageDuty where
+  | lawfullyManageAndUseAssets
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37p1ManageScope : LegalModel (List Art37p1ManageDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 37) "1"
+    "民办学校存续期间，所有资产由民办学校依法管理和使用").literalModel
+    "民办学校存续期间，所有资产由民办学校依法管理和使用。"
+    "对应第37条第1款管理使用分句。"
+    [.lawfullyManageAndUseAssets]
+
+@[legal_model] def art37p1ManageMapping : LegalModel.EnumerationMapping art37p1ManageScope :=
+  art37p1ManageScope.mapSingle "民办学校存续期间，所有资产由民办学校依法管理和使用"
+
+@[norm_projection] def art37p1ManageProjection :
+    LegalModel.EnumerationProjection art37p1ManageScope :=
+  art37p1ManageMapping.statement .duty "民办学校"
+    (decode := art37p1ManageMapping.decodeExact
+      "依法管理和使用所有资产"
+      "民办学校存续期间，所有资产由民办学校依法管理和使用")
+    (prerequisites := ["民办学校存续期间"])
+
+/-- 第37条第1款后段：任何组织和个人不得侵占民办学校资产。 -/
+@[legal_model, legal_non_action] inductive Art37p1NoEmbezzle where
+  | noEmbezzlementOfSchoolAssets
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37p1NoEmbezzleScope : LegalModel (List Art37p1NoEmbezzle) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 37) "1"
+    "任何组织和个人不得侵占。").literalModel
+    "任何组织和个人不得侵占民办学校资产。"
+    "对应第37条第1款禁止侵占分句。"
+    [.noEmbezzlementOfSchoolAssets]
+
+@[legal_model] def art37p1NoEmbezzleMapping : LegalModel.EnumerationMapping art37p1NoEmbezzleScope :=
+  art37p1NoEmbezzleScope.mapSingle "任何组织和个人不得侵占"
+
+@[norm_projection] def art37p1NoEmbezzleProjection :
+    LegalModel.EnumerationProjection art37p1NoEmbezzleScope :=
+  art37p1NoEmbezzleMapping.statement .prohibition "任何组织和个人"
+    (decode := art37p1NoEmbezzleMapping.decodeExact "侵占民办学校资产" "任何组织和个人不得侵占")
+    (prerequisites := ["民办学校存续期间"])
+
+/-- 第37条第2款禁止违法向民办教育机构收费。 -/
+@[legal_model, legal_non_action] inductive Art37p2NoIllegalFee where
+  | noUnlawfulChargesAgainstSchools
+  deriving DecidableEq, Repr
+
+@[legal_model] def art37p2Scope : LegalModel (List Art37p2NoIllegalFee) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 37) "2"
+    "任何组织和个人都不得违反法律、法规向民办教育机构收取任何费用。").literalModel
+    "任何组织和个人均不得违反法律、法规向民办教育机构收取任何费用。"
+    "对应第37条第2款。"
+    [.noUnlawfulChargesAgainstSchools]
+
+@[legal_model] def art37p2Mapping : LegalModel.EnumerationMapping art37p2Scope :=
+  art37p2Scope.mapSingle "任何组织和个人都不得违反法律、法规向民办教育机构收取任何费用"
+
+@[norm_projection] def art37p2Projection : LegalModel.EnumerationProjection art37p2Scope :=
+  art37p2Mapping.statement .prohibition "任何组织和个人"
+    (decode := art37p2Mapping.decodeExact
+      "违反法律、法规向民办教育机构收取费用"
+      "任何组织和个人都不得违反法律、法规向民办教育机构收取任何费用")
+
+/-- 第38条第1款民办学校收费项目标准确定、公示与接受监督义务。 -/
+@[legal_model, legal_non_action] inductive Art38p1FeeDuty where
+  | determinePublicizeAndSubmitFees
+  deriving DecidableEq, Repr
+
+@[legal_model] def art38p1Scope : LegalModel (List Art38p1FeeDuty) :=
+  ⟨fees.reading, [.determinePublicizeAndSubmitFees]⟩
+
+@[legal_model] def art38p1Mapping : LegalModel.EnumerationMapping art38p1Scope :=
+  art38p1Scope.mapSingle
+    "民办学校收取费用的项目和标准根据办学成本、市场需求等因素确定，向社会公示，并接受有关主管部门的监督"
+
+@[norm_projection] def art38p1Projection : LegalModel.EnumerationProjection art38p1Scope :=
+  art38p1Mapping.statement .duty "民办学校"
+    (decode := art38p1Mapping.decodeExact
+      "确定收费项目和标准，向社会公示，并接受有关主管部门的监督"
+      "民办学校收取费用的项目和标准根据办学成本、市场需求等因素确定，向社会公示，并接受有关主管部门的监督")
+    (prerequisites := ["根据办学成本、市场需求等因素确定"])
+
+/-- 第38条第2款前段：省级人民政府制定非营利性民办学校收费具体办法。 -/
+@[legal_model, legal_non_action] inductive Art38p2NonProfitPower where
+  | formulateNonProfitFeeMeasures
+  deriving DecidableEq, Repr
+
+@[legal_model] def art38p2NonProfitScope : LegalModel (List Art38p2NonProfitPower) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 38) "2"
+    "非营利性民办学校收费的具体办法，由省、自治区、直辖市人民政府制定").literalModel
+    "非营利性民办学校收费具体办法由省级人民政府制定。"
+    "对应第38条第2款前段。"
+    [.formulateNonProfitFeeMeasures]
+
+@[legal_model] def art38p2NonProfitMapping : LegalModel.EnumerationMapping art38p2NonProfitScope :=
+  art38p2NonProfitScope.mapSingle "非营利性民办学校收费的具体办法，由省、自治区、直辖市人民政府制定"
+
+@[norm_projection] def art38p2NonProfitProjection :
+    LegalModel.EnumerationProjection art38p2NonProfitScope :=
+  art38p2NonProfitMapping.statement .authority "省、自治区、直辖市人民政府"
+    (decode := art38p2NonProfitMapping.decodeExact
+      "制定非营利性民办学校收费的具体办法"
+      "非营利性民办学校收费的具体办法，由省、自治区、直辖市人民政府制定")
+    (territorialScope := some "非营利性民办学校")
+
+/-- 第38条第2款后段：营利性民办学校收费标准市场调节自主决定。 -/
+@[legal_model, legal_non_action] inductive Art38p2ForProfitPerm where
+  | autonomouslySetForProfitFees
+  deriving DecidableEq, Repr
+
+@[legal_model] def art38p2ForProfitScope : LegalModel (List Art38p2ForProfitPerm) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 38) "2"
+    "营利性民办学校的收费标准，实行市场调节，由学校自主决定。").literalModel
+    "营利性民办学校收费标准实行市场调节，由学校自主决定。"
+    "对应第38条第2款后段。"
+    [.autonomouslySetForProfitFees]
+
+@[legal_model] def art38p2ForProfitMapping : LegalModel.EnumerationMapping art38p2ForProfitScope :=
+  art38p2ForProfitScope.mapSingle "营利性民办学校的收费标准，实行市场调节，由学校自主决定"
+
+@[norm_projection] def art38p2ForProfitProjection :
+    LegalModel.EnumerationProjection art38p2ForProfitScope :=
+  art38p2ForProfitMapping.statement .permission "营利性民办学校"
+    (decode := art38p2ForProfitMapping.decodeExact
+      "自主决定收费标准"
+      "营利性民办学校的收费标准，实行市场调节，由学校自主决定")
+    (prerequisites := ["实行市场调节"])
+    (territorialScope := some "营利性民办学校")
+
+/-- 第38条第3款民办学校收费主要用途义务。 -/
+@[legal_model, legal_non_action] inductive Art38p3UseDuty where
+  | applyFeesToEducationAndStaff
+  deriving DecidableEq, Repr
+
+@[legal_model] def art38p3Scope : LegalModel (List Art38p3UseDuty) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_040", "2018-12-29"⟩ (.ordinary 38) "3"
+    "民办学校收取的费用应当主要用于教育教学活动、改善办学条件和保障教职工待遇。").literalModel
+    "民办学校收取的费用应当主要用于教育教学活动、改善办学条件和保障教职工待遇。"
+    "对应第38条第3款。"
+    [.applyFeesToEducationAndStaff]
+
+@[legal_model] def art38p3Mapping : LegalModel.EnumerationMapping art38p3Scope :=
+  art38p3Scope.mapSingle "民办学校收取的费用应当主要用于教育教学活动、改善办学条件和保障教职工待遇"
+
+@[norm_projection] def art38p3Projection : LegalModel.EnumerationProjection art38p3Scope :=
+  art38p3Mapping.statement .duty "民办学校"
+    (decode := art38p3Mapping.decodeExact
+      "将收取的费用主要用于教育教学活动、改善办学条件和保障教职工待遇"
+      "民办学校收取的费用应当主要用于教育教学活动、改善办学条件和保障教职工待遇")
 
 end CnLaw.Semantics.PrivateEducation.Operation

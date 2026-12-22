@@ -74,33 +74,49 @@ def lean_cmd(inner: str) -> list[str]:
     return ["bash", "-lc", f'export PATH="$HOME/.elan/bin:$PATH"; {inner}']
 
 
-def build_project_modules(modules: list[str]) -> None:
-    """Build all explicit targets within the Windows CreateProcess limit."""
-    if os.name != "nt":
-        run_cmd(lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
-        return
+POSIX_ARG_STRLEN_BUDGET = 98304  # Safe byte budget below Linux MAX_ARG_STRLEN (131072).
 
-    limit = 32767  # UTF-16 code units, including the terminating NUL.
-    prefix = subprocess.list2cmdline(lean_cmd("lake build"))
-    base = len(prefix.encode("utf-16-le", errors="surrogatepass")) // 2 + 1
+
+def _build_batched_targets(targets: list[str]) -> None:
+    """Build explicit Lean targets within OS command-line / single-argv limits."""
+    if not targets:
+        return
+    if os.name == "nt":
+        limit = 32767  # UTF-16 code units, including the terminating NUL.
+        prefix = subprocess.list2cmdline(lean_cmd("lake build"))
+        base = len(prefix.encode("utf-16-le", errors="surrogatepass")) // 2 + 1
+        label = "Windows command-line limit"
+        unit = "UTF-16 units"
+    else:
+        limit = POSIX_ARG_STRLEN_BUDGET
+        prefix = lean_cmd("lake build")[-1]
+        base = len(prefix.encode("utf-8")) + 1
+        label = "POSIX single-argument limit"
+        unit = "UTF-8 bytes"
+
     used = base
     batch: list[str] = []
-    # The final bash argument is already quoted by list2cmdline. Each target
-    # is safe ASCII (see project_lean_modules), adding exactly one space + len.
-    for target in ["cnlaw-audit", *modules]:
-        cost = 1 + len(target)
+    # Each target is safe ASCII module/target name, adding one space + len.
+    for target in targets:
+        cost = 1 + len(target.encode("utf-8")) if os.name != "nt" else 1 + len(target)
         if base + cost > limit:
             raise RuntimeError(
-                f"Lean build target {target[:80]!r} exceeds Windows command-line limit "
-                f"({base + cost} UTF-16 units, limit {limit})."
+                f"Lean build target {target[:80]!r} exceeds {label} "
+                f"({base + cost} {unit}, limit {limit})."
             )
-        if used + cost > limit:
+        if batch and used + cost > limit:
             run_cmd(lean_cmd("lake build " + " ".join(batch)))
             batch = []
             used = base
         batch.append(target)
         used += cost
-    run_cmd(lean_cmd("lake build " + " ".join(batch)))
+    if batch:
+        run_cmd(lean_cmd("lake build " + " ".join(batch)))
+
+
+def build_project_modules(modules: list[str]) -> None:
+    """Build all explicit targets within Windows and Linux execve argv limits."""
+    _build_batched_targets(["cnlaw-audit", *modules])
 
 
 def lean_file_path(path: pathlib.PurePath, *, platform: str | None = None) -> str:
@@ -122,8 +138,9 @@ def strip_lean_comments_and_strings(text: str) -> str:
 
 def verify_corpus_checksums() -> None:
     from corpus_checksums import read_verified_corpus
+    from corpus_manifest import load_corpus_manifest
 
-    manifest = json.loads((ROOT / "corpus" / "manifest.json").read_text(encoding="utf-8"))
+    manifest = load_corpus_manifest(ROOT)
     corpora = manifest.get("corpora", [])
     texts = corpora + manifest.get("historical_editions", [])
     verified_directories = {}
@@ -249,9 +266,30 @@ def collect_native_theorems(
     return sorted(public), by_file, set(audited)
 
 
+# Fixed-tree classification and live execution must select the same replay.
+PROPERTY_REPLAY_PATHS = (
+    "tests/judgments/PropertyOvercharge.lean",
+    "Tests/Judgments/PropertyOvercharge.lean",
+)
+
+
 def judgment_replays() -> list[pathlib.Path]:
     directory = ROOT / "scripts" / "judgments"
-    return sorted((p for p in directory.glob("*.lean") if p.is_file()), key=lambda p: p.name)
+    # Path equality need not match the volume's case sensitivity.
+    property_files = [ROOT / rel for rel in PROPERTY_REPLAY_PATHS if (ROOT / rel).is_file()]
+    if len(property_files) > 1:
+        current, legacy = property_files
+        if not current.samefile(legacy):
+            raise RuntimeError("Duplicate PropertyOvercharge.lean replay paths")
+        # A sibling fixture can determine the spelling of tests/ on disk.
+        # The replay directory itself distinguishes Judgments from judgments.
+        property_files = [
+            path for path in property_files if path.parent.name in os.listdir(path.parent.parent)
+        ]
+        if len(property_files) != 1:
+            raise RuntimeError("Ambiguous PropertyOvercharge.lean replay paths")
+    candidates = [*directory.glob("*.lean"), *property_files]
+    return sorted((p for p in candidates if p.is_file()), key=lambda p: p.name)
 
 
 def run_judgment_replays(replays: list[pathlib.Path]) -> None:
@@ -445,32 +483,8 @@ def verify_axiom_output_allowlist(audit_out: str, expected_decls: set[str]) -> N
 
 
 def build_explicit_targets(targets: list[str]) -> None:
-    """Build explicit Lean module targets within the Windows CreateProcess UTF-16 budget."""
-    if not targets:
-        return
-    if os.name != "nt":
-        run_cmd(lean_cmd("lake build " + " ".join(targets)))
-        return
-    limit = 32767
-    prefix = subprocess.list2cmdline(lean_cmd("lake build"))
-    base = len(prefix.encode("utf-16-le", errors="surrogatepass")) // 2 + 1
-    used = base
-    batch: list[str] = []
-    for target in targets:
-        cost = 1 + len(target)
-        if base + cost > limit:
-            raise RuntimeError(
-                f"Lean build target {target[:80]!r} exceeds Windows command-line limit "
-                f"({base + cost} UTF-16 units, limit {limit})."
-            )
-        if batch and used + cost > limit:
-            run_cmd(lean_cmd("lake build " + " ".join(batch)))
-            batch = []
-            used = base
-        batch.append(target)
-        used += cost
-    if batch:
-        run_cmd(lean_cmd("lake build " + " ".join(batch)))
+    """Build explicit Lean module targets within Windows and Linux execve argv limits."""
+    _build_batched_targets(targets)
 
 
 def verify_normverify_axiom_audit(root: pathlib.Path = ROOT) -> None:
@@ -612,6 +626,21 @@ def verify_generated_examples() -> None:
     print("Verified all four retirement appendices against the Lean retirement formulas.")
 
 
+def verify_live_skeleton_proofs() -> None:
+    """Verify freshly merged SkeletonProofs in Lean when sharded corpus PRs leave global SkeletonProofs.lean at base."""
+    import build_skeleton
+
+    built = build_skeleton.build_all_outputs(ROOT)
+    skel_path = ROOT / "CnLaw" / "Generated" / "SkeletonProofs.lean"
+    expected = build_skeleton._normalize_output_text(built["outputs"][skel_path])
+    current = skel_path.read_text(encoding="utf-8").replace("\r\n", "\n") if skel_path.is_file() else ""
+    if current == expected:
+        return
+    print("Global SkeletonProofs.lean differs from live merged manifest; verifying fresh SkeletonProofs in Lean kernel...")
+    run_cmd(lean_cmd("lake env lean --stdin"), input_text=expected, display_output=False)
+    print("Verified live merged SkeletonProofs in Lean 4 kernel.")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Unified end-to-end verification suite for lean-cn-law.")
     parser.add_argument(
@@ -636,7 +665,10 @@ def main(argv: list[str] | None = None) -> int:
         run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests"])
     else:
         print("scripts/tests delegated to required isolated CI regression workers.")
-    run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
+    if args.strict_audit_manifest:
+        run_cmd([sys.executable, "scripts/build_skeleton.py", "--check"])
+    else:
+        run_cmd([sys.executable, "scripts/build_skeleton.py", "--check-topic"])
     run_cmd([sys.executable, "scripts/sync_contributors.py", "--check"])
     run_cmd([sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_*.py"])
     from draft_replay import render as render_draft, replay as replay_draft
@@ -653,6 +685,7 @@ def main(argv: list[str] | None = None) -> int:
     check_no_sorry_or_custom_axiom(replays)
     modules = project_lean_modules()
     build_project_modules(modules)
+    verify_live_skeleton_proofs()
     # Keep local verification sequential. The CI examples use stdin, no
     # output modules, and none depend on the inventory helper's Lake target.
     if args.external_regressions:

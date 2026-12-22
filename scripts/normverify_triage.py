@@ -354,7 +354,7 @@ def _verify_and_load_source_row(
             raise ValueError(f"per_article_dir requires a nonempty files_sha256 map: {target}")
         local_file = target.relative_to(root).as_posix()
         dir_sha256 = row.get("sha256") or row.get("directory_sha256") or ""
-        corpus_checksums.read_verified_corpus(
+        verified_bytes = corpus_checksums.read_verified_corpus(
             root,
             {
                 "local_file": local_file,
@@ -375,7 +375,7 @@ def _verify_and_load_source_row(
                     f"Consolidated source SHA-256 mismatch for {local_file}: "
                     f"expected {row.get('body_sha256')}, got {computed_body_sha256}"
                 )
-        parsed = parsers.parse_china_law_dir(law_id, target, root)
+        parsed = parsers.parse_china_law_dir(law_id, target, root, verified_bytes=verified_bytes)
         return parsed, target, []
 
     if not target.is_file():
@@ -1039,11 +1039,13 @@ def _scan_semantics_modules(
 
     for path in sorted(sem_dir.rglob("*.lean")):
         rel_sem = path.relative_to(sem_dir)
-        if len(rel_sem.parts) < 2 or sync_registry.is_advisory_norm_module(path):
+        if len(rel_sem.parts) < 2:
+            continue
+        raw = path.read_text(encoding="utf-8")
+        if raw.partition("\n")[0].strip() == "-- @norm-verify-advisory":
             continue
         dept = rel_sem.parts[0]
         mod_name = ".".join(path.relative_to(root).with_suffix("").parts)
-        raw = path.read_text(encoding="utf-8")
         if only_statute is not None and "legal_edition_family" not in raw:
             if not _raw_mentions_statute(raw, dept, only_statute, mod_to_laws.get(mod_name, set())):
                 if ".source" not in raw and "fromEditions" not in raw:

@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitutional.Legislation.Editions
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Semantics.Economic.Audit.Organization
@@ -504,5 +505,443 @@ theorem art120_2023_amendment_effective_boundary :
     art120EditionTextAtDay.expected 20230314 = .unique CnLaw.Generated.EditionHistory.editionVersion_legislation_law_2015 ∧
     art120EditionTextAtDay.expected 20230315 = .unique CnLaw.Generated.EditionHistory.editionVersion_legislation_law := by
   decide
+
+/-! ## NormVerify 逐条类型化对照投影（第91至97条、第117至120条）
+
+本节使用 `CnLaw.Kernel.LegalModel.Builders` 为第四章第二节规章与第六章附则全部十一条
+（30 条 `CnLawNational.N.Constitutional.S035` 记录）建立逐条 `LegalModel`、`EnumerationMapping`
+与 `@[norm_projection]`，全部十一条均实现 100% 实质字符精确对照（第93条第2款启用
+`joinPrintedLines := true`）。
+-/
+
+/-- 第91至97条规章制定、表决、公布与刊载 NormVerify 要素枚举。 -/
+@[legal_model, legal_non_action] inductive RulesNormClause where
+  | art91DepartmentRulePower
+  | art91ExecutionScopeDuty
+  | art91NoRightsReductionOrPowerExpansion
+  | art92JointRuleOrStateCouncilRequest
+  | art93LocalGovRulePower
+  | art93LocalGovRuleMattersTwoItems
+  | art93MunicipalFourDomainsLimit
+  | art93LegacyLocalGovRuleValid
+  | art93StartTimeSynchronized
+  | art93ProvisionalUrgentLocalRule
+  | art93TwoYearUpgradeToLocalReg
+  | art93NoRightsReductionWithoutBasis
+  | art94StateCouncilSetsRuleProcedure
+  | art95DepartmentRuleMeetingDecision
+  | art95LocalGovRuleMeetingDecision
+  | art96DepartmentHeadOrderPromulgation
+  | art96LocalGovHeadOrderPromulgation
+  | art97DepartmentRulePublication
+  | art97LocalGovRulePublication
+  | art97GazetteStandardText
+  deriving DecidableEq, Repr
+
+/-- 第117至120条军事法规规章、监察法规、司法解释与施行日 NormVerify 要素枚举。 -/
+@[legal_model, legal_non_action] inductive SpecialNormsClause where
+  | art117MilitaryRegulationPower
+  | art117MilitaryRulePower
+  | art117ArmedForcesInternalScope
+  | art117CmcSetsMilitaryLegislationRules
+  | art118SupervisionRegulationAndFiling
+  | art119SpcSppSpecificApplicationStandards
+  | art119SpcSppArt48ReferralDuty
+  | art119SpcSppThirtyDayFiling
+  | art119OtherCourtsProcuratoratesBarred
+  | art120OriginalEffectiveDate
+  deriving DecidableEq, Repr
+
+@[legal_model] def art91P1PowerNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 91) "1"
+      "国务院各部、委员会、中国人民银行、审计署和具有行政管理职能的直属机构以及法律规定的机构，可以根据法律和国务院的行政法规、决定、命令，在本部门的权限范围内，制定规章。")
+    "第91条第1款国务院部门规章制定主体、依据与权限范围。" "对应 `S035` 第91条第1款。" [.art91DepartmentRulePower]
+@[legal_model] def art91P1PowerNormMapping : LegalModel.EnumerationMapping art91P1PowerNorm :=
+  art91P1PowerNorm.mapSingle
+    "国务院各部、委员会、中国人民银行、审计署和具有行政管理职能的直属机构以及法律规定的机构，可以根据法律和国务院的行政法规、决定、命令，在本部门的权限范围内，制定规章"
+@[norm_projection] def art91P1PowerNormProjection : LegalModel.EnumerationProjection art91P1PowerNorm :=
+  art91P1PowerNormMapping.statement .authority
+    "国务院各部、委员会、中国人民银行、审计署和具有行政管理职能的直属机构以及法律规定的机构"
+    (prerequisites := ["根据法律和国务院的行政法规、决定、命令", "在本部门的权限范围内"])
+    (territorialScope := some "本部门权限范围内")
+    (decode := art91P1PowerNormMapping.decodeWrapped
+      "国务院各部、委员会、中国人民银行、审计署和具有行政管理职能的直属机构以及法律规定的机构，可以根据法律和国务院的行政法规、决定、命令，在本部门的权限范围内，" "")
+
+@[legal_model] def art91P2ExecNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 91) "2"
+      "部门规章规定的事项应当属于执行法律或者国务院的行政法规、决定、命令的事项。")
+    "第91条第2款前句部门规章执行性事项限制。" "对应 `S035` 第91条第2款第1条记录。" [.art91ExecutionScopeDuty]
+@[legal_model] def art91P2ExecNormMapping : LegalModel.EnumerationMapping art91P2ExecNorm :=
+  art91P2ExecNorm.mapSingle "部门规章规定的事项应当属于执行法律或者国务院的行政法规、决定、命令的事项"
+@[norm_projection] def art91P2ExecNormProjection : LegalModel.EnumerationProjection art91P2ExecNorm :=
+  art91P2ExecNormMapping.statement .duty "部门规章"
+    (decode := art91P2ExecNormMapping.decodeWrapped "部门规章" "")
+
+@[legal_model] def art91P2BarNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 91) "2"
+      "没有法律或者国务院的行政法规、决定、命令的依据，部门规章不得设定减损公民、法人和其他组织权利或者增加其义务的规范，不得增加本部门的权力或者减少本部门的法定职责。")
+    "第91条第2款后句部门规章无上位法依据不得减损权利增加义务或扩权减责禁令。" "对应 `S035` 第91条第2款第2条记录。"
+    [.art91NoRightsReductionOrPowerExpansion]
+@[legal_model] def art91P2BarNormMapping : LegalModel.EnumerationMapping art91P2BarNorm :=
+  art91P2BarNorm.mapSingle
+    "没有法律或者国务院的行政法规、决定、命令的依据，部门规章不得设定减损公民、法人和其他组织权利或者增加其义务的规范，不得增加本部门的权力或者减少本部门的法定职责"
+@[norm_projection] def art91P2BarNormProjection : LegalModel.EnumerationProjection art91P2BarNorm :=
+  art91P2BarNormMapping.statement .prohibition "部门规章"
+    (prerequisites := ["没有法律或者国务院的行政法规、决定、命令的依据"])
+    (decode := art91P2BarNormMapping.decodeWrapped "没有法律或者国务院的行政法规、决定、命令的依据，部门规章" "")
+
+@[legal_model] def art92JointNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 92) "1"
+      "涉及两个以上国务院部门职权范围的事项，应当提请国务院制定行政法规或者由国务院有关部门联合制定规章。")
+    "第92条跨部门事项提请制定行政法规或联合制定规章义务。" "对应 `S035` 第92条第1款。"
+    [.art92JointRuleOrStateCouncilRequest]
+@[legal_model] def art92JointNormMapping : LegalModel.EnumerationMapping art92JointNorm :=
+  art92JointNorm.mapSingle "涉及两个以上国务院部门职权范围的事项，应当提请国务院制定行政法规或者由国务院有关部门联合制定规章"
+@[norm_projection] def art92JointNormProjection : LegalModel.EnumerationProjection art92JointNorm :=
+  art92JointNormMapping.statement .duty "国务院有关部门"
+    (prerequisites := ["涉及两个以上国务院部门职权范围的事项"])
+    (decode := art92JointNormMapping.decodeWrapped "涉及两个以上国务院部门职权范围的事项，应当" "")
+
+@[legal_model] def art93P1PowerNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "1"
+      "省、自治区、直辖市和设区的市、自治州的人民政府，可以根据法律、行政法规和本省、自治区、直辖市的地方性法规，制定规章。")
+    "第93条第1款地方政府规章制定主体与上位法依据。" "对应 `S035` 第93条第1款。" [.art93LocalGovRulePower]
+@[legal_model] def art93P1PowerNormMapping : LegalModel.EnumerationMapping art93P1PowerNorm :=
+  art93P1PowerNorm.mapSingle "省、自治区、直辖市和设区的市、自治州的人民政府，可以根据法律、行政法规和本省、自治区、直辖市的地方性法规，制定规章"
+@[norm_projection] def art93P1PowerNormProjection : LegalModel.EnumerationProjection art93P1PowerNorm :=
+  art93P1PowerNormMapping.statement .authority "省、自治区、直辖市和设区的市、自治州的人民政府"
+    (prerequisites := ["根据法律、行政法规和本省、自治区、直辖市的地方性法规"])
+    (decode := art93P1PowerNormMapping.decodeWrapped
+      "省、自治区、直辖市和设区的市、自治州的人民政府，可以根据法律、行政法规和本省、自治区、直辖市的地方性法规，" "")
+
+@[legal_model] def art93P2MattersNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "2"
+      "地方政府规章可以就下列事项作出规定：\n（一）为执行法律、行政法规、地方性法规的规定需要制定规章的事项；\n（二）属于本行政区域的具体行政管理事项。")
+    "第93条第2款地方政府规章两类法定事项（启用 `joinPrintedLines` 覆盖两项正文）。" "对应 `S035` 第93条第2款。"
+    [.art93LocalGovRuleMattersTwoItems]
+@[legal_model] def art93P2MattersNormMapping : LegalModel.EnumerationMapping art93P2MattersNorm :=
+  art93P2MattersNorm.mapSingle
+    "地方政府规章可以就下列事项作出规定：\n（一）为执行法律、行政法规、地方性法规的规定需要制定规章的事项；\n（二）属于本行政区域的具体行政管理事项"
+@[norm_projection] def art93P2MattersNormProjection : LegalModel.EnumerationProjection art93P2MattersNorm :=
+  art93P2MattersNormMapping.statement .permission "地方政府规章"
+    (joinPrintedLines := true)
+    (decode := art93P2MattersNormMapping.decodeExact
+      "就下列事项作出规定：（一）为执行法律、行政法规、地方性法规的规定需要制定规章的事项；（二）属于本行政区域的具体行政管理事项"
+      "地方政府规章可以就下列事项作出规定：\n（一）为执行法律、行政法规、地方性法规的规定需要制定规章的事项；\n（二）属于本行政区域的具体行政管理事项")
+
+@[legal_model] def art93P3DomainsNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "3"
+      "设区的市、自治州的人民政府根据本条第一款、第二款制定地方政府规章，限于城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项。")
+    "第93条第3款前句设区的市、自治州政府规章四大领域限制。" "对应 `S035` 第93条第3款第1条记录。"
+    [.art93MunicipalFourDomainsLimit]
+@[legal_model] def art93P3DomainsNormMapping : LegalModel.EnumerationMapping art93P3DomainsNorm :=
+  art93P3DomainsNorm.mapSingle
+    "设区的市、自治州的人民政府根据本条第一款、第二款制定地方政府规章，限于城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项"
+@[norm_projection] def art93P3DomainsNormProjection : LegalModel.EnumerationProjection art93P3DomainsNorm :=
+  art93P3DomainsNormMapping.statement .permission "设区的市、自治州的人民政府"
+    (territorialScope := some "限于城乡建设与管理、生态文明建设、历史文化保护、基层治理等方面的事项")
+    (decode := art93P3DomainsNormMapping.decodeWrapped "设区的市、自治州的人民政府" "")
+
+@[legal_model] def art93P3LegacyNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "3" "已经制定的地方政府规章，涉及上述事项范围以外的，继续有效。")
+    "第93条第3款后句既有地方政府规章继续有效条款。" "对应 `S035` 第93条第3款第2条记录。" [.art93LegacyLocalGovRuleValid]
+@[legal_model] def art93P3LegacyNormMapping : LegalModel.EnumerationMapping art93P3LegacyNorm :=
+  art93P3LegacyNorm.mapSingle "已经制定的地方政府规章，涉及上述事项范围以外的，继续有效"
+@[norm_projection] def art93P3LegacyNormProjection : LegalModel.EnumerationProjection art93P3LegacyNorm :=
+  art93P3LegacyNormMapping.statement .effect "已经制定的地方政府规章"
+    (prerequisites := ["涉及上述事项范围以外的"])
+    (decode := art93P3LegacyNormMapping.decodeWrapped "已经制定的地方政府规章，" "")
+
+@[legal_model] def art93P4SyncNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "4"
+      "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市、自治州的人民政府开始制定规章的时间，与本省、自治区人民代表大会常务委员会确定的本市、自治州开始制定地方性法规的时间同步。")
+    "第93条第4款其他设区的市、自治州开始制定规章时间与地方性法规同步。" "对应 `S035` 第93条第4款。"
+    [.art93StartTimeSynchronized]
+@[legal_model] def art93P4SyncNormMapping : LegalModel.EnumerationMapping art93P4SyncNorm :=
+  art93P4SyncNorm.mapSingle
+    "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市、自治州的人民政府开始制定规章的时间，与本省、自治区人民代表大会常务委员会确定的本市、自治州开始制定地方性法规的时间同步"
+@[norm_projection] def art93P4SyncNormProjection : LegalModel.EnumerationProjection art93P4SyncNorm :=
+  art93P4SyncNormMapping.statement .procedure "其他设区的市、自治州的人民政府"
+    (prerequisites := ["除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外"])
+    (exceptions := ["省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市"])
+    (proceduralTiming := some "与本省、自治区人民代表大会常务委员会确定的本市、自治州开始制定地方性法规的时间同步")
+    (decode := art93P4SyncNormMapping.decodeWrapped
+      "除省、自治区的人民政府所在地的市，经济特区所在地的市和国务院已经批准的较大的市以外，其他设区的市、自治州的人民政府" "")
+
+@[legal_model] def art93P5ProvisionalNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "5"
+      "应当制定地方性法规但条件尚不成熟的，因行政管理迫切需要，可以先制定地方政府规章。")
+    "第93条第5款前句迫切需要先制定地方政府规章许可。" "对应 `S035` 第93条第5款第1条记录。"
+    [.art93ProvisionalUrgentLocalRule]
+@[legal_model] def art93P5ProvisionalNormMapping : LegalModel.EnumerationMapping art93P5ProvisionalNorm :=
+  art93P5ProvisionalNorm.mapSingle "应当制定地方性法规但条件尚不成熟的，因行政管理迫切需要，可以先制定地方政府规章"
+@[norm_projection] def art93P5ProvisionalNormProjection : LegalModel.EnumerationProjection art93P5ProvisionalNorm :=
+  art93P5ProvisionalNormMapping.statement .permission "有关地方人民政府"
+    (prerequisites := ["应当制定地方性法规但条件尚不成熟的", "因行政管理迫切需要"])
+    (decode := art93P5ProvisionalNormMapping.decodeWrapped "应当制定地方性法规但条件尚不成熟的，因行政管理迫切需要，可以" "")
+
+@[legal_model] def art93P5UpgradeNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "5"
+      "规章实施满两年需要继续实施规章所规定的行政措施的，应当提请本级人民代表大会或者其常务委员会制定地方性法规。")
+    "第93条第5款后句先行规章满两年需继续实施时提请制定地方性法规义务。" "对应 `S035` 第93条第5款第2条记录。"
+    [.art93TwoYearUpgradeToLocalReg]
+@[legal_model] def art93P5UpgradeNormMapping : LegalModel.EnumerationMapping art93P5UpgradeNorm :=
+  art93P5UpgradeNorm.mapSingle "规章实施满两年需要继续实施规章所规定的行政措施的，应当提请本级人民代表大会或者其常务委员会制定地方性法规"
+@[norm_projection] def art93P5UpgradeNormProjection : LegalModel.EnumerationProjection art93P5UpgradeNorm :=
+  art93P5UpgradeNormMapping.statement .duty "有关地方人民政府"
+    (prerequisites := ["规章实施满两年需要继续实施规章所规定的行政措施的"])
+    (proceduralTiming := some "规章实施满两年")
+    (decode := art93P5UpgradeNormMapping.decodeWrapped "规章实施满两年需要继续实施规章所规定的行政措施的，应当" "")
+
+@[legal_model] def art93P6BarNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 93) "6"
+      "没有法律、行政法规、地方性法规的依据，地方政府规章不得设定减损公民、法人和其他组织权利或者增加其义务的规范。")
+    "第93条第6款地方政府规章无上位法依据不得减损权利或增加义务禁令。" "对应 `S035` 第93条第6款。"
+    [.art93NoRightsReductionWithoutBasis]
+@[legal_model] def art93P6BarNormMapping : LegalModel.EnumerationMapping art93P6BarNorm :=
+  art93P6BarNorm.mapSingle "没有法律、行政法规、地方性法规的依据，地方政府规章不得设定减损公民、法人和其他组织权利或者增加其义务的规范"
+@[norm_projection] def art93P6BarNormProjection : LegalModel.EnumerationProjection art93P6BarNorm :=
+  art93P6BarNormMapping.statement .prohibition "地方政府规章"
+    (prerequisites := ["没有法律、行政法规、地方性法规的依据"])
+    (decode := art93P6BarNormMapping.decodeWrapped "没有法律、行政法规、地方性法规的依据，地方政府规章" "")
+
+@[legal_model] def art94ProcNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 94) "1"
+      "国务院部门规章和地方政府规章的制定程序，参照本法第三章的规定，由国务院规定。")
+    "第94条规章制定程序参照第三章由国务院规定。" "对应 `S035` 第94条第1款。" [.art94StateCouncilSetsRuleProcedure]
+@[legal_model] def art94ProcNormMapping : LegalModel.EnumerationMapping art94ProcNorm :=
+  art94ProcNorm.mapSingle "国务院部门规章和地方政府规章的制定程序，参照本法第三章的规定，由国务院规定"
+@[norm_projection] def art94ProcNormProjection : LegalModel.EnumerationProjection art94ProcNorm :=
+  art94ProcNormMapping.statement .procedure "国务院"
+    (prerequisites := ["参照本法第三章的规定"])
+    (decode := art94ProcNormMapping.decodeExact
+      "规定国务院部门规章和地方政府规章的制定程序"
+      "国务院部门规章和地方政府规章的制定程序，参照本法第三章的规定，由国务院规定")
+
+@[legal_model] def art95P1MeetingNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 95) "1" "部门规章应当经部务会议或者委员会会议决定。")
+    "第95条第1款部门规章须经部务会议或者委员会会议决定。" "对应 `S035` 第95条第1款。" [.art95DepartmentRuleMeetingDecision]
+@[legal_model] def art95P1MeetingNormMapping : LegalModel.EnumerationMapping art95P1MeetingNorm :=
+  art95P1MeetingNorm.mapSingle "部门规章应当经部务会议或者委员会会议决定"
+@[norm_projection] def art95P1MeetingNormProjection : LegalModel.EnumerationProjection art95P1MeetingNorm :=
+  art95P1MeetingNormMapping.statement .procedure "部门规章"
+    (decode := art95P1MeetingNormMapping.decodeWrapped "部门规章" "")
+
+@[legal_model] def art95P2MeetingNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 95) "2" "地方政府规章应当经政府常务会议或者全体会议决定。")
+    "第95条第2款地方政府规章须经政府常务会议或者全体会议决定。" "对应 `S035` 第95条第2款。" [.art95LocalGovRuleMeetingDecision]
+@[legal_model] def art95P2MeetingNormMapping : LegalModel.EnumerationMapping art95P2MeetingNorm :=
+  art95P2MeetingNorm.mapSingle "地方政府规章应当经政府常务会议或者全体会议决定"
+@[norm_projection] def art95P2MeetingNormProjection : LegalModel.EnumerationProjection art95P2MeetingNorm :=
+  art95P2MeetingNormMapping.statement .procedure "地方政府规章"
+    (decode := art95P2MeetingNormMapping.decodeWrapped "地方政府规章" "")
+
+@[legal_model] def art96P1SignNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 96) "1" "部门规章由部门首长签署命令予以公布。")
+    "第96条第1款部门规章由部门首长签署命令公布。" "对应 `S035` 第96条第1款。" [.art96DepartmentHeadOrderPromulgation]
+@[legal_model] def art96P1SignNormMapping : LegalModel.EnumerationMapping art96P1SignNorm :=
+  art96P1SignNorm.mapSingle "部门规章由部门首长签署命令予以公布"
+@[norm_projection] def art96P1SignNormProjection : LegalModel.EnumerationProjection art96P1SignNorm :=
+  art96P1SignNormMapping.statement .procedure "部门首长"
+    (decode := art96P1SignNormMapping.decodeExact "签署命令公布部门规章" "部门规章由部门首长签署命令予以公布")
+
+@[legal_model] def art96P2SignNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 96) "2" "地方政府规章由省长、自治区主席、市长或者自治州州长签署命令予以公布。")
+    "第96条第2款地方政府规章由行政首长签署命令公布。" "对应 `S035` 第96条第2款。" [.art96LocalGovHeadOrderPromulgation]
+@[legal_model] def art96P2SignNormMapping : LegalModel.EnumerationMapping art96P2SignNorm :=
+  art96P2SignNorm.mapSingle "地方政府规章由省长、自治区主席、市长或者自治州州长签署命令予以公布"
+@[norm_projection] def art96P2SignNormProjection : LegalModel.EnumerationProjection art96P2SignNorm :=
+  art96P2SignNormMapping.statement .procedure "省长、自治区主席、市长或者自治州州长"
+    (decode := art96P2SignNormMapping.decodeExact
+      "签署命令公布地方政府规章" "地方政府规章由省长、自治区主席、市长或者自治州州长签署命令予以公布")
+
+@[legal_model] def art97P1PublishNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 97) "1"
+      "部门规章签署公布后，及时在国务院公报或者部门公报和中国政府法制信息网以及在全国范围内发行的报纸上刊载。")
+    "第97条第1款部门规章三渠道及时刊载义务。" "对应 `S035` 第97条第1款。" [.art97DepartmentRulePublication]
+@[legal_model] def art97P1PublishNormMapping : LegalModel.EnumerationMapping art97P1PublishNorm :=
+  art97P1PublishNorm.mapSingle "部门规章签署公布后，及时在国务院公报或者部门公报和中国政府法制信息网以及在全国范围内发行的报纸上刊载"
+@[norm_projection] def art97P1PublishNormProjection : LegalModel.EnumerationProjection art97P1PublishNorm :=
+  art97P1PublishNormMapping.statement .duty "部门规章制定机关"
+    (prerequisites := ["部门规章签署公布后"])
+    (proceduralTiming := some "签署公布后及时")
+    (decode := art97P1PublishNormMapping.decodeExact
+      "及时在国务院公报或者部门公报和中国政府法制信息网以及在全国范围内发行的报纸上刊载部门规章"
+      "部门规章签署公布后，及时在国务院公报或者部门公报和中国政府法制信息网以及在全国范围内发行的报纸上刊载")
+
+@[legal_model] def art97P2PublishNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 97) "2"
+      "地方政府规章签署公布后，及时在本级人民政府公报和中国政府法制信息网以及在本行政区域范围内发行的报纸上刊载。")
+    "第97条第2款地方政府规章三渠道及时刊载义务。" "对应 `S035` 第97条第2款。" [.art97LocalGovRulePublication]
+@[legal_model] def art97P2PublishNormMapping : LegalModel.EnumerationMapping art97P2PublishNorm :=
+  art97P2PublishNorm.mapSingle "地方政府规章签署公布后，及时在本级人民政府公报和中国政府法制信息网以及在本行政区域范围内发行的报纸上刊载"
+@[norm_projection] def art97P2PublishNormProjection : LegalModel.EnumerationProjection art97P2PublishNorm :=
+  art97P2PublishNormMapping.statement .duty "地方政府规章制定机关"
+    (prerequisites := ["地方政府规章签署公布后"])
+    (proceduralTiming := some "签署公布后及时")
+    (decode := art97P2PublishNormMapping.decodeExact
+      "及时在本级人民政府公报和中国政府法制信息网以及在本行政区域范围内发行的报纸上刊载地方政府规章"
+      "地方政府规章签署公布后，及时在本级人民政府公报和中国政府法制信息网以及在本行政区域范围内发行的报纸上刊载")
+
+@[legal_model] def art97P3StandardNorm : LegalModel (List RulesNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 97) "3"
+      "在国务院公报或者部门公报和地方人民政府公报上刊登的规章文本为标准文本。")
+    "第97条第3款公报刊登规章文本为标准文本。" "对应 `S035` 第97条第3款。" [.art97GazetteStandardText]
+@[legal_model] def art97P3StandardNormMapping : LegalModel.EnumerationMapping art97P3StandardNorm :=
+  art97P3StandardNorm.mapSingle "在国务院公报或者部门公报和地方人民政府公报上刊登的规章文本为标准文本"
+@[norm_projection] def art97P3StandardNormProjection : LegalModel.EnumerationProjection art97P3StandardNorm :=
+  art97P3StandardNormMapping.statement .composition "规章文本"
+    (decode := art97P3StandardNormMapping.decode)
+
+@[legal_model] def art117P1MilRegNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 117) "1" "中央军事委员会根据宪法和法律，制定军事法规。")
+    "第117条第1款中央军委制定军事法规职权。" "对应 `S035` 第117条第1款。" [.art117MilitaryRegulationPower]
+@[legal_model] def art117P1MilRegNormMapping : LegalModel.EnumerationMapping art117P1MilRegNorm :=
+  art117P1MilRegNorm.mapSingle "中央军事委员会根据宪法和法律，制定军事法规"
+@[norm_projection] def art117P1MilRegNormProjection : LegalModel.EnumerationProjection art117P1MilRegNorm :=
+  art117P1MilRegNormMapping.statement .authority "中央军事委员会"
+    (prerequisites := ["根据宪法和法律"])
+    (decode := art117P1MilRegNormMapping.decodeWrapped "中央军事委员会根据宪法和法律，" "")
+
+@[legal_model] def art117P2MilRuleNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 117) "2"
+      "中国人民解放军各战区、军兵种和中国人民武装警察部队，可以根据法律和中央军事委员会的军事法规、决定、命令，在其权限范围内，制定军事规章。")
+    "第117条第2款各战区、军兵种和武警部队制定军事规章权限。" "对应 `S035` 第117条第2款。" [.art117MilitaryRulePower]
+@[legal_model] def art117P2MilRuleNormMapping : LegalModel.EnumerationMapping art117P2MilRuleNorm :=
+  art117P2MilRuleNorm.mapSingle "中国人民解放军各战区、军兵种和中国人民武装警察部队，可以根据法律和中央军事委员会的军事法规、决定、命令，在其权限范围内，制定军事规章"
+@[norm_projection] def art117P2MilRuleNormProjection : LegalModel.EnumerationProjection art117P2MilRuleNorm :=
+  art117P2MilRuleNormMapping.statement .permission "中国人民解放军各战区、军兵种和中国人民武装警察部队"
+    (prerequisites := ["根据法律和中央军事委员会的军事法规、决定、命令，在其权限范围内"])
+    (territorialScope := some "武装力量内部")
+    (decode := art117P2MilRuleNormMapping.decodeWrapped
+      "中国人民解放军各战区、军兵种和中国人民武装警察部队，可以根据法律和中央军事委员会的军事法规、决定、命令，在其权限范围内，" "")
+
+@[legal_model] def art117P3ScopeNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 117) "3" "军事法规、军事规章在武装力量内部实施。")
+    "第117条第3款军事法规、军事规章在武装力量内部实施效力范围。" "对应 `S035` 第117条第3款。"
+    [.art117ArmedForcesInternalScope]
+@[legal_model] def art117P3ScopeNormMapping : LegalModel.EnumerationMapping art117P3ScopeNorm :=
+  art117P3ScopeNorm.mapSingle "军事法规、军事规章在武装力量内部实施"
+@[norm_projection] def art117P3ScopeNormProjection : LegalModel.EnumerationProjection art117P3ScopeNorm :=
+  art117P3ScopeNormMapping.statement .effect "军事法规、军事规章"
+    (territorialScope := some "武装力量内部")
+    (decode := art117P3ScopeNormMapping.decodeWrapped "军事法规、军事规章" "")
+
+@[legal_model] def art117P4MethodNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 117) "4"
+      "军事法规、军事规章的制定、修改和废止办法，由中央军事委员会依照本法规定的原则规定。")
+    "第117条第4款中央军委规定军事法规、军事规章制定修改废止办法。" "对应 `S035` 第117条第4款。"
+    [.art117CmcSetsMilitaryLegislationRules]
+@[legal_model] def art117P4MethodNormMapping : LegalModel.EnumerationMapping art117P4MethodNorm :=
+  art117P4MethodNorm.mapSingle "军事法规、军事规章的制定、修改和废止办法，由中央军事委员会依照本法规定的原则规定"
+@[norm_projection] def art117P4MethodNormProjection : LegalModel.EnumerationProjection art117P4MethodNorm :=
+  art117P4MethodNormMapping.statement .authority "中央军事委员会"
+    (prerequisites := ["依照本法规定的原则"])
+    (decode := art117P4MethodNormMapping.decodeExact
+      "规定军事法规、军事规章的制定、修改和废止办法"
+      "军事法规、军事规章的制定、修改和废止办法，由中央军事委员会依照本法规定的原则规定")
+
+@[legal_model] def art118SupervisionNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 118) "1"
+      "国家监察委员会根据宪法和法律、全国人民代表大会常务委员会的有关决定，制定监察法规，报全国人民代表大会常务委员会备案。")
+    "第118条国家监委制定监察法规并报全国人大常委会备案。" "对应 `S035` 第118条第1款。"
+    [.art118SupervisionRegulationAndFiling]
+@[legal_model] def art118SupervisionNormMapping : LegalModel.EnumerationMapping art118SupervisionNorm :=
+  art118SupervisionNorm.mapSingle "国家监察委员会根据宪法和法律、全国人民代表大会常务委员会的有关决定，制定监察法规，报全国人民代表大会常务委员会备案"
+@[norm_projection] def art118SupervisionNormProjection : LegalModel.EnumerationProjection art118SupervisionNorm :=
+  art118SupervisionNormMapping.statement .authority "国家监察委员会"
+    (prerequisites := ["根据宪法和法律、全国人民代表大会常务委员会的有关决定"])
+    (decode := art118SupervisionNormMapping.decodeWrapped "国家监察委员会根据宪法和法律、全国人民代表大会常务委员会的有关决定，" "")
+
+@[legal_model] def art119P1StandardsNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 119) "1"
+      "最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当主要针对具体的法律条文，并符合立法的目的、原则和原意。")
+    "第119条第1款前句两高司法解释针对具体条文及立法原意要求。" "对应 `S035` 第119条第1款第1条记录。"
+    [.art119SpcSppSpecificApplicationStandards]
+@[legal_model] def art119P1StandardsNormMapping : LegalModel.EnumerationMapping art119P1StandardsNorm :=
+  art119P1StandardsNorm.mapSingle
+    "最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当主要针对具体的法律条文，并符合立法的目的、原则和原意"
+@[norm_projection] def art119P1StandardsNormProjection : LegalModel.EnumerationProjection art119P1StandardsNorm :=
+  art119P1StandardsNormMapping.statement .duty "最高人民法院、最高人民检察院"
+    (decode := art119P1StandardsNormMapping.decodeWrapped "最高人民法院、最高人民检察院" "")
+
+@[legal_model] def art119P1ReferralNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 119) "1"
+      "遇有本法第四十八条第二款规定情况的，应当向全国人民代表大会常务委员会提出法律解释的要求或者提出制定、修改有关法律的议案。")
+    "第119条第1款后句遇第48条第2款情形向常委会提请解释或修法议案义务。" "对应 `S035` 第119条第1款第2条记录。"
+    [.art119SpcSppArt48ReferralDuty]
+@[legal_model] def art119P1ReferralNormMapping : LegalModel.EnumerationMapping art119P1ReferralNorm :=
+  art119P1ReferralNorm.mapSingle "遇有本法第四十八条第二款规定情况的，应当向全国人民代表大会常务委员会提出法律解释的要求或者提出制定、修改有关法律的议案"
+@[norm_projection] def art119P1ReferralNormProjection : LegalModel.EnumerationProjection art119P1ReferralNorm :=
+  art119P1ReferralNormMapping.statement .duty "最高人民法院、最高人民检察院"
+    (prerequisites := ["遇有本法第四十八条第二款规定情况"])
+    (decode := art119P1ReferralNormMapping.decodeWrapped "遇有本法第四十八条第二款规定情况的，应当" "")
+
+@[legal_model] def art119P2FilingNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 119) "2"
+      "最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当自公布之日起三十日内报全国人民代表大会常务委员会备案。")
+    "第119条第2款司法解释自公布之日起三十日内报全国人大常委会备案义务。" "对应 `S035` 第119条第2款。"
+    [.art119SpcSppThirtyDayFiling]
+@[legal_model] def art119P2FilingNormMapping : LegalModel.EnumerationMapping art119P2FilingNorm :=
+  art119P2FilingNorm.mapSingle
+    "最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当自公布之日起三十日内报全国人民代表大会常务委员会备案"
+@[norm_projection] def art119P2FilingNormProjection : LegalModel.EnumerationProjection art119P2FilingNorm :=
+  art119P2FilingNormMapping.statement .duty "最高人民法院、最高人民检察院"
+    (proceduralTiming := some "自公布之日起三十日内")
+    (quantityConstraint := some "三十日")
+    (decode := art119P2FilingNormMapping.decodeExact
+      "将其作出的属于审判、检察工作中具体应用法律的解释报全国人民代表大会常务委员会备案"
+      "最高人民法院、最高人民检察院作出的属于审判、检察工作中具体应用法律的解释，应当自公布之日起三十日内报全国人民代表大会常务委员会备案")
+
+@[legal_model] def art119P3BarNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 119) "3"
+      "最高人民法院、最高人民检察院以外的审判机关和检察机关，不得作出具体应用法律的解释。")
+    "第119条第3款禁止两高以外审判、检察机关作出具体应用法律解释。" "对应 `S035` 第119条第3款。"
+    [.art119OtherCourtsProcuratoratesBarred]
+@[legal_model] def art119P3BarNormMapping : LegalModel.EnumerationMapping art119P3BarNorm :=
+  art119P3BarNorm.mapSingle "最高人民法院、最高人民检察院以外的审判机关和检察机关，不得作出具体应用法律的解释"
+@[norm_projection] def art119P3BarNormProjection : LegalModel.EnumerationProjection art119P3BarNorm :=
+  art119P3BarNormMapping.statement .prohibition "最高人民法院、最高人民检察院以外的审判机关和检察机关"
+    (decode := art119P3BarNormMapping.decodeWrapped "最高人民法院、最高人民检察院以外的审判机关和检察机关，不得" "")
+
+@[legal_model] def art120EffectiveNorm : LegalModel (List SpecialNormsClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 120) "1" "本法自2000年7月1日起施行。")
+    "第120条本法原制定施行日（2000年7月1日）。" "对应 `S035` 第120条第1款。" [.art120OriginalEffectiveDate]
+@[legal_model] def art120EffectiveNormMapping : LegalModel.EnumerationMapping art120EffectiveNorm :=
+  art120EffectiveNorm.mapSingle "本法自2000年7月1日起施行"
+@[norm_projection] def art120EffectiveNormProjection : LegalModel.EnumerationProjection art120EffectiveNorm :=
+  art120EffectiveNormMapping.statement .effect "本法"
+    (proceduralTiming := some "2000年7月1日")
+    (decode := art120EffectiveNormMapping.decodeWrapped "本法" "")
 
 end CnLaw.Semantics.Constitutional.LegislationLaw.RulesAndSpecialNorms

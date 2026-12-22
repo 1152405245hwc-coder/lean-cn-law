@@ -13,11 +13,15 @@ ROOT = Path(__file__).resolve().parents[2]
 STAGES = {
     "topic": (
         ("sync_registry.py", "--check-topic"),
+        ("build_skeleton.py", "--check-topic"),
+        ("defect_findings.py", "--check"),
         ("build_defect_ledger.py", "--check-topic"),
         ("verification/repo_layout.py", "--check"),
+        ("generated_hotspots.py", "--check-topic"),
+        ("article_dedup_index.py", "--check-topic"),
     ),
     "regenerate": (
-        ("build_skeleton.py",),
+        ("build_skeleton.py", "--exclude-global"),
         ("build_site.py", "--exclude-phase3"),
     ),
     "checks": (
@@ -50,7 +54,11 @@ def main(argv: list[str] | None = None) -> int:
     baseline.add_argument("--base", help="compare against this local Git commit or ref")
     baseline.add_argument("--no-base", action="store_true", help="check main without a comparison base")
     baseline.add_argument("--ci", action="store_true", help="use the GitHub Actions checkout and event")
+    parser.add_argument("--allow-hotspots", action="store_true",
+                        help="allow generated files during local preflight, retaining manifest isolation")
     args = parser.parse_args(argv)
+    if args.allow_hotspots and not args.base:
+        parser.error("--allow-hotspots requires local --base and cannot be used with --ci")
 
     stages = (args.stage,) if args.stage else LOCAL_STAGES
     commands = [command for stage in stages for command in STAGES[stage]]
@@ -85,6 +93,10 @@ def main(argv: list[str] | None = None) -> int:
                 options.extend(("--base", base or ""))
         elif base and "--check-topic" in options:
             options.extend(("--base", base))
+            if args.ci and script == "generated_hotspots.py":
+                options.append("--ci")
+            if args.allow_hotspots and script == "generated_hotspots.py":
+                options.append("--allow-hotspots")
         command = [sys.executable, f"scripts/{script}", *options]
         print("+", *command, flush=True)
         status = subprocess.run(command, cwd=ROOT).returncode

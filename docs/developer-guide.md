@@ -115,13 +115,13 @@ python scripts/check_semantics_conformance.py --base "<base-ref>"
 
 ### 路径 A：单部法规或深度专题精雕（5 步 Recipe）
 
-1. **收录权威原文**：在 `scripts/fetch_corpus.py`（或专项配置如 `scripts/civil_source_specs.json`）中注册新法律的权威来源、效力位阶（`norm_level`）、路径与生效日期，运行 `python scripts/fetch_corpus.py` 拉取文本并锁定 SHA-256。
-2. **生成规范骨架**：在 `scripts/build_skeleton.py` 的 `MODULE_NAMES` 中添加映射并运行 `python scripts/build_skeleton.py`，自动生成条号连续性、括号配对、开放纹理统计及**分块 `allRefsOk_append` 交叉引用内核证明**（无需全局 `maxRecDepth`）。
+1. **收录权威原文（零冲突分片登记）**：将逐字核对后的官方文本保存至 `corpus/<corpus_id>.md`，并在 `corpus/manifest.d/<corpus_id>.json` 新建单法分片清单（文件名须与 `"id"` 一致，详见 [`corpus/manifest.d/README.md`](../corpus/manifest.d/README.md)）。无需手改中心清单 `corpus/manifest.json`，也无需手改 `scripts/build_skeleton.py` 的 `MODULE_NAMES`（Lean 模块名按 `id` 自动派生为 PascalCase，或由分片可选 `"module_name"` 指定）。
+2. **生成本法独立骨架**：运行 `python scripts/build_skeleton.py --only <corpus_id>`，仅生成该法独立的 `CnLaw/Generated/<Dept>/<Module>.lean`（条文较长可设 `"sharded": true` 按 120 条分片），**不要**在专题 PR 中触碰全局骨架聚合文件（`SkeletonProofs.lean`、`CorpusDigests.lean`、`DatedReferenceData.lean`、`ValidityEvents.lean`、`EditionHistory.lean`、`reports/{citation_index,skeleton_audit,civil_structure_refs}.json` 与 `results/*`）。CI 会在不改写磁盘的前提下于 Lean 4 内核中实测合并后的全量条号连续性与交叉引用证明，PR 合入 `main` 后由 `sync-status.yml` 自动刷新全局聚合产物。
 3. **语义精装与边界定理（如适用）**：在 `CnLaw/Semantics/<Dept>/<Topic>/<Module>.lean` 中编写可执行模型、性质定理、发现的漏洞定理以及**经证明消除漏洞的修法草案补丁定理**：
    - **精确算术表达**：金额统一用整数“分”（`Nat`），继承/比例份额用正分母有理数，杜绝浮点误差；
    - **防御性校验与边界定理**：对返回 `Option` 的规则函数，须做好防御性输入校验（如类别隔离、零值拦截）并补充 `none` 分支与边界值的全称量化定理；
    - **反隐藏冲突铁律（No-Hiding Rule）与法律术语相对性（Legal Term Relativity）**：建模中遇法条冲突、边界真空、罚则倒挂或多重合法解释时，严禁通过添设原文之外的人工前提静默绕过，须如实建模（多解释情形使用 `CnLaw/Kernel/Interpretation.lean`）、证明反例或分歧定理并登记入缺陷队列；同一中文法律术语（如善意、占有、亲属、重大损失等）按具体法律与条款限定作用域，避免将异义概念混为单一全局类型（详见下文「反隐藏冲突、术语相对性与官方 Agent Skills 集成」）。
-4. **分片映射与结构化报表（零全局热点冲突）**：将双语法条与定理映射写入 `docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`（或对应部门分片文件），独立专题笔记放入 `docs/topics/<dept>/`（与 `docs/en/topics/<dept>/`），并在 `Main.lean` 按需追加算例输出；无需在专题 PR 中手改 `CnLaw.lean`、`CnLaw/AxiomAudit.lean` 或 `docs/{,en/}legal-mapping.md`。若存在经严格证明的漏洞或规则盲区，将其登记入 `scripts/build_skeleton.py` 的 `SEMANTIC_FAULTS` 并重跑 `python scripts/build_skeleton.py`。
+4. **分片映射与结构化报表（零全局热点冲突）**：将双语法条与定理映射写入 `docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`（或对应部门分片文件），独立专题笔记放入 `docs/topics/<dept>/`（与 `docs/en/topics/<dept>/`），并在 `Main.lean` 按需追加算例输出；无需在专题 PR 中手改 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`docs/{,en/}legal-mapping.md` 或 `docs/{,en/}README.md` 的专题笔记索引块（`<!-- topic-notes:start/end -->`）。若存在经严格证明的漏洞或规则盲区，将其登记入 `data/defect_findings/<shard>.json` 分片并运行 `python scripts/defect_findings.py --check`。
 5. **双语文档同步与全量核验**：
    - 新增研究发现与修法建议分别置于 `docs/findings-for-public.md`、`docs/amendment-proposals.md` 及英文版的 `<!-- phase:v0.3 -->` 分区；一、二期归档报告以 `v0.2.0` 标签为基准不可修改。
    - 不要在开发 PR 中混入 `site/public/` 图文公众报告；
@@ -130,7 +130,7 @@ python scripts/check_semantics_conformance.py --base "<base-ref>"
 
 ### 路径 B：第三阶段批量流水线开发约束（M3.1–M3.6）
 
-- **专题 PR（零全局热点冲突）**：新增 `CnLaw/Semantics/<Dept>/...` 模块及分片映射（推荐写入 `docs/mapping/<dept>/<topic>.md` 与 `docs/en/mapping/<dept>/<topic>.md`，或对应的 `docs/mapping/<dept>.md`）即可，**无需**手工编辑 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`docs/{,en/}legal-mapping.md`、`site/{,en/}research/phase-3.html`，也无需改写双语 README、STATUS 与门户首页的统计块。按第二节安装 Z3 依赖，并在仓库根目录以专题 PR 的比较基线运行 `python scripts/verify_all.py --base "<base-ref>"` 完成全量验收；合入 `main` 后，自动化流水线统一刷新全部自动生成文件。
+- **专题 PR（零全局热点冲突）**：新增 `CnLaw/Semantics/<Dept>/...` 模块及分片映射（推荐写入 `docs/mapping/<dept>/<topic>.md` 与 `docs/en/mapping/<dept>/<topic>.md`，或对应的 `docs/mapping/<dept>.md`）、新增语料分片 `corpus/manifest.d/<id>.json`（配套 `python scripts/build_skeleton.py --only <id>`）与专题笔记 `docs/{,en/}topics/<dept>/<topic>.md` 即可，**无需**手工编辑 `CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`corpus/manifest.json`、全局骨架聚合产物、`docs/{,en/}legal-mapping.md`、`docs/{,en/}README.md` 自动索引块、`site/{,en/}research/phase-3.html`，也无需改写双语 README、STATUS 与门户首页的统计块。按第二节安装 Z3 依赖，并在仓库根目录以专题 PR 的比较基线运行 `python scripts/verify_all.py --base "<base-ref>"` 完成全量验收；合入 `main` 后，自动化流水线统一刷新全部自动生成文件。
 
 面向全国性法律全集、行政法规与两高司法解释的自动化批量工程（详见 [`docs/ROADMAP.md`](ROADMAP.md)），须遵守四条架构红线：
 
@@ -179,6 +179,14 @@ python scripts/citation_index.py consumer_protection_law 55 --paragraph 1
 `status` 保留解析状态（`resolved`、`external`、`unresolved`）。`source_historical` 和 `target_historical` 分别标明端点是否是登记的历史版本或登记废止的确切款。布尔值反映登记情况，目标无法确认时用 `null`。例如首款中的非法“前款”按解析器的诊断地址保留在第 1 款，但其 `target_historical` 为 `null`。整条查询不会继承某一款的废止标记。索引收录现行语料的已抽取引用，历史版本可按自己的语料 ID 查询已入库位置。新旧条号的承继、引用是否过时，仍须另行核对。
 
 运行 `python scripts/build_skeleton.py` 生成 `reports/citation_index.json`，加上 `--check` 可对照磁盘内容。索引按目标地址分桶，沿用解析器去重口径，同一端点的不同诊断分别保留。
+
+#### 查询一条法律条文引用了哪些条款
+
+```sh
+python scripts/citation_index.py civil_code_personality 1000 --paragraph 2 --outgoing
+```
+
+《民法典》第 1000 条第 2 款写到“行为人拒不承担前款规定的民事责任的”。上述命令返回引文“前款”、目标第 1000 条第 1 款和解析状态 `resolved`。每条记录保留来源款的文件和起始行。省略 `--paragraph` 可列出该条所有款的已收录引用，按来源款号排序。已入库的来源没有引用记录时，`references` 为空。范围外或未解析的目标保留原有状态和诊断。[来源语料](../corpus/civil_code_personality.md#L39)
 
 #### 批量核对司法解释的上位法登记与正文引用（M3.2）
 
@@ -295,6 +303,23 @@ python3 scripts/run_norm_llm_batch.py --corpora income_tax_law --out-jsonl rows.
 单独调用 `Coverage.readComplete` 即可核对已读覆盖。它要求 `ok` 通过，所有记录（包括未读占位）的 `Sec` 与账本完全一致（包括来源和行号），再按顺序匹配 `read = true` 的记录。可以跳过多余记录。重复目标每次都要匹配一条新的已读记录。空目标只检查记录合法性和快照一致性，空账本也能通过。
 
 `Item.read` 默认为 `true`，未读占位须显式填 `false`。已读记录允许 `rules = []`。判定只核对给定清单和标记，无法确认实际阅读、目标清单或规则抽取是否完整，也无法判断法学正确性。可运行 `lake build CnLaw.Kernel.Norm` 核验 `Coverage.readComplete_examples` 中的两款算例。
+
+### 按日复核引用的证据缺口
+
+在仓库根目录运行以下命令，检查《劳动合同法实施条例》第 6 条第 1 款中能逐字定位且目标可在至少一版库内原文找到的整条及款级引用。带项、目限定的引用组略过，同一款中独立出现的整条及款级引用仍纳入查询。来源 ID 来自语料清单，`--suffix` 可指定插入条的后缀。
+
+```sh
+python scripts/citation_evidence_gaps.py --source labor_contract_law_impl --article 6 --paragraph 1 --as-of 2013-07-01
+```
+
+工具以来源版本的生效日作为起点，按库内事件将引用线索比对到查询日。日期窗口包含生效日，止于终止日之前。在这个例子中，改查 `2013-06-30` 时，2007 年版第 82 条仍在库内登记的窗口内，`gaps` 为空。到 `2013-07-01`，修法事件登记了第 57、63、66、92 条的映射。第 82 条虽能在两版定位，仍需补核跨版本对应，结果为 `target_edition_unresolved`，`missing` 为 `provision_mapping`。输出也列出同款的第 47 条引用及其缺口。[来源原文](../corpus/labor_contract_law_impl.md#L23) · [修法事件](../corpus/edition_events.json)
+
+只有旧版保留被引用的条号时，查询仍会检查旧版位置和修法映射。正文标有解析器支持的文号（例如 `（法释〔2020〕26号）`）时，按文号精确匹配语料清单。无法匹配到唯一版本的文号会作为待查线索。
+
+- `target_edition_unresolved` 表示起点版本、起点条文或沿革映射仍需补证。查看 `missing`、`parsed_target`、`editions` 和 `events` 定位缺项与已有证据。沿修法映射找到的原文位置和版本窗口按顺序列在 `trace` 中。涉及其他规范时，`events` 也附上该路径所涉版本的事件。
+- `date_evidence_missing` 表示已定位到历史版本及位置，但库内尚无该版终止日期。查看 `endpoint`、`position` 和 `effective_date`。当前版沿用已有的起始日期和明确登记的终止依据，普通条款可以没有局部废止记录。
+
+成功时标准输出为一个 UTF-8 JSON 对象，包含查询日、带 SHA-256 的来源位置和 `gaps` 数组。每条缺口的 `status_zh` 为「待查」，`reason_zh` 给出中文原因，程序可使用 `code` 和 `missing` 判断缺项。非法日期、找不到来源位置和语料校验失败从标准错误报告，退出码为 2。命令离线运行，`--root` 可指向测试语料根目录。空数组只表示本次范围内没有报告证据缺口。版本和条号用于定位复核线索，个案适用与法律效力仍需依据原文和过渡规则判断。
 
 ---
 

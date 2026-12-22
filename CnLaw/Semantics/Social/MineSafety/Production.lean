@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -355,5 +356,262 @@ example :
      coalReport.reading.source.provision].map
       (fun p => (p.article, p.paragraph)) =
       [(36, "1"), (36, "1"), (39, "1"), (34, "2"), (59, "1")] := by decide
+
+/-! ## 法条原文规范抽取对照投影（第 7、8、12、24、26、27、29、36、39 条） -/
+
+@[legal_model, legal_non_action] inductive MineSafetyNormClause where
+  | art7p1Sync
+  | art8p1Design | art8p1NoApprove | art8p2LabourReview | art8p3Rules
+  | art12p1FollowDesign | art12p2Accept | art12p2NoOperate
+  | art24p1UnionDemand | art24p2UnionAttend | art24p2UnionAdvise
+  | art26p1Training | art26p1NoUntrained | art26p2SpecialTrain | art26p2SpecialCert
+  | art27p1Director | art27p2SafetyStaff
+  | art29p1NoMinors | art29p2WomenProtect | art29p2NoWomenUnderground
+  | art36p1Rescue | art36p1Report
+  | art39p1ClearDanger | art39p1Resume
+  deriving DecidableEq, Repr
+
+@[legal_model] def art7p1SyncScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 7 "1" "矿山建设工程的安全设施必须和主体工程同时设计、同时施工、同时投入生产和使用。")
+    "矿山建设工程安全设施须与主体工程三同时。" "限第7条第1款。" [.art7p1Sync]
+@[legal_model] def art7p1SyncMapping :=
+  art7p1SyncScope.mapSingleExplicit "矿山建设工程的安全设施必须和主体工程同时设计、同时施工、同时投入生产和使用。" [.art7p1Sync]
+@[norm_projection] def art7p1SyncProjection :=
+  art7p1SyncMapping.statement .duty "矿山建设工程"
+    (decode := art7p1SyncMapping.decodeExact "安全设施必须和主体工程同时设计、同时施工、同时投入生产和使用" "矿山建设工程的安全设施必须和主体工程同时设计、同时施工、同时投入生产和使用。")
+
+@[legal_model] def art8p1DesignScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 8 "1" "矿山建设工程的设计文件，必须符合矿山安全规程和行业技术规范，并按照国家规定经管理矿山企业的主管部门批准；不符合矿山安全规程和行业技术规范的，不得批准。")
+    "设计文件须符合矿山安全规程与行业技术规范并经主管部门批准。" "限第8条第1款设计文件义务。" [.art8p1Design]
+@[legal_model] def art8p1DesignMapping :=
+  art8p1DesignScope.mapSingleExplicit "矿山建设工程的设计文件，必须符合矿山安全规程和行业技术规范，并按照国家规定经管理矿山企业的主管部门批准；不符合矿山安全规程和行业技术规范的，不得批准。"
+  [.art8p1Design]
+@[norm_projection] def art8p1DesignProjection :=
+  art8p1DesignMapping.statement .duty "矿山建设工程设计文件编制单位"
+    (decode := art8p1DesignMapping.decodeExact
+      "设计文件必须符合矿山安全规程和行业技术规范，并按照国家规定经管理矿山企业的主管部门批准"
+      "矿山建设工程的设计文件，必须符合矿山安全规程和行业技术规范，并按照国家规定经管理矿山企业的主管部门批准；不符合矿山安全规程和行业技术规范的，不得批准。")
+
+@[legal_model] def art8p1NoApproveScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 8 "1" "不符合矿山安全规程和行业技术规范的，不得批准。")
+    "不符合安全规程和行业技术规范的设计文件不得批准。" "限第8条第1款不得批准禁令。" [.art8p1NoApprove]
+@[legal_model] def art8p1NoApproveMapping :=
+  art8p1NoApproveScope.mapSingleExplicit "不符合矿山安全规程和行业技术规范的，不得批准。" [.art8p1NoApprove]
+@[norm_projection] def art8p1NoApproveProjection :=
+  art8p1NoApproveMapping.statement .prohibition "管理矿山企业的主管部门"
+    (decode := art8p1NoApproveMapping.decodeExact
+      "不得批准不符合矿山安全规程和行业技术规范的设计文件"
+      "不符合矿山安全规程和行业技术规范的，不得批准。")
+    (prerequisites := ["设计文件不符合矿山安全规程和行业技术规范"])
+
+@[legal_model] def art8p2LabourReviewScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 8 "2" "矿山建设工程安全设施的设计必须有劳动行政主管部门参加审查。")
+    "矿山安全设施设计须有劳动行政主管部门参加审查。" "限第8条第2款。" [.art8p2LabourReview]
+@[legal_model] def art8p2LabourReviewMapping :=
+  art8p2LabourReviewScope.mapSingleExplicit "矿山建设工程安全设施的设计必须有劳动行政主管部门参加审查。" [.art8p2LabourReview]
+@[norm_projection] def art8p2LabourReviewProjection :=
+  art8p2LabourReviewMapping.statement .duty "矿山建设工程安全设施的设计单位"
+    (decode := art8p2LabourReviewMapping.decodeExact "设计必须有劳动行政主管部门参加审查" "矿山建设工程安全设施的设计必须有劳动行政主管部门参加审查。")
+
+@[legal_model] def art8p3RulesScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 8 "3" "矿山安全规程和行业技术规范，由国务院管理矿山企业的主管部门制定。")
+    "矿山安全规程和行业技术规范由国务院管理矿山企业的主管部门制定。" "限第8条第3款。" [.art8p3Rules]
+@[legal_model] def art8p3RulesMapping :=
+  art8p3RulesScope.mapSingleExplicit "矿山安全规程和行业技术规范，由国务院管理矿山企业的主管部门制定。" [.art8p3Rules]
+@[norm_projection] def art8p3RulesProjection :=
+  art8p3RulesMapping.statement .authority "国务院管理矿山企业的主管部门"
+    (decode := art8p3RulesMapping.decodeExact
+      "制定矿山安全规程和行业技术规范"
+      "矿山安全规程和行业技术规范，由国务院管理矿山企业的主管部门制定。")
+
+@[legal_model] def art12p1FollowDesignScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 12 "1" "矿山建设工程必须按照管理矿山企业的主管部门批准的设计文件施工。")
+    "矿山建设工程须按主管部门批准的设计文件施工。" "限第12条第1款。" [.art12p1FollowDesign]
+@[legal_model] def art12p1FollowDesignMapping :=
+  art12p1FollowDesignScope.mapSingleExplicit "矿山建设工程必须按照管理矿山企业的主管部门批准的设计文件施工。" [.art12p1FollowDesign]
+@[norm_projection] def art12p1FollowDesignProjection :=
+  art12p1FollowDesignMapping.statement .duty "矿山建设工程施工单位"
+    (decode := art12p1FollowDesignMapping.decodeExact "必须按照管理矿山企业的主管部门批准的设计文件施工" "矿山建设工程必须按照管理矿山企业的主管部门批准的设计文件施工。")
+
+@[legal_model] def art12p2AcceptScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 12 "2" "矿山建设工程安全设施竣工后，由管理矿山企业的主管部门验收，并须有劳动行政主管部门参加；")
+    "安全设施竣工后由主管部门验收并须劳动行政主管部门参加。" "限第12条第2款首分句。" [.art12p2Accept]
+@[legal_model] def art12p2AcceptMapping :=
+  art12p2AcceptScope.mapSingleExplicit "矿山建设工程安全设施竣工后，由管理矿山企业的主管部门验收，并须有劳动行政主管部门参加；" [.art12p2Accept]
+@[norm_projection] def art12p2AcceptProjection :=
+  art12p2AcceptMapping.statement .procedure "管理矿山企业的主管部门"
+    (decode := art12p2AcceptMapping.decodeExact "矿山建设工程安全设施竣工后，由管理矿山企业的主管部门验收，并须有劳动行政主管部门参加" "矿山建设工程安全设施竣工后，由管理矿山企业的主管部门验收，并须有劳动行政主管部门参加；")
+    (prerequisites := ["矿山建设工程安全设施竣工后"]) (proceduralTiming := some "竣工后")
+
+@[legal_model] def art12p2NoOperateScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 12 "2" "不符合矿山安全规程和行业技术规范的，不得验收，不得投入生产。")
+    "不符合安全规程与技术规范的不得验收投产。"
+    "限第12条第2款末分句；下方投影主体字段「验收部门」沿用上游快照 CnLawNational/N/Social/S008.lean，仅核对抽取字段一致性，不将矿山企业违规开工投产归责于验收部门，两项禁令的履行主体须结合个案另行区分。"
+    [.art12p2NoOperate]
+@[legal_model] def art12p2NoOperateMapping :=
+  art12p2NoOperateScope.mapSingleExplicit "不符合矿山安全规程和行业技术规范的，不得验收，不得投入生产。" [.art12p2NoOperate]
+@[norm_projection] def art12p2NoOperateProjection :=
+  art12p2NoOperateMapping.statement .prohibition "验收部门"
+    (decode := art12p2NoOperateMapping.decodeExact "不得验收，不得投入生产" "不符合矿山安全规程和行业技术规范的，不得验收，不得投入生产。")
+    (prerequisites := ["不符合矿山安全规程和行业技术规范"])
+
+@[legal_model] def art24p1UnionDemandScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 24 "1" "矿山企业违反有关安全的法律、法规，工会有权要求企业行政方面或者有关部门认真处理。")
+    "矿山企业违反安全法律法规时工会有权要求认真处理。" "限第24条第1款。" [.art24p1UnionDemand]
+@[legal_model] def art24p1UnionDemandMapping :=
+  art24p1UnionDemandScope.mapSingleExplicit "矿山企业违反有关安全的法律、法规，工会有权要求企业行政方面或者有关部门认真处理。" [.art24p1UnionDemand]
+@[norm_projection] def art24p1UnionDemandProjection :=
+  art24p1UnionDemandMapping.statement .right "矿山企业工会"
+    (decode := art24p1UnionDemandMapping.decodeExact
+      "要求企业行政方面或者有关部门认真处理矿山企业违反有关安全的法律、法规的行为"
+      "矿山企业违反有关安全的法律、法规，工会有权要求企业行政方面或者有关部门认真处理。")
+    (prerequisites := ["矿山企业违反有关安全的法律、法规"])
+
+@[legal_model] def art24p2UnionAttendScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 24 "2" "矿山企业召开讨论有关安全生产的会议，应当有工会代表参加")
+    "矿山企业召开安全生产会议应当有工会代表参加。" "限第24条第2款首分句。" [.art24p2UnionAttend]
+@[legal_model] def art24p2UnionAttendMapping :=
+  art24p2UnionAttendScope.mapSingleExplicit "矿山企业召开讨论有关安全生产的会议，应当有工会代表参加" [.art24p2UnionAttend]
+@[norm_projection] def art24p2UnionAttendProjection :=
+  art24p2UnionAttendMapping.statement .duty "矿山企业"
+    (decode := art24p2UnionAttendMapping.decodeExact
+      "召开讨论有关安全生产的会议时，应当有工会代表参加"
+      "矿山企业召开讨论有关安全生产的会议，应当有工会代表参加")
+    (prerequisites := ["召开讨论有关安全生产的会议"])
+
+@[legal_model] def art24p2UnionAdviseScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 24 "2" "工会有权提出意见和建议")
+    "工会有权在安全生产会议上提出意见和建议。" "限第24条第2款末分句。" [.art24p2UnionAdvise]
+@[legal_model] def art24p2UnionAdviseMapping :=
+  art24p2UnionAdviseScope.mapSingleExplicit "工会有权提出意见和建议" [.art24p2UnionAdvise]
+@[norm_projection] def art24p2UnionAdviseProjection :=
+  art24p2UnionAdviseMapping.statement .right "矿山企业工会"
+    (decode := art24p2UnionAdviseMapping.decodeExact
+      "在矿山企业召开讨论有关安全生产的会议上提出意见和建议"
+      "工会有权提出意见和建议")
+    (prerequisites := ["矿山企业召开讨论有关安全生产的会议"])
+
+@[legal_model] def art26p1TrainingScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 26 "1" "矿山企业必须对职工进行安全教育、培训")
+    "矿山企业必须对职工进行安全教育、培训。" "限第26条第1款首分句。" [.art26p1Training]
+@[legal_model] def art26p1TrainingMapping :=
+  art26p1TrainingScope.mapSingleExplicit "矿山企业必须对职工进行安全教育、培训" [.art26p1Training]
+@[norm_projection] def art26p1TrainingProjection :=
+  art26p1TrainingMapping.statement .duty "矿山企业"
+    (decode := art26p1TrainingMapping.decodeExact "对职工进行安全教育、培训" "矿山企业必须对职工进行安全教育、培训")
+
+@[legal_model] def art26p1NoUntrainedScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 26 "1" "未经安全教育、培训的，不得上岗作业")
+    "未经安全教育培训的职工不得上岗作业。" "限第26条第1款末分句。" [.art26p1NoUntrained]
+@[legal_model] def art26p1NoUntrainedMapping :=
+  art26p1NoUntrainedScope.mapSingleExplicit "未经安全教育、培训的，不得上岗作业" [.art26p1NoUntrained]
+@[norm_projection] def art26p1NoUntrainedProjection :=
+  art26p1NoUntrainedMapping.statement .prohibition "未经安全教育、培训的职工"
+    (decode := art26p1NoUntrainedMapping.decodeExact "上岗作业" "未经安全教育、培训的，不得上岗作业")
+    (prerequisites := ["未经安全教育、培训"])
+
+@[legal_model] def art26p2SpecialTrainScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 26 "2" "矿山企业安全生产的特种作业人员必须接受专门培训")
+    "矿山特种作业人员必须接受专门培训。" "限第26条第2款首分句。" [.art26p2SpecialTrain]
+@[legal_model] def art26p2SpecialTrainMapping :=
+  art26p2SpecialTrainScope.mapSingleExplicit "矿山企业安全生产的特种作业人员必须接受专门培训" [.art26p2SpecialTrain]
+@[norm_projection] def art26p2SpecialTrainProjection :=
+  art26p2SpecialTrainMapping.statement .duty "矿山企业安全生产的特种作业人员"
+    (decode := art26p2SpecialTrainMapping.decodeExact "接受专门培训" "矿山企业安全生产的特种作业人员必须接受专门培训")
+
+@[legal_model] def art26p2SpecialCertScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 26 "2" "经考核合格取得操作资格证书的，方可上岗作业")
+    "特种作业人员经考核合格持证后方可上岗。" "限第26条第2款末分句。" [.art26p2SpecialCert]
+@[legal_model] def art26p2SpecialCertMapping :=
+  art26p2SpecialCertScope.mapSingleExplicit "经考核合格取得操作资格证书的，方可上岗作业" [.art26p2SpecialCert]
+@[norm_projection] def art26p2SpecialCertProjection :=
+  art26p2SpecialCertMapping.statement .permission "矿山企业安全生产的特种作业人员"
+    (decode := art26p2SpecialCertMapping.decodeExact "上岗作业" "经考核合格取得操作资格证书的，方可上岗作业")
+    (prerequisites := ["经考核合格取得操作资格证书"])
+
+@[legal_model] def art27p1DirectorScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 27 "1" "矿长必须经过考核，具备安全专业知识，具有领导安全生产和处理矿山事故的能力")
+    "矿长须经考核并具备安全专业知识与领导处置能力。" "限第27条第1款。" [.art27p1Director]
+@[legal_model] def art27p1DirectorMapping :=
+  art27p1DirectorScope.mapSingleExplicit "矿长必须经过考核，具备安全专业知识，具有领导安全生产和处理矿山事故的能力" [.art27p1Director]
+@[norm_projection] def art27p1DirectorProjection :=
+  art27p1DirectorMapping.statement .duty "矿长"
+    (decode := art27p1DirectorMapping.decodeExact "经过考核，具备安全专业知识，具有领导安全生产和处理矿山事故的能力" "矿长必须经过考核，具备安全专业知识，具有领导安全生产和处理矿山事故的能力")
+
+@[legal_model] def art27p2SafetyStaffScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 27 "2" "矿山企业安全工作人员必须具备必要的安全专业知识和矿山安全工作经验")
+    "矿山企业安全工作人员须具备必要安全专业知识与工作经验。" "限第27条第2款。" [.art27p2SafetyStaff]
+@[legal_model] def art27p2SafetyStaffMapping :=
+  art27p2SafetyStaffScope.mapSingleExplicit "矿山企业安全工作人员必须具备必要的安全专业知识和矿山安全工作经验" [.art27p2SafetyStaff]
+@[norm_projection] def art27p2SafetyStaffProjection :=
+  art27p2SafetyStaffMapping.statement .duty "矿山企业安全工作人员"
+    (decode := art27p2SafetyStaffMapping.decodeExact "具备必要的安全专业知识和矿山安全工作经验" "矿山企业安全工作人员必须具备必要的安全专业知识和矿山安全工作经验")
+
+@[legal_model] def art29p1NoMinorsScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 29 "1" "矿山企业不得录用未成年人从事矿山井下劳动")
+    "矿山企业不得录用未成年人从事井下劳动。" "限第29条第1款。" [.art29p1NoMinors]
+@[legal_model] def art29p1NoMinorsMapping :=
+  art29p1NoMinorsScope.mapSingleExplicit "矿山企业不得录用未成年人从事矿山井下劳动" [.art29p1NoMinors]
+@[norm_projection] def art29p1NoMinorsProjection :=
+  art29p1NoMinorsMapping.statement .prohibition "矿山企业"
+    (decode := art29p1NoMinorsMapping.decodeExact "录用未成年人从事矿山井下劳动" "矿山企业不得录用未成年人从事矿山井下劳动")
+
+@[legal_model] def art29p2WomenProtectScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 29 "2" "矿山企业对女职工按照国家规定实行特殊劳动保护")
+    "矿山企业对女职工按国家规定实行特殊劳动保护。" "限第29条第2款首分句。" [.art29p2WomenProtect]
+@[legal_model] def art29p2WomenProtectMapping :=
+  art29p2WomenProtectScope.mapSingleExplicit "矿山企业对女职工按照国家规定实行特殊劳动保护" [.art29p2WomenProtect]
+@[norm_projection] def art29p2WomenProtectProjection :=
+  art29p2WomenProtectMapping.statement .duty "矿山企业"
+    (decode := art29p2WomenProtectMapping.decodeExact "对女职工按照国家规定实行特殊劳动保护" "矿山企业对女职工按照国家规定实行特殊劳动保护")
+
+@[legal_model] def art29p2NoWomenUndergroundScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 29 "2" "不得分配女职工从事矿山井下劳动")
+    "矿山企业不得分配女职工从事井下劳动。" "限第29条第2款末分句。" [.art29p2NoWomenUnderground]
+@[legal_model] def art29p2NoWomenUndergroundMapping :=
+  art29p2NoWomenUndergroundScope.mapSingleExplicit "不得分配女职工从事矿山井下劳动" [.art29p2NoWomenUnderground]
+@[norm_projection] def art29p2NoWomenUndergroundProjection :=
+  art29p2NoWomenUndergroundMapping.statement .prohibition "矿山企业"
+    (decode := art29p2NoWomenUndergroundMapping.decodeExact "分配女职工从事矿山井下劳动" "不得分配女职工从事矿山井下劳动")
+
+@[legal_model] def art36p1RescueScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 36 "1" "发生矿山事故，矿山企业必须立即组织抢救，防止事故扩大，减少人员伤亡和财产损失")
+    "发生矿山事故须立即组织抢救防止扩大减少损失。" "限第36条第1款抢救分句。" [.art36p1Rescue]
+@[legal_model] def art36p1RescueMapping :=
+  art36p1RescueScope.mapSingleExplicit "发生矿山事故，矿山企业必须立即组织抢救，防止事故扩大，减少人员伤亡和财产损失" [.art36p1Rescue]
+@[norm_projection] def art36p1RescueProjection :=
+  art36p1RescueMapping.statement .duty "矿山企业"
+    (decode := art36p1RescueMapping.decodeExact "立即组织抢救，防止事故扩大，减少人员伤亡和财产损失" "发生矿山事故，矿山企业必须立即组织抢救，防止事故扩大，减少人员伤亡和财产损失")
+    (prerequisites := ["发生矿山事故"]) (proceduralTiming := some "立即")
+
+@[legal_model] def art36p1ReportScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 36 "1" "对伤亡事故必须立即如实报告劳动行政主管部门和管理矿山企业的主管部门")
+    "伤亡事故须立即如实报告劳动行政主管部门和管理矿山企业的主管部门。" "限第36条第1款报告分句。" [.art36p1Report]
+@[legal_model] def art36p1ReportMapping :=
+  art36p1ReportScope.mapSingleExplicit "对伤亡事故必须立即如实报告劳动行政主管部门和管理矿山企业的主管部门" [.art36p1Report]
+@[norm_projection] def art36p1ReportProjection :=
+  art36p1ReportMapping.statement .duty "矿山企业"
+    (decode := art36p1ReportMapping.decodeExact "立即如实报告劳动行政主管部门和管理矿山企业的主管部门" "对伤亡事故必须立即如实报告劳动行政主管部门和管理矿山企业的主管部门")
+    (prerequisites := ["发生矿山事故"]) (proceduralTiming := some "立即")
+
+@[legal_model] def art39p1ClearDangerScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 39 "1" "矿山事故发生后，应当尽快消除现场危险，查明事故原因，提出防范措施。")
+    "事故后须尽快消除现场危险、查明原因并提出防范措施。" "限第39条第1款首句。" [.art39p1ClearDanger]
+@[legal_model] def art39p1ClearDangerMapping :=
+  art39p1ClearDangerScope.mapSingleExplicit "矿山事故发生后，应当尽快消除现场危险，查明事故原因，提出防范措施。" [.art39p1ClearDanger]
+@[norm_projection] def art39p1ClearDangerProjection :=
+  art39p1ClearDangerMapping.statement .duty "矿山企业"
+    (decode := art39p1ClearDangerMapping.decodeExact "尽快消除现场危险，查明事故原因，提出防范措施" "矿山事故发生后，应当尽快消除现场危险，查明事故原因，提出防范措施。")
+    (prerequisites := ["矿山事故发生后"]) (proceduralTiming := some "尽快")
+
+@[legal_model] def art39p1ResumeScope : LegalModel (List MineSafetyNormClause) :=
+  LegalModel.literal (.inEdition ⟨"cn_06_008", "2009-08-27"⟩ 39 "1" "现场危险消除后，方可恢复生产。")
+    "现场危险消除后方可恢复生产。" "限第39条第1款末句。" [.art39p1Resume]
+@[legal_model] def art39p1ResumeMapping :=
+  art39p1ResumeScope.mapSingleExplicit "现场危险消除后，方可恢复生产。" [.art39p1Resume]
+@[norm_projection] def art39p1ResumeProjection :=
+  art39p1ResumeMapping.statement .permission "矿山企业"
+    (decode := art39p1ResumeMapping.decodeExact "恢复生产" "现场危险消除后，方可恢复生产。")
+    (prerequisites := ["现场危险消除后"])
 
 end CnLaw.Semantics.MineSafety.Production

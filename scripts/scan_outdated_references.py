@@ -81,7 +81,9 @@ def load_manifest(root: pathlib.Path) -> Tuple[List[Dict[str, Any]], List[Dict[s
     if not path.is_file():
         raise ValueError(f"Missing corpus manifest: {MANIFEST_REL.as_posix()}")
     try:
-        data = json.loads(_read_text(path))
+        from corpus_manifest import load_corpus_manifest
+
+        data = load_corpus_manifest(root)
     except json.JSONDecodeError as exc:
         raise ValueError(f"Invalid JSON in {MANIFEST_REL.as_posix()}: {exc}") from exc
     if not isinstance(data, dict):

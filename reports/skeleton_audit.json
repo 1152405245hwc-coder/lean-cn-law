@@ -2088,33 +2088,31 @@
       "parenthesis_issues": 0
     },
     {
-      "id": "securities_futures_investment_consulting",
-      "title_zh": "证券、期货投资咨询管理暂行办法",
-      "norm_level": "adminRegulation",
-      "china_law_path": "行政法规/证券、期货投资咨询管理暂行办法",
-      "articles": 38,
-      "paragraphs": 47,
-      "items": 52,
-      "open_texture_articles": 8,
+      "id": "cac_cross_border_flows_2024",
+      "title_zh": "促进和规范数据跨境流动规定",
+      "norm_level": "departmentalRule",
+      "china_law_path": "",
+      "articles": 14,
+      "paragraphs": 18,
+      "items": 6,
+      "open_texture_articles": 3,
       "open_texture_breakdown": {
-        "publicOrderGoodMorals": 2,
-        "fairnessOrGoodFaith": 1,
         "discretionaryMay": 2,
-        "severityThreshold": 3
+        "reasonableScope": 1
       },
       "parenthesis_issues": 0
     }
   ],
   "totals": {
     "corpora_count": 136,
-    "articles": 5196,
+    "articles": 5172,
     "unnumbered_sections": 10,
-    "paragraphs": 7847,
-    "items": 2892,
-    "open_texture_articles": 1770,
+    "paragraphs": 7818,
+    "items": 2846,
+    "open_texture_articles": 1765,
     "open_texture_unnumbered_sections": 4,
-    "resolved_refs": 1316,
-    "in_scope_resolved_refs": 1316,
+    "resolved_refs": 1304,
+    "in_scope_resolved_refs": 1304,
     "located_historical_refs": 1,
     "external_refs": 1,
     "unresolved_refs": 0,

@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -597,5 +598,208 @@ example :
     basicAge.expected true .deputyRegiment .negated .undetermined .negated = none ∧
     basicAge.expected false .platoon .undetermined .negated .negated = some 30 ∧
     basicAge.expected false .division .undetermined .negated .negated = none := by decide
+
+/-! ## 逐条机器核验投影（第14、15、16、43、44、46条） -/
+
+@[legal_model, legal_non_action] inductive ServiceNormClause where
+  | art14p1CombatMaxAgeIntro
+  | art14p2ShipAndFlightMaxAge
+  | art14p3CombatExtension
+  | art15p1OutsideMaxAge
+  | art16p1TechnicalMaxAgeIntro
+  | art16p2SeniorTechnicalExtension
+  | art43p1OrdinaryMinServiceIntro
+  | art44p1TechnicalMinServiceIntro
+  | art46p1RetireAtMaxServiceAge
+  | art46p2MaxServiceAgeIntro
+  | art46p2Item4OtherPosts
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p1IntroModel : LegalModel (List ServiceNormClause) :=
+  combatBase.reading.source.literalModel
+    "作战部队的军事、政治、后勤、装备军官平时任职最高年龄按第14条第1款分项确定。"
+    "仅核对第14条第1款统领句，七项明细由 combat1Terms 至 combat7Terms 逐项映射。"
+    [.art14p1CombatMaxAgeIntro]
+
+@[legal_model] def art14p1IntroMapping : LegalModel.EnumerationMapping art14p1IntroModel :=
+  art14p1IntroModel.mapSingleExplicit "作战部队的军事、政治、后勤、装备军官平时任职的最高年龄分别为" [.art14p1CombatMaxAgeIntro]
+
+@[norm_projection] def art14p1IntroProjection : LegalModel.EnumerationProjection art14p1IntroModel :=
+  art14p1IntroMapping.statement .other "作战部队的军事、政治、后勤、装备军官"
+    (decode := art14p1IntroMapping.decodeExact
+      "平时任职的最高年龄分别为：排级三十岁；连级三十五岁；营级四十岁；团级四十五岁；师级五十岁；军级五十五岁；大军区级副职六十三岁，正职六十五岁"
+      "作战部队的军事、政治、后勤、装备军官平时任职的最高年龄分别为")
+    (prerequisites := ["平时任职"])
+    (territorialScope := some "作战部队的军事、政治、后勤、装备军官")
+    (quantityConstraint := some "排级30岁；连级35岁；营级40岁；团级45岁；师级50岁；军级55岁；大军区级副职63岁，正职65岁")
+
+@[legal_model] def art14p2Model : LegalModel (List ServiceNormClause) :=
+  basicAge.reading.source.literalModel
+    "舰艇营团级和飞行团级军官的平时任职最高年龄分别为四十五岁和五十岁。"
+    "仅核对第14条第2款。"
+    [.art14p2ShipAndFlightMaxAge]
+
+@[legal_model] def art14p2Mapping : LegalModel.EnumerationMapping art14p2Model :=
+  art14p2Model.mapSingleExplicit "在舰艇上服役的营级和团级职务军官，任职的最高年龄分别为四十五岁和五十岁；从事飞行的团级职务军官，任职的最高年龄为五十岁"
+  [.art14p2ShipAndFlightMaxAge]
+
+@[norm_projection] def art14p2Projection : LegalModel.EnumerationProjection art14p2Model :=
+  art14p2Mapping.statement .other "在舰艇上服役的营级和团级职务军官、从事飞行的团级职务军官"
+    (decode := art14p2Mapping.decodeExact
+      "任职的最高年龄分别为四十五岁和五十岁；从事飞行的团级职务军官，任职的最高年龄为五十岁"
+      "在舰艇上服役的营级和团级职务军官，任职的最高年龄分别为四十五岁和五十岁；从事飞行的团级职务军官，任职的最高年龄为五十岁")
+    (prerequisites := ["在舰艇上服役的营级和团级职务军官", "从事飞行的团级职务军官"])
+    (quantityConstraint := some "舰艇营级45岁，团级50岁；飞行团级50岁")
+
+@[legal_model] def art14p3Model : LegalModel (List ServiceNormClause) :=
+  extensionCap.reading.source.literalModel
+    "作战部队师级和军级职务军官经批准可适当延长任职最高年龄，师级和正军职不超过五岁，副军职不超过三岁。"
+    "仅核对第14条第3款。"
+    [.art14p3CombatExtension]
+
+@[legal_model] def art14p3Mapping : LegalModel.EnumerationMapping art14p3Model :=
+  art14p3Model.mapSingleExplicit "作战部队的师级和军级职务军官，少数工作需要的，按照任免权限经过批准，任职的最高年龄可以适当延长，但是师级和正军职军官延长的年龄最多不得超过五岁，副军职军官延长的年龄最多不得超过三岁"
+  [.art14p3CombatExtension]
+
+@[norm_projection] def art14p3Projection : LegalModel.EnumerationProjection art14p3Model :=
+  art14p3Mapping.statement .permission "作战部队的师级和军级职务军官"
+    (decode := art14p3Mapping.decodeExact
+      "任职的最高年龄可以适当延长"
+      "作战部队的师级和军级职务军官，少数工作需要的，按照任免权限经过批准，任职的最高年龄可以适当延长，但是师级和正军职军官延长的年龄最多不得超过五岁，副军职军官延长的年龄最多不得超过三岁")
+    (prerequisites := ["少数工作需要的", "按照任免权限经过批准"])
+    (quantityConstraint := some "师级和正军职延长最多不超过5岁；副军职延长最多不超过3岁")
+
+@[legal_model] def art15p1Model : LegalModel (List ServiceNormClause) :=
+  (combatBase.reading.source.atPosition 15 "1"
+    "作战部队以外单位的副团职以下军官和大军区级职务军官，任职的最高年龄依照本法第十四条第一款的相应规定执行；正团职军官，任职的最高年龄为五十岁；师级职务军官，任职的最高年龄为五十五岁；副军职和正军职军官，任职的最高年龄分别为五十八岁和六十岁。").literalModel
+    "作战部队以外单位各级军官任职最高年龄的转引与直接规定。"
+    "仅核对第15条第1款。"
+    [.art15p1OutsideMaxAge]
+
+@[legal_model] def art15p1Mapping : LegalModel.EnumerationMapping art15p1Model :=
+  art15p1Model.mapSingleExplicit "作战部队以外单位的副团职以下军官和大军区级职务军官，任职的最高年龄依照本法第十四条第一款的相应规定执行；正团职军官，任职的最高年龄为五十岁；师级职务军官，任职的最高年龄为五十五岁；副军职和正军职军官，任职的最高年龄分别为五十八岁和六十岁"
+  [.art15p1OutsideMaxAge]
+
+@[norm_projection] def art15p1Projection : LegalModel.EnumerationProjection art15p1Model :=
+  art15p1Mapping.statement .other "作战部队以外单位的副团职以下军官和大军区级职务军官、正团职军官、师级职务军官、副军职和正军职军官"
+    (decode := art15p1Mapping.decodeExact
+      "任职的最高年龄：副团职以下和大军区级依照本法第十四条第一款的相应规定执行；正团职五十岁；师级五十五岁；副军职五十八岁；正军职六十岁"
+      "作战部队以外单位的副团职以下军官和大军区级职务军官，任职的最高年龄依照本法第十四条第一款的相应规定执行；正团职军官，任职的最高年龄为五十岁；师级职务军官，任职的最高年龄为五十五岁；副军职和正军职军官，任职的最高年龄分别为五十八岁和六十岁")
+    (prerequisites := ["作战部队以外单位"])
+    (territorialScope := some "作战部队以外单位")
+    (quantityConstraint := some "正团职50岁；师级55岁；副军职58岁；正军职60岁")
+
+@[legal_model] def art16p1IntroModel : LegalModel (List ServiceNormClause) :=
+  technicalBase.reading.source.literalModel
+    "专业技术军官平时任职最高年龄按第16条第1款分项确定。"
+    "仅核对第16条第1款统领句，三项明细由 technical1Terms 至 technical3Terms 逐项映射。"
+    [.art16p1TechnicalMaxAgeIntro]
+
+@[legal_model] def art16p1IntroMapping : LegalModel.EnumerationMapping art16p1IntroModel :=
+  art16p1IntroModel.mapSingleExplicit "专业技术军官平时任职的最高年龄分别为" [.art16p1TechnicalMaxAgeIntro]
+
+@[norm_projection] def art16p1IntroProjection : LegalModel.EnumerationProjection art16p1IntroModel :=
+  art16p1IntroMapping.statement .other "专业技术军官"
+    (decode := art16p1IntroMapping.decodeExact
+      "平时任职的最高年龄分别为：初级专业技术职务四十岁；中级专业技术职务五十岁；高级专业技术职务六十岁"
+      "专业技术军官平时任职的最高年龄分别为")
+    (prerequisites := ["平时任职"])
+    (territorialScope := some "专业技术军官")
+    (quantityConstraint := some "初级40岁；中级50岁；高级60岁")
+
+@[legal_model] def art16p2Model : LegalModel (List ServiceNormClause) :=
+  increment.reading.source.literalModel
+    "担任高级专业技术职务的军官经批准可适当延长任职最高年龄，最多不超过五岁。"
+    "仅核对第16条第2款。"
+    [.art16p2SeniorTechnicalExtension]
+
+@[legal_model] def art16p2Mapping : LegalModel.EnumerationMapping art16p2Model :=
+  art16p2Model.mapSingleExplicit "担任高级专业技术职务的军官，少数工作需要的，按照任免权限经过批准，任职的最高年龄可以适当延长，但是延长的年龄最多不得超过五岁"
+  [.art16p2SeniorTechnicalExtension]
+
+@[norm_projection] def art16p2Projection : LegalModel.EnumerationProjection art16p2Model :=
+  art16p2Mapping.statement .permission "担任高级专业技术职务的军官"
+    (decode := art16p2Mapping.decodeExact
+      "任职的最高年龄可以适当延长"
+      "担任高级专业技术职务的军官，少数工作需要的，按照任免权限经过批准，任职的最高年龄可以适当延长，但是延长的年龄最多不得超过五岁")
+    (prerequisites := ["少数工作需要的", "按照任免权限经过批准"])
+    (quantityConstraint := some "延长最多不超过5岁")
+
+@[legal_model] def art43p1IntroModel : LegalModel (List ServiceNormClause) :=
+  minimum.reading.source.literalModel
+    "军事、政治、后勤、装备军官平时服现役最低年限按第43条第1款分项确定。"
+    "仅核对第43条第1款统领句，四项明细由 ordinaryMin1Terms 至 ordinaryMin4Terms 逐项映射。"
+    [.art43p1OrdinaryMinServiceIntro]
+
+@[legal_model] def art43p1IntroMapping : LegalModel.EnumerationMapping art43p1IntroModel :=
+  art43p1IntroModel.mapSingleExplicit "军事、政治、后勤、装备军官平时服现役的最低年限分别为" [.art43p1OrdinaryMinServiceIntro]
+
+@[norm_projection] def art43p1IntroProjection : LegalModel.EnumerationProjection art43p1IntroModel :=
+  art43p1IntroMapping.statement .duty "军事、政治、后勤、装备军官"
+    (decode := art43p1IntroMapping.decodeExact
+      "平时服现役的最低年限分别为：排级八年；连级副职十年、正职十二年；营级副职十四年、正职十六年；团级副职十八年、正职二十年"
+      "军事、政治、后勤、装备军官平时服现役的最低年限分别为")
+    (proceduralTiming := some "平时")
+    (quantityConstraint := some "排级八年；连级副职十年、正职十二年；营级副职十四年、正职十六年；团级副职十八年、正职二十年")
+
+@[legal_model] def art44p1IntroModel : LegalModel (List ServiceNormClause) :=
+  servedEnough.reading.source.literalModel
+    "专业技术军官平时服现役最低年限按第44条第1款分项确定。"
+    "仅核对第44条第1款统领句，三项明细由 technicalMin1Terms 至 technicalMin3Terms 逐项映射。"
+    [.art44p1TechnicalMinServiceIntro]
+
+@[legal_model] def art44p1IntroMapping : LegalModel.EnumerationMapping art44p1IntroModel :=
+  art44p1IntroModel.mapSingleExplicit "专业技术军官平时服现役的最低年限分别为" [.art44p1TechnicalMinServiceIntro]
+
+@[norm_projection] def art44p1IntroProjection : LegalModel.EnumerationProjection art44p1IntroModel :=
+  art44p1IntroMapping.statement .duty "专业技术军官"
+    (decode := art44p1IntroMapping.decodeExact
+      "平时服现役的最低年限分别为：初级十二年；中级十六年；高级二十年"
+      "专业技术军官平时服现役的最低年限分别为")
+    (proceduralTiming := some "平时")
+    (quantityConstraint := some "初级十二年；中级十六年；高级二十年")
+
+@[legal_model] def art46p1Model : LegalModel (List ServiceNormClause) :=
+  ageDuty.reading.source.literalModel
+    "军官达到平时服现役的最高年龄的，应当退出现役。"
+    "仅核对第46条第1款。"
+    [.art46p1RetireAtMaxServiceAge]
+
+@[legal_model] def art46p1Mapping : LegalModel.EnumerationMapping art46p1Model :=
+  art46p1Model.mapSingleExplicit "军官达到平时服现役的最高年龄的，应当退出现役" [.art46p1RetireAtMaxServiceAge]
+
+@[norm_projection] def art46p1Projection : LegalModel.EnumerationProjection art46p1Model :=
+  art46p1Mapping.statement .duty "军官"
+    (decode := art46p1Mapping.decodeExact
+      "应当退出现役"
+      "军官达到平时服现役的最高年龄的，应当退出现役")
+    (prerequisites := ["达到平时服现役的最高年龄"])
+
+@[legal_model] def art46p2IntroModel : LegalModel (List ServiceNormClause) :=
+  (combatBase.reading.source.atPosition 46 "2"
+    "军官平时服现役的最高年龄分别为：").literalModel
+    "军官平时服现役最高年龄按第46条第2款分项确定。"
+    "仅核对第46条第2款统领句，四项明细由 direct1Terms 至 direct3Terms 与 art46p2Item4Mapping 逐项映射。"
+    [.art46p2MaxServiceAgeIntro]
+
+@[legal_model] def art46p2IntroMapping : LegalModel.EnumerationMapping art46p2IntroModel :=
+  art46p2IntroModel.mapSingleExplicit "军官平时服现役的最高年龄分别为" [.art46p2MaxServiceAgeIntro]
+
+@[norm_projection] def art46p2IntroProjection : LegalModel.EnumerationProjection art46p2IntroModel :=
+  art46p2IntroMapping.statement .composition "军官"
+    (decode := art46p2IntroMapping.decodeExact
+      "平时服现役的最高年龄分别为：正团职五十岁；师级五十五岁；军级副职五十八岁、正职六十岁；其他职务与任职的最高年龄相同"
+      "军官平时服现役的最高年龄分别为")
+    (proceduralTiming := some "平时")
+    (quantityConstraint := some "正团职五十岁；师级五十五岁；军级副职五十八岁、正职六十岁")
+
+@[legal_model] def art46p2Item4Model : LegalModel (List ServiceNormClause) :=
+  serviceAge.reading.source.literalModel
+    "担任其他职务的，服现役的最高年龄与任职的最高年龄相同。"
+    "逐项覆盖第46条第2款第4项实质原文。"
+    [.art46p2Item4OtherPosts]
+
+@[legal_model] def art46p2Item4Mapping : LegalModel.EnumerationMapping art46p2Item4Model :=
+  art46p2Item4Model.mapSingleExplicit "担任其他职务的，服现役的最高年龄与任职的最高年龄相同" [.art46p2Item4OtherPosts]
 
 end CnLaw.Semantics.Administrative.ActiveOfficers.Service

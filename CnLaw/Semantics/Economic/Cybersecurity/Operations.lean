@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -20,9 +21,9 @@ open CnLaw CnLaw.Organization
 
 /-- 月数为相关日志实际连续留存的完整月数。起算和月界尚未核定时传入 none。 -/
 @[legal_model] def retention : LegalModel (FactStatus → Option Nat → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_05_048", "2026-01-01"⟩ 23 "1.3"
+  ⟨{ source := .inEdition ⟨"cn_05_048", "2025-10-28"⟩ 23 "1.3"
         "（三）采取监测、记录网络运行状态、网络安全事件的技术措施，并按照规定留存相关的网络日志不少于六个月；"
-     supporting := [⟨.inEdition ⟨"cn_05_048", "2026-01-01"⟩ 23 "1"
+     supporting := [⟨.inEdition ⟨"cn_05_048", "2025-10-28"⟩ 23 "1"
         "国家实行网络安全等级保护制度。网络运营者应当按照网络安全等级保护制度的要求，履行下列安全保护义务，保障网络免受干扰、破坏或者未经授权的访问，防止网络数据泄露或者被窃取、篡改：", .relatedProvision, "本项适用于网络运营者。"⟩]
      methods := [.literal]
      conclusion := "不少于包含六个月本数。"
@@ -342,6 +343,509 @@ example :
        (27, "1"), (36, "1.4"), (39, "1"), (39, "1"), (40, "1")] ∧
     retention.reading.supporting.map (fun s => s.source.provision.article) = [23] ∧
     layers.reading.supporting.map (fun s => s.source.provision.article) = [36, 23, 27] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第23、24、26、27、36、39、40条） -/
+
+@[legal_model, legal_non_action] inductive CyberOpsRuleClause where
+  | art23TieredProtectionSystem
+  | art23LeadObligations
+  | art23Item1InternalMgmt
+  | art23Item2TechPrevention
+  | art23Item4DataClassificationBackup
+  | art23Item5OtherStatutoryDuties
+  | art24p1MandatoryStandards
+  | art24p1ForbidMalware
+  | art24p1RiskRemedyNoticeReport
+  | art24p2ContinuousMaintenance
+  | art24p2ForbidEarlyTermination
+  | art24p3UserInfoConsent
+  | art24p3PersonalInfoCompliance
+  | art26p1RefuseUnverifiedUser
+  | art26p2TrustedIdentityStrategy
+  | art27PreIncidentPlanAndRisk
+  | art27PostIncidentActivation
+  | art36LeadAdditionalDuties
+  | art36Item1DedicatedOrgAndVetting
+  | art36Item2EducationTrainingExam
+  | art36Item3DisasterRecoveryBackup
+  | art36Item4EmergencyPlanAndDrill
+  | art36Item5OtherStatutoryDuties
+  | art39CrossBorderAssessment
+  | art40AnnualSecurityAssessment
+  | art40ProtectionDeptQualification
+  deriving DecidableEq, Repr
+
+@[legal_model] def art23SystemScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 23) "1"
+    "国家实行网络安全等级保护制度。").literalModel
+    "国家实行网络安全等级保护制度。"
+    "对应第23条首句网络安全等级保护制度宣示。"
+    [.art23TieredProtectionSystem]
+
+@[legal_model] def art23SystemMap : LegalModel.EnumerationMapping art23SystemScope :=
+  art23SystemScope.mapSingleExplicit "国家实行网络安全等级保护制度" [.art23TieredProtectionSystem]
+
+@[legal_model] def art23LeadScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 23) "1"
+    "网络运营者应当按照网络安全等级保护制度的要求，履行下列安全保护义务，保障网络免受干扰、破坏或者未经授权的访问，防止网络数据泄露或者被窃取、篡改：").literalModel
+    "网络运营者应当按照网络安全等级保护制度的要求，履行下列安全保护义务。"
+    "对应第23条第1款统领句义务。"
+    [.art23LeadObligations]
+
+@[legal_model] def art23LeadMap : LegalModel.EnumerationMapping art23LeadScope :=
+  art23LeadScope.mapSingleExplicit
+    "网络运营者应当按照网络安全等级保护制度的要求，履行下列安全保护义务，保障网络免受干扰、破坏或者未经授权的访问，防止网络数据泄露或者被窃取、篡改"
+    [.art23LeadObligations]
+
+@[norm_projection] def art23LeadProj : LegalModel.EnumerationProjection art23LeadScope :=
+  art23LeadMap.statement .duty "网络运营者"
+    (decode := art23LeadMap.decodeWrapped "网络运营者")
+
+@[legal_model] def art23Item1Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 23) "1.1"
+    "（一）制定内部安全管理制度和操作规程，确定网络安全负责人，落实网络安全保护责任；").literalModel
+    "制定内部安全管理制度和操作规程，确定网络安全负责人，落实网络安全保护责任。"
+    "对应第23条第（一）项义务。"
+    [.art23Item1InternalMgmt]
+
+@[legal_model] def art23Item1Map : LegalModel.EnumerationMapping art23Item1Scope :=
+  art23Item1Scope.mapSingleExplicit "制定内部安全管理制度和操作规程，确定网络安全负责人，落实网络安全保护责任" [.art23Item1InternalMgmt]
+
+@[norm_projection] def art23Item1Proj : LegalModel.EnumerationProjection art23Item1Scope :=
+  art23Item1Map.statement .duty "网络运营者"
+
+@[legal_model] def art23Item2Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 23) "1.2"
+    "（二）采取防范计算机病毒和网络攻击、网络侵入等危害网络安全行为的技术措施；").literalModel
+    "采取防范计算机病毒和网络攻击、网络侵入等危害网络安全行为的技术措施。"
+    "对应第23条第（二）项义务。"
+    [.art23Item2TechPrevention]
+
+@[legal_model] def art23Item2Map : LegalModel.EnumerationMapping art23Item2Scope :=
+  art23Item2Scope.mapSingleExplicit "采取防范计算机病毒和网络攻击、网络侵入等危害网络安全行为的技术措施" [.art23Item2TechPrevention]
+
+@[norm_projection] def art23Item2Proj : LegalModel.EnumerationProjection art23Item2Scope :=
+  art23Item2Map.statement .duty "网络运营者"
+
+@[legal_model] def art23Item3Scope : LegalModel (List LogTarget) :=
+  ⟨retention.reading, [.operation, .incident]⟩
+
+@[legal_model] def art23Item3Map : LegalModel.EnumerationMapping art23Item3Scope :=
+  art23Item3Scope.mapAtoms
+    [("采取监测、记录网络运行状态", .operation),
+     ("网络安全事件的技术措施，并按照规定留存相关的网络日志不少于六个月", .incident)]
+
+theorem art23Item3Map_decode_pinned :
+    art23Item3Map.decode "采取监测、记录网络运行状态" = some [.operation] ∧
+    art23Item3Map.decode "网络安全事件的技术措施，并按照规定留存相关的网络日志不少于六个月" = some [.incident] := by
+  simp [art23Item3Map, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art23Item3Proj : LegalModel.EnumerationProjection art23Item3Scope :=
+  art23Item3Map.statement .duty "网络运营者"
+    (decode := fun text => do
+      guard (text == "采取监测、记录网络运行状态、网络安全事件的技术措施，并按照规定留存相关的网络日志不少于六个月")
+      return art23Item3Scope.expected)
+    (proceduralTiming := some "不少于六个月")
+    (quantityConstraint := some "六个月")
+
+@[legal_model] def art23Item4Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 23) "1.4"
+    "（四）采取数据分类、重要数据备份和加密等措施；").literalModel
+    "采取数据分类、重要数据备份和加密等措施。"
+    "对应第23条第（四）项义务。"
+    [.art23Item4DataClassificationBackup]
+
+@[legal_model] def art23Item4Map : LegalModel.EnumerationMapping art23Item4Scope :=
+  art23Item4Scope.mapSingleExplicit "采取数据分类、重要数据备份和加密等措施" [.art23Item4DataClassificationBackup]
+
+@[norm_projection] def art23Item4Proj : LegalModel.EnumerationProjection art23Item4Scope :=
+  art23Item4Map.statement .duty "网络运营者"
+
+@[legal_model] def art23Item5Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 23) "1.5"
+    "（五）法律、行政法规规定的其他义务。").literalModel
+    "法律、行政法规规定的其他义务。"
+    "对应第23条第（五）项兜底义务。"
+    [.art23Item5OtherStatutoryDuties]
+
+@[legal_model] def art23Item5Map : LegalModel.EnumerationMapping art23Item5Scope :=
+  art23Item5Scope.mapSingleExplicit "法律、行政法规规定的其他义务" [.art23Item5OtherStatutoryDuties]
+
+@[norm_projection] def art23Item5Proj : LegalModel.EnumerationProjection art23Item5Scope :=
+  art23Item5Map.statement .duty "网络运营者"
+    (decode := art23Item5Map.decodeStripped (dropPre := "履行"))
+
+@[legal_model] def art24p1StdScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "1"
+    "网络产品、服务应当符合相关国家标准的强制性要求。").literalModel
+    "网络产品、服务应当符合相关国家标准的强制性要求。"
+    "对应第24条第1款第1句强制性国标要求。"
+    [.art24p1MandatoryStandards]
+
+@[legal_model] def art24p1StdMap : LegalModel.EnumerationMapping art24p1StdScope :=
+  art24p1StdScope.mapSingleExplicit "网络产品、服务应当符合相关国家标准的强制性要求" [.art24p1MandatoryStandards]
+
+@[norm_projection] def art24p1StdProj : LegalModel.EnumerationProjection art24p1StdScope :=
+  art24p1StdMap.statement .duty "网络产品、服务的提供者"
+
+@[legal_model] def art24p1MalwareScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "1"
+    "网络产品、服务的提供者不得设置恶意程序").literalModel
+    "网络产品、服务的提供者不得设置恶意程序。"
+    "对应第24条第1款第2句前段禁止设置恶意程序规范。"
+    [.art24p1ForbidMalware]
+
+@[legal_model] def art24p1MalwareMap : LegalModel.EnumerationMapping art24p1MalwareScope :=
+  art24p1MalwareScope.mapSingleExplicit "网络产品、服务的提供者不得设置恶意程序" [.art24p1ForbidMalware]
+
+@[norm_projection] def art24p1MalwareProj : LegalModel.EnumerationProjection art24p1MalwareScope :=
+  art24p1MalwareMap.statement .prohibition "网络产品、服务的提供者"
+    (decode := art24p1MalwareMap.decodeWrapped "网络产品、服务的提供者")
+
+@[legal_model] def art24p1RiskScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "1"
+    "发现其网络产品、服务存在安全缺陷、漏洞等风险时，应当立即采取补救措施，按照规定及时告知用户并向有关主管部门报告。").literalModel
+    "发现其网络产品、服务存在安全缺陷、漏洞等风险时，应当立即采取补救措施，按照规定及时告知用户并向有关主管部门报告。"
+    "对应第24条第1款第2句后段风险补救、告知与报告义务。"
+    [.art24p1RiskRemedyNoticeReport]
+
+@[legal_model] def art24p1RiskMap : LegalModel.EnumerationMapping art24p1RiskScope :=
+  art24p1RiskScope.mapSingleExplicit
+    "发现其网络产品、服务存在安全缺陷、漏洞等风险时，应当立即采取补救措施，按照规定及时告知用户并向有关主管部门报告"
+    [.art24p1RiskRemedyNoticeReport]
+
+@[norm_projection] def art24p1RiskProj : LegalModel.EnumerationProjection art24p1RiskScope :=
+  art24p1RiskMap.statement .duty "网络产品、服务的提供者"
+    (prerequisites := ["发现其网络产品、服务存在安全缺陷、漏洞等风险时"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art24p2ContScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "2"
+    "网络产品、服务的提供者应当为其产品、服务持续提供安全维护").literalModel
+    "网络产品、服务的提供者应当为其产品、服务持续提供安全维护。"
+    "对应第24条第2款前段持续安全维护义务。"
+    [.art24p2ContinuousMaintenance]
+
+@[legal_model] def art24p2ContMap : LegalModel.EnumerationMapping art24p2ContScope :=
+  art24p2ContScope.mapSingleExplicit "网络产品、服务的提供者应当为其产品、服务持续提供安全维护" [.art24p2ContinuousMaintenance]
+
+@[norm_projection] def art24p2ContProj : LegalModel.EnumerationProjection art24p2ContScope :=
+  art24p2ContMap.statement .duty "网络产品、服务的提供者"
+    (decode := art24p2ContMap.decodeWrapped "网络产品、服务的提供者")
+    (proceduralTiming := some "持续")
+
+@[legal_model] def art24p2NoTermScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "2"
+    "在规定或者当事人约定的期限内，不得终止提供安全维护。").literalModel
+    "在规定或者当事人约定的期限内，不得终止提供安全维护。"
+    "对应第24条第2款后段期限内不得终止安全维护规范。"
+    [.art24p2ForbidEarlyTermination]
+
+@[legal_model] def art24p2NoTermMap : LegalModel.EnumerationMapping art24p2NoTermScope :=
+  art24p2NoTermScope.mapSingleExplicit "在规定或者当事人约定的期限内，不得终止提供安全维护" [.art24p2ForbidEarlyTermination]
+
+@[norm_projection] def art24p2NoTermProj : LegalModel.EnumerationProjection art24p2NoTermScope :=
+  art24p2NoTermMap.statement .prohibition "网络产品、服务的提供者"
+    (proceduralTiming := some "规定或者当事人约定的期限内")
+
+@[legal_model] def art24p3ConsentScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "3"
+    "网络产品、服务具有收集用户信息功能的，其提供者应当向用户明示并取得同意").literalModel
+    "网络产品、服务具有收集用户信息功能的，其提供者应当向用户明示并取得同意。"
+    "对应第24条第3款前段收集用户信息明示同意要求。"
+    [.art24p3UserInfoConsent]
+
+@[legal_model] def art24p3ConsentMap : LegalModel.EnumerationMapping art24p3ConsentScope :=
+  art24p3ConsentScope.mapSingleExplicit "网络产品、服务具有收集用户信息功能的，其提供者应当向用户明示并取得同意" [.art24p3UserInfoConsent]
+
+@[norm_projection] def art24p3ConsentProj : LegalModel.EnumerationProjection art24p3ConsentScope :=
+  art24p3ConsentMap.statement .duty "网络产品、服务的提供者"
+    (decode := art24p3ConsentMap.decodeExact
+      "网络产品、服务具有收集用户信息功能的，应当向用户明示并取得同意"
+      "网络产品、服务具有收集用户信息功能的，其提供者应当向用户明示并取得同意")
+    (prerequisites := ["网络产品、服务具有收集用户信息功能"])
+
+@[legal_model] def art24p3PiScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 24) "3"
+    "涉及用户个人信息的，还应当遵守本法和有关法律、行政法规关于个人信息保护的规定。").literalModel
+    "涉及用户个人信息的，还应当遵守本法和有关法律、行政法规关于个人信息保护的规定。"
+    "对应第24条第3款后段个人信息保护合规义务。"
+    [.art24p3PersonalInfoCompliance]
+
+@[legal_model] def art24p3PiMap : LegalModel.EnumerationMapping art24p3PiScope :=
+  art24p3PiScope.mapSingleExplicit "涉及用户个人信息的，还应当遵守本法和有关法律、行政法规关于个人信息保护的规定" [.art24p3PersonalInfoCompliance]
+
+@[norm_projection] def art24p3PiProj : LegalModel.EnumerationProjection art24p3PiScope :=
+  art24p3PiMap.statement .duty "网络产品、服务的提供者"
+    (prerequisites := ["涉及用户个人信息"])
+
+@[legal_model] def art26p1ReqScope : LegalModel (List Service) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 26) "1"
+    "网络运营者为用户办理网络接入、域名注册服务，办理固定电话、移动电话等入网手续，或者为用户提供信息发布、即时通讯等服务，在与用户签订协议或者确认提供服务时，应当要求用户提供真实身份信息。").literalModel
+    "网络运营者办理列明服务在签约或确认提供服务时应当要求用户提供真实身份信息。"
+    "对应第26条第1款前句真实身份信息查验义务。"
+    [.access, .domain, .fixed, .mobile, .publication, .messaging]
+
+@[legal_model] def art26p1ReqMap : LegalModel.EnumerationMapping art26p1ReqScope :=
+  art26p1ReqScope.mapAtoms
+    [("网络运营者为用户办理网络接入", .access),
+     ("域名注册服务", .domain),
+     ("办理固定电话", .fixed),
+     ("移动电话等入网手续", .mobile),
+     ("或者为用户提供信息发布", .publication),
+     ("即时通讯等服务，在与用户签订协议或者确认提供服务时，应当要求用户提供真实身份信息", .messaging)]
+
+theorem art26p1ReqMap_decode_pinned :
+    art26p1ReqMap.decode "网络运营者为用户办理网络接入" = some [.access] ∧
+    art26p1ReqMap.decode "域名注册服务" = some [.domain] ∧
+    art26p1ReqMap.decode "办理固定电话" = some [.fixed] ∧
+    art26p1ReqMap.decode "移动电话等入网手续" = some [.mobile] ∧
+    art26p1ReqMap.decode "或者为用户提供信息发布" = some [.publication] ∧
+    art26p1ReqMap.decode "即时通讯等服务，在与用户签订协议或者确认提供服务时，应当要求用户提供真实身份信息" = some [.messaging] := by
+  simp [art26p1ReqMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art26p1ReqProj : LegalModel.EnumerationProjection art26p1ReqScope :=
+  art26p1ReqMap.statement .duty "网络运营者"
+    (decode := fun text => do
+      guard (text == "在与用户签订协议或者确认提供服务时，应当要求用户提供真实身份信息")
+      return art26p1ReqScope.expected)
+    (prerequisites := ["为用户办理网络接入、域名注册服务，办理固定电话、移动电话等入网手续，或者为用户提供信息发布、即时通讯等服务"])
+    (proceduralTiming := some "签订协议或者确认提供服务时")
+
+@[legal_model] def art26p1RefuseScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 26) "1"
+    "用户不提供真实身份信息的，网络运营者不得为其提供相关服务。").literalModel
+    "用户不提供真实身份信息的，网络运营者不得为其提供相关服务。"
+    "对应第26条第1款后句拒绝提供服务禁止性规范。"
+    [.art26p1RefuseUnverifiedUser]
+
+@[legal_model] def art26p1RefuseMap : LegalModel.EnumerationMapping art26p1RefuseScope :=
+  art26p1RefuseScope.mapSingleExplicit "用户不提供真实身份信息的，网络运营者不得为其提供相关服务" [.art26p1RefuseUnverifiedUser]
+
+@[norm_projection] def art26p1RefuseProj : LegalModel.EnumerationProjection art26p1RefuseScope :=
+  art26p1RefuseMap.statement .prohibition "网络运营者"
+    (decode := art26p1RefuseMap.decodeExact
+      "不得为用户提供相关服务"
+      "用户不提供真实身份信息的，网络运营者不得为其提供相关服务")
+    (prerequisites := ["用户不提供真实身份信息"])
+
+@[legal_model] def art26p2Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 26) "2"
+    "国家实施网络可信身份战略，支持研究开发安全、方便的电子身份认证技术，推动不同电子身份认证之间的互认。").literalModel
+    "国家实施网络可信身份战略，支持研究开发安全、方便的电子身份认证技术，推动不同电子身份认证之间的互认。"
+    "对应第26条第2款网络可信身份战略目标。"
+    [.art26p2TrustedIdentityStrategy]
+
+@[legal_model] def art26p2Map : LegalModel.EnumerationMapping art26p2Scope :=
+  art26p2Scope.mapSingleExplicit "国家实施网络可信身份战略，支持研究开发安全、方便的电子身份认证技术，推动不同电子身份认证之间的互认" [.art26p2TrustedIdentityStrategy]
+
+@[norm_projection] def art26p2Proj : LegalModel.EnumerationProjection art26p2Scope :=
+  art26p2Map.statement .purpose "国家"
+    (decode := art26p2Map.decodeWrapped "国家")
+
+@[legal_model] def art27PlanScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 27) "1"
+    "网络运营者应当制定网络安全事件应急预案，及时处置系统漏洞、计算机病毒、网络攻击、网络侵入等安全风险；").literalModel
+    "网络运营者应当制定网络安全事件应急预案，及时处置安全风险。"
+    "对应第27条前段预案制定与风险处置义务。"
+    [.art27PreIncidentPlanAndRisk]
+
+@[legal_model] def art27PlanMap : LegalModel.EnumerationMapping art27PlanScope :=
+  art27PlanScope.mapSingleExplicit "网络运营者应当制定网络安全事件应急预案，及时处置系统漏洞、计算机病毒、网络攻击、网络侵入等安全风险" [.art27PreIncidentPlanAndRisk]
+
+@[norm_projection] def art27PlanProj : LegalModel.EnumerationProjection art27PlanScope :=
+  art27PlanMap.statement .duty "网络运营者"
+    (decode := art27PlanMap.decodeWrapped "网络运营者应当")
+
+@[legal_model] def art27ActScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 27) "1"
+    "在发生危害网络安全的事件时，立即启动应急预案，采取相应的补救措施，并按照规定向有关主管部门报告。").literalModel
+    "在发生危害网络安全的事件时，立即启动应急预案，采取相应的补救措施，并按照规定向有关主管部门报告。"
+    "对应第27条后段事件发生后启动预案、补救与报告义务。"
+    [.art27PostIncidentActivation]
+
+@[legal_model] def art27ActMap : LegalModel.EnumerationMapping art27ActScope :=
+  art27ActScope.mapSingleExplicit "在发生危害网络安全的事件时，立即启动应急预案，采取相应的补救措施，并按照规定向有关主管部门报告" [.art27PostIncidentActivation]
+
+@[norm_projection] def art27ActProj : LegalModel.EnumerationProjection art27ActScope :=
+  art27ActMap.statement .duty "网络运营者"
+    (decode := art27ActMap.decodeWrapped "在发生危害网络安全的事件时，")
+    (prerequisites := ["发生危害网络安全的事件"])
+    (proceduralTiming := some "发生危害网络安全的事件时")
+
+@[legal_model] def art36LeadScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 36) "1"
+    "除本法第二十三条的规定外，关键信息基础设施的运营者还应当履行下列安全保护义务：").literalModel
+    "除本法第二十三条的规定外，关键信息基础设施的运营者还应当履行下列安全保护义务。"
+    "对应第36条统领句附加安全保护义务（五项子项由下列独立映射覆盖）。"
+    [.art36LeadAdditionalDuties]
+
+@[legal_model] def art36LeadMap : LegalModel.EnumerationMapping art36LeadScope :=
+  art36LeadScope.mapSingleExplicit "除本法第二十三条的规定外，关键信息基础设施的运营者还应当履行下列安全保护义务" [.art36LeadAdditionalDuties]
+
+@[norm_projection] def art36LeadProj : LegalModel.EnumerationProjection art36LeadScope :=
+  art36LeadMap.statement .duty "关键信息基础设施的运营者"
+    (decode := art36LeadMap.decodeExact
+      "履行下列安全保护义务：（一）设置专门安全管理机构和安全管理负责人，并对该负责人和关键岗位的人员进行安全背景审查；（二）定期对从业人员进行网络安全教育、技术培训和技能考核；（三）对重要系统和数据库进行容灾备份；（四）制定网络安全事件应急预案，并定期进行演练；（五）法律、行政法规规定的其他义务"
+      "除本法第二十三条的规定外，关键信息基础设施的运营者还应当履行下列安全保护义务")
+    (prerequisites := ["除本法第二十三条的规定外"])
+    (proceduralTiming := some "定期")
+
+@[legal_model] def art36Item1Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 36) "1.1"
+    "（一）设置专门安全管理机构和安全管理负责人，并对该负责人和关键岗位的人员进行安全背景审查；").literalModel
+    "第36条第（一）项专门安全管理机构与背景审查义务。"
+    "对应第36条第（一）项。"
+    [.art36Item1DedicatedOrgAndVetting]
+
+@[legal_model] def art36Item1Map : LegalModel.EnumerationMapping art36Item1Scope :=
+  art36Item1Scope.mapSingleExplicit "设置专门安全管理机构和安全管理负责人，并对该负责人和关键岗位的人员进行安全背景审查" [.art36Item1DedicatedOrgAndVetting]
+
+@[legal_model] def art36Item2Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 36) "1.2"
+    "（二）定期对从业人员进行网络安全教育、技术培训和技能考核；").literalModel
+    "第36条第（二）项定期教育培训考核义务。"
+    "对应第36条第（二）项。"
+    [.art36Item2EducationTrainingExam]
+
+@[legal_model] def art36Item2Map : LegalModel.EnumerationMapping art36Item2Scope :=
+  art36Item2Scope.mapSingleExplicit "定期对从业人员进行网络安全教育、技术培训和技能考核" [.art36Item2EducationTrainingExam]
+
+@[legal_model] def art36Item3Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 36) "1.3"
+    "（三）对重要系统和数据库进行容灾备份；").literalModel
+    "第36条第（三）项重要系统和数据库容灾备份义务。"
+    "对应第36条第（三）项。"
+    [.art36Item3DisasterRecoveryBackup]
+
+@[legal_model] def art36Item3Map : LegalModel.EnumerationMapping art36Item3Scope :=
+  art36Item3Scope.mapSingleExplicit "对重要系统和数据库进行容灾备份" [.art36Item3DisasterRecoveryBackup]
+
+@[legal_model] def art36Item4Scope : LegalModel (List CyberOpsRuleClause) :=
+  ⟨layers.reading, [.art36Item4EmergencyPlanAndDrill]⟩
+
+@[legal_model] def art36Item4Map : LegalModel.EnumerationMapping art36Item4Scope :=
+  art36Item4Scope.mapSingleExplicit "制定网络安全事件应急预案，并定期进行演练" [.art36Item4EmergencyPlanAndDrill]
+
+@[legal_model] def art36Item5Scope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 36) "1.5"
+    "（五）法律、行政法规规定的其他义务。").literalModel
+    "第36条第（五）项兜底义务。"
+    "对应第36条第（五）项。"
+    [.art36Item5OtherStatutoryDuties]
+
+@[legal_model] def art36Item5Map : LegalModel.EnumerationMapping art36Item5Scope :=
+  art36Item5Scope.mapSingleExplicit "法律、行政法规规定的其他义务" [.art36Item5OtherStatutoryDuties]
+
+@[legal_model] def art39LocalScope : LegalModel (List DataKind) :=
+  ⟨kinds.reading, [.personal, .important]⟩
+
+@[legal_model] def art39LocalMap : LegalModel.EnumerationMapping art39LocalScope :=
+  art39LocalScope.mapAtoms
+    [("关键信息基础设施的运营者在中华人民共和国境内运营中收集和产生的个人信息", .personal),
+     ("和重要数据应当在境内存储", .important)]
+
+theorem art39LocalMap_decode_pinned :
+    art39LocalMap.decode "关键信息基础设施的运营者在中华人民共和国境内运营中收集和产生的个人信息" = some [.personal] ∧
+    art39LocalMap.decode "和重要数据应当在境内存储" = some [.important] := by
+  simp [art39LocalMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art39LocalProj : LegalModel.EnumerationProjection art39LocalScope :=
+  art39LocalMap.statement .duty "关键信息基础设施的运营者"
+    (decode := fun text => do
+      guard (text == "在境内存储收集和产生的个人信息和重要数据")
+      return art39LocalScope.expected)
+    (prerequisites := ["在中华人民共和国境内运营中收集和产生个人信息和重要数据"])
+
+@[legal_model] def art39ExportScope : LegalModel (List CyberOpsRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_048", "2025-10-28"⟩ (.ordinary 39) "1"
+    "因业务需要，确需向境外提供的，应当按照国家网信部门会同国务院有关部门制定的办法进行安全评估；法律、行政法规另有规定的，依照其规定。").literalModel
+    "因业务需要确需向境外提供数据的安全评估程序与特别法但书。"
+    "对应第39条后句数据出境安全评估程序。"
+    [.art39CrossBorderAssessment]
+
+@[legal_model] def art39ExportMap : LegalModel.EnumerationMapping art39ExportScope :=
+  art39ExportScope.mapSingleExplicit
+    "因业务需要，确需向境外提供的，应当按照国家网信部门会同国务院有关部门制定的办法进行安全评估；法律、行政法规另有规定的，依照其规定"
+    [.art39CrossBorderAssessment]
+
+@[norm_projection] def art39ExportProj : LegalModel.EnumerationProjection art39ExportScope :=
+  art39ExportMap.statement .procedure "关键信息基础设施的运营者"
+    (decode := art39ExportMap.decodeWrapped
+      "因业务需要，确需向境外提供的，应当" "；法律、行政法规另有规定的，依照其规定")
+    (prerequisites := ["因业务需要确需向境外提供个人信息和重要数据"])
+    (exceptions := ["法律、行政法规另有规定的，依照其规定"])
+
+@[legal_model] def art40Scope : LegalModel (List CyberOpsRuleClause) :=
+  annual.reading.source.literalModel
+    "关键信息基础设施的运营者应当自行或者委托网络安全服务机构每年至少进行一次安全性和风险检测评估并报送情况和改进措施（本投影仅核对上游抽取记录已承载的年度检测评估与一般报送行为，不含法定保护工作部门职能限定）。"
+    "仅对应第40条上游抽取记录（`S048.i_50`）已覆盖的年度检测评估、次数时间与一般报送；受领机关“相关负责关键信息基础设施安全保护工作的部门”之法定职能限定单列于 `art40RecipientQualScope` 待核。"
+    [.art40AnnualSecurityAssessment]
+
+@[legal_model] def art40Map : LegalModel.EnumerationMapping art40Scope :=
+  art40Scope.mapSingleExplicit
+    "关键信息基础设施的运营者应当自行或者委托网络安全服务机构对其网络的安全性和可能存在的风险每年至少进行一次检测评估，并将检测评估情况和改进措施报送"
+    [.art40AnnualSecurityAssessment]
+
+@[norm_projection] def art40Proj : LegalModel.EnumerationProjection art40Scope :=
+  art40Map.statement .duty "关键信息基础设施的运营者"
+    (decode := art40Map.decodeExact
+      "自行或者委托网络安全服务机构对其网络的安全性和可能存在的风险进行检测评估，并将检测评估情况和改进措施报送相关部门"
+      "关键信息基础设施的运营者应当自行或者委托网络安全服务机构对其网络的安全性和可能存在的风险每年至少进行一次检测评估，并将检测评估情况和改进措施报送")
+    (proceduralTiming := some "每年至少进行一次")
+    (quantityConstraint := some "每年至少一次")
+    (variants := [(fun _ => "自行或者委托网络安全服务机构对其网络的安全性和可能存在的风险进行检测评估", none)])
+
+/-- 第40条受领机关法定职能限定（相关负责关键信息基础设施安全保护工作的部门）：
+上游全国抽取记录（`S048.i_50`）将收件机关缩略为一般“相关部门”，未结构化保留法定保护工作部门职能限定；
+此处保留原文词项映射并单列为未投影段落，不声明 `@[norm_projection]`，使第40条在逐条机器核验中如实标记为部分核验与待复核缺口。 -/
+@[legal_model] def art40RecipientQualScope : LegalModel (List CyberOpsRuleClause) :=
+  (annual.reading.source.atPosition (.ordinary 40) "1"
+    "相关负责关键信息基础设施安全保护工作的部门").literalModel
+    "检测评估情况和改进措施须报送相关负责关键信息基础设施安全保护工作的部门，而非一般业务相关部门。"
+    "仅保留第40条法定受领机关职能限定的原文词项映射；因上游抽取记录止于“相关部门”，本项不声明对照投影，在整条核验中保留待核。"
+    [.art40ProtectionDeptQualification]
+
+@[legal_model] def art40RecipientQualMap : LegalModel.EnumerationMapping art40RecipientQualScope :=
+  art40RecipientQualScope.mapSingleExplicit "相关负责关键信息基础设施安全保护工作的部门" [.art40ProtectionDeptQualification]
+
+/-- 第40条受领机关三态与次数分量独立性对照：
+复验（1）法定负责关基安全保护工作的部门、（2）仅一般“相关部门”、（3）部门职能未知三态，
+确认仅有法定部门满足报送职能核验，且年度检测评估次数分量不受收件人状态变化影响。 -/
+theorem art40_recipient_qualification_distinguished (f1 f2 : FactStatus) :
+    (annual.expected .established
+      { own := some 1, commissioned := some 0, findingsFiled := f1, improvementsFiled := f2 }).1 =
+        .established ∧
+    (art40RecipientQualMap.decode "相关负责关键信息基础设施安全保护工作的部门" =
+        some [.art40ProtectionDeptQualification] ∧
+     (annual.expected .established
+      { own := some 1, commissioned := some 0,
+        findingsFiled := .established, improvementsFiled := .established }).2 = .established) ∧
+    (art40RecipientQualMap.decode "相关部门" = none ∧
+     art40Proj.decode
+       "自行或者委托网络安全服务机构对其网络的安全性和可能存在的风险进行检测评估，并将检测评估情况和改进措施报送相关部门" =
+       some [.art40AnnualSecurityAssessment] ∧
+     (annual.expected .established
+      { own := some 1, commissioned := some 0,
+        findingsFiled := .negated, improvementsFiled := .negated }).2 = .negated) ∧
+    (art40RecipientQualMap.decode "" = none ∧
+     (annual.expected .established
+      { own := some 1, commissioned := some 0,
+        findingsFiled := .undetermined, improvementsFiled := .undetermined }).2 = .undetermined) := by
+  refine ⟨by cases f1 <;> cases f2 <;> rfl, ?_, ?_, ?_⟩
+  · refine ⟨?_, rfl⟩
+    simp [art40RecipientQualMap, art40RecipientQualScope, LegalModel.EnumerationMapping.decode,
+      LegalModel.mapSingleExplicit, LegalModel.EnumerationMapping.singleExplicit,
+      LawSource.SourceText.literalModel, LegalModel.literal]
+  · refine ⟨by decide, ?_, rfl⟩
+    simp [art40Proj, art40Map, art40Scope, LegalModel.EnumerationMapping.statement,
+      LegalModel.EnumerationProjection.statement, LegalModel.EnumerationMapping.decodeExact,
+      LegalModel.EnumerationMapping.decode, LegalModel.mapSingleExplicit, LegalModel.EnumerationMapping.singleExplicit,
+      LawSource.SourceText.literalModel, LegalModel.literal, guard]
+  · exact ⟨by decide, rfl⟩
 
 end CnLaw.Semantics.Cybersecurity.Operations
 

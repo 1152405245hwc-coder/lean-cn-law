@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -21,15 +22,15 @@ open CnLaw CnLaw.Organization
   deriving DecidableEq
 
 @[legal_model] def limits : LegalModel (List (Purpose × Nat)) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1"⟩, "海域使用权最高期限，按照下列用途确定："⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1"⟩, "海域使用权最高期限，按照下列用途确定："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1.1"⟩, "（一）养殖用海十五年；"⟩, .relatedProvision, "第1项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1.2"⟩, "（二）拆船用海二十年；"⟩, .relatedProvision, "第2项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1.3"⟩, "（三）旅游、娱乐用海二十五年；"⟩, .relatedProvision, "第3项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1.4"⟩, "（四）盐业、矿业用海三十年；"⟩, .relatedProvision, "第4项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1.5"⟩, "（五）公益事业用海四十年；"⟩, .relatedProvision, "第5项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 25, "1.6"⟩, "（六）港口、修造船厂等建设工程用海五十年。"⟩, .relatedProvision, "第6项。"⟩]
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1.1"⟩, "（一）养殖用海十五年；"⟩, .relatedProvision, "第1项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1.2"⟩, "（二）拆船用海二十年；"⟩, .relatedProvision, "第2项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1.3"⟩, "（三）旅游、娱乐用海二十五年；"⟩, .relatedProvision, "第3项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1.4"⟩, "（四）盐业、矿业用海三十年；"⟩, .relatedProvision, "第4项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1.5"⟩, "（五）公益事业用海四十年；"⟩, .relatedProvision, "第5项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 25, "1.6"⟩, "（六）港口、修造船厂等建设工程用海五十年。"⟩, .relatedProvision, "第6项。"⟩]
      conclusion := "养殖、拆船、旅游娱乐、盐矿、公益、建设工程六档分别配对最高年数。"
      scopeNote := "按印刷项分类，等字所及同类用途另核，不据示例封闭范围。" },
    [(.aquaculture, 15), (.breaking, 20), (.tourism, 25), (.saltMining, 30), (.welfare, 40), (.construction, 50)]⟩
@@ -78,7 +79,7 @@ theorem missing_limit (k : Option Purpose) (y : Option (Nat × {d : Nat // 0 < d
 
 /-- 原批准政府的收回事由。事实是需要，并非已经作出收回决定。 -/
 @[legal_model] def grounds : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 30, "1"⟩, "因公共利益或者国家安全的需要，原批准用海的人民政府可以依法收回海域使用权。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 30, "1"⟩, "因公共利益或者国家安全的需要，原批准用海的人民政府可以依法收回海域使用权。"⟩
      methods := [.literal]
      conclusion := "两项需要择一即可具备本款事由。"
      scopeNote := "只核原批准用海的人民政府可以依法收回的事由，不替代程序审查。" },
@@ -87,7 +88,7 @@ theorem missing_limit (k : Option Purpose) (y : Option (Nat × {d : Nat // 0 < d
 /-- 以到期日为零，负数表示实际收回在期满前，日期关系未核为 none。 -/
 @[legal_model] def compensation :
     LegalModel (FactStatus → FactStatus → FactStatus → Option Int → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 30, "2"⟩, "依照前款规定在海域使用权期满前提前收回海域使用权的，对海域使用权人应当给予相应的补偿。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 30, "2"⟩, "依照前款规定在海域使用权期满前提前收回海域使用权的，对海域使用权人应当给予相应的补偿。"⟩
      supporting := [⟨grounds.reading.source, .relatedProvision, "主体与收回事由。"⟩]
      methods := [.systematic]
      conclusion := "原批准政府基于前款事由依法实际收回且早于期满才触发本款补偿。"
@@ -124,13 +125,13 @@ theorem missing_offset (p s a : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def exemptions : LegalModel (List ExemptUse) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 35, "1"⟩, "下列用海，免缴海域使用金："⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 35, "1"⟩, "下列用海，免缴海域使用金："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 35, "1.1"⟩, "（一）军事用海；"⟩, .relatedProvision, "第1项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 35, "1.2"⟩, "（二）公务船舶专用码头用海；"⟩, .relatedProvision, "第2项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 35, "1.3"⟩, "（三）非经营性的航道、锚地等交通基础设施用海；"⟩, .relatedProvision, "第3项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 35, "1.4"⟩, "（四）教学、科研、防灾减灾、海难搜救打捞等非经营性公益事业用海。"⟩, .relatedProvision, "第4项。"⟩]
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 35, "1.1"⟩, "（一）军事用海；"⟩, .relatedProvision, "第1项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 35, "1.2"⟩, "（二）公务船舶专用码头用海；"⟩, .relatedProvision, "第2项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 35, "1.3"⟩, "（三）非经营性的航道、锚地等交通基础设施用海；"⟩, .relatedProvision, "第3项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 35, "1.4"⟩, "（四）教学、科研、防灾减灾、海难搜救打捞等非经营性公益事业用海。"⟩, .relatedProvision, "第4项。"⟩]
      conclusion := "军事、公务船舶专用码头分别入列，交通基础设施和公益事业两项均受非经营性限制。"
      scopeNote := "按印刷项分类，等字所及同类用途另核，不据示例封闭范围。" },
    [.military, .officialBerth, .transport, .welfare]⟩
@@ -170,12 +171,12 @@ example : exempt.expected (fun | .transport => .established | _ => .negated)
   deriving DecidableEq
 
 @[legal_model] def categories : LegalModel (List EligibleUse) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 36, "1"⟩, "下列用海，按照国务院财政部门和国务院海洋行政主管部门的规定，经有批准权的人民政府财政部门和海洋行政主管部门审查批准，可以减缴或者免缴海域使用金："⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 36, "1"⟩, "下列用海，按照国务院财政部门和国务院海洋行政主管部门的规定，经有批准权的人民政府财政部门和海洋行政主管部门审查批准，可以减缴或者免缴海域使用金："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 36, "1.1"⟩, "（一）公用设施用海；"⟩, .relatedProvision, "第1项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 36, "1.2"⟩, "（二）国家重大建设项目用海；"⟩, .relatedProvision, "第2项。"⟩,
-       ⟨⟨⟨.registered "cn_07_013", "2002-01-01", 36, "1.3"⟩, "（三）养殖用海。"⟩, .relatedProvision, "第3项。"⟩]
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 36, "1.1"⟩, "（一）公用设施用海；"⟩, .relatedProvision, "第1项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 36, "1.2"⟩, "（二）国家重大建设项目用海；"⟩, .relatedProvision, "第2项。"⟩,
+       ⟨⟨⟨.registered "cn_07_013", "2001-10-27", 36, "1.3"⟩, "（三）养殖用海。"⟩, .relatedProvision, "第3项。"⟩]
      conclusion := "公用设施、国家重大建设项目、养殖任一可进入审查范围。"
      scopeNote := "限所列三项，分类由外部核定。" },
    [.utilities, .major, .aquaculture]⟩
@@ -223,7 +224,7 @@ theorem aquaculture_review (n m : FactStatus) :
 @[legal_model] def change :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
       FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 28, "1"⟩, "海域使用权人不得擅自改变经批准的海域用途；确需改变的，应当在符合海洋功能区划的前提下，报原批准用海的人民政府批准。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 28, "1"⟩, "海域使用权人不得擅自改变经批准的海域用途；确需改变的，应当在符合海洋功能区划的前提下，报原批准用海的人民政府批准。"⟩
      methods := [.literal]
      conclusion := "确需改变且符合区划应报原批准政府。提交与批准分开，已擅自变更另判。"
      scopeNote := "前项仅核确需改变情形下的区划与报批合规，后项核擅改。区划不明不自动认定擅改。"
@@ -250,7 +251,7 @@ theorem report_without_authority (z r : FactStatus) :
 @[legal_model] def misuse :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus →
       FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 46, "1"⟩, "违反本法第二十八条规定，擅自改变海域用途的，责令限期改正，没收违法所得，并处非法改变海域用途的期间内该海域面积应缴纳的海域使用金五倍以上十五倍以下的罚款；对拒不改正的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 46, "1"⟩, "违反本法第二十八条规定，擅自改变海域用途的，责令限期改正，没收违法所得，并处非法改变海域用途的期间内该海域面积应缴纳的海域使用金五倍以上十五倍以下的罚款；对拒不改正的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权。"⟩
      supporting := [⟨change.reading.source, .relatedProvision, "擅改已批准用途。"⟩]
      methods := [.systematic]
      conclusion := "擅改触发初次处理。注销并收回还须拒不改正，决定主体为发证政府。"
@@ -302,7 +303,7 @@ theorem missing_or_zero (a : Nat) :
 @[legal_model] def arrears :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
       FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_013", "2002-01-01", 48, "1"⟩, "违反本法规定，按年度逐年缴纳海域使用金的海域使用权人不按期缴纳海域使用金的，限期缴纳；在限期内仍拒不缴纳的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权。"⟩
+  ⟨{ source := ⟨⟨.registered "cn_07_013", "2001-10-27", 48, "1"⟩, "违反本法规定，按年度逐年缴纳海域使用金的海域使用权人不按期缴纳海域使用金的，限期缴纳；在限期内仍拒不缴纳的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权。"⟩
      methods := [.literal]
      conclusion := "按年缴纳者违规欠缴触发限期缴纳。发证政府注销并收回还须已限期且在限期内仍拒缴。"
      scopeNote := "只判本条路径。非按年缴纳权利人、非发证政府或无违规欠缴或无实际限期却记载期内拒缴，相关判断待核。"
@@ -347,5 +348,279 @@ example :
       (25,"1.5"), (25,"1.6")] ∧
     items exemptions.reading = [(35,"1.1"), (35,"1.2"), (35,"1.3"), (35,"1.4")] ∧
     items categories.reading = [(36,"1.1"), (36,"1.2"), (36,"1.3")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第25、28、30、35、36、46、48条） -/
+
+/-- 第25条：海域使用权最高期限按六类用途确定（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art25Cap where
+  | maximumTermByPurpose
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25Scope : LegalModel (List Art25Cap) :=
+  ⟨limits.reading, [.maximumTermByPurpose]⟩
+
+@[legal_model] def art25Mapping : LegalModel.EnumerationMapping art25Scope :=
+  art25Scope.mapSingle "海域使用权最高期限，按照下列用途确定"
+
+@[norm_projection] def art25Projection : LegalModel.EnumerationProjection art25Scope :=
+  art25Mapping.statement .composition "海域使用权"
+    (decode := art25Mapping.decodeExact
+      "最高期限按用途确定：养殖用海十五年；拆船用海二十年；旅游、娱乐用海二十五年；盐业、矿业用海三十年；公益事业用海四十年；港口、修造船厂等建设工程用海五十年"
+      "海域使用权最高期限，按照下列用途确定")
+    (quantityConstraint := some "养殖用海十五年；拆船用海二十年；旅游、娱乐用海二十五年；盐业、矿业用海三十年；公益事业用海四十年；港口、修造船厂等建设工程用海五十年")
+
+/-- 第25条六项最高期限完整词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art25Item where
+  | aquaculture | breaking | tourism | saltMining | welfare | construction
+  deriving DecidableEq, Repr
+
+@[legal_model] def art25ItemsScope : LegalModel (List Art25Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 25) "1"
+    "海域使用权最高期限，按照下列用途确定：\n（一）养殖用海十五年；\n（二）拆船用海二十年；\n（三）旅游、娱乐用海二十五年；\n（四）盐业、矿业用海三十年；\n（五）公益事业用海四十年；\n（六）港口、修造船厂等建设工程用海五十年。").literalModel
+    "明列第25条六档海域使用权最高期限。"
+    "与统领句投影共同覆盖第25条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.aquaculture, .breaking, .tourism, .saltMining, .welfare, .construction]
+
+@[legal_model] def art25ItemsMapping : LegalModel.EnumerationMapping art25ItemsScope :=
+  art25ItemsScope.mapAtoms
+    [("养殖用海十五年", .aquaculture),
+     ("拆船用海二十年", .breaking),
+     ("旅游、娱乐用海二十五年", .tourism),
+     ("盐业、矿业用海三十年", .saltMining),
+     ("公益事业用海四十年", .welfare),
+     ("港口、修造船厂等建设工程用海五十年", .construction)]
+
+/-- 第28条前段：海域使用权人不得擅自改变经批准的海域用途。 -/
+@[legal_model, legal_non_action] inductive Art28Ban where
+  | forbidUnauthorizedPurposeChange
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28BanScope : LegalModel (List Art28Ban) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 28) "1"
+    "海域使用权人不得擅自改变经批准的海域用途；").literalModel
+    "海域使用权人不得擅自改变经批准的海域用途。"
+    "对应第28条前段。"
+    [.forbidUnauthorizedPurposeChange]
+
+@[legal_model] def art28BanMapping : LegalModel.EnumerationMapping art28BanScope :=
+  art28BanScope.mapSingle "海域使用权人不得擅自改变经批准的海域用途"
+
+@[norm_projection] def art28BanProjection : LegalModel.EnumerationProjection art28BanScope :=
+  art28BanMapping.statement .prohibition "海域使用权人"
+    (decode := art28BanMapping.decodeWrapped "海域使用权人不得")
+
+/-- 第28条后段：确需改变海域用途的报原批准政府批准程序。 -/
+@[legal_model, legal_non_action] inductive Art28Proc where
+  | reportChangeToOriginalApprover
+  deriving DecidableEq, Repr
+
+@[legal_model] def art28ProcScope : LegalModel (List Art28Proc) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 28) "1"
+    "确需改变的，应当在符合海洋功能区划的前提下，报原批准用海的人民政府批准。").literalModel
+    "确需改变海域用途的应当在符合海洋功能区划的前提下报原批准用海政府批准。"
+    "对应第28条后段。"
+    [.reportChangeToOriginalApprover]
+
+@[legal_model] def art28ProcMapping : LegalModel.EnumerationMapping art28ProcScope :=
+  art28ProcScope.mapSingle "确需改变的，应当在符合海洋功能区划的前提下，报原批准用海的人民政府批准"
+
+@[norm_projection] def art28ProcProjection : LegalModel.EnumerationProjection art28ProcScope :=
+  art28ProcMapping.statement .procedure "海域使用权人"
+    (decode := art28ProcMapping.decodeWrapped "确需改变的，应当")
+    (prerequisites := ["确需改变海域用途"])
+
+/-- 第30条第1款：原批准用海政府因公共利益或国家安全需要依法收回海域使用权。 -/
+@[legal_model, legal_non_action] inductive Art30p1Power where
+  | recoverSeaUseRight
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p1Scope : LegalModel (List Art30p1Power) :=
+  ⟨grounds.reading, [.recoverSeaUseRight]⟩
+
+@[legal_model] def art30p1Mapping : LegalModel.EnumerationMapping art30p1Scope :=
+  art30p1Scope.mapSingle "因公共利益或者国家安全的需要，原批准用海的人民政府可以依法收回海域使用权"
+
+@[norm_projection] def art30p1Projection : LegalModel.EnumerationProjection art30p1Scope :=
+  art30p1Mapping.statement .authority "原批准用海的人民政府"
+    (decode := art30p1Mapping.decodeWrapped "因公共利益或者国家安全的需要，原批准用海的人民政府可以")
+    (prerequisites := ["因公共利益或者国家安全的需要"])
+
+/-- 第30条第2款：期满前提前收回海域使用权应当给予相应补偿。 -/
+@[legal_model, legal_non_action] inductive Art30p2Duty where
+  | compensateEarlyRecovery
+  deriving DecidableEq, Repr
+
+@[legal_model] def art30p2Scope : LegalModel (List Art30p2Duty) :=
+  ⟨compensation.reading, [.compensateEarlyRecovery]⟩
+
+@[legal_model] def art30p2Mapping : LegalModel.EnumerationMapping art30p2Scope :=
+  art30p2Scope.mapSingle "依照前款规定在海域使用权期满前提前收回海域使用权的，对海域使用权人应当给予相应的补偿"
+
+@[norm_projection] def art30p2Projection : LegalModel.EnumerationProjection art30p2Scope :=
+  art30p2Mapping.statement .duty "原批准用海的人民政府"
+    (decode := art30p2Mapping.decodeExact
+      "对海域使用权人给予相应的补偿"
+      "依照前款规定在海域使用权期满前提前收回海域使用权的，对海域使用权人应当给予相应的补偿")
+    (prerequisites := ["在海域使用权期满前提前收回海域使用权"])
+
+/-- 第35条：四类用海免缴海域使用金（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art35Exempt where
+  | exemptFromSeaUseFee
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35Scope : LegalModel (List Art35Exempt) :=
+  ⟨exemptions.reading, [.exemptFromSeaUseFee]⟩
+
+@[legal_model] def art35Mapping : LegalModel.EnumerationMapping art35Scope :=
+  art35Scope.mapSingle "下列用海，免缴海域使用金"
+
+@[norm_projection] def art35Projection : LegalModel.EnumerationProjection art35Scope :=
+  art35Mapping.statement .exemption "下列用海主体"
+    (decode := art35Mapping.decodeWrapped "下列用海，")
+    (prerequisites :=
+      ["军事用海",
+       "公务船舶专用码头用海",
+       "非经营性的航道、锚地等交通基础设施用海",
+       "教学、科研、防灾减灾、海难搜救打捞等非经营性公益事业用海"])
+
+/-- 第35条四项免缴海域使用金用海词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art35Item where
+  | military | officialBerth | transport | welfare
+  deriving DecidableEq, Repr
+
+@[legal_model] def art35ItemsScope : LegalModel (List Art35Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 35) "1"
+    "下列用海，免缴海域使用金：\n（一）军事用海；\n（二）公务船舶专用码头用海；\n（三）非经营性的航道、锚地等交通基础设施用海；\n（四）教学、科研、防灾减灾、海难搜救打捞等非经营性公益事业用海。").literalModel
+    "明列第35条四项免缴海域使用金用海类别。"
+    "与统领句投影共同覆盖第35条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.military, .officialBerth, .transport, .welfare]
+
+@[legal_model] def art35ItemsMapping : LegalModel.EnumerationMapping art35ItemsScope :=
+  art35ItemsScope.mapAtoms
+    [("军事用海", .military),
+     ("公务船舶专用码头用海", .officialBerth),
+     ("非经营性的航道、锚地等交通基础设施用海", .transport),
+     ("教学、科研、防灾减灾、海难搜救打捞等非经营性公益事业用海", .welfare)]
+
+/-- 第36条：三类用海经审查批准可减缴或免缴海域使用金（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art36Perm where
+  | reduceOrExemptSeaUseFee
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36Scope : LegalModel (List Art36Perm) :=
+  ⟨categories.reading, [.reduceOrExemptSeaUseFee]⟩
+
+@[legal_model] def art36Mapping : LegalModel.EnumerationMapping art36Scope :=
+  art36Scope.mapSingle "下列用海，按照国务院财政部门和国务院海洋行政主管部门的规定，经有批准权的人民政府财政部门和海洋行政主管部门审查批准，可以减缴或者免缴海域使用金"
+
+@[norm_projection] def art36Projection : LegalModel.EnumerationProjection art36Scope :=
+  art36Mapping.statement .permission "公用设施用海、国家重大建设项目用海、养殖用海的主体"
+    (decode := art36Mapping.decodeExact
+      "经审查批准，可以减缴或者免缴海域使用金"
+      "下列用海，按照国务院财政部门和国务院海洋行政主管部门的规定，经有批准权的人民政府财政部门和海洋行政主管部门审查批准，可以减缴或者免缴海域使用金")
+    (prerequisites :=
+      ["按照国务院财政部门和国务院海洋行政主管部门的规定",
+       "经有批准权的人民政府财政部门和海洋行政主管部门审查批准"])
+
+/-- 第36条三项可减免海域使用金用海词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art36Item where
+  | utilities | major | aquaculture
+  deriving DecidableEq, Repr
+
+@[legal_model] def art36ItemsScope : LegalModel (List Art36Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 36) "1"
+    "下列用海，按照国务院财政部门和国务院海洋行政主管部门的规定，经有批准权的人民政府财政部门和海洋行政主管部门审查批准，可以减缴或者免缴海域使用金：\n（一）公用设施用海；\n（二）国家重大建设项目用海；\n（三）养殖用海。").literalModel
+    "明列第36条三项可审查批准减免海域使用金用海类别。"
+    "与统领句投影共同覆盖第36条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.utilities, .major, .aquaculture]
+
+@[legal_model] def art36ItemsMapping : LegalModel.EnumerationMapping art36ItemsScope :=
+  art36ItemsScope.mapAtoms
+    [("公用设施用海", .utilities),
+     ("国家重大建设项目用海", .major),
+     ("养殖用海", .aquaculture)]
+
+/-- 第46条前段：擅自改变海域用途责令限期改正、没收违法所得并处罚款。 -/
+@[legal_model, legal_non_action] inductive Art46Fine where
+  | orderCorrectConfiscateAndFine
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46FineScope : LegalModel (List Art46Fine) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 46) "1"
+    "违反本法第二十八条规定，擅自改变海域用途的，责令限期改正，没收违法所得，并处非法改变海域用途的期间内该海域面积应缴纳的海域使用金五倍以上十五倍以下的罚款；").literalModel
+    "擅自改变海域用途的责令限期改正、没收违法所得并处五倍以上十五倍以下罚款。"
+    "对应第46条前段。"
+    [.orderCorrectConfiscateAndFine]
+
+@[legal_model] def art46FineMapping : LegalModel.EnumerationMapping art46FineScope :=
+  art46FineScope.mapSingle "违反本法第二十八条规定，擅自改变海域用途的，责令限期改正，没收违法所得，并处非法改变海域用途的期间内该海域面积应缴纳的海域使用金五倍以上十五倍以下的罚款"
+
+@[norm_projection] def art46FineProjection : LegalModel.EnumerationProjection art46FineScope :=
+  art46FineMapping.statement .penalty "擅自改变海域用途的海域使用权人"
+    (decode := art46FineMapping.decodeExact
+      "责令限期改正，没收违法所得，并处罚款"
+      "违反本法第二十八条规定，擅自改变海域用途的，责令限期改正，没收违法所得，并处非法改变海域用途的期间内该海域面积应缴纳的海域使用金五倍以上十五倍以下的罚款")
+    (prerequisites := ["违反本法第二十八条规定，擅自改变海域用途"])
+    (quantityConstraint := some "非法改变海域用途的期间内该海域面积应缴纳的海域使用金五倍以上十五倍以下的罚款")
+
+/-- 第46条后段：拒不改正的由发证政府注销证书并收回海域使用权。 -/
+@[legal_model, legal_non_action] inductive Art46Revoke where
+  | revokeCertificateAndRightOnRefusal
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46RevokeScope : LegalModel (List Art46Revoke) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 46) "1"
+    "对拒不改正的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权。").literalModel
+    "对拒不改正的由发证政府注销海域使用权证书并收回海域使用权。"
+    "对应第46条后段。"
+    [.revokeCertificateAndRightOnRefusal]
+
+@[legal_model] def art46RevokeMapping : LegalModel.EnumerationMapping art46RevokeScope :=
+  art46RevokeScope.mapSingle "对拒不改正的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权"
+
+@[norm_projection] def art46RevokeProjection : LegalModel.EnumerationProjection art46RevokeScope :=
+  art46RevokeMapping.statement .penalty "拒不改正的海域使用权人"
+    (decode := art46RevokeMapping.decodeWrapped "对拒不改正的，")
+    (prerequisites := ["拒不改正"])
+
+/-- 第48条前段：按年缴纳海域使用金不按期缴纳的限期缴纳。 -/
+@[legal_model, legal_non_action] inductive Art48Order where
+  | orderPaymentWithinDeadline
+  deriving DecidableEq, Repr
+
+@[legal_model] def art48OrderScope : LegalModel (List Art48Order) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 48) "1"
+    "违反本法规定，按年度逐年缴纳海域使用金的海域使用权人不按期缴纳海域使用金的，限期缴纳；").literalModel
+    "按年度逐年缴纳海域使用金的权利人不按期缴纳的限期缴纳。"
+    "对应第48条前段。"
+    [.orderPaymentWithinDeadline]
+
+@[legal_model] def art48OrderMapping : LegalModel.EnumerationMapping art48OrderScope :=
+  art48OrderScope.mapSingle "违反本法规定，按年度逐年缴纳海域使用金的海域使用权人不按期缴纳海域使用金的，限期缴纳"
+
+@[norm_projection] def art48OrderProjection : LegalModel.EnumerationProjection art48OrderScope :=
+  art48OrderMapping.statement .penalty "按年度逐年缴纳海域使用金的海域使用权人"
+    (decode := art48OrderMapping.decodeWrapped "违反本法规定，按年度逐年缴纳海域使用金的海域使用权人不按期缴纳海域使用金的，")
+    (prerequisites := ["违反本法规定，不按期缴纳海域使用金"])
+
+/-- 第48条后段：限期内仍拒不缴纳的由发证政府注销证书并收回海域使用权。 -/
+@[legal_model, legal_non_action] inductive Art48Revoke where
+  | revokeCertificateAndRightOnArrearsRefusal
+  deriving DecidableEq, Repr
+
+@[legal_model] def art48RevokeScope : LegalModel (List Art48Revoke) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_013", "2001-10-27"⟩ (.ordinary 48) "1"
+    "在限期内仍拒不缴纳的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权。").literalModel
+    "在限期内仍拒不缴纳的由发证政府注销海域使用权证书并收回海域使用权。"
+    "对应第48条后段。"
+    [.revokeCertificateAndRightOnArrearsRefusal]
+
+@[legal_model] def art48RevokeMapping : LegalModel.EnumerationMapping art48RevokeScope :=
+  art48RevokeScope.mapSingle "在限期内仍拒不缴纳的，由颁发海域使用权证书的人民政府注销海域使用权证书，收回海域使用权"
+
+@[norm_projection] def art48RevokeProjection : LegalModel.EnumerationProjection art48RevokeScope :=
+  art48RevokeMapping.statement .penalty "在限期内仍拒不缴纳海域使用金的海域使用权人"
+    (decode := art48RevokeMapping.decodeWrapped "在限期内仍拒不缴纳的，")
+    (prerequisites := ["在限期内仍拒不缴纳"])
 
 end CnLaw.Semantics.SeaUseRights.Recovery

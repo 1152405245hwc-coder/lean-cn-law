@@ -89,13 +89,29 @@ class BuildBatchTests(unittest.TestCase):
         self.assertEqual(self.run.call_args_list[0].args[0], verify.lean_cmd("lake build cnlaw-audit " + modules[0]))
         self.assertEqual(self.run.call_args_list[1].args[0], verify.lean_cmd("lake build " + modules[1]))
 
-    def test_non_windows_keeps_original_single_command(self) -> None:
+    def test_non_windows_keeps_single_command_under_posix_budget_and_chunks_above(self) -> None:
         self.platform.name = "posix"
         for modules in ([], ["M" * 40000, "CnLaw.Orphan"]):
             with self.subTest(count=len(modules)):
                 self.run.reset_mock()
                 verify.build_project_modules(modules)
-                self.run.assert_called_once_with(verify.lean_cmd("lake build cnlaw-audit " + " ".join(modules)))
+                expected_inner = " ".join(["lake build", "cnlaw-audit", *modules])
+                self.run.assert_called_once_with(verify.lean_cmd(expected_inner))
+
+        # Regression test: >131 KiB module list (Linux MAX_ARG_STRLEN) must batch cleanly.
+        self.run.reset_mock()
+        large_modules = [f"CnLaw.Semantics.CivilCommercial.Contracts.Module_{i:04d}" for i in range(3000)]
+        self.assertGreater(len(" ".join(large_modules).encode("utf-8")), 131072)
+        verify.build_project_modules(large_modules)
+        self.assertGreater(self.run.call_count, 1)
+        rebuilt: list[str] = []
+        for call in self.run.call_args_list:
+            cmd = call.args[0]
+            self.assertLessEqual(len(cmd[-1].encode("utf-8")) + 1, verify.POSIX_ARG_STRLEN_BUDGET)
+            targets = cmd[-1].split("lake build ", 1)[1].split()
+            self.assertTrue(targets)
+            rebuilt.extend(targets)
+        self.assertEqual(rebuilt, ["cnlaw-audit", *large_modules])
 
     def test_only_shared_ci_builds_keep_the_worker_path(self) -> None:
         self.platform.name = "posix"

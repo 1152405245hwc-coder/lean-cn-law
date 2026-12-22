@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Administrative.PoliceRank.Adjustment
 
 /-!
@@ -381,5 +382,320 @@ example :
     [(14,"2"), (14,"1"), (14,"2"), (14,"3.1"), (14,"4"), (15,"1"), (15,"1"),
      (17,"1"), (17,"1"), (21,"1"), (21,"1"), (22,"2"), (22,"2"), (22,"1"),
      (19,"1"), (19,"1")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 14、15、17、19、21、22 条） -/
+
+/-- 第 14、15、17、19、21、22 条各规范分句的语义枚举。 -/
+@[legal_model, legal_non_action] inductive ProgressionClause where
+  | art14p1Scope
+  | art14p2Heading
+  | art14p2TrainingCredit
+  | art14p3HeadingAndItem1
+  | art14p3Item2Marker
+  | art14p3Item3Marker
+  | art14p4Promote
+  | art14p4Delay
+  | art14p4Early
+  | art19p1Retain
+  | art19p1NoInsignia
+  | art19p2NoRetainOnLeave
+  | art21p1MayReduce
+  | art21p1ApprovalSame
+  | art21p1RestartClock
+  | art21p2ExcludeGrade2Constable
+  | art22p1ExpelledCancel
+  | art22p2CriminalCancel
+  | art22p3RetiredCriminalCancel
+  deriving DecidableEq, Repr
+
+@[legal_model] def art14p1Clause : LegalModel (List ProgressionClause) :=
+  clockRule.reading.source.literalModel
+    "二级警督以下的人民警察在其职务等级编制警衔幅度内按第 14 条期限和条件晋级。"
+    "仅核对第 14 条第 1 款。"
+    [.art14p1Scope]
+@[legal_model] def art14p1ClauseMap : LegalModel.EnumerationMapping art14p1Clause :=
+  art14p1Clause.mapSingleExplicit "二级警督以下的人民警察，在其职务等级编制警衔幅度内，根据本条规定的期限和条件晋级" [.art14p1Scope]
+@[norm_projection] def art14p1Projection : LegalModel.EnumerationProjection art14p1Clause :=
+  art14p1ClauseMap.statement .procedure "二级警督以下的人民警察"
+    (decode := art14p1ClauseMap.decodeExact "在职务等级编制警衔幅度内，根据本条规定的期限和条件晋级"
+      "二级警督以下的人民警察，在其职务等级编制警衔幅度内，根据本条规定的期限和条件晋级")
+    (prerequisites := ["在职务等级编制警衔幅度内"])
+    (territorialScope := some "二级警督以下")
+
+@[legal_model] def art14p2HeadingModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 14 "2" "晋级的期限：").literalModel
+    "第 14 条第 2 款晋级期限引导语。" "仅该引导语。" [.art14p2Heading]
+@[legal_model] def art14p2HeadingMap : LegalModel.EnumerationMapping art14p2HeadingModel :=
+  art14p2HeadingModel.mapSingleExplicit "晋级的期限" [.art14p2Heading]
+
+@[legal_model] def art14p2ThreeYear : LegalModel (List (Rank × Rank × Nat)) :=
+  (periods.reading.source.atPosition 14 "2" "二级警员至一级警司，每晋升一级为三年；").literalModel
+    "二级警员至一级警司每晋升一级为三年。" "仅第 14 条第 2 款第一段期限。" [(.«二级警员», .«一级警司», 3)]
+@[legal_model] def art14p2ThreeYearMap : LegalModel.EnumerationMapping art14p2ThreeYear :=
+  art14p2ThreeYear.mapSingleExplicit
+    "二级警员至一级警司，每晋升一级为三年"
+    [(.«二级警员», .«一级警司», 3)]
+@[norm_projection] def art14p2ThreeYearProjection : LegalModel.EnumerationProjection art14p2ThreeYear :=
+  art14p2ThreeYearMap.statement .procedure "二级警员至一级警司"
+    (decode := periodTerms.decodeExact "每晋升一级为三年" "二级警员至一级警司，每晋升一级为三年")
+    (territorialScope := some "二级警员至一级警司")
+    (proceduralTiming := some "每晋升一级")
+    (quantityConstraint := some "三年")
+
+@[legal_model] def art14p2FourYear : LegalModel (List (Rank × Rank × Nat)) :=
+  (periods.reading.source.atPosition 14 "2" "一级警司至一级警督，每晋升一级为四年。").literalModel
+    "一级警司至一级警督每晋升一级为四年。" "仅第 14 条第 2 款第二段期限。" [(.«一级警司», .«一级警督», 4)]
+@[legal_model] def art14p2FourYearMap : LegalModel.EnumerationMapping art14p2FourYear :=
+  art14p2FourYear.mapSingleExplicit
+    "一级警司至一级警督，每晋升一级为四年"
+    [(.«一级警司», .«一级警督», 4)]
+@[norm_projection] def art14p2FourYearProjection : LegalModel.EnumerationProjection art14p2FourYear :=
+  art14p2FourYearMap.statement .procedure "一级警司至一级警督"
+    (decode := periodTerms.decodeExact "每晋升一级为四年" "一级警司至一级警督，每晋升一级为四年")
+    (territorialScope := some "一级警司至一级警督")
+    (proceduralTiming := some "每晋升一级")
+    (quantityConstraint := some "四年")
+
+/-- 将第 14 条第 2 款两档新增投影模型及解码结果独立锚定至原业务表 `periods` 与 `periodTerms`，
+确保单改任一档年数（如 3→4）或调换起止警衔端点时在对应映射与解码处均失败。 -/
+theorem art14p2_tiers_match_periods :
+    art14p2ThreeYear.expected ++ art14p2FourYear.expected = periods.expected ∧
+    art14p2ThreeYearProjection.decode "每晋升一级为三年" =
+      periodTerms.decode "二级警员至一级警司，每晋升一级为三年" ∧
+    art14p2ThreeYearProjection.decode "每晋升一级为三年" =
+      some [(.«二级警员», .«一级警司», 3)] ∧
+    art14p2FourYearProjection.decode "每晋升一级为四年" =
+      periodTerms.decode "一级警司至一级警督，每晋升一级为四年" ∧
+    art14p2FourYearProjection.decode "每晋升一级为四年" =
+      some [(.«一级警司», .«一级警督», 4)] ∧
+    art14p2ThreeYearProjection.decode "每晋升一级为四年" = none ∧
+    art14p2FourYearProjection.decode "每晋升一级为三年" = none := by
+  simp [art14p2ThreeYear, art14p2FourYear, periods, periodTerms,
+    art14p2ThreeYearProjection, art14p2FourYearProjection,
+    LegalModel.literal, LawSource.SourceText.literalModel,
+    LegalModel.EnumerationMapping.statement, LegalModel.EnumerationProjection.statement,
+    LegalModel.EnumerationMapping.decodeExact, LegalModel.EnumerationMapping.decode, guard]
+
+@[legal_model] def art14p2TrainingModel : LegalModel (List ProgressionClause) :=
+  maturity.reading.source.literalModel
+    "在职的人民警察在院校培训的时间计算在警衔晋级期限内。" "仅第 14 条第 2 款末句。" [.art14p2TrainingCredit]
+@[legal_model] def art14p2TrainingMap : LegalModel.EnumerationMapping art14p2TrainingModel :=
+  art14p2TrainingModel.mapSingleExplicit "在职的人民警察在院校培训的时间，计算在警衔晋级的期限内" [.art14p2TrainingCredit]
+@[norm_projection] def art14p2TrainingProjection : LegalModel.EnumerationProjection art14p2TrainingModel :=
+  art14p2TrainingMap.statement .procedure "在职的人民警察"
+    (decode := art14p2TrainingMap.decodeExact "在院校培训的时间计算在警衔晋级的期限内"
+      "在职的人民警察在院校培训的时间，计算在警衔晋级的期限内")
+    (prerequisites := ["在职的人民警察"])
+
+@[legal_model] def art14p3Markers : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 14 "3"
+    "晋级的条件：（一）执行国家的法律、法规和政策，遵纪守法；（二）胜任本职工作；（三）联系群众，廉洁奉公，作风正派。").literalModel
+    "第 14 条第 3 款晋级条件引导语与款内三项序号标记。" "仅引导语与项号。"
+    [.art14p3HeadingAndItem1, .art14p3Item2Marker, .art14p3Item3Marker]
+@[legal_model] def art14p3MarkersMap : LegalModel.EnumerationMapping art14p3Markers :=
+  art14p3Markers.mapAtoms
+    [("晋级的条件：（一）", .art14p3HeadingAndItem1),
+     ("（二）", .art14p3Item2Marker),
+     ("（三）", .art14p3Item3Marker)]
+
+@[legal_model] def art14p3Item1 : LegalModel (List Criterion) :=
+  (periods.reading.source.atPosition 14 "3" "执行国家的法律、法规和政策，遵纪守法；").literalModel
+    "第 14 条第 3 款第（一）项晋级条件。" "仅该项。" [.compliance]
+@[legal_model] def art14p3Item1Map : LegalModel.EnumerationMapping art14p3Item1 :=
+  art14p3Item1.mapSingleExplicit "执行国家的法律、法规和政策，遵纪守法" [.compliance]
+@[norm_projection] def art14p3Item1Projection : LegalModel.EnumerationProjection art14p3Item1 :=
+  art14p3Item1Map.statement .procedure "人民警察"
+    (decode := art14p3Item1Map.decodeExact "晋级条件：执行国家的法律、法规和政策，遵纪守法"
+      "执行国家的法律、法规和政策，遵纪守法")
+
+@[legal_model] def art14p3Item2 : LegalModel (List Criterion) :=
+  (periods.reading.source.atPosition 14 "3" "胜任本职工作；").literalModel
+    "第 14 条第 3 款第（二）项晋级条件。" "仅该项。" [.competence]
+@[legal_model] def art14p3Item2Map : LegalModel.EnumerationMapping art14p3Item2 :=
+  art14p3Item2.mapSingleExplicit "胜任本职工作" [.competence]
+@[norm_projection] def art14p3Item2Projection : LegalModel.EnumerationProjection art14p3Item2 :=
+  art14p3Item2Map.statement .procedure "人民警察"
+    (decode := art14p3Item2Map.decodeExact "晋级条件：胜任本职工作" "胜任本职工作")
+
+@[legal_model] def art14p3Item3 : LegalModel (List Criterion) :=
+  (periods.reading.source.atPosition 14 "3" "联系群众，廉洁奉公，作风正派。").literalModel
+    "第 14 条第 3 款第（三）项晋级条件。" "仅该项。" [.conduct]
+@[legal_model] def art14p3Item3Map : LegalModel.EnumerationMapping art14p3Item3 :=
+  art14p3Item3.mapSingleExplicit "联系群众，廉洁奉公，作风正派" [.conduct]
+@[norm_projection] def art14p3Item3Projection : LegalModel.EnumerationProjection art14p3Item3 :=
+  art14p3Item3Map.statement .procedure "人民警察"
+    (decode := art14p3Item3Map.decodeExact "晋级条件：联系群众，廉洁奉公，作风正派"
+      "联系群众，廉洁奉公，作风正派")
+
+@[legal_model] def art14p4PromoteModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 14 "4" "晋级期限届满，经考核具备晋级条件的，应当逐级晋升；").literalModel
+    "晋级期限届满且考核合格应当逐级晋升。" "仅第 14 条第 4 款第一分句。" [.art14p4Promote]
+@[legal_model] def art14p4PromoteMap : LegalModel.EnumerationMapping art14p4PromoteModel :=
+  art14p4PromoteModel.mapSingleExplicit "晋级期限届满，经考核具备晋级条件的，应当逐级晋升" [.art14p4Promote]
+@[norm_projection] def art14p4PromoteProjection : LegalModel.EnumerationProjection art14p4PromoteModel :=
+  art14p4PromoteMap.statement .duty "人民警察"
+    (decode := art14p4PromoteMap.decodeExact "晋级期限届满，经考核具备晋级条件的，应当逐级晋升"
+      "晋级期限届满，经考核具备晋级条件的，应当逐级晋升")
+    (prerequisites := ["晋级期限届满", "经考核具备晋级条件"])
+    (proceduralTiming := some "晋级期限届满")
+
+@[legal_model] def art14p4DelayModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 14 "4" "不具备晋级条件的，应当延期晋升。").literalModel
+    "不具备晋级条件的应当延期晋升。" "仅第 14 条第 4 款第二分句。" [.art14p4Delay]
+@[legal_model] def art14p4DelayMap : LegalModel.EnumerationMapping art14p4DelayModel :=
+  art14p4DelayModel.mapSingleExplicit "不具备晋级条件的，应当延期晋升" [.art14p4Delay]
+@[norm_projection] def art14p4DelayProjection : LegalModel.EnumerationProjection art14p4DelayModel :=
+  art14p4DelayMap.statement .duty "人民警察"
+    (decode := art14p4DelayMap.decodeExact "不具备晋级条件的，应当延期晋升"
+      "不具备晋级条件的，应当延期晋升")
+    (prerequisites := ["晋级期限届满", "不具备晋级条件"])
+    (proceduralTiming := some "晋级期限届满")
+
+@[legal_model] def art14p4EarlyModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 14 "4" "在工作中有突出功绩的，可以提前晋升。").literalModel
+    "在工作中有突出功绩的可以提前晋升。" "仅第 14 条第 4 款第三分句。" [.art14p4Early]
+@[legal_model] def art14p4EarlyMap : LegalModel.EnumerationMapping art14p4EarlyModel :=
+  art14p4EarlyModel.mapSingleExplicit "在工作中有突出功绩的，可以提前晋升" [.art14p4Early]
+@[norm_projection] def art14p4EarlyProjection : LegalModel.EnumerationProjection art14p4EarlyModel :=
+  art14p4EarlyMap.statement .permission "人民警察"
+    (decode := art14p4EarlyMap.decodeExact "在工作中有突出功绩的，可以提前晋升"
+      "在工作中有突出功绩的，可以提前晋升")
+    (prerequisites := ["在工作中有突出功绩"])
+
+@[legal_model] def art15FullBases : LegalModel (List Basis) :=
+  selection.reading.source.literalModel
+    "一级警督以上人民警察在职务等级编制警衔幅度内根据德才表现和工作实绩实行选升。"
+    "仅核对第 15 条全文。"
+    [.characterAndAbility, .performance]
+@[legal_model] def art15FullBasesMap : LegalModel.EnumerationMapping art15FullBases :=
+  art15FullBases.mapSingleExplicit "一级警督以上的人民警察的警衔晋级，在职务等级编制警衔幅度内，根据其德才表现和工作实绩实行选升"
+  [.characterAndAbility, .performance]
+@[norm_projection] def art15Projection : LegalModel.EnumerationProjection art15FullBases :=
+  art15FullBasesMap.statement .procedure "一级警督以上的人民警察"
+    (decode := art15FullBasesMap.decodeExact "在职务等级编制警衔幅度内，根据其德才表现和工作实绩实行选升"
+      "一级警督以上的人民警察的警衔晋级，在职务等级编制警衔幅度内，根据其德才表现和工作实绩实行选升")
+    (prerequisites := ["在职务等级编制警衔幅度内"])
+    (territorialScope := some "一级警督以上")
+
+@[legal_model] def art17FullCrossings : LegalModel (List ((Rank × Rank) × (Rank × Rank))) :=
+  training.reading.source.literalModel
+    "警司晋升警督、警督晋升警监须经相应人民警察院校培训合格。"
+    "仅核对第 17 条全文。"
+    crossings.expected
+@[legal_model] def art17FullCrossingsMap : LegalModel.EnumerationMapping art17FullCrossings :=
+  art17FullCrossings.mapSingleExplicit "警司晋升警督，警督晋升警监，经相应的人民警察院校培训合格后，方可晋升"
+  [((.«三级警司»,.«一级警司»),(.«三级警督»,.«一级警督»)), ((.«三级警督»,.«一级警督»),(.«三级警监»,.«一级警监»))]
+@[norm_projection] def art17Projection : LegalModel.EnumerationProjection art17FullCrossings :=
+  art17FullCrossingsMap.statement .procedure "警司晋升警督、警督晋升警监的人民警察"
+    (decode := art17FullCrossingsMap.decodeExact "经相应的人民警察院校培训合格后，方可晋升"
+      "警司晋升警督，警督晋升警监，经相应的人民警察院校培训合格后，方可晋升")
+    (prerequisites := ["警司晋升警督", "警督晋升警监"])
+
+@[legal_model] def art19p1RetainModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 19 "1" "人民警察离休、退休的，其警衔予以保留，").literalModel
+    "离休、退休的人民警察警衔予以保留。" "仅第 19 条第 1 款前句。" [.art19p1Retain]
+@[legal_model] def art19p1RetainMap : LegalModel.EnumerationMapping art19p1RetainModel :=
+  art19p1RetainModel.mapSingleExplicit "人民警察离休、退休的，其警衔予以保留" [.art19p1Retain]
+@[norm_projection] def art19p1RetainProjection : LegalModel.EnumerationProjection art19p1RetainModel :=
+  art19p1RetainMap.statement .other "离休、退休的人民警察"
+    (decode := art19p1RetainMap.decodeExact "其警衔予以保留" "人民警察离休、退休的，其警衔予以保留")
+    (prerequisites := ["离休、退休"])
+
+@[legal_model] def art19p1NoInsigniaModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 19 "1" "但不得佩带标志。").literalModel
+    "离休、退休的人民警察不得佩带警衔标志。" "仅第 19 条第 1 款后句。" [.art19p1NoInsignia]
+@[legal_model] def art19p1NoInsigniaMap : LegalModel.EnumerationMapping art19p1NoInsigniaModel :=
+  art19p1NoInsigniaModel.mapSingleExplicit "但不得佩带标志" [.art19p1NoInsignia]
+@[norm_projection] def art19p1NoInsigniaProjection : LegalModel.EnumerationProjection art19p1NoInsigniaModel :=
+  art19p1NoInsigniaMap.statement .prohibition "离休、退休的人民警察"
+    (decode := art19p1NoInsigniaMap.decodeExact "不得佩带警衔标志" "但不得佩带标志")
+    (prerequisites := ["离休、退休"])
+
+@[legal_model] def art19p2NoRetainModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 19 "2" "人民警察调离警察工作岗位或者辞职、退职的，其警衔不予保留。").literalModel
+    "调离警察工作岗位或者辞职、退职的人民警察警衔不予保留。" "仅第 19 条第 2 款。" [.art19p2NoRetainOnLeave]
+@[legal_model] def art19p2NoRetainMap : LegalModel.EnumerationMapping art19p2NoRetainModel :=
+  art19p2NoRetainModel.mapSingleExplicit "人民警察调离警察工作岗位或者辞职、退职的，其警衔不予保留" [.art19p2NoRetainOnLeave]
+@[norm_projection] def art19p2NoRetainProjection : LegalModel.EnumerationProjection art19p2NoRetainModel :=
+  art19p2NoRetainMap.statement .other "调离警察工作岗位或者辞职、退职的人民警察"
+    (decode := art19p2NoRetainMap.decodeExact "其警衔不予保留"
+      "人民警察调离警察工作岗位或者辞职、退职的，其警衔不予保留")
+    (prerequisites := ["调离警察工作岗位或者辞职、退职"])
+
+@[legal_model] def art21p1MayReduceModel : LegalModel (List ProgressionClause) :=
+  mayReduce.reading.source.literalModel
+    "人民警察违犯警纪的，可以给予警衔降级处分。" "仅第 21 条第 1 款第一句。" [.art21p1MayReduce]
+@[legal_model] def art21p1MayReduceMap : LegalModel.EnumerationMapping art21p1MayReduceModel :=
+  art21p1MayReduceModel.mapSingleExplicit "人民警察违犯警纪的，可以给予警衔降级的处分" [.art21p1MayReduce]
+@[norm_projection] def art21p1MayReduceProjection : LegalModel.EnumerationProjection art21p1MayReduceModel :=
+  art21p1MayReduceMap.statement .permission "违犯警纪的人民警察"
+    (decode := art21p1MayReduceMap.decodeExact "可以给予警衔降级的处分"
+      "人民警察违犯警纪的，可以给予警衔降级的处分")
+    (prerequisites := ["违犯警纪"])
+
+@[legal_model] def art21p1ApprovalModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 21 "1" "警衔降级的批准权限与原警衔的批准权限相同。").literalModel
+    "警衔降级的批准权限与原警衔批准权限相同。" "仅第 21 条第 1 款第二句。" [.art21p1ApprovalSame]
+@[legal_model] def art21p1ApprovalMap : LegalModel.EnumerationMapping art21p1ApprovalModel :=
+  art21p1ApprovalModel.mapSingleExplicit "警衔降级的批准权限与原警衔的批准权限相同" [.art21p1ApprovalSame]
+@[norm_projection] def art21p1ApprovalProjection : LegalModel.EnumerationProjection art21p1ApprovalModel :=
+  art21p1ApprovalMap.statement .procedure "批准机关"
+    (decode := art21p1ApprovalMap.decodeExact "警衔降级的批准权限与原警衔的批准权限相同"
+      "警衔降级的批准权限与原警衔的批准权限相同")
+    (prerequisites := ["警衔降级"])
+
+@[legal_model] def art21p1RestartModel : LegalModel (List ProgressionClause) :=
+  restarted.reading.source.literalModel
+    "受警衔降级处分后按降级后的警衔等级重新计算晋级期限。" "仅第 21 条第 1 款第三句。" [.art21p1RestartClock]
+@[legal_model] def art21p1RestartMap : LegalModel.EnumerationMapping art21p1RestartModel :=
+  art21p1RestartModel.mapSingleExplicit "人民警察受警衔降级处分后，其警衔晋级的期限按照降级后的警衔等级重新计算" [.art21p1RestartClock]
+@[norm_projection] def art21p1RestartProjection : LegalModel.EnumerationProjection art21p1RestartModel :=
+  art21p1RestartMap.statement .procedure "受警衔降级处分的人民警察"
+    (decode := art21p1RestartMap.decodeExact "其警衔晋级的期限按照降级后的警衔等级重新计算"
+      "人民警察受警衔降级处分后，其警衔晋级的期限按照降级后的警衔等级重新计算")
+    (prerequisites := ["受警衔降级处分"])
+
+@[legal_model] def art21p2ExcludeModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 21 "2" "人民警察警衔降级不适用于二级警员。").literalModel
+    "警衔降级不适用于二级警员。" "仅第 21 条第 2 款。" [.art21p2ExcludeGrade2Constable]
+@[legal_model] def art21p2ExcludeMap : LegalModel.EnumerationMapping art21p2ExcludeModel :=
+  art21p2ExcludeModel.mapSingleExplicit "人民警察警衔降级不适用于二级警员" [.art21p2ExcludeGrade2Constable]
+@[norm_projection] def art21p2ExcludeProjection : LegalModel.EnumerationProjection art21p2ExcludeModel :=
+  art21p2ExcludeMap.statement .exemption "二级警员"
+    (decode := art21p2ExcludeMap.decodeExact "警衔降级不适用于二级警员" "人民警察警衔降级不适用于二级警员")
+    (exceptions := ["二级警员"])
+    (territorialScope := some "二级警员")
+
+@[legal_model] def art22p1CancelModel : LegalModel (List ProgressionClause) :=
+  cancellation.reading.source.literalModel
+    "人民警察被开除公职的，其警衔相应取消。" "仅第 22 条第 1 款。" [.art22p1ExpelledCancel]
+@[legal_model] def art22p1CancelMap : LegalModel.EnumerationMapping art22p1CancelModel :=
+  art22p1CancelModel.mapSingleExplicit "人民警察被开除公职的，其警衔相应取消" [.art22p1ExpelledCancel]
+@[norm_projection] def art22p1CancelProjection : LegalModel.EnumerationProjection art22p1CancelModel :=
+  art22p1CancelMap.statement .other "被开除公职的人民警察"
+    (decode := art22p1CancelMap.decodeExact "其警衔相应取消" "人民警察被开除公职的，其警衔相应取消")
+    (prerequisites := ["被开除公职"])
+
+@[legal_model] def art22p2CriminalModel : LegalModel (List ProgressionClause) :=
+  criminal.reading.source.literalModel
+    "人民警察犯罪被依法判处剥夺政治权利或者有期徒刑以上刑罚的，其警衔相应取消。" "仅第 22 条第 2 款。" [.art22p2CriminalCancel]
+@[legal_model] def art22p2CriminalMap : LegalModel.EnumerationMapping art22p2CriminalModel :=
+  art22p2CriminalModel.mapSingleExplicit "人民警察犯罪，被依法判处剥夺政治权利或者有期徒刑以上刑罚的，其警衔相应取消" [.art22p2CriminalCancel]
+@[norm_projection] def art22p2CriminalProjection : LegalModel.EnumerationProjection art22p2CriminalModel :=
+  art22p2CriminalMap.statement .other "犯罪被依法判处剥夺政治权利或者有期徒刑以上刑罚的人民警察"
+    (decode := art22p2CriminalMap.decodeExact "其警衔相应取消"
+      "人民警察犯罪，被依法判处剥夺政治权利或者有期徒刑以上刑罚的，其警衔相应取消")
+    (prerequisites := ["犯罪", "被依法判处剥夺政治权利或者有期徒刑以上刑罚"])
+
+@[legal_model] def art22p3RetiredModel : LegalModel (List ProgressionClause) :=
+  (periods.reading.source.atPosition 22 "3" "离休、退休的人民警察犯罪的，适用前款的规定。").literalModel
+    "离休、退休的人民警察犯罪的适用第 22 条第 2 款规定。" "仅第 22 条第 3 款。" [.art22p3RetiredCriminalCancel]
+@[legal_model] def art22p3RetiredMap : LegalModel.EnumerationMapping art22p3RetiredModel :=
+  art22p3RetiredModel.mapSingleExplicit "离休、退休的人民警察犯罪的，适用前款的规定" [.art22p3RetiredCriminalCancel]
+@[norm_projection] def art22p3RetiredProjection : LegalModel.EnumerationProjection art22p3RetiredModel :=
+  art22p3RetiredMap.statement .other "离休、退休的人民警察"
+    (decode := art22p3RetiredMap.decodeExact "犯罪的，适用前款的规定（警衔相应取消）"
+      "离休、退休的人民警察犯罪的，适用前款的规定")
+    (prerequisites := ["离休、退休", "犯罪"])
 
 end CnLaw.Semantics.Administrative.PoliceRank.Progression

@@ -355,8 +355,11 @@ class WorkflowTests(unittest.TestCase):
             self.assertIn("if: ${{ !(" + guard + ") }}", header)
             self.assertIn("name: ${{ " + guard + " && 'inactive-" + name + "' || '" + name + "' }}", header)
         labels = (workflows / "triage-and-label.yml").read_text()
-        self.assertIn("!startsWith(github.event.workflow_run.display_title, 'Inactive PR #')", labels)
-        self.assertIn("github.event_name != 'workflow_run' ||", labels)
+        self.assertNotIn("workflow_run:", labels)
+        governance = (workflows / "pr-governance.yml").read_text()
+        self.assertIn("github.event.pull_request.state == 'open' &&", governance)
+        self.assertIn("github.event.pull_request.draft == false", governance)
+        self.assertNotIn("workflow_run:", governance)
 
     def test_lake_cache_writes_only_on_main_after_verification(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()
@@ -442,6 +445,7 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_judicial_links.py",
             "scripts/tests/test_legislation_coverage.py",
             "scripts/tests/test_publish_community_workflow.py",
+            "scripts/tests/test_pr_governance.py",
             "scripts/tests/test_reader_navigation.py",
             "scripts/tests/test_repo_infra.py",
             "scripts/tests/test_repo_layout.py",
@@ -452,6 +456,7 @@ class WorkflowTests(unittest.TestCase):
             "scripts/tests/test_sync_contributors.py",
             "scripts/tests/test_triage_and_rsi.py",
             "scripts/tests/test_triage_coalescing.py",
+            "scripts/tests/test_workflow_normverify_scale.py",
         ))
         for lane, job in (("core", core), ("national", national)):
             self.assertNotIn("needs:", job)
@@ -485,7 +490,8 @@ class WorkflowTests(unittest.TestCase):
         self.assertLess(national.index(audit), national.index("actions/cache/save@"))
         for step in (core + national).split("      - name:"):
             if any(key in step for key in ("elan", "actions/cache", "lake_cache_key", "--stage core-proofs",
-                                           "--stage departments", "--stage national", "check_semantics_conformance")):
+                                           "--stage departments", "--stage national", "check_semantics_conformance",
+                                           "verify_coverage.py")):
                 self.assertIn("if: steps.changes.outputs.docs_only != 'true'", step)
 
     def test_browser_probe_skip_is_wired_into_both_lanes_and_doc_regressions(self):

@@ -2,10 +2,17 @@
 
 本目录仅负责工程驱动与数据处理，不是法律语义库。新的法源、解释、术语及法律模型归入对应 Semantics，普通模型不导入核验或工程工具。
 
+## 作者自审与独立复审
+
+- `preflight_pr.py` 调用 `mapping_semantics.py` 扫描从共同祖先起变动的映射及本地修改。`mapping_quantities.py` 提取数量，`mapping_quantity_context.py` 核对单位、对象和档位。
+- `semantic_crosscheck.py` 读取提交快照，按需调用 `semantic_codex_adapter.py`。`semantic_pairing.py` 对齐问题，`semantic_cases.py` 比较同一输入下的候选答案，`semantic_witness.py` 计算区分见证。默认预检不调用模型。参见[贡献指南](../CONTRIBUTING.md)和[变异测试指南](../docs/semantic-mutation-testing.md)。
+
+## 工具分工
+
 | 目录 | 本次已归位的实现 |
 | --- | --- |
 | `generation/` | NormVerify 生成器、静态站点文件输出与 Pages 发布目录检查 |
-| `verification/` | 架构门禁、全量及全国库核验驱动 |
+| `verification/` | 架构门禁、全量及全国库核验驱动、独立验证层覆盖与公理审计（`verify_coverage.py`） |
 | `reporting/` | 全国 Norm 位置缺口与张力证据查询 |
 | `tests/` | 工具回归测试与数据夹具 |
 
@@ -48,3 +55,12 @@ python scripts/reporting/ci_run_timing.py --offline runs.json
 CI 将 `scripts/tests` 的 unittest 发现结果按测试标识确定性分成由 CI matrix 决定的互斥分片，每片独立 checkout、顺序运行，禁止共享可写 Lake 目录。无需手工维护测试名单；导入失败、重复标识、空分片、测试失败均返回非零。各分片输出慢测试耗时。
 
 `verify-core` 保留正式模型构建、全量公理审计、生成一致性和架构门禁，存量盘点和独立 NormVerify 在独立 PR advisory 任务中按原有方式报告，实际报告失败仍为建议性诊断。原有必需检查 `verify` 等待核心、全部回归分片及 PR advisory 任务；核心/回归或 advisory 基础设施失败不算成功，非 PR 事件按预期跳过 advisory。`verify-national` 与同步机器人的状态语义保持不变。
+
+### 独立验证层覆盖与公理审计（`verify_coverage.py`）
+
+- `--audit-independent`（按 `--layer core|national|all` 分层）：在固定提交隔离目录中构建独立验证层全部模块（含 `Pairing` 与零定理工具模块），收集公开定理清单，并重新执行 `#print axioms` 白名单审计；配合 `--write-evidence` 写出结构化 JSON 证据。
+- 单独运行 `--verify-evidence <path>`：在固定提交隔离目录中重建独立层目标以核对预期定理清单，并校验已记录 JSON 的 `commit_sha`、`tree_oid`、模块 `blob_sha` / `path` / `layer`、计数、豁免与执行状态，**不会**重新执行 `#print axioms` 公理审计；如需同时重做公理审计，请联用 `--audit-independent`。
+- 同时读取和写入证据时，先核验原记录。即使两个路径指向同一文件，旧证据无效时也会停止并保留原文。工作区内未跟踪的普通 `.json` 证据文件可以留在原位。Git 忽略的 Lean 或 Python 源文件仍会触发隔离。
+- 固定树逐项登记语义回归、裁判回放和草案回放。迁移前后的路径按 Git 树精确匹配，同一目标不能同时保留两份。语义回归须有对应的单元测试入口，并对固定版本的 Lean 源码做纯度检查。历史 NormPilot 样本仅做纯度检查，不计为已执行的回放。
+- 证据中的默认单元测试数、裁判和草案回放数均为文件数。一个测试入口编译多份语义样本时只计一个入口，执行结果另查回归和回放日志。
+- 显式 E2E 测试仅在同时传入 `--run-triggered`（配合 `--base`）或 `--run-all-explicit` 时执行，否则在证据中记为 `not_run`。

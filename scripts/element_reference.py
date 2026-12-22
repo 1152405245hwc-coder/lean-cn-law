@@ -40,8 +40,10 @@ def checked_bytes(path: Path, digest: str) -> bytes:
 
 def deep_paragraphs(statutes: list[dict]) -> dict:
     """Require a matching national law, edition date and numbered position."""
+    from corpus_manifest import load_corpus_manifest
+
     editions = {(s["title_zh"], s["effective_date"]): s for s in statutes}
-    manifest = json.loads((ROOT / "corpus/manifest.json").read_text(encoding="utf8"))
+    manifest = load_corpus_manifest(ROOT)
     result = {}
     for doc in manifest["corpora"]:
         if doc["norm_level"] != "nationalLaw":

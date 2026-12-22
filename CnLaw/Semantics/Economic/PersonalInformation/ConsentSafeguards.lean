@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -15,7 +16,7 @@ open CnLaw CnLaw.Organization
 
 @[legal_model] def consentQuality :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 14, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 14, "1"⟩,
         "基于个人同意处理个人信息的，该同意应当由个人在充分知情的前提下自愿、明确作出。法律、行政法规规定处理个人信息应当取得个人单独同意或者书面同意的，从其规定。"⟩
      methods := [.literal]
      conclusion := "充分知情、自愿和明确须同时成立。"
@@ -31,7 +32,7 @@ theorem quality_iff (i v e : FactStatus) :
 
 @[legal_model] def withdrawal :
     LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 15, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 15, "1"⟩,
         "基于个人同意处理个人信息的，个人有权撤回其同意。个人信息处理者应当提供便捷的撤回同意的方式。"⟩
      methods := [.literal]
      conclusion := "分别判断撤回权与未提供便捷撤回方式的缺项。撤回权不以已经提供方式为条件。"
@@ -42,7 +43,7 @@ theorem quality_iff (i v e : FactStatus) :
 
 @[legal_model] def priorEffect :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 15, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 15, "2"⟩,
         "个人撤回同意，不影响撤回前基于个人同意已进行的个人信息处理活动的效力。"⟩
      methods := [.literal]
      conclusion := "仅判本款不受撤回影响的范围，须已撤回且该活动在撤回前基于该同意进行。"
@@ -63,7 +64,7 @@ theorem prior_effect_iff (w p b : FactStatus) :
 
 @[legal_model] def refusal :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 16, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 16, "1"⟩,
         "个人信息处理者不得以个人不同意处理其个人信息或者撤回同意为由，拒绝提供产品或者服务；处理个人信息属于提供产品或者服务所必需的除外。"⟩
      methods := [.literal]
      conclusion := "拒供产品或服务的原因命中任一法定事由且处理并非所必需，才认定违反本条。"
@@ -84,7 +85,7 @@ theorem necessity_boundary (r : FactStatus) :
 
 @[legal_model] def child :
     LegalModel (Option Nat → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 28, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 28, "1"⟩,
         "不满十四周岁未成年人的个人信息"⟩
      methods := [.literal]
      conclusion := "按处理时已满周岁判断年龄项，满十四周岁即不再由这一项认定敏感。"
@@ -97,7 +98,7 @@ theorem necessity_boundary (r : FactStatus) :
 
 @[legal_model] def sensitiveSafeguards :
     LegalModel (Option Nat → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 28, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 28, "2"⟩,
         "只有在具有特定的目的和充分的必要性，并采取严格保护措施的情形下，个人信息处理者方可处理敏感个人信息。"⟩
      methods := [.literal, .systematic]
      supporting := [
@@ -135,11 +136,11 @@ theorem protection_iff (age : Option Nat) (p n s : FactStatus) :
 
 @[legal_model] def formGaps :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 29, "1"⟩,
         "处理敏感个人信息应当取得个人的单独同意；法律、行政法规规定处理敏感个人信息应当取得书面同意的，从其规定。"⟩
      methods := [.literal, .systematic]
      supporting := [
-       ⟨⟨⟨.registered "cn_05_064", "2021-11-01", 13, "2"⟩,
+       ⟨⟨⟨.registered "cn_05_064", "2021-08-20", 13, "2"⟩,
         "依照本法其他有关规定，处理个人信息应当取得个人同意，但是有前款第二项至第七项规定情形的，不需取得个人同意。"⟩, .relatedProvision, "仅在本次处理已核实适用第1款第2至7项之一时免取个人同意。"⟩,
        ⟨consentQuality.reading.source, .relatedProvision, "同意的形式与知情、自愿、明确分别核实。"⟩]
      conclusion := "分别核对单独同意缺项和另有书面要求时的书面同意缺项。"
@@ -166,7 +167,7 @@ example : formGaps.expected .established .negated .established .established .neg
 
 @[legal_model] def additionalNotice :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 30, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 30, "1"⟩,
         "个人信息处理者处理敏感个人信息的，除本法第十七条第一款规定的事项外，还应当向个人告知处理敏感个人信息的必要性以及对个人权益的影响；依照本法规定可以不向个人告知的除外。"⟩
      methods := [.literal]
      conclusion := "分别判断追加告知义务和缺项。未获免告知时须告知必要性及对个人权益的影响。"
@@ -187,12 +188,12 @@ theorem exempt_notice (n i : FactStatus) :
 
 @[legal_model] def guardianGap :
     LegalModel (Option Nat → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 31, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 31, "1"⟩,
         "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意。"⟩
      methods := [.literal, .systematic]
      supporting := [
        ⟨child.reading.source, .relatedProvision, "同一年龄门槛。"⟩,
-       ⟨⟨⟨.registered "cn_05_064", "2021-11-01", 13, "2"⟩,
+       ⟨⟨⟨.registered "cn_05_064", "2021-08-20", 13, "2"⟩,
         "依照本法其他有关规定，处理个人信息应当取得个人同意，但是有前款第二项至第七项规定情形的，不需取得个人同意。"⟩, .relatedProvision, "仅在本次处理已核实适用第1款第2至7项之一时免取个人同意。"⟩]
      conclusion := "在须取得同意的路径上，不满十四周岁须取得父母或者其他监护人的同意。"
      scopeNote := "只查同意主体。监护资格、父母一方能否代表等另核。"
@@ -202,7 +203,7 @@ theorem exempt_notice (n i : FactStatus) :
 
 @[legal_model] def childGaps :
     LegalModel (Option Nat → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-11-01", 31, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_05_064", "2021-08-20", 31, "2"⟩,
         "个人信息处理者处理不满十四周岁未成年人个人信息的，应当制定专门的个人信息处理规则。"⟩
      methods := [.literal, .systematic]
      supporting := [
@@ -260,5 +261,237 @@ example :
     [[(14, "1")], [(15, "1")], [(15, "2")], [(16, "1")], [(28, "1")],
      [(28, "2"), (28, "1")], [(29, "1"), (13, "2"), (14, "1")], [(30, "1")],
      [(31, "1"), (28, "1"), (13, "2")], [(31, "2"), (31, "1")]] := by decide
+
+/-! ## NormVerify 法条对照投影（第14、15、16、28、29、30、31条） -/
+
+@[legal_model, legal_non_action] inductive ConsentSafeguardsNormClause where
+  | art14p1s1ConsentQuality
+  | art14p1s2SeparateOrWrittenConsentReferral
+  | art14p2ReconsentOnChange
+  | art15p1s1WithdrawalRight
+  | art15p1s2ConvenientChannelDuty
+  | art15p2PriorProcessingUnaffected
+  | art16p1NoRefusalForRefusedOrWithdrawnConsent
+  | art28p1SensitivePersonalInfoDefinition
+  | art28p2SensitiveProcessingConditions
+  | art29p1SensitiveSeparateAndWrittenConsent
+  | art30p1SensitiveAdditionalNotice
+  | art31p1MinorGuardianConsent
+  | art31p2MinorDedicatedRules
+  deriving DecidableEq
+
+@[legal_model] def art14p1s1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  (consentQuality.reading.source.atPosition 14 "1"
+    "基于个人同意处理个人信息的，该同意应当由个人在充分知情的前提下自愿、明确作出。").literalModel
+    "基于个人同意处理个人信息的，同意须由个人在充分知情前提下自愿、明确作出。"
+    "仅核对第14条第1款第1句。"
+    [.art14p1s1ConsentQuality]
+
+@[legal_model] def art14p1s1Mapping : LegalModel.EnumerationMapping art14p1s1Model :=
+  art14p1s1Model.mapSingleExplicit "基于个人同意处理个人信息的，该同意应当由个人在充分知情的前提下自愿、明确作出" [.art14p1s1ConsentQuality]
+
+@[norm_projection] def art14p1s1Projection : LegalModel.EnumerationProjection art14p1s1Model :=
+  art14p1s1Mapping.statement .duty "个人信息处理者"
+    (decode := art14p1s1Mapping.decodeExact
+      "取得个人在充分知情的前提下自愿、明确作出的同意；法律、行政法规规定应当取得单独同意或书面同意的，从其规定"
+      "基于个人同意处理个人信息的，该同意应当由个人在充分知情的前提下自愿、明确作出")
+    (prerequisites := ["基于个人同意处理个人信息"])
+
+@[legal_model] def art14p1s2Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  (consentQuality.reading.source.atPosition 14 "1"
+    "法律、行政法规规定处理个人信息应当取得个人单独同意或者书面同意的，从其规定。").literalModel
+    "法律、行政法规规定处理个人信息应当取得个人单独同意或者书面同意的，从其规定。"
+    "覆盖第14条第1款第2句原文。"
+    [.art14p1s2SeparateOrWrittenConsentReferral]
+
+@[legal_model] def art14p1s2Mapping : LegalModel.EnumerationMapping art14p1s2Model :=
+  art14p1s2Model.mapSingleExplicit "法律、行政法规规定处理个人信息应当取得个人单独同意或者书面同意的，从其规定"
+  [.art14p1s2SeparateOrWrittenConsentReferral]
+
+@[legal_model] def art14p2Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  (consentQuality.reading.source.atPosition 14 "2"
+    "个人信息的处理目的、处理方式和处理的个人信息种类发生变更的，应当重新取得个人同意。").literalModel
+    "个人信息的处理目的、方式和种类发生变更的，应当重新取得个人同意。"
+    "仅核对第14条第2款。"
+    [.art14p2ReconsentOnChange]
+
+@[legal_model] def art14p2Mapping : LegalModel.EnumerationMapping art14p2Model :=
+  art14p2Model.mapSingleExplicit "个人信息的处理目的、处理方式和处理的个人信息种类发生变更的，应当重新取得个人同意" [.art14p2ReconsentOnChange]
+
+@[norm_projection] def art14p2Projection : LegalModel.EnumerationProjection art14p2Model :=
+  art14p2Mapping.statement .duty "个人信息处理者"
+    (decode := art14p2Mapping.decodeExact
+      "重新取得个人同意"
+      "个人信息的处理目的、处理方式和处理的个人信息种类发生变更的，应当重新取得个人同意")
+    (prerequisites := ["个人信息的处理目的、处理方式和处理的个人信息种类发生变更"])
+
+@[legal_model] def art15p1s1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  (withdrawal.reading.source.atPosition 15 "1"
+    "基于个人同意处理个人信息的，个人有权撤回其同意。").literalModel
+    "基于个人同意处理个人信息的，个人有权撤回其同意。"
+    "仅核对第15条第1款第1句。"
+    [.art15p1s1WithdrawalRight]
+
+@[legal_model] def art15p1s1Mapping : LegalModel.EnumerationMapping art15p1s1Model :=
+  art15p1s1Model.mapSingleExplicit "基于个人同意处理个人信息的，个人有权撤回其同意" [.art15p1s1WithdrawalRight]
+
+@[norm_projection] def art15p1s1Projection : LegalModel.EnumerationProjection art15p1s1Model :=
+  art15p1s1Mapping.statement .right "个人"
+    (decode := art15p1s1Mapping.decodeExact
+      "撤回其同意"
+      "基于个人同意处理个人信息的，个人有权撤回其同意")
+    (prerequisites := ["基于个人同意处理个人信息"])
+
+@[legal_model] def art15p1s2Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  (withdrawal.reading.source.atPosition 15 "1"
+    "个人信息处理者应当提供便捷的撤回同意的方式。").literalModel
+    "个人信息处理者应当提供便捷的撤回同意的方式。"
+    "仅核对第15条第1款第2句。"
+    [.art15p1s2ConvenientChannelDuty]
+
+@[legal_model] def art15p1s2Mapping : LegalModel.EnumerationMapping art15p1s2Model :=
+  art15p1s2Model.mapSingleExplicit "个人信息处理者应当提供便捷的撤回同意的方式" [.art15p1s2ConvenientChannelDuty]
+
+@[norm_projection] def art15p1s2Projection : LegalModel.EnumerationProjection art15p1s2Model :=
+  art15p1s2Mapping.statement .duty "个人信息处理者"
+    (decode := art15p1s2Mapping.decodeExact
+      "提供便捷的撤回同意的方式"
+      "个人信息处理者应当提供便捷的撤回同意的方式")
+
+@[legal_model] def art15p2Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  priorEffect.reading.source.literalModel
+    "个人撤回同意不影响撤回前基于个人同意已进行的个人信息处理活动的效力。"
+    "仅核对第15条第2款。"
+    [.art15p2PriorProcessingUnaffected]
+
+@[legal_model] def art15p2Mapping : LegalModel.EnumerationMapping art15p2Model :=
+  art15p2Model.mapSingleExplicit "个人撤回同意，不影响撤回前基于个人同意已进行的个人信息处理活动的效力" [.art15p2PriorProcessingUnaffected]
+
+@[norm_projection] def art15p2Projection : LegalModel.EnumerationProjection art15p2Model :=
+  art15p2Mapping.statement .effect "个人"
+    (decode := art15p2Mapping.decodeExact
+      "撤回同意不影响撤回前基于个人同意已进行的个人信息处理活动的效力"
+      "个人撤回同意，不影响撤回前基于个人同意已进行的个人信息处理活动的效力")
+    (prerequisites := ["个人撤回同意"])
+    (proceduralTiming := some "撤回前")
+
+@[legal_model] def art16p1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  refusal.reading.source.literalModel
+    "个人信息处理者不得以不同意或撤回同意为由拒绝提供产品或服务，属必需处理的除外。"
+    "仅核对第16条第1款。"
+    [.art16p1NoRefusalForRefusedOrWithdrawnConsent]
+
+@[legal_model] def art16p1Mapping : LegalModel.EnumerationMapping art16p1Model :=
+  art16p1Model.mapSingleExplicit "个人信息处理者不得以个人不同意处理其个人信息或者撤回同意为由，拒绝提供产品或者服务；处理个人信息属于提供产品或者服务所必需的除外"
+  [.art16p1NoRefusalForRefusedOrWithdrawnConsent]
+
+@[norm_projection] def art16p1Projection : LegalModel.EnumerationProjection art16p1Model :=
+  art16p1Mapping.statement .prohibition "个人信息处理者"
+    (decode := art16p1Mapping.decodeExact
+      "以个人不同意处理其个人信息或者撤回同意为由，拒绝提供产品或者服务"
+      "个人信息处理者不得以个人不同意处理其个人信息或者撤回同意为由，拒绝提供产品或者服务；处理个人信息属于提供产品或者服务所必需的除外")
+    (exceptions := ["处理个人信息属于提供产品或者服务所必需的除外"])
+
+@[legal_model] def art28p1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  (child.reading.source.atPosition 28 "1"
+    "敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息，以及不满十四周岁未成年人的个人信息。").literalModel
+    "界定敏感个人信息的一般风险标准、列举信息类型及不满十四周岁未成年人的个人信息。"
+    "仅核对第28条第1款。"
+    [.art28p1SensitivePersonalInfoDefinition]
+
+@[legal_model] def art28p1Mapping : LegalModel.EnumerationMapping art28p1Model :=
+  art28p1Model.mapSingleExplicit "敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息，以及不满十四周岁未成年人的个人信息"
+  [.art28p1SensitivePersonalInfoDefinition]
+
+@[norm_projection] def art28p1Projection : LegalModel.EnumerationProjection art28p1Model :=
+  art28p1Mapping.statement .composition "本法"
+    (decode := art28p1Mapping.decodeExact
+      "界定敏感个人信息为一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息，以及不满十四周岁未成年人的个人信息"
+      "敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息，以及不满十四周岁未成年人的个人信息")
+    (quantityConstraint := some "不满十四周岁")
+
+@[legal_model] def art28p2Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  sensitiveSafeguards.reading.source.literalModel
+    "只有在具有特定目的、充分必要性并采取严格保护措施情形下，方可处理敏感个人信息。"
+    "仅核对第28条第2款。"
+    [.art28p2SensitiveProcessingConditions]
+
+@[legal_model] def art28p2Mapping : LegalModel.EnumerationMapping art28p2Model :=
+  art28p2Model.mapSingleExplicit "只有在具有特定的目的和充分的必要性，并采取严格保护措施的情形下，个人信息处理者方可处理敏感个人信息"
+  [.art28p2SensitiveProcessingConditions]
+
+@[norm_projection] def art28p2Projection : LegalModel.EnumerationProjection art28p2Model :=
+  art28p2Mapping.statement .permission "个人信息处理者"
+    (decode := art28p2Mapping.decodeExact
+      "方可处理敏感个人信息"
+      "只有在具有特定的目的和充分的必要性，并采取严格保护措施的情形下，个人信息处理者方可处理敏感个人信息")
+    (prerequisites := ["具有特定的目的和充分的必要性", "采取严格保护措施"])
+
+@[legal_model] def art29p1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  formGaps.reading.source.literalModel
+    "处理敏感个人信息应当取得个人单独同意，法律、行政法规规定应当取得书面同意的从其规定。"
+    "仅核对第29条第1款。"
+    [.art29p1SensitiveSeparateAndWrittenConsent]
+
+@[legal_model] def art29p1Mapping : LegalModel.EnumerationMapping art29p1Model :=
+  art29p1Model.mapSingleExplicit "处理敏感个人信息应当取得个人的单独同意；法律、行政法规规定处理敏感个人信息应当取得书面同意的，从其规定"
+  [.art29p1SensitiveSeparateAndWrittenConsent]
+
+@[norm_projection] def art29p1Projection : LegalModel.EnumerationProjection art29p1Model :=
+  art29p1Mapping.statement .duty "个人信息处理者"
+    (decode := art29p1Mapping.decodeExact
+      "应当取得个人的单独同意"
+      "处理敏感个人信息应当取得个人的单独同意；法律、行政法规规定处理敏感个人信息应当取得书面同意的，从其规定")
+    (prerequisites := ["处理敏感个人信息"])
+
+@[legal_model] def art30p1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  additionalNotice.reading.source.literalModel
+    "处理敏感个人信息除第十七条第一款事项外还应当告知必要性及对个人权益影响，依法免告知除外。"
+    "仅核对第30条第1款。"
+    [.art30p1SensitiveAdditionalNotice]
+
+@[legal_model] def art30p1Mapping : LegalModel.EnumerationMapping art30p1Model :=
+  art30p1Model.mapSingleExplicit "个人信息处理者处理敏感个人信息的，除本法第十七条第一款规定的事项外，还应当向个人告知处理敏感个人信息的必要性以及对个人权益的影响；依照本法规定可以不向个人告知的除外"
+  [.art30p1SensitiveAdditionalNotice]
+
+@[norm_projection] def art30p1Projection : LegalModel.EnumerationProjection art30p1Model :=
+  art30p1Mapping.statement .duty "个人信息处理者"
+    (decode := art30p1Mapping.decodeExact
+      "还应当向个人告知处理敏感个人信息的必要性以及对个人权益的影响"
+      "个人信息处理者处理敏感个人信息的，除本法第十七条第一款规定的事项外，还应当向个人告知处理敏感个人信息的必要性以及对个人权益的影响；依照本法规定可以不向个人告知的除外")
+    (prerequisites := ["处理敏感个人信息"])
+    (exceptions := ["依照本法规定可以不向个人告知"])
+
+@[legal_model] def art31p1Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  guardianGap.reading.source.literalModel
+    "处理不满十四周岁未成年人个人信息的应当取得其父母或者其他监护人的同意。"
+    "仅核对第31条第1款。"
+    [.art31p1MinorGuardianConsent]
+
+@[legal_model] def art31p1Mapping : LegalModel.EnumerationMapping art31p1Model :=
+  art31p1Model.mapSingleExplicit "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意" [.art31p1MinorGuardianConsent]
+
+@[norm_projection] def art31p1Projection : LegalModel.EnumerationProjection art31p1Model :=
+  art31p1Mapping.statement .duty "个人信息处理者"
+    (decode := art31p1Mapping.decodeExact
+      "应当取得未成年人的父母或者其他监护人的同意"
+      "个人信息处理者处理不满十四周岁未成年人个人信息的，应当取得未成年人的父母或者其他监护人的同意")
+    (prerequisites := ["处理不满十四周岁未成年人个人信息"])
+
+@[legal_model] def art31p2Model : LegalModel (List ConsentSafeguardsNormClause) :=
+  childGaps.reading.source.literalModel
+    "处理不满十四周岁未成年人个人信息的应当制定专门的个人信息处理规则。"
+    "仅核对第31条第2款。"
+    [.art31p2MinorDedicatedRules]
+
+@[legal_model] def art31p2Mapping : LegalModel.EnumerationMapping art31p2Model :=
+  art31p2Model.mapSingleExplicit "个人信息处理者处理不满十四周岁未成年人个人信息的，应当制定专门的个人信息处理规则" [.art31p2MinorDedicatedRules]
+
+@[norm_projection] def art31p2Projection : LegalModel.EnumerationProjection art31p2Model :=
+  art31p2Mapping.statement .duty "个人信息处理者"
+    (decode := art31p2Mapping.decodeExact
+      "应当制定专门的个人信息处理规则"
+      "个人信息处理者处理不满十四周岁未成年人个人信息的，应当制定专门的个人信息处理规则")
+    (prerequisites := ["处理不满十四周岁未成年人个人信息"])
 
 end CnLaw.Semantics.PersonalInformation.ConsentSafeguards

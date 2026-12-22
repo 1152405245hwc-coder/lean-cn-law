@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -595,5 +596,632 @@ example :
       (fun r => (r.source :: r.supporting.map (·.source)).map
         (fun src => (src.provision.article, src.provision.paragraph))) =
       [(59, "2")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第15、29、44、45、46、56、57、59条） -/
+
+/-- 第15条第1款前段：国家建立生物安全风险调查评估制度。 -/
+@[legal_model, legal_non_action] inductive Art15p1aClause where
+  | establishAssessmentSystem
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1aScope : LegalModel (List Art15p1aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "1"
+    "国家建立生物安全风险调查评估制度。").literalModel
+    "国家建立生物安全风险调查评估制度。"
+    "对应第15条第1款第1句。"
+    [.establishAssessmentSystem]
+
+@[legal_model] def art15p1aMapping : LegalModel.EnumerationMapping art15p1aScope :=
+  art15p1aScope.mapSingle "国家建立生物安全风险调查评估制度。"
+
+@[norm_projection] def art15p1aProjection :
+    LegalModel.EnumerationProjection art15p1aScope :=
+  art15p1aMapping.statement .procedure "国家"
+    (decode := art15p1aMapping.decodeExact
+      "建立生物安全风险调查评估制度"
+      "国家建立生物安全风险调查评估制度。")
+
+/-- 第15条第1款后段：国家生物安全工作协调机制定期组织开展风险调查评估。 -/
+@[legal_model, legal_non_action] inductive Art15p1bClause where
+  | organizePeriodicAssessment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p1bScope : LegalModel (List Art15p1bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "1"
+    "国家生物安全工作协调机制应当根据风险监测的数据、资料等信息，定期组织开展生物安全风险调查评估。").literalModel
+    "国家生物安全工作协调机制根据风险监测数据资料定期组织开展风险调查评估。"
+    "对应第15条第1款第2句。"
+    [.organizePeriodicAssessment]
+
+@[legal_model] def art15p1bMapping : LegalModel.EnumerationMapping art15p1bScope :=
+  art15p1bScope.mapSingle
+    "国家生物安全工作协调机制应当根据风险监测的数据、资料等信息，定期组织开展生物安全风险调查评估。"
+
+@[norm_projection] def art15p1bProjection :
+    LegalModel.EnumerationProjection art15p1bScope :=
+  art15p1bMapping.statement .duty "国家生物安全工作协调机制"
+    (decode := art15p1bMapping.decodeExact
+      "根据风险监测的数据、资料等信息，定期组织开展生物安全风险调查评估"
+      "国家生物安全工作协调机制应当根据风险监测的数据、资料等信息，定期组织开展生物安全风险调查评估。")
+    (proceduralTiming := some "定期")
+
+/-- 第15条第2款：有关部门及时开展风险调查评估并采取防控措施（上游抽取记录省略四项列举项原文，诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art15p2Clause where
+  | conductTimelyAssessment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p2Scope : LegalModel (List Art15p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "2"
+    "有下列情形之一的，有关部门应当及时开展生物安全风险调查评估，依法采取必要的风险防控措施：").literalModel
+    "有四项法定情形之一的，有关部门及时开展风险调查评估并依法采取必要防控措施。"
+    "对应第15条第2款统领句抽取记录。"
+    [.conductTimelyAssessment]
+
+@[legal_model] def art15p2Mapping : LegalModel.EnumerationMapping art15p2Scope :=
+  art15p2Scope.mapSingle
+    "有下列情形之一的，有关部门应当及时开展生物安全风险调查评估，依法采取必要的风险防控措施："
+
+@[norm_projection] def art15p2Projection :
+    LegalModel.EnumerationProjection art15p2Scope :=
+  art15p2Mapping.statement .duty "有关部门"
+    (decode := art15p2Mapping.decodeExact
+      "及时开展生物安全风险调查评估，依法采取必要的风险防控措施"
+      "有下列情形之一的，有关部门应当及时开展生物安全风险调查评估，依法采取必要的风险防控措施：")
+    (prerequisites := [
+      "通过风险监测或者接到举报发现可能存在生物安全风险",
+      "为确定监督管理的重点领域、重点项目，制定、调整生物安全相关名录或者清单",
+      "发生重大新发突发传染病、动植物疫情等危害生物安全的事件",
+      "需要调查评估的其他情形"
+    ])
+    (proceduralTiming := some "及时")
+
+/-- 第15条第2款四项列举原文完整字符映射（补齐项号前缀）。 -/
+@[legal_model, legal_non_action] inductive Art15p2ItemLabel where
+  | item1 | item2 | item3 | item4
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15p2Item1Scope : LegalModel (List Art15p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "2.1"
+    "（一）通过风险监测或者接到举报发现可能存在生物安全风险；").literalModel
+    "第15条第2款第1项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item1]
+
+@[legal_model] def art15p2Item1Mapping : LegalModel.EnumerationMapping art15p2Item1Scope :=
+  art15p2Item1Scope.mapSingleExplicit "（一）通过风险监测或者接到举报发现可能存在生物安全风险；" [.item1]
+
+@[legal_model] def art15p2Item2Scope : LegalModel (List Art15p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "2.2"
+    "（二）为确定监督管理的重点领域、重点项目，制定、调整生物安全相关名录或者清单；").literalModel
+    "第15条第2款第2项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item2]
+
+@[legal_model] def art15p2Item2Mapping : LegalModel.EnumerationMapping art15p2Item2Scope :=
+  art15p2Item2Scope.mapSingleExplicit "（二）为确定监督管理的重点领域、重点项目，制定、调整生物安全相关名录或者清单；" [.item2]
+
+@[legal_model] def art15p2Item3Scope : LegalModel (List Art15p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "2.3"
+    "（三）发生重大新发突发传染病、动植物疫情等危害生物安全的事件；").literalModel
+    "第15条第2款第3项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item3]
+
+@[legal_model] def art15p2Item3Mapping : LegalModel.EnumerationMapping art15p2Item3Scope :=
+  art15p2Item3Scope.mapSingleExplicit "（三）发生重大新发突发传染病、动植物疫情等危害生物安全的事件；" [.item3]
+
+@[legal_model] def art15p2Item4Scope : LegalModel (List Art15p2ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 15) "2.4"
+    "（四）需要调查评估的其他情形。").literalModel
+    "第15条第2款第4项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item4]
+
+@[legal_model] def art15p2Item4Mapping : LegalModel.EnumerationMapping art15p2Item4Scope :=
+  art15p2Item4Scope.mapSingleExplicit "（四）需要调查评估的其他情形。" [.item4]
+
+/-- 第29条第1款：任何单位和个人发现传染病、动植物疫病及时报告义务。 -/
+@[legal_model, legal_non_action] inductive Art29p1Clause where
+  | reportDiscovery
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p1Scope : LegalModel (List Art29p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 29) "1"
+    "任何单位和个人发现传染病、动植物疫病的，应当及时向医疗机构、有关专业机构或者部门报告").literalModel
+    "任何单位和个人发现传染病、动植物疫病应当及时报告。"
+    "对应第29条第1款。"
+    [.reportDiscovery]
+
+@[legal_model] def art29p1Mapping : LegalModel.EnumerationMapping art29p1Scope :=
+  art29p1Scope.mapSingle "任何单位和个人发现传染病、动植物疫病的，应当及时向医疗机构、有关专业机构或者部门报告"
+
+@[norm_projection] def art29p1Projection :
+    LegalModel.EnumerationProjection art29p1Scope :=
+  art29p1Mapping.statement .duty "任何单位和个人"
+    (decode := art29p1Mapping.decodeExact
+      "及时向医疗机构、有关专业机构或者部门报告"
+      "任何单位和个人发现传染病、动植物疫病的，应当及时向医疗机构、有关专业机构或者部门报告")
+    (prerequisites := ["发现传染病、动植物疫病"])
+    (proceduralTiming := some "及时")
+
+/-- 第29条第2款：医疗机构、专业机构及其工作人员及时报告并采取保护性措施。 -/
+@[legal_model, legal_non_action] inductive Art29p2Clause where
+  | reportAndProtect
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p2Scope : LegalModel (List Art29p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 29) "2"
+    "医疗机构、专业机构及其工作人员发现传染病、动植物疫病或者不明原因的聚集性疾病的，应当及时报告，并采取保护性措施").literalModel
+    "医疗机构、专业机构及其工作人员发现相关疾病应当及时报告并采取保护性措施。"
+    "对应第29条第2款。"
+    [.reportAndProtect]
+
+@[legal_model] def art29p2Mapping : LegalModel.EnumerationMapping art29p2Scope :=
+  art29p2Scope.mapSingle
+    "医疗机构、专业机构及其工作人员发现传染病、动植物疫病或者不明原因的聚集性疾病的，应当及时报告，并采取保护性措施"
+
+@[norm_projection] def art29p2Projection :
+    LegalModel.EnumerationProjection art29p2Scope :=
+  art29p2Mapping.statement .duty "医疗机构、专业机构及其工作人员"
+    (decode := art29p2Mapping.decodeExact
+      "及时报告，并采取保护性措施"
+      "医疗机构、专业机构及其工作人员发现传染病、动植物疫病或者不明原因的聚集性疾病的，应当及时报告，并采取保护性措施")
+    (prerequisites := ["发现传染病、动植物疫病或者不明原因的聚集性疾病"])
+    (proceduralTiming := some "及时")
+
+/-- 第29条第3款：不得瞒报谎报缓报漏报、授意或阻碍报告禁令。 -/
+@[legal_model, legal_non_action] inductive Art29p3Clause where
+  | banReportingInterference
+  deriving DecidableEq, Repr
+
+@[legal_model] def art29p3Scope : LegalModel (List Art29p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 29) "3"
+    "依法应当报告的，任何单位和个人不得瞒报、谎报、缓报、漏报，不得授意他人瞒报、谎报、缓报，不得阻碍他人报告").literalModel
+    "依法应当报告的，不得瞒报谎报缓报漏报、授意他人或阻碍他人报告。"
+    "对应第29条第3款。"
+    [.banReportingInterference]
+
+@[legal_model] def art29p3Mapping : LegalModel.EnumerationMapping art29p3Scope :=
+  art29p3Scope.mapSingle
+    "依法应当报告的，任何单位和个人不得瞒报、谎报、缓报、漏报，不得授意他人瞒报、谎报、缓报，不得阻碍他人报告"
+
+@[norm_projection] def art29p3Projection :
+    LegalModel.EnumerationProjection art29p3Scope :=
+  art29p3Mapping.statement .prohibition "任何单位和个人"
+    (decode := art29p3Mapping.decodeExact
+      "瞒报、谎报、缓报、漏报，授意他人瞒报、谎报、缓报，阻碍他人报告"
+      "依法应当报告的，任何单位和个人不得瞒报、谎报、缓报、漏报，不得授意他人瞒报、谎报、缓报，不得阻碍他人报告")
+    (prerequisites := ["依法应当报告"])
+
+/-- 第44条第1款：设立病原微生物实验室依法取得批准或备案。 -/
+@[legal_model, legal_non_action] inductive Art44p1Clause where
+  | obtainApprovalOrFiling
+  deriving DecidableEq, Repr
+
+@[legal_model] def art44p1Scope : LegalModel (List Art44p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 44) "1"
+    "设立病原微生物实验室，应当依法取得批准或者进行备案。").literalModel
+    "设立病原微生物实验室应当依法取得批准或者进行备案。"
+    "对应第44条第1款。"
+    [.obtainApprovalOrFiling]
+
+@[legal_model] def art44p1Mapping : LegalModel.EnumerationMapping art44p1Scope :=
+  art44p1Scope.mapSingle "设立病原微生物实验室，应当依法取得批准或者进行备案。"
+
+@[norm_projection] def art44p1Projection :
+    LegalModel.EnumerationProjection art44p1Scope :=
+  art44p1Mapping.statement .duty "设立病原微生物实验室的单位"
+    (decode := art44p1Mapping.decodeExact
+      "依法取得批准或者进行备案"
+      "设立病原微生物实验室，应当依法取得批准或者进行备案。")
+    (prerequisites := ["设立病原微生物实验室"])
+
+/-- 第44条第2款：个人不得设立病原微生物实验室或从事实验活动。 -/
+@[legal_model, legal_non_action] inductive Art44p2Clause where
+  | banPersonalLabOrExperiment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art44p2Scope : LegalModel (List Art44p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 44) "2"
+    "个人不得设立病原微生物实验室或者从事病原微生物实验活动。").literalModel
+    "个人不得设立病原微生物实验室或者从事病原微生物实验活动。"
+    "对应第44条第2款。"
+    [.banPersonalLabOrExperiment]
+
+@[legal_model] def art44p2Mapping : LegalModel.EnumerationMapping art44p2Scope :=
+  art44p2Scope.mapSingle "个人不得设立病原微生物实验室或者从事病原微生物实验活动。"
+
+@[norm_projection] def art44p2Projection :
+    LegalModel.EnumerationProjection art44p2Scope :=
+  art44p2Mapping.statement .prohibition "个人"
+    (decode := art44p2Mapping.decodeExact
+      "设立病原微生物实验室或者从事病原微生物实验活动"
+      "个人不得设立病原微生物实验室或者从事病原微生物实验活动。")
+
+/-- 第45条第1款：国家对病原微生物实验室实行分等级管理（上游抽取省略分级依据「根据对病原微生物的生物安全防护水平」，该依据另作无投影字符映射，第45条诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art45p1Clause where
+  | stateSubject
+  | tieredLabManagement
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p1Scope : LegalModel (List Art45p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 45) "1"
+    "国家根据对病原微生物的生物安全防护水平，对病原微生物实验室实行分等级管理。").literalModel
+    "国家对病原微生物实验室实行分等级管理（不含上游抽取省略的生物安全防护水平分级依据）。"
+    "仅核对第45条第1款上游抽取已提取的分等级管理主干；「根据对病原微生物的生物安全防护水平」单独映射且不附投影。"
+    [.stateSubject, .tieredLabManagement]
+
+@[legal_model] def art45p1Mapping : LegalModel.EnumerationMapping art45p1Scope :=
+  art45p1Scope.mapAtoms
+    [("国家", .stateSubject),
+     ("对病原微生物实验室实行分等级管理。", .tieredLabManagement)]
+
+theorem art45p1Mapping_decode_pinned :
+    art45p1Mapping.decode "国家" = some [.stateSubject] ∧
+    art45p1Mapping.decode "对病原微生物实验室实行分等级管理。" = some [.tieredLabManagement] := by
+  decide
+
+
+@[norm_projection] def art45p1Projection :
+    LegalModel.EnumerationProjection art45p1Scope :=
+  art45p1Mapping.statement .other "国家"
+    (decode := fun text => do
+      guard (text == "对病原微生物实验室实行分等级管理")
+      let a ← art45p1Mapping.decode "国家"
+      let b ← art45p1Mapping.decode "对病原微生物实验室实行分等级管理。"
+      return a ++ b)
+
+/-- 第45条第1款分级依据字符映射（上游抽取省略「根据对病原微生物的生物安全防护水平」，不附投影以防止支撑整条完整结论）。 -/
+@[legal_model, legal_non_action] inductive Art45p1BasisGapClause where
+  | biosafetyProtectionLevelBasis
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p1BasisGapScope : LegalModel (List Art45p1BasisGapClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 45) "1"
+    "根据对病原微生物的生物安全防护水平").literalModel
+    "病原微生物实验室分等级管理以对病原微生物的生物安全防护水平为依据。"
+    "仅补齐第45条第1款上游抽取省略的分级依据原文字符映射，待复核且不计完整核验。"
+    [.biosafetyProtectionLevelBasis]
+
+@[legal_model] def art45p1BasisGapMapping :
+    LegalModel.EnumerationMapping art45p1BasisGapScope :=
+  art45p1BasisGapScope.mapSingle "根据对病原微生物的生物安全防护水平"
+
+/-- 第45条第2款前段：从事病原微生物实验活动应当在相应等级实验室进行。 -/
+@[legal_model, legal_non_action] inductive Art45p2aClause where
+  | conductInCorrespondingGradeLab
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p2aScope : LegalModel (List Art45p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 45) "2"
+    "从事病原微生物实验活动应当在相应等级的实验室进行。").literalModel
+    "从事病原微生物实验活动应当在相应等级的实验室进行。"
+    "对应第45条第2款第1句。"
+    [.conductInCorrespondingGradeLab]
+
+@[legal_model] def art45p2aMapping : LegalModel.EnumerationMapping art45p2aScope :=
+  art45p2aScope.mapSingle "从事病原微生物实验活动应当在相应等级的实验室进行。"
+
+@[norm_projection] def art45p2aProjection :
+    LegalModel.EnumerationProjection art45p2aScope :=
+  art45p2aMapping.statement .duty "从事病原微生物实验活动的单位"
+    (decode := art45p2aMapping.decodeExact
+      "在相应等级的实验室进行"
+      "从事病原微生物实验活动应当在相应等级的实验室进行。")
+    (prerequisites := ["从事病原微生物实验活动"])
+
+/-- 第45条第2款后段：低等级实验室不得从事应由高等级实验室进行的实验活动。 -/
+@[legal_model, legal_non_action] inductive Art45p2bClause where
+  | banLowGradeHighRiskExperiment
+  deriving DecidableEq, Repr
+
+@[legal_model] def art45p2bScope : LegalModel (List Art45p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 45) "2"
+    "低等级病原微生物实验室不得从事国家病原微生物目录规定应当在高等级病原微生物实验室进行的病原微生物实验活动。").literalModel
+    "低等级病原微生物实验室不得从事目录规定应当在高等级实验室进行的实验活动。"
+    "对应第45条第2款第2句。"
+    [.banLowGradeHighRiskExperiment]
+
+@[legal_model] def art45p2bMapping : LegalModel.EnumerationMapping art45p2bScope :=
+  art45p2bScope.mapSingle
+    "低等级病原微生物实验室不得从事国家病原微生物目录规定应当在高等级病原微生物实验室进行的病原微生物实验活动。"
+
+@[norm_projection] def art45p2bProjection :
+    LegalModel.EnumerationProjection art45p2bScope :=
+  art45p2bMapping.statement .prohibition "低等级病原微生物实验室"
+    (decode := art45p2bMapping.decodeExact
+      "从事国家病原微生物目录规定应当在高等级病原微生物实验室进行的病原微生物实验活动"
+      "低等级病原微生物实验室不得从事国家病原微生物目录规定应当在高等级病原微生物实验室进行的病原微生物实验活动。")
+
+/-- 第46条第1款：高等级实验室从事高致病性或疑似高致病性实验活动的批准与报告义务。 -/
+@[legal_model, legal_non_action] inductive Art46p1Clause where
+  | approveAndReportHighPathogen
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p1Scope : LegalModel (List Art46p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 46) "1"
+    "高等级病原微生物实验室从事高致病性或者疑似高致病性病原微生物实验活动，应当经省级以上人民政府卫生健康或者农业农村主管部门批准，并将实验活动情况向批准部门报告。").literalModel
+    "高等级实验室从事高致病性或疑似高致病性实验活动应当经省级以上主管部门批准并报告。"
+    "对应第46条第1款。"
+    [.approveAndReportHighPathogen]
+
+@[legal_model] def art46p1Mapping : LegalModel.EnumerationMapping art46p1Scope :=
+  art46p1Scope.mapSingle
+    "高等级病原微生物实验室从事高致病性或者疑似高致病性病原微生物实验活动，应当经省级以上人民政府卫生健康或者农业农村主管部门批准，并将实验活动情况向批准部门报告。"
+
+@[norm_projection] def art46p1Projection :
+    LegalModel.EnumerationProjection art46p1Scope :=
+  art46p1Mapping.statement .duty "高等级病原微生物实验室"
+    (decode := art46p1Mapping.decodeExact
+      "经省级以上人民政府卫生健康或者农业农村主管部门批准，并将实验活动情况向批准部门报告"
+      "高等级病原微生物实验室从事高致病性或者疑似高致病性病原微生物实验活动，应当经省级以上人民政府卫生健康或者农业农村主管部门批准，并将实验活动情况向批准部门报告。")
+    (prerequisites := ["从事高致病性或者疑似高致病性病原微生物实验活动"])
+
+/-- 第46条第2款：对我国尚未发现或已宣布消灭的病原微生物未经批准不得从事相关实验活动。 -/
+@[legal_model, legal_non_action] inductive Art46p2Clause where
+  | banUnapprovedNovelOrEradicated
+  deriving DecidableEq, Repr
+
+@[legal_model] def art46p2Scope : LegalModel (List Art46p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 46) "2"
+    "对我国尚未发现或者已经宣布消灭的病原微生物，未经批准不得从事相关实验活动。").literalModel
+    "对我国尚未发现或者已经宣布消灭的病原微生物，未经批准不得从事相关实验活动。"
+    "对应第46条第2款。"
+    [.banUnapprovedNovelOrEradicated]
+
+@[legal_model] def art46p2Mapping : LegalModel.EnumerationMapping art46p2Scope :=
+  art46p2Scope.mapSingle "对我国尚未发现或者已经宣布消灭的病原微生物，未经批准不得从事相关实验活动。"
+
+@[norm_projection] def art46p2Projection :
+    LegalModel.EnumerationProjection art46p2Scope :=
+  art46p2Mapping.statement .prohibition "任何单位或个人"
+    (decode := art46p2Mapping.decodeExact
+      "未经批准从事对我国尚未发现或者已经宣布消灭的病原微生物的相关实验活动"
+      "对我国尚未发现或者已经宣布消灭的病原微生物，未经批准不得从事相关实验活动。")
+
+/-- 第56条第1款：从事列明人类遗传资源活动须经国务院卫生健康主管部门批准（上游抽取不仅省略四项列举子目正文，其条件概括亦遗漏第（一）项「采集国务院卫生健康主管部门规定的种类、数量的人类遗传资源」路径；`approval_iff` 实体定理不可用于补齐抽取，第56条诚实保留为部分覆盖）。 -/
+@[legal_model, legal_non_action] inductive Art56p1Clause where
+  | requireNationalHealthApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56p1Scope : LegalModel (List Art56p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "1"
+    "从事下列活动，应当经国务院卫生健康主管部门批准：").literalModel
+    "从事第56条第1款统领句所指人类遗传资源活动应当经国务院卫生健康主管部门批准。"
+    "仅核对第56条第1款统领句抽取记录；四项子目原文及第（一）项中「规定种类、数量」路径均未进上游抽取，诚实保留为部分覆盖。"
+    [.requireNationalHealthApproval]
+
+@[legal_model] def art56p1Mapping : LegalModel.EnumerationMapping art56p1Scope :=
+  art56p1Scope.mapSingle "从事下列活动，应当经国务院卫生健康主管部门批准："
+
+@[norm_projection] def art56p1Projection :
+    LegalModel.EnumerationProjection art56p1Scope :=
+  art56p1Mapping.statement .permission "从事采集、保藏、利用、对外提供我国人类遗传资源活动的单位或个人"
+    (decode := art56p1Mapping.decodeExact
+      "应当经国务院卫生健康主管部门批准"
+      "从事下列活动，应当经国务院卫生健康主管部门批准：")
+    (prerequisites := ["从事下列活动之一：采集重要遗传家系或特定地区人类遗传资源；保藏我国人类遗传资源；利用我国人类遗传资源开展国际科学研究合作；将我国人类遗传资源材料运送、邮寄、携带出境"])
+
+/-- 第56条第1款四项列举原文完整字符映射。 -/
+@[legal_model, legal_non_action] inductive Art56p1ItemLabel where
+  | item1 | item2 | item3 | item4
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56p1Item1Scope : LegalModel (List Art56p1ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "1.1"
+    "（一）采集我国重要遗传家系、特定地区人类遗传资源或者采集国务院卫生健康主管部门规定的种类、数量的人类遗传资源；").literalModel
+    "第56条第1款第1项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item1]
+
+@[legal_model] def art56p1Item1Mapping : LegalModel.EnumerationMapping art56p1Item1Scope :=
+  art56p1Item1Scope.mapSingleExplicit
+    "（一）采集我国重要遗传家系、特定地区人类遗传资源或者采集国务院卫生健康主管部门规定的种类、数量的人类遗传资源；"
+    [.item1]
+
+@[legal_model] def art56p1Item2Scope : LegalModel (List Art56p1ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "1.2"
+    "（二）保藏我国人类遗传资源；").literalModel
+    "第56条第1款第2项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item2]
+
+@[legal_model] def art56p1Item2Mapping : LegalModel.EnumerationMapping art56p1Item2Scope :=
+  art56p1Item2Scope.mapSingleExplicit "（二）保藏我国人类遗传资源；" [.item2]
+
+@[legal_model] def art56p1Item3Scope : LegalModel (List Art56p1ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "1.3"
+    "（三）利用我国人类遗传资源开展国际科学研究合作；").literalModel
+    "第56条第1款第3项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item3]
+
+@[legal_model] def art56p1Item3Mapping : LegalModel.EnumerationMapping art56p1Item3Scope :=
+  art56p1Item3Scope.mapSingleExplicit "（三）利用我国人类遗传资源开展国际科学研究合作；" [.item3]
+
+@[legal_model] def art56p1Item4Scope : LegalModel (List Art56p1ItemLabel) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "1.4"
+    "（四）将我国人类遗传资源材料运送、邮寄、携带出境。").literalModel
+    "第56条第1款第4项完整列举原文。"
+    "仅补齐原文字符映射。"
+    [.item4]
+
+@[legal_model] def art56p1Item4Mapping : LegalModel.EnumerationMapping art56p1Item4Scope :=
+  art56p1Item4Scope.mapSingleExplicit "（四）将我国人类遗传资源材料运送、邮寄、携带出境。" [.item4]
+
+/-- 第56条第2款：临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等目的排除。 -/
+@[legal_model, legal_non_action] inductive Art56p2Clause where
+  | exemptListedPurposes
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56p2Scope : LegalModel (List Art56p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "2"
+    "前款规定不包括以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的采集、保藏人类遗传资源及开展的相关活动。").literalModel
+    "第一款排除以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的的相关活动。"
+    "对应第56条第2款。"
+    [.exemptListedPurposes]
+
+@[legal_model] def art56p2Mapping : LegalModel.EnumerationMapping art56p2Scope :=
+  art56p2Scope.mapSingle
+    "前款规定不包括以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的采集、保藏人类遗传资源及开展的相关活动。"
+
+@[norm_projection] def art56p2Projection :
+    LegalModel.EnumerationProjection art56p2Scope :=
+  art56p2Mapping.statement .exemption
+    "以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的采集、保藏人类遗传资源及开展相关活动的单位或个人"
+    (decode := art56p2Mapping.decodeExact
+      "前款规定不包括以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的采集、保藏人类遗传资源及开展的相关活动"
+      "前款规定不包括以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的采集、保藏人类遗传资源及开展的相关活动。")
+    (prerequisites := ["以临床诊疗、采供血服务、查处违法犯罪、兴奋剂检测和殡葬等为目的"])
+
+/-- 第56条第3款前段：境内上市许可国际合作临床试验不出境免批。 -/
+@[legal_model, legal_non_action] inductive Art56p3aClause where
+  | exemptClinicalTrialApproval
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56p3aScope : LegalModel (List Art56p3aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "3"
+    "为了取得相关药品和医疗器械在我国上市许可，在临床试验机构利用我国人类遗传资源开展国际合作临床试验、不涉及人类遗传资源出境的，不需要批准；").literalModel
+    "境内上市许可目的的国际合作临床试验不涉及出境的不需要批准。"
+    "对应第56条第3款前段。"
+    [.exemptClinicalTrialApproval]
+
+@[legal_model] def art56p3aMapping : LegalModel.EnumerationMapping art56p3aScope :=
+  art56p3aScope.mapSingle
+    "为了取得相关药品和医疗器械在我国上市许可，在临床试验机构利用我国人类遗传资源开展国际合作临床试验、不涉及人类遗传资源出境的，不需要批准；"
+
+@[norm_projection] def art56p3aProjection :
+    LegalModel.EnumerationProjection art56p3aScope :=
+  art56p3aMapping.statement .exemption
+    "为取得相关药品和医疗器械在我国上市许可，在临床试验机构利用我国人类遗传资源开展国际合作临床试验、不涉及人类遗传资源出境的单位"
+    (decode := art56p3aMapping.decodeExact
+      "不需要批准"
+      "为了取得相关药品和医疗器械在我国上市许可，在临床试验机构利用我国人类遗传资源开展国际合作临床试验、不涉及人类遗传资源出境的，不需要批准；")
+    (prerequisites := [
+      "为了取得相关药品和医疗器械在我国上市许可",
+      "在临床试验机构利用我国人类遗传资源开展国际合作临床试验",
+      "不涉及人类遗传资源出境"
+    ])
+
+/-- 第56条第3款后段：开展临床试验前将拟使用人类遗传资源种类数量用途备案。 -/
+@[legal_model, legal_non_action] inductive Art56p3bClause where
+  | fileClinicalTrialResources
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56p3bScope : LegalModel (List Art56p3bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "3"
+    "但是，在开展临床试验前应当将拟使用的人类遗传资源种类、数量及用途向国务院卫生健康主管部门备案。").literalModel
+    "开展国际合作临床试验前应当将拟使用人类遗传资源种类、数量及用途向国务院卫生健康主管部门备案。"
+    "对应第56条第3款后段。"
+    [.fileClinicalTrialResources]
+
+@[legal_model] def art56p3bMapping : LegalModel.EnumerationMapping art56p3bScope :=
+  art56p3bScope.mapSingle
+    "但是，在开展临床试验前应当将拟使用的人类遗传资源种类、数量及用途向国务院卫生健康主管部门备案。"
+
+@[norm_projection] def art56p3bProjection :
+    LegalModel.EnumerationProjection art56p3bScope :=
+  art56p3bMapping.statement .duty "开展国际合作临床试验的单位"
+    (decode := art56p3bMapping.decodeExact
+      "在开展临床试验前应当将拟使用的人类遗传资源种类、数量及用途向国务院卫生健康主管部门备案"
+      "但是，在开展临床试验前应当将拟使用的人类遗传资源种类、数量及用途向国务院卫生健康主管部门备案。")
+    (prerequisites := [
+      "为了取得相关药品和医疗器械在我国上市许可",
+      "在临床试验机构利用我国人类遗传资源开展国际合作临床试验",
+      "不涉及人类遗传资源出境"
+    ])
+    (proceduralTiming := some "开展临床试验前")
+
+/-- 第56条第4款：境外主体境内采集保藏及向境外提供我国人类遗传资源禁令。 -/
+@[legal_model, legal_non_action] inductive Art56p4Clause where
+  | banForeignCollectionStorageExport
+  deriving DecidableEq, Repr
+
+@[legal_model] def art56p4Scope : LegalModel (List Art56p4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 56) "4"
+    "境外组织、个人及其设立或者实际控制的机构不得在我国境内采集、保藏我国人类遗传资源，不得向境外提供我国人类遗传资源。").literalModel
+    "境外组织、个人及其设立或实际控制的机构不得在境内采集保藏或向境外提供我国人类遗传资源。"
+    "对应第56条第4款。"
+    [.banForeignCollectionStorageExport]
+
+@[legal_model] def art56p4Mapping : LegalModel.EnumerationMapping art56p4Scope :=
+  art56p4Scope.mapSingle
+    "境外组织、个人及其设立或者实际控制的机构不得在我国境内采集、保藏我国人类遗传资源，不得向境外提供我国人类遗传资源。"
+
+@[norm_projection] def art56p4Projection :
+    LegalModel.EnumerationProjection art56p4Scope :=
+  art56p4Mapping.statement .prohibition "境外组织、个人及其设立或者实际控制的机构"
+    (decode := art56p4Mapping.decodeExact
+      "不得在我国境内采集、保藏我国人类遗传资源，不得向境外提供我国人类遗传资源"
+      "境外组织、个人及其设立或者实际控制的机构不得在我国境内采集、保藏我国人类遗传资源，不得向境外提供我国人类遗传资源。")
+
+/-- 第57条第1款：向境外主体提供或开放使用人类遗传资源信息的事先报告与备份义务。 -/
+@[legal_model, legal_non_action] inductive Art57p1Clause where
+  | reportAndBackupGeneticInfo
+  deriving DecidableEq, Repr
+
+@[legal_model] def art57p1Scope : LegalModel (List Art57p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 57) "1"
+    "将我国人类遗传资源信息向境外组织、个人及其设立或者实际控制的机构提供或者开放使用的，应当向国务院卫生健康主管部门事先报告并提交信息备份。").literalModel
+    "向境外组织、个人及其设立或实际控制的机构提供或开放使用我国人类遗传资源信息应当事先报告并提交信息备份。"
+    "对应第57条第1款。"
+    [.reportAndBackupGeneticInfo]
+
+@[legal_model] def art57p1Mapping : LegalModel.EnumerationMapping art57p1Scope :=
+  art57p1Scope.mapSingle
+    "将我国人类遗传资源信息向境外组织、个人及其设立或者实际控制的机构提供或者开放使用的，应当向国务院卫生健康主管部门事先报告并提交信息备份。"
+
+@[norm_projection] def art57p1Projection :
+    LegalModel.EnumerationProjection art57p1Scope :=
+  art57p1Mapping.statement .duty "将我国人类遗传资源信息向境外组织、个人及其设立或者实际控制的机构提供或者开放使用的单位或个人"
+    (decode := art57p1Mapping.decodeExact
+      "应当向国务院卫生健康主管部门事先报告并提交信息备份"
+      "将我国人类遗传资源信息向境外组织、个人及其设立或者实际控制的机构提供或者开放使用的，应当向国务院卫生健康主管部门事先报告并提交信息备份。")
+    (proceduralTiming := some "事先")
+
+/-- 第59条第1款：利用我国生物资源开展国际科学研究合作依法取得批准。 -/
+@[legal_model, legal_non_action] inductive Art59p1Clause where
+  | approveBioresourceCooperation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p1Scope : LegalModel (List Art59p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 59) "1"
+    "利用我国生物资源开展国际科学研究合作，应当依法取得批准。").literalModel
+    "利用我国生物资源开展国际科学研究合作应当依法取得批准。"
+    "对应第59条第1款。"
+    [.approveBioresourceCooperation]
+
+@[legal_model] def art59p1Mapping : LegalModel.EnumerationMapping art59p1Scope :=
+  art59p1Scope.mapSingle "利用我国生物资源开展国际科学研究合作，应当依法取得批准。"
+
+@[norm_projection] def art59p1Projection :
+    LegalModel.EnumerationProjection art59p1Scope :=
+  art59p1Mapping.statement .duty "利用我国生物资源开展国际科学研究合作的单位"
+    (decode := art59p1Mapping.decodeExact
+      "应当依法取得批准"
+      "利用我国生物资源开展国际科学研究合作，应当依法取得批准。")
+
+/-- 第59条第2款：保证中方单位及其研究人员全过程实质性参与并依法分享权益。 -/
+@[legal_model, legal_non_action] inductive Art59p2Clause where
+  | ensureChineseParticipationAndSharing
+  deriving DecidableEq, Repr
+
+@[legal_model] def art59p2Scope : LegalModel (List Art59p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_018", "2024-04-26"⟩ (.ordinary 59) "2"
+    "利用我国人类遗传资源和生物资源开展国际科学研究合作，应当保证中方单位及其研究人员全过程、实质性地参与研究，依法分享相关权益。").literalModel
+    "利用我国人类遗传资源和生物资源开展国际科研合作应当保证中方全过程实质参与并依法分享权益。"
+    "对应第59条第2款。"
+    [.ensureChineseParticipationAndSharing]
+
+@[legal_model] def art59p2Mapping : LegalModel.EnumerationMapping art59p2Scope :=
+  art59p2Scope.mapSingle
+    "利用我国人类遗传资源和生物资源开展国际科学研究合作，应当保证中方单位及其研究人员全过程、实质性地参与研究，依法分享相关权益。"
+
+@[norm_projection] def art59p2Projection :
+    LegalModel.EnumerationProjection art59p2Scope :=
+  art59p2Mapping.statement .duty "利用我国人类遗传资源和生物资源开展国际科学研究合作的单位"
+    (decode := art59p2Mapping.decodeExact
+      "应当保证中方单位及其研究人员全过程、实质性地参与研究，依法分享相关权益"
+      "利用我国人类遗传资源和生物资源开展国际科学研究合作，应当保证中方单位及其研究人员全过程、实质性地参与研究，依法分享相关权益。")
 
 end CnLaw.Semantics.Biosecurity.Regime

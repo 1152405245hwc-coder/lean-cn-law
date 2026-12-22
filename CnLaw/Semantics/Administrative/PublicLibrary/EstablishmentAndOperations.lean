@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -366,5 +367,270 @@ example :
       [(15, "1"), (15, "1.1"), (15, "1.2"), (15, "1.3"), (15, "1.4"), (15, "1.5"),
        (15, "1.6"), (16, "1"), (17, "1"), (20, "1"), (20, "2"), (20, "3"),
        (24, "1"), (24, "2"), (28, "1"), (28, "2"), (29, "2")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第 15–17、20、24、28–29 条） -/
+
+/-- 第 15–17、20、24、28–29 条规范分句与设立条件列举项。 -/
+@[legal_model, legal_non_action] inductive LibraryOpsClause where
+  | art15Para1SetupStem
+  | art15Para1Item1Charter
+  | art15Para1Item2Site
+  | art15Para1Item3Resources
+  | art15Para1Item4Staff
+  | art15Para1Item5Finance
+  | art15Para1Item6Safety
+  | art16Para1CharterContents
+  | art17Para1Registration
+  | art20Para1CommonNaming
+  | art20Para2FounderNaming
+  | art20Para3NamingLimits
+  | art24Para1GeneralCollect
+  | art24Para1LocalCollect
+  | art24Para2CollectLawful
+  | art28Para1Preserve
+  | art28Para1NoArbitraryDisposal
+  | art28Para1DisposalCompliance
+  | art28Para2FireTheftFacilities
+  | art28Para2SpecialProtection
+  | art29Para1Maintenance
+  | art29Para2NoUnrelatedBusiness
+  deriving DecidableEq, Repr
+
+@[legal_model] def art15Para1StemModel : LegalModel (List LibraryOpsClause) :=
+  requirements.reading.source.literalModel
+    "设立公共图书馆应当具备六项法定基本条件。"
+    "仅核对第 15 条第 1 款统领句。"
+    [.art15Para1SetupStem]
+@[legal_model] def art15Para1StemMap : LegalModel.EnumerationMapping art15Para1StemModel :=
+  art15Para1StemModel.mapSingleExplicit "设立公共图书馆应当具备下列条件" [.art15Para1SetupStem]
+@[norm_projection] def art15Para1StemProjection : LegalModel.EnumerationProjection art15Para1StemModel :=
+  art15Para1StemMap.statement .duty "设立公共图书馆的主体"
+    (decode := art15Para1StemMap.decodeExact
+      "具备下列条件：章程；固定的馆址；与其功能相适应的馆舍面积、阅览座席、文献信息和设施设备；与其功能、馆藏规模等相适应的工作人员；必要的办馆资金和稳定的运行经费来源；安全保障设施、制度及应急预案"
+      "设立公共图书馆应当具备下列条件")
+    (prerequisites := ["设立公共图书馆"])
+
+@[legal_model] def art15Para1ItemsModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 15) "1"
+    "设立公共图书馆应当具备下列条件：\n（一）章程；\n（二）固定的馆址；\n（三）与其功能相适应的馆舍面积、阅览座席、文献信息和设施设备；\n（四）与其功能、馆藏规模等相适应的工作人员；\n（五）必要的办馆资金和稳定的运行经费来源；\n（六）安全保障设施、制度及应急预案。").literalModel
+    "第 15 条第 1 款六项公共图书馆设立条件全文。"
+    "核对第 15 条第 1 款六项条件全文。"
+    [.art15Para1Item1Charter, .art15Para1Item2Site, .art15Para1Item3Resources,
+     .art15Para1Item4Staff, .art15Para1Item5Finance, .art15Para1Item6Safety]
+@[legal_model] def art15Para1ItemsMap : LegalModel.EnumerationMapping art15Para1ItemsModel :=
+  art15Para1ItemsModel.mapAtoms [
+    ("（一）章程", .art15Para1Item1Charter),
+    ("（二）固定的馆址", .art15Para1Item2Site),
+    ("（三）与其功能相适应的馆舍面积、阅览座席、文献信息和设施设备", .art15Para1Item3Resources),
+    ("（四）与其功能、馆藏规模等相适应的工作人员", .art15Para1Item4Staff),
+    ("（五）必要的办馆资金和稳定的运行经费来源", .art15Para1Item5Finance),
+    ("（六）安全保障设施、制度及应急预案", .art15Para1Item6Safety)
+  ]
+
+@[legal_model] def art16Para1Model : LegalModel (List LibraryOpsClause) :=
+  matters.reading.source.literalModel
+    "公共图书馆章程应当包括名称、馆址、办馆宗旨、业务范围、管理制度及有关规则、终止程序和剩余财产处理方案等事项。"
+    "仅核对第 16 条第 1 款。"
+    [.art16Para1CharterContents]
+@[legal_model] def art16Para1Map : LegalModel.EnumerationMapping art16Para1Model :=
+  art16Para1Model.mapSingleExplicit "公共图书馆章程应当包括名称、馆址、办馆宗旨、业务范围、管理制度及有关规则、终止程序和剩余财产的处理方案等事项"
+  [.art16Para1CharterContents]
+@[norm_projection] def art16Para1Projection : LegalModel.EnumerationProjection art16Para1Model :=
+  art16Para1Map.statement .duty "公共图书馆"
+    (decode := art16Para1Map.decodeExact
+      "章程应当包括名称、馆址、办馆宗旨、业务范围、管理制度及有关规则、终止程序和剩余财产的处理方案等事项"
+      "公共图书馆章程应当包括名称、馆址、办馆宗旨、业务范围、管理制度及有关规则、终止程序和剩余财产的处理方案等事项")
+
+@[legal_model] def art17Para1Model : LegalModel (List LibraryOpsClause) :=
+  occasions.reading.source.literalModel
+    "公共图书馆设立、变更、终止应当按照国家有关规定办理登记手续。"
+    "仅核对第 17 条第 1 款。"
+    [.art17Para1Registration]
+@[legal_model] def art17Para1Map : LegalModel.EnumerationMapping art17Para1Model :=
+  art17Para1Model.mapSingleExplicit "公共图书馆的设立、变更、终止应当按照国家有关规定办理登记手续" [.art17Para1Registration]
+@[norm_projection] def art17Para1Projection : LegalModel.EnumerationProjection art17Para1Model :=
+  art17Para1Map.statement .procedure "公共图书馆"
+    (decode := art17Para1Map.decodeExact
+      "设立、变更、终止应当按照国家有关规定办理登记手续"
+      "公共图书馆的设立、变更、终止应当按照国家有关规定办理登记手续")
+
+@[legal_model] def art20Para1Model : LegalModel (List LibraryOpsClause) :=
+  commonTargets.reading.source.literalModel
+    "公共图书馆可以以捐赠者姓名、名称命名文献信息专藏或者专题活动。"
+    "仅核对第 20 条第 1 款。"
+    [.art20Para1CommonNaming]
+@[legal_model] def art20Para1Map : LegalModel.EnumerationMapping art20Para1Model :=
+  art20Para1Model.mapSingleExplicit "公共图书馆可以以捐赠者姓名、名称命名文献信息专藏或者专题活动" [.art20Para1CommonNaming]
+@[norm_projection] def art20Para1Projection : LegalModel.EnumerationProjection art20Para1Model :=
+  art20Para1Map.statement .permission "公共图书馆"
+    (decode := art20Para1Map.decodeExact
+      "以捐赠者姓名、名称命名文献信息专藏或者专题活动"
+      "公共图书馆可以以捐赠者姓名、名称命名文献信息专藏或者专题活动")
+
+@[legal_model] def art20Para2Model : LegalModel (List LibraryOpsClause) :=
+  additionalTargets.reading.source.literalModel
+    "公民、法人和其他组织设立的公共图书馆可以以捐赠者姓名、名称命名馆、馆舍或其他设施。"
+    "仅核对第 20 条第 2 款。"
+    [.art20Para2FounderNaming]
+@[legal_model] def art20Para2Map : LegalModel.EnumerationMapping art20Para2Model :=
+  art20Para2Model.mapSingleExplicit "公民、法人和其他组织设立的公共图书馆，可以以捐赠者的姓名、名称命名公共图书馆、公共图书馆馆舍或者其他设施" [.art20Para2FounderNaming]
+@[norm_projection] def art20Para2Projection : LegalModel.EnumerationProjection art20Para2Model :=
+  art20Para2Map.statement .permission "公民、法人和其他组织设立的公共图书馆"
+    (decode := art20Para2Map.decodeExact
+      "以捐赠者的姓名、名称命名公共图书馆、公共图书馆馆舍或者其他设施"
+      "公民、法人和其他组织设立的公共图书馆，可以以捐赠者的姓名、名称命名公共图书馆、公共图书馆馆舍或者其他设施")
+
+@[legal_model] def art20Para3Model : LegalModel (List LibraryOpsClause) :=
+  naming.reading.source.literalModel
+    "以捐赠者姓名、名称命名应当守法并符合国家利益、社会公共利益及公序良俗。"
+    "仅核对第 20 条第 3 款。"
+    [.art20Para3NamingLimits]
+@[legal_model] def art20Para3Map : LegalModel.EnumerationMapping art20Para3Model :=
+  art20Para3Model.mapSingleExplicit "以捐赠者姓名、名称命名应当遵守有关法律、行政法规的规定，符合国家利益和社会公共利益，遵循公序良俗" [.art20Para3NamingLimits]
+@[norm_projection] def art20Para3Projection : LegalModel.EnumerationProjection art20Para3Model :=
+  art20Para3Map.statement .duty "以捐赠者姓名、名称命名的公共图书馆"
+    (decode := art20Para3Map.decodeExact
+      "遵守有关法律、行政法规的规定，符合国家利益和社会公共利益，遵循公序良俗"
+      "以捐赠者姓名、名称命名应当遵守有关法律、行政法规的规定，符合国家利益和社会公共利益，遵循公序良俗")
+
+@[legal_model] def art24Para1GeneralModel : LegalModel (List LibraryOpsClause) :=
+  collecting.reading.source.literalModel
+    "公共图书馆应当根据办馆宗旨和服务对象需求广泛收集文献信息。"
+    "仅核对第 24 条第 1 款前段一般收集义务。"
+    [.art24Para1GeneralCollect]
+@[legal_model] def art24Para1GeneralMap : LegalModel.EnumerationMapping art24Para1GeneralModel :=
+  art24Para1GeneralModel.mapSingleExplicit "公共图书馆应当根据办馆宗旨和服务对象的需求，广泛收集文献信息" [.art24Para1GeneralCollect]
+@[norm_projection] def art24Para1GeneralProjection : LegalModel.EnumerationProjection art24Para1GeneralModel :=
+  art24Para1GeneralMap.statement .duty "公共图书馆"
+    (decode := art24Para1GeneralMap.decodeExact
+      "根据办馆宗旨和服务对象的需求，广泛收集文献信息"
+      "公共图书馆应当根据办馆宗旨和服务对象的需求，广泛收集文献信息")
+
+@[legal_model] def art24Para1LocalModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 24) "1"
+    "政府设立的公共图书馆还应当系统收集地方文献信息，保存和传承地方文化。").literalModel
+    "政府设立的公共图书馆还应当系统收集地方文献信息，保存和传承地方文化。"
+    "仅核对第 24 条第 1 款后段地方文献收集义务。"
+    [.art24Para1LocalCollect]
+@[legal_model] def art24Para1LocalMap : LegalModel.EnumerationMapping art24Para1LocalModel :=
+  art24Para1LocalModel.mapSingleExplicit "政府设立的公共图书馆还应当系统收集地方文献信息，保存和传承地方文化" [.art24Para1LocalCollect]
+@[norm_projection] def art24Para1LocalProjection : LegalModel.EnumerationProjection art24Para1LocalModel :=
+  art24Para1LocalMap.statement .duty "政府设立的公共图书馆"
+    (decode := art24Para1LocalMap.decodeExact
+      "系统收集地方文献信息，保存和传承地方文化"
+      "政府设立的公共图书馆还应当系统收集地方文献信息，保存和传承地方文化")
+
+@[legal_model] def art24Para2Model : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 24) "2"
+    "文献信息的收集应当遵守有关法律、行政法规的规定。").literalModel
+    "文献信息的收集应当遵守有关法律、行政法规的规定。"
+    "仅核对第 24 条第 2 款。"
+    [.art24Para2CollectLawful]
+@[legal_model] def art24Para2Map : LegalModel.EnumerationMapping art24Para2Model :=
+  art24Para2Model.mapSingleExplicit "文献信息的收集应当遵守有关法律、行政法规的规定" [.art24Para2CollectLawful]
+@[norm_projection] def art24Para2Projection : LegalModel.EnumerationProjection art24Para2Model :=
+  art24Para2Map.statement .duty "文献信息的收集"
+    (decode := art24Para2Map.decodeExact
+      "遵守有关法律、行政法规的规定"
+      "文献信息的收集应当遵守有关法律、行政法规的规定")
+
+@[legal_model] def art28Para1PreserveModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 28) "1"
+    "公共图书馆应当妥善保存馆藏文献信息，不得随意处置").literalModel
+    "公共图书馆应当妥善保存馆藏文献信息，不得随意处置。"
+    "仅核对第 28 条第 1 款妥善保存义务分句。"
+    [.art28Para1Preserve]
+@[legal_model] def art28Para1PreserveMap : LegalModel.EnumerationMapping art28Para1PreserveModel :=
+  art28Para1PreserveModel.mapSingleExplicit "公共图书馆应当妥善保存馆藏文献信息" [.art28Para1Preserve]
+@[norm_projection] def art28Para1PreserveProjection : LegalModel.EnumerationProjection art28Para1PreserveModel :=
+  art28Para1PreserveMap.statement .duty "公共图书馆"
+    (decode := art28Para1PreserveMap.decodeExact
+      "妥善保存馆藏文献信息，不得随意处置"
+      "公共图书馆应当妥善保存馆藏文献信息")
+
+@[legal_model] def art28Para1ProhibitModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 28) "1"
+    "不得随意处置").literalModel
+    "公共图书馆不得随意处置馆藏文献信息。"
+    "仅核对第 28 条第 1 款禁止随意处置分句。"
+    [.art28Para1NoArbitraryDisposal]
+@[legal_model] def art28Para1ProhibitMap : LegalModel.EnumerationMapping art28Para1ProhibitModel :=
+  art28Para1ProhibitModel.mapSingleExplicit "不得随意处置" [.art28Para1NoArbitraryDisposal]
+@[norm_projection] def art28Para1ProhibitProjection : LegalModel.EnumerationProjection art28Para1ProhibitModel :=
+  art28Para1ProhibitMap.statement .prohibition "公共图书馆"
+    (decode := art28Para1ProhibitMap.decodeExact "随意处置馆藏文献信息" "不得随意处置")
+    (exceptions := ["确需处置的，应当遵守国务院文化主管部门有关处置文献信息的规定"])
+
+@[legal_model] def art28Para1ComplyModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 28) "1"
+    "确需处置的，应当遵守国务院文化主管部门有关处置文献信息的规定。").literalModel
+    "确需处置馆藏文献信息的，应当遵守国务院文化主管部门有关规定。"
+    "仅核对第 28 条第 1 款确需处置义务分句。"
+    [.art28Para1DisposalCompliance]
+@[legal_model] def art28Para1ComplyMap : LegalModel.EnumerationMapping art28Para1ComplyModel :=
+  art28Para1ComplyModel.mapSingleExplicit "确需处置的，应当遵守国务院文化主管部门有关处置文献信息的规定" [.art28Para1DisposalCompliance]
+@[norm_projection] def art28Para1ComplyProjection : LegalModel.EnumerationProjection art28Para1ComplyModel :=
+  art28Para1ComplyMap.statement .duty "公共图书馆"
+    (decode := art28Para1ComplyMap.decodeExact
+      "遵守国务院文化主管部门有关处置文献信息的规定"
+      "确需处置的，应当遵守国务院文化主管部门有关处置文献信息的规定")
+    (prerequisites := ["确需处置馆藏文献信息"])
+
+@[legal_model] def art28Para2FacilitiesModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 28) "2"
+    "公共图书馆应当配备防火、防盗等设施").literalModel
+    "公共图书馆应当配备防火、防盗等设施。"
+    "仅核对第 28 条第 2 款防火防盗设施分句。"
+    [.art28Para2FireTheftFacilities]
+@[legal_model] def art28Para2FacilitiesMap : LegalModel.EnumerationMapping art28Para2FacilitiesModel :=
+  art28Para2FacilitiesModel.mapSingleExplicit "公共图书馆应当配备防火、防盗等设施" [.art28Para2FireTheftFacilities]
+@[norm_projection] def art28Para2FacilitiesProjection : LegalModel.EnumerationProjection art28Para2FacilitiesModel :=
+  art28Para2FacilitiesMap.statement .duty "公共图书馆"
+    (decode := art28Para2FacilitiesMap.decodeExact
+      "配备防火、防盗等设施"
+      "公共图书馆应当配备防火、防盗等设施")
+
+@[legal_model] def art28Para2SpecialModel : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 28) "2"
+    "并按照国家有关规定和标准对古籍和其他珍贵、易损文献信息采取专门的保护措施，确保安全。").literalModel
+    "公共图书馆应当按国家有关规定和标准对古籍及其他珍贵易损文献采取专门保护措施。"
+    "仅核对第 28 条第 2 款专门保护措施分句。"
+    [.art28Para2SpecialProtection]
+@[legal_model] def art28Para2SpecialMap : LegalModel.EnumerationMapping art28Para2SpecialModel :=
+  art28Para2SpecialModel.mapSingleExplicit "并按照国家有关规定和标准对古籍和其他珍贵、易损文献信息采取专门的保护措施，确保安全" [.art28Para2SpecialProtection]
+@[norm_projection] def art28Para2SpecialProjection : LegalModel.EnumerationProjection art28Para2SpecialModel :=
+  art28Para2SpecialMap.statement .duty "公共图书馆"
+    (decode := art28Para2SpecialMap.decodeExact
+      "对古籍和其他珍贵、易损文献信息采取专门的保护措施，确保安全"
+      "并按照国家有关规定和标准对古籍和其他珍贵、易损文献信息采取专门的保护措施，确保安全")
+    (prerequisites := ["按照国家有关规定和标准"])
+
+@[legal_model] def art29Para1Model : LegalModel (List LibraryOpsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_067", "2018-10-26"⟩ (.ordinary 29) "1"
+    "公共图书馆应当定期对其设施设备进行检查维护，确保正常运行。").literalModel
+    "公共图书馆应当定期对其设施设备进行检查维护，确保正常运行。"
+    "仅核对第 29 条第 1 款。"
+    [.art29Para1Maintenance]
+@[legal_model] def art29Para1Map : LegalModel.EnumerationMapping art29Para1Model :=
+  art29Para1Model.mapSingleExplicit "公共图书馆应当定期对其设施设备进行检查维护，确保正常运行" [.art29Para1Maintenance]
+@[norm_projection] def art29Para1Projection : LegalModel.EnumerationProjection art29Para1Model :=
+  art29Para1Map.statement .duty "公共图书馆"
+    (decode := art29Para1Map.decodeExact
+      "定期对其设施设备进行检查维护，确保正常运行"
+      "公共图书馆应当定期对其设施设备进行检查维护，确保正常运行")
+    (proceduralTiming := some "定期")
+
+@[legal_model] def art29Para2Model : LegalModel (List LibraryOpsClause) :=
+  unrelatedBusiness.reading.source.literalModel
+    "公共图书馆的设施设备场地不得用于与其服务无关的商业经营活动。"
+    "仅核对第 29 条第 2 款。"
+    [.art29Para2NoUnrelatedBusiness]
+@[legal_model] def art29Para2Map : LegalModel.EnumerationMapping art29Para2Model :=
+  art29Para2Model.mapSingleExplicit "公共图书馆的设施设备场地不得用于与其服务无关的商业经营活动" [.art29Para2NoUnrelatedBusiness]
+@[norm_projection] def art29Para2Projection : LegalModel.EnumerationProjection art29Para2Model :=
+  art29Para2Map.statement .prohibition "公共图书馆"
+    (decode := art29Para2Map.decodeExact
+      "将设施设备场地用于与其服务无关的商业经营活动"
+      "公共图书馆的设施设备场地不得用于与其服务无关的商业经营活动")
 
 end CnLaw.Semantics.PublicLibrary.EstablishmentAndOperations

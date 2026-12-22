@@ -27,11 +27,13 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from repo_rsi_digest import DRAFT_DEPENDENCY_RE, _iter_pr_comments, declares_draft_reservation
+
 DEFAULT_REPO = "lean-cn-law/lean-cn-law"
 API_BASE = "https://api.github.com"
 
 DEFAULT_GREEN_HOURS = 4.0
-DEFAULT_STALE_HOURS = 24.0
+DEFAULT_STALE_HOURS = 6.0
 DEFAULT_RENUDGE_HOURS = 72.0
 DEFAULT_MAX_COMMENTS = 10
 
@@ -45,17 +47,20 @@ VALID_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 VALID_REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 HEX_SHA_RE = re.compile(r"^[0-9a-fA-F]{8,40}$")
 
-# Case-insensitive opt-out markers checked across labels, title, and visible body.
+# Case-insensitive opt-out markers checked across labels, title, visible body, and non-bot comments.
 OPT_OUT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("DO NOT MERGE", re.compile(r"(?<![A-Za-z0-9])do[\s-]+not[\s-]+merge(?![A-Za-z0-9])", re.IGNORECASE)),
-    ("保留草稿", re.compile(r"保留草稿|勿接管|负控")),
     ("do not take over", re.compile(
         r"(?<![A-Za-z0-9])do[\s-]+not[\s-]+(?:take[\s-]*over|(?:mark[\s-]+)?ready)(?![A-Za-z0-9])",
         re.IGNORECASE,
     )),
     ("WIP", re.compile(r"(?<![A-Za-z0-9])wip(?![A-Za-z0-9])", re.IGNORECASE)),
-    ("negative control", re.compile(r"(?<![A-Za-z0-9])negative[\s-]+control(?![A-Za-z0-9])", re.IGNORECASE)),
+    ("negative control", re.compile(r"(?<![A-Za-z0-9])negative[\s_-]+control(?![A-Za-z0-9])", re.IGNORECASE)),
     ("keep-draft", re.compile(r"(?<![A-Za-z0-9])keep[\s-]+draft(?![A-Za-z0-9])", re.IGNORECASE)),
+    ("负控", re.compile(r"负控")),
+    ("请勿接管", re.compile(r"(?:请)?勿接管|开发中勿")),
+    ("保留草稿", re.compile(r"保留草稿")),
+    ("waiting for dependency", DRAFT_DEPENDENCY_RE),
 )
 
 BOT_LOGINS: frozenset[str] = frozenset(
@@ -99,6 +104,10 @@ query($owner: String!, $name: String!, $cursor: String) {
               }
             }
           }
+        }
+        reviews(last: 50) {
+          pageInfo { hasPreviousPage }
+          nodes { state body author { login __typename } }
         }
         comments(last: 100) {
           pageInfo { hasPreviousPage }
@@ -160,17 +169,6 @@ def _extract_labels(pr: dict[str, Any]) -> list[str]:
     return labels
 
 
-def _extract_comments(pr: dict[str, Any]) -> list[dict[str, Any]]:
-    raw = pr.get("comments")
-    if isinstance(raw, dict):
-        nodes = raw.get("nodes") or []
-    elif isinstance(raw, list):
-        nodes = raw
-    else:
-        nodes = []
-    return [c for c in nodes if isinstance(c, dict)]
-
-
 def _is_bot_author(author: Any) -> bool:
     if not isinstance(author, dict):
         return False
@@ -183,8 +181,13 @@ def _is_bot_author(author: Any) -> bool:
     return False
 
 
-def detect_opt_out(title: str, body: str, labels: list[str]) -> str | None:
-    """Return the first matched opt-out signal across labels, title, and visible body."""
+def detect_opt_out(
+    title: str,
+    body: str,
+    labels: list[str],
+    comments: list[dict[str, Any]] | None = None,
+) -> str | None:
+    """Return the first matched opt-out signal across labels, title, visible body, and non-bot comments."""
     for label in labels:
         for rule_name, pattern in OPT_OUT_PATTERNS:
             if pattern.search(label):
@@ -196,6 +199,15 @@ def detect_opt_out(title: str, body: str, labels: list[str]) -> str | None:
     for rule_name, pattern in OPT_OUT_PATTERNS:
         if pattern.search(visible_body):
             return f"body:{rule_name}"
+    for comment in comments or ():
+        if not isinstance(comment, dict) or not declares_draft_reservation(comment):
+            continue
+        # Preserve the existing diagnostic names without using them as the gate.
+        visible_comment = HTML_COMMENT_RE.sub(" ", comment["body"])
+        for rule_name, pattern in OPT_OUT_PATTERNS:
+            if pattern.search(visible_comment):
+                return f"comment:{rule_name}"
+        return "comment:reserved"
     return None
 
 
@@ -291,6 +303,7 @@ def build_nudge_comment(
     renudge_str = format_hours(renudge_hours)
     greeting = f"@{author} 您好" if VALID_LOGIN_RE.fullmatch(author or "") else "您好"
     agents_url = f"https://github.com/{repo}/blob/main/AGENTS.md"
+    relay_url = f"https://github.com/{repo}/blob/main/.agents/skills/lean-cn-law-pr-repair/maintainer-finish.md"
 
     if trigger == "ci_green":
         reason_line = (
@@ -333,15 +346,17 @@ def build_nudge_comment(
         f"- **当前状态 / Current status**：{ci_text}；{merge_text}。",
         (
             f"- **下一步操作 / Next step**：依据 [`AGENTS.md`]({agents_url}) 第四条第 2 款，"
-            "提醒仅依据时间与检查状态，不表示作者未回复，也不授权接管。维护者尊重草稿状态，**不会自动审查或合入仍处于 Draft 状态的 PR**。"
-            "如本次改动已完工、准备进入独立审查，请点击页面下方的 **Ready for review** 按钮，或在终端执行："
+            "本提醒仅依据时间与检查状态触发，不表示作者未回复，本身也不授权接管。"
+            "若未声明保留且经维护者核实连续超过 **6 小时**无作者提交与回复，"
+            f"维护者可按[维护者 6 小时接力代修规范]({relay_url})接力补齐、转为 Ready 并交由未参与代修的独立审查者复审合入（完整保留原作者署名）。"
+            "如本次改动已完工、准备自行送审，请点击页面下方的 **Ready for review** 按钮，或在终端执行："
         ),
         "  ```sh",
         f"  gh pr ready {number}",
         "  ```",
         (
-            "- **若仍在开发中 / Still in progress**：如果本 PR 尚未完工、暂不送审，"
-            "只需在标题或正文中注明 `保留草稿`、`WIP`、`DO NOT MERGE` 或 `keep-draft`（或添加同名标签），即可关闭后续提醒。"
+            "- **若刻意保留草稿 / Keep as reserved draft**：如果本 PR 仍在开发中或专作负控验证、暂不希望触发提醒或维护者接力，"
+            "只需在标题、正文、标签或评论中注明 `保留草稿`、`请勿接管`、`负控`、`WIP`、`DO NOT MERGE` 或 `keep-draft` 即可。"
         ),
         "",
         f"<sub>自动化提醒：同一提交仅发送一次；仅当推送新提交且距上次提醒满 {renudge_str} 小时后才会再次检查。</sub>",
@@ -396,7 +411,12 @@ def evaluate_draft_pr(
     title = str(pr.get("title") or "")
     body = str(pr.get("body") or "")
     labels = _extract_labels(pr)
-    opt_out = detect_opt_out(title, body, labels)
+    comments, comments_complete = _iter_pr_comments(pr.get("comments"))
+    reviews, reviews_complete = _iter_pr_comments(pr.get("reviews"))
+    opt_out = detect_opt_out(title, body, labels, comments=comments)
+    # Reviews can reserve a Draft, but are never reminder receipts.
+    if opt_out is None and any(declares_draft_reservation(r) for r in reviews):
+        opt_out = "review:reserved"
     if opt_out is not None:
         return DraftNudgeDecision(
             number=number,
@@ -406,6 +426,14 @@ def evaluate_draft_pr(
             action="skip",
             reason="opt_out",
             detail=f"Matched opt-out guard ({opt_out})",
+            mergeable=mergeable,
+        )
+
+    if comments_complete is not True or reviews_complete is not True:
+        return DraftNudgeDecision(
+            number=number, url=url, author=author, head_sha8="", action="skip",
+            reason="incomplete_history",
+            detail="Cannot rule out a reservation in missing comments or reviews",
             mergeable=mergeable,
         )
 
@@ -447,7 +475,6 @@ def evaluate_draft_pr(
             mergeable=mergeable,
         )
 
-    comments = _extract_comments(pr)
     prior_nudge = find_latest_nudge(comments)
     if prior_nudge is not None:
         prev_sha, prev_at = prior_nudge

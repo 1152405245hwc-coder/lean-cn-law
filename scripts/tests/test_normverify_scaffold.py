@@ -105,17 +105,8 @@ class NormVerifyScaffoldInspectTests(unittest.TestCase):
         self.assertEqual(leg["effectiveDate"], "2023-03-15")
 
     def test_fail_closed_source_resolution_rejects_partial_excerpts_missing_and_tampered_digests(self) -> None:
-        # Partial corpus excerpts in `corpus/manifest.json` MUST be rejected fail-closed
-        with self.assertRaisesRegex(scaffold.SourceResolutionError, "partial excerpt"):
-            scaffold.resolve_official_articles("cn_08_001", [1])
-        with self.assertRaisesRegex(scaffold.SourceResolutionError, "Fail-closed"):
-            scaffold.resolve_official_articles("cn_03_010", [56])
-
-        # Mirror-only law without pinned corpus text MUST fail closed unless --source-file is passed
-        with self.assertRaisesRegex(scaffold.SourceResolutionError, "no SHA-256-pinned complete official text"):
-            scaffold.resolve_official_articles("cn_02_001", [85])
-
-        # Tampered SHA-256 in a synthetic corpus root MUST fail closed
+        # Use a self-contained synthetic corpus root so onboarding all 300/300 statutes into
+        # live `corpus/national/` never invalidates fail-closed negative-control tests.
         with tempfile.TemporaryDirectory() as tmp:
             tmp_root = Path(tmp)
             (tmp_root / "corpus/constitution-history").mkdir(parents=True)
@@ -123,6 +114,29 @@ class NormVerifyScaffoldInspectTests(unittest.TestCase):
             (tmp_root / "reports").mkdir(parents=True)
             art_file = tmp_root / "corpus/constitution-history/edition-2018.txt"
             art_file.write_text("第一条 中华人民共和国是社会主义国家。\n", encoding="utf-8", newline="\n")
+            partial_file = tmp_root / "corpus/partial_excerpt.md"
+            partial_text = "# 中华人民共和国刑法（节选）\n\n第一条 为了惩罚犯罪，保护人民，制定本法。\n"
+            partial_file.write_text(partial_text, encoding="utf-8", newline="\n")
+            partial_sha = hashlib.sha256(partial_text.encode("utf-8")).hexdigest()
+            (tmp_root / "corpus/manifest.json").write_text(
+                json.dumps(
+                    {
+                        "corpora": [
+                            {
+                                "id": "cn_08_001",
+                                "title_zh": "中华人民共和国刑法",
+                                "norm_level": "nationalLaw",
+                                "local_file": "corpus/partial_excerpt.md",
+                                "sha256": partial_sha,
+                                "amended_date": "2023-12-29",
+                                "effective_date": "2024-03-01",
+                            }
+                        ],
+                        "historical_editions": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
             bad_sha = "0" * 64
             (tmp_root / "corpus/constitution-history/sources.json").write_text(
                 json.dumps(
@@ -187,12 +201,47 @@ class NormVerifyScaffoldInspectTests(unittest.TestCase):
                                 "article_count": 1,
                                 "paragraph_count": 1,
                                 "is_unnumbered_body": False,
-                            }
+                            },
+                            {
+                                "law_id": "cn_08_001",
+                                "module": "CnLawNational.S.Criminal.S001",
+                                "department_en": "Criminal",
+                                "serial": 1,
+                                "title_zh": "中华人民共和国刑法",
+                                "mirror_path": "刑法",
+                                "sha256": "e" * 64,
+                                "effective_date": "2024-03-01",
+                                "article_count": 505,
+                                "paragraph_count": 800,
+                                "is_unnumbered_body": False,
+                            },
+                            {
+                                "law_id": "cn_02_001",
+                                "module": "CnLawNational.S.Constitutional.S001",
+                                "department_en": "Constitutional",
+                                "serial": 1,
+                                "title_zh": "中华人民共和国地方各级人民代表大会和地方各级人民政府组织法",
+                                "mirror_path": "宪法相关法/地方组织法",
+                                "sha256": "d" * 64,
+                                "effective_date": "2022-03-12",
+                                "article_count": 90,
+                                "paragraph_count": 180,
+                                "is_unnumbered_body": False,
+                            },
                         ]
                     }
                 ),
                 encoding="utf-8",
             )
+            # Partial corpus excerpt in `corpus/manifest.json` MUST be rejected fail-closed
+            with self.assertRaisesRegex(scaffold.SourceResolutionError, "partial excerpt"):
+                scaffold.resolve_official_articles("cn_08_001", [1], root=tmp_root)
+
+            # Mirror-only law without pinned corpus text MUST fail closed unless --source-file is passed
+            with self.assertRaisesRegex(scaffold.SourceResolutionError, "no SHA-256-pinned complete official text"):
+                scaffold.resolve_official_articles("cn_02_001", [85], root=tmp_root)
+
+            # Tampered SHA-256 in a synthetic corpus root MUST fail closed
             with self.assertRaisesRegex(scaffold.SourceResolutionError, "(?:SHA-256|digest mismatch)"):
                 scaffold.resolve_official_articles("cn_01_001", [1], root=tmp_root)
 

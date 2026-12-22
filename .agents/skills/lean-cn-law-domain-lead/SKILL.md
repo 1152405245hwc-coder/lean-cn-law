@@ -35,7 +35,7 @@ description: "部门法与单部法律负责人日常统筹（处理本部门 Is
    - 将零散条文聚合为有清晰法理边界的**整章、整法、司法解释联动或同类缺陷合批卡片**（单张卡片覆盖 1 个连贯专题或 3–6 条关联高优线索），避免诱发单条微 PR；
    - 在 Project #1 为每张卡片补全 `Department`、`Track`、`Skill Track`（`Legal Review` / `Lean Engineering` / `Cross-Disciplinary` / `Domain Lead`）与清晰的验收边界，并主动配置 `Assignees`（命令行参考 [`docs/developer-guide.md`](../../../docs/developer-guide.md)「GitHub Projects CLI」）。
 3. **周期跟进与防卡顿**：
-   - 每周巡检本部门 `In Progress / 进行中` 卡片：对超过 7–14 天无提交或无评论的卡片，先礼貌询问进展，经贡献者确认无暇继续并获授权后释放 `Assignees` 回退为 `Todo / 待认领`，绝不强行接管仍在推进的 `Draft` PR；待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后再更新为 `Done / 已完成`（注意 `triage-and-label.yml` 的 `archive-done` 任务每 30 分钟会自动归档 `Done` 卡片，勿在仍有未决复核项时提前置为 `Done`）；
+   - 定期巡检本部门 `In Progress / 进行中` 卡片与关联开放 PR：对超过 6 小时无作者跟进的阻塞 Ready PR 或未明确声明保留的静默 `Draft` PR，直接协调或交由维护者按[维护者 6 小时接力代修规范](../lean-cn-law-pr-repair/maintainer-finish.md)接力补齐、转 Ready 并送独立复审合入（明确标注保留或仍在活跃推进的 `Draft` 绝不强行接管）；对无关联 PR 且超过 7–14 天无进展的看板认领卡，先礼貌询问并在确认无暇继续后释放 `Assignees` 回退为 `Todo / 待认领`。待法学复核的卡片切换为 `Legal Review / 待法学复核`，合入完成且验收与待决事项均已处理后再更新为 `Done / 已完成`（注意 `triage-and-label.yml` 的 `archive-done` 任务每 30 分钟会自动归档 `Done` 卡片，勿在仍有未决复核项时提前置为 `Done`）；
    - 将需要法学把关的条目贴上 `needs-legal-review`，仅将影响公开定性、跨部门路线方向或需维护者团队共同裁断的重大事项贴上 `needs-owner-decision`（兼容既有标签名，由全体 Maintainer 与负责人共同决策，而非单点丢给某一位 Owner）；
    - **新人欢迎与分阶段正反馈（按需加载）**：当社区成员在本部门完成认领、复核或 PR 时，按需读取 [`../lean-cn-law-start/contributor-feedback-loop.md`](../lean-cn-law-start/contributor-feedback-loop.md) 对应阶段在对话中给予回执与共治引导（绝不写入源码、PR 审查结论或第三节《致资深法学顾问书面评审简报》）。
 4. **月度轮换与无损交接**：
@@ -79,7 +79,7 @@ description: "部门法与单部法律负责人日常统筹（处理本部门 Is
    - [ ] 备选修改方向（“[1 句拟议修法/解释案文]”）在体系上是否存在副作用？
 ```
 
-### 4. 顾问反馈回流闭环
-- 收到资深顾问的书面批注或口头反馈后，AI 负责将其整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）。未获许可的原件和个人信息不公开。
-- 按[复核台账说明](../../../docs/review/README.md)记录获准公开的意见。用 `scripts/review_impact.py` 比较修订前后的快照，核对受影响的模型和原反例。通过约定渠道用平实中文向顾问反馈采纳范围、公开链接和仍待裁断的事项。
+### 4. 顾问反馈回流与跨介质“最后一公里”闭环
+- **零 Git 门槛包办到底**：许多提供核心裁断的法学学者、法官与实务律师不使用 GitHub 或不操作代码分支（常通过书面简报批注、在线文档、邮件、网页抽题或口述反馈）。收到意见后，负责人与维护者 Agent 主动包办完整工程闭环——整理为规范的中文复核记录，取得公开许可并确认署名方式后回写至对应部门复核 Issue（`#442`–`#449`）；未获许可的原件和个人信息不公开。
+- 按[复核台账说明](../../../docs/review/README.md)记录获准公开的意见。用 `scripts/review_impact.py` 比较修订前后的快照，核对受影响的模型和原反例，派发或完成修订 PR，再通过约定渠道用平实中文向顾问反馈采纳范围、公开链接和仍待裁断的事项，绝不把分支冲突或脚本操作推给法律人。
 - 若顾问意见推翻或修正了既有公开定性，立即交由维护者按 [`docs/maintainer-playbook.md`](../../../docs/maintainer-playbook.md) 登记入 [`docs/decisions.md`](../../../docs/decisions.md) 并派发模型纠偏任务。
