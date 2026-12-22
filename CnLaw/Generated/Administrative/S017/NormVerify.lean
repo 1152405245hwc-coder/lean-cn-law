@@ -13,6 +13,16 @@ def NormSemanticsPilot.snapshot_cn_04_017 : CnLawNormVerify.Snapshot :=
 #guard CnLawNormVerify.snapshotMatchesSource NormSemanticsPilot.snapshot_cn_04_017 CnLawNational.S.Administrative.S017.statute "2009-08-27"
 #guard CnLawNational.S.Administrative.S017.sha256 == "c80455cc03e4aa46e00e75fb64a07aac282a5fc6aa6fcc8b0d005d0ba251da91"
 
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",1,0,"1","为了加强人民警察队伍的革命化、现代化、正规化建设，增强人民警察的责任心、荣誉感和组织纪律性，有利于人民警察的指挥、管理和执行职务，根据宪法，制定本条例。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,76]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",2,0,"1","人民警察实行警衔制度。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,11]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",3,0,"1","警衔是区分人民警察等级、表明人民警察身份的称号、标志和国家给予人民警察的荣誉。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",5,0,"1","警衔高的人民警察对警衔低的人民警察，警衔高的为上级。当警衔高的人民警察在职务上隶属于警衔低的人民警察时，职务高的为上级。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,60]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",6,0,"1","公安部主管人民警察警衔工作。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,14]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",7,0,"1","人民警察警衔设下列五等十三级："],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Adjustment"],"spans":[[0,14]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",7,0,"1","人民警察警衔设下列五等十三级：\n（一）总警监、副总警监；\n（二）警监：一级、二级、三级；\n（三）警督：一级、二级、三级；\n（四）警司：一级、二级、三级；\n（五）警员：一级、二级。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Adjustment"],"spans":[[0,14],[16,27],[29,43],[45,59],[61,75],[77,88]],"unmappedClauses":[]}
@@ -26,6 +36,16 @@ def NormSemanticsPilot.snapshot_cn_04_017 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",9,0,"1","担任专业技术职务的人民警察实行下列职务等级编制警衔："],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Adjustment"],"spans":[[0,25]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",9,0,"1","担任专业技术职务的人民警察实行下列职务等级编制警衔：\n（一）高级专业技术职务：一级警监至二级警督；\n（二）中级专业技术职务：一级警督至二级警司；\n（三）初级专业技术职务：三级警督至一级警员。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Adjustment"],"spans":[[0,25],[27,48],[50,71],[73,94]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",10,0,"1","人民警察警衔按照人民警察职务等级编制警衔授予。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,23]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",11,0,"1","授予人民警察警衔，以人民警察现任职务、德才表现、担任现职时间和工作年限为依据。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,39]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",12,0,"1","从学校毕业和从社会上招考录用担任人民警察的，或者从其他部门调任人民警察的，根据确定的职务，授予相应的警衔。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,53]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",13,0,"1","首次授予人民警察警衔，按照下列规定的权限予以批准：\n（一）总警监、副总警监、一级警监、二级警监由国务院总理批准授予；\n（二）三级警监、警督由公安部部长批准授予；\n（三）警司由省、自治区、直辖市公安厅（局）厅（局）长批准授予；\n（四）警员由省、自治区、直辖市公安厅（局）政治部主任批准授予。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,25],[26,58],[59,80],[81,112],[113,144]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",13,0,"2","公安部机关及其直属机构的警司、警员由公安部政治部主任批准授予。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,31]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",14,0,"1","二级警督以下的人民警察，在其职务等级编制警衔幅度内，根据本条规定的期限和条件晋级。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Progression"],"spans":[[0,40]],"unmappedClauses":[]}
 
@@ -67,6 +87,8 @@ def NormSemanticsPilot.snapshot_cn_04_017 : CnLawNormVerify.Snapshot :=
 
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",17,0,"1","警司晋升警督，警督晋升警监，经相应的人民警察院校培训合格后，方可晋升。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Progression"],"spans":[[0,34]],"unmappedClauses":[]}
 
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",18,0,"1","人民警察警衔晋级的批准权限适用第十三条批准权限的规定。警司、警员提前晋升的，由公安部政治部主任批准。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,50]],"unmappedClauses":[]}
+
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",19,0,"1","人民警察离休、退休的"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Progression"],"spans":[[4,6],[7,9]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",19,0,"1","人民警察离休、退休的，其警衔予以保留，"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Progression"],"spans":[[0,18]],"unmappedClauses":[]}
@@ -98,6 +120,18 @@ def NormSemanticsPilot.snapshot_cn_04_017 : CnLawNormVerify.Snapshot :=
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",22,0,"2","剥夺政治权利或者有期徒刑以上刑罚"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Progression"],"spans":[[0,6],[8,16]],"unmappedClauses":[]}
 
 -- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",22,0,"3","离休、退休的人民警察犯罪的，适用前款的规定。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.Progression"],"spans":[[0,21]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",23,0,"1","国家安全部门、劳动改造劳动教养管理部门的人民警察，人民法院、人民检察院的司法警察的警衔工作适用本条例。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,51]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",23,0,"2","国家安全部门、劳动改造劳动教养管理部门的人民警察警衔授予和晋级的批准权限，由国务院规定。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,44]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",23,0,"3","司法警察警衔授予和晋级的批准权限，由最高人民法院、最高人民检察院参照本条例规定。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,40]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",23,0,"4","公安部门、国家安全部门和劳动改造劳动教养管理部门中不担任人民警察职务的人员，不实行警衔制度。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,46]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",24,0,"1","人民警察警衔标志的式样和佩带办法，由国务院制定。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,24]],"unmappedClauses":[]}
+
+-- @norm-verify-text-mapping {"key":["cn_04_017","2009-08-27",26,0,"1","本条例自公布之日起施行。"],"owners":["CnLaw.Semantics.Administrative.PoliceRank.GovernanceAndApproval"],"spans":[[0,12]],"unmappedClauses":[]}
 
 -- @norm-verify-typed-projection {"owner":"CnLaw.Semantics.Administrative.PoliceRank.Adjustment","key":["cn_04_017","2009-08-27",7,0,"2","担任专业技术职务的人民警察的警衔，在警衔前冠以“专业技术”。","List CnLaw.Semantics.Administrative.PoliceRank.Adjustment.AdjustmentClause","enumeration"]}
 
