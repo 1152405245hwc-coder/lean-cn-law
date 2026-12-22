@@ -67,6 +67,9 @@ class ForkIsolationTests(unittest.TestCase):
 
     def check_label_workflows(self, text, governance):
         header, jobs = split_jobs(text)
+        self.assertIn("\n  issues:\n", header)
+        self.assertIn("\n  schedule:\n", header)
+        self.assertNotIn("\n  pull_request:\n", header)
         self.assertNotIn("pull_request_target", header)
         self.assertEqual(set(jobs), {"triage", "nudge-stale-drafts", "archive-done"})
         # The triage job inherits this block in both workflow layouts.
@@ -86,14 +89,38 @@ class ForkIsolationTests(unittest.TestCase):
             return
 
         header, jobs = split_jobs(governance)
-        self.assertEqual(set(jobs), {"govern"})
+        self.assertEqual(set(jobs), {"resolve", "govern"})
         self.assertIn("\n  pull_request_target:\n", header)
         self.assertNotRegex(header, r"(?m)^  (pull_request|workflow_run):")
         self.assertEqual(workflow_permissions(header), [
             "permissions:\n  contents: read\n  issues: write\n  pull-requests: write\n  statuses: write"
         ])
+        resolve = jobs["resolve"]
+        self.assertNotRegex(resolve, r"\buses:")
+        self.assertNotRegex(resolve, r"(?i)\bsecrets\b|github\s*(?:\.\s*token|\[)|toJSON\(\s*github\s*\)")
+        self.assertNotRegex(resolve, r"(?i)\b(?:git checkout|git fetch|gh pr checkout)\b")
+        self.assertNotRegex(resolve, r"\$\{\{\s*github\.event\.pull_request\b")
+        self.assertIn("permissions: {}", resolve)
         job = jobs["govern"]
+        self.assertIn("needs: resolve", job)
+        conc_start = job.index("\n    concurrency:\n")
+        conc_end = job.index("\n    runs-on:", conc_start)
+        concurrency = job[conc_start:conc_end]
+        self.assertIn("pr-governance-${{", concurrency)
+        self.assertIn("github.event.pull_request.number ||", concurrency)
+        self.assertIn("needs.resolve.outputs.scope ||", concurrency)
+        self.assertIn("format('dispatch-{0}', github.run_id)", concurrency)
+        self.assertIn("queue: max", concurrency)
+        self.assertIn("cancel-in-progress: false", concurrency)
+        self.assertNotIn("github.event.pull_request.head", concurrency)
+        job = job[:conc_start] + job[conc_end:]
         self.check_label_job(job)
+        checkout = job.split("uses: actions/checkout@")[1].split("\n      - ")[0]
+        self.assertEqual(re.findall(r"^            (.+)$", checkout, re.M),
+                         ["/scripts/repo_rsi_digest.py", "/reports/national_300_skeleton_index.json"])
+        self.assertIn("          sparse-checkout: |\n", checkout)
+        self.assertIn("          sparse-checkout-cone-mode: false\n", checkout)
+        self.assertEqual(re.findall(r"secrets\.(\w+)", job), ["GITHUB_TOKEN"])
         self.assertIn("\n    runs-on: ubuntu-latest\n", job)
         self.assertIn("github.event.pull_request.draft == false", job)
         self.assertIn('--governance-event "$GITHUB_EVENT_PATH"', job)
@@ -101,6 +128,8 @@ class ForkIsolationTests(unittest.TestCase):
 
     def test_repository_workflows(self):
         self.check_ci(self.ci)
+        self.assertIsNotNone(self.governance)
+        self.assertNotIn("\n  workflow_run:\n", self.triage)
         self.check_label_workflows(self.triage, self.governance)
 
     def test_missing_or_duplicate_pr_handler(self):
@@ -132,12 +161,29 @@ class ForkIsolationTests(unittest.TestCase):
             (self.triage, check_triage, "        run: |", "        run: |\n          gh pr checkout 1"),
             (self.triage, check_triage, "ref: main", "ref: ${{ github.event.workflow_run.head_sha }}"),
         ]
+        cases.append((self.triage, check_triage, "  issues:\n", "  pull_request:\n  issues:\n"))
         if self.governance is not None:
             cases.extend([
                 (self.governance, check_governance, "ref: main", "ref: other"),
                 (self.governance, check_governance, "persist-credentials: false", "persist-credentials: true"),
                 (self.governance, check_governance, "contents: read", "contents: write"),
                 (self.governance, check_governance, "statuses: write", "statuses: write\n\n  actions: write"),
+                (self.governance, check_governance, "pull_request_target:", "pull_request:"),
+                (self.governance, check_governance, "ref: main",
+                 "ref: ${{ github.event.pull_request.head.sha }}"),
+                (self.governance, check_governance, "statuses: write", "statuses: read"),
+                (self.governance, check_governance, "issues: write", "issues: write\n  contents: write"),
+                (self.governance, check_governance, "            /reports/national_300_skeleton_index.json\n",
+                 "            /**\n"),
+                (self.governance, check_governance, "secrets.GITHUB_TOKEN", "secrets.PAT"),
+                (self.governance, check_governance, "        run: |", "        run: |\n          gh pr checkout 1"),
+                (self.governance, check_governance, "github.event.pull_request.number ||",
+                 "github.run_id ||"),
+                (self.governance, check_governance, "needs.resolve.outputs.scope ||",
+                 "github.run_id ||"),
+                (self.governance, check_governance, "queue: max", "queue: single"),
+                (self.governance, check_governance, "permissions: {}", "permissions: write-all"),
+                (self.governance, check_governance, "needs: resolve", "needs: other"),
             ])
         for text, check, before, after in cases:
             with self.subTest(change=before):

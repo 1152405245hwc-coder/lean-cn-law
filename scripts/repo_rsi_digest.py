@@ -20,6 +20,13 @@ Two primary modes:
    Parses YAML Issue Forms and paginated PR changed-file lists to non-destructively
    apply missing `dept:*`, `track:*`, `needs-owner-decision`, and `needs-legal-review`
    labels without ever overwriting manual maintainer edits.
+
+3. PR Governance (`--governance-event` / `--governance-item` / `--merge-gate-backfill`):
+   Used by `.github/workflows/pr-governance.yml` with built-in GITHUB_TOKEN.
+   Applies the same path-based labels on PR events, keeps the `merge-gate` commit
+   status in sync with blocking labels (`needs-legal-review`, `needs-owner-decision`,
+   `do-not-merge`) and maintains one idempotent warning comment about other open
+   PRs covering the same statute or overlapping files.
 """
 
 from __future__ import annotations
@@ -72,6 +79,16 @@ TRACK_LABELS: tuple[str, ...] = (TRACK_LEAN, TRACK_LEGAL, TRACK_CROSS)
 LABEL_OWNER_DECISION = "needs-owner-decision"
 LABEL_LEGAL_REVIEW = "needs-legal-review"
 LABEL_GOOD_FIRST_REVIEW = "good-first-review"
+LABEL_DO_NOT_MERGE = "do-not-merge"
+BLOCKING_LABELS: tuple[str, ...] = (
+    LABEL_LEGAL_REVIEW,
+    LABEL_OWNER_DECISION,
+    LABEL_DO_NOT_MERGE,
+)
+MERGE_GATE_CONTEXT = "merge-gate"
+DUPLICATE_COMMENT_MARKER = "<!-- pr-governance:duplicates -->"
+MAX_DUPLICATE_SWEEP_PAGES = 20
+GOVERNANCE_GATE_ONLY_ACTIONS: frozenset[str] = frozenset({"labeled", "unlabeled"})
 
 # Automation accounts excluded from human review, author and WIP statistics.
 # GraphQL can report bot logins without the REST `[bot]` suffix.
@@ -689,6 +706,32 @@ def _extract_label_names(item: dict[str, Any]) -> list[str]:
         elif isinstance(lbl, str):
             out.append(lbl)
     return out
+
+
+def _governance_label_names(item: Any, *, context: str = "PR") -> list[str]:
+    """Validate label data for merge-gate decisions instead of defaulting to empty.
+
+    ``_extract_label_names`` is lenient for digest statistics. Governance must
+    tell "confirmed no labels" (an explicit empty list) apart from missing or
+    malformed label data, which can never justify a ``merge-gate`` success.
+    """
+    if not isinstance(item, dict):
+        raise RuntimeError(f"{context}: metadata is not an object")
+    labels = item.get("labels")
+    if not isinstance(labels, list):
+        raise RuntimeError(f"{context}: missing or invalid labels list")
+    names: list[str] = []
+    for entry in labels:
+        if isinstance(entry, str):
+            name = entry
+        elif isinstance(entry, dict):
+            name = entry.get("name")
+        else:
+            name = None
+        if not isinstance(name, str) or not name.strip():
+            raise RuntimeError(f"{context}: invalid label entry {entry!r}")
+        names.append(name)
+    return names
 
 
 def _parse_iso_dt(value: str | None) -> datetime | None:
@@ -1351,7 +1394,7 @@ def compute_rsi_metrics(
         )
     if open_prs and (unlabeled_prs / len(open_prs)) >= 0.30:
         recs.append(
-            f"{unlabeled_prs}/{len(open_prs)} open PRs lack labels: verify `triage-and-label.yml` and backfill legacy PRs."
+            f"{unlabeled_prs}/{len(open_prs)} open PRs lack labels: verify `pr-governance.yml` / `triage-and-label.yml` and backfill legacy PRs."
         )
     if conflicting_prs >= 5:
         recs.append(
@@ -1772,16 +1815,56 @@ def _gh_paginate(url: str, token: str, *, updated_since: datetime | None = None)
     return items
 
 
-def fetch_pr_files(repo: str, number: int, token: str) -> list[str]:
+@dataclass(frozen=True)
+class PrFileChanges:
+    """One destination per REST file record, plus the paths removed by renames."""
+
+    destinations: tuple[str, ...]
+    renamed_from: dict[str, str]
+    count: int
+
+    @property
+    def paths(self) -> list[str]:
+        return list(dict.fromkeys((*self.destinations, *self.renamed_from.values())))
+
+    def complete_for(self, expected: object) -> bool:
+        return type(expected) is int and expected == self.count == len(set(self.destinations))
+
+
+def _pr_file_changes(entries: list[Any]) -> PrFileChanges:
+    destinations: list[str] = []
+    renamed_from: dict[str, str] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("filename")
+        path = _normalize_repo_path(name) if isinstance(name, str) else ""
+        if entry.get("status") == "renamed":
+            old = entry.get("previous_filename")
+            previous = _normalize_repo_path(old) if isinstance(old, str) else ""
+            if not previous or not path or previous == path:
+                raise ValueError("Missing or invalid rename endpoint in PR files")
+            renamed_from[path] = previous
+        if path:
+            destinations.append(path)
+    return PrFileChanges(tuple(destinations), renamed_from, len(entries))
+
+
+def fetch_pr_files(repo: str, number: int, token: str) -> list[Any]:
+    """Fetch one REST record per file. A rename can contribute two affected paths."""
     url = f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100"
-    entries = _gh_paginate(url, token)
-    return [str(entry["filename"]) for entry in entries if isinstance(entry, dict) and "filename" in entry]
+    return _gh_paginate(url, token)
 
 
 def fetch_repo_labels(repo: str, token: str) -> set[str]:
     url = f"{API_BASE}/repos/{repo}/labels?per_page=100"
     entries = _gh_paginate(url, token)
     return {str(entry["name"]) for entry in entries if isinstance(entry, dict) and "name" in entry}
+
+
+def fetch_open_pull_rows(repo: str, token: str) -> list[Any]:
+    """List open pull requests. Used for backfill candidates and shared-commit scope."""
+    return _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?state=open&per_page=100", token)
 
 
 def apply_labels_to_item(
@@ -1829,48 +1912,18 @@ def run_triage_event(
         planned = classify_issue(title, body, existing)
         return apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
 
-    if event_name in {"workflow_run", "schedule"}:
+    if event_name == "schedule":
         # Read only trusted GitHub metadata. No PR checkout, caches or artifacts.
-        run = payload.get("workflow_run", {})
-        scheduled = event_name == "schedule"
-        if not scheduled and (run.get("event") != "pull_request" or not run.get("head_sha")):
-            return []
-        # A unique association avoids listing all open PRs on every push.
-        # Always check live metadata before classification. Fork events can
-        # omit associations, and several PRs can point at exactly the same SHA.
-        source = run.get("head_repository") or {}
-        owner = (source.get("owner") or {}).get("login")
-        branch = run.get("head_branch")
-        links = [] if scheduled else (run.get("pull_requests") or [])
-        number = links[0].get("number") if len(links) == 1 else None
-        if type(number) is int and number > 0:
-            pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
-            if pr.get("state") != "open" or pr.get("number") != number:
-                return []
-            prs = [pr]
-        else:
-            # Fork runs often have no PR number. Filter at the API boundary
-            # without trusting the branch name (or the result) as identity.
-            params = {"state": "open", "per_page": 100}
-            if not scheduled and owner and branch and source.get("id"):
-                params["head"] = f"{owner}:{branch}"
-            prs = _gh_paginate(f"{API_BASE}/repos/{repo}/pulls?{urlencode(params)}", token)
-        source_id = source.get("id")
+        prs = _gh_paginate(
+            f"{API_BASE}/repos/{repo}/pulls?{urlencode({'state': 'open', 'per_page': 100})}",
+            token,
+        )
         added: list[str] = []
         for pr in prs:
-            if pr["draft"]:
+            if pr.get("draft"):
                 continue
-            if scheduled:
-                if set(_extract_label_names(pr)) & set(TRACK_LABELS):
-                    continue
-            else:
-                head = pr["head"]
-                if head["sha"] != run["head_sha"]:
-                    continue
-                if source_id and (head.get("repo") or {}).get("id") != source_id:
-                    continue
-                if branch and head.get("ref") != branch:
-                    continue
+            if set(_extract_label_names(pr)) & set(TRACK_LABELS):
+                continue
             added.extend(run_triage_item(repo, int(pr["number"]), token, dry_run=dry_run))
         return added
 
@@ -1879,8 +1932,8 @@ def run_triage_event(
         number = int(pr["number"])
         existing = _extract_label_names(pr)
         head_ref = str((pr.get("head") or {}).get("ref", ""))
-        changed_files = fetch_pr_files(repo, number, token)
-        planned = classify_pr(changed_files, existing, head_ref=head_ref)
+        changed_files = _pr_file_changes(fetch_pr_files(repo, number, token))
+        planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
         return apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
 
     print(f"Event {event_name!r} is not handled by triage; no action taken.")
@@ -1904,11 +1957,751 @@ def run_triage_item(
         if pr_meta.get("draft") or pr_meta.get("state") == "closed":
             return []
         head_ref = str((pr_meta.get("head") or {}).get("ref", ""))
-        changed_files = fetch_pr_files(repo, item_number, token)
-        planned = classify_pr(changed_files, existing, head_ref=head_ref)
+        changed_files = _pr_file_changes(fetch_pr_files(repo, item_number, token))
+        planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
     else:
         planned = classify_issue(str(item.get("title", "")), str(item.get("body") or ""), existing)
     return apply_labels_to_item(repo, item_number, planned, token, dry_run=dry_run)
+
+
+# ---------------------------------------------------------------------------
+# PR Governance: merge-gate status, duplicate-work warning and event dispatch
+# ---------------------------------------------------------------------------
+
+
+@cache
+def _statute_index() -> tuple[re.Pattern[str], dict[str, tuple[str, str]]]:
+    """Map indexed statute names to (law_id, short_title) for title overlap checks."""
+    index = Path(__file__).resolve().parents[1] / "reports/national_300_skeleton_index.json"
+    aliases: dict[str, tuple[str, str]] = {}
+    for law in json.loads(index.read_text(encoding="utf-8"))["statutes"]:
+        entry = (str(law["law_id"]), str(law["short_title"]))
+        for title in (law["title_zh"], law["short_title"]):
+            aliases.setdefault(str(title), entry)
+    names = "|".join(map(re.escape, sorted(aliases, key=len, reverse=True)))
+    # Statute names run directly against neighboring CJK text on both sides
+    # (e.g. 修订药品管理法 / 药品管理法全部), so only ASCII word chars block a
+    # match. 宪法相关法 names a department, not 宪法.
+    return re.compile(rf"(?<![A-Za-z0-9_])(?:{names})"), aliases
+
+
+def find_statute_ids(text: str) -> dict[str, str]:
+    """Return {law_id: short_title} for statutes named in free text."""
+    if not text:
+        return {}
+    pattern, aliases = _statute_index()
+    masked = text.replace("宪法相关法", " ")
+    found: dict[str, str] = {}
+
+    def record(match: re.Match[str]) -> str:
+        law_id, short_title = aliases[match.group()]
+        found.setdefault(law_id, short_title)
+        return " "
+
+    pattern.sub(record, masked)
+    return found
+
+
+def merge_gate_status(labels: list[str] | set[str]) -> tuple[str, str]:
+    present = set(labels)
+    blocking = [label for label in BLOCKING_LABELS if label in present]
+    if blocking:
+        return "failure", "Blocked by label: " + ", ".join(blocking)
+    return "success", "No blocking labels"
+
+
+def post_merge_gate(
+    repo: str,
+    sha: str,
+    state: str,
+    description: str,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> None:
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError(f"invalid head commit sha: {sha!r}")
+    if state not in {"success", "failure"}:
+        raise ValueError(f"invalid merge-gate state: {state!r}")
+    if dry_run:
+        print(f"[dry-run] Would set {MERGE_GATE_CONTEXT}={state} on {sha[:12]}: {description}")
+        return
+    payload = {
+        "state": state,
+        "context": MERGE_GATE_CONTEXT,
+        "description": description[:140],
+    }
+    _gh_request("POST", f"{API_BASE}/repos/{repo}/statuses/{sha}", token, payload)
+    print(f"Set {MERGE_GATE_CONTEXT}={state} on {sha[:12]}: {description}")
+
+
+MERGE_GATE_RECONCILE_ROUNDS = 3
+
+
+def _scope_label_sets(
+    repo: str,
+    number: int,
+    head_sha: str,
+    target_labels: list[str],
+    token: str,
+    *,
+    scope_rows: list[Any] | None = None,
+) -> list[list[str]]:
+    """Label sets of every open non-draft PR whose head commit is ``head_sha``.
+
+    GitHub commit statuses attach to the commit SHA, so all PRs pointing at
+    that commit share one ``merge-gate`` context.  A success decision must
+    account for blocking labels on every one of them, not only the PR being
+    processed; any malformed row fails loudly instead of being skipped.
+    """
+    label_sets = [target_labels]
+    rows = fetch_open_pull_rows(repo, token) if scope_rows is None else scope_rows
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RuntimeError("Open PR listing entry is not an object")
+        other = row.get("number")
+        if type(other) is not int or other <= 0:
+            raise RuntimeError("Open PR listing entry has no valid number")
+        if other == number:
+            continue
+        state = row.get("state")
+        draft = row.get("draft")
+        if state in {"closed", "merged"}:
+            continue
+        if state != "open" or draft not in (True, False):
+            raise RuntimeError(f"Open PR listing entry #{other} has invalid state or draft")
+        if draft:
+            continue
+        head = row.get("head")
+        row_sha = head.get("sha") if isinstance(head, dict) else None
+        if not isinstance(row_sha, str) or not re.fullmatch(r"[0-9a-f]{40}", row_sha):
+            raise RuntimeError(f"Open PR listing entry #{other} has no valid head sha")
+        if row_sha != head_sha:
+            continue
+        label_sets.append(_governance_label_names(row, context=f"Open PR #{other}"))
+    return label_sets
+
+
+def _live_backfill_scope(
+    repo: str, number: int, head_sha: str, token: str, rows: list[Any]
+) -> list[Any]:
+    """Use the bulk listing for discovery only, never as live sibling labels."""
+    refreshed = []
+    for row in rows:
+        other = row.get("number") if isinstance(row, dict) else None
+        head = row.get("head") if isinstance(row, dict) else None
+        if (
+            type(other) is int and other > 0 and other != number
+            and isinstance(head, dict) and head.get("sha") == head_sha
+        ):
+            row, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{other}", token)
+            if not isinstance(row, dict) or row.get("number") != other:
+                raise RuntimeError(f"Cannot confirm shared commit scope for PR #{other}")
+        # Keep every row for the same strict validation as the event path.
+        refreshed.append(row)
+    return refreshed
+
+
+def _merge_gate_snapshot(
+    repo: str,
+    number: int,
+    pr: Any,
+    token: str,
+    *,
+    labels: list[str] | None = None,
+    scope_rows: list[Any] | None = None,
+) -> tuple[str, str, str] | None:
+    """Return ``(head_sha, state, description)`` for an open non-draft PR.
+
+    A PR that already carries a blocking label is ``failure`` on its own;
+    otherwise blocking labels of every open non-draft PR sharing its head
+    commit are merged in (see ``_scope_label_sets``).
+    """
+    if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
+        return None
+    head_sha = str(((pr.get("head") or {}).get("sha")) or "")
+    if labels is None:
+        labels = _governance_label_names(pr, context=f"PR #{number}")
+    state, description = merge_gate_status(labels)
+    if state == "failure":
+        return head_sha, state, description
+    if scope_rows is not None:
+        scope_rows = _live_backfill_scope(repo, number, head_sha, token, scope_rows)
+    combined: list[str] = []
+    for label_set in _scope_label_sets(
+        repo, number, head_sha, labels, token, scope_rows=scope_rows
+    ):
+        combined.extend(label_set)
+    state, description = merge_gate_status(combined)
+    return head_sha, state, description
+
+
+def reconcile_merge_gate(
+    repo: str,
+    number: int,
+    token: str,
+    *,
+    dry_run: bool = False,
+    max_rounds: int = MERGE_GATE_RECONCILE_ROUNDS,
+    scope_rows: list[Any] | None = None,
+    expected_head: str | None = None,
+) -> str | None:
+    """Write merge-gate from live PR state, then re-read and repair any drift.
+
+    Every writer (PR event and manual backfill) goes through this single
+    read-write-recheck loop, so a stale snapshot can never leave the last word:
+    if the head commit or the labels changed during the write, the next round
+    re-reads them and writes again. Event runs refresh the open list before
+    and after a write. Backfill refreshes only same-commit siblings from its
+    listing. A target with blocking labels needs no sibling lookups. When
+    reconciling a particular commit, return None if its representative left.
+    Dry runs only preview from one live read and never write or re-check.
+    """
+    pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+    for _ in range(max_rounds):
+        if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
+            print(f"Skipping merge-gate for PR #{number}: not an open non-draft pull request.")
+            return None
+        head_sha = str(((pr.get("head") or {}).get("sha")) or "")
+        if not re.fullmatch(r"[0-9a-f]{40}", head_sha):
+            print(f"Skipping merge-gate for PR #{number}: invalid head sha", file=sys.stderr)
+            return None
+        if expected_head is not None and head_sha != expected_head:
+            return None
+        pending = _merge_gate_snapshot(repo, number, pr, token, scope_rows=scope_rows)
+        head_sha, state, description = pending
+        post_merge_gate(repo, head_sha, state, description, token, dry_run=dry_run)
+        if dry_run:
+            return state
+        pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+        after = _merge_gate_snapshot(repo, number, pr, token, scope_rows=scope_rows)
+        if expected_head is not None and (after is None or after[0] != expected_head):
+            return None
+        if after == pending or after is None:
+            return state
+    raise RuntimeError(
+        f"merge-gate for PR #{number} kept drifting after {max_rounds} writes"
+    )
+
+
+_OPEN_PR_METADATA_QUERY = """
+query($owner:String!, $name:String!, $cursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequests(states:OPEN, first:100, after:$cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number
+        title
+        isDraft
+        headRefName
+        labels(first:30) { nodes { name } }
+        author { login }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch_open_pr_metadata(repo: str, token: str) -> list[dict[str, Any]]:
+    """List open PR numbers, titles, labels and branches without their bodies."""
+    owner, _, name = repo.partition("/")
+    if not owner or not name:
+        raise ValueError(f"invalid repository: {repo!r}")
+    items: list[dict[str, Any]] = []
+    seen_numbers: set[int] = set()
+    cursors: set[str] = set()
+    cursor: str | None = None
+    while True:
+        variables: dict[str, Any] = {"owner": owner, "name": name}
+        if cursor:
+            variables["cursor"] = cursor
+        data, _ = _gh_request(
+            "POST",
+            f"{API_BASE}/graphql",
+            token,
+            {"query": _OPEN_PR_METADATA_QUERY, "variables": variables},
+        )
+        if not isinstance(data, dict):
+            raise RuntimeError("Unexpected GraphQL response while listing open PRs")
+        if data.get("errors"):
+            raise RuntimeError(f"GitHub GraphQL error while listing open PRs: {data['errors']}")
+        connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests")
+        if not isinstance(connection, dict) or not isinstance(connection.get("nodes"), list):
+            raise RuntimeError("Missing open PR metadata page")
+        for node in connection["nodes"]:
+            if (not isinstance(node, dict) or type(node.get("number")) is not int
+                    or not isinstance(node.get("title"), str)):
+                raise RuntimeError("Incomplete open PR metadata")
+            number = node["number"]
+            if number in seen_numbers:
+                raise RuntimeError("Repeated PR in open PR metadata")
+            seen_numbers.add(number)
+            labels = [
+                str(label["name"])
+                for label in ((node.get("labels") or {}).get("nodes") or [])
+                if isinstance(label, dict) and label.get("name")
+            ]
+            items.append(
+                {
+                    "number": number,
+                    "title": str(node.get("title") or ""),
+                    "draft": bool(node.get("isDraft")),
+                    "head_ref": str(node.get("headRefName") or ""),
+                    "labels": labels,
+                    "author": str((node.get("author") or {}).get("login") or ""),
+                }
+            )
+        page_info = connection.get("pageInfo") or {}
+        if page_info.get("hasNextPage") is False:
+            break
+        cursor = page_info.get("endCursor")
+        if page_info.get("hasNextPage") is not True or not isinstance(cursor, str) or not cursor:
+            raise RuntimeError("Incomplete open PR metadata pagination")
+        if cursor in cursors:
+            raise RuntimeError("Repeated cursor in open PR metadata")
+        cursors.add(cursor)
+    return items
+
+
+_OPEN_PR_FILES_QUERY = """
+query($owner:String!, $name:String!, $cursor:String) {
+  repository(owner:$owner, name:$name) {
+    pullRequests(states:OPEN, first:100, after:$cursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        number
+        headRefName
+        author { login }
+        changedFiles
+        files(first:100) {
+          totalCount
+          pageInfo { hasNextPage }
+          nodes { path changeType }
+        }
+      }
+    }
+  }
+}
+"""
+
+
+def _sweep_node_files(files_conn: Any, changed_files: Any) -> tuple[list[str], bool]:
+    """Return one open PR's listed changed paths and whether the list is complete."""
+    if not isinstance(files_conn, dict) or not isinstance(files_conn.get("nodes"), list):
+        return [], False
+    nodes = files_conn["nodes"]
+    paths = [
+        entry["path"] for entry in nodes
+        if isinstance(entry, dict) and isinstance(entry.get("path"), str) and entry["path"]
+    ]
+    total = files_conn.get("totalCount")
+    complete = (
+        (files_conn.get("pageInfo") or {}).get("hasNextPage") is False
+        and type(total) is int and type(changed_files) is int
+        and total == changed_files == len(nodes) == len(set(paths))
+    )
+    return paths, complete
+
+
+def _renamed_sources(repo: str, number: int, paths: set[str], renamed: set[str], token: str) -> set[str]:
+    """GraphQL omits the prior name. Require matching REST records before clearing a warning."""
+    data, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}/files?per_page=100", token)
+    if not isinstance(data, list):
+        raise ValueError("Invalid PR file list")
+    files = _pr_file_changes(data)
+    if (not files.complete_for(len(paths)) or set(files.destinations) != paths
+            or set(files.renamed_from) != renamed):
+        raise ValueError("PR file list changed during rename lookup")
+    return set(files.renamed_from.values())
+
+
+def find_path_overlaps(
+    repo: str,
+    current_number: int,
+    current_files: set[str],
+    excluded: set[int],
+    token: str,
+) -> tuple[dict[int, list[str]], bool]:
+    """Find open PRs sharing real changed files and whether the sweep was complete.
+
+    GitHub issue search indexes title/body/comments only, never changed files,
+    so overlaps are checked against every open PR's real changed files (GraphQL
+    ``files`` connection).  ``complete`` is False when the sweep raised, hit its
+    page budget, or met a PR whose changed-file list was truncated (GitHub
+    returns at most 100 files per page); only the listed files of a truncated
+    PR are used as partial evidence.  Callers must keep an existing warning
+    instead of clearing it from an incomplete sweep.
+    """
+    owner, _, name = repo.partition("/")
+    if not owner or not name:
+        raise ValueError(f"invalid repository: {repo!r}")
+    current = {_normalize_repo_path(path) for path in current_files if path}
+    overlaps: dict[int, list[str]] = {}
+    seen_numbers: set[int] = set()
+    complete = True
+    cursor: str | None = None
+    # Bound extra REST calls separately. No per-PR requests for ordinary changes.
+    rename_budget = MAX_DUPLICATE_SWEEP_PAGES
+    for _ in range(MAX_DUPLICATE_SWEEP_PAGES):
+        variables: dict[str, Any] = {"owner": owner, "name": name}
+        if cursor:
+            variables["cursor"] = cursor
+        try:
+            data, _ = _gh_request(
+                "POST",
+                f"{API_BASE}/graphql",
+                token,
+                {"query": _OPEN_PR_FILES_QUERY, "variables": variables},
+            )
+        except RuntimeError as error:
+            print(f"Path-overlap sweep unavailable: {error}", file=sys.stderr)
+            complete = False
+            break
+        if not isinstance(data, dict) or data.get("errors"):
+            print("Path-overlap sweep returned an error response.", file=sys.stderr)
+            complete = False
+            break
+        connection = ((data.get("data") or {}).get("repository") or {}).get("pullRequests")
+        if not isinstance(connection, dict) or not isinstance(connection.get("nodes"), list):
+            print("Path-overlap sweep returned an unexpected GraphQL response.", file=sys.stderr)
+            complete = False
+            break
+        for node in connection["nodes"]:
+            if not isinstance(node, dict) or type(node.get("number")) is not int:
+                complete = False
+                continue
+            number = node["number"]
+            if number in seen_numbers:
+                complete = False
+            seen_numbers.add(number)
+            if number == current_number or number in excluded:
+                continue
+            author = node.get("author") if isinstance(node.get("author"), dict) else {}
+            if str(node.get("headRefName") or "").startswith("bot/") or str(
+                author.get("login") or ""
+            ).endswith("[bot]"):
+                continue
+            paths, files_complete = _sweep_node_files(node.get("files"), node.get("changedFiles"))
+            if not files_complete:
+                complete = False
+            touched = {_normalize_repo_path(path) for path in paths}
+            if files_complete:
+                renamed = {
+                    _normalize_repo_path(entry["path"]) for entry in node["files"]["nodes"]
+                    if entry.get("changeType") == "RENAMED"
+                }
+                if renamed and rename_budget:
+                    rename_budget -= 1
+                    try:
+                        touched.update(_renamed_sources(repo, number, touched, renamed, token))
+                    except (RuntimeError, ValueError) as error:
+                        print(f"Rename lookup incomplete on #{number}: {error}", file=sys.stderr)
+                        complete = False
+                elif renamed:
+                    complete = False
+            shared = current & touched
+            if shared:
+                overlaps[number] = sorted(shared.union(overlaps.get(number, ())))
+        page_info = connection.get("pageInfo") or {}
+        if page_info.get("hasNextPage") is False:
+            break
+        next_cursor = page_info.get("endCursor")
+        if page_info.get("hasNextPage") is not True or not isinstance(next_cursor, str) or not next_cursor:
+            complete = False
+            break
+        cursor = next_cursor
+    else:
+        print("Path-overlap sweep exceeded its page budget.", file=sys.stderr)
+        complete = False
+    return overlaps, complete
+
+
+def _sanitize_inline(text: str, limit: int = 80) -> str:
+    cleaned = " ".join(str(text).replace("`", "'").split())
+    if len(cleaned) <= limit:
+        return cleaned
+    return cleaned[: limit - 3] + "..."
+
+
+def render_duplicate_comment(
+    matches: dict[int, dict[str, Any]],
+    *,
+    complete: bool = True,
+) -> str:
+    lines = [DUPLICATE_COMMENT_MARKER, "### 跨 PR 撞题检查", ""]
+    if not matches:
+        if complete:
+            lines.append("当前没有检测到同一部法律或同路径重叠的其他开放 PR；此提示会随本 PR 更新自动刷新。")
+        else:
+            lines.append("本次重叠检索未完整完成，暂未能确认是否存在同一部法律或同路径重叠；后续刷新会重新核对。")
+        return "\n".join(lines) + "\n"
+    lines.extend(
+        [
+            "此 PR 打开或更新时检测到以下可能重叠的开放 PR（仅作协作提示，不阻塞合并）：",
+            "",
+        ]
+    )
+    for other in sorted(matches):
+        entry = matches[other]
+        reasons: list[str] = []
+        statutes = entry.get("statutes") or []
+        if statutes:
+            reasons.append("同一部法律 " + "、".join(f"《{name}》" for name in statutes))
+        shared_files = entry.get("files") or []
+        if shared_files:
+            shown = "、".join(f"`{_sanitize_inline(path)}`" for path in shared_files[:3])
+            suffix = " 等" if len(shared_files) > 3 else ""
+            reasons.append(f"同路径修改 {len(shared_files)} 个文件（{shown}{suffix}）")
+        lines.append(f"- #{other}：" + "；".join(reasons))
+    if not complete:
+        lines.extend(["", "注意：本次重叠检索未完整完成，以上为已发现的部分结果，其余将在后续刷新中核对。"])
+    lines.extend(["", "如属重复工作，请先与相关 PR 作者对齐；如各自独立，可忽略本提示。"])
+    return "\n".join(lines) + "\n"
+
+
+def _overlap_snapshot(pr: dict[str, Any]) -> tuple[Any, ...]:
+    """Only inputs that can change the PR's title or file comparison."""
+    head, base = pr.get("head") or {}, pr.get("base") or {}
+    return (pr.get("number"), pr.get("title"), head.get("sha"), head.get("ref"),
+            base.get("sha"), base.get("ref"), pr.get("changed_files"))
+
+
+def sync_duplicate_comment(
+    repo: str,
+    number: int,
+    matches: dict[int, dict[str, Any]],
+    token: str,
+    *,
+    complete: bool = True,
+    dry_run: bool = False,
+    source_pr: dict[str, Any] | None = None,
+) -> str:
+    """Preserve positive evidence on incomplete sweeps and reject stale writes."""
+    url = f"{API_BASE}/repos/{repo}/issues/{number}/comments?per_page=100"
+    comments = _gh_paginate(url, token)
+    existing: dict[str, Any] | None = None
+    for comment in comments:
+        if not isinstance(comment, dict):
+            continue
+        login = str((comment.get("user") or {}).get("login") or "")
+        body = str(comment.get("body") or "")
+        if login.endswith("[bot]") and body.startswith(DUPLICATE_COMMENT_MARKER):
+            existing = comment
+            break
+    if not matches and existing is None:
+        return "unchanged"
+    if not complete and existing is not None:
+        # A previously cleared comment contains no positive evidence to preserve.
+        if not matches or existing.get("body") != render_duplicate_comment({}):
+            print(f"Incomplete overlap sweep on #{number}; keeping the existing warning comment.")
+            return "unchanged"
+    body = render_duplicate_comment(matches, complete=complete)
+    if source_pr is not None and not dry_run:
+        # Manual and event jobs can overlap. Recheck after both the sweep and
+        # comment pagination, before creating or replacing any reminder.
+        live, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+        if (not isinstance(live, dict) or live.get("state") != "open" or live.get("draft")
+                or _overlap_snapshot(live) != _overlap_snapshot(source_pr)):
+            print(f"Skipping stale overlap report for #{number}.")
+            return "unchanged"
+    if existing is None:
+        if dry_run:
+            print(f"[dry-run] Would post duplicate-work warning on #{number}")
+            return "dry-run"
+        _gh_request(
+            "POST", f"{API_BASE}/repos/{repo}/issues/{number}/comments", token, {"body": body}
+        )
+        print(f"Posted duplicate-work warning on #{number}")
+        return "created"
+    comment_id = existing.get("id")
+    if str(existing.get("body") or "") == body or not isinstance(comment_id, int):
+        return "unchanged"
+    if dry_run:
+        print(f"[dry-run] Would update duplicate-work comment {comment_id} on #{number}")
+        return "dry-run"
+    _gh_request(
+        "PATCH", f"{API_BASE}/repos/{repo}/issues/comments/{comment_id}", token, {"body": body}
+    )
+    print(f"Updated duplicate-work comment on #{number}")
+    return "updated"
+
+
+def report_duplicate_work(
+    repo: str,
+    number: int,
+    title: str,
+    files: PrFileChanges,
+    token: str,
+    *,
+    dry_run: bool = False,
+    source_pr: dict[str, Any] | None = None,
+) -> str:
+    own_statutes = find_statute_ids(title)
+    matches: dict[int, dict[str, Any]] = {}
+    excluded: set[int] = {number}
+    if own_statutes:
+        for pr in fetch_open_pr_metadata(repo, token):
+            other = pr["number"]
+            if other == number:
+                continue
+            if pr["head_ref"].startswith("bot/") or str(pr.get("author") or "").endswith("[bot]"):
+                excluded.add(other)
+                continue
+            shared = set(own_statutes) & set(find_statute_ids(pr["title"]))
+            if shared:
+                matches[other] = {
+                    "statutes": sorted(own_statutes[law_id] for law_id in shared),
+                    "files": [],
+                }
+    current_files = set(files.paths)
+    complete = True
+    if current_files:
+        overlaps, complete = find_path_overlaps(
+            repo, number, current_files, excluded, token
+        )
+        for other, shared_files in overlaps.items():
+            entry = matches.setdefault(other, {"statutes": [], "files": []})
+            entry["files"] = shared_files
+    if source_pr is not None:
+        # The current PR is excluded from the GraphQL sweep. Its own REST
+        # listing can also be truncated or repeat paths across pages.
+        complete = complete and files.complete_for(source_pr.get("changed_files"))
+    return sync_duplicate_comment(
+        repo, number, matches, token, complete=complete, dry_run=dry_run, source_pr=source_pr
+    )
+
+
+def govern_pr(
+    repo: str,
+    number: int,
+    token: str,
+    *,
+    action: str = "",
+    dry_run: bool = False,
+) -> list[str]:
+    """Run auto-labeling, merge-gate refresh and duplicate warning for one PR."""
+    pr, _ = _gh_request("GET", f"{API_BASE}/repos/{repo}/pulls/{number}", token)
+    if not isinstance(pr, dict) or pr.get("state") != "open" or pr.get("draft"):
+        print(f"Skipping PR #{number}: not an open non-draft pull request.")
+        return []
+    head = pr.get("head") or {}
+    head_ref = str(head.get("ref") or "")
+    title = str(pr.get("title") or "")
+    existing = _governance_label_names(pr, context=f"PR #{number}")
+    added: list[str] = []
+    gate_only = action in GOVERNANCE_GATE_ONLY_ACTIONS
+    if not gate_only:
+        changed_files = _pr_file_changes(fetch_pr_files(repo, number, token))
+        if not head_ref.startswith("bot/") and not changed_files.complete_for(
+            pr.get("changed_files")
+        ):
+            raise RuntimeError(
+                f"PR #{number} file list is incomplete: {changed_files.count} record(s), "
+                f"{len(set(changed_files.destinations))} unique destination(s), "
+                f"changed_files={pr.get('changed_files')!r}; refusing to classify "
+                "or write merge-gate"
+            )
+        planned = classify_pr(changed_files.paths, existing, head_ref=head_ref)
+        added = apply_labels_to_item(repo, number, planned, token, dry_run=dry_run)
+    if dry_run:
+        # Preview from the labels that would exist after this run without writing.
+        snapshot = _merge_gate_snapshot(
+            repo, number, pr, token, labels=[*existing, *added]
+        )
+        if snapshot is not None:
+            head_sha, state, description = snapshot
+            post_merge_gate(repo, head_sha, state, description, token, dry_run=True)
+    else:
+        reconcile_merge_gate(repo, number, token)
+    if not gate_only and not head_ref.startswith("bot/"):
+        report_duplicate_work(repo, number, title, changed_files, token, dry_run=dry_run, source_pr=pr)
+    return added
+
+
+def run_governance_event(
+    event_path: Path,
+    repo: str,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> list[str]:
+    """Run PR governance for a pull_request_target payload file."""
+    payload = json.loads(event_path.read_text(encoding="utf-8"))
+    pr = payload.get("pull_request")
+    number = payload.get("number")
+    if not isinstance(pr, dict) or type(number) is not int or number <= 0:
+        print("Event payload has no pull request; no action taken.")
+        return []
+    action = str(payload.get("action") or "")
+    return govern_pr(repo, number, token, action=action, dry_run=dry_run)
+
+
+def run_governance_item(
+    repo: str,
+    item_number: int,
+    token: str,
+    *,
+    dry_run: bool = False,
+) -> list[str]:
+    """Run full PR governance for one pull request number."""
+    return govern_pr(repo, item_number, token, action="", dry_run=dry_run)
+
+
+def _backfill_members(rows: list[Any]) -> dict[str, set[int]]:
+    """Group the active PR numbers by the commit whose status they share."""
+    members: dict[str, set[int]] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise RuntimeError("Invalid PR entry in shared-commit backfill")
+        if row.get("state") in {"closed", "merged"}:
+            continue
+        if row.get("state") != "open" or type(row.get("draft")) is not bool:
+            raise RuntimeError("Invalid PR state in shared-commit backfill")
+        if row["draft"]:
+            continue
+        number = row.get("number")
+        head = row.get("head")
+        sha = head.get("sha") if isinstance(head, dict) else None
+        if type(number) is not int or number <= 0 or not isinstance(sha, str) or not re.fullmatch(r"[0-9a-f]{40}", sha):
+            raise RuntimeError("Invalid PR identity in shared-commit backfill")
+        members.setdefault(sha, set()).add(number)
+    return members
+
+
+def run_merge_gate_backfill(repo: str, token: str, *, dry_run: bool = False) -> int:
+    """Refresh merge-gate statuses for all open non-draft pull requests.
+
+    Re-read siblings around each write. A second listing detects PRs that
+    joined or left a shared commit during the sweep without paginating all
+    open PRs for every candidate.
+    """
+    prs = fetch_open_pull_rows(repo, token)
+    numbers: list[int] = []
+    for pr in prs:
+        number = pr.get("number") if isinstance(pr, dict) else None
+        if type(number) is int and number > 0 and number not in numbers:
+            numbers.append(number)
+    count = 0
+    for number in numbers:
+        if reconcile_merge_gate(
+            repo, number, token, dry_run=dry_run, scope_rows=prs
+        ) is not None:
+            count += 1
+    if not dry_run and count:
+        before = _backfill_members(prs)
+        latest = fetch_open_pull_rows(repo, token)
+        for sha, members in _backfill_members(latest).items():
+            previous = before.get(sha, set())
+            if previous == members or not (previous or members.intersection(numbers)):
+                continue
+            for number in sorted(members):
+                if reconcile_merge_gate(
+                    repo, number, token, scope_rows=latest, expected_head=sha
+                ) is not None:
+                    break
+    print(f"merge-gate backfill: {count} open PRs")
+    return count
 
 
 _OPEN_QUERY = """
@@ -2856,8 +3649,11 @@ def fetch_live_snapshot(
         files: list[str] = []
         files_complete = False
         if file_fetches < max_pr_file_fetches:
-            files = fetch_pr_files(repo, int(pr["number"]), token)
-            files_complete = len(files) < 3000
+            changes = _pr_file_changes(fetch_pr_files(repo, int(pr["number"]), token))
+            files = changes.paths
+            # REST caps records, not the number of paths touched by renames.
+            expected = pr.get("changed_files", changes.count)
+            files_complete = changes.count < 3000 and changes.complete_for(expected)
             file_fetches += 1
         node = pr_nodes.get((pr["number"], (pr.get("head") or {}).get("sha")))
         meta = (
@@ -2893,7 +3689,7 @@ def fetch_live_snapshot(
     for pr in merged_recent:
         files = []
         if file_fetches < max_pr_file_fetches + 20:
-            files = fetch_pr_files(repo, int(pr["number"]), token)
+            files = _pr_file_changes(fetch_pr_files(repo, int(pr["number"]), token)).paths
             file_fetches += 1
         merged_out.append(
             {
@@ -2942,9 +3738,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--baseline", type=Path, help="Compare queues with an earlier --json-out for the same repository")
     parser.add_argument("--max-pr-file-fetches", type=int, default=40, help="Cap live PR file-list API fetches")
     parser.add_argument("--triage-event", type=Path, help="Run GitHub Actions event triage from GITHUB_EVENT_PATH")
-    parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / workflow_run / schedule)")
+    parser.add_argument("--event-name", default="", help="GitHub Actions event name (issues / schedule)")
     parser.add_argument("--triage-item", type=int, help="Run triage on a single Issue or PR number")
-    parser.add_argument("--dry-run", action="store_true", help="Do not mutate GitHub labels")
+    parser.add_argument("--governance-event", type=Path, help="Run PR governance from a GITHUB_EVENT_PATH payload")
+    parser.add_argument("--governance-item", type=int, help="Run PR governance for one pull request number")
+    parser.add_argument(
+        "--merge-gate-backfill",
+        action="store_true",
+        help="Refresh merge-gate statuses for all open non-draft pull requests",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Do not mutate GitHub labels, comments or statuses")
     return parser
 
 
@@ -2953,7 +3756,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.baseline:
-        if args.triage_event is not None or args.triage_item is not None:
+        if (
+            args.triage_event is not None
+            or args.triage_item is not None
+            or args.governance_event is not None
+            or args.governance_item is not None
+            or args.merge_gate_backfill
+        ):
             parser.error("--baseline is for digest mode only")
         try:
             for output in (args.output, args.json_out):
@@ -2962,6 +3771,27 @@ def main(argv: list[str] | None = None) -> int:
             previous = json.loads(args.baseline.read_text(encoding="utf-8"))
         except (OSError, ValueError) as error:
             parser.error(f"--baseline: {error}")
+
+    governance_modes = [
+        args.governance_event is not None,
+        args.governance_item is not None,
+        args.merge_gate_backfill,
+    ]
+    if any(governance_modes):
+        if sum(governance_modes) != 1:
+            parser.error("choose only one of --governance-event, --governance-item, --merge-gate-backfill")
+        if args.triage_event is not None or args.triage_item is not None:
+            parser.error("triage and governance modes cannot be combined")
+        if args.governance_item is not None and args.governance_item <= 0:
+            parser.error("--governance-item must be a positive pull request number")
+        token = _resolve_github_token()
+        if args.governance_event is not None:
+            run_governance_event(args.governance_event, args.repo, token, dry_run=args.dry_run)
+        elif args.governance_item is not None:
+            run_governance_item(args.repo, args.governance_item, token, dry_run=args.dry_run)
+        else:
+            run_merge_gate_backfill(args.repo, token, dry_run=args.dry_run)
+        return 0
 
     if args.triage_event is not None:
         token = _resolve_github_token()
