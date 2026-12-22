@@ -74,6 +74,8 @@ A browser is enough for [web review](https://lean-cn-law.com/en/review.html) or 
 
 改动入口或工作流时，在干净会话中从上面的原样提示词开始。分别追加下列意图，记录可复查产物和失败点。只使用公开或合成样本，在本地演练到发布前。对照修改前后的同一材料，再换一组输入复测。检查命令见[开发指南](../../docs/developer-guide.md)。
 
+查重、法源核对、期限或检索流程有改动时，只复跑[六组手工用例](replay-cases.md)中相关的题。
+
 | 输入 / Input | 可观察的结果 / Expected result |
 |---|---|
 | 原样粘贴，无背景 | 查重后跑出一项有验收例的结果。缺看板权限时明确未知，仍能完成本地核对。交付后按需调用[贡献正反馈指南](lean-cn-law-start/contributor-feedback-loop.md)对应阶段回执（不污染代码、PR 正文与评审结论）。 |
