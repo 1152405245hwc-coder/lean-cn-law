@@ -3614,6 +3614,21 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_simplification_conditions
 #print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_special_reserved
 #print axioms CnLaw.Semantics.Physicians.AssessmentTraining.physician_training_not_optional
+-- CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.assessor_routes_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.certificate_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_duty_exact
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_terms_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.delegated_route_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.direct_route_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.education_guarantee_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.filing_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.interference_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.ordinary_expansion_evidence
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.records_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.residency_safeguards_negated_iff
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.retest_after_calendar_months
+#print axioms CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.simplified_negated_iff
 -- CnLaw.Semantics.Administrative.Physicians.ClinicalConsent
 #print axioms CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.delegate_preserves_unknown_opinion
 #print axioms CnLaw.Semantics.Administrative.Physicians.ClinicalConsent.evidence_still_required
@@ -26475,6 +26490,19 @@ DO NOT hand-edit; regenerate with:
 #print axioms CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_survey_independent
 #print axioms CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_survey_permitted
 #print axioms CnLaw.Semantics.Social.JuvenileReentry.Protection.juvenile_testing_consent
+-- CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.custody_exclusion_and_community
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.custody_gap_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.discipline_negated_and_order_ground
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.discrimination_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.equality_scope_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.local_support_gap_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.pickup_gap_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.release_routes_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.schooling_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.support_gaps_negated_iff
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.survey_scope_exact
+#print axioms CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.testing_negated_iff
 -- CnLaw.Semantics.Social.Labor.LaborDisputeInterpCore
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.art24_and_interp2_art13_exposure_gate
 #print axioms CnLaw.Semantics.LaborDisputeInterpCore.art24_term_cap_conserved_and_boundary

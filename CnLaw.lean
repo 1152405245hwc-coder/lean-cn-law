@@ -338,6 +338,7 @@ import CnLaw.Semantics.Administrative.PeacetimeCivilAirDefense.WorksAndNotices
 import CnLaw.Semantics.Administrative.PeoplePolice.Appointment
 import CnLaw.Semantics.Administrative.PeoplePolice.Powers
 import CnLaw.Semantics.Administrative.Physicians.AssessmentTraining
+import CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence
 import CnLaw.Semantics.Administrative.Physicians.ClinicalConsent
 import CnLaw.Semantics.Administrative.Physicians.Practice
 import CnLaw.Semantics.Administrative.PlaOfficerRank.RankLoss
@@ -1727,6 +1728,7 @@ import CnLaw.Semantics.Social.HousingProvidentFund.Withdrawal
 import CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention
 import CnLaw.Semantics.Social.JuvenileEducation.Placement
 import CnLaw.Semantics.Social.JuvenileReentry.Protection
+import CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence
 import CnLaw.Semantics.Social.Labor.LaborDisputeInterpCore
 import CnLaw.Semantics.Social.Labor.YoungWorkerSafeguards
 import CnLaw.Semantics.Social.LaborContract.AbortionLeaveDays

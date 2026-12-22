@@ -30705,6 +30705,35 @@ Articles 11 and 17 of the [rules on continued questioning](https://gat.xinjiang.
 
 ---
 
+## Evidence for the scope of medical practice, delegated assessments and suspension
+
+[Statutory text](https://wjw.beijing.gov.cn/zwgk_20040/zcwj2022/flfg/202304/t20230407_2992842.html) (edition effective 2022-03-01, `cn_04_076`)
+
+Module and namespace: `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence`.
+
+Check training, documentation and professional safeguards. Distinguish assessment authority, delegation and filing, then separate the duty to issue an order, its whole-month terms and a subsequent assessment.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L15) | For a confirmed physician, a missing prerequisite excludes the general route only if training or a pass is disproved. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.ordinary_expansion_evidence` |
+| [Art. 14](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L22) | Only a confirmed absence of special requirements lets failure of the general conditions decide direct reliance. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.direct_route_negated_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L27) | Rule out concealment, forgery and alteration, plus either destruction or its unauthorised character. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.records_negated_iff` |
+| [Art. 24](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L35) | For an issued certificate, disprove falsehood, irrelevance to scope and category mismatch. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.certificate_negated_iff` |
+| [Art. 38](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L41) | A disproved system, teaching incentive, benefit, process control or final assessment defeats the combined safeguards. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.residency_safeguards_negated_iff` |
+| [Art. 40](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L48) | For an identified institution, disprove staffing, adherence to rules or adherence to the plan. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.education_guarantee_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L54) | Deny assessment authority only if both routes fail. Conflicting roles also suspend the delegation finding. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.assessor_routes_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L61) | A confirmed eligible delegate triggers the filing review unless a conflicting direct role is established. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.delegated_route_iff` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L66) | Once the delegation route applies, failure to file or the wrong recipient defeats compliance. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.filing_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L76) | For a physician, insufficient experience or an adverse record excludes simplification. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.simplified_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L81) | In scope the duty follows exam failure independently of the proposed order. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_duty_exact` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L86) | Once required, the order fails for no suspension, fewer than three or more than six months, or no training. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.corrective_terms_negated_iff` |
+| [Art. 42](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L105) | On a valid whole-month schedule, an early result is reserved. On or after the anniversary the permission component tracks the retest. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.retest_after_calendar_months` |
+| [Art. 49](../../CnLaw/Semantics/Administrative/Physicians/AssessmentTrainingEvidence.lean#L113) | Rule out obstruction and disturbance, plus either a qualifying means or both harms to dignity and safety. | `CnLaw.Semantics.Administrative.Physicians.AssessmentTrainingEvidence.interference_negated_iff` |
+
+Special qualifications are outside the general route. Conflicting roles remain open. No numeric threshold is added for long service. Calendar months start from a verified date and clamp to month end. The anniversary counts as due. A missing result is not a failed test.
+
+---
+
 ## When may a physician resume practice after failing a periodic assessment?
 
 Module `CnLaw.Semantics.Administrative.Physicians.AssessmentTraining`, namespace `CnLaw.Semantics.Physicians.AssessmentTraining`.
@@ -37967,6 +37996,33 @@ Article 34 requires established class skipping or truancy. Ordinary absence alon
 | [Art. 34](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L140) | While the reason is unresolved, contact and inquiry are due. The return obligation remains open. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.reason_outstanding` |
 | [Art. 37](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L162) | After discovery of organizing or joining a group engaged in misconduct, finding grounds to suspect unlawful or criminal activity by that group triggers immediate reporting to police. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.report_iff` |
 | [Art. 37](../../CnLaw/Semantics/Social/JuvenileEducation/EarlyIntervention.lean#L167) | Discovery of participation suffices for prompt intervention. The additional report turns on discovery of suspected wrongdoing by that group. | `CnLaw.Semantics.Social.JuvenileEducation.EarlyIntervention.same_group` |
+
+---
+
+## Evidence for juvenile assessments, reintegration and protection against discrimination
+
+[Statutory text](https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2021/art_9e4015c0908a45d1ae98d0bc6bc95899.html) (edition effective 2021-06-01, `cn_06_013`)
+
+Module and namespace: `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence`.
+
+Separate the two investigative permissions, custodial and community duties, release arrangements, equal treatment and sanctions for discrimination.
+
+| Article | Boundary tested | Lean theorem |
+| --- | --- | --- |
+| [Art. 51](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L14) | The competent authority may conduct the survey. Unconfirmed authority leaves it open regardless of testing consent. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.survey_scope_exact` |
+| [Art. 51](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L19) | For a competent authority, absent need or refusal by either person excludes testing permission. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.testing_negated_iff` |
+| [Art. 53](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L24) | Exclude all three custody grounds for the first trigger. The community component tracks its own fact. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.custody_exclusion_and_community` |
+| [Art. 53](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L30) | Exclude a gap by disproving all custody grounds or confirming housing, management and education separately. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.custody_gap_negated_iff` |
+| [Art. 53](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L37) | All four settings must be excluded unless compulsory education is already complete. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.schooling_negated_iff` |
+| [Art. 55](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L44) | For a confirmed relationship, notice and help are checked independently. No relevant issue or confirmed assistance excludes a gap in help. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.support_gaps_negated_iff` |
+| [Art. 56](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L51) | For a confirmed release, either substitution ground redirects notice without removing the duty to assist. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.release_routes_negated_iff` |
+| [Art. 56](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L61) | After confirming release, rule out both substitution grounds or confirm notice to either eligible locality. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.pickup_gap_negated_iff` |
+| [Art. 57](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L68) | For a confirmed actor, exclude both settings or confirm both effective measures and assistance. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.local_support_gap_negated_iff` |
+| [Art. 58](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L75) | Exclude both protected groups or every field including other covered matters. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.equality_scope_negated_iff` |
+| [Art. 58](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L82) | A denial of discrimination excludes the breach without negating equal rights. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.discrimination_negated_iff` |
+| [Art. 63](../../CnLaw/Semantics/Social/JuvenileReentry/ProtectionEvidence.lean#L91) | Correction tracks the breach alone. A negative disciplinary finding requires a confirmed order and role, then a denied breach or refusal. | `CnLaw.Semantics.Social.JuvenileReentry.ProtectionEvidence.discipline_negated_and_order_ground` |
+
+Each step concerns the same minor. Authority, guardianship and other protected fields require external evidence. Excluding a gap does not prove every measure was taken. Grounds for an order do not establish that one was made.
 
 ---
 
