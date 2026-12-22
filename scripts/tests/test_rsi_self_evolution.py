@@ -250,17 +250,33 @@ class DeadlockAndDraftLifecycleTests(unittest.TestCase):
                 {"author": "bob", "createdAt": _iso_hours_ago(14), "body": "已收到"},
             ],
         )
-        # 7. Truncated comments -> fail closed (protected).
-        d_trunc = make_draft(307, 72, truncated=True)
+        # 7. Reminder posted by a human maintainer containing instruction words ('keep-draft'/'保留草稿'/'负控')
+        #    must NOT self-exempt the draft once 12h grace elapses.
+        d_human_warn_close = make_draft(
+            307,
+            30,
+            comments=[
+                {
+                    "author": "YinkaiYu",
+                    "createdAt": _iso_hours_ago(13),
+                    "body": (
+                        f"{rse.STALE_DRAFT_REMINDER_MARKER}\n"
+                        "如负控/依赖等待，请加入 keep-draft / 保留草稿"
+                    ),
+                }
+            ],
+        )
+        # 8. Truncated comments -> fail closed (protected).
+        d_trunc = make_draft(308, 72, truncated=True)
 
         analysis = rse.analyze_collaboration_friction(
-            [d_reserved, d_warn, d_grace, d_close, d_replied, d_replied_then_stale, d_trunc],
+            [d_reserved, d_warn, d_grace, d_close, d_replied, d_replied_then_stale, d_human_warn_close, d_trunc],
             now_utc=NOW,
         )
         dl = analysis["draft_lifecycle"]
-        self.assertEqual([x["number"] for x in dl["active_or_reserved"]], [301, 307])
+        self.assertEqual([x["number"] for x in dl["active_or_reserved"]], [301, 308])
         self.assertEqual([x["number"] for x in dl["stale_warn_eligible"]], [302, 306])
-        self.assertEqual([x["number"] for x in dl["stale_close_eligible"]], [304])
+        self.assertEqual([x["number"] for x in dl["stale_close_eligible"]], [304, 307])
         self.assertEqual(sorted(x["number"] for x in dl["relay_eligible"]), [303, 305])
 
 
@@ -307,18 +323,43 @@ class PreflightParityAndWorkflowSafetyTests(unittest.TestCase):
         self.assertIn("default: false", wf)
 
     def test_upsert_radar_issue_ignores_untrusted_author_spoofing(self) -> None:
-        fake_issues = [
-            {
-                "number": 9999,
-                "title": rse.RADAR_TITLE,
-                "body": rse.RADAR_MARKER,
-                "author": {"login": "random-external-user"},
-                "authorAssociation": "NONE",
+        fake_response = {
+            "data": {
+                "search": {
+                    "nodes": [
+                        {
+                            "number": 9999,
+                            "title": rse.RADAR_TITLE,
+                            "body": rse.RADAR_MARKER,
+                            "author": {"login": "random-external-user"},
+                            "authorAssociation": "NONE",
+                        }
+                    ]
+                }
             }
-        ]
-        with patch.object(rse.subprocess, "check_output", return_value=json.dumps(fake_issues)):
+        }
+        with patch.object(rse, "_gh_graphql", return_value=fake_response):
             res = rse.upsert_radar_issue("lean-cn-law/lean-cn-law", "# test", apply=False)
         self.assertEqual(res["action"], "create")
+
+        trusted_response = {
+            "data": {
+                "search": {
+                    "nodes": [
+                        {
+                            "number": 4242,
+                            "title": rse.RADAR_TITLE,
+                            "body": rse.RADAR_MARKER,
+                            "author": {"login": "github-actions"},
+                            "authorAssociation": "NONE",
+                        }
+                    ]
+                }
+            }
+        }
+        with patch.object(rse, "_gh_graphql", return_value=trusted_response):
+            res2 = rse.upsert_radar_issue("lean-cn-law/lean-cn-law", "# test", apply=False)
+        self.assertEqual(res2, {"action": "update", "issue_number": 4242, "applied": False})
 
 
 if __name__ == "__main__":
