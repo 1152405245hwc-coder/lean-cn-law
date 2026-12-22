@@ -82,5 +82,35 @@
     "article": "54",
     "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
     "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_cooperation_limits"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_linked_qualification"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "51",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_practice_change"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.equipment_secrecy_scope"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "55",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.equipment_materials_secrecy"
+  },
+  {
+    "law_id": "cn_06_022",
+    "article": "56",
+    "module": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties",
+    "theorem": "CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties.inspection_complaint_outcomes"
   }
 ]

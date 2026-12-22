@@ -2,8 +2,8 @@ import CnLaw.Kernel.LegalModel.Attributes
 import CnLaw.Kernel.Organization
 
 /-!
-# 《中华人民共和国特种设备安全法》锅炉检验、机构与人员准入、隐患通报
-2013-06-29 通过，2014-01-01 施行。第44、50至54条选款。
+# 《中华人民共和国特种设备安全法》锅炉检验、机构与人员准入、隐患通报、保密与投诉
+2013-06-29 通过，2014-01-01 施行。第44、50至56条选款。
 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_ad5e293574484b48b45047ee0ede6099.html
 
 按同一业务、同一时点分别查主体与履行。首个参数是该项主体和业务是否适用，
@@ -267,7 +267,113 @@ theorem inspection_cooperation_limits (t : FactStatus) :
     workStandards.expected .established .established .established t = t :=
   ⟨rfl, FactStatus.established_and t⟩
 
--- 按条文顺序锁定主引和全部辅引位置。
+/-! ## 第51条 关联证据与变更手续 -/
+
+@[legal_model] def linkedQualification :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_06_022", "2014-01-01"⟩ 51 "1"
+        "经考核，取得检验、检测人员资格"
+     methods := [.literal]
+     conclusion := "若取证明确依据同一次考核，否认考核却确认据此取证时留待复核。"
+     scopeNote := "取证与该次考核的关联由外部证据确认。冲突时暂不判定的约定尚待复核。独立事实仍按 practitionerEntry 核查。"
+     externalFacts := ["人员范围、从业前考核、从业前依该次考核取得相应资格。"] },
+   fun person assessed qualified =>
+     if assessed = .negated ∧ qualified = .established then .undetermined
+     else practitionerEntry.expected person assessed qualified⟩
+
+theorem inspection_linked_qualification (p a q : FactStatus) :
+    (linkedQualification.expected p a q = .established ↔
+      p = .established ∧ a = .established ∧ q = .established) ∧
+    (linkedQualification.expected p a q = .negated ↔
+      p = .established ∧ (q = .negated ∨ (a = .negated ∧ q = .undetermined))) ∧
+    (linkedQualification.expected p a q ≠ practitionerEntry.expected p a q ↔
+      p = .established ∧ a = .negated ∧ q = .established) := by
+  cases p <;> cases a <;> cases q <;> decide
+
+@[legal_model] def changeDuty : LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_06_022", "2014-01-01"⟩ 51 "2"
+        "变更执业机构的，应当依法办理变更手续。"
+     methods := [.literal]
+     conclusion := "变更执业机构触发依法办理变更手续的义务。"
+     scopeNote := "限检验、检测机构的检验、检测人员。不判断手续是否办妥。"
+     externalFacts := ["人员范围、是否变更执业机构。"] },
+   fun person changed => if person = .established then changed else .undetermined⟩
+
+theorem inspection_practice_change (p c : FactStatus) :
+    changeDuty.expected p c = (if p ≠ .established then .undetermined else c) := by
+  cases p <;> rfl
+
+example : concurrentPractice.expected .established none = .undetermined ∧
+    changeDuty.expected .established .established = .established := ⟨rfl, rfl⟩
+
+example : boilerUse.expected .established .established .negated = .negated ∧
+    boilerCleaning.expected .established .established .established = .established := ⟨rfl, rfl⟩
+
+example : hazardResponse.expected .established .established .established .negated =
+    ⟨.established, .negated, .established⟩ := rfl
+
+/-! ## 第55条 商业秘密 -/
+
+@[legal_model] def confidentiality : LegalModel
+    (FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_06_022", "2014-01-01"⟩ 55 "1"
+        "特种设备检验、检测机构及其检验、检测人员对检验、检测过程中知悉的商业秘密，负有保密义务。"
+     methods := [.literal]
+     conclusion := "商业秘密属性与检验检测过程中知悉缺一不可。提供相关资料本身不能替代秘密属性认定。"
+     scopeNote := "仅查本款保密义务触发，不评价其他保密依据或泄密事实。"
+     externalFacts := ["机构或其人员身份、信息属商业秘密、在检验检测过程中知悉该信息。"] },
+   fun actor secret learned =>
+     if actor = .established then secret.and learned else .undetermined⟩
+
+theorem equipment_secrecy_scope (a s l : FactStatus) :
+    (confidentiality.expected a s l = .established ↔
+      a = .established ∧ s = .established ∧ l = .established) ∧
+    (confidentiality.expected a s l = .negated ↔
+      a = .established ∧ (s = .negated ∨ l = .negated)) := by
+  cases a <;> cases s <;> cases l <;> decide
+
+/-- 受检方已按要求配合，仍须另查所交资料的商业秘密属性。 -/
+theorem equipment_materials_secrecy (s : FactStatus) :
+    cooperation.expected .established .established .established = .established ∧
+    confidentiality.expected .established s .established = s := by
+  cases s <;> exact ⟨rfl, rfl⟩
+
+/-! ## 第56条 投诉权与调查处理义务 -/
+
+@[legal_model] def complaint : LegalModel
+    (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_06_022", "2014-01-01"⟩ 56 "1"
+        "特种设备检验机构及其检验人员利用检验工作故意刁难特种设备生产、经营、使用单位的，特种设备生产、经营、使用单位有权向负责特种设备安全监督管理的部门投诉，接到投诉的部门应当及时进行调查处理。"
+     methods := [.literal]
+     conclusion := "投诉权要求利用检验工作且故意刁难。按收件触发的待核读法，主管部门接到此类投诉即须及时调查处理，无须先证实指控。"
+     scopeNote := "主体限检验机构或其检验人员与相应生产、经营、使用单位。仅检测业务不作本条判断。"
+     externalFacts := ["双方主体及检验业务范围、利用检验工作、故意刁难该单位、主管部门收到该单位就此提出的投诉。"] },
+   fun parties exploited deliberate received =>
+     if parties = .established then (exploited.and deliberate, received)
+     else (.undetermined, .undetermined)⟩
+
+theorem inspection_complaint_outcomes (p e d r : FactStatus) :
+    complaint.expected p e d r =
+      if p ≠ .established then (.undetermined, .undetermined)
+      else (if e = .negated ∨ d = .negated then .negated
+            else if e = .established ∧ d = .established then .established
+            else .undetermined, r) := by
+  cases p <;> cases e <;> cases d <;> rfl
+
+example : complaint.expected .undetermined .negated .negated .established =
+    (.undetermined, .undetermined) := rfl
+
+example : complaint.expected .established .established .undetermined .established =
+    (.undetermined, .established) := by rfl
+
+example : complaint.expected .established .established .established .negated =
+    (.established, .negated) := by rfl
+
+-- 同款分别引用完整准入规则和考核、取证两个要件。
+example : linkedQualification.reading.source.provision = practitionerEntry.reading.source.provision ∧
+    linkedQualification.reading.source.quotation = "经考核，取得检验、检测人员资格" := ⟨rfl, rfl⟩
+
+-- 按模型定义顺序锁定主引和全部辅引位置。
 example :
     [boilerUse.reading.source.provision,
      boilerCleaning.reading.source.provision,
@@ -277,10 +383,14 @@ example :
      concurrentPractice.reading.source.provision,
      workStandards.reading.source.provision,
      hazardResponse.reading.source.provision,
-     cooperation.reading.source.provision].map
+     cooperation.reading.source.provision,
+     linkedQualification.reading.source.provision,
+     changeDuty.reading.source.provision,
+     confidentiality.reading.source.provision,
+     complaint.reading.source.provision].map
       (fun p => (p.article, p.paragraph)) =
     [(44, "1"), (44, "2"), (50, "1"), (50, "1"), (51, "1"), (51, "2"),
-     (52, "1"), (53, "2"), (54, "1")] := rfl
+     (52, "1"), (53, "2"), (54, "1"), (51, "1"), (51, "2"), (55, "1"), (56, "1")] := rfl
 
 example :
     [boilerUse.reading.supporting,
@@ -291,9 +401,13 @@ example :
      concurrentPractice.reading.supporting,
      workStandards.reading.supporting,
      hazardResponse.reading.supporting,
-     cooperation.reading.supporting].map
+     cooperation.reading.supporting,
+     linkedQualification.reading.supporting,
+     changeDuty.reading.supporting,
+     confidentiality.reading.supporting,
+     complaint.reading.supporting].map
       (fun xs => xs.map fun s => (s.source.provision.article, s.source.provision.paragraph)) =
     [[], [], [(50, "1.1"), (50, "1.2"), (50, "1.3")],
-     [(50, "1.1"), (50, "1.2"), (50, "1.3")], [], [], [], [], []] := rfl
+     [(50, "1.1"), (50, "1.2"), (50, "1.3")], [], [], [], [], [], [], [], [], []] := rfl
 
 end CnLaw.Semantics.Social.SpecialEquipment.InspectionDuties
