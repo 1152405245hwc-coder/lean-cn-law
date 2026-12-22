@@ -4,6 +4,16 @@ import CnLaw.Generated.Constitution.NormVerify
 import CnLaw.Generated.CivilCommercial.NormVerify
 import CnLaw.Generated.Constitutional.NormVerify
 import CnLaw.Generated.Procedural.NormVerify
+import CnLaw.Generated.CivilCommercial.S006.NormVerify
+import CnLaw.Generated.CivilCommercial.S007.NormVerify
+import CnLaw.Generated.CivilCommercial.S020.NormVerify
+import CnLaw.Generated.Administrative.S026.NormVerify
+import CnLaw.Generated.Administrative.S044.NormVerify
+import CnLaw.Generated.Economic.S002.NormVerify
+import CnLaw.Generated.Social.S010.NormVerify
 import CnLaw.Generated.Social.NormVerify
+import CnLaw.Generated.Social.S020.NormVerify
+import CnLaw.Generated.Social.S027.NormVerify
+import CnLaw.Generated.Procedural.S007.NormVerify
 
 /-! 汇集各法律的独立生成核验模块。 -/

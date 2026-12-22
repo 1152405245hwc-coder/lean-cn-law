@@ -985,6 +985,9 @@ import CnLaw.Semantics.Constitutional.CourtOrganization.Adjudication
 import CnLaw.Semantics.Constitutional.CourtOrganization.EstablishmentAppointment
 import CnLaw.Semantics.Constitutional.Deputies.Duties
 import CnLaw.Semantics.Constitutional.DevelopmentPlanning.Adjustment
+import CnLaw.Semantics.Constitutional.DevelopmentPlanning.GeneralAndFormulation
+import CnLaw.Semantics.Constitutional.DevelopmentPlanning.ReviewAndImplementation
+import CnLaw.Semantics.Constitutional.DevelopmentPlanning.SupervisionAndSupplementary
 import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Immunity
 import CnLaw.Semantics.Constitutional.DiplomaticPrivileges.Inviolability
 import CnLaw.Semantics.Constitutional.EEZContinentalShelf.Approval
@@ -995,7 +998,11 @@ import CnLaw.Semantics.Constitutional.Election.SingleSeat
 import CnLaw.Semantics.Constitutional.EthnicRegionalAutonomy.Organs
 import CnLaw.Semantics.Constitutional.EthnicUnity.CommunityServices
 import CnLaw.Semantics.Constitutional.EthnicUnity.Editions
+import CnLaw.Semantics.Constitutional.EthnicUnity.ExchangeAndProsperity
+import CnLaw.Semantics.Constitutional.EthnicUnity.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.EthnicUnity.GovernanceAndSafeguards
 import CnLaw.Semantics.Constitutional.EthnicUnity.LiabilityAndRemedies
+import CnLaw.Semantics.Constitutional.EthnicUnity.SpiritualHome
 import CnLaw.Semantics.Constitutional.ForeignRelations.TreatiesCountermeasuresSanctions
 import CnLaw.Semantics.Constitutional.GrassrootsAutonomy.Organizations
 import CnLaw.Semantics.Constitutional.HeroesMartyrs.MemorialAndRemedies
