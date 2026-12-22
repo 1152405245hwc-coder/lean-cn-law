@@ -156,6 +156,14 @@ theorem broker_employee_private_order (s p a : FactStatus) :
     (privateOrder.expected s p a = .negated ↔ s = .established ∧ (p = .negated ∨ a = .negated)) := by
   cases s <;> cases p <;> cases a <;> decide
 
+/-- 只取义务分量时，不对保存地点或委托书置备情况作事实认定。 -/
+@[legal_auxiliary "联核时未调查的履行证据"]
+private def unexaminedEvidence : FactStatus := .undetermined
+
+example (other : FactStatus) :
+    (retention.expected .established unexaminedEvidence).2 = .undetermined ∧
+    (orderIntake.expected .established unexaminedEvidence other).1 = .undetermined := ⟨rfl, rfl⟩
+
 @[legal_model] def recordTerm :
     LegalModel (FactStatus → Option Nat → FactStatus) :=
   ⟨{ source := .inEdition ⟨"cn_03_013", "2020-03-01"⟩ 137 "2"
@@ -166,7 +174,7 @@ theorem broker_employee_private_order (s p a : FactStatus) :
      scopeNote := "只核委托记录的期限安排，不计算起止日期，也不认定届满即可销毁。"
      externalFacts := ["证券公司客户委托适用事实、核定的保存安排所覆盖的完整公历年数。"] },
    fun scope years =>
-     if (retention.expected scope .undetermined).1 = .established then
+     if (retention.expected scope unexaminedEvidence).1 = .established then
        match years with
        | some n => FactStatus.ofBool (decide (20 ≤ n))
        | none => .undetermined
@@ -196,8 +204,8 @@ theorem broker_term_missing (s : FactStatus) :
      scopeNote := "联核同一证券公司已接受的客户经纪委托，不判实际履行。"
      externalFacts := ["受托业务适用范围、其他委托方式、成交、安排保存的完整公历年数。"] },
    fun scope other filled years =>
-     ((orderIntake.expected scope .undetermined other).2,
-      (retention.expected scope .undetermined).1,
+     ((orderIntake.expected scope unexaminedEvidence other).2,
+      (retention.expected scope unexaminedEvidence).1,
       tradeReport.expected scope filled, recordTerm.expected scope years)⟩
 
 theorem broker_order_outside_scope (s other filled : FactStatus) (years : Option Nat)
@@ -256,5 +264,117 @@ example :
      ((135, "1"), []),
      ((136, "2"), []),
      ((137, "2"), [(132, "2")])] := by rfl
+
+/-- 核实保存义务与实际未履行。履行输入同时涵盖地点和规定期限。 -/
+@[legal_model] def keepOrder : LegalModel (FactStatus → FactStatus → FactStatus × FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_03_013", "2020-03-01"⟩ 132 "2"
+       "其委托记录应当按照规定的期限，保存于证券公司。"
+     methods := [.literal]
+     conclusion := "沿用本款的保存义务，按规定期限和保存地点核对实际履行。"
+     assumptions := ["义务成立时，履行事实取反即为未履行状态。义务未确认时，两项均待核。"]
+     scopeNote := "只查同一笔客户委托的实际保存，不以拟定年限推断履行。"
+     externalFacts := ["客户委托适用范围、是否已按规定期限保存在该证券公司。"] },
+   fun scope kept =>
+     let duty := (retention.expected scope unexaminedEvidence).1
+     (duty, if duty = .established then kept.not else .undetermined)⟩
+
+theorem broker_retention_compliance (s k : FactStatus) :
+    keepOrder.expected s k =
+      (if s = .established then .established else .undetermined,
+       if s = .established ∧ k = .negated then .established
+       else if s = .established ∧ k = .established then .negated else .undetermined) := by
+  cases s <;> cases k <;> rfl
+
+example : keepOrder.expected .established .negated = (.established, .established) := rfl
+example : keepOrder.expected .established .established = (.established, .negated) := rfl
+
+/-- 分别判断报告义务和手续缺失。保存义务仍由 retention 独立判断。 -/
+@[legal_model] def reportPerformance :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
+  ⟨{ tradeReport.reading with
+     conclusion := "成交后须按规定制作并交付，任一步明确缺失即未完整履行。"
+     scopeNote := "仅核本笔报告，不推断交易执行质量或迟延。"
+     assumptions := ["未成交却有肯定的制单或交付证据时，两项均待核。交付不证明制作合规。"]
+     externalFacts := ["证券公司已受托、成交、按规定制作报告单、交付客户。"] },
+   fun scope filled made sent =>
+     let duty := tradeReport.expected scope filled
+     if scope ≠ .established ∨ (duty = .negated ∧ (made = .established ∨ sent = .established))
+     then (.undetermined, .undetermined)
+     else (duty, duty.and (FactStatus.not (made.and sent)))⟩
+
+theorem broker_report_performance (s f m d : FactStatus) :
+    reportPerformance.expected s f m d =
+      if s = .established then
+        (if f = .negated ∧ (m = .established ∨ d = .established) then .undetermined else f,
+         if f = .established ∧ (m = .negated ∨ d = .negated) then .established
+         else if (f = .negated ∧ m ≠ .established ∧ d ≠ .established) ∨
+                 (f ≠ .negated ∧ m = .established ∧ d = .established)
+              then .negated else .undetermined)
+      else (.undetermined, .undetermined) := by
+  cases s <;> cases f <;> cases m <;> cases d <;> decide
+
+example : reportPerformance.expected .established .negated .undetermined .established =
+    (.undetermined, .undetermined) := rfl
+example : reportPerformance.expected .established .established .established .negated =
+    (.established, .established) := rfl
+example : reportPerformance.expected .undetermined .established .established .established =
+    (.undetermined, .undetermined) := rfl
+
+/-- 第137条第2款的保存对象。后两类分别对应内部管理、业务经营相关信息。 -/
+@[legal_model, legal_non_action] inductive FileKind where
+  | opening | order | transaction | management | operations
+  deriving DecidableEq
+
+@[legal_model] def preservedFiles : LegalModel (List FileKind) :=
+  ⟨{ source := .inEdition ⟨"cn_03_013", "2020-03-01"⟩ 137 "2"
+       "证券公司应当妥善保存客户开户资料、委托记录、交易记录和与内部管理、业务经营有关的各项信息"
+     methods := [.literal]
+     conclusion := "把内部管理和业务经营两个关联领域分列，同一材料可分别核查。"
+     scopeNote := "只列保存对象，查询范围另核。" },
+   [.opening, .order, .transaction, .management, .operations]⟩
+
+@[legal_model] def fileMapping : LegalModel.EnumerationMapping preservedFiles where
+  entries := [("客户开户资料", [.opening]), ("委托记录", [.order]), ("交易记录", [.transaction]),
+              ("与内部管理、业务经营有关的各项信息", [.management, .operations])]
+
+/-- 核对证券公司就指定材料拟定的期限是否达到最低要求。按完整公历年输入，
+不从年数推断起算事件、届满日期、实际保管情况或销毁权限。 -/
+@[legal_model] def fileTerm : LegalModel (FactStatus → FileKind → Option Nat → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_03_013", "2020-03-01"⟩ 137 "2"
+       "上述信息的保存期限不得少于二十年。"
+     supporting := [⟨preservedFiles.reading.source, .relatedProvision, "上述信息回指同款列明的保存对象。"⟩]
+     methods := [.literal, .systematic]
+     conclusion := "各类材料共用同一保存年限下限。"
+     scopeNote := "复用委托记录的年限比较，适用范围由本类材料单独核实，不要求另有客户委托。"
+     externalFacts := ["证券公司及材料归类、拟定期限所含完整公历年数。"] },
+   fun scope _ years => recordTerm.expected scope years⟩
+
+theorem broker_file_term_status (s : FactStatus) (k : FileKind) (y : Option Nat) :
+    k ∈ preservedFiles.expected ∧
+    fileTerm.expected s k y =
+      if s = .established then
+        match y with
+        | none => .undetermined
+        | some n => if n < 20 then .negated else .established
+      else .undetermined := by
+  refine ⟨by cases k <;> decide, ?_⟩
+  change recordTerm.expected s y = _
+  cases y with
+  | none => rw [broker_term_missing]; cases s <;> rfl
+  | some n =>
+    cases s <;> try rfl
+    by_cases h : n < 20
+    · exact ((broker_record_floor _ n).2.mpr ⟨rfl, h⟩).trans (ite_eq_left h).symm
+    · exact ((broker_record_floor _ n).1.mpr ⟨rfl, Nat.le_of_not_gt h⟩).trans (ite_eq_right h).symm
+
+example : fileTerm.expected .established .management (some 19) = .negated ∧
+    fileTerm.expected .established .operations (some 20) = .established := ⟨rfl, rfl⟩
+
+example :
+    let pos := fun (src : LawSource.SourceText) => (src.provision.article, src.provision.paragraph)
+    keepOrder.reading.source.quotation = "其委托记录应当按照规定的期限，保存于证券公司。" ∧
+    [pos keepOrder.reading.source, pos reportPerformance.reading.source,
+     pos preservedFiles.reading.source, pos fileTerm.reading.source] =
+      [(132, "2"), (133, "1"), (137, "2"), (137, "2")] := ⟨rfl, rfl⟩
 
 end CnLaw.Semantics.SecuritiesBrokerage.ClientOrders

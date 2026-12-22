@@ -76,5 +76,23 @@
     "article": "137",
     "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
     "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_retention_neighbors"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "132",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_retention_compliance"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "133",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_report_performance"
+  },
+  {
+    "law_id": "cn_03_013",
+    "article": "137",
+    "module": "CnLaw.Semantics.Economic.SecuritiesBrokerage.ClientOrders",
+    "theorem": "CnLaw.Semantics.SecuritiesBrokerage.ClientOrders.broker_file_term_status"
   }
 ]
