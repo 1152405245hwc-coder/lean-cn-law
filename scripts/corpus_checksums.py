@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 import stat
 from pathlib import Path, PurePosixPath
@@ -58,16 +59,22 @@ def _plain_mode(path: Path, label: str) -> int:
 
 
 def _scan_directory(directory: Path, root: Path) -> dict[str, Path]:
-    members = {}
-    pending = [directory]
+    members: dict[str, Path] = {}
+    dir_rel = directory.relative_to(root).as_posix()
+    pending: list[tuple[str, str]] = [(os.fspath(directory), "")]
     while pending:
-        for path in sorted(pending.pop().iterdir()):
-            label = path.relative_to(root).as_posix()
-            mode = _plain_mode(path, label)
+        cur_dir, rel_dir = pending.pop()
+        with os.scandir(cur_dir) as it:
+            entries = sorted(it, key=lambda e: e.name)
+        for entry in entries:
+            rel_path = f"{rel_dir}/{entry.name}" if rel_dir else entry.name
+            label = f"{dir_rel}/{rel_path}" if dir_rel != "." else rel_path
+            member = Path(entry.path)
+            mode = _plain_mode(member, label)
             if stat.S_ISDIR(mode):
-                pending.append(path)
+                pending.append((entry.path, rel_path))
             elif stat.S_ISREG(mode):
-                members[path.relative_to(directory).as_posix()] = path
+                members[rel_path] = member
             else:
                 raise ValueError(f"Unsupported corpus file type: {label}")
     return members
@@ -122,9 +129,10 @@ def read_verified_corpus(root: Path, entry: dict) -> dict[str, bytes]:
     if not article_paths:
         raise ValueError(f"No article Markdown files in corpus directory: {relative_path}")
     verified = {}
+    rel_prefix = f"{relative_path}/" if relative_path != "." else ""
     for name in sorted(members):
         member = members[name]
-        source = member.relative_to(root).as_posix()
+        source = f"{rel_prefix}{name}"
         data = member.read_bytes()
         _require_digest(source, pins[name], hashlib.sha256(data).hexdigest())
         if member in article_paths:

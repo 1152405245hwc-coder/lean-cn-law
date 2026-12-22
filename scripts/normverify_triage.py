@@ -354,7 +354,7 @@ def _verify_and_load_source_row(
             raise ValueError(f"per_article_dir requires a nonempty files_sha256 map: {target}")
         local_file = target.relative_to(root).as_posix()
         dir_sha256 = row.get("sha256") or row.get("directory_sha256") or ""
-        corpus_checksums.read_verified_corpus(
+        verified_bytes = corpus_checksums.read_verified_corpus(
             root,
             {
                 "local_file": local_file,
@@ -375,7 +375,7 @@ def _verify_and_load_source_row(
                     f"Consolidated source SHA-256 mismatch for {local_file}: "
                     f"expected {row.get('body_sha256')}, got {computed_body_sha256}"
                 )
-        parsed = parsers.parse_china_law_dir(law_id, target, root)
+        parsed = parsers.parse_china_law_dir(law_id, target, root, verified_bytes=verified_bytes)
         return parsed, target, []
 
     if not target.is_file():

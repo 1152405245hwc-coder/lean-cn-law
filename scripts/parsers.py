@@ -603,9 +603,11 @@ def parse_china_law_dir(
     law_id: str,
     dir_path: pathlib.Path,
     rel_root: Optional[pathlib.Path] = None,
+    *,
+    verified_bytes: Optional[Dict[str, bytes]] = None,
 ) -> List[Article]:
     """Parse a lexifina/china-law per-article directory (第001条.md, ...)."""
-    articles = _parse_ordered_articles(law_id, dir_path, rel_root)
+    articles = _parse_ordered_articles(law_id, dir_path, rel_root, verified_bytes=verified_bytes)
     return strip_trailing_editorial_end_marker(articles)
 
 
@@ -613,20 +615,32 @@ def _parse_ordered_articles(
     law_id: str,
     dir_path: pathlib.Path,
     rel_root: Optional[pathlib.Path],
+    *,
+    verified_bytes: Optional[Dict[str, bytes]] = None,
 ) -> List[Article]:
-    documents = [
-        (p, p.read_text(encoding="utf-8").splitlines())
-        for p in china_law_article_paths(dir_path)
-    ]
+    dir_rel_prefix: Optional[str] = None
+    if rel_root is not None and dir_path.is_relative_to(rel_root):
+        rel_dir = dir_path.relative_to(rel_root).as_posix()
+        dir_rel_prefix = "" if rel_dir == "." else f"{rel_dir}/"
+
+    def _rel_for(art_file: pathlib.Path) -> str:
+        if dir_rel_prefix is not None:
+            return f"{dir_rel_prefix}{art_file.name}"
+        return art_file.as_posix()
+
+    documents = []
+    for p in china_law_article_paths(dir_path):
+        rel_path = _rel_for(p)
+        if verified_bytes is not None and rel_path in verified_bytes:
+            lines = verified_bytes[rel_path].decode("utf-8").splitlines()
+        else:
+            lines = p.read_text(encoding="utf-8").splitlines()
+        documents.append((p, lines))
     section_headings = _section_heading_lines(law_id, documents, require_all=False)
 
     articles: List[Article] = []
     for art_file, lines in documents:
-        rel_path = (
-            art_file.relative_to(rel_root).as_posix()
-            if rel_root is not None and art_file.is_relative_to(rel_root)
-            else art_file.as_posix()
-        )
+        rel_path = _rel_for(art_file)
         start_idx = 0
         for idx, ln in enumerate(lines):
             if "<!-- INFO END -->" in ln:
