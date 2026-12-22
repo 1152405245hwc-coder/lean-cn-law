@@ -76,5 +76,23 @@
     "article": "48",
     "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
     "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_review_finds_omission"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "32",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_triggered_omission"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.draft_scoped_result"
+  },
+  {
+    "law_id": "cn_05_019",
+    "article": "47",
+    "module": "CnLaw.Semantics.Economic.Budget.DraftReview",
+    "theorem": "CnLaw.Semantics.Budget.DraftReview.local_budget_report_test"
   }
 ]

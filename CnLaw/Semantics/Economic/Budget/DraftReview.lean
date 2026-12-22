@@ -6,7 +6,7 @@ import CnLaw.Kernel.Organization
 2018-12-29 第二次修正并施行。
 https://sjj.beijing.gov.cn/zwxx/zcwj/xflfg/202611/t20261103_4930559.html
 
-第32、36、37、38条分查措施、收入和支出编制，第46、48条区分细化程度与审查行为。
+第32、36、37、38条分查措施、收入和支出编制，第46至48条分查细化程度、地方报告与审查行为。
 各项按同一预算年度、同一层级分别核实。仅核条文指定主体的工作内容，
 主体不符、归属不明或证据矛盾的事实记为未核，不从内容判断推导批准效力或责任。
 -/
@@ -226,6 +226,88 @@ example : review.expected .negated .established (some (some .item)) (some (some 
 
 example : detail.expected (some (some .item)) (some (some .category)) .undetermined =
     .undetermined := by decide
+
+/-- 按每一问的主体、对象与记录归属单独把关。未经确认时不作实体判断。 -/
+@[legal_model]
+def inScope (scope answer : FactStatus) : FactStatus :=
+  if scope = .established then answer else .undetermined
+
+theorem draft_scoped_result (s x : FactStatus) :
+    (inScope s x = .established ↔ s = .established ∧ x = .established) ∧
+    (inScope s x = .negated ↔ s = .established ∧ x = .negated) := by
+  cases s <;> cases x <;> decide
+
+/-- 未确认权限时，即便手续已齐，也不对该主体作出本款的遗漏判断。 -/
+@[legal_model] def measureOmission :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ fiscalMeasure.reading with
+     conclusion := "本款义务已触发且两项手续中至少一项确定欠缺，才确认遗漏。"
+     scopeNote := "主体及权限确认后，无收支变动或手续齐备均排除该种遗漏。不判断法律责任。" },
+   fun c r s b a =>
+     let checks := fiscalMeasure.expected c r s b a
+     inScope c (checks.1.and checks.2.not)⟩
+
+theorem draft_triggered_omission (c r s b a : FactStatus) :
+    let gap := measureOmission.expected c r s b a
+    (gap = .established ↔ c = .established ∧
+      (r = .established ∨ s = .established) ∧ (b = .negated ∨ a = .negated)) ∧
+    (gap = .negated ↔ c = .established ∧
+      ((r = .negated ∧ s = .negated) ∨ (b = .established ∧ a = .established))) := by
+  have ht := draft_measure_trigger c r s b a
+  have hs := draft_measure_steps c r s b a
+  dsimp only [measureOmission]
+  rw [(draft_scoped_result _ _).1, (draft_scoped_result _ _).2,
+    FactStatus.and_eq_established_iff, FactStatus.and_eq_negated_iff,
+    FactStatus.not_eq_established_iff, FactStatus.not_eq_negated_iff, ht.1, ht.2, hs.1, hs.2]
+  simp only [← and_assoc, and_self, and_or_left]
+
+@[legal_model] def localReport :
+    LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := .inEdition ⟨"cn_05_019", "2018-12-29"⟩ 47 "2"
+       "地方各级政府在本级人民代表大会举行会议时，向大会作关于总预算草案和总预算执行情况的报告。"
+     methods := [.literal]
+     conclusion := "会期、总预算草案和总预算执行情况分别核实。"
+     scopeNote := "核地方各级政府向本级人大作报告。"
+     externalFacts := ["适用范围、报告在本级人大会议期间作出、涵盖总预算草案、涵盖总预算执行情况。"] },
+   fun scope meeting draft execution =>
+     inScope scope (meeting.and (draft.and execution))⟩
+
+theorem local_budget_report_test (s m d e : FactStatus) :
+    let result := localReport.expected s m d e
+    (result = .established ↔ s = .established ∧ m = .established ∧
+      d = .established ∧ e = .established) ∧
+    (result = .negated ↔ s = .established ∧
+      (m = .negated ∨ d = .negated ∨ e = .negated)) := by
+  dsimp only [localReport]
+  rw [(draft_scoped_result _ _).1, (draft_scoped_result _ _).2,
+    FactStatus.and_eq_established_iff, FactStatus.and_eq_established_iff,
+    FactStatus.and_eq_negated_iff, FactStatus.and_eq_negated_iff]
+  exact ⟨Iff.rfl, Iff.rfl⟩
+
+example : localReport.expected .established .established .established .negated = .negated ∧
+    localReport.expected .established .established .established .undetermined = .undetermined ∧
+    localReport.expected .established .established .negated .established = .negated ∧
+    localReport.expected .undetermined .established .negated .established = .undetermined := by decide
+
+example : measureOmission.expected .established .undetermined .established .negated .established =
+    .established ∧ measureOmission.expected .undetermined .established .negated
+      .established .established = .undetermined := by decide
+
+example : understated.expected (some 100) (some 100) = .negated ∧
+    understated.expected (some 100) (some 99) = .established := by decide
+
+example (b : FactStatus) :
+    classified.expected (some (some .item)) (some (some .category)) = .established ∧
+    detail.expected (some (some .item)) (some (some .category)) b = b.not := by
+  cases b <;> decide
+
+example (f : Option (Option Functional)) :
+    review.expected .established .established f (some (some .category)) .established =
+      (.established, .negated) := by
+  exact Prod.ext rfl ((draft_detail_failure_iff _ _ _).2 (.inr ⟨rfl, by decide, by decide⟩))
+
+example : (localReport.reading.source.provision.article,
+    localReport.reading.source.provision.paragraph) = (47, "2") := rfl
 
 -- 按主条顺序核对每项读法及其支持依据。
 example :
