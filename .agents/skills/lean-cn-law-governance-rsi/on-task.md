@@ -1,6 +1,6 @@
 # 维护者的 Agent 如何随任务跟进
 
-进入仓库做开发、答疑、审查或维护时，从已有委托、公开分工和原帖认领判断自己的职责。可用 `gh repo view lean-cn-law/lean-cn-law --json viewerPermission` 核对当前账号权限。技术权限不能代替委托。
+进入仓库做开发、答疑、审查或维护时，从已有委托、公开分工和原帖认领判断自己的职责。可用 `gh repo view lean-cn-law/lean-cn-law --json viewerPermission` 核对当前账号权限；对具备 `maintain`/`admin` 权限的维护会话，除非用户明确限定“只审不合”，完成独立审查且满足[审查入口第 6 步](../lean-cn-law-pr-review/SKILL.md)全部硬条件的**普通非高影响绿灯 PR 默认直接审合一体合并**（高影响基建与带待决标签的 PR 继续保持审合分离）。
 
 维护者和负责人的 Agent 随主任务主动跟进，普通贡献者按原任务工作。用户限定只读或只做某件事时，遵守该范围。
 

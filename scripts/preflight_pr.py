@@ -26,30 +26,18 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import article_dedup_index  # noqa: E402
+from generated_hotspots import (  # noqa: E402
+    CLASS_A_GENERATED_HOTSPOTS,
+    CLASS_A_GENERATOR_SCRIPTS,
+    CLASS_B_MARKER_HOTSPOTS,
+    CLASS_B_MIXED_HOTSPOTS,
+    FORBIDDEN_TOPIC_HOTSPOTS,
+    check_generated_hotspot_isolation,
+    collect_topic_git_paths,
+)
 import semantic_mutation_check as mutation  # noqa: E402
 from mapping_semantics import scan_mapping_semantics  # noqa: E402
-
-FORBIDDEN_TOPIC_HOTSPOTS: frozenset[str] = frozenset(
-    {
-        "CnLaw.lean",
-        "CnLaw/AxiomAudit.lean",
-        "results/unified_defects_ledger.json",
-        "site/assets/defects_ledger.json",
-        "site/assets/contributors.json",
-        "docs/STATUS.md",
-        "docs/en/STATUS.md",
-        "docs/legal-mapping.md",
-        "docs/en/legal-mapping.md",
-        "site/index.html",
-        "site/en/index.html",
-        "site/docs/dashboard.html",
-        "site/en/docs/dashboard.html",
-        "site/defects/index.html",
-        "site/en/defects/index.html",
-        "site/research/phase-3.html",
-        "site/en/research/phase-3.html",
-    }
-)
 
 TEXT_SUFFIXES: frozenset[str] = frozenset(
     {".lean", ".py", ".md", ".json", ".jsonl", ".yml", ".yaml", ".toml", ".html", ".css", ".js", ".txt", ".sh"}
@@ -94,69 +82,24 @@ def resolve_base_sha(root: Path, base: str) -> str:
 
 
 def collect_git_changes(root: Path, base_sha: str) -> dict[str, list[str]]:
-    committed = [
-        p.strip().replace("\\", "/")
-        for p in subprocess.check_output(
-            ["git", "diff", "--name-only", "--diff-filter=AM", f"{base_sha}..HEAD"],
-            cwd=root,
-            text=True,
-        ).splitlines()
-        if p.strip()
-    ]
-    unstaged = [
-        p.strip().replace("\\", "/")
-        for p in subprocess.check_output(
-            ["git", "diff", "--name-only", "--diff-filter=AM"],
-            cwd=root,
-            text=True,
-        ).splitlines()
-        if p.strip()
-    ]
-    staged = [
-        p.strip().replace("\\", "/")
-        for p in subprocess.check_output(
-            ["git", "diff", "--cached", "--name-only", "--diff-filter=AM"],
-            cwd=root,
-            text=True,
-        ).splitlines()
-        if p.strip()
-    ]
-    untracked = [
-        p.strip().replace("\\", "/")
-        for p in subprocess.check_output(
-            ["git", "ls-files", "--others", "--exclude-standard"],
-            cwd=root,
-            text=True,
-        ).splitlines()
-        if p.strip()
-    ]
-    # Keep the older gates' endpoint diff. Mapping evidence follows the
-    # PR snapshot, including both sides of renames and removed translations.
-    def mapping_paths(*args: str) -> set[str]:
-        raw = subprocess.check_output(
-            ["git", *args, "-z", "--", "docs/mapping", "docs/en/mapping"], cwd=root,
-        )
-        return set(raw.decode("utf-8").split("\0")) - {""}
-
-    diff = ("diff", "--no-renames", "--name-only")
-    from semantic_crosscheck import committed_scope
-
-    _, _, topic = committed_scope(root, base_sha)
-    mapping = {path for path in topic if path.startswith(("docs/mapping/", "docs/en/mapping/"))}
-    mapping.update(mapping_paths(*diff, "--cached"))
-    mapping.update(mapping_paths(*diff))
-    mapping.update(mapping_paths("ls-files", "--others", "--exclude-standard"))
-    all_changed = sorted(set(committed) | set(unstaged) | set(staged) | set(untracked))
-    uncommitted = sorted(set(unstaged) | set(staged) | set(untracked))
+    collected = collect_topic_git_paths(root, base_sha)
+    all_changed = collected["all"]
+    mapping = sorted(p for p in all_changed if p.startswith(("docs/mapping/", "docs/en/mapping/")))
     return {
-        "committed": sorted(set(committed)),
-        "uncommitted": uncommitted,
+        "committed": collected["committed"],
+        "uncommitted": collected["uncommitted"],
         "all": all_changed,
-        "mapping": sorted(mapping),
+        "mapping": mapping,
     }
 
 
-def check_hygiene(root: Path, changes: dict[str, list[str]], *, allow_hotspots: bool = False) -> CheckResult:
+def check_hygiene(
+    root: Path,
+    changes: dict[str, list[str]],
+    *,
+    allow_hotspots: bool = False,
+    base_sha: str | None = None,
+) -> CheckResult:
     errors: list[str] = []
     warnings: list[str] = []
     all_paths = changes["all"]
@@ -185,25 +128,30 @@ def check_hygiene(root: Path, changes: dict[str, list[str]], *, allow_hotspots: 
         if b"\r" in raw:
             errors.append(f"{rel}: unexpected CR/CRLF line ending (must be LF)")
 
-    # 3. Forbidden global hotspots in topic PRs.
+    # 3. Two-class generated hotspot isolation (Class A pure generated & Class B marker blocks).
     if not allow_hotspots:
-        touched_hotspots = sorted(p for p in all_paths if p in FORBIDDEN_TOPIC_HOTSPOTS)
-        if touched_hotspots:
-            errors.append(
-                "Topic PR touched global auto-generated hotspot file(s) (restore to base and let "
-                f"post-merge sync-status.yml refresh): {touched_hotspots}"
-            )
+        errors.extend(check_generated_hotspot_isolation(root, base_sha, all_paths))
 
-    # 4. Bilingual mapping shard symmetry.
+    # 4. Bilingual mapping shard symmetry (allows joint removal, catches one-sided add or delete).
+    checked_mapping_pairs: set[str] = set()
     for rel in all_paths:
         if rel.startswith("docs/mapping/") and rel.endswith(".md") and Path(rel).name != "README.md":
-            en_rel = "docs/en/mapping/" + rel.removeprefix("docs/mapping/")
-            if not (root / en_rel).is_file():
-                errors.append(f"{rel}: missing paired English mapping shard {en_rel}")
+            suffix = rel.removeprefix("docs/mapping/")
         elif rel.startswith("docs/en/mapping/") and rel.endswith(".md") and Path(rel).name != "README.md":
-            zh_rel = "docs/mapping/" + rel.removeprefix("docs/en/mapping/")
-            if not (root / zh_rel).is_file():
-                errors.append(f"{rel}: missing paired Chinese mapping shard {zh_rel}")
+            suffix = rel.removeprefix("docs/en/mapping/")
+        else:
+            continue
+        if suffix in checked_mapping_pairs:
+            continue
+        checked_mapping_pairs.add(suffix)
+        zh_rel = f"docs/mapping/{suffix}"
+        en_rel = f"docs/en/mapping/{suffix}"
+        zh_exists = (root / zh_rel).is_file()
+        en_exists = (root / en_rel).is_file()
+        if zh_exists and not en_exists:
+            errors.append(f"{zh_rel}: missing paired English mapping shard {en_rel}")
+        elif en_exists and not zh_exists:
+            errors.append(f"{en_rel}: missing paired Chinese mapping shard {zh_rel}")
 
     if errors:
         return CheckResult("git_hygiene", "FAIL", f"{len(errors)} hygiene issue(s)", errors)
@@ -336,6 +284,47 @@ def scan_static_pitfalls(root: Path, all_paths: list[str]) -> CheckResult:
     return CheckResult("static_pitfalls", "PASS", "No static three-valued, Kleene-prose, or bypass pitfalls detected")
 
 
+def check_article_dedup_and_quality(
+    root: Path,
+    base_sha: str | None,
+    all_paths: list[str],
+) -> CheckResult:
+    """Check cross-shard duplicate modules, canonical dir ratchet, *Evidence.lean routing, and tautologies."""
+    report = article_dedup_index.run_topic_checks(root, base_sha, all_paths)
+    blocking_tautologies = [
+        item["message"] for item in report["trivial_tautologies"] if item.get("blocking")
+    ]
+    advisory_tautologies = [
+        item["message"] for item in report["trivial_tautologies"] if not item.get("blocking")
+    ]
+    errors = (
+        [item["message"] for item in report["duplicate_articles"]]
+        + [item["message"] for item in report["evidence_only_modules"]]
+        + [item["message"] for item in report["new_fragmented_directories"]]
+        + blocking_tautologies
+    )
+    warnings = advisory_tautologies
+    if errors:
+        return CheckResult(
+            "article_dedup_and_quality",
+            "FAIL",
+            f"{len(errors)} dedup/routing/tautology error(s), {len(warnings)} advisory warning(s)",
+            errors + warnings,
+        )
+    if warnings:
+        return CheckResult(
+            "article_dedup_and_quality",
+            "WARN",
+            f"{len(warnings)} advisory tautology warning(s)",
+            warnings,
+        )
+    return CheckResult(
+        "article_dedup_and_quality",
+        "PASS",
+        "No duplicate modules, newly fragmented law directories, standalone *Evidence.lean files, or blocking tautologies detected",
+    )
+
+
 def _run_subprocess(cmd: list[str], cwd: Path) -> tuple[int, str]:
     print("+", " ".join(cmd), flush=True)
     proc = subprocess.run(
@@ -444,8 +433,9 @@ def run_preflight(
     ]
 
     results: list[CheckResult] = []
-    results.append(check_hygiene(root, changes, allow_hotspots=allow_hotspots))
+    results.append(check_hygiene(root, changes, allow_hotspots=allow_hotspots, base_sha=base_sha))
     results.append(scan_static_pitfalls(root, all_paths))
+    results.append(check_article_dedup_and_quality(root, base_sha, all_paths))
     results.append(CheckResult(**scan_mapping_semantics(root, changes["mapping"])))
     if semantic_evidence is not None:
         results.append(check_semantic_evidence(root, base_sha, semantic_evidence))

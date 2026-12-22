@@ -1,6 +1,9 @@
 # 提交前独立复审检查点
 
-实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，作者都要核对独立复审记录。协作中仍可创建或更新 Draft。
+本检查点采用**轻重分层原则**，兼顾“高影响路径零漏检”与“常规专题 PR 一次收敛”：
+
+- **强制适用范围（重路径）**：凡改动命中高影响基建路径（`.github/workflows/`、`scripts/verify*`、`scripts/check_*`、`scripts/verification/`、`ARCHITECTURE.md`、`CnLaw/Kernel/`、`.agents/skills/`）、跨多部法律结构性重构或重大治理规范的 PR，在首次创建 Ready PR、把 Draft 转为 Ready 或推回实质性修订请求复审前，作者须核对独立复审记录。
+- **轻路径免额外子 Agent 预审（常规专题 PR）**：常规单法/单章建模、双语映射、单项缺陷修复或普通文档 PR，在本地通过与 CI 同源的 `python3 scripts/preflight_pr.py --base <base>`（覆盖目录契约、A/B 类热点隔离、跨模块条号防重、规范主目录棘轮、反空壳与定向变异测试）即可直接送审进入社区独立审查，无须重复跑一轮重型独立子 Agent 预审（复杂证明仍可自愿选用）。协作中仍可创建或更新 Draft。
 
 ## 一、定位与边界
 

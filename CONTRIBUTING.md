@@ -61,9 +61,9 @@
 2. **按法/按章合批 PR（或 Stacked PR）**
    - 同一部法律、同一章节或同一业务专题的多条规则，应当合并为 **1 个聚焦的专题 PR**，或拆分为清晰的 **Stacked PR 链**；
    - 除证成独立法定漏洞或修复定向缺陷外，避免连续提交大量“单条法条”微 PR，降低审查负担与合并排队延迟。
-3. **专题 PR 零冲突隔离（严禁手改全局自动生成文件）**
+3. **专题 PR 零冲突隔离（CI 硬拦截全局自动生成热点）**
    - 专题 PR 只需提交自身的 `CnLaw/Semantics/<Dept>/...` 模块、双语分片映射（`docs/mapping/<dept>/` 与 `docs/en/mapping/<dept>/`）以及按需放置的专题笔记（`docs/topics/<dept>/` 与 `docs/en/topics/<dept>/`）；
-   - **严禁在专题 PR 中手改全局自动生成热点文件**：`CnLaw.lean`、`CnLaw/AxiomAudit.lean`、`results/unified_defects_ledger.json`、`site/assets/defects_ledger.json`、`docs/{,en/}legal-mapping.md`、`docs/{,en/}STATUS.md`、`README*.md` 的自动同步区块、`site/{,en/}index.html`、`site/{,en/}docs/dashboard.html`、`site/{,en/}defects/index.html` 与 `site/{,en/}research/phase-3.html`——这些文件由合入 `main` 后的自动化流水线统一刷新。
+   - **严禁在专题 PR 中手改全局自动生成热点文件**（唯一权威名单维护于 [`scripts/generated_hotspots.py`](scripts/generated_hotspots.py)，涵盖 A 类纯自动生成文件与 B 类自动同步区块，CI 与本地 `preflight_pr.py` 均执行确定性拦截并给出精确还原命令）——这些文件由合入 `main` 后的自动化流水线统一刷新。
 4. **严格遵守著作权与 DMCA 防火墙**
    - `corpus/` 目录仅允许收录依据《中华人民共和国著作权法》第五条第（一）项属于公有领域的中国官方成文法、行政法规、司法解释及官方公开文本（详见 [`NOTICE`](NOTICE)）；
    - **严禁上传商业出版法学专著、教科书、商业《理解与适用》丛书扫描件/OCR 或第三方商业数据库抓取文本**；线下背景研读资料统一存放于已被 `.gitignore` 隔离的本地 `local_refs/` 目录，提交到 GitHub 的内容仅限原创 Lean 4 模型、原创法学分析与官方公有领域引文。
@@ -75,15 +75,15 @@
 为让社区算力、法学复核与独立审查吞吐产生最大杠杆，减少已覆盖法律上的碎片化拆单与重复工具内耗，建议按以下四个梯队选择任务（实时指标见[`docs/STATUS.md`](docs/STATUS.md)，详细里程碑验收标准见[`docs/ROADMAP.md`](docs/ROADMAP.md)）：
 
 1. **第一梯队**（当前核心卡点）：优先补齐尚未完成首次实质建模的现行全国性法律（运行 `python scripts/semantic_coverage.py --uncovered` 并核对开放 PR 与看板），以及推进[疑似漏洞复核中心](https://lean-cn-law.com/defects/index.html)与分部门法学复核队列（#442–#449）的人工定性，将已确认的真瑕疵转化为纯内核 Lean 4 反例与修法补丁证明。
-2. **第二梯队**（第三阶段未完成核心里程碑）：主攻两高高频司法解释深度建模与指导性案例校准（见[指导性案例校准指南](docs/guiding-case-calibration.md)，新证明放入所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/`）、1,800 款规范要件的法学专家独立双标（`--blind` / `--reviewed`，见[规范要件评测指南](docs/element-evaluation.md)）、多版本立法史回归，以及高频部门规章与跨省市地方备案审查横向对照（见[地方备案审查指南](docs/local-filing-review.md)）。
-3. **第三梯队**（已覆盖全国性法律深化——合批倡议）：对已在 `data/semantic_coverage/` 登记过的全国性法律补充例外、跨法衔接或深层章节时，**倡议按同法同章、共享前提与可独立审阅的规模合批提交（对齐 [`AGENTS.md`](AGENTS.md) 第四条第 2 款，只提醒、不限制投稿，也不固定捆绑法律部数）**，减少连续投递碎片化单条微 PR 造成的独立审查与 CI 队列积压；定向响应具体法学复核意见或证成独立法定漏洞反例仍可直接单法提交。
-4. **第四梯队**（工程门禁与治理基础设施——倡议先锚定真实痛点）：新增静态检查、架构门禁、评测基准或自动化脚本 PR 时，**建议先关联具体 Issue、讨论或复现瓶颈并核查开放 PR 避免重复实现**（倡议口径，不限制合理改进投稿）；凡可能影响在途 PR 的强制门禁须提供有界过渡窗口（详见[高影响基建核查清单](.agents/skills/lean-cn-law-pr-review/high-impact.md)）。
+2. **第二梯队**（第三阶段未完成核心里程碑）：主攻两高高频司法解释深度建模与指导性案例校准（见[指导性案例校准指南](docs/guiding-case-calibration.md)，新证明放入所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/`）、1,800 款规范要件的法学专家独立双标（`--blind` / `--reviewed`，见[规范要件评测指南](docs/element-evaluation.md)）、逐条机器对齐核验（NormVerify）、多版本立法史回归，以及高频部门规章与跨省市地方备案审查横向对照（见[地方备案审查指南](docs/local-filing-review.md)）。
+3. **第三梯队**（已覆盖全国性法律深化——CI 硬门禁防重与按章合批）：对已在 `data/semantic_coverage/` 登记过的全国性法律补充例外、跨法衔接或深层章节前，先运行 `python scripts/article_dedup_index.py --lookup <law_id>` 定位该法既有规范主目录与已覆盖条号，**在既有目录内按章合批扩展**。CI（`verify_all.py --stage topic`）与本地 `preflight_pr.py` 硬拦截跨模块重复覆盖同一 `(law_id, article)`、为已索引法律新造同名碎片目录、在 `CnLaw/Semantics/` 下放独立 `*Evidence.lean`/零定义纯测试文件（纯测试放 `tests/semantics/`）以及恒等/原样透传空壳模型；定向响应法学复核意见或证成独立法定漏洞反例仍可直接单法提交。
+4. **第四梯队**（工程门禁与治理基础设施——先锚定真实痛点）：新增静态检查、架构门禁、评测基准或自动化脚本 PR 时，先关联具体 Issue、讨论或复现瓶颈并核查开放 PR 避免重复实现；凡可能影响在途 PR 的强制门禁须提供有界过渡窗口（详见[高影响基建核查清单](.agents/skills/lean-cn-law-pr-review/high-impact.md)）。
 
 ### 按专题推进全国法律建模与证据登记
 
-每部法律只计一次。补充例外、梳理法律间的衔接和纠正已有模型，与首次建模同样重要（对已登记法律的多轮深化，倡议参照上文第三梯队按同法同章、共享前提与可独立审阅的规模合批提交，只提醒、不限制投稿）。欢迎在[社区分工讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1735)找搭档。
+每部法律只计一次。补充例外、梳理法律间的衔接和纠正已有模型，与首次建模同样重要（对已登记法律深化前请先用 `article_dedup_index.py --lookup` 查清既有规范主目录与已覆盖条号，在同一目录内按章合批扩展）。欢迎在[社区分工讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1735)找搭档。
 
-1. **挑一个问题。** 运行 `python scripts/semantic_coverage.py --uncovered --department Economic` 查经济法中尚无专题登记的法律，去掉部门参数可查全国。先在源码、[开放 PR](https://github.com/lean-cn-law/lean-cn-law/pulls) 和 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 查重。已有成果可以补登记。新工作按章或专题共用一张 `Statute Batch` 卡，写明适用场景、关联条款、分工和验收边界。
+1. **挑一个问题并查重定位主目录。** 运行 `python scripts/article_dedup_index.py --lookup <法律ID或法名>` 查询该法既有规范主目录与已覆盖条号，或运行 `python scripts/semantic_coverage.py --uncovered --department Economic` 查尚无专题登记的法律。先在源码、[开放 PR](https://github.com/lean-cn-law/lean-cn-law/pulls) 和 [Project #1](https://github.com/orgs/lean-cn-law/projects/1) 查重。新工作按章或专题共用一张 `Statute Batch` 卡，写明适用场景、关联条款、分工和验收边界。
 2. **一起核对。** 熟悉法律的伙伴可直接在卡片关联的 PR 上说明适用版本、条件、例外，以及改变哪个事实会怎样改变结论。建模者把这些判断写入双语映射，证明可执行规则的全称性质，并用从法源独立推得的[临界结果](https://github.com/lean-cn-law/lean-cn-law/discussions/1739)检验模型。
 3. **登记并送审。** 在 `data/semantic_coverage/<topic>.json` 单独提交 JSON 数组。每条用 `law_id`、`article`（字符串）、`module`、`theorem` 指向全国目录条文、完整模块名及该模块的公开定理。运行 `python scripts/semantic_coverage.py` 核查，PR 的 CI 摘要会区分首次登记与已有法律新增条号。审查者逐项核对法律后果和证明。仅收录文本、校验条号或给同一通用结论换名均不计入。合入后把 PR 链接和待复核问题回填到原卡。
 
@@ -107,8 +107,8 @@
      ```sh
      # 1) 提交前（或每次更新工作区后）：运行全量本地核验
      python scripts/verify_all.py --base "<base-ref>"
-     # 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行统一作者侧一键预检
-     #    （串联映射作用域绑定核查、语义架构门禁、NormVerify 只读校验、静态高频缺陷排查、可读性检查与定向变异测试）
+     # 2) 变更进入本地 HEAD 后、提请审查（Ready）前：运行与 CI 同源的统一作者侧一键预检
+     #    （串联 A/B 类热点隔离、跨模块条号防重与规范主目录棘轮、反空壳与纯测试路径检查、映射作用域绑定、语义架构门禁、NormVerify 只读校验、静态缺陷排查、可读性检查与定向变异测试）
      python scripts/preflight_pr.py --base "<base-ref>"
      # 如需分步单独运行增量架构门禁或映射绑定核查（仅检查 base..HEAD 已提交改动；追加或 amend 提交后须重跑）：
      python scripts/check_semantics_conformance.py --base "<base-ref>"

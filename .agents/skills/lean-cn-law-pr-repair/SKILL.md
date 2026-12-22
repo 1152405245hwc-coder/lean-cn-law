@@ -54,7 +54,7 @@ python3 scripts/norm_verify_advisory.py
 python3 scripts/preflight_pr.py --base "$base"
 ```
 
-**送审前独立复审检查点**。实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，按[提交前复审指引](../../../docs/review/pre-submit-review.md)核对独立复审记录。缺记录时暂停送审，版本不符时先核对变化并更新记录。无法启动独立子 Agent 时，请另一位未参与编写的审查者复核。确认违规时修订后定向复核，仍有分歧则保留证据交由社区判断。范围外的增强建议不阻塞送审。协作中仍可创建或更新 Draft。
+**分层送审前检查点（一次收敛）**。常规单法建模、映射、bug 修复或普通文档 PR 在首次送审或修订推回前，通过与 CI 同源的 `python3 scripts/preflight_pr.py --base "$base"`（含 A/B 类热点隔离、条号防重、规范主目录棘轮与反空壳门禁）即可直接送审，无需额外启动重型独立子 Agent 预审；**仅当本次改动命中高影响基建（工作流、门禁脚本、目录架构、`CnLaw/Kernel/`、`.agents/skills/`）、跨多部法律重构或重大治理文档时**，才须按[提交前复审指引](../../../docs/review/pre-submit-review.md)补齐独立复审记录。协作中仍可创建或更新 Draft。
 
 ## 4. 推回原分支并交接
 
