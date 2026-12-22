@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -28,7 +29,7 @@ private theorem absent (a : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def kinds : LegalModel (List ProjectKind) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 12, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 12, "1"⟩,
         "新建、改建、扩建"⟩
      methods := [.literal]
      conclusion := "工程类别分别核定，任一类别均可触发标准要求。"
@@ -46,7 +47,7 @@ private theorem absent (a : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def sites : LegalModel (List Site) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 12, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 12, "1"⟩,
         "居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路"⟩
      methods := [.literal]
      conclusion := "六类对象明确列名，等字涵盖的其他对象另核。"
@@ -67,7 +68,7 @@ private theorem absent (a : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def stages : LegalModel (List Stage) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 12, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 12, "2"⟩,
         "同步规划、同步设计、同步施工、同步验收、同步交付使用"⟩
      methods := [.literal]
      conclusion := "以五个工程环节为索引，逐项记录与主体工程的同步情况。"
@@ -83,7 +84,7 @@ private theorem absent (a : FactStatus) :
 
 @[legal_model] def standardDue :
     LegalModel ((ProjectKind → FactStatus) → (Site → FactStatus) → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 12, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 12, "1"⟩,
         "新建、改建、扩建的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等，应当符合无障碍设施工程建设标准。"⟩
      methods := [.literal]
      conclusion := "工程类别与对象范围同时满足才触发本款标准要求。"
@@ -103,7 +104,7 @@ theorem standard_iff (k : ProjectKind → FactStatus) (s : Site → FactStatus) 
 
 @[legal_model] def coordinated :
     LegalModel ((Stage → FactStatus) → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 12, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 12, "2"⟩,
         "无障碍设施应当与主体工程同步规划、同步设计、同步施工、同步验收、同步交付使用，并与周边的无障碍设施有效衔接、实现贯通。"⟩
      methods := [.literal]
      conclusion := "各环节均须同步，另须与周边有效衔接并贯通。"
@@ -124,7 +125,7 @@ example : coordinated.expected (fun | .delivery => .negated | _ => .established)
     .established .established = .negated := by decide
 
 @[legal_model] def existingSites : LegalModel (List Site) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 18, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 18, "1"⟩,
         "居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路"⟩
      methods := [.literal]
      conclusion := "六类对象明确列名，等字涵盖的其他对象另核。"
@@ -143,7 +144,7 @@ example : coordinated.expected (fun | .delivery => .negated | _ => .established)
 @[legal_model] def plan :
     LegalModel ((Site → FactStatus) → FactStatus → FactStatus → FactStatus →
       FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 18, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 18, "1"⟩,
         "对既有的不符合无障碍设施工程建设标准的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等，县级以上人民政府应当根据实际情况，制定有针对性的无障碍设施改造计划并组织实施。"⟩
      methods := [.literal]
      conclusion := "既有且不符合标准的对象进入计划范围，制定针对性计划与组织实施均须核实。"
@@ -174,7 +175,7 @@ example : plan.expected (fun | .road => .established | _ => .negated) .negated
   deriving DecidableEq, Repr
 
 @[legal_model] def parties : LegalModel (List Party) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 18, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 18, "2"⟩,
         "所有权人、管理人和使用人"⟩
      methods := [.literal]
      conclusion := "区分改造约定涉及的三种身份，同一人可兼具多种身份。"
@@ -195,7 +196,7 @@ named 仅在有约定时指向此人，无约定却确认指定属于矛盾输�
   named : FactStatus
 
 @[legal_model] def allocation : LegalModel (Assignment → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 18, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 18, "2"⟩,
         "无障碍设施改造由所有权人或者管理人负责。所有权人、管理人和使用人之间约定改造责任的，由约定的责任人负责。"⟩
      methods := [.literal]
      conclusion := "第一项是默认范围。第二项有约定从约定，无约定且默认主体唯一时可确定此人。"
@@ -231,7 +232,7 @@ example (r : Party → FactStatus) (o : FactStatus) :
 
 @[legal_model] def alternative :
     LegalModel (Assignment → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 18, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 18, "3"⟩,
         "不具备无障碍设施改造条件的，责任人应当采取必要的替代性措施。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨allocation.reading.source, .relatedProvision, "由前款识别改造责任人。"⟩]
@@ -262,7 +263,7 @@ example (r : Party → FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def additions : LegalModel (List Addition) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 22, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 22, "1"⟩,
         "电梯或者其他无障碍设施"⟩
      methods := [.literal]
      conclusion := "加装对象包括电梯和其他无障碍设施。"
@@ -275,7 +276,7 @@ example (r : Party → FactStatus) :
 
 @[legal_model] def retrofitSupport :
     LegalModel (FactStatus → FactStatus → (Addition → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 22, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 22, "1"⟩,
         "国家支持城镇老旧小区既有多层住宅加装电梯或者其他无障碍设施，为残疾人、老年人提供便利。"⟩
      methods := [.literal]
      conclusion := "在城镇老旧小区，既有多层住宅加装任一类设施均在支持范围。"
@@ -286,7 +287,7 @@ example (r : Party → FactStatus) :
 @[legal_model] def ownerCooperation :
     LegalModel (FactStatus → FactStatus → (Addition → FactStatus) → FactStatus → FactStatus →
       FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 22, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 22, "3"⟩,
         "房屋所有权人应当弘扬中华民族与邻为善、守望相助等传统美德，加强沟通协商，依法配合既有多层住宅加装电梯或者其他无障碍设施。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨retrofitSupport.reading.source, .relatedProvision, "比较第一款的地域限定。"⟩]
@@ -316,7 +317,7 @@ theorem lift_cooperation (c p : FactStatus) :
 @[legal_model] def priority :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus →
       FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 24, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 24, "2"⟩,
         "无障碍停车位优先供肢体残疾人驾驶或者乘坐的机动车使用。优先使用无障碍停车位的，应当在显著位置放置残疾人车辆专用标志或者提供残疾人证。"⟩
      methods := [.literal]
      conclusion := "驾驶或乘坐均可。显著位置的专用标志与提供残疾人证择一，证明不替代人车关系。"
@@ -346,7 +347,7 @@ theorem passenger_with_card (s : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def groups : LegalModel (List Group) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 24, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 24, "3"⟩,
         "残疾人、老年人、孕妇、婴幼儿"⟩
      methods := [.literal]
      conclusion := "列名群体还须按其他行动不便者核实，等字所及对象另查。"
@@ -361,7 +362,7 @@ theorem passenger_with_card (s : FactStatus) :
 
 @[legal_model] def additionalUse :
     LegalModel (FactStatus → (Group → FactStatus) → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 24, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 24, "3"⟩,
         "在无障碍停车位充足的情况下，其他行动不便的残疾人、老年人、孕妇、婴幼儿等驾驶或者乘坐的机动车也可以使用。"⟩
      methods := [.literal]
      conclusion := "车位充足且有其他行动不便者驾驶或乘坐，才可援用本款。"
@@ -386,7 +387,7 @@ theorem other_occupant (e : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def events : LegalModel (List Emergency) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 29, "1"⟩,
         "自然灾害、事故灾难、公共卫生事件、社会安全事件"⟩
      methods := [.literal]
      conclusion := "列出四类突发事件，其他突发事件可另行认定。"
@@ -405,7 +406,7 @@ theorem other_occupant (e : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def channels : LegalModel (List Channel) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 29, "1"⟩,
         "语音、大字、盲文、手语"⟩
      methods := [.literal]
      conclusion := "列举应急信息交流方式，未要求四种并用。"
@@ -422,7 +423,7 @@ theorem other_occupant (e : FactStatus) :
 @[legal_model] def publicInfo :
     LegalModel (FactStatus → FactStatus → (Emergency → FactStatus) → FactStatus →
       FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 29, "1"⟩,
         "各级人民政府及其有关部门应当为残疾人、老年人获取公共信息提供便利；发布涉及自然灾害、事故灾难、公共卫生事件、社会安全事件等突发事件信息时，条件具备的同步采取语音、大字、盲文、手语等无障碍信息交流方式。"⟩
      methods := [.literal]
      conclusion := "一般便利不以突发事件为限。发布突发事件信息且条件具备时须同步采取无障碍方式。"
@@ -449,7 +450,7 @@ theorem readiness_unknown (a o : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def formats : LegalModel (List Format) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 37, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 37, "1"⟩,
         "语音、大字、盲文、电子"⟩
      methods := [.literal]
      conclusion := "药品无障碍格式包括电子版，保留其他格式，不推定每种均须提供。"
@@ -468,7 +469,7 @@ theorem readiness_unknown (a o : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def documents : LegalModel (List Document) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 37, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 37, "1"⟩,
         "药品标签、说明书的管理规范"⟩
      methods := [.literal]
      conclusion := "标签与说明书均在管理范围内。"
@@ -482,7 +483,7 @@ theorem readiness_unknown (a o : FactStatus) :
 /-- 输入分别记录管理规范是否完善，是否要求生产经营者提供无障碍版本。 -/
 @[legal_model] def medicine :
     LegalModel (FactStatus → (Document → FactStatus) → (Document → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 37, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 37, "1"⟩,
         "国务院有关部门应当完善药品标签、说明书的管理规范，要求药品生产经营者提供语音、大字、盲文、电子等无障碍格式版本的标签、说明书。"⟩
      methods := [.literal]
      conclusion := "国务院有关部门须完善两类文件的管理规范，并要求药品生产经营者提供两类文件的无障碍版本。"
@@ -509,7 +510,7 @@ theorem leaflet_required (x : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def submissions : LegalModel (List Submission) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 62, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 62, "1"⟩,
         "投诉和举报"⟩
      methods := [.literal]
      conclusion := "区分投诉与举报两类来件。"
@@ -524,7 +525,7 @@ theorem leaflet_required (x : FactStatus) :
 @[legal_model] def response :
     LegalModel (FactStatus → (Submission → FactStatus) → FactStatus → FactStatus →
       FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-09-01", 62, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_029", "2023-06-28", 62, "1"⟩,
         "县级以上人民政府有关主管部门接到涉及无障碍环境建设的投诉和举报，应当及时处理并予以答复。"⟩
      methods := [.literal]
      conclusion := "投诉和举报是并列的接件类别。对任一类，及时处理与答复都要核查。"
@@ -561,5 +562,248 @@ example :
      (22, "1"), (22, "1"), (22, "3"), (24, "2"), (24, "3"), (24, "3"),
      (29, "1"), (29, "1"), (29, "1"), (37, "1"), (37, "1"), (37, "1"),
      (62, "1"), (62, "1")] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第12、18、22、24、29、37、62条） -/
+
+@[legal_model, legal_non_action] inductive AccessFacilityRuleClause where
+  | art12p1ConstructionStandards
+  | art12p2SynchronizedConstruction
+  | art12p3AccessibleSignage
+  | art18p1RetrofitPlanAndImpl
+  | art18p2RetrofitResponsibility
+  | art18p3AlternativeMeasures
+  | art22p1SupportOldCommunityLifts
+  | art22p2GovernmentPushLifts
+  | art22p3OwnerCooperationDuty
+  | art24p1ParkingLotStandardSpots
+  | art24p2PriorityParkingAndProof
+  | art24p3AdditionalUsersWhenAmple
+  | art29PublicInfoConvenience
+  | art29EmergencyAccessibleFormats
+  | art37p1MedicineAccessibleFormats
+  | art37p2EncourageOtherGoodsFormats
+  | art62p1PublicComplaintRight
+  | art62p1DeptHandleAndReply
+  | art62p2AssociationsSupervision
+  | art62p3MediaSupervision
+  deriving DecidableEq, Repr
+
+@[legal_model] def art12p1Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨standardDue.reading, [.art12p1ConstructionStandards]⟩
+@[legal_model] def art12p1Map : LegalModel.EnumerationMapping art12p1Scope :=
+  art12p1Scope.mapSingleExplicit
+    "新建、改建、扩建的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等，应当符合无障碍设施工程建设标准"
+    [.art12p1ConstructionStandards]
+@[norm_projection] def art12p1Proj : LegalModel.EnumerationProjection art12p1Scope :=
+  art12p1Map.statement .duty "新建、改建、扩建的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等的建设单位"
+    (decode := art12p1Map.decodeWrapped "新建、改建、扩建的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等，")
+
+@[legal_model] def art12p2Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨coordinated.reading, [.art12p2SynchronizedConstruction]⟩
+@[legal_model] def art12p2Map : LegalModel.EnumerationMapping art12p2Scope :=
+  art12p2Scope.mapSingleExplicit
+    "无障碍设施应当与主体工程同步规划、同步设计、同步施工、同步验收、同步交付使用，并与周边的无障碍设施有效衔接、实现贯通"
+    [.art12p2SynchronizedConstruction]
+@[norm_projection] def art12p2Proj : LegalModel.EnumerationProjection art12p2Scope :=
+  art12p2Map.statement .duty "无障碍设施建设相关单位"
+
+@[legal_model] def art12p3Scope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 12) "3"
+    "无障碍设施应当设置符合标准的无障碍标识，并纳入周边环境或者建筑物内部的引导标识系统。").literalModel
+    "无障碍设施设置符合标准的无障碍标识并纳入引导标识系统。" "对应第12条第3款。" [.art12p3AccessibleSignage]
+@[legal_model] def art12p3Map : LegalModel.EnumerationMapping art12p3Scope :=
+  art12p3Scope.mapSingleExplicit "无障碍设施应当设置符合标准的无障碍标识，并纳入周边环境或者建筑物内部的引导标识系统" [.art12p3AccessibleSignage]
+@[norm_projection] def art12p3Proj : LegalModel.EnumerationProjection art12p3Scope :=
+  art12p3Map.statement .duty "无障碍设施建设相关单位"
+
+@[legal_model] def art18p1Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨plan.reading, [.art18p1RetrofitPlanAndImpl]⟩
+@[legal_model] def art18p1Map : LegalModel.EnumerationMapping art18p1Scope :=
+  art18p1Scope.mapSingleExplicit
+    "对既有的不符合无障碍设施工程建设标准的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等，县级以上人民政府应当根据实际情况，制定有针对性的无障碍设施改造计划并组织实施"
+    [.art18p1RetrofitPlanAndImpl]
+@[norm_projection] def art18p1Proj : LegalModel.EnumerationProjection art18p1Scope :=
+  art18p1Map.statement .duty "县级以上人民政府"
+    (decode := art18p1Map.decodeWrapped
+      "对既有的不符合无障碍设施工程建设标准的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等，县级以上人民政府应当")
+    (prerequisites := ["对既有的不符合无障碍设施工程建设标准的居住建筑、居住区、公共建筑、公共场所、交通运输设施、城乡道路等"])
+
+@[legal_model] def art18p2Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨allocation.reading, [.art18p2RetrofitResponsibility]⟩
+@[legal_model] def art18p2Map : LegalModel.EnumerationMapping art18p2Scope :=
+  art18p2Scope.mapSingleExplicit
+    "无障碍设施改造由所有权人或者管理人负责。所有权人、管理人和使用人之间约定改造责任的，由约定的责任人负责"
+    [.art18p2RetrofitResponsibility]
+@[norm_projection] def art18p2Proj : LegalModel.EnumerationProjection art18p2Scope :=
+  art18p2Map.statement .duty "所有权人或者管理人"
+    (decode := art18p2Map.decodeExact
+      "负责无障碍设施改造；所有权人、管理人和使用人之间约定改造责任的，由约定的责任人负责"
+      "无障碍设施改造由所有权人或者管理人负责。所有权人、管理人和使用人之间约定改造责任的，由约定的责任人负责")
+
+@[legal_model] def art18p3Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨alternative.reading, [.art18p3AlternativeMeasures]⟩
+@[legal_model] def art18p3Map : LegalModel.EnumerationMapping art18p3Scope :=
+  art18p3Scope.mapSingleExplicit "不具备无障碍设施改造条件的，责任人应当采取必要的替代性措施" [.art18p3AlternativeMeasures]
+@[norm_projection] def art18p3Proj : LegalModel.EnumerationProjection art18p3Scope :=
+  art18p3Map.statement .duty "责任人"
+    (decode := art18p3Map.decodeWrapped "不具备无障碍设施改造条件的，责任人应当")
+    (prerequisites := ["不具备无障碍设施改造条件"])
+
+@[legal_model] def art22p1Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨retrofitSupport.reading, [.art22p1SupportOldCommunityLifts]⟩
+@[legal_model] def art22p1Map : LegalModel.EnumerationMapping art22p1Scope :=
+  art22p1Scope.mapSingleExplicit "国家支持城镇老旧小区既有多层住宅加装电梯或者其他无障碍设施，为残疾人、老年人提供便利" [.art22p1SupportOldCommunityLifts]
+@[norm_projection] def art22p1Proj : LegalModel.EnumerationProjection art22p1Scope :=
+  art22p1Map.statement .purpose "国家"
+    (decode := art22p1Map.decodeWrapped "国家")
+
+@[legal_model] def art22p2Scope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 22) "2"
+    "县级以上人民政府及其有关部门应当采取措施、创造条件，并发挥社区基层组织作用，推动既有多层住宅加装电梯或者其他无障碍设施。").literalModel
+    "县级以上人民政府及其有关部门推动既有多层住宅加装电梯或其他无障碍设施。" "对应第22条第2款。" [.art22p2GovernmentPushLifts]
+@[legal_model] def art22p2Map : LegalModel.EnumerationMapping art22p2Scope :=
+  art22p2Scope.mapSingleExplicit "县级以上人民政府及其有关部门应当采取措施、创造条件，并发挥社区基层组织作用，推动既有多层住宅加装电梯或者其他无障碍设施"
+  [.art22p2GovernmentPushLifts]
+@[norm_projection] def art22p2Proj : LegalModel.EnumerationProjection art22p2Scope :=
+  art22p2Map.statement .duty "县级以上人民政府及其有关部门"
+    (decode := art22p2Map.decodeWrapped "县级以上人民政府及其有关部门应当")
+
+@[legal_model] def art22p3Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨ownerCooperation.reading, [.art22p3OwnerCooperationDuty]⟩
+@[legal_model] def art22p3Map : LegalModel.EnumerationMapping art22p3Scope :=
+  art22p3Scope.mapSingleExplicit "房屋所有权人应当弘扬中华民族与邻为善、守望相助等传统美德，加强沟通协商，依法配合既有多层住宅加装电梯或者其他无障碍设施"
+  [.art22p3OwnerCooperationDuty]
+@[norm_projection] def art22p3Proj : LegalModel.EnumerationProjection art22p3Scope :=
+  art22p3Map.statement .duty "房屋所有权人"
+    (decode := art22p3Map.decodeWrapped "房屋所有权人应当")
+
+@[legal_model] def art24p1Scope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 24) "1"
+    "停车场应当按照无障碍设施工程建设标准，设置无障碍停车位，并设置显著标志标识。").literalModel
+    "停车场按标准设置无障碍停车位及显著标志标识义务。" "对应第24条第1款。" [.art24p1ParkingLotStandardSpots]
+@[legal_model] def art24p1Map : LegalModel.EnumerationMapping art24p1Scope :=
+  art24p1Scope.mapSingleExplicit "停车场应当按照无障碍设施工程建设标准，设置无障碍停车位，并设置显著标志标识" [.art24p1ParkingLotStandardSpots]
+@[norm_projection] def art24p1Proj : LegalModel.EnumerationProjection art24p1Scope :=
+  art24p1Map.statement .duty "停车场"
+    (decode := art24p1Map.decodeWrapped "停车场应当")
+
+@[legal_model] def art24p2Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨priority.reading, [.art24p2PriorityParkingAndProof]⟩
+@[legal_model] def art24p2Map : LegalModel.EnumerationMapping art24p2Scope :=
+  art24p2Scope.mapSingleExplicit
+    "无障碍停车位优先供肢体残疾人驾驶或者乘坐的机动车使用。优先使用无障碍停车位的，应当在显著位置放置残疾人车辆专用标志或者提供残疾人证"
+    [.art24p2PriorityParkingAndProof]
+@[norm_projection] def art24p2Proj : LegalModel.EnumerationProjection art24p2Scope :=
+  art24p2Map.statement .right "肢体残疾人驾驶或者乘坐的机动车"
+    (decode := art24p2Map.decodeExact
+      "优先使用无障碍停车位；优先使用时，应当在显著位置放置残疾人车辆专用标志或者提供残疾人证"
+      "无障碍停车位优先供肢体残疾人驾驶或者乘坐的机动车使用。优先使用无障碍停车位的，应当在显著位置放置残疾人车辆专用标志或者提供残疾人证")
+
+@[legal_model] def art24p3Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨additionalUse.reading, [.art24p3AdditionalUsersWhenAmple]⟩
+@[legal_model] def art24p3Map : LegalModel.EnumerationMapping art24p3Scope :=
+  art24p3Scope.mapSingleExplicit "在无障碍停车位充足的情况下，其他行动不便的残疾人、老年人、孕妇、婴幼儿等驾驶或者乘坐的机动车也可以使用"
+  [.art24p3AdditionalUsersWhenAmple]
+@[norm_projection] def art24p3Proj : LegalModel.EnumerationProjection art24p3Scope :=
+  art24p3Map.statement .permission "其他行动不便的残疾人、老年人、孕妇、婴幼儿等驾驶或者乘坐的机动车"
+    (decode := art24p3Map.decodeExact
+      "在无障碍停车位充足的情况下，也可以使用无障碍停车位"
+      "在无障碍停车位充足的情况下，其他行动不便的残疾人、老年人、孕妇、婴幼儿等驾驶或者乘坐的机动车也可以使用")
+    (prerequisites := ["无障碍停车位充足"])
+
+@[legal_model] def art29ConvScope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 29) "1"
+    "各级人民政府及其有关部门应当为残疾人、老年人获取公共信息提供便利").literalModel
+    "为残疾人、老年人获取公共信息提供便利义务。" "对应第29条前句。" [.art29PublicInfoConvenience]
+@[legal_model] def art29ConvMap : LegalModel.EnumerationMapping art29ConvScope :=
+  art29ConvScope.mapSingleExplicit "各级人民政府及其有关部门应当为残疾人、老年人获取公共信息提供便利" [.art29PublicInfoConvenience]
+@[norm_projection] def art29ConvProj : LegalModel.EnumerationProjection art29ConvScope :=
+  art29ConvMap.statement .duty "各级人民政府及其有关部门"
+    (decode := art29ConvMap.decodeWrapped "各级人民政府及其有关部门应当")
+
+@[legal_model] def art29EmergScope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 29) "1"
+    "发布涉及自然灾害、事故灾难、公共卫生事件、社会安全事件等突发事件信息时，条件具备的同步采取语音、大字、盲文、手语等无障碍信息交流方式。").literalModel
+    "发布突发事件信息同步采取无障碍信息交流方式义务。" "对应第29条后句。" [.art29EmergencyAccessibleFormats]
+@[legal_model] def art29EmergMap : LegalModel.EnumerationMapping art29EmergScope :=
+  art29EmergScope.mapSingleExplicit
+    "发布涉及自然灾害、事故灾难、公共卫生事件、社会安全事件等突发事件信息时，条件具备的同步采取语音、大字、盲文、手语等无障碍信息交流方式"
+    [.art29EmergencyAccessibleFormats]
+@[norm_projection] def art29EmergProj : LegalModel.EnumerationProjection art29EmergScope :=
+  art29EmergMap.statement .duty "各级人民政府及其有关部门"
+    (decode := art29EmergMap.decodeWrapped "发布涉及自然灾害、事故灾难、公共卫生事件、社会安全事件等突发事件信息时，条件具备的")
+    (prerequisites := ["发布涉及自然灾害、事故灾难、公共卫生事件、社会安全事件等突发事件信息时", "条件具备"])
+    (proceduralTiming := some "发布突发事件信息时")
+
+@[legal_model] def art37p1Scope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨medicine.reading, [.art37p1MedicineAccessibleFormats]⟩
+@[legal_model] def art37p1Map : LegalModel.EnumerationMapping art37p1Scope :=
+  art37p1Scope.mapSingleExplicit
+    "国务院有关部门应当完善药品标签、说明书的管理规范，要求药品生产经营者提供语音、大字、盲文、电子等无障碍格式版本的标签、说明书"
+    [.art37p1MedicineAccessibleFormats]
+@[norm_projection] def art37p1Proj : LegalModel.EnumerationProjection art37p1Scope :=
+  art37p1Map.statement .duty "国务院有关部门"
+    (decode := art37p1Map.decodeExact
+      "完善药品标签、说明书的管理规范，要求药品生产经营者提供无障碍格式版本的标签、说明书"
+      "国务院有关部门应当完善药品标签、说明书的管理规范，要求药品生产经营者提供语音、大字、盲文、电子等无障碍格式版本的标签、说明书")
+
+@[legal_model] def art37p2Scope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 37) "2"
+    "国家鼓励其他商品的生产经营者提供语音、大字、盲文、电子等无障碍格式版本的标签、说明书，方便残疾人、老年人识别和使用。").literalModel
+    "国家鼓励其他商品生产经营者提供无障碍格式版本标签、说明书。" "对应第37条第2款。" [.art37p2EncourageOtherGoodsFormats]
+@[legal_model] def art37p2Map : LegalModel.EnumerationMapping art37p2Scope :=
+  art37p2Scope.mapSingleExplicit
+    "国家鼓励其他商品的生产经营者提供语音、大字、盲文、电子等无障碍格式版本的标签、说明书，方便残疾人、老年人识别和使用"
+    [.art37p2EncourageOtherGoodsFormats]
+@[norm_projection] def art37p2Proj : LegalModel.EnumerationProjection art37p2Scope :=
+  art37p2Map.statement .permission "国家"
+    (decode := art37p2Map.decodeExact
+      "鼓励其他商品的生产经营者提供无障碍格式版本的标签、说明书"
+      "国家鼓励其他商品的生产经营者提供语音、大字、盲文、电子等无障碍格式版本的标签、说明书，方便残疾人、老年人识别和使用")
+
+@[legal_model] def art62p1RightScope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 62) "1"
+    "任何组织和个人有权向政府有关主管部门提出加强和改进无障碍环境建设的意见和建议，对违反本法规定的行为进行投诉、举报。").literalModel
+    "组织和个人提出意见建议及投诉举报权利。" "对应第62条第1款前句。" [.art62p1PublicComplaintRight]
+@[legal_model] def art62p1RightMap : LegalModel.EnumerationMapping art62p1RightScope :=
+  art62p1RightScope.mapSingleExplicit "任何组织和个人有权向政府有关主管部门提出加强和改进无障碍环境建设的意见和建议，对违反本法规定的行为进行投诉、举报"
+  [.art62p1PublicComplaintRight]
+@[norm_projection] def art62p1RightProj : LegalModel.EnumerationProjection art62p1RightScope :=
+  art62p1RightMap.statement .right "任何组织和个人"
+    (decode := art62p1RightMap.decodeWrapped "任何组织和个人有权")
+
+@[legal_model] def art62p1DutyScope : LegalModel (List AccessFacilityRuleClause) :=
+  ⟨response.reading, [.art62p1DeptHandleAndReply]⟩
+@[legal_model] def art62p1DutyMap : LegalModel.EnumerationMapping art62p1DutyScope :=
+  art62p1DutyScope.mapSingleExplicit "县级以上人民政府有关主管部门接到涉及无障碍环境建设的投诉和举报，应当及时处理并予以答复" [.art62p1DeptHandleAndReply]
+@[norm_projection] def art62p1DutyProj : LegalModel.EnumerationProjection art62p1DutyScope :=
+  art62p1DutyMap.statement .duty "县级以上人民政府有关主管部门"
+    (decode := art62p1DutyMap.decodeExact
+      "及时处理并予以答复涉及无障碍环境建设的投诉和举报"
+      "县级以上人民政府有关主管部门接到涉及无障碍环境建设的投诉和举报，应当及时处理并予以答复")
+    (prerequisites := ["接到涉及无障碍环境建设的投诉和举报"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art62p2Scope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 62) "2"
+    "残疾人联合会、老龄协会等组织根据需要，可以聘请残疾人、老年人代表以及具有相关专业知识的人员，对无障碍环境建设情况进行监督。").literalModel
+    "残联、老龄协会等组织聘请人员开展监督之许可。" "对应第62条第2款。" [.art62p2AssociationsSupervision]
+@[legal_model] def art62p2Map : LegalModel.EnumerationMapping art62p2Scope :=
+  art62p2Scope.mapSingleExplicit "残疾人联合会、老龄协会等组织根据需要，可以聘请残疾人、老年人代表以及具有相关专业知识的人员，对无障碍环境建设情况进行监督"
+  [.art62p2AssociationsSupervision]
+@[norm_projection] def art62p2Proj : LegalModel.EnumerationProjection art62p2Scope :=
+  art62p2Map.statement .permission "残疾人联合会、老龄协会等组织"
+    (decode := art62p2Map.decodeWrapped "残疾人联合会、老龄协会等组织根据需要，可以")
+    (prerequisites := ["根据需要"])
+
+@[legal_model] def art62p3Scope : LegalModel (List AccessFacilityRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_029", "2023-06-28"⟩ (.ordinary 62) "3"
+    "新闻媒体可以对无障碍环境建设情况开展舆论监督。").literalModel
+    "新闻媒体开展舆论监督之许可。" "对应第62条第3款。" [.art62p3MediaSupervision]
+@[legal_model] def art62p3Map : LegalModel.EnumerationMapping art62p3Scope :=
+  art62p3Scope.mapSingleExplicit "新闻媒体可以对无障碍环境建设情况开展舆论监督" [.art62p3MediaSupervision]
+@[norm_projection] def art62p3Proj : LegalModel.EnumerationProjection art62p3Scope :=
+  art62p3Map.statement .permission "新闻媒体"
+    (decode := art62p3Map.decodeWrapped "新闻媒体可以")
 
 end CnLaw.Semantics.Social.AccessibilityConstruction.FacilitiesAndInformation
