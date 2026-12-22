@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Administrative.StateSecrets.Terms
 
 /-!
@@ -21,10 +22,10 @@ private theorem either (a b : FactStatus) :
 /-- 两项资格均指同一审核人。指定资格按本事项核实。末项是对承办人具体意见的后续审核批准。 -/
 @[legal_model] def review : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 16, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 16, "2"⟩,
        "机关、单位确定、变更和解除本机关、本单位的国家秘密，应当由承办人提出具体意见，经定密责任人审核批准。"⟩
      methods := [.literal, .systematic]
-     supporting := [⟨⟨⟨.registered "cn_04_013", "2024-05-01", 16, "1"⟩,
+     supporting := [⟨⟨⟨.registered "cn_04_013", "2024-02-27", 16, "1"⟩,
        "机关、单位主要负责人及其指定的人员为定密责任人，负责本机关、本单位的国家秘密确定、变更和解除工作。"⟩, .relatedProvision, "确定审核人的资格。"⟩]
      conclusion := "承办人提出具体意见后，须由主要负责人或其指定的定密责任人审核批准。"
      scopeNote := "本机关、单位确定、变更或解除本机关、本单位国家秘密的内部程序。否认意见却确认事后批准时保留未定。"
@@ -44,7 +45,7 @@ theorem inconsistent_record (h d : FactStatus) :
 
 /-! 第17条。按授权来源分别列出密级上限允许的集合。 -/
 @[legal_model] def upperGrades : LegalModel (List Grade) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 17, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 17, "2"⟩,
        "中央国家机关、省级机关及其授权的机关、单位可以确定绝密级、机密级和秘密级国家秘密"⟩
      methods := [.literal]
      conclusion := "中央国家机关、省级机关及其授权路径列出全部三级。"
@@ -55,7 +56,7 @@ theorem inconsistent_record (h d : FactStatus) :
   entries := [("绝密级", [.top]), ("机密级", [.confidential]), ("秘密级", [.secret])]
 
 @[legal_model] def cityGrades : LegalModel (List Grade) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 17, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 17, "2"⟩,
        "设区的市级机关及其授权的机关、单位可以确定机密级和秘密级国家秘密"⟩
      methods := [.literal]
      conclusion := "设区的市级机关及其授权路径只列机密、秘密。"
@@ -69,7 +70,7 @@ theorem inconsistent_record (h d : FactStatus) :
 后两项分别为特殊情况下无法通常授权、国家或省级保密行政管理部门已有效授予本项权限。 -/
 @[legal_model] def competence : LegalModel
     (Grade → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 17, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 17, "2"⟩,
        "中央国家机关、省级机关及其授权的机关、单位可以确定绝密级、机密级和秘密级国家秘密；设区的市级机关及其授权的机关、单位可以确定机密级和秘密级国家秘密；特殊情况下无法按照上述规定授权定密的，国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门可以授予机关、单位定密权限。具体的定密权限、授权范围由国家保密行政管理部门规定。"⟩
      methods := [.literal]
      conclusion := "普通路径同时核对层级和具体范围。特殊授权须有无法通常授权的特殊情况及实际授予。"
@@ -95,7 +96,7 @@ example : competence.expected .top .negated .established .established .undetermi
 /-- 针对需要报请确定的本单位事项。无上级时另核有权业务主管部门或保密行政管理部门。 -/
 @[legal_model] def referral : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 17, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 17, "3"⟩,
        "下级机关、单位认为本机关、本单位产生的有关定密事项属于上级机关、单位的定密权限，应当先行采取保密措施，并立即报请上级机关、单位确定；没有上级机关、单位的，应当立即提请有相应定密权限的业务主管部门或者保密行政管理部门确定。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨⟨⟨.pending "moj-1728" "中华人民共和国保守国家秘密法实施条例", "2024-09-01", 17, "2"⟩,
@@ -118,7 +119,7 @@ theorem referral_iff (p h u b s : FactStatus) :
 
 /-- 新产生的国家秘密，逐项核查确定内容与同时性。 -/
 @[legal_model] def initial : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 19, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 19, "1"⟩,
        "机关、单位对所产生的国家秘密事项，应当按照保密事项范围的规定确定密级，同时确定保密期限和知悉范围；有条件的可以标注密点。"⟩
      methods := [.literal]
      conclusion := "依保密事项范围确定密级，同时确定期限和知悉范围。密点另按条例核查。"
@@ -134,7 +135,7 @@ theorem initial_iff (g t a : FactStatus) :
 /-- 范围外人员因工作需要知悉时，另查原定密方有无明确规定及遵守情况。 -/
 @[legal_model] def expansion : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 21, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 21, "3"⟩,
        "国家秘密的知悉范围以外的人员，因工作需要知悉国家秘密的，应当经过机关、单位主要负责人或者其指定的人员批准。原定密机关、单位对扩大国家秘密的知悉范围有明确规定的，应当遵守其规定。"⟩
      methods := [.literal]
      conclusion := "主要负责人或其指定人员批准，且原定密方有明确规定时须遵守。"
@@ -174,7 +175,7 @@ theorem marking_trigger (c i : FactStatus) :
 /-! 第25条仅取实施条例第25条的不明确事项，不把争议程序混入。
 国家路径成立表示报国家保密行政管理部门，否定指报省级，未定不选择。 -/
 @[legal_model] def national : LegalModel (Grade → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 25, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 25, "1"⟩,
        "机关、单位对是否属于国家秘密或者属于何种密级不明确或者有争议的，由国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门按照国家保密规定确定。"⟩
      methods := [.systematic]
      supporting := [⟨⟨⟨.pending "moj-1728" "中华人民共和国保守国家秘密法实施条例", "2024-09-01", 25, "1"⟩,
@@ -257,7 +258,7 @@ theorem top_not_provincial (c t s p : FactStatus) (r d : Option Nat) :
 /-- 境外提供、向境外在境内设立的组织机构提供、任聘境外人员因工作需要知悉。 -/
 @[legal_model] def foreignCase : LegalModel
     (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 37, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 37, "1"⟩,
        "机关、单位向境外或者向境外在中国境内设立的组织、机构提供国家秘密，任用、聘用的境外人员因工作需要知悉国家秘密的，按照国家有关规定办理。"⟩
      methods := [.literal]
      conclusion := "两类提供各自触发转引。人员路径须兼具任聘的境外人员身份和工作知悉需要。"
@@ -293,7 +294,7 @@ theorem approval_without_agreement (a s : FactStatus) :
 
 /-- 离岗离职时机关、单位的三项工作。 -/
 @[legal_model] def departure : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-05-01", 46, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_013", "2024-02-27", 46, "1"⟩,
        "涉密人员离岗离职应当遵守国家保密规定。机关、单位应当开展保密教育提醒，清退国家秘密载体，实行脱密期管理。涉密人员在脱密期内，不得违反规定就业和出境，不得以任何方式泄露国家秘密；脱密期结束后，应当遵守国家保密规定，对知悉的国家秘密继续履行保密义务。涉密人员严重违反离岗离职及脱密期国家保密规定的，机关、单位应当及时报告同级保密行政管理部门，由保密行政管理部门会同有关部门依法采取处置措施。"⟩
      methods := [.literal]
      conclusion := "教育提醒、载体清退、脱密期管理分别查证，不能相互替代。"
@@ -331,5 +332,370 @@ example : (review.reading.supporting ++ referral.reading.supporting ++
     national.reading.supporting ++ deadlines.reading.supporting ++ safeguards.reading.supporting).map
     (fun s => (s.source.provision.article, s.source.provision.paragraph)) =
     [(16, "1"), (17, "2"), (25, "1"), (25, "1"), (25, "2"), (44, "1")] := by decide
+
+/-! ## 逐条原文—规则机器核验投影（第16、17、19、21、25、37、46条） -/
+
+/-- 第16、17、19、21、25、37、46条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive ControlClause where
+  | art16Para1ResponsiblePersonDef
+  | art16Para2ProposeAndApprove
+  | art17Para1FollowAuthority
+  | art17Para2CentralProvincialGrades
+  | art17Para2CityGrades
+  | art17Para2ExceptionalGrant
+  | art17Para2NationalScopeRules
+  | art17Para3ReportSuperior
+  | art17Para3NoSuperiorReferral
+  | art17Para4PoliceAndSecurityScope
+  | art19Para1GradeTermScope
+  | art19Para1OptionalPointMarking
+  | art21Para1MinimalScope
+  | art21Para2LimitToPersonOrOrgan
+  | art21Para3OutsideApproval
+  | art21Para3FollowOriginalExpansionRules
+  | art25Para1UnclearDisputedPremise
+  | art25Para1DeterminationAuthority
+  | art37Para1ForeignProvisionHandling
+  | art46Para1DepartureCompliance
+  | art46Para1OrganDepartureDuties
+  | art46Para1DeclassificationPeriodBans
+  | art46Para1PostPeriodSecrecyDuty
+  | art46Para1SeriousViolationReport
+  deriving DecidableEq, Repr
+
+@[legal_model] def art16Para1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 16 "1"
+    "机关、单位主要负责人及其指定的人员为定密责任人，负责本机关、本单位的国家秘密确定、变更和解除工作。").literalModel
+    "机关、单位主要负责人及其指定人员为定密责任人，负责本单位定密、变更和解除工作。"
+    "仅核对第16条第1款。"
+    [.art16Para1ResponsiblePersonDef]
+@[legal_model] def art16Para1Map : LegalModel.EnumerationMapping art16Para1Model :=
+  art16Para1Model.mapSingleExplicit "机关、单位主要负责人及其指定的人员为定密责任人，负责本机关、本单位的国家秘密确定、变更和解除工作"
+  [.art16Para1ResponsiblePersonDef]
+@[norm_projection] def art16Para1Projection : LegalModel.EnumerationProjection art16Para1Model :=
+  art16Para1Map.statement .composition "定密责任人"
+
+@[legal_model] def art16Para2Model : LegalModel (List ControlClause) :=
+  review.reading.source.literalModel
+    "确定、变更和解除国家秘密须由承办人提出具体意见并经定密责任人审核批准。"
+    "仅核对第16条第2款。"
+    [.art16Para2ProposeAndApprove]
+@[legal_model] def art16Para2Map : LegalModel.EnumerationMapping art16Para2Model :=
+  art16Para2Model.mapSingleExplicit "机关、单位确定、变更和解除本机关、本单位的国家秘密，应当由承办人提出具体意见，经定密责任人审核批准" [.art16Para2ProposeAndApprove]
+@[norm_projection] def art16Para2Projection : LegalModel.EnumerationProjection art16Para2Model :=
+  art16Para2Map.statement .procedure "机关、单位"
+    (decode := art16Para2Map.decodeExact
+      "确定、变更和解除本机关、本单位的国家秘密，应当由承办人提出具体意见，经定密责任人审核批准"
+      "机关、单位确定、变更和解除本机关、本单位的国家秘密，应当由承办人提出具体意见，经定密责任人审核批准")
+
+@[legal_model] def art17Para1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "1"
+    "确定国家秘密的密级，应当遵守定密权限。").literalModel
+    "确定国家秘密的密级应当遵守定密权限。"
+    "仅核对第17条第1款。"
+    [.art17Para1FollowAuthority]
+@[legal_model] def art17Para1Map : LegalModel.EnumerationMapping art17Para1Model :=
+  art17Para1Model.mapSingleExplicit "确定国家秘密的密级，应当遵守定密权限" [.art17Para1FollowAuthority]
+@[norm_projection] def art17Para1Projection : LegalModel.EnumerationProjection art17Para1Model :=
+  art17Para1Map.statement .duty "确定国家秘密的密级的机关、单位"
+    (decode := art17Para1Map.decodeExact "应当遵守定密权限" "确定国家秘密的密级，应当遵守定密权限")
+
+@[legal_model] def art17Para2Rec1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "2"
+    "中央国家机关、省级机关及其授权的机关、单位可以确定绝密级、机密级和秘密级国家秘密；").literalModel
+    "中央国家机关、省级机关及其授权单位可确定绝密、机密、秘密三级国家秘密。"
+    "仅核对第17条第2款第1分句。"
+    [.art17Para2CentralProvincialGrades]
+@[legal_model] def art17Para2Rec1Map : LegalModel.EnumerationMapping art17Para2Rec1Model :=
+  art17Para2Rec1Model.mapSingleExplicit "中央国家机关、省级机关及其授权的机关、单位可以确定绝密级、机密级和秘密级国家秘密"
+  [.art17Para2CentralProvincialGrades]
+@[norm_projection] def art17Para2Rec1Projection : LegalModel.EnumerationProjection art17Para2Rec1Model :=
+  art17Para2Rec1Map.statement .authority "中央国家机关、省级机关及其授权的机关、单位"
+    (decode := art17Para2Rec1Map.decodeExact
+      "可以确定绝密级、机密级和秘密级国家秘密"
+      "中央国家机关、省级机关及其授权的机关、单位可以确定绝密级、机密级和秘密级国家秘密")
+
+@[legal_model] def art17Para2Rec2Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "2"
+    "设区的市级机关及其授权的机关、单位可以确定机密级和秘密级国家秘密；").literalModel
+    "设区的市级机关及其授权单位可确定机密级和秘密级国家秘密。"
+    "仅核对第17条第2款第2分句。"
+    [.art17Para2CityGrades]
+@[legal_model] def art17Para2Rec2Map : LegalModel.EnumerationMapping art17Para2Rec2Model :=
+  art17Para2Rec2Model.mapSingleExplicit "设区的市级机关及其授权的机关、单位可以确定机密级和秘密级国家秘密" [.art17Para2CityGrades]
+@[norm_projection] def art17Para2Rec2Projection : LegalModel.EnumerationProjection art17Para2Rec2Model :=
+  art17Para2Rec2Map.statement .authority "设区的市级机关及其授权的机关、单位"
+    (decode := art17Para2Rec2Map.decodeExact
+      "可以确定机密级和秘密级国家秘密"
+      "设区的市级机关及其授权的机关、单位可以确定机密级和秘密级国家秘密")
+
+@[legal_model] def art17Para2Rec3Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "2"
+    "特殊情况下无法按照上述规定授权定密的，国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门可以授予机关、单位定密权限。").literalModel
+    "特殊情况下国家或省级保密行政管理部门可授予机关、单位定密权限。"
+    "仅核对第17条第2款第3分句。"
+    [.art17Para2ExceptionalGrant]
+@[legal_model] def art17Para2Rec3Map : LegalModel.EnumerationMapping art17Para2Rec3Model :=
+  art17Para2Rec3Model.mapSingleExplicit
+    "特殊情况下无法按照上述规定授权定密的，国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门可以授予机关、单位定密权限"
+    [.art17Para2ExceptionalGrant]
+@[norm_projection] def art17Para2Rec3Projection : LegalModel.EnumerationProjection art17Para2Rec3Model :=
+  art17Para2Rec3Map.statement .authority "国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门"
+    (decode := art17Para2Rec3Map.decodeExact
+      "特殊情况下无法按照上述规定授权定密的，可以授予机关、单位定密权限"
+      "特殊情况下无法按照上述规定授权定密的，国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门可以授予机关、单位定密权限")
+    (prerequisites := ["特殊情况下无法按照上述规定授权定密"])
+
+@[legal_model] def art17Para2Rec4Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "2"
+    "具体的定密权限、授权范围由国家保密行政管理部门规定。").literalModel
+    "具体的定密权限和授权范围由国家保密行政管理部门规定。"
+    "仅核对第17条第2款末句。"
+    [.art17Para2NationalScopeRules]
+@[legal_model] def art17Para2Rec4Map : LegalModel.EnumerationMapping art17Para2Rec4Model :=
+  art17Para2Rec4Model.mapSingleExplicit "具体的定密权限、授权范围由国家保密行政管理部门规定" [.art17Para2NationalScopeRules]
+@[norm_projection] def art17Para2Rec4Projection : LegalModel.EnumerationProjection art17Para2Rec4Model :=
+  art17Para2Rec4Map.statement .other "国家保密行政管理部门"
+    (decode := art17Para2Rec4Map.decodeExact
+      "规定具体的定密权限、授权范围"
+      "具体的定密权限、授权范围由国家保密行政管理部门规定")
+
+@[legal_model] def art17Para3Rec1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "3"
+    "下级机关、单位认为本机关、本单位产生的有关定密事项属于上级机关、单位的定密权限，应当先行采取保密措施，并立即报请上级机关、单位确定；").literalModel
+    "下级单位认为属上级定密权限的须先行采取保密措施并立即报请上级确定。"
+    "仅核对第17条第3款前段。"
+    [.art17Para3ReportSuperior]
+@[legal_model] def art17Para3Rec1Map : LegalModel.EnumerationMapping art17Para3Rec1Model :=
+  art17Para3Rec1Model.mapSingleExplicit
+    "下级机关、单位认为本机关、本单位产生的有关定密事项属于上级机关、单位的定密权限，应当先行采取保密措施，并立即报请上级机关、单位确定"
+    [.art17Para3ReportSuperior]
+@[norm_projection] def art17Para3Rec1Projection : LegalModel.EnumerationProjection art17Para3Rec1Model :=
+  art17Para3Rec1Map.statement .duty "下级机关、单位"
+    (decode := art17Para3Rec1Map.decodeExact
+      "认为本机关、本单位产生的有关定密事项属于上级机关、单位的定密权限，应当先行采取保密措施，并立即报请上级机关、单位确定"
+      "下级机关、单位认为本机关、本单位产生的有关定密事项属于上级机关、单位的定密权限，应当先行采取保密措施，并立即报请上级机关、单位确定")
+    (prerequisites := ["认为本机关、本单位产生的有关定密事项属于上级机关、单位的定密权限"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art17Para3Rec2Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "3"
+    "没有上级机关、单位的，应当立即提请有相应定密权限的业务主管部门或者保密行政管理部门确定。").literalModel
+    "没有上级机关、单位的应当立即提请有权业务主管部门或保密行政管理部门确定。"
+    "仅核对第17条第3款后段。"
+    [.art17Para3NoSuperiorReferral]
+@[legal_model] def art17Para3Rec2Map : LegalModel.EnumerationMapping art17Para3Rec2Model :=
+  art17Para3Rec2Model.mapSingleExplicit "没有上级机关、单位的，应当立即提请有相应定密权限的业务主管部门或者保密行政管理部门确定" [.art17Para3NoSuperiorReferral]
+@[norm_projection] def art17Para3Rec2Projection : LegalModel.EnumerationProjection art17Para3Rec2Model :=
+  art17Para3Rec2Map.statement .duty "下级机关、单位"
+    (prerequisites := ["没有上级机关、单位"])
+    (proceduralTiming := some "立即")
+
+@[legal_model] def art17Para4Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 17 "4"
+    "公安机关、国家安全机关在其工作范围内按照规定的权限确定国家秘密的密级。").literalModel
+    "公安机关、国家安全机关在其工作范围内按规定权限确定国家秘密密级。"
+    "仅核对第17条第4款。"
+    [.art17Para4PoliceAndSecurityScope]
+@[legal_model] def art17Para4Map : LegalModel.EnumerationMapping art17Para4Model :=
+  art17Para4Model.mapSingleExplicit "公安机关、国家安全机关在其工作范围内按照规定的权限确定国家秘密的密级" [.art17Para4PoliceAndSecurityScope]
+@[norm_projection] def art17Para4Projection : LegalModel.EnumerationProjection art17Para4Model :=
+  art17Para4Map.statement .authority "公安机关、国家安全机关"
+    (decode := art17Para4Map.decodeExact
+      "在其工作范围内按照规定的权限确定国家秘密的密级"
+      "公安机关、国家安全机关在其工作范围内按照规定的权限确定国家秘密的密级")
+    (territorialScope := some "工作范围内")
+
+@[legal_model] def art19Para1Rec1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 19 "1"
+    "机关、单位对所产生的国家秘密事项，应当按照保密事项范围的规定确定密级，同时确定保密期限和知悉范围；").literalModel
+    "机关、单位产生国家秘密事项须依规定确定密级并同时确定保密期限和知悉范围。"
+    "仅核对第19条第1款前段。"
+    [.art19Para1GradeTermScope]
+@[legal_model] def art19Para1Rec1Map : LegalModel.EnumerationMapping art19Para1Rec1Model :=
+  art19Para1Rec1Model.mapSingleExplicit "机关、单位对所产生的国家秘密事项，应当按照保密事项范围的规定确定密级，同时确定保密期限和知悉范围" [.art19Para1GradeTermScope]
+@[norm_projection] def art19Para1Rec1Projection : LegalModel.EnumerationProjection art19Para1Rec1Model :=
+  art19Para1Rec1Map.statement .duty "机关、单位"
+    (decode := art19Para1Rec1Map.decodeExact
+      "对所产生的国家秘密事项，应当按照保密事项范围的规定确定密级，同时确定保密期限和知悉范围"
+      "机关、单位对所产生的国家秘密事项，应当按照保密事项范围的规定确定密级，同时确定保密期限和知悉范围")
+
+@[legal_model] def art19Para1Rec2Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 19 "1"
+    "有条件的可以标注密点。").literalModel
+    "有条件的可以标注密点。"
+    "仅核对第19条第1款后段。"
+    [.art19Para1OptionalPointMarking]
+@[legal_model] def art19Para1Rec2Map : LegalModel.EnumerationMapping art19Para1Rec2Model :=
+  art19Para1Rec2Model.mapSingleExplicit "有条件的可以标注密点" [.art19Para1OptionalPointMarking]
+@[norm_projection] def art19Para1Rec2Projection : LegalModel.EnumerationProjection art19Para1Rec2Model :=
+  art19Para1Rec2Map.statement .permission "机关、单位"
+    (prerequisites := ["有条件的"])
+
+@[legal_model] def art21Para1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 21 "1"
+    "国家秘密的知悉范围，应当根据工作需要限定在最小范围。").literalModel
+    "国家秘密知悉范围应当根据工作需要限定在最小范围。"
+    "仅核对第21条第1款。"
+    [.art21Para1MinimalScope]
+@[legal_model] def art21Para1Map : LegalModel.EnumerationMapping art21Para1Model :=
+  art21Para1Model.mapSingleExplicit "国家秘密的知悉范围，应当根据工作需要限定在最小范围" [.art21Para1MinimalScope]
+@[norm_projection] def art21Para1Projection : LegalModel.EnumerationProjection art21Para1Model :=
+  art21Para1Map.statement .duty "机关、单位"
+
+@[legal_model] def art21Para2Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 21 "2"
+    "国家秘密的知悉范围能够限定到具体人员的，限定到具体人员；不能限定到具体人员的，限定到机关、单位，由该机关、单位限定到具体人员。").literalModel
+    "知悉范围能限定到具体人员的限定到具体人员，否则限定到机关单位再限定到具体人员。"
+    "仅核对第21条第2款。"
+    [.art21Para2LimitToPersonOrOrgan]
+@[legal_model] def art21Para2Map : LegalModel.EnumerationMapping art21Para2Model :=
+  art21Para2Model.mapSingleExplicit
+    "国家秘密的知悉范围能够限定到具体人员的，限定到具体人员；不能限定到具体人员的，限定到机关、单位，由该机关、单位限定到具体人员"
+    [.art21Para2LimitToPersonOrOrgan]
+@[norm_projection] def art21Para2Projection : LegalModel.EnumerationProjection art21Para2Model :=
+  art21Para2Map.statement .procedure "机关、单位"
+
+@[legal_model] def art21Para3Rec1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 21 "3"
+    "国家秘密的知悉范围以外的人员，因工作需要知悉国家秘密的，应当经过机关、单位主要负责人或者其指定的人员批准。").literalModel
+    "知悉范围外人员因工作需要知悉国家秘密的须经主要负责人或其指定人员批准。"
+    "仅核对第21条第3款第1句。"
+    [.art21Para3OutsideApproval]
+@[legal_model] def art21Para3Rec1Map : LegalModel.EnumerationMapping art21Para3Rec1Model :=
+  art21Para3Rec1Model.mapSingleExplicit "国家秘密的知悉范围以外的人员，因工作需要知悉国家秘密的，应当经过机关、单位主要负责人或者其指定的人员批准"
+  [.art21Para3OutsideApproval]
+@[norm_projection] def art21Para3Rec1Projection : LegalModel.EnumerationProjection art21Para3Rec1Model :=
+  art21Para3Rec1Map.statement .procedure "知悉范围以外的人员"
+    (decode := art21Para3Rec1Map.decodeExact
+      "因工作需要知悉国家秘密的，应当经过机关、单位主要负责人或者其指定的人员批准"
+      "国家秘密的知悉范围以外的人员，因工作需要知悉国家秘密的，应当经过机关、单位主要负责人或者其指定的人员批准")
+    (prerequisites := ["因工作需要知悉国家秘密"])
+
+@[legal_model] def art21Para3Rec2Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 21 "3"
+    "原定密机关、单位对扩大国家秘密的知悉范围有明确规定的，应当遵守其规定。").literalModel
+    "原定密机关、单位对扩大知悉范围有明确规定的应当遵守其规定。"
+    "仅核对第21条第3款第2句。"
+    [.art21Para3FollowOriginalExpansionRules]
+@[legal_model] def art21Para3Rec2Map : LegalModel.EnumerationMapping art21Para3Rec2Model :=
+  art21Para3Rec2Model.mapSingleExplicit "原定密机关、单位对扩大国家秘密的知悉范围有明确规定的，应当遵守其规定" [.art21Para3FollowOriginalExpansionRules]
+@[norm_projection] def art21Para3Rec2Projection : LegalModel.EnumerationProjection art21Para3Rec2Model :=
+  art21Para3Rec2Map.statement .duty "机关、单位"
+    (prerequisites := ["原定密机关、单位对扩大国家秘密的知悉范围有明确规定"])
+
+@[legal_model] def art25Para1PremiseModel : LegalModel (List ControlClause) :=
+  national.reading.source.literalModel
+    "机关、单位对是否属于国家秘密或者属于何种密级不明确或者有争议的情形构成报请确定前提。"
+    "补齐第25条第1款前段全文映射（上游规范抽取仅截取后段决定句）。"
+    [.art25Para1UnclearDisputedPremise]
+@[legal_model] def art25Para1PremiseMap : LegalModel.EnumerationMapping art25Para1PremiseModel :=
+  art25Para1PremiseModel.mapSingleExplicit "机关、单位对是否属于国家秘密或者属于何种密级不明确或者有争议的" [.art25Para1UnclearDisputedPremise]
+
+@[legal_model] def art25Para1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 25 "1"
+    "由国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门按照国家保密规定确定。").literalModel
+    "不明确或有争议事项由国家或省级保密行政管理部门按国家保密规定确定。"
+    "仅核对第25条第1款后段。"
+    [.art25Para1DeterminationAuthority]
+@[legal_model] def art25Para1Map : LegalModel.EnumerationMapping art25Para1Model :=
+  art25Para1Model.mapSingleExplicit "由国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门按照国家保密规定确定" [.art25Para1DeterminationAuthority]
+@[norm_projection] def art25Para1Projection : LegalModel.EnumerationProjection art25Para1Model :=
+  art25Para1Map.statement .authority "国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门"
+    (decode := art25Para1Map.decodeExact
+      "对是否属于国家秘密或者属于何种密级不明确或者有争议的事项，按照国家保密规定确定"
+      "由国家保密行政管理部门或者省、自治区、直辖市保密行政管理部门按照国家保密规定确定")
+    (prerequisites := ["机关、单位对是否属于国家秘密或者属于何种密级不明确或者有争议"])
+
+@[legal_model] def art37Para1Model : LegalModel (List ControlClause) :=
+  foreignCase.reading.source.literalModel
+    "向境外或境外在境内机构提供国家秘密、任聘境外人员因工作需要知悉的，按国家有关规定办理。"
+    "仅核对第37条全文。"
+    [.art37Para1ForeignProvisionHandling]
+@[legal_model] def art37Para1Map : LegalModel.EnumerationMapping art37Para1Model :=
+  art37Para1Model.mapSingleExplicit
+    "机关、单位向境外或者向境外在中国境内设立的组织、机构提供国家秘密，任用、聘用的境外人员因工作需要知悉国家秘密的，按照国家有关规定办理"
+    [.art37Para1ForeignProvisionHandling]
+@[norm_projection] def art37Para1Projection : LegalModel.EnumerationProjection art37Para1Model :=
+  art37Para1Map.statement .procedure "机关、单位"
+    (decode := art37Para1Map.decodeExact
+      "向境外或境外在中国境内设立的组织、机构提供国家秘密，或任用、聘用的境外人员因工作需要知悉国家秘密的，按照国家有关规定办理"
+      "机关、单位向境外或者向境外在中国境内设立的组织、机构提供国家秘密，任用、聘用的境外人员因工作需要知悉国家秘密的，按照国家有关规定办理")
+    (prerequisites := ["向境外或者向境外在中国境内设立的组织、机构提供国家秘密", "任用、聘用的境外人员因工作需要知悉国家秘密"])
+
+@[legal_model] def art46Para1Rec1Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 46 "1"
+    "涉密人员离岗离职应当遵守国家保密规定。").literalModel
+    "涉密人员离岗离职应当遵守国家保密规定。"
+    "仅核对第46条第1款第1句。"
+    [.art46Para1DepartureCompliance]
+@[legal_model] def art46Para1Rec1Map : LegalModel.EnumerationMapping art46Para1Rec1Model :=
+  art46Para1Rec1Model.mapSingleExplicit "涉密人员离岗离职应当遵守国家保密规定" [.art46Para1DepartureCompliance]
+@[norm_projection] def art46Para1Rec1Projection : LegalModel.EnumerationProjection art46Para1Rec1Model :=
+  art46Para1Rec1Map.statement .duty "涉密人员"
+    (decode := art46Para1Rec1Map.decodeExact "离岗离职应当遵守国家保密规定" "涉密人员离岗离职应当遵守国家保密规定")
+
+@[legal_model] def art46Para1Rec2Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 46 "1"
+    "机关、单位应当开展保密教育提醒，清退国家秘密载体，实行脱密期管理。").literalModel
+    "机关、单位应当开展保密教育提醒、清退国家秘密载体并实行脱密期管理。"
+    "仅核对第46条第1款第2句。"
+    [.art46Para1OrganDepartureDuties]
+@[legal_model] def art46Para1Rec2Map : LegalModel.EnumerationMapping art46Para1Rec2Model :=
+  art46Para1Rec2Model.mapSingleExplicit "机关、单位应当开展保密教育提醒，清退国家秘密载体，实行脱密期管理" [.art46Para1OrganDepartureDuties]
+@[norm_projection] def art46Para1Rec2Projection : LegalModel.EnumerationProjection art46Para1Rec2Model :=
+  art46Para1Rec2Map.statement .duty "机关、单位"
+    (decode := art46Para1Rec2Map.decodeExact
+      "开展保密教育提醒，清退国家秘密载体，实行脱密期管理"
+      "机关、单位应当开展保密教育提醒，清退国家秘密载体，实行脱密期管理")
+
+@[legal_model] def art46Para1Rec3Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 46 "1"
+    "涉密人员在脱密期内，不得违反规定就业和出境，不得以任何方式泄露国家秘密").literalModel
+    "涉密人员在脱密期内不得违反规定就业和出境、不得以任何方式泄露国家秘密。"
+    "仅核对第46条第1款第3句前段。"
+    [.art46Para1DeclassificationPeriodBans]
+@[legal_model] def art46Para1Rec3Map : LegalModel.EnumerationMapping art46Para1Rec3Model :=
+  art46Para1Rec3Model.mapSingleExplicit "涉密人员在脱密期内，不得违反规定就业和出境，不得以任何方式泄露国家秘密" [.art46Para1DeclassificationPeriodBans]
+@[norm_projection] def art46Para1Rec3Projection : LegalModel.EnumerationProjection art46Para1Rec3Model :=
+  art46Para1Rec3Map.statement .prohibition "涉密人员"
+    (decode := art46Para1Rec3Map.decodeExact
+      "不得违反规定就业和出境，不得以任何方式泄露国家秘密"
+      "涉密人员在脱密期内，不得违反规定就业和出境，不得以任何方式泄露国家秘密")
+    (prerequisites := ["在脱密期内"])
+    (proceduralTiming := some "脱密期内")
+
+@[legal_model] def art46Para1Rec4Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 46 "1"
+    "脱密期结束后，应当遵守国家保密规定，对知悉的国家秘密继续履行保密义务。").literalModel
+    "脱密期结束后涉密人员对知悉的国家秘密继续履行保密义务。"
+    "仅核对第46条第1款第3句后段。"
+    [.art46Para1PostPeriodSecrecyDuty]
+@[legal_model] def art46Para1Rec4Map : LegalModel.EnumerationMapping art46Para1Rec4Model :=
+  art46Para1Rec4Model.mapSingleExplicit "脱密期结束后，应当遵守国家保密规定，对知悉的国家秘密继续履行保密义务" [.art46Para1PostPeriodSecrecyDuty]
+@[norm_projection] def art46Para1Rec4Projection : LegalModel.EnumerationProjection art46Para1Rec4Model :=
+  art46Para1Rec4Map.statement .duty "涉密人员"
+    (decode := art46Para1Rec4Map.decodeExact
+      "遵守国家保密规定，对知悉的国家秘密继续履行保密义务"
+      "脱密期结束后，应当遵守国家保密规定，对知悉的国家秘密继续履行保密义务")
+    (prerequisites := ["脱密期结束后"])
+    (proceduralTiming := some "脱密期结束后")
+
+@[legal_model] def art46Para1Rec5Model : LegalModel (List ControlClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_013", "2024-02-27"⟩ 46 "1"
+    "涉密人员严重违反离岗离职及脱密期国家保密规定的，机关、单位应当及时报告同级保密行政管理部门，由保密行政管理部门会同有关部门依法采取处置措施。").literalModel
+    "涉密人员严重违反离岗离职及脱密期规定的，单位应及时报告同级保密行政管理部门依法处置。"
+    "仅核对第46条第1款末句。"
+    [.art46Para1SeriousViolationReport]
+@[legal_model] def art46Para1Rec5Map : LegalModel.EnumerationMapping art46Para1Rec5Model :=
+  art46Para1Rec5Model.mapSingleExplicit
+    "涉密人员严重违反离岗离职及脱密期国家保密规定的，机关、单位应当及时报告同级保密行政管理部门，由保密行政管理部门会同有关部门依法采取处置措施"
+    [.art46Para1SeriousViolationReport]
+@[norm_projection] def art46Para1Rec5Projection : LegalModel.EnumerationProjection art46Para1Rec5Model :=
+  art46Para1Rec5Map.statement .procedure "机关、单位"
+    (decode := art46Para1Rec5Map.decodeExact
+      "及时报告同级保密行政管理部门，由保密行政管理部门会同有关部门依法采取处置措施"
+      "涉密人员严重违反离岗离职及脱密期国家保密规定的，机关、单位应当及时报告同级保密行政管理部门，由保密行政管理部门会同有关部门依法采取处置措施")
+    (prerequisites := ["涉密人员严重违反离岗离职及脱密期国家保密规定"])
 
 end CnLaw.Semantics.StateSecrets.Control

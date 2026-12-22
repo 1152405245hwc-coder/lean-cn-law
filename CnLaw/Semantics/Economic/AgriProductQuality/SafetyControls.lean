@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 import CnLaw.Semantics.Shared.ActionVocabulary
 
@@ -441,5 +442,607 @@ example :
 
 example : activities.expected.map actionMeaning.expected =
     [[.conduct], [.conduct], [.conduct], [.conduct], [.establish]] := by decide
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第21、27、29、34、37、39、47、51条） -/
+
+@[legal_model, legal_non_action] inductive SafetyControlRuleClause where
+  | art21p1ProposeProhibitedZone
+  | art21p2ProhibitedActivities
+  | art21p3ZoneManagementRules
+  | art27Item1InputRecords
+  | art27Item2DiseaseRecords
+  | art27Item3HarvestRecords
+  | art27p2KeepTwoYears
+  | art27p2ForbidFalsification
+  | art27p3EncourageOtherRecords
+  | art29p1RationalInputUse
+  | art29p1ForbidExcessInput
+  | art29p2ForbidBannedInputs
+  | art34p1MeetQualityStandard
+  | art34p2ControlAndNoSale
+  | art34p3TechExtensionService
+  | art37p1WholesaleSampling
+  | art37p1WholesaleStopAndReport
+  | art37p2RetailAcceptanceSystem
+  | art37p2RetailNoNoncompliantSale
+  | art37p3FoodProducerVerifyCert
+  | art37p3FoodProducerInspect
+  | art39p1IssueComplianceCert
+  | art39p1LivestockSpecialRules
+  | art39p2CollectKeepCert
+  | art39p2RepackIssueCert
+  | art39p3WholesaleVerifyCert
+  | art39p4DeptGuidanceSupervision
+  | art39p5CertManagementRules
+  | art47p1RandomInspectionMechanism
+  | art47p2EntrustQualifiedLab
+  | art47p2NoInspectionFee
+  | art47p2PayMarketPriceSampleCap
+  | art47p3NoDuplicateInspection
+  | art51p1FiveWorkdayRetestRight
+  | art51p1DifferentRetestLabBar
+  | art51p2FourHourRapidRetestRight
+  | art51p2NoRapidRetestMethodBar
+  | art51p3SevenWorkdayReportDuty
+  | art51p4WrongResultCompensation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art21p1Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 21) "1"
+    "县级以上地方人民政府农业农村主管部门应当会同同级生态环境、自然资源等部门按照保障农产品质量安全的要求，根据农产品品种特性和产地安全调查、监测、评价结果，依照土壤污染防治等法律、法规的规定提出划定特定农产品禁止生产区域的建议，报本级人民政府批准后实施。").literalModel
+    "划定特定农产品禁止生产区域建议与批准实施程序。"
+    "对应第21条第1款。"
+    [.art21p1ProposeProhibitedZone]
+
+@[legal_model] def art21p1Map : LegalModel.EnumerationMapping art21p1Scope :=
+  art21p1Scope.mapSingleExplicit
+    "县级以上地方人民政府农业农村主管部门应当会同同级生态环境、自然资源等部门按照保障农产品质量安全的要求，根据农产品品种特性和产地安全调查、监测、评价结果，依照土壤污染防治等法律、法规的规定提出划定特定农产品禁止生产区域的建议，报本级人民政府批准后实施"
+    [.art21p1ProposeProhibitedZone]
+
+@[norm_projection] def art21p1Proj : LegalModel.EnumerationProjection art21p1Scope :=
+  art21p1Map.statement .procedure "县级以上地方人民政府农业农村主管部门"
+    (decode := art21p1Map.decodeExact
+      "会同同级生态环境、自然资源等部门提出划定特定农产品禁止生产区域的建议，报本级人民政府批准后实施"
+      "县级以上地方人民政府农业农村主管部门应当会同同级生态环境、自然资源等部门按照保障农产品质量安全的要求，根据农产品品种特性和产地安全调查、监测、评价结果，依照土壤污染防治等法律、法规的规定提出划定特定农产品禁止生产区域的建议，报本级人民政府批准后实施")
+    (prerequisites :=
+      ["按照保障农产品质量安全的要求",
+       "根据农产品品种特性和产地安全调查、监测、评价结果",
+       "依照土壤污染防治等法律、法规的规定"])
+
+@[legal_model] def art21p2Scope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨activities.reading, [.art21p2ProhibitedActivities]⟩
+
+@[legal_model] def art21p2Map : LegalModel.EnumerationMapping art21p2Scope :=
+  art21p2Scope.mapSingleExplicit "任何单位和个人不得在特定农产品禁止生产区域种植、养殖、捕捞、采集特定农产品和建立特定农产品生产基地" [.art21p2ProhibitedActivities]
+
+@[norm_projection] def art21p2Proj : LegalModel.EnumerationProjection art21p2Scope :=
+  art21p2Map.statement .prohibition "任何单位和个人"
+    (decode := art21p2Map.decodeWrapped "任何单位和个人不得")
+
+@[legal_model] def art21p3Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 21) "3"
+    "特定农产品禁止生产区域划定和管理的具体办法由国务院农业农村主管部门商国务院生态环境、自然资源等部门制定。").literalModel
+    "特定农产品禁止生产区域划定和管理具体办法制定程序。"
+    "对应第21条第3款。"
+    [.art21p3ZoneManagementRules]
+
+@[legal_model] def art21p3Map : LegalModel.EnumerationMapping art21p3Scope :=
+  art21p3Scope.mapSingleExplicit
+    "特定农产品禁止生产区域划定和管理的具体办法由国务院农业农村主管部门商国务院生态环境、自然资源等部门制定"
+    [.art21p3ZoneManagementRules]
+
+@[norm_projection] def art21p3Proj : LegalModel.EnumerationProjection art21p3Scope :=
+  art21p3Map.statement .procedure "国务院农业农村主管部门"
+    (decode := art21p3Map.decodeExact
+      "商国务院生态环境、自然资源等部门制定特定农产品禁止生产区域划定和管理的具体办法"
+      "特定农产品禁止生产区域划定和管理的具体办法由国务院农业农村主管部门商国务院生态环境、自然资源等部门制定")
+
+@[legal_model] def art27p1LeadScope : LegalModel (List Producer) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 27) "1"
+    "农产品生产企业、农民专业合作社、农业社会化服务组织应当建立农产品生产记录，如实记载下列事项：").literalModel
+    "三类主体应当建立农产品生产记录并如实记载法定事项。"
+    "对应第27条第1款统领句义务。"
+    [.enterprise, .cooperative, .service]
+
+@[legal_model] def art27p1LeadMap : LegalModel.EnumerationMapping art27p1LeadScope :=
+  art27p1LeadScope.mapAtoms
+    [("农产品生产企业", .enterprise),
+     ("农民专业合作社", .cooperative),
+     ("农业社会化服务组织应当建立农产品生产记录，如实记载下列事项", .service)]
+
+theorem art27p1LeadMap_decode_pinned :
+    art27p1LeadMap.decode "农产品生产企业" = some [.enterprise] ∧
+    art27p1LeadMap.decode "农民专业合作社" = some [.cooperative] ∧
+    art27p1LeadMap.decode "农业社会化服务组织应当建立农产品生产记录，如实记载下列事项" = some [.service] := by
+  simp [art27p1LeadMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art27p1LeadProj : LegalModel.EnumerationProjection art27p1LeadScope :=
+  art27p1LeadMap.statement .duty "农产品生产企业、农民专业合作社、农业社会化服务组织"
+    (decode := fun text => do
+      guard (text == "建立农产品生产记录，如实记载下列事项：（一）使用农业投入品的名称、来源、用法、用量和使用、停用的日期；（二）动物疫病、农作物病虫害的发生和防治情况；（三）收获、屠宰或者捕捞的日期")
+      return art27p1LeadScope.expected)
+
+@[legal_model] def art27Item1Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 27) "1.1"
+    "（一）使用农业投入品的名称、来源、用法、用量和使用、停用的日期；").literalModel
+    "第27条第1款第（一）项记载事项。" "对应第27条第1款第（一）项。" [.art27Item1InputRecords]
+@[legal_model] def art27Item1Map : LegalModel.EnumerationMapping art27Item1Scope :=
+  art27Item1Scope.mapSingleExplicit "使用农业投入品的名称、来源、用法、用量和使用、停用的日期" [.art27Item1InputRecords]
+
+@[legal_model] def art27Item2Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 27) "1.2"
+    "（二）动物疫病、农作物病虫害的发生和防治情况；").literalModel
+    "第27条第1款第（二）项记载事项。" "对应第27条第1款第（二）项。" [.art27Item2DiseaseRecords]
+@[legal_model] def art27Item2Map : LegalModel.EnumerationMapping art27Item2Scope :=
+  art27Item2Scope.mapSingleExplicit "动物疫病、农作物病虫害的发生和防治情况" [.art27Item2DiseaseRecords]
+
+@[legal_model] def art27Item3Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 27) "1.3"
+    "（三）收获、屠宰或者捕捞的日期。").literalModel
+    "第27条第1款第（三）项记载事项。" "对应第27条第1款第（三）项。" [.art27Item3HarvestRecords]
+@[legal_model] def art27Item3Map : LegalModel.EnumerationMapping art27Item3Scope :=
+  art27Item3Scope.mapSingleExplicit "收获、屠宰或者捕捞的日期" [.art27Item3HarvestRecords]
+
+@[legal_model] def art27p2KeepScope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨retention.reading, [.art27p2KeepTwoYears]⟩
+
+@[legal_model] def art27p2KeepMap : LegalModel.EnumerationMapping art27p2KeepScope :=
+  art27p2KeepScope.mapSingleExplicit "农产品生产记录应当至少保存二年" [.art27p2KeepTwoYears]
+
+@[norm_projection] def art27p2KeepProj : LegalModel.EnumerationProjection art27p2KeepScope :=
+  art27p2KeepMap.statement .duty "农产品生产企业、农民专业合作社、农业社会化服务组织"
+    (proceduralTiming := some "至少二年")
+    (quantityConstraint := some "二年")
+
+@[legal_model] def art27p2BarScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 27) "2"
+    "禁止伪造、变造农产品生产记录。").literalModel
+    "禁止伪造、变造农产品生产记录。" "对应第27条第2款后句。" [.art27p2ForbidFalsification]
+
+@[legal_model] def art27p2BarMap : LegalModel.EnumerationMapping art27p2BarScope :=
+  art27p2BarScope.mapSingleExplicit "禁止伪造、变造农产品生产记录" [.art27p2ForbidFalsification]
+
+@[norm_projection] def art27p2BarProj : LegalModel.EnumerationProjection art27p2BarScope :=
+  art27p2BarMap.statement .prohibition "任何单位和个人"
+
+@[legal_model] def art27p3Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 27) "3"
+    "国家鼓励其他农产品生产者建立农产品生产记录。").literalModel
+    "国家鼓励其他农产品生产者建立农产品生产记录。" "对应第27条第3款。" [.art27p3EncourageOtherRecords]
+
+@[legal_model] def art27p3Map : LegalModel.EnumerationMapping art27p3Scope :=
+  art27p3Scope.mapSingleExplicit "国家鼓励其他农产品生产者建立农产品生产记录" [.art27p3EncourageOtherRecords]
+
+@[norm_projection] def art27p3Proj : LegalModel.EnumerationProjection art27p3Scope :=
+  art27p3Map.statement .purpose "国家"
+    (decode := art27p3Map.decodeWrapped "国家")
+
+@[legal_model] def art29p1DutyScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 29) "1"
+    "农产品生产经营者应当依照有关法律、行政法规和国家有关强制性标准、国务院农业农村主管部门的规定，科学合理使用农药、兽药、饲料和饲料添加剂、肥料等农业投入品，严格执行农业投入品使用安全间隔期或者休药期的规定；").literalModel
+    "科学合理使用农业投入品并严格执行安全间隔期或休药期义务。" "对应第29条第1款前句。" [.art29p1RationalInputUse]
+
+@[legal_model] def art29p1DutyMap : LegalModel.EnumerationMapping art29p1DutyScope :=
+  art29p1DutyScope.mapSingleExplicit
+    "农产品生产经营者应当依照有关法律、行政法规和国家有关强制性标准、国务院农业农村主管部门的规定，科学合理使用农药、兽药、饲料和饲料添加剂、肥料等农业投入品，严格执行农业投入品使用安全间隔期或者休药期的规定"
+    [.art29p1RationalInputUse]
+
+@[norm_projection] def art29p1DutyProj : LegalModel.EnumerationProjection art29p1DutyScope :=
+  art29p1DutyMap.statement .duty "农产品生产经营者"
+    (decode := art29p1DutyMap.decodeWrapped "农产品生产经营者应当")
+
+@[legal_model] def art29p1BarScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 29) "1"
+    "不得超范围、超剂量使用农业投入品危及农产品质量安全。").literalModel
+    "禁止超范围、超剂量使用农业投入品危及农产品质量安全。" "对应第29条第1款后句。" [.art29p1ForbidExcessInput]
+
+@[legal_model] def art29p1BarMap : LegalModel.EnumerationMapping art29p1BarScope :=
+  art29p1BarScope.mapSingleExplicit "不得超范围、超剂量使用农业投入品危及农产品质量安全" [.art29p1ForbidExcessInput]
+
+@[norm_projection] def art29p1BarProj : LegalModel.EnumerationProjection art29p1BarScope :=
+  art29p1BarMap.statement .prohibition "农产品生产经营者"
+
+@[legal_model] def art29p2Scope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨inputs.reading, [.art29p2ForbidBannedInputs]⟩
+
+@[legal_model] def art29p2Map : LegalModel.EnumerationMapping art29p2Scope :=
+  art29p2Scope.mapSingleExplicit "禁止在农产品生产经营过程中使用国家禁止使用的农业投入品以及其他有毒有害物质" [.art29p2ForbidBannedInputs]
+
+@[norm_projection] def art29p2Proj : LegalModel.EnumerationProjection art29p2Scope :=
+  art29p2Map.statement .prohibition "任何单位和个人"
+
+@[legal_model] def art34p1Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 34) "1"
+    "销售的农产品应当符合农产品质量安全标准。").literalModel
+    "销售的农产品应当符合农产品质量安全标准。" "对应第34条第1款。" [.art34p1MeetQualityStandard]
+
+@[legal_model] def art34p1Map : LegalModel.EnumerationMapping art34p1Scope :=
+  art34p1Scope.mapSingleExplicit "销售的农产品应当符合农产品质量安全标准" [.art34p1MeetQualityStandard]
+
+@[norm_projection] def art34p1Proj : LegalModel.EnumerationProjection art34p1Scope :=
+  art34p1Map.statement .duty "销售者"
+
+@[legal_model] def art34p2TestScope : LegalModel (List Producer) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 34) "2"
+    "农产品生产企业、农民专业合作社应当根据质量安全控制要求自行或者委托检测机构对农产品质量安全进行检测；").literalModel
+    "农产品生产企业、农民专业合作社自行或者委托检测义务。" "对应第34条第2款前句。" [.enterprise, .cooperative]
+
+@[legal_model] def art34p2TestMap : LegalModel.EnumerationMapping art34p2TestScope :=
+  art34p2TestScope.mapAtoms
+    [("农产品生产企业", .enterprise),
+     ("农民专业合作社应当根据质量安全控制要求自行或者委托检测机构对农产品质量安全进行检测", .cooperative)]
+
+theorem art34p2TestMap_decode_pinned :
+    art34p2TestMap.decode "农产品生产企业" = some [.enterprise] ∧
+    art34p2TestMap.decode "农民专业合作社应当根据质量安全控制要求自行或者委托检测机构对农产品质量安全进行检测" = some [.cooperative] := by
+  simp [art34p2TestMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art34p2TestProj : LegalModel.EnumerationProjection art34p2TestScope :=
+  art34p2TestMap.statement .duty "农产品生产企业、农民专业合作社"
+    (decode := fun text => do
+      guard (text == "根据质量安全控制要求自行或者委托检测机构对农产品质量安全进行检测")
+      return art34p2TestScope.expected)
+
+@[legal_model] def art34p2CtrlScope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨productionTest.reading, [.art34p2ControlAndNoSale]⟩
+
+@[legal_model] def art34p2CtrlMap : LegalModel.EnumerationMapping art34p2CtrlScope :=
+  art34p2CtrlScope.mapSingleExplicit "经检测不符合农产品质量安全标准的农产品，应当及时采取管控措施，且不得销售" [.art34p2ControlAndNoSale]
+
+@[norm_projection] def art34p2CtrlProj : LegalModel.EnumerationProjection art34p2CtrlScope :=
+  art34p2CtrlMap.statement .duty "农产品生产企业、农民专业合作社"
+    (prerequisites := ["经检测不符合农产品质量安全标准"])
+
+@[legal_model] def art34p3Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 34) "3"
+    "农业技术推广等机构应当为农户等农产品生产经营者提供农产品检测技术服务。").literalModel
+    "农业技术推广等机构提供检测技术服务义务。" "对应第34条第3款。" [.art34p3TechExtensionService]
+
+@[legal_model] def art34p3Map : LegalModel.EnumerationMapping art34p3Scope :=
+  art34p3Scope.mapSingleExplicit "农业技术推广等机构应当为农户等农产品生产经营者提供农产品检测技术服务" [.art34p3TechExtensionService]
+
+@[norm_projection] def art34p3Proj : LegalModel.EnumerationProjection art34p3Scope :=
+  art34p3Map.statement .duty "农业技术推广等机构"
+    (decode := art34p3Map.decodeWrapped "农业技术推广等机构应当")
+
+@[legal_model] def art37p1SampScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 37) "1"
+    "农产品批发市场应当按照规定设立或者委托检测机构，对进场销售的农产品质量安全状况进行抽查检测").literalModel
+    "批发市场设立或委托检测机构抽查检测义务。" "对应第37条第1款前句。" [.art37p1WholesaleSampling]
+
+@[legal_model] def art37p1SampMap : LegalModel.EnumerationMapping art37p1SampScope :=
+  art37p1SampScope.mapSingleExplicit "农产品批发市场应当按照规定设立或者委托检测机构，对进场销售的农产品质量安全状况进行抽查检测" [.art37p1WholesaleSampling]
+
+@[norm_projection] def art37p1SampProj : LegalModel.EnumerationProjection art37p1SampScope :=
+  art37p1SampMap.statement .duty "农产品批发市场"
+    (decode := art37p1SampMap.decodeWrapped "农产品批发市场应当")
+
+@[legal_model] def art37p1StopScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 37) "1"
+    "发现不符合农产品质量安全标准的，应当要求销售者立即停止销售，并向所在地市场监督管理、农业农村等部门报告。").literalModel
+    "发现不达标要求立即停售并报告义务。" "对应第37条第1款后句。" [.art37p1WholesaleStopAndReport]
+
+@[legal_model] def art37p1StopMap : LegalModel.EnumerationMapping art37p1StopScope :=
+  art37p1StopScope.mapSingleExplicit "发现不符合农产品质量安全标准的，应当要求销售者立即停止销售，并向所在地市场监督管理、农业农村等部门报告"
+  [.art37p1WholesaleStopAndReport]
+
+@[norm_projection] def art37p1StopProj : LegalModel.EnumerationProjection art37p1StopScope :=
+  art37p1StopMap.statement .duty "农产品批发市场"
+    (decode := art37p1StopMap.decodeWrapped "发现不符合农产品质量安全标准的，应当")
+    (prerequisites := ["发现不符合农产品质量安全标准的"])
+
+@[legal_model] def art37p2SysScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 37) "2"
+    "农产品销售企业对其销售的农产品，应当建立健全进货检查验收制度").literalModel
+    "农产品销售企业建立健全进货检查验收制度义务。" "对应第37条第2款前句。" [.art37p2RetailAcceptanceSystem]
+
+@[legal_model] def art37p2SysMap : LegalModel.EnumerationMapping art37p2SysScope :=
+  art37p2SysScope.mapSingleExplicit "农产品销售企业对其销售的农产品，应当建立健全进货检查验收制度" [.art37p2RetailAcceptanceSystem]
+
+@[norm_projection] def art37p2SysProj : LegalModel.EnumerationProjection art37p2SysScope :=
+  art37p2SysMap.statement .duty "农产品销售企业"
+    (decode := art37p2SysMap.decodeWrapped "农产品销售企业对其销售的农产品，应当")
+
+@[legal_model] def art37p2BarScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 37) "2"
+    "经查验不符合农产品质量安全标准的，不得销售。").literalModel
+    "经查验不达标农产品不得销售禁令。" "对应第37条第2款后句。" [.art37p2RetailNoNoncompliantSale]
+
+@[legal_model] def art37p2BarMap : LegalModel.EnumerationMapping art37p2BarScope :=
+  art37p2BarScope.mapSingleExplicit "经查验不符合农产品质量安全标准的，不得销售" [.art37p2RetailNoNoncompliantSale]
+
+@[norm_projection] def art37p2BarProj : LegalModel.EnumerationProjection art37p2BarScope :=
+  art37p2BarMap.statement .prohibition "农产品销售企业"
+    (decode := art37p2BarMap.decodeWrapped "经查验不符合农产品质量安全标准的，")
+    (prerequisites := ["经查验不符合农产品质量安全标准的"])
+
+@[legal_model] def art37p3VerScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 37) "3"
+    "食品生产者采购农产品等食品原料，应当依照《中华人民共和国食品安全法》的规定查验许可证和合格证明").literalModel
+    "食品生产者采购农产品原料查验许可证和合格证明义务。" "对应第37条第3款前句。" [.art37p3FoodProducerVerifyCert]
+
+@[legal_model] def art37p3VerMap : LegalModel.EnumerationMapping art37p3VerScope :=
+  art37p3VerScope.mapSingleExplicit "食品生产者采购农产品等食品原料，应当依照《中华人民共和国食品安全法》的规定查验许可证和合格证明" [.art37p3FoodProducerVerifyCert]
+
+@[norm_projection] def art37p3VerProj : LegalModel.EnumerationProjection art37p3VerScope :=
+  art37p3VerMap.statement .duty "食品生产者"
+    (decode := art37p3VerMap.decodeWrapped "食品生产者采购农产品等食品原料，应当依照《中华人民共和国食品安全法》的规定")
+    (prerequisites := ["采购农产品等食品原料"])
+
+@[legal_model] def art37p3InspScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 37) "3"
+    "对无法提供合格证明的，应当按照规定进行检验。").literalModel
+    "无法提供合格证明时按规定检验义务。" "对应第37条第3款后句。" [.art37p3FoodProducerInspect]
+
+@[legal_model] def art37p3InspMap : LegalModel.EnumerationMapping art37p3InspScope :=
+  art37p3InspScope.mapSingleExplicit "对无法提供合格证明的，应当按照规定进行检验" [.art37p3FoodProducerInspect]
+
+@[norm_projection] def art37p3InspProj : LegalModel.EnumerationProjection art37p3InspScope :=
+  art37p3InspMap.statement .duty "食品生产者"
+    (decode := art37p3InspMap.decodeWrapped "对无法提供合格证明的，应当")
+    (prerequisites := ["对无法提供合格证明的"])
+
+@[legal_model] def art39p1StdScope : LegalModel (List Producer) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "1"
+    "农产品生产企业、农民专业合作社应当执行法律、法规的规定和国家有关强制性标准，保证其销售的农产品符合农产品质量安全标准").literalModel
+    "生产企业与合作社执行法规强标保证农产品达标义务。" "对应第39条第1款第1句前半。" [.enterprise, .cooperative]
+
+@[legal_model] def art39p1StdMap : LegalModel.EnumerationMapping art39p1StdScope :=
+  art39p1StdScope.mapAtoms
+    [("农产品生产企业", .enterprise),
+     ("农民专业合作社应当执行法律、法规的规定和国家有关强制性标准，保证其销售的农产品符合农产品质量安全标准", .cooperative)]
+
+theorem art39p1StdMap_decode_pinned :
+    art39p1StdMap.decode "农产品生产企业" = some [.enterprise] ∧
+    art39p1StdMap.decode "农民专业合作社应当执行法律、法规的规定和国家有关强制性标准，保证其销售的农产品符合农产品质量安全标准" = some [.cooperative] := by
+  simp [art39p1StdMap, LegalModel.mapAtoms, LegalModel.EnumerationMapping.ofAtoms, LegalModel.EnumerationMapping.decode]
+
+
+@[norm_projection] def art39p1StdProj : LegalModel.EnumerationProjection art39p1StdScope :=
+  art39p1StdMap.statement .duty "农产品生产企业、农民专业合作社"
+    (decode := fun text => do
+      guard (text == "执行法律、法规的规定和国家有关强制性标准，保证其销售的农产品符合农产品质量安全标准")
+      return art39p1StdScope.expected)
+
+@[legal_model] def art39p1CertScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "1"
+    "并根据质量安全控制、检测结果等开具承诺达标合格证，承诺不使用禁用的农药、兽药及其他化合物且使用的常规农药、兽药残留不超标等。").literalModel
+    "开具承诺达标合格证及承诺内容义务。" "对应第39条第1款第1句后半。" [.art39p1IssueComplianceCert]
+
+@[legal_model] def art39p1CertMap : LegalModel.EnumerationMapping art39p1CertScope :=
+  art39p1CertScope.mapSingleExplicit
+    "并根据质量安全控制、检测结果等开具承诺达标合格证，承诺不使用禁用的农药、兽药及其他化合物且使用的常规农药、兽药残留不超标等"
+    [.art39p1IssueComplianceCert]
+
+@[norm_projection] def art39p1CertProj : LegalModel.EnumerationProjection art39p1CertScope :=
+  art39p1CertMap.statement .duty "农产品生产企业、农民专业合作社"
+    (decode := art39p1CertMap.decodeWrapped "并")
+
+@[legal_model] def art39p1HouseScope : LegalModel (List Producer) :=
+  ⟨encouraged.reading, [.household]⟩
+
+@[legal_model] def art39p1HouseMap : LegalModel.EnumerationMapping art39p1HouseScope :=
+  art39p1HouseScope.mapSingleExplicit "鼓励和支持农户销售农产品时开具承诺达标合格证" [.household]
+
+@[norm_projection] def art39p1HouseProj : LegalModel.EnumerationProjection art39p1HouseScope :=
+  art39p1HouseMap.statement .permission "农户"
+    (decode := art39p1HouseMap.decodeWrapped "鼓励和支持农户")
+
+@[legal_model] def art39p1SpecScope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨certificate.reading, [.art39p1LivestockSpecialRules]⟩
+
+@[legal_model] def art39p1SpecMap : LegalModel.EnumerationMapping art39p1SpecScope :=
+  art39p1SpecScope.mapSingleExplicit "法律、行政法规对畜禽产品的质量安全合格证明有特别规定的，应当遵守其规定" [.art39p1LivestockSpecialRules]
+
+@[norm_projection] def art39p1SpecProj : LegalModel.EnumerationProjection art39p1SpecScope :=
+  art39p1SpecMap.statement .duty "农产品生产企业、农民专业合作社"
+    (decode := art39p1SpecMap.decodeExact
+      "遵守法律、行政法规对畜禽产品的质量安全合格证明的特别规定"
+      "法律、行政法规对畜禽产品的质量安全合格证明有特别规定的，应当遵守其规定")
+    (prerequisites := ["法律、行政法规对畜禽产品的质量安全合格证明有特别规定的"])
+
+@[legal_model] def art39p2CollectScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "2"
+    "从事农产品收购的单位或者个人应当按照规定收取、保存承诺达标合格证或者其他质量安全合格证明").literalModel
+    "收购者收取、保存合格证明义务。" "对应第39条第2款前句。" [.art39p2CollectKeepCert]
+
+@[legal_model] def art39p2CollectMap : LegalModel.EnumerationMapping art39p2CollectScope :=
+  art39p2CollectScope.mapSingleExplicit "从事农产品收购的单位或者个人应当按照规定收取、保存承诺达标合格证或者其他质量安全合格证明" [.art39p2CollectKeepCert]
+
+@[norm_projection] def art39p2CollectProj : LegalModel.EnumerationProjection art39p2CollectScope :=
+  art39p2CollectMap.statement .duty "从事农产品收购的单位或者个人"
+    (decode := art39p2CollectMap.decodeWrapped "从事农产品收购的单位或者个人应当")
+
+@[legal_model] def art39p2RepackScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "2"
+    "对其收购的农产品进行混装或者分装后销售的，应当按照规定开具承诺达标合格证。").literalModel
+    "收购者混装或分装后销售开具承诺达标合格证义务。" "对应第39条第2款后句。" [.art39p2RepackIssueCert]
+
+@[legal_model] def art39p2RepackMap : LegalModel.EnumerationMapping art39p2RepackScope :=
+  art39p2RepackScope.mapSingleExplicit "对其收购的农产品进行混装或者分装后销售的，应当按照规定开具承诺达标合格证" [.art39p2RepackIssueCert]
+
+@[norm_projection] def art39p2RepackProj : LegalModel.EnumerationProjection art39p2RepackScope :=
+  art39p2RepackMap.statement .duty "从事农产品收购的单位或者个人"
+    (decode := art39p2RepackMap.decodeWrapped "对其收购的农产品进行混装或者分装后销售的，应当")
+    (prerequisites := ["对其收购的农产品进行混装或者分装后销售的"])
+
+@[legal_model] def art39p3Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "3"
+    "农产品批发市场应当建立健全农产品承诺达标合格证查验等制度。").literalModel
+    "批发市场建立健全承诺达标合格证查验制度义务。" "对应第39条第3款。" [.art39p3WholesaleVerifyCert]
+
+@[legal_model] def art39p3Map : LegalModel.EnumerationMapping art39p3Scope :=
+  art39p3Scope.mapSingleExplicit "农产品批发市场应当建立健全农产品承诺达标合格证查验等制度" [.art39p3WholesaleVerifyCert]
+
+@[norm_projection] def art39p3Proj : LegalModel.EnumerationProjection art39p3Scope :=
+  art39p3Map.statement .duty "农产品批发市场"
+    (decode := art39p3Map.decodeWrapped "农产品批发市场应当")
+
+@[legal_model] def art39p4Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "4"
+    "县级以上人民政府农业农村主管部门应当做好承诺达标合格证有关工作的指导服务，加强日常监督检查。").literalModel
+    "农业农村主管部门指导服务与日常监督检查义务。" "对应第39条第4款。" [.art39p4DeptGuidanceSupervision]
+
+@[legal_model] def art39p4Map : LegalModel.EnumerationMapping art39p4Scope :=
+  art39p4Scope.mapSingleExplicit "县级以上人民政府农业农村主管部门应当做好承诺达标合格证有关工作的指导服务，加强日常监督检查" [.art39p4DeptGuidanceSupervision]
+
+@[norm_projection] def art39p4Proj : LegalModel.EnumerationProjection art39p4Scope :=
+  art39p4Map.statement .duty "县级以上人民政府农业农村主管部门"
+    (decode := art39p4Map.decodeWrapped "县级以上人民政府农业农村主管部门应当")
+
+@[legal_model] def art39p5Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 39) "5"
+    "农产品质量安全承诺达标合格证管理办法由国务院农业农村主管部门会同国务院有关部门制定。").literalModel
+    "承诺达标合格证管理办法制定程序。" "对应第39条第5款。" [.art39p5CertManagementRules]
+
+@[legal_model] def art39p5Map : LegalModel.EnumerationMapping art39p5Scope :=
+  art39p5Scope.mapSingleExplicit "农产品质量安全承诺达标合格证管理办法由国务院农业农村主管部门会同国务院有关部门制定" [.art39p5CertManagementRules]
+
+@[norm_projection] def art39p5Proj : LegalModel.EnumerationProjection art39p5Scope :=
+  art39p5Map.statement .procedure "国务院农业农村主管部门会同国务院有关部门"
+    (decode := art39p5Map.decodeExact
+      "制定农产品质量安全承诺达标合格证管理办法"
+      "农产品质量安全承诺达标合格证管理办法由国务院农业农村主管部门会同国务院有关部门制定")
+
+@[legal_model] def art47p1Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 47) "1"
+    "县级以上人民政府农业农村主管部门应当建立健全随机抽查机制，按照监督抽查计划，组织开展农产品质量安全监督抽查。").literalModel
+    "建立健全随机抽查机制并组织开展监督抽查义务。" "对应第47条第1款。" [.art47p1RandomInspectionMechanism]
+
+@[legal_model] def art47p1Map : LegalModel.EnumerationMapping art47p1Scope :=
+  art47p1Scope.mapSingleExplicit "县级以上人民政府农业农村主管部门应当建立健全随机抽查机制，按照监督抽查计划，组织开展农产品质量安全监督抽查"
+  [.art47p1RandomInspectionMechanism]
+
+@[norm_projection] def art47p1Proj : LegalModel.EnumerationProjection art47p1Scope :=
+  art47p1Map.statement .duty "县级以上人民政府农业农村主管部门"
+    (decode := art47p1Map.decodeWrapped "县级以上人民政府农业农村主管部门应当")
+
+@[legal_model] def art47p2LabScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 47) "2"
+    "农产品质量安全监督抽查检测应当委托符合本法规定条件的农产品质量安全检测机构进行。").literalModel
+    "监督抽查检测委托符合条件检测机构义务。" "对应第47条第2款第1句。" [.art47p2EntrustQualifiedLab]
+
+@[legal_model] def art47p2LabMap : LegalModel.EnumerationMapping art47p2LabScope :=
+  art47p2LabScope.mapSingleExplicit "农产品质量安全监督抽查检测应当委托符合本法规定条件的农产品质量安全检测机构进行" [.art47p2EntrustQualifiedLab]
+
+@[norm_projection] def art47p2LabProj : LegalModel.EnumerationProjection art47p2LabScope :=
+  art47p2LabMap.statement .duty "县级以上人民政府农业农村主管部门"
+    (decode := art47p2LabMap.decodeExact
+      "委托符合本法规定条件的农产品质量安全检测机构进行监督抽查检测"
+      "农产品质量安全监督抽查检测应当委托符合本法规定条件的农产品质量安全检测机构进行")
+
+@[legal_model] def art47p2FeeScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 47) "2"
+    "监督抽查不得向被抽查人收取费用").literalModel
+    "监督抽查不得向被抽查人收取费用禁令。" "对应第47条第2款第2句前半。" [.art47p2NoInspectionFee]
+
+@[legal_model] def art47p2FeeMap : LegalModel.EnumerationMapping art47p2FeeScope :=
+  art47p2FeeScope.mapSingleExplicit "监督抽查不得向被抽查人收取费用" [.art47p2NoInspectionFee]
+
+@[norm_projection] def art47p2FeeProj : LegalModel.EnumerationProjection art47p2FeeScope :=
+  art47p2FeeMap.statement .prohibition "监督抽查部门"
+    (decode := art47p2FeeMap.decodeWrapped "监督抽查不得")
+
+@[legal_model] def art47p2SampleScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 47) "2"
+    "抽取的样品应当按照市场价格支付费用，并不得超过国务院农业农村主管部门规定的数量。").literalModel
+    "抽样按市场价付费且不超规定数量义务。" "对应第47条第2款第2句后半。" [.art47p2PayMarketPriceSampleCap]
+
+@[legal_model] def art47p2SampleMap : LegalModel.EnumerationMapping art47p2SampleScope :=
+  art47p2SampleScope.mapSingleExplicit "抽取的样品应当按照市场价格支付费用，并不得超过国务院农业农村主管部门规定的数量" [.art47p2PayMarketPriceSampleCap]
+
+@[norm_projection] def art47p2SampleProj : LegalModel.EnumerationProjection art47p2SampleScope :=
+  art47p2SampleMap.statement .duty "监督抽查部门"
+    (decode := art47p2SampleMap.decodeWrapped "抽取的样品应当")
+    (quantityConstraint := some "按照市场价格支付费用；不得超过国务院农业农村主管部门规定的数量")
+
+@[legal_model] def art47p3Scope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨duplicate.reading, [.art47p3NoDuplicateInspection]⟩
+
+@[legal_model] def art47p3Map : LegalModel.EnumerationMapping art47p3Scope :=
+  art47p3Scope.mapSingleExplicit "上级农业农村主管部门监督抽查的同批次农产品，下级农业农村主管部门不得另行重复抽查" [.art47p3NoDuplicateInspection]
+
+@[norm_projection] def art47p3Proj : LegalModel.EnumerationProjection art47p3Scope :=
+  art47p3Map.statement .prohibition "下级农业农村主管部门"
+    (decode := art47p3Map.decodeWrapped "上级农业农村主管部门监督抽查的同批次农产品，下级农业农村主管部门不得")
+    (prerequisites := ["上级农业农村主管部门监督抽查的同批次农产品"])
+
+@[legal_model] def art51p1RightScope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨application.reading, [.art51p1FiveWorkdayRetestRight]⟩
+
+@[legal_model] def art51p1RightMap : LegalModel.EnumerationMapping art51p1RightScope :=
+  art51p1RightScope.mapSingleExplicit
+    "农产品生产经营者对监督抽查检测结果有异议的，可以自收到检测结果之日起五个工作日内，向实施农产品质量安全监督抽查的农业农村主管部门或者其上一级农业农村主管部门申请复检"
+    [.art51p1FiveWorkdayRetestRight]
+
+@[norm_projection] def art51p1RightProj : LegalModel.EnumerationProjection art51p1RightScope :=
+  art51p1RightMap.statement .right "农产品生产经营者"
+    (decode := art51p1RightMap.decodeWrapped "农产品生产经营者对监督抽查检测结果有异议的，")
+    (prerequisites := ["对监督抽查检测结果有异议"])
+    (proceduralTiming := some "自收到检测结果之日起五个工作日内")
+    (quantityConstraint := some "五个工作日")
+
+@[legal_model] def art51p1LabScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 51) "1"
+    "复检机构与初检机构不得为同一机构。").literalModel
+    "复检机构与初检机构不得为同一机构禁令。" "对应第51条第1款后句。" [.art51p1DifferentRetestLabBar]
+
+@[legal_model] def art51p1LabMap : LegalModel.EnumerationMapping art51p1LabScope :=
+  art51p1LabScope.mapSingleExplicit "复检机构与初检机构不得为同一机构" [.art51p1DifferentRetestLabBar]
+
+@[norm_projection] def art51p1LabProj : LegalModel.EnumerationProjection art51p1LabScope :=
+  art51p1LabMap.statement .prohibition "复检机构"
+
+@[legal_model] def art51p2RightScope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 51) "2"
+    "采用快速检测方法进行农产品质量安全监督抽查检测，被抽查人对检测结果有异议的，可以自收到检测结果时起四小时内申请复检。").literalModel
+    "快检结果四小时内申请复检权利。" "对应第51条第2款前句。" [.art51p2FourHourRapidRetestRight]
+
+@[legal_model] def art51p2RightMap : LegalModel.EnumerationMapping art51p2RightScope :=
+  art51p2RightScope.mapSingleExplicit
+    "采用快速检测方法进行农产品质量安全监督抽查检测，被抽查人对检测结果有异议的，可以自收到检测结果时起四小时内申请复检"
+    [.art51p2FourHourRapidRetestRight]
+
+@[norm_projection] def art51p2RightProj : LegalModel.EnumerationProjection art51p2RightScope :=
+  art51p2RightMap.statement .right "被抽查人"
+    (decode := art51p2RightMap.decodeWrapped "采用快速检测方法进行农产品质量安全监督抽查检测，被抽查人对检测结果有异议的，")
+    (prerequisites := ["采用快速检测方法进行农产品质量安全监督抽查检测", "对检测结果有异议"])
+    (proceduralTiming := some "自收到检测结果时起四小时内")
+    (quantityConstraint := some "四小时")
+
+@[legal_model] def art51p2BarScope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨retest.reading, [.art51p2NoRapidRetestMethodBar]⟩
+
+@[legal_model] def art51p2BarMap : LegalModel.EnumerationMapping art51p2BarScope :=
+  art51p2BarScope.mapSingleExplicit "复检不得采用快速检测方法" [.art51p2NoRapidRetestMethodBar]
+
+@[norm_projection] def art51p2BarProj : LegalModel.EnumerationProjection art51p2BarScope :=
+  art51p2BarMap.statement .prohibition "复检机构"
+
+@[legal_model] def art51p3Scope : LegalModel (List SafetyControlRuleClause) :=
+  ⟨report.reading, [.art51p3SevenWorkdayReportDuty]⟩
+
+@[legal_model] def art51p3Map : LegalModel.EnumerationMapping art51p3Scope :=
+  art51p3Scope.mapSingleExplicit "复检机构应当自收到复检样品之日起七个工作日内出具检测报告" [.art51p3SevenWorkdayReportDuty]
+
+@[norm_projection] def art51p3Proj : LegalModel.EnumerationProjection art51p3Scope :=
+  art51p3Map.statement .duty "复检机构"
+    (decode := art51p3Map.decodeWrapped "复检机构")
+    (proceduralTiming := some "自收到复检样品之日起七个工作日内")
+    (quantityConstraint := some "七个工作日")
+
+@[legal_model] def art51p4Scope : LegalModel (List SafetyControlRuleClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_038", "2022-09-02"⟩ (.ordinary 51) "4"
+    "因检测结果错误给当事人造成损害的，依法承担赔偿责任。").literalModel
+    "检测结果错误致损依法赔偿责任。" "对应第51条第4款。" [.art51p4WrongResultCompensation]
+
+@[legal_model] def art51p4Map : LegalModel.EnumerationMapping art51p4Scope :=
+  art51p4Scope.mapSingleExplicit "因检测结果错误给当事人造成损害的，依法承担赔偿责任" [.art51p4WrongResultCompensation]
+
+@[norm_projection] def art51p4Proj : LegalModel.EnumerationProjection art51p4Scope :=
+  art51p4Map.statement .penalty "检测机构"
+    (prerequisites := ["检测结果错误给当事人造成损害"])
 
 end CnLaw.Semantics.AgriProductQuality.SafetyControls

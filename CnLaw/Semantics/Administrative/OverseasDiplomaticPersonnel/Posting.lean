@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Administrative.DiplomaticPersonnel.RankAuthority
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 
@@ -30,7 +31,7 @@ private theorem either (a b : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def qualified1 : LegalModel (List Qualification) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.1"⟩,
        "（一）具有中华人民共和国国籍；"⟩
      methods := [.literal]
      conclusion := "核实中国国籍。"
@@ -41,7 +42,7 @@ private theorem either (a b : FactStatus) :
   { entries := [("中华人民共和国国籍", [.national])] }
 
 @[legal_model] def ageMet : LegalModel (Option Nat → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.2"⟩,
        "（二）年满二十三周岁；"⟩
      methods := [.literal]
      conclusion := "年满包含本数，按已满周岁比较。"
@@ -52,7 +53,7 @@ private theorem either (a b : FactStatus) :
    | some years => .ofBool (decide (23 ≤ years))⟩
 
 @[legal_model] def qualified3 : LegalModel (List Qualification) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.3"⟩,
        "（三）拥护中华人民共和国宪法；"⟩
      methods := [.literal]
      conclusion := "须拥护宪法。"
@@ -63,7 +64,7 @@ private theorem either (a b : FactStatus) :
   { entries := [("拥护中华人民共和国宪法", [.constitution])] }
 
 @[legal_model] def qualified4 : LegalModel (List Qualification) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.4"⟩,
        "（四）具有良好的政治素质和品行；"⟩
      methods := [.literal]
      conclusion := "两项均须良好。"
@@ -74,7 +75,7 @@ private theorem either (a b : FactStatus) :
   { entries := [("政治素质", [.political]), ("品行", [.conduct])] }
 
 @[legal_model] def qualified5 : LegalModel (List Qualification) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.5"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.5"⟩,
        "（五）具有胜任工作所需的专业知识、工作能力和语言能力；"⟩
      methods := [.literal]
      conclusion := "三项均以胜任工作为标准。"
@@ -85,7 +86,7 @@ private theorem either (a b : FactStatus) :
   { entries := [("专业知识", [.knowledge]), ("工作能力", [.ability]), ("语言能力", [.language])] }
 
 @[legal_model] def qualified6 : LegalModel (List Qualification) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.6"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.6"⟩,
        "（六）具有常驻国外所要求的身体条件、心理素质和适应能力；"⟩
      methods := [.literal]
      conclusion := "三项均须满足常驻国外要求。"
@@ -96,7 +97,7 @@ private theorem either (a b : FactStatus) :
   { entries := [("身体条件", [.physical]), ("心理素质", [.mental]), ("适应能力", [.adaptation])] }
 
 @[legal_model] def qualified7 : LegalModel (List Qualification) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1.7"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1.7"⟩,
        "（七）法律规定的其他条件。"⟩
      methods := [.literal]
      conclusion := "其他法定条件须全部满足。"
@@ -107,7 +108,7 @@ private theorem either (a b : FactStatus) :
   { entries := [("法律规定的其他条件", [.other])] }
 
 @[legal_model] def qualified : LegalModel (Option Nat → (Qualification → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 6, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 6, "1"⟩,
        "驻外外交人员应当具备下列条件："⟩
      methods := [.literal, .systematic]
      supporting := [⟨qualified1.reading.source, .relatedProvision, "第1项。"⟩,
@@ -168,7 +169,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def barred1 : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1.1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1.1"⟩,
        "（一）曾因犯罪受过刑事处罚的；"⟩
      methods := [.literal]
      conclusion := "须有因犯罪受刑事处罚的经历。"
@@ -179,7 +180,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   { entries := [("曾因犯罪受过刑事处罚", [.criminal])] }
 
 @[legal_model] def barred2 : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1.2"⟩,
        "（二）曾被开除公职的；"⟩
      methods := [.literal]
      conclusion := "开除公职单列。"
@@ -190,7 +191,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   { entries := [("曾被开除公职", [.expelled])] }
 
 @[legal_model] def barred3 : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1.3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1.3"⟩,
        "（三）曾被国家机关辞退的；"⟩
      methods := [.literal]
      conclusion := "辞退主体须为国家机关。"
@@ -201,7 +202,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   { entries := [("曾被国家机关辞退", [.dismissed])] }
 
 @[legal_model] def barred4 : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1.4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1.4"⟩,
        "（四）持有外国长期或者永久居留许可的；"⟩
      methods := [.literal]
      conclusion := "本人现持任一种外国居留许可即属本项。"
@@ -212,7 +213,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   { entries := [("长期", [.longStay]), ("永久", [.permanent])] }
 
 @[legal_model] def barred5 : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1.5"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1.5"⟩,
        "（五）配偶具有外国国籍、持有外国长期或者永久居留许可的；"⟩
      methods := [.literal]
      conclusion := "配偶具有外国国籍或持任一种所列外国居留许可分别足够。"
@@ -223,7 +224,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   { entries := [("外国国籍", [.spouseNationality]), ("长期", [.spouseLong]), ("永久", [.spousePermanent])] }
 
 @[legal_model] def barred6 : LegalModel (List Bar) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1.6"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1.6"⟩,
        "（六）不得任用为驻外外交人员的其他情形。"⟩
      methods := [.literal]
      conclusion := "须另核禁止依据。"
@@ -234,7 +235,7 @@ theorem missing_age (f : Qualification → FactStatus) :
   { entries := [("不得任用为驻外外交人员的其他情形", [.other])] }
 
 @[legal_model] def barred : LegalModel ((Bar → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 7, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 7, "1"⟩,
        "有下列情形之一的，不得任用为驻外外交人员："⟩
      methods := [.literal, .systematic]
      supporting := [⟨barred1.reading.source, .relatedProvision, "第1项。"⟩,
@@ -296,7 +297,7 @@ example : screening.expected (some 23) (fun _ => .established)
   deriving DecidableEq
 
 @[legal_model] def early1 : LegalModel (List Ground) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 26, "1.1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 26, "1.1"⟩,
        "（一）另有工作安排的；"⟩
      methods := [.literal]
      conclusion := "另有工作安排本身足够。"
@@ -307,7 +308,7 @@ example : screening.expected (some 23) (fun _ => .established)
   { entries := [("另有工作安排", [.reassigned])] }
 
 @[legal_model] def early2 : LegalModel (List Ground) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 26, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 26, "1.2"⟩,
        "（二）不能履行职责的；"⟩
      methods := [.literal]
      conclusion := "须核实不能履职。"
@@ -318,7 +319,7 @@ example : screening.expected (some 23) (fun _ => .established)
   { entries := [("不能履行职责", [.unable])] }
 
 @[legal_model] def early3 : LegalModel (List Ground) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 26, "1.3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 26, "1.3"⟩,
        "（三）触犯法律或者严重违纪的；"⟩
      methods := [.literal]
      conclusion := "严重限定违纪，触犯法律另列。"
@@ -329,7 +330,7 @@ example : screening.expected (some 23) (fun _ => .established)
   { entries := [("触犯法律", [.violation]), ("严重违纪", [.serious])] }
 
 @[legal_model] def early4 : LegalModel (List Ground) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 26, "1.4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 26, "1.4"⟩,
        "（四）配偶取得外国国籍、外国长期或者永久居留许可的；"⟩
      methods := [.literal]
      conclusion := "配偶取得外国国籍或所列任一种外国居留许可分别足够。"
@@ -340,7 +341,7 @@ example : screening.expected (some 23) (fun _ => .established)
   { entries := [("外国国籍", [.nationality]), ("长期", [.longStay]), ("永久", [.permanent])] }
 
 @[legal_model] def early5 : LegalModel (List Ground) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 26, "1.5"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 26, "1.5"⟩,
        "（五）不宜继续在驻外外交机构工作的其他情形。"⟩
      methods := [.literal]
      conclusion := "须核定其他不宜继续工作的情形。"
@@ -351,7 +352,7 @@ example : screening.expected (some 23) (fun _ => .established)
   { entries := [("不宜继续在驻外外交机构工作的其他情形", [.other])] }
 
 @[legal_model] def early : LegalModel ((Ground → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 26, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 26, "1"⟩,
        "驻外外交人员有下列情形之一的，应当提前调回："⟩
      methods := [.literal, .systematic]
      supporting := [⟨early1.reading.source, .relatedProvision, "第1项。"⟩,
@@ -395,7 +396,7 @@ example : barred.expected (fun b => if b = .spousePermanent then .established el
   deriving DecidableEq
 
 @[legal_model] def ambassadorDecision : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 16, "1.1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 16, "1.1"⟩,
        "（一）特命全权大使和代表、副代表为特命全权大使的，由全国人民代表大会常务委员会决定；"⟩
      methods := [.literal]
      conclusion := "包括为特命全权大使的代表和副代表。"
@@ -411,7 +412,7 @@ example : barred.expected (fun b => if b = .spousePermanent then .established el
     | _ => none⟩
 
 @[legal_model] def representativeDecision : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 16, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 16, "1.2"⟩,
        "（二）前项之外的代表、副代表，由国务院决定；"⟩
      methods := [.literal]
      conclusion := "仅限第一项之外的代表和副代表。"
@@ -427,7 +428,7 @@ example : barred.expected (fun b => if b = .spousePermanent then .established el
     | _ => none⟩
 
 @[legal_model] def consulGeneralDecision : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 16, "1.3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 16, "1.3"⟩,
        "（三）总领事，由外交部决定；"⟩
      methods := [.literal]
      conclusion := "总领事的职务决定专属外交部。"
@@ -438,7 +439,7 @@ example : barred.expected (fun b => if b = .spousePermanent then .established el
   { entries := [("外交部", [.ministry])] }
 
 @[legal_model] def departmentDecision : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 16, "1.4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 16, "1.4"⟩,
        "（四）公使、公使衔参赞、参赞、副总领事以及其他驻外外交人员的职务，由外交部或者其他派出部门决定；"⟩
      methods := [.literal]
      conclusion := "两类主体择一，另查驻外期间的特别规则。"
@@ -449,7 +450,7 @@ example : barred.expected (fun b => if b = .spousePermanent then .established el
   { entries := [("外交部", [.ministry]), ("其他派出部门", [.otherSender])] }
 
 @[legal_model] def missionDecision : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 16, "1.4"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 16, "1.4"⟩,
        "其中，三等秘书、副领事以下职务，在驻外工作期间由驻外外交机构决定。"⟩
      methods := [.literal]
      conclusion := "驻外期间低阶职务由所在机构决定。"
@@ -462,7 +463,7 @@ example : barred.expected (fun b => if b = .spousePermanent then .established el
 /-- 同一人所任的一项职务。左侧是外交职务，右侧是领事职务。
 特命全权大使身份只在代表、副代表分支另查，不从大使衔推定。 -/
 @[legal_model] def decision : LegalModel (Option (DiplomaticPost ⊕ ConsularPost) → FactStatus → FactStatus → Option (List Actor)) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 16, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 16, "1"⟩,
        "驻外外交人员的职务按照下列权限决定："⟩
      methods := [.literal, .systematic]
      supporting := [⟨ambassadorDecision.reading.source, .relatedProvision, "第一项。"⟩,
@@ -502,7 +503,7 @@ theorem mission_iff (p : Option (DiplomaticPost ⊕ ConsularPost)) (a b : FactSt
   · cases c <;> cases a <;> cases b <;> decide
 
 @[legal_model] def presidential : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 24, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 24, "1"⟩,
        "特命全权大使和代表、副代表为特命全权大使的，由中华人民共和国主席根据全国人民代表大会常务委员会的决定派遣和召回。"⟩
      methods := [.literal]
      conclusion := "前者派遣和召回，后者的决定是依据，两者不能互相替代。"
@@ -519,7 +520,7 @@ theorem mission_iff (p : Option (DiplomaticPost ⊕ ConsularPost)) (a b : FactSt
     | _ => none⟩
 
 @[legal_model] def representativeTransfer : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 24, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 24, "2"⟩,
        "前款以外的代表、副代表，由国务院或者派出部门派遣和调回。"⟩
      methods := [.literal]
      conclusion := "前款外的代表、副代表可由其中之一派遣和调回。"
@@ -535,7 +536,7 @@ theorem mission_iff (p : Option (DiplomaticPost ⊕ ConsularPost)) (a b : FactSt
     | _ => none⟩
 
 @[legal_model] def ordinaryTransfer : LegalModel (List Actor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 24, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 24, "3"⟩,
        "其他驻外外交人员，由外交部或者其他派出部门派遣和调回。"⟩
      methods := [.literal]
      conclusion := "其他人员可由其中之一派遣和调回。"
@@ -606,7 +607,7 @@ theorem consular_routes (c : ConsularPost) (a b : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def sanctions : LegalModel (List Sanction) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 20, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 20, "1"⟩,
        "降级、撤职处分"⟩
      methods := [.literal]
      conclusion := "两类处分各自足够。"
@@ -617,7 +618,7 @@ theorem consular_routes (c : ConsularPost) (a b : FactStatus) :
   { entries := [("降级", [.demotion]), ("撤职", [.removal])] }
 
 @[legal_model] def lower : LegalModel (Option Rank → (Sanction → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 20, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 20, "1"⟩,
        "驻外外交人员受到降级、撤职处分的，应当按照规定降低衔级。降低衔级不适用于随员衔。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨sanctions.reading.source, .relatedProvision, "触发处分范围。"⟩]
@@ -644,7 +645,7 @@ theorem rank_limits (f : Sanction → FactStatus) :
   cases f .demotion <;> cases f .removal <;> decide
 
 @[legal_model] def departure : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 20, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 20, "2"⟩,
        "驻外外交人员离任回国，其衔级相应终止。从事外交工作确有需要的，可以保留。具体办法由外交部会同国务院有关部门另行规定。"⟩
      methods := [.literal]
      conclusion := "离任并回国才触发原则终止。确有外交工作需要时允许保留，不能推定已保留。"
@@ -665,7 +666,7 @@ theorem retention_open (n : FactStatus) :
   cases n <;> rfl
 
 @[legal_model] def actingBasis : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 22, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 22, "1"⟩,
        "馆长缺位或者因故不能执行职务时，由被指定的人员代理馆长行使职责。"⟩
      methods := [.literal]
      conclusion := "缺位或因故不能履职满足其一即可，但代行者必须是被指定人员。"
@@ -695,7 +696,7 @@ theorem acting_conflict (d : FactStatus) :
   cases d <;> decide
 
 @[legal_model] def adjustment : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_054", "2010-01-01", 25, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_054", "2009-10-31", 25, "1"⟩,
        "驻外外交人员实行任期制度。根据工作需要，经派出部门批准，驻外外交人员的任职期限可以适当缩短或者延长。"⟩
      methods := [.literal]
      conclusion := "缩短与延长均须工作需要、派出部门批准且调整适当。"
@@ -790,5 +791,450 @@ example :
     [adjustment.reading.source.provision].map
       (fun p => (p.article, p.paragraph)) =
       [(25, "1")] := by decide
+
+section NormVerifyProjections
+
+@[legal_model, legal_non_action] inductive PostingNormClause where
+  | nvArt6P1R1
+  | nvArt7P1R1
+  | nvArt16P1R1
+  | nvArt16P1R2
+  | nvArt16P1R3
+  | nvArt16P1R4
+  | nvArt16P1R5
+  | nvArt20P1R1
+  | nvArt20P1R2
+  | nvArt20P2R1
+  | nvArt20P2R2
+  | nvArt20P2R3
+  | nvArt22P1R1
+  | nvArt24P1R1
+  | nvArt24P2R1
+  | nvArt24P3R1
+  | nvArt25P1R1
+  | nvArt26P1R1
+  | nvArt6Map6i1
+  | nvArt6Map6i2
+  | nvArt6Map6i3
+  | nvArt6Map6i4
+  | nvArt6Map6i5
+  | nvArt6Map6i6
+  | nvArt6Map6i7
+  | nvArt7Map7i1
+  | nvArt7Map7i2
+  | nvArt7Map7i3
+  | nvArt7Map7i4
+  | nvArt7Map7i5
+  | nvArt7Map7i6
+  | nvArt16Map16stem
+  | nvArt26Map26i1
+  | nvArt26Map26i2
+  | nvArt26Map26i3
+  | nvArt26Map26i4
+  | nvArt26Map26i5
+  deriving DecidableEq
+
+@[legal_model] def nvArt6P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1"
+    "驻外外交人员应当具备下列条件：").literalModel
+    "第6条（1）条文规范语义映射。"
+    "仅承接第6条（1）对应条文原文。"
+    [.nvArt6P1R1]
+@[legal_model] def nvArt6P1R1Map : LegalModel.EnumerationMapping nvArt6P1R1Model :=
+  nvArt6P1R1Model.mapSingleExplicit "驻外外交人员应当具备下列条件" [.nvArt6P1R1]
+@[norm_projection] def nvArt6P1R1Projection : LegalModel.EnumerationProjection nvArt6P1R1Model :=
+  nvArt6P1R1Map.statement .duty "驻外外交人员"
+    (decode := nvArt6P1R1Map.decodeExact "应当具备国籍、年龄、拥护宪法、政治素质品行、专业知识能力语言、身体心理适应能力、法律规定的其他条件等七项条件" "驻外外交人员应当具备下列条件")
+    (quantityConstraint := some "年满二十三周岁")
+
+@[legal_model] def nvArt7P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1"
+    "有下列情形之一的，不得任用为驻外外交人员：").literalModel
+    "第7条（1）条文规范语义映射。"
+    "仅承接第7条（1）对应条文原文。"
+    [.nvArt7P1R1]
+@[legal_model] def nvArt7P1R1Map : LegalModel.EnumerationMapping nvArt7P1R1Model :=
+  nvArt7P1R1Model.mapSingleExplicit "有下列情形之一的，不得任用为驻外外交人员" [.nvArt7P1R1]
+@[norm_projection] def nvArt7P1R1Projection : LegalModel.EnumerationProjection nvArt7P1R1Model :=
+  nvArt7P1R1Map.statement .prohibition "曾因犯罪受过刑事处罚、曾被开除公职、曾被国家机关辞退、持有外国长期或永久居留许可、配偶具有外国国籍或持有外国长期或永久居留许可等人员"
+    (decode := nvArt7P1R1Map.decodeExact "不得任用为驻外外交人员" "有下列情形之一的，不得任用为驻外外交人员")
+    (prerequisites := ["有下列情形之一的"])
+
+@[legal_model] def nvArt16P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 16 "1"
+    "特命全权大使和代表、副代表为特命全权大使的，由全国人民代表大会常务委员会决定；").literalModel
+    "第16条（1.1）条文规范语义映射。"
+    "仅承接第16条（1.1）对应条文原文。"
+    [.nvArt16P1R1]
+@[legal_model] def nvArt16P1R1Map : LegalModel.EnumerationMapping nvArt16P1R1Model :=
+  nvArt16P1R1Model.mapSingleExplicit "特命全权大使和代表、副代表为特命全权大使的，由全国人民代表大会常务委员会决定" [.nvArt16P1R1]
+@[norm_projection] def nvArt16P1R1Projection : LegalModel.EnumerationProjection nvArt16P1R1Model :=
+  nvArt16P1R1Map.statement .authority "全国人民代表大会常务委员会"
+    (decode := nvArt16P1R1Map.decodeExact "决定特命全权大使和代表、副代表为特命全权大使的职务" "特命全权大使和代表、副代表为特命全权大使的，由全国人民代表大会常务委员会决定")
+
+@[legal_model] def nvArt16P1R2Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 16 "1"
+    "前项之外的代表、副代表，由国务院决定；").literalModel
+    "第16条（1.2）条文规范语义映射。"
+    "仅承接第16条（1.2）对应条文原文。"
+    [.nvArt16P1R2]
+@[legal_model] def nvArt16P1R2Map : LegalModel.EnumerationMapping nvArt16P1R2Model :=
+  nvArt16P1R2Model.mapSingleExplicit "前项之外的代表、副代表，由国务院决定" [.nvArt16P1R2]
+@[norm_projection] def nvArt16P1R2Projection : LegalModel.EnumerationProjection nvArt16P1R2Model :=
+  nvArt16P1R2Map.statement .authority "国务院"
+    (decode := nvArt16P1R2Map.decodeExact "决定前项之外的代表、副代表的职务" "前项之外的代表、副代表，由国务院决定")
+    (prerequisites := ["前项之外的代表、副代表"])
+
+@[legal_model] def nvArt16P1R3Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 16 "1"
+    "总领事，由外交部决定；").literalModel
+    "第16条（1.3）条文规范语义映射。"
+    "仅承接第16条（1.3）对应条文原文。"
+    [.nvArt16P1R3]
+@[legal_model] def nvArt16P1R3Map : LegalModel.EnumerationMapping nvArt16P1R3Model :=
+  nvArt16P1R3Model.mapSingleExplicit "总领事，由外交部决定" [.nvArt16P1R3]
+@[norm_projection] def nvArt16P1R3Projection : LegalModel.EnumerationProjection nvArt16P1R3Model :=
+  nvArt16P1R3Map.statement .authority "外交部"
+    (decode := nvArt16P1R3Map.decodeExact "决定总领事的职务" "总领事，由外交部决定")
+
+@[legal_model] def nvArt16P1R4Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 16 "1"
+    "公使、公使衔参赞、参赞、副总领事以及其他驻外外交人员的职务，由外交部或者其他派出部门决定；").literalModel
+    "第16条（1.4）条文规范语义映射。"
+    "仅承接第16条（1.4）对应条文原文。"
+    [.nvArt16P1R4]
+@[legal_model] def nvArt16P1R4Map : LegalModel.EnumerationMapping nvArt16P1R4Model :=
+  nvArt16P1R4Model.mapSingleExplicit "公使、公使衔参赞、参赞、副总领事以及其他驻外外交人员的职务，由外交部或者其他派出部门决定" [.nvArt16P1R4]
+@[norm_projection] def nvArt16P1R4Projection : LegalModel.EnumerationProjection nvArt16P1R4Model :=
+  nvArt16P1R4Map.statement .authority "外交部或者其他派出部门"
+    (decode := nvArt16P1R4Map.decodeExact "决定公使、公使衔参赞、参赞、副总领事以及其他驻外外交人员的职务" "公使、公使衔参赞、参赞、副总领事以及其他驻外外交人员的职务，由外交部或者其他派出部门决定")
+
+@[legal_model] def nvArt16P1R5Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 16 "1"
+    "其中，三等秘书、副领事以下职务，在驻外工作期间由驻外外交机构决定。").literalModel
+    "第16条（1.4）条文规范语义映射。"
+    "仅承接第16条（1.4）对应条文原文。"
+    [.nvArt16P1R5]
+@[legal_model] def nvArt16P1R5Map : LegalModel.EnumerationMapping nvArt16P1R5Model :=
+  nvArt16P1R5Model.mapSingleExplicit "其中，三等秘书、副领事以下职务，在驻外工作期间由驻外外交机构决定" [.nvArt16P1R5]
+@[norm_projection] def nvArt16P1R5Projection : LegalModel.EnumerationProjection nvArt16P1R5Model :=
+  nvArt16P1R5Map.statement .authority "驻外外交机构"
+    (decode := nvArt16P1R5Map.decodeExact "决定三等秘书、副领事以下职务" "其中，三等秘书、副领事以下职务，在驻外工作期间由驻外外交机构决定")
+    (prerequisites := ["在驻外工作期间"])
+    (proceduralTiming := some "在驻外工作期间")
+
+@[legal_model] def nvArt20P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 20 "1"
+    "驻外外交人员受到降级、撤职处分的，应当按照规定降低衔级。").literalModel
+    "第20条（1）条文规范语义映射。"
+    "仅承接第20条（1）对应条文原文。"
+    [.nvArt20P1R1]
+@[legal_model] def nvArt20P1R1Map : LegalModel.EnumerationMapping nvArt20P1R1Model :=
+  nvArt20P1R1Model.mapSingleExplicit "驻外外交人员受到降级、撤职处分的，应当按照规定降低衔级" [.nvArt20P1R1]
+@[norm_projection] def nvArt20P1R1Projection : LegalModel.EnumerationProjection nvArt20P1R1Model :=
+  nvArt20P1R1Map.statement .duty "驻外外交人员"
+    (decode := nvArt20P1R1Map.decodeExact "受到降级、撤职处分的，应当按照规定降低衔级" "驻外外交人员受到降级、撤职处分的，应当按照规定降低衔级")
+    (prerequisites := ["受到降级、撤职处分"])
+    (exceptions := ["降低衔级不适用于随员衔"])
+
+@[legal_model] def nvArt20P1R2Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 20 "1"
+    "降低衔级不适用于随员衔。").literalModel
+    "第20条（1）条文规范语义映射。"
+    "仅承接第20条（1）对应条文原文。"
+    [.nvArt20P1R2]
+@[legal_model] def nvArt20P1R2Map : LegalModel.EnumerationMapping nvArt20P1R2Model :=
+  nvArt20P1R2Model.mapSingleExplicit "降低衔级不适用于随员衔" [.nvArt20P1R2]
+@[norm_projection] def nvArt20P1R2Projection : LegalModel.EnumerationProjection nvArt20P1R2Model :=
+  nvArt20P1R2Map.statement .exemption "随员衔"
+    (decode := nvArt20P1R2Map.decodeExact "降低衔级不适用于随员衔" "降低衔级不适用于随员衔")
+
+@[legal_model] def nvArt20P2R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 20 "2"
+    "驻外外交人员离任回国，其衔级相应终止。").literalModel
+    "第20条（2）条文规范语义映射。"
+    "仅承接第20条（2）对应条文原文。"
+    [.nvArt20P2R1]
+@[legal_model] def nvArt20P2R1Map : LegalModel.EnumerationMapping nvArt20P2R1Model :=
+  nvArt20P2R1Model.mapSingleExplicit "驻外外交人员离任回国，其衔级相应终止" [.nvArt20P2R1]
+@[norm_projection] def nvArt20P2R1Projection : LegalModel.EnumerationProjection nvArt20P2R1Model :=
+  nvArt20P2R1Map.statement .effect "驻外外交人员"
+    (decode := nvArt20P2R1Map.decodeExact "离任回国，其衔级相应终止" "驻外外交人员离任回国，其衔级相应终止")
+    (prerequisites := ["离任回国"])
+    (proceduralTiming := some "离任回国时")
+
+@[legal_model] def nvArt20P2R2Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 20 "2"
+    "从事外交工作确有需要的，可以保留。").literalModel
+    "第20条（2）条文规范语义映射。"
+    "仅承接第20条（2）对应条文原文。"
+    [.nvArt20P2R2]
+@[legal_model] def nvArt20P2R2Map : LegalModel.EnumerationMapping nvArt20P2R2Model :=
+  nvArt20P2R2Model.mapSingleExplicit "从事外交工作确有需要的，可以保留" [.nvArt20P2R2]
+@[norm_projection] def nvArt20P2R2Projection : LegalModel.EnumerationProjection nvArt20P2R2Model :=
+  nvArt20P2R2Map.statement .permission "驻外外交人员"
+    (decode := nvArt20P2R2Map.decodeExact "从事外交工作确有需要的，可以保留衔级" "从事外交工作确有需要的，可以保留")
+    (prerequisites := ["从事外交工作确有需要"])
+
+@[legal_model] def nvArt20P2R3Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 20 "2"
+    "具体办法由外交部会同国务院有关部门另行规定。").literalModel
+    "第20条（2）条文规范语义映射。"
+    "仅承接第20条（2）对应条文原文。"
+    [.nvArt20P2R3]
+@[legal_model] def nvArt20P2R3Map : LegalModel.EnumerationMapping nvArt20P2R3Model :=
+  nvArt20P2R3Model.mapSingleExplicit "具体办法由外交部会同国务院有关部门另行规定" [.nvArt20P2R3]
+@[norm_projection] def nvArt20P2R3Projection : LegalModel.EnumerationProjection nvArt20P2R3Model :=
+  nvArt20P2R3Map.statement .other "外交部会同国务院有关部门"
+    (decode := nvArt20P2R3Map.decodeExact "具体办法另行规定" "具体办法由外交部会同国务院有关部门另行规定")
+
+@[legal_model] def nvArt22P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 22 "1"
+    "馆长缺位或者因故不能执行职务时，由被指定的人员代理馆长行使职责。").literalModel
+    "第22条（1）条文规范语义映射。"
+    "仅承接第22条（1）对应条文原文。"
+    [.nvArt22P1R1]
+@[legal_model] def nvArt22P1R1Map : LegalModel.EnumerationMapping nvArt22P1R1Model :=
+  nvArt22P1R1Model.mapSingleExplicit "馆长缺位或者因故不能执行职务时，由被指定的人员代理馆长行使职责" [.nvArt22P1R1]
+@[norm_projection] def nvArt22P1R1Projection : LegalModel.EnumerationProjection nvArt22P1R1Model :=
+  nvArt22P1R1Map.statement .procedure "被指定的人员"
+    (decode := nvArt22P1R1Map.decodeExact "馆长缺位或者因故不能执行职务时，代理馆长行使职责" "馆长缺位或者因故不能执行职务时，由被指定的人员代理馆长行使职责")
+    (prerequisites := ["馆长缺位或者因故不能执行职务"])
+
+@[legal_model] def nvArt24P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 24 "1"
+    "特命全权大使和代表、副代表为特命全权大使的，由中华人民共和国主席根据全国人民代表大会常务委员会的决定派遣和召回。").literalModel
+    "第24条（1）条文规范语义映射。"
+    "仅承接第24条（1）对应条文原文。"
+    [.nvArt24P1R1]
+@[legal_model] def nvArt24P1R1Map : LegalModel.EnumerationMapping nvArt24P1R1Model :=
+  nvArt24P1R1Model.mapSingleExplicit "特命全权大使和代表、副代表为特命全权大使的，由中华人民共和国主席根据全国人民代表大会常务委员会的决定派遣和召回" [.nvArt24P1R1]
+@[norm_projection] def nvArt24P1R1Projection : LegalModel.EnumerationProjection nvArt24P1R1Model :=
+  nvArt24P1R1Map.statement .procedure "中华人民共和国主席"
+    (decode := nvArt24P1R1Map.decodeExact "根据全国人民代表大会常务委员会的决定派遣和召回特命全权大使和代表、副代表为特命全权大使的" "特命全权大使和代表、副代表为特命全权大使的，由中华人民共和国主席根据全国人民代表大会常务委员会的决定派遣和召回")
+
+@[legal_model] def nvArt24P2R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 24 "2"
+    "前款以外的代表、副代表，由国务院或者派出部门派遣和调回。").literalModel
+    "第24条（2）条文规范语义映射。"
+    "仅承接第24条（2）对应条文原文。"
+    [.nvArt24P2R1]
+@[legal_model] def nvArt24P2R1Map : LegalModel.EnumerationMapping nvArt24P2R1Model :=
+  nvArt24P2R1Model.mapSingleExplicit "前款以外的代表、副代表，由国务院或者派出部门派遣和调回" [.nvArt24P2R1]
+@[norm_projection] def nvArt24P2R1Projection : LegalModel.EnumerationProjection nvArt24P2R1Model :=
+  nvArt24P2R1Map.statement .procedure "国务院或者派出部门"
+    (decode := nvArt24P2R1Map.decodeExact "派遣和调回前款以外的代表、副代表" "前款以外的代表、副代表，由国务院或者派出部门派遣和调回")
+    (prerequisites := ["前款以外的代表、副代表"])
+
+@[legal_model] def nvArt24P3R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 24 "3"
+    "其他驻外外交人员，由外交部或者其他派出部门派遣和调回。").literalModel
+    "第24条（3）条文规范语义映射。"
+    "仅承接第24条（3）对应条文原文。"
+    [.nvArt24P3R1]
+@[legal_model] def nvArt24P3R1Map : LegalModel.EnumerationMapping nvArt24P3R1Model :=
+  nvArt24P3R1Model.mapSingleExplicit "其他驻外外交人员，由外交部或者其他派出部门派遣和调回" [.nvArt24P3R1]
+@[norm_projection] def nvArt24P3R1Projection : LegalModel.EnumerationProjection nvArt24P3R1Model :=
+  nvArt24P3R1Map.statement .procedure "外交部或者其他派出部门"
+    (decode := nvArt24P3R1Map.decodeExact "派遣和调回其他驻外外交人员" "其他驻外外交人员，由外交部或者其他派出部门派遣和调回")
+
+@[legal_model] def nvArt25P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 25 "1"
+    "驻外外交人员实行任期制度。根据工作需要，经派出部门批准，驻外外交人员的任职期限可以适当缩短或者延长。").literalModel
+    "第25条（1）条文规范语义映射。"
+    "仅承接第25条（1）对应条文原文。"
+    [.nvArt25P1R1]
+@[legal_model] def nvArt25P1R1Map : LegalModel.EnumerationMapping nvArt25P1R1Model :=
+  nvArt25P1R1Model.mapSingleExplicit "驻外外交人员实行任期制度。根据工作需要，经派出部门批准，驻外外交人员的任职期限可以适当缩短或者延长" [.nvArt25P1R1]
+@[norm_projection] def nvArt25P1R1Projection : LegalModel.EnumerationProjection nvArt25P1R1Model :=
+  nvArt25P1R1Map.statement .procedure "驻外外交人员"
+    (decode := nvArt25P1R1Map.decodeExact "实行任期制度，任职期限可以适当缩短或者延长" "驻外外交人员实行任期制度。根据工作需要，经派出部门批准，驻外外交人员的任职期限可以适当缩短或者延长")
+    (prerequisites := ["根据工作需要", "经派出部门批准"])
+
+@[legal_model] def nvArt26P1R1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 26 "1"
+    "驻外外交人员有下列情形之一的，应当提前调回：").literalModel
+    "第26条（1）条文规范语义映射。"
+    "仅承接第26条（1）对应条文原文。"
+    [.nvArt26P1R1]
+@[legal_model] def nvArt26P1R1Map : LegalModel.EnumerationMapping nvArt26P1R1Model :=
+  nvArt26P1R1Model.mapSingleExplicit "驻外外交人员有下列情形之一的，应当提前调回" [.nvArt26P1R1]
+@[norm_projection] def nvArt26P1R1Projection : LegalModel.EnumerationProjection nvArt26P1R1Model :=
+  nvArt26P1R1Map.statement .duty "驻外外交人员"
+    (decode := nvArt26P1R1Map.decodeExact "应当提前调回" "驻外外交人员有下列情形之一的，应当提前调回")
+    (prerequisites := ["有下列情形之一的：另有工作安排的；不能履行职责的；触犯法律或者严重违纪的；配偶取得外国国籍、外国长期或者永久居留许可的；不宜继续在驻外外交机构工作的其他情形"])
+
+@[legal_model] def nvArt6Map6i1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.1"
+    "（一）具有中华人民共和国国籍；").literalModel
+    "第6条（1.1）条文规范语义映射。"
+    "仅承接第6条（1.1）对应条文原文。"
+    [.nvArt6Map6i1]
+@[legal_model] def nvArt6Map6i1Map : LegalModel.EnumerationMapping nvArt6Map6i1Model :=
+  nvArt6Map6i1Model.mapSingleExplicit "具有中华人民共和国国籍" [.nvArt6Map6i1]
+
+@[legal_model] def nvArt6Map6i2Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.2"
+    "（二）年满二十三周岁；").literalModel
+    "第6条（1.2）条文规范语义映射。"
+    "仅承接第6条（1.2）对应条文原文。"
+    [.nvArt6Map6i2]
+@[legal_model] def nvArt6Map6i2Map : LegalModel.EnumerationMapping nvArt6Map6i2Model :=
+  nvArt6Map6i2Model.mapSingleExplicit "年满二十三周岁" [.nvArt6Map6i2]
+
+@[legal_model] def nvArt6Map6i3Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.3"
+    "（三）拥护中华人民共和国宪法；").literalModel
+    "第6条（1.3）条文规范语义映射。"
+    "仅承接第6条（1.3）对应条文原文。"
+    [.nvArt6Map6i3]
+@[legal_model] def nvArt6Map6i3Map : LegalModel.EnumerationMapping nvArt6Map6i3Model :=
+  nvArt6Map6i3Model.mapSingleExplicit "拥护中华人民共和国宪法" [.nvArt6Map6i3]
+
+@[legal_model] def nvArt6Map6i4Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.4"
+    "（四）具有良好的政治素质和品行；").literalModel
+    "第6条（1.4）条文规范语义映射。"
+    "仅承接第6条（1.4）对应条文原文。"
+    [.nvArt6Map6i4]
+@[legal_model] def nvArt6Map6i4Map : LegalModel.EnumerationMapping nvArt6Map6i4Model :=
+  nvArt6Map6i4Model.mapSingleExplicit "具有良好的政治素质和品行" [.nvArt6Map6i4]
+
+@[legal_model] def nvArt6Map6i5Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.5"
+    "（五）具有胜任工作所需的专业知识、工作能力和语言能力；").literalModel
+    "第6条（1.5）条文规范语义映射。"
+    "仅承接第6条（1.5）对应条文原文。"
+    [.nvArt6Map6i5]
+@[legal_model] def nvArt6Map6i5Map : LegalModel.EnumerationMapping nvArt6Map6i5Model :=
+  nvArt6Map6i5Model.mapSingleExplicit "具有胜任工作所需的专业知识、工作能力和语言能力" [.nvArt6Map6i5]
+
+@[legal_model] def nvArt6Map6i6Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.6"
+    "（六）具有常驻国外所要求的身体条件、心理素质和适应能力；").literalModel
+    "第6条（1.6）条文规范语义映射。"
+    "仅承接第6条（1.6）对应条文原文。"
+    [.nvArt6Map6i6]
+@[legal_model] def nvArt6Map6i6Map : LegalModel.EnumerationMapping nvArt6Map6i6Model :=
+  nvArt6Map6i6Model.mapSingleExplicit "具有常驻国外所要求的身体条件、心理素质和适应能力" [.nvArt6Map6i6]
+
+@[legal_model] def nvArt6Map6i7Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 6 "1.7"
+    "（七）法律规定的其他条件。").literalModel
+    "第6条（1.7）条文规范语义映射。"
+    "仅承接第6条（1.7）对应条文原文。"
+    [.nvArt6Map6i7]
+@[legal_model] def nvArt6Map6i7Map : LegalModel.EnumerationMapping nvArt6Map6i7Model :=
+  nvArt6Map6i7Model.mapSingleExplicit "法律规定的其他条件" [.nvArt6Map6i7]
+
+@[legal_model] def nvArt7Map7i1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1.1"
+    "（一）曾因犯罪受过刑事处罚的；").literalModel
+    "第7条（1.1）条文规范语义映射。"
+    "仅承接第7条（1.1）对应条文原文。"
+    [.nvArt7Map7i1]
+@[legal_model] def nvArt7Map7i1Map : LegalModel.EnumerationMapping nvArt7Map7i1Model :=
+  nvArt7Map7i1Model.mapSingleExplicit "曾因犯罪受过刑事处罚的" [.nvArt7Map7i1]
+
+@[legal_model] def nvArt7Map7i2Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1.2"
+    "（二）曾被开除公职的；").literalModel
+    "第7条（1.2）条文规范语义映射。"
+    "仅承接第7条（1.2）对应条文原文。"
+    [.nvArt7Map7i2]
+@[legal_model] def nvArt7Map7i2Map : LegalModel.EnumerationMapping nvArt7Map7i2Model :=
+  nvArt7Map7i2Model.mapSingleExplicit "曾被开除公职的" [.nvArt7Map7i2]
+
+@[legal_model] def nvArt7Map7i3Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1.3"
+    "（三）曾被国家机关辞退的；").literalModel
+    "第7条（1.3）条文规范语义映射。"
+    "仅承接第7条（1.3）对应条文原文。"
+    [.nvArt7Map7i3]
+@[legal_model] def nvArt7Map7i3Map : LegalModel.EnumerationMapping nvArt7Map7i3Model :=
+  nvArt7Map7i3Model.mapSingleExplicit "曾被国家机关辞退的" [.nvArt7Map7i3]
+
+@[legal_model] def nvArt7Map7i4Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1.4"
+    "（四）持有外国长期或者永久居留许可的；").literalModel
+    "第7条（1.4）条文规范语义映射。"
+    "仅承接第7条（1.4）对应条文原文。"
+    [.nvArt7Map7i4]
+@[legal_model] def nvArt7Map7i4Map : LegalModel.EnumerationMapping nvArt7Map7i4Model :=
+  nvArt7Map7i4Model.mapSingleExplicit "持有外国长期或者永久居留许可的" [.nvArt7Map7i4]
+
+@[legal_model] def nvArt7Map7i5Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1.5"
+    "（五）配偶具有外国国籍、持有外国长期或者永久居留许可的；").literalModel
+    "第7条（1.5）条文规范语义映射。"
+    "仅承接第7条（1.5）对应条文原文。"
+    [.nvArt7Map7i5]
+@[legal_model] def nvArt7Map7i5Map : LegalModel.EnumerationMapping nvArt7Map7i5Model :=
+  nvArt7Map7i5Model.mapSingleExplicit "配偶具有外国国籍、持有外国长期或者永久居留许可的" [.nvArt7Map7i5]
+
+@[legal_model] def nvArt7Map7i6Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 7 "1.6"
+    "（六）不得任用为驻外外交人员的其他情形。").literalModel
+    "第7条（1.6）条文规范语义映射。"
+    "仅承接第7条（1.6）对应条文原文。"
+    [.nvArt7Map7i6]
+@[legal_model] def nvArt7Map7i6Map : LegalModel.EnumerationMapping nvArt7Map7i6Model :=
+  nvArt7Map7i6Model.mapSingleExplicit "不得任用为驻外外交人员的其他情形" [.nvArt7Map7i6]
+
+@[legal_model] def nvArt16Map16stemModel : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 16 "1"
+    "驻外外交人员的职务按照下列权限决定：").literalModel
+    "第16条（1）条文规范语义映射。"
+    "仅承接第16条（1）对应条文原文。"
+    [.nvArt16Map16stem]
+@[legal_model] def nvArt16Map16stemMap : LegalModel.EnumerationMapping nvArt16Map16stemModel :=
+  nvArt16Map16stemModel.mapSingleExplicit "驻外外交人员的职务按照下列权限决定" [.nvArt16Map16stem]
+
+@[legal_model] def nvArt26Map26i1Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 26 "1.1"
+    "（一）另有工作安排的；").literalModel
+    "第26条（1.1）条文规范语义映射。"
+    "仅承接第26条（1.1）对应条文原文。"
+    [.nvArt26Map26i1]
+@[legal_model] def nvArt26Map26i1Map : LegalModel.EnumerationMapping nvArt26Map26i1Model :=
+  nvArt26Map26i1Model.mapSingleExplicit "另有工作安排的" [.nvArt26Map26i1]
+
+@[legal_model] def nvArt26Map26i2Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 26 "1.2"
+    "（二）不能履行职责的；").literalModel
+    "第26条（1.2）条文规范语义映射。"
+    "仅承接第26条（1.2）对应条文原文。"
+    [.nvArt26Map26i2]
+@[legal_model] def nvArt26Map26i2Map : LegalModel.EnumerationMapping nvArt26Map26i2Model :=
+  nvArt26Map26i2Model.mapSingleExplicit "不能履行职责的" [.nvArt26Map26i2]
+
+@[legal_model] def nvArt26Map26i3Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 26 "1.3"
+    "（三）触犯法律或者严重违纪的；").literalModel
+    "第26条（1.3）条文规范语义映射。"
+    "仅承接第26条（1.3）对应条文原文。"
+    [.nvArt26Map26i3]
+@[legal_model] def nvArt26Map26i3Map : LegalModel.EnumerationMapping nvArt26Map26i3Model :=
+  nvArt26Map26i3Model.mapSingleExplicit "触犯法律或者严重违纪的" [.nvArt26Map26i3]
+
+@[legal_model] def nvArt26Map26i4Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 26 "1.4"
+    "（四）配偶取得外国国籍、外国长期或者永久居留许可的；").literalModel
+    "第26条（1.4）条文规范语义映射。"
+    "仅承接第26条（1.4）对应条文原文。"
+    [.nvArt26Map26i4]
+@[legal_model] def nvArt26Map26i4Map : LegalModel.EnumerationMapping nvArt26Map26i4Model :=
+  nvArt26Map26i4Model.mapSingleExplicit "配偶取得外国国籍、外国长期或者永久居留许可的" [.nvArt26Map26i4]
+
+@[legal_model] def nvArt26Map26i5Model : LegalModel (List PostingNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_054", "2009-10-31"⟩ 26 "1.5"
+    "（五）不宜继续在驻外外交机构工作的其他情形。").literalModel
+    "第26条（1.5）条文规范语义映射。"
+    "仅承接第26条（1.5）对应条文原文。"
+    [.nvArt26Map26i5]
+@[legal_model] def nvArt26Map26i5Map : LegalModel.EnumerationMapping nvArt26Map26i5Model :=
+  nvArt26Map26i5Model.mapSingleExplicit "不宜继续在驻外外交机构工作的其他情形" [.nvArt26Map26i5]
+
+end NormVerifyProjections
 
 end CnLaw.Semantics.DiplomaticPersonnel.Posting

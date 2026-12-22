@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -24,7 +25,7 @@ open CnLaw CnLaw.Organization
   deriving DecidableEq
 
 @[legal_model] def partners : LegalModel (List Partner) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 19, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 19, "1"⟩,
         "中小学校、幼儿园、婴幼儿照护服务机构、社区"⟩
      methods := [.literal]
      conclusion := "逐个核对父母或其他监护人应密切配合的对象。"
@@ -38,7 +39,7 @@ open CnLaw CnLaw.Organization
 /-- 分别问密切配合是否已履行，以及是否有应积极参加的活动。 -/
 @[legal_model] def participation :
     LegalModel (FactStatus → Option Partner → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 19, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 19, "1"⟩,
         "未成年人的父母或者其他监护人应当与中小学校、幼儿园、婴幼儿照护服务机构、社区密切配合，积极参加其提供的公益性家庭教育指导和实践活动，共同促进未成年人健康成长。"⟩
      methods := [.literal]
      conclusion := "密切配合与积极参加分开。参加对象须由所查单位或社区提供且具有公益性。"
@@ -67,7 +68,7 @@ theorem community_no_offer (c b : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def aspects : LegalModel (List Aspect) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 21, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 21, "1"⟩,
         "学习、生活情况和心理状况"⟩
      methods := [.literal]
      conclusion := "学习与生活共用情况一词，心理状况单列。"
@@ -80,7 +81,7 @@ theorem community_no_offer (c b : FactStatus) :
 /-- 第一项为依法委托触发，第二项为触发且定期了解有缺项。 -/
 @[legal_model] def inquiry :
     LegalModel (FactStatus → FactStatus → (Aspect → FactStatus) → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 21, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 21, "1"⟩,
         "未成年人的父母或者其他监护人依法委托他人代为照护未成年人的，应当与被委托人、未成年人保持联系，定期了解未成年人学习、生活情况和心理状况，与被委托人共同履行家庭教育责任。"⟩
      methods := [.literal]
      conclusion := "依法委托后须定期了解全部三个方面。任一项确定未做到即可识别缺项。"
@@ -115,7 +116,7 @@ example : inquiry.expected .established .established
 /-! 第29条两款的事实基础分别核定。各返回义务触发及触发后的履行缺口。 -/
 @[legal_model] def timely :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 29, "1"⟩,
         "家庭教育指导机构应当及时向有需求的家庭提供服务。"⟩
      methods := [.literal]
      conclusion := "有需求即须及时服务，不要求家庭另证履责困难。"
@@ -126,7 +127,7 @@ example : inquiry.expected .established .established
 
 @[legal_model] def targeted :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 29, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 29, "2"⟩,
         "对于父母或者其他监护人履行家庭教育责任存在一定困难的家庭，家庭教育指导机构应当根据具体情况，与相关部门协作配合，提供有针对性的服务。"⟩
      methods := [.literal]
      conclusion := "履责存在一定困难时按具体情况协作并提供针对性服务，不附加提出申请的条件。"
@@ -154,7 +155,7 @@ theorem targeted_gap_iff (d c s : FactStatus) :
 /-- 只判断第31条禁令是否命中，不推断任何罚则。 -/
 @[legal_model] def training :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 31, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 31, "1"⟩,
         "家庭教育指导机构开展家庭教育指导服务活动，不得组织或者变相组织营利性教育培训。"⟩
      methods := [.literal]
      conclusion := "开展指导服务活动时，直接组织和变相组织任一方式均受禁令约束，培训须属营利性。"
@@ -184,7 +185,7 @@ theorem agency_unverified (a g p x y : FactStatus) (ha : a ≠ .established) :
 /-- 离婚案件审理中的法院指导义务及对夫妻双方提供指导的缺口。 -/
 @[legal_model] def divorce :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 34, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 34, "1"⟩,
         "人民法院在审理离婚案件时，应当对有未成年子女的夫妻双方提供家庭教育指导。"⟩
      methods := [.literal]
      conclusion := "审理离婚案件且夫妻有未成年子女即须向双方提供指导，无须先判决离婚。"
@@ -210,7 +211,7 @@ theorem both_spouses_iff (x y : FactStatus) :
   deriving DecidableEq
 
 @[legal_model] def founders : LegalModel (List Founder) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 36, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 36, "1"⟩,
         "自然人、法人和非法人组织"⟩
      methods := [.literal]
      conclusion := "三类设立人各自可以适用本款。"
@@ -221,7 +222,7 @@ theorem both_spouses_iff (x y : FactStatus) :
   { entries := [("自然人", [.individual]), ("法人", [.legalPerson]), ("非法人组织", [.unincorporated])] }
 
 @[legal_model] def formation : LegalModel (Option Founder → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 36, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 36, "1"⟩,
         "自然人、法人和非法人组织可以依法设立非营利性家庭教育服务机构。"⟩
      methods := [.literal]
      conclusion := "本款许可范围要求列名主体、依法设立和非营利性同时成立。"
@@ -245,7 +246,7 @@ example (f : Founder) (g p x y : FactStatus) :
   cases f <;> exact ⟨rfl, rfl⟩
 
 @[legal_model] def schools : LegalModel (List Partner) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 42, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 42, "1"⟩,
         "中小学校、幼儿园"⟩
      methods := [.literal]
      conclusion := "仅取本条列明的两类教育机构。"
@@ -258,7 +259,7 @@ example (f : Founder) (g p x y : FactStatus) :
 /-- 第一项判断支持义务，第二项判断触发后有无在指导下提供支持的缺口。 -/
 @[legal_model] def support :
     LegalModel (Option Partner → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_06_028", "2022-01-01", 42, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_06_028", "2021-10-23", 42, "1"⟩,
         "具备条件的中小学校、幼儿园应当在教育行政部门的指导下，为家庭教育指导服务站点开展公益性家庭教育指导服务活动提供支持。"⟩
      methods := [.literal]
      conclusion := "具备条件的校、园对站点的公益性指导服务活动负支持义务。在教育行政部门指导下是履行方式。"
@@ -309,5 +310,203 @@ example :
       (fun s => (s.provision.article, s.provision.paragraph)) =
     [(19, "1"), (19, "1"), (21, "1"), (21, "1"), (29, "1"), (29, "2"),
      (31, "1"), (34, "1"), (36, "1"), (36, "1"), (42, "1"), (42, "1")] := rfl
+
+/-! ## 逐条原文—规则机器核验投影（第 19、21、29、31、34、36、42 条） -/
+
+/-- 本模块各条家庭教育参与、指导与支持规范分句类别。 -/
+@[legal_model, legal_non_action] inductive DutyNormClause where
+  | art19CooperateAndParticipate
+  | art21EntrustedRegularInquiry
+  | art29p1TimelyService
+  | art29p2TargetedService
+  | art31ProhibitForProfitTraining
+  | art34DivorceCaseGuidance
+  | art36p1EstablishNonprofitAgency
+  | art36p2GovernmentSupportMeasures
+  | art36p3DepartmentalSupervision
+  | art42SchoolSupportStations
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19DutyClause : LegalModel (List DutyNormClause) :=
+  participation.reading.source.literalModel
+    "未成年人的父母或者其他监护人应与中小学校、幼儿园、婴幼儿照护服务机构、社区密切配合并参加公益性家庭教育指导和实践活动。"
+    "仅核对第 19 条第 1 款的密切配合与参与义务。"
+    [.art19CooperateAndParticipate]
+
+@[legal_model] def art19DutyMapping : LegalModel.EnumerationMapping art19DutyClause :=
+  art19DutyClause.mapSingleExplicit
+    "未成年人的父母或者其他监护人应当与中小学校、幼儿园、婴幼儿照护服务机构、社区密切配合，积极参加其提供的公益性家庭教育指导和实践活动，共同促进未成年人健康成长"
+    [.art19CooperateAndParticipate]
+
+@[norm_projection] def art19DutyProjection : LegalModel.EnumerationProjection art19DutyClause :=
+  art19DutyMapping.statement .duty "未成年人的父母或者其他监护人"
+    (decode := art19DutyMapping.decodeExact
+      "与中小学校、幼儿园、婴幼儿照护服务机构、社区密切配合，积极参加其提供的公益性家庭教育指导和实践活动，共同促进未成年人健康成长"
+      "未成年人的父母或者其他监护人应当与中小学校、幼儿园、婴幼儿照护服务机构、社区密切配合，积极参加其提供的公益性家庭教育指导和实践活动，共同促进未成年人健康成长")
+
+@[legal_model] def art21InquiryClause : LegalModel (List DutyNormClause) :=
+  inquiry.reading.source.literalModel
+    "依法委托他人代为照护未成年人的父母或者其他监护人应当保持联系、定期了解三方面状况并共同履责。"
+    "仅核对第 21 条第 1 款的委托照护定期了解义务。"
+    [.art21EntrustedRegularInquiry]
+
+@[legal_model] def art21InquiryMapping : LegalModel.EnumerationMapping art21InquiryClause :=
+  art21InquiryClause.mapSingleExplicit
+    "未成年人的父母或者其他监护人依法委托他人代为照护未成年人的，应当与被委托人、未成年人保持联系，定期了解未成年人学习、生活情况和心理状况，与被委托人共同履行家庭教育责任"
+    [.art21EntrustedRegularInquiry]
+
+@[norm_projection] def art21InquiryProjection : LegalModel.EnumerationProjection art21InquiryClause :=
+  art21InquiryMapping.statement .duty "未成年人的父母或者其他监护人"
+    (decode := art21InquiryMapping.decodeExact
+      "与被委托人、未成年人保持联系，定期了解未成年人学习、生活情况和心理状况，与被委托人共同履行家庭教育责任"
+      "未成年人的父母或者其他监护人依法委托他人代为照护未成年人的，应当与被委托人、未成年人保持联系，定期了解未成年人学习、生活情况和心理状况，与被委托人共同履行家庭教育责任")
+    (prerequisites := ["依法委托他人代为照护未成年人"])
+    (proceduralTiming := some "定期")
+
+@[legal_model] def art29p1TimelyClause : LegalModel (List DutyNormClause) :=
+  timely.reading.source.literalModel
+    "家庭教育指导机构应当及时向有需求的家庭提供服务。"
+    "仅核对第 29 条第 1 款的及时服务义务。"
+    [.art29p1TimelyService]
+
+@[legal_model] def art29p1TimelyMapping : LegalModel.EnumerationMapping art29p1TimelyClause :=
+  art29p1TimelyClause.mapSingleExplicit "家庭教育指导机构应当及时向有需求的家庭提供服务" [.art29p1TimelyService]
+
+@[norm_projection] def art29p1TimelyProjection : LegalModel.EnumerationProjection art29p1TimelyClause :=
+  art29p1TimelyMapping.statement .duty "家庭教育指导机构"
+    (decode := art29p1TimelyMapping.decodeExact
+      "及时向有需求的家庭提供服务"
+      "家庭教育指导机构应当及时向有需求的家庭提供服务")
+    (prerequisites := ["家庭有需求"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art29p2TargetedClause : LegalModel (List DutyNormClause) :=
+  targeted.reading.source.literalModel
+    "家庭教育指导机构对履责存在一定困难的家庭应当与相关部门协作并提供有针对性的服务。"
+    "仅核对第 29 条第 2 款的针对性协作服务义务。"
+    [.art29p2TargetedService]
+
+@[legal_model] def art29p2TargetedMapping : LegalModel.EnumerationMapping art29p2TargetedClause :=
+  art29p2TargetedClause.mapSingleExplicit
+    "对于父母或者其他监护人履行家庭教育责任存在一定困难的家庭，家庭教育指导机构应当根据具体情况，与相关部门协作配合，提供有针对性的服务"
+    [.art29p2TargetedService]
+
+@[norm_projection] def art29p2TargetedProjection : LegalModel.EnumerationProjection art29p2TargetedClause :=
+  art29p2TargetedMapping.statement .duty "家庭教育指导机构"
+    (decode := art29p2TargetedMapping.decodeExact
+      "根据具体情况，与相关部门协作配合，提供有针对性的服务"
+      "对于父母或者其他监护人履行家庭教育责任存在一定困难的家庭，家庭教育指导机构应当根据具体情况，与相关部门协作配合，提供有针对性的服务")
+    (prerequisites := ["父母或者其他监护人履行家庭教育责任存在一定困难"])
+
+@[legal_model] def art31TrainingClause : LegalModel (List DutyNormClause) :=
+  training.reading.source.literalModel
+    "家庭教育指导机构开展指导服务活动时不得组织或者变相组织营利性教育培训。"
+    "仅核对第 31 条第 1 款的禁止营利性培训规范。"
+    [.art31ProhibitForProfitTraining]
+
+@[legal_model] def art31TrainingMapping : LegalModel.EnumerationMapping art31TrainingClause :=
+  art31TrainingClause.mapSingleExplicit
+    "家庭教育指导机构开展家庭教育指导服务活动，不得组织或者变相组织营利性教育培训"
+    [.art31ProhibitForProfitTraining]
+
+@[norm_projection] def art31TrainingProjection : LegalModel.EnumerationProjection art31TrainingClause :=
+  art31TrainingMapping.statement .prohibition "家庭教育指导机构"
+    (decode := art31TrainingMapping.decodeExact
+      "组织或者变相组织营利性教育培训"
+      "家庭教育指导机构开展家庭教育指导服务活动，不得组织或者变相组织营利性教育培训")
+    (prerequisites := ["开展家庭教育指导服务活动"])
+
+@[legal_model] def art34DivorceClause : LegalModel (List DutyNormClause) :=
+  divorce.reading.source.literalModel
+    "人民法院审理离婚案件时应当对有未成年子女的夫妻双方提供家庭教育指导。"
+    "仅核对第 34 条第 1 款的离婚案件家庭教育指导义务。"
+    [.art34DivorceCaseGuidance]
+
+@[legal_model] def art34DivorceMapping : LegalModel.EnumerationMapping art34DivorceClause :=
+  art34DivorceClause.mapSingleExplicit
+    "人民法院在审理离婚案件时，应当对有未成年子女的夫妻双方提供家庭教育指导"
+    [.art34DivorceCaseGuidance]
+
+@[norm_projection] def art34DivorceProjection : LegalModel.EnumerationProjection art34DivorceClause :=
+  art34DivorceMapping.statement .duty "人民法院"
+    (decode := art34DivorceMapping.decodeExact
+      "对有未成年子女的夫妻双方提供家庭教育指导"
+      "人民法院在审理离婚案件时，应当对有未成年子女的夫妻双方提供家庭教育指导")
+    (prerequisites := ["审理离婚案件"])
+
+@[legal_model] def art36p1FormationClause : LegalModel (List DutyNormClause) :=
+  formation.reading.source.literalModel
+    "自然人、法人和非法人组织可以依法设立非营利性家庭教育服务机构。"
+    "仅核对第 36 条第 1 款的设立许可规范。"
+    [.art36p1EstablishNonprofitAgency]
+
+@[legal_model] def art36p1FormationMapping : LegalModel.EnumerationMapping art36p1FormationClause :=
+  art36p1FormationClause.mapSingleExplicit "自然人、法人和非法人组织可以依法设立非营利性家庭教育服务机构" [.art36p1EstablishNonprofitAgency]
+
+@[norm_projection] def art36p1FormationProjection : LegalModel.EnumerationProjection art36p1FormationClause :=
+  art36p1FormationMapping.statement .permission "自然人、法人和非法人组织"
+    (decode := art36p1FormationMapping.decodeExact
+      "依法设立非营利性家庭教育服务机构"
+      "自然人、法人和非法人组织可以依法设立非营利性家庭教育服务机构")
+
+@[legal_source] def art36p2Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_028", "2021-10-23", .ordinary 36, "2"⟩
+  quotation := "县级以上地方人民政府及有关部门可以采取政府补贴、奖励激励、购买服务等扶持措施，培育家庭教育服务机构。"
+
+@[legal_model] def art36p2SupportClause : LegalModel (List DutyNormClause) :=
+  art36p2Source.literalModel
+    "县级以上地方人民政府及有关部门可以采取补贴、奖励激励、购买服务等扶持措施培育家庭教育服务机构。"
+    "仅核对第 36 条第 2 款的政府扶持培育许可。"
+    [.art36p2GovernmentSupportMeasures]
+
+@[legal_model] def art36p2SupportMapping : LegalModel.EnumerationMapping art36p2SupportClause :=
+  art36p2SupportClause.mapSingleExplicit
+    "县级以上地方人民政府及有关部门可以采取政府补贴、奖励激励、购买服务等扶持措施，培育家庭教育服务机构"
+    [.art36p2GovernmentSupportMeasures]
+
+@[norm_projection] def art36p2SupportProjection : LegalModel.EnumerationProjection art36p2SupportClause :=
+  art36p2SupportMapping.statement .permission "县级以上地方人民政府及有关部门"
+    (decode := art36p2SupportMapping.decodeExact
+      "采取政府补贴、奖励激励、购买服务等扶持措施，培育家庭教育服务机构"
+      "县级以上地方人民政府及有关部门可以采取政府补贴、奖励激励、购买服务等扶持措施，培育家庭教育服务机构")
+
+@[legal_source] def art36p3Source : LawSource.SourceText where
+  provision := ⟨.registered "cn_06_028", "2021-10-23", .ordinary 36, "3"⟩
+  quotation := "教育、民政、卫生健康、市场监督管理等有关部门应当在各自职责范围内，依法对家庭教育服务机构及从业人员进行指导和监督。"
+
+@[legal_model] def art36p3SupervisionClause : LegalModel (List DutyNormClause) :=
+  art36p3Source.literalModel
+    "教育、民政、卫生健康、市场监督管理等有关部门应当在各自职责范围内依法指导和监督家庭教育服务机构及从业人员。"
+    "仅核对第 36 条第 3 款的部门指导与监督职责。"
+    [.art36p3DepartmentalSupervision]
+
+@[legal_model] def art36p3SupervisionMapping : LegalModel.EnumerationMapping art36p3SupervisionClause :=
+  art36p3SupervisionClause.mapSingleExplicit
+    "教育、民政、卫生健康、市场监督管理等有关部门应当在各自职责范围内，依法对家庭教育服务机构及从业人员进行指导和监督"
+    [.art36p3DepartmentalSupervision]
+
+@[norm_projection] def art36p3SupervisionProjection : LegalModel.EnumerationProjection art36p3SupervisionClause :=
+  art36p3SupervisionMapping.statement .duty "教育、民政、卫生健康、市场监督管理等有关部门"
+    (decode := art36p3SupervisionMapping.decodeExact
+      "在各自职责范围内，依法对家庭教育服务机构及从业人员进行指导和监督"
+      "教育、民政、卫生健康、市场监督管理等有关部门应当在各自职责范围内，依法对家庭教育服务机构及从业人员进行指导和监督")
+
+@[legal_model] def art42SupportClause : LegalModel (List DutyNormClause) :=
+  support.reading.source.literalModel
+    "具备条件的中小学校、幼儿园应当在教育行政部门指导下为家庭教育指导服务站点公益活动提供支持。"
+    "仅核对第 42 条第 1 款的学校支持站点义务。"
+    [.art42SchoolSupportStations]
+
+@[legal_model] def art42SupportMapping : LegalModel.EnumerationMapping art42SupportClause :=
+  art42SupportClause.mapSingleExplicit
+    "具备条件的中小学校、幼儿园应当在教育行政部门的指导下，为家庭教育指导服务站点开展公益性家庭教育指导服务活动提供支持"
+    [.art42SchoolSupportStations]
+
+@[norm_projection] def art42SupportProjection : LegalModel.EnumerationProjection art42SupportClause :=
+  art42SupportMapping.statement .duty "具备条件的中小学校、幼儿园"
+    (decode := art42SupportMapping.decodeExact
+      "在教育行政部门的指导下，为家庭教育指导服务站点开展公益性家庭教育指导服务活动提供支持"
+      "具备条件的中小学校、幼儿园应当在教育行政部门的指导下，为家庭教育指导服务站点开展公益性家庭教育指导服务活动提供支持")
+    (prerequisites := ["具备条件", "在教育行政部门的指导下"])
 
 end CnLaw.Semantics.Social.FamilyEducation.Duties

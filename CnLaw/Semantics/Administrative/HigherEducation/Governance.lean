@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -437,5 +438,413 @@ example :
         (fun t => (t.provision.article, t.provision.paragraph))) =
     [(47,"2"), (47,"1"), (47,"2.1"), (47,"2.2"), (47,"2.3"), (47,"2.4"),
      (47,"3"), (47,"2"), (48,"1"), (48,"2"), (41,"1.4"), (51,"2")] := rfl
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第17、39、41、42、47、48、51条） -/
+
+/-- 第17条第1句：专科、本科、硕士、博士基本修业年限界定。 -/
+@[legal_model, legal_non_action] inductive Art17Bands where
+  | defineBasicStudyDurations
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17BandsScope : LegalModel (List Art17Bands) :=
+  ⟨bands.reading, [.defineBasicStudyDurations]⟩
+
+@[legal_model] def art17BandsMapping : LegalModel.EnumerationMapping art17BandsScope :=
+  art17BandsScope.mapSingle "专科教育的基本修业年限为二至三年，本科教育的基本修业年限为四至五年，硕士研究生教育的基本修业年限为二至三年，博士研究生教育的基本修业年限为三至四年"
+
+@[norm_projection] def art17BandsProjection : LegalModel.EnumerationProjection art17BandsScope :=
+  art17BandsMapping.statement .composition "专科教育、本科教育、硕士研究生教育、博士研究生教育"
+    (decode := art17BandsMapping.decodeExact
+      "基本修业年限分别为二至三年、四至五年、二至三年、三至四年"
+      "专科教育的基本修业年限为二至三年，本科教育的基本修业年限为四至五年，硕士研究生教育的基本修业年限为二至三年，博士研究生教育的基本修业年限为三至四年")
+    (quantityConstraint := some "专科二至三年；本科四至五年；硕士二至三年；博士三至四年")
+
+/-- 第17条第2句：非全日制高等学历教育修业年限适当延长义务。 -/
+@[legal_model, legal_non_action] inductive Art17PartTime where
+  | extendPartTimeDuration
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17PartTimeScope : LegalModel (List Art17PartTime) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 17) "1"
+    "非全日制高等学历教育的修业年限应当适当延长。").literalModel
+    "非全日制高等学历教育的修业年限应当适当延长。"
+    "对应第17条第2句。"
+    [.extendPartTimeDuration]
+
+@[legal_model] def art17PartTimeMapping : LegalModel.EnumerationMapping art17PartTimeScope :=
+  art17PartTimeScope.mapSingle "非全日制高等学历教育的修业年限应当适当延长"
+
+@[norm_projection] def art17PartTimeProjection : LegalModel.EnumerationProjection art17PartTimeScope :=
+  art17PartTimeMapping.statement .duty "非全日制高等学历教育"
+    (decode := art17PartTimeMapping.decodeWrapped "非全日制高等学历教育的")
+
+/-- 第17条第3句：高等学校根据实际需要调整本学校修业年限许可。 -/
+@[legal_model, legal_non_action] inductive Art17Adjust where
+  | adjustOwnSchoolDuration
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17AdjustScope : LegalModel (List Art17Adjust) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 17) "1"
+    "高等学校根据实际需要，可以对本学校的修业年限作出调整。").literalModel
+    "高等学校根据实际需要可以对本学校的修业年限作出调整。"
+    "对应第17条第3句。"
+    [.adjustOwnSchoolDuration]
+
+@[legal_model] def art17AdjustMapping : LegalModel.EnumerationMapping art17AdjustScope :=
+  art17AdjustScope.mapSingle "高等学校根据实际需要，可以对本学校的修业年限作出调整"
+
+@[norm_projection] def art17AdjustProjection : LegalModel.EnumerationProjection art17AdjustScope :=
+  art17AdjustMapping.statement .permission "高等学校"
+    (decode := art17AdjustMapping.decodeWrapped "高等学校")
+    (prerequisites := ["根据实际需要"])
+    (territorialScope := some "本学校")
+
+/-- 第39条第1款第1句：国家举办高等学校实行党委领导下的校长负责制。 -/
+@[legal_model, legal_non_action] inductive Art39p1System where
+  | stateUniversityGovernanceSystem
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39p1SystemScope : LegalModel (List Art39p1System) :=
+  ⟨governance.reading, [.stateUniversityGovernanceSystem]⟩
+
+@[legal_model] def art39p1SystemMapping : LegalModel.EnumerationMapping art39p1SystemScope :=
+  art39p1SystemScope.mapSingle "国家举办的高等学校实行中国共产党高等学校基层委员会领导下的校长负责制"
+
+@[norm_projection] def art39p1SystemProjection : LegalModel.EnumerationProjection art39p1SystemScope :=
+  art39p1SystemMapping.statement .other "国家举办的高等学校"
+    (decode := art39p1SystemMapping.decodeWrapped "国家举办的高等学校")
+
+/-- 第39条第1款第2句：中国共产党高等学校基层委员会领导职责。 -/
+@[legal_model, legal_non_action] inductive Art39p1Party where
+  | partyCommitteeLeadershipDuties
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39p1PartyScope : LegalModel (List Art39p1Party) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 39) "1"
+    "中国共产党高等学校基层委员会按照中国共产党章程和有关规定，统一领导学校工作，支持校长独立负责地行使职权，其领导职责主要是：执行中国共产党的路线、方针、政策，坚持社会主义办学方向，领导学校的思想政治工作和德育工作，讨论决定学校内部组织机构的设置和内部组织机构负责人的人选，讨论决定学校的改革、发展和基本管理制度等重大事项，保证以培养人才为中心的各项任务的完成。").literalModel
+    "中国共产党高等学校基层委员会统一领导学校工作并履行法定重大事项领导职责。"
+    "对应第39条第1款第2句。"
+    [.partyCommitteeLeadershipDuties]
+
+@[legal_model] def art39p1PartyMapping : LegalModel.EnumerationMapping art39p1PartyScope :=
+  art39p1PartyScope.mapSingle "中国共产党高等学校基层委员会按照中国共产党章程和有关规定，统一领导学校工作，支持校长独立负责地行使职权，其领导职责主要是：执行中国共产党的路线、方针、政策，坚持社会主义办学方向，领导学校的思想政治工作和德育工作，讨论决定学校内部组织机构的设置和内部组织机构负责人的人选，讨论决定学校的改革、发展和基本管理制度等重大事项，保证以培养人才为中心的各项任务的完成"
+
+@[norm_projection] def art39p1PartyProjection : LegalModel.EnumerationProjection art39p1PartyScope :=
+  art39p1PartyMapping.statement .authority "中国共产党高等学校基层委员会"
+    (decode := art39p1PartyMapping.decodeExact
+      "统一领导学校工作，支持校长独立负责地行使职权，履行领导职责：执行中国共产党的路线、方针、政策，坚持社会主义办学方向，领导学校的思想政治工作和德育工作，讨论决定学校内部组织机构的设置和内部组织机构负责人的人选，讨论决定学校的改革、发展和基本管理制度等重大事项，保证以培养人才为中心的各项任务的完成"
+      "中国共产党高等学校基层委员会按照中国共产党章程和有关规定，统一领导学校工作，支持校长独立负责地行使职权，其领导职责主要是：执行中国共产党的路线、方针、政策，坚持社会主义办学方向，领导学校的思想政治工作和德育工作，讨论决定学校内部组织机构的设置和内部组织机构负责人的人选，讨论决定学校的改革、发展和基本管理制度等重大事项，保证以培养人才为中心的各项任务的完成")
+    (prerequisites := ["按照中国共产党章程和有关规定"])
+
+/-- 第39条第2款：社会力量举办高等学校内部管理体制确定原则。 -/
+@[legal_model, legal_non_action] inductive Art39p2Social where
+  | socialSponsoredGovernanceRegime
+  deriving DecidableEq, Repr
+
+@[legal_model] def art39p2Scope : LegalModel (List Art39p2Social) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 39) "2"
+    "社会力量举办的高等学校的内部管理体制按照国家有关社会力量办学的规定确定。").literalModel
+    "社会力量举办的高等学校内部管理体制按国家有关社会力量办学规定确定。"
+    "对应第39条第2款。"
+    [.socialSponsoredGovernanceRegime]
+
+@[legal_model] def art39p2Mapping : LegalModel.EnumerationMapping art39p2Scope :=
+  art39p2Scope.mapSingle "社会力量举办的高等学校的内部管理体制按照国家有关社会力量办学的规定确定"
+
+@[norm_projection] def art39p2Projection : LegalModel.EnumerationProjection art39p2Scope :=
+  art39p2Mapping.statement .other "社会力量举办的高等学校"
+    (decode := art39p2Mapping.decodeWrapped "社会力量举办的高等学校的")
+
+/-- 第41条第1款：高等学校校长职权（含上游抽取省略六项子目引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art41p1Powers where
+  | exercisePresidentialPowers
+  deriving DecidableEq, Repr
+
+@[legal_model] def art41p1Scope : LegalModel (List Art41p1Powers) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 41) "1"
+    "高等学校的校长全面负责本学校的教学、科学研究和其他行政管理工作，行使下列职权：").literalModel
+    "高等学校校长全面负责教学科研及其他行政管理工作并行使六项职权。"
+    "对应第41条第1款统领句；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.exercisePresidentialPowers]
+
+@[legal_model] def art41p1Mapping : LegalModel.EnumerationMapping art41p1Scope :=
+  art41p1Scope.mapSingle "高等学校的校长全面负责本学校的教学、科学研究和其他行政管理工作，行使下列职权"
+
+@[norm_projection] def art41p1Projection : LegalModel.EnumerationProjection art41p1Scope :=
+  art41p1Mapping.statement .authority "高等学校的校长"
+    (decode := art41p1Mapping.decodeExact
+      "全面负责本学校的教学、科学研究和其他行政管理工作，行使下列职权：拟订发展规划，制定具体规章制度和年度工作计划并组织实施；组织教学活动、科学研究和思想品德教育；拟订内部组织机构的设置方案，推荐副校长人选，任免内部组织机构的负责人；聘任与解聘教师以及内部其他工作人员，对学生进行学籍管理并实施奖励或者处分；拟订和执行年度经费预算方案，保护和管理校产，维护学校的合法权益；章程规定的其他职权"
+      "高等学校的校长全面负责本学校的教学、科学研究和其他行政管理工作，行使下列职权")
+
+/-- 第41条第1款六项校长职权词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art41p1Item where
+  | planAndRules | teachingAndResearch | internalOrgAndStaff
+  | personnelAndStudents | budgetAndAssets | otherCharterPowers
+  deriving DecidableEq, Repr
+
+@[legal_model] def art41p1ItemsScope : LegalModel (List Art41p1Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 41) "1"
+    "高等学校的校长全面负责本学校的教学、科学研究和其他行政管理工作，行使下列职权：\n（一）拟订发展规划，制定具体规章制度和年度工作计划并组织实施；\n（二）组织教学活动、科学研究和思想品德教育；\n（三）拟订内部组织机构的设置方案，推荐副校长人选，任免内部组织机构的负责人；\n（四）聘任与解聘教师以及内部其他工作人员，对学生进行学籍管理并实施奖励或者处分；\n（五）拟订和执行年度经费预算方案，保护和管理校产，维护学校的合法权益；\n（六）章程规定的其他职权。").literalModel
+    "明列第41条第1款六项高等学校校长职权。"
+    "与统领句投影共同覆盖第41条第1款全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.planAndRules, .teachingAndResearch, .internalOrgAndStaff,
+     .personnelAndStudents, .budgetAndAssets, .otherCharterPowers]
+
+@[legal_model] def art41p1ItemsMapping : LegalModel.EnumerationMapping art41p1ItemsScope :=
+  art41p1ItemsScope.mapAtoms
+    [("拟订发展规划，制定具体规章制度和年度工作计划并组织实施", .planAndRules),
+     ("组织教学活动、科学研究和思想品德教育", .teachingAndResearch),
+     ("拟订内部组织机构的设置方案，推荐副校长人选，任免内部组织机构的负责人", .internalOrgAndStaff),
+     ("聘任与解聘教师以及内部其他工作人员，对学生进行学籍管理并实施奖励或者处分", .personnelAndStudents),
+     ("拟订和执行年度经费预算方案，保护和管理校产，维护学校的合法权益", .budgetAndAssets),
+     ("章程规定的其他职权", .otherCharterPowers)]
+
+/-- 第41条第2款：校长主持校长办公会议或校务会议处理前款事项程序。 -/
+@[legal_model, legal_non_action] inductive Art41p2Meeting where
+  | chairPresidentialOrAdministrativeMeeting
+  deriving DecidableEq, Repr
+
+@[legal_model] def art41p2Scope : LegalModel (List Art41p2Meeting) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 41) "2"
+    "高等学校的校长主持校长办公会议或者校务会议，处理前款规定的有关事项。").literalModel
+    "高等学校校长主持校长办公会议或者校务会议处理前款事项。"
+    "对应第41条第2款。"
+    [.chairPresidentialOrAdministrativeMeeting]
+
+@[legal_model] def art41p2Mapping : LegalModel.EnumerationMapping art41p2Scope :=
+  art41p2Scope.mapSingle "高等学校的校长主持校长办公会议或者校务会议，处理前款规定的有关事项"
+
+@[norm_projection] def art41p2Projection : LegalModel.EnumerationProjection art41p2Scope :=
+  art41p2Mapping.statement .procedure "高等学校的校长"
+    (decode := art41p2Mapping.decodeWrapped "高等学校的校长")
+
+/-- 第42条：学术委员会五项职责（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art42Duties where
+  | performAcademicCommitteeDuties
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42Scope : LegalModel (List Art42Duties) :=
+  ⟨committee.reading, [.performAcademicCommitteeDuties]⟩
+
+@[legal_model] def art42Mapping : LegalModel.EnumerationMapping art42Scope :=
+  art42Scope.mapSingle "高等学校设立学术委员会，履行下列职责"
+
+@[norm_projection] def art42Projection : LegalModel.EnumerationProjection art42Scope :=
+  art42Mapping.statement .authority "高等学校学术委员会"
+    (decode := art42Mapping.decodeExact
+      "履行下列职责：审议学科建设、专业设置，教学、科学研究计划方案；评定教学、科学研究成果；调查、处理学术纠纷；调查、认定学术不端行为；按照章程审议、决定有关学术发展、学术评价、学术规范的其他事项"
+      "高等学校设立学术委员会，履行下列职责")
+
+/-- 第42条五项职责完整词项映射（补全上游抽取省略子项及动词表述之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art42Item where
+  | deliberatePlans | assessResults | handleDisputes | identifyMisconduct | otherCharterMatters
+  deriving DecidableEq, Repr
+
+@[legal_model] def art42ItemsScope : LegalModel (List Art42Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 42) "1"
+    "高等学校设立学术委员会，履行下列职责：\n（一）审议学科建设、专业设置，教学、科学研究计划方案；\n（二）评定教学、科学研究成果；\n（三）调查、处理学术纠纷；\n（四）调查、认定学术不端行为；\n（五）按照章程审议、决定有关学术发展、学术评价、学术规范的其他事项。").literalModel
+    "明列第42条五项学术委员会完整职责表述。"
+    "与统领句投影共同覆盖第42条全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.deliberatePlans, .assessResults, .handleDisputes, .identifyMisconduct, .otherCharterMatters]
+
+@[legal_model] def art42ItemsMapping : LegalModel.EnumerationMapping art42ItemsScope :=
+  art42ItemsScope.mapAtoms
+    [("审议学科建设、专业设置，教学、科学研究计划方案", .deliberatePlans),
+     ("评定教学、科学研究成果", .assessResults),
+     ("调查、处理学术纠纷", .handleDisputes),
+     ("调查、认定学术不端行为", .identifyMisconduct),
+     ("按照章程审议、决定有关学术发展、学术评价、学术规范的其他事项", .otherCharterMatters)]
+
+/-- 第47条第1款：高等学校实行教师职务制度及四档职务设置。 -/
+@[legal_model, legal_non_action] inductive Art47p1System where
+  | teacherRankSystemAndTiers
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p1Scope : LegalModel (List Art47p1System) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 47) "1"
+    "高等学校实行教师职务制度。高等学校教师职务根据学校所承担的教学、科学研究等任务的需要设置。教师职务设助教、讲师、副教授、教授。").literalModel
+    "高等学校实行教师职务制度并按任务需要设助教、讲师、副教授、教授。"
+    "对应第47条第1款。"
+    [.teacherRankSystemAndTiers]
+
+@[legal_model] def art47p1Mapping : LegalModel.EnumerationMapping art47p1Scope :=
+  art47p1Scope.mapSingle "高等学校实行教师职务制度。高等学校教师职务根据学校所承担的教学、科学研究等任务的需要设置。教师职务设助教、讲师、副教授、教授"
+
+@[norm_projection] def art47p1Projection : LegalModel.EnumerationProjection art47p1Scope :=
+  art47p1Mapping.statement .other "高等学校"
+    (decode := art47p1Mapping.decodeExact
+      "实行教师职务制度；教师职务根据学校所承担的教学、科学研究等任务的需要设置；教师职务设助教、讲师、副教授、教授"
+      "高等学校实行教师职务制度。高等学校教师职务根据学校所承担的教学、科学研究等任务的需要设置。教师职务设助教、讲师、副教授、教授")
+
+/-- 第47条第2款：教师取得前款职务四项基本条件（含上游抽取省略子项引文之边界）。 -/
+@[legal_model, legal_non_action] inductive Art47p2Basic where
+  | meetBasicTeacherRankConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p2Scope : LegalModel (List Art47p2Basic) :=
+  ⟨basicConditions.reading, [.meetBasicTeacherRankConditions]⟩
+
+@[legal_model] def art47p2Mapping : LegalModel.EnumerationMapping art47p2Scope :=
+  art47p2Scope.mapSingle "高等学校的教师取得前款规定的职务应当具备下列基本条件"
+
+@[norm_projection] def art47p2Projection : LegalModel.EnumerationProjection art47p2Scope :=
+  art47p2Mapping.statement .duty "高等学校的教师"
+    (decode := art47p2Mapping.decodeExact
+      "取得前款规定的职务应当具备下列基本条件：取得高等学校教师资格；系统地掌握本学科的基础理论；具备相应职务的教育教学能力和科学研究能力；承担相应职务的课程和规定课时的教学任务"
+      "高等学校的教师取得前款规定的职务应当具备下列基本条件")
+
+/-- 第47条第2款四项基本条件词项映射（补全上游抽取省略子项原文之完整映射）。 -/
+@[legal_model, legal_non_action] inductive Art47p2Item where
+  | qualification | theory | abilities | teachingLoad
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p2ItemsScope : LegalModel (List Art47p2Item) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 47) "2"
+    "高等学校的教师取得前款规定的职务应当具备下列基本条件：\n（一）取得高等学校教师资格；\n（二）系统地掌握本学科的基础理论；\n（三）具备相应职务的教育教学能力和科学研究能力；\n（四）承担相应职务的课程和规定课时的教学任务。").literalModel
+    "明列第47条第2款四项高校教师基本任职条件。"
+    "与统领句投影共同覆盖第47条第2款全部实质原文；受上游抽取省略子项限制保留部分覆盖边界。"
+    [.qualification, .theory, .abilities, .teachingLoad]
+
+@[legal_model] def art47p2ItemsMapping : LegalModel.EnumerationMapping art47p2ItemsScope :=
+  art47p2ItemsScope.mapAtoms
+    [("取得高等学校教师资格", .qualification),
+     ("系统地掌握本学科的基础理论", .theory),
+     ("具备相应职务的教育教学能力和科学研究能力", .abilities),
+     ("承担相应职务的课程和规定课时的教学任务", .teachingLoad)]
+
+/-- 第47条第3款：教授、副教授附加任职条件义务。 -/
+@[legal_model, legal_non_action] inductive Art47p3Senior where
+  | meetSeniorRankConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p3Scope : LegalModel (List Art47p3Senior) :=
+  ⟨rankConditions.reading, [.meetSeniorRankConditions]⟩
+
+@[legal_model] def art47p3Mapping : LegalModel.EnumerationMapping art47p3Scope :=
+  art47p3Scope.mapSingle "教授、副教授除应当具备以上基本任职条件外，还应当对本学科具有系统而坚实的基础理论和比较丰富的教学、科学研究经验，教学成绩显著，论文或者著作达到较高水平或者有突出的教学、科学研究成果"
+
+@[norm_projection] def art47p3Projection : LegalModel.EnumerationProjection art47p3Scope :=
+  art47p3Mapping.statement .duty "教授、副教授"
+    (decode := art47p3Mapping.decodeWrapped "教授、副教授")
+
+/-- 第47条第4款：国务院规定高等学校教师职务具体任职条件职权。 -/
+@[legal_model, legal_non_action] inductive Art47p4Power where
+  | prescribeDetailedTeacherRankConditions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art47p4Scope : LegalModel (List Art47p4Power) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 47) "4"
+    "高等学校教师职务的具体任职条件由国务院规定。").literalModel
+    "高等学校教师职务的具体任职条件由国务院规定。"
+    "对应第47条第4款。"
+    [.prescribeDetailedTeacherRankConditions]
+
+@[legal_model] def art47p4Mapping : LegalModel.EnumerationMapping art47p4Scope :=
+  art47p4Scope.mapSingle "高等学校教师职务的具体任职条件由国务院规定"
+
+@[norm_projection] def art47p4Projection : LegalModel.EnumerationProjection art47p4Scope :=
+  art47p4Mapping.statement .authority "国务院"
+    (decode := art47p4Mapping.decodeExact
+      "规定高等学校教师职务的具体任职条件"
+      "高等学校教师职务的具体任职条件由国务院规定")
+
+/-- 第48条第1款：高等学校实行教师聘任制及按职责条件任期聘任。 -/
+@[legal_model, legal_non_action] inductive Art48p1System where
+  | appointQualifiedTeachersByContract
+  deriving DecidableEq, Repr
+
+@[legal_model] def art48p1Scope : LegalModel (List Art48p1System) :=
+  ⟨appointment.reading, [.appointQualifiedTeachersByContract]⟩
+
+@[legal_model] def art48p1Mapping : LegalModel.EnumerationMapping art48p1Scope :=
+  art48p1Scope.mapSingle "高等学校实行教师聘任制。教师经评定具备任职条件的，由高等学校按照教师职务的职责、条件和任期聘任"
+
+@[norm_projection] def art48p1Projection : LegalModel.EnumerationProjection art48p1Scope :=
+  art48p1Mapping.statement .other "高等学校"
+    (decode := art48p1Mapping.decodeExact
+      "实行教师聘任制；教师经评定具备任职条件的，由高等学校按照教师职务的职责、条件和任期聘任"
+      "高等学校实行教师聘任制。教师经评定具备任职条件的，由高等学校按照教师职务的职责、条件和任期聘任")
+    (prerequisites := ["教师经评定具备任职条件"])
+
+/-- 第48条第2款：教师聘任遵循平等自愿原则并由校长与受聘教师签约义务。 -/
+@[legal_model, legal_non_action] inductive Art48p2Contract where
+  | signEqualVoluntaryAppointmentContract
+  deriving DecidableEq, Repr
+
+@[legal_model] def art48p2Scope : LegalModel (List Art48p2Contract) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 48) "2"
+    "高等学校的教师的聘任，应当遵循双方平等自愿的原则，由高等学校校长与受聘教师签订聘任合同。").literalModel
+    "高校教师聘任遵循双方平等自愿原则并由校长与受聘教师签订聘任合同。"
+    "对应第48条第2款。"
+    [.signEqualVoluntaryAppointmentContract]
+
+@[legal_model] def art48p2Mapping : LegalModel.EnumerationMapping art48p2Scope :=
+  art48p2Scope.mapSingle "高等学校的教师的聘任，应当遵循双方平等自愿的原则，由高等学校校长与受聘教师签订聘任合同"
+
+@[norm_projection] def art48p2Projection : LegalModel.EnumerationProjection art48p2Scope :=
+  art48p2Mapping.statement .duty "高等学校"
+    (decode := art48p2Mapping.decodeExact
+      "教师的聘任应当遵循双方平等自愿的原则，由高等学校校长与受聘教师签订聘任合同"
+      "高等学校的教师的聘任，应当遵循双方平等自愿的原则，由高等学校校长与受聘教师签订聘任合同")
+
+/-- 第51条第1款：高等学校为教师培训科研学术交流提供便利条件义务。 -/
+@[legal_model, legal_non_action] inductive Art51p1Facilitate where
+  | facilitateTeacherTrainingAndResearch
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51p1Scope : LegalModel (List Art51p1Facilitate) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 51) "1"
+    "高等学校应当为教师参加培训、开展科学研究和进行学术交流提供便利条件。").literalModel
+    "高等学校应当为教师参加培训开展科学研究和进行学术交流提供便利条件。"
+    "对应第51条第1款。"
+    [.facilitateTeacherTrainingAndResearch]
+
+@[legal_model] def art51p1Mapping : LegalModel.EnumerationMapping art51p1Scope :=
+  art51p1Scope.mapSingle "高等学校应当为教师参加培训、开展科学研究和进行学术交流提供便利条件"
+
+@[norm_projection] def art51p1Projection : LegalModel.EnumerationProjection art51p1Scope :=
+  art51p1Mapping.statement .duty "高等学校"
+    (decode := art51p1Mapping.decodeWrapped "高等学校应当")
+
+/-- 第51条第2款前段：高等学校对教师及其他人员四方面进行考核义务。 -/
+@[legal_model, legal_non_action] inductive Art51p2Assess where
+  | assessFourPerformanceDimensions
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51p2AssessScope : LegalModel (List Art51p2Assess) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 51) "2"
+    "高等学校应当对教师、管理人员和教学辅助人员及其他专业技术人员的思想政治表现、职业道德、业务水平和工作实绩进行考核").literalModel
+    "高等学校应当对教职工思想政治表现、职业道德、业务水平和工作实绩进行考核。"
+    "对应第51条第2款前段。"
+    [.assessFourPerformanceDimensions]
+
+@[legal_model] def art51p2AssessMapping : LegalModel.EnumerationMapping art51p2AssessScope :=
+  art51p2AssessScope.mapSingle "高等学校应当对教师、管理人员和教学辅助人员及其他专业技术人员的思想政治表现、职业道德、业务水平和工作实绩进行考核"
+
+@[norm_projection] def art51p2AssessProjection : LegalModel.EnumerationProjection art51p2AssessScope :=
+  art51p2AssessMapping.statement .duty "高等学校"
+    (decode := art51p2AssessMapping.decodeWrapped "高等学校应当")
+
+/-- 第51条第2款后段：考核结果作为聘任解聘晋升奖励处分依据。 -/
+@[legal_model, legal_non_action] inductive Art51p2Basis where
+  | useAssessmentAsPersonnelBasis
+  deriving DecidableEq, Repr
+
+@[legal_model] def art51p2BasisScope : LegalModel (List Art51p2Basis) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_035", "2018-12-29"⟩ (.ordinary 51) "2"
+    "考核结果作为聘任或者解聘、晋升、奖励或者处分的依据。").literalModel
+    "考核结果作为聘任或者解聘、晋升、奖励或者处分的依据。"
+    "对应第51条第2款后段。"
+    [.useAssessmentAsPersonnelBasis]
+
+@[legal_model] def art51p2BasisMapping : LegalModel.EnumerationMapping art51p2BasisScope :=
+  art51p2BasisScope.mapSingle "考核结果作为聘任或者解聘、晋升、奖励或者处分的依据"
+
+@[norm_projection] def art51p2BasisProjection : LegalModel.EnumerationProjection art51p2BasisScope :=
+  art51p2BasisMapping.statement .other "高等学校"
+    (decode := art51p2BasisMapping.decodeExact
+      "将考核结果作为聘任或者解聘、晋升、奖励或者处分的依据"
+      "考核结果作为聘任或者解聘、晋升、奖励或者处分的依据")
+    (prerequisites := ["考核结果"])
 
 end CnLaw.Semantics.HigherEducation.Governance

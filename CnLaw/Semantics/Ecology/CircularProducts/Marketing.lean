@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -362,5 +363,259 @@ example :
      liability.reading.source].map (fun s => (s.provision.article, s.provision.paragraph)) =
     [(19, "3"), (37, "3"), (37, "3"), (38, "1"), (38, "1"), (39, "1"), (39, "2"),
      (40, "2"), (40, "2"), (56, "1.1"), (56, "1.2"), (56, "1.2"), (56, "1")] := by decide
+
+/-! ## 逐条机器核验投影（第19、37、38、39、40、56条） -/
+
+@[legal_model, legal_non_action] inductive MarketingNormClause where
+  | art19p1EcoDesign
+  | art19p2ToxicDesignBan
+  | art19p2ToxicCatalogueAuthority
+  | art19p3PackagingStandard
+  | art37p1EncourageRecoverySystem
+  | art37p2LocalRecoveryLayout
+  | art37p3MarketCompliance
+  | art38p1SpecialProductTreatment
+  | art39p1RepairedElectronicsSale
+  | art39p2DismantleTransfer
+  | art40p1EncourageRemanufacturing
+  | art40p2ResaleQualityAndLabel
+  | art56p1UnlabeledSalePenaltyIntro
+  | art56p1Item1ReuseElectronics
+  | art56p1Item2RemanufacturedOrRefurbished
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19p1Model : LegalModel (List MarketingNormClause) :=
+  (packaging.reading.source.atPosition 19 "1"
+    "从事工艺、设备、产品及包装物设计，应当按照减少资源消耗和废物产生的要求，优先选择采用易回收、易拆解、易降解、无毒无害或者低毒低害的材料和设计方案，并应当符合有关国家标准的强制性要求。").literalModel
+    "从事工艺、设备、产品及包装物设计应优先选用易回收易拆解易降解无毒低害方案并符合强制性国标。"
+    "仅核对第19条第1款。"
+    [.art19p1EcoDesign]
+
+@[legal_model] def art19p1Mapping : LegalModel.EnumerationMapping art19p1Model :=
+  art19p1Model.mapSingleExplicit "从事工艺、设备、产品及包装物设计，应当按照减少资源消耗和废物产生的要求，优先选择采用易回收、易拆解、易降解、无毒无害或者低毒低害的材料和设计方案，并应当符合有关国家标准的强制性要求"
+  [.art19p1EcoDesign]
+
+@[norm_projection] def art19p1Projection : LegalModel.EnumerationProjection art19p1Model :=
+  art19p1Mapping.statement .duty "从事工艺、设备、产品及包装物设计的单位和个人"
+    (decode := art19p1Mapping.decodeExact
+      "按照减少资源消耗和废物产生的要求，优先选择采用易回收、易拆解、易降解、无毒无害或者低毒低害的材料和设计方案，并应当符合有关国家标准的强制性要求"
+      "从事工艺、设备、产品及包装物设计，应当按照减少资源消耗和废物产生的要求，优先选择采用易回收、易拆解、易降解、无毒无害或者低毒低害的材料和设计方案，并应当符合有关国家标准的强制性要求")
+    (prerequisites := ["从事工艺、设备、产品及包装物设计"])
+
+@[legal_model] def art19p2BanModel : LegalModel (List MarketingNormClause) :=
+  (packaging.reading.source.atPosition 19 "2"
+    "对在拆解和处置过程中可能造成环境污染的电器电子等产品，不得设计使用国家禁止使用的有毒有害物质。").literalModel
+    "对拆解和处置中可能污染环境的电器电子等产品不得设计使用国家禁用的有毒有害物质。"
+    "仅核对第19条第2款前句。"
+    [.art19p2ToxicDesignBan]
+
+@[legal_model] def art19p2BanMapping : LegalModel.EnumerationMapping art19p2BanModel :=
+  art19p2BanModel.mapSingleExplicit "对在拆解和处置过程中可能造成环境污染的电器电子等产品，不得设计使用国家禁止使用的有毒有害物质" [.art19p2ToxicDesignBan]
+
+@[norm_projection] def art19p2BanProjection : LegalModel.EnumerationProjection art19p2BanModel :=
+  art19p2BanMapping.statement .prohibition "设计单位"
+    (decode := art19p2BanMapping.decodeExact
+      "不得设计使用国家禁止使用的有毒有害物质"
+      "对在拆解和处置过程中可能造成环境污染的电器电子等产品，不得设计使用国家禁止使用的有毒有害物质")
+    (prerequisites := ["对在拆解和处置过程中可能造成环境污染的电器电子等产品"])
+    (territorialScope := some "电器电子等产品")
+
+@[legal_model] def art19p2AuthModel : LegalModel (List MarketingNormClause) :=
+  (packaging.reading.source.atPosition 19 "2"
+    "禁止在电器电子等产品中使用的有毒有害物质名录，由国务院循环经济发展综合管理部门会同国务院生态环境等有关主管部门制定。").literalModel
+    "禁用有毒有害物质名录由国务院循环经济发展综合管理部门会同生态环境等有关主管部门制定。"
+    "仅核对第19条第2款后句。"
+    [.art19p2ToxicCatalogueAuthority]
+
+@[legal_model] def art19p2AuthMapping : LegalModel.EnumerationMapping art19p2AuthModel :=
+  art19p2AuthModel.mapSingleExplicit "禁止在电器电子等产品中使用的有毒有害物质名录，由国务院循环经济发展综合管理部门会同国务院生态环境等有关主管部门制定"
+  [.art19p2ToxicCatalogueAuthority]
+
+@[norm_projection] def art19p2AuthProjection : LegalModel.EnumerationProjection art19p2AuthModel :=
+  art19p2AuthMapping.statement .authority "国务院循环经济发展综合管理部门会同国务院生态环境等有关主管部门"
+    (decode := art19p2AuthMapping.decodeExact
+      "制定禁止在电器电子等产品中使用的有毒有害物质名录"
+      "禁止在电器电子等产品中使用的有毒有害物质名录，由国务院循环经济发展综合管理部门会同国务院生态环境等有关主管部门制定")
+
+@[legal_model] def art19p3Model : LegalModel (List MarketingNormClause) :=
+  packaging.reading.source.literalModel
+    "设计产品包装物应当执行产品包装标准，防止过度包装造成资源浪费和环境污染。"
+    "仅核对第19条第3款。"
+    [.art19p3PackagingStandard]
+
+@[legal_model] def art19p3Mapping : LegalModel.EnumerationMapping art19p3Model :=
+  art19p3Model.mapSingleExplicit "设计产品包装物应当执行产品包装标准，防止过度包装造成资源浪费和环境污染" [.art19p3PackagingStandard]
+
+@[norm_projection] def art19p3Projection : LegalModel.EnumerationProjection art19p3Model :=
+  art19p3Mapping.statement .duty "设计产品包装物的单位和个人"
+    (decode := art19p3Mapping.decodeExact
+      "执行产品包装标准，防止过度包装造成资源浪费和环境污染"
+      "设计产品包装物应当执行产品包装标准，防止过度包装造成资源浪费和环境污染")
+    (prerequisites := ["设计产品包装物"])
+
+@[legal_model] def art37p1Model : LegalModel (List MarketingNormClause) :=
+  (packaging.reading.source.atPosition 37 "1"
+    "国家鼓励和推进废物回收体系建设。").literalModel
+    "国家鼓励和推进废物回收体系建设。"
+    "仅核对第37条第1款。"
+    [.art37p1EncourageRecoverySystem]
+
+@[legal_model] def art37p1Mapping : LegalModel.EnumerationMapping art37p1Model :=
+  art37p1Model.mapSingleExplicit "国家鼓励和推进废物回收体系建设" [.art37p1EncourageRecoverySystem]
+
+@[norm_projection] def art37p1Projection : LegalModel.EnumerationProjection art37p1Model :=
+  art37p1Mapping.statement .purpose "国家"
+    (decode := art37p1Mapping.decodeExact
+      "鼓励和推进废物回收体系建设"
+      "国家鼓励和推进废物回收体系建设")
+
+@[legal_model] def art37p2Model : LegalModel (List MarketingNormClause) :=
+  (packaging.reading.source.atPosition 37 "2"
+    "地方人民政府应当按照城乡规划，合理布局废物回收网点和交易市场，支持废物回收企业和其他组织开展废物的收集、储存、运输及信息交流。").literalModel
+    "地方人民政府应当按照城乡规划合理布局废物回收网点和交易市场并支持回收经营与信息交流。"
+    "仅核对第37条第2款。"
+    [.art37p2LocalRecoveryLayout]
+
+@[legal_model] def art37p2Mapping : LegalModel.EnumerationMapping art37p2Model :=
+  art37p2Model.mapSingleExplicit "地方人民政府应当按照城乡规划，合理布局废物回收网点和交易市场，支持废物回收企业和其他组织开展废物的收集、储存、运输及信息交流"
+  [.art37p2LocalRecoveryLayout]
+
+@[norm_projection] def art37p2Projection : LegalModel.EnumerationProjection art37p2Model :=
+  art37p2Mapping.statement .duty "地方人民政府"
+    (decode := art37p2Mapping.decodeExact
+      "按照城乡规划，合理布局废物回收网点和交易市场，支持废物回收企业和其他组织开展废物的收集、储存、运输及信息交流"
+      "地方人民政府应当按照城乡规划，合理布局废物回收网点和交易市场，支持废物回收企业和其他组织开展废物的收集、储存、运输及信息交流")
+
+@[legal_model] def art37p3Model : LegalModel (List MarketingNormClause) :=
+  domains.reading.source.literalModel
+    "废物回收交易市场应当符合国家环境保护、安全和消防等规定。"
+    "仅核对第37条第3款。"
+    [.art37p3MarketCompliance]
+
+@[legal_model] def art37p3Mapping : LegalModel.EnumerationMapping art37p3Model :=
+  art37p3Model.mapSingleExplicit "废物回收交易市场应当符合国家环境保护、安全和消防等规定" [.art37p3MarketCompliance]
+
+@[norm_projection] def art37p3Projection : LegalModel.EnumerationProjection art37p3Model :=
+  art37p3Mapping.statement .duty "废物回收交易市场"
+    (decode := art37p3Mapping.decodeExact
+      "符合国家环境保护、安全和消防等规定"
+      "废物回收交易市场应当符合国家环境保护、安全和消防等规定")
+
+@[legal_model] def art38p1Model : LegalModel (List MarketingNormClause) :=
+  treatment.reading.source.literalModel
+    "对废电器电子产品、报废机动车船、废轮胎、废铅酸电池等特定产品拆解或再利用应符合有关法律、行政法规规定。"
+    "仅核对第38条第1款。"
+    [.art38p1SpecialProductTreatment]
+
+@[legal_model] def art38p1Mapping : LegalModel.EnumerationMapping art38p1Model :=
+  art38p1Model.mapSingleExplicit "对废电器电子产品、报废机动车船、废轮胎、废铅酸电池等特定产品进行拆解或者再利用，应当符合有关法律、行政法规的规定"
+  [.art38p1SpecialProductTreatment]
+
+@[norm_projection] def art38p1Projection : LegalModel.EnumerationProjection art38p1Model :=
+  art38p1Mapping.statement .duty "对特定产品进行拆解或者再利用的单位和个人"
+    (decode := art38p1Mapping.decodeExact
+      "符合有关法律、行政法规的规定"
+      "对废电器电子产品、报废机动车船、废轮胎、废铅酸电池等特定产品进行拆解或者再利用，应当符合有关法律、行政法规的规定")
+    (prerequisites := ["对废电器电子产品、报废机动车船、废轮胎、废铅酸电池等特定产品进行拆解或者再利用"])
+
+@[legal_model] def art39p1Model : LegalModel (List MarketingNormClause) :=
+  repairedSale.reading.source.literalModel
+    "回收的电器电子产品经修复后销售的，必须符合再利用产品标准并在显著位置标识为再利用产品。"
+    "仅核对第39条第1款。"
+    [.art39p1RepairedElectronicsSale]
+
+@[legal_model] def art39p1Mapping : LegalModel.EnumerationMapping art39p1Model :=
+  art39p1Model.mapSingleExplicit "回收的电器电子产品，经过修复后销售的，必须符合再利用产品标准，并在显著位置标识为再利用产品" [.art39p1RepairedElectronicsSale]
+
+@[norm_projection] def art39p1Projection : LegalModel.EnumerationProjection art39p1Model :=
+  art39p1Mapping.statement .duty "回收的电器电子产品经过修复后销售的单位和个人"
+    (decode := art39p1Mapping.decodeExact
+      "符合再利用产品标准，并在显著位置标识为再利用产品"
+      "回收的电器电子产品，经过修复后销售的，必须符合再利用产品标准，并在显著位置标识为再利用产品")
+    (prerequisites := ["回收的电器电子产品经过修复后销售"])
+
+@[legal_model] def art39p2Model : LegalModel (List MarketingNormClause) :=
+  transfer.reading.source.literalModel
+    "回收的电器电子产品需要拆解和再生利用的，应当交售给具备条件的拆解企业。"
+    "仅核对第39条第2款。"
+    [.art39p2DismantleTransfer]
+
+@[legal_model] def art39p2Mapping : LegalModel.EnumerationMapping art39p2Model :=
+  art39p2Model.mapSingleExplicit "回收的电器电子产品，需要拆解和再生利用的，应当交售给具备条件的拆解企业" [.art39p2DismantleTransfer]
+
+@[norm_projection] def art39p2Projection : LegalModel.EnumerationProjection art39p2Model :=
+  art39p2Mapping.statement .duty "回收的电器电子产品需要拆解和再生利用的单位和个人"
+    (decode := art39p2Mapping.decodeExact
+      "交售给具备条件的拆解企业"
+      "回收的电器电子产品，需要拆解和再生利用的，应当交售给具备条件的拆解企业")
+    (prerequisites := ["回收的电器电子产品需要拆解和再生利用"])
+
+@[legal_model] def art40p1Model : LegalModel (List MarketingNormClause) :=
+  (packaging.reading.source.atPosition 40 "1"
+    "国家支持企业开展机动车零部件、工程机械、机床等产品的再制造和轮胎翻新。").literalModel
+    "国家支持企业开展机动车零部件、工程机械、机床等产品的再制造和轮胎翻新。"
+    "仅核对第40条第1款。"
+    [.art40p1EncourageRemanufacturing]
+
+@[legal_model] def art40p1Mapping : LegalModel.EnumerationMapping art40p1Model :=
+  art40p1Model.mapSingleExplicit "国家支持企业开展机动车零部件、工程机械、机床等产品的再制造和轮胎翻新" [.art40p1EncourageRemanufacturing]
+
+@[norm_projection] def art40p1Projection : LegalModel.EnumerationProjection art40p1Model :=
+  art40p1Mapping.statement .purpose "国家"
+    (decode := art40p1Mapping.decodeExact
+      "支持企业开展机动车零部件、工程机械、机床等产品的再制造和轮胎翻新"
+      "国家支持企业开展机动车零部件、工程机械、机床等产品的再制造和轮胎翻新")
+
+@[legal_model] def art40p2Model : LegalModel (List MarketingNormClause) :=
+  resale.reading.source.literalModel
+    "销售的再制造产品和翻新产品质量必须符合国家规定标准，并在显著位置标识为再制造产品或者翻新产品。"
+    "仅核对第40条第2款。"
+    [.art40p2ResaleQualityAndLabel]
+
+@[legal_model] def art40p2Mapping : LegalModel.EnumerationMapping art40p2Model :=
+  art40p2Model.mapSingleExplicit "销售的再制造产品和翻新产品的质量必须符合国家规定的标准，并在显著位置标识为再制造产品或者翻新产品" [.art40p2ResaleQualityAndLabel]
+
+@[norm_projection] def art40p2Projection : LegalModel.EnumerationProjection art40p2Model :=
+  art40p2Mapping.statement .duty "销售再制造产品和翻新产品的单位和个人"
+    (decode := art40p2Mapping.decodeExact
+      "质量必须符合国家规定的标准，并在显著位置标识为再制造产品或者翻新产品"
+      "销售的再制造产品和翻新产品的质量必须符合国家规定的标准，并在显著位置标识为再制造产品或者翻新产品")
+
+@[legal_model] def art56p1IntroModel : LegalModel (List MarketingNormClause) :=
+  liability.reading.source.literalModel
+    "违反本法规定有列举缺标销售行为的，由地方市场监管部门责令限期改正并可处五千至五万元罚款，逾期吊销执照并依法赔偿。"
+    "仅核对第56条第1款主干句。"
+    [.art56p1UnlabeledSalePenaltyIntro]
+
+@[legal_model] def art56p1IntroMapping : LegalModel.EnumerationMapping art56p1IntroModel :=
+  art56p1IntroModel.mapSingleExplicit "违反本法规定，有下列行为之一的，由地方人民政府市场监督管理部门责令限期改正，可以处五千元以上五万元以下的罚款；逾期不改正的，依法吊销营业执照；造成损失的，依法承担赔偿责任"
+  [.art56p1UnlabeledSalePenaltyIntro]
+
+@[norm_projection] def art56p1IntroProjection : LegalModel.EnumerationProjection art56p1IntroModel :=
+  art56p1IntroMapping.statement .penalty "销售没有再利用产品标识的再利用电器电子产品或者没有再制造或者翻新产品标识的再制造或者翻新产品的单位或个人"
+    (decode := art56p1IntroMapping.decodeExact
+      "责令限期改正，可以处五千元以上五万元以下的罚款；逾期不改正的，依法吊销营业执照；造成损失的，依法承担赔偿责任"
+      "违反本法规定，有下列行为之一的，由地方人民政府市场监督管理部门责令限期改正，可以处五千元以上五万元以下的罚款；逾期不改正的，依法吊销营业执照；造成损失的，依法承担赔偿责任")
+    (prerequisites := ["违反本法规定，销售没有再利用产品标识的再利用电器电子产品", "或者销售没有再制造或者翻新产品标识的再制造或者翻新产品"])
+    (proceduralTiming := some "逾期不改正")
+    (quantityConstraint := some "五千元以上五万元以下")
+
+@[legal_model] def art56p1Item1Model : LegalModel (List MarketingNormClause) :=
+  missingReuse.reading.source.literalModel
+    "第56条第1款第1项列明销售没有再利用产品标识的再利用电器电子产品的情形。"
+    "逐项覆盖第56条第1款第1项实质原文。"
+    [.art56p1Item1ReuseElectronics]
+
+@[legal_model] def art56p1Item1Mapping : LegalModel.EnumerationMapping art56p1Item1Model :=
+  art56p1Item1Model.mapSingleExplicit "销售没有再利用产品标识的再利用电器电子产品的" [.art56p1Item1ReuseElectronics]
+
+@[legal_model] def art56p1Item2Model : LegalModel (List MarketingNormClause) :=
+  missingResale.reading.source.literalModel
+    "第56条第1款第2项列明销售没有再制造或者翻新产品标识的再制造或者翻新产品的情形。"
+    "逐项覆盖第56条第1款第2项实质原文。"
+    [.art56p1Item2RemanufacturedOrRefurbished]
+
+@[legal_model] def art56p1Item2Mapping : LegalModel.EnumerationMapping art56p1Item2Model :=
+  art56p1Item2Model.mapSingleExplicit "销售没有再制造或者翻新产品标识的再制造或者翻新产品的" [.art56p1Item2RemanufacturedOrRefurbished]
 
 end CnLaw.Semantics.Ecology.CircularProducts.Marketing

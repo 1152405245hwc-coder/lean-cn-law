@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 
 /-!
@@ -17,7 +18,7 @@ open CnLaw.Semantics.Constitution.LocalOrgans (localGovernmentType)
 
 /-- 中央财政在本级预算中的两项安排是否齐备。 -/
 @[legal_model] def centralBudget : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := .inEdition ⟨"cn_05_033", "2018-01-01"⟩ 8 "1"
+  ⟨{ source := .inEdition ⟨"cn_05_033", "2017-09-01"⟩ 8 "1"
         "中央财政应当在本级预算中设立中小企业科目，安排中小企业发展专项资金。"
      methods := [.literal]
      conclusion := "设科目与安排专项资金分别查证，两者缺一即不齐备。"
@@ -318,5 +319,268 @@ example : [centralBudget.reading.source, localBodies.reading.source,
 
 example : localRefs.referent localGovernmentType =
     some (.organizationType localGovernmentType) := by rfl
+
+/-! ## 逐条机器核验投影（第8、10、16、20、40、53条） -/
+
+@[legal_model, legal_non_action] inductive SupportNormClause where
+  | art8p1CentralBudget
+  | art8p2LocalBudget
+  | art10p1NationalFund
+  | art10p2LocalFundPermission
+  | art10p3FundRulesByStateCouncil
+  | art16p1EncourageFinancialProducts
+  | art16p2PolicyBankServices
+  | art20p1PayerTimelyConfirmation
+  | art20p2PlatformConfirmationEncourage
+  | art40p1PreferentialProcurementPolicy
+  | art40p2ReservedProcurementShares
+  | art40p3NoDiscriminationInProcurement
+  | art40p4PublishProcurementInfo
+  | art53p1NoArrears
+  | art53p2RightToPaymentAndDamages
+  deriving DecidableEq, Repr
+
+@[legal_model] def art8p1Model : LegalModel (List SupportNormClause) :=
+  centralBudget.reading.source.literalModel
+    "中央财政应当在本级预算中设立中小企业科目并安排中小企业发展专项资金。"
+    "仅核对第8条第1款。"
+    [.art8p1CentralBudget]
+
+@[legal_model] def art8p1Mapping : LegalModel.EnumerationMapping art8p1Model :=
+  art8p1Model.mapSingleExplicit "中央财政应当在本级预算中设立中小企业科目，安排中小企业发展专项资金" [.art8p1CentralBudget]
+
+@[norm_projection] def art8p1Projection : LegalModel.EnumerationProjection art8p1Model :=
+  art8p1Mapping.statement .duty "中央财政"
+    (decode := art8p1Mapping.decodeExact
+      "在本级预算中设立中小企业科目，安排中小企业发展专项资金"
+      "中央财政应当在本级预算中设立中小企业科目，安排中小企业发展专项资金")
+
+@[legal_model] def art8p2Model : LegalModel (List SupportNormClause) :=
+  localBodies.reading.source.literalModel
+    "县级以上地方各级人民政府应当根据实际情况在本级财政预算中安排中小企业发展专项资金。"
+    "仅核对第8条第2款。"
+    [.art8p2LocalBudget]
+
+@[legal_model] def art8p2Mapping : LegalModel.EnumerationMapping art8p2Model :=
+  art8p2Model.mapSingleExplicit "县级以上地方各级人民政府应当根据实际情况，在本级财政预算中安排中小企业发展专项资金" [.art8p2LocalBudget]
+
+@[norm_projection] def art8p2Projection : LegalModel.EnumerationProjection art8p2Model :=
+  art8p2Mapping.statement .duty "县级以上地方各级人民政府"
+    (decode := art8p2Mapping.decodeExact
+      "在本级财政预算中安排中小企业发展专项资金"
+      "县级以上地方各级人民政府应当根据实际情况，在本级财政预算中安排中小企业发展专项资金")
+    (prerequisites := ["根据实际情况"])
+
+@[legal_model] def art10p1Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 10 "1"
+    "国家设立中小企业发展基金。国家中小企业发展基金应当遵循政策性导向和市场化运作原则，主要用于引导和带动社会资金支持初创期中小企业，促进创业创新。").literalModel
+    "国家设立中小企业发展基金，遵循政策性导向与市场化运作原则，主要用于支持初创期中小企业。"
+    "仅核对第10条第1款。"
+    [.art10p1NationalFund]
+
+@[legal_model] def art10p1Mapping : LegalModel.EnumerationMapping art10p1Model :=
+  art10p1Model.mapSingleExplicit "国家设立中小企业发展基金。国家中小企业发展基金应当遵循政策性导向和市场化运作原则，主要用于引导和带动社会资金支持初创期中小企业，促进创业创新"
+  [.art10p1NationalFund]
+
+@[norm_projection] def art10p1Projection : LegalModel.EnumerationProjection art10p1Model :=
+  art10p1Mapping.statement .purpose "国家"
+    (decode := art10p1Mapping.decodeExact
+      "设立中小企业发展基金，遵循政策性导向和市场化运作原则，主要用于引导和带动社会资金支持初创期中小企业，促进创业创新"
+      "国家设立中小企业发展基金。国家中小企业发展基金应当遵循政策性导向和市场化运作原则，主要用于引导和带动社会资金支持初创期中小企业，促进创业创新")
+
+@[legal_model] def art10p2Model : LegalModel (List SupportNormClause) :=
+  fundPermission.reading.source.literalModel
+    "县级以上地方各级人民政府可以设立中小企业发展基金。"
+    "仅核对第10条第2款。"
+    [.art10p2LocalFundPermission]
+
+@[legal_model] def art10p2Mapping : LegalModel.EnumerationMapping art10p2Model :=
+  art10p2Model.mapSingleExplicit "县级以上地方各级人民政府可以设立中小企业发展基金" [.art10p2LocalFundPermission]
+
+@[norm_projection] def art10p2Projection : LegalModel.EnumerationProjection art10p2Model :=
+  art10p2Mapping.statement .permission "县级以上地方各级人民政府"
+    (decode := art10p2Mapping.decodeExact
+      "可以设立中小企业发展基金"
+      "县级以上地方各级人民政府可以设立中小企业发展基金")
+
+@[legal_model] def art10p3Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 10 "3"
+    "中小企业发展基金的设立和使用管理办法由国务院规定。").literalModel
+    "中小企业发展基金的设立和使用管理办法由国务院规定。"
+    "仅核对第10条第3款。"
+    [.art10p3FundRulesByStateCouncil]
+
+@[legal_model] def art10p3Mapping : LegalModel.EnumerationMapping art10p3Model :=
+  art10p3Model.mapSingleExplicit "中小企业发展基金的设立和使用管理办法由国务院规定" [.art10p3FundRulesByStateCouncil]
+
+@[norm_projection] def art10p3Projection : LegalModel.EnumerationProjection art10p3Model :=
+  art10p3Mapping.statement .authority "国务院"
+    (decode := art10p3Mapping.decodeExact
+      "规定中小企业发展基金的设立和使用管理办法"
+      "中小企业发展基金的设立和使用管理办法由国务院规定")
+
+@[legal_model] def art16p1Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 16 "1"
+    "国家鼓励各类金融机构开发和提供适合中小企业特点的金融产品和服务。").literalModel
+    "国家鼓励各类金融机构开发和提供适合中小企业特点的金融产品和服务。"
+    "仅核对第16条第1款。"
+    [.art16p1EncourageFinancialProducts]
+
+@[legal_model] def art16p1Mapping : LegalModel.EnumerationMapping art16p1Model :=
+  art16p1Model.mapSingleExplicit "国家鼓励各类金融机构开发和提供适合中小企业特点的金融产品和服务" [.art16p1EncourageFinancialProducts]
+
+@[norm_projection] def art16p1Projection : LegalModel.EnumerationProjection art16p1Model :=
+  art16p1Mapping.statement .purpose "国家"
+    (decode := art16p1Mapping.decodeExact
+      "鼓励各类金融机构开发和提供适合中小企业特点的金融产品和服务"
+      "国家鼓励各类金融机构开发和提供适合中小企业特点的金融产品和服务")
+
+@[legal_model] def art16p2Model : LegalModel (List SupportNormClause) :=
+  policyService.reading.source.literalModel
+    "国家政策性金融机构应当在业务经营范围内采取多种形式为中小企业提供金融服务。"
+    "仅核对第16条第2款。"
+    [.art16p2PolicyBankServices]
+
+@[legal_model] def art16p2Mapping : LegalModel.EnumerationMapping art16p2Model :=
+  art16p2Model.mapSingleExplicit "国家政策性金融机构应当在其业务经营范围内，采取多种形式，为中小企业提供金融服务" [.art16p2PolicyBankServices]
+
+@[norm_projection] def art16p2Projection : LegalModel.EnumerationProjection art16p2Model :=
+  art16p2Mapping.statement .duty "国家政策性金融机构"
+    (decode := art16p2Mapping.decodeExact
+      "在其业务经营范围内，采取多种形式，为中小企业提供金融服务"
+      "国家政策性金融机构应当在其业务经营范围内，采取多种形式，为中小企业提供金融服务")
+    (territorialScope := some "业务经营范围内")
+
+@[legal_model] def art20p1Model : LegalModel (List SupportNormClause) :=
+  confirmation.reading.source.literalModel
+    "中小企业以应收账款申请担保融资时，付款方应当及时确认债权债务关系。"
+    "仅核对第20条第1款。"
+    [.art20p1PayerTimelyConfirmation]
+
+@[legal_model] def art20p1Mapping : LegalModel.EnumerationMapping art20p1Model :=
+  art20p1Model.mapSingleExplicit "中小企业以应收账款申请担保融资时，其应收账款的付款方，应当及时确认债权债务关系，支持中小企业融资" [.art20p1PayerTimelyConfirmation]
+
+@[norm_projection] def art20p1Projection : LegalModel.EnumerationProjection art20p1Model :=
+  art20p1Mapping.statement .duty "应收账款的付款方"
+    (decode := art20p1Mapping.decodeExact
+      "及时确认债权债务关系，支持中小企业融资"
+      "中小企业以应收账款申请担保融资时，其应收账款的付款方，应当及时确认债权债务关系，支持中小企业融资")
+    (prerequisites := ["中小企业以应收账款申请担保融资"])
+
+@[legal_model] def art20p2Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 20 "2"
+    "国家鼓励中小企业及付款方通过应收账款融资服务平台确认债权债务关系，提高融资效率，降低融资成本。").literalModel
+    "国家鼓励中小企业及付款方通过应收账款融资服务平台确认债权债务关系。"
+    "仅核对第20条第2款。"
+    [.art20p2PlatformConfirmationEncourage]
+
+@[legal_model] def art20p2Mapping : LegalModel.EnumerationMapping art20p2Model :=
+  art20p2Model.mapSingleExplicit "国家鼓励中小企业及付款方通过应收账款融资服务平台确认债权债务关系，提高融资效率，降低融资成本"
+  [.art20p2PlatformConfirmationEncourage]
+
+@[norm_projection] def art20p2Projection : LegalModel.EnumerationProjection art20p2Model :=
+  art20p2Mapping.statement .purpose "国家"
+    (decode := art20p2Mapping.decodeExact
+      "鼓励中小企业及付款方通过应收账款融资服务平台确认债权债务关系，提高融资效率，降低融资成本"
+      "国家鼓励中小企业及付款方通过应收账款融资服务平台确认债权债务关系，提高融资效率，降低融资成本")
+
+@[legal_model] def art40p1Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 40 "1"
+    "国务院有关部门应当制定中小企业政府采购的相关优惠政策，通过制定采购需求标准、预留采购份额、价格评审优惠、优先采购等措施，提高中小企业在政府采购中的份额。").literalModel
+    "国务院有关部门应当制定中小企业政府采购优惠政策以提高中小企业在政府采购中的份额。"
+    "仅核对第40条第1款。"
+    [.art40p1PreferentialProcurementPolicy]
+
+@[legal_model] def art40p1Mapping : LegalModel.EnumerationMapping art40p1Model :=
+  art40p1Model.mapSingleExplicit "国务院有关部门应当制定中小企业政府采购的相关优惠政策，通过制定采购需求标准、预留采购份额、价格评审优惠、优先采购等措施，提高中小企业在政府采购中的份额"
+  [.art40p1PreferentialProcurementPolicy]
+
+@[norm_projection] def art40p1Projection : LegalModel.EnumerationProjection art40p1Model :=
+  art40p1Mapping.statement .duty "国务院有关部门"
+    (decode := art40p1Mapping.decodeExact
+      "制定中小企业政府采购的相关优惠政策，通过制定采购需求标准、预留采购份额、价格评审优惠、优先采购等措施，提高中小企业在政府采购中的份额"
+      "国务院有关部门应当制定中小企业政府采购的相关优惠政策，通过制定采购需求标准、预留采购份额、价格评审优惠、优先采购等措施，提高中小企业在政府采购中的份额")
+
+@[legal_model] def art40p2Model : LegalModel (List SupportNormClause) :=
+  shares.reading.source.literalModel
+    "向中小企业预留采购份额应占本部门年度政府采购项目预算总额30%以上，其中小微企业不低于60%，无法提供的除外。"
+    "仅核对第40条第2款。"
+    [.art40p2ReservedProcurementShares]
+
+@[legal_model] def art40p2Mapping : LegalModel.EnumerationMapping art40p2Model :=
+  art40p2Model.mapSingleExplicit "向中小企业预留的采购份额应当占本部门年度政府采购项目预算总额的百分之三十以上；其中，预留给小型微型企业的比例不低于百分之六十。中小企业无法提供的商品和服务除外"
+  [.art40p2ReservedProcurementShares]
+
+@[norm_projection] def art40p2Projection : LegalModel.EnumerationProjection art40p2Model :=
+  art40p2Mapping.statement .duty "政府采购部门"
+    (decode := art40p2Mapping.decodeExact
+      "向中小企业预留的采购份额应当占本部门年度政府采购项目预算总额的百分之三十以上；其中，预留给小型微型企业的比例不低于百分之六十"
+      "向中小企业预留的采购份额应当占本部门年度政府采购项目预算总额的百分之三十以上；其中，预留给小型微型企业的比例不低于百分之六十。中小企业无法提供的商品和服务除外")
+    (exceptions := ["中小企业无法提供的商品和服务除外"])
+    (quantityConstraint := some "百分之三十以上；百分之六十")
+
+@[legal_model] def art40p3Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 40 "3"
+    "政府采购不得在企业股权结构、经营年限、经营规模和财务指标等方面对中小企业实行差别待遇或者歧视待遇。").literalModel
+    "政府采购不得在股权结构、经营年限、规模与财务指标等方面对中小企业实行差别或歧视待遇。"
+    "仅核对第40条第3款。"
+    [.art40p3NoDiscriminationInProcurement]
+
+@[legal_model] def art40p3Mapping : LegalModel.EnumerationMapping art40p3Model :=
+  art40p3Model.mapSingleExplicit "政府采购不得在企业股权结构、经营年限、经营规模和财务指标等方面对中小企业实行差别待遇或者歧视待遇"
+  [.art40p3NoDiscriminationInProcurement]
+
+@[norm_projection] def art40p3Projection : LegalModel.EnumerationProjection art40p3Model :=
+  art40p3Mapping.statement .prohibition "政府采购"
+    (decode := art40p3Mapping.decodeExact
+      "不得在企业股权结构、经营年限、经营规模和财务指标等方面对中小企业实行差别待遇或者歧视待遇"
+      "政府采购不得在企业股权结构、经营年限、经营规模和财务指标等方面对中小企业实行差别待遇或者歧视待遇")
+
+@[legal_model] def art40p4Model : LegalModel (List SupportNormClause) :=
+  (centralBudget.reading.source.atPosition 40 "4"
+    "政府采购部门应当在政府采购监督管理部门指定的媒体上及时向社会公开发布采购信息，为中小企业获得政府采购合同提供指导和服务。").literalModel
+    "政府采购部门应当在指定媒体及时公开发布采购信息并为中小企业提供指导和服务。"
+    "仅核对第40条第4款。"
+    [.art40p4PublishProcurementInfo]
+
+@[legal_model] def art40p4Mapping : LegalModel.EnumerationMapping art40p4Model :=
+  art40p4Model.mapSingleExplicit "政府采购部门应当在政府采购监督管理部门指定的媒体上及时向社会公开发布采购信息，为中小企业获得政府采购合同提供指导和服务"
+  [.art40p4PublishProcurementInfo]
+
+@[norm_projection] def art40p4Projection : LegalModel.EnumerationProjection art40p4Model :=
+  art40p4Mapping.statement .duty "政府采购部门"
+    (decode := art40p4Mapping.decodeExact
+      "在政府采购监督管理部门指定的媒体上及时向社会公开发布采购信息，为中小企业获得政府采购合同提供指导和服务"
+      "政府采购部门应当在政府采购监督管理部门指定的媒体上及时向社会公开发布采购信息，为中小企业获得政府采购合同提供指导和服务")
+
+@[legal_model] def art53p1Model : LegalModel (List SupportNormClause) :=
+  payers.reading.source.literalModel
+    "国家机关、事业单位和大型企业不得违约拖欠中小企业的货物、工程、服务款项。"
+    "仅核对第53条第1款。"
+    [.art53p1NoArrears]
+
+@[legal_model] def art53p1Mapping : LegalModel.EnumerationMapping art53p1Model :=
+  art53p1Model.mapSingleExplicit "国家机关、事业单位和大型企业不得违约拖欠中小企业的货物、工程、服务款项" [.art53p1NoArrears]
+
+@[norm_projection] def art53p1Projection : LegalModel.EnumerationProjection art53p1Model :=
+  art53p1Mapping.statement .prohibition "国家机关、事业单位和大型企业"
+    (decode := art53p1Mapping.decodeExact
+      "违约拖欠中小企业的货物、工程、服务款项"
+      "国家机关、事业单位和大型企业不得违约拖欠中小企业的货物、工程、服务款项")
+
+@[legal_model] def art53p2Model : LegalModel (List SupportNormClause) :=
+  claims.reading.source.literalModel
+    "中小企业有权要求拖欠方支付拖欠款并要求对拖欠造成的损失进行赔偿。"
+    "仅核对第53条第2款。"
+    [.art53p2RightToPaymentAndDamages]
+
+@[legal_model] def art53p2Mapping : LegalModel.EnumerationMapping art53p2Model :=
+  art53p2Model.mapSingleExplicit "中小企业有权要求拖欠方支付拖欠款并要求对拖欠造成的损失进行赔偿" [.art53p2RightToPaymentAndDamages]
+
+@[norm_projection] def art53p2Projection : LegalModel.EnumerationProjection art53p2Model :=
+  art53p2Mapping.statement .right "中小企业"
+    (decode := art53p2Mapping.decodeExact
+      "要求拖欠方支付拖欠款并要求对拖欠造成的损失进行赔偿"
+      "中小企业有权要求拖欠方支付拖欠款并要求对拖欠造成的损失进行赔偿")
 
 end CnLaw.Semantics.Economic.SMESupport.FundingAndPayment

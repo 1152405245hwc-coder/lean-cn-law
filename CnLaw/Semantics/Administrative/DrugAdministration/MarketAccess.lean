@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Administrative.DrugAdministration.InspectionConclusion
 
 /-!
@@ -21,7 +22,7 @@ private theorem eitherYes (a b : FactStatus) :
 /-- 试验种类、受理后的期间位置、限内通知事实。输出备案路径和默示同意是否触发。 -/
 @[legal_model] def trial :
     LegalModel (FactStatus → Option Nat → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 19, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 19, "1"⟩,
         "国务院药品监督管理部门应当自受理临床试验申请之日起六十个工作日内决定是否同意并通知临床试验申办者，逾期未通知的，视为同意。其中，开展生物等效性试验的，报国务院药品监督管理部门备案。"⟩
      methods := [.literal, .systematic]
      conclusion := "生物等效性试验走备案路径。一般申请在第六十个工作日届满后仍无限内通知才视为同意。"
@@ -55,7 +56,7 @@ theorem trial_routes (d : Option Nat) (n : FactStatus) :
 /-- 两种适应场景都须有显示疗效、能预测临床价值的试验数据。 -/
 @[legal_model] def eligible :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 26, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 26, "1"⟩,
         "对治疗严重危及生命且尚无有效治疗手段的疾病以及公共卫生方面急需的药品，药物临床试验已有数据显示疗效并能预测其临床价值的，可以附条件批准，并在药品注册证书中载明相关事项。"⟩
      methods := [.literal]
      conclusion := "严重危及生命且无有效疗法与公共卫生急需分列，两路共用数据条件。"
@@ -76,7 +77,7 @@ theorem eligible_iff (s t u e p : FactStatus) :
 @[legal_model] def followUp :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus →
       FactStatus × FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 78, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 78, "1"⟩,
         "对附条件批准的药品，药品上市许可持有人应当采取相应风险管理措施，并在规定期限内按照要求完成相关研究；逾期未按照要求完成研究或者不能证明其获益大于风险的，国务院药品监督管理部门应当依法处理，直至注销药品注册证书。"⟩
      methods := [.literal]
      conclusion := "逾期未按要求完成研究与不能证明获益大于风险各自足以触发依法处理。"
@@ -101,7 +102,7 @@ theorem pending_research (r f : FactStatus) :
 /-- 持有人拟放行同一批已出厂放行的药品。分别查必要条件和标准不符的禁止。 -/
 @[legal_model] def releaseCheck :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 33, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 33, "1"⟩,
         "药品上市许可持有人应当建立药品上市放行规程，对药品生产企业出厂放行的药品进行审核，经质量受权人签字后方可放行。不符合国家药品标准的，不得放行。"⟩
      methods := [.literal]
      conclusion := "规程、审核、事先签字及符合国家药品标准共同纳入检查，另列标准不符的禁止。"
@@ -133,7 +134,7 @@ theorem standard_veto (p r s : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def specialScope : LegalModel (List SpecialDrug) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 61, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 61, "2"⟩,
         "疫苗、血液制品、麻醉药品、精神药品、医疗用毒性药品、放射性药品、药品类易制毒化学品等国家实行特殊管理的药品不得在网络上销售。"⟩
      methods := [.literal]
      conclusion := "七类明列对象及其他由国家实行特殊管理的药品受禁售限制。"
@@ -176,7 +177,7 @@ theorem open_scope (x : FactStatus) :
 
 /-- 第76条仅核院内使用的检验、处方和地点要求，另核市场销售。 -/
 @[legal_model] def localUse : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 76, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 76, "2"⟩,
         "医疗机构配制的制剂应当按照规定进行质量检验；合格的，凭医师处方在本单位使用。"⟩
      methods := [.literal]
      conclusion := "按规定检验合格、凭医师处方、在本单位使用三项缺一不可。"
@@ -186,7 +187,7 @@ theorem open_scope (x : FactStatus) :
 
 @[legal_model] def preparation :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 76, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 76, "3"⟩,
         "医疗机构配制的制剂不得在市场上销售。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨localUse.reading.source, .relatedProvision, "院内使用要求不能解除市场销售禁令。"⟩]
@@ -218,7 +219,7 @@ theorem separate_sale (s : FactStatus) :
 
 /-- 分列客观定性与行为、明知的组合，以及请求人身份核对后的结果。 -/
 @[legal_model] def claimCheck : LegalModel (Claim → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-12-01", 144, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_007", "2019-08-26", 144, "3"⟩,
         "生产假药、劣药或者明知是假药、劣药仍然销售、使用的，受害人或者其近亲属除请求赔偿损失外，还可以请求支付价款十倍或者损失三倍的赔偿金；增加赔偿的金额不足一千元的，为一千元。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨fakeDrugItems.reading.source, .relatedProvision, "第98条第2款假药四项。"⟩,
@@ -329,5 +330,372 @@ example :
       (fun src => (src.provision.article, src.provision.paragraph)) =
     [(19, "1"), (26, "1"), (33, "1"), (61, "2"), (76, "2"), (76, "3"),
      (78, "1"), (144, "3")] := by rfl
+
+/-! ## 逐条原文—规则机器核验投影（第19、26、33、61、76、78、144条） -/
+
+/-- 第19、26、33、61、76、78、144条各款分句的规范核验标识。 -/
+@[legal_model, legal_non_action] inductive MarketAccessClause where
+  | art19Para1SubmitAndApprove
+  | art19Para1SixtyWorkdays
+  | art19Para1BioequivalenceFiling
+  | art19Para2QualifiedInstitutions
+  | art19Para2InstitutionFilingRules
+  | art26Para1ConditionalApproval
+  | art33Para1ReleaseAndStandardBan
+  | art61Para1OnlineCompliance
+  | art61Para1OnlineRules
+  | art61Para2SpecialDrugsOnlineBan
+  | art76Para1HospitalPrepApproval
+  | art76Para2QualityInspection
+  | art76Para2LocalUsePrescription
+  | art76Para2InterHospitalTransfer
+  | art76Para3NoMarketSale
+  | art78Para1RiskAndStudyDuty
+  | art78Para1OverdueHandling
+  | art144Para1CivilLiability
+  | art144Para2VictimClaimChoice
+  | art144Para2FirstResponsibilityAdvance
+  | art144Para3PunitiveDamages
+  deriving DecidableEq, Repr
+
+@[legal_model] def art19Para1Rec1Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 19 "1"
+    "开展药物临床试验，应当按照国务院药品监督管理部门的规定如实报送研制方法、质量指标、药理及毒理试验结果等有关数据、资料和样品，经国务院药品监督管理部门批准。").literalModel
+    "开展药物临床试验须如实报送数据、资料和样品并经国务院药品监督管理部门批准。"
+    "仅核对第19条第1款第1句。"
+    [.art19Para1SubmitAndApprove]
+@[legal_model] def art19Para1Rec1Map : LegalModel.EnumerationMapping art19Para1Rec1Model :=
+  art19Para1Rec1Model.mapSingleExplicit
+    "开展药物临床试验，应当按照国务院药品监督管理部门的规定如实报送研制方法、质量指标、药理及毒理试验结果等有关数据、资料和样品，经国务院药品监督管理部门批准"
+    [.art19Para1SubmitAndApprove]
+@[norm_projection] def art19Para1Rec1Projection : LegalModel.EnumerationProjection art19Para1Rec1Model :=
+  art19Para1Rec1Map.statement .duty "开展药物临床试验的申办者"
+    (decode := art19Para1Rec1Map.decodeExact
+      "按照国务院药品监督管理部门的规定如实报送研制方法、质量指标、药理及毒理试验结果等有关数据、资料和样品，经国务院药品监督管理部门批准"
+      "开展药物临床试验，应当按照国务院药品监督管理部门的规定如实报送研制方法、质量指标、药理及毒理试验结果等有关数据、资料和样品，经国务院药品监督管理部门批准")
+    (exceptions := ["开展生物等效性试验的，报国务院药品监督管理部门备案"])
+
+@[legal_model] def art19Para1Rec2Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 19 "1"
+    "国务院药品监督管理部门应当自受理临床试验申请之日起六十个工作日内决定是否同意并通知临床试验申办者，逾期未通知的，视为同意。").literalModel
+    "国务院药品监督管理部门须在受理后六十个工作日内决定并通知，逾期未通知视为同意。"
+    "仅核对第19条第1款第2句。"
+    [.art19Para1SixtyWorkdays]
+@[legal_model] def art19Para1Rec2Map : LegalModel.EnumerationMapping art19Para1Rec2Model :=
+  art19Para1Rec2Model.mapSingleExplicit
+    "国务院药品监督管理部门应当自受理临床试验申请之日起六十个工作日内决定是否同意并通知临床试验申办者，逾期未通知的，视为同意"
+    [.art19Para1SixtyWorkdays]
+@[norm_projection] def art19Para1Rec2Projection : LegalModel.EnumerationProjection art19Para1Rec2Model :=
+  art19Para1Rec2Map.statement .procedure "国务院药品监督管理部门"
+    (decode := art19Para1Rec2Map.decodeExact
+      "自受理临床试验申请之日起六十个工作日内决定是否同意并通知临床试验申办者，逾期未通知的，视为同意"
+      "国务院药品监督管理部门应当自受理临床试验申请之日起六十个工作日内决定是否同意并通知临床试验申办者，逾期未通知的，视为同意")
+    (proceduralTiming := some "自受理临床试验申请之日起六十个工作日内")
+    (quantityConstraint := some "六十个工作日")
+
+@[legal_model] def art19Para1Rec3Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 19 "1"
+    "其中，开展生物等效性试验的，报国务院药品监督管理部门备案。").literalModel
+    "开展生物等效性试验的报国务院药品监督管理部门备案。"
+    "仅核对第19条第1款第3句。"
+    [.art19Para1BioequivalenceFiling]
+@[legal_model] def art19Para1Rec3Map : LegalModel.EnumerationMapping art19Para1Rec3Model :=
+  art19Para1Rec3Model.mapSingleExplicit "其中，开展生物等效性试验的，报国务院药品监督管理部门备案" [.art19Para1BioequivalenceFiling]
+@[norm_projection] def art19Para1Rec3Projection : LegalModel.EnumerationProjection art19Para1Rec3Model :=
+  art19Para1Rec3Map.statement .procedure "开展生物等效性试验的申办者"
+    (decode := art19Para1Rec3Map.decodeExact
+      "报国务院药品监督管理部门备案"
+      "其中，开展生物等效性试验的，报国务院药品监督管理部门备案")
+    (prerequisites := ["开展生物等效性试验"])
+
+@[legal_model] def art19Para2Rec1Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 19 "2"
+    "开展药物临床试验，应当在具备相应条件的临床试验机构进行。").literalModel
+    "药物临床试验须在具备相应条件的临床试验机构进行。"
+    "仅核对第19条第2款第1句。"
+    [.art19Para2QualifiedInstitutions]
+@[legal_model] def art19Para2Rec1Map : LegalModel.EnumerationMapping art19Para2Rec1Model :=
+  art19Para2Rec1Model.mapSingleExplicit "开展药物临床试验，应当在具备相应条件的临床试验机构进行" [.art19Para2QualifiedInstitutions]
+@[norm_projection] def art19Para2Rec1Projection : LegalModel.EnumerationProjection art19Para2Rec1Model :=
+  art19Para2Rec1Map.statement .duty "开展药物临床试验的申办者"
+    (decode := art19Para2Rec1Map.decodeExact
+      "在具备相应条件的临床试验机构进行"
+      "开展药物临床试验，应当在具备相应条件的临床试验机构进行")
+
+@[legal_model] def art19Para2Rec2Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 19 "2"
+    "药物临床试验机构实行备案管理，具体办法由国务院药品监督管理部门、国务院卫生健康主管部门共同制定。").literalModel
+    "药物临床试验机构实行备案管理，具体办法由两部门共同制定。"
+    "仅核对第19条第2款第2句。"
+    [.art19Para2InstitutionFilingRules]
+@[legal_model] def art19Para2Rec2Map : LegalModel.EnumerationMapping art19Para2Rec2Model :=
+  art19Para2Rec2Model.mapSingleExplicit
+    "药物临床试验机构实行备案管理，具体办法由国务院药品监督管理部门、国务院卫生健康主管部门共同制定"
+    [.art19Para2InstitutionFilingRules]
+@[norm_projection] def art19Para2Rec2Projection : LegalModel.EnumerationProjection art19Para2Rec2Model :=
+  art19Para2Rec2Map.statement .procedure "药物临床试验机构"
+    (decode := art19Para2Rec2Map.decodeExact
+      "实行备案管理，具体办法由国务院药品监督管理部门、国务院卫生健康主管部门共同制定"
+      "药物临床试验机构实行备案管理，具体办法由国务院药品监督管理部门、国务院卫生健康主管部门共同制定")
+
+@[legal_model] def art26ClauseModel : LegalModel (List MarketAccessClause) :=
+  eligible.reading.source.literalModel
+    "符合法定适应症与临床试验数据条件的药品可以附条件批准并在注册证书载明相关事项。"
+    "仅核对第26条全文。"
+    [.art26Para1ConditionalApproval]
+@[legal_model] def art26ClauseMap : LegalModel.EnumerationMapping art26ClauseModel :=
+  art26ClauseModel.mapSingleExplicit
+    "对治疗严重危及生命且尚无有效治疗手段的疾病以及公共卫生方面急需的药品，药物临床试验已有数据显示疗效并能预测其临床价值的，可以附条件批准，并在药品注册证书中载明相关事项"
+    [.art26Para1ConditionalApproval]
+@[norm_projection] def art26Projection : LegalModel.EnumerationProjection art26ClauseModel :=
+  art26ClauseMap.statement .permission "国务院药品监督管理部门"
+    (decode := art26ClauseMap.decodeExact
+      "可以附条件批准，并在药品注册证书中载明相关事项"
+      "对治疗严重危及生命且尚无有效治疗手段的疾病以及公共卫生方面急需的药品，药物临床试验已有数据显示疗效并能预测其临床价值的，可以附条件批准，并在药品注册证书中载明相关事项")
+    (prerequisites := ["对治疗严重危及生命且尚无有效治疗手段的疾病以及公共卫生方面急需的药品",
+      "药物临床试验已有数据显示疗效并能预测其临床价值"])
+
+@[legal_model] def art33ClauseModel : LegalModel (List MarketAccessClause) :=
+  releaseCheck.reading.source.literalModel
+    "持有人须建立上市放行规程、审核并经质量受权人签字方可放行，不符国家药品标准不得放行。"
+    "仅核对第33条全文。"
+    [.art33Para1ReleaseAndStandardBan]
+@[legal_model] def art33ClauseMap : LegalModel.EnumerationMapping art33ClauseModel :=
+  art33ClauseModel.mapSingleExplicit
+    "药品上市许可持有人应当建立药品上市放行规程，对药品生产企业出厂放行的药品进行审核，经质量受权人签字后方可放行。不符合国家药品标准的，不得放行"
+    [.art33Para1ReleaseAndStandardBan]
+@[norm_projection] def art33Projection : LegalModel.EnumerationProjection art33ClauseModel :=
+  art33ClauseMap.statement .duty "药品上市许可持有人"
+    (decode := art33ClauseMap.decodeExact
+      "建立药品上市放行规程，对药品生产企业出厂放行的药品进行审核，经质量受权人签字后方可放行；不符合国家药品标准的，不得放行"
+      "药品上市许可持有人应当建立药品上市放行规程，对药品生产企业出厂放行的药品进行审核，经质量受权人签字后方可放行。不符合国家药品标准的，不得放行")
+
+@[legal_model] def art61Para1Rec1Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 61 "1"
+    "药品上市许可持有人、药品经营企业通过网络销售药品，应当遵守本法药品经营的有关规定。").literalModel
+    "通过网络销售药品应当遵守本法药品经营的有关规定。"
+    "仅核对第61条第1款第1句。"
+    [.art61Para1OnlineCompliance]
+@[legal_model] def art61Para1Rec1Map : LegalModel.EnumerationMapping art61Para1Rec1Model :=
+  art61Para1Rec1Model.mapSingleExplicit
+    "药品上市许可持有人、药品经营企业通过网络销售药品，应当遵守本法药品经营的有关规定"
+    [.art61Para1OnlineCompliance]
+@[norm_projection] def art61Para1Rec1Projection : LegalModel.EnumerationProjection art61Para1Rec1Model :=
+  art61Para1Rec1Map.statement .duty "药品上市许可持有人、药品经营企业"
+    (decode := art61Para1Rec1Map.decodeExact
+      "通过网络销售药品应当遵守本法药品经营的有关规定"
+      "药品上市许可持有人、药品经营企业通过网络销售药品，应当遵守本法药品经营的有关规定")
+    (prerequisites := ["通过网络销售药品"])
+
+@[legal_model] def art61Para1Rec2Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 61 "1"
+    "具体管理办法由国务院药品监督管理部门会同国务院卫生健康主管部门等部门制定。").literalModel
+    "药品网络销售具体管理办法由国务院药品监督管理部门会同卫生健康主管部门等制定。"
+    "仅核对第61条第1款第2句。"
+    [.art61Para1OnlineRules]
+@[legal_model] def art61Para1Rec2Map : LegalModel.EnumerationMapping art61Para1Rec2Model :=
+  art61Para1Rec2Model.mapSingleExplicit "具体管理办法由国务院药品监督管理部门会同国务院卫生健康主管部门等部门制定" [.art61Para1OnlineRules]
+@[norm_projection] def art61Para1Rec2Projection : LegalModel.EnumerationProjection art61Para1Rec2Model :=
+  art61Para1Rec2Map.statement .authority "国务院药品监督管理部门会同国务院卫生健康主管部门等部门"
+    (decode := art61Para1Rec2Map.decodeExact
+      "制定药品网络销售的具体管理办法"
+      "具体管理办法由国务院药品监督管理部门会同国务院卫生健康主管部门等部门制定")
+
+@[legal_model] def art61Para2ClauseModel : LegalModel (List MarketAccessClause) :=
+  specialScope.reading.source.literalModel
+    "国家实行特殊管理的药品不得在网络上销售。"
+    "仅核对第61条第2款禁售规则，具体品类由 specialTerms 逐项映射。"
+    [.art61Para2SpecialDrugsOnlineBan]
+@[legal_model] def art61Para2ClauseMap : LegalModel.EnumerationMapping art61Para2ClauseModel :=
+  art61Para2ClauseModel.mapSingleExplicit
+    "疫苗、血液制品、麻醉药品、精神药品、医疗用毒性药品、放射性药品、药品类易制毒化学品等国家实行特殊管理的药品不得在网络上销售"
+    [.art61Para2SpecialDrugsOnlineBan]
+@[norm_projection] def art61Para2Projection : LegalModel.EnumerationProjection art61Para2ClauseModel :=
+  art61Para2ClauseMap.statement .prohibition "任何单位或个人"
+    (decode := art61Para2ClauseMap.decodeExact
+      "不得在网络上销售国家实行特殊管理的药品"
+      "疫苗、血液制品、麻醉药品、精神药品、医疗用毒性药品、放射性药品、药品类易制毒化学品等国家实行特殊管理的药品不得在网络上销售")
+    (territorialScope := some "疫苗、血液制品、麻醉药品、精神药品、医疗用毒性药品、放射性药品、药品类易制毒化学品等国家实行特殊管理的药品")
+
+@[legal_model] def art76Para1ClauseModel : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 76 "1"
+    "医疗机构配制的制剂，应当是本单位临床需要而市场上没有供应的品种，并应当经所在地省、自治区、直辖市人民政府药品监督管理部门批准；但是，法律对配制中药制剂另有规定的除外。").literalModel
+    "医疗机构配制制剂须为本单位临床需要而市场无供应的品种并经省级药监部门批准，法律对中药制剂另有规定除外。"
+    "仅核对第76条第1款全文。"
+    [.art76Para1HospitalPrepApproval]
+@[legal_model] def art76Para1ClauseMap : LegalModel.EnumerationMapping art76Para1ClauseModel :=
+  art76Para1ClauseModel.mapSingleExplicit
+    "医疗机构配制的制剂，应当是本单位临床需要而市场上没有供应的品种，并应当经所在地省、自治区、直辖市人民政府药品监督管理部门批准；但是，法律对配制中药制剂另有规定的除外"
+    [.art76Para1HospitalPrepApproval]
+@[norm_projection] def art76Para1Projection : LegalModel.EnumerationProjection art76Para1ClauseModel :=
+  art76Para1ClauseMap.statement .duty "医疗机构"
+    (decode := art76Para1ClauseMap.decodeExact
+      "配制的制剂应当是本单位临床需要而市场上没有供应的品种，并应当经所在地省、自治区、直辖市人民政府药品监督管理部门批准"
+      "医疗机构配制的制剂，应当是本单位临床需要而市场上没有供应的品种，并应当经所在地省、自治区、直辖市人民政府药品监督管理部门批准；但是，法律对配制中药制剂另有规定的除外")
+    (prerequisites := ["配制制剂"])
+    (exceptions := ["法律对配制中药制剂另有规定的除外"])
+
+@[legal_model] def art76Para2Rec1Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 76 "2"
+    "医疗机构配制的制剂应当按照规定进行质量检验；").literalModel
+    "医疗机构配制的制剂应当按照规定进行质量检验。"
+    "仅核对第76条第2款第1句。"
+    [.art76Para2QualityInspection]
+@[legal_model] def art76Para2Rec1Map : LegalModel.EnumerationMapping art76Para2Rec1Model :=
+  art76Para2Rec1Model.mapSingleExplicit "医疗机构配制的制剂应当按照规定进行质量检验" [.art76Para2QualityInspection]
+@[norm_projection] def art76Para2Rec1Projection : LegalModel.EnumerationProjection art76Para2Rec1Model :=
+  art76Para2Rec1Map.statement .duty "医疗机构"
+    (decode := art76Para2Rec1Map.decodeExact
+      "配制的制剂应当按照规定进行质量检验"
+      "医疗机构配制的制剂应当按照规定进行质量检验")
+    (prerequisites := ["配制制剂"])
+
+@[legal_model] def art76Para2Rec2Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 76 "2"
+    "合格的，凭医师处方在本单位使用。").literalModel
+    "检验合格的制剂凭医师处方在本单位使用。"
+    "仅核对第76条第2款第2句。"
+    [.art76Para2LocalUsePrescription]
+@[legal_model] def art76Para2Rec2Map : LegalModel.EnumerationMapping art76Para2Rec2Model :=
+  art76Para2Rec2Model.mapSingleExplicit "合格的，凭医师处方在本单位使用" [.art76Para2LocalUsePrescription]
+@[norm_projection] def art76Para2Rec2Projection : LegalModel.EnumerationProjection art76Para2Rec2Model :=
+  art76Para2Rec2Map.statement .permission "医疗机构"
+    (decode := art76Para2Rec2Map.decodeExact
+      "合格的制剂凭医师处方在本单位使用"
+      "合格的，凭医师处方在本单位使用")
+    (prerequisites := ["制剂质量检验合格"])
+    (territorialScope := some "本单位")
+
+@[legal_model] def art76Para2Rec3Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 76 "2"
+    "经国务院药品监督管理部门或者省、自治区、直辖市人民政府药品监督管理部门批准，医疗机构配制的制剂可以在指定的医疗机构之间调剂使用。").literalModel
+    "经国家或省级药监部门批准，医疗机构配制的制剂可在指定医疗机构之间调剂使用。"
+    "仅核对第76条第2款第3句。"
+    [.art76Para2InterHospitalTransfer]
+@[legal_model] def art76Para2Rec3Map : LegalModel.EnumerationMapping art76Para2Rec3Model :=
+  art76Para2Rec3Model.mapSingleExplicit
+    "经国务院药品监督管理部门或者省、自治区、直辖市人民政府药品监督管理部门批准，医疗机构配制的制剂可以在指定的医疗机构之间调剂使用"
+    [.art76Para2InterHospitalTransfer]
+@[norm_projection] def art76Para2Rec3Projection : LegalModel.EnumerationProjection art76Para2Rec3Model :=
+  art76Para2Rec3Map.statement .permission "医疗机构"
+    (prerequisites := ["经国务院药品监督管理部门或者省、自治区、直辖市人民政府药品监督管理部门批准"])
+    (territorialScope := some "指定的医疗机构之间")
+
+@[legal_model] def art76Para3ClauseModel : LegalModel (List MarketAccessClause) :=
+  preparation.reading.source.literalModel
+    "医疗机构配制的制剂不得在市场上销售。"
+    "仅核对第76条第3款全文。"
+    [.art76Para3NoMarketSale]
+@[legal_model] def art76Para3ClauseMap : LegalModel.EnumerationMapping art76Para3ClauseModel :=
+  art76Para3ClauseModel.mapSingleExplicit "医疗机构配制的制剂不得在市场上销售" [.art76Para3NoMarketSale]
+@[norm_projection] def art76Para3Projection : LegalModel.EnumerationProjection art76Para3ClauseModel :=
+  art76Para3ClauseMap.statement .prohibition "医疗机构"
+    (decode := art76Para3ClauseMap.decodeExact
+      "配制的制剂不得在市场上销售"
+      "医疗机构配制的制剂不得在市场上销售")
+    (territorialScope := some "市场")
+
+@[legal_model] def art78Para1Rec1Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 78 "1"
+    "对附条件批准的药品，药品上市许可持有人应当采取相应风险管理措施，并在规定期限内按照要求完成相关研究；").literalModel
+    "对附条件批准药品，持有人应当采取相应风险管理措施并在规定期限内按要求完成相关研究。"
+    "仅核对第78条第1款前段。"
+    [.art78Para1RiskAndStudyDuty]
+@[legal_model] def art78Para1Rec1Map : LegalModel.EnumerationMapping art78Para1Rec1Model :=
+  art78Para1Rec1Model.mapSingleExplicit
+    "对附条件批准的药品，药品上市许可持有人应当采取相应风险管理措施，并在规定期限内按照要求完成相关研究"
+    [.art78Para1RiskAndStudyDuty]
+@[norm_projection] def art78Para1Rec1Projection : LegalModel.EnumerationProjection art78Para1Rec1Model :=
+  art78Para1Rec1Map.statement .duty "药品上市许可持有人"
+    (decode := art78Para1Rec1Map.decodeExact
+      "应当采取相应风险管理措施，并在规定期限内按照要求完成相关研究"
+      "对附条件批准的药品，药品上市许可持有人应当采取相应风险管理措施，并在规定期限内按照要求完成相关研究")
+    (prerequisites := ["药品为附条件批准"])
+    (proceduralTiming := some "规定期限内")
+
+@[legal_model] def art78Para1Rec2Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 78 "1"
+    "逾期未按照要求完成研究或者不能证明其获益大于风险的，国务院药品监督管理部门应当依法处理，直至注销药品注册证书。").literalModel
+    "逾期未按要求完成研究或不能证明获益大于风险的，国务院药监部门应当依法处理直至注销证书。"
+    "仅核对第78条第1款后段。"
+    [.art78Para1OverdueHandling]
+@[legal_model] def art78Para1Rec2Map : LegalModel.EnumerationMapping art78Para1Rec2Model :=
+  art78Para1Rec2Model.mapSingleExplicit
+    "逾期未按照要求完成研究或者不能证明其获益大于风险的，国务院药品监督管理部门应当依法处理，直至注销药品注册证书"
+    [.art78Para1OverdueHandling]
+@[norm_projection] def art78Para1Rec2Projection : LegalModel.EnumerationProjection art78Para1Rec2Model :=
+  art78Para1Rec2Map.statement .authority "国务院药品监督管理部门"
+    (decode := art78Para1Rec2Map.decodeExact
+      "应当依法处理，直至注销药品注册证书"
+      "逾期未按照要求完成研究或者不能证明其获益大于风险的，国务院药品监督管理部门应当依法处理，直至注销药品注册证书")
+    (prerequisites := ["逾期未按照要求完成研究或者不能证明其获益大于风险"])
+    (proceduralTiming := some "逾期")
+
+@[legal_model] def art144Para1ClauseModel : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 144 "1"
+    "药品上市许可持有人、药品生产企业、药品经营企业或者医疗机构违反本法规定，给用药者造成损害的，依法承担赔偿责任。").literalModel
+    "持有人、生产经营企业或医疗机构违反本法规定给用药者造成损害的依法承担赔偿责任。"
+    "仅核对第144条第1款全文。"
+    [.art144Para1CivilLiability]
+@[legal_model] def art144Para1ClauseMap : LegalModel.EnumerationMapping art144Para1ClauseModel :=
+  art144Para1ClauseModel.mapSingleExplicit
+    "药品上市许可持有人、药品生产企业、药品经营企业或者医疗机构违反本法规定，给用药者造成损害的，依法承担赔偿责任"
+    [.art144Para1CivilLiability]
+@[norm_projection] def art144Para1Projection : LegalModel.EnumerationProjection art144Para1ClauseModel :=
+  art144Para1ClauseMap.statement .penalty "药品上市许可持有人、药品生产企业、药品经营企业或者医疗机构"
+    (decode := art144Para1ClauseMap.decodeExact
+      "依法承担赔偿责任"
+      "药品上市许可持有人、药品生产企业、药品经营企业或者医疗机构违反本法规定，给用药者造成损害的，依法承担赔偿责任")
+    (prerequisites := ["违反本法规定，给用药者造成损害"])
+
+@[legal_model] def art144Para2Rec1Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 144 "2"
+    "因药品质量问题受到损害的，受害人可以向药品上市许可持有人、药品生产企业请求赔偿损失，也可以向药品经营企业、医疗机构请求赔偿损失。").literalModel
+    "因药品质量问题受损的受害人可选择向持有人、生产企业或经营企业、医疗机构请求赔偿损失。"
+    "仅核对第144条第2款第1句。"
+    [.art144Para2VictimClaimChoice]
+@[legal_model] def art144Para2Rec1Map : LegalModel.EnumerationMapping art144Para2Rec1Model :=
+  art144Para2Rec1Model.mapSingleExplicit
+    "因药品质量问题受到损害的，受害人可以向药品上市许可持有人、药品生产企业请求赔偿损失，也可以向药品经营企业、医疗机构请求赔偿损失"
+    [.art144Para2VictimClaimChoice]
+@[norm_projection] def art144Para2Rec1Projection : LegalModel.EnumerationProjection art144Para2Rec1Model :=
+  art144Para2Rec1Map.statement .right "受害人"
+    (decode := art144Para2Rec1Map.decodeExact
+      "可以向药品上市许可持有人、药品生产企业请求赔偿损失，也可以向药品经营企业、医疗机构请求赔偿损失"
+      "因药品质量问题受到损害的，受害人可以向药品上市许可持有人、药品生产企业请求赔偿损失，也可以向药品经营企业、医疗机构请求赔偿损失")
+    (prerequisites := ["因药品质量问题受到损害"])
+
+@[legal_model] def art144Para2Rec2Model : LegalModel (List MarketAccessClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_007", "2019-08-26"⟩ 144 "2"
+    "接到受害人赔偿请求的，应当实行首负责任制，先行赔付；先行赔付后，可以依法追偿。").literalModel
+    "接到受害人赔偿请求的主体应当实行首负责任制，先行赔付后可依法追偿。"
+    "仅核对第144条第2款第2句。"
+    [.art144Para2FirstResponsibilityAdvance]
+@[legal_model] def art144Para2Rec2Map : LegalModel.EnumerationMapping art144Para2Rec2Model :=
+  art144Para2Rec2Model.mapSingleExplicit "接到受害人赔偿请求的，应当实行首负责任制，先行赔付；先行赔付后，可以依法追偿"
+  [.art144Para2FirstResponsibilityAdvance]
+@[norm_projection] def art144Para2Rec2Projection : LegalModel.EnumerationProjection art144Para2Rec2Model :=
+  art144Para2Rec2Map.statement .duty "接到受害人赔偿请求的药品上市许可持有人、药品生产企业、药品经营企业、医疗机构"
+    (decode := art144Para2Rec2Map.decodeExact
+      "应当实行首负责任制，先行赔付；先行赔付后，可以依法追偿"
+      "接到受害人赔偿请求的，应当实行首负责任制，先行赔付；先行赔付后，可以依法追偿")
+    (prerequisites := ["接到受害人赔偿请求"])
+
+@[legal_model] def art144Para3ClauseModel : LegalModel (List MarketAccessClause) :=
+  claimCheck.reading.source.literalModel
+    "生产或明知而销售使用假劣药时，受害人或其近亲属可请求价款十倍或损失三倍且不低于一千元的惩罚性赔偿。"
+    "仅核对第144条第3款全文。"
+    [.art144Para3PunitiveDamages]
+@[legal_model] def art144Para3ClauseMap : LegalModel.EnumerationMapping art144Para3ClauseModel :=
+  art144Para3ClauseModel.mapSingleExplicit
+    "生产假药、劣药或者明知是假药、劣药仍然销售、使用的，受害人或者其近亲属除请求赔偿损失外，还可以请求支付价款十倍或者损失三倍的赔偿金；增加赔偿的金额不足一千元的，为一千元"
+    [.art144Para3PunitiveDamages]
+@[norm_projection] def art144Para3Projection : LegalModel.EnumerationProjection art144Para3ClauseModel :=
+  art144Para3ClauseMap.statement .right "受害人或者其近亲属"
+    (decode := art144Para3ClauseMap.decodeExact
+      "除请求赔偿损失外，还可以请求支付价款十倍或者损失三倍的赔偿金；增加赔偿的金额不足一千元的，为一千元"
+      "生产假药、劣药或者明知是假药、劣药仍然销售、使用的，受害人或者其近亲属除请求赔偿损失外，还可以请求支付价款十倍或者损失三倍的赔偿金；增加赔偿的金额不足一千元的，为一千元")
+    (prerequisites := ["生产假药、劣药或者明知是假药、劣药仍然销售、使用"])
+    (quantityConstraint := some "价款十倍或者损失三倍；不足一千元的为一千元")
 
 end CnLaw.Semantics.DrugAdministration.MarketAccess

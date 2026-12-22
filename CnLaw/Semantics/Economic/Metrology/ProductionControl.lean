@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -301,5 +302,186 @@ example :
      defectiveInstrument.reading.source].map (fun s => s.provision) =
     ([8, 12, 12, 13, 14, 15, 17, 23, 24] : List ArticleId).map
       (fun a => LawSource.Provision.mk (.registered "cn_05_005") "2018-10-26" a "1") := by decide
+
+
+/-! ## 补齐第17条第2款实体规则及第8、12—15、17、23、24条 NormVerify 逐条对照投影 -/
+
+/-- 第17条第2款：个体工商户制造、修理计量器具的范围和管理办法由国务院计量行政部门制定。 -/
+@[legal_model] def householdRulemaking : LegalModel (FactStatus → FactStatus → FactStatus) :=
+  ⟨{ source := LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 17 "2"
+        "个体工商户制造、修理计量器具的范围和管理办法，由国务院计量行政部门制定。"
+     methods := [.literal]
+     conclusion := "制定个体工商户制造、修理计量器具范围和管理办法的主体须为国务院计量行政部门。"
+     scopeNote := "仅核定法定制定机关与事项归属，不推定具体目录内容。"
+     externalFacts := ["制定主体是否为国务院计量行政部门、规则事项是否属个体工商户制造修理计量器具范围或管理办法。"] },
+   fun stateCouncilMetrologyDept coversScopeOrRules => stateCouncilMetrologyDept.and coversScopeOrRules⟩
+
+theorem householdRulemaking_iff (d m : FactStatus) :
+    householdRulemaking.expected d m = .established ↔ d = .established ∧ m = .established :=
+  FactStatus.and_eq_established_iff d m
+
+/-- 计量法第8、12—15、17、23、24条逐款规范条目分类。 -/
+@[legal_model, legal_non_action] inductive ProductionControlClause where
+  | art8UnitStandard
+  | art12ResourceReadiness
+  | art13NewProductSample
+  | art14NonStatutoryBan
+  | art15QualityVerification
+  | art17HouseholdSimple
+  | art17HouseholdRulemaking
+  | art23UnassessedNewProductPenalty
+  | art24DefectiveInstrumentPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art8Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 8 "1"
+      "企业、事业单位根据需要，可以建立本单位使用的计量标准器具，其各项最高计量标准器具经有关人民政府计量行政部门主持考核合格后使用。")
+    "第8条：企事业单位按需建立本单位计量标准器具，最高标准须考核合格后使用。"
+    "对照第8条全文，实体判断见 standard。"
+    [.art8UnitStandard]
+
+@[legal_model] def art8Mapping : LegalModel.EnumerationMapping art8Clause :=
+  art8Clause.mapSingleExplicit
+    "企业、事业单位根据需要，可以建立本单位使用的计量标准器具，其各项最高计量标准器具经有关人民政府计量行政部门主持考核合格后使用"
+    [.art8UnitStandard]
+
+@[norm_projection] def art8Projection : LegalModel.EnumerationProjection art8Clause :=
+  art8Mapping.statement .permission "企业、事业单位"
+    (decode := art8Mapping.decodeWrapped "企业、事业单位")
+    (prerequisites := ["根据需要"])
+    (territorialScope := some "本单位")
+    (proceduralTiming := some "经有关人民政府计量行政部门主持考核合格后")
+
+@[legal_model] def art12Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 12 "1"
+      "制造、修理计量器具的企业、事业单位，必须具有与所制造、修理的计量器具相适应的设施、人员和检定仪器设备。")
+    "第12条：制造、修理计量器具的企事业单位须具备相适应的三类资源。"
+    "直接复用 Resource 三类条件集合，与 capacity 规则一致。"
+    [.art12ResourceReadiness]
+
+@[legal_model] def art12Mapping : LegalModel.EnumerationMapping art12Clause :=
+  art12Clause.mapSingleExplicit
+    "制造、修理计量器具的企业、事业单位，必须具有与所制造、修理的计量器具相适应的设施、人员和检定仪器设备"
+    [.art12ResourceReadiness]
+
+@[norm_projection] def art12Projection : LegalModel.EnumerationProjection art12Clause :=
+  art12Mapping.statement .duty "制造、修理计量器具的企业、事业单位"
+    (decode := art12Mapping.decodeWrapped "制造、修理计量器具的企业、事业单位，")
+
+@[legal_model] def art13Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 13 "1"
+      "制造计量器具的企业、事业单位生产本单位未生产过的计量器具新产品，必须经省级以上人民政府计量行政部门对其样品的计量性能考核合格，方可投入生产。")
+    "第13条：首次生产计量器具新产品须经省级以上计量行政部门样品考核合格。"
+    "对照第13条全文，实体判断见 production。"
+    [.art13NewProductSample]
+
+@[legal_model] def art13Mapping : LegalModel.EnumerationMapping art13Clause :=
+  art13Clause.mapSingleExplicit
+    "制造计量器具的企业、事业单位生产本单位未生产过的计量器具新产品，必须经省级以上人民政府计量行政部门对其样品的计量性能考核合格，方可投入生产"
+    [.art13NewProductSample]
+
+@[norm_projection] def art13Projection : LegalModel.EnumerationProjection art13Clause :=
+  art13Mapping.statement .duty "制造计量器具的企业、事业单位"
+    (decode := art13Mapping.decodeWrapped "制造计量器具的企业、事业单位")
+    (prerequisites := ["生产本单位未生产过的计量器具新产品"])
+
+@[legal_model] def art14Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 14 "1"
+      "任何单位和个人不得违反规定制造、销售和进口非法定计量单位的计量器具。")
+    "第14条：禁止违反规定制造、销售和进口非法定计量单位的计量器具。"
+    "对照第14条全文，实体判断见 prohibited。"
+    [.art14NonStatutoryBan]
+
+@[legal_model] def art14Mapping : LegalModel.EnumerationMapping art14Clause :=
+  art14Clause.mapSingleExplicit "任何单位和个人不得违反规定制造、销售和进口非法定计量单位的计量器具" [.art14NonStatutoryBan]
+
+@[norm_projection] def art14Projection : LegalModel.EnumerationProjection art14Clause :=
+  art14Mapping.statement .prohibition "任何单位和个人"
+    (decode := art14Mapping.decodeWrapped "任何单位和个人")
+
+@[legal_model] def art15Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 15 "1"
+      "制造、修理计量器具的企业、事业单位必须对制造、修理的计量器具进行检定，保证产品计量性能合格，并对合格产品出具产品合格证。")
+    "第15条：制造、修理计量器具须检定、保证性能合格并对合格品出具合格证。"
+    "对照第15条全文，实体判断见 quality。"
+    [.art15QualityVerification]
+
+@[legal_model] def art15Mapping : LegalModel.EnumerationMapping art15Clause :=
+  art15Clause.mapSingleExplicit
+    "制造、修理计量器具的企业、事业单位必须对制造、修理的计量器具进行检定，保证产品计量性能合格，并对合格产品出具产品合格证"
+    [.art15QualityVerification]
+
+@[norm_projection] def art15Projection : LegalModel.EnumerationProjection art15Clause :=
+  art15Mapping.statement .duty "制造、修理计量器具的企业、事业单位"
+    (decode := art15Mapping.decodeWrapped "制造、修理计量器具的企业、事业单位")
+
+@[legal_model] def art17p1Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 17 "1"
+      "个体工商户可以制造、修理简易的计量器具。")
+    "第17条第1款：个体工商户可以制造、修理简易的计量器具。"
+    "对照第17条第1款全文，实体判断见 household。"
+    [.art17HouseholdSimple]
+
+@[legal_model] def art17p1Mapping : LegalModel.EnumerationMapping art17p1Clause :=
+  art17p1Clause.mapSingleExplicit "个体工商户可以制造、修理简易的计量器具" [.art17HouseholdSimple]
+
+@[norm_projection] def art17p1Projection : LegalModel.EnumerationProjection art17p1Clause :=
+  art17p1Mapping.statement .permission "个体工商户"
+    (decode := art17p1Mapping.decodeWrapped "个体工商户")
+    (territorialScope := some "简易的计量器具")
+
+@[legal_model] def art17p2Clause : LegalModel (List ProductionControlClause) :=
+  householdRulemaking.withExpected [.art17HouseholdRulemaking]
+    (conclusion := "第17条第2款：国务院计量行政部门制定个体工商户制造、修理计量器具的范围和管理办法。")
+    (scopeNote := "对照第17条第2款全文，实体判断见 householdRulemaking。")
+
+@[legal_model] def art17p2Mapping : LegalModel.EnumerationMapping art17p2Clause :=
+  art17p2Clause.mapSingleExplicit "个体工商户制造、修理计量器具的范围和管理办法，由国务院计量行政部门制定" [.art17HouseholdRulemaking]
+
+@[norm_projection] def art17p2Projection : LegalModel.EnumerationProjection art17p2Clause :=
+  art17p2Mapping.statement .authority "国务院计量行政部门"
+    (decode := art17p2Mapping.decodeExact
+      "制定个体工商户制造、修理计量器具的范围和管理办法"
+      "个体工商户制造、修理计量器具的范围和管理办法，由国务院计量行政部门制定")
+
+@[legal_model] def art23Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 23 "1"
+      "制造、销售未经考核合格的计量器具新产品的，责令停止制造、销售该种新产品，没收违法所得，可以并处罚款。")
+    "第23条：制造、销售未经考核合格的新产品触发停产停售、没收违法所得及可并处罚款。"
+    "对照第23条全文，实体判断见 stopNewProduct。"
+    [.art23UnassessedNewProductPenalty]
+
+@[legal_model] def art23Mapping : LegalModel.EnumerationMapping art23Clause :=
+  art23Clause.mapSingleExplicit
+    "制造、销售未经考核合格的计量器具新产品的，责令停止制造、销售该种新产品，没收违法所得，可以并处罚款"
+    [.art23UnassessedNewProductPenalty]
+
+@[norm_projection] def art23Projection : LegalModel.EnumerationProjection art23Clause :=
+  art23Mapping.statement .penalty "制造、销售未经考核合格的计量器具新产品的单位或个人"
+    (decode := art23Mapping.decodeWrapped "制造、销售未经考核合格的计量器具新产品的，")
+    (prerequisites := ["制造、销售未经考核合格的计量器具新产品"])
+
+@[legal_model] def art24Clause : LegalModel (List ProductionControlClause) :=
+  LegalModel.literal
+    (LawSource.SourceText.inEdition ⟨"cn_05_005", "2018-10-26"⟩ 24 "1"
+      "制造、修理、销售的计量器具不合格的，没收违法所得，可以并处罚款。")
+    "第24条：制造、修理、销售的计量器具不合格的，没收违法所得并可处罚款。"
+    "对照第24条全文，实体判断见 defectiveInstrument。"
+    [.art24DefectiveInstrumentPenalty]
+
+@[legal_model] def art24Mapping : LegalModel.EnumerationMapping art24Clause :=
+  art24Clause.mapSingleExplicit "制造、修理、销售的计量器具不合格的，没收违法所得，可以并处罚款" [.art24DefectiveInstrumentPenalty]
+
+@[norm_projection] def art24Projection : LegalModel.EnumerationProjection art24Clause :=
+  art24Mapping.statement .penalty "制造、修理、销售计量器具不合格的单位或个人"
+    (decode := art24Mapping.decodeWrapped "制造、修理、销售的计量器具不合格的，")
+    (prerequisites := ["制造、修理、销售的计量器具不合格"])
 
 end CnLaw.Semantics.Economic.Metrology.ProductionControl

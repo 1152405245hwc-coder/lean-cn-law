@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -344,5 +345,573 @@ example :
       [(27, "3"), (30, "1"), (35, "1"), (32, "2"), (32, "2"), (32, "2"),
        (38, "1"), (38, "1.1"), (38, "1.2"), (38, "1.3"), (38, "1.4"), (38, "1.5"),
        (41, "3"), (41, "3")] := by decide
+
+
+/-! ## NormVerify 逐条原文—规则机器对照投影（第27、30、32、35、38、41条） -/
+
+/-- 第38条第1.1款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt38p1_1Item1Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p1_1Item1Scope : LegalModel (List NvArt38p1_1Item1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "1.1"
+    "（一）有符合规定的名称、组织机构和场所；").literalModel
+    "对应第38条第1.1款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt38p1_1Item1Mapping : LegalModel.EnumerationMapping nvArt38p1_1Item1Scope :=
+  nvArt38p1_1Item1Scope.mapSingle "（一）有符合规定的名称、组织机构和场所；"
+
+/-- 第38条第1.2款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt38p1_2Item2Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p1_2Item2Scope : LegalModel (List NvArt38p1_2Item2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "1.2"
+    "（二）有与其开展的业务相适应的经费、设施、设备和医疗卫生人员；").literalModel
+    "对应第38条第1.2款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt38p1_2Item2Mapping : LegalModel.EnumerationMapping nvArt38p1_2Item2Scope :=
+  nvArt38p1_2Item2Scope.mapSingle "（二）有与其开展的业务相适应的经费、设施、设备和医疗卫生人员；"
+
+/-- 第38条第1.3款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt38p1_3Item3Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p1_3Item3Scope : LegalModel (List NvArt38p1_3Item3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "1.3"
+    "（三）有相应的规章制度；").literalModel
+    "对应第38条第1.3款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt38p1_3Item3Mapping : LegalModel.EnumerationMapping nvArt38p1_3Item3Scope :=
+  nvArt38p1_3Item3Scope.mapSingle "（三）有相应的规章制度；"
+
+/-- 第38条第1.4款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt38p1_4Item4Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p1_4Item4Scope : LegalModel (List NvArt38p1_4Item4Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "1.4"
+    "（四）能够独立承担民事责任;").literalModel
+    "对应第38条第1.4款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt38p1_4Item4Mapping : LegalModel.EnumerationMapping nvArt38p1_4Item4Scope :=
+  nvArt38p1_4Item4Scope.mapSingle "（四）能够独立承担民事责任;"
+
+/-- 第38条第1.5款（项）补齐原文字符映射（上游抽取记录省略该段原文）。 -/
+@[legal_model, legal_non_action] inductive NvArt38p1_5Item5Clause where
+  | mappedText
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p1_5Item5Scope : LegalModel (List NvArt38p1_5Item5Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "1.5"
+    "（五）法律、行政法规规定的其他条件。").literalModel
+    "对应第38条第1.5款（项）原文字符映射。"
+    "仅补齐原文实质字符映射，不伪造上游未抽取记录的投影。"
+    [.mappedText]
+
+@[legal_model] def nvArt38p1_5Item5Mapping : LegalModel.EnumerationMapping nvArt38p1_5Item5Scope :=
+  nvArt38p1_5Item5Scope.mapSingle "（五）法律、行政法规规定的其他条件。"
+
+/-- 第27条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt27p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p1Scope : LegalModel (List NvArt27p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 27) "1"
+    "国家建立健全院前急救体系，为急危重症患者提供及时、规范、有效的急救服务。").literalModel
+    "对应第27条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p1Mapping : LegalModel.EnumerationMapping nvArt27p1Scope :=
+  nvArt27p1Scope.mapSingle "国家建立健全院前急救体系，为急危重症患者提供及时、规范、有效的急救服务。"
+
+@[norm_projection] def nvArt27p1Projection :
+    LegalModel.EnumerationProjection nvArt27p1Scope :=
+  nvArt27p1Mapping.statement .purpose "国家"
+    (decode := nvArt27p1Mapping.decodeExact
+      "建立健全院前急救体系，为急危重症患者提供及时、规范、有效的急救服务"
+      "国家建立健全院前急救体系，为急危重症患者提供及时、规范、有效的急救服务。")
+
+/-- 第27条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt27p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p2aScope : LegalModel (List NvArt27p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 27) "2"
+    "卫生健康主管部门、红十字会等有关部门、组织应当积极开展急救培训，普及急救知识").literalModel
+    "对应第27条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p2aMapping : LegalModel.EnumerationMapping nvArt27p2aScope :=
+  nvArt27p2aScope.mapSingle "卫生健康主管部门、红十字会等有关部门、组织应当积极开展急救培训，普及急救知识"
+
+@[norm_projection] def nvArt27p2aProjection :
+    LegalModel.EnumerationProjection nvArt27p2aScope :=
+  nvArt27p2aMapping.statement .duty "卫生健康主管部门、红十字会等有关部门、组织"
+    (decode := nvArt27p2aMapping.decodeExact
+      "积极开展急救培训，普及急救知识"
+      "卫生健康主管部门、红十字会等有关部门、组织应当积极开展急救培训，普及急救知识")
+
+/-- 第27条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt27p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p2bScope : LegalModel (List NvArt27p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 27) "2"
+    "鼓励医疗卫生人员、经过急救培训的人员积极参与公共场所急救服务。").literalModel
+    "对应第27条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p2bMapping : LegalModel.EnumerationMapping nvArt27p2bScope :=
+  nvArt27p2bScope.mapSingle "鼓励医疗卫生人员、经过急救培训的人员积极参与公共场所急救服务。"
+
+@[norm_projection] def nvArt27p2bProjection :
+    LegalModel.EnumerationProjection nvArt27p2bScope :=
+  nvArt27p2bMapping.statement .permission "医疗卫生人员、经过急救培训的人员"
+    (decode := nvArt27p2bMapping.decodeExact
+      "积极参与公共场所急救服务"
+      "鼓励医疗卫生人员、经过急救培训的人员积极参与公共场所急救服务。")
+
+/-- 第27条第2款第3项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt27p2cClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p2cScope : LegalModel (List NvArt27p2cClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 27) "2"
+    "公共场所应当按照规定配备必要的急救设备、设施。").literalModel
+    "对应第27条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p2cMapping : LegalModel.EnumerationMapping nvArt27p2cScope :=
+  nvArt27p2cScope.mapSingle "公共场所应当按照规定配备必要的急救设备、设施。"
+
+@[norm_projection] def nvArt27p2cProjection :
+    LegalModel.EnumerationProjection nvArt27p2cScope :=
+  nvArt27p2cMapping.statement .duty "公共场所"
+    (decode := nvArt27p2cMapping.decodeExact
+      "按照规定配备必要的急救设备、设施"
+      "公共场所应当按照规定配备必要的急救设备、设施。")
+
+/-- 第27条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt27p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt27p3Scope : LegalModel (List NvArt27p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 27) "3"
+    "急救中心（站）不得以未付费为由拒绝或者拖延为急危重症患者提供急救服务。").literalModel
+    "对应第27条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt27p3Mapping : LegalModel.EnumerationMapping nvArt27p3Scope :=
+  nvArt27p3Scope.mapSingle "急救中心（站）不得以未付费为由拒绝或者拖延为急危重症患者提供急救服务。"
+
+@[norm_projection] def nvArt27p3Projection :
+    LegalModel.EnumerationProjection nvArt27p3Scope :=
+  nvArt27p3Mapping.statement .prohibition "急救中心（站）"
+    (decode := nvArt27p3Mapping.decodeExact
+      "以未付费为由拒绝或者拖延为急危重症患者提供急救服务"
+      "急救中心（站）不得以未付费为由拒绝或者拖延为急危重症患者提供急救服务。")
+
+/-- 第30条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p1Scope : LegalModel (List NvArt30p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 30) "1"
+    "国家推进基本医疗服务实行分级诊疗制度，引导非急诊患者首先到基层医疗卫生机构就诊，实行首诊负责制和转诊审核责任制，逐步建立基层首诊、双向转诊、急慢分治、上下联动的机制，并与基本医疗保险制度相衔接。").literalModel
+    "对应第30条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p1Mapping : LegalModel.EnumerationMapping nvArt30p1Scope :=
+  nvArt30p1Scope.mapSingle "国家推进基本医疗服务实行分级诊疗制度，引导非急诊患者首先到基层医疗卫生机构就诊，实行首诊负责制和转诊审核责任制，逐步建立基层首诊、双向转诊、急慢分治、上下联动的机制，并与基本医疗保险制度相衔接。"
+
+@[norm_projection] def nvArt30p1Projection :
+    LegalModel.EnumerationProjection nvArt30p1Scope :=
+  nvArt30p1Mapping.statement .purpose "国家"
+    (decode := nvArt30p1Mapping.decodeExact
+      "推进基本医疗服务实行分级诊疗制度，引导非急诊患者首先到基层医疗卫生机构就诊，实行首诊负责制和转诊审核责任制，逐步建立基层首诊、双向转诊、急慢分治、上下联动的机制，并与基本医疗保险制度相衔接"
+      "国家推进基本医疗服务实行分级诊疗制度，引导非急诊患者首先到基层医疗卫生机构就诊，实行首诊负责制和转诊审核责任制，逐步建立基层首诊、双向转诊、急慢分治、上下联动的机制，并与基本医疗保险制度相衔接。")
+
+/-- 第30条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p2aScope : LegalModel (List NvArt30p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 30) "2"
+    "县级以上地方人民政府根据本行政区域医疗卫生需求，整合区域内政府举办的医疗卫生资源，因地制宜建立医疗联合体等协同联动的医疗服务合作机制。").literalModel
+    "对应第30条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p2aMapping : LegalModel.EnumerationMapping nvArt30p2aScope :=
+  nvArt30p2aScope.mapSingle "县级以上地方人民政府根据本行政区域医疗卫生需求，整合区域内政府举办的医疗卫生资源，因地制宜建立医疗联合体等协同联动的医疗服务合作机制。"
+
+@[norm_projection] def nvArt30p2aProjection :
+    LegalModel.EnumerationProjection nvArt30p2aScope :=
+  nvArt30p2aMapping.statement .duty "县级以上地方人民政府"
+    (decode := nvArt30p2aMapping.decodeExact
+      "根据本行政区域医疗卫生需求，整合区域内政府举办的医疗卫生资源，因地制宜建立医疗联合体等协同联动的医疗服务合作机制"
+      "县级以上地方人民政府根据本行政区域医疗卫生需求，整合区域内政府举办的医疗卫生资源，因地制宜建立医疗联合体等协同联动的医疗服务合作机制。")
+
+/-- 第30条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt30p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt30p2bScope : LegalModel (List NvArt30p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 30) "2"
+    "鼓励社会力量举办的医疗卫生机构参与医疗服务合作机制。").literalModel
+    "对应第30条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt30p2bMapping : LegalModel.EnumerationMapping nvArt30p2bScope :=
+  nvArt30p2bScope.mapSingle "鼓励社会力量举办的医疗卫生机构参与医疗服务合作机制。"
+
+@[norm_projection] def nvArt30p2bProjection :
+    LegalModel.EnumerationProjection nvArt30p2bScope :=
+  nvArt30p2bMapping.statement .permission "社会力量举办的医疗卫生机构"
+    (decode := nvArt30p2bMapping.decodeExact
+      "参与医疗服务合作机制"
+      "鼓励社会力量举办的医疗卫生机构参与医疗服务合作机制。")
+
+/-- 第32条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt32p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt32p1Scope : LegalModel (List NvArt32p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 32) "1"
+    "公民接受医疗卫生服务，对病情、诊疗方案、医疗风险、医疗费用等事项依法享有知情同意的权利。").literalModel
+    "对应第32条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt32p1Mapping : LegalModel.EnumerationMapping nvArt32p1Scope :=
+  nvArt32p1Scope.mapSingle "公民接受医疗卫生服务，对病情、诊疗方案、医疗风险、医疗费用等事项依法享有知情同意的权利。"
+
+@[norm_projection] def nvArt32p1Projection :
+    LegalModel.EnumerationProjection nvArt32p1Scope :=
+  nvArt32p1Mapping.statement .right "公民"
+    (decode := nvArt32p1Mapping.decodeExact
+      "对病情、诊疗方案、医疗风险、医疗费用等事项依法享有知情同意的权利"
+      "公民接受医疗卫生服务，对病情、诊疗方案、医疗风险、医疗费用等事项依法享有知情同意的权利。")
+    (prerequisites := ["接受医疗卫生服务"])
+
+/-- 第32条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt32p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt32p2Scope : LegalModel (List NvArt32p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 32) "2"
+    "需要实施手术、特殊检查、特殊治疗的，医疗卫生人员应当及时向患者说明医疗风险、替代医疗方案等情况，并取得其同意；不能或者不宜向患者说明的，应当向患者的近亲属说明，并取得其同意。法律另有规定的，依照其规定。").literalModel
+    "对应第32条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt32p2Mapping : LegalModel.EnumerationMapping nvArt32p2Scope :=
+  nvArt32p2Scope.mapSingle "需要实施手术、特殊检查、特殊治疗的，医疗卫生人员应当及时向患者说明医疗风险、替代医疗方案等情况，并取得其同意；不能或者不宜向患者说明的，应当向患者的近亲属说明，并取得其同意。法律另有规定的，依照其规定。"
+
+@[norm_projection] def nvArt32p2Projection :
+    LegalModel.EnumerationProjection nvArt32p2Scope :=
+  nvArt32p2Mapping.statement .duty "医疗卫生人员"
+    (decode := nvArt32p2Mapping.decodeExact
+      "及时向患者说明医疗风险、替代医疗方案等情况，并取得其同意"
+      "需要实施手术、特殊检查、特殊治疗的，医疗卫生人员应当及时向患者说明医疗风险、替代医疗方案等情况，并取得其同意；不能或者不宜向患者说明的，应当向患者的近亲属说明，并取得其同意。法律另有规定的，依照其规定。")
+    (prerequisites := ["需要实施手术、特殊检查、特殊治疗"])
+    (exceptions := ["不能或者不宜向患者说明的，应当向患者的近亲属说明，并取得其同意", "法律另有规定的，依照其规定"])
+
+/-- 第32条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt32p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt32p3Scope : LegalModel (List NvArt32p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 32) "3"
+    "开展药物、医疗器械临床试验和其他医学研究应当遵守医学伦理规范，依法通过伦理审查，取得知情同意。").literalModel
+    "对应第32条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt32p3Mapping : LegalModel.EnumerationMapping nvArt32p3Scope :=
+  nvArt32p3Scope.mapSingle "开展药物、医疗器械临床试验和其他医学研究应当遵守医学伦理规范，依法通过伦理审查，取得知情同意。"
+
+@[norm_projection] def nvArt32p3Projection :
+    LegalModel.EnumerationProjection nvArt32p3Scope :=
+  nvArt32p3Mapping.statement .duty "开展药物、医疗器械临床试验和其他医学研究的机构或人员"
+    (decode := nvArt32p3Mapping.decodeExact
+      "遵守医学伦理规范，依法通过伦理审查，取得知情同意"
+      "开展药物、医疗器械临床试验和其他医学研究应当遵守医学伦理规范，依法通过伦理审查，取得知情同意。")
+
+/-- 第35条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt35p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt35p1Scope : LegalModel (List NvArt35p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 35) "1"
+    "基层医疗卫生机构主要提供预防、保健、健康教育、疾病管理，为居民建立健康档案，常见病、多发病的诊疗以及部分疾病的康复、护理，接收医院转诊患者，向医院转诊超出自身服务能力的患者等基本医疗卫生服务。").literalModel
+    "对应第35条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt35p1Mapping : LegalModel.EnumerationMapping nvArt35p1Scope :=
+  nvArt35p1Scope.mapSingle "基层医疗卫生机构主要提供预防、保健、健康教育、疾病管理，为居民建立健康档案，常见病、多发病的诊疗以及部分疾病的康复、护理，接收医院转诊患者，向医院转诊超出自身服务能力的患者等基本医疗卫生服务。"
+
+@[norm_projection] def nvArt35p1Projection :
+    LegalModel.EnumerationProjection nvArt35p1Scope :=
+  nvArt35p1Mapping.statement .composition "基层医疗卫生机构"
+    (decode := nvArt35p1Mapping.decodeExact
+      "主要提供预防、保健、健康教育、疾病管理，为居民建立健康档案，常见病、多发病的诊疗以及部分疾病的康复、护理，接收医院转诊患者，向医院转诊超出自身服务能力的患者等基本医疗卫生服务"
+      "基层医疗卫生机构主要提供预防、保健、健康教育、疾病管理，为居民建立健康档案，常见病、多发病的诊疗以及部分疾病的康复、护理，接收医院转诊患者，向医院转诊超出自身服务能力的患者等基本医疗卫生服务。")
+
+/-- 第35条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt35p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt35p2Scope : LegalModel (List NvArt35p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 35) "2"
+    "医院主要提供疾病诊治，特别是急危重症和疑难病症的诊疗，突发事件医疗处置和救援以及健康教育等医疗卫生服务，并开展医学教育、医疗卫生人员培训、医学科学研究和对基层医疗卫生机构的业务指导等工作。").literalModel
+    "对应第35条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt35p2Mapping : LegalModel.EnumerationMapping nvArt35p2Scope :=
+  nvArt35p2Scope.mapSingle "医院主要提供疾病诊治，特别是急危重症和疑难病症的诊疗，突发事件医疗处置和救援以及健康教育等医疗卫生服务，并开展医学教育、医疗卫生人员培训、医学科学研究和对基层医疗卫生机构的业务指导等工作。"
+
+@[norm_projection] def nvArt35p2Projection :
+    LegalModel.EnumerationProjection nvArt35p2Scope :=
+  nvArt35p2Mapping.statement .composition "医院"
+    (decode := nvArt35p2Mapping.decodeExact
+      "主要提供疾病诊治，特别是急危重症和疑难病症的诊疗，突发事件医疗处置和救援以及健康教育等医疗卫生服务，并开展医学教育、医疗卫生人员培训、医学科学研究和对基层医疗卫生机构的业务指导等工作"
+      "医院主要提供疾病诊治，特别是急危重症和疑难病症的诊疗，突发事件医疗处置和救援以及健康教育等医疗卫生服务，并开展医学教育、医疗卫生人员培训、医学科学研究和对基层医疗卫生机构的业务指导等工作。")
+
+/-- 第35条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt35p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt35p3Scope : LegalModel (List NvArt35p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 35) "3"
+    "专业公共卫生机构主要提供传染病、慢性非传染性疾病、职业病、地方病等疾病预防控制和健康教育、妇幼保健、精神卫生、院前急救、采供血、食品安全风险监测评估、出生缺陷防治等公共卫生服务。").literalModel
+    "对应第35条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt35p3Mapping : LegalModel.EnumerationMapping nvArt35p3Scope :=
+  nvArt35p3Scope.mapSingle "专业公共卫生机构主要提供传染病、慢性非传染性疾病、职业病、地方病等疾病预防控制和健康教育、妇幼保健、精神卫生、院前急救、采供血、食品安全风险监测评估、出生缺陷防治等公共卫生服务。"
+
+@[norm_projection] def nvArt35p3Projection :
+    LegalModel.EnumerationProjection nvArt35p3Scope :=
+  nvArt35p3Mapping.statement .composition "专业公共卫生机构"
+    (decode := nvArt35p3Mapping.decodeExact
+      "主要提供传染病、慢性非传染性疾病、职业病、地方病等疾病预防控制和健康教育、妇幼保健、精神卫生、院前急救、采供血、食品安全风险监测评估、出生缺陷防治等公共卫生服务"
+      "专业公共卫生机构主要提供传染病、慢性非传染性疾病、职业病、地方病等疾病预防控制和健康教育、妇幼保健、精神卫生、院前急救、采供血、食品安全风险监测评估、出生缺陷防治等公共卫生服务。")
+
+/-- 第38条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt38p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p1Scope : LegalModel (List NvArt38p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "1"
+    "举办医疗机构，应当具备下列条件，按照国家有关规定办理审批或者备案手续：").literalModel
+    "对应第38条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt38p1Mapping : LegalModel.EnumerationMapping nvArt38p1Scope :=
+  nvArt38p1Scope.mapSingle "举办医疗机构，应当具备下列条件，按照国家有关规定办理审批或者备案手续："
+
+@[norm_projection] def nvArt38p1Projection :
+    LegalModel.EnumerationProjection nvArt38p1Scope :=
+  nvArt38p1Mapping.statement .duty "举办医疗机构的单位或个人"
+    (decode := nvArt38p1Mapping.decodeExact
+      "具备法定条件，按照国家有关规定办理审批或者备案手续"
+      "举办医疗机构，应当具备下列条件，按照国家有关规定办理审批或者备案手续：")
+    (prerequisites := ["举办医疗机构"])
+
+/-- 第38条第2款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt38p2aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p2aScope : LegalModel (List NvArt38p2aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "2"
+    "医疗机构依法取得执业许可证。").literalModel
+    "对应第38条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt38p2aMapping : LegalModel.EnumerationMapping nvArt38p2aScope :=
+  nvArt38p2aScope.mapSingle "医疗机构依法取得执业许可证。"
+
+@[norm_projection] def nvArt38p2aProjection :
+    LegalModel.EnumerationProjection nvArt38p2aScope :=
+  nvArt38p2aMapping.statement .permission "医疗机构"
+    (decode := nvArt38p2aMapping.decodeExact
+      "依法取得执业许可证"
+      "医疗机构依法取得执业许可证。")
+    (prerequisites := ["依法申请"])
+
+/-- 第38条第2款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt38p2bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p2bScope : LegalModel (List NvArt38p2bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "2"
+    "禁止伪造、变造、买卖、出租、出借医疗机构执业许可证。").literalModel
+    "对应第38条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt38p2bMapping : LegalModel.EnumerationMapping nvArt38p2bScope :=
+  nvArt38p2bScope.mapSingle "禁止伪造、变造、买卖、出租、出借医疗机构执业许可证。"
+
+@[norm_projection] def nvArt38p2bProjection :
+    LegalModel.EnumerationProjection nvArt38p2bScope :=
+  nvArt38p2bMapping.statement .prohibition "任何组织或个人"
+    (decode := nvArt38p2bMapping.decodeExact
+      "禁止伪造、变造、买卖、出租、出借医疗机构执业许可证"
+      "禁止伪造、变造、买卖、出租、出借医疗机构执业许可证。")
+
+/-- 第38条第3款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt38p3Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt38p3Scope : LegalModel (List NvArt38p3Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 38) "3"
+    "各级各类医疗卫生机构的具体条件和配置应当符合国务院卫生健康主管部门制定的医疗卫生机构标准。").literalModel
+    "对应第38条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt38p3Mapping : LegalModel.EnumerationMapping nvArt38p3Scope :=
+  nvArt38p3Scope.mapSingle "各级各类医疗卫生机构的具体条件和配置应当符合国务院卫生健康主管部门制定的医疗卫生机构标准。"
+
+@[norm_projection] def nvArt38p3Projection :
+    LegalModel.EnumerationProjection nvArt38p3Scope :=
+  nvArt38p3Mapping.statement .duty "各级各类医疗卫生机构"
+    (decode := nvArt38p3Mapping.decodeExact
+      "具体条件和配置应当符合国务院卫生健康主管部门制定的医疗卫生机构标准"
+      "各级各类医疗卫生机构的具体条件和配置应当符合国务院卫生健康主管部门制定的医疗卫生机构标准。")
+
+/-- 第41条第1款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt41p1Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt41p1Scope : LegalModel (List NvArt41p1Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 41) "1"
+    "国家采取多种措施，鼓励和引导社会力量依法举办医疗卫生机构，支持和规范社会力量举办的医疗卫生机构与政府举办的医疗卫生机构开展多种类型的医疗业务、学科建设、人才培养等合作。").literalModel
+    "对应第41条第1款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt41p1Mapping : LegalModel.EnumerationMapping nvArt41p1Scope :=
+  nvArt41p1Scope.mapSingle "国家采取多种措施，鼓励和引导社会力量依法举办医疗卫生机构，支持和规范社会力量举办的医疗卫生机构与政府举办的医疗卫生机构开展多种类型的医疗业务、学科建设、人才培养等合作。"
+
+@[norm_projection] def nvArt41p1Projection :
+    LegalModel.EnumerationProjection nvArt41p1Scope :=
+  nvArt41p1Mapping.statement .purpose "国家"
+    (decode := nvArt41p1Mapping.decodeExact
+      "采取多种措施，鼓励和引导社会力量依法举办医疗卫生机构，支持和规范社会力量举办的医疗卫生机构与政府举办的医疗卫生机构开展多种类型的医疗业务、学科建设、人才培养等合作"
+      "国家采取多种措施，鼓励和引导社会力量依法举办医疗卫生机构，支持和规范社会力量举办的医疗卫生机构与政府举办的医疗卫生机构开展多种类型的医疗业务、学科建设、人才培养等合作。")
+
+/-- 第41条第2款规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt41p2Clause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt41p2Scope : LegalModel (List NvArt41p2Clause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 41) "2"
+    "社会力量举办的医疗卫生机构在基本医疗保险定点、重点专科建设、科研教学、等级评审、特定医疗技术准入、医疗卫生人员职称评定等方面享有与政府举办的医疗卫生机构同等的权利。").literalModel
+    "对应第41条第2款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt41p2Mapping : LegalModel.EnumerationMapping nvArt41p2Scope :=
+  nvArt41p2Scope.mapSingle "社会力量举办的医疗卫生机构在基本医疗保险定点、重点专科建设、科研教学、等级评审、特定医疗技术准入、医疗卫生人员职称评定等方面享有与政府举办的医疗卫生机构同等的权利。"
+
+@[norm_projection] def nvArt41p2Projection :
+    LegalModel.EnumerationProjection nvArt41p2Scope :=
+  nvArt41p2Mapping.statement .right "社会力量举办的医疗卫生机构"
+    (decode := nvArt41p2Mapping.decodeExact
+      "在基本医疗保险定点、重点专科建设、科研教学、等级评审、特定医疗技术准入、医疗卫生人员职称评定等方面享有与政府举办的医疗卫生机构同等的权利"
+      "社会力量举办的医疗卫生机构在基本医疗保险定点、重点专科建设、科研教学、等级评审、特定医疗技术准入、医疗卫生人员职称评定等方面享有与政府举办的医疗卫生机构同等的权利。")
+
+/-- 第41条第3款第1项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt41p3aClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt41p3aScope : LegalModel (List NvArt41p3aClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 41) "3"
+    "社会力量可以选择设立非营利性或者营利性医疗卫生机构。").literalModel
+    "对应第41条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt41p3aMapping : LegalModel.EnumerationMapping nvArt41p3aScope :=
+  nvArt41p3aScope.mapSingle "社会力量可以选择设立非营利性或者营利性医疗卫生机构。"
+
+@[norm_projection] def nvArt41p3aProjection :
+    LegalModel.EnumerationProjection nvArt41p3aScope :=
+  nvArt41p3aMapping.statement .permission "社会力量"
+    (decode := nvArt41p3aMapping.decodeExact
+      "可以选择设立非营利性或者营利性医疗卫生机构"
+      "社会力量可以选择设立非营利性或者营利性医疗卫生机构。")
+
+/-- 第41条第3款第2项规范投影。 -/
+@[legal_model, legal_non_action] inductive NvArt41p3bClause where
+  | clause
+  deriving DecidableEq, Repr
+
+@[legal_model] def nvArt41p3bScope : LegalModel (List NvArt41p3bClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_071", "2019-12-28"⟩ (.ordinary 41) "3"
+    "社会力量举办的非营利性医疗卫生机构按照规定享受与政府举办的医疗卫生机构同等的税收、财政补助、用地、用水、用电、用气、用热等政策，并依法接受监督管理。").literalModel
+    "对应第41条第3款原文规范对照。"
+    "逐条原文—规则机器核验投影。"
+    [.clause]
+
+@[legal_model] def nvArt41p3bMapping : LegalModel.EnumerationMapping nvArt41p3bScope :=
+  nvArt41p3bScope.mapSingle "社会力量举办的非营利性医疗卫生机构按照规定享受与政府举办的医疗卫生机构同等的税收、财政补助、用地、用水、用电、用气、用热等政策，并依法接受监督管理。"
+
+@[norm_projection] def nvArt41p3bProjection :
+    LegalModel.EnumerationProjection nvArt41p3bScope :=
+  nvArt41p3bMapping.statement .right "社会力量举办的非营利性医疗卫生机构"
+    (decode := nvArt41p3bMapping.decodeExact
+      "按照规定享受与政府举办的医疗卫生机构同等的税收、财政补助、用地、用水、用电、用气、用热等政策，并依法接受监督管理"
+      "社会力量举办的非营利性医疗卫生机构按照规定享受与政府举办的医疗卫生机构同等的税收、财政补助、用地、用水、用电、用气、用热等政策，并依法接受监督管理。")
+    (prerequisites := ["按照规定"])
 
 end CnLaw.Semantics.BasicHealthcare.CareAccess

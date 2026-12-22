@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.IndependentPowers
 
 /-!
@@ -383,5 +384,440 @@ example :
 
 example : employerRefs.referent .group =
     some (.organizationType Constitution.IndependentPowers.socialGroupType) := rfl
+
+/-! ### 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive ParticipationClause where
+  | art2Para1Definition
+  | art2Para2Categories
+  | art2Para3StandardByStateCouncil
+  | art32Para1ConcentratedEmployment
+  | art33Para1QuotaSystem
+  | art33Para2QuotaDuty
+  | art33Para2ShortfallObligation
+  | art33Para2ExceedEncouragement
+  | art33Para3MeasuresByStateCouncil
+  | art36Para1TaxAndSupport
+  | art36Para1FeeExemption
+  | art36Para2DedicatedProducts
+  | art36Para3GovProcurement
+  | art36Para4PublicWelfarePosts
+  | art36Para5BusinessLicensePriority
+  | art36Para6RuralProductionHelp
+  | art38Para1PropertyAutonomy
+  | art38Para2AntiDiscrimination
+  | art38Para3WorkplaceAccommodation
+  | art38Para4BlindMassageProtection
+  | art54Para1AccessibleInfo
+  | art54Para2PublicInfoAccess
+  | art54Para3TechProducts
+  | art54Para4BlindExamSupport
+  | art56Para1ElectionFacilitation
+  | art64Para1CorrectionOrder
+  | art64Para1WorkerLawsuit
+  deriving DecidableEq
+
+@[legal_model] def art2Para1Model : LegalModel (List ParticipationClause) :=
+  definitionTest.reading.source.literalModel
+    "界定残疾人的法定概念。"
+    "仅核对第 2 条第 1 款。"
+    [.art2Para1Definition]
+@[legal_model] def art2Para1Map : LegalModel.EnumerationMapping art2Para1Model :=
+  art2Para1Model.mapSingleExplicit
+    "残疾人是指在心理、生理、人体结构上，某种组织、功能丧失或者不正常，全部或者部分丧失以正常方式从事某种活动能力的人"
+    [.art2Para1Definition]
+@[norm_projection] def art2Para1Projection : LegalModel.EnumerationProjection art2Para1Model :=
+  art2Para1Map.statement .composition "残疾人"
+    (decode := art2Para1Map.decodeExact
+      "指在心理、生理、人体结构上，某种组织、功能丧失或者不正常，全部或者部分丧失以正常方式从事某种活动能力的人"
+      "残疾人是指在心理、生理、人体结构上，某种组织、功能丧失或者不正常，全部或者部分丧失以正常方式从事某种活动能力的人")
+
+@[legal_model] def art2Para2Model : LegalModel (List ParticipationClause) :=
+  categories.reading.source.literalModel
+    "列举残疾人的八类法定残疾类别。"
+    "仅核对第 2 条第 2 款。"
+    [.art2Para2Categories]
+@[legal_model] def art2Para2Map : LegalModel.EnumerationMapping art2Para2Model :=
+  art2Para2Model.mapSingleExplicit
+    "残疾人包括视力残疾、听力残疾、言语残疾、肢体残疾、智力残疾、精神残疾、多重残疾和其他残疾的人"
+    [.art2Para2Categories]
+@[norm_projection] def art2Para2Projection : LegalModel.EnumerationProjection art2Para2Model :=
+  art2Para2Map.statement .composition "残疾人"
+    (decode := art2Para2Map.decodeExact
+      "包括视力残疾、听力残疾、言语残疾、肢体残疾、智力残疾、精神残疾、多重残疾和其他残疾的人"
+      "残疾人包括视力残疾、听力残疾、言语残疾、肢体残疾、智力残疾、精神残疾、多重残疾和其他残疾的人")
+
+@[legal_model] def art2Para3Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 2 "3"
+    "残疾标准由国务院规定。").literalModel
+    "残疾标准由国务院规定。"
+    "仅核对第 2 条第 3 款。"
+    [.art2Para3StandardByStateCouncil]
+@[legal_model] def art2Para3Map : LegalModel.EnumerationMapping art2Para3Model :=
+  art2Para3Model.mapSingleExplicit "残疾标准由国务院规定" [.art2Para3StandardByStateCouncil]
+@[norm_projection] def art2Para3Projection : LegalModel.EnumerationProjection art2Para3Model :=
+  art2Para3Map.statement .authority "国务院"
+    (decode := art2Para3Map.decodeExact
+      "规定残疾标准"
+      "残疾标准由国务院规定")
+
+@[legal_model] def art32Para1Model : LegalModel (List ParticipationClause) :=
+  placement.reading.source.literalModel
+    "政府和社会举办三类福利性单位集中安排残疾人就业。"
+    "仅核对第 32 条第 1 款。"
+    [.art32Para1ConcentratedEmployment]
+@[legal_model] def art32Para1Map : LegalModel.EnumerationMapping art32Para1Model :=
+  art32Para1Model.mapSingleExplicit
+    "政府和社会举办残疾人福利企业、盲人按摩机构和其他福利性单位，集中安排残疾人就业"
+    [.art32Para1ConcentratedEmployment]
+@[norm_projection] def art32Para1Projection : LegalModel.EnumerationProjection art32Para1Model :=
+  art32Para1Map.statement .duty "政府和社会"
+    (decode := art32Para1Map.decodeExact
+      "举办残疾人福利企业、盲人按摩机构和其他福利性单位，集中安排残疾人就业"
+      "政府和社会举办残疾人福利企业、盲人按摩机构和其他福利性单位，集中安排残疾人就业")
+
+@[legal_model] def art33Para1Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 33 "1"
+    "国家实行按比例安排残疾人就业制度。").literalModel
+    "国家实行按比例安排残疾人就业制度。"
+    "仅核对第 33 条第 1 款。"
+    [.art33Para1QuotaSystem]
+@[legal_model] def art33Para1Map : LegalModel.EnumerationMapping art33Para1Model :=
+  art33Para1Model.mapSingleExplicit "国家实行按比例安排残疾人就业制度" [.art33Para1QuotaSystem]
+@[norm_projection] def art33Para1Projection : LegalModel.EnumerationProjection art33Para1Model :=
+  art33Para1Map.statement .procedure "国家"
+    (decode := art33Para1Map.decodeExact
+      "实行按比例安排残疾人就业制度"
+      "国家实行按比例安排残疾人就业制度")
+
+@[legal_model] def art33Para2DutyModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 33 "2"
+    "国家机关、社会团体、企业事业单位、民办非企业单位应当按照规定的比例安排残疾人就业，并为其选择适当的工种和岗位。").literalModel
+    "列明四类用人单位按规定比例安排残疾人就业并选择适当工种和岗位。"
+    "仅核对第 33 条第 2 款第 1 句。"
+    [.art33Para2QuotaDuty]
+@[legal_model] def art33Para2DutyMap : LegalModel.EnumerationMapping art33Para2DutyModel :=
+  art33Para2DutyModel.mapSingleExplicit
+    "国家机关、社会团体、企业事业单位、民办非企业单位应当按照规定的比例安排残疾人就业，并为其选择适当的工种和岗位"
+    [.art33Para2QuotaDuty]
+@[norm_projection] def art33Para2DutyProjection : LegalModel.EnumerationProjection art33Para2DutyModel :=
+  art33Para2DutyMap.statement .duty "国家机关、社会团体、企业事业单位、民办非企业单位"
+    (decode := art33Para2DutyMap.decodeExact
+      "按照规定的比例安排残疾人就业，并为其选择适当的工种和岗位"
+      "国家机关、社会团体、企业事业单位、民办非企业单位应当按照规定的比例安排残疾人就业，并为其选择适当的工种和岗位")
+
+@[legal_model] def art33Para2ShortfallModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 33 "2"
+    "达不到规定比例的，按照国家有关规定履行保障残疾人就业义务。").literalModel
+    "达不到规定比例的按国家有关规定履行保障残疾人就业义务。"
+    "仅核对第 33 条第 2 款第 2 句。"
+    [.art33Para2ShortfallObligation]
+@[legal_model] def art33Para2ShortfallMap : LegalModel.EnumerationMapping art33Para2ShortfallModel :=
+  art33Para2ShortfallModel.mapSingleExplicit "达不到规定比例的，按照国家有关规定履行保障残疾人就业义务" [.art33Para2ShortfallObligation]
+@[norm_projection] def art33Para2ShortfallProjection : LegalModel.EnumerationProjection art33Para2ShortfallModel :=
+  art33Para2ShortfallMap.statement .duty "达不到规定比例的用人单位"
+    (decode := art33Para2ShortfallMap.decodeExact
+      "按照国家有关规定履行保障残疾人就业义务"
+      "达不到规定比例的，按照国家有关规定履行保障残疾人就业义务")
+    (prerequisites := ["用人单位安排残疾人就业达不到规定比例"])
+
+@[legal_model] def art33Para2ExceedModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 33 "2"
+    "国家鼓励用人单位超过规定比例安排残疾人就业。").literalModel
+    "国家鼓励用人单位超过规定比例安排残疾人就业。"
+    "仅核对第 33 条第 2 款第 3 句。"
+    [.art33Para2ExceedEncouragement]
+@[legal_model] def art33Para2ExceedMap : LegalModel.EnumerationMapping art33Para2ExceedModel :=
+  art33Para2ExceedModel.mapSingleExplicit "国家鼓励用人单位超过规定比例安排残疾人就业" [.art33Para2ExceedEncouragement]
+@[norm_projection] def art33Para2ExceedProjection : LegalModel.EnumerationProjection art33Para2ExceedModel :=
+  art33Para2ExceedMap.statement .permission "用人单位"
+    (decode := art33Para2ExceedMap.decodeExact
+      "超过规定比例安排残疾人就业（国家鼓励）"
+      "国家鼓励用人单位超过规定比例安排残疾人就业")
+
+@[legal_model] def art33Para3Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 33 "3"
+    "残疾人就业的具体办法由国务院规定。").literalModel
+    "残疾人就业的具体办法由国务院规定。"
+    "仅核对第 33 条第 3 款。"
+    [.art33Para3MeasuresByStateCouncil]
+@[legal_model] def art33Para3Map : LegalModel.EnumerationMapping art33Para3Model :=
+  art33Para3Model.mapSingleExplicit "残疾人就业的具体办法由国务院规定" [.art33Para3MeasuresByStateCouncil]
+@[norm_projection] def art33Para3Projection : LegalModel.EnumerationProjection art33Para3Model :=
+  art33Para3Map.statement .procedure "国务院"
+    (decode := art33Para3Map.decodeExact
+      "规定残疾人就业的具体办法"
+      "残疾人就业的具体办法由国务院规定")
+
+@[legal_model] def art36Para1TaxModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "1"
+    "国家对安排残疾人就业达到、超过规定比例或者集中安排残疾人就业的用人单位和从事个体经营的残疾人，依法给予税收优惠，并在生产、经营、技术、资金、物资、场地等方面给予扶持。").literalModel
+    "符合条件的用人单位及个体经营残疾人依法享受税收优惠和生产经营扶持。"
+    "仅核对第 36 条第 1 款第 1 句。"
+    [.art36Para1TaxAndSupport]
+@[legal_model] def art36Para1TaxMap : LegalModel.EnumerationMapping art36Para1TaxModel :=
+  art36Para1TaxModel.mapSingleExplicit
+    "国家对安排残疾人就业达到、超过规定比例或者集中安排残疾人就业的用人单位和从事个体经营的残疾人，依法给予税收优惠，并在生产、经营、技术、资金、物资、场地等方面给予扶持"
+    [.art36Para1TaxAndSupport]
+@[norm_projection] def art36Para1TaxProjection : LegalModel.EnumerationProjection art36Para1TaxModel :=
+  art36Para1TaxMap.statement .right "安排残疾人就业达到、超过规定比例或者集中安排残疾人就业的用人单位和从事个体经营的残疾人"
+    (decode := art36Para1TaxMap.decodeExact
+      "依法享受税收优惠，并在生产、经营、技术、资金、物资、场地等方面获得扶持"
+      "国家对安排残疾人就业达到、超过规定比例或者集中安排残疾人就业的用人单位和从事个体经营的残疾人，依法给予税收优惠，并在生产、经营、技术、资金、物资、场地等方面给予扶持")
+    (prerequisites := ["用人单位安排残疾人就业达到、超过规定比例或者集中安排残疾人就业，或者残疾人从事个体经营"])
+
+@[legal_model] def art36Para1FeeModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "1"
+    "国家对从事个体经营的残疾人，免除行政事业性收费。").literalModel
+    "从事个体经营的残疾人免除行政事业性收费。"
+    "仅核对第 36 条第 1 款第 2 句。"
+    [.art36Para1FeeExemption]
+@[legal_model] def art36Para1FeeMap : LegalModel.EnumerationMapping art36Para1FeeModel :=
+  art36Para1FeeModel.mapSingleExplicit "国家对从事个体经营的残疾人，免除行政事业性收费" [.art36Para1FeeExemption]
+@[norm_projection] def art36Para1FeeProjection : LegalModel.EnumerationProjection art36Para1FeeModel :=
+  art36Para1FeeMap.statement .exemption "从事个体经营的残疾人"
+    (decode := art36Para1FeeMap.decodeExact
+      "免除行政事业性收费"
+      "国家对从事个体经营的残疾人，免除行政事业性收费")
+    (prerequisites := ["残疾人从事个体经营"])
+
+@[legal_model] def art36Para2Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "2"
+    "县级以上地方人民政府及其有关部门应当确定适合残疾人生产、经营的产品、项目，优先安排残疾人福利性单位生产或者经营，并根据残疾人福利性单位的生产特点确定某些产品由其专产。").literalModel
+    "县级以上地方人民政府及其有关部门优先安排适合残疾人生产经营的产品项目及专产。"
+    "仅核对第 36 条第 2 款。"
+    [.art36Para2DedicatedProducts]
+@[legal_model] def art36Para2Map : LegalModel.EnumerationMapping art36Para2Model :=
+  art36Para2Model.mapSingleExplicit
+    "县级以上地方人民政府及其有关部门应当确定适合残疾人生产、经营的产品、项目，优先安排残疾人福利性单位生产或者经营，并根据残疾人福利性单位的生产特点确定某些产品由其专产"
+    [.art36Para2DedicatedProducts]
+@[norm_projection] def art36Para2Projection : LegalModel.EnumerationProjection art36Para2Model :=
+  art36Para2Map.statement .duty "县级以上地方人民政府及其有关部门"
+    (decode := art36Para2Map.decodeExact
+      "确定适合残疾人生产、经营的产品、项目，优先安排残疾人福利性单位生产或者经营，并根据残疾人福利性单位的生产特点确定某些产品由其专产"
+      "县级以上地方人民政府及其有关部门应当确定适合残疾人生产、经营的产品、项目，优先安排残疾人福利性单位生产或者经营，并根据残疾人福利性单位的生产特点确定某些产品由其专产")
+
+@[legal_model] def art36Para3Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "3"
+    "政府采购，在同等条件下应当优先购买残疾人福利性单位的产品或者服务。").literalModel
+    "政府采购在同等条件下优先购买残疾人福利性单位的产品或者服务。"
+    "仅核对第 36 条第 3 款。"
+    [.art36Para3GovProcurement]
+@[legal_model] def art36Para3Map : LegalModel.EnumerationMapping art36Para3Model :=
+  art36Para3Model.mapSingleExplicit "政府采购，在同等条件下应当优先购买残疾人福利性单位的产品或者服务" [.art36Para3GovProcurement]
+@[norm_projection] def art36Para3Projection : LegalModel.EnumerationProjection art36Para3Model :=
+  art36Para3Map.statement .duty "政府采购部门"
+    (decode := art36Para3Map.decodeExact
+      "在同等条件下优先购买残疾人福利性单位的产品或者服务"
+      "政府采购，在同等条件下应当优先购买残疾人福利性单位的产品或者服务")
+    (prerequisites := ["政府采购中残疾人福利性单位的产品或者服务与其他供应商条件同等"])
+
+@[legal_model] def art36Para4Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "4"
+    "地方各级人民政府应当开发适合残疾人就业的公益性岗位。").literalModel
+    "地方各级人民政府开发适合残疾人就业的公益性岗位。"
+    "仅核对第 36 条第 4 款。"
+    [.art36Para4PublicWelfarePosts]
+@[legal_model] def art36Para4Map : LegalModel.EnumerationMapping art36Para4Model :=
+  art36Para4Model.mapSingleExplicit "地方各级人民政府应当开发适合残疾人就业的公益性岗位" [.art36Para4PublicWelfarePosts]
+@[norm_projection] def art36Para4Projection : LegalModel.EnumerationProjection art36Para4Model :=
+  art36Para4Map.statement .duty "地方各级人民政府"
+    (decode := art36Para4Map.decodeExact
+      "开发适合残疾人就业的公益性岗位"
+      "地方各级人民政府应当开发适合残疾人就业的公益性岗位")
+
+@[legal_model] def art36Para5Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "5"
+    "对申请从事个体经营的残疾人，有关部门应当优先核发营业执照。").literalModel
+    "有关部门对申请从事个体经营的残疾人优先核发营业执照。"
+    "仅核对第 36 条第 5 款。"
+    [.art36Para5BusinessLicensePriority]
+@[legal_model] def art36Para5Map : LegalModel.EnumerationMapping art36Para5Model :=
+  art36Para5Model.mapSingleExplicit "对申请从事个体经营的残疾人，有关部门应当优先核发营业执照" [.art36Para5BusinessLicensePriority]
+@[norm_projection] def art36Para5Projection : LegalModel.EnumerationProjection art36Para5Model :=
+  art36Para5Map.statement .duty "有关部门"
+    (decode := art36Para5Map.decodeExact
+      "对申请从事个体经营的残疾人优先核发营业执照"
+      "对申请从事个体经营的残疾人，有关部门应当优先核发营业执照")
+    (prerequisites := ["残疾人申请从事个体经营"])
+
+@[legal_model] def art36Para6Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 36 "6"
+    "对从事各类生产劳动的农村残疾人，有关部门应当在生产服务、技术指导、农用物资供应、农副产品购销和信贷等方面，给予帮助。").literalModel
+    "有关部门对从事生产劳动的农村残疾人在生产服务与信贷等方面给予帮助。"
+    "仅核对第 36 条第 6 款。"
+    [.art36Para6RuralProductionHelp]
+@[legal_model] def art36Para6Map : LegalModel.EnumerationMapping art36Para6Model :=
+  art36Para6Model.mapSingleExplicit
+    "对从事各类生产劳动的农村残疾人，有关部门应当在生产服务、技术指导、农用物资供应、农副产品购销和信贷等方面，给予帮助"
+    [.art36Para6RuralProductionHelp]
+@[norm_projection] def art36Para6Projection : LegalModel.EnumerationProjection art36Para6Model :=
+  art36Para6Map.statement .duty "有关部门"
+    (decode := art36Para6Map.decodeExact
+      "对从事各类生产劳动的农村残疾人在生产服务、技术指导、农用物资供应、农副产品购销和信贷等方面给予帮助"
+      "对从事各类生产劳动的农村残疾人，有关部门应当在生产服务、技术指导、农用物资供应、农副产品购销和信贷等方面，给予帮助")
+    (prerequisites := ["农村残疾人从事各类生产劳动"])
+
+@[legal_model] def art38Para1Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 38 "1"
+    "国家保护残疾人福利性单位的财产所有权和经营自主权，其合法权益不受侵犯。").literalModel
+    "国家保护残疾人福利性单位的财产所有权和经营自主权。"
+    "仅核对第 38 条第 1 款。"
+    [.art38Para1PropertyAutonomy]
+@[legal_model] def art38Para1Map : LegalModel.EnumerationMapping art38Para1Model :=
+  art38Para1Model.mapSingleExplicit "国家保护残疾人福利性单位的财产所有权和经营自主权，其合法权益不受侵犯" [.art38Para1PropertyAutonomy]
+@[norm_projection] def art38Para1Projection : LegalModel.EnumerationProjection art38Para1Model :=
+  art38Para1Map.statement .duty "国家"
+    (decode := art38Para1Map.decodeExact
+      "保护残疾人福利性单位的财产所有权和经营自主权，其合法权益不受侵犯"
+      "国家保护残疾人福利性单位的财产所有权和经营自主权，其合法权益不受侵犯")
+
+@[legal_model] def art38Para2Model : LegalModel (List ParticipationClause) :=
+  breach.reading.source.literalModel
+    "在职工招用、转正、晋级、职称评定、劳动报酬、生活福利、休息休假、社会保险等方面不得歧视残疾人。"
+    "仅核对第 38 条第 2 款。"
+    [.art38Para2AntiDiscrimination]
+@[legal_model] def art38Para2Map : LegalModel.EnumerationMapping art38Para2Model :=
+  art38Para2Model.mapSingleExplicit
+    "在职工的招用、转正、晋级、职称评定、劳动报酬、生活福利、休息休假、社会保险等方面，不得歧视残疾人"
+    [.art38Para2AntiDiscrimination]
+@[norm_projection] def art38Para2Projection : LegalModel.EnumerationProjection art38Para2Model :=
+  art38Para2Map.statement .prohibition "任何单位"
+    (decode := art38Para2Map.decodeExact
+      "在职工的招用、转正、晋级、职称评定、劳动报酬、生活福利、休息休假、社会保险等方面歧视残疾人"
+      "在职工的招用、转正、晋级、职称评定、劳动报酬、生活福利、休息休假、社会保险等方面，不得歧视残疾人")
+
+@[legal_model] def art38Para3Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 38 "3"
+    "残疾职工所在单位应当根据残疾职工的特点，提供适当的劳动条件和劳动保护，并根据实际需要对劳动场所、劳动设备和生活设施进行改造。").literalModel
+    "残疾职工所在单位提供适当劳动条件保护并根据需要进行设施改造。"
+    "仅核对第 38 条第 3 款。"
+    [.art38Para3WorkplaceAccommodation]
+@[legal_model] def art38Para3Map : LegalModel.EnumerationMapping art38Para3Model :=
+  art38Para3Model.mapSingleExplicit
+    "残疾职工所在单位应当根据残疾职工的特点，提供适当的劳动条件和劳动保护，并根据实际需要对劳动场所、劳动设备和生活设施进行改造"
+    [.art38Para3WorkplaceAccommodation]
+@[norm_projection] def art38Para3Projection : LegalModel.EnumerationProjection art38Para3Model :=
+  art38Para3Map.statement .duty "残疾职工所在单位"
+    (decode := art38Para3Map.decodeExact
+      "根据残疾职工的特点，提供适当的劳动条件和劳动保护，并根据实际需要对劳动场所、劳动设备和生活设施进行改造"
+      "残疾职工所在单位应当根据残疾职工的特点，提供适当的劳动条件和劳动保护，并根据实际需要对劳动场所、劳动设备和生活设施进行改造")
+
+@[legal_model] def art38Para4Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 38 "4"
+    "国家采取措施，保障盲人保健和医疗按摩人员从业的合法权益。").literalModel
+    "国家采取措施保障盲人保健和医疗按摩人员从业的合法权益。"
+    "仅核对第 38 条第 4 款。"
+    [.art38Para4BlindMassageProtection]
+@[legal_model] def art38Para4Map : LegalModel.EnumerationMapping art38Para4Model :=
+  art38Para4Model.mapSingleExplicit "国家采取措施，保障盲人保健和医疗按摩人员从业的合法权益" [.art38Para4BlindMassageProtection]
+@[norm_projection] def art38Para4Projection : LegalModel.EnumerationProjection art38Para4Model :=
+  art38Para4Map.statement .duty "国家"
+    (decode := art38Para4Map.decodeExact
+      "采取措施，保障盲人保健和医疗按摩人员从业的合法权益"
+      "国家采取措施，保障盲人保健和医疗按摩人员从业的合法权益")
+
+@[legal_model] def art54Para1Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 54 "1"
+    "国家采取措施，为残疾人信息交流无障碍创造条件。").literalModel
+    "国家采取措施为残疾人信息交流无障碍创造条件。"
+    "仅核对第 54 条第 1 款。"
+    [.art54Para1AccessibleInfo]
+@[legal_model] def art54Para1Map : LegalModel.EnumerationMapping art54Para1Model :=
+  art54Para1Model.mapSingleExplicit "国家采取措施，为残疾人信息交流无障碍创造条件" [.art54Para1AccessibleInfo]
+@[norm_projection] def art54Para1Projection : LegalModel.EnumerationProjection art54Para1Model :=
+  art54Para1Map.statement .purpose "国家"
+    (decode := art54Para1Map.decodeExact
+      "采取措施，为残疾人信息交流无障碍创造条件"
+      "国家采取措施，为残疾人信息交流无障碍创造条件")
+
+@[legal_model] def art54Para2Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 54 "2"
+    "各级人民政府和有关部门应当采取措施，为残疾人获取公共信息提供便利。").literalModel
+    "各级人民政府和有关部门采取措施为残疾人获取公共信息提供便利。"
+    "仅核对第 54 条第 2 款。"
+    [.art54Para2PublicInfoAccess]
+@[legal_model] def art54Para2Map : LegalModel.EnumerationMapping art54Para2Model :=
+  art54Para2Model.mapSingleExplicit "各级人民政府和有关部门应当采取措施，为残疾人获取公共信息提供便利" [.art54Para2PublicInfoAccess]
+@[norm_projection] def art54Para2Projection : LegalModel.EnumerationProjection art54Para2Model :=
+  art54Para2Map.statement .duty "各级人民政府和有关部门"
+    (decode := art54Para2Map.decodeExact
+      "采取措施，为残疾人获取公共信息提供便利"
+      "各级人民政府和有关部门应当采取措施，为残疾人获取公共信息提供便利")
+
+@[legal_model] def art54Para3Model : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 54 "3"
+    "国家和社会研制、开发适合残疾人使用的信息交流技术和产品。").literalModel
+    "国家和社会研制、开发适合残疾人使用的信息交流技术和产品。"
+    "仅核对第 54 条第 3 款。"
+    [.art54Para3TechProducts]
+@[legal_model] def art54Para3Map : LegalModel.EnumerationMapping art54Para3Model :=
+  art54Para3Model.mapSingleExplicit "国家和社会研制、开发适合残疾人使用的信息交流技术和产品" [.art54Para3TechProducts]
+@[norm_projection] def art54Para3Projection : LegalModel.EnumerationProjection art54Para3Model :=
+  art54Para3Map.statement .purpose "国家和社会"
+    (decode := art54Para3Map.decodeExact
+      "研制、开发适合残疾人使用的信息交流技术和产品"
+      "国家和社会研制、开发适合残疾人使用的信息交流技术和产品")
+
+@[legal_model] def art54Para4Model : LegalModel (List ParticipationClause) :=
+  examAccess.reading.source.literalModel
+    "国家举办的列明三类考试有盲人参加时须提供盲文试卷、电子试卷或专门人员协助。"
+    "仅核对第 54 条第 4 款。"
+    [.art54Para4BlindExamSupport]
+@[legal_model] def art54Para4Map : LegalModel.EnumerationMapping art54Para4Model :=
+  art54Para4Model.mapSingleExplicit
+    "国家举办的各类升学考试、职业资格考试和任职考试，有盲人参加的，应当为盲人提供盲文试卷、电子试卷或者由专门的工作人员予以协助"
+    [.art54Para4BlindExamSupport]
+@[norm_projection] def art54Para4Projection : LegalModel.EnumerationProjection art54Para4Model :=
+  art54Para4Map.statement .duty "国家举办的各类升学考试、职业资格考试和任职考试的组织单位"
+    (decode := art54Para4Map.decodeExact
+      "为盲人提供盲文试卷、电子试卷或者由专门的工作人员予以协助"
+      "国家举办的各类升学考试、职业资格考试和任职考试，有盲人参加的，应当为盲人提供盲文试卷、电子试卷或者由专门的工作人员予以协助")
+    (prerequisites := ["有盲人参加考试"])
+
+@[legal_model] def art56Para1Model : LegalModel (List ParticipationClause) :=
+  ballot.reading.source.literalModel
+    "组织选举的部门为残疾人参加选举提供便利，有条件的为盲人提供盲文选票。"
+    "仅核对第 56 条第 1 款。"
+    [.art56Para1ElectionFacilitation]
+@[legal_model] def art56Para1Map : LegalModel.EnumerationMapping art56Para1Model :=
+  art56Para1Model.mapSingleExplicit
+    "组织选举的部门应当为残疾人参加选举提供便利；有条件的，应当为盲人提供盲文选票"
+    [.art56Para1ElectionFacilitation]
+@[norm_projection] def art56Para1Projection : LegalModel.EnumerationProjection art56Para1Model :=
+  art56Para1Map.statement .duty "组织选举的部门"
+    (decode := art56Para1Map.decodeExact
+      "为残疾人参加选举提供便利；有条件的，应当为盲人提供盲文选票"
+      "组织选举的部门应当为残疾人参加选举提供便利；有条件的，应当为盲人提供盲文选票")
+
+@[legal_model] def art64Para1OrderModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 64 "1"
+    "违反本法规定，在职工的招用等方面歧视残疾人的，由有关主管部门责令改正；").literalModel
+    "在职工招用等方面歧视残疾人的由有关主管部门责令改正。"
+    "仅核对第 64 条第 1 款第 1 分句。"
+    [.art64Para1CorrectionOrder]
+@[legal_model] def art64Para1OrderMap : LegalModel.EnumerationMapping art64Para1OrderModel :=
+  art64Para1OrderModel.mapSingleExplicit "违反本法规定，在职工的招用等方面歧视残疾人的，由有关主管部门责令改正" [.art64Para1CorrectionOrder]
+@[norm_projection] def art64Para1OrderProjection : LegalModel.EnumerationProjection art64Para1OrderModel :=
+  art64Para1OrderMap.statement .penalty "有关主管部门"
+    (decode := art64Para1OrderMap.decodeExact
+      "责令改正"
+      "违反本法规定，在职工的招用等方面歧视残疾人的，由有关主管部门责令改正")
+    (prerequisites := ["违反本法规定，在职工的招用等方面歧视残疾人"])
+
+@[legal_model] def art64Para1SuitModel : LegalModel (List ParticipationClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_06_004", "2018-10-26"⟩ 64 "1"
+    "残疾人劳动者可以依法向人民法院提起诉讼。").literalModel
+    "受到歧视的残疾人劳动者可以依法向人民法院提起诉讼。"
+    "仅核对第 64 条第 1 款第 2 分句。"
+    [.art64Para1WorkerLawsuit]
+@[legal_model] def art64Para1SuitMap : LegalModel.EnumerationMapping art64Para1SuitModel :=
+  art64Para1SuitModel.mapSingleExplicit "残疾人劳动者可以依法向人民法院提起诉讼" [.art64Para1WorkerLawsuit]
+@[norm_projection] def art64Para1SuitProjection : LegalModel.EnumerationProjection art64Para1SuitModel :=
+  art64Para1SuitMap.statement .right "残疾人劳动者"
+    (decode := art64Para1SuitMap.decodeExact
+      "可以依法向人民法院提起诉讼"
+      "残疾人劳动者可以依法向人民法院提起诉讼")
+    (prerequisites := ["在职工的招用等方面受到歧视"])
 
 end CnLaw.Semantics.Social.DisabilitySafeguards.Participation

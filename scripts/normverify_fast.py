@@ -161,7 +161,9 @@ def _load_national_catalog(root: Path = ROOT) -> dict[str, dict]:
 
 
 def _load_manifest_data(root: Path = ROOT) -> dict:
-    return json.loads((root / "corpus/manifest.json").read_text(encoding="utf-8"))
+    from corpus_manifest import load_corpus_manifest
+
+    return load_corpus_manifest(root)
 
 
 def _load_identity_links(root: Path = ROOT) -> list[dict]:

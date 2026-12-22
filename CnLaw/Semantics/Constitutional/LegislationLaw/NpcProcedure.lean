@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitutional.Legislation.Editions
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Kernel.TimePeriod
@@ -457,5 +458,373 @@ theorem art28_promulgation_requires_presidential_order (p g : FactStatus) :
     art28NpcPromulgation.expected ⟨p, .negated, g⟩ = .negated ∧
     art28NpcPromulgation.expected ⟨.established, .established, .established⟩ = .established := by
   cases p <;> cases g <;> decide
+
+/-! ## NormVerify 逐条类型化对照投影（第17至28条）
+
+本节使用 `CnLaw.Kernel.LegalModel.Builders` 为第二章第二节全国人民代表大会立法程序全部十二条
+（22 条 `CnLawNational.N.Constitutional.S035` 记录）建立逐条 `LegalModel`、`EnumerationMapping`
+与 `@[norm_projection]`，与既有三态实体程序模型和表决/期限边界定理保持严格对应。
+-/
+
+/-- 第17至28条全国人大立法程序 NormVerify 逐条结构化要素枚举。 -/
+@[legal_model, legal_non_action] inductive NpcProcedureNormClause where
+  | art17PresidiumBillSubmission
+  | art17SevenOrgansBillSubmission
+  | art18DelegationOrThirtyDeputiesBill
+  | art18CommitteeInviteSponsor
+  | art19RecessAdvanceDeliberation
+  | art19NpcscSolicitDeputyFeedback
+  | art19ResearchInviteDeputies
+  | art20OneMonthAdvanceDistribution
+  | art20OrganizeDeputyStudyDiscussion
+  | art21DelegationDeliberationAfterExplanation
+  | art21SponsorAttendAnswerQuestions
+  | art21RelevantOrgansBriefOnRequest
+  | art22SpecialCommitteeDeliberation
+  | art23ConstitutionLawCommitteeUnifiedReview
+  | art24ExecutiveChairDelegationHeadsMeeting
+  | art24ExecutiveChairSpecializedTopicMeeting
+  | art25PreVoteBillWithdrawal
+  | art26DelegateNpcscFurtherDeliberation
+  | art27CommitteeVotingDraftPreparation
+  | art27PresidiumSubmitToPlenaryVote
+  | art27PlenaryStrictMajorityPassage
+  | art28PresidentOrderPromulgation
+  deriving DecidableEq, Repr
+
+@[legal_model] def art17P1PresidiumNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal npcOrganSponsors.reading.source
+    "第17条第1款主席团向全国人大提出法律案并由大会审议。"
+    "对应 `S035` 第17条第1款 `power` 记录。"
+    [.art17PresidiumBillSubmission]
+@[legal_model] def art17P1PresidiumNormMapping : LegalModel.EnumerationMapping art17P1PresidiumNorm :=
+  art17P1PresidiumNorm.mapSingle "全国人民代表大会主席团可以向全国人民代表大会提出法律案，由全国人民代表大会会议审议"
+@[norm_projection] def art17P1PresidiumNormProjection : LegalModel.EnumerationProjection art17P1PresidiumNorm :=
+  art17P1PresidiumNormMapping.statement .authority "全国人民代表大会主席团"
+    (decode := art17P1PresidiumNormMapping.decodeWrapped "全国人民代表大会主席团可以" "")
+
+@[legal_model] def art17P2SevenOrgansNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 17) "2"
+      "全国人民代表大会常务委员会、国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会，可以向全国人民代表大会提出法律案，由主席团决定列入会议议程。")
+    "第17条第2款七类国家机关向全国人大提出法律案并由主席团决定列入议程。"
+    "对应 `S035` 第17条第2款 `power` 记录。"
+    [.art17SevenOrgansBillSubmission]
+@[legal_model] def art17P2SevenOrgansNormMapping : LegalModel.EnumerationMapping art17P2SevenOrgansNorm :=
+  art17P2SevenOrgansNorm.mapSingle
+    "全国人民代表大会常务委员会、国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会，可以向全国人民代表大会提出法律案，由主席团决定列入会议议程"
+@[norm_projection] def art17P2SevenOrgansNormProjection : LegalModel.EnumerationProjection art17P2SevenOrgansNorm :=
+  art17P2SevenOrgansNormMapping.statement .authority
+    "全国人民代表大会常务委员会、国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会"
+    (decode := art17P2SevenOrgansNormMapping.decodeWrapped
+      "全国人民代表大会常务委员会、国务院、中央军事委员会、国家监察委员会、最高人民法院、最高人民检察院、全国人民代表大会各专门委员会，可以" "")
+
+@[legal_model] def art18P1DeputyBillNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 18) "1"
+      "一个代表团或者三十名以上的代表联名，可以向全国人民代表大会提出法律案，由主席团决定是否列入会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入会议议程。")
+    "第18条第1款代表团或三十名以上代表联名提案及主席团议程决定程序。"
+    "对应 `S035` 第18条第1款 `power` 记录及人数门槛。"
+    [.art18DelegationOrThirtyDeputiesBill]
+@[legal_model] def art18P1DeputyBillNormMapping : LegalModel.EnumerationMapping art18P1DeputyBillNorm :=
+  art18P1DeputyBillNorm.mapSingle
+    "一个代表团或者三十名以上的代表联名，可以向全国人民代表大会提出法律案，由主席团决定是否列入会议议程，或者先交有关的专门委员会审议、提出是否列入会议议程的意见，再决定是否列入会议议程"
+@[norm_projection] def art18P1DeputyBillNormProjection : LegalModel.EnumerationProjection art18P1DeputyBillNorm :=
+  art18P1DeputyBillNormMapping.statement .authority "一个代表团或者三十名以上的代表"
+    (quantityConstraint := some "三十名以上的代表")
+    (decode := art18P1DeputyBillNormMapping.decodeWrapped "一个代表团或者三十名以上的代表联名，可以" "")
+
+@[legal_model] def art18P2InviteSponsorNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 18) "2"
+      "专门委员会审议的时候，可以邀请提案人列席会议，发表意见。")
+    "第18条第2款专门委员会审议时邀请提案人列席发表意见。"
+    "对应 `S035` 第18条第2款 `permission` 记录。"
+    [.art18CommitteeInviteSponsor]
+@[legal_model] def art18P2InviteSponsorNormMapping : LegalModel.EnumerationMapping art18P2InviteSponsorNorm :=
+  art18P2InviteSponsorNorm.mapSingle "专门委员会审议的时候，可以邀请提案人列席会议，发表意见"
+@[norm_projection] def art18P2InviteSponsorNormProjection : LegalModel.EnumerationProjection art18P2InviteSponsorNorm :=
+  art18P2InviteSponsorNormMapping.statement .permission "专门委员会"
+    (prerequisites := ["专门委员会审议的时候"])
+    (decode := art18P2InviteSponsorNormMapping.decodeWrapped "专门委员会审议的时候，可以" "")
+
+@[legal_model] def art19P1RecessAdvanceNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 19) "1"
+      "向全国人民代表大会提出的法律案，在全国人民代表大会闭会期间，可以先向常务委员会提出，经常务委员会会议依照本法第二章第三节规定的有关程序审议后，决定提请全国人民代表大会审议，由常务委员会向大会全体会议作说明，或者由提案人向大会全体会议作说明。")
+    "第19条第1款闭会期间先向常委会提出法律案并提请大会审议程序。"
+    "对应 `S035` 第19条第1款 `procedure` 记录。"
+    [.art19RecessAdvanceDeliberation]
+@[legal_model] def art19P1RecessAdvanceNormMapping : LegalModel.EnumerationMapping art19P1RecessAdvanceNorm :=
+  art19P1RecessAdvanceNorm.mapSingle
+    "向全国人民代表大会提出的法律案，在全国人民代表大会闭会期间，可以先向常务委员会提出，经常务委员会会议依照本法第二章第三节规定的有关程序审议后，决定提请全国人民代表大会审议，由常务委员会向大会全体会议作说明，或者由提案人向大会全体会议作说明"
+@[norm_projection] def art19P1RecessAdvanceNormProjection : LegalModel.EnumerationProjection art19P1RecessAdvanceNorm :=
+  art19P1RecessAdvanceNormMapping.statement .procedure "全国人民代表大会"
+    (prerequisites := ["全国人民代表大会闭会期间"])
+    (decode := art19P1RecessAdvanceNormMapping.decode)
+
+@[legal_model] def art19P2FeedbackNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 19) "2"
+      "常务委员会依照前款规定审议法律案，应当通过多种形式征求全国人民代表大会代表的意见，并将有关情况予以反馈；")
+    "第19条第2款前句常委会征求代表意见并反馈义务。"
+    "对应 `S035` 第19条第2款第1条 `duty` 记录。"
+    [.art19NpcscSolicitDeputyFeedback]
+@[legal_model] def art19P2FeedbackNormMapping : LegalModel.EnumerationMapping art19P2FeedbackNorm :=
+  art19P2FeedbackNorm.mapSingle
+    "常务委员会依照前款规定审议法律案，应当通过多种形式征求全国人民代表大会代表的意见，并将有关情况予以反馈"
+@[norm_projection] def art19P2FeedbackNormProjection : LegalModel.EnumerationProjection art19P2FeedbackNorm :=
+  art19P2FeedbackNormMapping.statement .duty "常务委员会"
+    (prerequisites := ["依照前款规定审议法律案"])
+    (decode := art19P2FeedbackNormMapping.decodeWrapped "常务委员会依照前款规定审议法律案，应当" "")
+
+@[legal_model] def art19P2ResearchNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 19) "2"
+      "专门委员会和常务委员会工作机构进行立法调研，可以邀请有关的全国人民代表大会代表参加。")
+    "第19条第2款后句立法调研邀请有关代表参加许可。"
+    "对应 `S035` 第19条第2款第2条 `permission` 记录。"
+    [.art19ResearchInviteDeputies]
+@[legal_model] def art19P2ResearchNormMapping : LegalModel.EnumerationMapping art19P2ResearchNorm :=
+  art19P2ResearchNorm.mapSingle "专门委员会和常务委员会工作机构进行立法调研，可以邀请有关的全国人民代表大会代表参加"
+@[norm_projection] def art19P2ResearchNormProjection : LegalModel.EnumerationProjection art19P2ResearchNorm :=
+  art19P2ResearchNormMapping.statement .permission "专门委员会和常务委员会工作机构"
+    (prerequisites := ["进行立法调研"])
+    (decode := art19P2ResearchNormMapping.decodeExact
+      "邀请有关的全国人民代表大会代表参加立法调研"
+      "专门委员会和常务委员会工作机构进行立法调研，可以邀请有关的全国人民代表大会代表参加")
+
+@[legal_model] def art20P1DistributionNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 20) "1"
+      "常务委员会决定提请全国人民代表大会会议审议的法律案，应当在会议举行的一个月前将法律草案发给代表，并可以适时组织代表研读讨论，征求代表的意见。")
+    "第20条会议举行一个月前向代表分发法律草案义务。"
+    "对应 `S035` 第20条第1款第1条 `duty` 记录；后半句研读讨论许可由 `art20P1StudyNorm` 单独对照。"
+    [.art20OneMonthAdvanceDistribution]
+@[legal_model] def art20P1DistributionNormMapping : LegalModel.EnumerationMapping art20P1DistributionNorm :=
+  art20P1DistributionNorm.mapSingle
+    "常务委员会决定提请全国人民代表大会会议审议的法律案，应当在会议举行的一个月前将法律草案发给代表"
+@[norm_projection] def art20P1DistributionNormProjection : LegalModel.EnumerationProjection art20P1DistributionNorm :=
+  art20P1DistributionNormMapping.statement .duty "常务委员会"
+    (prerequisites := ["常务委员会决定提请全国人民代表大会会议审议的法律案"])
+    (proceduralTiming := some "会议举行的一个月前")
+    (quantityConstraint := some "一个月")
+    (decode := art20P1DistributionNormMapping.decodeWrapped
+      "常务委员会决定提请全国人民代表大会会议审议的法律案，" "")
+
+@[legal_model] def art20P1StudyNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 20) "1"
+      "并可以适时组织代表研读讨论，征求代表的意见。")
+    "第20条适时组织代表研读讨论并征求意见许可。"
+    "对应 `S035` 第20条第1款第2条 `permission` 记录。"
+    [.art20OrganizeDeputyStudyDiscussion]
+@[legal_model] def art20P1StudyNormMapping : LegalModel.EnumerationMapping art20P1StudyNorm :=
+  art20P1StudyNorm.mapSingle "并可以适时组织代表研读讨论，征求代表的意见"
+@[norm_projection] def art20P1StudyNormProjection : LegalModel.EnumerationProjection art20P1StudyNorm :=
+  art20P1StudyNormMapping.statement .permission "常务委员会"
+    (decode := art20P1StudyNormMapping.decodeWrapped "并可以" "")
+
+@[legal_model] def art21P1DelegationDeliberationNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 21) "1"
+      "列入全国人民代表大会会议议程的法律案，大会全体会议听取提案人的说明后，由各代表团进行审议。")
+    "第21条第1款大会听取说明后由各代表团审议程序。"
+    "对应 `S035` 第21条第1款 `procedure` 记录。"
+    [.art21DelegationDeliberationAfterExplanation]
+@[legal_model] def art21P1DelegationDeliberationNormMapping :
+    LegalModel.EnumerationMapping art21P1DelegationDeliberationNorm :=
+  art21P1DelegationDeliberationNorm.mapSingle
+    "列入全国人民代表大会会议议程的法律案，大会全体会议听取提案人的说明后，由各代表团进行审议"
+@[norm_projection] def art21P1DelegationDeliberationNormProjection :
+    LegalModel.EnumerationProjection art21P1DelegationDeliberationNorm :=
+  art21P1DelegationDeliberationNormMapping.statement .procedure "各代表团"
+    (prerequisites := ["列入全国人民代表大会会议议程的法律案"])
+    (decode := art21P1DelegationDeliberationNormMapping.decodeWrapped
+      "列入全国人民代表大会会议议程的法律案，" "")
+
+@[legal_model] def art21P2SponsorAttendNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 21) "2"
+      "各代表团审议法律案时，提案人应当派人听取意见，回答询问。")
+    "第21条第2款提案人派人听取意见并回答询问义务。"
+    "对应 `S035` 第21条第2款 `duty` 记录。"
+    [.art21SponsorAttendAnswerQuestions]
+@[legal_model] def art21P2SponsorAttendNormMapping : LegalModel.EnumerationMapping art21P2SponsorAttendNorm :=
+  art21P2SponsorAttendNorm.mapSingle "各代表团审议法律案时，提案人应当派人听取意见，回答询问"
+@[norm_projection] def art21P2SponsorAttendNormProjection : LegalModel.EnumerationProjection art21P2SponsorAttendNorm :=
+  art21P2SponsorAttendNormMapping.statement .duty "提案人"
+    (prerequisites := ["各代表团审议法律案时"])
+    (decode := art21P2SponsorAttendNormMapping.decodeWrapped "各代表团审议法律案时，提案人" "")
+
+@[legal_model] def art21P3BriefingNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 21) "3"
+      "各代表团审议法律案时，根据代表团的要求，有关机关、组织应当派人介绍情况。")
+    "第21条第3款有关机关、组织应代表团要求派人介绍情况义务。"
+    "对应 `S035` 第21条第3款 `duty` 记录。"
+    [.art21RelevantOrgansBriefOnRequest]
+@[legal_model] def art21P3BriefingNormMapping : LegalModel.EnumerationMapping art21P3BriefingNorm :=
+  art21P3BriefingNorm.mapSingle "各代表团审议法律案时，根据代表团的要求，有关机关、组织应当派人介绍情况"
+@[norm_projection] def art21P3BriefingNormProjection : LegalModel.EnumerationProjection art21P3BriefingNorm :=
+  art21P3BriefingNormMapping.statement .duty "有关机关、组织"
+    (prerequisites := ["各代表团审议法律案时，根据代表团的要求"])
+    (decode := art21P3BriefingNormMapping.decodeWrapped
+      "各代表团审议法律案时，根据代表团的要求，有关机关、组织" "")
+
+@[legal_model] def art22SpecialCommitteeNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 22) "1"
+      "列入全国人民代表大会会议议程的法律案，由有关的专门委员会进行审议，向主席团提出审议意见，并印发会议。")
+    "第22条有关专门委员会审议、提出意见并印发会议程序。"
+    "对应 `S035` 第22条第1款 `procedure` 记录。"
+    [.art22SpecialCommitteeDeliberation]
+@[legal_model] def art22SpecialCommitteeNormMapping : LegalModel.EnumerationMapping art22SpecialCommitteeNorm :=
+  art22SpecialCommitteeNorm.mapSingle
+    "列入全国人民代表大会会议议程的法律案，由有关的专门委员会进行审议，向主席团提出审议意见，并印发会议"
+@[norm_projection] def art22SpecialCommitteeNormProjection : LegalModel.EnumerationProjection art22SpecialCommitteeNorm :=
+  art22SpecialCommitteeNormMapping.statement .procedure "有关的专门委员会"
+    (prerequisites := ["列入全国人民代表大会会议议程的法律案"])
+    (decode := art22SpecialCommitteeNormMapping.decodeWrapped
+      "列入全国人民代表大会会议议程的法律案，由有关的专门委员会" "")
+
+@[legal_model] def art23UnifiedReviewNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 23) "1"
+      "列入全国人民代表大会会议议程的法律案，由宪法和法律委员会根据各代表团和有关的专门委员会的审议意见，对法律案进行统一审议，向主席团提出审议结果报告和法律草案修改稿，对涉及的合宪性问题以及重要的不同意见应当在审议结果报告中予以说明，经主席团会议审议通过后，印发会议。")
+    "第23条宪法和法律委员会统一审议、合宪性问题说明及主席团审议通过印发会议程序。"
+    "对应 `S035` 第23条第1款 `procedure` 记录。"
+    [.art23ConstitutionLawCommitteeUnifiedReview]
+@[legal_model] def art23UnifiedReviewNormMapping : LegalModel.EnumerationMapping art23UnifiedReviewNorm :=
+  art23UnifiedReviewNorm.mapSingle
+    "列入全国人民代表大会会议议程的法律案，由宪法和法律委员会根据各代表团和有关的专门委员会的审议意见，对法律案进行统一审议，向主席团提出审议结果报告和法律草案修改稿，对涉及的合宪性问题以及重要的不同意见应当在审议结果报告中予以说明，经主席团会议审议通过后，印发会议"
+@[norm_projection] def art23UnifiedReviewNormProjection : LegalModel.EnumerationProjection art23UnifiedReviewNorm :=
+  art23UnifiedReviewNormMapping.statement .procedure "宪法和法律委员会"
+    (prerequisites := ["列入全国人民代表大会会议议程的法律案"])
+    (decode := art23UnifiedReviewNormMapping.decodeWrapped
+      "列入全国人民代表大会会议议程的法律案，由宪法和法律委员会" "")
+
+@[legal_model] def art24P1HeadsMeetingNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 24) "1"
+      "列入全国人民代表大会会议议程的法律案，必要时，主席团常务主席可以召开各代表团团长会议，就法律案中的重大问题听取各代表团的审议意见，进行讨论，并将讨论的情况和意见向主席团报告。")
+    "第24条第1款主席团常务主席召开各代表团团长会议并向主席团报告许可。"
+    "对应 `S035` 第24条第1款 `permission` 记录。"
+    [.art24ExecutiveChairDelegationHeadsMeeting]
+@[legal_model] def art24P1HeadsMeetingNormMapping : LegalModel.EnumerationMapping art24P1HeadsMeetingNorm :=
+  art24P1HeadsMeetingNorm.mapSingle
+    "列入全国人民代表大会会议议程的法律案，必要时，主席团常务主席可以召开各代表团团长会议，就法律案中的重大问题听取各代表团的审议意见，进行讨论，并将讨论的情况和意见向主席团报告"
+@[norm_projection] def art24P1HeadsMeetingNormProjection : LegalModel.EnumerationProjection art24P1HeadsMeetingNorm :=
+  art24P1HeadsMeetingNormMapping.statement .permission "主席团常务主席"
+    (prerequisites := ["列入全国人民代表大会会议议程的法律案，必要时"])
+    (decode := art24P1HeadsMeetingNormMapping.decodeWrapped
+      "列入全国人民代表大会会议议程的法律案，必要时，主席团常务主席可以" "")
+
+@[legal_model] def art24P2SpecialMeetingNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 24) "2"
+      "主席团常务主席也可以就法律案中的重大的专门性问题，召集代表团推选的有关代表进行讨论，并将讨论的情况和意见向主席团报告。")
+    "第24条第2款主席团常务主席召集专门性问题代表讨论并报告许可。"
+    "对应 `S035` 第24条第2款 `permission` 记录。"
+    [.art24ExecutiveChairSpecializedTopicMeeting]
+@[legal_model] def art24P2SpecialMeetingNormMapping : LegalModel.EnumerationMapping art24P2SpecialMeetingNorm :=
+  art24P2SpecialMeetingNorm.mapSingle
+    "主席团常务主席也可以就法律案中的重大的专门性问题，召集代表团推选的有关代表进行讨论，并将讨论的情况和意见向主席团报告"
+@[norm_projection] def art24P2SpecialMeetingNormProjection : LegalModel.EnumerationProjection art24P2SpecialMeetingNorm :=
+  art24P2SpecialMeetingNormMapping.statement .permission "主席团常务主席"
+    (decode := art24P2SpecialMeetingNormMapping.decodeWrapped "主席团常务主席也可以" "")
+
+@[legal_model] def art25WithdrawalNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 25) "1"
+      "列入全国人民代表大会会议议程的法律案，在交付表决前，提案人要求撤回的，应当说明理由，经主席团同意，并向大会报告，对该法律案的审议即行终止。")
+    "第25条交付表决前提案人撤回法律案及终止审议程序。"
+    "对应 `S035` 第25条第1款 `procedure` 记录。"
+    [.art25PreVoteBillWithdrawal]
+@[legal_model] def art25WithdrawalNormMapping : LegalModel.EnumerationMapping art25WithdrawalNorm :=
+  art25WithdrawalNorm.mapSingle
+    "列入全国人民代表大会会议议程的法律案，在交付表决前，提案人要求撤回的，应当说明理由，经主席团同意，并向大会报告，对该法律案的审议即行终止"
+@[norm_projection] def art25WithdrawalNormProjection : LegalModel.EnumerationProjection art25WithdrawalNorm :=
+  art25WithdrawalNormMapping.statement .procedure "提案人"
+    (prerequisites := ["法律案已列入全国人民代表大会会议议程", "在交付表决前", "提案人要求撤回"])
+    (proceduralTiming := some "交付表决前")
+    (decode := art25WithdrawalNormMapping.decodeExact
+      "要求撤回列入全国人民代表大会会议议程的法律案，应当说明理由，经主席团同意，并向大会报告，对该法律案的审议即行终止"
+      "列入全国人民代表大会会议议程的法律案，在交付表决前，提案人要求撤回的，应当说明理由，经主席团同意，并向大会报告，对该法律案的审议即行终止")
+
+@[legal_model] def art26FurtherDeliberationNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 26) "1"
+      "法律案在审议中有重大问题需要进一步研究的，经主席团提出，由大会全体会议决定，可以授权常务委员会根据代表的意见进一步审议，作出决定，并将决定情况向全国人民代表大会下次会议报告；也可以授权常务委员会根据代表的意见进一步审议，提出修改方案，提请全国人民代表大会下次会议审议决定。")
+    "第26条重大问题授权常委会进一步审议作出决定或提出修改方案程序。"
+    "对应 `S035` 第26条第1款 `procedure` 记录。"
+    [.art26DelegateNpcscFurtherDeliberation]
+@[legal_model] def art26FurtherDeliberationNormMapping :
+    LegalModel.EnumerationMapping art26FurtherDeliberationNorm :=
+  art26FurtherDeliberationNorm.mapSingle
+    "法律案在审议中有重大问题需要进一步研究的，经主席团提出，由大会全体会议决定，可以授权常务委员会根据代表的意见进一步审议，作出决定，并将决定情况向全国人民代表大会下次会议报告；也可以授权常务委员会根据代表的意见进一步审议，提出修改方案，提请全国人民代表大会下次会议审议决定"
+@[norm_projection] def art26FurtherDeliberationNormProjection :
+    LegalModel.EnumerationProjection art26FurtherDeliberationNorm :=
+  art26FurtherDeliberationNormMapping.statement .procedure "全国人民代表大会"
+    (prerequisites := ["法律案在审议中有重大问题需要进一步研究", "经主席团提出"])
+    (decode := art26FurtherDeliberationNormMapping.decodeWrapped
+      "法律案在审议中有重大问题需要进一步研究的，" "")
+
+@[legal_model] def art27DraftNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 27) "1"
+      "法律草案修改稿经各代表团审议，由宪法和法律委员会根据各代表团的审议意见进行修改，提出法律草案表决稿")
+    "第27条第1段宪法和法律委员会修改并提出法律草案表决稿。"
+    "对应 `S035` 第27条第1款第1条 `procedure` 记录。"
+    [.art27CommitteeVotingDraftPreparation]
+@[legal_model] def art27DraftNormMapping : LegalModel.EnumerationMapping art27DraftNorm :=
+  art27DraftNorm.mapSingle
+    "法律草案修改稿经各代表团审议，由宪法和法律委员会根据各代表团的审议意见进行修改，提出法律草案表决稿"
+@[norm_projection] def art27DraftNormProjection : LegalModel.EnumerationProjection art27DraftNorm :=
+  art27DraftNormMapping.statement .procedure "宪法和法律委员会"
+    (prerequisites := ["法律草案修改稿经各代表团审议"])
+    (decode := art27DraftNormMapping.decodeWrapped
+      "法律草案修改稿经各代表团审议，由宪法和法律委员会" "")
+
+@[legal_model] def art27SubmitNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 27) "1"
+      "由主席团提请大会全体会议表决")
+    "第27条第2段主席团提请大会全体会议表决。"
+    "对应 `S035` 第27条第1款第2条 `procedure` 记录。"
+    [.art27PresidiumSubmitToPlenaryVote]
+@[legal_model] def art27SubmitNormMapping : LegalModel.EnumerationMapping art27SubmitNorm :=
+  art27SubmitNorm.mapSingle "由主席团提请大会全体会议表决"
+@[norm_projection] def art27SubmitNormProjection : LegalModel.EnumerationProjection art27SubmitNorm :=
+  art27SubmitNormMapping.statement .procedure "主席团"
+    (prerequisites := ["宪法和法律委员会提出法律草案表决稿"])
+    (decode := art27SubmitNormMapping.decodeWrapped "由主席团" "")
+
+@[legal_model] def art27PassageNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 27) "1"
+      "由全体代表的过半数通过。")
+    "第27条第3段全国人大全体代表过半数表决通过门槛。"
+    "对应 `S035` 第27条第1款第3条 `procedure` 记录。"
+    [.art27PlenaryStrictMajorityPassage]
+@[legal_model] def art27PassageNormMapping : LegalModel.EnumerationMapping art27PassageNorm :=
+  art27PassageNorm.mapSingle "由全体代表的过半数通过"
+@[norm_projection] def art27PassageNormProjection : LegalModel.EnumerationProjection art27PassageNorm :=
+  art27PassageNormMapping.statement .procedure "全国人民代表大会"
+    (prerequisites := ["法律草案表决稿提请大会全体会议表决"])
+    (quantityConstraint := some "全体代表的过半数")
+    (decode := art27PassageNormMapping.decodeStripped (dropPre := "法律草案表决稿"))
+
+@[legal_model] def art28PromulgationNorm : LegalModel (List NpcProcedureNormClause) :=
+  LegalModel.literal art28NpcPromulgation.reading.source
+    "第28条全国人大通过的法律由国家主席签署主席令公布程序。"
+    "与 `Constitutional.Legislation.Promulgation.plenaryStages` 互补，使用本专题独立枚举类型。"
+    [.art28PresidentOrderPromulgation]
+@[legal_model] def art28PromulgationNormMapping : LegalModel.EnumerationMapping art28PromulgationNorm :=
+  art28PromulgationNorm.mapSingle "全国人民代表大会通过的法律由国家主席签署主席令予以公布"
+@[norm_projection] def art28PromulgationNormProjection : LegalModel.EnumerationProjection art28PromulgationNorm :=
+  art28PromulgationNormMapping.statement .procedure "国家主席"
+    (prerequisites := ["全国人民代表大会通过的法律"])
+    (decode := art28PromulgationNormMapping.decodeWrapped "全国人民代表大会通过的法律由国家主席" "")
 
 end CnLaw.Semantics.Constitutional.LegislationLaw.NpcProcedure

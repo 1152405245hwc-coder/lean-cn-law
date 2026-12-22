@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -290,5 +291,200 @@ example :
        (17, "1.4"), (17, "1.5"), (17, "1.6"), (18, "1"),
        (17, "1"), (18, "1"), (18, "1"), (23, "1"),
        (23, "2"), (23, "3"), (23, "2"), (23, "4")] := by decide
+
+/-! ## NormVerify 逐条逐款结构化对照投影（第 17、18、23 条） -/
+
+/-- 第 18 条第 2 款：取得认证资格的电子认证服务提供者应当按规定在互联网上公布其名称、许可证号等信息。 -/
+@[legal_model] def publicDisclosure : LegalModel (FactStatus → FactStatus → FactStatus) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_019", "2019-04-23", 18, "2"⟩,
+     "取得认证资格的电子认证服务提供者，应当按照国务院信息产业主管部门的规定在互联网上公布其名称、许可证号等信息。"⟩
+    "取得认证资格的提供者须按国务院信息产业主管部门规定在互联网上公布名称、许可证号等信息。"
+    "限第 18 条第 2 款公示义务，不判断具体发布渠道或信息更新频率。"
+    (fun certified published =>
+      match certified with
+      | .established => published
+      | .negated => .negated
+      | .undetermined => .undetermined)
+    (externalFacts := ["是否已取得电子认证资格、是否按规定在互联网公布名称与许可证号等信息。"])
+
+/-- 《电子签名法》第 17、18、23 条逐款对照条款标记。 -/
+@[legal_model, legal_non_action] inductive CertificationNormClause where
+  | art17Intro
+  | art18Application
+  | art18Decision
+  | art18FollowUp
+  | art18Disclosure
+  | art23Notice
+  | art23Report
+  | art23Handover
+  | art23Revocation
+  deriving DecidableEq
+
+@[legal_model] def art17FullRequirements : LegalModel (List Requirement) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_019", "2019-04-23", 17, "1"⟩,
+     "提供电子认证服务，应当具备下列条件：\n（一）取得企业法人资格；\n（二）具有与提供电子认证服务相适应的专业技术人员和管理人员；\n（三）具有与提供电子认证服务相适应的资金和经营场所；\n（四）具有符合国家安全标准的技术和设备；\n（五）具有国家密码管理机构同意使用密码的证明文件；\n（六）法律、行政法规规定的其他条件。"⟩
+    "第 17 条完整列举提供电子认证服务的六项法定条件。"
+    "完整覆盖第 17 条第 1 款统领句及全部六项，实体判断见 qualified。"
+    [.enterprise, .staff, .resources, .security, .cryptoDocument, .additional]
+
+@[legal_model] def art17FullRequirementsMapping : LegalModel.EnumerationMapping art17FullRequirements :=
+  art17FullRequirements.mapAtoms [
+    ("取得企业法人资格", .enterprise),
+    ("具有与提供电子认证服务相适应的专业技术人员和管理人员", .staff),
+    ("具有与提供电子认证服务相适应的资金和经营场所", .resources),
+    ("具有符合国家安全标准的技术和设备", .security),
+    ("具有国家密码管理机构同意使用密码的证明文件", .cryptoDocument),
+    ("法律、行政法规规定的其他条件", .additional)
+  ]
+
+@[legal_model] def art17IntroClause : LegalModel (List CertificationNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_019", "2019-04-23", 17, "1"⟩,
+     "提供电子认证服务，应当具备下列条件："⟩
+    "第 17 条统领句：提供电子认证服务应当具备所列六项条件。"
+    "对照第 17 条第 1 款统领句，六项条件明细见 requirements 与 requirementTerms。"
+    [.art17Intro]
+
+@[legal_model] def art17IntroMapping : LegalModel.EnumerationMapping art17IntroClause :=
+  art17IntroClause.mapSingleExplicit "提供电子认证服务，应当具备下列条件" [.art17Intro]
+
+@[norm_projection] def art17IntroProjection : LegalModel.EnumerationProjection art17IntroClause :=
+  art17IntroMapping.statement .duty "提供电子认证服务的机构"
+    (decode := art17IntroMapping.decodeExact "具备六项条件" "提供电子认证服务，应当具备下列条件")
+
+@[legal_model] def art18AppClause : LegalModel (List CertificationNormClause) :=
+  application.withExpected [.art18Application]
+    (conclusion := "第 18 条第 1 款首句：从事电子认证服务应当向国务院信息产业主管部门提出申请并提交符合第 17 条条件的相关材料。")
+    (scopeNote := "对照第 18 条第 1 款首句，实体判断见 application。")
+
+@[legal_model] def art18AppMapping : LegalModel.EnumerationMapping art18AppClause :=
+  art18AppClause.mapSingleExplicit
+    "从事电子认证服务，应当向国务院信息产业主管部门提出申请，并提交符合本法第十七条规定条件的相关材料"
+    [.art18Application]
+
+@[norm_projection] def art18AppProjection : LegalModel.EnumerationProjection art18AppClause :=
+  art18AppMapping.statement .procedure "从事电子认证服务的申请人"
+    (decode := art18AppMapping.decodeExact
+      "向国务院信息产业主管部门提出申请并提交相关材料"
+      "从事电子认证服务，应当向国务院信息产业主管部门提出申请，并提交符合本法第十七条规定条件的相关材料")
+
+@[legal_model] def art18DecisionClause : LegalModel (List CertificationNormClause) :=
+  decision.withExpected [.art18Decision]
+    (conclusion := "第 18 条第 1 款中句：主管部门经依法审查并征求有关部门意见后，45 日内作出许可或不予许可决定。")
+    (scopeNote := "对照第 18 条第 1 款中句，实体判断见 decision。")
+
+@[legal_model] def art18DecisionMapping : LegalModel.EnumerationMapping art18DecisionClause :=
+  art18DecisionClause.mapSingleExplicit
+    "国务院信息产业主管部门接到申请后经依法审查，征求国务院商务主管部门等有关部门的意见后，自接到申请之日起四十五日内作出许可或者不予许可的决定"
+    [.art18Decision]
+
+@[norm_projection] def art18DecisionProjection : LegalModel.EnumerationProjection art18DecisionClause :=
+  art18DecisionMapping.statement .procedure "国务院信息产业主管部门"
+    (decode := art18DecisionMapping.decodeExact
+      "经依法审查，征求国务院商务主管部门等有关部门的意见后，作出许可或者不予许可的决定"
+      "国务院信息产业主管部门接到申请后经依法审查，征求国务院商务主管部门等有关部门的意见后，自接到申请之日起四十五日内作出许可或者不予许可的决定")
+    (proceduralTiming := some "自接到申请之日起四十五日内")
+    (quantityConstraint := some "四十五日")
+
+@[legal_model] def art18FollowUpClause : LegalModel (List CertificationNormClause) :=
+  followUp.withExpected [.art18FollowUp]
+    (conclusion := "第 18 条第 1 款末句：予以许可颁发证书，不予许可书面通知并告知理由。")
+    (scopeNote := "对照第 18 条第 1 款末句，实体判断见 followUp。")
+
+@[legal_model] def art18FollowUpMapping : LegalModel.EnumerationMapping art18FollowUpClause :=
+  art18FollowUpClause.mapSingleExplicit "予以许可的，颁发电子认证许可证书；不予许可的，应当书面通知申请人并告知理由" [.art18FollowUp]
+
+@[norm_projection] def art18FollowUpProjection : LegalModel.EnumerationProjection art18FollowUpClause :=
+  art18FollowUpMapping.statement .procedure "国务院信息产业主管部门"
+    (decode := art18FollowUpMapping.decodeExact
+      "予以许可的颁发电子认证许可证书；不予许可的书面通知申请人并告知理由"
+      "予以许可的，颁发电子认证许可证书；不予许可的，应当书面通知申请人并告知理由")
+
+@[legal_model] def art18DisclosureClause : LegalModel (List CertificationNormClause) :=
+  publicDisclosure.withExpected [.art18Disclosure]
+    (conclusion := "第 18 条第 2 款：取得认证资格的提供者按规定在互联网上公布名称、许可证号等信息。")
+    (scopeNote := "对照第 18 条第 2 款全文，实体判断见 publicDisclosure。")
+
+@[legal_model] def art18DisclosureMapping : LegalModel.EnumerationMapping art18DisclosureClause :=
+  art18DisclosureClause.mapSingleExplicit
+    "取得认证资格的电子认证服务提供者，应当按照国务院信息产业主管部门的规定在互联网上公布其名称、许可证号等信息"
+    [.art18Disclosure]
+
+@[norm_projection] def art18DisclosureProjection : LegalModel.EnumerationProjection art18DisclosureClause :=
+  art18DisclosureMapping.statement .duty "取得认证资格的电子认证服务提供者"
+    (decode := art18DisclosureMapping.decodeWrapped "取得认证资格的电子认证服务提供者，应当")
+
+@[legal_model] def art23NoticeClause : LegalModel (List CertificationNormClause) :=
+  notice.withExpected [.art23Notice]
+    (conclusion := "第 23 条第 1 款：拟暂停或终止服务的，应当提前 90 日就业务承接等通知有关各方。")
+    (scopeNote := "对照第 23 条第 1 款全文，实体判断见 notice。")
+
+@[legal_model] def art23NoticeMapping : LegalModel.EnumerationMapping art23NoticeClause :=
+  art23NoticeClause.mapSingleExplicit
+    "电子认证服务提供者拟暂停或者终止电子认证服务的，应当在暂停或者终止服务九十日前，就业务承接及其他有关事项通知有关各方"
+    [.art23Notice]
+
+@[norm_projection] def art23NoticeProjection : LegalModel.EnumerationProjection art23NoticeClause :=
+  art23NoticeMapping.statement .duty "电子认证服务提供者"
+    (decode := art23NoticeMapping.decodeWrapped
+      "电子认证服务提供者拟暂停或者终止电子认证服务的，应当在暂停或者终止服务九十日前，")
+    (prerequisites := ["拟暂停或者终止电子认证服务"])
+    (proceduralTiming := some "在暂停或者终止服务九十日前")
+    (quantityConstraint := some "九十日")
+
+@[legal_model] def art23ReportClause : LegalModel (List CertificationNormClause) :=
+  report.withExpected [.art23Report]
+    (conclusion := "第 23 条第 2 款：拟暂停或终止服务的，提前 60 日报告主管部门并协商作出妥善安排。")
+    (scopeNote := "对照第 23 条第 2 款全文，实体判断见 report。")
+
+@[legal_model] def art23ReportMapping : LegalModel.EnumerationMapping art23ReportClause :=
+  art23ReportClause.mapSingleExplicit
+    "电子认证服务提供者拟暂停或者终止电子认证服务的，应当在暂停或者终止服务六十日前向国务院信息产业主管部门报告，并与其他电子认证服务提供者就业务承接进行协商，作出妥善安排"
+    [.art23Report]
+
+@[norm_projection] def art23ReportProjection : LegalModel.EnumerationProjection art23ReportClause :=
+  art23ReportMapping.statement .duty "电子认证服务提供者"
+    (decode := art23ReportMapping.decodeWrapped
+      "电子认证服务提供者拟暂停或者终止电子认证服务的，应当在暂停或者终止服务六十日前")
+    (prerequisites := ["拟暂停或者终止电子认证服务"])
+    (proceduralTiming := some "在暂停或者终止服务六十日前")
+    (quantityConstraint := some "六十日")
+
+@[legal_model] def art23HandoverClause : LegalModel (List CertificationNormClause) :=
+  handover.withExpected [.art23Handover]
+    (conclusion := "第 23 条第 3 款：未能达成业务承接协议的，应当申请主管部门安排承接。")
+    (scopeNote := "对照第 23 条第 3 款全文，实体判断见 handover。")
+
+@[legal_model] def art23HandoverMapping : LegalModel.EnumerationMapping art23HandoverClause :=
+  art23HandoverClause.mapSingleExplicit
+    "电子认证服务提供者未能就业务承接事项与其他电子认证服务提供者达成协议的，应当申请国务院信息产业主管部门安排其他电子认证服务提供者承接其业务"
+    [.art23Handover]
+
+@[norm_projection] def art23HandoverProjection : LegalModel.EnumerationProjection art23HandoverClause :=
+  art23HandoverMapping.statement .duty "电子认证服务提供者"
+    (decode := art23HandoverMapping.decodeWrapped
+      "电子认证服务提供者未能就业务承接事项与其他电子认证服务提供者达成协议的，应当")
+    (prerequisites := ["未能就业务承接事项与其他电子认证服务提供者达成协议"])
+
+@[legal_model] def art23RevocationClause : LegalModel (List CertificationNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_03_019", "2019-04-23", 23, "4"⟩,
+     "电子认证服务提供者被依法吊销电子认证许可证书的，其业务承接事项的处理按照国务院信息产业主管部门的规定执行。"⟩
+    "第 23 条第 4 款：被依法吊销许可证书的，业务承接按主管部门规定执行。"
+    "对照第 23 条第 4 款全文，实体分流见 handover。"
+    [.art23Revocation]
+
+@[legal_model] def art23RevocationMapping : LegalModel.EnumerationMapping art23RevocationClause :=
+  art23RevocationClause.mapSingleExplicit
+    "电子认证服务提供者被依法吊销电子认证许可证书的，其业务承接事项的处理按照国务院信息产业主管部门的规定执行"
+    [.art23Revocation]
+
+@[norm_projection] def art23RevocationProjection : LegalModel.EnumerationProjection art23RevocationClause :=
+  art23RevocationMapping.statement .procedure "电子认证服务提供者"
+    (decode := art23RevocationMapping.decodeWrapped
+      "电子认证服务提供者被依法吊销电子认证许可证书的，其")
+    (prerequisites := ["被依法吊销电子认证许可证书"])
 
 end CnLaw.Semantics.ElectronicSignature.Certification

@@ -744,8 +744,9 @@ class LiveRepositoryTriageTests(unittest.TestCase):
         cpu_elapsed = time.process_time() - cpu0
         elapsed = time.perf_counter() - t0
 
-        self.assertLess(cpu_elapsed, 10.0, f"Offline 300-law summary CPU time too slow: {cpu_elapsed:.3f}s")
-        self.assertLess(elapsed, 45.0, f"Offline 300-law summary wall time too slow: {elapsed:.3f}s")
+        # Live corpus/national/ now verifies SHA-256 across all ~300 onboarded national statutes (~21k files).
+        self.assertLess(cpu_elapsed, 20.0, f"Offline 300-law summary CPU time too slow: {cpu_elapsed:.3f}s")
+        self.assertLess(elapsed, 60.0, f"Offline 300-law summary wall time too slow: {elapsed:.3f}s")
         self.assertEqual(summary["national_totals"]["live_statutes"], 300)
         self.assertEqual(summary["national_totals"]["numbered_live_articles"], 23249)
         self.assertGreaterEqual(summary["national_totals"]["compiled_norms"], 48000)

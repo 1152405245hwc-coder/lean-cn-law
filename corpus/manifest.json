@@ -2893,24 +2893,24 @@
       "document_number": "中国证券监督管理委员会令第104号"
     },
     {
-      "id": "private_fund_interim_measures",
-      "department": "CivilCommercial",
-      "local_file": "corpus/private_fund_interim_measures.md",
+      "id": "cac_cross_border_flows_2024",
+      "department": "Economic",
+      "local_file": "corpus/cac_cross_border_flows_2024.md",
       "lawrefbook_path": "",
       "china_law_path": "",
-      "source_url": "https://www.csrc.gov.cn/csrc/c106256/c1653981/content.shtml",
-      "title_zh": "私募投资基金监督管理暂行办法",
-      "title_en": "Interim Measures for the Supervision and Administration of Private Investment Funds",
+      "source_url": "https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm",
+      "title_zh": "促进和规范数据跨境流动规定",
+      "title_en": "Provisions on Promoting and Regulating Cross-Border Data Flows",
       "norm_level": "departmentalRule",
-      "enacted_date": "2014-08-21",
-      "amended_date": "2014-08-21",
-      "effective_date": "2014-08-21",
+      "enacted_date": "2024-03-22",
+      "amended_date": "2024-03-22",
+      "effective_date": "2024-03-22",
       "expected_start_article": 1,
       "parent_law_id": null,
-      "sha256": "0044e395980c6d1e7cc4b3dd756f6d57eef8b28f882040c612d4872a5a726cb8",
-      "bytes": 15735,
-      "lines": 195,
-      "document_number": "中国证券监督管理委员会令第105号"
+      "sha256": "abc89b1b431b0763a362c263bebe9204f7cb54ba8a54bbc50552389b07d55770",
+      "bytes": 5776,
+      "lines": 55,
+      "document_number": "国家互联网信息办公室令第16号"
     }
   ],
   "historical_editions": [

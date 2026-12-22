@@ -5,6 +5,36 @@
 
 ---
 
+## 2026-12-21 · 禁止「自开自认同」：共决与决策记录须有独立第三方附议
+
+- **主导/共识**：仓库负责人提案（[PR #3545](https://github.com/lean-cn-law/lean-cn-law/pull/3545)），由未参与提案与编写的独立第三方审查者在 PR 上签认后作为共决生效
+- **决定**：
+  1. **在 `AGENTS.md` 第四条第 5 项写入红线**：涉及治理约定、项目方向、公开结论或兼容性承诺的取舍，不得由同一账号（含其授权 Agent）既提出提案又自行认定「已采纳」或「已达成共识」；须在 Issue、Discussion 或对应 PR 上取得未参与提案与编写的独立第三方（其他维护者、负责人或社区审查者）的明确附议并留痕，方可视为共决并写入 `docs/decisions.md` 或据此修改治理文件。
+  2. **未获第三方附议不得落账**：未获独立第三方附议的提案只能停留在讨论阶段，不得以「已采纳」名义落账、修改治理文件或据以合入；审查者核对共决记录与「已采纳」声明时须确认附议记录可追溯。
+- **理由 / 适用范围**：避免提案方自行认定共识，使共决记录与治理约定具备可核验的独立第三方背书，并堵住同一账号自提自决的路径。适用于 `docs/decisions.md` 各条目与治理文件中的「已采纳 / 已共决」声明；不改变合入前独立审查与平台必需检查。
+- **出处**：[`AGENTS.md`](../AGENTS.md)
+
+## 2026-12-21 · 作者送审前独立复审检查点（独立复审记录与社区独立审查分别记账）
+
+- **主导/共识**：`@Acfufu`（[PR #3436](https://github.com/lean-cn-law/lean-cn-law/pull/3436)）提案，衔接 [Discussion #3149 跟进清单第 4 项](https://github.com/lean-cn-law/lean-cn-law/discussions/3149#discussioncomment-20550314)；采纳 `@laazy` 在 [PR #3436 评审意见](https://github.com/lean-cn-law/lean-cn-law/pull/3436#issuecomment-7882304427)中的重设计建议（衔接 [Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066) 回放实验与 [PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254) 确立的共用审查判据）及 `@zaenzhang` 审校对齐；经未参与编写的独立第三方仓库负责人 `@YinkaiYu` 明确附议采纳并在此留存共决记录。
+- **决定**：
+  1. **在 `AGENTS.md` 第四条写入送审前独立复审检查点**：实质性变更在首次直接创建 Ready PR、把 Draft 转为 Ready 或向原 PR 分支推回实质性修订并请求复审前，作者须先完成[提交前独立复审指引](review/pre-submit-review.md)，确认独立复审记录完整且与当前差异一致；记录缺失时暂停送审，协作中仍可创建或更新 Draft。
+  2. **统一审查标准并嵌入五段判据**：指引要求复审者加载目标分支现行的 `lean-cn-law-pr-review` Skill 与 [`protocol.md`](../.agents/skills/lean-cn-law-pr-review/protocol.md)「证明义务与阻塞项的完成条件」；可直接复制的调用模板嵌入五段判据——其中三段取自 [PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254) 确立的 `protocol.md` 判据，另两段取自上述 `@laazy` 评审意见（按目标分支生效的社区审查标准，只读复核实际差异，允许零发现；完成本次核对即可结束，不为凑问题继续搜索，修订后默认进行一轮定向复核，仍有分歧时保留证据交由社区判断）。
+  3. **作者侧入口同步且与社区审查分别记账**：`lean-cn-law-formalize` 与 `lean-cn-law-pr-repair` 两条 Skill 写入逐字同一的短指令，`ready.md` 同步同一处置口径；复审记录标注为「提交前独立复审检查点」，不按社区审查输出 `VERDICT: CONVERGED`，与合入前社区独立审查分别记账、不互相替代；不新增或修改 CI Job。
+- **理由 / 适用范围**：为降低社区正式评审阶段的返修率，同时控制额外返工成本——强制执行作者侧独立复审，但允许复审完成后仍存在待社区判断的分歧（保留证据交由社区判断），范围外的增强建议不阻塞送审（[Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066) 回放实验结论）。适用于实质性变更送审前的作者侧独立复审；社区合入前独立审查的标准、职责与门禁不变。
+- **出处**：[PR #3436](https://github.com/lean-cn-law/lean-cn-law/pull/3436)、[`@laazy` 评审意见](https://github.com/lean-cn-law/lean-cn-law/pull/3436#issuecomment-7882304427)、[PR #3254](https://github.com/lean-cn-law/lean-cn-law/pull/3254)、[Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)、[Discussion #3066](https://github.com/lean-cn-law/lean-cn-law/discussions/3066)
+
+## 2026-12-19 · 超时静默开放 PR（含未保留草稿）6 小时维护者接力代修与改后独立复审合入机制
+
+- **主导/共识**：`@YinkaiYu` 针对高并发社区节奏确立长期协作机制（严格界定超时门槛为**超过 6 小时**，并明确「审后协修收敛」协同口径），结合 `@zaenzhang` 与 `@Acfufu` 的审查边界校准（明确非终态 CI 不计为失败、锚定实际阻塞时间并豁免作者回复/排期、四渠道扫描保留声明并过滤机器人提醒词）全仓联动宪法、双语协作手册、官方 Agent Skills、PR 模板、协作体检与草稿提醒脚本
+- **决定**：
+  1. **超过 6 小时超时接力代修（不让贡献卡死在队列中）**：在日均数十至百余份 PR 的高速推进节奏下，许多通过三句话提示词入口进入的社区贡献者在完成一两次提交后不会持续守候评审通知。凡处于修改请求（`CHANGES_REQUESTED` / `VERDICT: CHANGES_REQUIRED`）、**已确认失败的必需 CI**（排除仍在排队或运行中的非终态检查）或合并冲突状态的 Ready PR，若自阻塞实际发生起**超过 6 小时**无作者新提交且无评论回复（且未声明排期），经维护者实时核实阻塞仍存在后，任意维护者及其授权 Agent 均可直接接力修复——即使原始实现较粗糙、存在证明约束缺口或语义偏差，也直接按最新标准彻底改好，避免冷冰冰关闭消耗贡献热情。
+  2. **静默草稿同样适用超过 6 小时窗口，四渠道保留声明严格豁免**：对**超过 6 小时**无作者提交或评论、且在**标题、正文、标签与非机器人评论**中均未明确声明保留（如负控测试、开发中勿接管、明确前置依赖）的 `Draft` PR，经维护者核实后可直接接力补齐至当前标准，核验通过后转为 `Ready for review` 送入独立审查；凡明确标注保留或 6 小时内仍有活跃推进的 `Draft` PR 仍须严格尊重，严禁擅自转 Ready、接管或合入。自动巡检队列与草稿提醒仅作为维护者核查候选，不替代动手前的实时核实。
+  3. **完整保留原作者署名与外部 Fork 安全底线**：接力代修前须先通读外部 Fork 完整 diff 排查安全与注入风险，在隔离无凭证环境中验证；原分支开启 `Allow edits by maintainers` 时，在原提交之上追加普通提交推回原分支（严禁 `force-push` 覆写原作者历史）并礼貌留言说明修改；关闭维护者编辑权限或原 Fork 已删时，新建续接 PR 并在提交说明中保留 `Co-authored-by:` 原作者署名与原 PR 链接，合入后在原 PR 致谢再关闭。
+  4. **审后协修收敛与改完必审的角色分离**：维护者在审查中发现明确且可直接修复的阻塞项时，若获授权或已满足超过 6 小时超时接力条件，亦可在 PR 分支上直接协修以加速收敛；凡参与协修或接力代修写入实质代码、模型、证明或文档的维护者与 Agent，即转为本次变更的共同修改者，不得自行对该 PR 出具 `VERDICT: CONVERGED` 或跳过复审直接合入，须交由未参与本次修改的独立审查者（优先通知原审查者或另派维护者）复核最新 40 位提交收敛后立即执行审合一体合入（高影响基建明示豁免仍以 `high-impact.md` 为准）；挂有 `needs-legal-review`、`needs-owner-decision` 或 `do-not-merge` 时，维护者可先补齐工程与证明底座并整理争点对照表，实质法学定性、重大方向与解除暂停仍留给对应维护者拍板。
+- **理由 / 适用范围**：匹配本仓库极快迭代速度，将偶发贡献者与首单新人的有效探索转化为高质量主干成果，同时守住纯内核严标、独立审查与原作者平等署名底线。适用于 `AGENTS.md`、`GOVERNANCE.md`、`docs/{,en/}maintainer-playbook.md`、`CONTRIBUTING*.md`、`.github/PULL_REQUEST_TEMPLATE.md`、`.agents/skills/`、`scripts/repo_rsi_digest.py` 与 `scripts/nudge_stale_drafts.py`。
+- **出处**：[维护者 6 小时接力代修机制 PR #3065](https://github.com/lean-cn-law/lean-cn-law/pull/3065)
+
 ## 2026-12-19 · 根目录 `ARCHITECTURE.md` 目录契约、CI 布局适应度门禁与分期清债棘轮
 
 - **主导/共识**：仓库架构治理提案 [Discussion #3149](https://github.com/lean-cn-law/lean-cn-law/discussions/3149)（衔接 `@crazywoola` 全仓目录审计与测试分片修复）
@@ -23,6 +53,38 @@
   2. **精简 `.github/CODEOWNERS` 为 Teams 路由**：核心 Lean 内核、校验脚本、工作流与 actions 路由 `@lean-cn-law/kernel-and-ci`；宪法与治理文件、`.github/` 与 `.agents/skills/` 路由 `@lean-cn-law/governance`；双语官网页路由 `@lean-cn-law/site-and-docs`（两张微信群二维码另保留社区负责人）。不再为八大法律部门语义子树、生成骨架、示例、findings、语料、`/docs/` 与 `docs/mapping/` 设置个人 Owner，日常路径改由自动打标与开放审查池承接；继续禁止全局 `*` 通配符。
 - **理由 / 适用范围**：减少 CODEOWNERS 对具体个人的依赖与分配不均，高影响路径由可轮换的团队按负载均衡指派。`scripts/tests/test_triage_and_rsi.py` 与 `scripts/tests/test_repo_infra.py` 锁定新路由表，`docs/{,en/}maintainer-playbook.md` 同步更新；规则集拆分与 `require_code_owner_review` 等门禁在第二批后续 PR 另行落地。
 - **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)
+
+## 2026-12-19 · 治理架构升级第二批：独立 PR 治理工作流与法学协作路由同步
+
+- **主导/共识**：治理架构升级提案 [Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739) 第二批落地（[PR #3225](https://github.com/lean-cn-law/lean-cn-law/pull/3225)，`@Acfufu`、`@zaenzhang` 审校对齐），与上一条 GitHub Teams 分工及 `CODEOWNERS` 精简配套
+- **决定**：
+  1. **独立 PR 治理工作流**：部署 `.github/workflows/pr-governance.yml` 后，该工作流直接响应非草稿 PR 事件，使用内置 `GITHUB_TOKEN` 与受信任 `main` 稀疏检出完成自动标签、跨 PR 撞题预警和 `merge-gate` 提交状态刷新；`triage-and-label.yml` 不再订阅 `Verify` 的 `workflow_run`，保留 Issue 标签、定时对账、草稿提醒与项目归档（工作流改动见 [PR #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)）。手动调度默认 `dry_run=true`，仅预览，不写入 GitHub；手动单项触发与 PR 事件共享按 PR 编号的串行分组，避免重复提醒。
+  2. **`merge-gate` 与 `do-not-merge` 标签**：工作流部署后，同一提交上任一开放非草稿 PR 带有 `needs-legal-review`、`needs-owner-decision` 或新增的 `do-not-merge` 标签时，该提交的 `merge-gate` 为 `failure`；只有同一提交上所有开放非草稿 PR 均无阻塞标签且标签数据有效时才为 `success`。标签数据缺失或格式异常、当前 PR 文件列表不完整时中止处理，不写入 `success`；`do-not-merge` 用于人工暂停合入，解除前须说明依据并确认阻塞已消除。在规则集将其设为必需检查之前，`merge-gate` 只是状态信号，不阻塞合并。
+  3. **三档分级合入与审查 Skill 同步**：审查入口 `.agents/skills/lean-cn-law-pr-review/SKILL.md` 及其治理、高影响专项清单同步记入正式 `APPROVE`、Auto-Merge（Squash）、阻塞标签与三档规则。规则集切换后，常规件最少 1 个正式批准，高影响路径启用 `require_code_owner_review`（至少 1 位对应团队成员批准），贴有阻塞标签的 PR 由 `merge-gate` 必需检查阻止合并；最少批准数对 `@YinkaiYu` 本人豁免，仍走 PR 与全部必需检查。规则集拆分与平台门禁在第二批后续变更另行落地，切换前由维护者按同一口径人工核对。
+  4. **法学伙伴协作与 Teams 呼叫**：日常语义路径已移出 `CODEOWNERS`，需要法教义学、建模前提或实务口径判断时，在 PR 评论或关联 Issue 显式 `@` 对应部门团队（`@lean-cn-law/dept-constitutional`、`@lean-cn-law/dept-civil-commercial`、`@lean-cn-law/dept-administrative`、`@lean-cn-law/dept-economic`、`@lean-cn-law/dept-social`、`@lean-cn-law/dept-ecology`、`@lean-cn-law/dept-criminal`、`@lean-cn-law/dept-procedural`），跨部门或归属不确定时呼叫 `@lean-cn-law/legal-review`；受邀团队应及时首次回应，超过约定时间无回应时由审查者或维护者回帖跟进，不默认视为同意。
+- **理由 / 适用范围**：部署前，`triage-and-label.yml` 监听 Verify 的 `workflow_run: requested` 事件，在请求运行时触发分流。部署后由 PR 事件直接触发，目标是将响应时间缩短到 10 秒级；阻塞标签在规则集切换后由平台防误合；法学协作从个人 `CODEOWNERS` 邮件改为按需呼叫，并在审查 Skill 中写明响应与跟进责任。`docs/{,en/}maintainer-playbook.md` 同步更新。
+- **出处**：[Discussion #2739](https://github.com/lean-cn-law/lean-cn-law/discussions/2739)、[PR #3203](https://github.com/lean-cn-law/lean-cn-law/pull/3203)、[PR #3225](https://github.com/lean-cn-law/lean-cn-law/pull/3225)
+
+## 2026-12-19 · 第三阶段验收清单、路线图四梯队优先分流倡议与判例校准落位统一
+
+- **主导/共识**：维护者与社区协作共识（承接 [开放 PR 积压排查与系统性清淤提案（#2465）](https://github.com/lean-cn-law/lean-cn-law/issues/2465) 中 `@Acfufu`、`@zaenzhang`、`@Sierror0908`、`@YinkaiYu` 等评议，以及 [社区方向与分工讨论（#2345）](https://github.com/lean-cn-law/lean-cn-law/discussions/2345) 与 [PR #2668](https://github.com/lean-cn-law/lean-cn-law/pull/2668) 审查共决）
+- **决定**：
+  1. **明确第三阶段验收清单与四梯队引导顺序**：在 `docs/{,en/}ROADMAP.md`、`CONTRIBUTING*.md` 与入口/形式化技能中统一第三阶段通往 `v1.0` 的核心里程碑验收标准，并按四梯队引导社区算力与法学力量——① 第一梯队：补齐 300 部现行全国性法律首次实质语义覆盖，并推进分部门法学复核队列（`#442`–`#449`）人工定性与已确认真瑕疵反例/修法补丁闭环；② 第二梯队：两高司法解释深度建模与指导性案例校准、1,800 款规范要件法学专家独立双标、高频部门规章与跨省市地方备案审查、逐条立法史回归；③ 第三梯队：已覆盖全国性法律的多轮深化与跨法衔接；④ 第四梯队：工程门禁与治理基础设施。
+  2. **合批与工程锚定统一为倡议口径（只提醒、不限制投稿）**：对齐 `AGENTS.md` 第四条第 2 款与 `#2465` 评议共识，第三梯队「按同法同章、共享前提与可独立审阅规模合批」与「审一交一」互审均作为**倡议与柔性提醒**，不限制正常投稿，也不固定捆绑法律部数；第四梯队工程 PR 建议优先关联具体 Issue、讨论或复现瓶颈并查重，但不作为拒稿硬门槛，仅对影响在途 PR 的高影响强制规则维持有界过渡窗口要求。
+  3. **统一送审草稿口径与判例校准落位**：作者送审与草稿转换统一以 [送审检查（#2681）](https://github.com/lean-cn-law/lean-cn-law/pull/2681) 及 `AGENTS.md` 第四条第 2 款为准，尊重作者明确声明保留或 6 小时内活跃推进的草稿（未声明保留且静默超过 6 小时的草稿衔接上文维护者接力机制）；同步修正 `docs/{,en/}ROADMAP.md` 过期指引，明确新指导性案例/裁判校准证明统一落位于所属 `CnLaw/Semantics/`、`CnLaw/Examples/` 或 `CnLawNormVerify/`（存量 `scripts/judgments/` 仅作删除式迁出保留）。
+- **理由 / 适用范围**：把社区算力与审查吞吐聚焦到决定第三阶段完成的未决瓶颈与最稀缺的人工法学定性，同时守住平等开放的投稿门槛，并消除路线图文档与增量 CI 门禁之间的过时矛盾。适用于 `docs/{,en/}ROADMAP.md`、`CONTRIBUTING.md`、`CONTRIBUTING_EN.md` 及 `.agents/skills/lean-cn-law-{start,formalize}/SKILL.md`。
+- **出处**：[Issue #2465](https://github.com/lean-cn-law/lean-cn-law/issues/2465)、[Discussion #2345](https://github.com/lean-cn-law/lean-cn-law/discussions/2345)、[PR #2668](https://github.com/lean-cn-law/lean-cn-law/pull/2668)、[PR #2681](https://github.com/lean-cn-law/lean-cn-law/pull/2681)
+
+## 2026-12-18 · 四类零冲突分片目录、全量条文四层覆盖矩阵、跨来源复核定性联动与在途 PR 有界过渡保护
+
+- **主导/共识**：社区维护者与并行工程架构共识（针对百余在途 PR 合并热点、全国 300 部法律逐条机器核验扩展与法学复核入账瓶颈的系统治理；按职责分由三个文件零重叠、可独立合入的并行 PR 协同落地）
+- **决定**：
+  1. **确立四类零冲突分片目录并隔离全局生成热点**：将全国法律逐条原文—规则机器核验（NormVerify）登记、逐条官方语料全文、深度语义建模覆盖登记与新增疑似缺陷线索统一收归按单部法律或专题隔离的四类分片目录——`scripts/norm_verify_registrations/*.json`、`corpus/national/<law_id>/source.json`、`data/semantic_coverage/*.json` 与 `data/defect_findings/*.json`；专题 PR 无需也不得手改 `CnLaw/Generated/NormVerify.lean`、`results/unified_defects_ledger.json` 等全局汇总文件（统一由合入后同步流水线自动重算），并由内核与核验工具姊妹 PR 在 `verify.py` 中对 `CnLawNormVerify` 及各法律独立生成的 `NormVerify.lean` 公开定理执行全量标准公理白名单审计。
+  2. **全国 300 部法律 23,258 条现行条文四层覆盖矩阵**（由疑似缺陷分片与法学复核联动 [PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731) 交付）：以 `scripts/article_coverage_matrix.py` 统一盘点每一条现行有效条文在“官方全文入库校验、深度语义建模与规则密度分层、逐条原文—规则机器核验、疑似缺陷证明与人工复核”四个正交维度的真实进展，严格锚定主干已合入证据，拒绝薄壳占位冲量。
+  3. **跨全部发现来源的分片法学复核定性联动**（由疑似缺陷分片与法学复核联动 [PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731) 交付）：打通 `docs/review/links/*.jsonl`（配合零代码网页导出与 `scripts/review_ledger.py --ingest-notes`）向 `scripts/build_review.py` 与 `scripts/build_defect_ledger.py` 的统一处置通道；凡经独立人工法学复核并采纳定性的条目，在具备纯内核形式化证明时跨全部发现来源（含 `data/defect_findings/*.json` 分片）自动晋升为已人工复核确认状态（按立法技术瑕疵、待补解释空白与立法有意留白三类定性分别记账，绝不将有意留白或解释空白混同为立法技术瑕疵），确认为模型前提偏差或误报的条目自动结案退场并单独计入已排除误报统计。
+  4. **新接入全文法律对在途开放 PR 的有界过渡保护**：以 `scripts/verification/complete_text_transition.json` 为单一事实源，对首批新接入完整条文对照的 13 部非宪法法律，为快照时队列中已开出的 22 个在途社区 PR（15 个待审 Ready PR 与 7 个草稿 PR，其中公司减资回购建模 PR #2573 与核验接入 PR #2616 已率先合入主干；严格按 `semantics_paths` 冻结语义文件范围并排除负控 PR #1856、#2074、#2348 及基础设施自改 PR）设立截至 `2026-12-28` 的有界过渡保护窗口，同步登记入 `scripts/repo_rsi_digest.py` 的 7 天到期预警清单，到期自动恢复全量严格门禁并按期清退，确保社区在途贡献变基零误伤。
+- **理由 / 适用范围**：彻底消除多贡献者与多智能体高并发协作下的单文件合并冲突与法学复核入账卡点，在零妥协守护公理审计与条文忠实性的同时保护在途社区贡献。适用于 `CnLawNormVerify/`、`scripts/`、`corpus/national/`、`data/defect_findings/`、`docs/review/links/` 及 CI 核验流水线。
+- **出处**：[Issue #2034](https://github.com/lean-cn-law/lean-cn-law/issues/2034)、[Issue #2634](https://github.com/lean-cn-law/lean-cn-law/issues/2634)、[Discussion #2048](https://github.com/lean-cn-law/lean-cn-law/discussions/2048)、[Discussion #2345](https://github.com/lean-cn-law/lean-cn-law/discussions/2345)、[PR #2731](https://github.com/lean-cn-law/lean-cn-law/pull/2731)
 
 ## 2026-12-17 · 跨学科社区最宽松平等署名原则（恢复 Issue / Discussion / 评论全渠道纳入贡献者墙）
 

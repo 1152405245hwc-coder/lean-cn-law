@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -18,10 +19,10 @@ private theorem either (a b : FactStatus) :
 /-- 对同一测量标志，永久性与临时性互斥。在用时无须先查清属于哪一类。 -/
 @[legal_model] def directInterference :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-07-01", 41, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-04-27", 41, "1"⟩,
         "任何单位和个人不得损毁或者擅自移动永久性测量标志和正在使用中的临时性测量标志，不得侵占永久性测量标志用地，不得在永久性测量标志安全控制范围内从事危害测量标志安全和使用效能的活动。"⟩
      methods := [.literal]
-     supporting := [⟨⟨⟨.registered "cn_04_018", "2017-07-01", 41, "2"⟩,
+     supporting := [⟨⟨⟨.registered "cn_04_018", "2017-04-27", 41, "2"⟩,
         "本法所称永久性测量标志，是指各等级的三角点、基线点、导线点、军用控制点、重力点、天文点、水准点和卫星定位点的觇标和标石标志，以及用于地形测图、工程测量和形变测量的固定标志和海底大地点设施。"⟩, .relatedProvision, "永久性测量标志的法定范围。"⟩]
      conclusion := "永久性标志及正在使用的临时性标志均禁止损毁或擅自移动。"
      scopeNote := "对象已确认为两种标志之一。永久性待核但正在使用时，两类标志均受本禁令保护。"
@@ -71,7 +72,7 @@ theorem temporary_scope (o i d : FactStatus) :
 
 @[legal_model] def installation :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-07-01", 42, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-04-27", 42, "1"⟩,
         "永久性测量标志的建设单位应当对永久性测量标志设立明显标记，并委托当地有关单位指派专人负责保管。"⟩
      methods := [.literal]
      conclusion := "建设单位既要设立明显标记，也要委托当地有关单位指派专人负责保管。"
@@ -90,10 +91,10 @@ theorem installation_iff (v e : FactStatus) :
 
 @[legal_model] def markerUse :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → UseReview) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-07-01", 44, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-04-27", 44, "1"⟩,
         "测绘人员使用永久性测量标志，应当持有测绘作业证件，并保证测量标志的完好。"⟩
      methods := [.literal, .systematic]
-     supporting := [⟨⟨⟨.registered "cn_04_018", "2017-07-01", 44, "2"⟩,
+     supporting := [⟨⟨⟨.registered "cn_04_018", "2017-04-27", 44, "2"⟩,
         "保管测量标志的人员应当查验测量标志使用后的完好状况。"⟩, .relatedProvision, "保管人员在使用后查验。"⟩]
      conclusion := "测绘人员使用永久性标志须持证并保证完好。使用后另查保管人员是否查验。"
      scopeNote := "限正在或已经使用的永久性标志。查验义务缺项按观察时点记录，不推断法定迟延。"
@@ -120,7 +121,7 @@ theorem entrusted_but_unchecked :
 
 @[legal_model] def maintenance :
     LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-07-01", 45, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-04-27", 45, "2"⟩,
         "县级以上人民政府测绘地理信息主管部门应当按照规定检查、维护永久性测量标志。"⟩
      methods := [.literal]
      conclusion := "主管部门按规定检查、维护永久性测量标志，两项均须履行。"
@@ -141,10 +142,10 @@ theorem different_roles (m : FactStatus) :
 /-- 只判第六十四条第五项的警告和责令改正路径，不排除同条其他独立事由。 -/
 @[legal_model] def improperUse :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-07-01", 64, "1.5"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_018", "2017-04-27", 64, "1.5"⟩,
         "（五）违反操作规程使用永久性测量标志，造成永久性测量标志毁损。"⟩
      methods := [.literal, .systematic]
-     supporting := [⟨⟨⟨.registered "cn_04_018", "2017-07-01", 64, "1"⟩,
+     supporting := [⟨⟨⟨.registered "cn_04_018", "2017-04-27", 64, "1"⟩,
         "违反本法规定，有下列行为之一的，给予警告，责令改正，可以并处二十万元以下的罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任："⟩, .relatedProvision, "违反本法规定的列举行为对应警告、责令改正。"⟩,
        ⟨markerUse.reading.source, .relatedProvision, "使用中的完好义务。"⟩]
      conclusion := "违反本法规定，违反操作规程使用永久性标志并因此造成毁损，触发本项的警告和责令改正。"
@@ -161,5 +162,178 @@ theorem causation_open (d : FactStatus) :
     (markerUse.expected .established .negated .established .established).surveyor = .negated ∧
     improperUse.expected .established .established d = d := by
   cases d <;> exact ⟨rfl, rfl⟩
+
+/-! ### 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive MarkerProtectionClause where
+  | art41Para1Prohibitions
+  | art41Para2PermanentDefinition
+  | art42Para1MarkAndCustody
+  | art44Para1SurveyorDuty
+  | art44Para2CustodianInspection
+  | art45Para1CountyProtection
+  | art45Para2DepartmentMaintenance
+  | art45Para3TownshipProtection
+  | art64Para1PenaltyStem
+  | art64Item1DamageOrMove
+  | art64Item2OccupyLand
+  | art64Item3HazardousActivity
+  | art64Item4UnauthorizedRelocation
+  | art64Item5ImproperUseDamage
+  deriving DecidableEq
+
+@[legal_model] def art41Para1Model : LegalModel (List MarkerProtectionClause) :=
+  directInterference.reading.source.literalModel
+    "禁止损毁擅移测量标志、侵占永久性标志用地或在安全控制范围内从事危害活动。"
+    "仅核对第 41 条第 1 款。"
+    [.art41Para1Prohibitions]
+@[legal_model] def art41Para1Map : LegalModel.EnumerationMapping art41Para1Model :=
+  art41Para1Model.mapSingleExplicit
+    "任何单位和个人不得损毁或者擅自移动永久性测量标志和正在使用中的临时性测量标志，不得侵占永久性测量标志用地，不得在永久性测量标志安全控制范围内从事危害测量标志安全和使用效能的活动"
+    [.art41Para1Prohibitions]
+@[norm_projection] def art41Para1Projection : LegalModel.EnumerationProjection art41Para1Model :=
+  art41Para1Map.statement .prohibition "任何单位和个人"
+    (decode := art41Para1Map.decodeExact
+      "不得损毁或者擅自移动永久性测量标志和正在使用中的临时性测量标志，不得侵占永久性测量标志用地，不得在永久性测量标志安全控制范围内从事危害测量标志安全和使用效能的活动"
+      "任何单位和个人不得损毁或者擅自移动永久性测量标志和正在使用中的临时性测量标志，不得侵占永久性测量标志用地，不得在永久性测量标志安全控制范围内从事危害测量标志安全和使用效能的活动")
+
+@[legal_model] def art41Para2Model : LegalModel (List MarkerProtectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 41 "2"
+    "本法所称永久性测量标志，是指各等级的三角点、基线点、导线点、军用控制点、重力点、天文点、水准点和卫星定位点的觇标和标石标志，以及用于地形测图、工程测量和形变测量的固定标志和海底大地点设施。").literalModel
+    "界定永久性测量标志的法定范围。"
+    "仅核对第 41 条第 2 款。"
+    [.art41Para2PermanentDefinition]
+@[legal_model] def art41Para2Map : LegalModel.EnumerationMapping art41Para2Model :=
+  art41Para2Model.mapSingleExplicit
+    "本法所称永久性测量标志，是指各等级的三角点、基线点、导线点、军用控制点、重力点、天文点、水准点和卫星定位点的觇标和标石标志，以及用于地形测图、工程测量和形变测量的固定标志和海底大地点设施"
+    [.art41Para2PermanentDefinition]
+@[norm_projection] def art41Para2Projection : LegalModel.EnumerationProjection art41Para2Model :=
+  art41Para2Map.statement .composition "本法"
+    (decode := art41Para2Map.decodeExact
+      "界定永久性测量标志的范围，包括各等级三角点、基线点、导线点、军用控制点、重力点、天文点、水准点和卫星定位点的觇标和标石标志，以及用于地形测图、工程测量和形变测量的固定标志和海底大地点设施"
+      "本法所称永久性测量标志，是指各等级的三角点、基线点、导线点、军用控制点、重力点、天文点、水准点和卫星定位点的觇标和标石标志，以及用于地形测图、工程测量和形变测量的固定标志和海底大地点设施")
+    (territorialScope := some "永久性测量标志")
+
+@[legal_model] def art42Para1Model : LegalModel (List MarkerProtectionClause) :=
+  installation.reading.source.literalModel
+    "永久性测量标志建设单位须设立明显标记并委托当地有关单位指派专人保管。"
+    "仅核对第 42 条第 1 款。"
+    [.art42Para1MarkAndCustody]
+@[legal_model] def art42Para1Map : LegalModel.EnumerationMapping art42Para1Model :=
+  art42Para1Model.mapSingleExplicit
+    "永久性测量标志的建设单位应当对永久性测量标志设立明显标记，并委托当地有关单位指派专人负责保管"
+    [.art42Para1MarkAndCustody]
+@[norm_projection] def art42Para1Projection : LegalModel.EnumerationProjection art42Para1Model :=
+  art42Para1Map.statement .duty "永久性测量标志的建设单位"
+    (decode := art42Para1Map.decodeExact
+      "对永久性测量标志设立明显标记，并委托当地有关单位指派专人负责保管"
+      "永久性测量标志的建设单位应当对永久性测量标志设立明显标记，并委托当地有关单位指派专人负责保管")
+    (prerequisites := ["建设永久性测量标志"])
+
+@[legal_model] def art44Para1Model : LegalModel (List MarkerProtectionClause) :=
+  markerUse.reading.source.literalModel
+    "测绘人员使用永久性测量标志须持测绘作业证件并保证标志完好。"
+    "仅核对第 44 条第 1 款。"
+    [.art44Para1SurveyorDuty]
+@[legal_model] def art44Para1Map : LegalModel.EnumerationMapping art44Para1Model :=
+  art44Para1Model.mapSingleExplicit
+    "测绘人员使用永久性测量标志，应当持有测绘作业证件，并保证测量标志的完好"
+    [.art44Para1SurveyorDuty]
+@[norm_projection] def art44Para1Projection : LegalModel.EnumerationProjection art44Para1Model :=
+  art44Para1Map.statement .duty "测绘人员"
+    (decode := art44Para1Map.decodeExact
+      "持有测绘作业证件，并保证测量标志的完好"
+      "测绘人员使用永久性测量标志，应当持有测绘作业证件，并保证测量标志的完好")
+    (prerequisites := ["使用永久性测量标志"])
+
+@[legal_model] def art44Para2Model : LegalModel (List MarkerProtectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 44 "2"
+    "保管测量标志的人员应当查验测量标志使用后的完好状况。").literalModel
+    "保管测量标志的人员须查验使用后的完好状况。"
+    "仅核对第 44 条第 2 款。"
+    [.art44Para2CustodianInspection]
+@[legal_model] def art44Para2Map : LegalModel.EnumerationMapping art44Para2Model :=
+  art44Para2Model.mapSingleExplicit "保管测量标志的人员应当查验测量标志使用后的完好状况" [.art44Para2CustodianInspection]
+@[norm_projection] def art44Para2Projection : LegalModel.EnumerationProjection art44Para2Model :=
+  art44Para2Map.statement .duty "保管测量标志的人员"
+    (decode := art44Para2Map.decodeExact
+      "查验测量标志使用后的完好状况"
+      "保管测量标志的人员应当查验测量标志使用后的完好状况")
+    (prerequisites := ["测量标志使用后"])
+
+@[legal_model] def art45Para1Model : LegalModel (List MarkerProtectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 45 "1"
+    "县级以上人民政府应当采取有效措施加强测量标志的保护工作。").literalModel
+    "县级以上人民政府采取有效措施加强测量标志保护工作。"
+    "仅核对第 45 条第 1 款。"
+    [.art45Para1CountyProtection]
+@[legal_model] def art45Para1Map : LegalModel.EnumerationMapping art45Para1Model :=
+  art45Para1Model.mapSingleExplicit "县级以上人民政府应当采取有效措施加强测量标志的保护工作" [.art45Para1CountyProtection]
+@[norm_projection] def art45Para1Projection : LegalModel.EnumerationProjection art45Para1Model :=
+  art45Para1Map.statement .duty "县级以上人民政府"
+    (decode := art45Para1Map.decodeExact
+      "采取有效措施加强测量标志的保护工作"
+      "县级以上人民政府应当采取有效措施加强测量标志的保护工作")
+
+@[legal_model] def art45Para2Model : LegalModel (List MarkerProtectionClause) :=
+  maintenance.reading.source.literalModel
+    "县级以上主管部门按规定检查、维护永久性测量标志。"
+    "仅核对第 45 条第 2 款。"
+    [.art45Para2DepartmentMaintenance]
+@[legal_model] def art45Para2Map : LegalModel.EnumerationMapping art45Para2Model :=
+  art45Para2Model.mapSingleExplicit "县级以上人民政府测绘地理信息主管部门应当按照规定检查、维护永久性测量标志" [.art45Para2DepartmentMaintenance]
+@[norm_projection] def art45Para2Projection : LegalModel.EnumerationProjection art45Para2Model :=
+  art45Para2Map.statement .duty "县级以上人民政府测绘地理信息主管部门"
+    (decode := art45Para2Map.decodeExact
+      "按照规定检查、维护永久性测量标志"
+      "县级以上人民政府测绘地理信息主管部门应当按照规定检查、维护永久性测量标志")
+
+@[legal_model] def art45Para3Model : LegalModel (List MarkerProtectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 45 "3"
+    "乡级人民政府应当做好本行政区域内的测量标志保护工作。").literalModel
+    "乡级人民政府做好本行政区域内的测量标志保护工作。"
+    "仅核对第 45 条第 3 款。"
+    [.art45Para3TownshipProtection]
+@[legal_model] def art45Para3Map : LegalModel.EnumerationMapping art45Para3Model :=
+  art45Para3Model.mapSingleExplicit "乡级人民政府应当做好本行政区域内的测量标志保护工作" [.art45Para3TownshipProtection]
+@[norm_projection] def art45Para3Projection : LegalModel.EnumerationProjection art45Para3Model :=
+  art45Para3Map.statement .duty "乡级人民政府"
+    (decode := art45Para3Map.decodeExact
+      "做好本行政区域内的测量标志保护工作"
+      "乡级人民政府应当做好本行政区域内的测量标志保护工作")
+
+@[legal_model] def art64Para1StemModel : LegalModel (List MarkerProtectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 64 "1"
+    "违反本法规定，有下列行为之一的，给予警告，责令改正，可以并处二十万元以下的罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任：").literalModel
+    "第 64 条统领句规定侵害测量标志行为的警告、责令改正、罚款、处分、赔偿及刑责。"
+    "仅核对第 64 条第 1 款统领句。"
+    [.art64Para1PenaltyStem]
+@[legal_model] def art64Para1StemMap : LegalModel.EnumerationMapping art64Para1StemModel :=
+  art64Para1StemModel.mapSingleExplicit
+    "违反本法规定，有下列行为之一的，给予警告，责令改正，可以并处二十万元以下的罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任"
+    [.art64Para1PenaltyStem]
+@[norm_projection] def art64Para1StemProjection : LegalModel.EnumerationProjection art64Para1StemModel :=
+  art64Para1StemMap.statement .penalty "有列举行为之一的单位或个人"
+    (decode := art64Para1StemMap.decodeExact
+      "给予警告，责令改正，可以并处二十万元以下的罚款；对直接负责的主管人员和其他直接责任人员依法给予处分；造成损失的依法承担赔偿责任；构成犯罪的依法追究刑事责任"
+      "违反本法规定，有下列行为之一的，给予警告，责令改正，可以并处二十万元以下的罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任")
+    (prerequisites := ["有损毁、擅自移动永久性测量标志等行为之一"])
+    (quantityConstraint := some "二十万元以下")
+
+@[legal_model] def art64Para1ItemsModel : LegalModel (List MarkerProtectionClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_018", "2017-04-27"⟩ 64 "1"
+    "违反本法规定，有下列行为之一的，给予警告，责令改正，可以并处二十万元以下的罚款；对直接负责的主管人员和其他直接责任人员，依法给予处分；造成损失的，依法承担赔偿责任；构成犯罪的，依法追究刑事责任：\n（一）损毁、擅自移动永久性测量标志或者正在使用中的临时性测量标志；\n（二）侵占永久性测量标志用地；\n（三）在永久性测量标志安全控制范围内从事危害测量标志安全和使用效能的活动；\n（四）擅自拆迁永久性测量标志或者使永久性测量标志失去使用效能，或者拒绝支付迁建费用；\n（五）违反操作规程使用永久性测量标志，造成永久性测量标志毁损。").literalModel
+    "第 64 条五项列明应受处罚的测量标志侵害行为。"
+    "核对第 64 条全部五项全文。"
+    [.art64Item1DamageOrMove, .art64Item2OccupyLand, .art64Item3HazardousActivity,
+     .art64Item4UnauthorizedRelocation, .art64Item5ImproperUseDamage]
+@[legal_model] def art64Para1ItemsMap : LegalModel.EnumerationMapping art64Para1ItemsModel :=
+  art64Para1ItemsModel.mapAtoms [
+    ("（一）损毁、擅自移动永久性测量标志或者正在使用中的临时性测量标志", .art64Item1DamageOrMove),
+    ("（二）侵占永久性测量标志用地", .art64Item2OccupyLand),
+    ("（三）在永久性测量标志安全控制范围内从事危害测量标志安全和使用效能的活动", .art64Item3HazardousActivity),
+    ("（四）擅自拆迁永久性测量标志或者使永久性测量标志失去使用效能，或者拒绝支付迁建费用", .art64Item4UnauthorizedRelocation),
+    ("（五）违反操作规程使用永久性测量标志，造成永久性测量标志毁损", .art64Item5ImproperUseDamage)
+  ]
 
 end CnLaw.Semantics.Administrative.SurveyingMapping.MarkerProtection

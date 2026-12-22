@@ -1,3 +1,4 @@
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitutional.Legislation.Editions
 import CnLaw.Semantics.Constitution.StateInstitutions.Organizations
 import CnLaw.Kernel.TimePeriod
@@ -440,5 +441,298 @@ theorem art71_publicity_conjunction (c p r : FactStatus) :
     art71LegislativePublicity.expected ⟨c, p, r⟩ = .established ↔
       c = .established ∧ p = .established ∧ r = .established := by
   cases c <;> cases p <;> cases r <;> decide
+
+/-! ## NormVerify 逐条类型化对照投影（第60至71条）
+
+本节使用 `CnLaw.Kernel.LegalModel.Builders` 为第二章第五节第60至71条全部十二条
+（21 条 `CnLawNational.N.Constitutional.S035` 记录）建立逐条 `LegalModel`、`EnumerationMapping`
+与 `@[norm_projection]`，全部十二条均实现 100% 实质字符精确对照。
+-/
+
+/-- 第60至71条公布、体例、配套期限与立法支持制度 NormVerify 要素枚举。 -/
+@[legal_model, legal_non_action] inductive SupportingTechNormClause where
+  | art60ResubmitRejectedBill
+  | art61SpecifyEffectiveDate
+  | art62PresidentOrderContents
+  | art62TimelyMultiChannelPublication
+  | art62NpcscGazetteStandardText
+  | art63AmendRepealProcedure
+  | art63PublishNewAmendedText
+  | art63RepealByPresidentOrder
+  | art64SponsorExplainInconsistency
+  | art64CommitteeInconsistencyOpinion
+  | art65StructuralDivisions
+  | art65NumberingStyleRules
+  | art65TitleNoteMetadata
+  | art65LegislativeTechnicalStandards
+  | art66OneYearCompanionRuleDuty
+  | art67PostLegislationEvaluation
+  | art67ReportEvaluationToNpcsc
+  | art68LegalIssueDecisionsApply
+  | art69LegalInquiryReplyAndFiling
+  | art70GrassrootsOutreachOffices
+  | art71LegislativePublicityWork
+  deriving DecidableEq, Repr
+
+@[legal_model] def art60ResubmitNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 60) "1"
+      "交付全国人民代表大会及其常务委员会全体会议表决未获得通过的法律案，如果提案人认为必须制定该法律，可以按照法律规定的程序重新提出，由主席团、委员长会议决定是否列入会议议程；其中，未获得全国人民代表大会通过的法律案，应当提请全国人民代表大会审议决定。")
+    "第60条表决未通过法律案重新提出及未获全国人大通过者须提请大会审议决定。" "对应 `S035` 第60条第1款。"
+    [.art60ResubmitRejectedBill]
+@[legal_model] def art60ResubmitNormMapping : LegalModel.EnumerationMapping art60ResubmitNorm :=
+  art60ResubmitNorm.mapSingle
+    "交付全国人民代表大会及其常务委员会全体会议表决未获得通过的法律案，如果提案人认为必须制定该法律，可以按照法律规定的程序重新提出，由主席团、委员长会议决定是否列入会议议程；其中，未获得全国人民代表大会通过的法律案，应当提请全国人民代表大会审议决定"
+@[norm_projection] def art60ResubmitNormProjection : LegalModel.EnumerationProjection art60ResubmitNorm :=
+  art60ResubmitNormMapping.statement .procedure "提案人"
+    (prerequisites := ["法律案交付全国人民代表大会及其常务委员会全体会议表决未获得通过", "提案人认为必须制定该法律"])
+    (decode := art60ResubmitNormMapping.decodeExact
+      "按照法律规定的程序重新提出法律案，由主席团、委员长会议决定是否列入会议议程；其中，未获得全国人民代表大会通过的法律案，应当提请全国人民代表大会审议决定"
+      "交付全国人民代表大会及其常务委员会全体会议表决未获得通过的法律案，如果提案人认为必须制定该法律，可以按照法律规定的程序重新提出，由主席团、委员长会议决定是否列入会议议程；其中，未获得全国人民代表大会通过的法律案，应当提请全国人民代表大会审议决定")
+
+@[legal_model] def art61EffectiveDateNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 61) "1" "法律应当明确规定施行日期。")
+    "第61条法律应当明确规定施行日期。" "对应 `S035` 第61条第1款。" [.art61SpecifyEffectiveDate]
+@[legal_model] def art61EffectiveDateNormMapping : LegalModel.EnumerationMapping art61EffectiveDateNorm :=
+  art61EffectiveDateNorm.mapSingle "法律应当明确规定施行日期"
+@[norm_projection] def art61EffectiveDateNormProjection : LegalModel.EnumerationProjection art61EffectiveDateNorm :=
+  art61EffectiveDateNormMapping.statement .duty "法律"
+    (decode := art61EffectiveDateNormMapping.decodeWrapped "法律应当" "")
+
+@[legal_model] def art62P1OrderNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 62) "1" "签署公布法律的主席令载明该法律的制定机关、通过和施行日期。")
+    "第62条第1款主席令法定载明事项。" "对应 `S035` 第62条第1款。" [.art62PresidentOrderContents]
+@[legal_model] def art62P1OrderNormMapping : LegalModel.EnumerationMapping art62P1OrderNorm :=
+  art62P1OrderNorm.mapSingle "签署公布法律的主席令载明该法律的制定机关、通过和施行日期"
+@[norm_projection] def art62P1OrderNormProjection : LegalModel.EnumerationProjection art62P1OrderNorm :=
+  art62P1OrderNormMapping.statement .duty "签署公布法律的主席令"
+    (decode := art62P1OrderNormMapping.decodeWrapped "签署公布法律的主席令" "")
+
+@[legal_model] def art62P2PublishNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 62) "2"
+      "法律签署公布后，法律文本以及法律草案的说明、审议结果报告等，应当及时在全国人民代表大会常务委员会公报和中国人大网以及在全国范围内发行的报纸上刊载。")
+    "第62条第2款法律文本及说明、审议结果报告三渠道及时刊载义务。" "对应 `S035` 第62条第2款。"
+    [.art62TimelyMultiChannelPublication]
+@[legal_model] def art62P2PublishNormMapping : LegalModel.EnumerationMapping art62P2PublishNorm :=
+  art62P2PublishNorm.mapSingle
+    "法律签署公布后，法律文本以及法律草案的说明、审议结果报告等，应当及时在全国人民代表大会常务委员会公报和中国人大网以及在全国范围内发行的报纸上刊载"
+@[norm_projection] def art62P2PublishNormProjection : LegalModel.EnumerationProjection art62P2PublishNorm :=
+  art62P2PublishNormMapping.statement .duty "有关机关"
+    (prerequisites := ["法律签署公布后"])
+    (proceduralTiming := some "法律签署公布后")
+    (decode := art62P2PublishNormMapping.decodeExact
+      "及时在全国人民代表大会常务委员会公报和中国人大网以及在全国范围内发行的报纸上刊载法律文本以及法律草案的说明、审议结果报告等"
+      "法律签署公布后，法律文本以及法律草案的说明、审议结果报告等，应当及时在全国人民代表大会常务委员会公报和中国人大网以及在全国范围内发行的报纸上刊载")
+
+@[legal_model] def art62P3StandardNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 62) "3" "在常务委员会公报上刊登的法律文本为标准文本。")
+    "第62条第3款常委会公报刊登法律文本为标准文本。" "对应 `S035` 第62条第3款。" [.art62NpcscGazetteStandardText]
+@[legal_model] def art62P3StandardNormMapping : LegalModel.EnumerationMapping art62P3StandardNorm :=
+  art62P3StandardNorm.mapSingle "在常务委员会公报上刊登的法律文本为标准文本"
+@[norm_projection] def art62P3StandardNormProjection : LegalModel.EnumerationProjection art62P3StandardNorm :=
+  art62P3StandardNormMapping.statement .composition "在常务委员会公报上刊登的法律文本"
+    (decode := art62P3StandardNormMapping.decodeWrapped "在常务委员会公报上刊登的法律文本" "")
+
+@[legal_model] def art63P1ProcNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 63) "1" "法律的修改和废止程序，适用本章的有关规定。")
+    "第63条第1款法律修改和废止适用本章有关规定。" "对应 `S035` 第63条第1款。" [.art63AmendRepealProcedure]
+@[legal_model] def art63P1ProcNormMapping : LegalModel.EnumerationMapping art63P1ProcNorm :=
+  art63P1ProcNorm.mapSingle "法律的修改和废止程序，适用本章的有关规定"
+@[norm_projection] def art63P1ProcNormProjection : LegalModel.EnumerationProjection art63P1ProcNorm :=
+  art63P1ProcNormMapping.statement .procedure "法律的修改和废止"
+    (decode := art63P1ProcNormMapping.decodeWrapped "法律的修改和废止程序，" "")
+
+@[legal_model] def art63P2AmendedNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 63) "2" "法律被修改的，应当公布新的法律文本。")
+    "第63条第2款法律被修改后应当公布新文本。" "对应 `S035` 第63条第2款。" [.art63PublishNewAmendedText]
+@[legal_model] def art63P2AmendedNormMapping : LegalModel.EnumerationMapping art63P2AmendedNorm :=
+  art63P2AmendedNorm.mapSingle "法律被修改的，应当公布新的法律文本"
+@[norm_projection] def art63P2AmendedNormProjection : LegalModel.EnumerationProjection art63P2AmendedNorm :=
+  art63P2AmendedNormMapping.statement .duty "有关机关"
+    (prerequisites := ["法律被修改"])
+    (proceduralTiming := some "法律被修改时")
+    (decode := art63P2AmendedNormMapping.decodeWrapped "法律被修改的，应当" "")
+
+@[legal_model] def art63P3RepealNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 63) "3"
+      "法律被废止的，除由其他法律规定废止该法律的以外，由国家主席签署主席令予以公布。")
+    "第63条第3款单独废止法律须由国家主席签署主席令公布及他法废止例外。" "对应 `S035` 第63条第3款。"
+    [.art63RepealByPresidentOrder]
+@[legal_model] def art63P3RepealNormMapping : LegalModel.EnumerationMapping art63P3RepealNorm :=
+  art63P3RepealNorm.mapSingle "法律被废止的，除由其他法律规定废止该法律的以外，由国家主席签署主席令予以公布"
+@[norm_projection] def art63P3RepealNormProjection : LegalModel.EnumerationProjection art63P3RepealNorm :=
+  art63P3RepealNormMapping.statement .duty "国家主席"
+    (prerequisites := ["法律被废止"])
+    (exceptions := ["由其他法律规定废止该法律的"])
+    (proceduralTiming := some "法律被废止时")
+    (decode := art63P3RepealNormMapping.decodeWrapped "法律被废止的，除由其他法律规定废止该法律的以外，由国家主席" "")
+
+@[legal_model] def art64P1SponsorNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 64) "1"
+      "法律草案与其他法律相关规定不一致的，提案人应当予以说明并提出处理意见，必要时应当同时提出修改或者废止其他法律相关规定的议案。")
+    "第64条第1款法律草案与他法不一致时提案人说明、处理意见与一并提议案义务。" "对应 `S035` 第64条第1款。"
+    [.art64SponsorExplainInconsistency]
+@[legal_model] def art64P1SponsorNormMapping : LegalModel.EnumerationMapping art64P1SponsorNorm :=
+  art64P1SponsorNorm.mapSingle
+    "法律草案与其他法律相关规定不一致的，提案人应当予以说明并提出处理意见，必要时应当同时提出修改或者废止其他法律相关规定的议案"
+@[norm_projection] def art64P1SponsorNormProjection : LegalModel.EnumerationProjection art64P1SponsorNorm :=
+  art64P1SponsorNormMapping.statement .duty "提案人"
+    (prerequisites := ["法律草案与其他法律相关规定不一致"])
+    (decode := art64P1SponsorNormMapping.decodeWrapped "法律草案与其他法律相关规定不一致的，提案人应当" "")
+
+@[legal_model] def art64P2CommitteeNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 64) "2"
+      "宪法和法律委员会、有关的专门委员会审议法律案时，认为需要修改或者废止其他法律相关规定的，应当提出处理意见。")
+    "第64条第2款宪法和法律委员会及有关专门委员会认为需修废他法时提出处理意见。" "对应 `S035` 第64条第2款。"
+    [.art64CommitteeInconsistencyOpinion]
+@[legal_model] def art64P2CommitteeNormMapping : LegalModel.EnumerationMapping art64P2CommitteeNorm :=
+  art64P2CommitteeNorm.mapSingle
+    "宪法和法律委员会、有关的专门委员会审议法律案时，认为需要修改或者废止其他法律相关规定的，应当提出处理意见"
+@[norm_projection] def art64P2CommitteeNormProjection : LegalModel.EnumerationProjection art64P2CommitteeNorm :=
+  art64P2CommitteeNormMapping.statement .duty "宪法和法律委员会、有关的专门委员会"
+    (prerequisites := ["审议法律案时认为需要修改或者废止其他法律相关规定"])
+    (proceduralTiming := some "审议法律案时")
+    (decode := art64P2CommitteeNormMapping.decodeWrapped
+      "宪法和法律委员会、有关的专门委员会审议法律案时，认为需要修改或者废止其他法律相关规定的，应当" "")
+
+@[legal_model] def art65P1DivisionsNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 65) "1" "法律根据内容需要，可以分编、章、节、条、款、项、目。")
+    "第65条第1款法律体例七级结构分编章节条款项目。" "对应 `S035` 第65条第1款。" [.art65StructuralDivisions]
+@[legal_model] def art65P1DivisionsNormMapping : LegalModel.EnumerationMapping art65P1DivisionsNorm :=
+  art65P1DivisionsNorm.mapSingle "法律根据内容需要，可以分编、章、节、条、款、项、目"
+@[norm_projection] def art65P1DivisionsNormProjection : LegalModel.EnumerationProjection art65P1DivisionsNorm :=
+  art65P1DivisionsNormMapping.statement .permission "法律"
+    (decode := art65P1DivisionsNormMapping.decodeExact
+      "根据内容需要分编、章、节、条、款、项、目" "法律根据内容需要，可以分编、章、节、条、款、项、目")
+
+@[legal_model] def art65P2NumberingNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 65) "2"
+      "编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述。")
+    "第65条第2款编章节条款项目法定序号表述规则。" "对应 `S035` 第65条第2款。" [.art65NumberingStyleRules]
+@[legal_model] def art65P2NumberingNormMapping : LegalModel.EnumerationMapping art65P2NumberingNorm :=
+  art65P2NumberingNorm.mapSingle "编、章、节、条的序号用中文数字依次表述，款不编序号，项的序号用中文数字加括号依次表述，目的序号用阿拉伯数字依次表述"
+@[norm_projection] def art65P2NumberingNormProjection : LegalModel.EnumerationProjection art65P2NumberingNorm :=
+  art65P2NumberingNormMapping.statement .procedure "法律"
+    (decode := art65P2NumberingNormMapping.decode)
+
+@[legal_model] def art65P3TitleNoteNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 65) "3"
+      "法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期。")
+    "第65条第3款法律标题题注载明制定与历次修改机关及日期。" "对应 `S035` 第65条第3款。" [.art65TitleNoteMetadata]
+@[legal_model] def art65P3TitleNoteNormMapping : LegalModel.EnumerationMapping art65P3TitleNoteNorm :=
+  art65P3TitleNoteNorm.mapSingle "法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期"
+@[norm_projection] def art65P3TitleNoteNormProjection : LegalModel.EnumerationProjection art65P3TitleNoteNorm :=
+  art65P3TitleNoteNormMapping.statement .duty "法律标题的题注"
+    (decode := art65P3TitleNoteNormMapping.decodeExact
+      "载明制定机关、通过日期；经过修改的法律，应当依次载明修改机关、修改日期"
+      "法律标题的题注应当载明制定机关、通过日期。经过修改的法律，应当依次载明修改机关、修改日期")
+
+@[legal_model] def art65P4TechNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 65) "4" "全国人民代表大会常务委员会工作机构编制立法技术规范。")
+    "第65条第4款常委会工作机构编制立法技术规范职责。" "对应 `S035` 第65条第4款。"
+    [.art65LegislativeTechnicalStandards]
+@[legal_model] def art65P4TechNormMapping : LegalModel.EnumerationMapping art65P4TechNorm :=
+  art65P4TechNorm.mapSingle "全国人民代表大会常务委员会工作机构编制立法技术规范"
+@[norm_projection] def art65P4TechNormProjection : LegalModel.EnumerationProjection art65P4TechNorm :=
+  art65P4TechNormMapping.statement .duty "全国人民代表大会常务委员会工作机构"
+    (decode := art65P4TechNormMapping.decodeWrapped "全国人民代表大会常务委员会工作机构" "")
+
+@[legal_model] def art66CompanionNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 66) "1"
+      "法律规定明确要求有关国家机关对专门事项作出配套的具体规定的，有关国家机关应当自法律施行之日起一年内作出规定，法律对配套的具体规定制定期限另有规定的，从其规定。有关国家机关未能在期限内作出配套的具体规定的，应当向全国人民代表大会常务委员会说明情况。")
+    "第66条配套具体规定一年期限、另有规定例外及逾期向常委会说明情况义务。" "对应 `S035` 第66条第1款。"
+    [.art66OneYearCompanionRuleDuty]
+@[legal_model] def art66CompanionNormMapping : LegalModel.EnumerationMapping art66CompanionNorm :=
+  art66CompanionNorm.mapSingle
+    "法律规定明确要求有关国家机关对专门事项作出配套的具体规定的，有关国家机关应当自法律施行之日起一年内作出规定，法律对配套的具体规定制定期限另有规定的，从其规定。有关国家机关未能在期限内作出配套的具体规定的，应当向全国人民代表大会常务委员会说明情况"
+@[norm_projection] def art66CompanionNormProjection : LegalModel.EnumerationProjection art66CompanionNorm :=
+  art66CompanionNormMapping.statement .duty "有关国家机关"
+    (prerequisites := ["法律规定明确要求有关国家机关对专门事项作出配套的具体规定"])
+    (exceptions := ["法律对配套的具体规定制定期限另有规定的，从其规定"])
+    (proceduralTiming := some "自法律施行之日起一年内")
+    (quantityConstraint := some "一年")
+    (decode := art66CompanionNormMapping.decodeExact
+      "自法律施行之日起一年内作出规定；未能在期限内作出配套的具体规定的，应当向全国人民代表大会常务委员会说明情况"
+      "法律规定明确要求有关国家机关对专门事项作出配套的具体规定的，有关国家机关应当自法律施行之日起一年内作出规定，法律对配套的具体规定制定期限另有规定的，从其规定。有关国家机关未能在期限内作出配套的具体规定的，应当向全国人民代表大会常务委员会说明情况")
+
+@[legal_model] def art67EvalNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 67) "1"
+      "全国人民代表大会有关的专门委员会、常务委员会工作机构可以组织对有关法律或者法律中有关规定进行立法后评估。")
+    "第67条前句立法后评估组织权限。" "对应 `S035` 第67条第1款第1条记录。" [.art67PostLegislationEvaluation]
+@[legal_model] def art67EvalNormMapping : LegalModel.EnumerationMapping art67EvalNorm :=
+  art67EvalNorm.mapSingle "全国人民代表大会有关的专门委员会、常务委员会工作机构可以组织对有关法律或者法律中有关规定进行立法后评估"
+@[norm_projection] def art67EvalNormProjection : LegalModel.EnumerationProjection art67EvalNorm :=
+  art67EvalNormMapping.statement .authority "全国人民代表大会有关的专门委员会、常务委员会工作机构"
+    (decode := art67EvalNormMapping.decodeWrapped "全国人民代表大会有关的专门委员会、常务委员会工作机构" "")
+
+@[legal_model] def art67ReportNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 67) "1" "评估情况应当向常务委员会报告。")
+    "第67条后句评估情况向常委会报告义务。" "对应 `S035` 第67条第1款第2条记录。" [.art67ReportEvaluationToNpcsc]
+@[legal_model] def art67ReportNormMapping : LegalModel.EnumerationMapping art67ReportNorm :=
+  art67ReportNorm.mapSingle "评估情况应当向常务委员会报告"
+@[norm_projection] def art67ReportNormProjection : LegalModel.EnumerationProjection art67ReportNorm :=
+  art67ReportNormMapping.statement .duty "评估组织方"
+    (decode := art67ReportNormMapping.decodeExact "向常务委员会报告评估情况" "评估情况应当向常务委员会报告")
+
+@[legal_model] def art68DecisionsNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 68) "1"
+      "全国人民代表大会及其常务委员会作出有关法律问题的决定，适用本法的有关规定。")
+    "第68条有关法律问题的决定适用本法有关规定。" "对应 `S035` 第68条第1款。" [.art68LegalIssueDecisionsApply]
+@[legal_model] def art68DecisionsNormMapping : LegalModel.EnumerationMapping art68DecisionsNorm :=
+  art68DecisionsNorm.mapSingle "全国人民代表大会及其常务委员会作出有关法律问题的决定，适用本法的有关规定"
+@[norm_projection] def art68DecisionsNormProjection : LegalModel.EnumerationProjection art68DecisionsNorm :=
+  art68DecisionsNormMapping.statement .procedure "全国人民代表大会及其常务委员会"
+    (decode := art68DecisionsNormMapping.decodeWrapped "全国人民代表大会及其常务委员会" "")
+
+@[legal_model] def art69InquiryNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 69) "1"
+      "全国人民代表大会常务委员会工作机构可以对有关具体问题的法律询问进行研究予以答复，并报常务委员会备案。")
+    "第69条常委会工作机构法律询问研究答复并报备案权限。" "对应 `S035` 第69条第1款。"
+    [.art69LegalInquiryReplyAndFiling]
+@[legal_model] def art69InquiryNormMapping : LegalModel.EnumerationMapping art69InquiryNorm :=
+  art69InquiryNorm.mapSingle "全国人民代表大会常务委员会工作机构可以对有关具体问题的法律询问进行研究予以答复，并报常务委员会备案"
+@[norm_projection] def art69InquiryNormProjection : LegalModel.EnumerationProjection art69InquiryNorm :=
+  art69InquiryNormMapping.statement .authority "全国人民代表大会常务委员会工作机构"
+    (decode := art69InquiryNormMapping.decodeWrapped "全国人民代表大会常务委员会工作机构可以" "")
+
+@[legal_model] def art70OutreachNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal
+    (legislationFamily.source .amended2023 (.ordinary 70) "1"
+      "全国人民代表大会常务委员会工作机构根据实际需要设立基层立法联系点，深入听取基层群众和有关方面对法律草案和立法工作的意见。")
+    "第70条常委会工作机构设立基层立法联系点深入听取基层意见。" "对应 `S035` 第70条第1款。"
+    [.art70GrassrootsOutreachOffices]
+@[legal_model] def art70OutreachNormMapping : LegalModel.EnumerationMapping art70OutreachNorm :=
+  art70OutreachNorm.mapSingle
+    "全国人民代表大会常务委员会工作机构根据实际需要设立基层立法联系点，深入听取基层群众和有关方面对法律草案和立法工作的意见"
+@[norm_projection] def art70OutreachNormProjection : LegalModel.EnumerationProjection art70OutreachNorm :=
+  art70OutreachNormMapping.statement .authority "全国人民代表大会常务委员会工作机构"
+    (decode := art70OutreachNormMapping.decodeWrapped "全国人民代表大会常务委员会工作机构" "")
+
+@[legal_model] def art71PublicityNorm : LegalModel (List SupportingTechNormClause) :=
+  LegalModel.literal art71LegislativePublicity.reading.source
+    "第71条常委会工作机构加强立法宣传与发布信息回应关切。" "对应 `S035` 第71条第1款。" [.art71LegislativePublicityWork]
+@[legal_model] def art71PublicityNormMapping : LegalModel.EnumerationMapping art71PublicityNorm :=
+  art71PublicityNorm.mapSingle "全国人民代表大会常务委员会工作机构加强立法宣传工作，通过多种形式发布立法信息、介绍情况、回应关切"
+@[norm_projection] def art71PublicityNormProjection : LegalModel.EnumerationProjection art71PublicityNorm :=
+  art71PublicityNormMapping.statement .duty "全国人民代表大会常务委员会工作机构"
+    (decode := art71PublicityNormMapping.decodeWrapped "全国人民代表大会常务委员会工作机构" "")
 
 end CnLaw.Semantics.Constitutional.LegislationLaw.SupportingAndTechnical

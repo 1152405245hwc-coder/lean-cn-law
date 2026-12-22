@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -21,7 +22,7 @@ def withinScope (scope result : FactStatus) : FactStatus :=
 /-- 核对要求变更时的报批义务及已经报请的情况，不能据此认定获批。 -/
 @[legal_model] def change :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 22, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 22, "3"⟩,
         "核设施营运单位要求变更许可文件规定条件的，应当报国务院核安全监督管理部门批准。"⟩
      methods := [.literal]
      conclusion := "营运单位要求变更许可文件规定条件即须报批。已经报请时不再标记为尚未报请。"
@@ -46,7 +47,7 @@ theorem change_scope (o r f : FactStatus) (h : o ≠ .established) :
   deriving DecidableEq
 
 @[legal_model] def factors : LegalModel (List Factor) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 23, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 23, "1"⟩,
         "地质、地震、气象、水文、环境和人口分布等因素"⟩
      methods := [.literal]
      conclusion := "逐项查六项评估，另核其他适用因素是否已全部评估。"
@@ -61,7 +62,7 @@ theorem change_scope (o r f : FactStatus) (h : o ≠ .established) :
 /-- 第一项核对提交阶段，第二项再查审查合格后取得意见书的顺序。 -/
 @[legal_model] def siting : LegalModel (FactStatus → (Factor → FactStatus) →
     FactStatus → FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 23, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 23, "1"⟩,
         "核设施营运单位应当对地质、地震、气象、水文、环境和人口分布等因素进行科学评估，在满足核安全技术评价要求的前提下，向国务院核安全监督管理部门提交核设施选址安全分析报告，经审查符合核安全要求后，取得核设施场址选择审查意见书。"⟩
      methods := [.literal]
      conclusion := "以技术评价要求已满足为提交前提。完整程序另需报告经审查合格并在其后取得意见书。"
@@ -92,19 +93,19 @@ example : (siting.expected .established (fun x => if x = .further then .undeterm
   deriving DecidableEq
 
 @[legal_model] def constructionDocs : LegalModel (List Document) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 25, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1"⟩,
         "核设施建造前，核设施营运单位应当向国务院核安全监督管理部门提出建造申请，并提交下列材料："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 25, "1.1"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.1"⟩,
         "（一）核设施建造申请书；"⟩, .relatedProvision, "建造申请第1项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 25, "1.2"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.2"⟩,
         "（二）初步安全分析报告；"⟩, .relatedProvision, "建造申请第2项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 25, "1.3"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.3"⟩,
         "（三）环境影响评价文件；"⟩, .relatedProvision, "建造申请第3项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 25, "1.4"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.4"⟩,
         "（四）质量保证文件；"⟩, .relatedProvision, "建造申请第4项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 25, "1.5"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.5"⟩,
         "（五）法律、行政法规规定的其他材料。"⟩, .relatedProvision, "建造申请第5项。"⟩]
      conclusion := "按本款五项核对建造材料。第五项限法律、行政法规规定。"
      scopeNote := "其他材料按本阶段核实，不能用另一阶段的文件清单替代。" },
@@ -134,19 +135,19 @@ theorem construction_iff (b : FactStatus) (f : Document → FactStatus) :
   simp [construction, constructionDocs, withinScope, FactStatus.all, FactStatus.and_eq_established_iff]
 
 @[legal_model] def retirementDocs : LegalModel (List Document) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 30, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1"⟩,
         "核设施退役前，核设施营运单位应当向国务院核安全监督管理部门提出退役申请，并提交下列材料："⟩
      methods := [.literal]
      supporting := [
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 30, "1.1"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.1"⟩,
         "（一）核设施退役申请书；"⟩, .relatedProvision, "退役申请第1项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 30, "1.2"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.2"⟩,
         "（二）安全分析报告；"⟩, .relatedProvision, "退役申请第2项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 30, "1.3"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.3"⟩,
         "（三）环境影响评价文件；"⟩, .relatedProvision, "退役申请第3项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 30, "1.4"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.4"⟩,
         "（四）质量保证文件；"⟩, .relatedProvision, "退役申请第4项。"⟩,
-       ⟨⟨⟨.registered "cn_04_066", "2018-01-01", 30, "1.5"⟩,
+       ⟨⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.5"⟩,
         "（五）法律、行政法规规定的其他材料。"⟩, .relatedProvision, "退役申请第5项。"⟩]
      conclusion := "按本款五项核对退役材料。第五项限法律、行政法规规定。"
      scopeNote := "其他材料按本阶段核实，不能用另一阶段的文件清单替代。" },
@@ -199,7 +200,7 @@ theorem filing_scope (o b : FactStatus) (f : Document → FactStatus) (h : o ≠
   deriving DecidableEq
 
 @[legal_model] def resources : LegalModel (List Resource) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 29, "1"⟩,
         "基本功能、技术人员和文件"⟩
      methods := [.literal]
      conclusion := "三类保障并列，任一项欠缺都无法确认齐备。"
@@ -211,7 +212,7 @@ theorem filing_scope (o b : FactStatus) (f : Document → FactStatus) (h : o ≠
 
 @[legal_model] def shutdown : LegalModel (FactStatus → FactStatus → FactStatus →
     FactStatus → (Resource → FactStatus) → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 29, "1"⟩,
         "核设施终止运行后，核设施营运单位应当采取安全的方式进行停闭管理，保证停闭期间的安全，确保退役所需的基本功能、技术人员和文件。"⟩
      methods := [.literal]
      conclusion := "终止运行后同时检查管理方式、期间安全和退役保障。"
@@ -238,7 +239,7 @@ theorem preservation_without_application (f : Document → FactStatus) :
 /-- 同一次审查的委托是否合规，以及受托单位对结论所负责任是否触发。 -/
 @[legal_model] def appraisal :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_066", "2018-01-01", 33, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_066", "2017-09-01", 33, "1"⟩,
         "国务院核安全监督管理部门组织安全技术审查时，应当委托与许可申请单位没有利益关系的技术支持单位进行技术审评。受委托的技术支持单位应当对其技术评价结论的真实性、准确性负责。"⟩
      methods := [.literal]
      conclusion := "委托须选与申请单位无利益关系的技术支持单位。已受托者对结论的真实性和准确性负责。"
@@ -269,5 +270,333 @@ example :
       r.supporting.map (fun a => (a.source.provision.article, a.source.provision.paragraph))) =
       [[(25, "1.1"), (25, "1.2"), (25, "1.3"), (25, "1.4"), (25, "1.5")],
        [(30, "1.1"), (30, "1.2"), (30, "1.3"), (30, "1.4"), (30, "1.5")]] := by decide
+
+/-! ### 第 22、23、25、29、30、33 条全量官方条款单元映射与 NormVerify 结构化对照 -/
+
+/-- 第 22、23、25、29、30、33 条全部官方款项规范单元标识。 -/
+@[legal_model, legal_non_action]
+inductive LicensingNormUnit where
+  | art22p1
+  | art22p2
+  | art22p3
+  | art23p1
+  | art25p1Intro
+  | art25p1Item1
+  | art25p1Item2
+  | art25p1Item3
+  | art25p1Item4
+  | art25p1Item5
+  | art29p1
+  | art30p1Intro
+  | art30p1Item1
+  | art30p1Item2
+  | art30p1Item3
+  | art30p1Item4
+  | art30p1Item5
+  | art30p2
+  | art30p3
+  | art33p1Entrust
+  | art33p1Responsibility
+  deriving DecidableEq, Repr
+
+@[legal_model] def art22p1Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 22, "1"⟩, "国家建立核设施安全许可制度。"⟩
+    "第22条第1款确立国家核设施安全许可制度。"
+    "仅核对第22条第1款全文与抽取记录对照。"
+    [.art22p1]
+
+@[legal_model] def art22p1Mapping : LegalModel.EnumerationMapping art22p1Model :=
+  art22p1Model.mapSingleExplicit "国家建立核设施安全许可制度。" [.art22p1]
+
+@[norm_projection] def art22p1Projection : LegalModel.EnumerationProjection art22p1Model :=
+  art22p1Mapping.statement .other "国家"
+    (decode := art22p1Mapping.decodeWrapped "国家" "。")
+
+@[legal_model] def art22p2Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 22, "2"⟩,
+     "核设施营运单位进行核设施选址、建造、运行、退役等活动，应当向国务院核安全监督管理部门申请许可。"⟩
+    "第22条第2款规定营运单位进行核设施选址、建造、运行、退役等活动应当申请许可。"
+    "仅核对第22条第2款全文与抽取记录对照。"
+    [.art22p2]
+
+@[legal_model] def art22p2Mapping : LegalModel.EnumerationMapping art22p2Model :=
+  art22p2Model.mapSingleExplicit "核设施营运单位进行核设施选址、建造、运行、退役等活动，应当向国务院核安全监督管理部门申请许可。" [.art22p2]
+
+@[norm_projection] def art22p2Projection : LegalModel.EnumerationProjection art22p2Model :=
+  art22p2Mapping.statement .duty "核设施营运单位"
+    (decode := art22p2Mapping.decodeWrapped "核设施营运单位" "。")
+    (prerequisites := ["进行核设施选址、建造、运行、退役等活动"])
+
+@[legal_model] def art22p3Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 22, "3"⟩,
+     "核设施营运单位要求变更许可文件规定条件的，应当报国务院核安全监督管理部门批准。"⟩
+    "第22条第3款规定营运单位要求变更许可文件规定条件的应当报批。"
+    "仅核对第22条第3款全文与抽取记录对照。"
+    [.art22p3]
+
+@[legal_model] def art22p3Mapping : LegalModel.EnumerationMapping art22p3Model :=
+  art22p3Model.mapSingleExplicit "核设施营运单位要求变更许可文件规定条件的，应当报国务院核安全监督管理部门批准。" [.art22p3]
+
+@[norm_projection] def art22p3Projection : LegalModel.EnumerationProjection art22p3Model :=
+  art22p3Mapping.statement .duty "核设施营运单位"
+    (decode := art22p3Mapping.decodeWrapped "核设施营运单位" "。")
+    (prerequisites := ["要求变更许可文件规定条件"])
+
+@[legal_model] def art23p1Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 23, "1"⟩,
+     "核设施营运单位应当对地质、地震、气象、水文、环境和人口分布等因素进行科学评估，在满足核安全技术评价要求的前提下，向国务院核安全监督管理部门提交核设施选址安全分析报告，经审查符合核安全要求后，取得核设施场址选择审查意见书。"⟩
+    "第23条规定营运单位科学评估各因素、提交选址安全分析报告并经审查取得场址选择审查意见书。"
+    "仅核对第23条第1款全文与抽取记录对照。"
+    [.art23p1]
+
+@[legal_model] def art23p1Mapping : LegalModel.EnumerationMapping art23p1Model :=
+  art23p1Model.mapSingleExplicit
+    "核设施营运单位应当对地质、地震、气象、水文、环境和人口分布等因素进行科学评估，在满足核安全技术评价要求的前提下，向国务院核安全监督管理部门提交核设施选址安全分析报告，经审查符合核安全要求后，取得核设施场址选择审查意见书。"
+    [.art23p1]
+
+@[norm_projection] def art23p1Projection : LegalModel.EnumerationProjection art23p1Model :=
+  art23p1Mapping.statement .duty "核设施营运单位"
+    (decode := art23p1Mapping.decodeWrapped "核设施营运单位应当" "。")
+    (prerequisites := ["满足核安全技术评价要求", "经审查符合核安全要求"])
+
+@[legal_model] def art25p1IntroModel : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1"⟩,
+     "核设施建造前，核设施营运单位应当向国务院核安全监督管理部门提出建造申请，并提交下列材料："⟩
+    "第25条导语规定核设施建造前营运单位应当提出建造申请并提交法定材料。"
+    "仅核对第25条第1款导语与抽取记录对照；五项材料另按子项映射。"
+    [.art25p1Intro]
+
+@[legal_model] def art25p1IntroMapping : LegalModel.EnumerationMapping art25p1IntroModel :=
+  art25p1IntroModel.mapSingleExplicit
+    "核设施建造前，核设施营运单位应当向国务院核安全监督管理部门提出建造申请，并提交下列材料："
+    [.art25p1Intro]
+
+@[norm_projection] def art25p1IntroProjection : LegalModel.EnumerationProjection art25p1IntroModel :=
+  art25p1IntroMapping.statement .duty "核设施营运单位"
+    (decode := art25p1IntroMapping.decodeExact
+      "向国务院核安全监督管理部门提出建造申请并提交法定材料"
+      "核设施建造前，核设施营运单位应当向国务院核安全监督管理部门提出建造申请，并提交下列材料：")
+    (prerequisites := ["核设施建造前"])
+    (proceduralTiming := some "建造前")
+
+@[legal_model] def art25p1Item1Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.1"⟩, "（一）核设施建造申请书；"⟩
+    "第25条第（一）项列明核设施建造申请书。"
+    "仅映射第25条第1款第（一）项官方子项。"
+    [.art25p1Item1]
+
+@[legal_model] def art25p1Item1Mapping : LegalModel.EnumerationMapping art25p1Item1Model :=
+  art25p1Item1Model.mapSingleExplicit "（一）核设施建造申请书；" [.art25p1Item1]
+
+@[legal_model] def art25p1Item2Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.2"⟩, "（二）初步安全分析报告；"⟩
+    "第25条第（二）项列明初步安全分析报告。"
+    "仅映射第25条第1款第（二）项官方子项。"
+    [.art25p1Item2]
+
+@[legal_model] def art25p1Item2Mapping : LegalModel.EnumerationMapping art25p1Item2Model :=
+  art25p1Item2Model.mapSingleExplicit "（二）初步安全分析报告；" [.art25p1Item2]
+
+@[legal_model] def art25p1Item3Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.3"⟩, "（三）环境影响评价文件；"⟩
+    "第25条第（三）项列明环境影响评价文件。"
+    "仅映射第25条第1款第（三）项官方子项。"
+    [.art25p1Item3]
+
+@[legal_model] def art25p1Item3Mapping : LegalModel.EnumerationMapping art25p1Item3Model :=
+  art25p1Item3Model.mapSingleExplicit "（三）环境影响评价文件；" [.art25p1Item3]
+
+@[legal_model] def art25p1Item4Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.4"⟩, "（四）质量保证文件；"⟩
+    "第25条第（四）项列明质量保证文件。"
+    "仅映射第25条第1款第（四）项官方子项。"
+    [.art25p1Item4]
+
+@[legal_model] def art25p1Item4Mapping : LegalModel.EnumerationMapping art25p1Item4Model :=
+  art25p1Item4Model.mapSingleExplicit "（四）质量保证文件；" [.art25p1Item4]
+
+@[legal_model] def art25p1Item5Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 25, "1.5"⟩, "（五）法律、行政法规规定的其他材料。"⟩
+    "第25条第（五）项列明法律、行政法规规定的其他材料。"
+    "仅映射第25条第1款第（五）项官方子项。"
+    [.art25p1Item5]
+
+@[legal_model] def art25p1Item5Mapping : LegalModel.EnumerationMapping art25p1Item5Model :=
+  art25p1Item5Model.mapSingleExplicit "（五）法律、行政法规规定的其他材料。" [.art25p1Item5]
+
+@[legal_model] def art29p1Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 29, "1"⟩,
+     "核设施终止运行后，核设施营运单位应当采取安全的方式进行停闭管理，保证停闭期间的安全，确保退役所需的基本功能、技术人员和文件。"⟩
+    "第29条规定核设施终止运行后的停闭管理、安全保证与退役资源保障义务。"
+    "仅核对第29条第1款全文与抽取记录对照。"
+    [.art29p1]
+
+@[legal_model] def art29p1Mapping : LegalModel.EnumerationMapping art29p1Model :=
+  art29p1Model.mapSingleExplicit
+    "核设施终止运行后，核设施营运单位应当采取安全的方式进行停闭管理，保证停闭期间的安全，确保退役所需的基本功能、技术人员和文件。"
+    [.art29p1]
+
+@[norm_projection] def art29p1Projection : LegalModel.EnumerationProjection art29p1Model :=
+  art29p1Mapping.statement .duty "核设施营运单位"
+    (decode := art29p1Mapping.decodeWrapped "核设施终止运行后，核设施营运单位应当" "。")
+    (prerequisites := ["核设施终止运行后"])
+    (proceduralTiming := some "终止运行后")
+
+@[legal_model] def art30p1IntroModel : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1"⟩,
+     "核设施退役前，核设施营运单位应当向国务院核安全监督管理部门提出退役申请，并提交下列材料："⟩
+    "第30条第1款导语规定核设施退役前营运单位应当提出退役申请并提交法定材料。"
+    "仅核对第30条第1款导语与抽取记录对照；五项材料另按子项映射。"
+    [.art30p1Intro]
+
+@[legal_model] def art30p1IntroMapping : LegalModel.EnumerationMapping art30p1IntroModel :=
+  art30p1IntroModel.mapSingleExplicit
+    "核设施退役前，核设施营运单位应当向国务院核安全监督管理部门提出退役申请，并提交下列材料："
+    [.art30p1Intro]
+
+@[norm_projection] def art30p1IntroProjection : LegalModel.EnumerationProjection art30p1IntroModel :=
+  art30p1IntroMapping.statement .duty "核设施营运单位"
+    (decode := art30p1IntroMapping.decodeExact
+      "向国务院核安全监督管理部门提出退役申请并提交法定材料"
+      "核设施退役前，核设施营运单位应当向国务院核安全监督管理部门提出退役申请，并提交下列材料：")
+    (prerequisites := ["核设施退役前"])
+    (proceduralTiming := some "退役前")
+
+@[legal_model] def art30p1Item1Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.1"⟩, "（一）核设施退役申请书；"⟩
+    "第30条第1款第（一）项列明核设施退役申请书。"
+    "仅映射第30条第1款第（一）项官方子项。"
+    [.art30p1Item1]
+
+@[legal_model] def art30p1Item1Mapping : LegalModel.EnumerationMapping art30p1Item1Model :=
+  art30p1Item1Model.mapSingleExplicit "（一）核设施退役申请书；" [.art30p1Item1]
+
+@[legal_model] def art30p1Item2Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.2"⟩, "（二）安全分析报告；"⟩
+    "第30条第1款第（二）项列明安全分析报告。"
+    "仅映射第30条第1款第（二）项官方子项。"
+    [.art30p1Item2]
+
+@[legal_model] def art30p1Item2Mapping : LegalModel.EnumerationMapping art30p1Item2Model :=
+  art30p1Item2Model.mapSingleExplicit "（二）安全分析报告；" [.art30p1Item2]
+
+@[legal_model] def art30p1Item3Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.3"⟩, "（三）环境影响评价文件；"⟩
+    "第30条第1款第（三）项列明环境影响评价文件。"
+    "仅映射第30条第1款第（三）项官方子项。"
+    [.art30p1Item3]
+
+@[legal_model] def art30p1Item3Mapping : LegalModel.EnumerationMapping art30p1Item3Model :=
+  art30p1Item3Model.mapSingleExplicit "（三）环境影响评价文件；" [.art30p1Item3]
+
+@[legal_model] def art30p1Item4Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.4"⟩, "（四）质量保证文件；"⟩
+    "第30条第1款第（四）项列明质量保证文件。"
+    "仅映射第30条第1款第（四）项官方子项。"
+    [.art30p1Item4]
+
+@[legal_model] def art30p1Item4Mapping : LegalModel.EnumerationMapping art30p1Item4Model :=
+  art30p1Item4Model.mapSingleExplicit "（四）质量保证文件；" [.art30p1Item4]
+
+@[legal_model] def art30p1Item5Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "1.5"⟩, "（五）法律、行政法规规定的其他材料。"⟩
+    "第30条第1款第（五）项列明法律、行政法规规定的其他材料。"
+    "仅映射第30条第1款第（五）项官方子项。"
+    [.art30p1Item5]
+
+@[legal_model] def art30p1Item5Mapping : LegalModel.EnumerationMapping art30p1Item5Model :=
+  art30p1Item5Model.mapSingleExplicit "（五）法律、行政法规规定的其他材料。" [.art30p1Item5]
+
+@[legal_model] def art30p2Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "2"⟩,
+     "核设施退役时，核设施营运单位应当按照合理、可行和尽可能低的原则处理、处置核设施场址的放射性物质，将构筑物、系统和设备的放射性水平降低至满足标准的要求。"⟩
+    "第30条第2款规定核设施退役时处理处置放射性物质并降低放射性水平的义务。"
+    "仅核对第30条第2款全文与抽取记录对照。"
+    [.art30p2]
+
+@[legal_model] def art30p2Mapping : LegalModel.EnumerationMapping art30p2Model :=
+  art30p2Model.mapSingleExplicit
+    "核设施退役时，核设施营运单位应当按照合理、可行和尽可能低的原则处理、处置核设施场址的放射性物质，将构筑物、系统和设备的放射性水平降低至满足标准的要求。"
+    [.art30p2]
+
+@[norm_projection] def art30p2Projection : LegalModel.EnumerationProjection art30p2Model :=
+  art30p2Mapping.statement .duty "核设施营运单位"
+    (decode := art30p2Mapping.decodeExact
+      "按照合理、可行和尽可能低的原则处理、处置放射性物质，将放射性水平降低至满足标准的要求"
+      "核设施退役时，核设施营运单位应当按照合理、可行和尽可能低的原则处理、处置核设施场址的放射性物质，将构筑物、系统和设备的放射性水平降低至满足标准的要求。")
+    (prerequisites := ["核设施退役时"])
+    (proceduralTiming := some "退役时")
+
+@[legal_model] def art30p3Model : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 30, "3"⟩,
+     "核设施退役后，核设施所在地省、自治区、直辖市人民政府环境保护主管部门应当对核设施场址及其周围环境中所含的放射性核素的种类和浓度组织监测。"⟩
+    "第30条第3款规定核设施退役后省级环境保护主管部门组织环境监测的义务。"
+    "仅核对第30条第3款全文与抽取记录对照。"
+    [.art30p3]
+
+@[legal_model] def art30p3Mapping : LegalModel.EnumerationMapping art30p3Model :=
+  art30p3Model.mapSingleExplicit
+    "核设施退役后，核设施所在地省、自治区、直辖市人民政府环境保护主管部门应当对核设施场址及其周围环境中所含的放射性核素的种类和浓度组织监测。"
+    [.art30p3]
+
+@[norm_projection] def art30p3Projection : LegalModel.EnumerationProjection art30p3Model :=
+  art30p3Mapping.statement .duty "核设施所在地省、自治区、直辖市人民政府环境保护主管部门"
+    (decode := art30p3Mapping.decodeWrapped "核设施退役后，核设施所在地省、自治区、直辖市人民政府环境保护主管部门应当" "。")
+    (prerequisites := ["核设施退役后"])
+    (proceduralTiming := some "退役后")
+
+@[legal_model] def art33p1EntrustModel : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 33, "1"⟩,
+     "国务院核安全监督管理部门组织安全技术审查时，应当委托与许可申请单位没有利益关系的技术支持单位进行技术审评。"⟩
+    "第33条前句规定组织安全技术审查时应当委托无利益关系的技术支持单位审评。"
+    "仅核对第33条第1款前句与第一条抽取记录对照。"
+    [.art33p1Entrust]
+
+@[legal_model] def art33p1EntrustMapping : LegalModel.EnumerationMapping art33p1EntrustModel :=
+  art33p1EntrustModel.mapSingleExplicit
+    "国务院核安全监督管理部门组织安全技术审查时，应当委托与许可申请单位没有利益关系的技术支持单位进行技术审评。"
+    [.art33p1Entrust]
+
+@[norm_projection] def art33p1EntrustProjection : LegalModel.EnumerationProjection art33p1EntrustModel :=
+  art33p1EntrustMapping.statement .duty "国务院核安全监督管理部门"
+    (decode := art33p1EntrustMapping.decodeWrapped "国务院核安全监督管理部门组织安全技术审查时，应当" "。")
+    (prerequisites := ["组织安全技术审查时"])
+
+@[legal_model] def art33p1ResponsibilityModel : LegalModel (List LicensingNormUnit) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_04_066", "2017-09-01", 33, "1"⟩,
+     "受委托的技术支持单位应当对其技术评价结论的真实性、准确性负责。"⟩
+    "第33条后句规定受委托技术支持单位对其技术评价结论的真实性、准确性负责。"
+    "仅核对第33条第1款后句与第二条抽取记录对照。"
+    [.art33p1Responsibility]
+
+@[legal_model] def art33p1ResponsibilityMapping : LegalModel.EnumerationMapping art33p1ResponsibilityModel :=
+  art33p1ResponsibilityModel.mapSingleExplicit
+    "受委托的技术支持单位应当对其技术评价结论的真实性、准确性负责。"
+    [.art33p1Responsibility]
+
+@[norm_projection] def art33p1ResponsibilityProjection : LegalModel.EnumerationProjection art33p1ResponsibilityModel :=
+  art33p1ResponsibilityMapping.statement .duty "受委托的技术支持单位"
+    (decode := art33p1ResponsibilityMapping.decodeWrapped "受委托的技术支持单位应当" "。")
 
 end CnLaw.Semantics.NuclearSafety.Licensing

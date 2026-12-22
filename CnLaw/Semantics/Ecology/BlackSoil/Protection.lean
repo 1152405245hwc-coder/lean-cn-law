@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Semantics.Constitution.StateInstitutions.LocalOrgans.Organization
 
 /-!
@@ -23,7 +24,7 @@ private theorem denied (a : FactStatus) :
 
 /-- 地域键采用已核实的省级全称，不用地名片段推断地块归属。 -/
 @[legal_model] def regions : LegalModel (List TerritoryId) :=
-  ⟨{ source := ⟨⟨.registered "cn_07_021", "2022-08-01", 2, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_07_021", "2022-06-24", 2, "2"⟩,
         "黑龙江省、吉林省、辽宁省、内蒙古自治区"⟩
      methods := [.literal]
      conclusion := "四省区限定地域外界，仍须核实相关区域。"
@@ -333,5 +334,303 @@ example :
        (fun s => (s.provision.article, s.provision.paragraph)) =
     [(2,"2"), (2,"2"), (2,"2"), (4,"2"), (5,"2"),
      (17,"2"), (17,"3"), (17,"2"), (17,"3"), (21,"1"), (21,"2"), (21,"2"), (31,"3")] := by rfl
+
+
+/-! ## NormVerify 逐条原文—规则对照投影（第 2、4、5、17、21、31 条） -/
+
+/-- 第 2、4、5、17、21、31 条逐条机器核验规范项。 -/
+@[legal_model, legal_non_action] inductive BlackSoilProtectionNormClause where
+  | art2p1r0
+  | art2p2r0
+  | art4p1r0
+  | art4p2r0
+  | art4p2r1
+  | art5p1r0
+  | art5p2r0
+  | art17p1r0
+  | art17p2r0
+  | art17p3r0
+  | art21p1r0
+  | art21p1r1
+  | art21p2r0
+  | art21p2r1
+  | art21p2r2
+  | art21p2r3
+  | art31p1r0
+  | art31p2r0
+  | art31p3r0
+  deriving DecidableEq
+
+-- 第 2 条
+@[legal_model] def nvart2p1r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 2 "1" "从事黑土地保护、利用和相关治理、修复等活动，适用本法。本法没有规定的，适用土地管理等有关法律的规定。").literalModel
+    "第 2 条第 1 款/项规范（记录 0）。"
+    "仅核对第 2 条第 1 款/项对应规范。"
+    [.art2p1r0]
+
+@[legal_model] def nvart2p1r0Mapping : LegalModel.EnumerationMapping nvart2p1r0Model :=
+  nvart2p1r0Model.mapSingleExplicit "从事黑土地保护、利用和相关治理、修复等活动，适用本法。本法没有规定的，适用土地管理等有关法律的规定" [.art2p1r0]
+
+@[norm_projection] def nvart2p1r0Projection : LegalModel.EnumerationProjection nvart2p1r0Model :=
+  nvart2p1r0Mapping.statement .purpose "从事黑土地保护、利用和相关治理、修复等活动的单位和个人"
+    (decode := nvart2p1r0Mapping.decodeExact "适用本法；本法没有规定的，适用土地管理等有关法律的规定" "从事黑土地保护、利用和相关治理、修复等活动，适用本法。本法没有规定的，适用土地管理等有关法律的规定")
+    (territorialScope := some "黑土地保护、利用和相关治理、修复等活动")
+
+@[legal_model] def nvart2p2r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 2 "2" "本法所称黑土地，是指黑龙江省、吉林省、辽宁省、内蒙古自治区（以下简称四省区）的相关区域范围内具有黑色或者暗黑色腐殖质表土层，性状好、肥力高的耕地。").literalModel
+    "第 2 条第 2 款/项规范（记录 0）。"
+    "仅核对第 2 条第 2 款/项对应规范。"
+    [.art2p2r0]
+
+@[legal_model] def nvart2p2r0Mapping : LegalModel.EnumerationMapping nvart2p2r0Model :=
+  nvart2p2r0Model.mapSingleExplicit "本法所称黑土地，是指黑龙江省、吉林省、辽宁省、内蒙古自治区（以下简称四省区）的相关区域范围内具有黑色或者暗黑色腐殖质表土层，性状好、肥力高的耕地"
+  [.art2p2r0]
+
+@[norm_projection] def nvart2p2r0Projection : LegalModel.EnumerationProjection nvart2p2r0Model :=
+  nvart2p2r0Mapping.statement .composition "黑土地"
+    (decode := nvart2p2r0Mapping.decodeExact "是指黑龙江省、吉林省、辽宁省、内蒙古自治区相关区域范围内具有黑色或者暗黑色腐殖质表土层，性状好、肥力高的耕地" "本法所称黑土地，是指黑龙江省、吉林省、辽宁省、内蒙古自治区（以下简称四省区）的相关区域范围内具有黑色或者暗黑色腐殖质表土层，性状好、肥力高的耕地")
+    (territorialScope := some "四省区相关区域范围内")
+
+-- 第 4 条
+@[legal_model] def nvart4p1r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 4 "1" "黑土地保护应当坚持统筹规划、因地制宜、用养结合、近期目标与远期目标结合、突出重点、综合施策的原则，建立健全政府主导、农业生产经营者实施、社会参与的保护机制。").literalModel
+    "第 4 条第 1 款/项规范（记录 0）。"
+    "仅核对第 4 条第 1 款/项对应规范。"
+    [.art4p1r0]
+
+@[legal_model] def nvart4p1r0Mapping : LegalModel.EnumerationMapping nvart4p1r0Model :=
+  nvart4p1r0Model.mapSingleExplicit "黑土地保护应当坚持统筹规划、因地制宜、用养结合、近期目标与远期目标结合、突出重点、综合施策的原则，建立健全政府主导、农业生产经营者实施、社会参与的保护机制"
+  [.art4p1r0]
+
+@[norm_projection] def nvart4p1r0Projection : LegalModel.EnumerationProjection nvart4p1r0Model :=
+  nvart4p1r0Mapping.statement .purpose "黑土地保护工作"
+    (decode := nvart4p1r0Mapping.decodeExact "应当坚持统筹规划、因地制宜、用养结合、近期目标与远期目标结合、突出重点、综合施策的原则，建立健全政府主导、农业生产经营者实施、社会参与的保护机制" "黑土地保护应当坚持统筹规划、因地制宜、用养结合、近期目标与远期目标结合、突出重点、综合施策的原则，建立健全政府主导、农业生产经营者实施、社会参与的保护机制")
+
+@[legal_model] def nvart4p2r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 4 "2" "国务院农业农村主管部门会同自然资源、水行政等有关部门，综合考虑黑土地开垦历史和利用现状，以及黑土层厚度、土壤性状、土壤类型等，按照最有利于全面保护、综合治理和系统修复的原则，科学合理确定黑土地保护范围并适时调整，有计划、分步骤、分类别地推进黑土地保护工作。").literalModel
+    "第 4 条第 2 款/项规范（记录 0）。"
+    "仅核对第 4 条第 2 款/项对应规范。"
+    [.art4p2r0]
+
+@[legal_model] def nvart4p2r0Mapping : LegalModel.EnumerationMapping nvart4p2r0Model :=
+  nvart4p2r0Model.mapSingleExplicit "国务院农业农村主管部门会同自然资源、水行政等有关部门，综合考虑黑土地开垦历史和利用现状，以及黑土层厚度、土壤性状、土壤类型等，按照最有利于全面保护、综合治理和系统修复的原则，科学合理确定黑土地保护范围并适时调整，有计划、分步骤、分类别地推进黑土地保护工作"
+  [.art4p2r0]
+
+@[norm_projection] def nvart4p2r0Projection : LegalModel.EnumerationProjection nvart4p2r0Model :=
+  nvart4p2r0Mapping.statement .authority "国务院农业农村主管部门会同自然资源、水行政等有关部门"
+    (decode := nvart4p2r0Mapping.decodeExact "科学合理确定黑土地保护范围并适时调整，有计划、分步骤、分类别地推进黑土地保护工作" "国务院农业农村主管部门会同自然资源、水行政等有关部门，综合考虑黑土地开垦历史和利用现状，以及黑土层厚度、土壤性状、土壤类型等，按照最有利于全面保护、综合治理和系统修复的原则，科学合理确定黑土地保护范围并适时调整，有计划、分步骤、分类别地推进黑土地保护工作")
+    (prerequisites := ["综合考虑黑土地开垦历史和利用现状，以及黑土层厚度、土壤性状、土壤类型等", "按照最有利于全面保护、综合治理和系统修复的原则"])
+    (exceptions := ["历史上属黑土地的，除确无法修复的外，原则上都应列入黑土地保护范围进行修恢复"])
+
+@[legal_model] def nvart4p2r1Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 4 "2" "历史上属黑土地的，除确无法修复的外，原则上都应列入黑土地保护范围进行修恢复。").literalModel
+    "第 4 条第 2 款/项规范（记录 1）。"
+    "仅核对第 4 条第 2 款/项对应规范。"
+    [.art4p2r1]
+
+@[legal_model] def nvart4p2r1Mapping : LegalModel.EnumerationMapping nvart4p2r1Model :=
+  nvart4p2r1Model.mapSingleExplicit "历史上属黑土地的，除确无法修复的外，原则上都应列入黑土地保护范围进行修恢复" [.art4p2r1]
+
+@[norm_projection] def nvart4p2r1Projection : LegalModel.EnumerationProjection nvart4p2r1Model :=
+  nvart4p2r1Mapping.statement .duty "国务院农业农村主管部门会同自然资源、水行政等有关部门"
+    (decode := nvart4p2r1Mapping.decodeExact "将历史上属黑土地的区域原则上列入黑土地保护范围进行修恢复" "历史上属黑土地的，除确无法修复的外，原则上都应列入黑土地保护范围进行修恢复")
+    (prerequisites := ["历史上属黑土地"])
+    (exceptions := ["确无法修复的除外"])
+
+-- 第 5 条
+@[legal_model] def nvart5p1r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 5 "1" "黑土地应当用于粮食和油料作物、糖料作物、蔬菜等农产品生产。").literalModel
+    "第 5 条第 1 款/项规范（记录 0）。"
+    "仅核对第 5 条第 1 款/项对应规范。"
+    [.art5p1r0]
+
+@[legal_model] def nvart5p1r0Mapping : LegalModel.EnumerationMapping nvart5p1r0Model :=
+  nvart5p1r0Model.mapSingleExplicit "黑土地应当用于粮食和油料作物、糖料作物、蔬菜等农产品生产" [.art5p1r0]
+
+@[norm_projection] def nvart5p1r0Projection : LegalModel.EnumerationProjection nvart5p1r0Model :=
+  nvart5p1r0Mapping.statement .duty "黑土地使用者"
+
+@[legal_model] def nvart5p2r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 5 "2" "黑土层深厚、土壤性状良好的黑土地应当按照规定的标准划入永久基本农田，重点用于粮食生产，实行严格保护，确保数量和质量长期稳定。").literalModel
+    "第 5 条第 2 款/项规范（记录 0）。"
+    "仅核对第 5 条第 2 款/项对应规范。"
+    [.art5p2r0]
+
+@[legal_model] def nvart5p2r0Mapping : LegalModel.EnumerationMapping nvart5p2r0Model :=
+  nvart5p2r0Model.mapSingleExplicit "黑土层深厚、土壤性状良好的黑土地应当按照规定的标准划入永久基本农田，重点用于粮食生产，实行严格保护，确保数量和质量长期稳定" [.art5p2r0]
+
+@[norm_projection] def nvart5p2r0Projection : LegalModel.EnumerationProjection nvart5p2r0Model :=
+  nvart5p2r0Mapping.statement .duty "县级以上人民政府"
+    (decode := nvart5p2r0Mapping.decodeExact "将黑土层深厚、土壤性状良好的黑土地按照规定的标准划入永久基本农田，重点用于粮食生产，实行严格保护，确保数量和质量长期稳定" "黑土层深厚、土壤性状良好的黑土地应当按照规定的标准划入永久基本农田，重点用于粮食生产，实行严格保护，确保数量和质量长期稳定")
+    (prerequisites := ["黑土层深厚、土壤性状良好"])
+
+-- 第 17 条
+@[legal_model] def nvart17p1r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 17 "1" "国有农场应当对其经营管理范围内的黑土地加强保护，充分发挥示范作用，并依法接受监督检查。").literalModel
+    "第 17 条第 1 款/项规范（记录 0）。"
+    "仅核对第 17 条第 1 款/项对应规范。"
+    [.art17p1r0]
+
+@[legal_model] def nvart17p1r0Mapping : LegalModel.EnumerationMapping nvart17p1r0Model :=
+  nvart17p1r0Model.mapSingleExplicit "国有农场应当对其经营管理范围内的黑土地加强保护，充分发挥示范作用，并依法接受监督检查" [.art17p1r0]
+
+@[norm_projection] def nvart17p1r0Projection : LegalModel.EnumerationProjection nvart17p1r0Model :=
+  nvart17p1r0Mapping.statement .duty "国有农场"
+    (decode := nvart17p1r0Mapping.decodeExact "对其经营管理范围内的黑土地加强保护，充分发挥示范作用，并依法接受监督检查" "国有农场应当对其经营管理范围内的黑土地加强保护，充分发挥示范作用，并依法接受监督检查")
+
+@[legal_model] def nvart17p2r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 17 "2" "农村集体经济组织、村民委员会和村民小组应当依法发包农村土地，监督承包方依照承包合同约定的用途合理利用和保护黑土地，制止承包方损害黑土地等行为。").literalModel
+    "第 17 条第 2 款/项规范（记录 0）。"
+    "仅核对第 17 条第 2 款/项对应规范。"
+    [.art17p2r0]
+
+@[legal_model] def nvart17p2r0Mapping : LegalModel.EnumerationMapping nvart17p2r0Model :=
+  nvart17p2r0Model.mapSingleExplicit "农村集体经济组织、村民委员会和村民小组应当依法发包农村土地，监督承包方依照承包合同约定的用途合理利用和保护黑土地，制止承包方损害黑土地等行为"
+  [.art17p2r0]
+
+@[norm_projection] def nvart17p2r0Projection : LegalModel.EnumerationProjection nvart17p2r0Model :=
+  nvart17p2r0Mapping.statement .duty "农村集体经济组织、村民委员会和村民小组"
+    (decode := nvart17p2r0Mapping.decodeExact "依法发包农村土地，监督承包方依照承包合同约定的用途合理利用和保护黑土地，制止承包方损害黑土地等行为" "农村集体经济组织、村民委员会和村民小组应当依法发包农村土地，监督承包方依照承包合同约定的用途合理利用和保护黑土地，制止承包方损害黑土地等行为")
+
+@[legal_model] def nvart17p3r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 17 "3" "农村集体经济组织、农业企业、农民专业合作社、农户等应当十分珍惜和合理利用黑土地，加强农田基础设施建设，因地制宜应用保护性耕作等技术，积极采取提升黑土地质量和改善农田生态环境的养护措施，依法保护黑土地。").literalModel
+    "第 17 条第 3 款/项规范（记录 0）。"
+    "仅核对第 17 条第 3 款/项对应规范。"
+    [.art17p3r0]
+
+@[legal_model] def nvart17p3r0Mapping : LegalModel.EnumerationMapping nvart17p3r0Model :=
+  nvart17p3r0Model.mapSingleExplicit "农村集体经济组织、农业企业、农民专业合作社、农户等应当十分珍惜和合理利用黑土地，加强农田基础设施建设，因地制宜应用保护性耕作等技术，积极采取提升黑土地质量和改善农田生态环境的养护措施，依法保护黑土地"
+  [.art17p3r0]
+
+@[norm_projection] def nvart17p3r0Projection : LegalModel.EnumerationProjection nvart17p3r0Model :=
+  nvart17p3r0Mapping.statement .duty "农村集体经济组织、农业企业、农民专业合作社、农户等"
+    (decode := nvart17p3r0Mapping.decodeExact "十分珍惜和合理利用黑土地，加强农田基础设施建设，因地制宜应用保护性耕作等技术，积极采取提升黑土地质量和改善农田生态环境的养护措施，依法保护黑土地" "农村集体经济组织、农业企业、农民专业合作社、农户等应当十分珍惜和合理利用黑土地，加强农田基础设施建设，因地制宜应用保护性耕作等技术，积极采取提升黑土地质量和改善农田生态环境的养护措施，依法保护黑土地")
+
+-- 第 21 条
+@[legal_model] def nvart21p1r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 21 "1" "建设项目不得占用黑土地；确需占用的，应当依法严格审批，并补充数量和质量相当的耕地。").literalModel
+    "第 21 条第 1 款/项规范（记录 0）。"
+    "仅核对第 21 条第 1 款/项对应规范。"
+    [.art21p1r0]
+
+@[legal_model] def nvart21p1r0Mapping : LegalModel.EnumerationMapping nvart21p1r0Model :=
+  nvart21p1r0Model.mapSingleExplicit "建设项目不得占用黑土地；确需占用的，应当依法严格审批，并补充数量和质量相当的耕地" [.art21p1r0]
+
+@[norm_projection] def nvart21p1r0Projection : LegalModel.EnumerationProjection nvart21p1r0Model :=
+  nvart21p1r0Mapping.statement .prohibition "建设项目"
+    (decode := nvart21p1r0Mapping.decodeExact "不得占用黑土地" "建设项目不得占用黑土地；确需占用的，应当依法严格审批，并补充数量和质量相当的耕地")
+    (exceptions := ["确需占用的，应当依法严格审批，并补充数量和质量相当的耕地"])
+
+@[legal_model] def nvart21p1r1Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 21 "1" "确需占用的，应当依法严格审批，并补充数量和质量相当的耕地。").literalModel
+    "第 21 条第 1 款/项规范（记录 1）。"
+    "仅核对第 21 条第 1 款/项对应规范。"
+    [.art21p1r1]
+
+@[legal_model] def nvart21p1r1Mapping : LegalModel.EnumerationMapping nvart21p1r1Model :=
+  nvart21p1r1Model.mapSingleExplicit "确需占用的，应当依法严格审批，并补充数量和质量相当的耕地" [.art21p1r1]
+
+@[norm_projection] def nvart21p1r1Projection : LegalModel.EnumerationProjection nvart21p1r1Model :=
+  nvart21p1r1Mapping.statement .duty "建设项目主体"
+    (decode := nvart21p1r1Mapping.decodeExact "依法严格审批，并补充数量和质量相当的耕地" "确需占用的，应当依法严格审批，并补充数量和质量相当的耕地")
+    (prerequisites := ["确需占用黑土地"])
+
+@[legal_model] def nvart21p2r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 21 "2" "建设项目占用黑土地的，应当按照规定的标准对耕作层的土壤进行剥离。").literalModel
+    "第 21 条第 2 款/项规范（记录 0）。"
+    "仅核对第 21 条第 2 款/项对应规范。"
+    [.art21p2r0]
+
+@[legal_model] def nvart21p2r0Mapping : LegalModel.EnumerationMapping nvart21p2r0Model :=
+  nvart21p2r0Model.mapSingleExplicit "建设项目占用黑土地的，应当按照规定的标准对耕作层的土壤进行剥离" [.art21p2r0]
+
+@[norm_projection] def nvart21p2r0Projection : LegalModel.EnumerationProjection nvart21p2r0Model :=
+  nvart21p2r0Mapping.statement .duty "建设项目主体"
+    (decode := nvart21p2r0Mapping.decodeExact "按照规定的标准对耕作层的土壤进行剥离" "建设项目占用黑土地的，应当按照规定的标准对耕作层的土壤进行剥离")
+    (prerequisites := ["建设项目占用黑土地"])
+
+@[legal_model] def nvart21p2r1Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 21 "2" "剥离的黑土应当就近用于新开垦耕地和劣质耕地改良、被污染耕地的治理、高标准农田建设、土地复垦等。").literalModel
+    "第 21 条第 2 款/项规范（记录 1）。"
+    "仅核对第 21 条第 2 款/项对应规范。"
+    [.art21p2r1]
+
+@[legal_model] def nvart21p2r1Mapping : LegalModel.EnumerationMapping nvart21p2r1Model :=
+  nvart21p2r1Model.mapSingleExplicit "剥离的黑土应当就近用于新开垦耕地和劣质耕地改良、被污染耕地的治理、高标准农田建设、土地复垦等" [.art21p2r1]
+
+@[norm_projection] def nvart21p2r1Projection : LegalModel.EnumerationProjection nvart21p2r1Model :=
+  nvart21p2r1Mapping.statement .duty "建设项目主体"
+    (decode := nvart21p2r1Mapping.decodeExact "将剥离的黑土就近用于新开垦耕地和劣质耕地改良、被污染耕地的治理、高标准农田建设、土地复垦等" "剥离的黑土应当就近用于新开垦耕地和劣质耕地改良、被污染耕地的治理、高标准农田建设、土地复垦等")
+    (prerequisites := ["建设项目占用黑土地并剥离黑土"])
+
+@[legal_model] def nvart21p2r2Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 21 "2" "建设项目主体应当制定剥离黑土的再利用方案，报自然资源主管部门备案。").literalModel
+    "第 21 条第 2 款/项规范（记录 2）。"
+    "仅核对第 21 条第 2 款/项对应规范。"
+    [.art21p2r2]
+
+@[legal_model] def nvart21p2r2Mapping : LegalModel.EnumerationMapping nvart21p2r2Model :=
+  nvart21p2r2Model.mapSingleExplicit "建设项目主体应当制定剥离黑土的再利用方案，报自然资源主管部门备案" [.art21p2r2]
+
+@[norm_projection] def nvart21p2r2Projection : LegalModel.EnumerationProjection nvart21p2r2Model :=
+  nvart21p2r2Mapping.statement .duty "建设项目主体"
+    (decode := nvart21p2r2Mapping.decodeExact "制定剥离黑土的再利用方案，报自然资源主管部门备案" "建设项目主体应当制定剥离黑土的再利用方案，报自然资源主管部门备案")
+    (prerequisites := ["建设项目占用黑土地并剥离黑土"])
+
+@[legal_model] def nvart21p2r3Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 21 "2" "具体办法由四省区人民政府分别制定。").literalModel
+    "第 21 条第 2 款/项规范（记录 3）。"
+    "仅核对第 21 条第 2 款/项对应规范。"
+    [.art21p2r3]
+
+@[legal_model] def nvart21p2r3Mapping : LegalModel.EnumerationMapping nvart21p2r3Model :=
+  nvart21p2r3Model.mapSingleExplicit "具体办法由四省区人民政府分别制定" [.art21p2r3]
+
+@[norm_projection] def nvart21p2r3Projection : LegalModel.EnumerationProjection nvart21p2r3Model :=
+  nvart21p2r3Mapping.statement .procedure "四省区人民政府"
+    (decode := nvart21p2r3Mapping.decodeExact "分别制定具体办法" "具体办法由四省区人民政府分别制定")
+
+-- 第 31 条
+@[legal_model] def nvart31p1r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 31 "1" "违法将黑土地用于非农建设的，依照土地管理等有关法律法规的规定从重处罚。").literalModel
+    "第 31 条第 1 款/项规范（记录 0）。"
+    "仅核对第 31 条第 1 款/项对应规范。"
+    [.art31p1r0]
+
+@[legal_model] def nvart31p1r0Mapping : LegalModel.EnumerationMapping nvart31p1r0Model :=
+  nvart31p1r0Model.mapSingleExplicit "违法将黑土地用于非农建设的，依照土地管理等有关法律法规的规定从重处罚" [.art31p1r0]
+
+@[norm_projection] def nvart31p1r0Projection : LegalModel.EnumerationProjection nvart31p1r0Model :=
+  nvart31p1r0Mapping.statement .penalty "违法将黑土地用于非农建设的单位或个人"
+    (decode := nvart31p1r0Mapping.decodeExact "依照土地管理等有关法律法规的规定从重处罚" "违法将黑土地用于非农建设的，依照土地管理等有关法律法规的规定从重处罚")
+    (prerequisites := ["违法将黑土地用于非农建设"])
+
+@[legal_model] def nvart31p2r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 31 "2" "违反法律法规规定，造成黑土地面积减少、质量下降、功能退化或者生态环境损害的，应当依法治理修复、赔偿损失。").literalModel
+    "第 31 条第 2 款/项规范（记录 0）。"
+    "仅核对第 31 条第 2 款/项对应规范。"
+    [.art31p2r0]
+
+@[legal_model] def nvart31p2r0Mapping : LegalModel.EnumerationMapping nvart31p2r0Model :=
+  nvart31p2r0Model.mapSingleExplicit "违反法律法规规定，造成黑土地面积减少、质量下降、功能退化或者生态环境损害的，应当依法治理修复、赔偿损失" [.art31p2r0]
+
+@[norm_projection] def nvart31p2r0Projection : LegalModel.EnumerationProjection nvart31p2r0Model :=
+  nvart31p2r0Mapping.statement .duty "违反法律法规规定造成黑土地面积减少、质量下降、功能退化或者生态环境损害的行为人"
+    (decode := nvart31p2r0Mapping.decodeExact "依法治理修复、赔偿损失" "违反法律法规规定，造成黑土地面积减少、质量下降、功能退化或者生态环境损害的，应当依法治理修复、赔偿损失")
+    (prerequisites := ["违反法律法规规定，造成黑土地面积减少、质量下降、功能退化或者生态环境损害"])
+
+@[legal_model] def nvart31p3r0Model : LegalModel (List BlackSoilProtectionNormClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_07_021", "2022-06-24"⟩ 31 "3" "农业生产经营者未尽到黑土地保护义务，经批评教育仍不改正的，可以不予发放耕地保护相关补贴。").literalModel
+    "第 31 条第 3 款/项规范（记录 0）。"
+    "仅核对第 31 条第 3 款/项对应规范。"
+    [.art31p3r0]
+
+@[legal_model] def nvart31p3r0Mapping : LegalModel.EnumerationMapping nvart31p3r0Model :=
+  nvart31p3r0Model.mapSingleExplicit "农业生产经营者未尽到黑土地保护义务，经批评教育仍不改正的，可以不予发放耕地保护相关补贴" [.art31p3r0]
+
+@[norm_projection] def nvart31p3r0Projection : LegalModel.EnumerationProjection nvart31p3r0Model :=
+  nvart31p3r0Mapping.statement .penalty "农业生产经营者"
+    (decode := nvart31p3r0Mapping.decodeExact "可以不予发放耕地保护相关补贴" "农业生产经营者未尽到黑土地保护义务，经批评教育仍不改正的，可以不予发放耕地保护相关补贴")
+    (prerequisites := ["未尽到黑土地保护义务，经批评教育仍不改正"])
 
 end CnLaw.Semantics.BlackSoil.Protection

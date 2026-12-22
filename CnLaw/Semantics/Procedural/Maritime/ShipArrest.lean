@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -25,10 +26,10 @@ private theorem negative (a : FactStatus) :
 -- 第23条
 /-- 当事船舶。责任主体在实施时可能已经买下原船。 -/
 @[legal_model] def original : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 23, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 23, "1.2"⟩,
        "（二）船舶的光船承租人对海事请求负有责任，并且在实施扣押时是该船的光船承租人或者所有人；"⟩
      methods := [.literal]
-     supporting := [⟨⟨⟨.registered "cn_09_005", "2000-07-01", 23, "1"⟩,
+     supporting := [⟨⟨⟨.registered "cn_09_005", "1999-12-25", 23, "1"⟩,
        "有下列情形之一的，海事法院可以扣押当事船舶："⟩, .relatedProvision, "各项择一，法院可以扣押当事船舶。"⟩]
      conclusion := "同一光船承租人须负有责任，实施扣押时两种身份具一即可。"
      scopeNote := "只检验当事船舶的第二项事由，不排除其他项。"
@@ -37,7 +38,7 @@ private theorem negative (a : FactStatus) :
 
 /-- 其他船舶。只看同一责任光船承租人，不合并其他责任人的资产。 -/
 @[legal_model] def other : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 23, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 23, "2"⟩,
        "海事法院可以扣押对海事请求负有责任的船舶所有人、光船承租人、定期租船人或者航次租船人在实施扣押时所有的其他船舶，但与船舶所有权或者占有有关的请求除外。"⟩
      methods := [.literal]
      conclusion := "光船承租人须负有责任且实施时拥有目标船，所有权或占有例外按请求内容判断。"
@@ -47,7 +48,7 @@ private theorem negative (a : FactStatus) :
 
 /-- 对所选路径的事由再核目标船用途。 -/
 @[legal_model] def eligible : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 23, "3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 23, "3"⟩,
        "从事军事、政府公务的船舶不得被扣押。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨original.reading.source, .relatedProvision, "当事船舶事由。"⟩,
@@ -95,7 +96,7 @@ theorem public_use_blocks (x y : FactStatus) :
   deriving DecidableEq, Repr
 
 @[legal_model] def insufficiency : LegalModel (List ExceptionGround) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 24, "1.1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 24, "1.1"⟩,
        "（一）被请求人未提供充分的担保；"⟩
      methods := [.literal]
      conclusion := "充分性不足，不限于完全未提供。"
@@ -106,7 +107,7 @@ theorem public_use_blocks (x y : FactStatus) :
   { entries := [("被请求人未提供充分的担保", [.insufficient])] }
 
 @[legal_model] def performance : LegalModel (List ExceptionGround) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 24, "1.2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 24, "1.2"⟩,
        "（二）担保人有可能不能全部或者部分履行担保义务；"⟩
      methods := [.literal]
      conclusion := "全部或部分不履行的可能均计入。"
@@ -117,7 +118,7 @@ theorem public_use_blocks (x y : FactStatus) :
   { entries := [("担保人有可能不能全部或者部分履行担保义务", [.risk])] }
 
 @[legal_model] def discharge : LegalModel (List ExceptionGround) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 24, "1.3"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 24, "1.3"⟩,
        "（三）海事请求人因合理的原因同意释放被扣押的船舶或者返还已提供的担保；或者不能通过合理措施阻止释放被扣押的船舶或者返还已提供的担保。"⟩
      methods := [.literal]
      conclusion := "有合理原因同意或无法合理阻止，均及于放船与返还担保。"
@@ -135,7 +136,7 @@ theorem public_use_blocks (x y : FactStatus) :
       (h.cannotPreventRelease.or h.cannotPreventReturn))
 
 @[legal_model] def barred : LegalModel (History → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 24, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 24, "1"⟩,
        "海事请求人不得因同一海事请求申请扣押已被扣押过的船舶，但有下列情形之一的除外："⟩
      methods := [.literal]
      supporting := [⟨insufficiency.reading.source, .relatedProvision, "不足额或其他不充分情形。"⟩,
@@ -174,7 +175,7 @@ example : barred.expected ⟨.established, .established, .negated, .negated,
 -- 第28条
 /-- 从扣押起算的法定日序，0 表示尚未进入首日。 -/
 @[legal_model] def pastLimit : LegalModel (Nat → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 28, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 28, "1"⟩,
        "海事请求保全扣押船舶的期限为三十日。"⟩
      methods := [.literal]
      conclusion := "超过第三十日才越过一般期限。"
@@ -185,7 +186,7 @@ example : barred.expected ⟨.established, .established, .negated, .negated,
 /-- 对已经查实的起诉或仲裁申请，计算是否及时，供填入对应程序事实。
 未查明有没有申请时保留未定，不能用零代指没有申请。 -/
 @[legal_model] def inTime : LegalModel (Nat → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 28, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 28, "2"⟩,
        "海事请求人在三十日内提起诉讼或者申请仲裁以及在诉讼或者仲裁过程中申请扣押船舶的，扣押船舶不受前款规定期限的限制。"⟩
      methods := [.literal]
      supporting := [⟨pastLimit.reading.source, .relatedProvision, "同一起算和折算口径。"⟩]
@@ -202,7 +203,7 @@ example : barred.expected ⟨.established, .established, .negated, .negated,
   duringArbitration : FactStatus
 
 @[legal_model] def unlimited : LegalModel (Proceedings → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 28, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 28, "2"⟩,
        "海事请求人在三十日内提起诉讼或者申请仲裁以及在诉讼或者仲裁过程中申请扣押船舶的，扣押船舶不受前款规定期限的限制。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨pastLimit.reading.source, .relatedProvision, "仅排除前款限制。"⟩]
@@ -233,7 +234,7 @@ theorem arbitration_day (d : Nat) :
 -- 第18条
 /-- 被请求人提供担保与当事人有正当理由申请解除分别触发及时解除义务。 -/
 @[legal_model] def release : LegalModel (FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 18, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 18, "1"⟩,
        "被请求人提供担保，或者当事人有正当理由申请解除海事请求保全的，海事法院应当及时解除保全。"⟩
      methods := [.literal]
      conclusion := "申请解除须有正当理由，提供担保一支不要求另行申请。"
@@ -249,7 +250,7 @@ theorem release_iff (s a r : FactStatus) :
 /-- 对同一船舶保全，限起诉及依约仲裁的适用路径已查明的通常情形。
 按适用路径填报限内有效启动，不能确认是否依约时不填否定。 -/
 @[legal_model] def releaseOrReturn : LegalModel (Nat → Proceedings → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 18, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 18, "2"⟩,
        "海事请求人在本法规定的期间内，未提起诉讼或者未按照仲裁协议申请仲裁的，海事法院应当及时解除保全或者返还担保。"⟩
      methods := [.literal, .systematic]
      supporting := [⟨pastLimit.reading.source, .relatedProvision, "船舶一般期限。"⟩,
@@ -289,7 +290,7 @@ theorem late_unknown (d : Nat) (hd : 30 < d) :
   arbitrationAlreadyRequested : FactStatus
 
 @[legal_model] def mayApply : LegalModel (SaleFacts → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 29, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 29, "1"⟩,
        "船舶扣押期间届满，被请求人不提供担保，而且船舶不宜继续扣押的，海事请求人可以在提起诉讼或者申请仲裁后，向扣押船舶的海事法院申请拍卖船舶。"⟩
      methods := [.literal]
      conclusion := "届满、未提供担保、不宜续押须并存，申请前还须已起诉或申请仲裁。"
@@ -319,7 +320,7 @@ example : mayApply.expected ⟨.undetermined, .negated, .established,
 法院收到复议申请后的决定是否合时、当前是否因复议而停执。 -/
 @[legal_model] def review :
     LegalModel (Nat → Nat → Nat → FactStatus → Bool × Bool × FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_09_005", "2000-07-01", 30, "2"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_09_005", "1999-12-25", 30, "2"⟩,
        "当事人对裁定不服的，可以在收到裁定书之日起五日内申请复议一次。海事法院应当在收到复议申请之日起五日内作出复议决定。复议期间停止裁定的执行。"⟩
      methods := [.literal]
      conclusion := "两段五日分从收到裁定书、收到申请起算。一次限制只针对申请，复议期间停执。"
@@ -353,5 +354,278 @@ example :
     [(23, "1.2"), (23, "2"), (23, "3"), (24, "1"), (24, "1.1"), (24, "1.2"),
      (24, "1.3"), (28, "1"), (28, "2"), (28, "2"), (18, "1"), (18, "2"), (29, "1"), (30, "2")] := by
   decide
+
+/-! ## NormVerify 逐条逐款结构化对照投影（第 18、23、24、28、29、30 条） -/
+
+/-- 第 30 条第 1 款：海事法院收到拍卖船舶申请后应当审查并作出准予或不准予裁定。 -/
+@[legal_model] def auctionApplicationReview : LegalModel (FactStatus → FactStatus → FactStatus) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 30, "1"⟩,
+     "海事法院收到拍卖船舶的申请后，应当进行审查，作出准予或者不准予拍卖船舶的裁定。"⟩
+    "海事法院收到拍卖船舶申请后须进行审查并作出准予或不准予拍卖船舶的裁定。"
+    "限第 30 条第 1 款审查裁定义务，不裁断是否应当准予拍卖。"
+    (fun received reviewedAndRuled =>
+      match received with
+      | .established => reviewedAndRuled
+      | .negated => .negated
+      | .undetermined => .undetermined)
+    (externalFacts := ["海事法院是否收到拍卖船舶申请、是否审查并作出准予或不准予裁定。"])
+
+/-- 第 23 条第 1 款五项扣押当事船舶法定事由枚举。 -/
+@[legal_model, legal_non_action] inductive DirectArrestGround where
+  | ownerLiable | bareboatLiable | mortgageRight | ownershipOrPossession | maritimeLien
+  deriving DecidableEq
+
+@[legal_model] def art23p1Grounds : LegalModel (List DirectArrestGround) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 23, "1"⟩,
+     "有下列情形之一的，海事法院可以扣押当事船舶：\n（一）船舶所有人对海事请求负有责任，并且在实施扣押时是该船的所有人；\n（二）船舶的光船承租人对海事请求负有责任，并且在实施扣押时是该船的光船承租人或者所有人；\n（三）具有船舶抵押权或者同样性质的权利的海事请求；\n（四）有关船舶所有权或者占有的海事请求；\n（五）具有船舶优先权的海事请求。"⟩
+    "第 23 条第 1 款列举五项海事法院可以扣押当事船舶的法定事由。"
+    "完整覆盖第 23 条第 1 款统领句及全部五项，第（二）项细化判断见 original。"
+    [.ownerLiable, .bareboatLiable, .mortgageRight, .ownershipOrPossession, .maritimeLien]
+
+@[legal_model] def art23p1GroundsMapping : LegalModel.EnumerationMapping art23p1Grounds :=
+  art23p1Grounds.mapAtoms [
+    ("船舶所有人对海事请求负有责任，并且在实施扣押时是该船的所有人", .ownerLiable),
+    ("船舶的光船承租人对海事请求负有责任，并且在实施扣押时是该船的光船承租人或者所有人", .bareboatLiable),
+    ("具有船舶抵押权或者同样性质的权利的海事请求", .mortgageRight),
+    ("有关船舶所有权或者占有的海事请求", .ownershipOrPossession),
+    ("具有船舶优先权的海事请求", .maritimeLien)
+  ]
+
+@[legal_model] def art24p1AllExceptions : LegalModel (List ExceptionGround) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 24, "1"⟩,
+     "海事请求人不得因同一海事请求申请扣押已被扣押过的船舶，但有下列情形之一的除外：\n（一）被请求人未提供充分的担保；\n（二）担保人有可能不能全部或者部分履行担保义务；\n（三）海事请求人因合理的原因同意释放被扣押的船舶或者返还已提供的担保；或者不能通过合理措施阻止释放被扣押的船舶或者返还已提供的担保。"⟩
+    "第 24 条完整列举禁止重复扣船的三项例外情形。"
+    "完整覆盖第 24 条统领句及全部三项，实体判断见 barred。"
+    [.insufficient, .risk, .releaseOrReturn]
+
+@[legal_model] def art24p1AllExceptionsMapping : LegalModel.EnumerationMapping art24p1AllExceptions :=
+  art24p1AllExceptions.mapAtoms [
+    ("被请求人未提供充分的担保", .insufficient),
+    ("担保人有可能不能全部或者部分履行担保义务", .risk),
+    ("海事请求人因合理的原因同意释放被扣押的船舶或者返还已提供的担保；或者不能通过合理措施阻止释放被扣押的船舶或者返还已提供的担保", .releaseOrReturn)
+  ]
+
+/-- 《海事诉讼特别程序法》船舶扣押与拍卖专题逐款对照条款标记。 -/
+@[legal_model, legal_non_action] inductive ShipArrestNormClause where
+  | art18p1Release
+  | art18p2LapseRelease
+  | art23p1Intro
+  | art23p2SisterShip
+  | art23p3PublicImmunity
+  | art24p1Intro
+  | art28p1ThirtyDays
+  | art28p2Exception
+  | art29AuctionApply
+  | art30p1Review
+  | art30p2PartyReconsider
+  | art30p2CourtDecide
+  | art30p2StayExecution
+  deriving DecidableEq
+
+@[legal_model] def art18p1Clause : LegalModel (List ShipArrestNormClause) :=
+  release.withExpected [.art18p1Release]
+    (conclusion := "第 18 条第 1 款：被请求人提供担保或当事人有正当理由申请解除的应当及时解除保全。")
+    (scopeNote := "对照第 18 条第 1 款全文，实体判断见 release。")
+
+@[legal_model] def art18p1Mapping : LegalModel.EnumerationMapping art18p1Clause :=
+  art18p1Clause.mapSingleExplicit
+    "被请求人提供担保，或者当事人有正当理由申请解除海事请求保全的，海事法院应当及时解除保全"
+    [.art18p1Release]
+
+@[norm_projection] def art18p1Projection : LegalModel.EnumerationProjection art18p1Clause :=
+  art18p1Mapping.statement .procedure "海事法院"
+    (decode := art18p1Mapping.decodeWrapped
+      "被请求人提供担保，或者当事人有正当理由申请解除海事请求保全的，海事法院应当")
+    (prerequisites := ["被请求人提供担保，或者当事人有正当理由申请解除海事请求保全"])
+    (proceduralTiming := some "及时")
+
+@[legal_model] def art18p2Clause : LegalModel (List ShipArrestNormClause) :=
+  releaseOrReturn.withExpected [.art18p2LapseRelease]
+    (conclusion := "第 18 条第 2 款：未在法定期间内起诉或申请仲裁的应当及时解除保全或返还担保。")
+    (scopeNote := "对照第 18 条第 2 款全文，实体判断见 releaseOrReturn。")
+
+@[legal_model] def art18p2Mapping : LegalModel.EnumerationMapping art18p2Clause :=
+  art18p2Clause.mapSingleExplicit
+    "海事请求人在本法规定的期间内，未提起诉讼或者未按照仲裁协议申请仲裁的，海事法院应当及时解除保全或者返还担保"
+    [.art18p2LapseRelease]
+
+@[norm_projection] def art18p2Projection : LegalModel.EnumerationProjection art18p2Clause :=
+  art18p2Mapping.statement .procedure "海事法院"
+    (decode := art18p2Mapping.decodeWrapped
+      "海事请求人在本法规定的期间内，未提起诉讼或者未按照仲裁协议申请仲裁的，海事法院应当")
+    (prerequisites := ["海事请求人在本法规定的期间内未提起诉讼或者未按照仲裁协议申请仲裁"])
+    (proceduralTiming := some "本法规定的期间内")
+
+@[legal_model] def art23p1IntroClause : LegalModel (List ShipArrestNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 23, "1"⟩,
+     "有下列情形之一的，海事法院可以扣押当事船舶："⟩
+    "第 23 条第 1 款统领句：具有所列五项情形之一的，海事法院可以扣押当事船舶。"
+    "对照第 23 条第 1 款统领句，五项明细见 art23p1GroundsMapping。"
+    [.art23p1Intro]
+
+@[legal_model] def art23p1IntroMapping : LegalModel.EnumerationMapping art23p1IntroClause :=
+  art23p1IntroClause.mapSingleExplicit "有下列情形之一的，海事法院可以扣押当事船舶" [.art23p1Intro]
+
+@[norm_projection] def art23p1IntroProjection : LegalModel.EnumerationProjection art23p1IntroClause :=
+  art23p1IntroMapping.statement .authority "海事法院"
+    (decode := art23p1IntroMapping.decodeWrapped "有下列情形之一的，海事法院可以")
+    (prerequisites := ["有下列情形之一"])
+
+@[legal_model] def art23p2Clause : LegalModel (List ShipArrestNormClause) :=
+  other.withExpected [.art23p2SisterShip]
+    (conclusion := "第 23 条第 2 款：可以扣押责任主体在实施扣押时所有的其他船舶，但所有权或占有请求除外。")
+    (scopeNote := "对照第 23 条第 2 款全文，实体判断见 other。")
+
+@[legal_model] def art23p2Mapping : LegalModel.EnumerationMapping art23p2Clause :=
+  art23p2Clause.mapSingleExplicit
+    "海事法院可以扣押对海事请求负有责任的船舶所有人、光船承租人、定期租船人或者航次租船人在实施扣押时所有的其他船舶，但与船舶所有权或者占有有关的请求除外"
+    [.art23p2SisterShip]
+
+@[norm_projection] def art23p2Projection : LegalModel.EnumerationProjection art23p2Clause :=
+  art23p2Mapping.statement .authority "海事法院"
+    (decode := art23p2Mapping.decodeWrapped "海事法院可以" "，但与船舶所有权或者占有有关的请求除外")
+    (exceptions := ["与船舶所有权或者占有有关的请求"])
+    (proceduralTiming := some "实施扣押时")
+
+@[legal_model] def art23p3Clause : LegalModel (List ShipArrestNormClause) :=
+  eligible.withExpected [.art23p3PublicImmunity]
+    (conclusion := "第 23 条第 3 款：从事军事、政府公务的船舶不得被扣押。")
+    (scopeNote := "对照第 23 条第 3 款全文，实体判断见 eligible。")
+
+@[legal_model] def art23p3Mapping : LegalModel.EnumerationMapping art23p3Clause :=
+  art23p3Clause.mapSingleExplicit "从事军事、政府公务的船舶不得被扣押" [.art23p3PublicImmunity]
+
+@[norm_projection] def art23p3Projection : LegalModel.EnumerationProjection art23p3Clause :=
+  art23p3Mapping.statement .prohibition "海事法院"
+    (decode := art23p3Mapping.decodeExact "不得扣押从事军事、政府公务的船舶" "从事军事、政府公务的船舶不得被扣押")
+
+@[legal_model] def art24p1IntroClause : LegalModel (List ShipArrestNormClause) :=
+  barred.withExpected [.art24p1Intro]
+    (conclusion := "第 24 条统领句：原则上不得因同一海事请求重复申请扣船，具备所列三项除外情形除外。")
+    (scopeNote := "对照第 24 条统领句，三项例外明细见 art24p1AllExceptionsMapping。")
+
+@[legal_model] def art24p1IntroMapping : LegalModel.EnumerationMapping art24p1IntroClause :=
+  art24p1IntroClause.mapSingleExplicit "海事请求人不得因同一海事请求申请扣押已被扣押过的船舶，但有下列情形之一的除外" [.art24p1Intro]
+
+@[norm_projection] def art24p1IntroProjection : LegalModel.EnumerationProjection art24p1IntroClause :=
+  art24p1IntroMapping.statement .prohibition "海事请求人"
+    (decode := art24p1IntroMapping.decodeWrapped "海事请求人" "，但有下列情形之一的除外")
+    (exceptions := [
+      "被请求人未提供充分的担保",
+      "担保人有可能不能全部或者部分履行担保义务",
+      "海事请求人因合理的原因同意释放被扣押的船舶或者返还已提供的担保；或者不能通过合理措施阻止释放被扣押的船舶或者返还已提供的担保"
+    ])
+
+@[legal_model] def art28p1Clause : LegalModel (List ShipArrestNormClause) :=
+  pastLimit.withExpected [.art28p1ThirtyDays]
+    (conclusion := "第 28 条第 1 款：海事请求保全扣押船舶的期限为 30 日。")
+    (scopeNote := "对照第 28 条第 1 款全文，实体判断见 pastLimit。")
+
+@[legal_model] def art28p1Mapping : LegalModel.EnumerationMapping art28p1Clause :=
+  art28p1Clause.mapSingleExplicit "海事请求保全扣押船舶的期限为三十日" [.art28p1ThirtyDays]
+
+@[norm_projection] def art28p1Projection : LegalModel.EnumerationProjection art28p1Clause :=
+  art28p1Mapping.statement .procedure "海事法院"
+    (decode := art28p1Mapping.decodeWrapped "" "为三十日")
+    (proceduralTiming := some "三十日")
+    (quantityConstraint := some "三十日")
+
+@[legal_model] def art28p2Clause : LegalModel (List ShipArrestNormClause) :=
+  unlimited.withExpected [.art28p2Exception]
+    (conclusion := "第 28 条第 2 款：30 日内起诉或仲裁及程序中扣船的不受前款 30 日期限限制。")
+    (scopeNote := "对照第 28 条第 2 款全文，实体判断见 inTime 与 unlimited。")
+
+@[legal_model] def art28p2Mapping : LegalModel.EnumerationMapping art28p2Clause :=
+  art28p2Clause.mapSingleExplicit
+    "海事请求人在三十日内提起诉讼或者申请仲裁以及在诉讼或者仲裁过程中申请扣押船舶的，扣押船舶不受前款规定期限的限制"
+    [.art28p2Exception]
+
+@[norm_projection] def art28p2Projection : LegalModel.EnumerationProjection art28p2Clause :=
+  art28p2Mapping.statement .exemption "海事请求人"
+    (decode := art28p2Mapping.decodeExact "扣押船舶不受三十日期限的限制"
+      "海事请求人在三十日内提起诉讼或者申请仲裁以及在诉讼或者仲裁过程中申请扣押船舶的，扣押船舶不受前款规定期限的限制")
+    (prerequisites := ["在三十日内提起诉讼或者申请仲裁", "在诉讼或者仲裁过程中申请扣押船舶"])
+
+@[legal_model] def art29Clause : LegalModel (List ShipArrestNormClause) :=
+  mayApply.withExpected [.art29AuctionApply]
+    (conclusion := "第 29 条：扣押届满不提供担保且不宜续押的，起诉或仲裁后可申请拍卖船舶。")
+    (scopeNote := "对照第 29 条全文，实体判断见 mayApply。")
+
+@[legal_model] def art29Mapping : LegalModel.EnumerationMapping art29Clause :=
+  art29Clause.mapSingleExplicit
+    "船舶扣押期间届满，被请求人不提供担保，而且船舶不宜继续扣押的，海事请求人可以在提起诉讼或者申请仲裁后，向扣押船舶的海事法院申请拍卖船舶"
+    [.art29AuctionApply]
+
+@[norm_projection] def art29Projection : LegalModel.EnumerationProjection art29Clause :=
+  art29Mapping.statement .permission "海事请求人"
+    (decode := art29Mapping.decodeWrapped
+      "船舶扣押期间届满，被请求人不提供担保，而且船舶不宜继续扣押的，海事请求人可以在提起诉讼或者申请仲裁后，")
+    (prerequisites := ["船舶扣押期间届满", "被请求人不提供担保", "船舶不宜继续扣押", "提起诉讼或者申请仲裁后"])
+
+@[legal_model] def art30p1Clause : LegalModel (List ShipArrestNormClause) :=
+  auctionApplicationReview.withExpected [.art30p1Review]
+    (conclusion := "第 30 条第 1 款：海事法院收到拍卖申请后审查并作出准予或不准予裁定。")
+    (scopeNote := "对照第 30 条第 1 款全文，实体判断见 auctionApplicationReview。")
+
+@[legal_model] def art30p1Mapping : LegalModel.EnumerationMapping art30p1Clause :=
+  art30p1Clause.mapSingleExplicit
+    "海事法院收到拍卖船舶的申请后，应当进行审查，作出准予或者不准予拍卖船舶的裁定"
+    [.art30p1Review]
+
+@[norm_projection] def art30p1Projection : LegalModel.EnumerationProjection art30p1Clause :=
+  art30p1Mapping.statement .duty "海事法院"
+    (decode := art30p1Mapping.decodeWrapped "海事法院收到拍卖船舶的申请后，应当")
+    (prerequisites := ["收到拍卖船舶的申请后"])
+
+@[legal_model] def art30p2PartyClause : LegalModel (List ShipArrestNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 30, "2"⟩,
+     "当事人对裁定不服的，可以在收到裁定书之日起五日内申请复议一次。"⟩
+    "第 30 条第 2 款首句：当事人对拍卖裁定不服可在收到裁定书起 5 日内申请复议一次。"
+    "对照第 30 条第 2 款首句，实体判断见 review。"
+    [.art30p2PartyReconsider]
+
+@[legal_model] def art30p2PartyMapping : LegalModel.EnumerationMapping art30p2PartyClause :=
+  art30p2PartyClause.mapSingleExplicit "当事人对裁定不服的，可以在收到裁定书之日起五日内申请复议一次" [.art30p2PartyReconsider]
+
+@[norm_projection] def art30p2PartyProjection : LegalModel.EnumerationProjection art30p2PartyClause :=
+  art30p2PartyMapping.statement .right "当事人"
+    (decode := art30p2PartyMapping.decodeWrapped "当事人对裁定不服的，可以在收到裁定书之日起五日内")
+    (prerequisites := ["对裁定不服"])
+    (proceduralTiming := some "收到裁定书之日起五日内")
+    (quantityConstraint := some "五日")
+
+@[legal_model] def art30p2CourtClause : LegalModel (List ShipArrestNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 30, "2"⟩,
+     "海事法院应当在收到复议申请之日起五日内作出复议决定。"⟩
+    "第 30 条第 2 款次句：海事法院应当在收到复议申请起 5 日内作出复议决定。"
+    "对照第 30 条第 2 款次句，实体判断见 review。"
+    [.art30p2CourtDecide]
+
+@[legal_model] def art30p2CourtMapping : LegalModel.EnumerationMapping art30p2CourtClause :=
+  art30p2CourtClause.mapSingleExplicit "海事法院应当在收到复议申请之日起五日内作出复议决定" [.art30p2CourtDecide]
+
+@[norm_projection] def art30p2CourtProjection : LegalModel.EnumerationProjection art30p2CourtClause :=
+  art30p2CourtMapping.statement .duty "海事法院"
+    (decode := art30p2CourtMapping.decodeWrapped "海事法院应当在收到复议申请之日起五日内")
+    (prerequisites := ["收到复议申请"])
+    (proceduralTiming := some "收到复议申请之日起五日内")
+    (quantityConstraint := some "五日")
+
+@[legal_model] def art30p2StayClause : LegalModel (List ShipArrestNormClause) :=
+  LegalModel.literal
+    ⟨⟨.registered "cn_09_005", "1999-12-25", 30, "2"⟩,
+     "复议期间停止裁定的执行。"⟩
+    "第 30 条第 2 款末句：拍卖裁定复议期间停止裁定的执行。"
+    "映射第 30 条第 2 款末句（实体判断见 review 第三分量）；上游 N 抽取未覆盖本句，诚实保留待补。"
+    [.art30p2StayExecution]
+
+@[legal_model] def art30p2StayMapping : LegalModel.EnumerationMapping art30p2StayClause :=
+  art30p2StayClause.mapSingleExplicit "复议期间停止裁定的执行" [.art30p2StayExecution]
 
 end CnLaw.Semantics.Maritime.ShipArrest
