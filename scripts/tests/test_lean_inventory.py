@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import os
 import shlex
 import shutil
@@ -333,6 +334,46 @@ class NativeInventoryPayloadTests(unittest.TestCase):
             with self.subTest(payload=payload), patch.object(verify, "run_native_inventory_query", return_value=payload):
                 with self.assertRaises(RuntimeError):
                     verify.collect_native_theorems(["CnLaw.Example"])
+
+    def test_collect_native_theorems_uses_file_backed_request_without_inline_array(self) -> None:
+        captured: dict[str, object] = {}
+
+        def fake_query(cmd: str, modules: list[str] | None = None) -> object:
+            captured["cmd"] = cmd
+            captured["modules"] = modules
+            # Verify the temp JSON request file exists during the query and carries all modules.
+            prefix = "run_cmd CnLawAudit.collectInventoryFile "
+            self.assertTrue(cmd.startswith(prefix), cmd)
+            req_path = json.loads(cmd[len(prefix):])
+            # Translate back if WSL-prefixed on Windows tests.
+            p = Path(req_path)
+            if not p.is_file() and req_path.startswith("/mnt/") and len(req_path) > 6:
+                p = Path(f"{req_path[5].upper()}:/{req_path[7:]}")
+            data = json.loads(p.read_text(encoding="utf-8"))
+            captured["payload"] = data
+            return {
+                "theorems": [{"name": "CnLaw.M0.t", "module": "CnLaw.M0"}],
+                "audited": ["CnLaw.M0.t"],
+            }
+
+        many_mods = [f"CnLaw.M{i}" for i in range(3000)]
+        with patch.object(verify, "run_native_inventory_query", side_effect=fake_query):
+            public, _, audited = verify.collect_native_theorems(many_mods)
+        self.assertEqual(public, ["CnLaw.M0.t"])
+        self.assertEqual(audited, {"CnLaw.M0.t"})
+        self.assertNotIn("#[", str(captured["cmd"]))
+        self.assertEqual(len(captured["payload"]["modules"]), 3000)
+
+    @unittest.skipUnless(shutil.which("lake") or (Path.home() / ".elan/bin/lake").exists(), "Lean toolchain required")
+    def test_read_module_names_file_handles_3000_entries_in_real_lean_without_maxrecdepth(self) -> None:
+        many_mods = [f"CnLaw.Generated.M{i}" for i in range(3000)]
+        with verify.inventory_request_file(many_mods) as req_literal:
+            count = verify.run_native_inventory_query(
+                "run_cmd do\n"
+                f"  let mods ← liftIO <| CnLawAudit.readModuleNamesFile {req_literal}\n"
+                "  liftIO <| IO.println <| Lean.Json.compress <| Lean.toJson mods.size"
+            )
+        self.assertEqual(count, 3000)
 
 
 if __name__ == "__main__":

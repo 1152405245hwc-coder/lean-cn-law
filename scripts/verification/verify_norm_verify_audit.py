@@ -37,6 +37,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from verify import (  # noqa: E402
+    inventory_request_file,
     lean_cmd,
     lean_file_path,
     run_cmd,
@@ -237,17 +238,22 @@ def collect_layer_theorems(
     modules: list[str], manifest: pathlib.Path, sources: dict[str, str]
 ) -> tuple[list[str], list[str]]:
     """Query Lean's native parser and compiled environment for the layer's public theorems."""
-    root_literal = json.dumps(lean_file_path(ROOT), ensure_ascii=False)
-    audit_literal = json.dumps(lean_file_path(manifest), ensure_ascii=False)
     public: list[str] = []
     seen: set[str] = set()
     audited: list[str] | None = None
+    manifest_path = manifest if manifest.is_absolute() else manifest.resolve()
     for batch in import_batches(modules, sources):
-        module_names = "#[" + ", ".join(f"`{m}" for m in batch) + "]"
-        result = run_native_inventory_query(
-            f"run_cmd CnLawAudit.collectInventory {root_literal} {module_names} {audit_literal} #[]",
-            batch,
-        )
+        payload = {
+            "root": lean_file_path(ROOT),
+            "modules": batch,
+            "audit": lean_file_path(manifest_path),
+            "replays": [],
+        }
+        with inventory_request_file(payload) as req_literal:
+            result = run_native_inventory_query(
+                f"run_cmd CnLawAudit.collectInventoryFile {req_literal}",
+                batch,
+            )
         if not isinstance(result, dict) or not isinstance(result.get("theorems"), list):
             raise RuntimeError("Native Lean inventory returned invalid theorem records.")
         for record in result["theorems"]:
@@ -297,26 +303,26 @@ def scanner_covered_theorems(result: Classification) -> set[str]:
     modules = sorted(expected)
     actual = {mod: set() for mod in modules}
     for batch in import_batches(modules, expected_sources):
-        module_names = "#[" + ", ".join(f"`{mod}" for mod in batch) + "]"
-        compiled = run_native_inventory_query(
-            "run_cmd do\n"
-            f"  let mods := {module_names}\n"
-            "  let env ← getEnv\n"
-            "  for mod in mods do\n"
-            "    unless env.header.moduleNames.contains mod do\n"
-            '      throwError "Missing scanner-covered module: {mod}"\n'
-            "  let mut rows := #[]\n"
-            "  for (name, ci) in env.constants.toList do\n"
-            # A public name like _private.visible lacks the numeric private-module prefix.
-            "    unless ci.isTheorem && privateToUserName name == name && !env.isProjectionFn name do continue\n"
-            "    let some idx := env.getModuleIdxFor? name | continue\n"
-            "    let mod := env.header.moduleNames[idx.toNat]!\n"
-            "    unless mods.contains mod do continue\n"
-            "    let some _ ← findDeclarationRangesCore? name | continue\n"
-            "    rows := rows.push (mod.toString, name.toString)\n"
-            "  IO.println (toJson rows).compress",
-            batch,
-        )
+        with inventory_request_file(batch) as batch_literal:
+            compiled = run_native_inventory_query(
+                "run_cmd do\n"
+                f"  let mods ← liftIO <| CnLawAudit.readModuleNamesFile {batch_literal}\n"
+                "  let env ← getEnv\n"
+                "  for mod in mods do\n"
+                "    unless env.header.moduleNames.contains mod do\n"
+                '      throwError "Missing scanner-covered module: {mod}"\n'
+                "  let mut rows := #[]\n"
+                "  for (name, ci) in env.constants.toList do\n"
+                # A public name like _private.visible lacks the numeric private-module prefix.
+                "    unless ci.isTheorem && privateToUserName name == name && !env.isProjectionFn name do continue\n"
+                "    let some idx := env.getModuleIdxFor? name | continue\n"
+                "    let mod := env.header.moduleNames[idx.toNat]!\n"
+                "    unless mods.contains mod do continue\n"
+                "    let some _ ← findDeclarationRangesCore? name | continue\n"
+                "    rows := rows.push (mod.toString, name.toString)\n"
+                "  IO.println (toJson rows).compress",
+                batch,
+            )
         if not isinstance(compiled, list):
             raise RuntimeError("Missing compiled theorem records for scanner-covered modules.")
         for row in compiled:
