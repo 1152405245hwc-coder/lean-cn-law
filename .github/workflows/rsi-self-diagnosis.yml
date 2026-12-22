@@ -1,10 +1,10 @@
 name: RSI Self-Diagnosis & Draft Hygiene
 
-# Self-contained repository self-improvement loop (every 6 hours):
+# Full-repository self-evolution control tower & safe hygiene loop (every 6 hours):
 # - Checks out trusted `main` only (never PR head/merge refs).
-# - Harvests `流程改进建议` / `Micro-RSI` bullets from open PRs into one rolling
-#   `[RSI Radar]` control-tower Issue so recurring friction is promoted into
-#   infra PRs rather than lost in comments.
+# - Collects mission/scale/subtraction pulse + PR/Issue/Discussion community signals +
+#   open & recently merged PR evolution suggestions into the single rolling `[RSI Radar]`
+#   Control Tower Issue while preserving its human/agent-editable strategic agenda block.
 # - Automatically resolves strictly outdated `@copilot-pull-request-reviewer`
 #   threads on HEAD-approved, double-green, zero-blocking-label Ready PRs.
 # - Enforces the 12-hour warning / 24-hour closure lifecycle (with 12h grace

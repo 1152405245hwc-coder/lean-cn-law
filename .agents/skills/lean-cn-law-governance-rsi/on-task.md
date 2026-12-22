@@ -16,7 +16,7 @@ gh pr list -R lean-cn-law/lean-cn-law --state open --search 'reviewed-by:@me dra
 gh issue list -R lean-cn-law/lean-cn-law --state open --search '"[RSI Radar]" in:title' --limit 5
 ```
 
-- **主动自进化（无需等人催促）**：开工时顺手看一眼滚动的 `[RSI Radar]` 议题（或本地运行 `python scripts/rsi_self_evolution.py --harvest-rsi`）。一旦雷达中出现**已被标记为 `PROMOTE_TO_INFRA_PR`（`>= 2` 个独立 PR 重复暴露）的同类流程摩擦**、**HEAD 已批准却被 Copilot/旧提交 CR 锁死的假积压**或**新的高频冲突热点文件**，维护者与负责人 Agent（包括日常审稿 Agent）应在已有权限内主动发起小步基建修复 PR（把问题前移到 `preflight_pr.py` / 门禁 / Skill）或当场解除机械死锁，让仓库真正靠自身状态闭环进化，绝不等人类维护者人工发现后再补救。
+- **全景自进化（不只修小摩擦，主动驱动整个仓库演进）**：开工时顺手看一眼滚动的 `[RSI Radar]` 全景自进化总台（或本地运行 `python scripts/rsi_self_evolution.py --harvest-rsi`）。不要把自进化局限在“清死锁、修小摩擦”——请结合总台顶部的**战略演进方向（可由维护者与 Agent 直接编辑迭代）**、全仓脉搏（NormVerify 覆盖、法学复核漏斗、模块扩展上限、过期白名单与超大脚本减法候选）、一线提炼的 `PROMOTE_TO_INFRA_PR` 与**新涌现演进信号**，以及开放 Issue / Discussion 与总台评论区的新提案，主动判断**什么升级最能把整个仓库往前推一大步**（从内核抽象、验证引擎、10x 规模化、法学体验到社区治理），在已有权限内直接推进演进 PR 或在总台评论区发起新方向，让仓库真正靠自身状态持续进化，绝不等人类维护者人工发现后再补救。
 
 优先处理已答应复查、已到反馈时间或正阻塞他人的事项——**尤其优先抢救解除全局阻塞的核心基建、底层数据修复与法学复核管道 PR**，防止已批准的修复在高频自动同步中被拖入合并冲突。普通评论也要查，正式评审列表可能漏掉其中的承诺。批量请审和提及只能说明有人邀请。操作前重读最新回复、认领和提交，已有同伴处理就补缺；开放队列积压较高时，维护者 Agent 先协助疏通积压，不继续批量新开同质化碎片 PR。没有待办就继续主任务。
 

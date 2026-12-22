@@ -361,6 +361,72 @@ class PreflightParityAndWorkflowSafetyTests(unittest.TestCase):
             res2 = rse.upsert_radar_issue("lean-cn-law/lean-cn-law", "# test", apply=False)
         self.assertEqual(res2, {"action": "update", "issue_number": 4242, "applied": False})
 
+    def test_preserved_agenda_roundtrip_and_default_fallback(self) -> None:
+        self.assertEqual(rse.extract_preserved_agenda(None), rse.DEFAULT_EVOLUTION_AGENDA)
+        self.assertEqual(rse.extract_preserved_agenda("old body without markers"), rse.DEFAULT_EVOLUTION_AGENDA)
+        custom_agenda = "1. **构建全国法自动形式化编译器**：面向 23,249 条推进新一代批量验证引擎。"
+        body = f"header\n{rse.AGENDA_START}\n{custom_agenda}\n{rse.AGENDA_END}\nfooter\n"
+        self.assertEqual(rse.extract_preserved_agenda(body), custom_agenda)
+
+    def test_emerging_signals_and_evolution_header_and_full_control_tower_render(self) -> None:
+        body = (
+            "**仓库自进化建议**\n"
+            "- 探索把跨省市地方性法规的冲突图谱做成交互式网页时间轴。\n"
+        )
+        items = rse.extract_micro_rsi_items(body)
+        self.assertEqual(len(items), 1)
+        self.assertEqual(rse.classify_friction_cluster(items[0]), rse.EMERGING_CLUSTER)
+
+        harvested = rse.harvest_micro_rsi_from_prs(
+            [{"number": 500, "state": "MERGED", "reviews": [{"author": "rev", "submittedAt": _iso_days_ago(1), "body": body}], "comments": []}]
+        )
+        clusters = rse.cluster_suggestions(harvested, promote_threshold=2)
+        self.assertTrue(clusters[0]["is_emerging"])
+
+        pulse = rse.collect_repo_evolution_pulse(ROOT, now_utc=NOW)
+        self.assertTrue(pulse["available"])
+        self.assertIsNotNone(pulse["norm_verify"])
+        self.assertIsNotNone(pulse["defects"])
+        self.assertGreater(pulse["lean_modules"].get("core", 0), 100)
+
+        comm = rse.analyze_community_ecosystem(
+            {
+                "issues_total": 12,
+                "issues": [
+                    {"number": 900, "title": "长期未答议题", "body": "", "createdAt": _iso_days_ago(5), "author": "u1", "labels": ["roadmap"], "commentCount": 0},
+                    {"number": 3670, "title": rse.RADAR_TITLE, "body": rse.RADAR_MARKER, "createdAt": _iso_days_ago(10), "author": "YinkaiYu", "labels": [], "commentCount": 0},
+                ],
+                "discussions_total": 4,
+                "discussions": [
+                    {"number": 88, "title": "路线图大讨论", "closed": False, "isAnswered": False, "author": "u2", "category": "Ideas", "commentCount": 3},
+                ],
+                "radar_comments": [
+                    {"author": "alice", "createdAt": _iso_days_ago(0.2), "body": "建议把形式化内核进一步抽成跨法通用模块。\n补充说明"},
+                    {"author": "github-actions[bot]", "createdAt": _iso_days_ago(0.1), "body": "bot noise"},
+                ],
+                "merged_prs_scanned": 25,
+            },
+            now_utc=NOW,
+        )
+        self.assertEqual(len(comm["unresponded_issues"]), 1)
+        self.assertEqual(comm["unresponded_issues"][0]["number"], 900)
+        self.assertEqual(len(comm["radar_proposals"]), 1)
+        self.assertIn("形式化内核", comm["radar_proposals"][0]["summary"])
+
+        md = rse.render_radar_markdown(
+            rse.analyze_collaboration_friction([], now_utc=NOW),
+            clusters,
+            agenda_markdown="1. **自定义战略方向**：保留不被覆盖。",
+            repo_pulse=pulse,
+            community=comm,
+        )
+        self.assertIn(rse.AGENDA_START, md)
+        self.assertIn("自定义战略方向", md)
+        self.assertIn(rse.EMERGING_CLUSTER, md)
+        self.assertIn("本帖评论区最新演进想法", md)
+        self.assertIn("Discussion #88", md)
+        self.assertIn("<details>", md)
+
 
 if __name__ == "__main__":
     unittest.main()
