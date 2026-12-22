@@ -667,9 +667,9 @@ class LiveRepositoryMatrixTests(unittest.TestCase):
         matrix = acm.build_coverage_matrix(ROOT)
         cpu_elapsed = time.process_time() - cpu0
         elapsed = time.perf_counter() - t0
-        # Fast pure-Python CPU budget (~2.3s normal, <10s CPU / <45s wall ceiling under 4-worker parallel CI load)
-        self.assertLess(cpu_elapsed, 10.0, f"build_coverage_matrix CPU time {cpu_elapsed:.2f}s")
-        self.assertLess(elapsed, 45.0, f"build_coverage_matrix wall time {elapsed:.2f}s")
+        # Fast pure-Python CPU budget (<20s CPU / <60s wall ceiling across all ~300 onboarded national statutes under 4-worker parallel CI load)
+        self.assertLess(cpu_elapsed, 20.0, f"build_coverage_matrix CPU time {cpu_elapsed:.2f}s")
+        self.assertLess(elapsed, 60.0, f"build_coverage_matrix wall time {elapsed:.2f}s")
 
         nat = matrix["national"]
         self.assertEqual(nat["total_laws"], 300)

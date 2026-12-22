@@ -589,11 +589,21 @@ UNNUMBERED_PARSERS = {
 }
 
 
+def is_china_law_article_filename(name: str) -> bool:
+    """Return True iff top-level relative filename `name` is a lexifina/china-law article file."""
+    if "/" in name or "\\" in name or not name.endswith(".md"):
+        return False
+    stem = name[:-3]
+    if not stem.startswith("第") or "条" not in stem:
+        return False
+    return stem.endswith("条") or bool(ARTICLE_LABEL_RE.fullmatch(stem))
+
+
 def china_law_article_paths(dir_path: pathlib.Path) -> List[pathlib.Path]:
     """List the article files consumed from a lexifina/china-law directory."""
     return sorted(
         (p for p in dir_path.glob("第*条*.md")
-         if p.is_file() and (p.stem.endswith("条") or ARTICLE_LABEL_RE.fullmatch(p.stem))),
+         if p.is_file() and is_china_law_article_filename(p.name)),
         key=lambda p: (0, *article_sort_key(parse_article_label(p.stem)))
         if ARTICLE_LABEL_RE.fullmatch(p.stem) else (1, 0, 0, p.name),
     )

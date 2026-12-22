@@ -7,7 +7,7 @@ import re
 import stat
 from pathlib import Path, PurePosixPath
 
-from parsers import china_law_article_paths
+from parsers import is_china_law_article_filename
 
 
 def article_directory_digest(member_digests: dict[str, str]) -> str:
@@ -125,8 +125,8 @@ def read_verified_corpus(root: Path, entry: dict) -> dict[str, bytes]:
         issues += [f"Unexpected corpus file: {relative_path}/{name}" for name in sorted(added)]
         raise ValueError("\n".join(issues))
 
-    article_paths = set(china_law_article_paths(path))
-    if not article_paths:
+    article_names = {name for name in members if is_china_law_article_filename(name)}
+    if not article_names:
         raise ValueError(f"No article Markdown files in corpus directory: {relative_path}")
     verified = {}
     rel_prefix = f"{relative_path}/" if relative_path != "." else ""
@@ -135,7 +135,7 @@ def read_verified_corpus(root: Path, entry: dict) -> dict[str, bytes]:
         source = f"{rel_prefix}{name}"
         data = member.read_bytes()
         _require_digest(source, pins[name], hashlib.sha256(data).hexdigest())
-        if member in article_paths:
+        if name in article_names:
             verified[source] = data
     _require_digest(relative_path, expected, article_directory_digest(pins))
     return verified

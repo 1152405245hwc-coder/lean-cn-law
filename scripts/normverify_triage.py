@@ -1039,11 +1039,13 @@ def _scan_semantics_modules(
 
     for path in sorted(sem_dir.rglob("*.lean")):
         rel_sem = path.relative_to(sem_dir)
-        if len(rel_sem.parts) < 2 or sync_registry.is_advisory_norm_module(path):
+        if len(rel_sem.parts) < 2:
+            continue
+        raw = path.read_text(encoding="utf-8")
+        if raw.partition("\n")[0].strip() == "-- @norm-verify-advisory":
             continue
         dept = rel_sem.parts[0]
         mod_name = ".".join(path.relative_to(root).with_suffix("").parts)
-        raw = path.read_text(encoding="utf-8")
         if only_statute is not None and "legal_edition_family" not in raw:
             if not _raw_mentions_statute(raw, dept, only_statute, mod_to_laws.get(mod_name, set())):
                 if ".source" not in raw and "fromEditions" not in raw:
