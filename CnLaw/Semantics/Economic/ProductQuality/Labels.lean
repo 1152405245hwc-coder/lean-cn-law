@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -211,5 +212,107 @@ theorem storage_gap_alone (x : LabelFacts) (h : labelGap.expected x = .negated) 
     packaging.expected .negated .established .negated .established
       .established .negated .negated = .established ∧ correction.expected x = .negated :=
   ⟨upright_needs_precautions .., h⟩
+
+/-! ## 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive LabelsClause where
+  | art27p1LabelIntro
+  | art27p1Item1
+  | art27p1Item2
+  | art27p1Item3
+  | art27p1Item4
+  | art27p1Item5
+  | art27p2UnpackedExemption
+  | art28p1SpecialPackaging
+  | art36p1SellerLabelDuty
+  | art54p1LabelPenalty
+  deriving DecidableEq, Repr
+
+@[legal_model] def art27p1IntroModel : LegalModel (List LabelsClause) :=
+  labelGap.reading.source.literalModel
+    "产品或者其包装上的标识必须真实，并符合法定五项要求。"
+    "仅核对第 27 条第 1 款统领句。"
+    [.art27p1LabelIntro]
+@[legal_model] def art27p1IntroMap : LegalModel.EnumerationMapping art27p1IntroModel :=
+  art27p1IntroModel.mapSingleExplicit "产品或者其包装上的标识必须真实，并符合下列要求：" [.art27p1LabelIntro]
+@[norm_projection] def art27p1IntroProjection : LegalModel.EnumerationProjection art27p1IntroModel :=
+  art27p1IntroMap.statement .duty "生产者"
+    (decode := art27p1IntroMap.decodeExact
+      "产品或者其包装上的标识必须真实，并符合下列要求：（一）有产品质量检验合格证明；（二）有中文标明的产品名称、生产厂厂名和厂址；（三）根据产品的特点和使用要求，需要标明产品规格、等级、所含主要成份的名称和含量的，用中文相应予以标明；需要事先让消费者知晓的，应当在外包装上标明，或者预先向消费者提供有关资料；（四）限期使用的产品，应当在显著位置清晰地标明生产日期和安全使用期或者失效日期；（五）使用不当，容易造成产品本身损坏或者可能危及人身、财产安全的产品，应当有警示标志或者中文警示说明。"
+      "产品或者其包装上的标识必须真实，并符合下列要求：")
+
+@[legal_model] def art27p1ItemsModel : LegalModel (List LabelsClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_05_013", "2018-12-29"⟩ 27 "1"
+    "（一）有产品质量检验合格证明；\n（二）有中文标明的产品名称、生产厂厂名和厂址；\n（三）根据产品的特点和使用要求，需要标明产品规格、等级、所含主要成份的名称和含量的，用中文相应予以标明；需要事先让消费者知晓的，应当在外包装上标明，或者预先向消费者提供有关资料；\n（四）限期使用的产品，应当在显著位置清晰地标明生产日期和安全使用期或者失效日期；\n（五）使用不当，容易造成产品本身损坏或者可能危及人身、财产安全的产品，应当有警示标志或者中文警示说明。").literalModel
+    "第 27 条第 1 款列举的五项产品标识要求。"
+    "覆盖第 27 条第 1 款全部五项子目原文。"
+    [.art27p1Item1, .art27p1Item2, .art27p1Item3, .art27p1Item4, .art27p1Item5]
+@[legal_model] def art27p1ItemsMap : LegalModel.EnumerationMapping art27p1ItemsModel :=
+  art27p1ItemsModel.mapAtoms [
+    ("（一）有产品质量检验合格证明；", .art27p1Item1),
+    ("（二）有中文标明的产品名称、生产厂厂名和厂址；", .art27p1Item2),
+    ("（三）根据产品的特点和使用要求，需要标明产品规格、等级、所含主要成份的名称和含量的，用中文相应予以标明；需要事先让消费者知晓的，应当在外包装上标明，或者预先向消费者提供有关资料；", .art27p1Item3),
+    ("（四）限期使用的产品，应当在显著位置清晰地标明生产日期和安全使用期或者失效日期；", .art27p1Item4),
+    ("（五）使用不当，容易造成产品本身损坏或者可能危及人身、财产安全的产品，应当有警示标志或者中文警示说明。", .art27p1Item5)]
+
+@[legal_model] def art27p2Model : LegalModel (List LabelsClause) :=
+  omissionAllowed.reading.source.literalModel
+    "裸装食品和其他因特点难以附加标识的裸装产品可以不附加产品标识。"
+    "仅核对第 27 条第 2 款。"
+    [.art27p2UnpackedExemption]
+@[legal_model] def art27p2Map : LegalModel.EnumerationMapping art27p2Model :=
+  art27p2Model.mapSingleExplicit "裸装的食品和其他根据产品的特点难以附加标识的裸装产品，可以不附加产品标识" [.art27p2UnpackedExemption]
+@[norm_projection] def art27p2Projection : LegalModel.EnumerationProjection art27p2Model :=
+  art27p2Map.statement .exemption "生产者"
+    (decode := art27p2Map.decodeExact
+      "可以不附加产品标识"
+      "裸装的食品和其他根据产品的特点难以附加标识的裸装产品，可以不附加产品标识")
+    (prerequisites := ["裸装的食品和其他根据产品的特点难以附加标识的裸装产品"])
+
+@[legal_model] def art28p1Model : LegalModel (List LabelsClause) :=
+  packaging.reading.source.literalModel
+    "危险物品、储运不能倒置及其他有特殊要求产品的包装质量、警示和储运注意事项要求。"
+    "仅核对第 28 条第 1 款。"
+    [.art28p1SpecialPackaging]
+@[legal_model] def art28p1Map : LegalModel.EnumerationMapping art28p1Model :=
+  art28p1Model.mapSingleExplicit "易碎、易燃、易爆、有毒、有腐蚀性、有放射性等危险物品以及储运中不能倒置和其他有特殊要求的产品，其包装质量必须符合相应要求，依照国家有关规定作出警示标志或者中文警示说明，标明储运注意事项"
+  [.art28p1SpecialPackaging]
+@[norm_projection] def art28p1Projection : LegalModel.EnumerationProjection art28p1Model :=
+  art28p1Map.statement .duty "生产者"
+    (decode := art28p1Map.decodeExact
+      "其包装质量必须符合相应要求，依照国家有关规定作出警示标志或者中文警示说明，标明储运注意事项"
+      "易碎、易燃、易爆、有毒、有腐蚀性、有放射性等危险物品以及储运中不能倒置和其他有特殊要求的产品，其包装质量必须符合相应要求，依照国家有关规定作出警示标志或者中文警示说明，标明储运注意事项")
+    (prerequisites := ["易碎、易燃、易爆、有毒、有腐蚀性、有放射性等危险物品以及储运中不能倒置和其他有特殊要求的产品"])
+
+@[legal_model] def art36p1Model : LegalModel (List LabelsClause) :=
+  sellerGap.reading.source.literalModel
+    "销售者销售的产品的标识应当符合本法第二十七条的规定。"
+    "仅核对第 36 条第 1 款。"
+    [.art36p1SellerLabelDuty]
+@[legal_model] def art36p1Map : LegalModel.EnumerationMapping art36p1Model :=
+  art36p1Model.mapSingleExplicit "销售者销售的产品的标识应当符合本法第二十七条的规定" [.art36p1SellerLabelDuty]
+@[norm_projection] def art36p1Projection : LegalModel.EnumerationProjection art36p1Model :=
+  art36p1Map.statement .duty "销售者"
+    (decode := art36p1Map.decodeExact
+      "销售的产品的标识应当符合本法第二十七条的规定"
+      "销售者销售的产品的标识应当符合本法第二十七条的规定")
+
+@[legal_model] def art54p1Model : LegalModel (List LabelsClause) :=
+  correction.reading.source.literalModel
+    "产品标识不符合第二十七条规定的责令改正及情节严重的行政处罚。"
+    "仅核对第 54 条第 1 款。"
+    [.art54p1LabelPenalty]
+@[legal_model] def art54p1Map : LegalModel.EnumerationMapping art54p1Model :=
+  art54p1Model.mapSingleExplicit "产品标识不符合本法第二十七条规定的，责令改正；有包装的产品标识不符合本法第二十七条第（四）项、第（五）项规定，情节严重的，责令停止生产、销售，并处违法生产、销售产品货值金额百分之三十以下的罚款；有违法所得的，并处没收违法所得"
+  [.art54p1LabelPenalty]
+@[norm_projection] def art54p1Projection : LegalModel.EnumerationProjection art54p1Model :=
+  art54p1Map.statement .penalty "产品标识不符合本法第二十七条规定的生产、销售者"
+    (decode := art54p1Map.decodeExact
+      "责令改正；有包装的产品标识不符合本法第二十七条第（四）项、第（五）项规定，情节严重的，责令停止生产、销售，并处违法生产、销售产品货值金额百分之三十以下的罚款；有违法所得的，并处没收违法所得"
+      "产品标识不符合本法第二十七条规定的，责令改正；有包装的产品标识不符合本法第二十七条第（四）项、第（五）项规定，情节严重的，责令停止生产、销售，并处违法生产、销售产品货值金额百分之三十以下的罚款；有违法所得的，并处没收违法所得")
+    (prerequisites := [
+      "产品标识不符合本法第二十七条规定",
+      "有包装的产品标识不符合本法第二十七条第（四）项、第（五）项规定，情节严重"])
+    (quantityConstraint := some "货值金额百分之三十以下罚款")
 
 end CnLaw.Semantics.Economic.ProductQuality.Labels
