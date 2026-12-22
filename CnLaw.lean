@@ -970,6 +970,8 @@ import CnLaw.Semantics.Constitutional.AntiForeignSanctions.Countermeasures
 import CnLaw.Semantics.Constitutional.AntiSecession.MeasuresAndProtection
 import CnLaw.Semantics.Constitutional.Assembly.ConductDispersal
 import CnLaw.Semantics.Constitutional.Assembly.Permits
+import CnLaw.Semantics.Constitutional.CommonLanguage.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.CommonLanguage.PinyinSupervisionAndEffective
 import CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandards
 import CnLaw.Semantics.Constitutional.CommonLanguage.SectorStandardsEvidence
 import CnLaw.Semantics.Constitutional.CommonLanguage.UsageAndLiability
@@ -1057,6 +1059,9 @@ import CnLaw.Semantics.Constitutional.NationalSecurity.Duties
 import CnLaw.Semantics.Constitutional.NpcscRules.Proceedings
 import CnLaw.Semantics.Constitutional.NpcscRules.SessionProcedure
 import CnLaw.Semantics.Constitutional.Organization.Authority
+import CnLaw.Semantics.Constitutional.PatrioticEducation.DutiesAndActors
+import CnLaw.Semantics.Constitutional.PatrioticEducation.GeneralPrinciples
+import CnLaw.Semantics.Constitutional.PatrioticEducation.ImplementationAndSupport
 import CnLaw.Semantics.Constitutional.PatrioticEducation.ProhibitionsAndLiability
 import CnLaw.Semantics.Constitutional.PeopleAssessors.Panel
 import CnLaw.Semantics.Constitutional.PeopleAssessors.SelectionRemoval
