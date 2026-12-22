@@ -1,4 +1,5 @@
 import CnLaw.Kernel.LegalModel.Attributes
+import CnLaw.Kernel.LegalModel.Builders
 import CnLaw.Kernel.Organization
 
 /-!
@@ -17,7 +18,7 @@ private theorem either (a b : FactStatus) :
 
 /-- 以下仅核资金禁令。侵占和挪用均指同一笔已核明的公共文化服务资金。 -/
 @[legal_model] def fundingBreach : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_064", "2017-03-01", 55, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_064", "2016-12-25", 55, "1"⟩,
         "县级以上人民政府应当建立健全公共文化服务资金使用的监督和统计公告制度，加强绩效考评，确保资金用于公共文化服务。任何单位和个人不得侵占、挪用公共文化服务资金。"⟩
      methods := [.literal]
      conclusion := "资金禁令覆盖任何单位和个人，侵占、挪用任一行为即可命中。"
@@ -36,7 +37,7 @@ theorem funding_clear_iff (o d : FactStatus) :
 /-- 仅在同一地方政府的补贴或奖励确定环节核验。 -/
 @[legal_model] def assessment :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_064", "2017-03-01", 56, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_064", "2016-12-25", 56, "1"⟩,
         "各级人民政府应当加强对公共文化服务工作的监督检查，建立反映公众文化需求的征询反馈制度和有公众参与的公共文化服务考核评价制度，并将考核评价结果作为确定补贴或者奖励的依据。"⟩
      methods := [.literal]
      conclusion := "征询反馈和考核评价并列，考核评价须有公众参与。确定补贴或奖励时要以评价结果为依据。"
@@ -59,7 +60,7 @@ theorem decision_basis_pending (u : FactStatus) :
   cases u <;> rfl
 
 @[legal_model] def openness : LegalModel (FactStatus → FactStatus → FactStatus) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_064", "2017-03-01", 57, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_064", "2016-12-25", 57, "1"⟩,
         "各级人民政府及有关部门应当及时公开公共文化服务信息，主动接受社会监督。"⟩
      methods := [.literal]
      conclusion := "及时公开与主动接受社会监督是两个并列要求。"
@@ -83,7 +84,7 @@ theorem participation_does_not_discharge_openness (s : FactStatus) :
 
 @[legal_model] def omittedDuty :
     LegalModel (FactStatus → FactStatus → FactStatus → Response) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_064", "2017-03-01", 58, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_064", "2016-12-25", 58, "1"⟩,
         "违反本法规定，地方各级人民政府和县级以上人民政府有关部门未履行公共文化服务保障职责的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分。"⟩
      methods := [.literal]
      conclusion := "违反本法未履行保障职责触发限期改正。处分还须情节严重并属法定直接责任人员范围。"
@@ -105,10 +106,10 @@ theorem omission_without_seriousness (r : FactStatus) :
 /-- 第五十九条仅展开第一项，不把资金禁令对任何人的适用扩大为本条责任主体。 -/
 @[legal_model] def fundingResponse :
     LegalModel (FactStatus → FactStatus → FactStatus → FactStatus → FactStatus → Response) :=
-  ⟨{ source := ⟨⟨.registered "cn_04_064", "2017-03-01", 59, "1"⟩,
+  ⟨{ source := ⟨⟨.registered "cn_04_064", "2016-12-25", 59, "1"⟩,
         "违反本法规定，地方各级人民政府和县级以上人民政府有关部门，有下列行为之一的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分："⟩
      methods := [.literal, .systematic]
-     supporting := [⟨⟨⟨.registered "cn_04_064", "2017-03-01", 59, "1.1"⟩,
+     supporting := [⟨⟨⟨.registered "cn_04_064", "2016-12-25", 59, "1.1"⟩,
         "（一）侵占、挪用公共文化服务资金的；"⟩, .relatedProvision, "仅核第一项的两类资金行为。"⟩,
        ⟨fundingBreach.reading.source, .relatedProvision, "复用资金禁令，另核本条的主体范围。"⟩]
      conclusion := "第一项限期改正还要求主体落入本条范围。情节严重时再对法定直接责任人员核处分。"
@@ -150,5 +151,154 @@ example : (omittedDuty.expected .established .established .negated).discipline =
 
 example : (fundingResponse.expected .undetermined .negated .established .established
     .established).correction = .undetermined := by rfl
+
+/-! ### 逐条原文—规则机器核验投影 -/
+
+@[legal_model, legal_non_action] inductive FundingOversightClause where
+  | art55Para1SupervisionSystem
+  | art55Para1NoMisappropriation
+  | art55Para2AuditSupervision
+  | art56Para1AssessmentSystem
+  | art57Para1InfoDisclosure
+  | art57Para2MediaSupervision
+  | art58Para1OmittedDutyPenalty
+  | art59Para1PenaltyStem
+  | art59Item1FundMisuse
+  | art59Item2FacilityViolation
+  | art59Item3NoRebuild
+  | art59Item4AbuseOfPower
+  deriving DecidableEq
+
+@[legal_model] def art55Para1SysModel : LegalModel (List FundingOversightClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_064", "2016-12-25"⟩ 55 "1"
+    "县级以上人民政府应当建立健全公共文化服务资金使用的监督和统计公告制度，加强绩效考评，确保资金用于公共文化服务。").literalModel
+    "县级以上人民政府建立健全公共文化服务资金监督统计公告制度并加强绩效考评。"
+    "仅核对第 55 条第 1 款第 1 句。"
+    [.art55Para1SupervisionSystem]
+@[legal_model] def art55Para1SysMap : LegalModel.EnumerationMapping art55Para1SysModel :=
+  art55Para1SysModel.mapSingleExplicit
+    "县级以上人民政府应当建立健全公共文化服务资金使用的监督和统计公告制度，加强绩效考评，确保资金用于公共文化服务"
+    [.art55Para1SupervisionSystem]
+@[norm_projection] def art55Para1SysProjection : LegalModel.EnumerationProjection art55Para1SysModel :=
+  art55Para1SysMap.statement .duty "县级以上人民政府"
+    (decode := art55Para1SysMap.decodeExact
+      "建立健全公共文化服务资金使用的监督和统计公告制度，加强绩效考评，确保资金用于公共文化服务"
+      "县级以上人民政府应当建立健全公共文化服务资金使用的监督和统计公告制度，加强绩效考评，确保资金用于公共文化服务")
+
+@[legal_model] def art55Para1BanModel : LegalModel (List FundingOversightClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_064", "2016-12-25"⟩ 55 "1"
+    "任何单位和个人不得侵占、挪用公共文化服务资金。").literalModel
+    "任何单位和个人不得侵占、挪用公共文化服务资金。"
+    "仅核对第 55 条第 1 款第 2 句。"
+    [.art55Para1NoMisappropriation]
+@[legal_model] def art55Para1BanMap : LegalModel.EnumerationMapping art55Para1BanModel :=
+  art55Para1BanModel.mapSingleExplicit "任何单位和个人不得侵占、挪用公共文化服务资金" [.art55Para1NoMisappropriation]
+@[norm_projection] def art55Para1BanProjection : LegalModel.EnumerationProjection art55Para1BanModel :=
+  art55Para1BanMap.statement .prohibition "任何单位和个人"
+    (decode := art55Para1BanMap.decodeExact
+      "不得侵占、挪用公共文化服务资金"
+      "任何单位和个人不得侵占、挪用公共文化服务资金")
+
+@[legal_model] def art55Para2Model : LegalModel (List FundingOversightClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_064", "2016-12-25"⟩ 55 "2"
+    "审计机关应当依法加强对公共文化服务资金的审计监督。").literalModel
+    "审计机关依法加强对公共文化服务资金的审计监督。"
+    "仅核对第 55 条第 2 款。"
+    [.art55Para2AuditSupervision]
+@[legal_model] def art55Para2Map : LegalModel.EnumerationMapping art55Para2Model :=
+  art55Para2Model.mapSingleExplicit "审计机关应当依法加强对公共文化服务资金的审计监督" [.art55Para2AuditSupervision]
+@[norm_projection] def art55Para2Projection : LegalModel.EnumerationProjection art55Para2Model :=
+  art55Para2Map.statement .duty "审计机关"
+    (decode := art55Para2Map.decodeExact
+      "依法加强对公共文化服务资金的审计监督"
+      "审计机关应当依法加强对公共文化服务资金的审计监督")
+
+@[legal_model] def art56Para1Model : LegalModel (List FundingOversightClause) :=
+  assessment.reading.source.literalModel
+    "各级人民政府建立征询反馈和公众参与的考核评价制度并将其结果作为确定补贴或奖励依据。"
+    "仅核对第 56 条第 1 款。"
+    [.art56Para1AssessmentSystem]
+@[legal_model] def art56Para1Map : LegalModel.EnumerationMapping art56Para1Model :=
+  art56Para1Model.mapSingleExplicit
+    "各级人民政府应当加强对公共文化服务工作的监督检查，建立反映公众文化需求的征询反馈制度和有公众参与的公共文化服务考核评价制度，并将考核评价结果作为确定补贴或者奖励的依据"
+    [.art56Para1AssessmentSystem]
+@[norm_projection] def art56Para1Projection : LegalModel.EnumerationProjection art56Para1Model :=
+  art56Para1Map.statement .duty "各级人民政府"
+    (decode := art56Para1Map.decodeExact
+      "加强对公共文化服务工作的监督检查，建立反映公众文化需求的征询反馈制度和有公众参与的公共文化服务考核评价制度，并将考核评价结果作为确定补贴或者奖励的依据"
+      "各级人民政府应当加强对公共文化服务工作的监督检查，建立反映公众文化需求的征询反馈制度和有公众参与的公共文化服务考核评价制度，并将考核评价结果作为确定补贴或者奖励的依据")
+
+@[legal_model] def art57Para1Model : LegalModel (List FundingOversightClause) :=
+  openness.reading.source.literalModel
+    "各级人民政府及有关部门及时公开公共文化服务信息并主动接受社会监督。"
+    "仅核对第 57 条第 1 款。"
+    [.art57Para1InfoDisclosure]
+@[legal_model] def art57Para1Map : LegalModel.EnumerationMapping art57Para1Model :=
+  art57Para1Model.mapSingleExplicit "各级人民政府及有关部门应当及时公开公共文化服务信息，主动接受社会监督" [.art57Para1InfoDisclosure]
+@[norm_projection] def art57Para1Projection : LegalModel.EnumerationProjection art57Para1Model :=
+  art57Para1Map.statement .duty "各级人民政府及有关部门"
+    (decode := art57Para1Map.decodeExact
+      "及时公开公共文化服务信息，主动接受社会监督"
+      "各级人民政府及有关部门应当及时公开公共文化服务信息，主动接受社会监督")
+
+@[legal_model] def art57Para2Model : LegalModel (List FundingOversightClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_064", "2016-12-25"⟩ 57 "2"
+    "新闻媒体应当积极开展公共文化服务的宣传报道，并加强舆论监督。").literalModel
+    "新闻媒体积极开展公共文化服务宣传报道并加强舆论监督。"
+    "仅核对第 57 条第 2 款。"
+    [.art57Para2MediaSupervision]
+@[legal_model] def art57Para2Map : LegalModel.EnumerationMapping art57Para2Model :=
+  art57Para2Model.mapSingleExplicit "新闻媒体应当积极开展公共文化服务的宣传报道，并加强舆论监督" [.art57Para2MediaSupervision]
+@[norm_projection] def art57Para2Projection : LegalModel.EnumerationProjection art57Para2Model :=
+  art57Para2Map.statement .duty "新闻媒体"
+    (decode := art57Para2Map.decodeExact
+      "积极开展公共文化服务的宣传报道，并加强舆论监督"
+      "新闻媒体应当积极开展公共文化服务的宣传报道，并加强舆论监督")
+
+@[legal_model] def art58Para1Model : LegalModel (List FundingOversightClause) :=
+  omittedDuty.reading.source.literalModel
+    "地方各级人民政府及县级以上部门未履行公共文化服务保障职责的责令限期改正，情节严重处分责任人员。"
+    "仅核对第 58 条第 1 款。"
+    [.art58Para1OmittedDutyPenalty]
+@[legal_model] def art58Para1Map : LegalModel.EnumerationMapping art58Para1Model :=
+  art58Para1Model.mapSingleExplicit
+    "违反本法规定，地方各级人民政府和县级以上人民政府有关部门未履行公共文化服务保障职责的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+    [.art58Para1OmittedDutyPenalty]
+@[norm_projection] def art58Para1Projection : LegalModel.EnumerationProjection art58Para1Model :=
+  art58Para1Map.statement .penalty "地方各级人民政府和县级以上人民政府有关部门"
+    (decode := art58Para1Map.decodeExact
+      "由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+      "违反本法规定，地方各级人民政府和县级以上人民政府有关部门未履行公共文化服务保障职责的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分")
+    (prerequisites := ["违反本法规定，未履行公共文化服务保障职责"])
+
+@[legal_model] def art59Para1StemModel : LegalModel (List FundingOversightClause) :=
+  fundingResponse.reading.source.literalModel
+    "地方各级人民政府及县级以上部门有列举四项违法行为的责令限期改正，情节严重处分责任人员。"
+    "仅核对第 59 条第 1 款统领句。"
+    [.art59Para1PenaltyStem]
+@[legal_model] def art59Para1StemMap : LegalModel.EnumerationMapping art59Para1StemModel :=
+  art59Para1StemModel.mapSingleExplicit
+    "违反本法规定，地方各级人民政府和县级以上人民政府有关部门，有下列行为之一的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+    [.art59Para1PenaltyStem]
+@[norm_projection] def art59Para1StemProjection : LegalModel.EnumerationProjection art59Para1StemModel :=
+  art59Para1StemMap.statement .penalty "地方各级人民政府和县级以上人民政府有关部门"
+    (decode := art59Para1StemMap.decodeExact
+      "由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分"
+      "违反本法规定，地方各级人民政府和县级以上人民政府有关部门，有下列行为之一的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分")
+    (prerequisites := ["违反本法规定，有侵占、挪用公共文化服务资金等行为之一"])
+
+@[legal_model] def art59Para1ItemsModel : LegalModel (List FundingOversightClause) :=
+  (LawSource.SourceText.inEdition ⟨"cn_04_064", "2016-12-25"⟩ 59 "1"
+    "违反本法规定，地方各级人民政府和县级以上人民政府有关部门，有下列行为之一的，由其上级机关或者监察机关责令限期改正；情节严重的，对直接负责的主管人员和其他直接责任人员依法给予处分：\n（一）侵占、挪用公共文化服务资金的；\n（二）擅自拆除、侵占、挪用公共文化设施，或者改变其功能、用途，或者妨碍其正常运行的；\n（三）未依照本法规定重建公共文化设施的；\n（四）滥用职权、玩忽职守、徇私舞弊的。").literalModel
+    "第 59 条四项列明地方各级人民政府及有关部门的违法追责情形。"
+    "核对第 59 条全部四项全文。"
+    [.art59Item1FundMisuse, .art59Item2FacilityViolation, .art59Item3NoRebuild, .art59Item4AbuseOfPower]
+@[legal_model] def art59Para1ItemsMap : LegalModel.EnumerationMapping art59Para1ItemsModel :=
+  art59Para1ItemsModel.mapAtoms [
+    ("（一）侵占、挪用公共文化服务资金的", .art59Item1FundMisuse),
+    ("（二）擅自拆除、侵占、挪用公共文化设施，或者改变其功能、用途，或者妨碍其正常运行的", .art59Item2FacilityViolation),
+    ("（三）未依照本法规定重建公共文化设施的", .art59Item3NoRebuild),
+    ("（四）滥用职权、玩忽职守、徇私舞弊的", .art59Item4AbuseOfPower)
+  ]
 
 end CnLaw.Semantics.Administrative.PublicCulture.FundingOversight
