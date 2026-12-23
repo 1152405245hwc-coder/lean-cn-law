@@ -115,32 +115,32 @@ open CnLaw
 
 /-- 2024 年规定第三条：贸易等活动非个人非重要数据豁免。 -/
 @[legal_source] def srcArt3 : LawSource.SourceText where
-  provision := ⟨.pending "cac_cross_border_flows_2024" "促进和规范数据跨境流动规定", "2024-03-22", ArticleId.ordinary 3, "1"⟩
+  provision := ⟨.registered "cac_cross_border_flows_2024", "2024-03-22", ArticleId.ordinary 3, "1"⟩
   quotation := "第三条 国际贸易、跨境运输、学术合作、跨国生产制造和市场营销等活动中收集和产生的数据向境外提供，不包含个人信息或者重要数据的，免予申报数据出境安全评估、订立个人信息出境标准合同、通过个人信息保护认证。"
 
 /-- 2024 年规定第四条：境外收集个人信息过境处理豁免。 -/
 @[legal_source] def srcArt4 : LawSource.SourceText where
-  provision := ⟨.pending "cac_cross_border_flows_2024" "促进和规范数据跨境流动规定", "2024-03-22", ArticleId.ordinary 4, "1"⟩
+  provision := ⟨.registered "cac_cross_border_flows_2024", "2024-03-22", ArticleId.ordinary 4, "1"⟩
   quotation := "第四条 数据处理者在境外收集和产生的个人信息传输至境内处理后向境外提供，处理过程中没有引入境内个人信息或者重要数据的，免予申报数据出境安全评估、订立个人信息出境标准合同、通过个人信息保护认证。"
 
 /-- 2024 年规定第五条：免予办理的情形（含第（一）至（四）项及末句排除重要数据）。 -/
 @[legal_source] def srcArt5 : LawSource.SourceText where
-  provision := ⟨.pending "cac_cross_border_flows_2024" "促进和规范数据跨境流动规定", "2024-03-22", ArticleId.ordinary 5, "0"⟩
+  provision := ⟨.registered "cac_cross_border_flows_2024", "2024-03-22", ArticleId.ordinary 5, "0"⟩
   quotation := "第五条 数据处理者向境外提供个人信息，符合下列条件之一的，免予申报数据出境安全评估、订立个人信息出境标准合同、通过个人信息保护认证：\n（一）为订立、履行个人作为一方当事人的合同，如跨境购物、跨境寄递、跨境汇款、跨境支付、跨境开户、机票酒店预订、签证办理、考试服务等，确需向境外提供个人信息的；\n（二）按照依法制定的劳动规章制度和依法签订的集体合同实施跨境人力资源管理，确需向境外提供员工个人信息的；\n（三）紧急情况下为保护自然人的生命健康和财产安全，确需向境外提供个人信息的；\n（四）关键信息基础设施运营者以外的数据处理者自当年1月1日起累计向境外提供不满10万人个人信息（不含敏感个人信息）的。\n前款所称向境外提供的个人信息，不包括重要数据。"
 
 /-- 2024 年规定第六条：自贸试验区负面清单外数据豁免。 -/
 @[legal_source] def srcArt6 : LawSource.SourceText where
-  provision := ⟨.pending "cac_cross_border_flows_2024" "促进和规范数据跨境流动规定", "2024-03-22", ArticleId.ordinary 6, "0"⟩
+  provision := ⟨.registered "cac_cross_border_flows_2024", "2024-03-22", ArticleId.ordinary 6, "0"⟩
   quotation := "第六条 自由贸易试验区在国家数据分类分级保护制度框架下，可以自行制定区内需要纳入数据出境安全评估、个人信息出境标准合同、个人信息保护认证管理范围的数据清单（以下简称负面清单），经省级网络安全和信息化委员会批准后，报国家网信部门、国家数据管理部门备案。\n自由贸易试验区内数据处理者向境外提供负面清单外的数据，可以免予申报数据出境安全评估、订立个人信息出境标准合同、通过个人信息保护认证。"
 
 /-- 2024 年规定第七条：评估触发条件。 -/
 @[legal_source] def srcArt7 : LawSource.SourceText where
-  provision := ⟨.pending "cac_cross_border_flows_2024" "促进和规范数据跨境流动规定", "2024-03-22", ArticleId.ordinary 7, "0"⟩
+  provision := ⟨.registered "cac_cross_border_flows_2024", "2024-03-22", ArticleId.ordinary 7, "0"⟩
   quotation := "第七条 数据处理者向境外提供数据，符合下列条件之一的，应当通过所在地省级网信部门向国家网信部门申报数据出境安全评估：\n（一）关键信息基础设施运营者向境外提供个人信息或者重要数据；\n（二）关键信息基础设施运营者以外的数据处理者向境外提供重要数据，或者自当年1月1日起累计向境外提供100万人以上个人信息（不含敏感个人信息）或者1万人以上敏感个人信息。\n属于本规定第三条、第四条、第五条、第六条规定情形的，从其规定。"
 
 /-- 2024 年规定第八条：标准合同或者认证。 -/
 @[legal_source] def srcArt8 : LawSource.SourceText where
-  provision := ⟨.pending "cac_cross_border_flows_2024" "促进和规范数据跨境流动规定", "2024-03-22", ArticleId.ordinary 8, "0"⟩
+  provision := ⟨.registered "cac_cross_border_flows_2024", "2024-03-22", ArticleId.ordinary 8, "0"⟩
   quotation := "第八条 关键信息基础设施运营者以外的数据处理者自当年1月1日起累计向境外提供10万人以上、不满100万人个人信息（不含敏感个人信息）或者不满1万人敏感个人信息的，应当依法与境外接收方订立个人信息出境标准合同或者通过个人信息保护认证。\n属于本规定第三条、第四条、第五条、第六条规定情形的，从其规定。"
 
 /-- 办理路径判定模型：豁免情形优先，仅在适用人数门槛的分支读取当年累计人数，否则按规则分流（fail-closed）。 -/
